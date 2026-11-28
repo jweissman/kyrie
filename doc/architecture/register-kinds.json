@@ -3715,6 +3715,48 @@
    "pri": "P2",
    "why": "28 Nov: the cold-play review's Wave 2 asks it (light only when it matters), whose gating holds already; the remainder is wanted, not broken"
   },
+  "OR-2050": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the seventh review (28 November): a wanted capability of the maturity programme; no contract is broken by its absence"
+  },
+  "OR-2051": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the seventh review (28 November): an investigation the maturity programme adopts"
+  },
+  "OR-2052": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the seventh review (28 November): a wanted capability of the maturity programme; no contract is broken by its absence"
+  },
+  "OR-2053": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the seventh review (28 November): a wanted capability of the maturity programme; no contract is broken by its absence"
+  },
+  "OR-2055": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the seventh review (28 November): a wanted capability of the maturity programme; no contract is broken by its absence"
+  },
+  "OR-2056": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the seventh review (28 November): a wanted capability of the maturity programme; no contract is broken by its absence"
+  },
+  "OR-2057": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the seventh review (28 November): a wanted capability of the maturity programme; no contract is broken by its absence"
+  },
   "OR-1780": {
    "kind": "requirement",
    "was": "defect",
