@@ -3846,6 +3846,12 @@
    "was": "defect",
    "pri": "P2",
    "why": "28 Nov: filed as a requirement: AX-04's measured remainder (a beta performance target), not a violated contract"
+  },
+  "OR-2105": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's commission of 28 November: a content study preparing Gamma, no contract broken"
   }
  },
  "blockedBy": {
