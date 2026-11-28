@@ -2108,7 +2108,9 @@
        "feature": "opening",
        "pins": [
         "a new life begun under the fall in the old adit",
-        "the first town's green, by the life begun"
+        "the first town's green, by the life begun",
+        "the undercroft, staged",
+        "the undercroft, opened in the reference country"
        ],
        "words": [
         "opening",
@@ -2118,7 +2120,8 @@
        ],
        "rows": [
         "OR-359",
-        "OR-441"
+        "OR-441",
+        "OR-2320"
        ]
       }
      ]

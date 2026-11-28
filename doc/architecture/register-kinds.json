@@ -4176,6 +4176,48 @@
    "was": "defect",
    "pri": "P1",
    "why": "28 Nov, evening: the owner's play asks the review page to hold only real acts, the life as an instrument and the phases as a rail; a surface asked for, closed on its pins"
+  },
+  "OR-2320": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "the owner's direction of 28 November: the first opening built, no contract broken"
+  },
+  "OR-2321": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P2",
+   "why": "a page showed what the company could not perceive in the dark, against the owner's ruling of 28 November"
+  },
+  "OR-2322": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P2",
+   "why": "the strict Atlas grounds' contract (every colour grounded) broken on ordinary rows"
+  },
+  "OR-2323": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the direction's five colours in the first lit frame: a design call against the four rows, no contract broken"
+  },
+  "OR-2324": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P2",
+   "why": "a row that says an act and opens a talk without it: an act that lies"
+  },
+  "OR-2325": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P2",
+   "why": "gold on an act that cannot move the aim on: the gold's contract"
+  },
+  "OR-2326": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P2",
+   "why": "the aim's step worked out through a way the company has not found: gold vanished"
   }
  },
  "blockedBy": {

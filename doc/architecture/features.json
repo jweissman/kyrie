@@ -97,7 +97,9 @@
    "character/calling-figures": "creation",
    "interface/identity-stabs": "opening",
    "interface/commit-grammar": "creation",
-   "interface/creation-stages": "creation"
+   "interface/creation-stages": "creation",
+   "world/the-undercroft": "opening",
+   "world/the-undercroft-opening": "opening"
   },
   "describes": {
    "Character › Stat checks woven into narrative moments": "talk",
@@ -1115,6 +1117,16 @@
   "OR-2163": "adventures",
   "OR-2164": "authoring",
   "OR-2165": "adventures",
+  "OR-2310": "opening",
+  "OR-2311": "testing",
+  "OR-2312": "testing",
+  "OR-2320": "opening",
+  "OR-2321": "atlas",
+  "OR-2322": "atlas",
+  "OR-2323": "atlas",
+  "OR-2324": "talk",
+  "OR-2325": "undertakings",
+  "OR-2326": "undertakings",
   "OR-2100": "docs",
   "OR-2101": "docs",
   "OR-2102": "docs",
