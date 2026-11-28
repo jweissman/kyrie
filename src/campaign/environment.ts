@@ -1,4 +1,5 @@
 import type { World } from '../lang/world';
+import { DeclaredReads } from '../lang/index';
 import type { Entity } from '../lang/module';
 import type { Terms } from '../model';
 import { ModuleWriter } from '../lang/module-writer';
@@ -35,7 +36,7 @@ export class Environment {
   }
   // A company that drew out what it fights, and waited for it (inhabitants.kyr): its members meet it ready.
   static ready(world: World, at: { actor?: string; against?: string }, members: string[]): { ready?: string[] } {
-    return at.actor && at.against && world.related('awaits', at.actor).some(r => r.args[1] === at.against)
+    return at.actor && at.against && DeclaredReads.optional(world, 'awaits', at.actor).some(r => r.args[1] === at.against)
       ? { ready: members } : {};
   }
   // A company weary for want of sleep, or hungry for want of food (needs.kyr): its members fight weary. Hunger had cost

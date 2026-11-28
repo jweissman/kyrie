@@ -28,7 +28,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 112 → 113: every band heard told, on the inhabitants' horizon (OR-1951).
 // 113 → 139: the costliest specs on the whole rules narrowed to the packages they read (28 November); 176 → 150.
 // 139 → 140: the banshees' turn, on the inhabitants' horizon.
-const kept = { horizon: 140, rules: 150 };
+// 140 → 169: 29 more narrowed, warning and awaits read as optional where the inhabitants may be absent; 150 → 121.
+const kept = { horizon: 169, rules: 121 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

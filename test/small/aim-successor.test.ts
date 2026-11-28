@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Undertakings } from '../../src/presentation/undertakings';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'probing'], ...options });
+
 // What pulls once an aim followed is seen through (M21's playability list, PL-06; the lead's ruling of 13 November,
 // ranks 1 and 2): said once, as it ends, and offered, never followed for the player. a1's oxen seen through had left
 // "No aim is held", the drover's yoke among the bones, and Odo's "I want the yoke back" led nowhere. The oxen in
@@ -71,7 +74,7 @@ const telling = `
 
 describe('what pulls after an aim', () => {
   it('offers the deed\'s own consequence: the yoke to take, then to be hung at Hythe, never followed', async () => {
-    const t = await Tiny.start(oxen.replace('Company party "You" of 1 at den.', 'Company party "You" of 1 at hearth.'));
+    const t = await start(oxen.replace('Company party "You" of 1 at den.', 'Company party "You" of 1 at hearth.'));
     t.follow('oxen');
     await t.perform('go(t__kitchen_door,t__lane)');
     await t.perform('go(t__track,t__den)');
@@ -87,7 +90,7 @@ describe('what pulls after an aim', () => {
     expect(t.glance.next).toBeUndefined();
   });
   it('offers the strongest aim not followed, to follow', async () => {
-    const t = await Tiny.start(two);
+    const t = await start(two);
     t.follow('well');
     await t.perform('change_thing(t__well_clean)');
     expect(t.glance.next).toEqual({ kind: 'lead', text: 'The chapel\'s bell was stolen, and is somewhere in the hold.',
@@ -95,20 +98,20 @@ describe('what pulls after an aim', () => {
     expect(Undertakings.followed(t.campaign)).toBeUndefined();
   });
   it('offers the way to where a thing known leads, with no aim held', async () => {
-    const t = await Tiny.start(lead);
+    const t = await start(lead);
     t.follow('well');
     await t.perform('change_thing(t__well_clean)');
     expect(t.glance.next).toMatchObject({ kind: 'lead', text: 'A green light burns at night in the lone tower.',
       command: 'travel:t__tower' });
   });
   it('says nothing while the aim followed is held', async () => {
-    const t = await Tiny.start(two);
+    const t = await start(two);
     t.follow('bell');
     await t.perform('change_thing(t__well_clean)');
     expect(t.glance.next).toBeUndefined();
   });
   it('offers the asking that would tell of somewhere, where nothing known leads anywhere yet', async () => {
-    const t = await Tiny.start(telling);
+    const t = await start(telling);
     t.follow('well');
     await t.perform('change_thing(t__well_clean)');
     expect(t.glance.next).toMatchObject({ kind: 'lead', text: 'Ask Eamon what is out in the country round',

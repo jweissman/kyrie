@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { Runner } from '../../src/cli/runner';
 import { RunnerOffer } from '../../src/cli/runner-offer';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
+
 // The aim followed and its next step are one record, read by every client (US-07, PD-08): the aim, where its next step
 // was learned, and the step. At a1's Mistlake the brothers' errand had named only the place the company stood in, and
 // nothing said the speaking door was the step: the old writing is read in the hall beyond it (PB-16b). The record says
@@ -60,7 +63,7 @@ const survey = `
 
 describe('the aim followed and its next step', () => {
   it('goes room by room through a place the aim waits on having been in, and back through the hall', async () => {
-    const t = await Tiny.start(survey);
+    const t = await start(survey);
     t.follow('survey');
     const gone: string[] = [];
     for (let i = 0; i < 6 && t.gold[0]; i++) {
@@ -71,7 +74,7 @@ describe('the aim followed and its next step', () => {
     expect(t.glance.lead).toBeUndefined();
   });
   it('is the way on to the place the aim waits on having been in', async () => {
-    const t = await Tiny.start(head);
+    const t = await start(head);
     t.follow('writing');
     await t.play('To the porch of the hold');
     expect(t.glance.lead).toEqual({ aim: 't__writing', source: 'barred', next: ['t__slab'] });
@@ -79,7 +82,7 @@ describe('the aim followed and its next step', () => {
     expect(t.glance.lead).toEqual({ aim: 't__writing', source: 'beyond', next: ['t__hall'] });
   });
   it('is what bars the way to what the aim waits on, and then the place beyond', async () => {
-    const t = await Tiny.start(hold);
+    const t = await start(hold);
     expect(t.glance.lead).toBeUndefined();
     t.follow('writing');
     expect(t.glance.lead).toEqual({ aim: 't__writing', source: 'toward', next: ['t__porch'] });
@@ -92,7 +95,7 @@ describe('the aim followed and its next step', () => {
     expect(t.glance.lead).toEqual({ aim: 't__writing', source: 'taught', next: ['t__hall'] });
   });
   it('is the way its author says the aim is gone to by, until it is taken', async () => {
-    const t = await Tiny.start(green);
+    const t = await start(green);
     t.follow('crypt');
     expect(t.glance.lead).toEqual({ aim: 't__crypt', source: 'route', next: ['t__yard'] });
     const r = new Runner(t.session), said = r.said();

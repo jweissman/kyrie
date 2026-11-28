@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Gold is the next step of the one aim the player chose to follow, and nothing else (the owner, 12 November; M20's
 // rounds 9–11, "gold everywhere and meaning nothing"): none before Follow this, one act once followed, the other aim's
 // way never gold, following the other moves it, letting go takes it away. The rule on an inn-yard with a way to each
@@ -24,7 +27,7 @@ const ways = (t: Tiny) => t.gold.map(a => a.label);
 
 describe('gold, by Follow this', () => {
   it('is on one act of the aim followed, only once one is followed, and moves with the choice', async () => {
-    const t = await Tiny.start(world);
+    const t = await start(world);
     expect(ways(t)).toEqual([]);
     expect(ways(t.follow('father'))).toEqual([expect.stringMatching(/bridge/i)]);
     expect(ways(t.follow('crown'))).toEqual([expect.stringMatching(/Lacrimerecs|mound|fen/i)]);
@@ -32,7 +35,7 @@ describe('gold, by Follow this', () => {
   });
   // From a step aside, the walk about the town to the aim's place (travel:…), and taken, the company is there.
   it('leads on from a step aside to the aim\'s place, and the other aim\'s way is never gold', async () => {
-    const t = await Tiny.start(world);
+    const t = await start(world);
     await t.follow('father').play('To the lane');
     expect(t.where()).toBe('t__lane');
     expect(ways(t)).toEqual([expect.stringMatching(/bridge/i)]);

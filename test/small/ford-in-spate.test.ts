@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // A ford in spate is risked, not walked (data/generation/wild/roads.kyrt): a journey goes round by a bridge where there
 // is one, and stops at the ford, saying why, where there is not. The adventure branch's silent-lord-turns had failed
 // where rain put a ford in spate, its walk planned by ways that ignored the river (AI-02, integration notes §1); the
@@ -28,19 +31,19 @@ const river = (bridge: boolean) => `
 describe('a ford in spate', () => {
   it('is gone round by the bridge, by the map’s journey and by a walk', async () => {
     // Come up from the lower bank, the company knows the bridge (Itineraries plan over the ways known).
-    const t = await Tiny.start(river(true));
+    const t = await start(river(true));
     await t.perform('go(t__lane,t__near)');
     expect(t.journey.choices().some(c => c.command === 'go(t__ford,t__far)')).toBe(false);
     await t.session.leg('travel:t__far');
     expect([t.where(), t.session.journeyed?.legs.map(l => l.command)])
       .toEqual(['t__far', ['go(t__lane,t__down)', 'go(t__bridge,t__far)']]);
-    const w = await Tiny.start(river(true));
+    const w = await start(river(true));
     await w.perform('go(t__lane,t__near)');
     await w.play('>t__far');
     expect(w.where()).toBe('t__far');
   });
   it('stops the journey at the ford where there is no bridge, saying it is in spate, and leaves it to be risked', async () => {
-    const t = await Tiny.start(river(false));
+    const t = await start(river(false));
     await t.session.leg('travel:t__far');
     expect([t.where(), t.session.journeyed?.stopped]).toEqual(['t__near', expect.stringMatching(/spate/)]);
     expect(t.journey.choices().some(c => c.command.startsWith('risk(t__water,'))).toBe(true);

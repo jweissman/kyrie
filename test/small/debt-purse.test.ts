@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'services'], ...options });
+
 // A debt is not advanced by whatever some rule pays a coin for (M21's playability list, PL-21): at the Stormy Horn
 // the debt's gold had gone to "Ask Osmund Pyle to come with you", the old man with a bad hip, because a rule pays a
 // coin for bringing anyone home, and every rule touching the purse had made its condition the debt's. The purse is
@@ -46,7 +49,7 @@ const store = `
 
 describe('a debt\'s gold', () => {
   it('is not on asking along someone a rule pays a coin to see home', async () => {
-    const t = await Tiny.start(inn);
+    const t = await start(inn);
     t.follow('debt');
     expect(t.journey.choices().some(c => /come with you/.test(c.label))).toBe(true);
     expect(t.gold.map(a => a.subject ?? a.label)).not.toContain('t__old');
@@ -54,7 +57,7 @@ describe('a debt\'s gold', () => {
   // But an act that itself puts coin in the purse is the debt's step (PL-25): Marsh Howe's den cleared, its search
   // for what was dragged in had been only under `all`, the foreground only the way out.
   it('is on searching a cleared den for the coin dragged into it', async () => {
-    const t = await Tiny.start(den);
+    const t = await start(den);
     t.follow('debt');
     await t.perform('attack(t__beasts)');
     expect(t.journey.choices().some(c => c.command === 't__plunder(t__howe)')).toBe(true);
@@ -64,7 +67,7 @@ describe('a debt\'s gold', () => {
   // debtor, led to sell the torch, the pole and the candle for a coin each, then to buy a torch for the dark and sell
   // it again sixteen times over, had gone up to the stones in the old woods with no light (OR-1504). The ring is.
   it('is not on selling a torch for a coin, and is on the gold ring once it is carried', async () => {
-    const t = await Tiny.start(store, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' } as never] });
+    const t = await start(store, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' } as never] });
     t.follow('debt');
     // Led to, or led for within a talk (the store's keeper, talked to for the sale).
     const led = () => t.gold.flatMap(a => [a.command, a.for]);

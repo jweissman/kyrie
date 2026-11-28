@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // A person's own deed beside their talk has a reason to be led with, as any of the place's own acts has (ST-03, CL-31:
 // Affordances had read only the talk's replies, and an act someone speaks that is not a Topic, standing beside the
 // talk, had no candidate at all: Ifan's boat let through the sea-gate was had only under `all`). One for each person
@@ -33,7 +36,7 @@ const verge = `
   Goal false.`;
 describe('a person\'s own deed', () => {
   it('is led with for its own sake, one row for the person', async () => {
-    const t = await Tiny.start(verge);
+    const t = await start(verge);
     const deed = t.glance.acts.find(a => a.command === 't__lend_hand');
     expect(deed?.why).toBe('own');
     expect(deed?.subject).toBe('t__carter');
@@ -42,13 +45,13 @@ describe('a person\'s own deed', () => {
   // The aim waiting on it, the talk is led for it already: once in the four, not the talk and the deed both (cold play
   // 7, T25: Holgar's charcoal).
   it('is led once where the aim waits on it', async () => {
-    const t = await Tiny.start(verge);
+    const t = await start(verge);
     t.follow('wheel');
     const led = t.glance.offer!.primary.filter(o => o.command === 't__lend_hand' || o.for === 't__lend_hand');
     expect(led).toHaveLength(1);
   });
   it('is not led with once done', async () => {
-    const t = await Tiny.start(verge);
+    const t = await start(verge);
     await t.perform('t__lend_hand');
     expect(t.glance.acts.some(a => a.command === 't__lend_hand')).toBe(false);
   });

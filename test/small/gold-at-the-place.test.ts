@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
+
 // At the place the aim followed names, gold is on what brings about what the aim waits on, not on whatever has an act
 // of its own there (M21's playability list, PL-05): a town's trouble set at the old place a debt was to be paid from,
 // the cairn of offerings at Seolforfyrd, had taken the gold from the debt (and at Tenebraetumulo from the oxen), and
@@ -43,7 +46,7 @@ const golden = (t: Tiny) => t.gold.map(a => a.label);
 
 describe('gold at the place the aim names', () => {
   it('is on the act that brings about what the aim waits on, never on another story there', async () => {
-    const t = await Tiny.start(road);
+    const t = await start(road);
     t.follow('father');
     expect(golden(t)).toEqual([expect.stringMatching(/ruts/i)]);
     await t.play('Build the cairn up again');
@@ -52,7 +55,7 @@ describe('gold at the place the aim names', () => {
   // A debt to be paid from what the old place holds: nothing at the cairn pays it, nothing is hidden there to be found,
   // and nothing there is gold, the search neither (PL-08: Seolforfyrd's "Search" gold, and "nothing is hidden here").
   it('is not on another story, nor a search, where an aim short of coin is to be paid from', async () => {
-    const t = await Tiny.start(road.replace('at 0, 0 outdoors', 'at 0, 0 indoors').replace(/Objective father[^\n]*/,
+    const t = await start(road.replace('at 0, 0 outdoors', 'at 0, 0 indoors').replace(/Objective father[^\n]*/,
       'Objective debt when quantity(party, gold) < 50 toward verge "You owe fifty coin: what is at {verge} could pay it.".'));
     expect(t.journey.choices().some(c => /^Search/.test(c.label))).toBe(true);
     t.follow('debt');
@@ -64,7 +67,7 @@ describe('gold at the place the aim names', () => {
   // under Seolforfyrd's door-stone: a search's typed advance had been dropped from what may be led, and the gold went
   // room by room through the toll-house and was lost).
   it('is on the search where what the aim waits on is hidden', async () => {
-    const t = await Tiny.start(ditch);
+    const t = await start(ditch);
     t.follow('father');
     expect(golden(t)).toEqual([expect.stringMatching(/^Search/)]);
     await t.perform(t.gold[0]!.command!);

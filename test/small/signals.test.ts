@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Signals } from '../support/signals';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // A likeness drawn blue has the question that teaches something inside it, drawn blue and in view; one drawn rose has
 // the asking to come along (the owner, 12 November: blue pips with no blue question, a rose pip and the recruiting
 // unmarked). One with only a word to be had is not drawn for either (the wagoner's "Offer him a hand" had drawn him
@@ -30,7 +33,7 @@ const green = `
 
 describe('a signal and what it is for, on a green', () => {
   it('finds a blue question in the one drawn blue and the asking to come along in the one drawn rose', async () => {
-    const t = await Tiny.start(green);
+    const t = await start(green);
     const aspects = new Map(t.glance.acts.filter(a => a.subject).map(a => [a.subject!, a.aspects]));
     expect(aspects.get('t__osric')).toContain('knowledge');
     expect(aspects.get('t__wenna')).toContain('companionship');
@@ -41,7 +44,7 @@ describe('a signal and what it is for, on a green', () => {
   });
   // Willing is not yet with the company: rose stays, and is found in the asking her to come; come along, it is gone.
   it('no longer draws blue for what has been learned, and rose leads on to the joining, then goes', async () => {
-    const t = await Tiny.start(green);
+    const t = await start(green);
     const aspects = () => new Map(t.glance.acts.filter(a => a.subject).map(a => [a.subject!, a.aspects]));
     await t.play('Talk to Osric', 'Ask Osric about the ford', '?Take your leave');
     expect(aspects().get('t__osric') ?? []).not.toContain('knowledge');

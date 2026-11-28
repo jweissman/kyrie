@@ -7,6 +7,9 @@ import { News } from '../../web/reader/news';
 import type { Frame } from '../../src/creation/protocol';
 import { PlayerView } from '../../src/presentation/player-view';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // What came of an act is told to the page as what it is, by the narrator that wrote it (AR-05): a roll as its die and
 // the face it needed (ExchangeLine.roll), what was learned as learned (Exchange.noted, by kind), so that the page reads
 // those fields and never the words. A plea at a gate, failed and then made, and what it teaches.
@@ -27,7 +30,7 @@ const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'warrior' as co
 // The plea, as the page sends it, told as the page tells it.
 class Gate {
   static async plead(outcome: 'pass' | 'fail'): Promise<Tiny> {
-    const t = await Tiny.start(yard, { party });
+    const t = await start(yard, { party });
     t.journey.roll(outcome);
     return t.perform(PlayerView.choices(t.campaign).find(r => /^Plead with Wat/.test(r.choice.name))!.choice.id);
   }

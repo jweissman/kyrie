@@ -57,3 +57,4 @@ export * from './world-constructs';
 export * from './world-memo';
 export * from './world-reads';
 export { Lesson } from './lesson';
+export { DeclaredReads } from './declared-reads';

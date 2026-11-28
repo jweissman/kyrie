@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // The Commander (the owner, 15 and 16 November: a player verb as a pin; "the simplest version of commanding: stay or
 // follow"): recruit someone, order them to stay, leave, come back to find them where they were told to wait, and call
 // them on again, keeping what came of it. The one order there is (people.kyr: hold_here, call_on) acts on whoever has
@@ -17,7 +20,7 @@ const members = (t: Tiny) => t.world.related('memberOf').filter(r => r.args[1] =
 
 describe('a commander', () => {
   it('orders a hired hand to stay, finds them where they waited, and calls them on again', async () => {
-    const t = await Tiny.start(country);
+    const t = await start(country);
     await t.play('Ask (Hob|him) to join the company');
     const joined = members(t);
     expect(joined).toBe(2);

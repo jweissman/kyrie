@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Operator } from '../lang/index';
+import { DeclaredReads, type Operator } from '../lang/index';
 import { ModuleWriter } from '../lang/module-writer';
 import { DangerSense } from './danger-sense';
 
@@ -19,7 +19,8 @@ export class Guarded {
   static keeper(campaign: Campaign, place: string): string | undefined {
     const w = campaign.world, party = campaign.playerActor;
     if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }
-    const keepers = [...new Set(w.related('warning').map(r => r.args[0]!))]
+    // warning is the inhabitants' relation: a world without them has no keepers (DeclaredReads.optional).
+    const keepers = [...new Set(DeclaredReads.optional(w, 'warning').map(r => r.args[0]!))]
       .filter(g => w.one('at', g) === place && w.test(ModuleWriter.call('able', g)));
     // Only where nothing but a fight answers it: one the author gave another answer (the man with the black candle,
     // talked round or his candle put out by the rite) is still the aim's way in, to be answered there (OR-163).

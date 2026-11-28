@@ -4,6 +4,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { CompanyLight } from '../../src/presentation/company-light';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'services'], ...options });
+
 // A lantern sold with nothing to burn in it says so (CL-62, S3-0: one bought at Mabel's before the gate-well was never
 // offered as a light, the provisions saying "1 torch, 2 candles to spare"): the sale, the pack and the provisions
 // say it wants oil; with a flask of oil it is filled and lit in the dark, first.
@@ -19,7 +22,7 @@ const shop = `
 class Lantern {
   // Or by one in her own clothes, no kit: no torch or candle in her pack, as in Ilse's on the weir route.
   static async bought(mage = false): Promise<Tiny> {
-    const t = await Tiny.start(shop, mage ? { party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', outfit: 'own' }] } : {});
+    const t = await start(shop, mage ? { party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', outfit: 'own' }] } : {});
     t.journey.coin(20);
     return t.look();
   }
@@ -48,7 +51,7 @@ describe('a lantern bought', () => {
   // The lantern in one pack and its oil in another (OR-685, cold plays 1, 3 and 4: the buy rows had handed the lantern
   // to Hugh and the oil to Orryn, and it was never offered to be lit): it is filled from the other's flask and lit.
   it('in one pack, its oil in another\'s, is filled from it and lit', async () => {
-    const t = await Tiny.start(shop.replace('of 1 at shop', 'of 2 at shop'), { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' },
+    const t = await start(shop.replace('of 1 at shop', 'of 2 at shop'), { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' },
       { name: 'Bek', raceId: 'dwarf', classId: 'cleric' }] });
     t.journey.coin(20); t.look();
     await t.play('Buy › A flask of lamp oil', 'Buy › A lantern');

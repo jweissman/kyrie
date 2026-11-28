@@ -3,6 +3,9 @@ import { Tiny } from '../../support/tiny';
 import { Itineraries } from '../../../src/ui/itinerary';
 import { AimWords } from '../../../src/presentation/aim-words';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'probing'], ...options });
+
 // Feature pins: see test/features/choice/consequence.pin.test.ts. An aim's lead a step from the way out (AT-12, S3-0's
 // golden route, 20 November): from the Stone Horn's taproom the fuel boat's aim toward Ianto at Reedbridge had said
 // "Nothing here bears on your aim now", the landing a minute off leading with Reedbridge. From inside, where no plan
@@ -34,14 +37,14 @@ const country = (opts: { far?: boolean; told?: boolean; here?: boolean } = {}) =
   Goal false.`;
 class Lead {
   static async inside(opts: Parameters<typeof country>[0] = {}): Promise<Tiny> {
-    const t = await Tiny.start(country(opts));
+    const t = await start(country(opts));
     await t.play('To the taproom of the Stone Horn');
     return t.follow('cold');
   }
   static gold(t: Tiny): string[] { return t.gold.map(a => a.command ?? ''); }
   // In the king's hall with his crown (see halls, below), the aim to bring it up followed.
   static async held(): Promise<Tiny> {
-    const t = await Tiny.start(halls);
+    const t = await start(halls);
     await t.play('Into the barrow', 'To the king\'s hall', 'the king\'s crown: Take');
     return t.follow('bring');
   }
@@ -132,7 +135,7 @@ const winch = `
   Goal false.`;
 describe('World › The gold never goes round', () => {
   it('goes down by the wheel on the gold alone, never twice in one place under one lead', async () => {
-    const t = await Tiny.start(winch);
+    const t = await start(winch);
     t.follow('vault');
     const stood = new Set<string>(), walked: string[] = [];
     for (let i = 0; i < 12; i++) {
@@ -166,7 +169,7 @@ const levels = winch
     + '  Objective vault when not holding(party, jar_kind) toward below "Bring up the sealed jar from the vault.".');
 describe('World › The step toward another level', () => {
   it('leads back to the room the way down was seen from, not into a recess not yet seen', async () => {
-    const t = await Tiny.start(levels);
+    const t = await start(levels);
     await t.play('To the back room', 'To the chamber');
     t.follow('vault');
     expect(t.glance.lead).toMatchObject({ source: 'beyond', next: ['t__back'] });

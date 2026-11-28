@@ -2,10 +2,13 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { PlaySession } from '../../../src/session/play-session';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Feature pins: see test/features/choice/consequence.pin.test.ts.
 describe('Interface › Save and load', () => {
   it('keeps where the company stands, the hour and what it has done, across a save', async () => {
-    const t = await Tiny.start(`
+    const t = await start(`
       Place lane "the lane" is room at 0, 0 outdoors.
       Place hall "the hall" is room at 1, 0.
       Passage door "the door" is door between lane and hall taking 2 minutes.

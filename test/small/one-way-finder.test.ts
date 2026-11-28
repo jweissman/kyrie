@@ -6,6 +6,9 @@ import { AimLeading } from '../../src/presentation/aim-lead';
 import { AimRoute } from '../../src/presentation/aim-route';
 import { JourneyCourse } from '../../web/reader/journey-course';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // One way-finder (AR-21): the gold's step, the itinerary's legs and the way the map draws are one way, laid over the
 // ways the company knows by the minutes they take, a road taken only where it is the quicker. A row of six stretches
 // of open country, half an hour each: Hithe's green off the west end, a barrow's door off the east, and a drove road
@@ -44,7 +47,7 @@ const land = (road: number, off = road) => {
     Company party "You" of 1 at green.
     Goal false.`;
   const places = Object.fromEntries([...[...Array(W).keys()].map(c => [`t${c}`, c]), ['hithe', 0], ['barrow', 5]]);
-  return Tiny.start(kyr, { chart: { width: W, height: 1, cover: '.'.repeat(W), rivers: [], parts: {}, places,
+  return start(kyr, { chart: { width: W, height: 1, cover: '.'.repeat(W), rivers: [], parts: {}, places,
     roads: { drove_way: [0, 1, 2, 3, 4] } } });
 };
 const plan = (t: Tiny) => Itineraries.plan(t.campaign, 't__barrow')!;
@@ -100,7 +103,7 @@ describe('one way-finder', () => {
 // From an enclosed place the way out toward someone an aim names goes to where they are only where the company has
 // been: the miller stands at a mill told of and never come to, and the taproom's door is not his way (AimRoute's
 // outward had read where he truly was: the opportunity architecture's knowledge boundary).
-const town = (miller: 'mill' | 'yard') => Tiny.start(`
+const town = (miller: 'mill' | 'yard') => start(`
   Place town "Hithe" is settlement.
   Place taproom "the taproom" is room within town at 0, 0 indoors.
   Place yard "the yard" is room within town at 0, 1 outdoors.

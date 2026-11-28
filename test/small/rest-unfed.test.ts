@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['care', 'probing'], ...options });
+
 // A rest with nothing to eat mends nothing ("you would get up no better"), so it is not led with for the hurt: a
 // hungry company had been led to lie down and get up again, over and over (the laboratory's lost turns, Gate 1). With
 // a ration, the rest is led with for the hurt.
@@ -23,7 +26,7 @@ const led = (t: Tiny) => t.glance.acts.filter(a => a.why === 'hurt').map(a => a.
 
 describe('a rest, hurt', () => {
   it('is not led with for the hurt with nothing to eat, and is with a ration', async () => {
-    const hungry = await Tiny.start(ledge(0)), fed = await Tiny.start(ledge(2));
+    const hungry = await start(ledge(0)), fed = await start(ledge(2));
     for (const t of [hungry, fed]) { await t.perform('risk(t__ice,t__member_party_1)'); }
     expect(led(hungry)).toEqual([]);
     expect(led(fed)).toEqual([expect.stringMatching(/^Rest/)]);

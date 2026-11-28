@@ -4,6 +4,9 @@ import { DrawerTruth } from '../../support/drawer-truth';
 import type { Frame } from '../../../src/creation/protocol';
 import { MenuTree } from '../../../src/frame/menu-tree';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › A likeness and its drawer agree (OR-201,
 // OR-178): six people on a green, each with something to tell the company, more than the glance leads with; the talk
 // drawer drawn for each as the page draws it. A likeness blue has a blue question on the drawer's first page or its
@@ -23,7 +26,7 @@ const green = `
   Goal false.`;
 describe('Interface › A likeness and its drawer agree', () => {
   it('draws blue on a likeness exactly where its drawer has a blue question', async () => {
-    const t = await Tiny.start(green);
+    const t = await start(green);
     const frame = MenuTree.framed({ title: '', screen: t.screen, entries: [], leaf: t.leaf, opening: [], chronicle: [],
       transcript: { steps: [] } } as unknown as Frame);
     // Each of the six teaches; the glance leads with fewer than six of them.

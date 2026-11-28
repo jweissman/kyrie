@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { CampaignLint } from '../../src/cli/campaign-lint';
 import { AuthorLint } from '../../src/cli/author-lint';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
+
 // A topic that pays the company out of someone's purse, who has less and is never given more, is never offered, and
 // nothing said why (the Kyr requests' R43: four "Ask the keeper how the muster went" paid eight from a keeper with
 // none). `kyrie lint` says so; asking it, `… or to nothing`, or a purse filled in play, is the author's.
@@ -15,7 +18,7 @@ const inn = (pay: string, rest = '') => `
   ${rest}
   Goal false.`;
 const unpaid = async (pay: string, rest?: string) => {
-  const l = new CampaignLint('tiny', (await Tiny.start(inn(pay, rest))).session);
+  const l = new CampaignLint('tiny', (await start(inn(pay, rest))).session);
   AuthorLint.unpaid(l);
   return l.findings.map(f => `${f.level} ${f.check}: ${f.message}`);
 };

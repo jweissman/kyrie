@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'services'], ...options });
+
 // OPR-01's open part (a1's debt after Ironkeep, mission-22/onboarding-diagnosis.md): a lone mage at a keep the aim
 // names, the portcullis too heavy and the breach in the curtain wall wanting climbing or a rope, found one steel coin
 // under the gate and had nothing led after it: the gold walker went out into the open fields and back, then gate to
@@ -26,7 +29,7 @@ const keep = `
 
 describe('a site shut for want of something', () => {
   it('leads to whoever sells what opens it, and back in by the way it opens', async () => {
-    const t = (await Tiny.start(keep)).follow('spoil');
+    const t = (await start(keep)).follow('spoil');
     await t.play('To before the keep\'s gate');
     expect(t.glance.lead).toEqual({ aim: 't__spoil', source: 'means', next: ['t__nest'] });
     expect(t.gold.map(a => a.label)).toEqual(['To the lane']);

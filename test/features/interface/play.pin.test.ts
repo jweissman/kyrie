@@ -14,6 +14,9 @@ import { ComposedRow } from '../../../web/reader/creation/composed-row';
 import { PrologueStage } from '../../../web/reader/stage/prologue-stage';
 import { PressGuard } from '../../../web/reader/press-guard';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The first minute's interface (the owner, 23
 // November; BRIEF §3.1; the playtests of 23-24 November, OR-300; OR-1072, 26 November): the title's ways in, Continue
 // a game still going and New Game, each its own row; then one question, Create a character or a life at once, and
@@ -48,7 +51,7 @@ describe('Interface › Ways in', () => {
   it('knows the terminal\'s kept game, and refuses one it cannot open', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kyrie-play-pin-'));
     try {
-      const t = await Tiny.start(`
+      const t = await start(`
         Place lane "the lane" is room at 0, 0 outdoors.
         Company party "You" of 1 at lane.`);
       const store = TerminalSlots.store(join(dir, 'slots.json'));

@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { PlaySession } from '../../src/session/play-session';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // The Landholder (the owner, 15 November: a player verb as a pin): acquire a small parcel, commission a change to it,
 // go away, come back, and find the change has become part of the world, through a save and a load. Written in Kyr
 // with what it already has (spending coin, a watch to wait on, a rule, a fact, an observation by state): nothing here
@@ -44,7 +47,7 @@ const built = (t: Tiny) => t.world.related('t__built').length;
 
 describe('a landholder', () => {
   it('buys a plot, has a hut raised on it, goes away, and comes back to find it standing', async () => {
-    const t = await Tiny.start(hythe);
+    const t = await start(hythe);
     await t.play('To the plot by the stream');
     expect(t.journey.choices().some(c => /^Buy the plot for 20 coin/.test(c.label))).toBe(true);
     expect(t.journey.choices().some(c => /hut to be raised/.test(c.label))).toBe(false);
@@ -63,7 +66,7 @@ describe('a landholder', () => {
     expect(seen(t.campaign)).not.toMatch(/A bare plot/);
   });
   it('keeps it through a save and a load', async () => {
-    const t = await Tiny.start(hythe);
+    const t = await start(hythe);
     await t.play('To the plot by the stream', 'Buy the plot', 'Pay for a hut to be raised', 'To the green',
       ...Array.from({ length: 6 }, () => 'Wait an hour'), 'To the plot by the stream');
     const again = PlaySession.fromSave(t.campaign.save(), 'tiny');

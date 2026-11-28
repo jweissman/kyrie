@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // At the place an aim is about, a door off it is not the aim's for being a door not yet gone through (M21's
 // playability list, PL-12): at Gothgiba's bailey, where the fevered child is, the gold had gone through every door on
 // the green in turn, the general store, the chandlery and back, and none had herbs. An aim gone to by a place on the
@@ -26,12 +29,12 @@ const gold = (t: Tiny) => t.gold.map(a => a.label);
 
 describe('gold at the place an aim is about', () => {
   it('is on no door off it for being a door not yet taken', async () => {
-    const t = await Tiny.start(green);
+    const t = await start(green);
     t.follow('fever');
     expect(gold(t)).toEqual([]);
   });
   it('is on the way on from the place an aim is gone to by', async () => {
-    const t = await Tiny.start(green);
+    const t = await start(green);
     await t.follow('crypt').play('To the churchyard');
     expect(t.where()).toBe('t__yard');
     expect(gold(t)).toEqual([expect.stringMatching(/crypt/)]);
