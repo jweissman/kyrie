@@ -38,7 +38,13 @@ export interface Setting {
   // the order they are offered: of the people's own names, none a name someone of the country already has (see
   // ProtagonistNames).
   names?: Record<string, Partial<Record<'she' | 'he' | 'they', string[]>>>;
+  // What a life made here may be, where the setting narrows it (see CreationOffers): the reference game's core, a
+  // human of four callings and no perk (the owner, 28 November); unsaid, the whole catalog.
+  offers?: Offers;
 }
+// The ancestries, callings and perks a setting offers by id, each list unsaid where all are offered, and empty where
+// none is (no perk).
+export interface Offers { ancestries?: string[]; callings?: string[]; perks?: string[] }
 // A spell a protagonist sets out knowing, as creation shows it: its name, what it does in a short line and in whole
 // (see SpellLines), what the conditions it lays do and the save that resists it, its level (0 a cantrip), its emblem
 // (what it is for: see SpellKinds), and whether the calling teaches it.

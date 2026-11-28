@@ -10,6 +10,7 @@ import { CreationSpells, type SpellStepId } from './creation-spells';
 import { CreationEntries } from './creation-entries';
 import { CreationReview, type Reviewed } from './creation-review';
 import type { Press } from '../presentation/press';
+import { CreationOffers } from './creation-offers';
 
 // One card of a step: what it is, in a few words and a sentence, the group it is shown under (a trade's kind), and why
 // it cannot be taken, where it cannot (a way an elf may not take).
@@ -126,13 +127,25 @@ export class CreationFlow {
   // Gone back to a step from the review before setting out ('to'): a choice made there comes back to setting out,
   // unless what is asked next hangs on it (a new calling's way), which is asked on the way (OR-1975).
   private revising = false;
-  constructor(readonly setting: Setting, readonly catalog: Catalog, member = setting.party[0]!) {
+  // The catalog as the setting offers it (CreationOffers): the reference game's core, or the whole.
+  readonly catalog: Catalog;
+  constructor(readonly setting: Setting, catalog: Catalog, member = setting.party[0]!) {
+    this.catalog = CreationOffers.narrowed(catalog, setting.offers);
     this.member = structuredClone(member);
+    this.offered();
     // Born under a sign until another is chosen: one of the sky's, drawn by the country and the name.
     const signs = catalog.signs, drawn = [...`${setting.title}${member.name ?? ''}`].reduce((n, ch) => n + ch.charCodeAt(0), 0);
     if (signs.length && !this.member.sign) { this.member.sign = signs[drawn % signs.length]!.id; }
-    if (catalog.perks?.length && !this.member.perk) { this.member.perk = CreationPerks.drawn(`${setting.title}${member.name ?? ''}`); }
+    const perks = this.catalog.perks.map(p => p.id);
+    if (perks.length && !this.member.perk) { this.member.perk = CreationPerks.drawn(`${setting.title}${member.name ?? ''}`, perks); }
     this.drawnSign = this.member.sign;
+  }
+  // The life begun as the setting offers it: a people not offered gives way to the first that is, named again as they
+  // name their own, and a calling not offered to the first offered, as creation's rules take a calling.
+  private offered() {
+    const m = this.member, { people, calling } = CreationOffers.held(m, this.catalog);
+    if (people) { m.name = CreationDefaults.names(m, this.setting)[0] ?? m.name; }
+    if (calling) { CreationFlow.changed(m, this.catalog, 'classId', calling); }
   }
   // The reason for having come is not asked: the world gives it, as where the life begins (the owner, 17 November:
   // "remove the abstract origin-quest selection in favor of diegetic starting circumstances"; see circumstance).
@@ -141,14 +154,21 @@ export class CreationFlow {
     return value === undefined ? {} : this.owned.has(step) ? { chosen: value } : { drawn: value };
   }
   steps(): CreationStep[] {
-    const all = this.unranked();
+    const all = this.unranked().filter(step => CreationFlow.asking(step));
+    // How a choice is made is said at the first step asked, whichever it is (the people's, where there is a choice).
     return all.map((step, i) => {
       const press = CreationReview.press(step.id);
-      return { ...step, cards: this.ranked(step), place: { at: i + 1, of: all.length + 1 },
+      return { ...step, ...i ? {} : { how: CreationFlow.how }, cards: this.ranked(step),
+        place: { at: i + 1, of: all.length + 1 },
         hints: step.present === 'sky' ? { ...CreationFlow.hints, instrument: 'stars', sky: CreationReview.sky(step) }
           : CreationFlow.hints,
         ...press ? { press } : {}, ...CreationFlow.leading.includes(step.id) ? { leads: true } : {} };
     });
+  }
+  // Whether a step asks anything: one with a single card and no field to write in is not shown, its card simply
+  // taken (the reference game's one people: CreationOffers), never a page with one option on it.
+  private static asking(step: CreationStep): boolean {
+    return step.cards.length > 1 || !!step.write || !!step.many;
   }
   // How one presents leads too: the names asked next are drawn for it, and the page going on before the engine's answer
   // had shown the hand drawn before (a woman's names) and then swapped in the new (OR-119: the names page flickering).
@@ -220,7 +240,7 @@ export class CreationFlow {
     const c = this.catalog, m = this.member, people = c.ancestries.find(a => a.id === m.raceId);
     const open = c.backgrounds.filter(b => !b.calling || b.calling === m.classId);
     return [
-      { id: 'you', ask: 'Choose your ancestry', how: CreationFlow.how, present: 'cards',
+      { id: 'you', ask: 'Choose your ancestry', present: 'cards',
         ...this.owned.has('you') ? { chosen: m.raceId } : {},
         cards: c.ancestries.map(a => ({ id: a.id,
         name: a.name, line: a.line, text: a.text, emblem: a.id, ...CreationFlow.said(a),

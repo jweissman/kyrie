@@ -13,6 +13,7 @@ import { Atlases } from './land/atlas';
 import { StrategicAtlas } from './strategic-atlas';
 import { Communities } from './community/community';
 import type { Region, Settlement } from './region-writer';
+import making from '../../data/origins/making.json';
 
 // The reference game's settlement (the owner, 25 November: doc/design/direction-2026-11-25-reference-game.md §2;
 // register OR-611): the first town of the first country, made almost absurdly small. It works three ways and has
@@ -48,6 +49,12 @@ export class ReferenceSettlement {
     const wild = atlas.zones.flatMap(z => z.parts.flatMap((cells, i) => cells.every(c => Atlases.clear(clear, c)) ? []
       : [RegionZones.room(z, i)]));
     return [s.id, `${s.id}_green`, ...ways, ...wild].map(id => ['quiet', id]);
+  }
+  // What a life begun in the reference game's country may be (data/origins/making.json: a human of four callings, no
+  // perk; the owner, 28 November); a country without its town offers the whole catalog.
+  static offers(region: Region): { ancestries: string[]; callings: string[]; perks: string[] } | undefined {
+    if (!this.of(region)) { return undefined; }
+    return { ancestries: [...making.ancestries], callings: [...making.callings], perks: [...making.perks] };
   }
   // The country's settlements but the reference game's.
   static others(region: Region): Settlement[] { return region.settlements.filter(s => !this.is(region, s)); }

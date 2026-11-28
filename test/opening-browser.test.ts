@@ -208,8 +208,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
 
   // Why you have come is not asked: the world gives it, as where the life begins (the owner, 17 November: diegetic
   // starting circumstances, not an origin quest picked from a list); creation begins with who you are.
+  // In a country that offers every people (kite: the reference game's core offers one, and asks none: CreationOffers).
   it('begins a life with who you are, not why you came, with no likeness of you, and goes back and on as the engine keeps it', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1180, height: 820 }, { site, query: '' });
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1180, height: 820 }, { site, query: '?world=kite' });
     const at = () => page.getAttribute('.creation', 'data-page');
     await MonoDriver.enter(page, '[data-action="begin"]');
     // New game asks first how the game begins (OR-120): a character built, step by step.

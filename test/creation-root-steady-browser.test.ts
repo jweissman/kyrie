@@ -60,9 +60,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation keeps its page from step t
     await d.click('[data-action="begin"]');
     await page.waitForSelector('[data-mode="begin"]', { timeout: 30000 });
     await d.click('[data-action="build"]');
-    await page.waitForSelector('.creation[data-page="you"]', { timeout: 120000 });
+    // A new life's country is the reference game's, whose core offers one people (CreationOffers): the first step asked
+    // is how one presents.
+    await page.waitForSelector('.creation[data-page="presenting"]', { timeout: 120000 });
     await page.waitForTimeout(800);
-    // Each step's first option pressed, the page watched until the next has stood a moment; from the ancestry on to
+    // Each step's first option pressed, the page watched until the next has stood a moment; from the first on to
     // setting out, or as far as a press goes on (a step of many holds the page).
     const passed: string[] = [], faults: string[] = [];
     for (let k = 0; k < 12; k++) {
@@ -82,7 +84,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation keeps its page from step t
       passed.push(was);
       if (seen.lost || seen.least < 1) { faults.push(`${was}: root replaced in ${seen.lost} of ${seen.frames} frames, least opacity ${seen.least}`); }
     }
-    expect(passed.slice(0, 4)).toEqual(['you', 'presenting', 'sign', 'calling']);
+    expect(passed.slice(0, 3)).toEqual(['presenting', 'sign', 'calling']);
     console.log(`  ${by}: ${passed.join(' → ')} → ${await Root.at(page)}`);
     expect(faults).toEqual([]);
     expect(errors).toEqual([]);

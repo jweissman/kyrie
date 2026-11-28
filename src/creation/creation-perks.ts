@@ -18,8 +18,9 @@ export class CreationPerks {
     return perk.buys ? `${what}. ${perk.buys.charAt(0).toUpperCase()}${perk.buys.slice(1)}.` : perk.line;
   }
   // The one a life begun at once is given, by its name, so the same life is given the same.
-  static drawn(name: string): string {
+  // Among those offered (all five, unless the setting narrows them: CreationOffers).
+  static drawn(name: string, among: readonly string[] = this.offered.map(([id]) => id)): string {
     const n = [...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
-    return this.offered[n % this.offered.length]![0];
+    return among[n % among.length]!;
   }
 }

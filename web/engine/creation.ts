@@ -29,6 +29,7 @@ import { ProtagonistNames } from '../../src/world/protagonist-names';
 import { FirstSpells } from '../../src/creation/first-spells';
 import { CardLines } from '../../src/creation/card-lines';
 import { ReferenceCatalog } from './reference-catalog';
+import { ReferenceSettlement } from '../../src/world/reference-settlement';
 
 
 // The engine's side of forming a company: what there is to choose from, what a campaign asks of the company, a
@@ -200,11 +201,15 @@ export class Creation {
     const { region, placements } = await WorldDrawings.of(seed, source, terrain ? { region: { terrain } } : {});
     const title = region.name;
     const origins = Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
-    const names = ProtagonistNames.drawn(region, seed);
-    return { title, generated: true, origins, terrain: region.terrain, names,
+    const names = ProtagonistNames.drawn(region, seed), offers = ReferenceSettlement.offers(region);
+    return { title, generated: true, origins, terrain: region.terrain, names, ...offers ? { offers } : {},
       pitch: { heading: `Who comes to ${title}?`, text: `${title} is ${Creation.country(region.terrain)} country. `
         + 'You come into it alone, for a reason of your own; whoever goes with you, you will meet on the way.' },
-      party: [Creation.protagonist(region.ancestry, seed, names)] };
+      party: [Creation.protagonist(Creation.people(region.ancestry, offers), seed, names)] };
+  }
+  // The country's own people where the setting offers them, else the first it offers (the reference game's human).
+  private static people(ancestry: string, offers?: Setting['offers']): string {
+    return !offers?.ancestries || offers.ancestries.includes(ancestry) ? ancestry : offers.ancestries[0] ?? ancestry;
   }
   // The country first, then what is set in it. Its texts are the same whoever comes into it for the same reason (only
   // the campaign's manifest differs, and an origin's own text by the protagonist's name), so they are read while the
