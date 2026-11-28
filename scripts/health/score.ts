@@ -1,3 +1,4 @@
+import { Acceptance, type AcceptanceScore, type Instrument, type InstrumentScore } from './acceptance';
 import { ColdPlay, type ColdRound } from './cold-play';
 
 export interface Capability {
@@ -24,6 +25,8 @@ export interface HealthInput {
   p0: string[];
   p1: DefectInput[];
   ratchets: Ratchet[];
+  // The acceptance instruments as read tonight (scripts/health/acceptance.ts); none, and the component reads nothing.
+  acceptance?: Instrument[];
 }
 export interface Age { id: string; date: string | null; days: number | null; cost: number; newToday: boolean }
 export interface AspectScore {
@@ -38,6 +41,7 @@ export interface HealthScore {
   headline: number;
   cold: { value: number; rounds: ColdRound[] };
   feature: { value: number | null; aspects: AspectScore[] };
+  acceptance: AcceptanceScore;
   p0: string[];
   p1: { cost: number; defects: Age[] };
   debt: { cost: number; ratchets: Ratchet[] };
@@ -47,6 +51,9 @@ export interface HealthScore {
 }
 
 export class HealthScoreModel {
+  // The headline's parts (the owner, 28 November: 10% for the acceptance instruments there are): cold play and the
+  // features alike, the acceptance instruments a tenth; each a share of 100, a part with no reading counting nothing.
+  static readonly weights = { cold: 0.45, feature: 0.45, acceptance: 0.1 } as const;
   static readonly months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   static clamp(n: number): number { return Math.max(0, Math.min(100, n)); }
   static age(today: string, date: string): number {
@@ -108,10 +115,11 @@ export class HealthScoreModel {
     const ratchets = input.ratchets.map(r => r.id === 'slice'
       ? { ...r, recorded: r.count, count: input.p1.filter(d => d.existedYesterday).length } : r);
     const debt = Math.round(10 * ratchets.reduce((n, r) => n + this.owed(r), 0)) / 10;
-    const start = this.start(input.start);
-    const raw = cold / 2 + (feature ?? 0) / 2 - cost - debt - start.cost, headline = this.clamp(raw);
+    const start = this.start(input.start), acceptance = Acceptance.score(input.acceptance ?? []), w = this.weights;
+    const raw = w.cold * cold + w.feature * (feature ?? 0) + w.acceptance * (acceptance.value ?? 0) - cost - debt
+      - start.cost, headline = this.clamp(raw);
     const result: HealthScore = { verified: rounds.length === 3 && feature !== null, headline,
-      cold: { value: cold, rounds }, feature: { value: feature, aspects }, p0: input.p0,
+      cold: { value: cold, rounds }, feature: { value: feature, aspects }, acceptance, p0: input.p0,
       p1: { cost, defects }, debt: { cost: debt, ratchets }, start, moves: [], largest: [] };
     const all = this.candidates(result, raw);
     result.moves = [...all].sort((a, b) => b.points / b.effort - a.points / a.effort || b.points - a.points
@@ -134,7 +142,7 @@ export class HealthScoreModel {
       const rounds = score.cold.rounds;
       const potential = (rounds.reduce((sum, r) => sum + r.total, 0) + 100) / (rounds.length + 1);
       moves.push(this.move({ text: 'Run a cold-play round', why: 'the meter is unverified without three recent rounds',
-        basis: 'one round' }, Math.max(0, (potential - score.cold.value) / 2), 1, at));
+        basis: 'one round' }, Math.max(0, (potential - score.cold.value) * this.weights.cold), 1, at));
     }
     for (const r of score.debt.ratchets.filter(r => r.count > 0)) {
       moves.push(this.move({ text: `Bring "${r.name}" to zero`, why: r.why, basis: `${r.count} left` },
@@ -146,9 +154,18 @@ export class HealthScoreModel {
     }
     const asked = score.feature.aspects.filter(a => a.eligible > 0).length;
     for (const a of score.feature.aspects) {
-      for (const c of a.missing) { moves.push(this.capability(a, c, 50 / asked / a.eligible, at)); }
+      const each = 100 * this.weights.feature / asked / a.eligible;
+      for (const c of a.missing) { moves.push(this.capability(a, c, each, at)); }
     }
-    return moves;
+    return [...moves, ...this.accepted(score.acceptance.instruments, at)];
+  }
+  // A measure an acceptance instrument holds that does not hold tonight: brought back within its band or contract.
+  private static accepted(instruments: InstrumentScore[], at: { raw: number; headline: number }): Move[] {
+    const read = instruments.filter(i => i.value !== null);
+    return read.flatMap(i => i.measures.filter(m => !m.holds).map(m => this.move({
+      text: `${i.id === 'censuses' ? 'Meet' : 'Bring within its band'} "${m.label}"`, basis: `one measure: ${m.said}`,
+      why: `${i.name}: ${i.held} of ${i.measures.length} held` },
+    100 * this.weights.acceptance / read.length / i.measures.length, m.effort ?? 1, at)));
   }
   private static capability(a: AspectScore, c: Capability, points: number,
     at: { raw: number; headline: number }): Move {

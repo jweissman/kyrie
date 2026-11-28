@@ -1,0 +1,36 @@
+// The experience gate's rule for whether a reading holds (scripts/quality/quality.ts), apart from the walk and the
+// census it reads, so that the health meter's acceptance component (scripts/health/acceptance.ts) reads the gate's
+// readings as the gate does without loading what it measures: a count may not rise; a time (or the heap kept) may not
+// pass its baseline by more than its slack.
+export class QualityBands {
+  // Times may drift this far over their baseline before the gate fails; counts may not rise at all. Half again for a
+  // median (five local runs at load 5 spread 1.14 to 1.22 a median; five CI nights 1.38 the turn, 1.55 the decision
+  // across a day's commits). More where the readings spread more: the start, cold on every runner (five CI runs
+  // 1.58, a cold local one twice a warm); the leg's median, of about seventeen legs of two kinds (1.76 locally); and a
+  // p95, one of the walk's three slowest turns, acts or legs, which one pause moves (1.27 to 1.38 locally, CI's p90s
+  // 1.52 and 1.58).
+  static readonly slack: Readonly<Record<string, number>> = { start: 1.75, leg: 2, still95: 2, decision95: 2,
+    leg95: 2, page: 2, page95: 2 };
+  static readonly slackOf = 1.5;
+  static readonly walked = ['start', 'first', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
+    'page', 'page95', 'heap'] as const;
+  // What each measure is, as the gate's table says it.
+  static readonly labels = { slice: 'Supported slice P0/P1 defects',
+    start: 'New life to first frame (headless ms)', first: 'New life to first act answered (headless ms)',
+    turn: 'Median turn, warrior walk (headless ms)', still: 'Median turn setting out on no journey (headless ms)',
+    still95: 'p95 turn setting out on no journey (headless ms)',
+    decision: 'Median decision, act and legal actions (headless ms)',
+    decision95: 'p95 decision, act and legal actions (headless ms)', leg: 'Median journey leg (headless ms)',
+    leg95: 'p95 journey leg (headless ms)', page: 'Median journey leg, the page\'s host (headless ms)',
+    page95: 'p95 journey leg, the page\'s host (headless ms)', heap: 'Heap kept a turn, warrior walk (KB)',
+    breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' } as const;
+  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked, 'ci']);
+  static holds(m: string, value: number | null, base: number | undefined): boolean {
+    if (value === null || base === undefined) { return true; }
+    return value <= this.band(m, base);
+  }
+  // The most a reading may be and hold.
+  static band(m: string, base: number): number {
+    return this.timed.has(m) ? base * (this.slack[m] ?? this.slackOf) : base;
+  }
+}

@@ -2,7 +2,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ColdPlay } from './cold-play';
 import { HealthRead, type Snapshot } from './read';
-import { HealthScoreModel, type Move } from './score';
+import { HealthScoreModel, type HealthScore, type Move } from './score';
 
 export class HealthReport {
   static history(): Snapshot[] {
@@ -22,6 +22,22 @@ export class HealthReport {
   static headline(snapshot: Snapshot): string {
     const s = snapshot.components;
     return s.verified ? this.number(s.headline) : `unverified (provisional ${this.number(s.headline)})`;
+  }
+  // The headline's parts, as its weights say them.
+  static weighed(): string {
+    const w = HealthScoreModel.weights;
+    return `the headline: ${w.cold} × cold play + ${w.feature} × features + ${w.acceptance} × acceptance, less the costs`;
+  }
+  // Each acceptance instrument's share held, and each measure that does not hold.
+  static acceptance(s: HealthScore): string[] {
+    const a = s.acceptance;
+    if (!a) { return ['Acceptance: not read (a snapshot from before the component)']; }
+    return [`Acceptance: ${a.value === null ? 'no reading, no instrument read' : this.number(a.value)}`,
+      '  Each instrument\'s share of its measures that hold, as the instrument itself judges them; the instruments read',
+      '  are weighted alike, one not read is said and left out.',
+      ...a.instruments.flatMap(i => [`  ${i.name}: ${i.value === null ? 'not read' : `${this.number(i.value)} `
+        + `(${i.held}/${i.measures.length})`}; ${i.source}`,
+      ...i.measures.filter(m => !m.holds).map(m => `    does not hold: ${m.label}: ${m.said}`)])];
   }
   static moves(moves: Move[]): string[] {
     return ['Quickest gains (gain for effort; effort counts the work each names: unmet pins, open rows, a count):',
@@ -50,6 +66,12 @@ export class HealthReport {
         reasons.push(`${r.name} rose (${before?.count ?? 0} → ${r.count})`);
       }
     }
+    for (const i of now.acceptance?.instruments ?? []) {
+      const before = old.acceptance?.instruments.find(x => x.id === i.id);
+      if (before && i.value !== null && before.value !== null && i.value < before.value) {
+        reasons.push(`${i.name} fell (${this.number(before.value)} → ${this.number(i.value)})`);
+      }
+    }
     for (const a of now.feature.aspects) {
       const before = old.feature.aspects.find(x => x.id === a.id);
       if (before && a.value !== null && before.value !== null && a.value < before.value) {
@@ -71,6 +93,7 @@ export class HealthReport {
     const s = snapshot.components, out = [
       `P0 release blockers: ${s.p0.length ? s.p0.join(', ') : 'none'}`,
       `Project health: ${this.headline(snapshot)}`,
+      `  ${this.weighed()}`,
       'Performance is outside this score and held by its own ratchets.',
       `Cold play: ${this.number(s.cold.value)}${s.cold.rounds.length ? '' : ' (no rounds; provisional zero)'}`,
       ...s.cold.rounds.map(r => `  ${r.date} ${r.kind}, ${r.rubric.id} v${r.rubric.version}, ${r.sha}, ${r.total}`),
@@ -87,6 +110,7 @@ export class HealthReport {
       '  pin states are as declared by the feature map, not a fresh test run.',
       ...s.feature.aspects.map(a => `  ${a.id} ${a.name}: `
         + (a.value === null ? 'nothing asked' : `${this.number(a.value)} (${a.met}/${a.eligible})`)),
+      ...this.acceptance(s),
       `P1 age cost: −${s.p1.cost}`,
       `  source: ${this.sources(snapshot, ['doc/architecture/open-register.md',
         'doc/architecture/register-kinds.json', 'doc/architecture/mission-22/planning.json'])}`,

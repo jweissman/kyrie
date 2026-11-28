@@ -7,6 +7,7 @@ import { FeatureMap } from '../feature-map';
 import { PlanningInstruments } from '../planning-instruments';
 import { RegisterKinds } from '../register-kinds';
 import { RegisterTickets, type Row } from '../register-tickets';
+import { Acceptance } from './acceptance';
 import { ColdPlay } from './cold-play';
 import { HealthScoreModel, type AspectInput, type HealthInput, type HealthScore, type Ratchet,
   type StartReading } from './score';
@@ -118,8 +119,9 @@ export class HealthRead {
       'doc/architecture/feature-map.json', 'doc/architecture/features.json', RegisterKinds.file,
       'doc/architecture/mission-22/planning.json', 'scripts/feature-map.ts', 'scripts/planning-instruments.ts',
       'scripts/planning-views.ts', 'scripts/register-kinds.ts', 'scripts/register-tickets.ts',
-      'scripts/health/cold-play.ts', 'scripts/health/read.ts', 'scripts/health/report.ts', 'scripts/health/score.ts',
-      this.quality,
+      'scripts/health/acceptance.ts', 'scripts/health/cold-play.ts', 'scripts/health/read.ts',
+      'scripts/health/report.ts', 'scripts/health/score.ts',
+      this.quality, 'scripts/quality/bands.ts',
       ...features, ...experience, ...evidence])].sort();
   }
   static snapshot(date: string): Snapshot {
@@ -132,7 +134,8 @@ export class HealthRead {
     const input: HealthInput = { date, rounds: ColdPlay.read(this.root), aspects: this.aspects(grace),
       p0: rows.filter(r => r.pri === 'P0').map(r => r.id),
       p1: rows.filter(r => r.pri === 'P1').map(r => ({ id: r.id, status: r.status,
-        existedYesterday: yesterday.ids.has(r.id) })), ratchets: this.ratchets(targets), start: this.start() };
+        existedYesterday: yesterday.ids.has(r.id) })), ratchets: this.ratchets(targets), start: this.start(),
+      acceptance: Acceptance.read(this.root) };
     const sources = Object.fromEntries(this.paths(targets)
       .map(path => [path, this.blob(readFileSync(join(this.root, path)))]));
     return { date, sha: this.git(['rev-parse', 'HEAD']), sources: { ...sources, ...grace.sources, ...yesterday.sources },

@@ -71,7 +71,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions: { contents: read, actions: read }
-    # The gate's readings, written by it and read by the health score's world-start penalty (scripts/health/read.ts).
+    # The gate's readings, written by it and kept for the health meter (its acceptance component and the start's
+    # penalty: scripts/health) in the health job below.
     env: { QUALITY_READINGS: quality-readings.json }
     steps:
       - uses: actions/checkout@v4
@@ -85,6 +86,53 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
+      - run: bun run quality
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { name: "quality-readings-${{ github.run_attempt }}", path: kyrie/quality-readings.json, if-no-files-found: ignore }
+  # The health meter, read and recorded each night as a window, never a gate (the owner, 28 November: "we could still
+  # run it nightly and track progress but it doesn't have to gate anything"): after the gates, so that its acceptance
+  # component reads their readings tonight (the experience gate's, the world gate's two jobs'), with the Atlas census's
+  # strict pass run here. Outside the funnel, allowed to fail, every step too.
+  health:
+    name: the health meter (a window, never a gate)
+    needs: [quality, quantity, paintings]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    env:
+      QUALITY_READINGS: "${{ github.workspace }}/readings/quality-readings.json"
+      QUANTITY_READINGS: "${{ github.workspace }}/readings/quantity-readings.json,${{ github.workspace }}/readings/quantity-paintings.json"
+      ATLAS_READINGS: "${{ github.workspace }}/readings/atlas-readings.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          fetch-depth: 0
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache/restore@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/src/lang/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/src/lang/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: "*-readings-${{ github.run_attempt }}", path: readings, merge-multiple: true }
+      - name: The Atlas census, strict
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          mkdir -p ../readings
+          bun scripts/atlas-census.ts --strict | tail -n 5
       - uses: actions/cache/restore@v4
         continue-on-error: true
         with:
@@ -99,10 +147,6 @@ jobs:
             awk '!seen[$0]++' .health-cache/history.jsonl doc/architecture/health-history.jsonl > .health-cache/merged.jsonl
             mv .health-cache/merged.jsonl doc/architecture/health-history.jsonl
           fi
-      - run: bun run quality
-        env: { GH_TOKEN: "${{ github.token }}" }
-      # The health meter, read and recorded each night as a window, never a gate (the owner, 28 November: "we could
-      # still run it nightly and track progress but it doesn't have to gate anything"): every step may fail.
       - name: Record project health
         id: health
         if: ${{ !cancelled() }}
@@ -147,7 +191,13 @@ jobs:
           path: kyrie/node_modules/.cache/kyrie-parse
           key: kyrie-parse-${{ hashFiles('kyrie/src/lang/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/src/lang/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      # Its verdicts kept for the health meter's acceptance component (scripts/health/acceptance.ts).
       - run: bun run quantity -- --only walks,delve,expeditions,leads,origins,countries,stranded
+        env: { QUANTITY_READINGS: quantity-readings.json }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { name: "quantity-readings-${{ github.run_attempt }}", path: kyrie/quantity-readings.json, if-no-files-found: ignore }
   # The world gate's painting misses (scripts/quantity/painted.ts, OR-1762): a new life begun in each of the hundred
   # named worlds (pw01 to pw100) and played five steps by the page's leads, every frame's painting judged; held at 2%
   # or fewer unresolved (the owner, 27 November). Its own job, for it takes about twenty minutes.
@@ -172,6 +222,11 @@ jobs:
           key: kyrie-parse-${{ hashFiles('kyrie/src/lang/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/src/lang/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bun run quantity -- --only paintings --lives 100
+        env: { QUANTITY_READINGS: quantity-paintings.json }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { name: "paintings-readings-${{ github.run_attempt }}", path: kyrie/quantity-paintings.json, if-no-files-found: ignore }
   # The Kyr lint: every campaign held to errors and recommended content to warnings too; the drawn worlds a1, iscoed
   # and kite held to errors, their warnings told in the log.
   kyr-lint:

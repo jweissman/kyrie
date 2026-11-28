@@ -111,12 +111,17 @@ export class Quantity {
   }
   // The reading kept where `kyrie suggest adventure` reads it (not in the tree: a cache, as the parse store is).
   static readonly kept = join(import.meta.dir, '../../node_modules/.cache/kyrie-quantity/last.json');
+  // Also where QUANTITY_READINGS names (the nightly's jobs), for the health meter's acceptance component to read the
+  // gate's own verdicts (scripts/health/acceptance.ts); each row with its kind, so that a report is not counted held.
   static keep(rows: { m: Measure; read: Reading; ok: boolean }[]): void {
-    try {
-      mkdirSync(dirname(this.kept), { recursive: true });
-      writeFileSync(this.kept, JSON.stringify({ at: new Date().toISOString(), rows: rows.map(({ m, read, ok }) =>
-        ({ id: m.id, label: m.label, value: read.value, ok })) }));
-    } catch { /* A reading not kept is only not said. */ }
+    const kept = JSON.stringify({ at: new Date().toISOString(), rows: rows.map(({ m, read, ok }) =>
+      ({ id: m.id, label: m.label, kind: m.kind, value: read.value, ok })) });
+    for (const path of [this.kept, process.env.QUANTITY_READINGS].filter(p => !!p) as string[]) {
+      try {
+        mkdirSync(dirname(path), { recursive: true });
+        writeFileSync(path, kept);
+      } catch { /* A reading not kept is only not said. */ }
+    }
   }
   static async run(args: string[]): Promise<number> {
     const groups = (this.option(args, 'only')?.split(',') ?? ['walks', 'delve', 'expeditions', 'leads', 'origins',

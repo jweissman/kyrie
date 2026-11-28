@@ -8,6 +8,7 @@
 // (Grounds), the signal's class, and the words the interface is entitled to; and every claim the engine could make
 // and the company has no grounds for (Glance.unjustified), with why.
 //   bun scripts/atlas-census.ts [--strict] [--more step...]
+import { writeFileSync } from 'node:fs';
 import { EngineHost } from '../web/engine/engine-host';
 import { Fold, type Leaf } from '../src/presentation/fold';
 import { Grounds, type GroundsMode } from '../src/presentation/grounds';
@@ -122,7 +123,14 @@ export class AtlasCensus {
   static async main(args: string[]): Promise<number> {
     // --more "a" "b": steps played after the sequence (to find the next of it).
     const more = args.includes('--more') ? args.slice(args.indexOf('--more') + 1) : [];
-    const w = await this.walk(args.includes('--strict') ? 'strict' : 'census', [...this.steps, ...more]);
+    const strict = args.includes('--strict');
+    let w: Walked;
+    try {
+      w = await this.walk(strict ? 'strict' : 'census', [...this.steps, ...more]);
+    } catch (e) {
+      this.kept({ strict, passed: false, steps: 0, traced: 0, bare: 0, unjustified: 0, error: String(e) });
+      throw e;
+    }
     for (const line of [...this.walked(w), '', ...this.table(w)]) { console.log(line); }
     const bare = w.traced.filter(t => !t.ground).length;
     console.log(`\n${w.traced.length} claims traced over ${w.steps} steps; ${bare} without a ground`);
@@ -130,7 +138,16 @@ export class AtlasCensus {
       console.log(`unjustified at ${u.step} (${u.did}): ${u.id} ${u.aspect} "${u.label}": ${u.why}`);
     }
     for (const d of w.diamond.filter(x => x.aspects.length)) { console.log(`diamond at ${d.step}: ${JSON.stringify(d)}`); }
+    this.kept({ strict, passed: w.steps === this.steps.length + more.length && !bare && !w.unjustified.length,
+      steps: w.steps, traced: w.traced.length, bare, unjustified: w.unjustified.length });
     return 0;
+  }
+  // The census's verdict where ATLAS_READINGS names (the nightly's health job): whether every claim of the sequence was
+  // grounded, for the health meter's acceptance component (scripts/health/acceptance.ts).
+  private static kept(verdict: { strict: boolean; passed: boolean; steps: number; traced: number; bare: number;
+    unjustified: number; error?: string }): void {
+    const path = process.env.ATLAS_READINGS;
+    if (path) { writeFileSync(path, JSON.stringify({ at: new Date().toISOString(), ...verdict })); }
   }
 }
 

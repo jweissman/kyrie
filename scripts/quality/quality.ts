@@ -28,6 +28,7 @@ import { ContinuityCensus } from '../continuity-census';
 import { PlanningInstruments } from '../planning-instruments';
 import { RegisterTickets } from '../register-tickets';
 import { ColdPlay } from '../health/cold-play';
+import { QualityBands } from './bands';
 import { type Reading, type Walked, WalkTimings } from './walk-timings';
 
 type Measure = 'slice' | Walked | 'breaches' | 'ci';
@@ -35,29 +36,12 @@ type Baseline = Record<'ci' | 'local', Partial<Record<Measure, number>>>;
 
 export class Quality {
   static readonly file = join(import.meta.dir, 'baseline.json');
-  // Times may drift this far over their baseline before the gate fails; counts may not rise at all. Half again for a
-  // median (five local runs at load 5 spread 1.14 to 1.22 a median; five CI nights 1.38 the turn, 1.55 the decision
-  // across a day's commits). More where the readings spread more: the start, cold on every runner (five CI runs
-  // 1.58, a cold local one twice a warm); the leg's median, of about seventeen legs of two kinds (1.76 locally); and a
-  // p95, one of the walk's three slowest turns, acts or legs, which one pause moves (1.27 to 1.38 locally, CI's p90s
-  // 1.52 and 1.58).
-  static readonly slack: Partial<Record<Measure, number>> = { start: 1.75, leg: 2, still95: 2, decision95: 2,
-    leg95: 2, page: 2, page95: 2 };
-  static readonly slackOf = 1.5;
-  static readonly walked: Walked[] = ['start', 'first', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg',
-    'leg95', 'page', 'page95', 'heap'];
-  static readonly timed = new Set<Measure>([...this.walked, 'ci']);
+  // The gate's slack and its rule are QualityBands' (scripts/quality/bands.ts), which the health meter reads too.
+  static readonly slack = QualityBands.slack;
+  static readonly walked: Walked[] = [...QualityBands.walked];
   // What a run prints its readings after, for --from to find in its log.
   static readonly said = 'quality readings: ';
-  static readonly labels: Record<Measure, string> = { slice: 'Supported slice P0/P1 defects',
-    start: 'New life to first frame (headless ms)', first: 'New life to first act answered (headless ms)',
-    turn: 'Median turn, warrior walk (headless ms)', still: 'Median turn setting out on no journey (headless ms)',
-    still95: 'p95 turn setting out on no journey (headless ms)',
-    decision: 'Median decision, act and legal actions (headless ms)',
-    decision95: 'p95 decision, act and legal actions (headless ms)', leg: 'Median journey leg (headless ms)',
-    leg95: 'p95 journey leg (headless ms)', page: 'Median journey leg, the page\'s host (headless ms)',
-    page95: 'p95 journey leg, the page\'s host (headless ms)', heap: 'Heap kept a turn, warrior walk (KB)',
-    breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' };
+  static readonly labels: Record<Measure, string> = QualityBands.labels;
 
   static slice(): Reading {
     const rows = PlanningInstruments.placed().filter(r => r.instrument === 'defects' && r.slice
@@ -86,8 +70,7 @@ export class Quality {
   }
   // Whether a reading holds against its baseline: a count may not rise; a time may not pass it by its slack.
   static holds(m: Measure, value: number | null, base: number | undefined): boolean {
-    if (value === null || base === undefined) { return true; }
-    return this.timed.has(m) ? value <= base * (this.slack[m] ?? this.slackOf) : value <= base;
+    return QualityBands.holds(m, value, base);
   }
   static want(only: string[] | undefined, m: Measure): boolean { return !only || only.includes(m); }
   static async read(only: string[] | undefined): Promise<Partial<Record<Measure, Reading>>> {
