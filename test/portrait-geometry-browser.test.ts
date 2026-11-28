@@ -9,6 +9,7 @@ import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { Turned } from './support/turned';
 
 // Portraits are true circles (OR-504, the owner's playtest of 24 November): wherever a face is drawn small, its box is
 // square and round, and its picture covers it. Measured on the first hour's pages that draw faces, at a laptop's
@@ -54,22 +55,27 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  it.each([[1280, 800], [390, 844]] as const)('at %ix%i are square and round wherever a face is drawn', async (width, height) => {
+  // One life for both sizes, the faces measured at each where they are drawn (Turned): it had begun one a size.
+  const sizes = [[1280, 800], [390, 844]] as const;
+  it('at 1280x800 and 390x844 are square and round wherever a face is drawn', async () => {
+    const [width, height] = sizes[0];
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
     const faces: Face[] = [], to = (place: string) => Faces.to(page, d, place);
+    const measure = async (where: string) => (await Turned.each(page, sizes, size => Faces.measure(page, `${where} at ${size}`)))
+      .flat();
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    faces.push(...await Faces.measure(page, 'creation'));
+    faces.push(...await measure('creation'));
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await to('region__s2_green');
     await d.talk();
-    faces.push(...await Faces.measure(page, 'who is here'));
+    faces.push(...await measure('who is here'));
     await d.key('Escape');
     await d.mode('c');
-    faces.push(...await Faces.measure(page, 'the character'));
+    faces.push(...await measure('the character'));
     await page.keyboard.press('e'); await d.settle();
     await d.talk();
-    await page.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');
+    await d.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');
     // The job is asked after once told what the matter is (OR-423, OR-370).
     await d.pick(c => /what the matter is/.test(c.label), 'what the matter is');
     await d.pick(c => /^Ask about the rats in the corn-store/.test(c.label), 'the rats');
@@ -79,8 +85,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
     await to('region__s2_u_warren');
     await d.pick(c => c.id === 'region__s2_u_rats/0:Attack', 'the rats');
     for (let i = 0; i < 200 && !((await d.inspect()).combat?.ours); i++) { await page.waitForTimeout(30); }
-    faces.push(...await Faces.measure(page, 'a fight'));
-    const where = new Set(faces.map(f => f.where.split(':')[0]));
+    faces.push(...await measure('a fight'));
+    const where = new Set(faces.map(f => f.where.split(':')[0]!.replace(/ at \d+x\d+$/, '')));
+    // Measured at both sizes, wherever a face is drawn at one.
+    expect(new Set(faces.map(f => /at (\d+x\d+):/.exec(f.where)?.[1])).size).toBe(sizes.length);
     expect([...where].sort()).toEqual(expect.arrayContaining(['a fight', 'the character', 'who is here']));
     expect(Faces.wrong(faces)).toEqual([]);
     expect(errors).toEqual([]);
