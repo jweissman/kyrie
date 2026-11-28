@@ -1,0 +1,101 @@
+import type { ReaderApp } from '../reader-app';
+import type { Choice } from '../../../src/ui/choice-list';
+import type { Frame } from '../../../src/creation/protocol';
+import type { Leaf } from '../../../src/presentation/fold';
+import { Fold } from '../../../src/presentation/fold';
+import { Surfaces } from '../../../src/presentation/surfaces';
+import { ToldLines } from '../../../src/presentation/told-lines';
+import { Words } from '../../../src/presentation/words';
+import { Scenery } from '../../../src/ui/scenery';
+import { Guidance } from '../guidance';
+import { Shell } from '../shell';
+import { Act } from '../stage/act';
+import type { ZxLine, ZxParts } from './zx-screen';
+import { ZxRows, type Depths, type ZxRow } from './zx-rows';
+import { ZxPages } from './zx-pages';
+
+// Play in the Spectrum's templates (OR-2222): the scene (the place's painting, what came of the last act and the place
+// in a few sentences, the engine's four and Something else…: the place's question, PlaceQuestion), talk (the one
+// talked with in their likeness, the exchange's last lines, the talk's question) and a thing looked at (its acts).
+// Each row's words its intent where the engine carries its depths, its one colour cell the first tone of its marks;
+// taken by app.choose as the painted page takes it, so that the page's own handling (a grave act said first and done
+// when chosen again: Act.asks) is the same in both.
+export class ZxPlay {
+  // A row of the engine's question, as the Spectrum draws it.
+  static row(app: ReaderApp, c: Choice, at: { marks?: Record<string, Leaf[]>; depths: Depths }): ZxRow {
+    const words = ZxRows.words(c.id, ZxPages.plain(c.label), at.depths);
+    const tone = ZxRows.tone(Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)));
+    const confirming = app.state.confirming === c.id ? Act.asks(c) : undefined;
+    return { id: c.id, label: words.label, go: () => app.choose(c), ...tone ? { tone } : {},
+      ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
+      ...confirming ? { say: ZxPages.plain(`${confirming} Choose it again to do it.`) }
+        : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
+  }
+  // Where, and the diamond: what the folded lenses hold, as the engine says it (Surfaces.diamond), one ink.
+  static head(app: ReaderApp, frame: Frame): Pick<ZxParts, 'head' | 'diamond'> {
+    const held = Surfaces.diamond(frame.leaf.glance?.rail, Guidance.shown(app)), place = frame.screen.place;
+    return { head: [ZxPages.plain(Words.upper(place.name)), ...place.depth ? [`${place.depth} down`] : []],
+      diamond: { words: held.words, ...held.tones[0] ? { tone: held.tones[0] } : {} } };
+  }
+  static picture(frame: Frame): Pick<ZxParts, 'picture'> {
+    const plate = frame.screen.dark ? undefined : Scenery.seen(frame.screen);
+    return plate ? { picture: { src: Shell.url(plate) } } : {};
+  }
+  static scene(app: ReaderApp): ZxParts {
+    const s = app.state, frame = s.frame!, asked = frame.question?.place;
+    const depths = (asked as { depths?: Depths } | undefined)?.depths;
+    const rows = (asked?.rows ?? app.menu.choices).map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {},
+      depths }));
+    const lit = s.confirming ? rows.findIndex(r => r.id === s.confirming) : 0;
+    return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}`,
+      ...ZxPlay.head(app, frame), ...ZxPlay.picture(frame), rows, lit,
+      lines: ZxPlay.told(app, frame), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+  }
+  static busy(said: string): string { return `${ZxPages.plain(Words.echo(Words.lastSaid(said)))}…`; }
+  // What the scene tells: coming here, the way and then the place and who is about, then what came of it; doing
+  // something where the company stands, what came of it first, then the place by its first sentence. Within the
+  // budget's sentences (ToldLines), the dice behind a look the Spectrum does not draw.
+  static told(app: ReaderApp, frame: Frame): ZxLine[] {
+    const leaf = frame.leaf, ex = leaf.exchange, glanced = leaf.glanced ?? { situation: leaf.situation,
+      presence: leaf.presence, held: [] };
+    const happened = (ex ? ToldLines.said(ex.lines, false) : []).filter(l => l.kind !== 'fight' || !ex?.held)
+      .map(l => ({ text: ZxPages.plain(l.text), kind: l.kind }));
+    const place = glanced.situation.map(t => ({ text: ZxPages.plain(t), kind: 'place' }));
+    const about = glanced.presence.map(t => ({ text: ZxPages.plain(t), kind: 'presence' }));
+    const goal = leaf.glance?.goal && !app.state.goalSaid ? [{ text: `Your first goal: ${ZxPages.plain(leaf.glance.goal)}`,
+      kind: 'goal' }] : [];
+    const dark = frame.screen.dark && ![...leaf.situation, ...ex?.lines.map(l => l.text) ?? []].some(t => /\bdark\b/i.test(t))
+      ? [{ text: 'It is dark here.', kind: 'dark' }] : [];
+    const error = app.state.error ? [{ text: app.state.error, kind: 'error' }] : [];
+    if (leaf.moved || !happened.length) {
+      const way = (leaf.moved ? leaf.journey ?? [] : []).map(t => ({ text: ZxPages.plain(t), kind: 'journey' }));
+      return [...error, ...way, ...dark, ...place, ...about, ...goal, ...happened];
+    }
+    return [...error, ...happened, ...dark, ...place.slice(0, 1).map(l => ({ ...l, text: ZxPlay.first(l.text) }))];
+  }
+  static first(text: string): string { return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text; }
+  // Someone talked with: their likeness where they have one, else the place's; the exchange's last lines; the
+  // talk's question (TalkQuestion: an answer owed, what can be said, Trade, the leave).
+  static talk(app: ReaderApp): ZxParts {
+    const s = app.state, frame = s.frame!, t = frame.question!.talk!, subject = t.talk.subject, face = subject.portrait;
+    const depths = (t as { depths?: Depths }).depths;
+    const lines = t.lines.slice(-ZxPlay.heard).map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
+      kind: l.kind }));
+    return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
+      ...ZxPlay.head(app, frame), title: ZxPages.plain(subject.name),
+      ...face ? { picture: { src: face.large, focus: face.focus } } : ZxPlay.picture(frame),
+      lines, rows: t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths })), lit: 0, back: app.back,
+      ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+  }
+  static readonly heard = 6;
+  // A thing looked at: what it is, and what can be done to it, and back.
+  static examined(app: ReaderApp): ZxParts {
+    const s = app.state, frame = s.frame!, ex = app.menu.examined!;
+    const choices = [...ex.groups.flatMap(g => g.choices), ex.back];
+    return { kind: 'scene', id: `thing:${ex.subject.id}:${frame.screen.elapsed}`, ...ZxPlay.head(app, frame),
+      ...ZxPlay.picture(frame), title: ZxPages.plain(ex.subject.name),
+      lines: (ex.subject.says ?? []).map(t => ({ text: ZxPages.plain(t) })),
+      rows: choices.map(c => ZxPlay.row(app, c, { marks: frame.menu.marks.rows, depths: undefined })), lit: 0,
+      back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+  }
+}

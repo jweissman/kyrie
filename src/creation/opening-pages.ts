@@ -16,9 +16,12 @@ export type Backdrop = 'embers' | 'curtain' | 'dark' | 'country';
 export type Instrument = 'stars';
 // theme: the backstage's one folio (Folio.theme, OR-1073), which the frame applies to a page read rather than lived:
 // the dark table, its head a quiet line on it, and one parchment leaf of one size; a page without it is the title's.
+// Or the Spectrum (OR-2222), the whole application's dress where Options sets it (OpeningPages.theme): the frame then
+// draws every page, the title among them, in the Spectrum's dress, and no page's own theme stands over it.
 // sky: where the stars' instrument stands its signs, each round the ring in degrees from overhead, and the one overhead
 // as the page comes (CreationReview.sky, OR-1976): the page turns the ring from there and reads the sign overhead.
-export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: 'folio';
+export type Theme = 'folio' | 'spectrum';
+export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: Theme;
   sky?: { signs: { id: string; at: number }[]; zenith?: string } }
 // A row: its id, its words, and as needed what it does said to a reader (said), what the row the keys are on means
 // (say), what it is now (aside), the group it stands under, the address it opens apart (href: the encyclopedia), its
@@ -39,8 +42,11 @@ export interface EnginePage {
   // A line set under the page's heading, small: the title's, what the game is (Identity.line, OR-529).
   line?: string;
 }
-// How the page is read (the settings Options sets): the size of its letters, and whether the dice are told.
-export interface Settings { size: 'smaller' | 'usual' | 'larger'; rolls: 'shown' | 'hidden' }
+// How the page is read (the settings Options sets): the size of its letters, whether the dice are told, and how the
+// whole is rendered: painted, as the page is, or in the Spectrum's dress (OR-2222; unset, painted).
+export interface Settings {
+  size: 'smaller' | 'usual' | 'larger'; rolls: 'shown' | 'hidden'; render?: 'painted' | 'spectrum';
+}
 type Value = { id: string; label: string; note: string };
 type Setting = { key: keyof Settings; label: string; glyph: string; values: Value[] };
 
@@ -100,14 +106,24 @@ export class OpeningPages {
       { id: 'larger', label: 'Larger', note: '' }] },
     { key: 'rolls', label: 'Dice', glyph: 'search', values: [
       { id: 'shown', label: 'Told', note: 'what was rolled, and against what' },
-      { id: 'hidden', label: 'Not told', note: 'only what came of it' }] }];
+      { id: 'hidden', label: 'Not told', note: 'only what came of it' }] },
+    // The Spectrum (the owner, 29 November: "even a rough version of the zx spectrum client up and playable? Ideally
+    // just a rendering option in the main kyrie player"; doc/design/direction-2026-11-28-spectrum.md).
+    { key: 'render', label: 'Rendering', glyph: 'sight', values: [
+      { id: 'painted', label: 'Painted', note: '' },
+      { id: 'spectrum', label: 'Spectrum', note: 'the paintings in its colours, the words in its type' }] }];
+  // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame
+  // applies to every page (OR-2222); else none, and each page's own hints stand.
+  static theme(now: Partial<Settings>): Theme | undefined {
+    return now.render === 'spectrum' ? 'spectrum' : undefined;
+  }
   // Options: each setting a row, what it is now beside it, taken to go on to its next value (option:<key>:<value>);
   // a save file opened; the encyclopedia, which opens apart (the title's row until OR-1072); and from a game paused its
   // two ways (FirstChoice.paused), else Back to the title. A page of the backstage's folio (OR-1073). The encyclopedia
   // only once the game in play has earned it, by a library stood in (compactification, OR-1243): never before a game.
   static options(now: Settings, paused: boolean, read = false): EnginePage {
     const set = OpeningPages.settings.map(s => {
-      const at = s.values.findIndex(v => v.id === now[s.key]), value = s.values[Math.max(0, at)]!;
+      const at = s.values.findIndex(v => v.id === (now[s.key] ?? s.values[0]!.id)), value = s.values[Math.max(0, at)]!;
       const next = s.values[(Math.max(0, at) + 1) % s.values.length]!;
       return { id: `option:${s.key}:${next.id}`, label: s.label, glyph: s.glyph, group: 'Reading',
         setting: { key: s.key, value: next.id },
@@ -115,7 +131,8 @@ export class OpeningPages {
     });
     const ways: PageRow[] = paused ? FirstChoice.paused().cards.map(c => ({ id: c.id, label: c.name,
       ...c.id === 'back' ? { glyph: 'back' } : {} })) : [{ id: 'back', label: 'Back', glyph: 'back' }];
-    return { id: 'options', ask: 'Options', chosen: set[0]!.id, hints: { backdrop: 'dark', theme: 'folio' },
+    return { id: 'options', ask: 'Options', chosen: set[0]!.id, hints: { backdrop: 'dark',
+      theme: OpeningPages.theme(now) ?? 'folio' },
       rows: [...set, { id: 'load-file', label: 'Open a save file', glyph: 'courier', group: 'Books',
         aside: 'Downloaded from this browser or another' },
       // The encyclopedia's mark is the knowledge blue, and it has no emblem (the owner, 18 November, OR-86).

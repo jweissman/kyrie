@@ -9,16 +9,17 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // Why is the handbook here at all? It seems chaotic"): each setting one row with its emblem, what it is now beside
 // it, taken to go on to the next; a save file opened; the encyclopedia, opening apart (the title's row until OR-1072);
 // Back. No handbooks: they are an author's. No two rows share an emblem (Letters and Dice had both been an eye).
+// Rendering, painted or the Spectrum's dress, is the third setting (OR-2222).
 // The encyclopedia only once the game in play has earned it, by a library stood in (compactification, OR-1243).
 describe('the options page', () => {
   const app = { state: { options: { size: 'usual', rolls: 'shown' } }, props: { query: new URLSearchParams() } } as
     unknown as ReaderApp;
   const html = renderToStaticMarkup(createElement(OptionsPage.View, { app }));
-  it('is four rows, each with its own emblem, and no handbooks', () => {
+  it('is five rows, each with its own emblem, and no handbooks', () => {
     const rows = [...html.matchAll(/<(button|a)\b[^>]*class="choice-row[^>]*>([\s\S]*?)<\/\1>/g)];
     expect(rows.map(r => /data-action="(\w[\w-]*)"/.exec(r[0])![1]))
-      .toEqual(['option', 'option', 'load-file', 'back']);
-    expect(rows.map(r => /class="row-glyph"/.test(r[2]!))).toEqual([true, true, true, true]);
+      .toEqual(['option', 'option', 'option', 'load-file', 'back']);
+    expect(rows.map(r => /class="row-glyph"/.test(r[2]!))).toEqual([true, true, true, true, true]);
     // The encyclopedia's row once it is earned, and only then (OR-1243).
     const now = { size: 'usual', rolls: 'shown' } as const;
     expect(OpeningPages.options(now, true).rows.map(r => r.id)).not.toContain('encyclopedia');

@@ -8,6 +8,7 @@ import { Identity } from '../../src/presentation/identity';
 import { Look } from './look';
 import { BoardField } from './board-field';
 import { Tone } from './instrument/tone';
+import { Spectrum } from './spectrum/spectrum';
 
 // Starts the page and exposes the same semantic state it draws to tests and automation.
 class ReaderMain {
@@ -48,6 +49,8 @@ class ReaderMain {
       board: () => BoardField.readback(),
       // Where your mark is on the board now, and the hexes it shows known (a walk followed hex by hex: OR-162).
       boardNow: () => BoardField.now(),
+      // The Spectrum's paintings filtered, and how long each took (OR-2222).
+      spectrum: () => Spectrum.inspect(),
       // A composition drawn over the same state, for captures (see Look).
       relook: (name: string) => { Look.set(name); app()?.forceUpdate(); } };
   }
