@@ -119,6 +119,28 @@
    :root[data-touch], set from the last input, where `@media (hover: none)` had hidden them on a phone forever and on a
    touch laptop never, in three rules of three sheets). */
 :root[data-touch] .row-key.row-key.row-key { display: none; }
+/* A row's second look on a touch screen (SecondLook, OR-2270: a tap reads, a long press commits). Where the engine says
+   a row a press takes has something more (Depth.more: 'beside'), a small mark stands in its key's slot while the hand is
+   a finger, the row's words kept clear of it (its padding), never over them; its tap opens the look under the row, in
+   the menu's own column, in plain words (the colour named, never the colour on the words), and a second tap or a tap
+   elsewhere closes it. A hand with keys or a mouse has its words' title, and no mark. */
+:root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-more { display: none; }
+:root[data-touch] :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:has(> .row-more) {
+  padding-right: 40px; }
+:root[data-touch] :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-more {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 40px; display: flex; align-items: center;
+  justify-content: center; color: var(--dim); opacity: .8; }
+:root[data-touch] .choice-row.choice-row > .row-more > svg { width: 16px; height: 16px; fill: currentColor; }
+:root[data-touch] .choice-row.choice-row > .row-more[data-open] { color: var(--ivory); opacity: 1; }
+/* The mark's tap is not the row's press: the row is not drawn pressed under it. */
+:root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:has(> .row-more:active):not([data-taken]) {
+  background-color: transparent; }
+:root .second-look { margin: 4px 0 0; padding: 8px 14px 9px 22px; border-radius: var(--choice-radius);
+  background: var(--choice-ground-hot); font: var(--t-aside); color: var(--ivory); text-wrap: pretty; }
+:root .second-look > p { margin: 0; }
+:root .second-look > p + p { margin-top: 4px; }
+:root .second-look > .look-title { font: 400 15px/1.3 var(--do); }
+:root :is(ol.led, .replies) > li.rail-look { list-style: none; }
 /* Taking one's leave, quieter than what can be said. */
 :root .talk .dialogue .leave .choice-row.choice-row { color: var(--dim); }
 :root .talk .dialogue .choosing:not(:has(button)) + .leave .choice-row.choice-row { color: var(--ivory); }

@@ -13,6 +13,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Act } from '../../web/reader/stage/act';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
+import { Presses } from '../../src/presentation/press';
+import type { Leaf } from '../../src/presentation/fold';
 
 // A row's three depths (the owner, 28 November, OR-2223; doc/design/direction-2026-11-28-spectrum.md): every row the
 // engine's question asks carries its intent (short enough for one of the four on a phone), its title (its full words,
@@ -74,6 +76,49 @@ describe('a row\'s intent', () => {
       ['Tell Holgar the fuel boat is at the quay', 'Tell Holgar of the fuel boat']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
+  });
+});
+
+describe('a row\'s second look (OR-2270)', () => {
+  const knowing = [{ witnesses: [{ aspects: ['knowledge'], grounds: [{ aspect: 'knowledge', said: 'Eamon may tell you',
+    source: 'heard', signal: 'speech' }] }] }] as unknown as Leaf[];
+  it('is said to be had only where there is more than the row\'s words: a title wider than its intent, or a why', () => {
+    expect(RowDepth.of('Go down').more).toBeUndefined();
+    expect(RowDepth.of('Pay the toll', []).more).toBeUndefined();
+    expect(RowDepth.of('Ask Eamon for any news of the beeches beyond the mill-race').more).toBe('beside');
+    expect(RowDepth.of('Talk to Eamon', knowing).more).toBe('beside');
+  });
+  it('is reached by the row\'s own press where the engine holds the row, beside it where a press takes it', () => {
+    expect(RowDepth.of('Talk to Eamon', knowing, Presses.hold('Talk to him')).more).toBe('press');
+    expect(RowDepth.of('Talk to Eamon', knowing, Presses.tap).more).toBe('beside');
+    expect(RowDepth.of('Go down', [], Presses.hold('Go down')).more).toBeUndefined();
+  });
+  it('is said of every row of the engine\'s questions that has more, and of none that has not', async () => {
+    const t = await start(), frame = framed(t);
+    const place = MenuTree.question(frame, { kind: 'place' }).place!;
+    const talked = await t.play('Talk to Eamon');
+    const talk = MenuTree.question(framed(talked), { kind: 'talk', with: 't__eamon', page: 0, trading: false }).talk!;
+    const all = [...Object.values(place.depths ?? {}), ...Object.values(talk.depths ?? {})];
+    expect(all.some(d => d.more) && all.some(d => !d.more)).toBe(true);
+    for (const d of all) { expect([d.title, !!d.more]).toEqual([d.title, d.title !== d.intent || !!d.why?.length]); }
+  });
+  it('is drawn a way to on the page only for a row that has more, and printed by the terminal only for one', async () => {
+    const t = await (await start()).play('Talk to Eamon'), frame = framed(t);
+    const question = MenuTree.question(frame, { kind: 'talk', with: 't__eamon', page: 0, trading: false });
+    const talk = question.talk!;
+    const app = { state: { frame, open: [], keyed: false, cursor: 0 }, menu: MenuModel.build(frame, 'here', []),
+      props: { query: new URLSearchParams() }, choose: () => undefined } as unknown as ReaderApp;
+    for (const row of talk.rows) {
+      const depth = talk.depths![row.id]!;
+      const html = renderToStaticMarkup(createElement(TalkStage.Reply, { choice: row, draw: Act.draw(app),
+        leaves: talk.marks[row.id], depth }));
+      expect([row.label, html.includes('class="row-more"')]).toEqual([row.label, !!depth.more]);
+    }
+    const listed: Listed[] = talk.rows.flatMap(r => r.command ? [{ id: r.command, name: r.label, time: 0 }] : []);
+    const offered = TerminalDepths.deepened({ all: listed, first: listed } as Offered, question);
+    for (const c of offered.first) {
+      expect([c.name, !!c.look]).toEqual([c.name, !!RowDepths.of(question).get(c.id)?.more]);
+    }
   });
 });
 

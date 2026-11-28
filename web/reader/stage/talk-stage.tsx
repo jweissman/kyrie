@@ -22,6 +22,7 @@ import { Pip } from './pip';
 import { Fold, type Leaf } from '../../../src/presentation/fold';
 import { ChoiceRow } from './choice-row';
 import { RowDepths } from './row-depths';
+import { SecondLook } from './second-look';
 import type { Depth } from '../../../src/frame/row-depth';
 import { PageFrame } from '../page-frame';
 import type { Promoted } from '../../../src/presentation/glance-types';
@@ -327,16 +328,18 @@ export class TalkStage {
     draw: Draw; number?: number; asked?: boolean; fresh?: boolean; leaves?: Leaf[]; gilded?: boolean; pays?: boolean;
     depth?: Depth }) {
     const indicator = Fold.mark(leaves ?? [], gilded), bar = indicator?.tone, aimed = bar === 'gold';
-    const words = RowDepths.phone() && depth ? depth.intent : c.label, look = RowDepths.look(depth, words, gilded);
+    const words = RowDepths.phone() && depth ? depth.intent : c.label, open = SecondLook.use(draw.app);
+    const seen = SecondLook.parts(open, draw.app.state.frame, c.id, { depth, drawn: words, gilded });
     return (
       <li className={[asked ? 'asked' : fresh ? 'fresh' : '', aimed ? 'aimed' : '', pays ? 'pays' : '',
         bar ? 'marked' : ''].filter(Boolean).join(' ') || undefined} data-aspects={TalkStage.aspects(leaves) || undefined}
         data-condition={Pip.condition({ spent: asked, fresh })}>
         {/* What is said beside its number, wrapping beside it: on a phone a long one had gone under its number. */}
         <ChoiceRow.Act choice={c} draw={draw} number={number}
-          {...bar ? { indicator } : {}} {...look ? { look } : {}}
+          {...bar ? { indicator } : {}} {...seen.look ? { look: seen.look } : {}} more={seen.more}
           label={<span className="said">{Typography.curl(words)}{c.note && <small> · {Typography.curl(c.note)}</small>}
             {asked && <small> · asked</small>}{pays && <span className="for-you sr-only">, for you</span>}</span>} />
+        {seen.said}
         {c.children && draw.open.has(c.id) && <ol className="opened-list">{c.children.map(k => <TalkStage.Reply key={k.id}
           choice={k} draw={draw} />)}</ol>}
       </li>

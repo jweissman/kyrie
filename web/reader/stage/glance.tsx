@@ -36,6 +36,7 @@ import { PlaceQuestion } from '../../../src/frame/place-question';
 import { FourWords, type FourAt } from '../../../src/frame/four-words';
 import type { Depth } from '../../../src/frame/row-depth';
 import { RowDepths } from './row-depths';
+import { SecondLook } from './second-look';
 
 // A place at a glance (OWN-18, OWN-19), as the engine decides it (see Glance), under the place's head: what is told in
 // one column, and what can be done held in view beside it (under it on a screen held upright), never a scroll away.
@@ -207,21 +208,26 @@ export class GlanceStage {
   }
   // A row of the place's question that is not one of the four (a page's rows, Something else…): plain, its mark the
   // fold of its leaves as the question holds them, numbered by its place on the page.
-  static Asked({ app, draw, row, n }: { app: ReaderApp; draw: Draw; row: Choice; n: number }) {
+  // open: the row whose second look stands open (SecondLook, OR-2270).
+  static Asked({ app, draw, row, n, open }: { app: ReaderApp; draw: Draw; row: Choice; n: number; open?: string }) {
     const leaves = app.state.frame?.question?.place?.marks[row.id] ?? [], depth = GlanceStage.depth(app, row.id);
-    const words = RowDepths.words(depth, () => row.label), look = RowDepths.look(depth, words, Guidance.shown(app));
+    const words = RowDepths.words(depth, () => row.label);
+    const seen = SecondLook.parts(open, app.state.frame, row.id, { depth, drawn: words, gilded: Guidance.shown(app) });
     return <li data-question={row.id === PlaceQuestion.more ? 'more' : 'row'}>
       <ChoiceRow.Act choice={row} draw={draw} {...row.id === PlaceQuestion.more ? {} : { shown: n }} className="led-act asked"
-        {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...look ? { look } : {}}
-        label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} /></li>;
+        {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...seen.look ? { look: seen.look } : {}}
+        more={seen.more} label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} />
+      {seen.said}</li>;
   }
   // A row's three depths as the engine's question at the place holds them (OR-2223: RowDepths), by its id or, of the
   // four, by the act the glance leads with.
   static depth(app: ReaderApp, id: string): Depth | undefined { return app.state.frame?.question?.place?.depths?.[id]; }
   // A page of the place's question past its four: its rows, and Something else….
   static Paged({ app, draw, rows }: { app: ReaderApp; draw: Draw; rows: Choice[] }) {
+    const open = SecondLook.use(app);
     return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now">
-      {rows.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={i + 1} />)}</ol>;
+      {rows.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={i + 1} open={open} />)}
+      <SecondLook.Rail app={app} open={open} /></ol>;
   }
   // The lens turned on at the rail (CN-01, CN-05; the owner, 14 November: "A lens is a change of attention, not a game
   // action or a new location"): Go the places, Look the things, Wait the time, Talk the people. Turning one on is the
@@ -533,6 +539,7 @@ export class GlanceStage {
       const c = GlanceStage.taken(app, a);
       return c ? [{ a, c }] : [];
     }).filter((x, i, all) => all.findIndex(y => y.c.id === x.c.id) === i);
+    const open = SecondLook.use(app);
     if (!shown.length && !after.length) { return null; }
     return (
       <ol {...PageFrame.slot('menu')} className="led" aria-label="What you could do now">{shown.map(({ a, c }, i) => {
@@ -547,7 +554,8 @@ export class GlanceStage {
         const note = (aimed && !gilded ? undefined : said) ?? GlanceStage.whom(app, a, label);
         // One indicator at the left carries what it is: one colour, by the precedence every client reads (see Pip);
         // the rest of it stays neutral (the owner, 11 November: colour concentrated, sparing, consistent).
-        const parts = { ...GlanceStage.marked(app, a.choice, gilded), look: RowDepths.look(depth, label, gilded) };
+        const seen = SecondLook.parts(open, app.state.frame, a.choice, { depth, drawn: label, gilded });
+        const parts = { ...GlanceStage.marked(app, a.choice, gilded), look: seen.look, more: seen.more };
         const tone = parts.indicator?.tone;
         return <li key={a.choice} data-promoted={i + 1} data-why={a.why} data-aspects={a.aspects?.join(' ') || undefined}
           data-continues={a.continues || undefined} data-condition={Pip.condition({ afar: !!a.afar })}
@@ -575,9 +583,11 @@ export class GlanceStage {
             label={Typography.curl(label)}
             aside={note && GlanceStage.aside(note)}
             extra={a.marks.map(m => <span key={m.kind} className={`led-mark mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}>{Typography.curl(Words.upper(m.said))}</span>)} />}
+          {seen.said}
           <PlaceStage.Opened choice={c} draw={draw} />
         </li>;
-      })}{after.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={shown.length + i + 1} />)}</ol>
+      })}{after.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={shown.length + i + 1}
+        open={open} />)}<SecondLook.Rail app={app} open={open} /></ol>
     );
   }
   // What a row says under its words: what it adds (whom it is done with, what it opens); but what kind of thing it is

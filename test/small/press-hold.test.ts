@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { PressHold, type HoldClock } from '../../web/reader/press-hold';
+import type { ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { SecondLooks } from '../../web/reader/second-looks';
+import { SecondLook } from '../../web/reader/stage/second-look';
+import { RowDepth } from '../../src/frame/row-depth';
 
 // A held press, as one control of the page holds it (OR-1975; the owner, 28 November: "a single touch to inspect isn't
 // conflated with long-press to commit"): let go before its time it reads what it is on and takes nothing; held to its
@@ -59,5 +64,53 @@ describe('a held press', () => {
     m.clicked();
     m.down(); clock.pass(50); m.up(); m.cancel(); m.clicked();
     expect(said.filter(x => x === 'read' || x === 'take')).toEqual(['read', 'read']);
+  });
+});
+
+// The touch grammar applied to a row's second look (OR-2270; the owner, 28 November: a tap reads, a long press
+// commits): where the engine holds a row (Depth.more 'press'), a tap opens its second look and takes nothing, a second
+// tap closes it, and a hold takes the row, its look closed; where a press takes the row, as every row of play is taken
+// (OR-185), a tap on the mark beside it (Depth.more 'beside') opens its look, kept from the row, so that nothing is
+// taken, and a tap elsewhere closes it. One look stands open at a time, on the screen it was opened on.
+describe('a row\'s second look, at a touch', () => {
+  const held = () => {
+    const said: string[] = [], clock = new Clock(), looks = new SecondLooks(), screen = {};
+    const ends = looks.held('row', screen, () => said.push('take'));
+    const m = new PressHold(650, { ...ends, holding: () => undefined }, clock);
+    return { said, clock, looks, screen, m };
+  };
+  it('opens at a tap on a held row and takes nothing; a second tap closes it', () => {
+    const { said, clock, looks, screen, m } = held();
+    m.down(10, 10); clock.pass(120); m.up(); m.clicked();
+    expect(looks.open(screen)).toBe('row');
+    expect(said).toEqual([]);
+    m.down(10, 10); clock.pass(120); m.up(); m.clicked();
+    expect(looks.open(screen)).toBeUndefined();
+    expect(said).toEqual([]);
+  });
+  it('takes a held row at a long press, its look closed', () => {
+    const { said, clock, looks, screen, m } = held();
+    m.down(10, 10); clock.pass(100); m.up(); m.clicked();
+    expect(looks.open(screen)).toBe('row');
+    m.down(10, 10); clock.pass(650); m.up(); m.clicked();
+    expect(said).toEqual(['take']);
+    expect(looks.open(screen)).toBeUndefined();
+  });
+  it('opens beside a row a press takes, kept from the row, and closes at a tap elsewhere or on a new screen', () => {
+    const screen = {}, depth = RowDepth.of('Ask Eamon for any news of the beeches beyond the mill-race');
+    expect(depth.more).toBe('beside');
+    const seen = SecondLook.parts(undefined, screen, 'row', { depth, drawn: depth.intent });
+    const mark = seen.more as ReactElement<{ id: string; on: unknown; open: boolean }>;
+    const tap = (SecondLook.Mark(mark.props) as ReactElement<{ onClick: (e: unknown) => void }>).props.onClick;
+    const event = { stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() { /* a tap */ } };
+    tap(event);
+    expect(event.stopped).toBe(true);
+    expect(SecondLook.looks.open(screen)).toBe('row');
+    expect(SecondLook.looks.open({})).toBeUndefined();
+    const open = SecondLook.parts('row', screen, 'row', { depth, drawn: depth.intent });
+    expect(renderToStaticMarkup(open.said as ReactElement)).toContain(depth.title);
+    SecondLook.looks.elsewhere();
+    expect(SecondLook.looks.open(screen)).toBeUndefined();
+    expect(SecondLook.parts(undefined, screen, 'row', { depth: RowDepth.of('Go down'), drawn: 'Go down' })).toEqual({});
   });
 });

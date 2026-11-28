@@ -5,7 +5,7 @@ import { Surfaces } from '../../../src/presentation/surfaces';
 import type { Tone } from '../../../src/presentation/emphasis';
 import { Glyphs } from '../creation/glyphs';
 import { Guidance } from '../guidance';
-import { RowDepth } from '../../../src/frame/row-depth';
+import { SecondLook } from './second-look';
 
 // The lenses folded behind one faceted diamond (OR-1084, the owner, 26 November: "fade the lenses rail in the resting
 // scene, or at least let it be folded into a single icon"), always there (the owner, 27 November, late, OR-1880: "if
@@ -23,6 +23,12 @@ export class Folded {
     if (!rail?.lenses.length && !Folded.mapped(app)) { return false; }
     return (!!rail?.unfolded && s.folded !== here) || s.rail === here || (!!s.exploring && s.exploring !== 'go')
       || !!s.talking;
+  }
+  // A press on the diamond: the lenses folded or unfolded where it holds any; and, to a finger, its why opened or
+  // closed at the menu's foot where it has one.
+  static tapped(app: ReaderApp, why: boolean) {
+    if (why && SecondLook.touching()) { SecondLook.looks.toggle(SecondLook.rail, app.state.frame); }
+    Folded.toggle(app);
   }
   static toggle(app: ReaderApp) {
     const s = app.state, here = s.frame?.screen.place.id;
@@ -52,12 +58,13 @@ export class Folded {
     const held = Folded.held(app), glint = Folded.fill(held.tones), holds = Folded.holds(app);
     const said = !holds ? 'The lenses: none had yet'
       : `The lenses${held.words.length ? `: ${held.words.join('; ')}` : ''}`;
-    // Why it holds each colour it does, in the grounds' words (Rail.why, OR-2223), on a second look at it.
-    const why = RowDepth.look({ why: app.state.frame?.leaf.glance?.rail?.why ?? [] }, undefined, Guidance.shown(app));
+    // Why it holds each colour it does, in the grounds' words (Rail.why, OR-2223), on a second look at it: its title to
+    // a hand that hovers, and to a finger's tap, at the menu's foot, as a row's is (SecondLook, OR-2270).
+    const why = SecondLook.railWhy(app);
     return <button type="button" className={`rail-mark lenses-mark${glint ? ' glinting' : ' dim'}`} data-action="lenses"
       aria-expanded={open} aria-controls="lenses-fold" aria-label={said} aria-disabled={!holds || undefined}
-      {...why.length ? { title: why.join('\n') } : {}}
-      onClick={() => Folded.toggle(app)}>
+      {...why.length ? { title: why.join('\n'), 'data-look-for': SecondLook.rail } : {}}
+      onClick={() => Folded.tapped(app, why.length > 0)}>
       <i className="glint" aria-hidden="true" style={glint ? { '--glint': glint } as CSSProperties : undefined} />
       <svg className="rail-glyph facets" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <path d={Folded.cut} vectorEffect="non-scaling-stroke" /></svg>

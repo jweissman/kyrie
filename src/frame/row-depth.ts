@@ -1,6 +1,7 @@
 import type { Aspect, Signal, Source } from '../presentation/glance-types';
 import type { Leaf } from '../presentation/fold';
 import { Emphasis } from '../presentation/emphasis';
+import { Presses, type Press } from '../presentation/press';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
 // they're long at all, and have the full title somewhere else … deep explanations of the action, but the high-level
@@ -11,16 +12,24 @@ import { Emphasis } from '../presentation/emphasis';
 // - title: its full words, as the page draws them where there is room;
 // - why: for a row in an Atlas colour, what each colour means here and how the company knows it: the grounds' entitled
 //   words (Grounds, Glance.grounds, carried by each witness of its leaves), never words made up for it.
+// - more: whether a second look at it says anything (its title wider than its intent, or a why), and how a hand that
+//   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
+//   own press, where the engine says the row is held (Press, OR-1975: a press reads it and a hold takes it); 'beside',
+//   a small mark beside the row, where a press takes it, as every row of play is taken (OR-185), so that a tap meant
+//   to read never does the act. A row with nothing more says none, and no client draws a way to it.
 export interface Why { aspect: Aspect; means: string; said: string; source: Source; signal: Signal }
-export interface Depth { intent: string; title: string; why?: Why[] }
+export type More = 'press' | 'beside';
+export interface Depth { intent: string; title: string; why?: Why[]; more?: More }
 export class RowDepth {
   // How many characters one of the four holds on its first line on a phone: measured on the built page at 390 wide (28
   // November: Source Sans 3 at 15.5 px, the row's words about 270 px; four long titles broke after 28, 34, 34 and 41
   // characters), as the census counts what is wider (scripts/row-depths.ts).
   static readonly width = 34;
-  static of(title: string, leaves: readonly Leaf[] = []): Depth {
-    const why = this.why(leaves);
-    return { intent: this.intent(title), title, ...why.length ? { why } : {} };
+  // press: how the row is taken, where the engine says (Press); none, a press takes it.
+  static of(title: string, leaves: readonly Leaf[] = [], press?: Press): Depth {
+    const why = this.why(leaves), intent = this.intent(title), more = intent !== title || why.length > 0;
+    return { intent, title, ...why.length ? { why } : {},
+      ...more ? { more: Presses.held(press) ? 'press' as const : 'beside' as const } : {} };
   }
   static wide(intent: string): boolean { return intent.length > this.width; }
   // What a second look at a row says beyond the words drawn: its title, where those were its intent, and each colour's

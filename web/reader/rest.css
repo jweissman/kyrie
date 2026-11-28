@@ -20,6 +20,12 @@
    the way the rail pointed to among them, out of reach). */
 .world-page.scale-scene .focus > .glance > .do-col { flex: none; }
 .world-page.scale-scene .focus > .glance > .do-col:has(.lens-rest) { flex: 0 1 auto; min-height: 0; }
+/* So too while a row's second look stands open under it (SecondLook, OR-2270), which had pushed the last of the four
+   out of the column, cut off where nothing scrolled; the telling above keeps its place, so that nothing moves under the
+   finger that opened it. */
+.world-page.scale-scene .focus > .glance > .do-col:has(.second-look) { flex: 0 1 auto; min-height: 0; }
+.world-page.scale-scene .focus > .glance:has(.second-look) > .told-col { flex-shrink: 1000; }
+.world-page.scale-scene .focus > .glance > .do-col:has(.second-look) .do-list { overflow-y: auto; }
 .world-page.scale-scene .focus > .glance .do-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   scrollbar-width: thin; padding: 4px var(--menu-inset) clamp(14px, 2.4vh, 22px); }
 .setting { margin: 0; }

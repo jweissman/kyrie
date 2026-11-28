@@ -22,8 +22,9 @@ export interface RowParts {
   // An emblem drawn in ink before its words (a spell's school: see Glyphs), never a tone.
   glyph?: string;
   // What a second look at it says beyond its words (its title where its intent is drawn, why it bears its colour:
-  // RowDepths), on its words' title, in plain words.
-  look?: string;
+  // RowDepths), on its words' title, in plain words; more: on a touch screen, the way to it beside its words, in its
+  // key's slot (SecondLook.Mark, OR-2270).
+  look?: string; more?: ReactNode;
 }
 export class ChoiceRow {
   static readonly cls = 'choice-row';
@@ -39,7 +40,7 @@ export class ChoiceRow {
   // The inside, the same everywhere; the older classes kept beside the new so that what reads them still finds them.
   // Every row has its indicator: its tone's, its plain kind's, or the neutral line (the owner, 24 November, OR-188: a
   // row with none, an arrow at its left instead, had been drawn beside the menu).
-  static Parts({ indicator, plain, label, aside, number, extra, glyph, look }: RowParts) {
+  static Parts({ indicator, plain, label, aside, number, extra, glyph, look, more }: RowParts) {
     const fill = indicator?.tone ? `var(--tone-${indicator.tone})` : ChoiceRow.plains[plain ?? 'neutral'];
     return <>
       <i className={`prism-bar row-mark${!indicator?.tone && (plain ?? 'neutral') === 'neutral' ? ' neutral' : ''}`}
@@ -50,6 +51,7 @@ export class ChoiceRow {
         {indicator?.companion && <Glyphs.View id="companion" className="led-icon" label="could join you" />}</span>
       {aside && <RowAside.View>{aside}</RowAside.View>}
       {extra}
+      {more}
       {number !== undefined && <kbd className="key row-key" aria-hidden="true">{number}</kbd>}
     </>;
   }
