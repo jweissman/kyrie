@@ -271,6 +271,5 @@ Module walk "The Walk of the Milestones" {
   Rule reckon_suppressed when day(clock) >= 10 and hour(clock) >= 16 and not decided(walk) and strife(walk) >= 3 and strife(walk) < 5 { Assert decided(walk). Assert ending(e_suppressed). }
   Rule reckon_licensed when day(clock) >= 10 and hour(clock) >= 16 and not decided(walk) and strife(walk) < 3 and licensed(walk) { Assert decided(walk). Assert ending(e_licensed). }
   Rule reckon_schism when day(clock) >= 10 and hour(clock) >= 16 and not decided(walk) and strife(walk) < 3 and not licensed(walk) and not gaunt_down(walk) { Assert decided(walk). Assert ending(e_schism). }
-  Rule reckon_usurped when day(clock) >= 10 and hour(clock) >= 16 and not decided(walk) and strife(walk) < 3 and not licensed(walk) and gaunt_down(walk) and patron_ready(walk) { Assert decided(walk). Assert ending(e_usurped). }
-  Rule reckon_fades when day(clock) >= 10 and hour(clock) >= 16 and not decided(walk) and strife(walk) < 3 and not licensed(walk) and gaunt_down(walk) and not patron_ready(walk) { Assert decided(walk). Assert ending(e_fades). }
+  Rule reckon_usurped when day(clock) >= 10 and hour(clock) >= 16 and not decided(walk) and strife(walk) < 3 and not licensed(walk) and gaunt_down(walk) { Assert decided(walk). If patron_ready(walk), Assert ending(e_usurped). If not patron_ready(walk), Assert ending(e_fades). }
 }

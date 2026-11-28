@@ -1,15 +1,15 @@
 {
  "kinds": {
   "once": {
-   "all": 103,
-   "ready": 0
+   "all": 105,
+   "ready": 2
   },
   "double": {
    "all": 3,
    "ready": 0
   },
   "pair": {
-   "all": 42,
+   "all": 21,
    "ready": 0
   },
   "legacy": {
@@ -27,19 +27,13 @@
   "data/adventures/gosses-company/night.kyr": 1,
   "data/adventures/gosses-company/rep_circuit.kyr": 1,
   "data/adventures/gosses-company/rep_prince.kyr": 1,
-  "data/adventures/gosses-company/rep_wood.kyr": 1,
-  "data/adventures/gosses-company/rier_cast.kyr": 1,
-  "data/adventures/gosses-company/town.kyr": 1,
   "data/adventures/gosses-company/troupe.kyr": 2,
   "data/adventures/gosses-company/voices.kyr": 4,
   "data/adventures/hollins/cellar.kyr": 1,
-  "data/adventures/hollins/clock.kyr": 1,
   "data/adventures/hollins/drawing.kyr": 1,
   "data/adventures/hollins/nursery.kyr": 1,
   "data/adventures/hollins/plots.kyr": 2,
-  "data/adventures/house-that-grows/attention.kyr": 1,
   "data/adventures/house-that-grows/slope.kyr": 1,
-  "data/adventures/let-one-remember/act2_margin.kyr": 1,
   "data/adventures/let-one-remember/act3_kin.kyr": 1,
   "data/adventures/let-one-remember/hornwake.kyr": 1,
   "data/adventures/liberty-of-the-ice/callings.kyr": 1,
@@ -47,9 +41,7 @@
   "data/adventures/liberty-of-the-ice/harker.kyr": 1,
   "data/adventures/liberty-of-the-ice/thaw.kyr": 1,
   "data/adventures/low-water/callings.kyr": 3,
-  "data/adventures/low-water/halm.kyr": 1,
   "data/adventures/low-water/undercroft.kyr": 1,
-  "data/adventures/parliament-of-books/close.kyr": 2,
   "data/adventures/parliament-of-books/post.kyr": 1,
   "data/adventures/parliament-of-books/sluice.kyr": 1,
   "data/adventures/patient-star/clock.kyr": 1,
@@ -62,11 +54,9 @@
   "data/adventures/quittance/q_pennymutual.kyr": 1,
   "data/adventures/quittance/spine.kyr": 2,
   "data/adventures/quittance/voices.kyr": 4,
-  "data/adventures/sallowfield/battle.kyr": 2,
-  "data/adventures/sallowfield/clock.kyr": 2,
+  "data/adventures/sallowfield/battle.kyr": 1,
   "data/adventures/skeel/court.kyr": 1,
   "data/adventures/skeel/tracks.kyr": 4,
-  "data/adventures/tallow/long-basin.kyr": 1,
   "data/adventures/tallow/long-reach.kyr": 1,
   "data/adventures/the-dorothea/crew.kyr": 2,
   "data/adventures/the-dorothea/lamp.kyr": 1,
@@ -77,9 +67,7 @@
   "data/adventures/the-grand-tour/remainder.kyr": 3,
   "data/adventures/the-grand-tour/undertow.kyr": 1,
   "data/adventures/the-long-man/voices.kyr": 3,
-  "data/adventures/the-lull/endings.kyr": 1,
   "data/adventures/the-lull/working.kyr": 1,
-  "data/adventures/thrume/clocks.kyr": 1,
   "data/adventures/thrume/voices.kyr": 4,
   "data/adventures/thrume/wages.kyr": 1,
   "data/adventures/weatherdrove/voices.kyr": 3,
@@ -89,7 +77,7 @@
   "data/adventures/windfall/orchard.kyr": 1,
   "data/adventures/winter-in-carth/gaol.kyr": 1,
   "data/adventures/wrayford/aftermath.kyr": 1,
-  "data/adventures/wrayford/captain.kyr": 2,
+  "data/adventures/wrayford/captain.kyr": 1,
   "data/adventures/wrayford/day.kyr": 1,
   "data/adventures/wrayford/market.kyr": 1,
   "data/adventures/wrayford/northgate.kyr": 1,
@@ -97,13 +85,10 @@
   "data/generation/town/undertown.kyrt": 7,
   "data/goings-on/circus/acts.kyr": 1,
   "data/goings-on/circus/progress.kyr": 1,
-  "data/goings-on/circus/revels.kyr": 1,
-  "data/goings-on/iscoed-drove/situation.kyr": 1,
   "data/goings-on/iscoed-gate/situation.kyr": 2,
   "data/goings-on/theemptyseat/gathering.kyr": 1,
   "data/goings-on/theemptyseat/siege.kyr": 2,
   "data/situations/bound-howe/situation.kyr": 3,
-  "data/situations/silent-lord/feast.kyr": 1,
   "data/situations/silent-lord/talk.kyr": 1,
   "data/situations/walk/gathering.kyr": 1
  }

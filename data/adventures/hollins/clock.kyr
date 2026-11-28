@@ -83,8 +83,7 @@ Module hollins "Behind the Wainscot" {
   Query prowling() means (hour(clock) >= 21 or hour(clock) < 6) and not catAway(bishop) and able(bishop).
   Rule cat_sleeps when not prowling() and not catAway(bishop) and not at(bishop, counterpane) { Assert at(bishop, counterpane). Assert peaceable(bishop). Assert asleep(bishop). Assert tolerates(bishop, party). }
   Rule cat_dozes when not prowling() and at(bishop, counterpane) and not asleep(bishop) and not catAway(bishop) { Assert peaceable(bishop). Assert asleep(bishop). Assert tolerates(bishop, party). }
-  Rule cat_wakes when prowling() and asleep(bishop) and not belled(bishop) { Retract asleep(bishop). Retract peaceable(bishop). Retract tolerates(bishop, party). }
-  Rule cat_wakes_belled when prowling() and asleep(bishop) and belled(bishop) { Retract asleep(bishop). }
+  Rule cat_wakes when prowling() and asleep(bishop) { Retract asleep(bishop). If not belled(bishop) { Retract peaceable(bishop). Retract tolerates(bishop, party). } }
   Rule cat_hall when prowling() and hour(clock) >= 21 and not at(bishop, hall_flags) { Assert at(bishop, hall_flags). }
   Rule cat_carpet when prowling() and hour(clock) < 3 and not at(bishop, carpet) { Assert at(bishop, carpet). }
   Rule cat_kitchen when prowling() and hour(clock) >= 3 and hour(clock) < 6 and not at(bishop, kitchen_floor) { Assert at(bishop, kitchen_floor). }

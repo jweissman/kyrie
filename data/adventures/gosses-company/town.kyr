@@ -481,10 +481,10 @@ Module pentrice "Gosse's Company" {
   Relation triedCarry(group).
   Rule bailiff_comes when tday(pentrice) >= 2 and hour(clock) >= 9 and at(grimsditch, westgate) and not bailiffDone(grimsditch) and not pensionTaken(gosse) {
     Retract at(grimsditch, westgate). Assert at(grimsditch, moon_yard). }
-  Rule bailiff_takes when at(grimsditch, moon_yard) and tday(pentrice) >= 2 and hour(clock) >= 10 and not bailiffDone(grimsditch) and not costumesInSoke(pentrice) {
-    Assert costumesTaken(pentrice). Assert bailiffDone(grimsditch). }
-  Rule bailiff_empty when at(grimsditch, moon_yard) and tday(pentrice) >= 2 and hour(clock) >= 10 and not bailiffDone(grimsditch) and costumesInSoke(pentrice) {
-    Assert bailiffDone(grimsditch). }
+  Rule bailiff_takes when at(grimsditch, moon_yard) and tday(pentrice) >= 2 and hour(clock) >= 10 and not bailiffDone(grimsditch) {
+    Assert bailiffDone(grimsditch).
+    If not costumesInSoke(pentrice), Assert costumesTaken(pentrice).
+  }
   Rule bailiff_empty_told when (at(party, moon_yard) or at(party, moon_loft)) and bailiffDone(grimsditch) and costumesInSoke(pentrice) and not costumesTaken(pentrice) and not spread(bailiff_empty_known)
     says "Dick Merriman tells you that Grimsditch came into the Moon's yard at nine with his paper and two men, very apologetic, and went up into the loft, and came down again ten minutes later with nothing but a property skull, which he looked at, and put back. 'Goods to the value,' he said, to nobody. 'There are no goods.' And he wrote something on his paper and went away up the Westgate." { Assert spread(bailiff_empty_known). }
   Discovery bailiff_empty_known "Grimsditch came for the costumes and found the loft empty.".

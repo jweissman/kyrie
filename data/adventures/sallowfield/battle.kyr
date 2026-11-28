@@ -122,10 +122,11 @@ Module sallowfield "Three Nights at Sallowfield" {
   Rule cas_company_lost_spared when overrun(?p) and at(party, ?p) and travelsWith(?v, party) and able(?v) and not casualtyDone(?v) and dice(?v) > 35 { Assert casualtyDone(?v). }
 
   // ── Fire, and the push inward ───────────────────────────────────────────────────────────────────────────────
-  Rule p3_fire when battleOn() and watch(clock) >= assaultAt(wyre) + 14 and not p3done(party) and (overrun(ford_stones) or overrun(bridge) or overrun(mill_yard)) and not bucketLine(party) {
-    Assert p3done(party). Assert greenBurns(party). }
-  Rule p3_fire_saved when battleOn() and watch(clock) >= assaultAt(wyre) + 14 and not p3done(party) and (overrun(ford_stones) or overrun(bridge) or overrun(mill_yard)) and bucketLine(party) {
-    Assert p3done(party). Assert greenSaved(party). }
+  Rule p3_fire when battleOn() and watch(clock) >= assaultAt(wyre) + 14 and not p3done(party) and (overrun(ford_stones) or overrun(bridge) or overrun(mill_yard)) {
+    Assert p3done(party).
+    If bucketLine(party), Assert greenSaved(party).
+    If not bucketLine(party), Assert greenBurns(party).
+  }
   Rule p3_quiet when battleOn() and watch(clock) >= assaultAt(wyre) + 14 and not p3done(party) and not overrun(ford_stones) and not overrun(bridge) and not overrun(mill_yard) { Assert p3done(party). }
   // The helpless in a burning green are lost; the lost are counted in the bad dawn (see the fates).
   Rule p3_helpless when greenBurns(party) and not evacuated(party) and not helplessLost(party) { Assert helplessLost(party). }

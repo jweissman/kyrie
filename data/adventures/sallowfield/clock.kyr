@@ -117,10 +117,12 @@ Module sallowfield "Three Nights at Sallowfield" {
     Set thrust(ford_stones) to 12. Set thrust(bridge) to 7. Set thrust(mill_yard) to 3. Set thrust(nave) to 3. }
   Rule plan_barricade when planned(party) and sawBarricade(party) and not sawCut(party) and not planMod1(party) {
     Assert planMod1(party). Set thrust(ford_stones) to 6. Set thrust(bridge) to 12. }
-  Rule plan_cut when planned(party) and sawCut(party) and not sawBarricade(party) and not planMod1(party) {
-    Assert planMod1(party). Set thrust(bridge) to 2. Set thrust(ford_stones) to 13. }
-  Rule plan_both when planned(party) and sawCut(party) and sawBarricade(party) and not planMod1(party) {
-    Assert planMod1(party). Set thrust(ford_stones) to 6. Set thrust(bridge) to 2. Set thrust(mill_yard) to 12. }
+  Rule plan_cut when planned(party) and sawCut(party) and not planMod1(party) {
+    Assert planMod1(party).
+    Set thrust(bridge) to 2.
+    If sawBarricade(party) { Set thrust(ford_stones) to 6. Set thrust(mill_yard) to 12. }
+    If not sawBarricade(party), Set thrust(ford_stones) to 13.
+  }
   Relation planMod1(group).
   Rule plan_tower when planned(party) and sawTower(party) once { Increase thrust(nave) by 5. }
   Rule plan_turned when planned(party) and fothergillTurned(party) once { Decrease thrust(ford_stones) by 4 or to nothing. Decrease thrust(bridge) by 4 or to nothing. Decrease thrust(mill_yard) by 4 or to nothing. }

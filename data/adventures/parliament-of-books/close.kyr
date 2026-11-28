@@ -209,10 +209,8 @@ Module calamy "A Parliament of Books" {
   Rule ordinance_counts when ordinanceOpen(guildhall) and watch(clock) >= ordinanceAt(guildhall) and not countedO(guildhall) {
     Assert countedO(guildhall). Set ayesO(guildhall) to 0. Set naysO(guildhall) to 1. }
   Relation countedO(place).
-  Rule o_prowse when countedO(guildhall) and ordinanceOpen(guildhall) and not prowseSatisfied(prowse) and not tallied(prowse) { Increase ayesO(guildhall) by 1. Assert tallied(prowse). }
-  Rule o_prowse_no when countedO(guildhall) and ordinanceOpen(guildhall) and prowseSatisfied(prowse) and not tallied(prowse) { Increase naysO(guildhall) by 1. Assert tallied(prowse). }
-  Rule o_baines when countedO(guildhall) and ordinanceOpen(guildhall) and not corvellRepents() and not tallied(baines) { Increase ayesO(guildhall) by 1. Assert tallied(baines). }
-  Rule o_baines_no when countedO(guildhall) and ordinanceOpen(guildhall) and corvellRepents() and not tallied(baines) { Increase naysO(guildhall) by 1. Assert tallied(baines). }
+  Rule o_prowse when countedO(guildhall) and ordinanceOpen(guildhall) and not tallied(prowse) { Assert tallied(prowse). If prowseSatisfied(prowse), Increase naysO(guildhall) by 1. If not prowseSatisfied(prowse), Increase ayesO(guildhall) by 1. }
+  Rule o_baines when countedO(guildhall) and ordinanceOpen(guildhall) and not tallied(baines) { Assert tallied(baines). If corvellRepents(), Increase naysO(guildhall) by 1. If not corvellRepents(), Increase ayesO(guildhall) by 1. }
   Query corvellRepents() means corvellTold(corvell) and not raidCalled(lantern_yard).
   Rule o_dunnock when countedO(guildhall) and ordinanceOpen(guildhall) and not sluiceSettled(sluice) and not movedDunnock(dunnock) and not tallied(dunnock) { Increase ayesO(guildhall) by 1. Assert tallied(dunnock). }
   Rule o_dunnock_no when countedO(guildhall) and ordinanceOpen(guildhall) and (sluiceSettled(sluice) or movedDunnock(dunnock)) and not tallied(dunnock) { Increase naysO(guildhall) by 1. Assert tallied(dunnock). }
