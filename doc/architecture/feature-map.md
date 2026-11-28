@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 854 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 853 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1078,7 +1078,7 @@ page's colours and opportunities.)
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · 0 pins · 18 defects · 46 asks
+- **Authoring forms and their lint** · 0 pins · 18 defects · 45 asks
   - requirement AU-01 P2: A bounded, current authoring trail: entry points, examples, the path to play, ownership,…
   - direction AU-03 P2: R8: authoring cost drift; cost lint for unbound parameters, weak conjunctions and broad queries;…
   - direction AU-07 P2: People, pursuit and inhabitants: pursuit re-planned each watch; hidden ways; a lasting rout;…
@@ -1098,7 +1098,6 @@ page's colours and opportunities.)
   - direction OR-1213 P3: For the author: which reader learned which spell: `Resolve teach` gives the spell to a caster and…
   - direction OR-1215 P3: For the author: endings that read who followed (Fate lines keyed by the company's companions and…
   - direction OR-1216 P3: For the author: a Vigil form (stay, with named beats at hours, interrupted by a wind) and Action…
-  - requirement OR-1841 P2: `If` beyond an act's consequences: a guard in a Topic's `On discuss`, a Rule's effects (OR-781's…
   - direction OR-2262 P3: A Topic put `once` that also latches a flag of its own (some 270 Topics are `once` with a `not…
   - direction OR-1339 P3: A way looks the same from both its ends: a state line or an `opening when P "…"` is told at either…
   - direction OR-1340 P3: An observation's words cannot vary with the moment: ObservationText is deliberately no narration…
@@ -1581,7 +1580,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **A terrain's peoples, beasts, gems and materials** (Creatures and peoples): OR-453
 - **Paintings by terrain, subject, season, weather and light** (Pictures): OR-442, OR-454
 - **Playing in the terminal** (The terminal): TM-04, TM-05, TB-03, TB-04, TB-06, TB-07, OR-2020, OR-2061, OR-747, TB-11
-- **Authoring forms and their lint** (Kyr and Deem): AU-01, AU-03, AU-07, AU-12, AU-13, AU-14, OB-07, OR-164, OR-2156, OR-224, OR-230, OR-522, OR-1112, OR-1113, OR-1116, OR-1212, OR-1213, OR-1215, OR-1216, OR-1841, OR-2262, OR-1339, OR-1340, OR-1341, OR-1342, OR-1105, OR-700, OR-1370, OR-1371, ST-05, ST-08, WB-07, AU-23, AU-24, AU-25, AU-29, AU-30, AU-31, AU-33, AU-39, AU-41, AU-42, AU-44, AU-45, AU-53, AU-57
+- **Authoring forms and their lint** (Kyr and Deem): AU-01, AU-03, AU-07, AU-12, AU-13, AU-14, OB-07, OR-164, OR-2156, OR-224, OR-230, OR-522, OR-1112, OR-1113, OR-1116, OR-1212, OR-1213, OR-1215, OR-1216, OR-2262, OR-1339, OR-1340, OR-1341, OR-1342, OR-1105, OR-700, OR-1370, OR-1371, ST-05, ST-08, WB-07, AU-23, AU-24, AU-25, AU-29, AU-30, AU-31, AU-33, AU-39, AU-41, AU-42, AU-44, AU-45, AU-53, AU-57
 - **Generation and tables** (Kyr and Deem): AU-04, AU-10, AU-11, AB-12, OR-150, OR-2134, OR-2153, OR-2221, OR-405, OR-421, OR-671, OR-673, OR-781, OR-1111, OR-1115, OR-1641, KX-02, KX-04, AU-34, AU-51, AU-58, AU-60
 - **Architecture and layers** (The engine): AR-01, AR-03, AR-06, AR-07, AR-08, AR-09, AR-10, AR-12, AR-16, AR-18, AR-19, AX-04, AX-07, AX-08, OR-66, BX-01, OR-1580, OR-1581, OR-2050, OR-2051, OR-2055, OR-2056, OR-2057, OR-2155, OR-2157, OR-2241, OR-2242, OR-2330, OR-2331, OR-2332, OR-2333, OR-1250, OR-545, OR-1840, OR-1334, OR-1335, OR-1336, OR-1205, OR-1202, OR-742, OR-744, OR-1071, OR-1097, OR-634, MT-07, MT-16, MT-28, MT-31
 - **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-2052, OR-2311, OR-2312, OR-2190, OR-2191, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
