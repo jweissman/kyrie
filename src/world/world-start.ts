@@ -30,7 +30,7 @@ export class WorldStart {
     const written = origin && Origins.write(origin, { region: at.region, placements: at.placements,
       protagonist: at.party[0]!.name ?? 'you', root: at.root, files: at.files, ...stock ? { opening: stock } : {} });
     const opened = stock && written && StockOpenings.write(stock, { region: at.region, start: written.start,
-      root: at.root, files: at.files });
+      root: at.root, files: at.files, placements: at.placements });
     const told = opened ? { ...written!, start: opened.start } : written;
     const career = Career.first(at.seed, at.region, { root: at.root, files: at.files, start: told?.start });
     const home = FirstAims.home(at.region, told?.start), aims = told && FirstAims.write(at.region, home,
