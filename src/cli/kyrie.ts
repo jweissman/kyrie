@@ -165,11 +165,13 @@ export class KyrieCli {
       }
       // Back, with no title behind it here: leaving.
       if (!begun) { input.close(); return 0; }
+      TerminalPlay.waiting();
       await host.handle({ kind: 'set-out', ...begun.rolled ? { rolled: true } : {} });
       await Terminal.play(host.played!, { input, profile: options.profile, ...played });
       return 0;
     }
     const watch = Stopwatch.forTerminal(options.profile);
+    TerminalPlay.waiting();
     // An origin the world has no premise for is not begun: said as the world's, not thrown (creation never offers it).
     const started = await PlayTool.start(options, watch).catch((e: unknown) => {
       if (e instanceof Error && /^no \S+ origin in /.test(e.message)) { return e.message; }

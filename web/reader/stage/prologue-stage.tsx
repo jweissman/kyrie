@@ -34,8 +34,10 @@ export class PrologueStage {
     // A page goes on only when the player says so, by its one held Continue (the owner, 16 November: some sign on the
     // screen that input is wanted; nothing goes on by itself, nor at a touch anywhere); a meeting is answered.
     const credit = view && Likeness.credits[view];
+    // Its first page's way on, already seen waiting while the world was made (LoadingPage.Waiting), stands as it was.
+    const waited = PrologueStage.waited && page.kind === 'beat' && page.at === 0 ? ' waited' : '';
     return <PageFrame.View kind="opening" body="prologue-body"
-      className={`prologue-page page-${page.kind}${page.kind === 'beat' && !page.last ? '' : ' last'}`}
+      className={`prologue-page page-${page.kind}${page.kind === 'beat' && !page.last ? '' : ' last'}${waited}`}
       attrs={{ 'data-beat': page.kind === 'beat' ? String(page.at) : page.kind, 'aria-label': 'The opening' }}
       header={page.kind !== 'after' && <p className="kicker chapter kind-opening" data-id="chapter">{Typography.curl(told.title)}</p>}
       narrative={page.kind === 'beat' ? <><p key={page.at} className="beat" data-id="beat" aria-live="polite">
@@ -132,16 +134,20 @@ export class PrologueStage {
   // so that it is read (two Enters, or two taps, had gone past the second beat unread: the opening's critique); where
   // motion is unwanted, and the way on is there at once, only long enough that one press is not taken for two.
   static readonly hold = 1400;
+  // Whether the opening's first page was shown waiting while the world was made, its row seen (LoadingPage.Waiting).
+  static waited = false;
   static readonly instant = 300;
   // The next page; after the last, the place. A meeting is answered, not passed by a touch (Esc still goes on).
   static next(app: ReaderApp) {
     const s = app.state, page = PrologueStage.page(app);
     if (performance.now() - (s.beat ?? 0) < PrologueStage.held() || page.kind === 'meeting' || s.pending) { return; }
+    PrologueStage.waited = false;
     if (page.kind === 'beat' && !page.last) { app.setState({ prologue: page.at + 1, beat: performance.now() }); }
     else { PrologueStage.done(app); }
   }
   // Straight on into play, whatever page it is at (Esc): where the opening left the company (see WorldStage.begins).
   static done(app: ReaderApp) {
+    PrologueStage.waited = false;
     const frame = app.state.frame, page = app.state.told ? PrologueStage.page(app) : undefined;
     // Whether the first goal was said: its last page reached with one on it (Esc had gone straight on past it, and
     // a1's opening had none, and the place under it said none either: BL-04).
