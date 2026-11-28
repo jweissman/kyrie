@@ -271,8 +271,8 @@ Module wrayford "The Third Night" {
   Kind tull_knife "a Tull knife" like dagger worth 4 weighing 1
     described "A short heavy knife with a horn handle and the Tull mark, sharp enough to make you careful.".
   Item tull_reward "a Tull knife" is tull_knife at limbo.
-  Relation robinHome(group). Relation robinStays(group). Relation tullPaid(group).
-  Rule robin_home_told at tull_shop when robinHome(robin) and not tullPaid(tull) says "Robin Tull comes into the shop behind you with his hands in his pockets, smelling powerfully of bear. His mother puts the cleaver down. Then she hits him round the ear, not hard, and hugs him, very hard, and then holds out to you, handle first, the best knife in the shop." { Assert tullPaid(tull). Assert at(tull_reward, tull_shop). }
+  Relation robinHome(group). Relation robinStays(group).
+  Rule robin_home_told at tull_shop when robinHome(robin) once says "Robin Tull comes into the shop behind you with his hands in his pockets, smelling powerfully of bear. His mother puts the cleaver down. Then she hits him round the ear, not hard, and hugs him, very hard, and then holds out to you, handle first, the best knife in the shop." { Assert at(tull_reward, tull_shop). }
   Action take_tull_knife(actor: group, recipient: member, site: place) "Take the knife Goodwife Tull holds out" {
     Requires able(actor) and at(actor, site) and at(actor, tull_shop) and at(tull_reward, tull_shop) and memberOf(recipient, actor).
     Time 0.

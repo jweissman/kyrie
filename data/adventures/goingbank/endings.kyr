@@ -26,9 +26,8 @@ Module goingbank "The Going Bank" {
   Rule fate_sabra_silent when dawnCame(party) and fatedWed(party) and not fatedSabra(party)
     says "Sabra Yarrow keeps the knotted cord in her apron. She is seen to put her hand on it, and not to take it out." { Assert fatedSabra(party). }
 
-  Rule fate_meggan when fatedSabra(party) and ketterRides(party) and knows(party, meggan_present) and not state(pin_iron, staked) and not fatedMeggan(party)
-    says "On the high ground Meggan Lorrimer is carried to the drum-stone in a chair, because she has declared she will be present." { Assert fatedMeggan(party). }
-  Relation fatedMeggan(group).
+  Rule fate_meggan when fatedSabra(party) and ketterRides(party) and knows(party, meggan_present) and not state(pin_iron, staked) once
+    says "On the high ground Meggan Lorrimer is carried to the drum-stone in a chair, because she has declared she will be present." { }
 
   Ending harbour "The Harbour at Ketter" when dawnCame(party) and fatedSabra(party) and ketterRides(party) and answered(party) and not state(pin_iron, staked) "Ketter rides. The hill, told it has passengers, goes slowly: a field a day, then a pace an hour, and the cheeses stop rolling, and the well rope stops growing. Six weeks later the east bank touches salt water at a place called Wend Strand and lies down in the shallows with a sigh that can be heard in the next valley. Meggan Lorrimer is carried to the edge and puts one foot in the sea, and says, 'There,' and nothing else. Tarrow Lip, whose nine paces have become nine miles, sends them rope. Fell Anstey walks over in the end, boots round his neck, to a village that now has a harbour.".
   Ending hard_ride "A Hard Going" when dawnCame(party) and fatedSabra(party) and ketterRides(party) and not answered(party) and not state(pin_iron, staked) "Ketter rides, and nobody has told the hill. It goes fast and does not look where it sets its feet. The well goes, then the barn, then the church bell with a long note like a laugh. A third of the village is carried west on the line in the first week. The rest ride it to the sea, and arrive, and many of them are changed by it. Meggan, in the chair, says it is the best week of her life, and nobody can tell her it is not.".

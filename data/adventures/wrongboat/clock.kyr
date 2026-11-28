@@ -43,10 +43,8 @@ Module wrongboat "The Wrong Boat" {
   Rule at_stage when since(290) and stageNow() != 5 { Set stageNow() to 5. }
 
   // Where the Mary lies, told from her deck.
-  Relation castOff(group).
-  Rule casts_off at deck when at(party, deck) and since(9) and not castOff(party)
-    says "Dolly takes her pipe out. 'Cast off!' she shouts. Shim has the bow-rope in his hands before she finishes. The quay goes backward, with Mother Cobbold getting smaller, shouting that you have the wrong hamper. Or the wrong boat. The geese drown out which." {
-    Assert castOff(party). }
+  Rule casts_off at deck when at(party, deck) and since(9) once
+    says "Dolly takes her pipe out. 'Cast off!' she shouts. Shim has the bow-rope in his hands before she finishes. The quay goes backward, with Mother Cobbold getting smaller, shouting that you have the wrong hamper. Or the wrong boat. The geese drown out which." { }
   Observe mary_gone at quay when since(9) "The Patient Mary has gone. Where she lay there is a stripe of clean water, and a child on the bollard staring at it.".
   Observe water_slides at deck when bargeAt(0) and since(9) "The banks slide past at a walking pace. A heron lifts and settles. Forward, Shim is telling the river what he thinks of it.".
   Observe lies_fen at deck when bargeAt(2) "The Mary lies against the fen landing with her nose in the reeds. Dolly is leaning on the tiller, eating an onion like an apple. She will not run the Wend by night, she says, for anybody, and the Mary will lie here till the morning.".

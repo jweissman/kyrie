@@ -88,14 +88,10 @@ Module calamy "A Parliament of Books" {
   Query unsewing() means sealed(sew_none) or colophonBroken(ashpit).
   Query byLeave() means sealed(sew_leave) and not colophonBroken(ashpit).
   Rule renewed when yearBookBurned(effusions) and not colophonBroken(ashpit) and not colophonRenewed(ashpit) { Assert colophonRenewed(ashpit). }
-  Rule recall_comes when kindlingDone(ashpit) and recall() and not recallDone(ashpit) and day(clock) >= 10
-    says "In the night, all over Calamy, quietly, something goes from kitchen to kitchen: small red figures with pen-nibs for hands, and needles of red ink, Sewing. In the morning the almanacks on the nails do not say the tides. The penny Pleas lie on their shelves like law. The Quick have been called home." {
-    Assert recallDone(ashpit). Assert almanackGone(almanack). }
-  Relation recallDone(place).
-  Rule unsewing_comes when kindlingDone(ashpit) and unsewing() and not ashYear() and not unsewingDone(ashpit) and day(clock) >= 10
-    says "Some time after midnight every book in Calamy wakes. You hear it begin in the Close, a murmur from the Court and the Lamp and the Imprimatur's cellar, and spread outward: the Lyceum, Needle Street, the Gardens, the Hithe, every Housebook on every dresser in every kitchen clearing its throat at once. By dawn the city is full of voices. Somebody's will is reading itself aloud in Orchard Walk. The Great Roll in the Court of Pleas is saying WHEREAS, steadily, through the shut doors. The Year of Voices has come again." {
-    Assert unsewingDone(ashpit). }
-  Relation unsewingDone(place).
+  Rule recall_comes when kindlingDone(ashpit) and recall() and day(clock) >= 10 once
+    says "In the night, all over Calamy, quietly, something goes from kitchen to kitchen: small red figures with pen-nibs for hands, and needles of red ink, Sewing. In the morning the almanacks on the nails do not say the tides. The penny Pleas lie on their shelves like law. The Quick have been called home." { Assert almanackGone(almanack). }
+  Rule unsewing_comes when kindlingDone(ashpit) and unsewing() and not ashYear() and day(clock) >= 10 once
+    says "Some time after midnight every book in Calamy wakes. You hear it begin in the Close, a murmur from the Court and the Lamp and the Imprimatur's cellar, and spread outward: the Lyceum, Needle Street, the Gardens, the Hithe, every Housebook on every dresser in every kitchen clearing its throat at once. By dawn the city is full of voices. Somebody's will is reading itself aloud in Orchard Walk. The Great Roll in the Court of Pleas is saying WHEREAS, steadily, through the shut doors. The Year of Voices has come again." { }
 
   Relation stacksSealed(place).
   Rule stacks_seal when kindlingDone(ashpit) and sealed(door_shut) and not stacksSealed(crake_stacks) { Assert stacksSealed(crake_stacks). }

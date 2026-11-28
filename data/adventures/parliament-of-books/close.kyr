@@ -226,8 +226,7 @@ Module calamy "A Parliament of Books" {
   Rule ordinance_fails at guild_chamber when countedO(guildhall) and ordinanceOpen(guildhall) and not ordinanceAmended(guildhall) and ayesO(guildhall) < naysO(guildhall)
     says "The Ordinance fails. Newmarket cheers so loudly the Lord Mayor's mace falls off the table. Warden Mott sits quite still for a moment among his Binders, and then gets up and goes out without speaking to anyone, with his silver needle in his fist." {
     Assert ordinanceFailed(guildhall). Retract ordinanceOpen(guildhall). Assert at(mott, hall_floor). Assert at(doble, doble_office). }
-  Rule ordinance_unwitnessed when countedO(guildhall) and not ordinanceOpen(guildhall) and not toldOrdinance(party) and not at(party, guild_chamber) and (ordinancePassed(guildhall) or ordinanceFailed(guildhall)) { Assert toldOrdinance(party). }
-  Relation toldOrdinance(group).
+  Rule ordinance_unwitnessed when countedO(guildhall) and not ordinanceOpen(guildhall) and not at(party, guild_chamber) and (ordinancePassed(guildhall) or ordinanceFailed(guildhall)) once { }
   Observe ordinance_news_p at needle_street when ordinancePassed(guildhall) "Every binder's door on Needle Street has a sprig of green over it: the Ordinance has passed.".
   Observe ordinance_news_f at newmarket when ordinanceFailed(guildhall) "Every printer's window in Newmarket has a candle in it, by day: the Ordinance failed.".
 }

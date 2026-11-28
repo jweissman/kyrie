@@ -38,7 +38,7 @@ Module gaunt "A Winter in Carth" {
   Query ashOpen() means ashDay() and hour(clock) >= 9 and hour(clock) < 18.
   Relation trialOpen(group). Relation hernAnswered(group). Relation verdictGiven(group).
   Relation companyOffered(group). Relation thackrayOffered(group). Relation testifiedCarth(group). Relation testifiedRoad(group).
-  Relation shouted(group). Relation sowerbyStood(group).
+  Relation shouted(group).
   Relation verdictFast(group). Relation verdictFlight(group). Relation verdictRecant(group). Relation verdictBearer(group). Relation verdictPutOut(group).
   Relation proxyRefused(group). Relation companyBears(group). Relation thackrayBears(group).
   Entity consistory: group "the Consistory".
@@ -69,9 +69,8 @@ Module gaunt "A Winter in Carth" {
   Rule trial_crossed at chapter_house when trialOpen(consistory) and quistBought(quist) and not crossed(consistory)
     says "Then a second Determination, which the bench was not expecting, sealed with ink: Doctor Quist's, the Seraphic, contrary. It is read in full. It says that the proposition is a matter of fact, that the Faculty has not looked, and that Saint Oswy put the sinner down at the door and told him to walk. The canons look at each other. Two Determinations, contrary. In the stone chair the Lady Penitentiary has put her hand over her mouth, and you cannot see what it is doing." {
     Assert crossed(consistory). Increase hawiseReasons(hawise) by 1. }
-  Rule sowerby_stands at chapter_house when trialOpen(consistory) and sowerbyChanged(sowerby) and not sowerbyStood(sowerby) and hour(clock) >= 12
-    says "Behind the rope, barefoot still, Master Pentecost Sowerby, draper, puts up his hand like a boy at a dame-school, and when nobody stops him, says: 'I walked this morning. My own. A false ell, seven years ago. It was mine.' He looks round at the city. 'It was the first time it was mine,' he says, 'and I was sorry. I was. Nobody bought it.' He sits down on the floor, because there is nowhere else. Nobody tells him to be quiet." {
-    Assert sowerbyStood(sowerby). Increase hawiseReasons(hawise) by 1. }
+  Rule sowerby_stands at chapter_house when trialOpen(consistory) and sowerbyChanged(sowerby) and hour(clock) >= 12 once
+    says "Behind the rope, barefoot still, Master Pentecost Sowerby, draper, puts up his hand like a boy at a dame-school, and when nobody stops him, says: 'I walked this morning. My own. A false ell, seven years ago. It was mine.' He looks round at the city. 'It was the first time it was mine,' he says, 'and I was sorry. I was. Nobody bought it.' He sits down on the floor, because there is nowhere else. Nobody tells him to be quiet." { Increase hawiseReasons(hawise) by 1. }
   // What a shriven witness may do while the Consistory sits.
   Action testify_carth(actor: group, site: place) "Stand as a witness, and tell the Consistory what you saw at Carth" {
     Description "A shriven witness is heard.".

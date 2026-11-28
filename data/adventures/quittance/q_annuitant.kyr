@@ -278,8 +278,7 @@ Module quittance "Quittance" {
     kept when qu_register_given(party) "Wragg has the register back across his knee, and turns the pages, and does not say anything for some time."
     broken when day(clock) >= 8 and not qu_register_given(party) "Somewhere in Mortmain a sexton looks at an empty barrow, and goes on shelling peas." { Assert an_wragg_cross(party). Retract sextonLeave(party). }.
 
-  Rule an_register_thanks when qu_register_given(party) and not an_register_thanked(party) { Assert an_register_thanked(party). Increase regard(sovereign) by 1. }
-  Relation an_register_thanked(group).
+  Rule an_register_thanks when qu_register_given(party) once { Increase regard(sovereign) by 1. }
 
   Thing an_grate "the grating over the catacomb stair" on catacomb_stair {
     State locked blocking "A low iron grating shuts the stair under the worn sun, with a padlock that has been oiled and a hasp that has not.".

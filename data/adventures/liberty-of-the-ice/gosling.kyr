@@ -199,7 +199,7 @@ Module pellam "The Liberty of the Ice" {
   Entity ev_wedding_plain: fact "wedding plain".
   Rule wedding_plain_heard when happened(ev_wedding_plain) and inPellam() and not heardNews(ev_wedding_plain) says "At noon, at the Ice Chapel, Parson Doody marries Thessaly Harker to Alderman Hamnet Gosling for a shilling, sober, in front of half the Fair. The bride says her part in a clear dry voice as if she were reading a bill. The alderman says his as if someone had died. Master Harker kisses his daughter, and shakes his son-in-law's hand, and smiles all through the wedding-breakfast at the Frozen Lamb, where Bel Ashby serves it herself and does not look at anyone." { Assert heardNews(ev_wedding_plain). }
   // A squire believed is at the wedding, and is expected to give.
-  Relation presentGiven(group). Relation presentMissed(group).
+  Relation presentGiven(group).
   Action give_share_present(actor: group, site: place) "Give the bride, as the Squire of Hawsfold's wedding present, a share in the Perpetual Frost Company" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapel) and weddingOn() and invited(actor) and carries(actor, share) and not presentGiven(actor) and not frostCrashed(lisk).
     Time 1 minute.
@@ -212,12 +212,9 @@ Module pellam "The Liberty of the Ice" {
     On success { Assert presentGiven(actor). Increase conviction(harker, squire_claim) by 1. }
     Result "Mr. Quarle comes in through the flap with a pewter pot packed in salt and ice, and a basket of spoons, and the whole wedding eats frost-cream on the ice in the middle of the ceremony, and Parson Doody has three spoonfuls and forgets the vows. Everyone talks of the Squire of Hawsfold's present for a week.".
   }
-  Rule present_missed at chapel when weddingDone(lisk) and invited(party) and at(party, chapel) and not presentGiven(party) and not presentMissed(party) and not squireExposed(party)
-    says "Master Harker looks, once, during the breakfast, at the place where the Squire of Hawsfold's wedding present ought to be, and sees nothing there, and looks at you. A squire, his face says, gives a present." {
-    Assert presentMissed(party). Decrease conviction(harker, squire_claim) by 1. }
-  Rule squire_absent when weddingDone(lisk) and invited(party) and not at(party, chapel) and not squireExposed(party) and not squireMissed(party) {
-    Assert squireMissed(party). Assert happened(ev_squire_missed). }
-  Relation squireMissed(group).
+  Rule present_missed at chapel when weddingDone(lisk) and invited(party) and at(party, chapel) and not presentGiven(party) and not squireExposed(party) once
+    says "Master Harker looks, once, during the breakfast, at the place where the Squire of Hawsfold's wedding present ought to be, and sees nothing there, and looks at you. A squire, his face says, gives a present." { Decrease conviction(harker, squire_claim) by 1. }
+  Rule squire_absent when weddingDone(lisk) and invited(party) and not at(party, chapel) and not squireExposed(party) once { Assert happened(ev_squire_missed). }
   Entity ev_squire_missed: fact "the Squire missed the wedding".
   Rule squire_missed_heard when happened(ev_squire_missed) and inPellam() and not heardNews(ev_squire_missed) says "They are saying on the ice that the Squire of Hawsfold's chair at the Harker wedding stood empty right through it, with a card on it, and that Master Harker kept looking at it." { Assert heardNews(ev_squire_missed). }
   // Brought to the wedding, the bear comes in.

@@ -72,7 +72,7 @@ Module quittance "Quittance" {
   // ── The Fire answers what the company has seen ──────────────────────────────────────────────────────────
   // Wants company; fears being forgotten; tells itself it does not complain, it counts; and pays, when it is asked the
   // right way, in the one coin it has.
-  Relation qv_placeCounted(group). Relation qv_tallyShown(group). Relation qv_saltLaid(group).
+  Relation qv_tallyShown(group). Relation qv_saltLaid(group).
   Topic qv_t_complain with ds_fire "Tell the Fire it said it does not complain, and ask whether that is true" when fireHeard(actor) and ds_accord(actor) >= 2 and not fireWrathful(actor) once {
     Says "The coal is still for a long moment. 'It is a form,' says the Fire. 'A creditor does not complain. A creditor counts.' The heat draws in, and in the draw you hear what it has been keeping under the form: a sound like a kettle left on an empty house, going from room to room. 'There is one night in the year when a house is lit that was not lit for me. I hear every hearth in this city. I hear them not be lit.' It adds, quite evenly: 'That is the complaint. You may enter it.'".
     On discuss { Increase ds_accord(actor) by 1. }
@@ -92,9 +92,8 @@ Module quittance "Quittance" {
     Says "'Eleven came down with her on the second night,' says the Fire. 'Notary, clerk, the founders. They cut their number in the stone going down, one stroke each, so that they should be counted when they came up.' The coal ticks. 'They came up. A place was left for a twelfth, as a host leaves one. I was told it was for whoever kept me. I have been keeping the place.'".
     On discuss { Assert knows(actor, qv_twelfth_place). Increase ds_accord(actor) by 1. }
   }
-  Rule qv_keeper_stays when fireTermKeeper(party) and knows(party, qv_twelfth_place) and not qv_placeCounted(city)
+  Rule qv_keeper_stays when fireTermKeeper(party) and knows(party, qv_twelfth_place) once
     says "'Twelve,' says the Fire, quite softly, and on the stair behind you there is one stroke more than there was, and the lintel is warm." {
-    Assert qv_placeCounted(city).
   }
   Action qv_show_tally(actor: group, site: place) "Show the Fire a Watch's tally-stick" {
     Speaker ds_fire.

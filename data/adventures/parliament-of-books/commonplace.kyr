@@ -105,9 +105,9 @@ Module calamy "A Parliament of Books" {
     Comes "The Errata come at you to correct you.".
     Pleads "The Errata blot, and run, and are gone into the stalls, leaving red smears on the paper.".
   }
-  Relation erratiBeaten(group). Relation errataSent(group).
-  Rule errata_find when at(party, remainder_market) and not standing(party) and not errataSent(errata) and not crakeWith(party) {
-    Assert at(errata, remainder_market). Retract peaceable(errata). Assert errataSent(errata). }
+  Relation erratiBeaten(group).
+  Rule errata_find when at(party, remainder_market) and not standing(party) and not crakeWith(party) once {
+    Assert at(errata, remainder_market). Retract peaceable(errata). }
   Query crakeWith(a: group) means travelsWith(crake, a).
   Action be_corrected(actor: group, site: place) "Let the Errata take you to be entered" {
     Requires able(actor) and company(actor) and at(actor, site) and at(errata, site) and not standing(actor) and not peaceable(errata).

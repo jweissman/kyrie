@@ -57,10 +57,9 @@ Module dorothea "The Dorothea" {
     says "{?m} goes down three turns and stops with a hand on the wall. 'The steps are worn on the inside edge,' {?m} says. 'That is somebody going down quickly with a load on the outer arm. Oil, in a can. Every year.' {?m} looks up the stair. 'And up on the outside, slowly. Somebody whose knees were going. The same pair of knees, I think. Thirty years of them.'" {
     Assert vStair(party).
   }
-  Relation vStair(group). Relation vGate(group). Relation vTeeth(group). Relation vOffice(group). Relation vHip(group). Relation vTally(group).
-  Rule voice_gate at lb_gate when at(party, lb_gate) and memberOf(?m, party) and brings(?m, lockwork) and awake(?m) and not vGate(party)
+  Relation vStair(group). Relation vTally(group).
+  Rule voice_gate at lb_gate when at(party, lb_gate) and memberOf(?m, party) and brings(?m, lockwork) and awake(?m) once
     says "{?m} runs a thumb down the left leaf and stops at the seam. 'Two locks,' {?m} says. 'The one on the face is for show: it takes a number, and people will stand here an hour with a number. The real one is under the plate. A tumbler, here, and a click you could miss. Quiet, if you take your time.'" {
-    Assert vGate(party).
   }
   Thing keepers_gate "the keepers' gate" at lb_gate {
     State locked "The keepers' gate is shut, its numerals unread.".
@@ -96,9 +95,8 @@ Module dorothea "The Dorothea" {
   Thing keepers_brake "the keepers' brake" at lb_ledge { State free "A black iron lever as long as an arm, set in a slot in the ledge wall, with a pawl the size of a thumb. It has not moved in a very long time.". }
   Observe lb_ledge_scene at lb_ledge when true "A ledge of black stone over a hall the size of a barn. Below, in the dark, brass: wheels, hundreds of them, each as wide as a cartwheel, meshed edge to edge and turning, on a floor that is also wheels. Every one carries numerals. The tick is the sound of them. The whole hall hangs on a taut flat steadiness, as a heart does in a body asleep.".
   Observe lb_far_scene at lb_far when true "The far side of the wheel-floor: a landing, a rail, an arch into lamplight. The brass goes on turning behind you with the sound of someone counting to himself.".
-  Rule voice_teeth at lb_ledge when at(party, lb_ledge) and memberOf(?m, party) and brings(?m, lore) and awake(?m) and not vTeeth(party)
+  Rule voice_teeth at lb_ledge when at(party, lb_ledge) and memberOf(?m, party) and brings(?m, lore) and awake(?m) once
     says "{?m} watches the wheels for a full minute with the stillness of someone doing a sum. 'They are not random,' {?m} says. 'Every tooth has a number and the numbers are in step. If you cross on the evens as they come up, and wait out the odds, there is a path of about thirty paces. I could do it. I'd rather not have to say how.'" {
-    Assert vTeeth(party).
   }
   Action cipher_the_wheels(actor: group, site: place) "Read the wheel-floor's numbers, and give the company the path across" {
     Description "Only someone who has been taught to see a number in a toothed wheel can do it unaided.".
@@ -193,9 +191,8 @@ Module dorothea "The Dorothea" {
   Observe oswin_left at oil_store when bookTaken(party) and not oswinOut(party) "Marren Kestle has rope, a lantern and a ration-bag ready by the trap, and her back to you. 'There is a man down there,' she says, without turning. 'Nine days. You carried his paper up and left him with the lamp.' She does not say it as a charge. She says it as a sum.".
   Observe oswin_out at oil_store when oswinOut(party) "Oswin Tarn sits on an oil keg in the light from the door, eating oatcake with both hands, and telling Marren Kestle, in a voice getting steadier with every mouthful, exactly how wrong he was.".
 
-  Rule voice_office at lb_gallery when at(party, lb_gallery) and memberOf(?m, party) and brings(?m, rites) and awake(?m) and not vOffice(party)
+  Rule voice_office at lb_gallery when at(party, lb_gallery) and memberOf(?m, party) and brings(?m, rites) and awake(?m) once
     says "{?m} reads the chalk columns end to end, lips moving, and stops where the two hands meet in a smear. 'Somebody at the Collegium wrote OWED against every year's oil,' {?m} says. 'Somebody on the island wrote KEPT over it. Two hundred years of rubbing out each other's totals.' {?m} puts a thumb in the smear and takes it away grey. 'We have an office for the dead that argues the same point, and we settle it the island's way. I know what to say to this. I'm not sure it will like being said to.'" {
-    Assert vOffice(party).
   }
   Action read_the_office(actor: group, site: place) "Read the office for the dead over the tally, aloud, from the lip of the well" {
     Description "The Governor keeps the count of the living and the lost. A cleric has a form of words for closing a count.".
@@ -220,9 +217,8 @@ Module dorothea "The Dorothea" {
     says "The Governor counts the company, one finger at a time. Then it counts again. 'One,' it says, in the hinge of its voice. 'One keeper. Tend.' It steps aside from the pilot as if from a table it has been told to lay for a guest, and the lens goes on turning." {
     Assert tolerates(governor, party). Assert governorRests(party).
   }
-  Rule voice_hip at lb_well when at(party, lb_well) and memberOf(?m, party) and brings(?m, brawn) and awake(?m) and at(governor, lb_well) and not vHip(party)
+  Rule voice_hip at lb_well when at(party, lb_well) and memberOf(?m, party) and brings(?m, brawn) and awake(?m) and at(governor, lb_well) once
     says "{?m} looks at the Governor's hip for as long as it takes to be afraid of it, and then at the plate above the left knee. 'Overlap's worn on that side,' {?m} says, low. 'Two hundred years of the same stroke with the same knife. You'd get a blade into that gap, but you'd be in reach to do it.' A breath. 'I'd rather talk to it.'" {
-    Assert vHip(party).
   }
   Action say_the_word(actor: group, site: place) "Say the keepers' word from the lip of the well, three times, the third lower" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_well) and at(governor, lb_well) and knows(actor, lb_stopword) and not tolerates(governor, actor) and not governorRests(actor).
@@ -247,7 +243,6 @@ Module dorothea "The Dorothea" {
 
   // What the Lamp Below leaves in the world. The Pharos above is the chimney of this; nothing here is a world event, and
   // only this module reads it.
-  Rule lamp_known_by_fall when governorRests(party) and not engineKnown(party) { Assert engineKnown(party). }
-  Relation engineKnown(group).
+  Rule lamp_known_by_fall when governorRests(party) once { }
   Observe plaque_scene at lb_well when governorRests(party) "Cut into the well's coping, a plaque in the Aeneans' numerals and the Aeneans' Latin says that this was made by the Prefect's order, for the keeping of the lights. It is the Aeneans' claim, and a good plain one. The engine is older than the wall it is set in by about two thousand years, and the wall is Aenean.".
 }

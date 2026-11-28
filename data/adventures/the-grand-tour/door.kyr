@@ -98,9 +98,8 @@ Module sennet "The Grand Tour" {
   // Without its petal Cloudgate comes down where it came from, over the next hour, into the bay, on the Whelm. The
   // merfolk can go home through the Water Door, if somebody tells them in time.
   Rule descent_goes when descending(sennet_bay) and not cloudgateFell(sennet_bay) and descent(sennet_bay) < 6 { Increase descent(sennet_bay) by 1. }
-  Rule descent_one when descending(sennet_bay) and descent(sennet_bay) == 1 and not toldDescent(sennet_bay)
-    says "All over Sennet the windows rattle, and the dogs begin. Over the bay, in the sun above the cloud, Cloudgate has begun, very slowly, to tilt." { Assert toldDescent(sennet_bay). }
-  Relation toldDescent(place).
+  Rule descent_one when descending(sennet_bay) and descent(sennet_bay) == 1 once
+    says "All over Sennet the windows rattle, and the dogs begin. Over the bay, in the sun above the cloud, Cloudgate has begun, very slowly, to tilt." { }
   Observe falling_promenade at promenade when descending(sennet_bay) and not cloudgateFell(sennet_bay) "The Promenade is tilting. The gravel is running toward the Balustrade in little streams, and the orange trees in their tubs are sliding after it, and the people of Cloudgate are standing very still in their pale clothes, holding on to things, looking down, at the cloud coming up.".
   Observe falling_quay at quay when descending(sennet_bay) and not cloudgateFell(sennet_bay) "Over the bay Cloudgate is coming down through the cloud, slowly, tilted, the size of a hill, with its gardens hanging off it and its windows flashing, and the whole Quay is standing looking up at it with its mouth open, and the chain from the Ascent is going slack in great loops into the water.".
   Action warn_whelm(actor: group, site: place) "Tell No Admittance that Cloudgate is coming down on the Whelm, and the merfolk must go home through the Water Door" {
@@ -131,8 +130,7 @@ Module sennet "The Grand Tour" {
   Rule thrown_up when cloudgateFell(sennet_bay) and inWhelm() and not rode(party) { Assert rode(party). Assert strikes(landing, party). Assert at(party, fish_stairs). }
   Relation rode(group).
   // Once it is down, there is no more Ascent: the Landing Stage is a step off a boat, and the keel is under the sea.
-  Rule chain_slack when cloudgateFell(sennet_bay) and not slackened(sennet_bay) { Assert slackened(sennet_bay). }
-  Relation slackened(place).
+  Rule chain_slack when cloudgateFell(sennet_bay) once { }
   Passage hill_ferry "the ferry to Halyard Hill" is ferry between quay and landing_stage taking 10 minutes
     opening when cloudgateFell(sennet_bay) "No ferry runs between the Quay and Halyard Hill while the hill is in the sky.".
 }

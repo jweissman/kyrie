@@ -597,9 +597,8 @@ Module pentrice "Gosse's Company" {
   // Fallow takes the quarto to the Office; the Office takes an unlicensed book where it finds it within the walls.
   Rule fallow_informs when quartoPrinted(pentrice) and tday(pentrice) >= 3 and not fallowGrateful(fallow) and not informed(fallow) and not pensionTaken(gosse) { Assert informed(fallow). }
   Relation informed(group).
-  Rule book_seized when informed(fallow) and tday(pentrice) >= 3 and hour(clock) >= 15 and state(book, copy_fair) and not bookInSoke(pentrice) and not seizedOnce(pentrice) {
-    Assert state(book, copy_seized). Assert seizedOnce(pentrice). }
-  Relation seizedOnce(place).
+  Rule book_seized when informed(fallow) and tday(pentrice) >= 3 and hour(clock) >= 15 and state(book, copy_fair) and not bookInSoke(pentrice) once {
+    Assert state(book, copy_seized). }
   Rule seized_told when state(book, copy_seized) and not spread(seized_known) and inCity()
     says "Abel Tunstall comes up the Moon's loft stair at three in the afternoon with two clerks and an Office warrant, very civil, and takes the fair copy of The Alderman's Ghost off Hepzibah's trestle as unlicensed matter found within the walls, on information. 'It will be kept at the Office,' he says, 'pending.' Pending what, he does not say." { Assert spread(seized_known). }
   Discovery seized_known "The Office has seized the fair copy of The Alderman's Ghost from the Moon as unlicensed matter, on Corin Fallow's information.".

@@ -71,9 +71,7 @@ Module pellam "The Liberty of the Ice" {
   Kind desk_key_kind "a small brass key" is gear worth 0 weighing 0 described "A small brass key on a loop of black ribbon, warm from being worn.".
   Item desk_key "Thessaly's brass key" is desk_key_kind at limbo.
   // Someone in the counting-house sees a company open the desk.
-  Rule desk_seen when state(harker_desk, open) and at(party, counting_house) and (perceives(kemble, party) or perceives(harker, party)) and not deskSeen(party) says "Silas Kemble looks up from his stool, and sees the desk open, and you at it, and puts his pen down very slowly. Then he gets up and goes out, without his hat, toward wherever Master Harker is." {
-    Assert deskSeen(party). Assert harkerWary(harker). Assert squireExposed(party). }
-  Relation deskSeen(group).
+  Rule desk_seen when state(harker_desk, open) and at(party, counting_house) and (perceives(kemble, party) or perceives(harker, party)) once says "Silas Kemble looks up from his stool, and sees the desk open, and you at it, and puts his pen down very slowly. Then he gets up and goes out, without his hat, toward wherever Master Harker is." { Assert harkerWary(harker). Assert squireExposed(party). }
   Rule desk_shuts when hour(clock) == 8 and state(harker_desk, open) { Assert state(harker_desk, locked). }
   Action read_ledger(actor: group, reader: member, site: place) "Read Harker's hiring ledger" {
     Requires able(actor) and at(actor, site) and memberOf(reader, actor) and (ownedItem(ledger, reader) or reaches(actor, ledger)) and not benighted(actor) and not knows(actor, ledger_read).

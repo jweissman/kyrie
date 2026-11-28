@@ -1,15 +1,11 @@
 Module sallowfield "Three Nights at Sallowfield" {
   // ── What the morning finds ─────────────────────────────────────────────────────────────────────────────────────
   Relation walkedOn(group).
-  Rule plan_open when planned(party) and parleyOpen(party) and not planMod5(party) {
-    Assert planMod5(party). Decrease thrust(ford_stones) by 2 or to nothing. Decrease thrust(bridge) by 2 or to nothing. Decrease thrust(mill_yard) by 2 or to nothing. }
-  Rule plan_refused when planned(party) and parleyRefused(party) and not planMod6(party) {
-    Assert planMod6(party). Increase thrust(ford_stones) by 1. Increase thrust(bridge) by 1. Increase thrust(mill_yard) by 1. Increase thrust(nave) by 1. Increase drillBonus(party) by 2. }
+  Rule plan_open when planned(party) and parleyOpen(party) once { Decrease thrust(ford_stones) by 2 or to nothing. Decrease thrust(bridge) by 2 or to nothing. Decrease thrust(mill_yard) by 2 or to nothing. }
+  Rule plan_refused when planned(party) and parleyRefused(party) once { Increase thrust(ford_stones) by 1. Increase thrust(bridge) by 1. Increase thrust(mill_yard) by 1. Increase thrust(nave) by 1. Increase drillBonus(party) by 2. }
   // To hear what he is owed is to give him a hearing: his line leans less, and the village's levy hears a captain with a case.
-  Rule plan_owed when planned(party) and owedHeard(party) and not planMod7(party) {
-    Assert planMod7(party). Decrease thrust(ford_stones) by 2 or to nothing. Decrease thrust(bridge) by 2 or to nothing. Decrease thrust(mill_yard) by 2 or to nothing.
+  Rule plan_owed when planned(party) and owedHeard(party) once { Decrease thrust(ford_stones) by 2 or to nothing. Decrease thrust(bridge) by 2 or to nothing. Decrease thrust(mill_yard) by 2 or to nothing.
     Decrease drillBonus(party) by 1 or to nothing. }
-  Relation planMod5(group). Relation planMod6(group). Relation planMod7(group).
 
   Action walk_on(actor: group, site: place) "Walk on south, and do not look back" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, south_road).

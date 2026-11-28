@@ -73,8 +73,8 @@ Module hollins "Behind the Wainscot" {
   // She writes a reply, and leaves it where the letter came, for whoever brings her letters.
   Kind reply_kind "the Lady's reply" is gear worth 0 weighing 3 described "A sheet of a giant's paper folded small, which is to say the size of a door, sealed with a plain wafer. On the outside, in her big fine slanting hand: To Corwen Ashgrove, at the stone on the moor. And under it, smaller: To whoever brought my letter: I cannot carry this. Would you?".
   Item reply "the Lady's reply" is reply_kind at nowhere.
-  Relation replyWritten(group). Relation replyLaid(group). Relation stoneTurned(group). Measure laidOn(entity).
-  Rule reply_written when letterRead(lady) and dayN(hollins) > letterReadOn(lady) and not replyWritten(lady) and not ladyDead(lady) { Assert replyWritten(lady). Assert at(reply, chart_table). }
+  Relation replyLaid(group). Relation stoneTurned(group). Measure laidOn(entity).
+  Rule reply_written when letterRead(lady) and dayN(hollins) > letterReadOn(lady) and not ladyDead(lady) once { Assert at(reply, chart_table). }
   Observe reply_seen at chart_table as feature when at(reply, chart_table) "On the corner of the chart, held down by her glass, a folded sheet with a wafer seal, addressed in her hand.".
   Action lay_reply(actor: group, site: place) "Lay the Lady's reply in the heather at the foot of the Waiting Stone" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, waiting_stone) and carries(actor, reply) and not replyLaid(party).

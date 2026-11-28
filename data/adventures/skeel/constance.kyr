@@ -11,8 +11,7 @@ Module skeel "Fair Weather" {
   }
   Relation constanceCome(group).
   Rule packet_in when secondDay() and hour(clock) >= 17 and not constanceCome(constance) { Assert constanceCome(constance). Retract at(constance, limbo). Assert at(constance, quay). }
-  Rule packet_seen at quay when constanceCome(constance) and at(party, quay) and not packetTold(constance) and secondDay() says "A packet-boat is coming up the channel on the flood, a cutter with a red ensign, very careful, sounding as she comes, a man in the bows swinging the lead and calling the marks. She ties up at the quay steps, and a young woman in grey with a ledger under her arm comes up them alone, and stands on the quay looking at the Wreck-House, and the figureheads, and the town looking at her." { Assert packetTold(constance). }
-  Relation packetTold(group).
+  Rule packet_seen at quay when constanceCome(constance) and at(party, quay) and secondDay() once says "A packet-boat is coming up the channel on the flood, a cutter with a red ensign, very careful, sounding as she comes, a man in the bows swinging the lead and calling the marks. She ties up at the quay steps, and a young woman in grey with a ledger under her arm comes up them alone, and stands on the quay looking at the Wreck-House, and the figureheads, and the town looking at her." { }
   Rule constance_to_inn when constanceCome(constance) and hour(clock) >= 19 and at(constance, quay) and not courtSitting() { Retract at(constance, quay). Assert at(constance, taproom). }
   Rule constance_to_acre when constanceCome(constance) and thirdDay() and hour(clock) >= 8 and hour(clock) < 14 and at(constance, taproom) { Retract at(constance, taproom). Assert at(constance, acre). }
   Rule constance_from_acre when constanceCome(constance) and thirdDay() and hour(clock) >= 14 and at(constance, acre) { Retract at(constance, acre). Assert at(constance, taproom). }

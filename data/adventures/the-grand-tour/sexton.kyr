@@ -52,12 +52,10 @@ Module sennet "The Grand Tour" {
   // Silenced, it comes down at the next turn into Chandlers' Row, and the Whelm shuts its doors.
   Rule sexton_descends when bellSilent() and tideTurn() and at(sexton, belfry) and not sextonFed(party) and able(sexton) {
     Retract at(sexton, belfry). Assert at(sexton, drowned_street). Assert sextonDown(party). }
-  Rule sexton_descends_told within whelm when sextonDown(party) and at(sexton, drowned_street) and not sextonDownTold(party)
-    says "The merfolk tell it you in the Guildhall's voice, low: at the turn of the tide there was no bell. There was a silence where the bell should be, and the whole Whelm heard it; and in the silence something came down out of the tower of Lir's church, slowly, the way a rope pays out, and into Chandlers' Row. Every door in the Row was shut on it. A child was calling a name, and stopped." { Assert sextonDownTold(party). }
-  Relation sextonDownTold(group).
-  Rule sexton_descends_heard within sennet_town when sextonDown(party) and at(sexton, drowned_street) and not sextonDownHeard(party) and tideTurn()
-    says "At the turn of the tide the bell under the bay does not ring. On the Quay the harbour, which has always said it hated that bell, stands and listens to it not ringing, and nobody goes home." { Assert sextonDownHeard(party). }
-  Relation sextonDownHeard(group).
+  Rule sexton_descends_told within whelm when sextonDown(party) and at(sexton, drowned_street) once
+    says "The merfolk tell it you in the Guildhall's voice, low: at the turn of the tide there was no bell. There was a silence where the bell should be, and the whole Whelm heard it; and in the silence something came down out of the tower of Lir's church, slowly, the way a rope pays out, and into Chandlers' Row. Every door in the Row was shut on it. A child was calling a name, and stopped." { }
+  Rule sexton_descends_heard within sennet_town when sextonDown(party) and at(sexton, drowned_street) and tideTurn() once
+    says "At the turn of the tide the bell under the bay does not ring. On the Quay the harbour, which has always said it hated that bell, stands and listens to it not ringing, and nobody goes home." { }
   Observe row_shut at drowned_street when at(sexton, drowned_street) "Chandlers' Row is shut: every door, every shutter of every drowned shop pulled to, and the white lamps out in half the windows. Nobody is in the street. Something is: it lies along the middle of the Row from CASH ONLY to the Guildhall steps, grey-black, thick as a man, its head lifted a little off the cobbles, waiting.".
   // Rung again, it goes back up at the turn: by Ha'penny, if she is asked, or by the company cutting its own muffle.
   Topic hapenny_ring_again with hapenny "Ask Ha'penny and the others to ring the bell again at the turn, the way their grandmothers did" when bellSilent() and knows(actor, sexton_hint) and not bellMuffled(sennet_bay) and able(sexton) once {
@@ -73,9 +71,8 @@ Module sennet "The Grand Tour" {
   Rule sexton_returns when not bellSilent() and tideTurn() and at(sexton, drowned_street) and able(sexton) {
     Retract at(sexton, drowned_street). Assert at(sexton, belfry). Retract sextonDown(party).  Assert sextonWentUp(party). }
   Relation sextonWentUp(group).
-  Rule sexton_returns_told within whelm when sextonWentUp(party) and not sextonUpTold(party)
-    says "Chandlers' Row is open again, and the merfolk tell you how it went, all talking at once: at the turn the bell rang, and the great grey shape in the Row lifted its head as if it had been struck, and went back up the street and into the church and up the tower the way it came, paying itself out backward into the dark." { Assert sextonUpTold(party). }
-  Relation sextonUpTold(group).
+  Rule sexton_returns_told within whelm when sextonWentUp(party) once
+    says "Chandlers' Row is open again, and the merfolk tell you how it went, all talking at once: at the turn the bell rang, and the great grey shape in the Row lifted its head as if it had been struck, and went back up the street and into the church and up the tower the way it came, paying itself out backward into the dark." { }
 
   // Killed: the Whelm is safe, and the bell is only a bell; the children lose their reason and keep the noise.
   Rule sexton_slain when not able(sexton) and not sextonKilled(party)

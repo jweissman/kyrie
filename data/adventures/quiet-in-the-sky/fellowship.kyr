@@ -5,16 +5,14 @@ Module larum "The Quiet in the Sky" {
   // hundred, seven hundred and three hundred years are all said on this Field, and none of what follows reconciles them.
 
   // ── Voices ────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Relation heardBellOffice(group). Relation heardHarness(group). Relation heardLocks(group). Relation heardWatch(group). Relation heardBallads(group).
+  Relation heardLocks(group). Relation heardWatch(group).
 
-  Rule voice_bell_office at larum_chapel when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, larum_chapel) and not heardBellOffice(party)
+  Rule voice_bell_office at larum_chapel when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, larum_chapel) once
     says "{?m} takes the rope in both hands without ringing it, and feels the weight of the bell come down it. 'Three and three,' {?m} says, to the board over the door. 'That is not a mending bell. That is a passing bell: three for the one, three for the road. We ring it for the dying, in the parishes I know, and for nobody else.' {?m} lets the rope go up. 'Somebody changed one word in the founder's will, and was kind about it. It was never for the living.'" teaches bell_is_passing {
-    Assert heardBellOffice(party).
   }
   Discovery bell_is_passing "The Mending Bell of Larum rings three and three, which is the form of a passing bell, rung for the dying and not for the living; someone long ago changed its name to something kinder.".
-  Rule voice_harness at ice_stair when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, ice_stair) and not heardHarness(party)
+  Rule voice_harness at ice_stair when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, ice_stair) once
     says "{?m} stays where {?m} is, and looks at the white shape on the shelf for a long time before looking at anything else. 'A war-bear,' {?m} says, very low. 'Dwarvish. That is a bridle-ring on the harness, and those are brass studs where the girths went. It was trained to guard a stair and to be fed by one hand.' {?m} lets out a breath. 'It is not angry. It is on duty. It has been on duty for nine hundred years and has not once been relieved. Do not run. Do not throw anything but food. I can talk to it, if you let me, and it may let us by on the strength of that.'" {
-    Assert heardHarness(party).
   }
   Rule voice_locks at halt_cross when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, halt_cross) and not heardLocks(party)
     says "{?m} walks the length of Trophy Row with a hand trailing along the pegs, and slows, and goes back. 'There isn't a lock,' {?m} says. 'Not on a door, not on a chest, not on a purse. Nine hundred years of the dead and nobody has ever needed one.' {?m} takes a bronze cup off a peg, looks at it, and puts it back exactly where it was. 'I find that harder to be in than a street full of thieves,' {?m} says." {
@@ -24,9 +22,8 @@ Module larum "The Quiet in the Sky" {
     says "{?m} stands at the edge of the ring and watches the watch for a quarter of an hour, the way a sergeant would. 'Forty days,' {?m} says. 'Nobody has sat down. They changed the guard four times a night for the first week, and then stopped changing, and just stood. That is a watch that has forgotten what it is watching for.' {?m} nods at Torold Hame, whose hands have not left the sword-hilt. 'Do not give that man an order. Give him a reason to put it down. A man who has stood that long wants relieving, and does not know it.'" {
     Assert heardWatch(party).
   }
-  Rule voice_ballads at hark when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, hark) and not heardBallads(party)
+  Rule voice_ballads at hark when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, hark) once
     says "{?m} runs an eye along the beams, lips moving, and stops under the woodcut of Halvard Eld. 'Look,' {?m} says. 'Every ballad on the wall is in the same metre, the penny-press metre, because old Habakkuk sets them all himself. Except this one. The first verse and the last are one man's work, and the middle is a patch by another, with a worse ear. Somebody put a middle in a ballad that did not have one.' {?m} taps the beam." {
-    Assert heardBallads(party).
   }
 
   // ── A ranger's way through: the bear on the Sitters' stair ─────────────────────────────────────────────────────────

@@ -37,12 +37,10 @@ Module corrow "The Road the Star Came Down" {
     says "On the fortieth day the Open Hand go down the Peleth stair in grey, thirty of them, with Ferran Cosk at their head carrying a book. Three days later the Registry enters a line in a tone it has never used: 'Arrival, unlicensed, from below.' What came up the stair that night wore a hundred lost coats and a hundred lost hats and walked like nobody at all, and went north-north-east across the plateau without stopping, toward the road the star went up." {
     Assert unsaidCrossed(margin). Assert at(unsaid, limbo).
   }
-  Rule open_hand_short when watch(clock) >= 5616 and gathered(margin) < 7 and not turned(ferran) and not unsaidCrossed(margin) and not riteFailed(margin)
-    and not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin)
+  Rule open_hand_short when watch(clock) >= 5616 and gathered(margin) < 7 and not turned(ferran) and not unsaidCrossed(margin)
+    and not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin) once
     says "On the fortieth day the Open Hand go down to the Seam and say what they have, all of it, in the dark, for a night and a day. The lake steams. The grey shore comes so close you could step onto it. Nothing crosses. Ferran Cosk comes up the stair with his book and sits on the rim until the lamps are lit." {
-    Assert riteFailed(margin).
   }
-  Relation riteFailed(place).
 
   // ── Going across ─────────────────────────────────────────────────────────────────────────────────────────────────
   // The prioress's sisters forget the company at the Seam; the anchors above say its names without stopping. Each
@@ -213,11 +211,9 @@ Module corrow "The Road the Star Came Down" {
     Result "You pull. Coats come away, and hats, and names, and the fog it wears like wool tears and drifts off, and under each thing there is another, and you pull for an hour while it says nothing at all. At the end there is a heap of the forgotten, and nothing standing in it, and three pieces of a road at the bottom. Then the heap is not there. Everything it took has gone home at once: across the whole grey country things are lifting and going, and through the grey sky above the mountain's place something enormous and invisible is falling, back, toward where it belongs.".
   }
   // Everything the Unsaid took goes home at once: the mountain's place among them.
-  Rule place_returns when unsaidSlain(margin) and not placeReturned(margin) and not crashed(hightown) and not lost(hightown) and not grounded(hightown)
-    says "In the Corrow, at the same hour, every Counterweight on Hightown stops what they are doing and looks north, at the lake, and knows it, all at once, as if they had always known." {
-    Assert placeReturned(margin). Increase heard(hightown) by 600.
+  Rule place_returns when unsaidSlain(margin) and not crashed(hightown) and not lost(hightown) and not grounded(hightown) once
+    says "In the Corrow, at the same hour, every Counterweight on Hightown stops what they are doing and looks north, at the lake, and knows it, all at once, as if they had always known." { Increase heard(hightown) by 600.
   }
-  Relation placeReturned(place).
 
   // Teshen, at last, can be a stranger.
   Action teshen_stays(actor: group, site: place) "Let Teshen stay in the grey, where nobody can see her" {

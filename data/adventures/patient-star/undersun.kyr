@@ -105,9 +105,7 @@ Module season "The Patient Star" {
   }
   Initially Assert kept(dog_course).
   Observe dog_runs near dog_course when touched(dog_course) "Under your hand the dog finishes its stride, and the next, and you feel its heart going like a bird's; it is a long way from home and frightened. When you take your hand away it stops again, mid-stride.".
-  Rule crown_falls when state(dog_course, unlaid) and not crownDropped(undersun) says "The whole Crown drops three metres onto the Reach below, with a sound that goes on for a long time." {
-    Assert crownDropped(undersun). }
-  Relation crownDropped(place).
+  Rule crown_falls when state(dog_course, unlaid) once says "The whole Crown drops three metres onto the Reach below, with a sound that goes on for a long time." { }
 
   // The Burning Wood: smoke stopped in curtains; a flake of ash given time drifts along the safe line.
   Observe wood_scene at burning_wood when true "A pine forest on fire, stopped, with birds fixed in the air above it and smoke standing in solid grey curtains between the trunks.".
@@ -184,7 +182,7 @@ Module season "The Patient Star" {
   Observe riot_scene at riot_hall when true "A broad hall packed with people in mid-struggle: sickles raised, poles swinging, a woman pulled backward by the hair, a man on the floor with his arm over his face. In the middle of the crowd stands a door. On the wall by the entrance someone has written, in chalk, a single sign in a script of overlapping circles.".
   Observe chalk_read at riot_hall when travelsWith(saro, party) "'Quiet,' says Saro, reading the chalk. She says it in a whisper.".
   // Said before the riot is told, because a three-minute act passes the rules once, in order (ledger, 9).
-  Rule speaking_door when state(riot_door, open_g) and not doorSpoken(riot_door) { Assert spokeAloud(party). Assert doorSpoken(riot_door). Increase wordsLaid(party) by 10. }
+  Rule speaking_door when state(riot_door, open_g) once { Assert spokeAloud(party). Increase wordsLaid(party) by 10. }
   Hazard riot "five seconds of the riot" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
   Rule riot_given_time when at(party, riot_hall) and (spokeAloud(party) or rioted(riot_hall)) and not riotStruck(party) says "Two hundred people take up their riot for five seconds: sickles, poles, screaming. Then they stop where they are." {
     Assert strikes(riot, party). Assert riotStruck(party). }
@@ -199,7 +197,6 @@ Module season "The Patient Star" {
     Change speak_syllable "Speak the door's syllable aloud" from shut_g to open_g after learning reach_syllables.
     Change lay_syllable "Lay the door's syllable into it with the trowel" from shut_g to open_g needing trowel_kind.
   }
-  Relation doorSpoken(entity).
   Hazard floor_drop "the floor course unlaid" means "Deal (3d6) physical damage to ally unless dexterity save against (14).".
   Action guess_syllable(actor: group, site: place) "Speak a syllable at the Grammar door, guessing" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, riot_hall) and state(riot_door, shut_g)
@@ -267,9 +264,7 @@ Module season "The Patient Star" {
     State unlaid_k "The keystones are unlaid. Below this gallery the Undersun has dropped thirty metres and stopped.".
     Change unlay_keys "Unlay the keystones with the trowel" from bearing to unlaid_k needing trowel_kind.
   }
-  Relation masonsComing(place).
-  Rule lower_dropped when state(keystones, unlaid_k) and not masonsComing(ennick) says "Far below, the lower Undersun drops thirty metres and stops. Twenty years of growth, gone. The Masons at the Tip put down their work, and look up." {
-    Assert masonsComing(ennick). }
+  Rule lower_dropped when state(keystones, unlaid_k) once says "Far below, the lower Undersun drops thirty metres and stops. Twenty years of growth, gone. The Masons at the Tip put down their work, and look up." { }
   // The Fair: the Tovash fair of year 0. The way out is a Grammar door keyed to a beat.
   Observe fair_scene at fair_moment when true "The Tovash fair of year 0: horses, a cauldron, children with their arms out, and a drum held against a man's chest.".
   Thing drum_door "the drum door" on fair_exit {

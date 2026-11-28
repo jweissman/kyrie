@@ -120,9 +120,8 @@ Module lull "The Lull" {
     Result "You give him the names, Corin's first. Hobday writes them down on his cuff with a pencil, slowly, and his face gets pinker at one of them, and he does not say which. He counts ten coins into your hand. 'A gift,' he says. 'Freely given.' He does not look at you while he says it.".
   }
   Relation informerPaid(group).
-  Rule informer_ravels when lullDusk() and informerPaid(party) and not informerRavelled(party)
+  Rule informer_ravels when lullDusk() and informerPaid(party) once
     says "At sunset the ten coins Hobday Pryce gave you for the names go out of your purse like water out of a cupped hand, and are gone, back to his, you suppose. A gift given to buy something is not a gift. The names stay told." {
-    Decrease quantity(party, gold) by 10 or to nothing. Increase quantity(hobday, gold) by 10. Assert informerRavelled(party).
+    Decrease quantity(party, gold) by 10 or to nothing. Increase quantity(hobday, gold) by 10.
   }
-  Relation informerRavelled(group).
 }

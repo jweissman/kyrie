@@ -132,7 +132,6 @@ Module larum "The Quiet in the Sky" {
   }
   Rule bell_unrung when hour(clock) == 0 and rangToday(larum_chapel) { Retract rangToday(larum_chapel). }
   // At the Hour, up at the Coming-in, Larum's bell can be heard, very faint.
-  Rule bell_heard_up at snow_gate when theHour() and at(party, snow_gate) and not heardBellUp(party)
-    says "From somewhere behind you, down in the White, very faint and very far, a bell strikes three times. Cleeve, in his booth, takes his hat off, and puts it on again." { Assert heardBellUp(party). }
-  Relation heardBellUp(group).
+  Rule bell_heard_up at snow_gate when theHour() and at(party, snow_gate) once
+    says "From somewhere behind you, down in the White, very faint and very far, a bell strikes three times. Cleeve, in his booth, takes his hat off, and puts it on again." { }
 }

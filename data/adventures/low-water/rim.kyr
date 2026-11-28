@@ -120,10 +120,9 @@ Module lowwater "Low Water" {
   }
   Item report "the engineers' report" is engineers_copy in strongbox owned by quill.
   Item report_copy "Sella's copy of the engineers' report" is engineers_copy in strongbox.
-  Rule report_brought at fulling_mills when promised(party, sella) and reportAt(sella) > 0 and watch(clock) >= reportAt(sella) and not broughtOut(report_copy)
+  Rule report_brought at fulling_mills when promised(party, sella) and reportAt(sella) > 0 and watch(clock) >= reportAt(sella) once
     says "Sella Quenby comes out of the counting-house's side door, puts a fat fold of paper on the bench by the door under a stone, and goes back to the hammers without looking at you." {
-    Retract inside(report_copy, strongbox). Assert at(report_copy, fulling_mills). Assert broughtOut(report_copy). }
-  Relation broughtOut(item).
+    Retract inside(report_copy, strongbox). Assert at(report_copy, fulling_mills). }
   Observe report_waiting at fulling_mills when at(report_copy, fulling_mills) "On the bench by the counting-house door, under a stone, lies a fat fold of paper with a Corran seal.".
 
   // Harrow Quill, Master of the Millwrights' Guild.

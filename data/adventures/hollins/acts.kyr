@@ -29,9 +29,8 @@ Module hollins "Behind the Wainscot" {
   Rule wainscot_gathers at counterpane when day10() and hour(clock) >= 21 and ladyKnows(lady) and not ladyDead(lady) and at(party, counterpane) and not gathered(hollins)
     says "They come up the Stair in the dark, all of them who will: the Court in its good gloves, the colliers, the Readers, the Keys, Faith Penny in her green cap, the Winders with a candle each, Ma Riser carrying the old ones up her ladders one by one. They stand on the floor of the room, and on the bedside table, and along the foot of the bed, very quiet, six hundred people the size of the Lady's thumb. She cannot see them. She can hear them breathing. 'Oh,' she says. 'All of you.'" { Assert gathered(hollins). }
   Relation gathered(place).
-  Rule concert_last at counterpane when day10() and hour(clock) >= 22 and gathered(hollins) and concertPlayed(party) and not lastAir(hollins)
-    says "And from downstairs, through the floor, slow as weather, a note; and a minute's silence; and another. The Keys have gone down to the piano without being asked. The Lady smiles, and says the words under her breath with them, a beat ahead, as she must have said them in the nursery to a family in a doll's house, three hundred and twelve years ago: the Little Ship." { Assert lastAir(hollins). }
-  Relation lastAir(place).
+  Rule concert_last at counterpane when day10() and hour(clock) >= 22 and gathered(hollins) and concertPlayed(party) once
+    says "And from downstairs, through the floor, slow as weather, a note; and a minute's silence; and another. The Keys have gone down to the piano without being asked. The Lady smiles, and says the words under her breath with them, a beat ahead, as she must have said them in the nursery to a family in a doll's house, three hundred and twelve years ago: the Little Ship." { }
 
   // ── Places heard of ───────────────────────────────────────────────────────────────────────────────────────────────
   Initially Assert leadsTo(wainscot_told, skirting). Initially Assert leadsTo(stone_told, waiting_stone).

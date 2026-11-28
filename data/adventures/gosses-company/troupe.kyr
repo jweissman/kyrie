@@ -454,9 +454,8 @@ Module pentrice "Gosse's Company" {
     says "In the garden scene Kit reaches for the top of Bell's line about the moon and his voice goes straight up through the roof and comes down a man's. Nobody laughs. Kit sits down on the floor with his hands over his face, and Hepzibah, after a moment, writes something in the margin of the book." teaches kit_fear { Assert kitCracked(kit). }
   Rule kit_cracks_widow at moon_loft when rehearsedII(pentrice) and plays(kit, part_widow) and not kitVoiceHeld(kit) and not kitCracked(kit)
     says "Between scenes, cueing the lovers for Hepzibah, Kit reaches for the top of Bell's line about the moon and his voice goes straight up through the roof and comes down a man's. Nobody laughs. Kit sits down on the floor with his hands over his face. 'And I'm the Widow,' he says, through them. 'For now.'" teaches kit_fear { Assert kitCracked(kit). }
-  Rule kit_holds at moon_loft when rehearsedII(pentrice) and plays(kit, part_bell) and kitVoiceHeld(kit) and not kitCracked(kit) and not kitHeldTold(kit)
-    says "In the garden scene Kit takes Bell's line about the moon under his voice, as the Canon said, low and husky, and it holds; and Hepzibah, at the book, says 'Well,' very softly." { Assert kitHeldTold(kit). }
-  Relation kitHeldTold(group).
+  Rule kit_holds at moon_loft when rehearsedII(pentrice) and plays(kit, part_bell) and kitVoiceHeld(kit) and not kitCracked(kit) once
+    says "In the garden scene Kit takes Bell's line about the moon under his voice, as the Canon said, low and husky, and it holds; and Hepzibah, at the book, says 'Well,' very softly." { }
   Action rehearse_three(actor: group, site: place) "Rehearse the third act in the loft: the Fountain, the bear, who walks first" {
     Speaker hepzibah. Time 6.
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and at(hepzibah, moon_loft) and at(gosse, moon_loft)

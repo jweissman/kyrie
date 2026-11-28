@@ -5,7 +5,7 @@ Module wrayford "The Third Night" {
   // their calling, and print their name. Each voice is said once for the company, by whoever has the calling; a
   // company without one has nobody to notice, and must notice for itself.
   Relation heardSky(group). Relation heardOffice(group). Relation heardDoor(group). Relation heardWatch(group).
-  Relation heardSong(group). Relation heardPaint(group).
+  Relation heardSong(group).
 
   // ── Voices, by calling ──────────────────────────────────────────────────────────────────────────────────────────
   Rule voice_sky at drove_road when capable(party, woodcraft) and at(party, drove_road) and not heardSky(party)
@@ -28,9 +28,8 @@ Module wrayford "The Third Night" {
     says "The one of you with an ear for it sits a while with the head turned to the benches. Under the talk the carters are humming, all of them, not together, one tune: carry me over, Wade, carry me over. 'They do not know they are doing it,' they say, and has it by heart before the pot is empty. 'That is not a song. That is a thing a whole road says when it is frightened.'" teaches wade_hymn {
     Assert heardSong(party).
   }
-  Rule voice_paint at chapel when capable(party, perception) and not capable(party, woodcraft) and at(party, chapel) and not heardPaint(party)
+  Rule voice_paint at chapel when capable(party, perception) and not capable(party, woodcraft) and at(party, chapel) once
     says "The one of you who reads the unseen stands under the altar picture and tilts a hand so the candle falls across it. 'There,' they say. 'Lampblack, laid over something scraped. The darker place in the riverbed is not water. It was a second figure, standing in the river beside him, and somebody was paid to take her out.' they lower the hand. 'I would like to know who she was, and who paid.'" {
-    Assert heardPaint(party).
   }
 
   // ── Swallows: planted on the first morning, paid on the third ──────────────────────────────────────────────────

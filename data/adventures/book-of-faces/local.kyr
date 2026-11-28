@@ -33,7 +33,7 @@ Module ombra "The Book of Faces" {
   Relation lcMerged(group). Relation lcWedded(group). Relation lcPatentO(group). Relation lcPatentP(group).
   Relation lcQuiet(group). Relation lcBound(group). Relation lcLantern(group). Relation lcStood(group).
   Relation lcOstlerAsked(group). Relation lcPenAsked(group). Relation lcOstlerYields(group). Relation lcPenYields(group).
-  Relation lcChildrenMet(group). Relation lcChildrenTold(group).
+  Relation lcChildrenMet(group).
   // Sweet's wager.
   Relation lcSweetLost(group). Relation lcSweetBack(group). Relation lcSweetNew(group). Relation lcSweetSlate(group).
   Relation lcSweetTallied(group). Relation lcRaceFixed(group). Relation lcRaceRun(group). Relation lcRematch(group).
@@ -373,7 +373,7 @@ Module ombra "The Book of Faces" {
     Result "They look at one another, the way two people look when one has said the thing aloud, and then at you, and then, each, at the mask on the other's face. The Ninth Bell rings over the Drip. They take them off together, as a Pair would at the Swap: and under the hood is {lc_wyn}, and under the other, a yard away, is {lc_tam}. They have known each other's faces since they could walk. They have never looked at them. 'Oh,' says the boy. 'Oh,' says the girl. 'Oh, no,' say both, and, in exactly the same moment, 'oh, yes.'".
     Otherwise "'It's not done,' says the girl, very fast, 'we don't say.' The boy says nothing, and holds the cane. It is the sort of refusal that is made by people who would like to be argued with, and you have not, tonight, the argument.".
   }
-  Rule lc_children_plan when lcChildrenMet(party) and day(clock) <= 3 and not lcChildrenTold(party) says "{lc_wyn} and {lc_tam} go off down the lane together, a decent yard apart, in the dark, bareheaded, talking low and fast. At the corner the girl takes the boy's cane away from him, as if it were evidence." { Assert lcChildrenTold(party). }
+  Rule lc_children_plan when lcChildrenMet(party) and day(clock) <= 3 once says "{lc_wyn} and {lc_tam} go off down the lane together, a decent yard apart, in the dark, bareheaded, talking low and fast. At the corner the girl takes the boy's cane away from him, as if it were evidence." { }
 
   // A parent's blessing is a thing asked. When both are asked, and both say yes, the war is a wedding.
   Action lc_bless_ostler(actor: group, site: place) "Ask Maud Orrell what she would give for her daughter to be in the Row's care when she is old" {
@@ -502,7 +502,7 @@ Module ombra "The Book of Faces" {
 
   // Before the race: the stake. Four ways to stop it (the Bare's Objection; a word to Sweet; a rigged lane; a rigged eel).
   Query lcRacePending() means (day(clock) == 3 and hour(clock) < 19 and not lcSweetLost(party) and not lcSweetBack(party) and not lcRaceRun(party)) or (lcRematch(party) and day(clock) == 4 and hour(clock) < 19 and not lcRematchRun(party)).
-  Relation lcRematchRun(group). Relation lcGudgeAngry(group). Relation lcMagpieGood(group). Relation lcGudgeBeaten(group). Relation lcSweetSaved(group).
+  Relation lcRematchRun(group). Relation lcGudgeAngry(group). Relation lcGudgeBeaten(group). Relation lcSweetSaved(group).
   Action lc_object_stake(actor: group, site: place) "Object to the stake, as a Bare, under the Pond's Ninth Usage" {
     Speaker lc_gudge.
     Requires able(actor) and company(actor) and at(actor, site) and at(lc_gudge, site) and at(sweet, site) and not masked(actor) and knows(actor, lc_pond_usage) and lcRacePending() and not lcRematch(party).
@@ -592,7 +592,7 @@ Module ombra "The Book of Faces" {
     On success { Spend lc_magpie_old from actor. Assert lcSweetBack(actor). Assert lcRematchRun(actor). }
     Result "He takes it in both hands, and looks at it, the way a man looks at the first thing of his that has come back to him; and does not put it on. He turns it over. He finds the thing inside the brow, the little scratch of tallies, with his thumb, and holds the thumb there. 'You know,' says {sweet}, 'I was a man for twelve years, and I believe I was a Magpie for eleven of them.' Then he puts it on, and straightens his back, and is at once, to the whole pond, somebody; and goes on looking at you through the eyeholes as if it were not at all the same thing.".
   }
-  Rule lc_magpie_credit when lcSweetBack(party) and lcSweetLost(party) and wears(party, face_magpie) and not lcMagpieGood(party) says "It is remarked on the Row, in the careful way of the Row, that a Magpie was seen at the pond, putting a face back on a man; and the tallymen of the Coffee-house, who are not sentimental, put a mark against it in the book that they keep for such things." { Assert lcMagpieGood(party). Increase goodwill(face_magpie) by 1. }
+  Rule lc_magpie_credit when lcSweetBack(party) and lcSweetLost(party) and wears(party, face_magpie) once says "It is remarked on the Row, in the careful way of the Row, that a Magpie was seen at the pond, putting a face back on a man; and the tallymen of the Coffee-house, who are not sentimental, put a mark against it in the book that they keep for such things." { Increase goodwill(face_magpie) by 1. }
 
   // A new face: the Annex needs three signatures on a Bare's form, and nobody wants to be the first. The Pond's keeper
   // must say that the old one is not coming back; a Crow must say whose hand it is that tallies; and then the clerk.

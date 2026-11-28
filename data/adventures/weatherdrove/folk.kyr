@@ -275,8 +275,7 @@ Module weatherdrove "The Weather Drove" {
   }
   Observe fires_sniff at east_ridge as sign when state(fires, blazing) "The smoke is brine and green juniper: a drover's smoke, but turned the wrong way, to keep something off." teaches smoke_known.
   Observe fires_sniff_pen at pen as sign when state(fires, blazing) "Far off on the east ridge, a thin yellow smoke is blazing, and bends the wrong way." teaches smoke_known.
-  Rule fires_stamped when state(fires, out) and not ysoldeDoused(party) and not stampKnown(party) says "A pan-hand running up the east ridge with a bucket finds the pots over and the stones cold, and stands a moment looking down at the town." { Assert stampKnown(party). }
-  Relation stampKnown(group).
+  Rule fires_stamped when state(fires, out) and not ysoldeDoused(party) once says "A pan-hand running up the east ridge with a bucket finds the pots over and the stones cold, and stands a moment looking down at the town." { }
   Milestone wd_ms_widow "found the Widow in the glass" worth 30 when knows(party, widow_seen).
   Milestone wd_ms_old "learned the Widow is old" worth 60 when knows(party, widow_old).
   Milestone wd_ms_letter "put Thea's letter in her sister's hand" worth 80 when dorcasWilling(party).

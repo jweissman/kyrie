@@ -266,6 +266,5 @@ Module sennet "The Grand Tour" {
   }
   Relation mercyAloft(group).
   // If she cannot be paid for, the gang will take her up free once it knows the company; else ten coin, for two.
-  Rule mercy_fare when mercyAloft(mercy) and not gangFriend(party) and not mercyPaid(party) { Assert mercyPaid(party). Decrease quantity(party, gold) by 10 or to nothing. }
-  Relation mercyPaid(group).
+  Rule mercy_fare when mercyAloft(mercy) and not gangFriend(party) once { Decrease quantity(party, gold) by 10 or to nothing. }
 }

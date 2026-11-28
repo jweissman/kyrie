@@ -7,7 +7,7 @@ Module gaunt "A Winter in Carth" {
   // a spade before the thaw; his wife sits up with him. Dowsie, who is nine, has a cough. The house is dark, because a
   // flame is a fire.
   Entity carth_vigil: group "the Carth vigil".
-  Relation vigilEnded(group). Relation vigilBroken(group). Relation vigilReleased(group). Relation vigilKept(group).
+  Relation vigilEnded(group). Relation vigilBroken(group). Relation vigilReleased(group).
   Query vigilOn() means not vigilEnded(carth_vigil).
   Measure vigilNight(group).
   Initially Set vigilNight(carth_vigil) to 23.
@@ -123,7 +123,7 @@ Module gaunt "A Winter in Carth" {
   }
 
   // ── The night ─────────────────────────────────────────────────────────────────────────────────────────────────────
-  Relation coughHeard(group). Relation grannyGone(group). Relation feverTold(group). Relation hernGave(group).
+  Relation coughHeard(group). Relation grannyGone(group).
   Rule night_cough at house_place when carthNight() and at(party, house_place) and hour(clock) >= 21 and not coughHeard(party) and not state(hearth, ablaze)
     says "In the box-bed the child's cough changes. It has been a dry cough, a little bark, like a fox. Now it has something in it that rattles, and after each one there is a breath that goes in too high. Annis Scaife gets up in the dark and you hear her sit down on the bed. Nobody says anything." { Assert coughHeard(party). }
   Rule night_cough_lit at house_place when carthNight() and at(party, house_place) and hour(clock) >= 21 and not coughHeard(party) and state(hearth, ablaze)
@@ -134,13 +134,12 @@ Module gaunt "A Winter in Carth" {
     says "The rocking-chair creaks, and stops. The old woman gets up, and you hear her feel her way along the wall, and the byre door, and her voice through it, quite ordinary: 'There you are, Ralph. It's cold. Shift up.'" { Assert spread(granny_told). }
   Entity granny_told: fact "the old woman to the byre".
   Rule fever_comes when carthNight() and hour(clock) >= 0 and hour(clock) < 6 and not dowsieSafe(dowsie) and not dowsieBurning(dowsie) { Assert dowsieBurning(dowsie). }
-  Rule fever_told at house_place when dowsieBurning(dowsie) and at(party, house_place) and carthNight() and not feverTold(party)
-    says "Past midnight the child stops coughing, which is worse. Annis says her name, sharply, and the child answers, but in a voice that is somewhere else, talking about the Minster and a stone man, and laughing. You can feel the heat of her from where you sit against the wall. Will Scaife stands up in the dark. You hear the billhook laid down on the settle, very carefully, as if it might wake somebody." { Assert feverTold(party). }
+  Rule fever_told at house_place when dowsieBurning(dowsie) and at(party, house_place) and carthNight() once
+    says "Past midnight the child stops coughing, which is worse. Annis says her name, sharply, and the child answers, but in a voice that is somewhere else, talking about the Minster and a stone man, and laughing. You can feel the heat of her from where you sit against the wall. Will Scaife stands up in the dark. You hear the billhook laid down on the settle, very carefully, as if it might wake somebody." { }
   // At two, if nothing has been done for the child, Hern does it: he takes off his coat, which is the only warm thing he
   // has, and gets into the box-bed with her, and holds her, and is cold all night.
-  Rule hern_gives at house_place when carthNight() and hour(clock) >= 2 and hour(clock) < 6 and not dowsieSafe(dowsie) and at(hern, house_place) and not hernGave(hern)
-    says "In the dark Hern gets up. You hear him take off his coat, the frieze coat that is the only warm thing he has, and you hear Annis begin to say something and Hern say, 'Hush. I've done forty nights cold for worse people than her.' The box-bed creaks. 'Shift up, chick. I've done this before. I'm the best there is at it, ask anybody in the Row.' The child laughs, a cracked small laugh, and then coughs, and then is quiet; and for the rest of the night you hear his breathing, and hers, and his is the worse." {
-    Assert hernGave(hern). Assert dowsieSafe(dowsie). Assert hernFailing(hern). Assert hernCoat(hern). Retract dowsieBurning(dowsie). }
+  Rule hern_gives at house_place when carthNight() and hour(clock) >= 2 and hour(clock) < 6 and not dowsieSafe(dowsie) and at(hern, house_place) once
+    says "In the dark Hern gets up. You hear him take off his coat, the frieze coat that is the only warm thing he has, and you hear Annis begin to say something and Hern say, 'Hush. I've done forty nights cold for worse people than her.' The box-bed creaks. 'Shift up, chick. I've done this before. I'm the best there is at it, ask anybody in the Row.' The child laughs, a cracked small laugh, and then coughs, and then is quiet; and for the rest of the night you hear his breathing, and hers, and his is the worse." { Assert dowsieSafe(dowsie). Assert hernFailing(hern). Assert hernCoat(hern). Retract dowsieBurning(dowsie). }
 
   // What can be done. In the dark a hearth is felt for, not looked at; what is done here is done by hand.
   Action light_hearth(actor: group, site: place) "Strike a light from the tinderbox on the mantel and light the peat on the hearth" {
@@ -301,7 +300,7 @@ Module gaunt "A Winter in Carth" {
   Relation morningDue(group).
   Rule child_dies when morningDue(carth_vigil) and not dowsieSafe(dowsie) and not dowsieDead(dowsie) { Assert dowsieDead(dowsie). }
   Rule granny_cold when morningDue(carth_vigil) and not grannyIn(carth_vigil) and not grannyCold(carth_vigil) { Assert grannyCold(carth_vigil). }
-  Rule kept_tonight when morningDue(carth_vigil) and vigilOn() and not vigilKept(carth_vigil) { Assert vigilKept(carth_vigil). Increase vigilNight(carth_vigil) by 1. }
+  Rule kept_tonight when morningDue(carth_vigil) and vigilOn() once { Increase vigilNight(carth_vigil) by 1. }
   Rule morning_byre within carth when morningDue(carth_vigil) and atCarth() and dowsieSafe(dowsie) and byreFire(carth_vigil) and not hernCoat(hern) and not spread(morning_told)
     says "Morning comes grey through the cracks of the byre door. The fire in the old pit is down to one red eye. The child is asleep in the straw between the calf and her father, cool, with her mouth open; Annis asleep sitting up against the hurdle; the old woman asleep on her stool with her hand on the sheet. Will is the first up. He scatters the ash of the fire-pit with his boot, and goes out to dig. Snow has stopped in the night; it lies to the knee in the yard, and the light off it is so white after the dark that it hurts." { Assert spread(morning_told). }
   Rule morning_child_well within carth when morningDue(carth_vigil) and atCarth() and dowsieSafe(dowsie) and not byreFire(carth_vigil) and not hernCoat(hern) and not spread(morning_told)

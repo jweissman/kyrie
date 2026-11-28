@@ -92,8 +92,7 @@ Module skeel "Fair Weather" {
   Rule dog_to_court when dogWithNye(admiral) and at(nye, net_loft) and not at(admiral, net_loft) { Retract at(admiral, bothy). Assert at(admiral, net_loft). }
   Rule dog_follows_nye when dogWithNye(admiral) and following(nye, party) and not following(admiral, party) { Assert following(admiral, party). }
   // In Skeel before the Court, a boy off the wreck is noticed.
-  Rule nye_noticed at fore_street when following(nye, party) and within(party, skeel) and not courtBegun(reach) and not nyeSeen(nye) says "On Fore Street a woman at a door sees the boy with the bandaged head, and looks, and looks again, and goes in fast. By the time you are at the end of the street there are faces at every window, and a man running down the Drang toward the quay." { Assert nyeSeen(nye). }
-  Relation nyeSeen(group).
+  Rule nye_noticed at fore_street when following(nye, party) and within(party, skeel) and not courtBegun(reach) once says "On Fore Street a woman at a door sees the boy with the bandaged head, and looks, and looks again, and goes in fast. By the time you are at the end of the street there are faces at every window, and a man running down the Drang toward the quay." { }
 
   // ── Morva's letter ────────────────────────────────────────────────────────────────────────────────────────────────
   // Nothing to do with the wreck, except that the Constancy carried the mail. Ewan cannot read.

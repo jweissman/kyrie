@@ -346,9 +346,8 @@ Module ombra "The Book of Faces" {
     On success { Assert ch_name_cried(actor). Assert ch_ansel_trusts(actor). }
     Result "You go up three steps, to where you can be seen, and say it as loud as you can: EDRIC SALT, CHANDLER, OF WENNICK. It goes out over the steps like a coin dropped in a well and every masked head turns, because every one of them has been told since birth what is done to a name in a square, and has just heard one cried for nothing. A woman in a Cockle's domino puts her hand to her mouth. A Heron-cowled clerk sits down on the step where he is. Nobody does anything. After a moment the verger, inside, rings the one small bell he rings for the Novena, once. Then everyone goes on.".
   }
-  Rule ch_cry_heat when ch_name_cried(party) and masked(party) and not ch_heat_noted(party) says "A domino of the Watch has come up the steps, and stands looking at you, and writes something, and goes away. A name said aloud by a masked face is a name said aloud, and the Watch has no way to tell a stranger's from a neighbour's. It will count it." {
-    Increase heat(party) by 1. Assert ch_heat_noted(party). }
-  Relation ch_heat_noted(group).
+  Rule ch_cry_heat when ch_name_cried(party) and masked(party) once says "A domino of the Watch has come up the steps, and stands looking at you, and writes something, and goes away. A name said aloud by a masked face is a name said aloud, and the Watch has no way to tell a stranger's from a neighbour's. It will count it." {
+    Increase heat(party) by 1. }
   Observe ch_candle_steps at chapel_steps when ch_name_cried(party) and privateHours() "On the lowest step, in a saucer, a taper burns for Edric Salt; and another has been lit from it beside it. Nobody is there. The rain has not got them out.".
   Observe ch_candle_nave at nave when ch_name_cried(party) and publicHours() "Someone has hung a plain oval of unpainted wood on the wall of the nave, among the rest, with a ribbon on it, and written nothing on it at all.".
 

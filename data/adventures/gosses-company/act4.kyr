@@ -12,7 +12,7 @@ Module pentrice "Gosse's Company" {
   Relation disguiseHad(group). Relation keyCopied(group). Relation clerkLured(place).
   Relation boxOpened(group). Relation noteTaken(group). Relation noteBurned(group). Relation noteReturned(group).
   Relation caughtInCounting(group). Relation heistOver(place). Relation raskCharmed(group).
-  Relation openingNight(place). Relation pomfretBack(place). Relation pomfretArrived(place).
+  Relation openingNight(place). Relation pomfretBack(place).
   Measure openingDay(place). Measure alarm(place).
   Chapter ch_note "The Note" when wickGranted(rierdan) and not heistOver(rierdan) "The Wick has a roof, a stage and a lease, and the lease has a clause. It opens on the third evening after the grant, at seven; Master Mauger sits in Lord Rask's box until nine; at ten the doors shut and whatever the company has done, or not done, is done. Master Mauger is fond of the company. He sends flowers.".
 
@@ -197,8 +197,8 @@ Module pentrice "Gosse's Company" {
   Milestone m_note "got the note back" worth 400 when noteTaken(party).
   Milestone m_noted "had the note gone, and nothing to show for it" worth 150 when noteGone(rierdan).
   Rule pomfret_walks when openingNight(rierdan) and not pomfretBack(rierdan) and (hour(clock) >= 21 or (not pomfretLocked(rierdan) and hour(clock) >= 20)) { Assert pomfretBack(rierdan). }
-  Rule pomfret_arrives when openingNight(rierdan) and pomfretBack(rierdan) and not pomfretArrived(rierdan) and at(party, crake_room)
-    says "Footsteps on the counting-room stair, unhurried, the footsteps of the owner of the house. A voice says, to somebody, 'I do hope nobody has been at my papers.'" { Assert pomfretArrived(rierdan). Increase alarm(rierdan) by 2. }
+  Rule pomfret_arrives when openingNight(rierdan) and pomfretBack(rierdan) and at(party, crake_room) once
+    says "Footsteps on the counting-room stair, unhurried, the footsteps of the owner of the house. A voice says, to somebody, 'I do hope nobody has been at my papers.'" { Increase alarm(rierdan) by 2. }
   Observe dorcas_plan_note near dorcas when planDorcas(party) and openingNight(rierdan) "Dorcas has the gown on. She has the look of a woman who has been told she is the only plan, and has agreed to be.".
   Observe wick_clock at lant_ward when wickGranted(rierdan) and not openingNight(rierdan) and not heistOver(rierdan) "Hepzibah has chalked it on the wardrobe door, in the hard pencil's capitals: OPENING THE THIRD EVENING, AT SEVEN. MAUGER IN RASK'S BOX TILL NINE. DOORS SHUT AT TEN. Under it, smaller: Whoever is in the counting-room at nine is a burglar.".
   Observe box_hint at crake_room when inCounting(party) and not boxOpened(party) and not holding(party, key_kind) and not clerkLured(rierdan) "The strong-box is a good one, with a lock as big as a fist. It wants a key, or hands that know locks. Mistress Pardew, they say, keeps a mould for the truthful.".
@@ -208,9 +208,8 @@ Module pentrice "Gosse's Company" {
     On success { Increase alarm(rierdan) by 1. }
     Result "It does not open. It is a Coin-tower box with a lock the size of a man's fist, and you have neither Pardew's wax key nor the hands for it nor the clerk's own forgetfulness. The tumbler does not even turn. A floor creaks somewhere overhead, in the way of a house that has heard a lock tried.".
   }
-  Rule coat_seen_costs when coatSeen(rierdan) and openingNight(rierdan) and at(party, crake_room) and not coatPaid(rierdan)
-    says "The night porter has been looking at you through the glass of his box, and at the left cuff of your coat. He goes up the street door's three steps, and down, and up again." { Assert coatPaid(rierdan). Increase alarm(rierdan) by 1. }
-  Relation coatPaid(place).
+  Rule coat_seen_costs when coatSeen(rierdan) and openingNight(rierdan) and at(party, crake_room) once
+    says "The night porter has been looking at you through the glass of his box, and at the left cuff of your coat. He goes up the street door's three steps, and down, and up again." { Increase alarm(rierdan) by 1. }
   Rule light_favour when openingNight(rierdan) and lightLit(rierdan) and not lightLeft(rierdan) and not lightPaid(rierdan) { Assert lightPaid(rierdan). Decrease alarm(rierdan) by 1 or to nothing. }
   Rule light_cost when openingNight(rierdan) and lightLeft(rierdan) and not lightPaid(rierdan) { Assert lightPaid(rierdan). Increase alarm(rierdan) by 1. }
   Relation lightPaid(place).

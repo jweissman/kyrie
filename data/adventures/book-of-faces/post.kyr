@@ -543,8 +543,7 @@ Module ombra "The Book of Faces" {
     Result "Mabel knocks a whole table of the morning's returns on the floor, with a cry of such perfect, practised clerkly dismay that every Crow in the room turns to look at it, including the Postmaster. You are on your knees among the letters in the one place in the room where nobody is looking. When you stand up you have a parcel the size of a breadboard under your cloak, and Mabel has not looked at you once.".
     Otherwise "Mabel drops the table, and the clerks turn, and Pell, at the Postmaster's elbow, does not: he is looking at you. He does not say anything. The Crow with the sack takes it to the fire before you can reach it, and Mabel sinks to her knees among the letters, and does not look at you.".
   }
-  Rule ps_pell_saw_it within post_office when ps_snatched(party) and not ps_pell_robbed_told(party) says "Tomas Pell, at the Postmaster's elbow, closes his eyes as you go, the way a man does when someone has lifted a weight off his back and he has not yet found out whether he can stand." { Assert ps_pell_robbed_told(party). }
-  Relation ps_pell_robbed_told(group).
+  Rule ps_pell_saw_it within post_office when ps_snatched(party) once says "Tomas Pell, at the Postmaster's elbow, closes his eyes as you go, the way a man does when someone has lifted a weight off his back and he has not yet found out whether he can stand." { }
 
   // ══ TOMAS PELL ════════════════════════════════════════════════════════════════════════════════════════════════════
   // The Clerk of the Book, hiding at the Office's counter in a Crow and a false name. He will not give the Book up to

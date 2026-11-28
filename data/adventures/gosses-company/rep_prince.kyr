@@ -48,7 +48,7 @@ Module pentrice "Gosse's Company" {
   Relation e3Burned(place). Relation e3Kept(place). Relation e3Seized(place). Relation e3Mixed(place). Relation e3Delivered(place).
   Relation e3Grave(place). Relation e3Escape(place). Relation e3Misdelivered(place). Relation e3Done(place).
   Relation x1(place). Relation x2(place). Relation x3(place). Relation x1c(place). Relation x2c(place). Relation x3c(place).
-  Relation tiernanTrust(group). Relation tiernanScorn(group). Relation tiernanLonely(group). Relation e3PrinceAlong(place). Relation swaleHand(group). Relation swaleVain(group).
+  Relation tiernanTrust(group). Relation tiernanScorn(group). Relation tiernanLonely(group). Relation swaleHand(group). Relation swaleVain(group).
   Measure harm(place). Measure e3X1At(place). Measure e3X2At(place). Measure e3X3At(place). Measure e3LockedAt(place). Measure e3Start(place).
 
   Person tiernan "Prince Tiernan" at hm_study {
@@ -264,11 +264,9 @@ Module pentrice "Gosse's Company" {
   Observe e3_mix_told at hm_inn when e3Mixed(rierdan) and not e3Done(rierdan) "In the grey of the morning Jem Pudding picks up every parcel in the room, humming, and puts them in the Orlay basket. The Margrave's letter is among them. So is Hepzibah's laundry list. And a love-poem of Kit's, the one he did not mean anyone to read. By the time anyone counts, the basket is on a carrier's cart and the cart is on the road.".
   Observe e3_mix_safe_told at hm_inn when e3MixRolled(rierdan) and not e3Mixed(rierdan) and not e3Done(rierdan) "In the grey of the morning Jem Pudding goes round the room with the Orlay basket, humming, and gathers every parcel but the one you are sitting on.".
   Hazard road_cutpurse "The Orlay road at night" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
-  Rule rp_road_night at hm_road when e3Letter(rierdan) and at(party, hm_road) and not e3Robbed(rierdan) and (hour(clock) >= 21 or hour(clock) < 5) and dice(clock) <= 9
-    says "Two men step out of the hedge with the sort of cudgels that are carried for effect, and mean it." {
-    Assert e3Robbed(rierdan). Assert strikes(road_cutpurse, party). }
-  Relation e3Robbed(place).
-  Rule rp_to_orlay when e3Letter(rierdan) and at(party, or_gate) and not e3PrinceAlong(rierdan) { Assert e3PrinceAlong(rierdan). Assert at(tiernan, or_gate). Assert at(spargo, or_gate). Assert at(quillan, or_gate). }
+  Rule rp_road_night at hm_road when e3Letter(rierdan) and at(party, hm_road) and (hour(clock) >= 21 or hour(clock) < 5) and dice(clock) <= 9 once
+    says "Two men step out of the hedge with the sort of cudgels that are carried for effect, and mean it." { Assert strikes(road_cutpurse, party). }
+  Rule rp_to_orlay when e3Letter(rierdan) and at(party, or_gate) once { Assert at(tiernan, or_gate). Assert at(spargo, or_gate). Assert at(quillan, or_gate). }
 
   // At Orlay: what the Margravine does with what she is handed. Five shapes of arrival.
   Action confront_margrave(actor: group, site: place) "Lay the Margrave's own letter, sealed, on the table before him in front of the court" {

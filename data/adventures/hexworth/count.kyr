@@ -4,7 +4,7 @@ Module hexworth "A Voice for Hexworth" {
   // the Hierophant of the Blank, who comes to the moor town to teach that the twelfth place is owed. Hexworth's own
   // story (a bell for the cutters on the Edge) is untouched: she wants the bell for the Ash's count, and the town
   // decides.
-  Relation hxCoinFound(group). Relation hxCongregation(group). Relation hxRegisterFound(group).
+  Relation hxCoinFound(group). Relation hxRegisterFound(group).
   Relation hxHierophantGone(group). Relation hxOathGift(group). Relation hxBoardBurned(group).
   Discovery hx_register_known "The Hierophant keeps a register of the cutters lost on the Edge: each one marked owed, not dead.".
 
@@ -42,8 +42,7 @@ Module hexworth "A Voice for Hexworth" {
     Warns "Four in undyed wool stand up from the back pews. Two of them carry short swords under the wool; two carry peat-spades.".
   }
   Initially Assert serves(hx_blank_bearers, hx_hierophant).
-  Rule hx_congregation_gathers when at(hx_hierophant, nave) and not hxCongregation(party) and not hxHierophantGone(party) {
-    Assert hxCongregation(party). Assert at(hx_blank_bearers, nave).
+  Rule hx_congregation_gathers when at(hx_hierophant, nave) and not hxHierophantGone(party) once { Assert at(hx_blank_bearers, nave).
   }
   Action hx_pew_box(actor: group, site: place) "Lift the seat of the Hierophant's pew" {
     Requires able(actor) and company(actor) and at(actor, site) and at(hx_hierophant, site) and at(actor, nave)

@@ -382,8 +382,7 @@ Module hessel "The Banns at Hessel" {
     Result "Mrs Brannagh is waiting at the foot of the back stair with Celia's boots and a cloak and a basket with bread in it. She does not say anything. She does up the cloak's hooks herself, all the way to the chin, and kisses the girl on the forehead, and opens the kitchen door. 'Go on,' she says. 'Go on. He'll have it from me, not you.' Up the area steps, into the open air, and Celia stops on the pavement and breathes, and breathes, and puts her hand up against the sky as if it were a ceiling. 'It smells of grass,' she says. You take her up to the Circus, where Mrs Cherrett looks at the girl in the fur cap and says, 'Well, you'll want feeding,' and does not ask a single question.".
   }
   Relation celiaTaken(group).
-  Rule gervase_bereft when celiaTaken(celia) and not carthReunited(carth) and not gervaseBereft(gervase) and hour(clock) >= 7 { Assert gervaseBereft(gervase). }
-  Relation gervaseBereft(group).
+  Rule gervase_bereft when celiaTaken(celia) and not carthReunited(carth) and hour(clock) >= 7 once { }
   Rule celia_lodges when celiaOut(celia) and not carthReunited(carth) and not at(celia, cherrett_parlour) and not atBall(celia) and not celiaAway(celia) and not following(celia, party) and not travelsWith(celia, party) { Assert at(celia, cherrett_parlour). }
   Rule celia_home when carthReunited(carth) and carthOpened(carth) and not at(celia, carth_drawing) and not atBall(celia) and not celiaAway(celia) and not following(celia, party) and not travelsWith(celia, party) { Assert at(celia, carth_drawing). }
   // Taken to her mother, by day.

@@ -128,10 +128,8 @@ Module hhg "The House That Grows" {
   Discovery kezu_dreams_house "Kezu dreams the house every night since she opened the door: a hallway of many doors, and someone knocking at the front one, wrong. Last night she was walking toward it in her sleep.".
   // Not "owned by kezu": the shared rule would have her see it while asleep, and turn on her own student for ever.
   Item kezu_cup "a cracked orange-glass cup, child-sized" is dreg at kezu_bed.
-  Rule kezu_misses_cup when carries(party, kezu_cup) and state(kezu, waking) and together(kezu, party) and not askedBack(kezu)
-    says "Kezu sees the cup in your hands, and goes very still. 'Put it back,' she says. 'Please. Where it was. I don't want it, and I don't want it gone.'" {
-    Assert askedBack(kezu). }
-  Relation askedBack(group).
+  Rule kezu_misses_cup when carries(party, kezu_cup) and state(kezu, waking) and together(kezu, party) once
+    says "Kezu sees the cup in your hands, and goes very still. 'Put it back,' she says. 'Please. Where it was. I don't want it, and I don't want it gone.'" { }
   Initially Assert seventhDreg(kezu_cup).
   Observe cup_seen at kezu_bed as feature when at(kezu_cup, kezu_bed) "On the floor by the bed stands a small cup of orange glass, the right size for a child, with a crack in the rim." teaches kezu_cup_seen.
   Discovery kezu_cup_seen "By Kezu's bed stands a child-sized cup of orange glass with a crack in its rim, a dreg that came the night she opened the door.".

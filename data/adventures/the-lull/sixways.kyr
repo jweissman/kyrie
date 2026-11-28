@@ -213,9 +213,8 @@ Module lull "The Lull" {
     Says "Simeon looks at you over his spectacles. 'The wardens would turn me back at the Tump,' he says. 'And I would stand there and let them, because I am old and I have nothing in there worth the shame of it.' He goes back to his pen. 'Ask me again if that changes.'".
   }
   // He will come with the company once there is something in the Lull worth the shame of being turned back.
-  Rule simeon_sets_out when following(simeon, party) and not simeonSetOut(simeon)
-    says "Simeon takes off the white apron, folds it, looks at it, and puts it back on. 'If I am going to be turned back at the Tump,' he says, 'I should like them to see what they are turning back. They keep the shoulder in the mornings, the wardens. After eleven they go down to the Green to fine people for enjoying themselves.'" { Assert simeonSetOut(simeon). }
-  Relation simeonSetOut(group).
+  Rule simeon_sets_out when following(simeon, party) once
+    says "Simeon takes off the white apron, folds it, looks at it, and puts it back on. 'If I am going to be turned back at the Tump,' he says, 'I should like them to see what they are turning back. They keep the shoulder in the mornings, the wardens. After eleven they go down to the Green to fine people for enjoying themselves.'" { }
   Topic simeon_travel_lull with simeon "Ask Simeon what he makes of the Lull, now he is back" when inLull(party) and lullOpen() and following(simeon, party) once {
     Says "Simeon has stopped in the road and is looking at the Strike Post on the Tump with his mouth a little open. 'It's the same,' he says. 'It's the same morning. The same birds.' He wipes his eyes, without embarrassment. 'Twenty years out there, and in here they've had three. The Pryce boy will be Chief Warden. The Lindsell girl will be grown.' He sniffs. 'I am going to be very rude to a great many people.'".
   }

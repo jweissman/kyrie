@@ -1,7 +1,7 @@
 Module quittance "Quittance" {
   Description "The Great Tithe: the Cinder Ward on Reckoning night, six men with oil and a cart, and five ways the night can go that are not the fire. And the Phoenix's wardens, who come for a company that has made an enemy of the Chief Underwriter.".
 
-  Relation titheStopped(group). Relation titheEvacuated(group). Relation tithePaused(group). Relation wardensSent(group). Relation wardensPaid(group).
+  Relation titheStopped(group). Relation titheEvacuated(group). Relation wardensPaid(group).
 
   // ── The burners ─────────────────────────────────────────────────────────────────────────────────────────
   Person tithe_burners "the Tithe men" at skelter_room {
@@ -20,7 +20,7 @@ Module quittance "Quittance" {
   Observe tithe_men_seen at cinder_ward when at(tithe_burners, cinder_ward) and not titheStopped(city) and not burned(cinder_ward) "A handcart stands at the foot of the black chimney with six men round it in the dark, waiting for a clock. The oil-cans are the sort that are sold for lamps, and there are a great many of them. All round the Ward the windows are lit, and nobody has gone to bed.".
   Observe tithe_stopped_scene at cinder_ward when titheStopped(city) and not burned(cinder_ward) "The Ward is lit and standing. A handcart lies on its side in a pool of lamp-oil that a boy is carefully, one handful at a time, fencing off with ash.".
   // The Great Tithe stopped, by whichever hand, is one the burn does not happen to.
-  Rule tithe_burn_checks when watch(clock) >= 1248 and titheStopped(city) and not tithePaused(city) { Assert tithePaused(city). }
+  Rule tithe_burn_checks when watch(clock) >= 1248 and titheStopped(city) once { }
 
   // ── Five ways round it ──────────────────────────────────────────────────────────────────────────────────
   Action evacuate_ward(actor: group, site: place) "Call the Ward out of its houses, street by street, and stand it on the Cinderwall" {
@@ -65,7 +65,7 @@ Module quittance "Quittance" {
     Pleads "'You'll not tell Ottoline,' says the sergeant, sitting down on the kerb. 'She taught my daughter to read.'".
     Refuge nowhere.
   }
-  Rule wardens_sent when prewittHardened(party) and not wardensSent(party) and hour(clock) >= 8 and hour(clock) < 18 { Assert wardensSent(party). Assert at(wardens, row_street). }
+  Rule wardens_sent when prewittHardened(party) and hour(clock) >= 8 and hour(clock) < 18 once { Assert at(wardens, row_street). }
   Action pay_the_wardens(actor: group, site: place) "Pay the wardens' fee for the warrant's inconvenience, and ask them to lose it (12 coin)" {
     Speaker wardens.
     Requires able(actor) and company(actor) and at(actor, site) and at(wardens, site) and quantity(actor, gold) >= 12 and not wardensPaid(actor).

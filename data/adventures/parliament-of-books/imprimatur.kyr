@@ -54,10 +54,8 @@ Module calamy "A Parliament of Books" {
   Rule almanacks_cry at ashpit when burningNow() and not burningSeen(party)
     says "As the first almanack goes into the brazier there is a sound: not from the fire, but from everywhere, faint and thin and all at once, from every kitchen round the Close, from the Imprimatur's own windows, from the Lamb across the river for all you know. A cry. Then another as the second goes in. The crowd shifts. Somebody laughs, the wrong way. Hester Rhule's hand does not stop." {
     Assert burningSeen(party). }
-  Rule almanack_hurt_pocket when burningNow() and carries(party, ?c) and itemKind(?c, almanack_copy) and at(party, ashpit) and not hurtInPocket(party)
-    says "In your pocket the almanack makes a sound you will not forget, a thin dry shriek, as if a page were being torn slowly; and then another, as the next goes in." {
-    Assert hurtInPocket(party). }
-  Relation hurtInPocket(group).
+  Rule almanack_hurt_pocket when burningNow() and carries(party, ?c) and itemKind(?c, almanack_copy) and at(party, ashpit) once
+    says "In your pocket the almanack makes a sound you will not forget, a thin dry shriek, as if a page were being torn slowly; and then another, as the next goes in." { }
   Topic rhule_heard with rhule "Ask Hester Rhule what she hears when the almanacks go into the fire" when burningSeen(actor) and not heardCry(rhule) once {
     Says "Rhule is quiet for a long moment. 'The glue,' she says. 'Doble's glue, boiling in the spines. It whistles.' She looks at her hands. 'It does not whistle in the Hithe. It does not whistle in my kitchen, across the Close, with the window shut.' Another silence. 'I hear it. Every Thursday I hear it from my kitchen, at night, after. The almanack on the nail, crying out when nobody's burning anything, as if it were remembering.' She looks up. 'I have told myself it is the glue for eight weeks. You are the first person who has asked.'".
     On discuss { Assert heardCry(rhule). Increase doubt(rhule) by 1. }

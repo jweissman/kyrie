@@ -91,7 +91,7 @@ Module wrayford "The Third Night" {
   Relation boatCrossed(place).
 
   // ── Burial ────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Relation buriedByNight(place). Relation buriedLawfully(place). Relation ritesAtGrave(place).
+  Relation buriedByNight(place). Relation buriedLawfully(place).
   Action bury(actor: group, body: entity, site: place) "Lay {body} in the earth, and fill the grave" {
     Description "Half an hour, with the spade, when the grave is dug.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, wades_acre) and deadBody(body) and at(body, wades_acre)
@@ -111,7 +111,7 @@ Module wrayford "The Third Night" {
   Rule dead_found when deadBody(?b) and not buried(?b) and not borne(?b) and not inCart(?b) and state(rail, cut) and not releaseUnderway(wray) and hour(clock) >= 8
     and hour(clock) < 20 and at(?b, ?p) and not inLiberty(?p) and not at(?b, limbo) and not at(?b, reeve_yard) says "A constable's boy tells it in the Market, importantly: the reeve's men found {?b} in the morning where he had been left, and carried him up to the Guildhall yard under a sheet, to wait for the captain." {
     Assert at(?b, reeve_yard). }
-  Rule grave_rites at wades_acre when buriedByNight(wray) and capable(party, rites) and not ritesAtGrave(wray) says "Over the three new graves, in the dark, you say the office of the dead, the old words, all of them. It is the first time they have been said for these three, and the river says something under them." { Assert ritesAtGrave(wray). }
+  Rule grave_rites at wades_acre when buriedByNight(wray) and capable(party, rites) once says "Over the three new graves, in the dark, you say the office of the dead, the old words, all of them. It is the first time they have been said for these three, and the river says something under them." { }
   Rule wat_coat_left when buriedByNight(wray) and homecomer(party) and not coatGiven(maudie) { Assert coatGiven(maudie). }
   Measure buriedOn(place). Relation burialDated(place).
   Rule burial_dated when buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead) and not burialDated(wray) { Assert burialDated(wray). Set buriedOn(wray) to dayN(wray). }

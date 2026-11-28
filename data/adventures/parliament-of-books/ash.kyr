@@ -203,10 +203,8 @@ Module calamy "A Parliament of Books" {
 
   // ── What the Ash does at the Kindling, if it is let. ──
   Query ashYear() means almanacksBurned(ashpit) and not indexEnded(index) and not sealed(fire_free).
-  Rule ash_comes when kindlingDone(ashpit) and ashYear() and not ashCame(ashpit) and day(clock) >= 10
-    says "The smoke of the Kindling does not go up. All night it lies over Calamy like a fog, grey, faintly warm, smelling of a snuffed wick; and in it, if you stand still, you can hear whispering, a great many voices saying the same few words. In the morning the fog has gone into the houses. There are words missing. A will in Orchard Walk has a blank where the heir was. The Pleas in the Court of Pleas have a gap where the Sixth Plea was, cut very clean. Children on the bridge skip to the Kindling rhyme and cannot remember the third line. Something is going through Calamy with a knife, carefully, a little every night." {
-    Assert ashCame(ashpit). }
-  Relation ashCame(place).
+  Rule ash_comes when kindlingDone(ashpit) and ashYear() and day(clock) >= 10 once
+    says "The smoke of the Kindling does not go up. All night it lies over Calamy like a fog, grey, faintly warm, smelling of a snuffed wick; and in it, if you stand still, you can hear whispering, a great many voices saying the same few words. In the morning the fog has gone into the houses. There are words missing. A will in Orchard Walk has a blank where the heir was. The Pleas in the Court of Pleas have a gap where the Sixth Plea was, cut very clean. Children on the bridge skip to the Kindling rhyme and cannot remember the third line. Something is going through Calamy with a knife, carefully, a little every night." { }
   Observe after_ash_lamb at taproom when after() and ashYear() "On the nail by the chimney the new almanack hangs silent. Moll Garrow is standing in front of the board over the bar with a piece of chalk, trying to remember what it said under THE LAMB AND LANTERN. There is a clean blank there.".
   Observe after_ash_imp at imp_office when after() and ashYear() "The great framed INDEX OF BOOKS REFUSED is longer this morning than it was last night. Nobody has added to it. The clerks are not looking at it.".
   Observe after_index_read at reading_room when after() and indexRead(index) "In a low drawer of the Catalogue, newly labelled in a fine black hand: PARDOE, R. THE IMPRIMATUR OF CALAMY, A HISTORY, WITH AN INDEX. Entered.".

@@ -5,13 +5,13 @@ Module tallow "Tallow Deep" {
   // defeat needs only neglect.
   Relation lcWarBegun(group). Relation lcWarEnded(group). Relation lcRallied(group). Relation lcHostCame(group).
   Relation lcAshBroken(group). Relation lcAshTriumph(group). Relation lcLedgerRead(group).
-  Relation lcAshRecon(group). Relation lcWestRecon(group). Relation lcHostQuick(group).
+  Relation lcAshRecon(group). Relation lcWestRecon(group).
   Measure lcAshScore(group). Measure lcWestScore(group). Measure lcMarches(group). Measure lcWarDue(group).
   Measure lcHostDue(group). Measure lcTitheDue(group).
-  Relation lcAshMerren(group). Relation lcAshLeak(group). Relation lcAshSold(group). Relation lcAshFed(group).
+  Relation lcAshLeak(group). Relation lcAshSold(group). Relation lcAshFed(group).
   Relation lcAshBank(group). Relation lcAshGuard(group). Relation lcAshTerms(group).
   Relation lcWestCrew(group). Relation lcWestBank(group). Relation lcWestGuard(group). Relation lcWestKin(group).
-  Relation lcWestCell(group). Relation lcWestTurned(group). Relation lcWestFerry(group). Relation lcWestHost(group).
+  Relation lcWestTurned(group). Relation lcWestHost(group).
   Discovery lc_war_known "The war between the Mere and the Calx is counted in eight marches.".
 
   Rule lc_war_begins when lcMerrenCounted(party) and not lcWarBegun(party)
@@ -19,7 +19,7 @@ Module tallow "Tallow Deep" {
     Assert lcWarBegun(party). Set lcMarches(party) to 5. Set lcWarDue(party) to watch(clock) + 288.
   }
 
-  Rule lc_ash_merren_on when lcMerrenCounted(party) and not lcAshMerren(party) { Assert lcAshMerren(party). Increase lcAshScore(party) by 1. }
+  Rule lc_ash_merren_on when lcMerrenCounted(party) once { Increase lcAshScore(party) by 1. }
   Rule lc_ash_leak_on when at(lc_merren_reflected, taproom) and able(lc_merren_reflected) and not lcReflectionTurned(party)
     and not lcAshLeak(party) { Assert lcAshLeak(party). Increase lcAshScore(party) by 1. }
   Rule lc_ash_leak_off when lcAshLeak(party) and (not at(lc_merren_reflected, taproom) or not able(lc_merren_reflected)
@@ -43,10 +43,10 @@ Module tallow "Tallow Deep" {
   Rule lc_west_guard_on when lcVanguardArrived(party) and (not able(lc_vanguard) or routed(lc_vanguard))
     and not lcWestGuard(party) { Assert lcWestGuard(party). Increase lcWestScore(party) by 1. }
   Rule lc_west_kin_on when lcFactorRefused(party) and not lcWestKin(party) { Assert lcWestKin(party). Increase lcWestScore(party) by 1. }
-  Rule lc_west_cell_on when (lcCellLeft(party) or lcCellDefied(party)) and not lcWestCell(party)
-    { Assert lcWestCell(party). Increase lcWestScore(party) by 1. }
+  Rule lc_west_cell_on when (lcCellLeft(party) or lcCellDefied(party)) once
+    { Increase lcWestScore(party) by 1. }
   Rule lc_west_turned_on when lcReflectionTurned(party) and not lcWestTurned(party) { Assert lcWestTurned(party). Increase lcWestScore(party) by 1. }
-  Rule lc_west_ferry_on when lcFerrymanDoubts(party) and not lcWestFerry(party) { Assert lcWestFerry(party). Increase lcWestScore(party) by 1. }
+  Rule lc_west_ferry_on when lcFerrymanDoubts(party) once { Increase lcWestScore(party) by 1. }
   Rule lc_west_host_on when lcRallied(party) and not lcWestHost(party) { Assert lcWestHost(party). Increase lcWestScore(party) by 3. }
 
   Rule lc_war_ash_turn when lcWarBegun(party) and not lcWarEnded(party) and watch(clock) >= lcWarDue(party)
@@ -91,8 +91,7 @@ Module tallow "Tallow Deep" {
     On success { Assert lcRallied(actor). Set lcHostDue(actor) to watch(clock) + 72. }
     Result "You hang the brass wheel from the gate's chain and write out Merren's count for the carrier going west: every post, every ration. The carrier reads it twice and leaves at a run.".
   }
-  Rule lc_host_quick when lcRallied(party) and not lcHostCame(party) and state(calx_gate, freed) and not lcHostQuick(party) {
-    Assert lcHostQuick(party). Decrease lcHostDue(party) by 24.
+  Rule lc_host_quick when lcRallied(party) and not lcHostCame(party) and state(calx_gate, freed) once { Decrease lcHostDue(party) by 24.
   }
   Rule lc_host_arrives when lcRallied(party) and not lcHostCame(party) and watch(clock) >= lcHostDue(party)
     says "The Rì's host comes up the lane from the west: six score on foot, carts, and a wheel banner." {

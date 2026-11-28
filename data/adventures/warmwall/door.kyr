@@ -5,7 +5,6 @@ Module warmwall "The Warm Wall" {
   Relation maudOpens(group). Relation maudWater(group). Relation droveGone(group). Relation gethinHeard(group).
   Relation songDone(group). Relation stoneHallowed(group). Relation pearSet(group). Relation lieTriedNesta(group). Relation lieTriedMaud(group).
   Relation fated(group). Relation fatedSpring(group). Relation fatedOsric(group). Relation fatedDrove(group). Relation fatedCuthwin(group). Relation fatedSong(group). Relation fatedPen(group).
-  Relation beat1(group). Relation beat2(group). Relation beat3(group). Relation beat4(group).
 
   Kind wm_pear "a dried pear" is treasure worth 1 weighing 1 described "A pear dried whole on a string, brown and hard, with a small curl of stalk.".
   Kind wm_maul "Nesta's mason's maul" like crowbar described "A short-handled maul, the head dished with use, the handle black from one pair of hands.".
@@ -23,9 +22,8 @@ Module warmwall "The Warm Wall" {
   Rule step_begins when at(osric, yard) and onStepSince() == 0 { Set onStepSince() to watch(clock). }
   Rule pen_sees at yard when at(osric, yard) and onStepSince() > 0 and not warmed(osric) once
     says "Pen has gone very still on the mounting-block with the turnip halfway. 'Oh,' he says. 'It's that time.' He keeps his voice down. 'He'll not knock. He never knocks. You'd best decide something before the drove sees him, and before she does.'" { }
-  Relation penCalled(group).
-  Rule pen_calls when at(osric, yard) and onStepSince() > 0 and not at(party, yard) and not warmed(osric) and not penCalled(party)
-    says "Somebody is running along the passage. Pen puts his head round the door, out of breath. 'He's here,' he says. 'In the yard. On the step. You'd best come, and not let on to the drove.'" { Assert penCalled(party). }
+  Rule pen_calls when at(osric, yard) and onStepSince() > 0 and not at(party, yard) and not warmed(osric) once
+    says "Somebody is running along the passage. Pen puts his head round the door, out of breath. 'He's here,' he says. 'In the yard. On the step. You'd best come, and not let on to the drove.'" { }
   Observe step_sits at yard when at(osric, yard) and watch(clock) < onStepSince() + 12 "A man sits on the step, in the hollow in the middle of it, with his hat on his knee and the sleet on his shoulders, looking at his boots.".
   Observe step_stopped at yard when at(osric, yard) and watch(clock) >= onStepSince() + 12 and watch(clock) < onStepSince() + 24 "The man on the step has stopped shivering. His hands lie open on his knees and the sleet is not melting on them.".
   Observe step_late at yard when at(osric, yard) and watch(clock) >= onStepSince() + 24 "The man on the step is leaning against the doorpost with his eyes closed, and has stopped answering when his name is said.".
@@ -83,15 +81,14 @@ Module warmwall "The Warm Wall" {
     Result "Another bucket, through the hatch.".
     Result "You fill a bucket at the copper and put it through the hatch, and a hand you cannot see takes it." when bucketsPassed() == 0.
   }
-  Rule hatch_1 when bucketsPassed() == 1 and not beat1(party)
-    says "'Mind,' says Maud Veale, to the hatch. 'It is hot.' 'I know what hot water is, Veale,' says a voice on the other side. 'Then you will know to fill the left-hand side first.' A long pause. 'Thirty-one years,' says the voice, to somebody who is not Maud, 'and she still tells me which side of a tub.'" { Assert beat1(party). }
-  Rule hatch_2 when bucketsPassed() == 2 and not beat2(party)
-    says "'He wants to know is it Maud's soap,' says Nesta's voice. 'I said it was mine.' 'It is the Hot Side's soap,' says Maud. 'The crock to the left of my kettle, which you know, because it went missing from the left of my kettle the second winter.' 'Borrowed.' 'You have had it thirty winters.' 'It is a very good soap,' says Nesta, a little unevenly." { Assert beat2(party). }
-  Rule hatch_3 when bucketsPassed() == 3 and not beat3(party)
-    says "'How does he sit?' says Maud, to the brick. A pause. 'Bent,' says Nesta. 'Like a man waiting to be told he's wrong.' 'He sat like that on the step.' Both sides of the wall are quiet. 'Thirty-one winters,' says Nesta, carefully. 'Has he been coming?' 'I have not said that,' says Maud, and the bucket goes through the hatch rather faster than the last." { Assert beat3(party). }
-  Rule hatch_4 when bucketsPassed() == 4 and not beat4(party)
-    says "'That's the tub,' says Nesta's voice, thick. 'That's a tub.' 'The left side first,' says Maud, 'so that it does not scald.' 'I did.' Neither goes away from the hatch. After a time you hear the little door closed from the Hot Side. A minute later it is opened again, a hand's width, and left." {
-    Assert beat4(party). Assert warmed(osric). Assert hatchMade(party). Assert reassured(maud). Assert reassured(nesta).
+  Rule hatch_1 when bucketsPassed() == 1 once
+    says "'Mind,' says Maud Veale, to the hatch. 'It is hot.' 'I know what hot water is, Veale,' says a voice on the other side. 'Then you will know to fill the left-hand side first.' A long pause. 'Thirty-one years,' says the voice, to somebody who is not Maud, 'and she still tells me which side of a tub.'" { }
+  Rule hatch_2 when bucketsPassed() == 2 once
+    says "'He wants to know is it Maud's soap,' says Nesta's voice. 'I said it was mine.' 'It is the Hot Side's soap,' says Maud. 'The crock to the left of my kettle, which you know, because it went missing from the left of my kettle the second winter.' 'Borrowed.' 'You have had it thirty winters.' 'It is a very good soap,' says Nesta, a little unevenly." { }
+  Rule hatch_3 when bucketsPassed() == 3 once
+    says "'How does he sit?' says Maud, to the brick. A pause. 'Bent,' says Nesta. 'Like a man waiting to be told he's wrong.' 'He sat like that on the step.' Both sides of the wall are quiet. 'Thirty-one winters,' says Nesta, carefully. 'Has he been coming?' 'I have not said that,' says Maud, and the bucket goes through the hatch rather faster than the last." { }
+  Rule hatch_4 when bucketsPassed() == 4 once
+    says "'That's the tub,' says Nesta's voice, thick. 'That's a tub.' 'The left side first,' says Maud, 'so that it does not scald.' 'I did.' Neither goes away from the hatch. After a time you hear the little door closed from the Hot Side. A minute later it is opened again, a hand's width, and left." { Assert warmed(osric). Assert hatchMade(party). Assert reassured(maud). Assert reassured(nesta).
   }
 
   Rule maud_home when at(maud, hot_wheel) and warmed(osric) and not stationed(party) and not at(party, hot_wheel) and not at(party, cold_wheel) { Assert at(maud, hot_hall). }
@@ -208,11 +205,9 @@ Module warmwall "The Warm Wall" {
     Says "'The maul,' says Nesta Thaxter. 'Yes.' She goes to the cold wheelhouse and comes back with it in both hands, and gives it to you handle first, the way one does with something that has done its work. 'Mind the pipe behind the third course. No: she'll say. She'll be here. She always was.'".
     On discuss { Give wm_maul to actor. }
   }
-  Rule wall_down when state(wall, breached) and not wallTold(party)
-    says "The first brick goes into the hot pool with a sound like a cough. 'Mind the pipe behind the third course,' says Maud Veale's voice, perfectly steady, from the hot side. 'I know where my pipe is, Veale,' says Nesta's, from the other. There is a great deal of dust. In the dust, for the first time in thirty-one winters, two women look at each other through a hole the size of a hat. 'You have got old,' says one. 'So have you, you great fool,' says the other, and neither says anything else for a long time." {
-    Assert wallTold(party). Assert reassured(maud). Assert reassured(nesta).
+  Rule wall_down when state(wall, breached) once
+    says "The first brick goes into the hot pool with a sound like a cough. 'Mind the pipe behind the third course,' says Maud Veale's voice, perfectly steady, from the hot side. 'I know where my pipe is, Veale,' says Nesta's, from the other. There is a great deal of dust. In the dust, for the first time in thirty-one winters, two women look at each other through a hole the size of a hat. 'You have got old,' says one. 'So have you, you great fool,' says the other, and neither says anything else for a long time." { Assert reassured(maud). Assert reassured(nesta).
   }
-  Relation wallTold(group).
 
   // ── The stone ──────────────────────────────────────────────────────────────────────────────────────────────────
 

@@ -97,8 +97,7 @@ Module season "The Patient Star" {
   Item dane_moment "the fourth Dane's reign" is quarried_moment at imbar_wing.
   Item quell_moment "a season of Quell's year 74" is quarried_moment at imbar_wing.
   Observe niches_scene at empty_niches when true "A long gallery of empty niches, waiting, each the size of a year.".
-  Relation quellAnchored(place).
-  Rule quell_returned when keeps(shore_remembrancer, quell_moment) and not quellAnchored(quell) { Assert quellAnchored(quell). }
+  Rule quell_returned when keeps(shore_remembrancer, quell_moment) once { }
 
   // M4: the Nave of Sockets. Nine sockets, all empty; one beats.
   Observe nave_scene at nave when true "A nave so tall its roof cannot be seen, with nine sockets cut into its floor in a ring, each large enough for a hen's egg and each empty. One socket beats, faintly, like a pulse felt through stone.".

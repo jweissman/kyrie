@@ -5,7 +5,7 @@ Module goingbank "The Going Bank" {
 
   Relation onScale(group). Relation pinsDown(group). Relation reeveTold(group). Relation ketterRides(group). Relation ketterCrosses(group).
   Relation sabraTold(group). Relation answered(group). Relation truthPublic(group). Relation gathered(group). Relation dawnCame(group).
-  Relation wed(group). Relation heardRanger(group). Relation heardThief(group). Relation heardBard(group). Relation heardCleric(group).
+  Relation wed(group).
   Relation lineRoped(group).
   Query bankGoing() means knows(party, cord_known) or knows(party, cairns_known) or knows(party, walker_known).
 

@@ -520,7 +520,7 @@ Module ombra "The Book of Faces" {
   // hear it, because Ullin sits at the eleventh place and Sarum at the fourteenth, and a spoon does not marry down.
   // Three ways: do it (a hireling's), refuse it, or stand for Elinor in the yard on the Guild's own Rule.
   Relation wr_commissioned(group). Relation wr_hired(group). Relation wr_refused(group).
-  Relation wr_ullin_dead(group). Relation wr_ullin_bound(group). Relation wr_ullin_taken(group). Relation wr_other_second(group).
+  Relation wr_ullin_dead(group). Relation wr_ullin_bound(group). Relation wr_other_second(group).
   Query wr_ullin_settled() means wr_ullin_dead(party) or wr_ullin_bound(party) or wr_other_second(party).
   Person wr_elinor "Elinor Sarum" at offstage {
     Role "the Contessa's goddaughter, of House Sarum, with her hand on a window-seat" when at(wr_elinor, tarn_hall).
@@ -602,8 +602,8 @@ Module ombra "The Book of Faces" {
   }
   Relation wr_ullin_talked(group).
   // Left alone, the Contessa finds a cheaper Second, in the dark of the eighth night.
-  Rule wr_ullin_taken_by_other when day(clock) == 8 and hour(clock) >= 23 and not wr_ullin_settled() and not wr_ullin_taken(party)
-    says "In the small hours of the eighth night a Second whose name is not in the Guild's book goes into the practice ring of the yard by lamplight, and a young man with a sword is found in it in the morning." { Assert wr_ullin_taken(party). Assert wr_other_second(party). Assert at(wr_ullin, offstage). }
+  Rule wr_ullin_taken_by_other when day(clock) == 8 and hour(clock) >= 23 and not wr_ullin_settled() once
+    says "In the small hours of the eighth night a Second whose name is not in the Guild's book goes into the practice ring of the yard by lamplight, and a young man with a sword is found in it in the morning." { Assert wr_other_second(party). Assert at(wr_ullin, offstage). }
   Milestone wr_m_ullin "settled the Ullin matter without a death" worth 50 when wr_ullin_bound(party).
   Milestone wr_m_killed "did the Contessa's killing" worth 25 when wr_ullin_dead(party).
 

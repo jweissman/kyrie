@@ -22,7 +22,7 @@ Module thrume "Thrume" {
 
   // ── The Paid ────────────────────────────────────────────────────────────────────────────────────────────────────
   Species thrume_paid "one of the Paid" like revenant temperament territorial described "A Hollow Smith in a leather apron gone to black leather, hands like tongs, who has stood at the window waiting to be handed what he is owed, and will not have anyone else take it.".
-  Relation paidSettled(group). Relation paidLaid(group). Relation ringsOut(place).
+  Relation paidSettled(group). Relation paidLaid(group).
   Person paid "the Paid" at wage_hall {
     Role "two Hollow Smiths, standing in line at the pay-window since the day the hill did not fall". Species thrume_paid. Level 3. Numbers 2.
     Temperament territorial.
@@ -41,9 +41,8 @@ Module thrume "Thrume" {
 
   // What the Paid do to the mountain when they are broken: what wakes, kills; what kills, wakes. A fight in the Delving
   // rings along the iron of it, and Thrume feels every blow.
-  Rule paid_ring when dead(paid) and not ringsOut(delving)
-    says "The last of the Paid falls against the counter, and the sound goes out of the room along the iron of the delving and the stone of the stair, and does not stop. Somewhere above, very far, the needle of the Gauge ticks toward WAKING." {
-    Assert ringsOut(delving). Increase stirring(fells) by 1.
+  Rule paid_ring when dead(paid) once
+    says "The last of the Paid falls against the counter, and the sound goes out of the room along the iron of the delving and the stone of the stair, and does not stop. Somewhere above, very far, the needle of the Gauge ticks toward WAKING." { Increase stirring(fells) by 1.
   }
 
   // ── Four ways round ─────────────────────────────────────────────────────────────────────────────────────────────

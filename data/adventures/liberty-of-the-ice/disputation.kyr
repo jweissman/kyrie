@@ -6,7 +6,7 @@ Module pellam "The Liberty of the Ice" {
   // who has heard him out, in front of the crowd; each answer has its rejoinder, and its follow-up; the ice joins in;
   // and the third answer, which only someone who has seen a bargain shaken on a lie can give, is waited for.
   Relation callowPut(group). Relation publicBinds(group). Relation publicChanges(group). Relation publicKnowing(group).
-  Relation callowPressed(group). Relation gantSpoke(group). Relation urselSpoke(group). Relation callowWaits(group).
+  Relation callowPressed(group). Relation callowWaits(group).
   Query callowOnKeg() means at(callow, freezeland) and not callowCharged(callow) and not iceGone().
   Topic callow_puts with callow "Let Magister Callow put his question to you, before the crowd" when callowHeard(actor) and callowOnKeg() and not callowPut(actor) once {
     Says "He gets down off his keg and takes you by both shoulders and turns you to face the crowd, as if you were the text of his sermon. 'Here,' he says, 'is a stranger who came down the North Road this morning, and shook on a penny a stair with a waterman, very likely, or will before the day is out. Tomorrow this stranger will have seen the Fair, and lost a purse, and found it, and be somebody else.' He turns you back to face him. 'So. Which of them does the hand bind? The one who gave it, or the one who is standing here when it is called in?' The crowd goes quiet to hear what you will say, which is the most attention you have had from anybody in Pellam.".
@@ -48,10 +48,8 @@ Module pellam "The Liberty of the Ice" {
     On discuss { Assert callowWaits(actor). }
   }
   // The ice joins in: Sir Lionel, who borrowed three, for the Reeve's answer; Ursel, who has never shaken, for his.
-  Rule gant_joins when publicBinds(party) and at(party, freezeland) and at(gant, freezeland) and not gantFree(gant) and not gantSafe(gant) and not gantSpoke(gant)
-    says "From the lean-to under the Glove Post, Sir Lionel Gant raises his glass. 'Bound, sir! Bound for ever, by a hand I gave when I had more hair and fewer creditors. I borrowed three. I am bound for thirty. If the stranger can show me where the other twenty-seven came from, I will shake on anything they like.' The crowd cheers him, as it cheers everything." {
-    Assert gantSpoke(gant). }
-  Rule ursel_joins when publicChanges(party) and at(party, freezeland) and urselHere() and not urselSpoke(ursel)
-    says "Somewhere in the crowd a woman in a man's caped coat laughs out loud. 'Never shook on anything in my life,' she calls, 'and never needed a philosopher to tell me why.' Callow bows to her, very low, and coughs." {
-    Assert urselSpoke(ursel). }
+  Rule gant_joins when publicBinds(party) and at(party, freezeland) and at(gant, freezeland) and not gantFree(gant) and not gantSafe(gant) once
+    says "From the lean-to under the Glove Post, Sir Lionel Gant raises his glass. 'Bound, sir! Bound for ever, by a hand I gave when I had more hair and fewer creditors. I borrowed three. I am bound for thirty. If the stranger can show me where the other twenty-seven came from, I will shake on anything they like.' The crowd cheers him, as it cheers everything." { }
+  Rule ursel_joins when publicChanges(party) and at(party, freezeland) and urselHere() once
+    says "Somewhere in the crowd a woman in a man's caped coat laughs out loud. 'Never shook on anything in my life,' she calls, 'and never needed a philosopher to tell me why.' Callow bows to her, very low, and coughs." { }
 }

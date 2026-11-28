@@ -16,10 +16,8 @@ Module hollins "Behind the Wainscot" {
     Assert pyeOrdered(pye). Increase smokeNight(hollins) by 1.
   }
   Rule wendle_carrier when pyeOrdered(pye) and not pyeHasSulphur(pye) and dayN(hollins) >= 7 and hour(clock) >= 15 and pyeWilling() { Assert pyeHasSulphur(pye). }
-  Rule pye_hastens when fright(lady) >= 2 and not hastened(pye) and smokeNight(hollins) > 7 { Assert hastened(pye). Decrease smokeNight(hollins) by 1. }
-  Relation hastened(group).
-  Rule pye_hastens_nest when soldOut(party) and pyeHasSulphur(pye) and smokeNight(hollins) > dayN(hollins) and smokeNight(hollins) > 5 and not hastenedNest(pye) { Assert hastenedNest(pye). Set smokeNight(hollins) to dayN(hollins). }
-  Relation hastenedNest(group).
+  Rule pye_hastens when fright(lady) >= 2 and smokeNight(hollins) > 7 once { Decrease smokeNight(hollins) by 1. }
+  Rule pye_hastens_nest when soldOut(party) and pyeHasSulphur(pye) and smokeNight(hollins) > dayN(hollins) and smokeNight(hollins) > 5 once { Set smokeNight(hollins) to dayN(hollins). }
   Query smokeTonight() means dayN(hollins) == smokeNight(hollins) and hour(clock) >= 20.
   Event arkle_tells at arkle_shop when pyeHasSulphur(pye) and pyeOrdered(pye) and at(party, arkle_shop) and not sulphurBought(party) and not arkleRefuses(arkle) "Widow Arkle does not look up from the thimble. 'Your Mrs Pyecroft was in,' she says. 'Bought my three yellow ones. Said it was for the cellars.' She looks up then. 'There's no cellars I know of that want three.'" teaches smoking_planned.
   Topic pye_tells_smoke with pye "Ask Mrs Pyecroft what she will want of you next" when hiredBy(actor, pye) and pyeHasSulphur(pye) and pyeWilling() and not smokingOver(hollins) once {
@@ -171,9 +169,8 @@ Module hollins "Behind the Wainscot" {
     Matter m_cat "'The last matter,' says Dame Honor, and sighs, 'is the cat.' There is a murmur of the deepest feeling. 'It has been proposed,' she reads from a paper, 'by the Nail, and seconded by the Risers, that the cat be belled, so that it may be heard coming.' A roar of agreement. 'Carried,' says Dame Honor. 'Who will bell it?' And the parlour, all at once, finds the carpet very interesting." for 40 minutes until mootDecided(m_cat).
     Closes "Dame Honor raps the thimble on the table, and the Moot is over, and the Wainscot goes out of the Small House and down the Stair in silence, past the dappled flank of the rocking horse, which creaks.".
   }
-  Rule moot_mute at small_house_parlour when occasionBegun(moot) and not occasionOver(moot) and at(party, small_house_parlour) and not vouched() and not mootMuteSaid(party)
-    says "When you open your mouth Mr Ambry is at your elbow at once. 'The outsider has no voice in the Moot,' he says, not unkindly, 'unless someone of the Wainscot speaks for them. That is the Form.' Nobody here speaks for you." { Assert mootMuteSaid(party). }
-  Relation mootMuteSaid(group).
+  Rule moot_mute at small_house_parlour when occasionBegun(moot) and not occasionOver(moot) and at(party, small_house_parlour) and not vouched() once
+    says "When you open your mouth Mr Ambry is at your elbow at once. 'The outsider has no voice in the Moot,' he says, not unkindly, 'unless someone of the Wainscot speaks for them. That is the Form.' Nobody here speaks for you." { }
   Measure mootOpenedAt(entity).
   Rule moot_opened when matterOpen(?m) and mootOpenedAt(?m) == 0 { Set mootOpenedAt(?m) to watch(clock) + 3. }
   Query mootHeard(m: entity) means matterOpen(m) and mootOpenedAt(m) > 0 and watch(clock) >= mootOpenedAt(m).

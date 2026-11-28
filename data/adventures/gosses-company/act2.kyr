@@ -220,8 +220,7 @@ Module pentrice "Gosse's Company" {
   Milestone m_salt "had salt from the Wives" worth 100 when saltGiven(party).
   Milestone m_night "lived through the night of the Mousetrap" worth 350 when nightOver(rierdan).
   Observe ghost_reached at concourse when nightOver(rierdan) and ghostScore(rierdan) >= 5 "A crowd stands in front of the Rotunda in the grey light looking at the doors. The frost on the front step has not melted. The Duke walked the whole way, they say, and has gone in.".
-  Relation courtHome(place).
-  Rule court_home when nightOver(rierdan) and not courtHome(rierdan) { Assert courtHome(rierdan). Assert at(casimir, audience). Assert at(lothar, terrace). }
+  Rule court_home when nightOver(rierdan) once { Assert at(casimir, audience). Assert at(lothar, terrace). }
   Rule marshal_home when marshalLives(rierdan) and at(tarn, ?x) and distinct(?x, lamp_hill) { Retract at(tarn, ?x). Assert at(tarn, lamp_hill). }
   Rule marshal_gone when tarnFallen(rierdan) and at(tarn, ?x) { Retract at(tarn, ?x). }
   Observe lothar_yes_note near lothar when lothalTrust(party) and not nightOver(rierdan) "Prince Lothar has not let the signet out of his sight. He looks at you now and then, as if you were the only thing left that he had not yet doubted.".

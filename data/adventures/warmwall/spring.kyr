@@ -11,7 +11,7 @@ Module warmwall "The Warm Wall" {
   Initially Set onStepSince() to 0.
   Initially Set bucketsPassed() to 0.
 
-  Relation evidenced(group). Relation reassured(group). Relation easedTold(group). Relation lied(group). Relation songSung(group).
+  Relation evidenced(group). Relation reassured(group). Relation lied(group). Relation songSung(group).
   Relation thirdPart(group). Relation hatchMade(group). Relation softened(group). Relation nestaMessage(group). Relation maudMessage(group).
   Query willingToEase(k: group) means evidenced(k) and reassured(k).
   Query bothEased() means state(hot_valve, eased) and state(cold_valve, eased).
@@ -37,9 +37,8 @@ Module warmwall "The Warm Wall" {
     Assert state(cold_valve, wide). Retract reassured(nesta).
   }
 
-  Rule both_ease when bothEased() and not easedTold(party)
-    says "Through the floor, through the brick, you feel the pipes change their note together, as two voices do when they find the same pitch." {
-    Assert easedTold(party). Assert state(seep, easing). Set heat() to min(5, heat() + 1).
+  Rule both_ease when bothEased() once
+    says "Through the floor, through the brick, you feel the pipes change their note together, as two voices do when they find the same pitch." { Assert state(seep, easing). Set heat() to min(5, heat() + 1).
   }
 
   Rule dawn_cools_3 when day(clock) > dawnDone() and hour(clock) >= 6 and not bothEased() and heat() == 3

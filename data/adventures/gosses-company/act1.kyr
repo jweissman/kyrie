@@ -30,8 +30,7 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert gateHonest(actor). }
   }
   Kind writ_kind "the King's writ" is document described "A writ sealed in blue wax with a crowned tower: COME TO DUN RIERDAN BY THE KING'S ROAD, BEING FOUND SUFFICIENT, AND PLAY. In a different hand: BRING THE BEAR.".
-  Rule writ_given when writHeld(party) and not has_writ(party) { Give writ_kind to party. Assert has_writ(party). }
-  Relation has_writ(group).
+  Rule writ_given when writHeld(party) once { Give writ_kind to party. }
 
   // The Marchants' house: Kit Arden is brought, and is received.
   Action bring_kit(actor: group, site: place) "Take Kit Arden along to the Marchants' house" {
@@ -181,9 +180,8 @@ Module pentrice "Gosse's Company" {
     Assert titleByAccident(rierdan). Assert provisional(rierdan). }
   Observe king_verdict near casimir when auditioned(rierdan) and masqueFarce(party) "The King has had a stool brought to the foot of the rug and sits on it, with his chin on his stick, looking at the wreck of the Audience Chamber, the two companies, the Marchants, a bear and a Chancellor under the throne, looking pleased, and then suspicious of being pleased. 'Do it again tomorrow,' he says. 'Somebody write that down.'".
   Observe king_verdict_plain near casimir when auditioned(rierdan) and not masqueFarce(party) "The King has had a stool brought to the foot of the rug and sits on it, with his chin on his stick, looking at the empty rug and the company that played on it, and a bear in the doorway who has not been announced. 'Again,' he says. 'Somebody write that down.' It is a tidy audience, and a tidy audition, and the Chamberlain is oddly disappointed.".
-  Relation masquersMet(place).
-  Rule masquers_meet when realMasquers(rierdan) and posing(party) and not masquersMet(rierdan) and at(party, concourse)
-    says "The wagon of the real masquers is drawn up in the Concourse with its bunting down. A man in a mask looks at you, and at the Wick's playbill under your arm, and at the Marchants' crest on a servant's sleeve. 'We have been the Marchants' masquers for eleven years,' he says, not unkindly. 'So who are you?' The Concourse turns to see. You say what you have been saying, and it is thinner than it was." { Assert masquersMet(rierdan). }
+  Rule masquers_meet when realMasquers(rierdan) and posing(party) and at(party, concourse) once
+    says "The wagon of the real masquers is drawn up in the Concourse with its bunting down. A man in a mask looks at you, and at the Wick's playbill under your arm, and at the Marchants' crest on a servant's sleeve. 'We have been the Marchants' masquers for eleven years,' he says, not unkindly. 'So who are you?' The Concourse turns to see. You say what you have been saying, and it is thinner than it was." { }
   Topic gosse_audition with gosse "Ask Gosse how he wants the King to see him" when royalCall(pentrice) and not gosseSeen(party) once {
     Says "Gosse is standing at the window of the Sparrow's loft with his back to the room and his head a little on one side. 'Forty-one years,' he says. 'I have played for innkeepers, for bishops, for a duke who was drunk and a duchess who was not, and never for a King.' He does not turn. 'I have never learned his lines,' he says. 'I have only learned where he stands.' He turns, and he is an old man with a good face. 'Tell me how I should seem. As what I am, or as what I was?'".
   }

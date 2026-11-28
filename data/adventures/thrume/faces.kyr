@@ -94,14 +94,11 @@ Module thrume "Thrume" {
   Observe landing_cloudgate at cloud_landing when befell(cloudgate_fell) "The cloud is thinner at one edge than it was, as if a great piece of the sky had been taken from the dream. Far off, in the white, something the size of a city has come down out of the weather and is lying on the water with its lamps on, and Thrume has noticed it, and cannot decide whether to dream it.".
 
   // ── Where the story is read, once it is over ───────────────────────────────────────────────────────────────────
-  Relation smithsSung(place). Relation rhymeSung(place).
-  Rule smiths_sung when sungClean(fells) and at(party, mouth_edge) and knows(party, smith_names) and not smithsSung(fells)
+  Rule smiths_sung when sungClean(fells) and at(party, mouth_edge) and knows(party, smith_names) once
     says "Between the names of the old ones the song takes in a smaller list, one you did not know you were singing: Ysolt Fenn, and a hundred and six more, the Hollow Smiths of the delving, who climbed the hill and wept and died in dozens. The Mouth cannot swallow them either. Somewhere above, in a low cold room that smells of tallow, a hundred and seven pegs creak, as if every hammer had been set down at once." {
-    Assert smithsSung(fells).
   }
-  Rule rhyme_sung when sungClean(fells) and at(party, mouth_edge) and knows(party, wenna_rhyme) and not rhymeSung(fells)
+  Rule rhyme_sung when sungClean(fells) and at(party, mouth_edge) and knows(party, wenna_rhyme) once
     says "As you reach the last name, a child's voice, a long way off and very high, takes the line out of your mouth and finishes it, too fast and a little flat, the way it is done on the hearth-stones: 'Thrume lies last: count it, count it, count it fast.' The grey does not know what to do with a child counting. It goes very still, and listens." {
-    Assert rhymeSung(fells).
   }
 
   Objective settle_wage when knows(party, gods_wage) and not paidSettled(paid) and not paidLaid(paid) "The Paid stand at the pay-window in the Delving, waiting for a wage that was never handed over.".

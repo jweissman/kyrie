@@ -67,8 +67,6 @@ Module lowwater "Low Water" {
     Result "You work at the diggers' hole for an hour with pick and bar, and the grey stone, which nothing could scratch, gives all at once along some old seam, and a slab of it falls inward into the dark.".
   }
   Relation breachedBy(entity, group).
-  Rule self_breach_floods when breachedBy(dig, party) and not cofferdam(dig) and mere(bowl) > 26 and not drownedSelf(dig)
-    says "The silt behind you goes with a sound like a sigh, and the Mere comes down the throat after it. It comes round the stair in a black rope and takes you off your feet and through the hole you made, and drops you, in the dark, on stone." {
-    Assert drownedSelf(dig). Assert strikes(culvert_flood, party). Assert at(party, breach_gallery). Decrease mere(bowl) by 1. }
-  Relation drownedSelf(entity).
+  Rule self_breach_floods when breachedBy(dig, party) and not cofferdam(dig) and mere(bowl) > 26 once
+    says "The silt behind you goes with a sound like a sigh, and the Mere comes down the throat after it. It comes round the stair in a black rope and takes you off your feet and through the hole you made, and drops you, in the dark, on stone." { Assert strikes(culvert_flood, party). Assert at(party, breach_gallery). Decrease mere(bowl) by 1. }
 }

@@ -17,7 +17,7 @@ Module corrow "The Road the Star Came Down" {
   Observe crater_before at star_crater when not starFell(corrow) "A high corrie under the summit of the Teskarn, snow-filled and silent. Directly above it, in the north-east, the slow star stands.".
 
   Relation starFell(place). Measure kinStage(place). Measure kinNext(place). Relation kinLost(place). Relation bandRead(place).
-  Relation hornwakeFled(place). Relation stakeFled(place).
+  Relation hornwakeFled(place).
   Species unfolded_kind "an Unfolded" like iron_golem temperament savage described "Something that unfolded out of a falling star: a body of black iron as tall as a house, jointed wrongly, with a head like a closed hand. No spell touches it.".
   Person kin "the Unfolded" at limbo {
     Role "the Varakiiri's kin, come down out of the new star". Species unfolded_kind. Level 10. Numbers 4.
@@ -50,9 +50,8 @@ Module corrow "The Road the Star Came Down" {
     says "The Unfolded come into Hornwake at dawn, walking in step, and do not stop. They walk through the wagons and the hoist-towers without turning aside, over a hen coop and across a cook's table, to the horn, and stand round it a long time with their closed-hand heads bowed toward it, and then walk on south along the furrow. Hornwake runs to the Stake ruins with what it can carry." {
     Assert hornwakeFled(corrow). Assert at(wakefolk, chimneys). Assert at(lene, chimneys). Assert at(ruth, chimneys).
   }
-  Rule stake_flees when kinStage(corrow) >= 6 and not stakeFled(corrow) and not kinLost(corrow)
+  Rule stake_flees when kinStage(corrow) >= 6 and not kinLost(corrow) once
     says "The Unfolded reach the Stake ruins and walk through them to the rim, and the salvagers and the people of Hornwake go out the other side and down the Peleth road in the dark, a whole town and a half on the Scarp bends at once." {
-    Assert stakeFled(corrow).
   }
   Rule band_read when kinStage(corrow) >= 8 and not bandBroken(corrow) and not bandRead(corrow) and not kinLost(corrow)
     says "Word comes up out of the Well, from the Registry, in a tone it has never used: the Unfolded went down the open shaft without ropes and through the Breach and down the low road, and stood at the Seam a night and a day with their hands on the newest band on the wall. Then they came up again, and went north-north-east across the plateau without stopping, and up. They know where she went." {

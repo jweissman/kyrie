@@ -58,8 +58,7 @@ Module dorothea "The Dorothea" {
   Observe board_freed at quay when freed(party) >= 2 and not houseExposed(party) "Under LOST THIS YEAR the fourth line has been rubbed out again, and nobody has begun it. Someone has chalked a small flame beside the Antlers.".
 
   // The Pharos is the fourth light. It is kept if the lamp was not sold; that is counted here, whichever way it came.
-  Relation pharosCounted(group).
-  Rule pharos_kept_counts when keptLamp(party) and not pharosCounted(party) and not lampOut(party) { Assert pharosCounted(party). Increase freed(party) by 1. }
+  Rule pharos_kept_counts when keptLamp(party) and not lampOut(party) once { Increase freed(party) by 1. }
 
   // ── The Principal, at the quay, when it is known ────────────────────────────────────────────────────────────────
   Person principal "Josselin Marchbank" at nowhere {

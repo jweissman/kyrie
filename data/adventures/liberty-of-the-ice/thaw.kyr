@@ -13,8 +13,7 @@ Module pellam "The Liberty of the Ice" {
   Entity booths_down: fact "The booths struck".
   Rule crier_off at freezeland when offIceHour() and not iceGone() and not spread(crier_off_fact) says "The crier, for the last time, on his barrel at the Glove Post: 'O yes! O yes! O yes! Off the ice! Off the ice, every soul, the Liberty is ended! God save the ice!' And the watermen take the great glove down off the mast, and fold it like a sail." { Assert spread(crier_off_fact). }
   Entity crier_off_fact: fact "The Liberty cried ended".
-  Rule glove_down when offIceHour() and not gloveDown(lisk) { Assert gloveDown(lisk). }
-  Relation gloveDown(place).
+  Rule glove_down when offIceHour() once { }
   // Whoever is on the ice when the crier cries is hurried off it by the watermen, to whichever bank is nearer.
   Rule hurried_off when offIceHour() and onIce() and not iceGone() and not pilloried(party) and not hurried(party) and at(party, ?p) and not farIce(?p)
     says "Two watermen take you by the arms. 'Off,' says one. 'Off, off, off, it's going,' and walks you to the nearest stairs at a run, with the ice cracking behind you like a whip." {
@@ -24,13 +23,9 @@ Module pellam "The Liberty of the Ice" {
   Initially Assert farIce(reach_head). Initially Assert farIce(black_reach). Initially Assert farIce(patience_deck).
   Initially Assert farIce(patience_hold). Initially Assert farIce(sledge_road).
   // The pillory is the last thing taken off the ice: at the crier's call, not before.
-  Rule pillory_off when offIceHour() and pilloried(party) and onIce() and not pilloryReleased(party)
-    says "At the crier's call the watermen let you out of the pillory, stiff as a board and white with snow, and walk you off the ice at a run with the rest. 'Done your time,' says one, not unkindly. 'Ice is going. Everything's forgiven that isn't landed.'" {
-    Assert pilloryReleased(party). Assert at(party, swan_lane). }
-  Relation pilloryReleased(group).
-  Rule callow_off when offIceHour() and callowStocked(callow) and not callowDead(callow) and not callowFreed(callow) {
-    Assert callowFreed(callow). Retract callowStocked(callow). Assert state(stocks, empty). Assert at(callow, calf_taproom). }
-  Relation callowFreed(group).
+  Rule pillory_off when offIceHour() and pilloried(party) and onIce() once
+    says "At the crier's call the watermen let you out of the pillory, stiff as a board and white with snow, and walk you off the ice at a run with the rest. 'Done your time,' says one, not unkindly. 'Ice is going. Everything's forgiven that isn't landed.'" { Assert at(party, swan_lane). }
+  Rule callow_off when offIceHour() and callowStocked(callow) and not callowDead(callow) once { Retract callowStocked(callow). Assert state(stocks, empty). Assert at(callow, calf_taproom). }
   // The ice goes out.
   Rule ice_goes when thawHour() and not thawed(lisk) says "From down the Reach, all at once, a sound like a city falling down: the ice going out. It comes up the river from the sea toward the bridge in the dark, crack after crack, louder, the whole frozen Lisk breaking into plates and rearing up against the starlings and going under, and the black water coming up through it steaming, and people on both banks with torches shouting at it, or crying, or cheering. By midnight there is a river under Pellam Bridge, running, full of ice, where Freezeland Street was." {
     Assert thawed(lisk). }

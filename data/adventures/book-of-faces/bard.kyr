@@ -740,12 +740,12 @@ Module ombra "The Book of Faces" {
   // A Lampoon goes past the Reader whole, or it is cut. A Reader who is the company's friend, or its fool, or in its
   // pocket, or gone, does not cut it; one who is none of these takes two off its craft; and one who is passed the sides
   // under another name does not know what he has passed.
-  Relation bd_passed(group). Relation bd_freed_paid(group). Relation bd_g_trust(group). Relation bd_g_read(group). Relation bd_g_gone(group).
+  Relation bd_passed(group).
   Query bd_freed() means bd_ludd_trusts(party) or bd_written_in(party) or bd_ludd_leashed(party) or bd_ludd_gone(party) or bd_passed(party).
-  Rule bd_free_gain when bd_freed() and not bd_freed_paid(party) { Increase bd_craft(party) by 2. Assert bd_freed_paid(party). }
-  Rule bd_trust_gain when bd_ludd_trusts(party) and not bd_g_trust(party) { Increase bd_craft(party) by 1. Assert bd_g_trust(party). }
-  Rule bd_read_gain when bd_written_in(party) and not bd_g_read(party) { Increase bd_craft(party) by 2. Assert bd_g_read(party). }
-  Rule bd_gone_gain when bd_ludd_gone(party) and not bd_g_gone(party) { Increase bd_craft(party) by 1. Assert bd_g_gone(party). }
+  Rule bd_free_gain when bd_freed() once { Increase bd_craft(party) by 2. }
+  Rule bd_trust_gain when bd_ludd_trusts(party) once { Increase bd_craft(party) by 1. }
+  Rule bd_read_gain when bd_written_in(party) once { Increase bd_craft(party) by 2. }
+  Rule bd_gone_gain when bd_ludd_gone(party) once { Increase bd_craft(party) by 1. }
   Relation bd_reh_a(group). Relation bd_reh_b(group). Relation bd_reh_c(group).
   Action bd_reh_block(actor: group, site: place) "Block the Lampoon on the boards with Venable and the Moths" {
     Speaker bd_crake. Time 12.
@@ -888,7 +888,7 @@ Module ombra "The Book of Faces" {
   Rule bd_urn_ballad when bd_venue_told(party) and not bd_reacted(party) and bd_fair() and bd_target(party, bd_m_urn) and bd_form(party, bd_f_ballad)
     says "A ballad of the Sluice, to the lamp-trimmers' tune. It is about water, and six hundred, and a man in a gallery who said nothing; and about a jar at the end with a slot in it, into which the singer drops, one at a time, the names of the dead. The room does not like it. The room has not been asked to like it. By the last verse it is on its feet, and very angry, and it is not entirely clear at whom." {
     Assert bd_reacted(party). Assert bd_urn_angry(party). Assert bd_room_angry(party). Set bd_mood(party) to 3. Set handWay(hand_lampoon) to 3. }
-  Relation bd_lacke_laughed(group). Relation bd_lacke_stung(group). Relation bd_lacke_spent(group). Relation bd_lacke_mobbed(group). Relation bd_candid_weak(group). Relation bd_candid_strong(group).
+  Relation bd_lacke_laughed(group). Relation bd_lacke_stung(group). Relation bd_lacke_spent(group). Relation bd_candid_weak(group). Relation bd_candid_strong(group).
   Relation bd_hill_stung(group). Relation bd_hill_moved(group). Relation bd_urn_laughed(group). Relation bd_urn_mourned(group). Relation bd_urn_angry(group). Relation bd_urn_told(group). Relation bd_room_angry(group).
 
   // When the Urn is known to be empty and the Lampoon is aimed at it, somebody says so, in the middle, without any
@@ -906,8 +906,8 @@ Module ombra "The Book of Faces" {
   Rule bd_ballad_drip when bd_reacted(party) and not bd_flopped(party) and bd_form(party, bd_f_ballad) and not bd_drip_sings(party) { Assert bd_drip_sings(party). }
   Rule bd_topple when bd_great_night(party) and bd_farce_great(party) and bd_target(party, bd_m_lacke) and not bd_lacke_laughed(party)
     says "By morning the Row has it. In the Tally Coffee-house a man in a Magpie domino says the word 'cat', and four tallymen put their cups down." { Assert bd_lacke_laughed(party). }
-  Rule bd_mobbed when bd_great_night(party) and bd_form(party, bd_f_ballad) and bd_target(party, bd_m_lacke) and not bd_lacke_mobbed(party)
-    says "In the small hours a crowd goes down the Row singing the price of a door, and stops outside the Warden's house. Nobody breaks anything. A great many people, in a great many wet coats, stand in the street and sing at a lit window until it goes out." { Assert bd_lacke_mobbed(party). Increase heat(party) by 1. }
+  Rule bd_mobbed when bd_great_night(party) and bd_form(party, bd_f_ballad) and bd_target(party, bd_m_lacke) once
+    says "In the small hours a crowd goes down the Row singing the price of a door, and stops outside the Warden's house. Nobody breaks anything. A great many people, in a great many wet coats, stand in the street and sing at a lit window until it goes out." { Increase heat(party) by 1. }
   Rule bd_morning_after_song when bd_reacted(party) and not bd_flopped(party) and not bd_morning_told(party) and bd_mood(party) == 3 and watch(clock) >= bd_when(party) + 50 and hour(clock) >= 8 and hour(clock) < 20
     says "By the morning the Lampoon is in the streets. Nobody has written it down, and everybody has it. In the Masked Hours, where nothing is said, a woman in a Cockle is humming the Burden under her breath at the baker's, and the baker, in his own Cockle, is humming it back." { Assert bd_morning_told(party). }
   Rule bd_morning_after when bd_reacted(party) and not bd_flopped(party) and not bd_morning_told(party) and watch(clock) >= bd_when(party) + 50 and hour(clock) >= 8 and hour(clock) < 20
@@ -936,8 +936,7 @@ Module ombra "The Book of Faces" {
   }
 
   // A mask that did a mask's kind of good is remembered on the mask.
-  Relation bd_gw_paid(group).
-  Rule bd_goodwill_moth when bd_reacted(party) and not bd_flopped(party) and wears(party, face_moth) and not bd_gw_paid(party) { Increase goodwill(face_moth) by 1. Assert bd_gw_paid(party). }
+  Rule bd_goodwill_moth when bd_reacted(party) and not bd_flopped(party) and wears(party, face_moth) once { Increase goodwill(face_moth) by 1. }
   // How the company comes to the Wet Stage at all: the Annex rents the players' mask, and Moll has seen who wears it.
   Discovery bd_stage_hint "The Wardrobe Annex rents the Moth, the players' half-mask, to anyone with three coin; the Wet Stage in Maskers' Lane takes whoever wears it for one of its own, for as long as the face lasts, and its manager is short of players." { Known by moll. }
   Topic bd_moll_moth with moll "Ask which face a person wears to be taken for a player" when not knows(actor, bd_stage_hint) once {

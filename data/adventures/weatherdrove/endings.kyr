@@ -34,9 +34,8 @@ Module weatherdrove "The Weather Drove" {
     says "At the third dusk, on the clay under the lower wall, the Professor lays a match to the touch-hole and covers his ears. The note comes up the slope like a door slammed in the world. For a moment there is nothing at all. Then, along the ridge, forty panes by sixty go out in a single sound, a long glittering bell, and something vast and white goes up through the roof and begins to scream." {
     Assert state(glass, shattered).
   }
-  Rule gun_salute within country when day(clock) == 3 and hour(clock) >= 18 and state(gun, swung) and not salute(party)
-    says "At dusk, out over the empty flats, the Professor fires his howitzer into the sunset. It is the loudest sound in the history of the Sere, and entirely harmless, and a flock of avocets goes up from the pans and circles twice." { Assert salute(party). }
-  Relation salute(group).
+  Rule gun_salute within country when day(clock) == 3 and hour(clock) >= 18 and state(gun, swung) once
+    says "At dusk, out over the empty flats, the Professor fires his howitzer into the sunset. It is the loudest sound in the history of the Sere, and entirely harmless, and a flock of avocets goes up from the pans and circles twice." { }
 
   // ── The last of it ───────────────────────────────────────────────────────────────────────────────────────────
 

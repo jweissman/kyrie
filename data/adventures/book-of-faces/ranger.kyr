@@ -112,8 +112,8 @@ Module ombra "The Book of Faces" {
   // ── Withy's lesson, and the vigil ──────────────────────────────────────────────────────────────────────────────────
   // A heron's stillness is the one technique in the Heronry, and Withy has been watching it for thirty years. It is the
   // ranger's own at the third level; to a ranger who has not come to it, it is the old heron's gift.
-  Rule rg_reed_teaches when state(heron, hr_standing) and rg_ranger(party) and not rg_taught(party) { Assert teaches(withy, hide). Assert rg_taught(party). }
-  Relation rg_taught(group). Relation rg_vigil_kept(group).
+  Rule rg_reed_teaches when state(heron, hr_standing) and rg_ranger(party) once { Assert teaches(withy, hide). }
+  Relation rg_vigil_kept(group).
   Action rg_vigil(actor: group, reader: member, site: place) "Have {reader} keep the heron's vigil at the pool until the Ninth Bell" {
     Description "Six hours, standing, in the reeds' edge, without moving or speaking, as a heron does. It is the nearest thing in Ombra to prayer that is not asked for a name.".
     Requires at(actor, site) and memberOf(reader, actor) and awake(reader) and at(actor, heron_pool) and state(heron, hr_standing) and not hr_decided(actor) and rg_ranger(actor) and not rg_vigil_kept(actor) and hour(clock) >= 14 and hour(clock) < 20.

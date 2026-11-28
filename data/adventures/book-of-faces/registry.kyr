@@ -19,7 +19,7 @@ Module ombra "The Book of Faces" {
   }
   Relation officeFace(face).
   Initially Assert officeFace(face_key). Initially Assert officeFace(face_pound). Initially Assert officeFace(face_serene).
-  Relation registryOpened(group). Relation registryAlarmed(group). Relation registryKeyed(group). Relation registryByFace(group).
+  Relation registryOpened(group). Relation registryKeyed(group). Relation registryByFace(group).
   Thing registry_lock "the Registry's lock" on registry_door {
     State barred blocking "The Registry door is locked, and the Doorward sits beside it.".
     State open "The Registry door stands open on a room of white spines.".
@@ -33,8 +33,7 @@ Module ombra "The Book of Faces" {
   // ways above are for those who must be there before.
   Rule registry_opens_for_drawing when drawingNight() and state(registry_lock, barred) { Assert state(registry_lock, open). }
   // A lock picked is heard in the vestry; the Warrant is not made for it.
-  Rule lock_alarm when state(registry_lock, open) and not drawingNight() and not registryOpened(party) and not registryByFace(party) and not registryKeyed(party) and not registryAlarmed(party) says "Somewhere on the other side of the nave a small bell begins, once, and a lay-brother's voice says, mildly, 'Brother Alder?'" {
-    Assert registryAlarmed(party). Increase heat(party) by 2. }
+  Rule lock_alarm when state(registry_lock, open) and not drawingNight() and not registryOpened(party) and not registryByFace(party) and not registryKeyed(party) once says "Somewhere on the other side of the nave a small bell begins, once, and a lay-brother's voice says, mildly, 'Brother Alder?'" { Increase heat(party) by 2. }
 
   // The Face: an Office is shown to the Doorward, who judges the Fit.
   Action show_fitted_face(actor: group, mask: face, site: place) "Show Brother Alder {mask}, which was cut for you" {

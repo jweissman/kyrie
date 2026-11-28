@@ -66,8 +66,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     On success { Assert craggGave(actor). Increase defence(p) by 3. }
     Result "Ellen counts them out into the hands of whoever is nearest, aloud, to the last one. 'Forty-one,' she says. 'Remember it.'".
   }
-  Rule cragg_bow_sings when craggGave(party) and craggBow(party) and not craggBowDone(party) { Assert craggBowDone(party). Increase defence(ford_stones) by 2. }
-  Relation craggBowDone(group).
+  Rule cragg_bow_sings when craggGave(party) and craggBow(party) once { Increase defence(ford_stones) by 2. }
 
   // ── Father Mowbray: swears, and has the plate ─────────────────────────────────────────────────────────────────
   Topic mowbray_talk with mowbray "Ask Father Mowbray whether he would kill, if it came to it" when true once {
@@ -92,8 +91,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     Says "'Well,' says Mowbray. 'Well, damn it,' and gets up, and bolts the chest, and is a different man. 'Then it stays where it is, and I'll stay with it.'".
     On discuss { Assert plateKept(actor). }
   }
-  Rule arms_help when mowbrayArms(party) and travelsWith(mowbray, party) and watch(clock) >= assaultAt(wyre) - 12 and not armsMod(party) { Assert armsMod(party). Increase drillBonus(party) by 1. }
-  Relation armsMod(group).
+  Rule arms_help when mowbrayArms(party) and travelsWith(mowbray, party) and watch(clock) >= assaultAt(wyre) - 12 once { Increase drillBonus(party) by 1. }
   Action mowbray_raises(actor: group, site: place, v: group) "Ask Father Mowbray to say the rite over {v}, who fell" {
     Requires company(actor) and at(actor, site) and travelsWith(mowbray, actor) and mowbrayPeace(actor) and not mowbrayRaised(actor) and felled(v) and villager(v) and watch(clock) >= assaultAt(wyre) + 12 and watch(clock) < assaultAt(wyre) + 42.
     Time 2.

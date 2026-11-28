@@ -3,13 +3,11 @@ Module skeel "Fair Weather" {
   // Skeel is still here after its story, and shows what became of it. The packet sails on the fourth day, on the
   // evening flood, with whoever is going.
   Rule ewan_brings at net_loft when matterOpen(call) and at(nye, net_loft) and not at(party, net_loft) and not decided(call) says "Ewan Marrock walks the boy up the loft to the table with his hand on his shoulder." { Assert livingShown(reach). Assert decided(call). Assert notWreck(reach). Assert nyeFaced(nye). }
-  Rule after_return when courtDone(reach) and not dispersed(reach) {
-    Assert dispersed(reach).
+  Rule after_return when courtDone(reach) once {
     Retract at(jago, net_loft). Assert at(jago, taproom). Retract at(hosken, net_loft). Assert at(hosken, church).
     Retract at(constance, net_loft). Assert at(constance, taproom). Retract at(kerensa, net_loft). Assert at(kerensa, quay).
     Retract at(ewan, net_loft). Assert at(ewan, quay). Retract at(nye, net_loft). Assert at(nye, taproom).
     Retract at(admiral, net_loft). Assert at(admiral, taproom). }
-  Relation dispersed(place).
   Rule after_hender_home when courtDone(reach) and not henderGone(hender) and at(hender, net_loft) { Retract at(hender, net_loft). Assert at(hender, reeve_parlour). }
   Rule after_hender_cellar when courtDone(reach) and henderExposed(hender) and not henderGone(hender) and not at(hender, cellars) { Retract at(hender, net_loft). Retract at(hender, reeve_parlour). Assert at(hender, cellars). }
   Rule after_cawse_lantern when courtDone(reach) and lovedayOff(reach) and not at(cawse, lamp_room) { Retract at(cawse, net_loft). Retract at(cawse, wreck_house). Assert at(cawse, lamp_room). }
@@ -29,8 +27,7 @@ Module skeel "Fair Weather" {
   Rule packet_takes_hender when packetSailed(reach) and henderExposed(hender) and not henderGone(hender) { Assert henderGone(hender). Retract at(hender, reeve_parlour). Retract at(hender, cellars). Retract at(hender, church). Retract at(hender, wreck_house). Assert at(hender, limbo). }
   Rule packet_takes_ewan when packetSailed(reach) and ewanGoesSouth(ewan) and not at(ewan, limbo) { Retract at(ewan, quay). Retract at(ewan, skerry_landing). Assert at(ewan, limbo). Assert ewanRows(party). }
   Rule packet_takes_kerensa when packetSailed(reach) and not pilotsAgreed(reach) and not travelsWith(kerensa, party) and not kerensaGone(kerensa) { Assert kerensaGone(kerensa). Retract at(kerensa, quay). Retract at(kerensa, reeve_parlour). Assert at(kerensa, limbo). }
-  Rule packet_seen_go at quay when packetSailed(reach) and at(party, quay) and not packetGoneTold(party) says "Ferrar's packet goes down the channel on the evening flood, sounding as she goes, the leadsman in the bows calling the marks; and Skeel stands on the quay and watches her, the way it watches anything that comes into the Reach or goes out of it." { Assert packetGoneTold(party). }
-  Relation packetGoneTold(group).
+  Rule packet_seen_go at quay when packetSailed(reach) and at(party, quay) once says "Ferrar's packet goes down the channel on the evening flood, sounding as she goes, the leadsman in the bows calling the marks; and Skeel stands on the quay and watches her, the way it watches anything that comes into the Reach or goes out of it." { }
   // The dog, if he has nobody else: he will go with the company.
   Rule dog_stays_on when courtDone(reach) and dogFriend(party) and not reunited(nye) and not dogDrowned(admiral) and not willing(admiral, party) and not travelsWith(admiral, party) { Assert willing(admiral, party). }
   Rule dog_leaves_follow when courtDone(reach) and following(admiral, party) and willing(admiral, party) { Retract following(admiral, party). Assert at(admiral, taproom). Retract dogHidden(admiral). }

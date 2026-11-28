@@ -144,9 +144,8 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert orielStage(actor). }
   }
   Observe s5_oriel_told at lant_stage when sceneV(rierdan) == 5 and orielTells(party) "Lord Marchant has been told, and has had a day to be furious in, and has come to the Wick in his second-best coat with his spectacles in his hand. He looks at his daughter on the stage the way one looks at a piece of news that has taken a good while to arrive.".
-  Rule oriel_stage_costs when holdingCommand(rierdan) and sceneV(rierdan) == 5 and orielStage(party) and not orielPaid(rierdan) and at(party, lant_stage)
-    says "Oriel steps into the light in her own voice, in front of the Household, and says her name; and in the second tier the Chancellor of the Realm stands up with a noise like a chair being sat on by a horse." { Assert orielPaid(rierdan). Increase chaos(rierdan) by 1. }
-  Relation orielPaid(place).
+  Rule oriel_stage_costs when holdingCommand(rierdan) and sceneV(rierdan) == 5 and orielStage(party) and at(party, lant_stage) once
+    says "Oriel steps into the light in her own voice, in front of the Household, and says her name; and in the second tier the Chancellor of the Realm stands up with a noise like a chair being sat on by a horse." { Increase chaos(rierdan) by 1. }
   Observe s5_cyprian_resigned at lant_stage when sceneV(rierdan) == 5 and cyprianResigned(party) "Cyprian is in the wings in a plain brown coat with a pale place on the collar where the pewter was, and his hands, now that they have nothing to do, do not know where to go.".
   Observe s5_cyprian_both at lant_stage when sceneV(rierdan) == 5 and cyprianBoth(party) "Cyprian is in the wings in the Watch's grey with the pewter polished, and a stage-sword in the other hand, and is the happiest man in the Wick.".
   Observe jem_funeral_brave at field when puddingBrave(party) and bodyStaged(rierdan) "Jem Pudding stands at the foot of the bier in the Fool's coat with the bells off it, perfectly still. The sextons, who have heard a Chorus and a verdict and are no longer sure what is allowed, take their hats off first, because of him.".

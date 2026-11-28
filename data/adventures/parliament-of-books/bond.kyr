@@ -65,8 +65,7 @@ Module calamy "A Parliament of Books" {
   Relation inPage(group).
   Query beastsOut() means (hour(clock) >= 21 or hour(clock) < 5) and not bestiaryQuiet(bestiary).
   Observe caladrius_sings at bond_loft when beastsOut() and not inPage(caladrius) "Up in the round window, white against the dark, a painted bird sits singing; and when you look up, it looks back at you, steadily. You find you feel better than you have all day.".
-  Rule caladrius_heals at bond_loft when beastsOut() and not inPage(caladrius) and at(party, bond_loft) and not lookedAt(party) { Assert lookedAt(party). }
-  Relation lookedAt(group).
+  Rule caladrius_heals at bond_loft when beastsOut() and not inPage(caladrius) and at(party, bond_loft) once { }
   Action read_manticore(actor: group, site: place) "Read the manticore its page, the third leaf, aloud" {
     Requires able(actor) and company(actor) and at(actor, site) and at(manticore, site) and beastsOut() and not inPage(manticore) and knows(actor, bestiary_pages) and not benighted(actor).
     Time 2 minutes.

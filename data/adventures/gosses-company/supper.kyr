@@ -265,9 +265,8 @@ Module pentrice "Gosse's Company" {
   Rule appeal_callow when appealMade(pentrice) and not callowWon() and not appealTook(callow) { Assert appealTook(callow). Increase regard(callow) by 1. }
   Relation appealTook(group).
   // Whoever said one true thing at the start, Urania remembers at the end.
-  Rule true_remembered at orde_parlour when trueSaid(party) and supperOn(pentrice) and supperBeat(pentrice) == 7 and courseDone() and not trueTold(pentrice)
-    says "Urania Orde, before she lets them go, turns to the Canon. 'Hugh. The waiter, or the guest, or whatever this one is, said a true thing at the start. Everybody in it was laughing at somebody they loved. Ezra would have said so. Think about it on your way home.'" { Assert trueTold(pentrice). Increase regard(mallory) by 1. }
-  Relation trueTold(place).
+  Rule true_remembered at orde_parlour when trueSaid(party) and supperOn(pentrice) and supperBeat(pentrice) == 7 and courseDone() once
+    says "Urania Orde, before she lets them go, turns to the Canon. 'Hugh. The waiter, or the guest, or whatever this one is, said a true thing at the start. Everybody in it was laughing at somebody they loved. Ezra would have said so. Think about it on your way home.'" { Increase regard(mallory) by 1. }
   Rule c7_close when supperOn(pentrice) and supperBeat(pentrice) == 7 and courseDone() { Set supperBeat(pentrice) to 8. Set supperAt(pentrice) to watch(clock). }
 
   // ── VIII. A comedy of this supper ──────────────────────────────────────────────────────────────────────────────

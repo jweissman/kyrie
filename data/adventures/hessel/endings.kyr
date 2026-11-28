@@ -14,10 +14,8 @@ Module hessel "The Banns at Hessel" {
   // Kit, if he is to marry an heiress, will not stay on the poles; he gives his to whoever helped.
   Kind chair_pole "an ash chair-pole, nine feet, polished by twenty years of hands" like quarterstaff worth 3 weighing 3.
   Item kit_pole "Kit Danby's chair-pole" is chair_pole at limbo.
-  Relation poleGiven(group).
-  Rule kit_gives_pole at stall_street when (kitEngaged(kit) or cherrettBlessesKit(cherrett)) and fifthDay() and hour(clock) >= 8 and not poleGiven(kit) and at(party, stall_street)
-    says "Kit Danby is on Stall Street in his Sunday coat, not his blue one, and he holds out one of his poles to you, the near-side one, ash, polished black by twenty years of other men's hands before his. 'I'll not be carrying,' he says. 'Not for a while. Lanyon says it's a sin to sell a pole, so I'm giving it.' He puts it in your hands. 'It's a good weight for a staff. I've seen a man stop a runaway horse with one.' He grins, for the first time you have ever seen. 'Or a bath-chair.'" {
-    Assert poleGiven(kit). Assert at(kit_pole, stall_street). }
+  Rule kit_gives_pole at stall_street when (kitEngaged(kit) or cherrettBlessesKit(cherrett)) and fifthDay() and hour(clock) >= 8 and at(party, stall_street) once
+    says "Kit Danby is on Stall Street in his Sunday coat, not his blue one, and he holds out one of his poles to you, the near-side one, ash, polished black by twenty years of other men's hands before his. 'I'll not be carrying,' he says. 'Not for a while. Lanyon says it's a sin to sell a pole, so I'm giving it.' He puts it in your hands. 'It's a good weight for a staff. I've seen a man stop a runaway horse with one.' He grins, for the first time you have ever seen. 'Or a bath-chair.'" { Assert at(kit_pole, stall_street). }
   // Mopsa, engaged and without a house to keep, will go on the road with the company; Ottery, if he came home.
   Rule mopsa_willing when mopsaYes(party) and not mopsaHouse(mopsa) and not willing(mopsa, party) and not travelsWith(mopsa, party) { Assert willing(mopsa, party). }
   Initially Set hire(mopsa) to 0.

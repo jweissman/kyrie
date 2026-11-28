@@ -29,7 +29,6 @@ Module corrow "The Road the Star Came Down" {
   }
 
   // Casting off.
-  Relation hartmarkRim(place).
   Action cast_off(actor: group, site: place) "Strike out the pin of the first link's cradle with Drevka's hammer, and let Hightown go" {
     Description "Its Chain falls away to the plateau. It will go wherever the knowing of its people takes it.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, cable_cradles) and carries(actor, hammer) and afloat(hightown)
@@ -39,9 +38,8 @@ Module corrow "The Road the Star Came Down" {
     Result "The pin is Ondrek work, as thick as a man and two thousand six hundred years in its socket, and it comes out at the ninth blow with a sound like the end of something. The first link swings free in its cradle, and the Chain goes: all of it, a hundred and forty links, two and a half kilometres of iron, falling away under you and folding down onto the plateau in a long slow pile that you feel through the mountain for a minute after. Then Hightown is quite still in the air, and nothing holds it at all. You climb up into the gallery. Everybody on the mountain is on the rim, looking down.".
   }
   Rule set_altitude when underWay(hightown) and altitude(hightown) == 0 and not relifted(hightown) { Set altitude(hightown) to 2400. }
-  Rule hartmark_cuts when underWay(hightown) and paying(esk) and not hartmarkRim(hightown)
+  Rule hartmark_cuts when underWay(hightown) and paying(esk) once
     says "From the rim you see grey-coated riders at the foot of the hoists, too late: Esk of Harrow's men, come to put a Hartmark crew aboard. They watch the mountain go. One of them lifts a hand, as if to wave, and does not." {
-    Assert hartmarkRim(hightown).
   }
 
   // Steering: from the hall of the Charge, which is the helm now.

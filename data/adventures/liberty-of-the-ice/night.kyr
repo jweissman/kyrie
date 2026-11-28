@@ -21,9 +21,7 @@ Module pellam "The Liberty of the Ice" {
   Observe fowke_scene at hay_wharf when at(fowke, hay_wharf) and not asleep(fowke) "Old Fowke sits by the bondhouse door on a keg with a brazier and a bottle, and a lantern at his feet.".
   Observe fowke_asleep at hay_wharf when at(fowke, hay_wharf) and asleep(fowke) "Old Fowke is asleep on his keg by the bondhouse door, his chin on his chest, the bottle in his lap, snoring.".
   // Picking the lock in front of a waking watchman is seen.
-  Rule fowke_sees when state(bond_lock, open) and at(party, hay_wharf) and perceives(fowke, party) and not fowkeCried(fowke) says "Old Fowke comes up off his keg with his lantern held high and his mouth open, and bawls for the searchers, and does not stop." {
-    Assert fowkeCried(fowke). Assert harkerWary(harker). Assert state(bond_lock, locked). }
-  Relation fowkeCried(group).
+  Rule fowke_sees when state(bond_lock, open) and at(party, hay_wharf) and perceives(fowke, party) once says "Old Fowke comes up off his keg with his lantern held high and his mouth open, and bawls for the searchers, and does not stop." { Assert harkerWary(harker). Assert state(bond_lock, locked). }
 
   // The hired, told, come out with the company: from the floor onto the ice by the river door, or onto the wharf by
   // the front.

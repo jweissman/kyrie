@@ -47,7 +47,7 @@ Module lull "The Lull" {
     Pleads "The Old Brock backs into the mouth of the sett with its head low, grunting, and will not come out again.".
   }
   Discovery brock_known "The Old Brock, a badger as big as a pony, comes down out of the Hangers into the Pleasure Gardens at dusk and roots up the strips. Hobday Pryce gives a bounty for him.".
-  Relation brockTruce(group). Relation brockFed(group). Relation brockGone(group). Relation bountyTaken(group). Relation brockRose(group).
+  Relation brockTruce(group). Relation brockFed(group). Relation brockGone(group). Relation bountyTaken(group).
   // At dusk he comes down into the Gardens, unless he is fed, or gone.
   Rule brock_raids when lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and able(brock) and not brockFed(brock) and not brockGone(brock) and at(brock, brock_sett) and not at(party, brock_sett) { Assert at(brock, gardens). }
   Rule brock_home when lullOpen() and (hour(clock) >= 21 or hour(clock) < 19) and able(brock) and at(brock, gardens) { Assert at(brock, brock_sett). }
@@ -82,9 +82,8 @@ Module lull "The Lull" {
     Lair brock_sett.
     Comes "The Old Brock comes up out of the leaves at you, the second scar open and dry across his ribs where your blow went in, and he does not stop to warn you this time; he has been killed for hire twice, and he means it.".
   }
-  Rule brock_rises when dead(brock) and bountyTaken(party) and lullDusk() and not brockRose(brock)
-    says "At sunset, somewhere up in the Hangers, there is a sound like a sack of earth being dropped and picked up again; and then a long, low, furious cough. The Old Brock was laid for a bounty. In the Lull, that does not hold." teaches hired_harm {
-    Assert brockRose(brock). Assert at(brock, limbo). Assert at(brock_risen, brock_sett).
+  Rule brock_rises when dead(brock) and bountyTaken(party) and lullDusk() once
+    says "At sunset, somewhere up in the Hangers, there is a sound like a sack of earth being dropped and picked up again; and then a long, low, furious cough. The Old Brock was laid for a bounty. In the Lull, that does not hold." teaches hired_harm { Assert at(brock, limbo). Assert at(brock_risen, brock_sett).
   }
   Discovery hired_harm "Harm done in the Lull for hire does not hold: the Old Brock, laid for Hobday Pryce's bounty, got up again at sunset.".
   Topic hobday_bounty_paid with hobday "Tell Hobday Pryce that the Old Brock is laid" when lullOpen() and dead(brock) and bountyTaken(party) and not bountyPaid(party) once {
@@ -92,9 +91,8 @@ Module lull "The Lull" {
     On discuss { Assert bountyPaid(party). Increase quantity(actor, gold) by 10. Decrease quantity(hobday, gold) by 10 or to nothing. }
   }
   Relation bountyPaid(group).
-  Rule bounty_ravels when lullDusk() and bountyPaid(party) and inLull(party) and not bountyRavelled(party)
+  Rule bounty_ravels when lullDusk() and bountyPaid(party) and inLull(party) once
     says "At sunset the ten coins of Hobday's bounty go out of your purse like water out of a cupped hand, back to his, and are gone. A wage comes undone in the Lull with the work it paid for." {
-    Decrease quantity(party, gold) by 10 or to nothing. Increase quantity(hobday, gold) by 10. Assert bountyRavelled(party).
+    Decrease quantity(party, gold) by 10 or to nothing. Increase quantity(hobday, gold) by 10.
   }
-  Relation bountyRavelled(group).
 }

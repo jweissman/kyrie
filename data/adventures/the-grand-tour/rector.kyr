@@ -57,9 +57,8 @@ Module sennet "The Grand Tour" {
     Assert huntTried(quance). }
   Rule rector_kills when heardOf(quance, perrin_alive) and rectorFree() and hour(clock) == 2 and not huntTried(quance) and not perrinDead(party) and not perrinGuarded() {
     Assert huntTried(quance). Assert perrinDead(party). Assert rectorHunted(quance). Retract at(perrin, air_bell). Assert at(perrin, offstage). }
-  Rule perrin_found_dead at fish_stairs when rectorHunted(quance) and perrinDead(party) and not deathNews(party) and hour(clock) >= 7 and at(party, fish_stairs)
-    says "A merfolk child is sitting on the third step of the Fish Stairs, not selling anything, with her face in her hands. When you come near, Ha'penny looks up. 'Somebody came into the air-bell in the night,' she says. 'Mercy's sky-man. He's on the bottom now. She won't come out.'" { Assert deathNews(party). }
-  Relation deathNews(group).
+  Rule perrin_found_dead at fish_stairs when rectorHunted(quance) and perrinDead(party) and hour(clock) >= 7 and at(party, fish_stairs) once
+    says "A merfolk child is sitting on the third step of the Fish Stairs, not selling anything, with her face in her hands. When you come near, Ha'penny looks up. 'Somebody came into the air-bell in the night,' she says. 'Mercy's sky-man. He's on the bottom now. She won't come out.'" { }
 
   // ── The keel, on the seventh night, or as soon as she knows she is known ─────────────────────────────────────────
   Query keelNight() means (day(clock) == 7 and hour(clock) >= 22) or (heardOf(quance, quance_pushed) and hour(clock) >= 22).
@@ -113,9 +112,8 @@ Module sennet "The Grand Tour" {
   Relation rectorClimbing(group). Measure climbAt(group).
   Rule rector_at_top when rectorClimbing(quance) and rectorFree() and not doorOpen(sennet_bay) and not at(quance, nexus) and watch(clock) >= climbAt(quance) + 1 {
     Assert at(quance, nexus). Assert rectorAbout(quance). }
-  Rule rector_opens_seen at nexus when rectorAll() and at(quance, nexus) and doorOpen(sennet_bay) and at(party, nexus) and not rectorSeenOpen(party)
-    says "The Rector sets the four petals in the rose of the Door of Doors one after another, quickly, without looking, as if she had done it in her sleep a thousand times; and turns the Rose, and the Door opens on everywhere, and the wind of everywhere comes into the Nexus and lifts the hair off her forehead. She stands looking at it with her hands at her sides. 'Oh,' says Isadora Quance, very softly, like a girl." { Assert rectorSeenOpen(party). }
-  Relation rectorSeenOpen(group).
+  Rule rector_opens_seen at nexus when rectorAll() and at(quance, nexus) and doorOpen(sennet_bay) and at(party, nexus) once
+    says "The Rector sets the four petals in the rose of the Door of Doors one after another, quickly, without looking, as if she had done it in her sleep a thousand times; and turns the Rose, and the Door opens on everywhere, and the wind of everywhere comes into the Nexus and lifts the hair off her forehead. She stands looking at it with her hands at her sides. 'Oh,' says Isadora Quance, very softly, like a girl." { }
   Rule rector_goes_through when doorOpen(sennet_bay) and at(quance, nexus) and rectorFree() and not firstThrough(party) and watch(clock) >= openedAt(sennet_bay) + 2 and not accomplice(party) and not rectorBarred(quance) {
     Assert rectorThrough(quance). Retract at(quance, nexus). Assert at(quance, offstage). }
   Rule rector_follows when doorOpen(sennet_bay) and at(quance, nexus) and rectorFree() and firstThrough(party) and not rectorThrough(quance) and not rectorBarred(quance) and watch(clock) >= firstAt(party) + 1
@@ -128,9 +126,8 @@ Module sennet "The Grand Tour" {
   Rule rector_comes_running when doorOpen(sennet_bay) and rectorFree() and not rectorAll() and not at(quance, nexus) and not rectorThrough(quance) and within(quance, sennet_town) {
     Assert at(quance, nexus). Assert rectorAbout(quance). Assert rectorCame(quance). }
   Relation rectorCame(group). Relation rectorBarred(group).
-  Rule rector_arrives_seen at nexus when rectorCame(quance) and at(quance, nexus) and at(party, nexus) and not rectorArrivalTold(party)
-    says "Feet on the tower stair, running, and the tower door bangs back: the Rector of the House of Doors, with her gown of four colours flying and her chain of keys in her fist, stops in the doorway of the Nexus and sees the Door of Doors standing open on everywhere, and you beside it. She does not say anything at all. She looks past you, at it, the way a woman looks at a sea she has walked a long way to see." { Assert rectorArrivalTold(party). }
-  Relation rectorArrivalTold(group).
+  Rule rector_arrives_seen at nexus when rectorCame(quance) and at(quance, nexus) and at(party, nexus) once
+    says "Feet on the tower stair, running, and the tower door bangs back: the Rector of the House of Doors, with her gown of four colours flying and her chain of keys in her fist, stops in the doorway of the Nexus and sees the Door of Doors standing open on everywhere, and you beside it. She does not say anything at all. She looks past you, at it, the way a woman looks at a sea she has walked a long way to see." { }
   Action bar_rector(actor: group, site: place) "Stand in the doorway of the Door of Doors, and bar the Rector's way" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and at(quance, site) and doorOpen(sennet_bay) and rectorFree() and not rectorBarred(quance).
     Time 1 minute.

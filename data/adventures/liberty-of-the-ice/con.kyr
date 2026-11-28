@@ -178,12 +178,10 @@ Module pellam "The Liberty of the Ice" {
     Assert squireExposed(party). Assert harkerWary(harker). Retract believes(harker, squire_claim). Assert happened(ev_abel_exposes). }
   Entity ev_abel_exposes: fact "abel exposes".
   Rule abel_exposes_heard when happened(ev_abel_exposes) and inPellam() and not heardNews(ev_abel_exposes) says "Word goes up and down the ice like a dropped tray: at the Hiring Ring a shepherd from Hawsfold under Swale Fell took his hat off to Master Harker and offered him two hundred fell ewes for forty coin, and Master Harker asked him, in front of everyone, how the Squire of Hawsfold did; and the shepherd said that there was no squire at Hawsfold, there was him." { Assert heardNews(ev_abel_exposes). }
-  Rule abel_confirms when abelMetHarker(abel) and believes(harker, squire_claim) and abelInOnIt(abel) and not abelVouched(abel)
-    {
-    Assert abelVouched(abel). Increase conviction(harker, squire_claim) by 1. Assert happened(ev_abel_confirms). }
+  Rule abel_confirms when abelMetHarker(abel) and believes(harker, squire_claim) and abelInOnIt(abel) once
+    { Increase conviction(harker, squire_claim) by 1. Assert happened(ev_abel_confirms). }
   Entity ev_abel_confirms: fact "abel confirms".
   Rule abel_confirms_heard when happened(ev_abel_confirms) and inPellam() and not heardNews(ev_abel_confirms) says "Word goes round the ice: a shepherd from Hawsfold under Swale Fell met Master Harker at the Hiring Ring, and took off his hat, and talked of nothing for a quarter of an hour but the new Squire, come up from the south, God bless him." { Assert heardNews(ev_abel_confirms). }
-  Relation abelVouched(group).
   // The lie made true: buy the real flock, for real money, and what was sold to Harker exists.
   Action buy_flock(actor: group, site: place) "Buy Abel's two hundred ewes, for forty coin" {
     Requires able(actor) and company(actor) and at(actor, site) and at(abel, site) and knows(actor, abel_flock_known) and quantity(actor, gold) >= 40 and not abelSold(abel).

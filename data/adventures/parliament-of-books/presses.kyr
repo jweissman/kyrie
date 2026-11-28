@@ -99,9 +99,9 @@ Module calamy "A Parliament of Books" {
     On success { Assert pressBroken(doble). Assert awlsStopped(saul). Assert at(awls, hall_floor). Assert peaceable(awls). Retract assails(awls, actor). }
     Result "You stand aside. It takes them a quarter of an hour, with mallets and a crowbar, and the sound is like a ship breaking up on rocks. Saul Vetch does not look at you as they go back over the wall.".
   }
-  Rule awls_out when awlsPlanned(saul) and not awlsStopped(saul) and day(clock) == 5 and hour(clock) == 1 and not awlsGone(awls) {
-    Assert at(awls, press_yard). Retract peaceable(awls). Assert awlsGone(awls). Set awlsAt(awls) to watch(clock). }
-  Relation awlsGone(group). Measure awlsAt(group).
+  Rule awls_out when awlsPlanned(saul) and not awlsStopped(saul) and day(clock) == 5 and hour(clock) == 1 once {
+    Assert at(awls, press_yard). Retract peaceable(awls). Set awlsAt(awls) to watch(clock). }
+  Measure awlsAt(group).
   Rule awls_guarded when at(awls, press_yard) and pressGuarded(doble) and not at(party, press_yard) and not awlsStopped(saul)
     says "There is a noise in the night from Newmarket: shouts, a dog, a whistle. In the morning everyone knows that the Binders' lads came over Doble's wall and found Doble's men waiting for them." {
     Assert awlsStopped(saul). Assert at(awls, hall_floor). Assert peaceable(awls). }

@@ -7,32 +7,24 @@ Module corrow "Let One Remember" {
   // 412, what it was paid to let go. Price of reading: whoever says a name at the Seam is, a little, said back.
 
   // ── Voices: what each calling makes of the place ─────────────────────────────────────────────────────────────────
-  Relation remChapel(group). Relation remField(group). Relation remTail(group). Relation remDesk(group).
-  Relation remPlace(group). Relation remLedge(group).
 
-  Rule voice_niche at keld_chapel when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, keld_chapel) and not remChapel(party)
+  Rule voice_niche at keld_chapel when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, keld_chapel) once
     says "{?m} goes round the wall as one goes round a roll, lips moving over the scratched names, and touches each sprig in passing. 'A skull for each, and a sprig for each,' {?m} says. 'And this one has a sprig and a lamp and no skull.' A stop. 'Somebody has been burying nobody for a very long time, with great care. I know the form for it. It is not an easy one to keep.'" {
-    Assert remChapel(party).
   }
-  Rule voice_field at west_field when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, west_field) and not remField(party)
+  Rule voice_field at west_field when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, west_field) once
     says "{?m} walks the length of the wall and comes back. 'No track in, no track out,' {?m} says. 'Grass not pressed in the middle in a hundred years. The sheep go round the place the way sheep go round a grave.' {?m} looks at the fork standing upright in the turf. 'Whatever stands here at dawn, it is not walking here.'" {
-    Assert remField(party).
   }
-  Rule voice_files at tail when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, tail) and not remTail(party)
+  Rule voice_files at tail when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, tail) once
     says "{?m} runs a thumb down the bright face of the newest cut. 'All from the east side,' {?m} says. 'Every stroke from the shoulder of a right-handed man who is tired.' A grunt. 'They leave the west face to last, and thin, so the link goes of itself. That is how I would drop a wall, if I had been told not to.'" {
-    Assert remTail(party).
   }
-  Rule voice_desk at consulate when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, consulate) and not remDesk(party)
+  Rule voice_desk at consulate when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, consulate) once
     says "{?m} squats and looks at the legs of the secretary's chair, then at the legs of the desk. 'Chair's been sawn down two fingers,' {?m} says. 'Short man. The desk was made for a tall one.' A thumb goes to the blotter. 'Worn at the left, where a tall man's cuff drags. So whoever draws this wage is not the one who sits here.' {?m} straightens. 'Nicely done, whoever did it. I would have liked to meet him.'" {
-    Assert remDesk(party).
   }
-  Rule voice_place at mountain_place when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, mountain_place) and not remPlace(party)
+  Rule voice_place at mountain_place when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, mountain_place) once
     says "{?m} holds a palm out over the lip and takes it back. 'I would not call it a hole,' {?m} says. 'A hole is made by taking something out, and one can feel where it went. This has no edge of removal. It was never put in. It is the exact shape of a thing that was lifted, and I have no instrument for that.'" {
-    Assert remPlace(party).
   }
-  Rule voice_ledge at silver_sump when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, silver_sump) and not remLedge(party) and not fed(old_silver)
+  Rule voice_ledge at silver_sump when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, silver_sump) and not fed(old_silver) once
     says "{?m} goes down on one knee at the ledge and looks at the bones. 'Dog at the mouth, sheep behind it, the small ones along the wall,' {?m} says. 'It strikes where the water moves and nowhere else. It is blind.' Knuckles rap the rock on the far side. 'That dry shelf is wider than it looks. The stones on it have never been wet.'" {
-    Assert remLedge(party).
   }
 
   // ── A thing only a ranger reads: the dry shelf ───────────────────────────────────────────────────────────────────
@@ -105,9 +97,7 @@ Module corrow "Let One Remember" {
 
   // ── Calvessan, and a woman who got it wrong ──────────────────────────────────────────────────────────────────────
   // The low road's marks are only the first place the grammar bites: it is how Keld talk to this day. A cleric hears it.
-  Rule voice_grammar at keld_green when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, keld_green) and knows(party, evidential_known) and not remGrammar(party)
+  Rule voice_grammar at keld_green when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, keld_green) and knows(party, evidential_known) once
     says "{?m} has been listening to the green for some time. 'They all do it,' {?m} says, surprised. 'Every sentence. The child with the ball said her ball was lost, and then said let, not kept. She did not see it go. Somebody told her.' {?m} watches the children play. 'It must be dreadful to be lied to, in that grammar.'" {
-    Assert remGrammar(party).
   }
-  Relation remGrammar(group).
 }

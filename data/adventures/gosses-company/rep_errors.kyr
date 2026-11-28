@@ -32,7 +32,7 @@ Module pentrice "Gosse's Company" {
   Observe m_priory_scene at m_priory when true "The Priory of the Shore-Mother has a gate like a mouth, a bell, and a small garden with beans in it. It is the only quiet thing in the town. A sister is weeding as if the day had not happened.".
 
   Relation e1On(place). Relation e1Met(place). Relation e1Early(place). Relation e1Priory(place). Relation e1Chaos(place).
-  Relation i1(place). Relation i2(place). Relation i3(place). Relation i4(place). Relation i5(place). Relation i6(place). Relation i7(place). Relation i8(place).
+  Relation i1(place). Relation i2(place). Relation i3(place). Relation i4(place). Relation i5(place). Relation i6(place). Relation i7(place).
   Relation chainTaken(place). Relation debtPaid(place). Relation crArrested(place). Relation dvArrested(place). Relation crBound(place).
   Relation tuckettHeld(place). Relation pledged(group).
   Relation sideTilde(group). Relation sideCorbet(group).
@@ -102,7 +102,7 @@ Module pentrice "Gosse's Company" {
     Assert i1said(rierdan). }
   Observe m_house_barred at m_house when houseBarred(rierdan) "The door of the Corbets' house is barred from within, and beyond it a man's voice, indignant, is asking to be let into his own dinner.".
   Observe m_chain_worn at m_square when chainTaken(rierdan) and not e1Done(rierdan) "A stranger in a merchant's good coat crosses the square with a heavy gold chain on his chest that the whole square remembers being ordered by the other one.".
-  Relation i1said(place). Relation i2said(place). Relation i4said(place). Relation i5said(place). Relation i7said(place).
+  Relation i1said(place). Relation i2said(place). Relation i4said(place). Relation i5said(place).
   Rule rp_i2p when i1(rierdan) and not i2(rierdan) and watch(clock) >= e1Start(rierdan) + 12 and pledged(cv) { Assert i2(rierdan). Assert i2said(rierdan). }
   Rule rp_i2 when i1(rierdan) and not i2(rierdan) and watch(clock) >= e1Start(rierdan) + 12 and not pledged(cv) and at(dv, ?d2) {
     Assert i2(rierdan). Retract at(dv, ?d2). Assert at(dv, m_square). }
@@ -129,10 +129,8 @@ Module pentrice "Gosse's Company" {
     Assert i6(rierdan). Retract at(tuckett, ?t6). Assert at(tuckett, m_lockup). Assert crBound(rierdan). }
   Rule rp_i7 when i6(rierdan) and not i7(rierdan) and watch(clock) >= e1Start(rierdan) + 40 and at(cv, ?c7) and at(dv, ?d7) {
     Assert i7(rierdan). Retract at(cv, ?c7). Assert at(cv, m_priory). Retract at(dv, ?d7). Assert at(dv, m_priory). }
-  Rule rp_i7s at m_priory when i7(rierdan) and not i7said(rierdan) says "Two men in good coats come up the lane from the town at a dead run, one in front, one behind with a ladle, and ask the sister weeding for sanctuary in the voices of men who have been told for three hours that they are mad. She looks at them for a while. 'Wait there,' she says. 'I will fetch Mother.'" {
-    Assert i7said(rierdan). }
-  Rule rp_i8 when i7(rierdan) and not i8(rierdan) and watch(clock) >= e1Start(rierdan) + 46 and at(cr, ?c8) and at(tilde, ?t8) and at(tuckett, ?k8) and at(pomphrey, ?p8) and at(grabb, ?g8) and at(gleed, ?l8) {
-    Assert i8(rierdan). Retract at(cr, ?c8). Assert at(cr, m_priory). Retract at(tilde, ?t8). Assert at(tilde, m_priory).
+  Rule rp_i7s at m_priory when i7(rierdan) once says "Two men in good coats come up the lane from the town at a dead run, one in front, one behind with a ladle, and ask the sister weeding for sanctuary in the voices of men who have been told for three hours that they are mad. She looks at them for a while. 'Wait there,' she says. 'I will fetch Mother.'" { }
+  Rule rp_i8 when i7(rierdan) and watch(clock) >= e1Start(rierdan) + 46 and at(cr, ?c8) and at(tilde, ?t8) and at(tuckett, ?k8) and at(pomphrey, ?p8) and at(grabb, ?g8) and at(gleed, ?l8) once { Retract at(cr, ?c8). Assert at(cr, m_priory). Retract at(tilde, ?t8). Assert at(tilde, m_priory).
     Retract at(tuckett, ?k8). Assert at(tuckett, m_priory). Retract at(pomphrey, ?p8). Assert at(pomphrey, m_priory).
     Retract at(grabb, ?g8). Assert at(grabb, m_priory). Retract at(gleed, ?l8). Assert at(gleed, m_priory). }
 

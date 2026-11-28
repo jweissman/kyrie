@@ -8,8 +8,8 @@ Module quittance "Quittance" {
   Relation returnSaid(group).
   Relation ds_leave(group). Relation ds_alarm(group). Relation ds_apologist(group). Relation ds_apologised(group).
   Relation ds_stays(group). Relation ds_night_witnessed(group). Relation ds_termsAsked(group). Relation ds_returned(group).
-  Relation ds_gallery(place). Relation ds_seal_read(group). Relation ds_searched(group). Relation ds_lamp_taken(group).
-  Relation ds_coal_fed(group). Relation ds_read_a(group). Relation ds_read_b(group). Relation ds_coals_given(group).
+  Relation ds_gallery(place). Relation ds_seal_read(group). Relation ds_searched(group).
+  Relation ds_coal_fed(group). Relation ds_coals_given(group).
   Relation ds_flue_asked(group).
 
   // ── What the company carries out of it ──────────────────────────────────────────────────────────────────
@@ -117,8 +117,7 @@ Module quittance "Quittance" {
     Change ds_lift "Lift the coal out of the clerk's lamp with the tongs" from ds_lit to ds_empty.
   }
   Rule ds_lamp_wakes when day(clock) >= 7 and state(ds_lamp, ds_asleep) { Assert state(ds_lamp, ds_lit). }
-  Rule ds_lamp_gives when state(ds_lamp, ds_empty) and not ds_lamp_taken(party) says "The coal comes out of the glass warm and heavy and docile, as a thing does that has been waiting to be asked." {
-    Assert ds_lamp_taken(party). Increase quantity(party, coal) by 1. Set coalExpires(party) to watch(clock) + 144. }
+  Rule ds_lamp_gives when state(ds_lamp, ds_empty) once says "The coal comes out of the glass warm and heavy and docile, as a thing does that has been waiting to be asked." { Increase quantity(party, coal) by 1. Set coalExpires(party) to watch(clock) + 144. }
 
   // ══ THE GLASS MEN ══════════════════════════════════════════════════════════════════════════════════════
   // Clerical constructs: they audit the Last Stair. They want papers, or their fee; they are fought if nothing else
@@ -371,10 +370,10 @@ Module quittance "Quittance" {
     On success { Increase ds_read(actor) by 1. }
     Result "You read a hundred names, and the date against each. The Fire does not stir, but at every name, the coal, very faintly, ticks.".
   }
-  Rule ds_read_a_counts when ds_read(party) >= 4 and not ds_read_a(party)
-    says "'Four hundred,' says the Fire. 'I knew the Aldens. I had not known they were four.'" { Assert ds_read_a(party). Increase ds_accord(party) by 2. Assert fireFed(party). }
-  Rule ds_read_b_counts when ds_read(party) >= 11 and not ds_read_b(party)
-    says "The last name is read. The Fire is quiet for as long as it takes a candle to burn down. 'Eleven hundred and four,' it says. 'You have missed one. It is the clerk. He is behind you.'" { Assert ds_read_b(party). Increase ds_accord(party) by 3. }
+  Rule ds_read_a_counts when ds_read(party) >= 4 once
+    says "'Four hundred,' says the Fire. 'I knew the Aldens. I had not known they were four.'" { Increase ds_accord(party) by 2. Assert fireFed(party). }
+  Rule ds_read_b_counts when ds_read(party) >= 11 once
+    says "The last name is read. The Fire is quiet for as long as it takes a candle to burn down. 'Eleven hundred and four,' it says. 'You have missed one. It is the clerk. He is behind you.'" { Increase ds_accord(party) by 3. }
   Rule ds_m_wrath when ds_slight(party) >= 3 and not fireWrathful(party)
     says "'Enough,' says the Fire. It does not raise its voice. The ash goes up in a column to the roof, and the hall is full of the light of a city burning. The Burning has begun." {
     Assert fireWrathful(party). Assert state(ds_mood, ds_wrathful). Retract tolerates(ds_fire, party). Assert assails(ds_fire, party). }

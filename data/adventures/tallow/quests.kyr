@@ -121,7 +121,7 @@ Module tallow "Tallow Deep" {
     On success { Assert oskLeft(actor). }
     Result "Usk puts the chisel back in his belt without a word. Then, 'Thank you,' he says. 'I did not want to be asked. I did not want not to be.'".
   }
-  Relation oskCutDone(group). Relation oskLeft(group). Relation oskGone(group).
+  Relation oskCutDone(group). Relation oskLeft(group).
   Kind bell_teeth_sample "a crescent of the makers' grey" is treasure worth 40 weighing 1 described "A crescent the length of a thumb, grey, ringing. It is too light and has no grain.".
   Observe osk_names near osk when namesRead(party) and travelsWith(osk, party) "Usk has taken a chisel to a flat stone by the green and is cutting fourteen names into it, one a line, in the plain square letters his grandfather's master used. He keeps cutting. 'The Company never had the sense,' he says.".
 
@@ -198,7 +198,6 @@ Module tallow "Tallow Deep" {
   }
   Observe cook_pinned at taproom when cookKnown(party) "Under the ledger's page on the beam is a second page, in a cook's hand: who took seconds, and who did not.".
   // Usk goes home when the matter is settled, or he has done what he came to do.
-  Rule osk_home at green when travelsWith(osk, party) and at(party, green) and (namesRead(party) or oskCutDone(party) or oskLeft(party)) and not oskGone(party)
-    says "Usk stops at his own door. 'That is enough hill,' he says. 'I will cut what I must cut here.' He goes in and the card on the door turns round." {
-    Assert oskGone(party). Retract travelsWith(osk, party). Assert at(osk, shop). }
+  Rule osk_home at green when travelsWith(osk, party) and at(party, green) and (namesRead(party) or oskCutDone(party) or oskLeft(party)) once
+    says "Usk stops at his own door. 'That is enough hill,' he says. 'I will cut what I must cut here.' He goes in and the card on the door turns round." { Retract travelsWith(osk, party). Assert at(osk, shop). }
 }

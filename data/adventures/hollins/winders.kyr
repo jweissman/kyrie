@@ -25,55 +25,41 @@ Module hollins "Behind the Wainscot" {
   Observe button_auction at button_market when hour(clock) == 17 "Ottoline Fogg is on her bone counter with a pickle-fork for a gavel, auctioning a single mother-of-pearl button the size of a tea-tray to a crowd of eleven. 'The finest button in the Wainscot,' she is saying, 'cut from the cuff of a giant's christening robe. Do I hear four buttons? I hear five from the gentleman who is holding his own ear. Six! Sold, to the lady who has not stopped waving since Tuesday.' The lady has not been bidding. She is waving at her daughter. The button is carried off between four men.".
 
   // ── Voices by calling ─────────────────────────────────────────────────────────────────────────────────────────────
-  Relation hvClockA(group). Relation hvClockB(group). Relation hvClockC(group). Relation hvHallA(group). Relation hvHallB(group).
-  Relation hvFortA(group). Relation hvFortB(group). Relation hvKitchenA(group). Relation hvKitchenB(group). Relation hvBedA(group). Relation hvBedB(group). Relation hvNan(group).
-  Rule hv_warrior_clock at clock_foot when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, clock_foot) and not hvClockA(party)
+  Rule hv_warrior_clock at clock_foot when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, clock_foot) once
     says "{?m} walks round the plinth once and looks up at the case as a soldier looks at a siege-tower. 'Forty turns of the key and a weight that size,' {?m} says. 'You could set a garrison by it.'" {
-    Assert hvClockA(party).
   }
-  Rule hv_cleric_clock at clock_foot when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, clock_foot) and not hvClockB(party)
+  Rule hv_cleric_clock at clock_foot when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, clock_foot) once
     says "{?m} reads the painted words on the plinth with a lifted eyebrow, and then the velvet door, and then the little worn place on the boards where kneelers kneel. 'It is a chantry,' {?m} says. 'They have made a chantry of a clock, for a person who is not dead.'" {
-    Assert hvClockB(party).
   }
-  Rule hv_thief_clock at clock_foot when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, clock_foot) and not hvClockC(party)
+  Rule hv_thief_clock at clock_foot when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, clock_foot) once
     says "{?m} stands where the trunk's keyhole is, and measures it with a finger and thumb. 'The key to this is a ship's wheel,' {?m} says. 'You would have to be a very large person indeed to lose it, and a very small one to want to.'" {
-    Assert hvClockC(party).
   }
-  Rule hv_warrior_hall at hall_flags when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, hall_flags) and not hvHallA(party)
+  Rule hv_warrior_hall at hall_flags when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, hall_flags) once
     says "{?m} goes down on one knee to the claw-marks and counts the sets with a gauntleted hand. 'Four to a stroke, eighteen foot of reach, always out from the Stair,' {?m} says. 'It comes down the Hall at a trot and turns at the clock.'" {
-    Assert hvHallA(party).
   }
-  Rule hv_ranger_hall at hall_flags when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, hall_flags) and not hvHallB(party)
+  Rule hv_ranger_hall at hall_flags when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, hall_flags) once
     says "'Fish, and old fur, and something like warm bread,' {?m} says, breathing in, turning toward the drift. 'It likes it here. A year it has been coming, and nobody has fed it.'" {
-    Assert hvHallB(party).
   }
-  Rule hv_warrior_fort at fort when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, fort) and not hvFortA(party)
+  Rule hv_warrior_fort at fort when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, fort) once
     says "{?m} stops at the drawbridge and looks the Regiment over rank by rank, as one soldier looks at another's. 'Keys wound to the same mark,' {?m} says. 'Heads dressed to the left.'" {
-    Assert hvFortA(party).
   }
-  Rule hv_bard_fort at fort when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, fort) and not hvFortB(party)
+  Rule hv_bard_fort at fort when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, fort) once
     says "{?m} tilts an ear to the Captain's musical-box voice. 'It is a child's voice,' {?m} says. 'Played slow. Every order he gives is a sentence a child once said, in the order she said it, and they have been obeying her ever since.'" {
-    Assert hvFortB(party).
   }
-  Rule hv_thief_kitchen at kitchen_floor when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, kitchen_floor) and not hvKitchenA(party)
+  Rule hv_thief_kitchen at kitchen_floor when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, kitchen_floor) once
     says "{?m} looks at the pantry door for some time without going near it. 'Pins in the lintel,' {?m} says. 'Hair across the latch. A house this big, and the one door in it that is properly guarded is the one with honey behind it.'" {
-    Assert hvKitchenA(party).
   }
-  Rule hv_cleric_kitchen at kitchen_floor when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, kitchen_floor) and not hvKitchenB(party)
+  Rule hv_cleric_kitchen at kitchen_floor when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, kitchen_floor) once
     says "{?m} watches the Jarl's men carry a jar of honey across the tiles with their caps off. 'Grace,' {?m} says. 'They are saying a grace, under their breath, and not one of them knows to whom.'" {
-    Assert hvKitchenB(party).
   }
-  Rule hv_warrior_bed at counterpane when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, counterpane) and not hvBedA(party)
+  Rule hv_warrior_bed at counterpane when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, counterpane) once
     says "'You do not talk,' {?m} says, very low, hands folded at the foot of the counterpane. 'You stay on your feet. You let her see someone is standing.'" {
-    Assert hvBedA(party).
   }
-  Rule hv_bard_bed at counterpane when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, counterpane) and not hvBedB(party)
+  Rule hv_bard_bed at counterpane when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, counterpane) once
     says "'Hush.' {?m} lifts a finger: the breath, the clock below, the faint clear note from the piano through the floor. 'The clock, the keys and her breath,' {?m} says, under all three. 'Same beat. Don't move.'" {
-    Assert hvBedB(party).
   }
-  Rule hv_nan_clock at clock_foot when following(nan, party) and at(party, clock_foot) and not hvNan(party)
+  Rule hv_nan_clock at clock_foot when following(nan, party) and at(party, clock_foot) once
     says "Nan Collier stops under the Long Clock with her black hands behind her back. 'We set the Hearth-bell by it before the Going,' she says. 'My gran said you could hear it from the grate if you held your breath. She said it was the sound of a person being sorry.' She looks up at the dark of the case. 'I never believed her. I'd like to now.'" {
-    Assert hvNan(party).
   }
 
   // ── The warrior's word: a soldier gives the order that the Lady alone would otherwise give ──────────────────────────

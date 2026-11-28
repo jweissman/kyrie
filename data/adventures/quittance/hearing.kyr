@@ -6,7 +6,7 @@ Module quittance "Quittance" {
   // already think of the company. Votes are decided by regard and by arcs, never by a document alone (02-review R4).
   Measure argued(group). Measure ayes(group). Relation decided(matter).
   Relation voted(group). Relation aye(group). Relation motionCarried(group). Relation motionLost(group).
-  Relation aliasAmended(group). Relation prestTestified(group). Relation confessed(group). Relation bellRung(group).
+  Relation aliasAmended(group). Relation confessed(group). Relation bellRung(group).
   Relation gauntSwayed(group). Relation bookLaid(group). Relation witnessesCalled(group). Relation tablesRead(group).
 
   Person chairmen "the Chairmen" at hall_five {
@@ -65,9 +65,8 @@ Module quittance "Quittance" {
 
   // ── The Appointed Losses ────────────────────────────────────────────────────────────────────────────────
   Observe prest_enters at hall_five when matterOpen(h_losses) and aliased(party) and not aliasAmended(party) "At the back of the Hall, in a dark coat, a clerk has appeared from the Arch with the Roll of Entrances under his arm. It is Mr Prest, and he is looking at the company with an expression of the deepest regret.".
-  Rule prest_testifies when matterOpen(h_losses) and aliased(party) and not aliasAmended(party) and not prestTestified(city)
-    says "'I am obliged to report,' says Mr Prest, to the Hall, 'that the persons addressing the Five are entered in the Roll as wool-factors, come to buy fleeces. The Bell was silent at the time. I draw no conclusion; the Bell is not to be reasoned with.' He sits down. The Chairman of the Providence has stopped smiling." {
-    Assert prestTestified(city). Decrease argued(city) by 1 or to nothing. }
+  Rule prest_testifies when matterOpen(h_losses) and aliased(party) and not aliasAmended(party) once
+    says "'I am obliged to report,' says Mr Prest, to the Hall, 'that the persons addressing the Five are entered in the Roll as wool-factors, come to buy fleeces. The Bell was silent at the time. I draw no conclusion; the Bell is not to be reasoned with.' He sits down. The Chairman of the Providence has stopped smiling." { Decrease argued(city) by 1 or to nothing. }
   Rule prewitt_confesses when matterOpen(h_losses) and prewittTurned(party) and not confessed(city)
     says "Sedley Prewitt rises before the Residuary can finish. 'There is a list,' he says, 'and it is mine. Six years of it. The Bare Wards, one block a year, at the Appointed Night. I have the dates. I have the sums. I have not, until this week, had the nerve to say what they were for.' He lays a thin ledger on the dais. 'Four hundred a year, I told myself, against eighty thousand.' He takes off his spectacles. 'I should like the Hall to know that I was wrong, and that I am quite certain that I was right.' And out in the city, a mile away, under the Arch, the Honest Bell tolls once, softly, like a sigh." {
     Assert confessed(city). Increase argued(city) by 4. Assert decided(h_losses). }
@@ -115,13 +114,10 @@ Module quittance "Quittance" {
   Observe hall_aftermath_lost at hall_five when motionLost(city) "The Hall empties quickly. Nobody is saying anything that could be quoted.".
 
   // ── What the small adventures lend the Hearing ──────────────────────────────────────────────────────────
-  Relation ruleCited(group). Relation marksCited(group).
-  Rule mark_street_rule_cited when matterOpen(h_ordinance) and ms_rule(party) and not ruleCited(city)
-    says "The Chairman of the Lamprey, to everyone's surprise, rises on a point of order. 'The Mark Street Rule,' he says, 'provides that where two brigades quarrel over a plate, a third certification stands. It was devised by these persons, on the day, in front of a burning house. I propose that it stand for the Night.' The Chairman of the Phoenix's clerk writes it down, rather than not." {
-    Assert ruleCited(city). Increase argued(city) by 1. }
-  Rule forged_doors_cited when matterOpen(h_losses) and fg_network(party) and not marksCited(city)
-    says "The Chairman of the Providence has been handed a plate. It is a gilt bird, correct to the feather and not quite round. 'There are a dozen doors in the Wards,' he says, 'with one of these on them, and the brigades have been putting them out for a month. I cannot find that anybody has been defrauded.' He turns it over. 'I find that it is a rather good plate.'" {
-    Assert marksCited(city). Increase argued(city) by 1. }
+  Rule mark_street_rule_cited when matterOpen(h_ordinance) and ms_rule(party) once
+    says "The Chairman of the Lamprey, to everyone's surprise, rises on a point of order. 'The Mark Street Rule,' he says, 'provides that where two brigades quarrel over a plate, a third certification stands. It was devised by these persons, on the day, in front of a burning house. I propose that it stand for the Night.' The Chairman of the Phoenix's clerk writes it down, rather than not." { Increase argued(city) by 1. }
+  Rule forged_doors_cited when matterOpen(h_losses) and fg_network(party) once
+    says "The Chairman of the Providence has been handed a plate. It is a gilt bird, correct to the feather and not quite round. 'There are a dozen doors in the Wards,' he says, 'with one of these on them, and the brigades have been putting them out for a month. I cannot find that anybody has been defrauded.' He turns it over. 'I find that it is a rather good plate.'" { Increase argued(city) by 1. }
 
   // ── The Chairmen, a face each ───────────────────────────────────────────────────────────────────────────
   Topic chair_residuary with chairmen "Ask the Chairman of the Residuary what the sixth stool is for" when true once {

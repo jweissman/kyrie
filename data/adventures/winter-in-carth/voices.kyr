@@ -3,37 +3,31 @@ Module gaunt "A Winter in Carth" {
 
   // The preset party is not a set of declared people, so it has no Remarks of its own. What a rule can ask of a member
   // is their calling, and print their name. Said once for the company, by whoever it has of the calling.
-  Relation heardByre(group). Relation heardDeadfall(group). Relation heardHeb(group). Relation heardPlinth(group). Relation heardLamb(group).
 
   // ── Act II, Carth: the cleric at the byre ─────────────────────────────────────────────────────────────────────────
-  Rule voice_byre at carth_byre when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, carth_byre) and not ralphLaid(carth_vigil) and not heardByre(party)
+  Rule voice_byre at carth_byre when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, carth_byre) and not ralphLaid(carth_vigil) once
     says "{?m} stands over the hurdle and looks, for a long time, at the dead man's hands. 'Folded two ways,' {?m} says, very low, 'and slept with, and folded again. Somebody has been keeping him from going.' A pause. 'A man who is kept is not at peace. He is waiting. I have seen what that does to the one who keeps him.' {?m} does not look at the old woman on the stool. 'I could say the words. It would be a kindness to somebody. I do not know which of them it would be a kindness to.'" {
-    Assert heardByre(party).
   }
 
   // ── Act III, the Bishop's Wood: the ranger ────────────────────────────────────────────────────────────────────────
-  Rule voice_deadfall at deadfall when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, deadfall) and not heardDeadfall(party)
+  Rule voice_deadfall at deadfall when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, deadfall) once
     says "{?m} goes along the edge of the clearing with a hand out, not touching. 'All in the same prints,' {?m} says. 'Five of them, and not one has put a foot down on its own.' {?m} straightens. 'They have a road, in a wood where no wolf has been given one. I should be out of here by four.'" {
-    Assert heardDeadfall(party).
   }
 
   // ── Act III, the Row: the thief in Heb's cellar ───────────────────────────────────────────────────────────────────
-  Rule voice_heb at heb_cellar when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, heb_cellar) and not heardHeb(party)
+  Rule voice_heb at heb_cellar when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, heb_cellar) once
     says "{?m} takes a tally from the nearest bundle and tilts it to the lamp. 'Cut yesterday, smoked, rubbed with ash and mutton fat,' {?m} says. 'Whoever sold you one of these knew the Assessor looks at the ends and not at the notches.' A shrug. 'It's good work. It would be better if it were not the same work for the Fabric's accounts.'" {
-    Assert heardHeb(party).
   }
 
   // ── Act IV, the Minster: the mage and the plinth ──────────────────────────────────────────────────────────────────
   Discovery plinth_lines "Five lines were dressed off the plinth of Saint Oswy's shrine by a different hand than cut the three that remain, perhaps a hundred years after them; the stone has not forgotten the depth of the letters.".
-  Rule voice_plinth at minster_nave when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, minster_nave) and not ashDay() and not heardPlinth(party)
+  Rule voice_plinth at minster_nave when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, minster_nave) and not ashDay() once
     says "{?m} runs two fingers across the dressed-back place on Oswy's plinth with the grain of the chisel. 'Five lines,' {?m} says. 'Not three. A stone remembers the depth of a letter the way a bruise remembers a hand.' The fingers come away. 'This was done later than the cutting by a hundred years, and by someone who was careful. It was not defaced. It was edited.'" teaches plinth_lines {
-    Assert heardPlinth(party).
   }
 
   // ── Act IV, Fastens' Eve: the bard and the missing verse ──────────────────────────────────────────────────────────
-  Rule voice_lamb at fat_lamb when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, fat_lamb) and licence() and not heardLamb(party)
+  Rule voice_lamb at fat_lamb when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, fat_lamb) and licence() once
     says "{?m} sits with a cup untouched and an ear turned to the fiddle and the drum. 'Listen to the fiddler,' {?m} says. 'Eight bars into every tune he takes a breath, and the drum takes it with him, and not one of these people has noticed that all four tunes stopped at the same place.' {?m} taps the table at the gap, once, and the man across the table taps it too, looking puzzled. 'Somebody asked the whole city to stop singing the same eight bars. It did, and then it forgot it had been asked.'" {
-    Assert heardLamb(party).
   }
 
   // ── The first leaf of the Register: the calling-unique reading ────────────────────────────────────────────────────
@@ -68,11 +62,10 @@ Module gaunt "A Winter in Carth" {
     On success { Assert leafUsed(actor). Assert grantShown(actor). Assert grantYear(actor). Assert at(woodmen, limbo). }
     Result "You give them what you have, as it came to you, in the tune it came in. The biggest woodman listens with his billhook on his shoulder, and at 'a year and a day' he shakes his head. 'Ever, my father said,' he says. 'Not a year.' He looks at the board on its post for some time. 'But you've the right of it, near enough, and I'll not be the one to say the Reeve's is better.' The three go back into the holly. In the morning, you suppose, they will be cutting.".
   }
-  Rule leaf_known at penitentiary when at(party, penitentiary) and knows(party, first_leaf) and not leafHeard(party)
+  Rule leaf_known at penitentiary when at(party, penitentiary) and knows(party, first_leaf) once
     says "The clerks have stopped copying. Nobody in the Penitentiary has ever heard the rubric read aloud. In the long room a pen is put down, and then another, and a young clerk at the back lays both hands flat on his desk and leaves them there." {
-    Assert leafHeard(party).
   }
-  Relation leafHeard(group). Relation leafUsed(group). Relation grantShown(group). Relation hawiseReadLeaf(group).
+  Relation leafUsed(group). Relation grantShown(group). Relation hawiseReadLeaf(group).
 
   // The choice. The cleric has read the leaf once. It can be used one way: it cannot be spent twice.
   Action grant_to_woodmen(actor: group, site: place) "Show the Wood-reeve's woodmen the Bishop's grant, as read in the Register: to the poor of Gaunt the fallen wood, for ever" {

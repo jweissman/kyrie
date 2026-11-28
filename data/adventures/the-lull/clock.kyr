@@ -25,8 +25,8 @@ Module lull "The Lull" {
   // hour the country is first reached, and set exactly at each midnight that begins a Lullday; at each dawn the next is
   // a week on. (A country placed in a world counts its watches from its own first morning; only differences of watches
   // are read here, never a watch of the world's.)
-  Measure lullCount(clock). Measure lullNextDawn(clock). Measure untilLull(clock). Relation dawnReckoned(clock).
-  Rule lull_reckons when not dawnReckoned(clock) { Set lullNextDawn(clock) to watch(clock) + (24 - hour(clock)) * 6 + (5 - lullCycle(clock)) * 144 + 36. Assert dawnReckoned(clock). }
+  Measure lullCount(clock). Measure lullNextDawn(clock). Measure untilLull(clock).
+  Rule lull_reckons when true once { Set lullNextDawn(clock) to watch(clock) + (24 - hour(clock)) * 6 + (5 - lullCycle(clock)) * 144 + 36. }
   Rule lull_eve when lullCycle(clock) == 6 and hour(clock) == 0 and not eveReckoned(clock) { Set lullNextDawn(clock) to watch(clock) + 36. Assert eveReckoned(clock). }
   Rule lull_eve_ends when hour(clock) != 0 and eveReckoned(clock) { Retract eveReckoned(clock). }
   Relation eveReckoned(clock).

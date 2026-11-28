@@ -119,11 +119,9 @@ Module corrow "Let One Remember" {
 
   // Corin Webb comes for Saska's syllable in the third week. She refuses; and one of the Strays begins to settle into her household.
   Relation settling(place).
-  Rule webb_comes_to_keld when watch(clock) >= 2592 and not webbNamed(webb) and able(webb) and not settling(saska_hearth) and not webbVisited(saska)
-    says "Word comes, the way word comes on the drove roads: the consul's secretary was at Keld yesterday, asking Mother Saska again about the grey, and went away without what he came for." {
-    Assert webbVisited(saska). Assert settling(saska_hearth).
+  Rule webb_comes_to_keld when watch(clock) >= 2592 and not webbNamed(webb) and able(webb) and not settling(saska_hearth) once
+    says "Word comes, the way word comes on the drove roads: the consul's secretary was at Keld yesterday, asking Mother Saska again about the grey, and went away without what he came for." { Assert settling(saska_hearth).
   }
-  Relation webbVisited(group).
   Topic teshen_chair with teshen "Ask Teshen what is troubling her" when settling(saska_hearth) and not namedStrays(keld) once {
     Says "'Grandmother's chair,' says Teshen. 'The second one, by the fire. Everyone at home has started calling it Rab's chair, as if Rab had always sat there.' Her voice is very steady. 'There's no Rab. I'd remember. I remember everyone.' She looks toward the west field. 'One of them's come in.'".
   }

@@ -233,7 +233,7 @@ Module pentrice "Gosse's Company" {
 
   // ── What the arcs were for ───────────────────────────────────────────────────────────────────────────────────────
   // Each answer given in the wings or the wardrobe is paid out in the command performance, once, by something that reads it.
-  Relation payTam(place). Relation payPudding(place). Relation swaleStood(place). Relation swaleBlurted(place). Relation cyprianSorted(place).
+  Relation payTam(place). Relation payPudding(place). Relation swaleStood(place). Relation swaleBlurted(place).
   Rule tam_pays when holdingCommand(rierdan) and sceneV(rierdan) == 1 and not payTam(rierdan) and (tamBack(party) or tamStood(party)) and at(party, lant_stage)
     says "Tam has seen to the flats. They are up, or they are not, according to whether the carpenters were paid, and the stage-hands whisper it between scenes." {
     Assert payTam(rierdan). }
@@ -252,9 +252,8 @@ Module pentrice "Gosse's Company" {
   Rule swale_stands when holdingCommand(rierdan) and sceneV(rierdan) == 4 and swaleOwned(party) and gosseTold(party) and not noteGone(rierdan) and not swaleStood(rierdan) and at(party, lant_stage)
     says "Swale rises in the stalls before Mauger has finished, and says in a good plain voice that the hand on the note is his, that Mr Gosse has known since the spring, and that Mr Gosse has forgiven it. He sits. Gosse, on the stage, does not turn his head. 'I did,' he says, to the house, in the voice that fills the Wick. 'Go on.'" {
     Assert swaleStood(rierdan). Assert s4Done(rierdan). }
-  Rule cyprian_sorts when holdingCommand(rierdan) and sceneV(rierdan) == 5 and cyprianWith(party) and not s5Done(rierdan) and not cyprianSorted(rierdan) and at(party, lant_stage)
-    says "Cyprian does not wait to be sent for. He walks onto the stage in the Watch's grey, takes his sister by the elbow, and presents her, with Kit at her other side, to their father in the second tier as one who presents a surprise party he is not certain is wanted. 'Sir,' he says. 'We should like to be forgiven in the interval.'" {
-    Assert cyprianSorted(rierdan). Assert s5Done(rierdan). Assert twinsSorted(party). }
+  Rule cyprian_sorts when holdingCommand(rierdan) and sceneV(rierdan) == 5 and cyprianWith(party) and not s5Done(rierdan) and at(party, lant_stage) once
+    says "Cyprian does not wait to be sent for. He walks onto the stage in the Watch's grey, takes his sister by the elbow, and presents her, with Kit at her other side, to their father in the second tier as one who presents a surprise party he is not certain is wanted. 'Sir,' he says. 'We should like to be forgiven in the interval.'" { Assert s5Done(rierdan). Assert twinsSorted(party). }
   Rule kit_goes when kitLeaves(party) and troupe(kit) { Retract troupe(kit). Assert at(kit, marchant_hall). }
   Observe s5_kitgone at lant_stage when sceneV(rierdan) == 5 and kitLeaves(party) and (twinsMet(party) or kitTaken(party)) "Oriel is on, who was not to go on. Cyprian is in the wings in the Watch's grey with his mouth open. On the other side, where Kit should be, there is a gap the width of a sixteen-year-old; he has gone to the Marchants' house, and sits in the second tier next to the Chancellor in a blue coat that does not fit, looking at his hands.".
   Observe s7_dorcas_gone at lant_stage when sceneV(rierdan) == 7 and dorcasLeaves(party) "The line comes down for the call and there is a gap in it where a woman of forty-eight should be. Lord Rask is in his box with a woman in a gown on his arm who looks past the stage.".
@@ -266,17 +265,15 @@ Module pentrice "Gosse's Company" {
 
   // The repertoire is the Crown's patience. Every two plays in it forgive one point of chaos in the command evening, and
   // what the court says of the company follows what it has seen.
-  Relation stA(place). Relation stB(place).
-  Rule standing_a when repertoire(rierdan) >= 2 and not stA(rierdan) { Assert stA(rierdan). Increase standingR(rierdan) by 1. }
-  Rule standing_b when repertoire(rierdan) >= 4 and not stB(rierdan) { Assert stB(rierdan). Increase standingR(rierdan) by 1. }
+  Rule standing_a when repertoire(rierdan) >= 2 once { Increase standingR(rierdan) by 1. }
+  Rule standing_b when repertoire(rierdan) >= 4 once { Increase standingR(rierdan) by 1. }
   Observe court_rep_0 at king_court when royalCall(pentrice) and repertoire(rierdan) == 0 "The Household has not made up its mind about the company. The King's Players is a name still in pencil.".
   Observe court_rep_1 at king_court when repertoire(rierdan) >= 1 and repertoire(rierdan) < 3 "The Chamberlain's clerks have begun to say 'the King's Players' without checking the book first. The Household is deciding to be amused.".
   Observe court_rep_3 at king_court when repertoire(rierdan) >= 3 and repertoire(rierdan) < 5 "In the King's Court they ask the company for a play by name, and are annoyed to be told it is not in the book. Lord Rask has begun to bring friends.".
   Observe court_rep_5 at king_court when repertoire(rierdan) >= 5 "In the King's Court the Players are discussed the way people discuss weather: with proprietary despair. A petition has been laid before the Chamberlain asking that they be kept in the city by law.".
   Observe s7_clem_furious at lant_stage when sceneV(rierdan) == 7 and clemFurious(rierdan) "Clemency Orde sits in the second row with her arms folded, and does not stand for the bear. She has the look of a woman who has been rescued from a good ending.".
   Observe s7_clem_satisfied at lant_stage when sceneV(rierdan) == 7 and clemSatisfied(rierdan) "Clemency Orde stands at the back of the house, in grey, with her hand over her mouth, and does not applaud. She has what she came for, and it was dear.".
-  Relation stF(place).
-  Rule standing_f when favour(rierdan) >= 6 and not stF(rierdan) { Assert stF(rierdan). Increase standingR(rierdan) by 1. }
+  Rule standing_f when favour(rierdan) >= 6 once { Increase standingR(rierdan) by 1. }
   Rule book_mended_pays when holdingCommand(rierdan) and bookCorrected(party) and not mendPaid(rierdan) { Assert mendPaid(rierdan). Increase standingR(rierdan) by 2. }
   Relation mendPaid(place). Relation slipFound(place).
   Rule slip_found when holdingCommand(rierdan) and sceneV(rierdan) == 3 and mallamKept(party) and not bookCorrected(party) and not slipFound(rierdan) and at(party, lant_stage)
@@ -286,18 +283,14 @@ Module pentrice "Gosse's Company" {
     says "Gosse said the Chorus as it was written, and the house heard what it was for. It is the speech they will ask for." { Assert codaChoice(rierdan). }
   Rule coda_cut when commandDone(rierdan) and chorusCut(rierdan) and not codaChoice(rierdan) and at(party, lant_stage)
     says "The Chorus was cut for the King's tiredness. Gosse says the company was right to. Hepzibah says nothing, in a way that is written down." { Assert codaChoice(rierdan). }
-  Rule coda_bear when commandDone(rierdan) and bowBear(rierdan) and not codaBear(rierdan) and at(party, lant_stage)
-    says "The King's Players did not take the call. The King sent for the bear in the morning, and for the company three days after." { Assert codaBear(rierdan). }
-  Relation codaBear(place).
-  Relation codaCompany(place).
-  Rule coda_company when commandDone(rierdan) and bowCompany(rierdan) and not codaCompany(rierdan) and at(party, lant_stage)
-    says "The company took the call together, in a line, with the bear in front, and the Wick has not sounded like that for nine years. They will be asked to do it every Saturday." { Assert codaCompany(rierdan). }
-  Relation casualty(place).
-  Rule disaster_costs when commandDone(rierdan) and chaos(rierdan) >= standingR(rierdan) + 7 and not casualty(rierdan) and at(party, lant_stage) and troupe(swale)
-    says "It was a disaster of the sort that is written down. Swale, who forged the note or knew who did, who has been called a ghost in four plays and a drunk in two, walks out of the Wick by the stage-door into the Row and does not come back. Gosse says he will play the Ghost himself. Hepzibah says that nobody can." { Assert casualty(rierdan). Retract troupe(swale). Assert swaleGone(swale). }
-  Rule seal_found_out when holdingCommand(rierdan) and sceneV(rierdan) == 5 and sealUsed(rierdan) and not sealPaid(rierdan) and at(party, lant_stage)
-    says "In the second tier the Chancellor of the Realm has been handed a letter, by a clerk of the Household, about a sealed summons presented at the Tower of Coin on the night the Wick opened. He reads it. He looks at his daughter. He does not speak, which is worse." { Assert sealPaid(rierdan). Increase chaos(rierdan) by 1. }
-  Relation sealPaid(place).
+  Rule coda_bear when commandDone(rierdan) and bowBear(rierdan) and at(party, lant_stage) once
+    says "The King's Players did not take the call. The King sent for the bear in the morning, and for the company three days after." { }
+  Rule coda_company when commandDone(rierdan) and bowCompany(rierdan) and at(party, lant_stage) once
+    says "The company took the call together, in a line, with the bear in front, and the Wick has not sounded like that for nine years. They will be asked to do it every Saturday." { }
+  Rule disaster_costs when commandDone(rierdan) and chaos(rierdan) >= standingR(rierdan) + 7 and at(party, lant_stage) and troupe(swale) once
+    says "It was a disaster of the sort that is written down. Swale, who forged the note or knew who did, who has been called a ghost in four plays and a drunk in two, walks out of the Wick by the stage-door into the Row and does not come back. Gosse says he will play the Ghost himself. Hepzibah says that nobody can." { Retract troupe(swale). Assert swaleGone(swale). }
+  Rule seal_found_out when holdingCommand(rierdan) and sceneV(rierdan) == 5 and sealUsed(rierdan) and at(party, lant_stage) once
+    says "In the second tier the Chancellor of the Realm has been handed a letter, by a clerk of the Household, about a sealed summons presented at the Tower of Coin on the night the Wick opened. He reads it. He looks at his daughter. He does not speak, which is worse." { Increase chaos(rierdan) by 1. }
   Relation presPaid(place). Relation mumPaid(place).
   Rule press_smashed_costs when holdingCommand(rierdan) and sceneV(rierdan) == 1 and printerSmashed(rierdan) and not presPaid(rierdan) and at(party, lant_stage)
     says "A boy in the pit is selling a sheet printed in Hog Lane that morning: THE KING'S PLAYERS UNMASKED, or THE PLAYERS AND THE PRESS. The House has been reading it through the first scene. There is a woman in the third row whose name is in it." { Assert presPaid(rierdan). Increase chaos(rierdan) by 1. }

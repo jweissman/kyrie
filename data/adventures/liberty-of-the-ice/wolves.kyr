@@ -12,7 +12,7 @@ Module pellam "The Liberty of the Ice" {
     Comes "They come at you over the ice low and fast and silent, spreading out as they come, the way the watermen spread out to pull a boat.".
     Flinches "The wolves turn, all four together, and go away down the sledge road at a long easy lope, and stop a long way off, and sit, and watch you, and then are not there.".
   }
-  Relation wolvesCame(place). Relation wolvesBeaten(place). Relation wolvesFed(place). Relation wolvesDriven(place).
+  Relation wolvesCame(place). Relation wolvesFed(place). Relation wolvesDriven(place).
   Query wolfNight() means secondDay() and (hour(clock) >= 22 or hour(clock) < 5) and not iceGone().
   Rule wolves_come when wolfNight() and able(wolves) and not wolvesCame(lisk) { Assert wolvesCame(lisk). Assert at(wolves, sledge_road). Assert happened(ev_wolves). }
   Rule wolves_go when thirdDay() and hour(clock) >= 5 and at(wolves, sledge_road) { Assert at(wolves, limbo). }
@@ -99,11 +99,9 @@ Module pellam "The Liberty of the Ice" {
   }
 
   // On the sledges, nothing on four legs keeps up for long.
-  Rule wolves_outrun when hiredFled(lisk) and sledgesReady(lisk) and at(party, sledge_road) and at(wolves, sledge_road) and not wolvesOutrun(lisk)
-    says "At the foot of the Reach, for a mile, there are wolves running beside the sledges in the starlight, four of them, grey, silent, level with the runners, close enough to hear their breath; one of the watermen lays about him with a boat-hook and swears at them as if they were boys on a wall; and then they drop back, and sit down on the ice, and are left behind, and are gone." {
-    Assert wolvesOutrun(lisk). Assert at(wolves, limbo). }
-  Relation wolvesOutrun(place).
-  Rule wolves_dead when wolvesCame(lisk) and not able(wolves) and not wolvesBeaten(lisk) { Assert wolvesBeaten(lisk). }
+  Rule wolves_outrun when hiredFled(lisk) and sledgesReady(lisk) and at(party, sledge_road) and at(wolves, sledge_road) once
+    says "At the foot of the Reach, for a mile, there are wolves running beside the sledges in the starlight, four of them, grey, silent, level with the runners, close enough to hear their breath; one of the watermen lays about him with a boat-hook and swears at them as if they were boys on a wall; and then they drop back, and sit down on the ice, and are left behind, and are gone." { Assert at(wolves, limbo). }
+  Rule wolves_dead when wolvesCame(lisk) and not able(wolves) once { }
 
   // Warned of them, Dickon takes fire with him if he goes south alone with the drowned; not warned, they meet them.
   Relation dickonWarned(group).

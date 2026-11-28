@@ -18,7 +18,7 @@ Module sennet "The Grand Tour" {
     Greets "A woman with no eyebrows and a blowpipe over her shoulder like a musket turns round from the furnace. 'Mind the floor, it's hot. Everything's hot.' She looks you over. 'Tourist? You'll want a petal. Everybody wants a petal. One coin, and I'll tell you a secret: it isn't real.'".
     Greets again "'Mind the floor,' says Prue Quickly.".
   }
-  Relation furnaceCold(place). Relation prueSaved(group). Relation watchCame(group). Relation prueTrouble(group).
+  Relation furnaceCold(place). Relation prueSaved(group). Relation prueTrouble(group).
   Rule prue_works when openHours() and not at(prue, glasshouse) { Assert at(prue, glasshouse). }
   Rule prue_evening when hour(clock) >= 19 and hour(clock) < 22 and not at(prue, taproom) { Assert at(prue, taproom). }
   Rule prue_bed when (hour(clock) >= 22 or hour(clock) < 8) and not at(prue, offstage) and not making(prue) { Assert at(prue, offstage). }
@@ -41,8 +41,7 @@ Module sennet "The Grand Tour" {
   Rule bassett_beat when openHours() and not at(bassett, glasshouse) and not at(bassett, lamp_street) and not bassettGoes(bassett) and not watchAtPrue() { Assert at(bassett, lamp_street). }
   Rule bassett_off when not openHours() and at(bassett, lamp_street) { Retract at(bassett, lamp_street). Assert at(bassett, offstage). }
   Query watchAtPrue() means prueTrouble(prue) and not prueSaved(prue) and hour(clock) >= 10 and hour(clock) < 13 and (day(clock) == 2 or day(clock) == 3).
-  Rule watch_comes when day(clock) == 2 and hour(clock) >= 10 and not watchCame(party) {
-    Assert watchCame(party). Assert prueTrouble(prue). Assert at(bassett, glasshouse). }
+  Rule watch_comes when day(clock) == 2 and hour(clock) >= 10 once { Assert prueTrouble(prue). Assert at(bassett, glasshouse). }
   Observe bassett_here at glasshouse when at(bassett, glasshouse) and prueTrouble(prue) and not prueSaved(prue) "Sergeant Bassett of the Watch stands just inside the door with his leather hat in his hands and a notebook open on it, and Prue Quickly stands at the furnace with her arms folded, and neither of them is enjoying it.".
   Rule watch_goes when at(bassett, glasshouse) and hour(clock) >= 13 { Retract at(bassett, glasshouse). Assert at(bassett, offstage). }
   Rule watch_returns when day(clock) == 3 and hour(clock) >= 10 and hour(clock) < 13 and prueTrouble(prue) and not prueSaved(prue) and not at(bassett, glasshouse) { Assert at(bassett, glasshouse). }

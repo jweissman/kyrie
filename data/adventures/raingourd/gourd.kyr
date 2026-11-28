@@ -17,7 +17,7 @@ Module raingourd "The Rain-Gourd" {
     Done when rainWatched(party).
   }
   Relation given(group). Relation firstWater(group). Relation pooled(group).
-  Relation hersPoured(group). Relation comesDown(group). Relation turtleTold(group). Relation askedWhich(group). Relation rainWatched(group). Relation goatSaid(group). Measure pouredAt(entity).
+  Relation hersPoured(group). Relation comesDown(group). Relation turtleTold(group). Relation askedWhich(group). Relation rainWatched(group). Measure pouredAt(entity).
 
   Kind gourd_kind "Oyelle's rain-gourd" is gear worth 0 weighing 1 described "A long-necked calabash scraped thin and polished by fifty years of hands, with a carved stopper on a cord. It is empty, and a seed rattles in it.".
   Kind full_kind "Oyelle's rain-gourd, full" is gear worth 0 weighing 2 described "The calabash is heavy now, cold to hold in the heat, the stopper pushed in hard.".
@@ -133,10 +133,9 @@ Module raingourd "The Rain-Gourd" {
       Result "Oyelle gets up off the boat on her own, which nobody has seen her do in a month. She takes the gourd's neck and leaves its weight in your hands, and between you it goes over. The water fills the hollow and spills, and the stone shines. 'Fifty-one,' says Oyelle, and sits back down.".
     }
   }
-  Rule goat when pooled(party) and state(stone, wet) and watch(clock) > pouredAt(stone) and not goatSaid(party)
-    and at(party, waterfront)
+  Rule goat when pooled(party) and state(stone, wet) and watch(clock) > pouredAt(stone)
+    and at(party, waterfront) once
     says "Sanne Tamsel leans over the stone and sniffs. 'Goat,' she says, and says no more about it." {
-    Assert goatSaid(party).
   }
 
   // ── The rains ───────────────────────────────────────────────────────────────────────────────────────────────────

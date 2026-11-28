@@ -200,8 +200,7 @@ Module ombra "The Book of Faces" {
 
   // ── What the others in the company see ───────────────────────────────────────────────────────────────────────────
   // Said once, by whoever the company has of the calling; a company without the calling has nobody to notice it.
-  Relation heardNave(group). Relation heardLocks(group). Relation heardDrip(group). Relation heardStair(group).
-  Relation heardStage(group). Relation heardFrame(group). Relation heardCellar(group).
+  Relation heardNave(group). Relation heardLocks(group).
   Rule rv_voice_nave at nave when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, nave) and not heardNave(party)
     says "{?m} stands at the foot of the bier-room door and does not go in. 'They have not said her name,' {?m} says. 'So no office has been read. A funeral without a name is a tally with the number scratched out. She is dead and nothing in this place has been told so.' {?m} touches the lintel. 'Somebody ought to.'" {
     Assert heardNave(party).
@@ -210,25 +209,20 @@ Module ombra "The Book of Faces" {
     says "{?m} walks once round the room and stops at the door they came in by. 'No handle on the outside,' {?m} says. 'The hinges are on the inside too. That is not a door, that is a wall with an opinion.' {?m} glances at the strongroom. 'The joke of this house is that it has no lock. The lock is that you were let in.'" {
     Assert heardLocks(party).
   }
-  Rule rv_voice_drip at drip_landing when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, drip_landing) and not heardDrip(party)
+  Rule rv_voice_drip at drip_landing when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, drip_landing) once
     says "{?m} crouches by the nearest piling and runs a thumb along a line of green on the timber, a hand above the water. 'Rain does not wash this,' {?m} says. 'This is the Flood of nine years ago, and there is another, higher, and a third higher than that. They are measuring the sluice by the damp.' {?m} stands. 'You could read the Drip's whole history from the pilings, if you could stand to.'" {
-    Assert heardDrip(party).
   }
-  Rule rv_voice_stair at hill_foot when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, hill_foot) and not heardStair(party)
+  Rule rv_voice_stair at hill_foot when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, hill_foot) once
     says "{?m} looks up the Duelling Stair and then down at the bottom step. 'Worn on the left,' {?m} says. 'Every one of them led with the same foot. A hundred years of Seconds, and not one has thought to change.' {?m} rolls a shoulder. 'Whoever has the left foot at the top has the stair. It is not a fight, it is a habit in armour.'" {
-    Assert heardStair(party).
   }
-  Rule rv_voice_stage at stage_pit when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, stage_pit) and not heardStage(party)
+  Rule rv_voice_stage at stage_pit when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, stage_pit) once
     says "{?m} stands with a head cocked at the boards. 'The Cuff slaps under the stage on every beat,' {?m} says, 'and the Moths time their laughs to it. They do not know they do.' {?m} grins. 'Give me a month under this floor and I could make them laugh at anything by leaving a gap where the water goes.'" {
-    Assert heardStage(party).
   }
-  Rule rv_voice_frame at collegium_study when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, collegium_study) and not heardFrame(party)
+  Rule rv_voice_frame at collegium_study when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, collegium_study) once
     says "{?m} holds a hand over the sheeted Frame and takes it away again. 'It is warm,' {?m} says. 'Not from the lamp. From the arithmetic. Something has been going on in here for sixty years and has not stopped for the sheet.' {?m} looks at the back wall, where a dark stair goes down behind the crab, and says nothing more about it at all." {
-    Assert heardFrame(party).
   }
-  Rule rv_voice_cellar at rv_assay when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, rv_assay) and not heardCellar(party) and not rv_page_taken(party)
+  Rule rv_voice_cellar at rv_assay when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, rv_assay) and not rv_page_taken(party) once
     says "{?m} walks round the black table slowly, and stops, and looks at its underside and then at its legs. 'One lock on the case,' {?m} says. 'Open. A thing this old and this careful does not have one lock.' {?m} gets down on one knee. 'I will be a moment.'" {
-    Assert heardCellar(party).
   }
 
   // ── The others who are pressed ───────────────────────────────────────────────────────────────────────────────────

@@ -79,8 +79,7 @@ Module pellam "The Liberty of the Ice" {
     says "'Guilty of unswearing,' says Justice Broom, 'on his own admission, which is the only thing he has ever been consistent about. The stocks, until the ice goes.' The watermen put him in. He thanks them, and begins at once to preach to the Landing from the stocks, about the ice." {
     Assert callowConvicted(callow). Assert callowStocked(callow). Assert state(stocks, holding). Retract following(callow, party). }
   // A hand broken costs ten coin, or what there is.
-  Rule hand_broken_fine when handBroken(callow_bargain) and brokeHand(party) and not callowFined(party) { Assert callowFined(party). Decrease quantity(party, gold) by 10. }
-  Relation callowFined(group).
+  Rule hand_broken_fine when handBroken(callow_bargain) and brokeHand(party) once { Decrease quantity(party, gold) by 10. }
 
   // ── The case of Sir Lionel Gant ───────────────────────────────────────────────────────────────────────────────────
   Rule gant_case at freezeland when gantCase() and gantAtLanding(gant) and not gantFree(gant) and not gantSafe(gant) and not gantCaseOpened(lisk)
@@ -121,8 +120,7 @@ Module pellam "The Liberty of the Ice" {
   Rule flock_landed at freezeland when flockCase() and flockCaseOpened(lisk) and flockShook(party) and at(party, freezeland) and not squireExposed(party) and not flockLanded(lisk)
     says "You shake again, before the Reeve, and the clerk cries it: 'Landed!' and writes it in the Court's book; and now, the Fair knows and you know, it is good from here to the sea. Master Harker smiles, and has Kemble count out what remains of the price." {
     Assert flockLanded(lisk). Assert landed(flock_bargain). }
-  Rule flock_rest_paid when flockLanded(lisk) and earnestTaken(party) and not restPaid(party) { Assert restPaid(party). Increase quantity(party, gold) by 30. Decrease quantity(harker, gold) by 30. }
-  Relation restPaid(group).
+  Rule flock_rest_paid when flockLanded(lisk) and earnestTaken(party) once { Increase quantity(party, gold) by 30. Decrease quantity(harker, gold) by 30. }
   Rule flock_true when flockLanded(lisk) and flockReal(party) and not flockHonest(lisk) { Assert flockHonest(lisk). }
   // The twenty indentures, landed to the Squire with the flock.
   Rule indentures_landed when flockLanded(lisk) and indenturesTraded(party) and not landed(indenture_bargain) { Assert landed(indenture_bargain). Assert hiredSquire(lisk). }

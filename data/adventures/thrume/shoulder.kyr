@@ -207,10 +207,9 @@ Module thrume "Thrume" {
   }
 
   // Skarn throws down the thane if the hold is roused and blood is spilled; the young bloods go to war.
-  Relation razed(place). Relation coup(place).
-  Rule skarn_rises when roused(hold) and (dead(bloods) or hurt(skarn)) and not coup(hold) and able(skarn)
-    says "Somewhere in the hold a voice roars, and another answers it, and then the whole hall is shouting one name, and it is not the thane's." {
-    Assert coup(hold). Assert state(morrach, deposed). Assert at(skarn, thane_seat).
+  Relation razed(place).
+  Rule skarn_rises when roused(hold) and (dead(bloods) or hurt(skarn)) and able(skarn) once
+    says "Somewhere in the hold a voice roars, and another answers it, and then the whole hall is shouting one name, and it is not the thane's." { Assert state(morrach, deposed). Assert at(skarn, thane_seat).
   }
   Relation hurt(group).
   // The young bloods' clock: at dark on the second night they kill the miners and go down on Saltgrave, unless the

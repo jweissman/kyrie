@@ -100,9 +100,8 @@ Module sennet "The Grand Tour" {
   }
 
   // His fondness, shown where he shows everything: in what he writes.
-  Relation fabianWe(group). Relation fabianSigned(group).
-  Rule fabian_we when travelsWith(fabian, party) and fondness(fabian) >= 3 and not fabianWe(fabian)
-    says "Fabian is writing in his notebook as you walk, and you see over his shoulder that he has stopped writing 'the traveller', as his grandmother did, in every line for four hundred pages. He has started writing 'we'." { Assert fabianWe(fabian). }
-  Rule fabian_signed when travelsWith(fabian, party) and fondness(fabian) >= 5 and not fabianSigned(fabian)
-    says "At the foot of a page, under 'we', Fabian has written your name, and crossed it out, and written it again." { Assert fabianSigned(fabian). }
+  Rule fabian_we when travelsWith(fabian, party) and fondness(fabian) >= 3 once
+    says "Fabian is writing in his notebook as you walk, and you see over his shoulder that he has stopped writing 'the traveller', as his grandmother did, in every line for four hundred pages. He has started writing 'we'." { }
+  Rule fabian_signed when travelsWith(fabian, party) and fondness(fabian) >= 5 once
+    says "At the foot of a page, under 'we', Fabian has written your name, and crossed it out, and written it again." { }
 }

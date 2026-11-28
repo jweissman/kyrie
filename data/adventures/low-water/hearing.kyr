@@ -243,8 +243,7 @@ Module lowwater "Low Water" {
   Observe mills_out at fulling_mills when charterLost(ammerlin) "The mills are dead, the Channel dry, and the counting-house shuttered. Sella Quenby is sitting on the bench by the door, alone, as if she were still waiting to be paid.".
   Rule ward_kept when titlesFrozen(ammerlin) and decided(council) and not quillDeal(quill) and not wardKept(ammerlin) { Assert wardKept(ammerlin). }
   Relation wardKept(place).
-  Rule plots_sealed when quillDeal(quill) and decided(council) and not plotsSealed(ammerlin) says "The Office seals the Ward plots to the Guild: the dig, the Listening Hall's ground, half Tench Row. In the Ward nobody says anything about it where the Office can hear." { Assert plotsSealed(ammerlin). }
-  Relation plotsSealed(place).
+  Rule plots_sealed when quillDeal(quill) and decided(council) once says "The Office seals the Ward plots to the Guild: the dig, the Listening Hall's ground, half Tench Row. In the Ward nobody says anything about it where the Office can hear." { }
   Observe accord_square at measures_square when verdictAccord(ammerlin) "Somebody has chalked on the Office's wall, under the words over the door, in a child's capitals: AND SUNG.".
   Observe accord_office at office_hall when verdictAccord(ammerlin) "On the counter, open, the newest ledger of the Office of Measures, and on its newest page, in Isaura Vant's hand, a right that has never been written before: THE RECKONER UNDER THE MERE. ONE CUPFUL NIGHTLY. BY THE SEVENTH REMAINDER.".
   Objective give_finding when knows(party, commission) and not hearingDone(ammerlin) toward moot_hall "Find why the Mere is falling, and give your Finding to the Council at the Hearing in the Moot Hall.".

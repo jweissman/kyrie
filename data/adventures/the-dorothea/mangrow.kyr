@@ -227,10 +227,8 @@ Module dorothea "The Dorothea" {
     Result "A leaf with a white underside, a trunk that bleeds when your knife goes in: a quarter of a mile up the bank, where the ground begins to rise. You strip a bale's worth, in the whining dusk, and bring it back with a face that has stopped feeling like yours.".
     Otherwise "Every tree is a fig-leaf and every fig-leaf is the wrong one. You come back with a bleeding hand and a poor opinion of botany.".
   }
-  Rule osk_gone when oskTended(party) and not oskWalks(party) and watch(clock) >= reachedAt(hull) + 140 says "A man is sitting up on the veranda of the outstation in a clean waistcoat, with the letter in his hand, reading it as one reads a debt. He does not look up when you pass. He is, you think, waiting to be arrested." {
-    Assert oskWalks(party).
+  Rule osk_gone when oskTended(party) and watch(clock) >= reachedAt(hull) + 140 once says "A man is sitting up on the veranda of the outstation in a clean waistcoat, with the letter in his hand, reading it as one reads a debt. He does not look up when you pass. He is, you think, waiting to be arrested." {
   }
-  Relation oskWalks(group).
 
   // ── Home with it ────────────────────────────────────────────────────────────────────────────────────────────────
   Topic drinkers_mangrow with drinkers "Ask the regulars about Mangrow" when true once {
@@ -259,9 +257,7 @@ Module dorothea "The Dorothea" {
   }
 
   // ── A voice: the ranger at the creek ────────────────────────────────────────────────────────────────────────────
-  Relation vCreek(group).
-  Rule voice_creek at mangrow_creek when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, mangrow_creek) and not vCreek(party)
+  Rule voice_creek at mangrow_creek when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, mangrow_creek) once
     says "{?m} stands in the green glare with a hand on a trunk and looks up it. 'There,' {?m} says, to nobody. 'White underleaf. That one weeps. If the man in the tree is right, that is the bark, and I do not need the House's stone room for a bale of it. I need an hour and a good knife and not to mind the biters.'" {
-    Assert vCreek(party).
   }
 }

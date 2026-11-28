@@ -121,10 +121,8 @@ Module lowwater "Low Water" {
     On discuss { Assert halmStopped(halm). Assert willTestify(halm). }
   }
   Rule halm_returns when halmStopped(halm) and at(halm, column_room) and not at(party, column_room) { Retract at(halm, column_room). Assert at(halm, taproom). Retract halmBelow(halm). }
-  Rule halm_did_it when endedBy(reckoner, halm) and complete(reckoner) and not toldHalm(party)
-    says "In the morning, word: the scholar from the Collegium was seen coming up the Ward steps at dawn, wet to the chest, laughing and weeping at once." {
-    Assert toldHalm(party). Retract at(halm, column_room). Assert at(halm, taproom). Retract halmBelow(halm). }
-  Relation toldHalm(group).
+  Rule halm_did_it when endedBy(reckoner, halm) and complete(reckoner) once
+    says "In the morning, word: the scholar from the Collegium was seen coming up the Ward steps at dawn, wet to the chest, laughing and weeping at once." { Retract at(halm, column_room). Assert at(halm, taproom). Retract halmBelow(halm). }
   Topic halm_after_end with halm "Ask Halm what he heard" when complete(reckoner) and not broken(reckoner) once {
     Says "'Everything,' says Halm. 'Everything and a number.' He has not slept and does not look as if he will. 'The whole hymn came up out of the water at once, and then one long last tone that I think was the count, and then the door opened.' He shakes his head. 'I wrote down the tone. It's a number. I'll be fifty years working out what it means and I'll die before I do, and it'll be the best fifty years anybody in the Collegium ever had.' Then: 'Did it cost much? The water?' He listens to the answer. He does not argue with it.".
     On discuss { Give halm_final_rubbing to actor. }

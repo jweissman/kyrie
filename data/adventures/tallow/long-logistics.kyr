@@ -1,7 +1,7 @@
 Module tallow "Tallow Deep" {
   Relation lcConvoyOrdered(group). Relation lcConvoyArrived(group). Relation lcConvoyEntering(group).
   Relation lcConvoyInRoad(group). Relation lcConvoyAdvancing(group). Relation lcConvoyThrough(group).
-  Relation lcGuardSupplied(group). Relation lcGuardLeft(group). Relation lcConvoyLeft(group).
+  Relation lcGuardSupplied(group). Relation lcGuardLeft(group).
   Measure lcConvoyDue(group). Measure lcConvoyEnterDue(group). Measure lcConvoyAdvanceDue(group).
   Measure lcGuardDue(group). Measure lcConvoyFoodDue(group).
 
@@ -81,8 +81,8 @@ Module tallow "Tallow Deep" {
     Decrease quantity(lc_convoy, rations) by 1. Set lcConvoyFoodDue(party) to watch(clock) + 144.
   }
   Rule lc_convoy_leaves_hungry when lc_convoy_posted() and at(lc_convoy, ?place) and able(lc_convoy)
-    and watch(clock) >= lcConvoyFoodDue(party) and quantity(lc_convoy, rations) < 1 and not lcConvoyLeft(party) {
-    Retract at(lc_convoy, ?place). Assert lcConvoyLeft(party).
+    and watch(clock) >= lcConvoyFoodDue(party) and quantity(lc_convoy, rations) < 1 once {
+    Retract at(lc_convoy, ?place).
   }
   Observe lc_convoy_at_portal at calx_portal when at(lc_convoy, calx_portal) and able(lc_convoy)
     "A pack with blue cord has come up the west road. Its two carriers have spears.".

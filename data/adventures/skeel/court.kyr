@@ -26,8 +26,7 @@ Module skeel "Fair Weather" {
   // Sent, he goes: on the third morning, in his own boat, to the Holm; and comes back to sit the Court a different man.
   Rule hender_rows when toldToConfess(party) and thirdDay() and hour(clock) >= 8 and not henderConfessed(hender) and not henderGone(hender) { Assert henderConfessed(hender). Assert confessedAlone(hender). }
   Relation confessedAlone(group).
-  Rule hender_rows_told when confessedAlone(hender) and within(party, skeel) and not toldRowed(party) says "Word goes along Fore Street at mid-morning: the Reeve was seen at first light rowing himself out to the Holm, alone, in his black coat, and came back an hour later and went into the church and has not come out." { Assert toldRowed(party). }
-  Relation toldRowed(group).
+  Rule hender_rows_told when confessedAlone(hender) and within(party, skeel) once says "Word goes along Fore Street at mid-morning: the Reeve was seen at first light rowing himself out to the Holm, alone, in his black coat, and came back an hour later and went into the church and has not come out." { }
   Observe church_hender at church when henderConfessed(hender) and not courtOver(reach) and at(hender, church) "Hender Brask is sitting in the front pew under the hanging ships, not praying, only sitting, with his hat on his knees.".
   Rule hender_sits_church when henderConfessed(hender) and not courtSitting() and not courtOver(reach) and not at(hender, church) { Retract at(hender, wreck_house). Retract at(hender, reeve_parlour). Assert at(hender, church). }
 
@@ -110,8 +109,7 @@ Module skeel "Fair Weather" {
     Result "She does not stand up at once. She looks at Loveday Kitto on her stool, being turned off for forty-one years in front of the whole of Skeel. Then she stands, and the bench creaks, and the loft turns round. 'He came in at three,' she says, to the far wall, not to her father. 'Wet to here. Red clay on his boots, Craigs clay. He burned his good coat in the copper before it was light.' Her voice goes. She gets it back. 'Loveday never slept. Ask him where he was.' Nobody asks him. Nobody has to. Hender Brask is looking at his daughter as if he has never seen her before, and perhaps he has not.".
     Otherwise "She looks at you across the loft, white, and shakes her head once. Then she gets up and goes down the stair, and you hear her feet on the quay, going toward the slip where the blue gig is.".
   }
-  Rule lantern_asks at net_loft when matterOpen(lantern) and not henderConfessed(hender) and not lanternAsked(reach) says "'I shall ask the Court to relieve her of the keeping, with thanks for forty-one years, and give the Lantern to John Cawse.' Big Jack Cawse goes red to the ears." { Assert lanternAsked(reach). }
-  Relation lanternAsked(place).
+  Rule lantern_asks at net_loft when matterOpen(lantern) and not henderConfessed(hender) once says "'I shall ask the Court to relieve her of the keeping, with thanks for forty-one years, and give the Lantern to John Cawse.' Big Jack Cawse goes red to the ears." { }
   // A ship brought on by a false light was never the sea's to give: older than the charter, and Hender knows it.
   Rule false_light_voids at net_loft when henderExposed(hender) and wreckDeclared(reach) says "Hender Brask draws his pen through a line in the book, slowly, the whole width of the page. 'A ship brought onto the sands by a false light is no wreck,' he says, to the book. 'That is older than the charter. The Constancy's cargo is her owners'.' He does not look up again." { Retract wreckDeclared(reach). Assert notWreck(reach). }
   Rule lantern_confessed at net_loft when matterOpen(lantern) and henderConfessed(hender) and not decided(lantern) says "'The keeper is not at fault,' the Reeve says, without lifting his head. 'She keeps the Lantern, as long as she likes.' Loveday Kitto folds her hands in her lap, and does not turn round." { Assert lovedayKept(reach). Assert decided(lantern). }

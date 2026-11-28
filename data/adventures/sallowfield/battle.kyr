@@ -15,7 +15,7 @@ Module sallowfield "Three Nights at Sallowfield" {
   Relation casualtyDone(group). Relation cas1(group). Relation p1done(group). Relation p3done(group). Relation p4done(group). Relation dawned(group).
   Relation greenBurns(group). Relation greenSaved(group). Relation helplessLost(group). Relation grainTaken(group). Relation bellSilenced(group).
   Relation pact(group). Relation grainGiven(group). Relation wyreWithdraws(group). Relation picksBeaten(group). Relation picksWithdrawn(group).
-  Relation felled(group). Relation morning(group). Relation bellMod(group). Relation w2planned(group). Relation lured(group). Relation bridgeBurned(group). Relation picksArgued(group).
+  Relation felled(group). Relation morning(group). Relation w2planned(group). Relation lured(group). Relation bridgeBurned(group). Relation picksArgued(group).
   Measure overrunCount(group). Measure thrust2(place).
 
   Query battleOn() means watch(clock) >= assaultAt(wyre) and not pact(party) and not wyreWithdraws(party).
@@ -137,9 +137,8 @@ Module sallowfield "Three Nights at Sallowfield" {
     Assert wearyMod(party). Decrease defence(ford_stones) by 2 or to nothing. Decrease defence(bridge) by 2 or to nothing.
     Decrease defence(mill_yard) by 2 or to nothing. Decrease defence(nave) by 2 or to nothing. Decrease drillBonus(party) by 1 or to nothing. }
   Relation wearyMod(group).
-  Rule winter_bites when winterShort(party) and not winterMod(party) { Assert winterMod(party). Decrease nerve(elland) by 1 or to nothing. Decrease nerve(quarmby) by 1 or to nothing. Decrease nerve(ashworth) by 1 or to nothing. Decrease nerve(wadsworth) by 1 or to nothing. }
-  Relation winterMod(group).
-  Rule bell_silent_costs when bellSilenced(party) and not bellMod(party) { Assert bellMod(party). Decrease drillBonus(party) by 1 or to nothing. }
+  Rule winter_bites when winterShort(party) once { Decrease nerve(elland) by 1 or to nothing. Decrease nerve(quarmby) by 1 or to nothing. Decrease nerve(ashworth) by 1 or to nothing. Decrease nerve(wadsworth) by 1 or to nothing. }
+  Rule bell_silent_costs when bellSilenced(party) once { Decrease drillBonus(party) by 1 or to nothing. }
 
   // ── The picked men find the company in the vale; if it has left, they take the grain ────────────────────────────
   Rule picks_come when battleOn() and p3done(party) and watch(clock) >= assaultAt(wyre) + 18 and not p4done(party) and not fothergillTurned(party) and not picksWithdrawn(party) and within(party, vale) and at(party, ?r) {

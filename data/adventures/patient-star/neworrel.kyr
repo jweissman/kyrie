@@ -236,8 +236,7 @@ Module season "The Patient Star" {
     State cut_free "The drum-maker's wife sits on a blanket on the glass, wrapped in felt, staring at the fair she was part of.".
     Change cut_wife "Grind the drum-maker's wife out of the glass" from held to cut_free needing digging.
   }
-  Rule wife_tovash when state(wife_block, cut_free) and not freedWife(ayzhe) says "Two Split Ear riders come across the glass at a gallop and kneel by the woman in the red cap." { Assert freedWife(ayzhe). Assert grateful(ayzhe, party). }
-  Relation freedWife(group).
+  Rule wife_tovash when state(wife_block, cut_free) once says "Two Split Ear riders come across the glass at a gallop and kneel by the woman in the red cap." { Assert grateful(ayzhe, party). }
   Observe ear_scene at the_ear when true "A low hut of umber brick with no floor. Inside, the bare glass is worn smooth in six places where people have knelt. In the corner an old man sits against the wall, cross-legged, head bowed, with his ear toward the glass. He has been dead since 368, and looks a week dead.".
   Discovery listeners_count "Teodar Lusk's count, year 0 to year 371: every syllable of the Voice heard since the Unlidding, in order; the plan of the Undersun's lowest built reach.".
   Thing count_shelf "the shelf of wax tablets" at the_ear {

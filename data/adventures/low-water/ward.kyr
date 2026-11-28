@@ -121,9 +121,7 @@ Module lowwater "Low Water" {
   }
   Rule dig_bought when watch(clock) >= 300 and not titlesFrozen(ammerlin) and not digBought(dig) says "In the Ward, an old woman called Marra Fen signs her plot over to the Guild in Basset's ledger, with her daughter's hand on her shoulder. The plot is the one the dig is on." {
     Assert digBought(dig). }
-  Rule basset_stopped when titlesFrozen(ammerlin) and at(basset, tench_row) and not frozenSeen(basset) says "In Tench Row Wenn Basset reads an Office order with his mouth getting smaller, folds it into his ledger, and walks off up the Ward steps without a word to anyone." {
-    Assert frozenSeen(basset). Retract at(basset, tench_row). Assert at(basset, quill_outer). }
-  Relation frozenSeen(group).
+  Rule basset_stopped when titlesFrozen(ammerlin) and at(basset, tench_row) once says "In Tench Row Wenn Basset reads an Office order with his mouth getting smaller, folds it into his ledger, and walks off up the Ward steps without a word to anyone." { Retract at(basset, tench_row). Assert at(basset, quill_outer). }
   // At three on the third afternoon, the Guild's bailiffs come to the dig it now owns.
   Relation clashed(entity). Relation stoodBetween(group).
   Rule bailiffs_to_dig when digBought(dig) and able(bailiffs) and watch(clock) >= 330 and not clashed(dig) and not at(bailiffs, dig) and not sentAway(bailiffs) and not breached(dig) {

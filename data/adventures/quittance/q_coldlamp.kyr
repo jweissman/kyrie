@@ -198,10 +198,8 @@ Module quittance "Quittance" {
     On success { Spend cl_crate_full from actor. Assert cl_boiled(wynne). Assert state(cl_firedoor, open). }
     Result "The stoker on duty has his instructions from his steward: for the next quarter of an hour he is a man with an excellent view of the coal-bin. The sparks go in like children into the sea. The boiler's white heart goes blue.".
   }
-  Rule cl_boiler_roars when cl_boiled(wynne) and not cl_roared(wynne) says "A long way across the Gasworks yard the gasometer rides up its guides as if it had been given a key. The Company's engineer opens the relief, and a flame twenty feet high stands on the relief-stack for a quarter of an hour, with no smoke at all. Every pilot-light in the Quarter, for a moment, leans toward the retort-house." {
-    Assert cl_roared(wynne). Assert cl_slighted_gasco(party). Decrease regard(gasco) by 1 or to nothing.
+  Rule cl_boiler_roars when cl_boiled(wynne) once says "A long way across the Gasworks yard the gasometer rides up its guides as if it had been given a key. The Company's engineer opens the relief, and a flame twenty feet high stands on the relief-stack for a quarter of an hour, with no smoke at all. Every pilot-light in the Quarter, for a moment, leans toward the retort-house." { Assert cl_slighted_gasco(party). Decrease regard(gasco) by 1 or to nothing.
   }
-  Relation cl_roared(group).
   Action cl_free(actor: group, site: place) "Open the catch-jars to the warm bricks of the old furnace-mouths, and let the sparks go" {
     Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_f, site) and holding(actor, cl_crate_full) and knows(actor, d_cold_lamp_bound).
     Time 15 minutes.

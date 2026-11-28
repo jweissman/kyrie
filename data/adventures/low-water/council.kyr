@@ -18,20 +18,16 @@ Module lowwater "Low Water" {
     On success { Assert laid(ex_reflected). Increase credence(council) by 1. }
     Result "You tell them: figures of water, at night, in the shapes of people, the wrong way round, singing; climbing to the Ninth Lock and singing the Rising, so that the Deep Gate goes up. You expect laughter. There is none. The Councillor for the Ninth Lock, the old woman, has put both hands flat on the table. At the back the Ward is quite silent, the way people are silent about a thing they have all seen and never said.".
   }
-  Rule ward_saw when laid(ex_reflected) and mereStood(bowl) and not wardSpoke(ammerlin)
-    says "From the back of the hall a fisherwoman calls out, not loud: 'The Mere came up to the fourth step last week. In the night. We all saw it.' And then a great many voices at once, the Ward's, all saying the same thing, and the Councillor for the First Lock has to strike the table twice." {
-    Assert wardSpoke(ammerlin). Increase credence(council) by 1. }
-  Relation wardSpoke(place).
+  Rule ward_saw when laid(ex_reflected) and mereStood(bowl) once
+    says "From the back of the hall a fisherwoman calls out, not loud: 'The Mere came up to the fourth step last week. In the night. We all saw it.' And then a great many voices at once, the Ward's, all saying the same thing, and the Councillor for the First Lock has to strike the table twice." { Increase credence(council) by 1. }
   Action lay_cipher(actor: group, site: place) "Lay before the Council the Second Reader's footnotes, and what Isaura made of them" {
     Requires able(actor) and at(actor, site) and at(actor, moot_hall) and giving(actor) and knows(actor, pell_cipher) and not laid(ex_cipher).
     Time 1.
     On success { Assert laid(ex_cipher). Increase credence(council) by 1. }
     Result "WHEN THE COUNT IS WHOLE LET IT THROUGH. THE LOCK IS CUT. THE READER IS NEAR. You read it out, and then you tell them where it came from: twenty years of footnotes from the Collegium of Lesser Instruments, and a hymnal on the Cantor's desk with the cuts already marked in a hand nobody in Ammerlin owns. On the Cantors' bench Sabeth Orr has gone white to the mouth.".
   }
-  Rule halm_confesses when laid(ex_cipher) and present(halm) and at(halm, moot_hall) and halmTurned(halm) and not halmConfessed(halm)
-    says "Teodor Halm stands, and this time he does not talk quickly. 'I carried those letters,' he says. 'Twenty years. I thought I was his correspondent; I was his postman. I would like that minuted.' He sits. The Registrar minutes it." {
-    Assert halmConfessed(halm). Increase credence(council) by 1. }
-  Relation halmConfessed(group).
+  Rule halm_confesses when laid(ex_cipher) and present(halm) and at(halm, moot_hall) and halmTurned(halm) once
+    says "Teodor Halm stands, and this time he does not talk quickly. 'I carried those letters,' he says. 'Twenty years. I thought I was his correspondent; I was his postman. I would like that minuted.' He sits. The Registrar minutes it." { Increase credence(council) by 1. }
   Action lay_account(actor: group, site: place) "Lay before the Council what the count is: an account of what was taken, owed to the one whose heart is set in the ninth wheel" {
     Requires able(actor) and at(actor, site) and at(actor, moot_hall) and giving(actor) and knows(actor, auditor_known) and laid(ex_engine) and not laid(ex_account).
     Time 1.

@@ -4,7 +4,7 @@ Module longman "The Long Man" {
   // The preset party is not a set of declared people, so it has no Remarks of its own. What a rule can ask of a member
   // is their calling, and print their name. Said once for the company, by whoever it has of the calling; a company
   // without a ranger has nobody to notice the cut saplings, and must notice them itself.
-  Relation heardFont(group). Relation heardCrest(group). Relation heardCart(group). Relation heardDoor(group).
+  Relation heardFont(group). Relation heardCrest(group). Relation heardDoor(group).
   Relation heardOx(group). Relation heardWheel(group).
   Relation quarrelled(group).
 
@@ -16,9 +16,8 @@ Module longman "The Long Man" {
     says "{?m} goes down on one knee by a stump and runs a finger across the cut. 'Same height, same angle, every one, all the way along,' {?m} says. 'That is not a man's hook, and it is not a deer. It is a thing with a very long reach and no hurry at all.'" {
     Assert heardCrest(party).
   }
-  Rule voice_cart at yard when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, yard) and state(cart, covered) and not heardCart(party)
+  Rule voice_cart at yard when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, yard) and state(cart, covered) once
     says "{?m} walks round the cart once, looking at the axle and the gouged bed. 'That is not wool,' {?m} says. 'Something that weighs more than a man has been dragged in and out of there, and somebody has been at pains to hang a tarpaulin over the marks. Ask the foreman about his arm before you ask anyone about the hill.'" {
-    Assert heardCart(party).
   }
   Rule voice_door at cellar when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, cellar) and not heardDoor(party)
     says "{?m} runs a thumb round the hinge of the new door in the old wall. 'Greased this week,' {?m} says. 'Somebody goes in and out of here, and not to roll barrels.'" {

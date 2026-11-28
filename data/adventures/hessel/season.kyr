@@ -24,47 +24,35 @@ Module hessel "The Banns at Hessel" {
   Discovery fourth_change "The fourth change of the peal of Saint Ebba's, that the ringers of Orm have called wrong for two hundred years, is the missing twelfth bar of an old minuet.".
 
   // ── Voices by calling: what each of the company makes of the Season ──────────────────────────────────────────────
-  Relation hrdPump(group). Relation hrdPumpB(group). Relation hrdStall(group). Relation hrdStallB(group). Relation hrdNave(group).
-  Relation hrdNaveB(group). Relation hrdHall(group). Relation hrdHallB(group). Relation hrdBeacon(group). Relation hrdBath(group).
-  Rule hv_bard_pump at pump_room when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, pump_room) and not hrdPump(party)
+  Rule hv_bard_pump at pump_room when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, pump_room) once
     says "{?m} listens to the room for a minute with the pleased attention of a person at a rehearsal. 'Do you hear it?' {?m} says. 'Four conversations, and every one of them has the same rhythm. They all say a sentence, and then a name, and then 'dear.''" {
-    Assert hrdPump(party).
   }
-  Rule hv_thief_pump at pump_room when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, pump_room) and not hrdPumpB(party)
+  Rule hv_thief_pump at pump_room when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, pump_room) once
     says "{?m} lifts the lid of the lost-property box with one finger, and lets it fall. 'Forty left-hand gloves,' {?m} says. 'Somebody takes the right of every pair on the way out. It is not luck. It is a tidy small income.'" {
-    Assert hrdPumpB(party).
   }
-  Rule hv_warrior_stall at stall_street when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, stall_street) and not hrdStall(party)
+  Rule hv_warrior_stall at stall_street when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, stall_street) once
     says "{?m} watches two chairmen swing a lady off the kerb between them, and nods slowly, the way one soldier nods to another. 'Left pole and right pole, in step, and the one at the back calls it,' {?m} says. 'That is a drill. I have seen worse in a regiment.'" {
-    Assert hrdStall(party).
   }
-  Rule hv_bard_stall at stall_street when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, stall_street) and not hrdStallB(party)
+  Rule hv_bard_stall at stall_street when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, stall_street) once
     says "{?m} stands with a thumb under the chin. 'They are calling the Parade,' {?m} says. 'Not out loud. In the knees. Seventeen steps up, a rest at the Abbey Yard, and a hitch at the seventh step where the paving is wrong. I could set that to a tune in an afternoon.'" {
-    Assert hrdStallB(party).
   }
-  Rule hv_cleric_nave at ebba_nave when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, ebba_nave) and not hrdNave(party)
+  Rule hv_cleric_nave at ebba_nave when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, ebba_nave) once
     says "{?m} stops at the foot of the west window and looks at the two tablets side by side, the white one and the slate. 'One of those is a memorial to a person who is still alive,' {?m} says." {
-    Assert hrdNave(party).
   }
-  Rule hv_thief_nave at ebba_nave when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, ebba_nave) and not hrdNaveB(party)
+  Rule hv_thief_nave at ebba_nave when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, ebba_nave) once
     says "{?m} runs a thumbnail down the edge of the poor-box, and is a little sorry to find that it would not be worth the trouble." {
-    Assert hrdNaveB(party).
   }
-  Rule hv_mage_hall at hospital when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, hospital) and not hrdHall(party)
+  Rule hv_mage_hall at hospital when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, hospital) once
     says "{?m} stands at the end of the ward and counts, lips moving. 'Twenty beds,' {?m} says. 'Eleven vinegar jugs. One window in four is shut, and it is always the same four.'" {
-    Assert hrdHall(party).
   }
-  Rule hv_monk_hall at hospital when memberOf(?m, party) and hasCalling(?m, calling_monk) and awake(?m) and at(party, hospital) and not hrdHallB(party)
+  Rule hv_monk_hall at hospital when memberOf(?m, party) and hasCalling(?m, calling_monk) and awake(?m) and at(party, hospital) once
     says "{?m} stands very still among the beds and does not speak. After a time someone coughs, and then someone sleeps. 'They can feel it,' {?m} says, low." {
-    Assert hrdHallB(party).
   }
-  Rule hv_ranger_beacon at beacon when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, beacon) and not hrdBeacon(party)
+  Rule hv_ranger_beacon at beacon when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, beacon) once
     says "{?m} crouches by a trodden patch of turf and picks up a pinch of it. 'Everyone walks the Beacon in pairs,' {?m} says. 'I can see which ones were not on speaking terms. The path is wider where they kept apart.'" {
-    Assert hrdBeacon(party).
   }
-  Rule hv_bard_bath at cross_bath when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, cross_bath) and not hrdBath(party)
+  Rule hv_bard_bath at cross_bath when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, cross_bath) once
     says "{?m} turns once, at the north pillar, without deciding to, and laughs at {?m}self. 'I caught it,' {?m} says." {
-    Assert hrdBath(party).
   }
 
   // ── The King's Hesitation: the bard's way through the Rule, and a choice that costs ──────────────────────────────

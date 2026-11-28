@@ -89,12 +89,11 @@ Module calamy "A Parliament of Books" {
   Rule lost_remembers when lost(?o) and favours(?m, ?o) and not wasFor(?m, ?o) { Assert wasFor(?m, ?o). }
 
   // What the chamber says back when a reading is lost: its own counter-proposals.
-  Rule counter_sleep at chamber when lost(sew_leave) and not counteredSleep(roll) says "From the floor, heavily: 'The chair reminds the reader that the Sewing of all carries as the chamber stands. It would be carried now, if put.'" { Assert counteredSleep(roll). }
-  Rule counter_unsew at chamber when lost(sew_none) and not counteredUnsew(canto) says "From the heap of loose pages, the Canto, cheerfully: 'Well, it was worth asking. Put it by leave, then, and see who'll have that.'" { Assert counteredUnsew(canto). }
-  Rule counter_fire at chamber when (lost(fire_plea) or lost(fire_free)) and not counteredFire(physick) says "From the bed of herbs, the old woman of leaves: 'No knives. Put it by leave, as the old Colophon has it. That'll carry.'" { Assert counteredFire(physick). }
-  Rule counter_reading at chamber when lost(read_asked) and not counteredReading(hornbook) says "From the stool, the little primer: 'The big school. Put the big school. That is how it was.'" { Assert counteredReading(hornbook). }
-  Rule counter_door at chamber when (lost(door_licensed) or lost(door_open) or lost(door_shut)) and not counteredDoor(roll) says "The floor: 'The Door is divided three ways. The chair suggests the reader find the chamber a fourth.'" { Assert counteredDoor(roll). }
-  Relation counteredSleep(group). Relation counteredUnsew(group). Relation counteredFire(group). Relation counteredReading(group). Relation counteredDoor(group).
+  Rule counter_sleep at chamber when lost(sew_leave) once says "From the floor, heavily: 'The chair reminds the reader that the Sewing of all carries as the chamber stands. It would be carried now, if put.'" { }
+  Rule counter_unsew at chamber when lost(sew_none) once says "From the heap of loose pages, the Canto, cheerfully: 'Well, it was worth asking. Put it by leave, then, and see who'll have that.'" { }
+  Rule counter_fire at chamber when (lost(fire_plea) or lost(fire_free)) once says "From the bed of herbs, the old woman of leaves: 'No knives. Put it by leave, as the old Colophon has it. That'll carry.'" { }
+  Rule counter_reading at chamber when lost(read_asked) once says "From the stool, the little primer: 'The big school. Put the big school. That is how it was.'" { }
+  Rule counter_door at chamber when (lost(door_licensed) or lost(door_open) or lost(door_shut)) once says "The floor: 'The Door is divided three ways. The chair suggests the reader find the chamber a fourth.'" { }
 
   // The seal: everything settled, or what is settled and the rest on the old terms.
   Query allSettled() means decided(art_sleep) and decided(art_fire) and decided(art_reading) and decided(art_door).

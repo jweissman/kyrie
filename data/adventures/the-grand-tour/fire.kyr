@@ -186,8 +186,6 @@ Module sennet "The Grand Tour" {
     On success { Assert challenged(actor). Retract peaceable(salamander). Assert assails(salamander, actor). }
     Result "The court of the ifrit sees you step over the ring and goes quiet, and then goes mad. A Tourist! In the Lists! The champion turns its long head to you and opens its mouth, and inside it is white.".
   }
-  Rule lists_won when challenged(party) and not able(salamander) and not listsWon(party) and not crowned(party) and not emberCrowned(fire_land)
-    says "The court carries you out of the Lists and across the floor of light to the Hour Court on its shoulders, burning, and puts the paper crown on your head, because nobody has seen that before." {
-    Assert listsWon(party). Assert crowned(party). Set reign(fire_land) to 6. Assert at(party, hour_court). Increase talk(party) by 1. }
-  Relation listsWon(group).
+  Rule lists_won when challenged(party) and not able(salamander) and not crowned(party) and not emberCrowned(fire_land) once
+    says "The court carries you out of the Lists and across the floor of light to the Hour Court on its shoulders, burning, and puts the paper crown on your head, because nobody has seen that before." { Assert crowned(party). Set reign(fire_land) to 6. Assert at(party, hour_court). Increase talk(party) by 1. }
 }

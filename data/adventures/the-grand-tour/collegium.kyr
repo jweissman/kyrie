@@ -154,8 +154,7 @@ Module sennet "The Grand Tour" {
   Relation emberStolen(group).
   Rule ember_taken when carries(party, ember) and not emberFreed(museum) { Assert emberFreed(museum). Assert emberStolen(party). Assert lends(cole, ember, party). }
   Observe cabinet_empty at museum when emberFreed(museum) "Cabinet Fourteen is empty, the black velvet with a scorched hollow in it the size of a hen's egg. The label is still there.".
-  Rule glass_heard when state(cabinet, broken) and openHours() and not brokenHeard(museum) says "Somebody in the Museum shouts at the sound of breaking glass, and runs for the Doorwarden." { Assert brokenHeard(museum). Assert hostile(cole, party). }
-  Relation brokenHeard(place).
+  Rule glass_heard when state(cabinet, broken) and openHours() once says "Somebody in the Museum shouts at the sound of breaking glass, and runs for the Doorwarden." { Assert hostile(cole, party). }
   // Given by a word of the Rector's, if she owes the company two.
   Topic quance_ember with quance "Ask the Rector to let the ember in Cabinet Fourteen go home" when knows(actor, ember_alive) and not emberFreed(museum) once {
     Says "'The ember.' She sighs. 'Evander's been at you. He's been at me for years.' She taps the pen on her teeth. 'The collection is not a lending library. If I give back one thing, every court on every plane will be at the door for its stones and its feathers and its crowns, and the Museum will be an empty room with labels in it.' She looks at you. 'No. I'm sorry. Ask me for something else.'".

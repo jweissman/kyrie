@@ -78,7 +78,7 @@ Module dorothea "The Dorothea" {
     Set sailAfter(hull) to (watch(clock) / 144 + 1) * 144 + 24. Increase voyages(hull) by 1.
   }
   // Left on the other islands: Port Ness has a lighter that goes with the tide; the Antlers has the Dorothea's next call.
-  Relation strandedNess(group). Relation strandedAntlers(group).
+  Relation strandedNess(group).
   Rule left_behind_ness when homeward(hull) and bound(hull) == 2 and not aboardNow(party) and onNess(party) and not strandedNess(party) { Assert strandedNess(party). }
-  Rule left_behind_antlers when homeward(hull) and bound(hull) == 3 and not aboardNow(party) and onAntlers(party) and not strandedAntlers(party) { Assert strandedAntlers(party). }
+  Rule left_behind_antlers when homeward(hull) and bound(hull) == 3 and not aboardNow(party) and onAntlers(party) once { }
 }

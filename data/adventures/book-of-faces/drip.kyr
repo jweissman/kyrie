@@ -359,8 +359,7 @@ Module ombra "The Book of Faces" {
 
   // The seventh day: what happens if nobody comes.
   Rule dr_survey_fails when day(clock) == 7 and hour(clock) >= 12 and not dr_boat_sound(party) and not dr_berth_sold(party) { Assert dr_berth_sold(party). }
-  Relation dr_survey_told(group).
-  Rule dr_survey_told_at when dr_berth_sold(party) and not dr_boat_sound(party) and not dr_survey_told(party) and day(clock) == 7 and at(party, drip_landing) says "On the landing the surveyor goes along the Patience with his mallet. At the fourth strake the mallet goes in to the head, and he draws it out and looks at the hole and writes on his slate and says one word aloud, 'Condemned.' The steward writes it in her ledger without looking up. By noon BERTH LET is nailed up, in the Guild's hand, at the end post, and {rill} stands on the stage with her cup in her fist and her gull-face turned away, so that nobody should see what the paint is for." { Assert dr_survey_told(party). }
+  Rule dr_survey_told_at when dr_berth_sold(party) and not dr_boat_sound(party) and day(clock) == 7 and at(party, drip_landing) once says "On the landing the surveyor goes along the Patience with his mallet. At the fourth strake the mallet goes in to the head, and he draws it out and looks at the hole and writes on his slate and says one word aloud, 'Condemned.' The steward writes it in her ledger without looking up. By noon BERTH LET is nailed up, in the Guild's hand, at the end post, and {rill} stands on the stage with her cup in her fist and her gull-face turned away, so that nobody should see what the paint is for." { }
 
   // After the ferry is mended: the warmth, the speed of the crossing, and the Gull's goodwill.
   Rule dr_ferry_done when dr_boat_sound(party) and not dr_rill_insulted(party) and not dr_rill_hired(party) and not roundDone(party, r_ferry) { Assert roundDone(party, r_ferry). }
@@ -514,12 +513,9 @@ Module ombra "The Book of Faces" {
     Assert dr_pot_secured(party). }
   Rule dr_soup_done when dr_pot_secured(party) and not named(nobody) and not dr_nobody_unhooded(party) and not roundDone(party, r_soup) { Assert roundDone(party, r_soup). }
   Rule dr_pot_runs_dry when day(clock) == 4 and hour(clock) >= 8 and not dr_pot_secured(party) and not dr_pot_dry(party) { Assert dr_pot_dry(party). }
-  Relation dr_dry_told(group).
-  Rule dr_pot_dry_told when dr_pot_dry(party) and not dr_pot_secured(party) and not dr_dry_told(party) and at(party, soup_room) says "There is no soup. The Saint has scrubbed the long tables white and hung the ladle on its nail and sat down on the floor, because there is nothing left to stand for. In the market, a line has already begun." { Assert dr_dry_told(party). }
+  Rule dr_pot_dry_told when dr_pot_dry(party) and not dr_pot_secured(party) and at(party, soup_room) once says "There is no soup. The Saint has scrubbed the long tables white and hung the ladle on its nail and sat down on the floor, because there is nothing left to stand for. In the market, a line has already begun." { }
   Rule dr_kitchen_shuts when day(clock) == 6 and hour(clock) >= 12 and not dr_pot_secured(party) and not dr_kitchen_shut(party) { Assert dr_kitchen_shut(party). }
-  Rule dr_kitchen_reopens when dr_pot_dry(party) and dr_pot_secured(party) and not dr_kitchen_shut(party) and not dr_pot_reopened(party) says "The queue gets its soup. It is the thinnest the kitchen has made, and everybody in the line says it is the best." {
-    Assert dr_pot_reopened(party). }
-  Relation dr_pot_reopened(group).
+  Rule dr_kitchen_reopens when dr_pot_dry(party) and dr_pot_secured(party) and not dr_kitchen_shut(party) once says "The queue gets its soup. It is the thinnest the kitchen has made, and everybody in the line says it is the best." { }
   Topic dr_nobody_gift with nobody "Tell the Saint the pot is secured to the Drawing, and ask her for nothing" when dr_pot_secured(party) and dr_nobody_moved(party) and not masked(actor) once {
     Says "She goes into the back and comes out with something wrapped in a cloth, and puts it in your hand. 'It was a physician's,' she says. 'It is no use to a Saint, and I would rather it were somebody's than nobody's.' It is a pestle, worn thin on one side by a right hand, and under the green a physician's seal. 'I am not giving it. You will say you found it.'".
     On discuss { Give dr_pestle to actor. }
@@ -653,8 +649,7 @@ Module ombra "The Book of Faces" {
   }
   // The march itself: told where the company might see it, and in force whenever its day comes.
   Rule dr_march_goes when dr_march_pending(party) and day(clock) >= dr_march_day(party) and hour(clock) >= 12 and not dr_marchers(party) { Assert dr_marchers(party). Retract dr_march_pending(party). }
-  Relation dr_march_told(group).
-  Rule dr_march_told_at when dr_marchers(party) and not dr_march_told(party) and day(clock) == dr_march_day(party) and hour(clock) >= 12 and hour(clock) < 20 and at(party, chapel_steps) says "They come over the Chapel bridge two by two, forty women in grey linen with their sleeves rolled, carrying the Tally-cloth flat between them like a stretcher, and they stop at the foot of the Chapel steps, and set it down. They do not shout. They stand, in the rain, in their own faces, as washerwomen stand at a door when they have come about the wash, and wait for somebody to come out and say whose it is." { Assert dr_march_told(party). }
+  Rule dr_march_told_at when dr_marchers(party) and day(clock) == dr_march_day(party) and hour(clock) >= 12 and hour(clock) < 20 and at(party, chapel_steps) once says "They come over the Chapel bridge two by two, forty women in grey linen with their sleeves rolled, carrying the Tally-cloth flat between them like a stretcher, and they stop at the foot of the Chapel steps, and set it down. They do not shout. They stand, in the rain, in their own faces, as washerwomen stand at a door when they have come about the wash, and wait for somebody to come out and say whose it is." { }
   Rule dr_march_default when day(clock) == 6 and hour(clock) >= 12 and not dr_petition_answered(party) and not dr_marchers(party) { Assert dr_marchers(party). Assert dr_petition_answered(party). Set dr_march_day(party) to 6. }
   Topic dr_pallet_after_march with rainmother "Speak to Goody Pallet" when dr_marchers(party) and masked(actor) and publicHours() {
     Says "'We are at the Chapel,' says Goody Pallet, at the Chapel steps, where she is not; it is the hall, and her chair, and her stitching, and the cloth is gone. 'The Wives carried it. I stayed. Somebody has to keep the hall, and I am old enough to be forgiven for not being brave.' She counts. 'Thirty-eight. Thirty-nine. They are very slow, the old ones. They went by the long way, to be seen.'".
