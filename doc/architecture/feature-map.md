@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 285 pins (254 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 819 live rows, 278 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 285 pins (254 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 820 live rows, 278 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -445,7 +445,7 @@ page's colours and opportunities.)
 
 ### Places to explore
 
-- **Dungeons and sites** · 20 pins · 12 defects · 27 asks
+- **Dungeons and sites** · 20 pins · 12 defects · 28 asks
   - ✓ leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
   - ✓ is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
   - ✓ rolls what newcomers carry on Deem by their kind and depth, more deeper
@@ -476,6 +476,7 @@ page's colours and opportunities.)
   - requirement T24-27 P1: After two or three notice jobs, the next lead bent toward the region's own history (its works, its…
   - requirement OA-12 P1: The compact, tense expedition (the M21 brief's Phase 2, "restore the dramatic core"; the…
   - requirement HP-03 P1: One complete emotional expedition, in Gone under: image, preparation with a person, a companion's…
+  - direction OR-2220 P2: A pattern language for story shapes: threads (the macguffin, a person, a debt) bound once and…
   - requirement OR-401 P3: The Weather Drove's east_fires, fires_sniff and letter_obs were never seen by reach (signs that…
   - requirement OR-422 P3: The Leaving Supper's pacing: the first right pot may come too easily (8:00 to 17:00 with a perfect…
   - requirement OR-280 P1: The opening dungeon unmistakable in drawn countries, not only Iscoed: from the first town of a…
