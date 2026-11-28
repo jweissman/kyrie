@@ -35,10 +35,12 @@ export class HeldActs {
   private static about<A extends { places?: string[] }>(aims: A[], at: ReadonlySet<string>): A | undefined {
     return aims.find(a => a.places?.some(p => at.has(p)));
   }
-  // Where every way from here is barred: here, with who and what is here; and the places the ways lead to.
+  // Where every way from here is barred: here, with who and what is here; and the places the ways lead to. A place
+  // with no way out to be seen is shut in too: at the foot of the ravine, its ladder not yet found, the drove's errand
+  // had been offered before the ravine's own aim (OR-2310).
   static confined(screen: Pick<Screen, 'exits' | 'place' | 'people' | 'things'>): Confined | undefined {
     const ways = screen.exits ?? [];
-    if (!ways.length || !ways.every(e => e.blocked)) { return undefined; }
+    if (!ways.every(e => e.blocked)) { return undefined; }
     return { here: new Set([screen.place.id, ...(screen.people ?? []).map(p => p.id),
       ...(screen.things ?? []).map(t => t.id)]), beyond: new Set(ways.map(e => e.destination.id)) };
   }
