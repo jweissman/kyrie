@@ -19,6 +19,12 @@ export class Rail {
     'data-control="map-mark"', 'data-view'].join('|'));
   static async earned(page: Page, selector: string): Promise<void> {
     if (!Rail.earnable.test(selector) || await page.locator(selector).count()) { return; }
+    await Rail.earn(page);
+  }
+  // Every surface earned, whatever stands: the map has no mark of its own to look for (its key, M, opens it only where
+  // it is earned), and the diamond stands at rest whether or not anything is earned (OR-1084), so that looking for the
+  // lenses' mark had left the map unearned and M doing nothing (OR-2018: every map spec waited out its limit).
+  static async earn(page: Page): Promise<void> {
     await page.evaluate(() => (window as unknown as { kyrieMono: { earn(): Promise<void> } }).kyrieMono.earn());
     await page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): { pending: boolean } } })
       .kyrieMono.inspect().pending, null, { timeout: 60000 });

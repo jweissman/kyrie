@@ -27,6 +27,8 @@ export interface MonoInspection {
 // Enter (or a click) does it.
 export class MonoDriver {
   presses = 0;
+  // Whether this page's company has been given every surface (Rail.earn), once, before a book or the map is opened.
+  private earned = false;
   constructor(readonly page: Page, readonly pointer = false) {}
   inspect(): Promise<MonoInspection> {
     return this.page.evaluate(() =>
@@ -401,7 +403,7 @@ export class MonoDriver {
   // A book opened as a player would: by its key, or, by pointer, from the book in the corner and then its tab.
   async mode(key: string) {
     // The map and the journal's pages are earned (OR-1245): a spec that opens one stands on the earned stage.
-    if ('mjh'.includes(key)) { await Rail.earned(this.page, '[data-action="lenses"]'); }
+    if ('mjh'.includes(key) && !this.earned) { await Rail.earn(this.page); this.earned = true; }
     if (!this.pointer) { await this.key(key); return; }
     // The map is the whole screen, closed by its own cross (Mission 18).
     const shut = '.field-map [data-action="close"]';
