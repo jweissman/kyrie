@@ -4098,6 +4098,18 @@
    "was": "defect",
    "pri": "P2",
    "why": "28 Nov: platform separation's stage 3, the character ontology behind small optional ports; architecture, no player-facing contract broken"
+  },
+  "OR-2390": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: an instrument wanted for a measure the browser alone can take; no player-facing contract broken"
+  },
+  "OR-2392": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a cheaper way for browser specs to reach a page (a fixture life); the test harness, no player-facing contract broken"
   }
  },
  "blockedBy": {
