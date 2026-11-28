@@ -77,6 +77,7 @@ export class GroundRules {
     onward: { source: 'perception', signal: 'immediate', said: 'onward, not yet gone' },
     out: { source: 'memory', signal: 'immediate', said: 'the way out, as you came' },
     sign: { source: 'perception', signal: 'immediate', said: 'a sign you noticed' },
+    opened: { source: 'perception', signal: 'immediate', said: 'a way your last act opened' },
     unlooked: { source: 'perception', signal: 'immediate', said: 'not yet looked at closely' },
     own: { source: 'perception', signal: 'immediate', said: 'something to be done here' } };
   private static explored(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {
@@ -88,9 +89,13 @@ export class GroundRules {
         return { source: 'memory', signal: 'inferred', said: c.note ?? 'on to somewhere not yet seen' };
       }
       if (w === 'held') { const aim = this.heldFor(at, c); if (aim) { return aim; } }
+      // The aim followed's way that is not its one next step: led as worth going to see (Promotion.continued), it
+      // stands on the aim as gold would have (the undercroft's old way, opened while its rat was the step: OR-2321).
+      if (this.aimed.includes(w)) { const aim = this.aim(at, c); if (aim) { return { ...aim, signal: 'latent' }; } }
     }
     return undefined;
   }
+  private static readonly aimed: readonly Why[] = ['advance', 'named', 'toward', 'about'];
   // An aim the company holds and does not follow that names the one an act is with, or the place it goes; or a lead it
   // holds (a notice read, a word heard) that says whom to ask (Undertakings.leads).
   private static heldFor(at: GroundsAt, c: Claim): Made | undefined {

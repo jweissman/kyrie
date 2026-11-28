@@ -19,6 +19,9 @@ export class PileLead {
     if (takes.length < 2) { return { promoted, held: [] }; }
     const own = told(pile), led: Offered = { ...own,
       aspects: [...new Set([...own.aspects, ...takes.flatMap(t => t.aspects)])],
+      // And why: what each find's aspects stand on, so that the pile's are grounded as theirs were (the barrow's
+      // loose finds, gathered after its rats, had drawn the pile green on no ground: OR-2321).
+      whys: [...new Set([...own.whys ?? [], ...takes.flatMap(t => t.whys ?? [])])],
       marks: [...own.marks, ...takes.flatMap(t => t.marks)].filter((m, i, all) =>
         all.findIndex(x => JSON.stringify(x) === JSON.stringify(m)) === i) };
     const held = live.flatMap(c => c.command && this.loose(campaign, c.command) ? [c.command] : []);
