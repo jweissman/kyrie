@@ -50,6 +50,8 @@ const allowed: Record<string, [string, Why][]> = {
   // An ancestry's card, which turns over to its page (OR-1801), and taken by a hold where the engine holds the choice
   // (OR-1975); and the page's two leaves, the pages either side, turned to while it is open (OR-1974): the book's own.
   'web/reader/creation/creation-cards.tsx': [['card', 'before play'], ['book-page', 'book']],
+  // A calling drawn as its figure (CreationPresent 'figures', OR-2251): the engine's card, borderless, before play.
+  'web/reader/creation/figure-card.tsx': [['figure', 'before play']],
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
@@ -133,9 +135,11 @@ describe('the page\'s own controls', () => {
   // 40 with the ancestry's card (the owner, 27 November: \"If anything is a card, it's this\"; OR-1801), an instrument
   // that opens a page and chooses nothing. 41 with the page's leaves (OR-1974, the owner, 28 November: "we should be
   // able to page through the cards without closing them"), the book's own instrument, one kind for its two.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 41 now', async () => {
+  // 42 with the calling's figure (OR-2251, the owner, 28 November, evening: "simple cards (no borders, just a subtitle
+  // with what they are)"), the engine's card drawn without the row's mark.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 42 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(41);
+    expect(Object.values(drawn).flat().length).toBe(42);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

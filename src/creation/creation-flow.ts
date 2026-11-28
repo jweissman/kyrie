@@ -3,7 +3,7 @@ import { CreationDefaults } from './creation-defaults';
 import { BackgroundCatalog } from '../rules/background-catalog';
 import { CreationRules } from './creation-rules';
 import { Words } from '../presentation/words';
-import type { Catalog, Member, Setting } from './protocol';
+import type { Catalog, Figure, Member, Setting } from './protocol';
 import type { PageHints } from './opening-pages';
 import { CreationPerks } from './creation-perks';
 import { CreationSpells, type SpellStepId } from './creation-spells';
@@ -19,9 +19,10 @@ import { CreationOffers } from './creation-offers';
 // is considered by, where that is not its line (a people's first sentence).
 // entry: what the reference says of it (the handbook's own entry: its facts and rules), for a client to set beside the
 // choice as it is considered (the owner, 17 November: "hovering over Elf shows the details for elves"; PA-05).
+// figure: its small figure (a calling's), where the setting draws one (Figure).
 export interface CreationCard {
   id: string; name: string; line?: string; text?: string; group?: string; shut?: string; emblem?: string;
-  aside?: string; say?: string; entry?: CreationEntry;
+  aside?: string; say?: string; entry?: CreationEntry; figure?: Figure;
 }
 // play: what it is in play, in a line (a people's qualities as a stat line, a calling's hit die and armour: see
 // CreationEntries), set under its name.
@@ -42,8 +43,9 @@ export interface CreationEntry {
 // How a step is best drawn, a hint every client may take or leave (the owner, 17 November: the engine says the
 // question, its options and how they may be shown; no client keeps a page of its own per step): as cards (a people,
 // a calling), as rows, as one dense list (the names of a people, creation's one exception to four in view), or as
-// rows over the sky they are signs of (the observatory).
-export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky';
+// rows over the sky they are signs of (the observatory), or as figures: borderless cards, each its small figure beside
+// its name, lit when considered and grey otherwise (the callings, where each has one: the owner, 28 November, evening).
+export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky' | 'figures';
 export type CreationStepId = 'you' | 'sign' | 'calling' | 'specialty' | 'before' | 'trade' | 'perk'
   | 'presenting' | 'name' | SpellStepId;
 // What may be chosen besides a step's card, behind Details (the page's own rules once: workflow-parity's first rows):
@@ -258,11 +260,14 @@ export class CreationFlow {
         id: x.id, name: x.name.replace(/^the /, 'The '), line: `${x.month}: ${x.line}`, emblem: x.id, aside: x.month,
         say: x.line, ...CreationFlow.has(x.entry) })) },
       // The calling as rows, each by its emblem: the cards are the ancestry's alone (the owner, 27 November: "use the
-      // card very sparingly"; OR-1801).
-      { id: 'calling', ask: 'Choose your calling', present: 'rows', emblems: true, ...this.mine('calling', m.classId),
-        cards: c.callings
+      // card very sparingly"; OR-1801). Where every calling offered has its small figure, as figures (the owner, 28
+      // November, evening: "little icons in the game for selecting the class … simple cards (no borders, just a
+      // subtitle with what they are)").
+      CreationFlow.figured({ id: 'calling', ask: 'Choose your calling', present: 'rows', emblems: true,
+        ...this.mine('calling', m.classId), cards: c.callings
         .filter(x => !people || people.callings.includes(x.id)).map(x => ({ id: x.id, name: x.name, line: x.line,
-          text: x.text, emblem: x.id, ...CreationFlow.said(x), ...CreationFlow.has(CreationEntries.calling(x)) })) },
+          text: x.text, emblem: x.id, ...x.figure ? { figure: x.figure } : {}, ...CreationFlow.said(x),
+          ...CreationFlow.has(CreationEntries.calling(x)) })) }),
       ...this.specialty(), ...this.spells(),
       // Every kind of life at once, each said by what it is and beside it the reference's entry (the owner, 18
       // November, OR-88: "it's reasonable to show all of them rather than force multiple pages… some indication from
@@ -469,6 +474,10 @@ export class CreationFlow {
   static readonly presenting = [['she', 'A woman', 'she, her'], ['he', 'A man', 'he, him'],
     ['they', 'Neither', 'they, them']] as const;
   private static has(entry?: CreationEntry): Pick<CreationCard, 'entry'> { return entry ? { entry } : {}; }
+  // A step drawn as figures where every card has one.
+  private static figured(step: CreationStep): CreationStep {
+    return step.cards.length && step.cards.every(c => c.figure) ? { ...step, present: 'figures' } : step;
+  }
   // A people's or a calling's aside and sentence: its line beside it, and the first sentence of its words.
   private static said(x: { line?: string; text?: string }): Pick<CreationCard, 'aside' | 'say'> {
     const first = x.text && (/^.+?[.!?](?=\s|$)/.exec(x.text)?.[0] ?? x.text);

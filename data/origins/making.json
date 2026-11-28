@@ -9,5 +9,15 @@
     "thief",
     "monk"
   ],
-  "perks": []
+  "perks": [],
+  "figures": {
+    "why": "The callings' small figures (the owner, 28 November, evening: \"little icons in the game for selecting the class\"). The sheet is assets/classes.png: four white figures on black, each 64 pixels square. From the top they are the mage with a staff and the thief with a short blade. Then the warrior with a raised sword, and the monk kneeling with a fist raised. The game reads web/reader/paintings/figures/callings.png, the same bytes.",
+    "sheet": "callings",
+    "cells": [
+      "mage",
+      "thief",
+      "warrior",
+      "monk"
+    ]
+  }
 }

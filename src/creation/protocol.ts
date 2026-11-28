@@ -45,6 +45,10 @@ export interface Setting {
 // The ancestries, callings and perks a setting offers by id, each list unsaid where all are offered, and empty where
 // none is (no perk).
 export interface Offers { ancestries?: string[]; callings?: string[]; perks?: string[] }
+// A small figure drawn beside a name (the callings': the owner, 28 November, evening), as a cell of a sheet of square
+// figures one above another, light on dark: the sheet by its name, the cell by its place from the top, and how many
+// the sheet holds. Every client may draw it or leave it; the page draws it in the ink of the name beside it.
+export interface Figure { sheet: string; at: number; of: number }
 // A spell a protagonist sets out knowing, as creation shows it: its name, what it does in a short line and in whole
 // (see SpellLines), what the conditions it lays do and the save that resists it, its level (0 a cantrip), its emblem
 // (what it is for: see SpellKinds), and whether the calling teaches it.
@@ -80,6 +84,8 @@ export interface Catalog {
     // Its hit die, the armour it may wear and the skills it brings, in words; the quality its spells rest on, if it
     // casts; and whether it can brace a weapon against a charge (Set Spear).
     hitDie: number; armour: string; skills: string[]; casts?: string; braces?: boolean; entry?: CatalogEntry;
+    // Its small figure, where the setting draws one (Figure).
+    figure?: Figure;
     // The weapons a protagonist of the calling may set out with, one of them chosen, each as the rules have it: its
     // die, the harm it does, its kind and weight, whether it is shot (struck with by quickness) or wielded (by
     // strength), whether it is set against a charge, and whether it is one the calling sets out with of its own.

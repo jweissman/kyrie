@@ -3,6 +3,7 @@ import { Typography } from '../../../src/presentation/typography';
 import { ChoiceRow } from '../stage/choice-row';
 import { HeldPress } from '../held-press';
 import type { Press } from '../../../src/presentation/press';
+import type { Figure } from '../../../src/creation/protocol';
 
 // One choice of creation drawn in the game's own grammar (the owner, 15 November: most of
 // creation's decisions "should use the normal highlighted action-menu grammar, not their own card interfaces"): a row
@@ -15,20 +16,32 @@ import type { Press } from '../../../src/presentation/press';
 // had been held, 16 November), and Back undoes it; every press answered (PressGuard.once), however soon after the last.
 // Where the engine says a choice is consequential (CreationStep.press, OR-1975: the owner, 28 November, "a single touch
 // to inspect isn't conflated with long-press to commit"), a press reads it (onRead) and a hold takes it (HeldPress).
-export interface Option { id: string; name: string; aside?: string; glyph?: string; shut?: string }
+export interface Option { id: string; name: string; aside?: string; glyph?: string; shut?: string; figure?: Figure }
+// What a choice of creation is told by its page: whether it is the one chosen or lit, held taken, and what considering,
+// reading and taking it do, and how it is taken.
+export interface Told { chosen?: boolean; lit?: boolean; taken?: boolean; onConsider: (id: string) => void;
+  onChoose: (id: string) => void; onRead?: (id: string) => void; press?: Press }
 export class ComposedRow {
   // The mark of the one chosen before (come back to): the entry's gold on its mark alone, its ground the row's own (a
   // tone's name would tint the whole row: menu.css).
   static readonly before = 'var(--accent, #d9b46a)';
   // taken: committed, held taken while the engine answers (ReaderState.waiting): lit fully and marked so.
-  static View({ option, n, chosen, lit, taken, onConsider, onChoose, onRead, press, children }: { option: Option;
-    n?: number; chosen?: boolean; lit?: boolean; taken?: boolean; onConsider: (id: string) => void;
-    onChoose: (id: string) => void; onRead?: (id: string) => void; press?: Press; children?: ReactNode }) {
+  static View({ option, n, chosen, taken, children, ...told }: Told & { option: Option; n?: number;
+    children?: ReactNode }) {
+    // The one row (ChoiceRow), as every menu's: the one already chosen marked in the entry's gold.
+    const own = ComposedRow.useOwn(option, { chosen, taken, ...told });
+    return <ChoiceRow.Button className={`composed-row${chosen || taken ? ' chosen' : ''}`} data={{ option: option.id }} own={own}
+      plain={chosen || taken ? 'chosen' : 'neutral'}
+      label={Typography.curl(option.name)} {...option.glyph ? { glyph: option.glyph } : {}}
+      aside={Typography.curl(option.shut ?? option.aside ?? '')} extra={children} {...n !== undefined ? { number: n } : {}} />;
+  }
+  // What a choice's control does, whatever it is drawn as (a row, a figure: FigureCard): considered as the hand or the
+  // keys come to it, read at a press and taken at a hold where the engine says so, else taken at a press.
+  static useOwn(option: Option, { chosen, lit, taken, onConsider, onChoose, onRead, press }: Told) {
     const pressed = HeldPress.use(option.shut ? undefined : press, { read: () => (onRead ?? onConsider)(option.id),
       take: () => onChoose(option.id) });
     const down = pressed.onPointerDown as ((e: PointerEvent<HTMLButtonElement>) => void) | undefined;
-    // The one row (ChoiceRow), as every menu's: the one already chosen marked in the entry's gold.
-    const own = { 'data-nav': true, disabled: !!option.shut, 'aria-current': chosen || taken || undefined,
+    return { 'data-nav': true, disabled: !!option.shut, 'aria-current': chosen || taken || undefined,
       ...taken ? { 'data-taken': true } : {},
       'data-considered': lit || undefined, onMouseEnter: (e: MouseEvent<HTMLButtonElement>) => ComposedRow.hand(e.currentTarget)
         && onConsider(option.id), onFocus: () => onConsider(option.id),
@@ -36,10 +49,6 @@ export class ComposedRow {
       // the sky drawn up to its sign), and lifted, it is chosen (the hold had done the considering: OR-169).
       ...pressed,
       onPointerDown: (e: PointerEvent<HTMLButtonElement>) => { ComposedRow.touched(option.id, onConsider, e); down?.(e); } };
-    return <ChoiceRow.Button className={`composed-row${chosen || taken ? ' chosen' : ''}`} data={{ option: option.id }} own={own}
-      plain={chosen || taken ? 'chosen' : 'neutral'}
-      label={Typography.curl(option.name)} {...option.glyph ? { glyph: option.glyph } : {}}
-      aside={Typography.curl(option.shut ?? option.aside ?? '')} extra={children} {...n !== undefined ? { number: n } : {}} />;
   }
   static touched(id: string, consider: (id: string) => void, e: PointerEvent<HTMLButtonElement>) {
     if (e.pointerType !== 'touch') { return; }

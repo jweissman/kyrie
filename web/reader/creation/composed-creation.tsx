@@ -16,6 +16,7 @@ import { Observatory } from './observatory';
 import { Signature } from './signature';
 import { CreationCards } from './creation-cards';
 import { TakeRow } from './take-row';
+import { FigureCard } from './figure-card';
 import { Presses, type Press } from '../../../src/presentation/press';
 
 // Creation as one composition in the game's own grammar (the owner, 15 November): every step
@@ -242,7 +243,8 @@ export class ComposedCreation {
     const shown = !folds ? all : all.slice(page * per, page * per + per);
     const rest = !folds ? [] : [<ComposedRow.View key="more" option={{ id: 'more', name: 'More…',
       aside: `${page + 1} of ${pages}` }} onConsider={() => undefined} onChoose={unfold} />];
-    const rows = shown.map((o, k) => <ComposedRow.View key={o.id} option={o} n={k < 9 ? k + 1 : undefined}
+    const Drawn = offer.figures ? FigureCard.View : ComposedRow.View;
+    const rows = shown.map((o, k) => <Drawn key={o.id} option={o} n={k < 9 ? k + 1 : undefined}
       chosen={chosen === o.id || !!picked?.includes(o.id)} lit={lit === o.id} taken={committed === o.id}
       onConsider={consider} {...read ? { onRead: read } : {}} {...press ? { press } : {}}
       onChoose={id => choose(id)} />);
@@ -251,7 +253,8 @@ export class ComposedCreation {
     return (
       <div className={`composed-rows${shown.length > 7 && !list ? ' many' : ''}`} role="menu"
         {...committed ? { 'aria-busy': true, 'data-committed': committed } : {}} {...picked ? { 'data-many': true } : {}}>
-        {list ? <div className="composed-list" data-list>{learn ? rows.slice(0, -1) : rows}</div> : rows}
+        {list ? <div className="composed-list" data-list>{learn ? rows.slice(0, -1) : rows}</div>
+          : offer.figures ? <div className="composed-figures" data-figures>{rows}</div> : rows}
         {list && learn && rows.at(-1)}
         {rest}
         {after}

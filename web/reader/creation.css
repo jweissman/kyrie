@@ -391,3 +391,19 @@
   .composed[data-page="sign"] .composed-step { pointer-events: none; }
   .composed[data-page="sign"] .composed-step :is(.ask, .step-place, .composed-col) { pointer-events: auto; }
 }
+/* The callings as figures (CreationPresent 'figures', FigureCard; the owner, 28 November, evening: "the four characters
+   in gray, selecting brings one forward … simple cards (no borders, just a subtitle with what they are)"): two to a
+   line, each no border and no mark, its small figure beside its name in the label's capitals; grey, and white where
+   the hand or the keys are on it, or it is taken. Held, a line fills under it (the press's own fill: --hold). */
+.composed .composed-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+.figure-card { position: relative; display: flex; align-items: center; gap: 12px; min-height: var(--choice-h);
+  margin: 0; padding: 6px 10px 6px 4px; border: 0; border-radius: 0; background: none; color: var(--faint);
+  font: var(--t-label); font-size: 12px; letter-spacing: var(--track-label); text-transform: uppercase; text-align: left;
+  cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: color 160ms var(--ease); }
+.figure-card .figure { width: 24px; height: 24px; flex: none; }
+.figure-card:is([data-considered], :focus-visible, [data-taken]) { color: #fff; }
+.figure-card[data-press="hold"]::after { content: ''; position: absolute; left: 4px; right: 10px; bottom: 4px; height: 1px;
+  background: rgba(236, 230, 217, .85); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+  transition: transform 160ms var(--ease); }
+.figure-card[data-press="hold"][data-holding]::after { transform: scaleX(1); transition: transform var(--hold, 650ms) linear; }
+.composed-rows[data-committed] .figure-card:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }

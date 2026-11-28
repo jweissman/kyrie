@@ -1,0 +1,26 @@
+import type { Figure } from '../../../src/creation/protocol';
+
+// A small figure as the engine names it (Figure: a cell of a sheet of square figures, light on dark, one above another;
+// the callings' own, the owner's, 28 November, evening), drawn in the ink it is given: the name's beside it, or the
+// Westernesse stab's prism. The sheet is read as a mask in an SVG of the page's own, its light the figure and its dark
+// nothing, so that the same white-on-black sheet draws grey, white or any fill. An SVG mask, not a stylesheet's: a
+// stylesheet's mask is fetched as a cross-origin image, and a page opened from a file (the specs', a saved site) is
+// refused it, the figure gone.
+export class Figures {
+  // Where the page finds a sheet: beside the paintings, the same bytes as assets/ holds (callings.png is
+  // assets/classes.png).
+  static src(sheet: string): string { return `paintings/figures/${sheet}.png`; }
+  // The mask's id on the page: one per figure, so that the same figure drawn twice reads one mask.
+  static id(f: Figure): string { return `figure-${f.sheet}-${f.at}`; }
+  // fill: the paint, by default the ink of the words beside it; label: what the figure is said as, where it is alone.
+  static View({ figure, className = 'figure', fill = 'currentColor', label }: { figure: Figure; className?: string;
+    fill?: string; label?: string }) {
+    const id = Figures.id(figure);
+    return <svg className={className} viewBox="0 0 64 64" focusable="false" {...label ? { role: 'img', 'aria-label': label }
+      : { 'aria-hidden': true }}>
+      <defs><mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <image href={Figures.src(figure.sheet)} x="0" y={-64 * figure.at} width="64" height={64 * figure.of} /></mask></defs>
+      <rect width="64" height="64" fill={fill} mask={`url(#${id})`} />
+    </svg>;
+  }
+}
