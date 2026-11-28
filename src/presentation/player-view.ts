@@ -22,7 +22,7 @@ import { CompanyMap } from './company-map'; import { Undertakings } from './unde
 import { QueryIndex } from '../lang/query-index';
 import { ChoiceIds } from '../ui/choice-ids';
 import { PlayerFrame, type FrameRows } from './player-frame';
-import { PlayerRevision } from './player-revision';
+import { PlayerRevision, type SessionHolder } from './player-revision';
 
 export interface SpatialScene {
   ancestry: { id: string; name: string; kind: string }[];
@@ -113,6 +113,9 @@ export class PlayerView {
     return Costs.time('rows asked', () => this.frameRows(campaign)
       .map(row => ({ ...row, choice: { ...row.choice } })));
   }
+  // The session whose view of a campaign its player's revision reads (PlayerRevision.attend), registered by the session
+  // through the projection it reads already.
+  static attend(campaign: Campaign, holder: SessionHolder): void { PlayerRevision.attend(campaign, holder); }
   static frameRows(campaign: Campaign): ChoiceRows {
     const revision = PlayerRevision.of(campaign);
     return revision.reading('frameRows', () => campaign.within(() => campaign.readWorld(revision.offered, () => {

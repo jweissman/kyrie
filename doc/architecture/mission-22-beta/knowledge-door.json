@@ -9,6 +9,7 @@
   "src/presentation/company-senses.ts": "the projector's senses: what the company is capable of, where those it could perceive along its ways stand and the ways on as it would find them, whom it knows by name, which of it brings what a sight wants noticing, which things perceived grow, and each observation as written (CompanySenses; OR-741's slice of narration and perception)",
   "src/presentation/outcome.ts": "the projector's prospective reading: what an offered act would teach (Outcome.foreseen, asked through Knowing; Outcome.taught, the whole world's, for the diagnostic tools)",
   "src/presentation/player-revision.ts": "the player revision's key: the world compared by identity, never read (PlayerRevision.of)",
+  "src/presentation/campaign-reading.ts": "the campaign reading's key (the player revision's campaign part): the world compared by identity, never read (CampaignReading.of)",
   "src/cli/runner-fidelity.ts": "diagnostic: promise fidelity, an act tried in a copy of the world; nothing of it is shown",
   "web/engine/kept-game.ts": "persistence: the save writes the whole world, which is never shown"
  },

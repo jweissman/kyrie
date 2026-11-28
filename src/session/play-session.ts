@@ -83,6 +83,8 @@ export class PlaySession {
   private attending: SessionFocus;
   private constructor(readonly campaign: Campaign, history: Omit<Transcript, 'version'>, focused?: Focused) {
     this.attending = new SessionFocus(focused);
+    // The player's revision reads the question and the session's view from here (the sixth review's second step).
+    PlayerView.attend(campaign, this.attending);
     this.party = structuredClone(history.party); this.drawn = structuredClone(history.drawn);
     this.scenario = history.scenario; this.seed = history.seed;
     this.steps = structuredClone(history.steps); this.complete = history.complete;

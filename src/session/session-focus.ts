@@ -22,6 +22,9 @@ export class SessionFocus {
   get focus(): Focus { return this.now.focus; }
   get conversation(): Conversation | undefined { return this.now.conversation; }
   get kept(): Focused { return structuredClone(this.now); }
+  // The focus and the conversation as they stand, one value until either changes (each change makes a new one): what
+  // the player's revision reads of the session (PlayerRevision.attend), compared by identity. Never to be changed.
+  get state(): Focused { return this.now; }
   get before(): Told | undefined { return this.seen; }
   // A command of its own (focus:…): no time, no world fact.
   command(command: string, campaign: Campaign): void {

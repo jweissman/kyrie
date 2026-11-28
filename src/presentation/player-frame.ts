@@ -29,8 +29,9 @@ export class PlayerFrame {
   // The frame of the campaign as it is now: its revision's.
   static of(campaign: Campaign): PlayerFrame {
     const revision = PlayerRevision.of(campaign);
-    // Worked out under the campaign's own rules (its installation, OR-520).
-    return revision.reading('frame', () => new PlayerFrame(revision, this.keptRows(campaign)));
+    // Worked out under the campaign's own rules (its installation, OR-520), for this revision and its question: the
+    // rows are the campaign's reading's, kept across the question (PlayerView.frameRows).
+    return revision.asked('frame', () => new PlayerFrame(revision, this.keptRows(campaign)));
   }
   // The canonical immutable rows, without constructing the frame or any of its derived readings.
   static keptRows(campaign: Campaign): FrameRows { return PlayerView.frameRows(campaign); }

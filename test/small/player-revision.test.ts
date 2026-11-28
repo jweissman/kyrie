@@ -62,6 +62,25 @@ describe('a player revision', () => {
     expect(PlayerView.observe(c)).not.toBe(seen);
     expect(PlayerView.observe(c)).toEqual(seen);
   });
+  // The sixth review's second step (28 November): the question the engine asks and the session's view are the
+  // revision's own, so that a changed question is a new revision with the world unchanged; what is read of the
+  // campaign alone (its rows) is kept across it, and what turns on the question (the frame) is read again.
+  it('is a new revision where the question changes, the world as it was', async () => {
+    const s = await Arrivals.start(), c = s.campaign, revision = PlayerRevision.of(c), frame = PlayerFrame.of(c);
+    expect(revision.question).toEqual({ kind: 'place', focus: { kind: 'place' } });
+    expect(revision.session.focus).toBe(s.focus);
+    await s.perform('focus:page:1');
+    const turned = PlayerRevision.of(c);
+    expect(turned).not.toBe(revision);
+    expect(turned.question).toEqual({ kind: 'place', focus: { kind: 'place', page: 1 } });
+    expect(turned.world).toBe(revision.world);
+    expect(PlayerFrame.of(c)).not.toBe(frame);
+    expect(PlayerFrame.of(c).rows).toBe(frame.rows);
+    expect(PlayerRevision.of(c)).toBe(turned);
+    await s.perform('focus:place');
+    expect(PlayerRevision.of(c)).not.toBe(turned);
+    expect(PlayerRevision.of(c).question.focus).toEqual({ kind: 'place' });
+  });
   it('is never shared between campaigns', async () => {
     const a = (await Arrivals.start()).campaign, b = (await Arrivals.start()).campaign;
     const ra = PlayerRevision.of(a), rb = PlayerRevision.of(b);

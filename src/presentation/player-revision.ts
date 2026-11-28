@@ -1,55 +1,63 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
+import type { Focus, Conversation } from '../session/focus';
+import { CampaignReading } from './campaign-reading';
 
-// One player revision (OR-740; platform-separation.md, the fifth review's step 1): the campaign as a player's reading
-// of it turns on, one immutable value for as long as none of it changes, from which the frame, what is perceived and
-// what is withheld are derived once each (reading). Its parts, each compared by identity or value:
-// - the world, and the acts on offer in it (Campaign.offered: a command under way or the game ended give a new list);
-// - the installation (the modules installed: a new one is a new revision);
-// - the clock (the watch and its minutes), whether the company still stands, and the aim followed (which the player
-//   changes without changing the world, PL-06);
-// - the log (its length and last entry) and the creatures' records (their store and its version).
-// Each cache had kept a key of its own beside what it derived (the frame its world and list, what is perceived a string
-// of the clock, the log and the aim with the store's version), so that a part one forgot was an invalidation missed;
-// here there is one key, and a reading keyed by it is dropped with it. The session's own revisions (a talk opened, a
-// lens, the map) change what is drawn of these, never these, and are not yet its parts (OR-740's remainder).
+// What the session holds of the player's view apart from the world (the sixth review's second step, 28 November): what
+// the company attends to (the place and its page, or someone talked with, their page and whether their wares are open)
+// and the conversation under way. The session's own, never a world fact (SessionFocus); one value for as long as none
+// of it changes, a new one whenever any does, so that it is compared by identity.
+export interface SessionViewState { focus: Focus; conversation?: Conversation }
+// The question the engine is asking the player now: the activity it is of (the place, a talk, a fight, the end) and
+// the focus it is asked from. A client chooses which of the nodes supplied is open, never which of these is asked.
+export interface EngineQuestion { kind: 'place' | 'talk' | 'fight' | 'ended'; focus: Focus }
+// Whatever holds a campaign's session view (PlaySession's SessionFocus), read where the revision is taken.
+export interface SessionHolder { readonly state: SessionViewState }
+
+// One player revision (the sixth review, 28 November: "one authoritative player model"): the campaign as the player
+// reads it (CampaignReading), the question the engine is asking now (EngineQuestion) and the session's view state
+// (SessionViewState). A changed question is a new revision even where the world is unchanged: turning to someone, a
+// page of the place turned, a talk's wares opened, a fight begun or the game ended. What is read of the campaign alone
+// (the rows, what is perceived, what is withheld) is kept with the campaign's reading, across revisions of the
+// question (reading); what turns on the question too is kept with the revision (asked). Which fold is visibly open is
+// the renderer's; what question is active and what belongs to it is the engine's.
 export class PlayerRevision {
   private static readonly kept = new WeakMap<Campaign, PlayerRevision>();
+  private static readonly held = new WeakMap<Campaign, SessionHolder>();
   // Off (a spec's oracle): every reading worked out afresh, as if no revision were kept.
   static keeping = true;
-  private readonly readings = new Map<string, unknown>();
-  private constructor(readonly campaign: Campaign, readonly world: Campaign['world'], readonly offered: readonly Operator[],
-    private readonly parts: readonly unknown[]) {}
-  // The revision of the campaign as it is now: the one kept while none of its parts has changed, else a new one.
+  private static readonly placed: SessionViewState = Object.freeze({ focus: Object.freeze({ kind: 'place' as const }) });
+  private readonly asks = new Map<string, unknown>();
+  private constructor(readonly read: CampaignReading, readonly question: EngineQuestion,
+    readonly session: SessionViewState) {}
+  get campaign(): Campaign { return this.read.campaign; }
+  get world(): Campaign['world'] { return this.read.world; }
+  get offered(): readonly Operator[] { return this.read.offered; }
+  // The session whose view of this campaign a revision reads (PlaySession): one a campaign.
+  static attend(campaign: Campaign, holder: SessionHolder): void { this.held.set(campaign, holder); }
+  // The revision of the campaign as it is now: the one kept while neither its campaign's reading nor the question nor
+  // the session's view has changed, else a new one.
   static of(campaign: Campaign): PlayerRevision {
-    const world = campaign.world, parts = this.parts(campaign), kept = this.kept.get(campaign);
-    if (kept && this.keeping && !campaign.command && !campaign.fighting && kept.world === world
-      && this.same(kept.parts, parts)) { return kept; }
-    const offered = campaign.offered();
-    if (kept && this.keeping && kept.world === world && this.offers(kept.offered, offered)
-      && this.same(kept.parts, parts)) {
+    const read = CampaignReading.of(campaign, this.keeping);
+    const session = this.held.get(campaign)?.state ?? this.placed, kept = this.kept.get(campaign);
+    const kind = this.kind(campaign, session.focus);
+    if (kept && this.keeping && kept.read === read && kept.session === session && kept.question.kind === kind) {
       return kept;
     }
-    const now = new PlayerRevision(campaign, world, offered, Object.freeze(parts));
+    const now = new PlayerRevision(read, Object.freeze({ kind, focus: session.focus }), session);
     this.kept.set(campaign, now);
     return now;
   }
-  private static parts(campaign: Campaign): unknown[] {
-    const { current, creatures } = campaign.tickState, log = campaign.history;
-    return [campaign.installations.length, current.elapsed, current.minutes ?? 0, campaign.running,
-      current.following?.id ?? '', log.length, log.at(-1) as CampaignEvent | undefined, creatures, creatures.version];
+  private static kind(campaign: Campaign, focus: Focus): EngineQuestion['kind'] {
+    return !campaign.running ? 'ended' : campaign.fighting ? 'fight' : focus.kind;
   }
-  // The same list on offer, or none either time (Campaign.offered gives a new empty list for each ask while a command
-  // is under way: every frame of a fight had been a revision of its own, and what is perceived worked out for each).
-  private static offers(a: readonly Operator[], b: readonly Operator[]): boolean {
-    return a === b || (!a.length && !b.length);
-  }
-  private static same(a: readonly unknown[], b: readonly unknown[]): boolean {
-    return a.length === b.length && a.every((x, i) => x === b[i]);
-  }
-  // What a reader derives from this revision, worked out once for it: its name says what it is and whose.
-  reading<T>(name: string, derive: () => T): T {
-    if (!this.readings.has(name)) { this.readings.set(name, derive()); }
-    return this.readings.get(name) as T;
+  // What a reader derives from the campaign as this revision reads it, worked out once for its campaign's reading
+  // (kept across revisions of the question): its name says what it is and whose.
+  reading<T>(name: string, derive: () => T): T { return this.read.reading(name, derive); }
+  // What a reader derives from this revision's question as well (a talk's rows, the place's page): worked out once
+  // for this revision, and again for the next question.
+  asked<T>(name: string, derive: () => T): T {
+    if (!this.asks.has(name)) { this.asks.set(name, derive()); }
+    return this.asks.get(name) as T;
   }
 }

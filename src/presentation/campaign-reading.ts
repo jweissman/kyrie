@@ -1,0 +1,50 @@
+import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Operator } from '../campaign/planner';
+
+// The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
+// immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
+// derived once each (reading). Its parts, each compared by identity or value:
+// - the world, and the acts on offer in it (Campaign.offered: a command under way or the game ended give a new list);
+// - the installation (the modules installed: a new one is a new reading);
+// - the clock (the watch and its minutes), whether the company still stands, and the aim followed (which the player
+//   changes without changing the world, PL-06);
+// - the log (its length and last entry) and the creatures' records (their store and its version).
+// Each cache had kept a key of its own beside what it derived, so that a part one forgot was an invalidation missed;
+// here there is one key, and a reading keyed by it is dropped with it.
+export class CampaignReading {
+  private static readonly kept = new WeakMap<Campaign, CampaignReading>();
+  private readonly readings = new Map<string, unknown>();
+  private constructor(readonly campaign: Campaign, readonly world: Campaign['world'], readonly offered: readonly Operator[],
+    readonly parts: readonly unknown[]) {}
+  // The reading of the campaign as it is now: the one kept while none of its parts has changed, else a new one.
+  static of(campaign: Campaign, keeping: boolean): CampaignReading {
+    const world = campaign.world, parts = this.parts(campaign), kept = this.kept.get(campaign);
+    if (kept && keeping && !campaign.command && !campaign.fighting && kept.world === world
+      && CampaignReading.same(kept.parts, parts)) { return kept; }
+    const offered = campaign.offered();
+    if (kept && keeping && kept.world === world && this.offers(kept.offered, offered)
+      && CampaignReading.same(kept.parts, parts)) {
+      return kept;
+    }
+    const now = new CampaignReading(campaign, world, offered, Object.freeze(parts));
+    this.kept.set(campaign, now);
+    return now;
+  }
+  private static parts(campaign: Campaign): unknown[] {
+    const { current, creatures } = campaign.tickState, log = campaign.history;
+    return [campaign.installations.length, current.elapsed, current.minutes ?? 0, campaign.running,
+      current.following?.id ?? '', log.length, log.at(-1) as CampaignEvent | undefined, creatures, creatures.version];
+  }
+  // The same list on offer, or none either time (Campaign.offered gives a new empty list for each ask while a command
+  // is under way: every frame of a fight had been a revision of its own, and what is perceived worked out for each).
+  private static offers(a: readonly Operator[], b: readonly Operator[]): boolean {
+    return a === b || (!a.length && !b.length);
+  }
+  static same(a: readonly unknown[], b: readonly unknown[]): boolean {
+    return a.length === b.length && a.every((x, i) => x === b[i]);
+  }
+  reading<T>(name: string, derive: () => T): T {
+    if (!this.readings.has(name)) { this.readings.set(name, derive()); }
+    return this.readings.get(name) as T;
+  }
+}
