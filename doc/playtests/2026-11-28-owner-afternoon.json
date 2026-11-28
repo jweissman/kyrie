@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-28",
+  "player": "the owner",
+  "kind": "human",
+  "sha": "ef180dc41",
+  "page": "https://jweissman.github.io/kyrie/",
+  "p1": ["OR-2103", "OR-2104", "OR-2108", "OR-2109"],
+  "other": [],
+  "words": [
+    "This character Rudd tells you way too many sentences at once; I thought we had a clamp in dialogue for turns that took more than three sentences to say something. And it shouldn't be narrated, or at least, direct speech needs its own paragraph. Narration in conversation should only be about something interesting that the interlocutor is doing (gestures, body language).",
+    "We really do need to think about the intro. We can't have a page that doesn't tell you what to do. If it's a forced wait, say that. If it's \"touch/tap anywhere\" or \"press any key\" fine but we need to say that. It seems like it's a menu option being elided, which is fine if there's literally only one item and it says \"Okay\" or \"Continue\" or something like that.",
+    "Rail items with no active pips (or in the diamond's case, no active pips inside the entire Rail) shouldn't have an on-hover action that highlights them. We shouldn't even show the Diamond unless there are (a) lenses available and (b) lenses that change/add an action to the list.",
+    "I still feel like I'm wandering and can't find a dungeon."
+  ],
+  "note": "Played on main at the frame tree's landing (ef180dc41): the touch grammar, origins and the readable health were in batch4 and batch5, not yet landed."
+}

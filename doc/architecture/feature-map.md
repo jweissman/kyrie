@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 288 capabilities; 269 pins (238 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 788 live rows, 262 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 288 capabilities; 269 pins (238 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 792 live rows, 266 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -63,7 +63,7 @@ page's colours and opportunities.)
 
 ### Conversation
 
-- **Conversation held to its focus** · 11 pins · 3 defects · 6 asks
+- **Conversation held to its focus** · 11 pins · 4 defects · 6 asks
   - ✓ draws her topics alone, every one within reach over its pages, and her leave-taking on each
   - ✓ shows a short list whole, with nothing folded
   - ✓ shows three, folds the rest, and sets trading apart
@@ -217,7 +217,7 @@ page's colours and opportunities.)
 
 ### Undertakings
 
-- **Aims and the gold thread** · 18 pins · 23 defects · 19 asks
+- **Aims and the gold thread** · 18 pins · 24 defects · 19 asks
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -807,7 +807,7 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 16 pins · 2 defects · 12 asks
+- **The title and Play** · 16 pins · 3 defects · 12 asks
   - ✓ carries each spark in a gust that crosses the dark from the left, the lighter further
   - ✓ moves the sparks only, by the wind's one cycle, in no colour, and not at all for less motion
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
@@ -870,7 +870,7 @@ page's colours and opportunities.)
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · 7 pins · 6 defects · 18 asks
+- **The Atlas: marks and their witnesses** · 7 pins · 7 defects · 18 asks
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring

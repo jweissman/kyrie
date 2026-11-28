@@ -187,7 +187,11 @@
    "OR-2080",
    "OR-2082",
    "OR-2083",
-   "OR-2081"
+   "OR-2081",
+   "OR-2103",
+   "OR-2104",
+   "OR-2108",
+   "OR-2109"
   ],
   "outside": {
    "OR-1440": "the economy review's five-expedition finding (OR-1390): what the loop lacks, for its Priorities 1 to 4, read by the quantity gate, not a failure a first-hour player meets",
@@ -282,6 +286,26 @@
     "id": "OR-23",
     "owner": "lead (horizons stage 1, then 2)",
     "accept": "from Play to the opening's first act in 1.5 s; the start's composing and drawing deferred by the horizons plan (doc/architecture/mission-22-beta/horizons-plan.md)"
+   },
+   {
+    "id": "OR-2109",
+    "owner": "matrix-1128 (builder, pivoted from OR-2105)",
+    "accept": "from each origin creation offers in a reference country, gold alone reaches the stair within a counted number of acts (a feature pin); OR-2036 closed with it"
+   },
+   {
+    "id": "OR-2103",
+    "owner": "the next builder slot",
+    "accept": "a speaker's turn at most three sentences, direct speech its own paragraph, narration in a talk only of the speaker's doings; a first-hour ratchet and a talk pin"
+   },
+   {
+    "id": "OR-2104",
+    "owner": "the next builder slot",
+    "accept": "every page of the beginning draws its row or says how to go on (a wait says it waits); a census over the beginning's pages"
+   },
+   {
+    "id": "OR-2108",
+    "owner": "the next builder slot",
+    "accept": "Rail says whether the diamond is drawn (a lens had that adds a row); hover only on a mark with an active pip; a contact sheet at 1280 and 390"
    },
    {
     "id": "FH-07",
