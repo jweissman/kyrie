@@ -38,6 +38,17 @@ export class EntityIndex {
   typed(type: string): readonly Entity[] { return this.types.get(type) ?? []; }
   // The ways out of a place (entities with an exit from it), in the module's order.
   exitsFrom(place: string): readonly Entity[] { return this.exits.get(place) ?? []; }
+  // The entities directly within a place (their space's parent), in the module's order: gathered once, on first ask.
+  within(parent: string): readonly Entity[] {
+    if (!this.children) {
+      this.children = new Map();
+      for (const e of this.byId.values()) {
+        if (e.space?.parent) { EntityIndex.add(this.children, e.space.parent, e); }
+      }
+    }
+    return this.children.get(parent) ?? [];
+  }
+  private children?: Map<string, Entity[]>;
   // The entities with these ids, in the module's order; an id no entity has is passed over.
   ordered(ids: Iterable<string>): Entity[] {
     const found = [...new Set(ids)].filter(id => this.order.has(id));

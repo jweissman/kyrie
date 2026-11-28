@@ -5,6 +5,7 @@ import type { Plan, Screen } from './screen-types';
 import type { CompanyRecall } from '../presentation/company-recall';
 import { ObservationText } from '../lang/observation-text';
 import { KeptParts } from './kept-parts';
+import { EntityIndex } from '../lang/entity-index';
 
 type Cell = Plan['cells'][number];
 // What of the screen a plan is drawn from: where the company stands, the ways out it knows and its walks about the
@@ -22,7 +23,7 @@ export class TownPlan {
   // The building each building's cell stands for.
   private stands = new Map<Cell, string>();
   private lines = new Map<string, Set<string>>();
-  constructor(private entities: Map<string, Entity>, public links: [string, string][]) {}
+  constructor(private entities: Map<string, Entity>, public links: [string, string][], private index: EntityIndex) {}
   // With whom the company last spoke at each place (recall), when the company's story is to hand.
   // Kept from one world to the next while the ways it read and the names it asked are as they were, and the company
   // stands where it stood, knowing the same ways out and walks about the town and having been where it had been (see
@@ -49,7 +50,7 @@ export class TownPlan {
     // A building of a room or two is better shown as where it stands in the town (the guest-hall and its door out
     // had been a plan of two cells).
     for (const enclosure of within) {
-      const plan = new TownPlan(entities, []);
+      const plan = new TownPlan(entities, [], EntityIndex.of(world.module.entities));
       // Only the ways with an end in the town or the building: a drawn country has thousands.
       plan.links = world.related('connects').map(r => [r.args[1]!, r.args[2]!] as [string, string])
         .filter(([a, b]) => plan.inside(a, enclosure.id) || plan.inside(b, enclosure.id));
@@ -73,7 +74,7 @@ export class TownPlan {
     const within = Spatial.ancestry(entities, here).slice(1)
       .filter(e => ['level', 'site', 'building', 'settlement'].includes(e.space?.kind ?? ''));
     for (const enclosure of within) {
-      const plan = new TownPlan(entities, []);
+      const plan = new TownPlan(entities, [], EntityIndex.of(world.module.entities));
       plan.links = world.related('connects').map(r => [r.args[1]!, r.args[2]!] as [string, string])
         .filter(([a, b]) => plan.inside(a, enclosure.id) || plan.inside(b, enclosure.id));
       const drawn = plan.draw(enclosure, here, known, { visited, under: true });
@@ -83,8 +84,10 @@ export class TownPlan {
   }
   private draw(within: Entity, here: string, known: Set<string>, at: { visited: Set<string>; under?: boolean }): Plan {
     const { visited, under = false } = at;
-    const kids = [...this.entities.values()].filter(e => e.space?.parent === within.id
-      && (e.space.shelter === 'underground') === under && (!under || e.space.kind === 'room'));
+    // Of the entities within it, each by the name the company knows it by (asked of those alone: see KeptParts).
+    const kids = this.index.within(within.id).map(e => this.entities.get(e.id) ?? e)
+      .filter(e => e.space?.parent === within.id && (e.space.shelter === 'underground') === under
+        && (!under || e.space.kind === 'room'));
     const rooms = kids.filter(e => e.type === 'place' && e.space!.kind === 'room' && known.has(e.id));
     const buildings = kids.filter(e => e.space!.kind === 'building')
       .flatMap(b => { const door = this.door(b, known); return door ? [{ b, door }] : []; });
