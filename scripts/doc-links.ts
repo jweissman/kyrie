@@ -11,7 +11,7 @@ import { dirname, join, normalize } from 'node:path';
 export interface Broken { file: string; link: string }
 export class DocLinks {
   static readonly roots = ['README.md', 'data/README.md', 'doc'];
-  static readonly cited = ['src', 'web', 'test', 'scripts', 'bin', '.github'];
+  static readonly cited = ['packages', 'src', 'web', 'test', 'scripts', 'bin', '.github'];
   static markdown(): string[] {
     return this.roots.flatMap(r => statSync(r).isDirectory() ? this.walk(r, /\.md$/) : [r]);
   }

@@ -305,7 +305,7 @@ Kind: **missing** capability, or **exists but hidden** (it works, and an author 
 - **Intention.** Prior Mance buys the Long Hour for six hundred crowns.
 - **Attempt.** `Person mance … { Buys long_hour_plates for 600 coin. }`
 - **Observed.** *"mance buys long_hour_plates, which is no kind of item"*: `Buys` consults only the shared catalog
-  ([world-constructs.ts](../../../src/lang/world-constructs.ts)); `Sells` of a module's kind works.
+  ([world-constructs.ts](../../../packages/kyr-lang/src/world-constructs.ts)); `Sells` of a module's kind works.
 - **Workaround.** A bespoke `sell_plates` action with `Resolve drop` (stairhead.kyr).
 - **Remedy.** Resolve `Buys` against the module's own kinds, as `Sells` does.
 

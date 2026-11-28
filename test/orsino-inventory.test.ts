@@ -13,9 +13,9 @@ class Inventoried {
     return new OrsinoRegistry(JSON.parse(readFileSync('data/sources/orsino/registry.json', 'utf8')),
       CatalogLedger.combined(JSON.parse(readFileSync('data/sources/orsino/adaptations.json', 'utf8'))));
   }
-  // The files a destination names: data/…, src/…, test/… paths, without anchors.
+  // The files a destination names: data/…, packages/…, src/…, test/… paths, without anchors.
   static paths(text: string): string[] {
-    return [...text.matchAll(/\b((?:data|src|test|doc)\/[\w./-]+?)(?=[#\s,;)]|$)/g)].map(m => m[1]!.replace(/[.,]$/, ''));
+    return [...text.matchAll(/\b((?:data|packages|src|test|doc)\/[\w./-]+?)(?=[#\s,;)]|$)/g)].map(m => m[1]!.replace(/[.,]$/, ''));
   }
 }
 

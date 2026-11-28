@@ -93,7 +93,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/lang/parse.ts', 'src/lang/module-parser.ts'],
+    files: ['packages/kyr-lang/src/parse.ts', 'packages/kyr-lang/src/module-parser.ts'],
     rules: {
       'max-params': 'off',
     },

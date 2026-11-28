@@ -58,7 +58,7 @@ Each entry is tagged with what kind of gap it is:
 - **Natural expression.** Declare them in the module: `Kind dreg "dreg" is treasure worth 2 { … }`, `Species dog { … }`.
 - **Attempt.** `Item ox "a little ox of dreg, on a cord" is dreg_ox at barley.` (`test/fixtures/probes/local-kind`).
 - **Observed.** `Item ox names a kind missing from the item catalog: dreg_ox`. No grammar production declares an
-  item kind or a species ([Kyr.ohm](../../../src/lang/Kyr.ohm) lines 3, 10, 63). `Hazard` is the only module-local
+  item kind or a species ([Kyr.ohm](../../../packages/kyr-lang/src/Kyr.ohm) lines 3, 10, 63). `Hazard` is the only module-local
   catalog-like declaration.
 - **Workaround.** I added `dreg`, `ithren_lamp` and `wax_plugs` to the shared
   [data/catalog/items](../../../data/catalog/items), as *The Long Man* did before me. Its `bell_teeth`,

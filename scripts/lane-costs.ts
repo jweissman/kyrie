@@ -89,7 +89,7 @@ export class LaneCosts {
   }
   static async main(args: string[]): Promise<number> {
     console.log(`lane costs, load average ${(await import('node:os')).loadavg()[0]!.toFixed(1)}\n`);
-    await this.load('A: lang', '../src/lang/module-parser', '../src/lang/module-compiler');
+    await this.load('A: lang', '../packages/kyr-lang/src/module-parser', '../packages/kyr-lang/src/module-compiler');
     await this.load('B: kernel', '../src/content', '../src/creature-store', '../src/battle', '../src/tactics');
     await this.load('D: world', '../test/support/tiny', '../src/presentation/player-view');
     console.log('\nrung                 first      warm');

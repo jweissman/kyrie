@@ -33,7 +33,7 @@ class EngineNames {
     + String.raw`|\.measured|\.declares)\('([A-Za-z_]+)'`, 'g');
   static read(): Map<string, string[]> {
     const read = new Map<string, string[]>();
-    for (const file of new Glob('src/**/*.ts').scanSync(this.root)) {
+    for (const file of ['src', 'packages/kyr-lang/src'].flatMap(d => [...new Glob(`${d}/**/*.ts`).scanSync(this.root)])) {
       const text = readFileSync(resolve(this.root, file), 'utf8');
       for (const m of text.matchAll(EngineNames.reading)) {
         read.set(m[1]!, [...new Set([...read.get(m[1]!) ?? [], file])]);

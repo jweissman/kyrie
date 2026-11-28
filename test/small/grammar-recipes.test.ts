@@ -9,7 +9,7 @@ import { ModuleParser } from 'kyr-lang';
 describe('the grammars loaded from their recipes', () => {
   it('are the recipes their sources make now', () => {
     for (const [file, recipe] of Object.entries(GrammarRecipes.built())) {
-      expect([file, readFileSync(`src/lang/${file}`, 'utf8').trim() === recipe]).toEqual([file, true]);
+      expect([file, readFileSync(`packages/kyr-lang/src/${file}`, 'utf8').trim() === recipe]).toEqual([file, true]);
     }
   });
   it('read Kyr as the sources did', () => {

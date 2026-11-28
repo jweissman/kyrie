@@ -10,7 +10,7 @@ describe('the engine', () => {
   it('orders nothing by the locale', () => {
     const src = join(import.meta.dir, '../../src');
     const engine = [...readdirSync(src).filter(f => f.endsWith('.ts')),
-      ...['world', 'rules', 'campaign', 'session', 'lang', 'canon', 'narrative']
+      ...['world', 'rules', 'campaign', 'session', '../packages/kyr-lang/src', 'canon', 'narrative']
         .flatMap(d => readdirSync(join(src, d), { recursive: true }).map(f => join(d, String(f))))
         .filter(f => f.endsWith('.ts'))];
     const found = engine.filter(f => /\blocaleCompare\b|\bIntl\.|\.toLocale\w*\(/.test(readFileSync(join(src, f), 'utf8')));

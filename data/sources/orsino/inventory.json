@@ -1004,7 +1004,7 @@
   },
   "rule.targetKind": {
    "concept": "rule",
-   "destination": "src/lang/parse.ts (targets)",
+   "destination": "packages/kyr-lang/src/parse.ts (targets)",
    "representation": "targets of the effect language",
    "generative": "every effect",
    "tests": [

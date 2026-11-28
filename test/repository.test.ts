@@ -13,7 +13,7 @@ class Layout {
       ? this.files(join(dir, e.name)) : [join(dir, e.name)]);
   }
   // Where a stale bin/ path would mislead: code, tests, scripts, data, and the living documentation.
-  static readonly living = ['src', 'test', 'scripts', 'data', 'web/reader', 'web/engine', 'doc/authoring', 'doc/handbook'];
+  static readonly living = ['packages', 'src', 'test', 'scripts', 'data', 'web/reader', 'web/engine', 'doc/authoring', 'doc/handbook'];
 }
 
 describe('the repository', () => {

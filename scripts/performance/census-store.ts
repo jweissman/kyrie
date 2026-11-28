@@ -1,7 +1,5 @@
-import type { ParseCache } from 'kyr-lang';
+import type { Module, ParseStorage as Store } from 'kyr-lang';
 
-type Store = NonNullable<typeof ParseCache.store>;
-type Module = Parameters<Store['set']>[1];
 // The store as a fresh world meets it: asked only what the census heard asked (census: everything, and recorded).
 export class CensusStore implements Store {
   constructor(private readonly store: Store, private readonly known: Set<string>, private readonly census: boolean) {}

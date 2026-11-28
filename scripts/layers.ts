@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
 // The layers as logical units, mechanically held (MT-16; the owner, 19 November, night: "force logical units we can
-// mechanically verify nothing imports inaccurately", a `packages/kyr` the eventual shape, not now). Four units, each
-// importing only from those beneath it: Kyr the language (src/lang); the runtime (campaign, rules, the engine's own
-// files); a generic player that knows no setting or scenario (session, presentation, ui, narrative, creation); and
-// the setting's modules (world, canon, paintings, handbook, registry, data). The clients (src/cli, src/autoplay,
-// web/engine, web/reader) stand over them all. Every import that goes the wrong way is an edge; today's are kept in
-// doc/architecture/mission-22/layers-baseline.json, and test/small/layers fails on a new one, or on one gone that the
-// baseline still lists (so that it only shrinks, and on purpose).
+// mechanically verify nothing imports inaccurately", a `packages/kyr` the eventual shape). Four units, each importing
+// only from those beneath it: Kyr the language (the package kyr-lang, packages/kyr-lang); the runtime (campaign,
+// rules, the engine's own files); a generic player that knows no setting or scenario (session, presentation, ui,
+// narrative, creation); and the setting's modules (world, canon, paintings, handbook, registry, data). The clients
+// (src/cli, src/autoplay, web/engine, web/reader) stand over them all. Every import that goes the wrong way is an edge;
+// today's are kept in doc/architecture/mission-22/layers-baseline.json, and test/small/layers fails on a new one, or on
+// one gone that the baseline still lists (so that it only shrinks, and on purpose).
 //   bun scripts/layers.ts            the edges by kind, with counts
 //   bun scripts/layers.ts --write    the baseline written from today's edges
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -18,10 +18,10 @@ export class Layers {
   static readonly root = join(import.meta.dir, '..');
   static readonly baseline = 'doc/architecture/mission-22/layers-baseline.json';
   static readonly rank: Record<Layer, number> = { lang: 0, runtime: 1, player: 2, setting: 3, client: 4 };
-  static readonly seen = ['src', 'web/engine'];
+  static readonly seen = ['packages/kyr-lang/src', 'src', 'web/engine'];
   // Which unit a path is of, or none (a test, a script, a type stub).
   static of(path: string): Layer | undefined {
-    if (path.startsWith('src/lang/')) { return 'lang'; }
+    if (path.startsWith('packages/kyr-lang/src/')) { return 'lang'; }
     // The handbooks are a client of the installed catalogs: static reference and audit pages, not setting data. A drawn
     // world's assembly is likewise a composition helper: it owns the hand-off from a setting to a play session.
     if (path.startsWith('src/handbook/') || path === 'src/world/drawn-world.ts') { return 'client'; }

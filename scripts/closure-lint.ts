@@ -48,14 +48,19 @@ export class ClosureLint {
       : d.name.endsWith('.test.ts') ? [`${dir}/${d.name}`] : []);
   }
   private static readonly ends = ['', '.test.ts', '.ts', '.tsx', '.json', '.md', '.kyr', '.css', '.js', '.pin.test.ts'];
+  // Where a folder a row may cite has moved, the row's words kept as they were written: the language into its package
+  // (OR-2230).
+  static readonly moved: [string, string][] = [['src/lang', 'packages/kyr-lang/src']];
   // A path as written, or with the extension a row leaves off (test/wares for test/wares.test.ts); history/ is doc's.
   static resolve(said: string): string[] {
-    const path = said.startsWith('history/') ? `doc/${said}` : said;
+    const [from, to] = this.moved.find(([m]) => said === m || said.startsWith(`${m}/`)) ?? ['', ''];
+    const path = said.startsWith('history/') ? `doc/${said}` : from ? `${to}${said.slice(from.length)}` : said;
     const hit = this.ends.map(e => `${path}${e}`).find(p => existsSync(join(this.root, p)));
     return hit ? [hit] : [];
   }
   // A path from the repository's root; not one inside another (/var/tmp/…/doc/…), nor a glob's stem (src/ui/*.ts).
-  private static readonly paths = /(?<![\w/.~-])(?:test|src|data|doc|web|scripts|history|\.github)\/[\w./-]*\w/g;
+  private static readonly paths =
+    /(?<![\w/.~-])(?:test|src|packages|data|doc|web|scripts|history|\.github)\/[\w./-]*\w/g;
   // A spec by its form: small/x, x.test.ts, x:12 (its lines), `x`, held by x.
   private static readonly forms = new RegExp('(?<![\\w/.-])(?:small/([a-z][\\w-]*)|([a-z][\\w-]*)\\.test\\.ts'
     + '|([a-z][a-z0-9]*(?:-[a-z0-9]+)+)(?=:\\d)|`([a-z][a-z0-9]*(?:-[a-z0-9]+)+)`'

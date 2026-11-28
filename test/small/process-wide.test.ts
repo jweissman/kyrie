@@ -17,7 +17,7 @@ class ProcessWide {
   // Each static install, activate or reset whose body changes the class's own state.
   static found(): string[] {
     const out: string[] = [];
-    for (const file of this.files(join(root, 'src'))) {
+    for (const file of ['src', 'packages/kyr-lang/src'].flatMap(d => this.files(join(root, d)))) {
       const text = readFileSync(file, 'utf8'), rel = relative(root, file);
       for (const m of text.matchAll(/^export class (\w+)[^{]*\{([\s\S]*?)^\}/gm)) {
         for (const s of m[2]!.matchAll(this.statics)) {

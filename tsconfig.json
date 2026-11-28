@@ -24,10 +24,7 @@
     // Some stricter flags (disabled by default)
     "noUnusedLocals": false,
     "noUnusedParameters": false,
-    "noPropertyAccessFromIndexSignature": false,
-
-    // Kyr's entry, as the package kyr-lang names it (platform-separation.md, stage 2).
-    "paths": { "kyr-lang": ["./src/lang/index.ts"] }
+    "noPropertyAccessFromIndexSignature": false
   },
   // doc/ holds playtests' scripts and audits' evidence as they were run, not code kept to the tree's standard; lint
   // passes over it too (eslint.config.mts).

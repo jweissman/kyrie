@@ -7,6 +7,7 @@
       "dependencies": {
         "deem": "git+https://github.com:443/jweissman/deem.git#0327e1111e8db782a2857b27e3852e3f70f5ad51",
         "eslint": "^10.13.0",
+        "kyr-lang": "workspace:*",
         "languages": "git+https://github.com:443/jweissman/languages.git#b6e78c30e7024072c5f378e730d7f7b3121e30f2",
         "ohm-js": "^17.5.0",
         "react": "19.2.0",
@@ -27,6 +28,14 @@
       },
       "peerDependencies": {
         "typescript": "^5",
+      },
+    },
+    "packages/kyr-lang": {
+      "name": "kyr-lang",
+      "version": "0.1.0",
+      "dependencies": {
+        "deem": "git+https://github.com:443/jweissman/deem.git#0327e1111e8db782a2857b27e3852e3f70f5ad51",
+        "ohm-js": "^17.5.0",
       },
     },
   },
@@ -222,6 +231,8 @@
     "json-stable-stringify-without-jsonify": ["json-stable-stringify-without-jsonify@1.0.1", "", {}, "sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw=="],
 
     "keyv": ["keyv@4.5.4", "", { "dependencies": { "json-buffer": "3.0.1" } }, "sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw=="],
+
+    "kyr-lang": ["kyr-lang@workspace:packages/kyr-lang"],
 
     "languages": ["languages@git+https://github.com:443/jweissman/languages.git#b6e78c30e7024072c5f378e730d7f7b3121e30f2", { "peerDependencies": { "typescript": "^7" } }, "b6e78c30e7024072c5f378e730d7f7b3121e30f2"],
 
