@@ -273,36 +273,36 @@
   },
   "blockers": [
    {
-    "id": "OR-145",
-    "owner": "lead",
-    "accept": "an ordinary act settled (pressed to answer drawn, page open again) under 300 ms p95 in test/input-answered-browser at both sizes"
+    "id": "OR-1975",
+    "owner": "touch-1128 (builder)",
+    "accept": "on every consequential creation page a tap opens and reads, a long press commits (an engine hint, alike for touch, mouse and key), what was chosen reviewable before the life begins; specs and contact sheets at 1280 and 390"
    },
    {
-    "id": "OR-144",
-    "owner": "maturity",
-    "accept": "Set out now to the first scene in under 3 s on the deployed page (blocked by AX-04)"
+    "id": "OR-1973",
+    "owner": "touch-1128 (builder)",
+    "accept": "each ancestry card says what it gives in play first, its people beside it, from the source the rules read; held by a spec over every ancestry offered"
    },
    {
     "id": "OR-23",
-    "owner": "lead",
-    "accept": "from Play to the opening's first act in 1.5 s, with the world pre-rolled at the title; no checklist, no black frame"
+    "owner": "lead (horizons stage 1, then 2)",
+    "accept": "from Play to the opening's first act in 1.5 s; the start's composing and drawing deferred by the horizons plan (doc/architecture/mission-22-beta/horizons-plan.md)"
    }
   ],
   "platform": [
    {
-    "id": "OR-183",
-    "owner": "maturity",
-    "accept": "the decision under 15 ms median on the golden walks, held by the turn-cost ratchet; incremental equal to full"
+    "id": "TB-09",
+    "owner": "next builder slot (the frame and menu tree)",
+    "accept": "scripts/frame-marks.ts at zero on product paths; talk, fights, the pack, the company and the map menu as engine tree nodes; question and session state in PlayerRevision; page and terminal render the same tree (the sixth review, platform-separation.md)"
    },
    {
-    "id": "AX-05",
-    "owner": "maturity",
-    "accept": "a journey leg under 5 ms without the frame, and the screen after an act under 20 ms, on the ratchet"
+    "id": "OR-1436",
+    "owner": "perf3-1128 (builder)",
+    "accept": "rules woken only by their changed reads through one dependency vocabulary with OR-1700, the full evaluator as oracle; the journey leg and the turn measured against 5 and 30 ms on CI's baseline"
    },
    {
-    "id": "BX-01",
-    "owner": "maturity",
-    "accept": "a non-Westernesse scenario (the allotment society's annual meeting: money not gold, no callings, weekdays and hours, conversation and votes) through the public lifecycle (install, create or resume, frame, act, receipt, persist) with no import of data/imbar or the Westernesse catalog; the forbidden edges left enumerated"
+    "id": "OR-1821",
+    "owner": "next builder slot (horizons stage 1)",
+    "accept": "lint's advice-everywhere at zero for the first country; ten stories lazy, start 4.1 → about 2.5 s on s0, equal to eager at every install"
    }
   ],
   "urgent": []
