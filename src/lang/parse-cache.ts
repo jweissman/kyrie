@@ -3,10 +3,11 @@ import type { VocabularyContext, ReadAmong } from './vocabulary';
 
 // What has been parsed, kept: in the process, the last few dozen texts (the same shared rules come again and again),
 // and, where the process has a file system, on disk between processes (see ParseStore). Parsing is the costliest part
-// of loading a campaign. A text is kept by its text, and each of its parses by what the reading asked of the kinds it
-// was read among (Vocabularies.reading): one read while another campaign's kinds were in the catalogs (Kind figurine
-// like dreg_ox, or like a token worth 9 where it is worth 1) is not taken for one read among others (the review's H7;
-// the compilation-context review of 26 November). On disk too: a text's few parses are kept together.
+// of loading a campaign. A text is kept by its hash (KeptParses.key), and each of its parses by what the reading asked
+// of the kinds it was read among (Vocabularies.reading): one read while another campaign's kinds were in the catalogs
+// (Kind figurine like dreg_ox, or like a token worth 9 where it is worth 1) is not taken for one read among others
+// (the review's H7; the compilation-context review of 26 November). On disk too: a text's few parses are kept
+// together.
 export class ParseCache {
   private static readonly parsed = new Map<string, ReadAmong<Module>[]>();
   // Where a process keeps what it parsed between runs, when it has one: under a text's key, its parses (each with what
@@ -19,11 +20,12 @@ export class ParseCache {
   // The module remembered for a key, as it was parsed: the one kept, not a copy, so a caller that may change it copies
   // it first (ModuleParser.parse does).
   // Of the parses kept for a key, the one good among the kinds now, its reads noted (Vocabularies.kept).
-  static get(context: VocabularyContext, key: string): Module | undefined {
+  // size: the text's length, which the cache is kept by (a key is a text's hash: KeptParses.key).
+  static get(context: VocabularyContext, key: string, size = key.length): Module | undefined {
     const known = this.parsed.get(key), variants = known ?? this.variants(key), kept = context.kept(variants);
-    if (kept) { this.costs?.note('parse kept', 0, { bytes: key.length }); }
+    if (kept) { this.costs?.note('parse kept', 0, { bytes: size }); }
     // Those from the store remembered even where none is good now, for the parse kept beside them (set).
-    if (variants && (kept || !known)) { this.remember(key, variants); }
+    if (variants && (kept || !known)) { this.remember(key, variants, size); }
     return kept?.value;
   }
   private static variants(key: string): ReadAmong<Module>[] | undefined {
@@ -33,14 +35,15 @@ export class ParseCache {
   // What a parse cost (see Costs): the text's length, and the time taken.
   // bytes: the text's UTF-8 size, where the parser gives it (the key's length had been taken for it).
   // reads: what the reading asked of the vocabulary (see Vocabularies.reading).
+  // size: the text's length (see get).
   static set(context: VocabularyContext, key: string, reading: ReadAmong<Module>,
-    measure: { ms?: number; bytes?: number } = {}) {
-    const { ms = 0, bytes = key.length } = measure;
+    measure: { ms?: number; bytes?: number; size?: number } = {}) {
+    const { ms = 0, size = key.length, bytes = size } = measure;
     this.costs?.note('parse', ms, { bytes });
     const cloned = performance.now();
     const variants = context.keep(this.parsed.get(key), { value: structuredClone(reading.value),
       reads: reading.reads });
-    this.remember(key, variants);
+    this.remember(key, variants, size);
     const stored = performance.now();
     this.store?.set(key, variants as unknown as Module);
     this.costs?.note('parse clone', stored - cloned, { bytes });
@@ -53,12 +56,14 @@ export class ParseCache {
   // A process that starts many different worlds (a spec worker) keeps less (test/support/lean-caches).
   static budget = 12 * 1024 * 1024;
   private static held = 0;
-  private static remember(key: string, variants: ReadAmong<Module>[]) {
-    if (this.parsed.delete(key)) { this.held -= key.length; }
-    this.parsed.set(key, variants); this.held += key.length;
+  // Each text's length, as it was remembered (its key is its hash, which says nothing of it).
+  private static readonly sizes = new Map<string, number>();
+  private static remember(key: string, variants: ReadAmong<Module>[], size: number) {
+    if (this.parsed.delete(key)) { this.held -= this.sizes.get(key) ?? 0; }
+    this.parsed.set(key, variants); this.sizes.set(key, size); this.held += size;
     for (const oldest of this.parsed.keys()) {
       if (this.held <= this.budget || oldest === key) { break; }
-      this.parsed.delete(oldest); this.held -= oldest.length;
+      this.parsed.delete(oldest); this.held -= this.sizes.get(oldest) ?? 0; this.sizes.delete(oldest);
     }
   }
 }

@@ -1,6 +1,7 @@
 import type { Module } from './module';
 import type { Declared } from './module-source';
 import { ParseCache } from './parse-cache';
+import { TextHash } from './text-hash';
 import { VocabularyContext } from './vocabulary';
 
 // A parse kept, uncopied, for a caller that changes nothing of it: a cache of its own that copies what it hands out
@@ -11,15 +12,18 @@ export class KeptParses {
   // What a text's parses are kept by: the vocabulary, the text, and what was declared for it as values
   // (ModuleSource), as ModuleParser.parse keeps them; each parse by what it read of the kinds (see ParseCache), its
   // format the version's (6: a kept module has passed its verb vocabulary's validation).
+  // The text and what was declared for it by their hashes (TextHash), not themselves: kept by its text, every parse
+  // kept held its source again as its key, 3.7 million characters at an s0 start, most of them two bytes wide
+  // (OR-1742), and the disk's store hashed the whole key again for its path.
   static readonly version = 6;
   static key(context: VocabularyContext, text: string, declared: readonly Declared[] = []): string {
-    return `\u0002${this.version}:${context.id}:${context.verbKey}\u0000${text}${declared.length
-      ? `\u0000${JSON.stringify(declared)}` : ''}`;
+    return `\u0002${this.version}:${context.id}:${context.verbKey}\u0000${TextHash.of(text)}${declared.length
+      ? `\u0000${TextHash.of(JSON.stringify(declared))}` : ''}`;
   }
   // The kept parse, or the text parsed (ModuleParser.parse keeps a copy of its own).
   static of(context: VocabularyContext, text: string, declared: readonly Declared[],
     parse: (t: string, d: readonly Declared[]) => Module): Module {
-    const known = ParseCache.get(context, this.key(context, text, declared));
+    const known = ParseCache.get(context, this.key(context, text, declared), text.length);
     if (known) { context.install(known.catalog); return known; }
     return parse(text, declared);
   }

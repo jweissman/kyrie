@@ -5,6 +5,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Costs } from '../src/costs';
 import { ParseCache } from '../src/lang/parse-cache';
+import { KeptParses } from '../src/lang';
 import { ModuleParser } from '../src/lang/module-parser';
 
 // A new world started warm (AX-04: what a player gets; OR-144's Set out now): in a process that has started one
@@ -33,21 +34,26 @@ describe('a new world, warm', () => {
     await Warm.start('a1');
     await Warm.start(`${tag}-x`);
     const contexts = new Map<string, Parameters<typeof ModuleParser.chunkedWithin>[0]>(), get = ParseCache.get;
-    const looked = spyOn(ParseCache, 'get').mockImplementation((context, key) => {
-      const found = get.call(ParseCache, context, key);
+    const looked = spyOn(ParseCache, 'get').mockImplementation((context, key, size) => {
+      const found = get.call(ParseCache, context, key, size);
       if (!found) { contexts.set(key, context.fork()); }
       return found;
     });
+    // A key is its text's hash (OR-1742): each text and what was declared for it read where its key is made.
+    const keyed = new Map<string, { text: string; declared: Parameters<typeof ModuleParser.chunkedWithin>[2] }>();
+    const key = KeptParses.key.bind(KeptParses);
+    const keying = spyOn(KeptParses, 'key').mockImplementation((context, text, declared = []) => {
+      const k = key(context, text, declared); keyed.set(k, { text, declared }); return k;
+    });
     const kept = spyOn(ParseCache, 'set');
     const run = await Warm.start(`${tag}-y`);
-    const texts = kept.mock.calls.map(([, key]) => {
-      const [, text, declared] = key.split('\u0000');
-      const context = contexts.get(key);
-      if (!context || text === undefined) { throw new Error('No context captured for a new parse'); }
-      return { context, text,
-        declared: declared ? JSON.parse(declared) as Parameters<typeof ModuleParser.chunkedWithin>[2] : [] };
+    const texts = kept.mock.calls.map(([, k]) => {
+      const context = contexts.get(k), read = keyed.get(k);
+      if (!context || !read) { throw new Error('No context captured for a new parse'); }
+      return { context, ...read };
     });
     kept.mockRestore();
+    keying.mockRestore();
     looked.mockRestore();
     console.log(`  a new world, warm: A ${run.a} ms, B ${run.b} ms, parse ${run.parse} ms of ${run.texts} new texts`);
     expect(run.texts).toBeGreaterThan(10);

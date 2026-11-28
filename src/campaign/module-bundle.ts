@@ -359,9 +359,9 @@ export class ModuleBundle {
   private static async reading(context: VocabularyContext, own: SourceFile[], rules: SourceFile[],
     at: { manifest: BundleManifest; path: string; source: BundleSource }) {
     const sources = await this.sources(at.manifest, at.path, at.source);
-    const key = CompiledModules.key(context, CompiledModules.edition(rules.map(f => f.text)),
-      [...own.map(f => f.text), ...sources.some(Boolean) ? sources.map(x => x ? JSON.stringify(x) : '') : []]);
-    const kept = CompiledModules.get(context, key, true);
+    const texts = [...own.map(f => f.text), ...sources.some(Boolean) ? sources.map(x => x ? JSON.stringify(x) : '') : []];
+    const key = CompiledModules.key(context, CompiledModules.edition(rules.map(f => f.text)), texts);
+    const kept = CompiledModules.get(context, key, true, texts.reduce((n, t) => n + t.length, 0));
     // What reading them asked of the kinds, kept with what they compile to (see CompiledModules).
     const mine = kept ? { value: [], reads: [] } : context.reading(() => this.own(context, own, sources));
     return { key, kept, sources, read: mine.reads,

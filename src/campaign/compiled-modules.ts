@@ -36,20 +36,24 @@ export class CompiledModules {
     return edition;
   }
   // Taken before the module's own files would be read: its texts and the rules' edition; each compiled reading of
-  // them kept by what it read (get).
+  // them kept by what it read (get). Each text by its hash (TextHash), not itself: the key had joined every file of
+  // the module, so that each module kept held its sources again, 4.9 million characters at an s0 start, most of them
+  // two bytes wide (OR-1742), and the disk's store hashed the whole key again for its path.
   static key(context: VocabularyContext, edition: string, texts: readonly string[]): string {
-    return `\u0004compiled\u0000${context.id}\u0000${context.verbKey}\u0000${edition}\u0000${texts.join('\u0001')}`;
+    return `\u0004compiled\u0000${context.id}\u0000${context.verbKey}\u0000${edition}\u0000${
+      texts.map(t => TextHash.of(t)).join('\u0001')}`;
   }
   // The module compiled before, its own kinds put back in the catalogs as reading it would have put them: a copy, or,
   // shared, the one kept, for a caller that writes nothing of it (ModuleBundle.loading, which copies only what it
   // changes: the company's size, the canon's entities given it; test/small/frozen-modules: AX-04).
-  static get(context: VocabularyContext, key: string, shared = false): Compiled | undefined {
+  // size: what its texts come to, for the costs (its key is their hashes).
+  static get(context: VocabularyContext, key: string, shared = false, size = key.length): Compiled | undefined {
     const known = this.kept.get(key), stored = known ? undefined : ParseCache.store?.get(key) as unknown;
     const variants = known ?? (Array.isArray(stored) ? stored as ReadAmong<Compiled>[] : undefined);
     if (variants && !known) { this.remember(key, variants); }
     const kept = context.kept(variants)?.value;
     if (!kept?.module) { return undefined; }
-    Costs.note('compiled kept', 0, { bytes: key.length });
+    Costs.note('compiled kept', 0, { bytes: size });
     context.install(kept.module.catalog);
     return shared ? kept : structuredClone(kept);
   }

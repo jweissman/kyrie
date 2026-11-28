@@ -14,7 +14,7 @@ export class ModuleReads {
   static parse(parser: typeof ModuleParser, context: VocabularyContext, text: string,
     declared: readonly Declared[]): Module {
     const key = KeptParses.key(context, text, declared);
-    const known = ParseCache.get(context, key);
+    const known = ParseCache.get(context, key, text.length);
     const began = performance.now();
     if (known) {
       context.install(known.catalog);
@@ -28,7 +28,7 @@ export class ModuleReads {
     ParseCache.costs?.note('parse match', matched - began, { bytes });
     ParseCache.costs?.note('parse lower', lowered - matched, { bytes });
     this.abilities(context, reading.value);
-    ParseCache.set(context, key, reading, { ms: lowered - began, bytes });
+    ParseCache.set(context, key, reading, { ms: lowered - began, bytes, size: text.length });
     return reading.value;
   }
   static syntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []): Module {

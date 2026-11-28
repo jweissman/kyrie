@@ -41,8 +41,10 @@ export class WorldMemoryPeel {
     ['KeptPredicates (predicates parsed, by text)', KeptPredicates, 'kept'],
     ['TemplatedPredicates (templated predicates parsed)', TemplatedPredicates, 'parsed'],
     ['DeclarationParses (declarations parsed)', DeclarationParses, 'kept'],
-    // Deem's, outside the engine: each expression's ohm match kept whole, its matcher's memo table with it.
-    ['Deem.parsed (Deem expressions\' matches, memo tables and all)', Deem, 'parsed']];
+    // Deem's, outside the engine: each expression compiled (its tree and the closure that evaluates it), and, for an
+    // instance that interprets, its ohm match (OR-1741: Deem.parsed had kept every match whole, its memo table too).
+    ['Deem.compiled (Deem expressions compiled: trees and closures)', Deem, 'compiled'],
+    ['Deem.interpreted (Deem expressions\' matches, for an interpreter)', Deem, 'interpreted']];
   // The session's own, in the order let go: each part of the campaign charged what no later part shares.
   static readonly parts = ['grounding', 'projection', 'log', 'observations', 'creatures', 'committed', 'current',
     'definition', 'compiled', 'vocabulary'];
