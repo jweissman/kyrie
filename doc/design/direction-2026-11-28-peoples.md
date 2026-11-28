@@ -173,6 +173,92 @@ What each portrait asks of the engine, beyond words:
 - **The ogres:** a talk with one runs to food and boasts and can be steered by both. A grudge is kept. The ogre mage
   disguised among humans is a situation, not a monster: a polymorphed person somewhere in a town.
 
+**The owner, later the same evening:**
+
+> **Goblins** are small humanoids, more than a nuisance to most and reportedly "always underfoot". Their greatest
+> strength is numbers and rapid reproduction, and unchecked a goblin population can decimate a civilized area in
+> weeks. Hiring goblins is cheap, since they are so numerous, and a small band of goblins led by an intelligent
+> strategist is quite lethal. Goblins are small and weak, and picked on by its fellow clade-brethren. Goblins do not
+> believe in fair fights and look for malicious and ingenious ways to beat their opponents. Goblins are not above
+> ambushes, overwhelming odds, dirty tricks, or anything else they or their leaders can devise. They are among some
+> of the smallest humanoids. They have flat faces, broad noses, pointed ears, wide mouths and small, sharp fangs.
+> Their foreheads slops back; their eyes dull and glazed, sometimes red or yellow. Their clothing is drab. They are
+> the runts of the monster world and work for anyone and everyone at any time. They are prone to work with hobs,
+> orcs, ogres and even trolls, although evil humans hire them as well. They ride wargs. They are neutral evil. They
+> make their home wherever they can. Dark caves, dungeons, ruined keeps, sewers. They worship a god who encourages
+> them to expand their numbers. They speak goblin but some smarter goblins also know Common.
+
+> **Kobolds** are cowardly reptiles with a reputation for unimaginable cruelty. They are considered foul beasts by
+> most, deserving little consideration and no respect. You should be wary of them despite their stature, since they
+> hate all living things and take exceptional pleasure in hurting and tormenting gnomes and sprites. They revel in
+> spite and trickery. They are exellent trapmakers and spent a great deal of time fortifying their home. Ambushes and
+> long odds are also popular among them. They are vindictive and embittered, and have few allies. They stand about
+> eight hands and have scaly hides that range from brown to black. They had a non-prehensile tail that is similar to
+> a rat. They hate every living thing and even have trouble getting along with one another. Kobolds live in dark
+> places they can easily defend: deep caves and underground caverns; overgrown forests. They have been known to dig
+> mining installations of surprising scale but shockingly chaotic and often suffering from multiple chaotic
+> collapses patiently mined around.
+
+- **The goblins:** a band is many and cheap, and dangerous only when led. A goblin leader is the situation: kill or
+  turn the strategist and the band scatters. A warren grows if left, so a goblin trouble has a clock.
+- **The kobolds:** a warren is a fortification of traps, and the way in is the puzzle. Their mines collapse and are
+  mined around, so a kobold delve changes shape. Gnomes in the company are hated on sight.
+
+## The lead's drafts, for the owner to correct
+
+Written in the register of the owner's portraits (28 November). Each is a draft until the owner has read it.
+
+**Trolls** (the Swan; Wood trolls). Trolls are hunger given a body. They are tall and rubbery, grey-green, long in the
+arm, with noses like roots. They heal from almost anything except fire and acid, and they know it. A troll lives
+alone or with one mate under a bridge, in a fen or in the cold woods, and claims a crossing as its own, taking its
+toll in meat. Trolls are not clever, but they are patient and they keep grudges: a troll will wait at a ford all
+winter for the one who cheated it. They fear fire above everything and hate the smell of smoke. In frost they are at
+their strongest, for a frozen river is a troll's road. Old trolls grow stony and slow, and the hill folk say some of
+them become hills. *In play:* the toll at the crossing (pay it, trick it, or burn it out); a fight only fire can end;
+a grudge that waits.
+
+**Halflings** (the Sower; Low halflings). Halflings are the most comfortable people in the land, and they mean to stay
+that way. They farm the low plains in snug villages, keep six meals a day, and keep long memories of who brought what
+to whose wedding. They regard adventure as a kind of bad weather. Yet every generation one of them goes off, and
+comes back with a story nobody believes. They are lucky beyond reason and quiet on their feet, hard to see when they
+would rather not be seen. They make excellent cooks, innkeepers and burglars, often all three. *In play:* hospitality
+as a currency of trust; luck; the sneak.
+
+**Gnomes** (the Hearth; Deep gnomes). Gnomes are tinkers, and tellers of jokes that take a week to land. They live in
+burrows in rocky hills, around a forge that is banked every night and never let go out. They love gems, clockwork,
+small illusions and long pranks. Their curiosity outruns their caution, which is why so many gnome inventions are
+named after their inventors' widows. They are generous, but they keep score in favours. The kobolds hate them above
+all living things, and the feud is older than either people remembers. *In play:* an invention with a price; an
+illusion; the feud.
+
+**The fae** (the Waking Bear; High fae). The fae keep their courts in the high places and the deepest woods, and they
+wake with the year. They sleep through the winter and come out at the thaw, hungry for games and bargains. They cannot
+lie, and they never tell the truth plainly. A bargain with the fae binds both sides absolutely, and they will read its
+letter. Iron burns them, and a true name gives power over them. They love music, riddles, mortal food and other
+people's children. They are not evil, but they are not kind, and every gift they give has its cost. *In play:* the
+bargain read to the letter; the riddle; iron; names.
+
+**The menagerie's folk**, besides the lizardfolk and merfolk above:
+- **Catfolk** (the city's majority). Catfolk are curious, proud and restless. They are hunters who sleep half the
+  day, and they grow bored of anything they have already won. Their quarter is the Ecumenon's largest and loudest.
+  They gamble on everything and keep their oaths by the moon: a promise made at the full is kept, one made at the dark
+  is a game.
+- **Gnolls** (hyenafolk). Gnolls are a laughing people of the plains' edge, living in matriarchal clans that hunt as
+  one and eat what others leave. Other peoples fear them and need them: in the Ecumenon they are its butchers, its
+  guards and its gravediggers. A gnoll's laugh means nothing about joy, and a stranger who hears it should count the
+  pack.
+- **Birdfolk.** Birdfolk are map-makers and messengers of the high places. They see farther than anyone and stay
+  nowhere long. Their ward is a rookery tower, and its trade is news, sold by the word and dearer if it is true.
+- **Fishfolk** (from the bestiary's Locatah). Fishfolk are nomads of the warm coasts: taciturn and clannish, hunting
+  the shoals and gone by the next season. The ones who stay in the Ecumenon keep its cisterns, and they know every
+  drain under the city.
+- **Minotaurs.** Minotaurs are keepers of difficult ways. They build mazes as other peoples build temples, and they
+  guard whatever lies at the centre. Slow to anger, terrible in it, they keep their oaths past death. Their ward is a
+  labyrinth that no one else may map.
+- **Centaurs.** Centaurs are wanderers of the open plains and readers of the stars, and they distrust walls. Their
+  ward is the only one in the Ecumenon without a roof: a field of grass inside the city walls, where they camp and
+  leave by turns.
+
 ## Menagerie Ecumenon
 
 **The largest metropolis in the land, and the plains' own.** The civilization note left the plains' metropolis open.
