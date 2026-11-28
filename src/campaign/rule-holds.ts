@@ -26,12 +26,18 @@ export class RuleHolds {
   // not read (a timer's rule woken every watch by the clock it waits on, a resident's evening by every hour).
   static still(part: Predicate, world: World): string[] | undefined { return this.blocks(world, part); }
   // All a rule's condition reads, keyed (held on where no part fails alone), once a rule and module.
-  private static readonly all = new WeakMap<WorldRule, { module: Module; keys: string[] }>();
+  // Kept by module first, weakly: a rule kept with the module it was read in had kept that module, and every index
+  // made of it, alive for the rest of the game once a module was joined and the rule not read again (OR-2401).
+  private static readonly all = new WeakMap<Module, WeakMap<WorldRule, string[]>>();
   static keyed(rule: WorldRule, module: Module): string[] {
-    const had = this.all.get(rule);
-    if (had?.module === module) { return had.keys; }
-    const keys = KeyedReads.of(module, rule.when);
-    this.all.set(rule, { module, keys });
+    return this.once(this.all, module, rule, () => KeyedReads.of(module, rule.when));
+  }
+  private static once<K extends object>(memo: WeakMap<Module, WeakMap<K, string[]>>, module: Module, key: K,
+    make: () => string[]): string[] {
+    let by = memo.get(module);
+    if (!by) { by = new WeakMap(); memo.set(module, by); }
+    let keys = by.get(key);
+    if (!keys) { keys = make(); by.set(key, keys); }
     return keys;
   }
   // The keys a part holds a rule idle on, where it holds of no binding of the whole: one that asks of no variable and
@@ -47,13 +53,9 @@ export class RuleHolds {
     return right && this.either(part, left!, right);
   }
   // A part's keys, made once a part and module (a rule woken every watch asks its part again every watch).
-  private static readonly parted = new WeakMap<Predicate, { module: Module; keys: string[] }>();
+  private static readonly parted = new WeakMap<Module, WeakMap<Predicate, string[]>>();
   private static keys(module: Module, part: Predicate): string[] {
-    const had = this.parted.get(part);
-    if (had?.module === module) { return had.keys; }
-    const keys = KeyedReads.of(module, part);
-    this.parted.set(part, { module, keys });
-    return keys;
+    return this.once(this.parted, module, part, () => KeyedReads.of(module, part));
   }
   // The keys of an or each branch of which fails alone, once a part and module and the branches' keys.
   private static readonly ors = new WeakMap<Predicate, { left: string[]; right: string[]; keys: string[] }>();
