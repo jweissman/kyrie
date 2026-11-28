@@ -1,0 +1,15 @@
+Module bell "The Farholm bell" {
+  // A story held back at Farholm whose words are anchored (OR-1821; horizons-plan.md's invariant 4): its bell tolls
+  // at noon on the second day whether or not anyone is in the town, heard only within it; the ringer's nod waits on
+  // the company itself. Neither is said where the company is not, so a world holding the bell back hears what the
+  // world installed whole hears, and taking it up, caught up, gives the same bell.
+  Entity party: group "Your company".
+  Place town "The town" is settlement.
+  Place green "The green" is room.
+  Relation tolled(). Relation nodded().
+  Person ringer "the bell-ringer" at green { Role "who rings the green's bell". Peaceable. Pronouns he. }
+  Rule tolls heard within town when day(clock) >= 2 and hour(clock) >= 12 and not tolled()
+    says "The bell on the green tolls noon, twelve slow strokes." { Assert tolled(). }
+  Rule nods when at(party, green) and tolled() and not nodded() says "The bell-ringer lifts a hand to you from the rope." {
+    Assert nodded(). }
+}

@@ -4,7 +4,7 @@ import type { BundleRequest } from './module-bundle';
 import { ModuleBundle } from './module-bundle';
 import { OverlayBundleSource } from './overlay-bundle-source';
 import { Crossing } from './crossing';
-import { CampaignTick } from './campaign-tick';
+import { CampaignTick, type Happening } from './campaign-tick';
 
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
 // may wait: see unfit): the placement's modules and the word of it, in the world's order, and the files the world
@@ -60,11 +60,24 @@ export class PendingPlacements {
         return [path, await at.source.read(path)] as const;
       }))) } : {} })));
   }
-  // After each command: those the company now stands near, taken up.
+  // After each command: those the company now stands near, taken up; what they say in the watch they are taken up in
+  // is told with the command (see heard).
   static async nearing(campaign: Campaign, source: BundleSource): Promise<string[]> {
-    const due = this.within(campaign, this.near);
-    for (const p of due) { await this.take(campaign, p, source); }
+    const due = this.within(campaign, this.near), said: Happening[] = [];
+    for (const p of due) { said.push(...await this.take(campaign, p, source)); }
+    this.heard(campaign, said);
     return due.map(p => p.id);
+  }
+  // What the placements taken up after a command said in its watch, kept in the command's record and told with it
+  // (PlaySession reads the record again), as the world installed whole told it in that command's own: a story come
+  // into by one step from two hexes off, the ringer's nod on his green. After the words of rules the step already had,
+  // and before what was seen.
+  private static heard(campaign: Campaign, said: readonly Happening[]) {
+    const event = campaign.history.at(-1);
+    if (!said.length || !event) { return; }
+    const rules = new Set((campaign.module.rules ?? []).map(r => r.id)), seen = event.perceptions ?? [];
+    const at = seen.findIndex(x => !rules.has(x.id.split('@')[0]!)), cut = at < 0 ? seen.length : at;
+    event.perceptions = [...seen.slice(0, cut), ...said, ...seen.slice(cut)];
   }
   // Those within reach parsed ahead, while the player reads (see Frontier.prepare): taking one up then pays its join.
   static async prepare(campaign: Campaign, source: BundleSource): Promise<void> {
@@ -94,9 +107,9 @@ export class PendingPlacements {
     await this.needed(campaign, Object.values(request.imports ?? {}).map(v => v.split('.')[0]!), source);
   }
   // Its modules installed in the world's order, as at the world's start, and the watch it was taken up at recorded.
-  private static async take(campaign: Campaign, p: PendingPlacement, source: BundleSource): Promise<void> {
+  private static async take(campaign: Campaign, p: PendingPlacement, source: BundleSource): Promise<Happening[]> {
     const current = campaign.tickState.current;
-    if (!current.held?.some(x => x.id === p.id)) { return; }
+    if (!current.held?.some(x => x.id === p.id)) { return []; }
     current.held = current.held.filter(x => x.id !== p.id);
     current.neared = [...current.neared ?? [], { id: p.id, at: current.elapsed }];
     const from = this.source(p, source);
@@ -104,14 +117,14 @@ export class PendingPlacements {
       await this.before(campaign, r, source);
       await campaign.install({ ...r, begun: 0 }, from, false, i === p.requests.length - 1);
     }
-    this.caughtUp(campaign, p.requests.map(r => r.id));
+    return this.caughtUp(campaign, p.requests.map(r => r.id));
   }
   // Its own rules run through the watches it waited (see CampaignTick.caughtUp), and the shared rules with them.
-  private static caughtUp(campaign: Campaign, modules: readonly string[]) {
+  private static caughtUp(campaign: Campaign, modules: readonly string[]): Happening[] {
     const own = modules.map(id => `${id}__`), rules = campaign.module.rules ?? [];
     const mine = rules.filter(r => own.some(p => r.id.startsWith(p))), theirs = new Set(mine);
     const shared = rules.filter(r => !r.id.includes('__') || theirs.has(r));
-    campaign.within(() => CampaignTick.caughtUp(campaign, mine, campaign.readout, shared));
+    return campaign.within(() => CampaignTick.caughtUp(campaign, mine, campaign.readout, shared));
   }
   // Why modules, installed, could not wait unneared (none, if they can): someone of theirs acts on goals of their own
   // (the brood's Garth, the circus on its circuit), which taking up cannot catch up; a pressure falls due by the

@@ -147,15 +147,21 @@ export class CampaignTick {
   // said to no one who was not there; and in the last, the shared rules with them (shared: the kernel's, which take up
   // what the placement brings, a lock's lockwork found), as the world installed whole ran them in its first. Its clock
   // is then as it was. A fever that took its child at the second dawn has taken it when the company first comes to its
-  // green on the third day, as it had in the world installed whole.
+  // green on the third day, as it had in the world installed whole. Those of its rules that ask the company to stand
+  // somewhere (at, near or within) are left out of the watches before: the company was not there, and it would be read
+  // where it stands now in a watch it was elsewhere (a ringer's nod to a company on his green, spent unsaid at the
+  // first watch); one that asks it not to be (the keep's armoury, locked at night while the company is not in it) runs.
+  // What the last watch says is what the company hears now, as it heard it in the world installed whole.
   static caughtUp(host: TickHost, rules: readonly WorldRule[], now: Parameters<typeof CampaignTick.clock>[1],
-    shared: readonly WorldRule[] = []) {
+    shared: readonly WorldRule[] = []): Happening[] {
+    const before = rules.filter(r => !this.stands(r.when)), said: Happening[] = [];
     for (let elapsed = 1; elapsed <= now.elapsed; elapsed++) {
       host.commitWorld(host.world.apply(this.clock(host.world, { ...now, elapsed })));
-      const began = host.world, these = elapsed < now.elapsed ? rules : shared;
-      this.pass(host, these, false, { happenings: [], began });
-      this.pass(host, these, true, { happenings: [], began });
+      const began = host.world, last = elapsed === now.elapsed, these = last ? shared : before;
+      this.pass(host, these, false, { happenings: last ? said : [], began });
+      this.pass(host, these, true, { happenings: last ? said : [], began });
     }
+    return said;
   }
   // Whether a rule waits on the company itself (what it knows, carries or is with, where it is: at, near or within a
   // place), and so cannot fire where the company is not: its words said anywhere are said to the company that did
