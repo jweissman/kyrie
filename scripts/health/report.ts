@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ColdPlay } from './cold-play';
+import { Hypotheses, type Judged } from './hypotheses';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
 import { HealthTrees } from './trees';
 import { HealthRead, type Snapshot } from './read';
@@ -61,6 +62,10 @@ export class HealthReport {
     return ['Performance (outside the score but for the start\'s penalty: a point a second past one):',
       ...rows.map(r => `  ${r.label}: ${PerformanceSynthesis.said(r)} against ${PerformanceSynthesis.target(r)}, `
         + `${r.status}; ${r.source}`)];
+  }
+  // The hypotheses ledger (doc/architecture/hypotheses.json): each bet where it stands, and the running hit rate.
+  static hypotheses(judged: Judged[]): string[] {
+    return [`Hypotheses: ${Hypotheses.rate(judged)} (${Hypotheses.file})`, ...judged.map(j => `  ${Hypotheses.said(j)}`)];
   }
   static moves(moves: Move[]): string[] {
     return ['Quickest gains (gain for effort; effort counts the work each names: unmet pins, open rows, a count):',
@@ -153,6 +158,7 @@ export class HealthReport {
       `  measured checkout: ${snapshot.sha}`,
       `World start (charged, the rest of performance aside): ${HealthScoreModel.said(s.start)}, from ${s.start.source}`,
       ...this.performance(PerformanceSynthesis.rows(HealthRead.root)),
+      ...this.hypotheses(Hypotheses.judged(HealthRead.root)),
     ];
     return out;
   }

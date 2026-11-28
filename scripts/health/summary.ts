@@ -3,6 +3,7 @@ import type { Snapshot } from './read';
 import type { HealthScore, Move, TreeScore } from './score';
 import { HealthReport } from './report';
 import { HealthScoreModel } from './score';
+import { Hypotheses } from './hypotheses';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
 import { HealthRead } from './read';
 import { HealthTrees } from './trees';
@@ -27,6 +28,7 @@ export class HealthSummary {
       '', Tui.bold('Trend', c),
       ...[...previous.slice(-4), snapshot].map(p => `  ${p.date}  ${p.sha.slice(0, 9)}  ${HealthReport.headline(p)}`),
       ...this.performance(PerformanceSynthesis.rows(HealthRead.root), c),
+      '', ...HealthReport.hypotheses(Hypotheses.judged(HealthRead.root)).map((l, i) => i ? l : Tui.bold(l, c)),
       '', Tui.dim('The evidence: --sources.', c),
     ];
   }

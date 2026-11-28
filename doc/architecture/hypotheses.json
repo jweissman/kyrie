@@ -1,0 +1,20 @@
+{
+ "about": "The hypotheses ledger (the lead's, 28 November): each bet names the work it is on (rows, a branch), the measure it should move (a cold-play criterion, the experience or world gate's measure, the owner's next play), the change predicted and the day it was made. scripts/support health shows each as waiting to land, waiting on rounds, held, missed or unclear, with the running hit rate (scripts/health/hypotheses.ts). A bet is never edited after it is made but to write in its landing (landed: the date, and its sha on main) or, for the owner's play, its outcome; a new prediction is a new bet. predicted: criterion points for cold play (of 4), a fraction of the reading when made for a gate's measure (with from), the count said for the owner's play.",
+ "bets": [
+  { "id": "H-01", "made": "2026-11-28", "work": { "rows": ["OR-2109"], "branch": "matrix-1128" },
+    "measure": { "kind": "cold-play", "criterion": "continuation" }, "predicted": 1,
+    "why": "the first dungeon's gold, unmistakable from the first town: a player who can find the dungeon wants a next expedition" },
+  { "id": "H-02", "made": "2026-11-28", "work": { "rows": ["OR-2109"], "branch": "matrix-1128" },
+    "measure": { "kind": "cold-play", "criterion": "agency" }, "predicted": 1,
+    "why": "the dungeon's gold leads forward, so choices are made toward something rather than among thin errands" },
+  { "id": "H-03", "made": "2026-11-28", "work": { "rows": ["OR-2109"], "branch": "matrix-1128" },
+    "measure": { "kind": "owner-play", "said": "times the owner says they are wandering, in their next play" }, "predicted": 0,
+    "why": "the owner's complaint, the third time on 28 November: \"I still feel like I'm wandering and can't find a dungeon\"" },
+  { "id": "H-04", "made": "2026-11-28", "work": { "rows": ["OR-2103", "OR-2104", "OR-2108"] },
+    "measure": { "kind": "cold-play", "criterion": "beginning" }, "predicted": 1,
+    "why": "a speaker's turn kept short, every page of the beginning saying how to go on, and no rail mark lit with nothing in it" },
+  { "id": "H-05", "made": "2026-11-28", "work": { "rows": ["OR-1436"], "branch": "reads-1128" },
+    "measure": { "kind": "quality", "measure": "leg" }, "predicted": -0.2, "from": 53,
+    "why": "keyed reads wake only the rules and groundings a leg's changes touch; the leg's median on CI's quality job" }
+ ]
+}
