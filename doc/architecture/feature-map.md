@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 288 capabilities; 269 pins (238 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 789 live rows, 263 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 288 capabilities; 269 pins (238 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 789 live rows, 262 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -808,7 +808,7 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 16 pins · 2 defects · 11 asks
+- **The title and Play** · 16 pins · 2 defects · 12 asks
   - ✓ carries each spark in a gust that crosses the dark from the left, the lighter further
   - ✓ moves the sparks only, by the wind's one cycle, in no colour, and not at all for less motion
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
@@ -830,6 +830,7 @@ page's colours and opportunities.)
   - direction TO-05 P2: A vocabulary of exceptional responsive interactions with particular things (a lock's mechanism, an…
   - requirement TO-06 P1: Evaluated as one experience at desktop and tablet, by keyboard, touch and reduced motion, with the…
   - requirement IG-20 P2: The buttons' feel unasserted: the three states (rest, lit, pressed) differ on each surface (title,…
+  - requirement OR-2082 P1: The owner's reading aloud of the roadside vignettes (FM-03's Gate 2): who, what is at risk and…
   - requirement OR-290 P2: FM-01's remainder: record the way in frame by frame on the deployed build (remounts, opacity…
   - requirement OR-677 P1: Every new life in the reference game (the owner's playtest, 25 November): play still feels chaotic…
   - requirement OR-133 P1: Stories made plain on the page: the brief's Story/Incident block for an authored title and problem…
@@ -900,7 +901,7 @@ page's colours and opportunities.)
   - ✓ is blue where the company would know something after it, and what it said is what is learned
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
-- **Rows, lenses and the frame** · 3 pins · 27 defects · 41 asks
+- **Rows, lenses and the frame** · 3 pins · 26 defects · 41 asks
   - ○ every offered act says what it will do or risk before it is taken, in the voice
   - ✓ along the drove road, after every act, and the landing's ways gathered by quarter
   - ✓ along the weir road, after every act
