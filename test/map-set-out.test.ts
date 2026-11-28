@@ -27,7 +27,11 @@ describe('setting out from the map', () => {
       .toBe(true);
     expect(edges.find(m => m.id === 'region__edge_east')!.name).toBe('the shore of the Eastern Ocean');
     // Gone on with past whatever stops it on the way (the road east had none; the road north has).
-    const north = stones.find(m => m.id === 'region__edge_north')!, done = await MapPlay.reach(j, north.id);
+    // Its card says the road it goes by, as the page's card says it when the stone is chosen by the keys (it had been
+    // test/map-browser's, a world begun in the browser for one card's words).
+    const north = stones.find(m => m.id === 'region__edge_north')!;
+    expect(MapCard.of(screen, north.id).text).toMatch(/By the old road north/);
+    const done = await MapPlay.reach(j, north.id);
     expect([done.arrived, MapPlay.at(j)]).toEqual([true, north.id]);
     expect(j.campaign.installed).toContain('x0ym1');
     const beyond = j.campaign.module.entities.find(e => e.id === 'x0ym1__region')!.name;

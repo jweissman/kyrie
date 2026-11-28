@@ -44,7 +44,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the map\'s board, in three dimensio
     expect(drawn.towns).toBeGreaterThan(1);
     await page.focus('[data-action="map-place"][data-id="region__s4"]');
     await page.keyboard.press('Enter');
-    expect(await page.textContent('.enter-card')).toContain('Brockfield');
+    const card = await page.textContent('.enter-card');
+    expect(card).toContain('Brockfield');
+    // How long by the ways the company knows, and when it would come there, set out as facts (see RouteCard).
+    expect(card).toMatch(/TimeAbout \d+½? hours?Arrive\d/);
     // Seen is not there: travelled to, come to its gate on the map, then entered (the owner, 5 November).
     expect(await page.locator('.enter-card .map-menu [data-action="enter"]').count()).toBe(0);
     await MonoDriver.press(page, '.enter-card .map-menu [data-action="set-out"]');
@@ -56,6 +59,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the map\'s board, in three dimensio
     const after = await driver.inspect();
     expect([after.mode, after.place?.id !== from]).toEqual(['explore', true]);
     expect(await page.locator('.world-page.scale-scene').count()).toBe(1);
+    // Going anywhere is the map's alone: the notes set out for nowhere (the owner, 4 November; test/map-browser's
+    // first case, the same walk, merged here).
+    await driver.mode('j');
+    expect(await page.locator('.journal [data-action="set-out"]').count()).toBe(0);
     expect(errors).toEqual([]);
     await page.close();
   }, 400000);
