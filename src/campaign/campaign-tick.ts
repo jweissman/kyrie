@@ -164,18 +164,21 @@ export class CampaignTick {
     return said;
   }
   // Whether a rule waits on the company itself (what it knows, carries or is with, where it is: at, near or within a
-  // place), and so cannot fire where the company is not: its words said anywhere are said to the company that did
-  // what they answer.
+  // place; or someone's standing with it, held: hostile(chief, party), which only a company that has dealt with the
+  // chief can be), and so cannot fire where the company is not: its words said anywhere are said to the company that
+  // did what they answer (the toll's word of riders sent, behind a company that has just run past it).
   private static readonly company = new Set(['memberOf', 'travelsWith', 'holding', 'carries', 'carried']);
   static waitsOnCompany(module: Module, rule: WorldRule): boolean {
     return KeyedReads.of(module, rule.when).some(k => {
       const { name, at, arg } = KeyedReads.apart(k);
       return at === 0 ? arg === 'party' : this.company.has(name);
-    }) || this.stands(rule.when);
+    }) || this.stands(rule.when) || this.held(rule.when).some(c => c.args.includes('party'));
   }
   private static stands(p: Predicate): boolean {
-    if (p.kind === 'and') { return this.stands(p.left) || this.stands(p.right); }
-    return p.kind === 'call' && ['at', 'near', 'within'].includes(p.name) && p.args[0] === 'party';
+    return this.held(p).some(c => ['at', 'near', 'within'].includes(c.name) && c.args[0] === 'party');
+  }
+  private static held(p: Predicate): Call[] {
+    return p.kind === 'and' ? [...this.held(p.left), ...this.held(p.right)] : p.kind === 'call' ? [p] : [];
   }
   // Whether a rule's words are heard wherever the company is (OR-1821; horizons-plan.md's invariant 4): it says
   // something, is anchored nowhere (at, near, within), is not a line told as the book closes (upkeep), and does not
