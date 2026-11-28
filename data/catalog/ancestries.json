@@ -20,6 +20,7 @@
         "commoner"
       ],
       "playable": true,
+      "homeland": "valley",
       "attributes": {
         "strength": 1,
         "dexterity": 1,
@@ -59,13 +60,14 @@
         "commoner"
       ],
       "playable": true,
+      "homeland": "woodland",
       "attributes": {
-        "strength": -1,
+        "strength": 0,
         "dexterity": 2,
-        "constitution": -1,
+        "constitution": 0,
         "intelligence": 1,
-        "wisdom": 2,
-        "charisma": 1
+        "wisdom": 0,
+        "charisma": 0
       },
       "traits": [
         "humanoid",
@@ -77,8 +79,8 @@
       ],
       "source": {
         "orsino": "ancestry:elf",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry."
+        "fidelity": "adapted",
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 elf, its high elf: +2 Dexterity, +1 Intelligence (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
       },
       "demography": "Few, and fewer in the open country. A household is five to a dozen souls; an old wood may hold three or four households a morning's walk apart, and some keep reed-halls in the marshes. An elf child is born about once in a human generation.",
       "regard": "Humans think them proud, and are half right: an elf has seen a town founded and seen it fail. They are welcome as guides and bowyers, less so as neighbours, for they remember every boundary as it once ran.",
@@ -98,13 +100,14 @@
         "commoner"
       ],
       "playable": true,
+      "homeland": "mountain",
       "attributes": {
-        "strength": 1,
-        "dexterity": -1,
+        "strength": 0,
+        "dexterity": 0,
         "constitution": 2,
-        "intelligence": 1,
-        "wisdom": 2,
-        "charisma": -1
+        "intelligence": 0,
+        "wisdom": 1,
+        "charisma": 0
       },
       "traits": [
         "humanoid",
@@ -113,8 +116,8 @@
       ],
       "source": {
         "orsino": "ancestry:dwarf",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry."
+        "fidelity": "adapted",
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 dwarf, its hill dwarf: +2 Constitution, +1 Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
       },
       "demography": "A hold is a clan of two or three hundred under one hill, with steadings in the valleys below it. Dwarves are the folk of the mountains, the frost country and the desert saltworks; elsewhere they come as smiths and traders, a few to a town.",
       "regard": "Valley folk trust a dwarf's weights and fear a dwarf's memory. A debt to a hold outlives the debtor: it passes to the children, and the hold sends a collector.",
@@ -133,6 +136,7 @@
         "ranger",
         "commoner"
       ],
+      "homeland": "mountain",
       "attributes": {
         "strength": -2,
         "dexterity": 2,
@@ -165,6 +169,7 @@
         "thief",
         "commoner"
       ],
+      "homeland": "plains",
       "attributes": {
         "strength": 2,
         "dexterity": 1,
@@ -199,6 +204,7 @@
         "commoner",
         "mage"
       ],
+      "homeland": "mountain",
       "attributes": {
         "strength": -2,
         "dexterity": 2,
@@ -230,12 +236,13 @@
         "bard",
         "commoner"
       ],
+      "homeland": "plains",
       "attributes": {
-        "strength": -1,
+        "strength": 0,
         "dexterity": 2,
-        "constitution": -2,
-        "intelligence": 1,
-        "wisdom": -1,
+        "constitution": 0,
+        "intelligence": 0,
+        "wisdom": 0,
         "charisma": 1
       },
       "traits": [
@@ -245,8 +252,8 @@
       ],
       "source": {
         "orsino": "ancestry:halfling",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
+        "fidelity": "adapted",
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 halfling, its lightfoot: +2 Dexterity, +1 Charisma (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
       },
       "demography": "Halflings live in villages of forty or fifty households in the pastoral country, and as a few families among the dykers, the field-folk and the well-towns. A halfling village is never more than a day from the next."
     },
@@ -264,12 +271,13 @@
         "mage",
         "commoner"
       ],
+      "homeland": "mountain",
       "attributes": {
-        "strength": -1,
-        "dexterity": 1,
-        "constitution": -1,
+        "strength": 0,
+        "dexterity": 0,
+        "constitution": 1,
         "intelligence": 2,
-        "wisdom": 1,
+        "wisdom": 0,
         "charisma": 0
       },
       "traits": [
@@ -287,8 +295,8 @@
       ],
       "source": {
         "orsino": "ancestry:gnome",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
+        "fidelity": "adapted",
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 gnome, its rock gnome: +2 Intelligence, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
       },
       "demography": "There is no gnome country. A workshop is one family and its apprentices, a dozen souls, in a human town or beside a dwarf hold; a large town may have three."
     },
@@ -310,11 +318,12 @@
         "monk",
         "commoner"
       ],
+      "homeland": "valley",
       "attributes": {
         "strength": 0,
         "dexterity": 1,
         "constitution": 0,
-        "intelligence": 1,
+        "intelligence": 0,
         "wisdom": 1,
         "charisma": 2
       },
@@ -325,8 +334,8 @@
       ],
       "source": {
         "orsino": "ancestry:half_elf",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
+        "fidelity": "adapted",
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-elf: +2 Charisma and +1 to two others, here Dexterity and Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
       },
       "demography": "Half-elves are few, born where elves and humans live close: on the edges of the old woods, by the springs and in the field-folk's villages. Most grow up one to a family."
     },
@@ -344,13 +353,14 @@
         "ranger",
         "commoner"
       ],
+      "homeland": "waste",
       "attributes": {
         "strength": 2,
-        "dexterity": -1,
+        "dexterity": 0,
         "constitution": 1,
-        "intelligence": -1,
-        "wisdom": 2,
-        "charisma": 1
+        "intelligence": 0,
+        "wisdom": 0,
+        "charisma": 0
       },
       "traits": [
         "humanoid",
@@ -359,8 +369,8 @@
       ],
       "source": {
         "orsino": "ancestry:half_orc",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
+        "fidelity": "adapted",
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-orc: +2 Strength, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
       },
       "demography": "Half-orcs live a few to a place: in the drovers' towns, the frost steadings, the saltworks and the caravan camps, where strength is paid for and faces are not asked about."
     },
@@ -368,7 +378,7 @@
       "name": "Lizardfolk",
       "description": "A reptilian person of the swamps and the water's edge.",
       "appearance": "Scaled in greens and browns, with a blunt snout and a crest along the skull. They keep still a long time, and then are quick.",
-      "society": "Lizardfolk live in the swamps and along the water's edge, in tribes ruled by their oldest hunters. They waste nothing: a kill is food, tools and clothing. They trade with the dykers and the fishers and keep their bargains, but find warm-blooded grief strange.",
+      "society": "Lizardfolk hold to one end above every other: the survival of the group as a healthy and complete unit. Tribes differ in how far they have come. Many make weapons and shields and build shelters; most live in swamps or caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary.",
       "build": "Of human height and heavier, with a thick tail.",
       "ages": "Grown at fourteen; old at sixty.",
       "nameGroup": "hero",
@@ -378,13 +388,14 @@
         "thief",
         "commoner"
       ],
+      "homeland": "marsh",
       "attributes": {
         "strength": 1,
-        "dexterity": 1,
-        "constitution": 2,
-        "intelligence": -1,
-        "wisdom": -1,
-        "charisma": -1
+        "dexterity": 0,
+        "constitution": 1,
+        "intelligence": 0,
+        "wisdom": 0,
+        "charisma": 0
       },
       "traits": [
         "humanoid",
@@ -393,10 +404,13 @@
       ],
       "source": {
         "orsino": "ancestry:lizardfolk",
-        "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
+        "srd35": "monster:lizardfolk",
+        "fidelity": "adapted",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
       },
-      "demography": "A tribe is fifty to a hundred, on islands and causeways of the marsh. Lizardfolk live among the dykers and in the reed country, and are seldom seen a day from water."
+      "demography": "A tribe is fifty to a hundred, on islands and causeways of the marsh. Lizardfolk live among the dykers and in the reed country, and are seldom seen a day from water.",
+      "regard": "Fishers and dykers trade with a tribe they know and keep clear of one they do not. A lizardfolk bargain is kept to the letter; so is a lizardfolk hunt."
     },
     "catfolk": {
       "name": "Catfolk",
@@ -417,6 +431,7 @@
         "commoner"
       ],
       "playable": true,
+      "homeland": "plains",
       "attributes": {
         "strength": -1,
         "dexterity": 4,
@@ -452,6 +467,7 @@
         "cleric",
         "commoner"
       ],
+      "homeland": "sky",
       "attributes": {
         "strength": -2,
         "dexterity": 3,
@@ -485,6 +501,7 @@
         "cleric",
         "commoner"
       ],
+      "homeland": "coast",
       "attributes": {
         "strength": -3,
         "dexterity": -2,
@@ -524,6 +541,7 @@
         "commoner"
       ],
       "playable": true,
+      "homeland": "sky",
       "attributes": {
         "strength": -2,
         "dexterity": 2,
@@ -561,6 +579,7 @@
         "mage",
         "commoner"
       ],
+      "homeland": "sky",
       "attributes": {
         "strength": -2,
         "dexterity": 2,
@@ -602,6 +621,7 @@
         "warrior",
         "commoner"
       ],
+      "homeland": "waste",
       "attributes": {
         "strength": 4,
         "dexterity": 0,
@@ -623,6 +643,120 @@
         "notes": "Kyr's keepers of difficult ways, met in the long campaign's hall of angles. The SRD minotaur's +8 Strength, +4 Constitution, -4 Intelligence and -2 Charisma, halved to this scale; its charge is the warrior's. A people rather than a catalogued monster until a minotaur is painted (every monster is painted by its own picture). Not a player ancestry."
       },
       "demography": "A minotaur keeps one way, alone or with one other, and the next keeper may be a country away. They are fewer than any people a traveller is likely to meet."
+    },
+    "ogre": {
+      "name": "Ogre",
+      "description": "A huge, idle person of the waste, quick to anger and slow to forget.",
+      "appearance": "Half again a man's height, heavy-jawed, with hands too large for a needle or a string.",
+      "society": "Ogres are lazier than goblins and keep no craft. Their days are idle until hunger moves them, and they will fight for any reason or none. They fear only adventurers, and a wrong done to one is paid back swiftly. Their hands are too large for art or music, but they talk without end, of food and of stories; their humour is bawdy, their boasts long, their tales crude. An ogre mage is another creature: a master of wit and high culture, at home in most societies, and with polymorph able to pass among humans unnoticed.",
+      "build": "Nine or ten feet tall and broad to match.",
+      "ages": "Grown at fifteen; old at sixty.",
+      "nameGroup": "hero",
+      "classes": [
+        "warrior",
+        "mage",
+        "commoner"
+      ],
+      "homeland": "waste",
+      "attributes": {
+        "strength": 5,
+        "dexterity": 0,
+        "constitution": 2,
+        "intelligence": -2,
+        "wisdom": 0,
+        "charisma": -2
+      },
+      "traits": [
+        "humanoid",
+        "tough",
+        "fierce"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:ogre",
+        "fidelity": "adapted",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+      },
+      "demography": "A family of three to six keeps a cave or a ruin in the waste and the hills above it. Ogres are seldom more than a handful together, except where a chief has gathered them.",
+      "regard": "Every people keeps clear of an ogre, and pays for it later if it does not. Its stories are worth hearing, from a distance."
+    },
+    "merfolk": {
+      "name": "Merfolk",
+      "description": "A graceful, playful person of the sea, human above and fish below.",
+      "appearance": "Human to the waist and fish below it, scaled in silver, green or blue, with hair worn long and threaded with shell.",
+      "society": "Merfolk live for grace and play. They forsake their duties to frolic in the waves, are easily distracted, and would rather play hide and seek in the seaweed forests than finish a task. Pods of porpoises gather near their communities to play with children and adults alike. They prefer underwater caves and now and then build shelters of stone, but they seldom improve a place for good: they rarely mean to stay long. They fashion shell, coral and lapis lazuli into beautiful jewellery, and their music carries a tragic pathos.",
+      "build": "Of human length from crown to tail-fin, and light in the water.",
+      "ages": "Grown at eighteen; old at a hundred and twenty.",
+      "nameGroup": "hero",
+      "classes": [
+        "bard",
+        "ranger",
+        "thief",
+        "mage",
+        "commoner"
+      ],
+      "homeland": "coast",
+      "attributes": {
+        "strength": 0,
+        "dexterity": 1,
+        "constitution": 1,
+        "intelligence": 0,
+        "wisdom": 0,
+        "charisma": 1
+      },
+      "traits": [
+        "humanoid",
+        "agile",
+        "enchanting"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:merfolk",
+        "fidelity": "adapted",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD merfolk's +2 Dexterity, +2 Constitution and +2 Charisma, halved to this scale. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+      },
+      "demography": "A pod is twenty to sixty, in the caves under a coast or a reef, and moves on within a generation.",
+      "regard": "Sailors call them good luck and lose a week's work to their games. Their jewellery fetches a high price in any port."
+    },
+    "fishfolk": {
+      "name": "Fishfolk",
+      "description": "A nomadic fish-like person of the warm coastal waters.",
+      "appearance": "Humanoid in shape but more fish than human: scaled, finned at the elbow and skull, with round, lidless eyes.",
+      "society": "Fishfolk wander the warm coastal waters in bands, hunting fish and gathering crustaceans. They build nothing that will not move with them. A band follows the shoals and the season, and keeps its own counsel.",
+      "build": "Of human height, lean and finned.",
+      "ages": "Grown at twelve; old at fifty.",
+      "nameGroup": "hero",
+      "classes": [
+        "warrior",
+        "ranger",
+        "cleric",
+        "commoner"
+      ],
+      "homeland": "coast",
+      "attributes": {
+        "strength": 0,
+        "dexterity": 1,
+        "constitution": 0,
+        "intelligence": 1,
+        "wisdom": 1,
+        "charisma": 0
+      },
+      "traits": [
+        "humanoid",
+        "sturdy",
+        "perceptive"
+      ],
+      "source": {
+        "kyr": true,
+        "srd35": "monster:locathah",
+        "fidelity": "adapted",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD locathah's +2 Dexterity, +2 Intelligence and +2 Wisdom, halved to this scale; the bestiary's Locatah made a people. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+      },
+      "demography": "A band is twenty to forty, along a warm coast, and is gone from it by the next season.",
+      "regard": "Fishers count fishfolk rivals for the same shoals. Few have heard one speak."
     }
   }
 }
