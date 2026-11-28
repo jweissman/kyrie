@@ -17,8 +17,13 @@ import { LazyProof } from './support/lazy-proof';
 // (CampaignTick.caughtUp). The bell on Farholm green (OR-1821) is held back with it: its noon toll on the second day is
 // heard only within Farholm and its ringer's nod waits on the company, so nothing of it is said at Lowmouth in either
 // world, and taken up it has tolled at the same watch. Its twin with the toll unanchored is what neither the lint nor
-// PendingPlacements.unfit lets wait: the one census (CampaignTick.heardAnywhere).
-const root = 'test/fixtures/lazy-placements', seed = 'lazy', source = NodeBundleSource.shared, held = ['fever', 'bell'];
+// PendingPlacements.unfit lets wait: the one census (CampaignTick.heardAnywhere). The fold on Farholm green is held
+// back too (OR-1822): its shepherd acts on a goal of his own, out onto the green on the second morning to burn the old
+// hay, and taken up he is caught up by his planner over the watches waited, where the world installed whole has him.
+// And a lookout climbed (the taproom's high window, which shows Farholm) takes up what is held back there, as nearing
+// does.
+const root = 'test/fixtures/lazy-placements', seed = 'lazy', source = NodeBundleSource.shared;
+const held = ['fever', 'bell', 'fold'];
 // Two days and more on Lowmouth green first: the fever has taken the child on Farholm green at the second dawn (its
 // lost_child, at the fortieth hour, an hour before first light) by the time the company comes in, in both worlds.
 const waits = Array<string>(64).fill('wait_hour(party)');
@@ -53,8 +58,24 @@ describe('a placement held back until it is neared', () => {
     expect(LazyProof.owned(lazy.campaign, ['bell']).facts).toEqual(expect.arrayContaining(['bell__nodded()', 'bell__tolled()']));
     expect(LazyProof.owned(lazy.campaign, ['fever']).entities.length).toBeGreaterThan(2);
     expect(LazyProof.owned(lazy.campaign, ['fever']).facts).toContain('fever__lost(fever__mother)');
+    expect(LazyProof.owned(lazy.campaign, ['fold']).facts).toEqual(expect.arrayContaining(['fold__restless()',
+      'state(fold__hay, fold__burnt)']));
+    expect(lazy.campaign.world.one('at', 'fold__shepherd')).toBe('home__far_green');
     const at = lazy.campaign.history.at(-2)!.elapsed;
-    expect(PendingPlacements.neared(lazy.campaign)).toEqual([{ id: 'fever', at }, { id: 'bell', at }]);
+    expect(PendingPlacements.neared(lazy.campaign)).toEqual(held.map(id => ({ id, at })));
+  }, 30000);
+  it('is taken up when an earned instrument shows its place, a lookout climbed, as the world installed whole has it', async () => {
+    const eager = await Lazily.start(false), lazy = await Lazily.start(true);
+    const climb = [...waits.slice(0, 40), 'go(party,home__green_taproom,home__green,home__taproom)', 'wait_hour(party)'];
+    for (const command of climb) {
+      const a = await eager.perform(command), b = await lazy.perform(command);
+      expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
+    }
+    expect(lazy.campaign.world.test({ kind: 'call', name: 'witnessed', args: ['party', 'home__farholm_seen'] })).toBe(true);
+    expect(LazyProof.pending(lazy.campaign)).toEqual([]);
+    expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
+    const at = lazy.campaign.history.at(-2)!.elapsed;
+    expect(PendingPlacements.neared(lazy.campaign)).toEqual(held.map(id => ({ id, at })));
   }, 30000);
   it('is held back in a game kept, and taken up on coming in, as in the game never kept; its record replays', async () => {
     const lazy = await Lazily.start(true);

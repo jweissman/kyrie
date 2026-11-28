@@ -84,11 +84,12 @@ export class CampaignTick {
     }
     return [{ kind: 'set', call: ModuleWriter.call('watch', 'clock'), value: ModuleWriter.number(elapsed) }, ...night];
   }
-  static npcs(host: TickHost, decisions: TickDecision[]) {
+  // only: those of a placement taken up late, caught up alone (see caughtUp).
+  static npcs(host: TickHost, decisions: TickDecision[], only?: ReadonlySet<string>) {
     const { definition, current } = host.tickState;
     // The creatures' facts are projected again before anyone chooses after someone has acted, not before everyone.
     let acted = decisions.length + 1;
-    for (const actor of definition.actors.filter(a => !a.player)) {
+    for (const actor of definition.actors.filter(a => !a.player && (!only || only.has(a.id)))) {
       if (acted !== decisions.length) { host.refreshProjection(); acted = decisions.length; }
       const pending = current.pending?.[actor.id];
       if (pending) {
@@ -152,15 +153,25 @@ export class CampaignTick {
   // where it stands now in a watch it was elsewhere (a ringer's nod to a company on his green, spent unsaid at the
   // first watch); one that asks it not to be (the keep's armoury, locked at night while the company is not in it) runs.
   // What the last watch says is what the company hears now, as it heard it in the world installed whole.
+  // Its people (actors) act in every watch before its rules, as the world's watch has them act (WatchLoop), each by
+  // their planner over the world as it then was, unseen (OR-1822): the brood's Garth, angry at his third lost ewe, has
+  // gone down to the hollow with fire, and the people kept to their hours by a calling are where their hours put them.
+  // What they did comes of it in the watch, as in the world's: the howe's levy, slain at the lee on the night of the
+  // raid, is dead in the body too, as it is in the world installed whole after eight days.
   static caughtUp(host: TickHost, rules: readonly WorldRule[], now: Parameters<typeof CampaignTick.clock>[1],
-    shared: readonly WorldRule[] = []): Happening[] {
-    const before = rules.filter(r => !this.stands(r.when)), said: Happening[] = [];
-    for (let elapsed = 1; elapsed <= now.elapsed; elapsed++) {
-      host.commitWorld(host.world.apply(this.clock(host.world, { ...now, elapsed })));
-      const began = host.world, last = elapsed === now.elapsed, these = last ? shared : before;
+    also: { shared?: readonly WorldRule[]; actors?: ReadonlySet<string> } = {}): Happening[] {
+    const before = rules.filter(r => !this.stands(r.when)), said: Happening[] = [], current = host.tickState.current;
+    const end = now.elapsed, clock = { ...now }, acting = also.actors?.size ? also.actors : undefined;
+    for (let elapsed = 1; elapsed <= end; elapsed++) {
+      current.elapsed = elapsed;
+      host.commitWorld(host.world.apply(this.clock(host.world, { ...clock, elapsed })));
+      const began = host.world, last = elapsed === end, these = last ? also.shared ?? [] : before;
+      if (acting) { this.npcs(host, [], acting); }
       this.pass(host, these, false, { happenings: last ? said : [], began });
       this.pass(host, these, true, { happenings: last ? said : [], began });
+      Consequences.strike(host, []); Consequences.hand(host, []); Consequences.restore(host); Consequences.slay(host);
     }
+    current.elapsed = end;
     return said;
   }
   // Whether a rule waits on the company itself (what it knows, carries or is with, where it is: at, near or within a
@@ -168,11 +179,13 @@ export class CampaignTick {
   // chief can be), and so cannot fire where the company is not: its words said anywhere are said to the company that
   // did what they answer (the toll's word of riders sent, behind a company that has just run past it).
   private static readonly company = new Set(['memberOf', 'travelsWith', 'holding', 'carries', 'carried']);
-  static waitsOnCompany(module: Module, rule: WorldRule): boolean {
-    return KeyedReads.of(module, rule.when).some(k => {
+  static waitsOnCompany(module: Module, rule: WorldRule): boolean { return this.asksCompany(module, rule.when); }
+  // The same of any condition (a pursuit's, a goal's: see PendingPlacements.unfit).
+  static asksCompany(module: Module, when: Predicate): boolean {
+    return KeyedReads.of(module, when).some(k => {
       const { name, at, arg } = KeyedReads.apart(k);
       return at === 0 ? arg === 'party' : this.company.has(name);
-    }) || this.stands(rule.when) || this.conjuncts(rule.when).some(c => c.args.includes('party'));
+    }) || this.stands(when) || this.conjuncts(when).some(c => c.args.includes('party'));
   }
   private static stands(p: Predicate): boolean {
     return this.conjuncts(p).some(c => ['at', 'near', 'within'].includes(c.name) && c.args[0] === 'party');

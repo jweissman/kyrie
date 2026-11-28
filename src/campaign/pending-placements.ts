@@ -5,6 +5,7 @@ import { ModuleBundle } from './module-bundle';
 import { OverlayBundleSource } from './overlay-bundle-source';
 import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
+import { EntityIndex, Spatial } from '../lang/index';
 
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
 // may wait: see unfit): the placement's modules and the word of it, in the world's order, and the files the world
@@ -54,16 +55,18 @@ export class PendingPlacements {
       if (kept.length === held.length) { break; }
       held = kept;
     }
-    return Promise.all(held.map(async ({ unit, requests, places }) => ({ id: unit.id, requests, places,
+    return Promise.all(held.map(async ({ unit, requests, places }) => ({ id: unit.id, places,
+      requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
       ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
         const path = at.source.resolve(f, at.path);
-        return [path, await at.source.read(path)] as const;
+        return [this.kept(path, at.source), await at.source.read(path)] as const;
       }))) } : {} })));
   }
-  // After each command: those the company now stands near, taken up; what they say in the watch they are taken up in
-  // is told with the command (see heard).
+  // After each command: those the company now stands near, or has had a place of shown it (see revealed), taken up;
+  // what they say in the watch they are taken up in is told with the command (see heard).
   static async nearing(campaign: Campaign, source: BundleSource): Promise<string[]> {
-    const due = this.within(campaign, this.near), said: Happening[] = [];
+    const near = this.within(campaign, this.near), shown = this.revealed(campaign).filter(p => !near.includes(p));
+    const due = [...near, ...shown], said: Happening[] = [];
     for (const p of due) { said.push(...await this.take(campaign, p, source)); }
     this.heard(campaign, said);
     return due.map(p => p.id);
@@ -83,7 +86,9 @@ export class PendingPlacements {
   static async prepare(campaign: Campaign, source: BundleSource): Promise<void> {
     for (const p of this.within(campaign, this.ahead)) {
       const from = this.source(p, source);
-      for (const r of p.requests) { await ModuleBundle.prepare(campaign.vocabulary, r.bundle, from); }
+      for (const r of p.requests) {
+        await ModuleBundle.prepare(campaign.vocabulary, this.found(r.bundle, source), from);
+      }
     }
   }
   // What a world holds back, and what it has taken up and when.
@@ -115,33 +120,61 @@ export class PendingPlacements {
     const from = this.source(p, source);
     for (const [i, r] of p.requests.entries()) {
       await this.before(campaign, r, source);
-      await campaign.install({ ...r, begun: 0 }, from, false, i === p.requests.length - 1);
+      await campaign.install({ ...r, bundle: this.found(r.bundle, source), begun: 0 }, from, false,
+        i === p.requests.length - 1);
     }
     return this.caughtUp(campaign, p.requests.map(r => r.id));
   }
-  // Its own rules run through the watches it waited (see CampaignTick.caughtUp), and the shared rules with them.
+  // Its own rules run through the watches it waited (see CampaignTick.caughtUp), and the shared rules with them; and
+  // its own people acting through them as they would have, by their planner (OR-1822).
   private static caughtUp(campaign: Campaign, modules: readonly string[]): Happening[] {
     const own = modules.map(id => `${id}__`), rules = campaign.module.rules ?? [];
     const mine = rules.filter(r => own.some(p => r.id.startsWith(p))), theirs = new Set(mine);
     const shared = rules.filter(r => !r.id.includes('__') || theirs.has(r));
-    return campaign.within(() => CampaignTick.caughtUp(campaign, mine, campaign.readout, shared));
+    const actors = new Set(campaign.installations.filter(m => modules.includes(m.id)).flatMap(m => m.actors));
+    return campaign.within(() => CampaignTick.caughtUp(campaign, mine, campaign.readout, { shared, actors }));
   }
-  // Why modules, installed, could not wait unneared (none, if they can): someone of theirs acts on goals of their own
-  // (the brood's Garth, the circus on its circuit), which taking up cannot catch up; a pressure falls due by the
-  // clock; or a rule of theirs says what it says wherever the company is (the arcology's winches, heard from the first
-  // inn), which a world holding them back would not say. Read of a world they are installed in (test/lazy-placements-s0
-  // holds every scenario marked lazy to it).
+  // Why modules, installed, could not wait unneared (none, if they can): someone of theirs acts on goals that ask after
+  // the company (where it stands, what it holds, what it has done), which a catch-up run where the company was not
+  // cannot answer as the world installed whole did (their people acting on goals of their own are caught up by their
+  // planner: the brood's Garth); a pressure falls due by the clock; or a rule of theirs says what it says wherever the
+  // company is (the arcology's winches, heard from the first inn), which a world holding them back would not say. Read
+  // of a world they are installed in (test/lazy-placements-s0 holds every scenario marked lazy to it).
   static unfit(campaign: Campaign, modules: readonly string[]): string[] {
     const own = modules.map(id => `${id}__`), rules = campaign.module.rules ?? [];
     const installed = campaign.installations.filter(m => modules.includes(m.id));
-    const acting = new Set(installed.flatMap(m => m.actors));
-    return [...campaign.actors.filter(a => acting.has(a.id) && a.goals.length).map(a => `${a.id} acts`),
-      ...installed.flatMap(m => m.pressures.map(p => `${p} falls due`)),
-      ...rules.filter(r => own.some(p => r.id.startsWith(p)) && CampaignTick.heardAnywhere(campaign.module, r))
-        .map(r => `${r.id} is heard anywhere`)];
+    const acting = new Set(installed.flatMap(m => m.actors)), asks = CampaignTick.asksCompany.bind(CampaignTick);
+    return [...campaign.actors.filter(a => acting.has(a.id) && a.goals.some(g => asks(campaign.module, g.when)
+      || asks(campaign.module, g.target) || (g.urgent && asks(campaign.module, g.urgent.when))))
+      .map(a => `${a.id} acts on the company`),
+    ...installed.flatMap(m => m.pressures.map(p => `${p} falls due`)),
+    ...rules.filter(r => own.some(p => r.id.startsWith(p)) && CampaignTick.heardAnywhere(campaign.module, r))
+      .map(r => `${r.id} is heard anywhere`)];
+  }
+  // Those held back a place of which (or of what holds it: the town of a green) an earned instrument has shown the
+  // company: seen from a height, a lookout climbed, or read in something, a map (a fact it witnessed or read that leads
+  // there: leadsTo), as the knowledge door has it (horizons-plan.md's invariant 5: what is known must be generated).
+  // Taken up then, what the instrument shows of it is drawn from what is installed, not from a guess (OR-1822).
+  private static readonly shown = ['witnessed', 'readIn'];
+  private static revealed(campaign: Campaign): PendingPlacement[] {
+    const held = this.held(campaign), w = campaign.world, party = campaign.playerActor;
+    if (!held.length || !party || !w.relates('leadsTo')) { return []; }
+    const facts = new Set(this.shown.filter(n => w.relates(n)).flatMap(n => w.related(n, party).map(r => r.args[1]!)));
+    const places = new Set(facts.size ? w.related('leadsTo').filter(r => facts.has(r.args[0]!)).map(r => r.args[1]!) : []);
+    if (!places.size) { return []; }
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    return held.filter(p => p.places.some(x => Spatial.ancestry(byId, x).some(e => places.has(e.id))));
+  }
+  // Its paths are kept by their identity in the installation where the source gives one (data/situations/den/…, the
+  // world's own world-a1/…), so that a game kept holds no path of the machine it was played on, and found again where
+  // it is taken up.
+  private static kept(path: string, source: BundleSource): string { return source.identity?.(path) ?? path; }
+  private static found(path: string, source: BundleSource): string {
+    return path.startsWith('/') ? path : source.resolve(path);
   }
   private static source(p: PendingPlacement, source: BundleSource): BundleSource {
-    return p.files ? new OverlayBundleSource(source, p.files) : source;
+    return p.files ? new OverlayBundleSource(source, Object.fromEntries(Object.entries(p.files)
+      .map(([path, text]) => [this.found(path, source), text]))) : source;
   }
   // Those held back whose places lie within so many hexes of where the company stands, in the world's order.
   private static within(campaign: Campaign, hexes: number): PendingPlacement[] {

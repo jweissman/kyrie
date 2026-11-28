@@ -49,6 +49,15 @@
     "green": "home.far_green",
     "town": "home.farholm"
    }
+  },
+  {
+   "id": "fold",
+   "bundle": "fold/module.json",
+   "imports": {
+    "party": "home.party",
+    "green": "home.far_green",
+    "town": "home.farholm"
+   }
   }
  ],
  "party": [
@@ -75,6 +84,12 @@
    "id": "bell",
    "modules": [
     "bell"
+   ]
+  },
+  {
+   "id": "fold",
+   "modules": [
+    "fold"
    ]
   }
  ]

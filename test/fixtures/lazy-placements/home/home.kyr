@@ -12,4 +12,9 @@ Module home "Lowmouth and the far green" {
   Passage green_taproom "the taproom door" is door between green and taproom taking 1 minute.
   Passage green_road "the road out" is path between green and road taking 10 minutes.
   Passage road_far "the road on to Farholm" is path between road and far_green taking 1 hour.
+  // From the taproom's high window Farholm is seen, a long way off: an earned instrument's showing (a lookout), which
+  // takes up what is held back there as nearing it would (PendingPlacements.revealed).
+  Entity farholm_seen: fact "To the east, a long way off: Farholm.".
+  Initially Assert leadsTo(farholm_seen, farholm).
+  Observe farholm_sighted at taproom as sign when true "From the high window, a long way off to the east: Farholm." teaches farholm_seen.
 }
