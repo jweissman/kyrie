@@ -1,0 +1,2 @@
+{ "version": 1, "source": "bell.kyr", "rules": ["world"], "globals": ["party"], "imports": ["party", "green", "town"],
+  "roles": { "party": { "type": "group" }, "green": { "type": "place" }, "town": { "type": "place" } } }

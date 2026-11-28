@@ -40,6 +40,15 @@
      "Hamo"
     ]
    }
+  },
+  {
+   "id": "bell",
+   "bundle": "bell/module.json",
+   "imports": {
+    "party": "home.party",
+    "green": "home.far_green",
+    "town": "home.farholm"
+   }
   }
  ],
  "party": [
@@ -60,6 +69,12 @@
    "id": "fever",
    "modules": [
     "fever"
+   ]
+  },
+  {
+   "id": "bell",
+   "modules": [
+    "bell"
    ]
   }
  ]

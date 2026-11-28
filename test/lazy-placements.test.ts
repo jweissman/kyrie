@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PendingPlacements } from '../src/campaign/pending-placements';
 import { PlaySession } from '../src/session/play-session';
+import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
+import { KyrLint } from '../src/cli/kyr-lint';
 import { LazyProof } from './support/lazy-proof';
 
 // A placement held back until the company nears it reaches, as it is first neared, the state the same world installed
@@ -12,8 +14,11 @@ import { LazyProof } from './support/lazy-proof';
 // the fever up, it holds what the eager world's fever holds, its people and its facts. A game kept on the road, before
 // the fever is taken up, takes it up on coming in as the game never kept does; and its transcript replays to the same
 // digests. Taken up late, the fever is caught up: its rules run through the watches it was held back for
-// (CampaignTick.caughtUp).
-const root = 'test/fixtures/lazy-placements', seed = 'lazy', source = NodeBundleSource.shared;
+// (CampaignTick.caughtUp). The bell on Farholm green (OR-1821) is held back with it: its noon toll on the second day is
+// heard only within Farholm and its ringer's nod waits on the company, so nothing of it is said at Lowmouth in either
+// world, and taken up it has tolled at the same watch. Its twin with the toll unanchored is what neither the lint nor
+// PendingPlacements.unfit lets wait: the one census (CampaignTick.heardAnywhere).
+const root = 'test/fixtures/lazy-placements', seed = 'lazy', source = NodeBundleSource.shared, held = ['fever', 'bell'];
 // Two days and more on Lowmouth green first: the fever has taken the child on Farholm green at the second dawn (its
 // lost_child, at the fortieth hour, an hour before first light) by the time the company comes in, in both worlds.
 const waits = Array<string>(64).fill('wait_hour(party)');
@@ -31,32 +36,44 @@ class Lazily {
 describe('a placement held back until it is neared', () => {
   it('is, when first neared, what the world installed whole holds there, and nothing else differs', async () => {
     const eager = await Lazily.start(false), lazy = await Lazily.start(true);
-    expect([LazyProof.pending(eager.campaign), LazyProof.pending(lazy.campaign)]).toEqual([[], ['fever']]);
-    expect(lazy.campaign.installed).not.toContain('fever');
+    expect([LazyProof.pending(eager.campaign), LazyProof.pending(lazy.campaign)]).toEqual([[], held]);
+    expect(lazy.campaign.installed.filter(id => held.includes(id))).toEqual([]);
+    expect(PendingPlacements.unfit(eager.campaign, held)).toEqual([]);
     expect(LazyProof.seen(lazy)).toEqual(LazyProof.seen(eager));
-    const held: string[][] = [];
+    const pending: string[][] = [];
     for (const command of walk) {
       const a = await eager.perform(command), b = await lazy.perform(command);
       expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
-      held.push(LazyProof.pending(lazy.campaign));
-      if (!held.at(-1)!.length) { expect(LazyProof.owned(lazy.campaign, ['fever'])).toEqual(LazyProof.owned(eager.campaign, ['fever'])); }
+      pending.push(LazyProof.pending(lazy.campaign));
+      if (pending.at(-1)!.length) { continue; }
+      expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
     }
     // Held back until the company came in to Farholm green, and taken up there, the watch recorded.
-    expect(held).toEqual([...waits.map(() => ['fever']), ['fever'], ['fever'], [], []]);
+    expect(pending).toEqual([...waits.map(() => held), held, held, [], []]);
+    expect(LazyProof.owned(lazy.campaign, ['bell']).facts).toEqual(expect.arrayContaining(['bell__nodded()', 'bell__tolled()']));
     expect(LazyProof.owned(lazy.campaign, ['fever']).entities.length).toBeGreaterThan(2);
     expect(LazyProof.owned(lazy.campaign, ['fever']).facts).toContain('fever__lost(fever__mother)');
-    expect(PendingPlacements.neared(lazy.campaign)).toEqual([{ id: 'fever', at: lazy.campaign.history.at(-2)!.elapsed }]);
+    const at = lazy.campaign.history.at(-2)!.elapsed;
+    expect(PendingPlacements.neared(lazy.campaign)).toEqual([{ id: 'fever', at }, { id: 'bell', at }]);
   }, 30000);
   it('is held back in a game kept, and taken up on coming in, as in the game never kept; its record replays', async () => {
     const lazy = await Lazily.start(true);
     for (const command of walk.slice(0, -2)) { await lazy.perform(command); }
     const kept = Lazily.extended(PlaySession.resume(lazy.checkpoint()));
-    expect(LazyProof.pending(kept.campaign)).toEqual(['fever']);
+    expect(LazyProof.pending(kept.campaign)).toEqual(held);
     for (const command of walk.slice(-2)) { await lazy.perform(command); await kept.perform(command); }
-    expect(LazyProof.owned(kept.campaign, ['fever'])).toEqual(LazyProof.owned(lazy.campaign, ['fever']));
+    expect(LazyProof.owned(kept.campaign, held)).toEqual(LazyProof.owned(lazy.campaign, held));
     expect(kept.transcript.steps.map(s => s.digest)).toEqual(lazy.transcript.steps.map(s => s.digest));
     const again = await Lazily.start(true);
     await again.replay(lazy.transcript.steps);
     expect(again.transcript.steps.map(s => s.digest)).toEqual(lazy.transcript.steps.map(s => s.digest));
+  }, 30000);
+  it('is unfit to wait, by the lint and by the world alike, where a rule of its own is heard anywhere', async () => {
+    const twin = new OverlayBundleSource(source, { [`${root}/bell/bell.kyr`]:
+      (await source.read(`${root}/bell/bell.kyr`)).replace('Rule tolls heard within town when', 'Rule tolls when') });
+    const s = await PlaySession.start(`${root}/world.campaign.json`, seed, twin);
+    expect(PendingPlacements.unfit(s.campaign, ['bell'])).toEqual(['bell__tolls is heard anywhere']);
+    const found = await KyrLint.campaign(twin.resolve(`${root}/world.campaign.json`), twin);
+    expect(found.filter(f => f.check === 'everywhere').map(f => f.message.split(' ')[0])).toEqual(['bell__tolls']);
   }, 30000);
 });

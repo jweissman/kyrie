@@ -225,6 +225,7 @@ export class PlaySession {
       let voiced: Voiced[], words: ReturnType<typeof RuleWords.tell>;
       try {
         if (this.expander) { await Costs.timed('expand', () => this.expander!.expand(this.campaign)); }
+        this.recorded(event);
         open.reach('expanded');
         // What the company is told of it, in the voice tables' words, kept with the command so it is not said again.
         ({ words, voiced } = Costs.time('tell', () => {
@@ -255,6 +256,14 @@ export class PlaySession {
     const takes = HeldLead.taken(this.campaign, command, this.campaign.operator(id));
     if (takes) { this.follow(takes); }
     return { id, aims: Undertakings.held(this.campaign).map(o => o.id) };
+  }
+  // What a placement taken up after the command said in its watch is kept in the command's record
+  // (PendingPlacements.nearing), and told with it.
+  private recorded(event: CampaignEvent) {
+    const record = this.campaign.history.at(-1);
+    if (record?.action === event.action && (record.perceptions?.length ?? 0) > (event.perceptions?.length ?? 0)) {
+      event.perceptions = structuredClone(record.perceptions);
+    }
   }
   // An aim set aside, gone back to where it has a step, read from the frame now the command has ended.
   private resumed() { Costs.time('aims', () => Undertakings.resume(this.campaign)); }
