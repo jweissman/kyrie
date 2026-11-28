@@ -48,7 +48,10 @@ export class RowDepth {
   // coin on the cord …"), the asking without the name ("Ask the reeve about …"), and its last phrases of place and
   // purpose ("… for Wenna", "… above Porthalen"). Each step keeps what it took only where at least two words are
   // left and none hangs at the end ("Take the fiddle down from"); a title no step brings within the width stays as it
-  // is taken down, and the census counts it (scripts/row-depths.ts).
+  // is taken down, and the census counts it (scripts/row-depths.ts). Before the phrases are shed (OR-2271), a person
+  // asked or told is called by the first of their names ("Ask Dai Probert to join the company": "Ask Dai to join the
+  // company"), and a telling of how something stands is the telling of it ("Tell Holgar the fuel boat is at the quay":
+  // "Tell Holgar of the fuel boat").
   static intent(title: string): string {
     let t = title.trim();
     for (const step of this.steps) {
@@ -63,7 +66,7 @@ export class RowDepth {
     }
     return t;
   }
-  private static readonly steps = ['noted', 'dashed', 'asked', 'clause', 'nameless'] as const;
+  private static readonly steps = ['noted', 'dashed', 'asked', 'clause', 'nameless', 'named', 'told'] as const;
   private static step(step: (typeof RowDepth.steps)[number], t: string): string | undefined {
     return step === 'noted' ? t.split(' · ')[0] : step === 'clause' ? t.split(/[,;] /)[0] : this[step](t);
   }
@@ -86,6 +89,18 @@ export class RowDepth {
     return /^(Ask|Tell) ((?:\S+ ){1,4}?)(about|how|why|what|whether|where|who|if|when) /.exec(t)
       ? t.replace(/^(Ask|Tell) (?:\S+ ){1,4}?(about|how|why|what|whether|where|who|if|when) /, '$1 $2 ') : undefined;
   }
+  // "Ask Dai Probert to …" as "Ask Dai to …": of a run of names after the asking or telling, the first.
+  private static named(t: string): string | undefined {
+    const m = /^(Ask|Tell|Thank|Pay|Warn) ([A-Z][\w'’-]*)((?: [A-Z][\w'’-]*)+)( .+)?$/.exec(t);
+    return m ? `${m[1]} ${m[2]}${m[4] ?? ''}` : undefined;
+  }
+  // "Tell Holgar the fuel boat is at the quay" as "Tell Holgar of the fuel boat": what is told of, where it is told how
+  // that stands.
+  private static told(t: string): string | undefined {
+    const m = /^Tell ([A-Z][\w'’-]*) ((?:the|a|an|his|her|their|its|your|our) .+?) (?:is|are|was|were|has|had|have) .+$/
+      .exec(t);
+    return m ? `Tell ${m[1]} of ${m[2]}` : undefined;
+  }
   // The title less its last phrase of place or purpose that leaves it whole, the latest first.
   private static readonly phrase = new RegExp(` (?:${['to', 'down', 'for', 'at', 'in', 'on', 'from', 'over', 'behind',
     'under', 'past', 'above', 'below', 'by', 'round', 'through', 'along', 'across', 'toward', 'towards', 'into',
@@ -103,10 +118,16 @@ export class RowDepth {
   private static readonly hanging = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'but', 'is', 'are', 'was',
     'were', 'be', 'will', 'would', 'from', 'with', 'for', 'at', 'in', 'on', 'by', 'his', 'their', 'its', 'my',
     'your', 'our', 'that', 'which', 'who', 'what', 'whether', 'how', 'why', 'where', 'if']);
-  // At least two words, none of them hanging at its end.
+  // At least two words, none of them hanging at its end; a question asked ends whole on its verb ("Ask what the
+  // matter is", "Ask where the boat was"), where a telling does not ("Tell Holgar the fuel boat is").
   private static whole(t: string): boolean {
-    const words = t.trim().split(/\s+/);
-    return words.length >= 2 && !this.hanging.has(words.at(-1)!.toLowerCase());
+    const words = t.trim().split(/\s+/), last = words.at(-1)!.toLowerCase();
+    return words.length >= 2 && (!this.hanging.has(last) || this.asking(words));
+  }
+  private static readonly copulas = new Set(['is', 'are', 'was', 'were']);
+  private static asking(words: readonly string[]): boolean {
+    return this.copulas.has(words.at(-1)!.toLowerCase()) && words[0] === 'Ask'
+      && /^(what|where|who|how|which)$/i.test(words[1] ?? '') && words.length >= 4;
   }
   private static upper(t: string): string { return `${t.charAt(0).toUpperCase()}${t.slice(1)}`; }
 }

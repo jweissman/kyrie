@@ -59,9 +59,21 @@ describe('a row\'s intent', () => {
   });
   it('never leaves a word hanging at its end, nor cuts "to" before an act: a title no step brings in stays whole', () => {
     // "Tell Holgar the fuel boat is" would hang; "Ask Dai Probert" would lose what is asked.
-    for (const t of ['Tell Holgar the fuel boat is at the quay', 'Ask Dai Probert to join the company']) {
-      expect(RowDepth.intent(t)).toBe(t);
+    for (const t of ['Tell Holgar nobody hangs a man for four head of cattle at the quay',
+      'Ask Dai Probert to join the company of the free men of the marsh']) {
+      expect(RowDepth.intent(t)).not.toMatch(/ (is|to|the|of|at)$/);
     }
+    const whole = 'Persuade the stubborn old ferryman Ianto Gwyn';
+    expect(RowDepth.intent(whole)).toBe(whole);
+  });
+  it('calls one asked or told by the first of their names, tells of what is told how it stands, and ends a question on its '
+    + 'verb (OR-2271: the golden walk\'s three wide intents)', () => {
+    const cases: [string, string][] = [
+      ['Ask Dai Probert to join the company', 'Ask Dai to join the company'],
+      ['Holgar: what the matter is in Porthalen', 'Ask what the matter is'],
+      ['Tell Holgar the fuel boat is at the quay', 'Tell Holgar of the fuel boat']];
+    for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
+    for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
   });
 });
 

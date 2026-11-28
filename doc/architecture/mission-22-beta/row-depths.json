@@ -3,10 +3,6 @@
  "width": 34,
  "rows": 72,
  "titles": 28,
- "intents": 3,
- "wide": [
-  "Ask Dai Probert to join the company",
-  "Ask what the matter is in Porthalen",
-  "Tell Holgar the fuel boat is at the quay"
- ]
+ "intents": 0,
+ "wide": []
 }
