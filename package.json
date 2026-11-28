@@ -52,7 +52,9 @@
     "lint:fix": "eslint . --fix",
     "check": "bun run lint && bun run typecheck && bun run test",
     "check:fast": "scripts/machine/heavy.sh bun run check:fast:run",
-    "check:fast:run": "bun run typecheck:fast && bun run lint:fast && bun run test:quick",
+    "check:fast:run": "bun run typecheck:fast && bun run lint:fast && bun run test:ultrafast",
+    "check:quick": "scripts/machine/heavy.sh bun run check:quick:run",
+    "check:quick:run": "bun run typecheck:fast && bun run lint:fast && bun run test:quick",
     "build": "bun build --compile ./src/cli/kyrie.ts --outfile out/kyrie",
     "web:build": "bun run scripts/build-web.ts",
     "web:dev": "bun run scripts/build-web.ts --serve"
