@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 288 capabilities; 273 pins (242 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 812 live rows, 273 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 285 pins (254 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 817 live rows, 278 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -105,7 +105,7 @@ page's colours and opportunities.)
 
 ### Conflict
 
-- **Engagements and warnings** · 8 pins · 7 defects · 5 asks
+- **Engagements and warnings** · 8 pins · 9 defects · 5 asks
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -119,7 +119,7 @@ page's colours and opportunities.)
   - requirement OP-04 P2: The owner asks whether foes should fall on a company that walks out of their ground. As the rules…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
-- **Fights that cost** · 14 pins · 18 defects · 19 asks
+- **Fights that cost** · 14 pins · 20 defects · 19 asks
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
@@ -176,7 +176,7 @@ page's colours and opportunities.)
 
 ### Travel
 
-- **Journeys over known ways** · 9 pins · 11 defects · 14 asks
+- **Journeys over known ways** · 9 pins · 12 defects · 14 asks
   - ○ the land is revealed as a journey crosses it, hex by hex, not after it
   - ○ exploring a region is an act of its own, rolled on the region's table of finds
   - ○ crossing into a new hex draws from what that hex may hold
@@ -292,6 +292,19 @@ page's colours and opportunities.)
   - requirement OR-1126 P2: Pack animals and a carrying limit felt: a mule or pony bought or hired (rung 1) carries more home,…
   - requirement OR-1200 P1: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel…
   - direction PG-01 P3: Character standing as a progression framework (the owner, 19 November,…
+- **Each calling with something of its own** · 12 pins · 0 defects · 0 asks
+  - ✓ as a warrior: down under the stones, sweeping and cleaving
+  - ✓ as a mage: down under the stones, with Light to see by
+  - ✓ as a thief: down under the stones, still standing
+  - ✓ as a monk: down under the stones, in flurries and kicks
+  - ✓ casts Light in the dark out of a fight, from a first-level slot, and the company sees
+  - ✓ offers a warrior no spell to see by
+  - ✓ goes over the barrow's wire in one clean tumble, and the way is safe
+  - ✓ offers a warrior no tumble over it
+  - ✓ opens the barrow's riddle casket by its catch, a thief's one try, without the answer
+  - ✓ is breathed on and may not try again when the catch will not turn; a warrior has no such try
+  - ✓ breaks the chest's lid off by main force, and what it held is crushed
+  - ✓ offers a mage neither the force nor the catch, and a thief the catch
 - **Levels and growth** · 1 pins · 0 defects · 2 asks
   - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before
   - requirement OR-347 P2: Levels and growth: the capability as its pins hold it (a level gained opens a way to talk, climb,…
@@ -842,7 +855,7 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 12 pins · 5 defects · 9 asks
+- **Character creation** · 15 pins · 5 defects · 9 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
@@ -852,6 +865,9 @@ page's colours and opportunities.)
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
   - ✓ says it tersely, in plain words
   - ✓ is the page creation turns a card over to
+  - ✓ asks no ancestry and no perk, and offers the four callings
+  - ✓ makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk
+  - ✓ offers the whole catalog where the setting narrows nothing
   - ✓ hints the curtain for every page of the making, and the stars where the sky is asked
   - ✓ is drawn by the frame, the embers before it, and no painting behind it
   - ✓ each see acts the others do not

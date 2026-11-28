@@ -3972,6 +3972,12 @@
    "was": "defect",
    "pri": "P3",
    "why": "28 Nov: an instrument's improvement (a structural specificity reading for the census heuristic), not a violated contract"
+  },
+  "OR-2090": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "28 Nov: filed as a requirement: the owner's experiment (the reference game's core of four callings), closed on its pins; no contract was broken"
   }
  },
  "blockedBy": {

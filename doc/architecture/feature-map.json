@@ -386,6 +386,26 @@
        "default": true
       },
       {
+       "id": "callings",
+       "title": "Each calling with something of its own",
+       "feature": "creation",
+       "pins": [
+        "Character › Each calling's first hour",
+        "Character › The thief's first hour",
+        "Character › The monk's first hour",
+        "Character › The mage's first hour",
+        "Character › The warrior's first hour"
+       ],
+       "words": [
+        "lockwork",
+        "tumbl",
+        "first hour"
+       ],
+       "rows": [
+        "OR-2090"
+       ]
+      },
+      {
        "id": "progression",
        "title": "Levels and growth",
        "feature": "company",
@@ -2072,7 +2092,8 @@
         "three callings in the laboratory",
         "Interface › Creation behind its curtain",
         "Character › Ancestries as cards beside the menu, each a page of the book",
-        "Character › Each people told by where it lives, how it lives, and a life begun as one"
+        "Character › Each people told by where it lives, how it lives, and a life begun as one",
+        "Character › The core's making"
        ],
        "default": true
       },
