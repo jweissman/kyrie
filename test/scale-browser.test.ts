@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 
 // The page in proportion at every size (OR-1085, the review of the 820x1180 contact sheet): every row and tab a finger
 // takes at least 44 px tall and 8 px or more from the next, the rail's marks among them, folded and taken up, at a
@@ -46,23 +47,24 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page in proportion', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   const rows = '.choice-row, .way-in';
-  for (const [width, height] of [[1280, 800], [820, 1180], [390, 844]] as const) {
-    const tablet = width === 820;
-    it(`the title and Options at ${width}`, async () => {
-      const { page } = await MonoBrowser.page(browser, { width, height }, { site, query: '' });
-      await page.waitForSelector('.beat-ready');
-      expect(Targets.faults(await Targets.boxes(page, '.title-menu .way-in'))).toEqual([]);
-      if (tablet) { expect(await Targets.size(page, '.title-menu .way-in .row-label')).toBeGreaterThanOrEqual(17); }
-      await page.click('[data-action="options"]'); await page.waitForSelector('[data-mode="options"]');
-      expect(Targets.faults(await Targets.boxes(page, `.options-page :is(${rows})`))).toEqual([]);
-      if (tablet) { expect(await Targets.size(page, '.options-page .choice-row')).toBeGreaterThanOrEqual(17); }
-      await page.close();
-    }, 120000);
-    it(`the resting scene, its rows and its rail at ${width}`, async () => {
-      const { page, driver } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
-      await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]'); await driver.settle();
-      expect(Targets.faults(await Targets.boxes(page, '.world-page .focus ol.led .choice-row'))).toEqual([]);
+  // The resting scene at each size by one life, the screen turned between them (a world begun is most of a case's
+  // cost: three had been begun for one place), on the earned stage, its lenses unfolded behind their diamond.
+  it('the resting scene, its rows and its rail at 1280, 820 and 390', async () => {
+    const sizes = [[1280, 800], [820, 1180], [390, 844]] as const;
+    const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1' });
+    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
+    await page.click('[data-action="start"]'); await driver.settle();
+    // The lenses are earned (OR-1245); folded, at rest, behind the diamond (OR-1084).
+    await Rail.earn(page);
+    for (const [width, height] of sizes) {
+      const tablet = width === 820;
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => setTimeout(r, 300))));
+      if (await page.locator('.scene-rail.unfolded').count()) { await page.click('[data-action="lenses"]'); }
+      await page.waitForSelector('.scene-rail:not(.unfolded) [data-action="lenses"]', { state: 'visible' });
+      const led = await Targets.boxes(page, '.world-page .focus ol.led .choice-row');
+      expect(led.length).toBeGreaterThan(0);
+      expect(Targets.faults(led)).toEqual([]);
       expect(Targets.faults(await Targets.boxes(page, '.scene-rail .rail-mark'))).toEqual([]);
       await page.click('[data-action="lenses"]');
       await page.waitForSelector('.scene-rail.unfolded .lenses-fold', { state: 'visible' });
@@ -74,6 +76,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page in proportion', () => {
       const lowest = Math.max(...(await Targets.boxes(page, '.world-page .focus ol.led .choice-row')).map(b => b.y + b.h));
       expect(Math.min(...marks.map(m => m.y))).toBeGreaterThan(lowest);
       if (tablet) { expect(await Targets.size(page, '.setting > p')).toBeGreaterThanOrEqual(18); }
+    }
+    await page.close();
+  }, 240000);
+  for (const [width, height] of [[1280, 800], [820, 1180], [390, 844]] as const) {
+    const tablet = width === 820;
+    it(`the title and Options at ${width}`, async () => {
+      const { page } = await MonoBrowser.page(browser, { width, height }, { site, query: '' });
+      await page.waitForSelector('.beat-ready');
+      expect(Targets.faults(await Targets.boxes(page, '.title-menu .way-in'))).toEqual([]);
+      if (tablet) { expect(await Targets.size(page, '.title-menu .way-in .row-label')).toBeGreaterThanOrEqual(17); }
+      await page.click('[data-action="options"]'); await page.waitForSelector('[data-mode="options"]');
+      expect(Targets.faults(await Targets.boxes(page, `.options-page :is(${rows})`))).toEqual([]);
+      if (tablet) { expect(await Targets.size(page, '.options-page .choice-row')).toBeGreaterThanOrEqual(17); }
       await page.close();
     }, 120000);
     it(`the books' tabs and the encyclopedia's tables at ${width}`, async () => {
