@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
+
 // Inside an enclosed place the frame says so, nothing overland is offered, and the compass gives the way out, the next
 // known place worth going, and whether nothing known is left (the owner, 14 November: CN-02, CN-03). Inside a building
 // the world map had opened, with a confusing Back and no way to the other places about. A keep in the hills: its door
@@ -29,7 +32,7 @@ const keep = `
 
 describe('the compass inside', () => {
   it('says the place is enclosed and offers nothing overland from it, as it does outside', async () => {
-    const t = await Tiny.start(keep);
+    const t = await start(keep);
     expect(t.glance.enclosed).toBe(true);
     // The way out of the site, to another area, stays offered from inside: only the country's journeys are not.
     expect(t.journey.choices().some(c => c.command === 'go(t__gateway,t__door)')).toBe(true);
@@ -44,7 +47,7 @@ describe('the compass inside', () => {
     expect(t.glance.acts.filter(a => a.command?.startsWith('travel:'))).toEqual([]);
   });
   it('gives the way out by the known ways, and follows it by walking them, time passing', async () => {
-    const t = await Tiny.start(keep);
+    const t = await start(keep);
     const out = t.glance.compass!.out!;
     expect([out.to, out.ways, out.command]).toEqual(['t__door', ['the gate'], 'travel:t__door']);
     await t.play('the hall');
@@ -56,7 +59,7 @@ describe('the compass inside', () => {
     expect(t.campaign.readout.elapsed).toBeGreaterThan(before);
   });
   it('names the next place worth going inside, until nothing known is left, never calling the unexplored empty', async () => {
-    const t = await Tiny.start(keep);
+    const t = await start(keep);
     expect([t.glance.compass!.next?.to, t.glance.compass!.exhausted]).toEqual(['t__hall', false]);
     await t.play('the hall');
     await t.play('Lift the chest\'s lid');
@@ -66,7 +69,7 @@ describe('the compass inside', () => {
   });
   // Inside a building in a town, not a site, Back is kept too: there had been none, the site's rule apart.
   it('keeps the way back in sight inside a building', async () => {
-    const t = await Tiny.start(`
+    const t = await start(`
       Place town "Hythe" is settlement.
       Place lane "the lane" is room within town at 0, 0 outdoors.
       Place taproom "the taproom" is room within town at 1, 0 indoors.

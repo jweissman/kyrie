@@ -7,6 +7,9 @@ import { DeepCache } from '../../src/world/deep/deep-cache';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 import type { DeepLayout } from '../../src/world/deep/deep-layout';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'probing'], ...options });
+
 // A deep site's walled-up cache (the sites commission, item 1; register SI-03): its cue is in the room's look, told
 // only in the light, and nothing of it is offered until the cue is seen (the indicator appendix: nothing reveals what
 // the character does not know); then searching finds it, or lore reads the mark, or strength or a crowbar levers it
@@ -35,7 +38,7 @@ const knows = (t: Tiny, f: string) => t.world.test(ModuleWriter.call('knows', 'p
 const offered = (t: Tiny, pattern: RegExp) => t.journey.choices().some(c => pattern.test(c.label));
 const cache = 'hall_cache';
 // What is told is learned as it is told, on a step: a while spent in the hall.
-const arrived = async (lit: boolean, classId: string) => (await Tiny.start(world(lit),
+const arrived = async (lit: boolean, classId: string) => (await start(world(lit),
   { party: [{ name: 'Wynn', raceId: 'human', classId }] })).play('=+1');
 describe('a walled-up cache in a deep site', () => {
   it('offers nothing of itself in the dark, where its cue cannot be seen', async () => {

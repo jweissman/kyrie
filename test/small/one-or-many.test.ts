@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Voice } from '../../src/narrative/voice';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
+
 // What is said is said by whoever is there, one or many: a lone grave-robber spoken to had been told in a band's
 // words, "'We want no trouble,' one of him says" (round 12, B: T24-19). How many speak is part of the moment (number),
 // and a line of one of them is never said of one alone (Voice.fits).
@@ -17,11 +20,11 @@ const said = (t: Tiny) => t.journey.taken.at(-1)!.page;
 
 describe('one, or many, spoken to', () => {
   it('is spoken of as one when alone, and as one of many in a band', async () => {
-    const one = await Tiny.start(graves(''));
+    const one = await start(graves(''));
     await one.play('^Talk to');
     expect(said(one)).toContain('want no trouble');
     expect(said(one)).not.toMatch(/one of (him|her|it)\b/);
-    const band = await Tiny.start(graves('Numbers 3.'));
+    const band = await start(graves('Numbers 3.'));
     await band.play('^Talk to');
     expect(said(band)).toMatch(/one of them says/);
   });

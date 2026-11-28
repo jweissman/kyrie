@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import tower from '../../data/generation/works/great_watchtower.kyrt' with { type: 'text' };
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
+
 // Instruments of observation, earned and honest (the owner, 14 November: RI-04). The sky is read only in the open:
 // its moon by anyone at night, the sign rising this month (Imbar's sky, a sign a month) only by one who reads the
 // stars (lore, or wayfinding); by day it bears on nothing, and under a roof or the ground there is none. The
@@ -12,7 +15,7 @@ const field = `
   Place barn "the barn" is room at 1, 0.
   Passage door "the barn door" is path between field and barn.
   Company party "You" of 1 at field.`;
-const at = (calling: string) => Tiny.start(field, { party: [{ name: 'Wat', raceId: 'human', classId: calling }],
+const at = (calling: string) => start(field, { party: [{ name: 'Wat', raceId: 'human', classId: calling }],
   calendar: { year: 1312, month: 6, day: 5 } });
 describe('the company\'s instruments', () => {
   it('read the sky by night to one who knows it, the moon to anyone, and nothing by day or indoors', async () => {
@@ -36,7 +39,7 @@ describe('the company\'s instruments', () => {
   // The sign chosen at creation is the one made's, kept on them (OR-13: it had reached no creature, and a world
   // started under any sign was the same), and the sky names it as theirs when it rises.
   it('keep the sign the one made was born under, and name it as theirs when it rises', async () => {
-    const born = (sign: string) => Tiny.start(field, { party: [{ name: 'Wat', raceId: 'human', classId: 'mage', sign }],
+    const born = (sign: string) => start(field, { party: [{ name: 'Wat', raceId: 'human', classId: 'mage', sign }],
       calendar: { year: 1312, month: 6, day: 5 } });
     const scythe = await born('sign_scythe'), bear = await born('sign_bear');
     expect(scythe.campaign.readout.creatures.find(c => c.name === 'Wat')!.sign).toBe('sign_scythe');
@@ -46,7 +49,7 @@ describe('the company\'s instruments', () => {
     expect(said(bear)).toMatch(/, and the Scythe rising\.$/);
     await expect(born('sign_nowhere')).rejects.toThrow(/Unknown sign/);
   });  it('lets Astronomy earned in the world read the rising sign', async () => {
-    const t = await Tiny.start(`${field}
+    const t = await start(`${field}
       Initially Assert granted(party, lore).
       Initially Set grantedUntil(party, lore) to 6.
       ${tower.slice(tower.indexOf('  Thing {w}_rings'), tower.indexOf('  Person {w}_reckoner'))

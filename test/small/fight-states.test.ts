@@ -7,6 +7,9 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { CombatModel } from '../../src/ui/combat-model';
 import type { CombatScreen } from '../../src/ui/screen-types';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
+
 // A fight offers every state the company can be in, and each is told (the completion plan, §2.4: combat that works
 // and reads): the odds of getting away while it lasts, how it stands each turn, what cannot be done and why, a foe
 // falling, the end; won, the place again as it was, the danger gone; run from, back the way the company came, told
@@ -21,7 +24,7 @@ const den = (level: number) => `
 type Step = { ability: string };
 class Fought {
   static async run(level: number, choose: (legal: Step[]) => Step) {
-    const t = await Tiny.start(den(level)), c = t.campaign, screens: CombatScreen[] = [];
+    const t = await start(den(level)), c = t.campaign, screens: CombatScreen[] = [];
     await t.play('the den');
     const before = PlayerView.observe(c);
     const event = await t.session.leg('attack(t__rats)', async (b: unknown) => {

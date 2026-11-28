@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 import { RuleWords } from '../../src/narrative/rule-words';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // The world's words, told against the record of what has been told: a rule that says the same thing every morning
 // (the bell on the east point, nine times in eight walks: the boredom census, BO-09) is told the first time, held back
 // as heard already for a few days after (CampaignEvent.unsaid), then told again; across a save as in the same game.
@@ -37,7 +40,7 @@ async function mornings(session: PlaySession, n: number): Promise<string[][]> {
 
 describe('the world\'s words, told', () => {
   it('are told the first morning, held back for days after, then told again', async () => {
-    const t = await Tiny.start(world, { party }), told = await mornings(t.session, 5);
+    const t = await start(world, { party }), told = await mornings(t.session, 5);
     const bells = told.map(m => m.filter(l => l.includes('bell')).length);
     expect(bells[0]).toBe(1);
     expect(bells.slice(1, 3)).toEqual([0, 0]);
@@ -48,12 +51,12 @@ describe('the world\'s words, told', () => {
     expect(held.every(e => (e.perceptions ?? []).some(p => e.unsaid!.includes(p.id)))).toBe(true);
   });
   it('say the lines their author wrote for after the first time', async () => {
-    const t = await Tiny.start(world, { party });
+    const t = await start(world, { party });
     const told = (await mornings(t.session, 3)).map(m => m.filter(l => /cock/i.test(l)));
     expect(told.map(m => m.join(''))).toEqual(['A cock crows.', 'The cock again.', 'The cock again.']);
   });
   it('go on from what was told in a game kept and opened again, as the same game does', async () => {
-    const t = await Tiny.start(world, { party });
+    const t = await start(world, { party });
     await mornings(t.session, 1);
     const again = kept(t.session);
     expect(await mornings(again, 2)).toEqual(await mornings(t.session, 2));

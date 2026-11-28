@@ -4,6 +4,9 @@ import { Itineraries } from '../../src/ui/itinerary';
 import { LandModel } from '../../src/ui/land-model';
 import { JourneyCourse } from '../../web/reader/journey-course';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // The way a journey is laid is the one a traveller who knows what the company knows would take (the owner, 16
 // November: "for country you don't know it should offer the shortest visible path regardless of obstructions; then as
 // you encounter/learn about obstructions you should route around them"; OR-35). A country of seven stretches by three,
@@ -36,7 +39,7 @@ const land = (o: { lake?: number; fell?: number; road?: string; surveyed?: boole
     Company party "You" of 1 at green.
     Goal false.`;
   const places = Object.fromEntries([...cells.map(c => [`t${c}`, c]), ['home', town], ['barrow', barrow]]);
-  return Tiny.start(kyr, { chart: { width: W, height: H, cover: [...Array(W * H).keys()]
+  return start(kyr, { chart: { width: W, height: H, cover: [...Array(W * H).keys()]
     .map(c => c === o.lake ? 'o' : c === o.fell ? 'f' : '.').join(''), rivers: [], roads: {}, parts: {}, places } });
 };
 // The stretches a journey to the barrow is laid over, by their cells, as the map draws it.

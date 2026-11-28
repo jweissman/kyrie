@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['care'], ...options });
+
 // A wait told only as it ends (==, see Journey; LC-04): the same world as a wait told hour by hour, step for step, and
 // the same told, with only the hours between left unnarrated. The specs that wait days in a drawn country and read
 // the world after it, not the page of each hour, spend half as long on the wait. A shearing yard where the bell is
@@ -16,7 +19,7 @@ const yard = `
   Observe y at yard when true "A shearing yard.".
   Goal false.`;
 const waited = async (step: string) => {
-  const t = await Tiny.start(yard), told = await t.journey.play(step);
+  const t = await start(yard), told = await t.journey.play(step);
   return { t, told, digests: t.session.transcript.steps.map(s => s.digest) };
 };
 

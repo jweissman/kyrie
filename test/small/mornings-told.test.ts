@@ -4,6 +4,9 @@ import { PlaySession } from '../../src/session/play-session';
 import type { CampaignEvent } from '../../src/campaign/campaign';
 import { Voice } from '../../src/narrative/voice';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // The day's turn as a wait comes to it is told by the voice tables (data/voice/day.json), by where the company waits
 // and the sky, and not as it was told last while another line fits: "The sky greys, then lightens. It is morning."
 // had been told every morning, 23 times in eight walks (the boredom census, BO-08). What was told is the campaign's
@@ -33,7 +36,7 @@ const kept = (s: PlaySession) => PlaySession.resume(JSON.parse(JSON.stringify(s.
 
 describe('the day\'s turn, told', () => {
   it('is not told the same morning twice, nor the same dusk twice running, out of doors', async () => {
-    const t = await Tiny.start(world, { party }), { dawns, dusks } = await days(t.session, 5);
+    const t = await start(world, { party }), { dawns, dusks } = await days(t.session, 5);
     expect([dawns.length, dusks.length]).toEqual([5, 5]);
     expect([...dawns, ...dusks].every(l => id.get(l)?.startsWith('day-'))).toBe(true);
     // The yard's sky has its lines, and the open air two more: five mornings, five lines.
@@ -41,7 +44,7 @@ describe('the day\'s turn, told', () => {
     expect(dusks.every((d, i) => !i || d !== dusks[i - 1])).toBe(true);
   });
   it('is told once, as what the wait came to, not beside the old words', async () => {
-    const t = await Tiny.start(world, { party });
+    const t = await start(world, { party });
     await t.perform('wait_for_dark(party)');
     await t.perform('wait_for_light(party)');
     const line = day(t.campaign.history.at(-1)!)!.text, page = (t.leaf.exchange?.lines ?? []).map(l => l.text);
@@ -49,13 +52,13 @@ describe('the day\'s turn, told', () => {
     if (line !== 'The sky greys, then lightens. It is morning.') { expect(page.join(' ')).not.toContain('The sky greys'); }
   });
   it('goes on from what was told in a game kept and opened again, as the same game does', async () => {
-    const t = await Tiny.start(world, { party }), first = await days(t.session, 2), again = kept(t.session);
+    const t = await start(world, { party }), first = await days(t.session, 2), again = kept(t.session);
     const on = await days(t.session, 2), resumed = await days(again, 2);
     expect(resumed).toEqual(on);
     expect(on.dawns.filter(l => first.dawns.includes(l))).toEqual([]);
   });
   it('under the ground has no sky', async () => {
-    const t = await Tiny.start(world, { party });
+    const t = await start(world, { party });
     await t.play('Down to the cellar');
     const { dawns, dusks } = await days(t.session, 2);
     expect(dawns.length + dusks.length).toBeGreaterThan(0);

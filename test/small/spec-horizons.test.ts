@@ -26,7 +26,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 110 → 111: the stair both ways, on the kernel.
 // 111 → 112: one act to draw out a room's band, on the inhabitants' horizon.
 // 112 → 113: every band heard told, on the inhabitants' horizon (OR-1951).
-const kept = { horizon: 113, rules: 176 };
+// 113 → 139: the costliest specs on the whole rules narrowed to the packages they read (28 November); 176 → 150.
+const kept = { horizon: 139, rules: 150 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

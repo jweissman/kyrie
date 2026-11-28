@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { InspectTool } from '../../src/cli/inspect-tool';
 import { ModuleWriter } from '../../src/lang/module-writer';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'services'], ...options });
+
 // An act does what it says, and says what it did: a torch bought is the company's and carried, its price gone from the
 // purse into the seller's, one fewer on his shelf; every change is in the event, to be read back; and an act refused
 // says, in Kyr, which of its conditions fails (bin/kyrie inspect). The Mission 21 brief's "an action produces
@@ -17,7 +20,7 @@ const yard = (gold: number) => `
 
 describe('an act and what it changed', () => {
   it('moves the coin and the torch, each change told in the event and held in the world', async () => {
-    const t = await Tiny.start(yard(20));
+    const t = await start(yard(20));
     const gold = (who: string) => t.world.number(ModuleWriter.call('quantity', who, 'gold'));
     const member = t.campaign.playerActor === 'party' ? undefined : t.campaign.playerActor;
     await t.play('Buy a torch');
@@ -33,7 +36,7 @@ describe('an act and what it changed', () => {
       `- at(${torch}, t__yard)`, `- forSale(${torch})`, ...member ? [`+ ownedItem(${torch}, ${member})`] : []]));
   });
   it('with too little coin, is not offered, and inspect says which condition fails', async () => {
-    const t = await Tiny.start(yard(1));
+    const t = await start(yard(1));
     expect(t.journey.choices().map(c => c.label)).not.toContain('Buy a torch');
     const why = InspectTool.report(t.campaign, 'buy').join('\n');
     expect(why).toMatch(/not offered/);

@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Pip } from '../../web/reader/stage/pip';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'services'], ...options });
+
 // A repeatable act never goes dim, played (AP-19, split from AP-02): spent is a topic asked, idle a place left twice
 // with nothing new; a wait, a rest and a buy done twice over are offered as before, present, with no condition, and
 // the place they are done in is not idle for them.
@@ -34,18 +37,18 @@ class Repeat {
 
 describe('a repeatable act done twice', () => {
   it('is a wait, offered present and undimmed after it is waited twice', async () => {
-    const t = await Tiny.start(shop);
+    const t = await start(shop);
     await t.play('Wait › A while', 'Wait › A while');
     Repeat.undimmed(t, /^wait$/);
   });
   it('is a buy, offered present and undimmed after the second', async () => {
-    const t = await Tiny.start(shop);
+    const t = await start(shop);
     t.journey.coin(20);
     await t.play('Buy a torch', 'Buy a torch');
     Repeat.undimmed(t, /^buy_item\(/);
   });
   it('is a rest, offered present and undimmed after the company has camped twice', async () => {
-    const t = await Tiny.start(shop);
+    const t = await start(shop);
     await t.play('Make camp', 'Make camp');
     Repeat.undimmed(t, /^camp\(/);
   });

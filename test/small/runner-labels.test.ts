@@ -3,6 +3,9 @@ import { Runner, type Said } from '../../src/cli/runner';
 import { RunnerOffer } from '../../src/cli/runner-offer';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'services'], ...options });
+
 // A row says what it does (cold play 2, CL-05: "Talk to the factor" had sold the crown): a talk is offered only by an
 // act that talks, and what an opener is led for is called by its own words. A buyer of what the company carries, and
 // someone to talk to beside him: whatever the offer leads with, no "Talk to …" does anything but talk. The factor
@@ -24,7 +27,7 @@ const rows = (s: Said) => [...s.offer.primary, ...s.offer.rest, ...s.offer.prima
 const sale = 'sell(t__crown,t__factor)';
 // The crown taken, the factor not yet met: the row that sells, and what it is called.
 async function sold(): Promise<{ r: Runner; row: { id: string; label: string } }> {
-  const r = new Runner((await Tiny.start(yard)).session);
+  const r = new Runner((await start(yard)).session);
   const take = rows(r.said()).find(x => RunnerOffer.act(x).startsWith('take_item(t__crown,'));
   expect(take).toBeDefined();
   said(await r.ask(JSON.stringify({ act: take!.id })));
@@ -37,7 +40,7 @@ async function sold(): Promise<{ r: Runner; row: { id: string; label: string } }
 
 describe('a row says what it does', () => {
   it('offers a talk only by an act that talks', async () => {
-    const t = await Tiny.start(yard), r = new Runner(t.session);
+    const t = await start(yard), r = new Runner(t.session);
     for (let i = 0; i < 4; i++) {
       const turn = r.said(), all = [...turn.offer.primary, ...turn.offer.rest];
       // Or opens onto what can be said to them, doing nothing of its own (TB-12).

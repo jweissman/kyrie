@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ModuleWriter } from '../../src/lang/module-writer';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // What the world offers, what a company perceives of it, and what can be done are kept apart (the owner, 11 November):
 // beside the taproom, a company perceives someone there who might join it, and can do nothing about it from there; two
 // places off, nothing, unless it has a Gregarious reach (three places: given here as a capability); in the taproom she
@@ -26,7 +29,7 @@ const facts = (t: Tiny) => JSON.stringify(['willing', 'travelsWith'].map(r => t.
 
 describe('a companion perceived, on a lane of three', () => {
   it('one place off, as a way to look, never as the act; not two places off; and there, led with', async () => {
-    const t = await Tiny.start(lane), world = facts(t);
+    const t = await start(lane), world = facts(t);
     expect(t.glance.sensed).toEqual([{ to: 't__taproom', aspect: 'companionship', far: 1, who: 't__ysolde' }]);
     // Only a way there says so (the Go mark's companion is on its row: the owner, 17 November), never an asking.
     expect(t.glance.acts.filter(a => a.aspects.includes('companionship')).every(a => !!a.exit)).toBe(true);
@@ -50,7 +53,7 @@ describe('a companion perceived, on a lane of three', () => {
   // find and act on): once she is no longer in the taproom, its way promises no one, and the way to where she is now
   // does, by her row.
   it('follows her: the way she left promises no one, the way to where she is, her', async () => {
-    const t = await Tiny.start(lane);
+    const t = await start(lane);
     t.journey.put('t__ysolde', 't__shop');
     t.look();
     const g = t.glance, row = (to: string) => g.lenses!.places.promoted.find(p => p.choice.includes(to));
@@ -59,7 +62,7 @@ describe('a companion perceived, on a lane of three', () => {
     expect(row('t__shop')?.note).toBe('someone who might go with you');
   });
   it('three places off for a Gregarious company', async () => {
-    const t = await Tiny.start(lane), world = facts(t);
+    const t = await start(lane), world = facts(t);
     t.journey.put('party', 't__shop');
     t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('capable', 'party', 'gregarious') }]));
     expect(t.look().glance.sensed).toEqual([{ to: 't__green', aspect: 'companionship', far: 2, who: 't__ysolde' }]);

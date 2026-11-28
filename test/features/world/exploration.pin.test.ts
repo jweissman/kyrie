@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings'], ...options });
+
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The owner's notes in brackets are pins of their own.
 describe('World › Locations that reward reading', () => {
   it.todo('unwritten: a second look or search at a place gives something its first look did not');
@@ -30,7 +33,7 @@ describe('World › Environmental interaction and puzzles', () => {
   Passage door "the bronze door" is door between gallery and beyond opening when holding(party, key_kind) and hour(clock) >= 16 and hour(clock) < 19 "The bronze door has the sea behind it.".`;
   it('opens a way with a clue and a key found in another place: the key and its door, at the hour the slate tells',
     async () => {
-      const t = await Tiny.start(works);
+      const t = await start(works);
       await t.play('To the gallery');
       expect(t.journey.matches('To the undercroft')).toEqual([]);
       await t.play('To the tide-room', 'a bronze key: Take', 'a tide-slate: Take', 'To the gallery');

@@ -5,6 +5,9 @@ import { Creation } from '../../../web/engine/creation';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import type { Setting } from '../../../src/creation/protocol';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Feature pins: see test/features/choice/consequence.pin.test.ts.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' },
@@ -36,7 +39,7 @@ describe('Character › Stat checks woven into narrative moments', () => {
         Otherwise "'Not for you,' says Wat.".
         On discuss { Assert opened(wat). }
       }`;
-    const won = await Tiny.start(gate), lost = await Tiny.start(gate);
+    const won = await start(gate), lost = await start(gate);
     won.journey.roll('pass'); lost.journey.roll('fail');
     await won.play('Talk to Wat', 'Talk Wat round'); await lost.play('Talk to Wat', 'Talk Wat round');
     expect(won.campaign.events.at(-1)!.response).toContain('go on, then');

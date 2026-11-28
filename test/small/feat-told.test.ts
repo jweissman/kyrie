@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
+
 // A calling's own act is told as an act (the blind playtest, 13 November: BP-06): a thief's lock picked had only
 // "hung open on its hasp", the capability acknowledged and the act skipped. Now a sentence of how it went, from the
 // voice tables (data/voice/feat.json), before what it came to; picking with care, forcing loud.
@@ -20,7 +23,7 @@ const store = `
 
 describe('a calling\'s own act', () => {
   it('is told as it was done, picked by feel, before what it came to', async () => {
-    const t = await Tiny.start(store, { party: [{ name: 'Haze', raceId: 'human', classId: 'thief' }] });
+    const t = await start(store, { party: [{ name: 'Haze', raceId: 'human', classId: 'thief' }] });
     await t.perform('change_thing(t__lock_pick)');
     const told = t.campaign.history.at(-1)?.voiced ?? [];
     expect(told.map(v => v.kind)).toContain('feat');
@@ -33,12 +36,12 @@ describe('a calling\'s own act', () => {
     expect([t.costs.region, t.costs.world]).toEqual([undefined, undefined]);
   });
   it('is loud when it is forced', async () => {
-    const t = await Tiny.start(store, { party: [{ name: 'Brann', raceId: 'human', classId: 'warrior' }] });
+    const t = await start(store, { party: [{ name: 'Brann', raceId: 'human', classId: 'warrior' }] });
     await t.perform('change_thing(t__lock_wrench)');
     expect((t.campaign.history.at(-1)?.voiced ?? []).find(v => v.kind === 'feat')?.id).toMatch(/^feat\.brawn\./);
   });
   it('is told as the companion\'s who did it, by name, not as the one who plays (GR-19)', async () => {
-    const t = await Tiny.start(store.replace('of 1', 'of 2'), { party: [{ name: 'Brann', raceId: 'human', classId: 'warrior' },
+    const t = await start(store.replace('of 1', 'of 2'), { party: [{ name: 'Brann', raceId: 'human', classId: 'warrior' },
       { name: 'Haze', raceId: 'human', classId: 'thief' }] });
     await t.perform('change_thing(t__lock_pick)');
     const feat = (t.campaign.history.at(-1)?.voiced ?? []).find(v => v.kind === 'feat');
@@ -50,7 +53,7 @@ describe('a calling\'s own act', () => {
     // "Samwise sets their shoulder to it and heaves", Samwise in no company of the player's: a hand waiting to be hired
     // brings brawn, and whoever brought it anywhere in the world was taken for the one who did it. Here the company has
     // the strength for a while (granted), and nobody in it brings it: the one who plays did it.
-    const t = await Tiny.start(`
+    const t = await start(`
       Person sam "Samwise" at lane { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
       ${store.replace('Goal false.', 'Initially Assert granted(party, brawn). Goal false.')}`,
     { party: [{ name: 'Iselde', raceId: 'elf', classId: 'mage' }] });

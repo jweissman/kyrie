@@ -6,6 +6,9 @@ import { Consequences } from '../../src/campaign/consequences';
 import type { TickHost } from '../../src/campaign/campaign-tick';
 import { PlaySession } from '../../src/session/play-session';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'probing', 'inhabitants'], ...options });
+
 // The hunter's career, its smallest proof (CR-01; doc/architecture/mission-22/career-phase1.md): a royal posting at
 // Hollow Ford, a dragon on the Crag above it, wolves at the fold whose bounty arises from what they take, and the
 // royal game-warden at Dun Rìerdan (test/fixtures/career/career.kyr). The four things the brief asks tested. The
@@ -15,7 +18,7 @@ const kyr = readFileSync(join(import.meta.dir, '../fixtures/career/career.kyr'),
 class Career {
   static start(winnable = false) {
     const text = winnable ? kyr.replace('Species dragon. Level 2.', 'Species wyrmling. Level 2.') : kyr;
-    return Tiny.start(text,
+    return start(text,
       { party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', level: 6 }] });
   }
   // A night and a day gone by, as a player lets them go: camped where that can be done, else waited out.

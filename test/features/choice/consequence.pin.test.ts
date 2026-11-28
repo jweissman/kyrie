@@ -3,6 +3,9 @@ import { Tiny } from '../../support/tiny';
 import { PlaySession } from '../../../src/session/play-session';
 import { ModuleWriter } from '../../../src/lang/module-writer';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Feature pins (doc/architecture/mission-22/feature-pins-brief.md): each a narrow scenario proving one table-stakes
 // behaviour on as little world as it needs. A behaviour not yet had is an `it.failing` proof ("missing: …") or, where
 // no proof is written yet, an `it.todo` ("unwritten: …"); `bun scripts/feature-pins.ts` reads them into the matrix.
@@ -22,7 +25,7 @@ const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'warrior' as co
 
 describe('Choice & Consequence › Visible consequence tracking', () => {
   it('tells a choice\'s outcome in its own words, and the world and a save keep what came of it', async () => {
-    const won = await Tiny.start(gate, { party }), lost = await Tiny.start(gate, { party });
+    const won = await start(gate, { party }), lost = await start(gate, { party });
     won.journey.roll('pass'); lost.journey.roll('fail');
     await won.play('Plead with Wat'); await lost.play('Plead with Wat');
     expect(won.campaign.events.at(-1)!.response).toContain('lifts the bar');

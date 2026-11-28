@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Ambience, a place's passing life, told the first time each line of it is seen (GR-26: the second stage of what is
 // afoot in a town, holding on its green on day 3, had gone untold because the green was known, where the same line as
 // a sign was told). The barn going up in a town (data/generation/town/afoot.kyrt's barn), its second stage written as
@@ -23,7 +26,7 @@ const told = (t: Tiny) => JSON.stringify({ glance: [t.glance.sight, t.glance.lif
 const looked = (t: Tiny) => JSON.stringify([told(t), t.leaf.glanced?.held]);
 describe("a town's passing life", () => {
   it('is told the first time a line of it holds, in a place already known, and not again once seen', async () => {
-    const t = await Tiny.start(town);
+    const t = await start(town);
     // Day 1 on the green, a while there (the green known, seen as an act sees it); then away, and back on day 3.
     await t.play('Wait a while');
     expect(looked(t)).not.toContain('pegging rafters');

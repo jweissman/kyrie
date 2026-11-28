@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { SupportCheck } from '../support/support-check';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
+
 // Whatever a container promises, something inside it bears (the opportunity architecture, AT-07 §5 step 1; the
 // owner's playtest of 19 November, AT-05 and AT-06: a lens's indicator, and a suggestion at a higher level, with no
 // row under it). Two tiny worlds hold the measured causes: a thing led for the place's own act ("the cart in the
@@ -37,7 +40,7 @@ const lane = `
   Company party "You" of 1 at lane.
   Goal false.`;
 const party = [{ name: 'Brann', raceId: 'human', classId: 'warrior' }];
-const worlds = async () => Promise.all([yard, lane].map(kyr => Tiny.start(kyr, { party })));
+const worlds = async () => Promise.all([yard, lane].map(kyr => start(kyr, { party })));
 
 describe('what a container promises is borne within it', () => {
   it('every led opener\'s aspects by an act inside it (P1)', async () => {

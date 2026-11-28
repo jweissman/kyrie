@@ -5,6 +5,9 @@ import { Features, SECTIONS } from '../capstones/features';
 import { Probes } from '../capstones/probes';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // The capstone map (the owner, 15 November): the table of features a mature platform has, held as a ratchet. The
 // table is the owner's whole (51 features, six sections); every proof named is a spec that exists; every probe
 // observes what the claim says (a present claim is executable, and an absent one fails when the feature arrives, to
@@ -29,7 +32,7 @@ describe('the capstone map', () => {
     // 2044 ms on a runner); that is no probe's own cost, so it is paid before the probes are timed.
     // The first probe once untimed (its world reads a thing, a discovery and a search, which the barest world does not:
     // scene still took 3.4 s on a runner after that, 20 November); and a runner's own budget, as test/act-budget's.
-    await Tiny.start('Place hall "the hall" is room at 0, 0 indoors.\n  Company party "You" of 1 at hall.\n  Goal false.');
+    await start('Place hall "the hall" is room at 0, 0 indoors.\n  Company party "You" of 1 at hall.\n  Goal false.');
     await Probes.by.scene!();
     const off: string[] = [];
     let total = 0;

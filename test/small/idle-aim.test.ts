@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
+
 // A place gone through doing nothing is not led back to (CompanyRecall.idle), unless what the aim followed asks is to
 // be done there: a curious walker in the laboratory went twice into Mik's shop without asking him about the rats, and
 // from the chapel nothing led back to Mik for the rest of the walk (the laboratory's lost turns, Gate 1).
@@ -22,7 +25,7 @@ const town = `
 
 describe('a place gone through doing nothing', () => {
   it('is led back to where the aim followed is to be done there', async () => {
-    const t = await Tiny.start(town);
+    const t = await start(town);
     t.follow('job');
     for (let n = 0; n < 2; n++) {
       await t.perform('go(t__shop_door,t__shop)');
@@ -34,7 +37,7 @@ describe('a place gone through doing nothing', () => {
   });
   // Fled back up from the rats' run, the way down to them is still the aim's while they stand (the laboratory).
   it('leads back down to whoever the aim names, still standing where the company has been', async () => {
-    const t = await Tiny.start(`
+    const t = await start(`
       Place cellar "the cellar" is room at 0, 0 indoors.
       Place runs "the rat-runs" is room at 1, 0 indoors.
       Passage hole "a hole in the wall" is crawl between cellar and runs.
