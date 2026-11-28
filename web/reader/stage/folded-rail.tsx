@@ -20,7 +20,7 @@ export class Folded {
   // Unfolded: as the engine says, unless folded here; taken up here; or a lens of it open (the compass's Go is none).
   static open(app: ReaderApp): boolean {
     const s = app.state, here = s.frame?.screen.place.id, rail = s.frame?.leaf.glance?.rail;
-    if (!rail?.lenses.length && !Folded.mapped(app)) { return false; }
+    if (!Folded.holds(app)) { return false; }
     return (!!rail?.unfolded && s.folded !== here) || s.rail === here || (!!s.exploring && s.exploring !== 'go')
       || !!s.talking;
   }
@@ -36,9 +36,10 @@ export class Folded {
     app.setState(Folded.open(app) ? { rail: undefined, folded: here, exploring: undefined, talking: false }
       : { rail: here, folded: undefined });
   }
-  // Whether anything stands folded behind it: a lens had, or the world map once earned (outdoors).
-  static holds(app: ReaderApp): boolean { return !!app.state.frame?.leaf.glance?.rail?.lenses.length || Folded.mapped(app); }
-  private static mapped(app: ReaderApp): boolean {
+  // Whether the diamond stands, with the lenses folded behind it: only where the engine draws it, a lens had that adds
+  // a row to the menu (Rail.drawn, OR-2108); the world map, once earned, stands beside the compass where it does not.
+  static holds(app: ReaderApp): boolean { return !!app.state.frame?.leaf.glance?.rail?.drawn; }
+  static mapped(app: ReaderApp): boolean {
     return !!app.state.frame?.screen.surfaces?.includes('the_map') && !app.state.frame?.leaf.glance?.enclosed;
   }
   // What the diamond holds, as the engine says it (Surfaces.diamond), the aim's gold only where the way is shown.
@@ -54,15 +55,16 @@ export class Folded {
     if (tones.length < 2) { return tones[0] && `var(--tone-${tones[0]})`; }
     return `linear-gradient(135deg in oklab, ${tones.map(t => `var(--tone-${t})`).join(', ')})`;
   }
+  // Drawn only where it holds (Folded.holds); lit, and given to a hover, only where a pip is in it (OR-2108).
   static Mark({ app, open }: { app: ReaderApp; open: boolean }) {
-    const held = Folded.held(app), glint = Folded.fill(held.tones), holds = Folded.holds(app);
-    const said = !holds ? 'The lenses: none had yet'
-      : `The lenses${held.words.length ? `: ${held.words.join('; ')}` : ''}`;
+    const held = Folded.held(app), glint = Folded.fill(held.tones);
+    if (!Folded.holds(app)) { return null; }
+    const said = `The lenses${held.words.length ? `: ${held.words.join('; ')}` : ''}`;
     // Why it holds each colour it does, in the grounds' words (Rail.why, OR-2223), on a second look at it: its title to
     // a hand that hovers, and to a finger's tap, at the menu's foot, as a row's is (SecondLook, OR-2270).
     const why = SecondLook.railWhy(app);
-    return <button type="button" className={`rail-mark lenses-mark${glint ? ' glinting' : ' dim'}`} data-action="lenses"
-      aria-expanded={open} aria-controls="lenses-fold" aria-label={said} aria-disabled={!holds || undefined}
+    return <button type="button" className={`rail-mark lenses-mark${glint || held.companion ? ' glinting' : ' dim'}`}
+      data-action="lenses" aria-expanded={open} aria-controls="lenses-fold" aria-label={said}
       {...why.length ? { title: why.join('\n'), 'data-look-for': SecondLook.rail } : {}}
       onClick={() => Folded.tapped(app, why.length > 0)}>
       <i className="glint" aria-hidden="true" style={glint ? { '--glint': glint } as CSSProperties : undefined} />

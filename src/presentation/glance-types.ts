@@ -238,8 +238,9 @@ export type RailLens = 'talk' | 'go' | 'look' | 'wait' | 'search';
 export type RailTool = 'compass' | 'book';
 // why: what each colour of the diamond signifies here, and how the company knows it, each from the grounds of the
 // folded lenses' rows (Grounds.rail): the near-diamond explanation's one source.
+// drawn: whether the diamond stands at all: a lens had that adds a row to the menu (Surfaces.rail, OR-2108).
 export interface Rail { fold: 'folded'; lenses: RailLens[]; keep?: Keep; tools: RailTool[]; diamond: Aspect[];
-  unfolded: boolean; why?: { aspect: Aspect; said: string; source: Source; signal: Signal }[] }
+  unfolded: boolean; drawn: boolean; why?: { aspect: Aspect; said: string; source: Source; signal: Signal }[] }
 export interface Keep { view: 'company'; label: string }
 // What pulls once an aim is seen through (PL-06): the deed's own consequence (the yoke, to be hung over the drover's
 // hearth: at, where) or a lead not followed (an aim held, to follow; or a place something known leads to). Its words

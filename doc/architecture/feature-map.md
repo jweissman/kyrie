@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 315 pins (284 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 863 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 315 pins (284 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 862 live rows, 291 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -931,7 +931,7 @@ page's colours and opportunities.)
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · 7 pins · 7 defects · 18 asks
+- **The Atlas: marks and their witnesses** · 7 pins · 6 defects · 18 asks
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring

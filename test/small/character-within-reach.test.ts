@@ -11,8 +11,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // without the Rail … minimally we may always want the book available, even if tucked away (hover in the bottom right
 // to reveal it)"). The engine says so of every resting scene (Rail.keep: the page it opens and its words, "Your
 // character"), and the frame draws it at the rail's place, the book, one of the character's two tools from the start
-// beside the compass, with the diamond dim and nothing folded behind it (OR-1880); where the journal is earned, the
-// book's own mark stands instead.
+// beside the compass, and no diamond, no lens being had to add a row (OR-1880, OR-2108); where the journal is earned,
+// the book's own mark stands instead.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Company party "You" of 1 at yard.`;
@@ -26,8 +26,8 @@ describe('the company\'s own page', () => {
       backgroundId: 'soldier' }] });
     expect(t.leaf.glance?.rail?.keep).toEqual({ view: 'company', label: 'Your character' });
     const html = drawn(t);
-    expect(marks(html)).toEqual(['lenses', 'explore', 'keep']);
-    expect(html).toMatch(/lenses-mark dim[^>]*aria-disabled="true"/);
+    expect(marks(html)).toEqual(['explore', 'keep']);
+    expect(html).not.toMatch(/lenses-mark/);
     expect(html).toMatch(/opens-compass/);
     expect(html).toMatch(/data-slot="rail"/);
     expect(html).toMatch(/aria-label="Your character"/);
@@ -35,6 +35,6 @@ describe('the company\'s own page', () => {
   it('gives way to the book\'s own mark where the journal is earned', async () => {
     const t = await start(yard, { party: [{ name: 'Odo', raceId: 'human', classId: 'mage', level: 1,
       backgroundId: 'scribe' }] });
-    expect(marks(drawn(t, ['the_journal']))).toEqual(['lenses', 'explore', 'book']);
+    expect(marks(drawn(t, ['the_journal']))).toEqual(['explore', 'book']);
   });
 });
