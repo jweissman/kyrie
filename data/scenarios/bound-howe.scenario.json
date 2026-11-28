@@ -79,5 +79,6 @@
       ],
       "opens": false
     }
-  ]
+  ],
+  "lazy": true
 }
