@@ -1625,14 +1625,30 @@ under the reeve's eyes or not, and the words for the moment say which (Iscoed's 
   }
 ```
 
-Each `If` guards one change: several under one condition are each written with it, and two branches are the condition
-and its `not`. The condition is read as the act is done, before its changes are made, so it may not read what a change
-written above it makes: one that does is refused where it is written (`If peered(actor)` under `Assert
-peered(actor).`), and one that reads it through a query as the module is checked. What it reads of a change below it,
-or of its own, it reads as it was: the reeve is moved to the green only where she was at the gate. What the act would
-teach is foreseen on the branch the world is on, and an act that takes some time (a journey, a long task) makes what
-was due as it began. The words for the moment (`Result … when`) are read after the act, so they can say which way it
-went.
+Each `If` guards one change, and several under one condition are a block, `If <condition> { … }`, its condition read
+once before them all; two branches are the condition and its `not`. The condition is read as the act is done, before
+its changes are made, so it may not read what a change written above it makes: one that does is refused where it is
+written (`If peered(actor)` under `Assert peered(actor).`), and one that reads it through a query as the module is
+checked. What it reads of a change below it, of its own or of those under the same condition with it, it reads as it
+was: the reeve is moved to the green only where she was at the gate, and `If not lit(lamp) { Assert lit(lamp). … }`
+lights the lamp and does the rest only where it was dark. What the act would teach is foreseen on the branch the world
+is on, and an act that takes some time (a journey, a long task) makes what was due as it began. The words for the
+moment (`Result … when`) are read after the act, so they can say which way it went.
+
+The same `If`, and the same block, are written in a Rule's changes, an Event's `then`, a Promise's effects and a
+Topic's `On discuss`, read as the rule fires, the event comes, the promise is kept or broken and the topic is put
+(OR-1841; `test/small/if-in-effects`). A ladder of two rules that differ only by one condition and its `not` is one
+rule with what differs under `If`:
+
+```text
+  Rule peer when peering(party) and not heard(party) {
+    Assert heard(party).
+    If not lit(lamp) { Increase owls(party) by 2. Retract lit(lamp). }
+  }
+```
+
+A guard in a rule is bound as the rule's condition binds it (`If not lit(?lamp), …` reads the lamp each firing found).
+What a rule says is said whichever way its guards go: words that differ by the condition are still two rules.
 
 ### Numbers in what is said
 

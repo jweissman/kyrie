@@ -19,4 +19,18 @@ describe('a placed module\'s writes to measures', () => {
     const own = { kind: 'arith', op: '-', left: watch, right: { kind: 'number', value: 288 } };
     expect([scent!.value, matter!.value]).toEqual([own, own]);
   });
+  // A guard on such a change (Change.when, OR-1841) is the module's own condition, read by its own watch, as its
+  // rule's is: only what the change writes is the world's.
+  it('reads a guard on a change to the world\'s measures by its own watch', () => {
+    const watch = { kind: 'call', name: 'watch', args: ['clock'] };
+    const when = { kind: 'compare', operator: '>=', left: watch, right: { kind: 'number', value: 10 } };
+    const rule = { id: 'p__r', when: { kind: 'boolean', value: true },
+      effects: [{ kind: 'set', call: { kind: 'call', name: 'tollDay', args: ['party'] }, value: watch, when }] };
+    const module = { rules: [rule], observations: [], objectives: [], actions: [], entities: [], queries: [],
+      initial: [] } as never;
+    ClockShift.apply(module, { schemas: [], actors: [], outcomes: [] } as never, 'p', 200);
+    const [toll] = (module as { rules: { effects: { value: unknown; when: unknown }[] }[] }).rules[0]!.effects;
+    expect(toll!.value).toEqual(watch);
+    expect(toll!.when).toEqual({ ...when, right: { kind: 'number', value: 298 } });
+  });
 });

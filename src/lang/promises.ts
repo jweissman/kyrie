@@ -2,6 +2,7 @@ import type * as ohm from 'ohm-js';
 import type { Change, Module, Predicate, WorldRule } from './module';
 import { SemanticRecords, type Span } from './semantic-record';
 import { SemanticLowering } from './semantic-lowering';
+import { Guards } from './guards';
 
 type Node = ohm.Node;
 // close: kept only as the story or chapter closes (`kept at the close when …`), and broken there if it is not.
@@ -29,9 +30,12 @@ export class Promises {
     PromiseWhen: Promises.when, PromiseBroken: Promises.broken, PromiseTail: Promises.tail,
     PromiseEffects: Promises.effects, PromiseKeptTail: Promises.keptTail };
   // Promise = "Promise" PromiseHead PromiseKept PromiseBroken
+  // Each guard in what keeping or breaking it brings read as it is kept or broken (Guards.read).
   static parse(_p: Node, head: Node, kept: Node, broken: Node) {
-    return { field: 'promise', value: { ...Promises.ast(head) as object, kept: Promises.ast(kept),
-      broken: Promises.ast(broken), span: SemanticRecords.span(_p) } };
+    const spec = { ...Promises.ast(head) as { id: string }, kept: Promises.ast(kept) as PromiseSpec['kept'],
+      broken: Promises.ast(broken) as PromiseSpec['broken'] };
+    for (const effects of [spec.kept.effects ?? [], spec.broken.effects]) { Guards.read(`Promise ${spec.id}`, effects); }
+    return { field: 'promise', value: { ...spec, span: SemanticRecords.span(_p) } };
   }
   // PromiseHead = ident string "to" ident
   static head(id: Node, words: Node, _to: Node, to: Node) {
@@ -59,9 +63,12 @@ export class Promises {
   static tail(text: Node, effects: Node, _dot: Node) {
     return { text: Promises.ast(text) as string, effects: effects.children.flatMap(e => Promises.ast(e) as Change[]) };
   }
-  // PromiseEffects = "{" ChangeStatement* "}"
+  // PromiseEffects = "{" Consequence* "}": a block of several under one guard as the changes it is (Guards.read)
   static effects(_open: Node, changes: Node, _close: Node): Change[] {
-    return changes.children.map(c => Promises.ast(c) as Change);
+    return changes.children.flatMap(c => {
+      const v = Promises.ast(c) as Change | Change[];
+      return Array.isArray(v) ? v : [v];
+    });
   }
   private static ast(node: Node): unknown { return (node as unknown as { ast(): unknown }).ast(); }
   // Kept and broken as rules that only say so, then a pair of rules for each line: one held near the one it was made

@@ -46,6 +46,7 @@ export class ClockShift {
   // time, as the shared rules that read it read it (the Grand Tour's friction 1, GTR-01: the module's watch, counted
   // from its first morning, had been written into the world's measures); not one of the module's own things, which it
   // reads by its own watch (Half the Hive's matterSince(phume__call_open)), nor a measure of its own, prefixed by it.
+  // Its guard (Change.when) is the module's own reading, by its own watch, as any condition of it is (OR-1841).
   private static shared(node: unknown, prefix: string): boolean {
     const c = node as { kind?: string; call?: { name?: string; args?: unknown[] } };
     return ['set', 'increase', 'decrease'].includes(c?.kind ?? '') && !!c.call?.name && !c.call.name.includes('__')
@@ -54,7 +55,7 @@ export class ClockShift {
   // A part of a declaration with every read of the watch made the installation's own (at its start, 0); what reads it
   // not is as it was.
   private static local(node: unknown, by: number, start: boolean, prefix = ''): unknown {
-    if (prefix && this.shared(node, prefix)) { return node; }
+    if (prefix && this.shared(node, prefix)) { return this.guarded(node as { when?: unknown }, by, start, prefix); }
     if (Array.isArray(node)) {
       const out = node.map(n => this.local(n, by, start, prefix));
       return out.some((n, i) => n !== node[i]) ? out : node;
@@ -73,6 +74,10 @@ export class ClockShift {
       if (w !== v) { (out ??= { ...node as Record<string, unknown> })[k] = w; }
     }
     return out ?? node;
+  }
+  private static guarded(node: { when?: unknown }, by: number, start: boolean, prefix: string): unknown {
+    const when = node.when === undefined ? undefined : this.local(node.when, by, start, prefix);
+    return when === node.when ? node : { ...node, when };
   }
   // A bare comparison of the clock with a number is moved on by the watches, or the days, gone by, as it reads
   // (`watch(clock) >= 240`, ten days in, is 240 watches past that morning; `day(clock) == 4` its fourth day).

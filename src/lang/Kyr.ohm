@@ -62,7 +62,7 @@ Kyr {
   HurtsPart = "Hurts" "with" ident "when" ident "then" ident "."
   GuardsPart = "Guards" ident "."
   Event = "Event" ident Anchor? "when" Predicate string RuleTeaches? EventTail
-  EventTail = "then" "{" ChangeStatement* "}" -- effects
+  EventTail = "then" "{" Consequence* "}" -- effects
     | "." -- plain
   Anchor = "at" term -- at
          | "near" term -- near
@@ -86,7 +86,7 @@ Kyr {
   PromiseWhen = "when" Predicate
   PromiseBroken = "broken" "when" Predicate PromiseTail
   PromiseTail = string PromiseEffects? "."
-  PromiseEffects = "{" ChangeStatement* "}"
+  PromiseEffects = "{" Consequence* "}"
   Occasion = "Occasion" OccasionHead "{" OccasionBody
   OccasionBody = OccasionMatter+ OccasionCloses? "}"
   OccasionHead = ident string OccasionWhere
@@ -176,7 +176,7 @@ Kyr {
   TopicTravelling = "travelling"
   TopicOnce = "once" TopicOnly?
   TopicOnly = "only"
-  TopicEffects = "On" "discuss" "{" ChangeStatement* "}"
+  TopicEffects = "On" "discuss" "{" Consequence* "}"
   Speaker = "Speaker" ident "."
   Grave = "Grave" string "."
   Result = "Result" string TextWhen? "."
@@ -208,7 +208,7 @@ Kyr {
   RouteLeg = ident string? RoutePlace "."
   RoutePlace = "at" ident RouteFrom
   RouteFrom = "from" "watch" integer
-  WorldRule = "Rule" ident RuleWhere? "when" Predicate RuleOnce? RuleSays? RuleTeaches? "{" ChangeStatement* "}"
+  WorldRule = "Rule" ident RuleWhere? "when" Predicate RuleOnce? RuleSays? RuleTeaches? "{" Consequence* "}"
   // Only its words anchored: done wherever the company is, heard only there (QTC-A18, BOF-07).
   RuleWhere = "heard" Anchor -- heard
     | Anchor -- plain
@@ -270,8 +270,11 @@ Kyr {
   Success = "On" "success" "{" Consequence* "}"
   Failure = "On" "failure" "{" Consequence* "}"
   // A change made only where something holds as the act is done, read before any of its changes are made (OR-1333):
-  // "If lit(lamp), Assert seen(actor, door)."
+  // "If lit(lamp), Assert seen(actor, door)."; or several under one condition, read once before them all (OR-1841):
+  // "If not lit(lamp) { Assert lit(lamp). Increase oil_burnt(party) by 1. }". The same in a Rule's changes, an
+  // Event's, a Promise's and a Topic's On discuss, read as the rule fires, the event comes or the topic is put.
   Consequence = kwIf Predicate "," ChangeStatement -- guarded
+              | kwIf Predicate "{" ChangeStatement* "}" -- block
               | ChangeStatement
   Cost = "Cost" integer "."
   Time = "Time" integer ("minutes" | "minute") "." -- minutes

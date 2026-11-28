@@ -319,8 +319,9 @@ export class PersonParser {
   }
   // What a topic teaches the company it learns from the speaker: each fact it comes to know is also told by them.
   static told(changes: Change[], speaker: string): Change[] {
+    // Told only where it is known: a guarded one's teller under its guard (Change.when).
     return changes.flatMap(c => c.kind === 'assert' && c.call.name === 'knows' && c.call.args[0] === 'actor'
-      ? [c, { kind: 'assert' as const,
+      ? [c, { kind: 'assert' as const, ...c.when ? { when: c.when } : {},
         call: { kind: 'call' as const, name: 'toldBy', args: ['actor', speaker, c.call.args[1]!] } }]
       : [c]);
   }
