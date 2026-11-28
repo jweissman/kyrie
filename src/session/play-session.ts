@@ -20,6 +20,7 @@ import { Undertakings } from '../presentation/undertakings'; import { HeldLead }
 import { Digest } from './digest';
 import { SessionFocus, type Focused, type Told } from './session-focus';
 import { Focusing, type Focus, type Conversation } from './focus';
+import type { Owed } from '../presentation/speech-turns';
 import type { TalkLine } from '../frame/talk-lines';
 
 // digest: what the game was after it (see Digest).
@@ -129,6 +130,8 @@ export class PlaySession {
   get told(): Told | undefined { return this.attending.before; }
   tell(lines: TalkLine[]): void { this.attending.told(lines); }
   questioned(told: Told): void { this.attending.asked(told); }
+  // What the frame told after an act owes of what was said (SessionFocus.owe).
+  owe(owed: Owed | undefined): void { this.attending.owe(owed); }
   get transcript(): Transcript {
     return { version: 1, ...(this.party ? { party: structuredClone(this.party) } : {}), scenario: this.scenario,
       seed: this.seed, ...(this.drawn ? { drawn: structuredClone(this.drawn) } : {}),
@@ -295,11 +298,12 @@ export class PlaySession {
     this.receipts.push(this.last.receipt(this.steps.length, done.result));
     return done;
   }
+  // Asked to go on, what is said is its response (SpeechOwed).
   private focusing(command: string): CampaignEvent {
-    this.attending.command(command, this.campaign);
+    const said = this.attending.command(command, this.campaign);
     this.steps.push({ command, digest: Digest.of(this.campaign) });
     return { action: 'focus', elapsed: this.campaign.history.at(-1)?.elapsed ?? 0, changes: [], result: 'success',
-      combat: [] };
+      combat: [], ...said ? { response: said } : {} };
   }
   static auto(this: void, battle: Battle): Promise<Command> {
     return Promise.resolve(Tactics.choose(battle.state, battle.plain(battle.legalCommands())));

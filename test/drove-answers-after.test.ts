@@ -69,7 +69,9 @@ describe('the held drove, answering after', () => {
     expect(await After.act(r, 'go(drove__customs_door,region__s1_green)')).toContain('loading a handcart');
     await After.act(r, 'go(drove__pens_gate,drove__pens)');
     const cart = await After.take(r, /Ask Bran about the handcart on the quay/);
-    expect(cart).toContain("'I wanted him gone. Not like that.'");
+    // His turn ends at its third sentence; the last is said as he goes on (SpeechOwed, OR-2103).
+    expect(cart).toContain("'I wanted him gone.'");
+    expect(cart).toContain("'Not like that.'");
     const offered = [...r.said().offer.primary, ...r.said().offer.rest];
     expect(offered.some(o => /handcart/.test(o.label))).toBe(false);
   }, 240000);

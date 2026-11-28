@@ -18,11 +18,19 @@ export class EngineAside {
     return this.shown = { ...framed, question: QuestionAsked.settle(session, framed) };
   }
   // The focus command done (and the game kept), and the frame last told told again; undefined where none has been.
+  // Asked to go on at the place, what is said next is the frame's telling (SpeechOwed); in a talk, it is among the
+  // conversation's lines.
   async again(session: PlaySession, command: string, keep: () => void): Promise<Frame | undefined> {
-    await session.perform(command); keep();
-    const was = this.shown;
+    const said = (await session.perform(command)).response; keep();
+    const shown = this.shown, was = shown && said && session.focus.kind === 'place' ? EngineAside.spoken(shown, said)
+      : shown;
     if (!was) { return undefined; }
     return this.shown = { ...was, question: QuestionAsked.settle(session, was), transcript: session.transcript };
+  }
+  private static spoken(frame: Frame, text: string): Frame {
+    const g = frame.leaf.glanced;
+    return { ...frame, leaf: { ...frame.leaf, ...g ? { glanced: SceneBudget.held(g) } : {},
+      exchange: { lines: [{ kind: 'speech', text }], notes: [], tone: 'act' } } };
   }
   forget() { this.shown = undefined; }
   // An aim followed, told in a line on the frame alone (EngineHost.perform); and, as any act done where the company

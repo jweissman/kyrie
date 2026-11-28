@@ -6,6 +6,8 @@ import type { Leaf } from '../presentation/fold';
 import { Attending } from '../ui/attention';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
+import { SpeechOwed } from '../presentation/speech-owed';
+import type { Owed } from '../presentation/speech-turns';
 
 // The place's question (the owner's playtest of 27 November, OR-1490: "one page, one menu, strict four"): what can be
 // done where the company stands, worked out once here for every client, in one menu from one source. Its first page is
@@ -31,7 +33,15 @@ export class PlaceQuestion {
   static readonly room = 4;
   static readonly yourself: Choice = { id: 'view:company', label: 'Your character', tone: 'company',
     command: 'view:company' };
-  static of(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page = 0):
+  // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
+  static of(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page = 0, owed?: Owed):
+    PlaceAsked | undefined {
+    const asked = this.asked(frame, page);
+    if (!asked || !owed || asked.page.at) { return asked; }
+    const at = asked.promoted;
+    return { ...asked, rows: [...asked.rows.slice(0, at), SpeechOwed.row(owed), ...asked.rows.slice(at)] };
+  }
+  private static asked(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page: number):
     PlaceAsked | undefined {
     const offer = frame.leaf.glance?.offer, menu = frame.menu;
     if (!offer || !menu || frame.combat) { return undefined; }

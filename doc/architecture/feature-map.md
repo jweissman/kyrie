@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 312 pins (281 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 865 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 315 pins (284 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 864 live rows, 291 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -64,7 +64,10 @@ page's colours and opportunities.)
 
 ### Conversation
 
-- **Conversation held to its focus** · 11 pins · 4 defects · 6 asks
+- **Conversation held to its focus** · 14 pins · 3 defects · 6 asks
+  - ✓ says three sentences of a long answer in the talk, and the rest as Rudd is asked to go on
+  - ✓ offers the asking at the place too, after the four, in the terminal as on the page
+  - ✓ tells what he does apart from what he says, a paragraph each
   - ✓ draws her topics alone, every one within reach over its pages, and her leave-taking on each
   - ✓ shows a short list whole, with nothing folded
   - ✓ shows three, folds the rest, and sets trading apart

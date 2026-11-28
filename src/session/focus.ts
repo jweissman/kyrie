@@ -1,13 +1,16 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Operator } from '../lang/index';
 import type { TalkLine } from '../frame/talk-lines';
+import type { Owed } from '../presentation/speech-turns';
 
 // What the company is attending to: the step the question is asked from (OR-1451, engine-focus.md §2). The place, or
 // someone talked with (the page of their replies shown, and whether their wares are open). The session's own, never a
 // world fact: no rule reads it and the Digest does not change with it. Examination, the map, the parts of a place and
 // the sheets come in their own steps (OR-1452 to OR-1454); a fight, creation and the ending are derived, never set.
 // At the place, the page of its rows shown past its four (the place's question, OR-1490), the first where none is said.
-export type Focus = { kind: 'place'; page?: number } | { kind: 'talk'; with: string; page: number; trading: boolean };
+// owed: what the one who last spoke has yet to say, past their turn (SpeechOwed: asked for by focus:on), at either.
+export type Focus = { kind: 'place'; page?: number; owed?: Owed }
+  | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed };
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
 // what turn the last thing was done in it; its lines, the text the player saw (narration is durable); the commands put
 // in it; heard, the commands that could be said before the last thing said (what is new since stands out); turned, the
@@ -21,7 +24,7 @@ export interface Conversation {
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).
 export type FocusCommand = { kind: 'place' } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
-  | { kind: 'trade'; open: boolean };
+  | { kind: 'trade'; open: boolean } | { kind: 'on' };
 
 export class Focusing {
   static readonly place: Focus = { kind: 'place' };
@@ -32,6 +35,7 @@ export class Focusing {
   static parse(command: string): FocusCommand | undefined {
     const [kind, arg] = command.slice(this.prefix.length).split(/:(.*)/s);
     if (kind === 'place') { return { kind: 'place' }; }
+    if (kind === 'on' && arg === undefined) { return { kind: 'on' }; }
     if (kind === 'talk' && arg) { return { kind: 'talk', with: arg }; }
     if (kind === 'page' && /^\d+$/.test(arg ?? '')) { return { kind: 'page', page: Number(arg) }; }
     if (kind === 'trade' && (arg === 'on' || arg === 'off')) { return { kind: 'trade', open: arg === 'on' }; }
@@ -100,8 +104,11 @@ export class Focusing {
         at: now, lines: [], asked: [], turned: at.turned, untold: { opening: true, exchange: false } } };
     }
     // At the place, its next page of rows (the place's question: OR-1490); the first is its own (no page said).
-    if (focus.kind === 'place' && c.kind === 'page') { return { focus: c.page ? { kind: 'place', page: c.page } : this.place }; }
-    if (focus.kind !== 'talk') { throw new Error('Trade is turned to only in a talk'); }
+    // What is owed of what was said is still to be asked for on any page (SpeechOwed).
+    if (focus.kind === 'place' && c.kind === 'page') {
+      return { focus: { kind: 'place', ...c.page ? { page: c.page } : {}, ...focus.owed ? { owed: focus.owed } : {} } };
+    }
+    if (focus.kind !== 'talk' || c.kind === 'on') { throw new Error('Trade is turned to only in a talk'); }
     return { focus: c.kind === 'page' ? { ...focus, page: c.page } : { ...focus, trading: c.open, page: 0 },
       ...at.conversation ? { conversation: at.conversation } : {} };
   }

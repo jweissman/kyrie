@@ -47,7 +47,7 @@ describe('a conversation kept with the game', () => {
     expect(Digest.of((host as unknown as { session: PlaySession }).session.campaign)).toBe(digest);
     const saved = await kept(host);
     expect(saved.version).toBe(2);
-    expect(saved.focus).toEqual({ kind: 'talk', with: person, page: 0, trading: false });
+    expect(saved.focus).toMatchObject({ kind: 'talk', with: person, page: 0, trading: false });
     expect(saved.transcript.steps.at(-1)?.command).toBe(`focus:talk:${person}`);
     // Reloaded: the same talk, the same lines, the same questions put.
     const again = new EngineHost(() => undefined);

@@ -13,6 +13,7 @@ import type { TalkLine } from './talk-lines';
 import type { Menu } from './menu-model';
 import type { Campaign } from '../campaign/campaign';
 import { PlayerFrame } from '../presentation/player-frame';
+import { SpeechOwed } from '../presentation/speech-owed';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
 
@@ -28,6 +29,8 @@ export interface Question { focus: Focus; talk?: TalkAsked; place?: PlaceAsked }
 // fold of (marks: the rows' by id; a reply asked already bears nothing, as the frame's marks hold it).
 export interface TalkAsked {
   talk: Talk; lines: TalkLine[]; trading: boolean;
+  // Asking them to go on, where they have more to say than their turn said (SpeechOwed): first of the rows.
+  owed?: Choice;
   // The ids of what has been asked in it, and of what the last answer opened.
   asked: string[]; opened: string[];
   answers: Choice[]; shown: (Choice | 'trade')[]; page: { at: number; of: number }; trades: boolean;
@@ -81,11 +84,15 @@ export class TalkQuestion {
     const focused = TalkFocus.of(rest, { ...led ? { led } : {}, marked, ...heard ? { heard } : {}, asked,
       weighty: screen.weighty ?? [], paying: screen.paying ?? [] });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
+    // Asking them to go on stands over the page, as the leave does, taking no room of it: what is had of them on each
+    // page stays as it was while they finish.
+    const on = focus.owed?.with === who ? SpeechOwed.row(focus.owed) : undefined;
     const room = 3 - focused.answers.length;
     const paged = Paging.of([...focused.salient, ...trades ? ['trade' as const] : [], ...focused.more], room, focus.page);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
     const replies = this.replies(g, talk, screen.paying ?? [], asked);
-    const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, asked, opened: [...focused.opened],
+    const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
+      opened: [...focused.opened],
       answers: focused.answers, shown: paged.shown, page: { at: paged.at, of: paged.pages }, trades, sales, services,
       wares, short: counter?.short ?? [], buys: counter?.buys ?? [] };
     const rows = (focus.trading ? this.trading(out) : this.talking(out, focused.salient, focused.more)).map(row => {
@@ -101,7 +108,7 @@ export class TalkQuestion {
     const next = q.page.of > 1 ? [{ id: this.more, tone: 'person' as const, command: `focus:page:${q.page.at + 1}`,
       label: [...salient, ...more].every(c => this.spent(q.asked, c)) ? 'Ask again…' : 'Something else…',
       note: `${q.page.at + 1} of ${q.page.of}` }] : [];
-    return [...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
+    return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
       command: 'focus:trade:on' } : c), q.talk.leave, ...next];
   }
   // Trading: what they would buy of the company's, each thing on their counter that can be bought (a row for each of

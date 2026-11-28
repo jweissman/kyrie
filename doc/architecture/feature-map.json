@@ -102,6 +102,7 @@
        "feature": "talk",
        "pins": [
         "Interface › A conversation held to its focus",
+        "Interface › Speech said in turns",
         "what is said, as attention holds it"
        ],
        "default": true

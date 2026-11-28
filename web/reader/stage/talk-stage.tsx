@@ -59,7 +59,9 @@ export class TalkStage {
     const gilded = Guidance.shown(app);
     const spent = (c: Choice) => q.asked.includes(c.id) || /_again(\(|$)/.test(c.command ?? '');
     const drawn = (c: Choice) => q.marks[c.id] ?? [], row = (id: string) => q.rows.find(r => r.id === id);
-    const opened = new Set(q.opened), a = q.answers.length, trade = row(TalkQuestion.trade), more = row(TalkQuestion.more);
+    // Asking them to go on, where their turn left more to say (SpeechOwed), is the first row, before any answer.
+    const o = q.owed ? 1 : 0, opened = new Set(q.opened), a = o + q.answers.length, trade = row(TalkQuestion.trade);
+    const more = row(TalkQuestion.more);
     const back = row(TalkQuestion.back);
     // Four acts in view (the owner's ruling 2): taking your leave always, and in the three rows before it any answer
     // owed, then what can be said and Trade, a page at a time; each row's key is its place, 1 to 4.
@@ -77,9 +79,11 @@ export class TalkStage {
                 {who.recruit && <TalkStage.Recruit recruit={who.recruit} coin={frame.screen.purse.coin} />}
                 {/* A question put to the company is answered first, by its answers (Low Water's 5, the Liberty of the
                     Ice's 10: three answers to Callow's question had stood among the rest, as topics). */}
+                {q.owed && <ol className="replies owed" aria-label="Hear them out"><TalkStage.Reply choice={q.owed}
+                  draw={draw} number={1} /></ol>}
                 {q.answers.length > 0 && <><p className="answering">Your answer</p>
                   <ol className="replies answers" aria-label="Your answer">{q.answers.map((c, i) => <TalkStage.Reply
-                    key={c.id} choice={c} draw={draw} number={i + 1} leaves={drawn(c)} gilded={gilded}
+                    key={c.id} choice={c} draw={draw} number={o + i + 1} leaves={drawn(c)} gilded={gilded}
                     depth={q.depths?.[c.id]} />)}</ol></>}
                 {/* Trade in the aim's gold where what the aim asks of them is had in trade (a sale, to the debtor home
                     with what would fetch coin: Mission 20). */}

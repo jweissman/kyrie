@@ -31,6 +31,7 @@ import { Itineraries } from '../ui/itinerary';
 import { RunnerTalks } from './runner-talks';
 import { MenuTree } from '../frame/menu-tree';
 import { PlaceQuestion } from '../frame/place-question';
+import { SpeechOwed } from '../presentation/speech-owed';
 import { QuestionAsked } from '../frame/question-asked';
 import type { Question } from '../frame/talk-question';
 import { PackSaid } from '../presentation/pack-said';
@@ -201,6 +202,12 @@ export class Runner {
     // (The first page's four are the glance's offer, the runner's primary already: test/small/one-projection.)
     const paged = !asked && question?.place?.page.at ? RunnerTalks.placed(question.place, flat) : undefined;
     const shown = new Set(paged?.map(o => o.id) ?? []);
+    // Asking the one who last spoke to go on, after the four, as the page and the terminal draw it (SpeechOwed).
+    const on = !asked && !paged && question?.place?.rows.find(r => r.id === SpeechOwed.id);
+    if (on && on.command) {
+      made.offer.primary = [...made.offer.primary, { id: on.command, label: on.label, type: 'talk', marks: [],
+        does: on.command, aspects: [] }];
+    }
     const out = asked ? { ...made, offer: { primary: asked, rest: [] }, under: [...made.offer.primary,
       ...made.offer.rest, ...made.under] } : paged ? { ...made, offer: { ...made.offer, primary: paged,
       rest: [...made.offer.primary, ...made.offer.rest].filter(o => !shown.has(o.id)), ...this.paging(question) } }
@@ -413,8 +420,11 @@ export class Runner {
   // A command of the focus (focus:…: turned to someone, a page of the talk, its wares): the session's own, no time.
   // Turned to someone, as the page opens the talk: who is spoken to and what can be seen of them now, with what can
   // be said to them, not the place again ("Talk to the factor" had told the green whole: cold play 4, CL-49).
+  // Asked to go on, what is said next is the scene's telling (SpeechOwed).
   private async focused(command: string): Promise<Said | { error: string }> {
-    try { await this.session.leg(command); } catch (e) { return { error: `not offered: ${command}: ${e instanceof Error ? e.message : String(e)}` }; }
+    let spoken: string | undefined;
+    try { spoken = (await this.session.leg(command)).response; } catch (e) { return { error: `not offered: ${command}: ${e instanceof Error ? e.message : String(e)}` }; }
+    if (spoken) { const s = this.said('act'), l = [Typography.plain(spoken)]; return { ...s, moment: 'outcome', scene: { lines: l, prose: l } }; }
     const said = this.said('look'), who = this.with, screen = this.standing.screen;
     const p = who && command.startsWith('focus:talk:') ? screen.people.find(x => x.id === who) : undefined;
     if (!p) { return { ...said, moment: 'inspect' }; }

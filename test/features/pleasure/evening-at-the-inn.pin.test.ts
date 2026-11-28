@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { GeneratedWorld } from '../../support/generated';
+import { RunnerFind } from '../../support/runner-find';
 
 // Fun Fridays (doc/design/fun-fridays.md): an evening at the Stone Horn's taproom in Porthalen, played through the
 // runner as the ordinary rows offer it (data/goings-on/iscoed-evening). Hywel Delyn plays the crwth of an evening;
@@ -16,7 +17,8 @@ class Evening {
   static async ask(r: Runner, act: string): Promise<Said> {
     const s = await r.ask(JSON.stringify({ act }));
     if ('error' in s) { throw new Error(s.error); }
-    return s;
+    // Heard out, as a player who asks the speaker to go on (SpeechOwed, OR-2103).
+    return RunnerFind.heard(r, s);
   }
   // By its words, as a player picks it; turned to the one it is said to first where it is held in their talk.
   static async take(r: Runner, label: RegExp, who?: string): Promise<Said> {
