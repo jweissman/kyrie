@@ -1,3 +1,7 @@
 Module fantasy_rules "Fantasy ability verbs" {
   Verb teach(spell: ability, target: member) "Teach {spell} to {target}" lowers to Assert learned(target, spell).
+  // A verb of the kernel's tried on what an ability is aimed at, or on the place it is used in (Knock: "Try opening on
+  // it."): tried, for the world's rules for the verb to answer (data/rules/probing.kyr).
+  Verb try_on(act: verb, target: entity) "Try {act} on {target}" lowers to Assert tried(target, act).
+  Verb try_here(act: verb, site: place) "Try {act} {site}" lowers to Assert tried(site, act).
 }

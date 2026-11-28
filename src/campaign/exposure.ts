@@ -3,7 +3,7 @@ import { ModuleWriter } from '../lang/module-writer';
 import { EffectShadows } from '../ports/effects';
 import type { World } from '../lang/world';
 import type { Change, Module, Operator } from '../lang/module';
-import type { ArenaAbility } from '../lang';
+import type { ArenaAbility, Effect } from '../lang';
 import type { CombatEvent } from '../model';
 
 // An element let loose lets it loose in the place where it happens: a fire breath fills the room with fire, not just
@@ -61,19 +61,24 @@ export class Exposure {
     }
     return changes;
   }
-  // A verb an ability tries (`Try opening on it.`), on what its act names or on the place: tried, for the world's rules
-  // for the verb to answer (the opening rule, data/rules/probing.kyr).
+  // What an ability's declared verbs write of the world, aimed at what its act names (it) or at the place (here):
+  // a verb tried (`Try opening on it.`: tried(door, opening)), for the world's rules for it to answer (the opening
+  // rule, data/rules/probing.kyr). Read by the change each lowers to (OR-1332), never by its word.
   private static tries(world: World, at: { place: string; target?: string; abilities: ArenaAbility[] }): Change[] {
-    const call = ModuleWriter.call.bind(ModuleWriter);
     return at.abilities.flatMap(a => a.effects.flatMap(e => {
-      const on = e.kind !== 'try' ? undefined : e.target === 'here' ? at.place : e.target === 'it' ? at.target : undefined;
-      return on && e.kind === 'try' && !world.test(call('tried', on, e.verb)) ? [{ kind: 'assert' as const,
-        call: call('tried', on, e.verb) }] : [];
+      const change = EffectShadows.lowered(e, { here: at.place, ...at.target ? { it: at.target } : {} });
+      return change?.kind === 'assert' && world.relates(change.call.name) && !world.test(change.call) ? [change] : [];
     }));
   }
   private static verbs(world: World, element: string): string[] {
     return world.relates('elementVerb') ? world.related('elementVerb').filter(r => r.args[0] === element)
       .map(r => r.args[1]!) : [];
+  }
+  // The verb an effect tries on what it is cast at, by the change it lowers to (tried(it, opening)).
+  static tried(effect: Effect): string | undefined {
+    const change = effect.lowering;
+    return effect.target === 'it' && change?.kind === 'assert' && change.call.name === 'tried'
+      ? change.call.args[1] : undefined;
   }
   // Each spell with a harm that lets loose an element a try answers, or that tries a verb on what it is cast at (Knock:
   // `Try opening on it.`), and the try (`looses(ability, verb)`): what may be cast at a thing between fights
@@ -87,8 +92,8 @@ export class Exposure {
     }
     const known = new Set(module.entities.filter(x => x.type === 'verb').map(x => x.id));
     return Content.abilities.filter(a => !!a.spell).flatMap(a => [...new Set([...this.elements(a, module)
-      .flatMap(e => verbs.get(e) ?? []), ...a.effects.flatMap(e => e.kind === 'try' && e.target === 'it'
-      && known.has(e.verb) ? [e.verb] : [])])].map(verb => ({ kind: 'assert' as const,
+      .flatMap(e => verbs.get(e) ?? []), ...a.effects.flatMap(e => Exposure.tried(e) ?? [])
+      .filter(verb => known.has(verb))])].map(verb => ({ kind: 'assert' as const,
       call: ModuleWriter.call('looses', a.id, verb) })));
   }
 }

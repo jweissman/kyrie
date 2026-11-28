@@ -1,5 +1,5 @@
 import { Installed } from './installed';
-import type { Change, VerbResolver, World } from '../lang';
+import type { Change, Effect, VerbResolver, World } from '../lang';
 
 // What an ability's effects mean for the world they land in, through the rules domain a setting installs (the world
 // shadow: doc/design/research-abilities-and-the-world-2026-11-26.md §3.1, §3.4; OR-1100): the kernel's element a kind
@@ -22,4 +22,12 @@ export class EffectShadows {
     return Installed.current().effects?.lower?.(ability, at) ?? [];
   }
   static verb(): VerbResolver | undefined { return Installed.current().effects?.verb; }
+  // What an effect said by a declared verb writes of the world (its lowering: OR-1332), its target role bound to what
+  // the role denotes where it is read: `tried(it, opening)` cast at the linen is `tried(linen, opening)`. Nothing
+  // where the role denotes nothing there, or no declared verb said it: a reader reads the change, never the word.
+  static lowered(effect: Effect, roles: Partial<Record<Effect['target'], string>>): Change | undefined {
+    const change = effect.lowering, bound = roles[effect.target];
+    if (!change || bound === undefined) { return undefined; }
+    return { ...change, call: { ...change.call, args: change.call.args.map(a => a === effect.target ? bound : a) } };
+  }
 }

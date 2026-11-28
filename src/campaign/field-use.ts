@@ -17,6 +17,7 @@ import { AbilityUse } from '../ability-use';
 import { Expressions } from '../expressions';
 import { RandomStreams } from '../random-streams';
 import { QuietWatches } from './quiet-watches';
+import { Exposure } from './exposure';
 import type { CreatureStore } from '../creature-store';
 import type { CombatEvent, Fighter } from '../model';
 import type { ArenaAbility } from '../lang/parse';
@@ -268,7 +269,7 @@ export class FieldUse {
   static looses(id: string): boolean {
     const ability = Content.abilities.find(a => a.id === id);
     return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage' && !!EffectShadows.element(e.damageType))
-      || (e.kind === 'try' && e.target === 'it'));
+      || Exposure.tried(e) !== undefined);
   }
   // A spell let loose at a thing between fights (OR-1100): by a named caster who knows it and can cast it now, for the
   // slot it costs in a fight, touching no one; what it lets loose is the world's (Exposure, after the command).

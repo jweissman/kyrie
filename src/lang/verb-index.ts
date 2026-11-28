@@ -65,9 +65,9 @@ export class VerbIndex {
       throw new Error(`Invalid phrase slots in verb ${verb.name}`);
     }
     const kinds = verb.parameters.map(parameter => {
-      const kind = symbols.resolve(declaration.unit, parameter.type, 'kind');
-      if (kind.status !== 'bound') { throw new Error(`Unbound operand kind ${parameter.type} in verb ${verb.name}`); }
-      return kind.to.id;
+      const kind = VerbIndex.kind(symbols, declaration.unit, parameter.type);
+      if (!kind) { throw new Error(`Unbound operand kind ${parameter.type} in verb ${verb.name}`); }
+      return kind;
     });
     const pattern = { declaration, verb, relation: binding.to, expression: new RegExp(`^${expression}$`, 'u'),
       slots, forms, kinds };
@@ -85,8 +85,8 @@ export class VerbIndex {
     }
     const types = new Map<string, VerbOperand>();
     for (const parameter of verb.parameters) {
-      const binding = symbols.resolve(declaration.unit, parameter.type, 'kind');
-      const syntax = binding.status === 'bound' && operands.get(binding.to.id);
+      const kind = VerbIndex.kind(symbols, declaration.unit, parameter.type);
+      const syntax = kind && operands.get(kind);
       if (!syntax || (syntax.kind === 'choice' && !syntax.values.length)) {
         throw new Error(`Unsupported operand kind ${parameter.type} in verb ${verb.name}`);
       }
@@ -94,10 +94,9 @@ export class VerbIndex {
     }
     call.args.forEach((arg, i) => {
       const parameter = verb.parameters.find(p => p.name === arg), wanted = relation.types?.[i];
-      const actual = parameter && symbols.resolve(declaration.unit, parameter.type, 'kind');
-      const expected = wanted && symbols.resolve(relation.unit, wanted, 'kind');
-      if (!actual || actual.status !== 'bound' || !expected || expected.status !== 'bound'
-        || actual.to.id !== expected.to.id) {
+      const actual = parameter && VerbIndex.kind(symbols, declaration.unit, parameter.type);
+      const expected = wanted && VerbIndex.kind(symbols, relation.unit, wanted);
+      if (!actual || !expected || (expected !== VerbIndex.top && actual !== expected)) {
         throw new Error(`Incompatible lowering argument ${arg} in verb ${verb.name}`);
       }
     });
@@ -123,6 +122,14 @@ export class VerbIndex {
   private static overlaps(a: Pattern, b: Pattern): boolean {
     return a.forms.some(left => b.forms.some(right => left.length === right.length
       && left.every((word, i) => word === null || right[i] === null || word === right[i])));
+  }
+  // A kind by its declaration's identity, or the language's own top kind, which every kind is (an entity: a place, a
+  // thing, a person), so that a relation of any entity (tried(entity, verb)) takes an operand of any declared kind.
+  static readonly top = 'entity';
+  private static kind(symbols: SymbolTable, unit: string, name: string): string | undefined {
+    if (name === VerbIndex.top) { return VerbIndex.top; }
+    const binding = symbols.resolve(unit, name, 'kind');
+    return binding.status === 'bound' ? binding.to.id : undefined;
   }
   private static escape(text: string): string { return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 }

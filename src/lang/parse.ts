@@ -35,14 +35,15 @@ type EffectBody =
   | { kind: 'remove'; status: string; target: Target; pattern?: string }
   | { kind: 'kill'; target: Target }
   | { kind: 'gain'; amount: Amount; resource: Resource; target: Target }
-  | { kind: 'learn'; ability: string; target: Target; lowering?: Extract<Change, { kind: 'assert' }> }
+  | { kind: 'learn'; ability: string; target: Target }
   // Orsino's summon: amount creatures (one when unstated) of the named species, or drawn from those `from` names, or
   // from the summoner's ancestry's companions; made at a level (first when unstated). The summoner owns them.
   | { kind: 'summon'; creature: string; target: Target; from?: string[]; byAncestry?: Record<string, string[]>;
     amount?: Amount; level?: number }
   | { kind: 'travel'; location: string; target: 'self' }
-  // A verb of the kernel's (data/rules/probing.kyr: burning, opening, lighting…) tried on what it is aimed at, lowered
-  // to `tried(target, verb)`; what follows is the world's rules for the verb, never the ability's (L2, §3.3).
+  // A verb of the kernel's (data/rules/probing.kyr: burning, opening, lighting…) tried on what it is aimed at, or on
+  // the place ("Try opening on it.", "Try lighting here."): declared by the fantasy rules (data/rules/fantasy.kyr),
+  // lowered to `tried(target, verb)`; what follows is the world's rules for the verb, never the ability's (L2, §3.3).
   | { kind: 'try'; verb: string; target: Target };
 // A save names either an attribute (a Kyr attribute save) or an Orsino save category such as breath or will.
 // again: what it lays is saved against again on each turn its holder loses to it (see ShakingOff). lesser: a success
@@ -57,7 +58,10 @@ export type Save = { stat?: string; kind?: string; difficulty: Amount; success?:
 // only on one a touch attack lands on, melee or ranged, rolled before it (the SRD's touch spells: see Touch).
 // triggers: false, its harm's kind sets off none of the conditions that kind triggers (Orsino's acid burn), as the
 // SRD's harm does not.
+// lowering: the world change a declared verb lowers to (OR-1332), its target still the role word it was aimed at
+// (`tried(it, opening)`), which each reader binds in its own context: what the forecast and the world read of it.
 export type Effect = EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string;
+  lowering?: Change;
   count?: Amount; hitDice?: number; chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';
   triggers?: false };
 export interface ArenaAbility {
@@ -107,8 +111,6 @@ export class AbilityParser {
     Summon: AbilityParser.Summon,
     Travel: AbilityParser.Travel,
     Cast: AbilityParser.Cast,
-    Try_on: AbilityParser.TryOn,
-    Try_here: AbilityParser.TryHere,
     VerbCall: AbilityParser.VerbCall,
     expression: AbilityParser.expression,
     integer: AbilityParser.integer,
@@ -221,13 +223,6 @@ export class AbilityParser {
   // Another ability performed at no cost (a scroll of fireball read, a wand of magic missile pointed).
   static Cast(_cast: ohm.Node, ability: ohm.Node, _on: ohm.Node, target: ohm.Node): Effect {
     return { kind: 'cast', ability: ability.sourceString, target: target.sourceString as Target };
-  }
-  // "Try opening on it.", "Try lighting here.": a verb tried on a target, or on the place.
-  static TryOn(_try: ohm.Node, verb: ohm.Node, _on: ohm.Node, target: ohm.Node): Effect {
-    return { kind: 'try', verb: verb.sourceString, target: target.sourceString as Target };
-  }
-  static TryHere(_try: ohm.Node, verb: ohm.Node, _here: ohm.Node): Effect {
-    return { kind: 'try', verb: verb.sourceString, target: 'here' };
   }
   static VerbCall(this: ohm.Node, _head: ohm.Node, _words: ohm.Node): UnboundVerb {
     const at = this.source.getLineAndColumn();
