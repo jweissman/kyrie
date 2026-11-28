@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Itineraries } from '../../src/ui/itinerary';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Journeys led with what the company pursues (TP-06: the a1 camp had offered 36 set-outs by distance alone): toward
 // an aim held or followed first, though another told-of place is nearer; then the rest, nearest first.
 const country = (aimed: boolean) => `
@@ -20,7 +23,7 @@ const country = (aimed: boolean) => `
 describe('journeys', () => {
   it('lead with the aim, though another is nearer, and are otherwise nearest first', async () => {
     const order = async (aimed: boolean) => {
-      const t = await Tiny.start(country(aimed));
+      const t = await start(country(aimed));
       return Itineraries.destinations(t.campaign).map(d => d.name);
     };
     expect(await order(false)).toEqual(['the near barrow', 'the far tower']);

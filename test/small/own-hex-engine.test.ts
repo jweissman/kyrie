@@ -5,6 +5,9 @@ import { Itineraries } from '../../src/ui/itinerary';
 import { Serve } from '../../src/cli/serve';
 import { MapView } from '../../web/reader/map-view';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // What the map may set out for across the country is the engine's to say (LandCrossing; M21's playability list,
 // PL-18), and every client offers the same: the page's map, `serve`'s view, the terminal's list (see Terminal). A
 // place in the company's own hex never (E155: the circus ground behind Hythe had been walked to across the fen about
@@ -31,7 +34,7 @@ const chart = { width: 3, height: 1, cover: '...', rivers: [], roads: {}, parts:
 
 describe('the map\'s way across the country', () => {
   it('is the engine\'s, never to a place in the company\'s own hex, and the same for every client', async () => {
-    const t = await Tiny.start(fen, { chart });
+    const t = await start(fen, { chart });
     // The map's screen, charted as the page's frame is (Itineraries.charted).
     const screen = Itineraries.charted(t.campaign, t.screen), offers = LandCrossing.offers(screen);
     expect(offers.map(o => o.id)).toEqual(['t__barrow']);

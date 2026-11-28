@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Doable } from '../../src/presentation/doable';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Someone not yet met, led with for the question inside their talk, is led as talking to them, the question after it
 // (the lead's ruling on cold play 4's CL-45 and cold play 5's CL-36: "Ask the factor about the king-barrow", led on
 // the landing before anyone had said who the factor was; Gek asked before she was met). The blue pip and the question
@@ -22,7 +25,7 @@ const talk = (t: Tiny) => Doable.of(t.glance, t.screen).find(r => r.id === t.gla
   .find(a => a.subject === 't__carter')?.choice);
 describe('a question led to someone not yet met', () => {
   it('is called talking to them, the question after it; blue still on him and on the question', async () => {
-    const t = await Tiny.start(verge), row = talk(t)!;
+    const t = await start(verge), row = talk(t)!;
     expect(row.led).toBe(true);
     expect(row.for).toBe('t__ask_mill');
     expect(row.called).toBe('Talk to the wagoner — ask about the mill');
@@ -32,7 +35,7 @@ describe('a question led to someone not yet met', () => {
   });
   // Once met, called by the question (MT-18: the engine had said nothing of it, the runner the question).
   it('is the question itself once he has been met', async () => {
-    const t = await Tiny.start(verge);
+    const t = await start(verge);
     await t.perform('t__ask_road');
     expect(talk(t)?.for).toBe('t__ask_mill');
     expect(talk(t)?.called).toMatch(/^Ask .+ about the mill$/);

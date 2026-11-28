@@ -3,6 +3,9 @@ import { Likenesses } from '../../src/presentation/likenesses';
 import type { Promoted } from '../../src/presentation/glance-types';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // What each likeness is drawn with, said by the engine (M21's PL-32): at Merscstede the glance had Lindal's talk as
 // the sealed letter's next step, gold and teaching, and the page aggregated both into a ring that read blue. The aim's
 // next step is the undertaking alone; anyone else, the aspects of what is led with about them together.
@@ -17,7 +20,7 @@ describe('the likenesses', () => {
       eldon: { aspects: ['payoff', 'knowledge'] }, cora: { aspects: [] } });
   });
   it('are on the glance the page is given', async () => {
-    const t = await Tiny.start(`
+    const t = await start(`
       Place yard "the yard" is room at 0, 0 outdoors.
       Company party "You" of 1 at yard.
       Person mother "your mother" at yard { Role "your mother". Peaceable. Pronouns she. }

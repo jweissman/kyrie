@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // A kind with Hit Dice is met with their listed average however a world asks for it (the SRD adaptation briefing,
 // §1: a fixture makes the monster through every path and its hit points do not change with encounter rank). The
 // unicorn is 4d10+20, forty-two: written into a module at the fifth level, and fought, it is forty-two in the world and
@@ -16,7 +19,7 @@ describe('a unicorn met in a glade', () => {
     // A third-level warrior seldom gets past a unicorn's guard: over a few fights, the first blow that lands.
     let first: { hp: number; amount: number } | undefined;
     for (let n = 0; n < 12 && !first; n++) {
-      const t = await Tiny.start(glade, { seed: `g${n}`,
+      const t = await start(glade, { seed: `g${n}`,
         party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level: 3 }] });
       expect(t.campaign.readout.creatures.find(c => c.raceId === 'unicorn')!.base.maxHp).toBe(42);
       const leg = await t.session.leg(t.journey.choices().find(c => /^attack\(/.test(c.command))!.command);

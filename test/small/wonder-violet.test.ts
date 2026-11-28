@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // A wonder (a marvel, `Marvel.`, met by a change) is drawn violet, the atlas's uncanny (the owner, 15 November: "there
 // are basically no wonders"): the act that meets it carries the wonder aspect, and the aspect's promise
 // (RunnerFidelity: it brings its change) holds. (This had pinned the producer as the thing's `wonder_…` id, which only
@@ -19,7 +22,7 @@ const glade = `
 
 describe('a wonder', () => {
   it('is led with its violet aspect, until it is met', async () => {
-    const t = await Tiny.start(glade);
+    const t = await start(glade);
     const act = t.leaf.glance?.acts.find(a => /standing stone/.test(a.label));
     expect(act).toBeDefined();
     expect(act!.aspects).toContain('wonder');

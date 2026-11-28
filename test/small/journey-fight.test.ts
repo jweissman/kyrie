@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { Tactics } from '../../src/tactics';
 import type { Battle } from '../../src/battle';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
+
 // A fight met on a journey is the player's to fight: a journey (travel:) had handed each leg to the automatic
 // controller, so Wynn struck at Tenebraetumulo's door and the fight was won with no choice put (M21's playability
 // list, PL-02). A verge, and rats on the green that go for whoever comes there.
@@ -22,7 +25,7 @@ class Player {
 }
 describe('a journey that ends in a fight', () => {
   it('puts the fight to the controller the journey was set out with', async () => {
-    const t = await Tiny.start(byre);
+    const t = await start(byre);
     const event = await t.session.leg('travel:t__green', Player.fight.bind(Player));
     expect(t.session.journeyed?.legs.map(l => l.said)).toEqual(['Take the lane to the green']);
     expect(event.combat.some(e => e.type === 'end')).toBe(true);

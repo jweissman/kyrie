@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import type { CreatureStore } from '../../src/creature-store';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // A band is as many of it as still stand: three cave spiders are here, and down to the last of them it is one, "the
 // last of the cave spiders is here", where review A had "a cave spiders… is here" (T24-17).
 const den = `
@@ -16,7 +19,7 @@ const slay = (t: Tiny, id: string) => {
 
 describe('a band down to its last', () => {
   it('is told as many while many stand, and as one, the last of them, when one does', async () => {
-    const t = await Tiny.start(den);
+    const t = await start(den);
     expect(t.screen.people.find(p => p.id === 't__spiders')?.many).toBe(true);
     expect(t.leaf.presence).toContain('Cave spiders are here.');
     t.campaign.readout.inhabitants['t__spiders']!.slice(0, 2).forEach(id => slay(t, id));

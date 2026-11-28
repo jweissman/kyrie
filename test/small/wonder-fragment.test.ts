@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { ModuleWriter } from '../../src/lang/module-writer';
 import { RegionMarvels } from '../../src/world/region-marvels';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // A wonder within a work or a deep site carries a fragment of the country's history (the sites commission, item 3):
 // met, it tells how its makers ended, once, and the company keeps it; with who the makers were known besides, the
 // country's inference (RegionWorks.facts: makers and their fate point to the great work) completes. Never met, nothing
@@ -26,7 +29,7 @@ ${lines}
 const knows = (t: Tiny, fact: string) => t.world.test(ModuleWriter.call('knows', 'party', `t__${fact}`));
 describe('a wonder that carries a fragment', () => {
   it('tells how its makers ended once it is met, keeps it, and the inference completes', async () => {
-    const t = await Tiny.start(hall);
+    const t = await start(hall);
     expect(knows(t, 'history_bone_fate')).toBe(false);
     const meet = t.journey.choices().find(c => c.command.includes('_meet'))!;
     const told = await t.journey.perform(meet.command, meet.label);
@@ -35,7 +38,7 @@ describe('a wonder that carries a fragment', () => {
     expect(knows(t, 'great_found')).toBe(true);
   });
   it('teaches nothing to a company that never meets it', async () => {
-    const t = await Tiny.start(hall);
+    const t = await start(hall);
     await t.play('=+6');
     expect(knows(t, 'history_bone_fate')).toBe(false);
     expect(knows(t, 'great_found')).toBe(false);

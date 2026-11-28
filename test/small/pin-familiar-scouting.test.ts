@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // A Paragon pin (doc/architecture/mission-21/paragon-pins.md), kept failing: familiar scouting. A mage's owl is sent
 // over the wall into the yard the company cannot see into, and comes back knowing who stands there; the company
 // then knows it too. Today nothing sends a companion apart from the company, nor lets one perceive or learn alone,
@@ -21,7 +24,7 @@ const keep = `
   Observe yard_sentry at yard when at(sentry, yard) "A sentry with a crossbow stands in the yard." teaches sentry_seen.`;
 describe('familiar scouting', () => {
   it.failing('sends the owl over the wall, and learns from it who stands in the yard', async () => {
-    const t = await Tiny.start(keep, { party: [{ name: 'Aud', raceId: 'human', classId: 'mage' }] });
+    const t = await start(keep, { party: [{ name: 'Aud', raceId: 'human', classId: 'mage' }] });
     expect(t.journey.holds('knows', 'party', 't__sentry_seen')).toBe(false);
     // The missing act: nothing sends a companion somewhere the company does not go.
     await t.play('Send Hob .*yard');

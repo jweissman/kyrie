@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { CreatureStore } from '../../src/creature-store';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // Waiting mends no one, and the waits say so where they are offered (FH-14: waiting healed nothing, and nothing said
 // it would not); rest is what mends (care.kyr's own Description says what).
 const yard = `
@@ -10,7 +13,7 @@ const yard = `
   Company party "You" of 1 at yard.`;
 describe('a wait', () => {
   it('says it mends no wound, and mends none', async () => {
-    const t = await Tiny.start(yard, { party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
+    const t = await start(yard, { party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
     const waits = PlayerView.choices(t.campaign)
       .filter(r => /^wait(_hour|_watch)?$/.test(r.action.schema ?? r.action.id));
     expect(waits.length).toBe(3);

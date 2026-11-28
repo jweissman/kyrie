@@ -4,6 +4,9 @@ import { Outcome } from '../../../src/presentation/outcome';
 import { SceneModel } from '../../../src/ui/scene';
 import { Attending } from '../../../src/ui/attention';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
+
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › What an act would teach (OR-206, BRIEF
 // §5A: one Outcome per drawn row, its first slice): an act is blue for knowledge exactly when the company would know
 // something after it that it does not now, read once from the act (its effects applied, the world's teaching read
@@ -35,7 +38,7 @@ const stall = `
   Goal false.`;
 describe('Interface › What an act would teach', () => {
   it('is blue where the company would know something after it, and what it said is what is learned', async () => {
-    const t = await Tiny.start(stall), c = t.campaign;
+    const t = await start(stall), c = t.campaign;
     const op = (re: RegExp) => c.offered().find(o => re.test(o.id))!;
     const predicted = Object.fromEntries(['mend', 'weather', 'name'].map(k => [k,
       Outcome.taught(c.module, c.world, op(new RegExp(`^t__${k}`)), 'party')]));

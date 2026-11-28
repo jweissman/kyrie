@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['dominion', 'belongings', 'growing'], ...options });
+
 // A place the aim followed names, been to already, is the aim's only while something there would bring the aim about
 // with what the company has; otherwise the gold is on the next lead, an act that tells where what the aim waits on is
 // to be had (review-mitigations U1, the lead's ruling of 13 November; M21's playability list, PL-13). On Gothgiba's
@@ -36,7 +39,7 @@ const fever = `
 
 describe('gold on the next lead', () => {
   it('is on the question that tells where what the aim waits on grows, not on the way back to its place', async () => {
-    const t = await Tiny.start(fever);
+    const t = await start(fever);
     await t.follow('fever').play('To the waterside at Hythe');
     const gold = t.glance.acts.filter(a => a.continues);
     expect(gold.map(a => a.subject)).toEqual(['t__waterman']);

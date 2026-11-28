@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['care', 'belongings'], ...options });
+
 // Whoever needs care is hurt, or under something that does them harm; a torch's light is no wound. Lighting a torch in
 // the corn-store cellar, Odo had "bound the hurt fast and badly" of a company at full strength (round 12, A, T40; M21's
 // playability list, PL-09): needsCare had held of any condition at all, and "Torchlit" is one.
@@ -21,7 +24,7 @@ class Kept {
 }
 describe('who needs care', () => {
   it('is not whoever has lit a torch', async () => {
-    const t = await Tiny.start(cellar);
+    const t = await start(cellar);
     await t.perform('light_item(t__party_1__torch)');
     expect(t.screen.party[0]!.boons?.some(b => /Torchlit/.test(b))).toBe(true);
     expect(t.world.related('needsCare')).toEqual([]);
@@ -30,7 +33,7 @@ describe('who needs care', () => {
   // A game kept by an earlier build, which held that the torch-bearer needed care, resumes and is brought up to date;
   // any other difference between its facts and its creatures is still refused.
   it('brings up to date a save that held a lit torch as needing care, and refuses any other difference', async () => {
-    const t = await Tiny.start(cellar);
+    const t = await start(cellar);
     await t.perform('light_item(t__party_1__torch)');
     const kept = t.session.checkpoint(), member = t.world.related('memberOf')[0]!.args[0]!;
     const resumed = PlaySession.resume(Kept.forged(kept, r => r.push({ kind: 'call', name: 'needsCare', args: [member] })));

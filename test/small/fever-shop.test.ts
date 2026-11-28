@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'services'], ...options });
+
 // Where what the aim waits on someone keeping is sold in the town, the shop is the aim's way, and buying it its step,
 // once nobody of the company carries any (M21's playability list, PL-28): at Newmeet the fevered child's mother, asked,
 // said the herb-wife had nothing left, and nothing was gold, with herbs on Falkor's shelves a door off the
@@ -22,7 +25,7 @@ const fever = `
 
 describe('the fever\'s gold, with herbs sold in the town', () => {
   it('goes to the shop, buys the herbs, and brings them to the mother', async () => {
-    const t = await Tiny.start(fever);
+    const t = await start(fever);
     t.follow('fever');
     expect(t.gold.map(a => a.label)).toContain('To the herb-shop');
     await t.play('To the herb-shop');

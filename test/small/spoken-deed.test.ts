@@ -4,6 +4,9 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { SceneModel } from '../../src/ui/scene';
 import { Attending } from '../../src/ui/attention';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // An act someone speaks (Speaker) that is not a Topic is done, not said: it stands beside talking to them, not inside
 // the talk. Letting a boat through the sea-gate, as its boatman asks, had been had only by talking to him (cold play
 // 6's sea-gate, CL-54); a question to him stays in the talk.
@@ -28,7 +31,7 @@ const verge = `
   Goal false.`;
 describe('an act someone speaks', () => {
   it('stands beside talking to them, and a question to them is in the talk', async () => {
-    const t = await Tiny.start(verge);
+    const t = await start(verge);
     const carter = Attending.place(SceneModel.build(ScreenModel.build(t.campaign))).subjects
       .find(s => s.id === 't__carter')!;
     const own = carter.choices.filter(c => !c.children).map(c => c.command);

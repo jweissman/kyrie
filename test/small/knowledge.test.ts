@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { ModuleWriter } from '../../src/lang/module-writer';
 import { ScreenModel } from '../../src/ui/screen-model';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // What the company learns it may pass on, and what it passes on is known where it was said (data/rules/discovery.kyr:
 // tell): to one who trusts it, once, and never a fact gone stale; and a rule that reads what someone knows acts on it
 // (the drover's wife told what was found on the road: test/drover-*.test.ts in a generated country). An eel-man who
@@ -31,7 +34,7 @@ const notes = (t: Tiny) => ScreenModel.build(t.campaign).knowledge.map(k => k.te
 
 describe('what is known, passed on', () => {
   it('is learned, told to one who trusts the company, once, and acted on', async () => {
-    const t = await Tiny.start(hythe);
+    const t = await start(hythe);
     expect(tells(t)).toEqual([]);
     await t.play('Talk to Osric', 'Ask Osric about the ford', '?Take your leave');
     expect(knows(t, 'party', 't__ford_known')).toBe(true);
@@ -46,7 +49,7 @@ describe('what is known, passed on', () => {
   // What is over is not in the Notes (FH-25): the flood, known and gone stale, is let go, as a mended gate's failing
   // is; the ford, learned, is there.
   it('leaves what is over out of the Notes', async () => {
-    const t = await Tiny.start(hythe);
+    const t = await start(hythe);
     expect(knows(t, 'party', 't__flood')).toBe(true);
     expect(notes(t)).toEqual([]);
     await t.play('Talk to Osric', 'Ask Osric about the ford', '?Take your leave');

@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ChoiceList } from '../../src/ui/choice-list';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants', 'belongings'], ...options });
+
 // The vault under the first town keeps the barrow ghoul (the lead's ruling, 13 November): an OSR deep room may be
 // lethal when it is told and escapable. Told: its warning, and the attack's own mark before it is chosen ("beyond you",
 // "could be lost"). Escapable: it waits out the watch, and the way back up is offered. The vault in miniature
@@ -19,7 +22,7 @@ const vault = `
 
 describe('the barrow ghoul in the vault, for a lone warrior', () => {
   it.each([1, 2])('at level %d, is told, marked as a fight that could be lost or is beyond him, and left by the stair', async level => {
-    const t = await Tiny.start(vault, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level }] });
+    const t = await start(vault, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level }] });
     await t.perform('light_item(t__party_1__torch)');
     const leg = await t.session.leg('go(t__stair,t__vault)');
     expect(t.where()).toBe('t__vault');

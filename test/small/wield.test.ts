@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings'], ...options });
+
 // What someone could wield is said of the company alone, which equips what it carries (belongings.kyr's equip_item, its
 // only reader): said of every creature, it had been three facts in four of a generated world (Mission 21,
 // world/construction.md §6). One who joins is said to be able to wield what they can; one who has not joined is not.
@@ -21,7 +24,7 @@ const wenna = (t: Tiny) => t.world.related('memberOf').find(f => /wenna/.test(f.
 
 describe('what someone could wield', () => {
   it('is said of the company, and of one who joins it, and of no one else', async () => {
-    const t = await Tiny.start(green);
+    const t = await start(green);
     expect(company(t)).toHaveLength(1);
     expect(wields(t)).toEqual(company(t));
     expect(wields(t)).not.toContain(wenna(t));

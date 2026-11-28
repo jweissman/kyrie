@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings'], ...options });
+
 // Where the aim waits on a fight, the fight is its next step, led red for its danger and gold for the aim; the way
 // back to the place the aim's words name is not (M21's playability list, PL-11). In the corn-store's rat-runs the
 // rats the job is to clear stood in front of the company, and the gold was on the hole back to the cellar it had just
@@ -24,7 +27,7 @@ const store = `
 
 describe('gold where the aim waits on a fight', () => {
   it('is on the fight in front of the company, not the way back to the place the aim names', async () => {
-    const t = await Tiny.start(store);
+    const t = await start(store);
     t.follow('clear');
     await t.perform('light_item(t__party_1__torch)');
     await t.play('To the rat-runs');
@@ -36,7 +39,7 @@ describe('gold where the aim waits on a fight', () => {
   });
   // In the dark the way on is not seen, and not led with: the light first, then the way, gold (PL-10).
   it('leads with no unseen way in the dark, and with the way on once there is light', async () => {
-    const t = await Tiny.start(store);
+    const t = await start(store);
     t.follow('clear');
     expect(t.screen.dark).toBe(true);
     expect(t.glance.acts.some(a => /rat-runs/.test(a.label))).toBe(false);

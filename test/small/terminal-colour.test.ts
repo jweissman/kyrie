@@ -9,6 +9,9 @@ import { Emphasis } from '../../src/presentation/emphasis';
 import { Indicator } from '../../src/presentation/indicator';
 import { PlayerView } from '../../src/presentation/player-view';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
+
 // The terminal's colour is the page's: one table of tones (Emphasis) for both, its colours the page's own tokens; an
 // act's tones at its left edge, in true colour, or said where there is none; gold only on the followed aim's next
 // step, and none while nothing is followed (the owner, 14 November: TM-03). An inn-yard and an aim by the bridge.
@@ -51,7 +54,7 @@ describe('the terminal\'s colour', () => {
     expect(TerminalColour.choice(1, 'Ask', { aspects: ['exploration', 'danger'] }, 'none')).toBe('1. Ask  [danger]');
   });
   it('has no gold while nothing is followed, and gold on the one next step once the aim is', async () => {
-    const t = await Tiny.start(yard);
+    const t = await start(yard);
     const walked = await noColor(() => TerminalWalk.run(t.session,
       WalkStyle.scripted(['look', 'follow 1', 'look', 'wait'])));
     const [before, after] = walked.transcript.join('\n').split('> follow 1');

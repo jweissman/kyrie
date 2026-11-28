@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ModuleWriter } from '../../src/lang/index';
 
+// Each probe on the kernel and the packages it reads (OR-407).
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants', 'belongings'], ...options });
+
 // A hold cleared from within is led out of by the four, never shut in (BL-03, the second blind playtest: after the
 // Gaffer's fight the way out was barred by the gate hobs, and "Up to the cave mouth" was only under Go…, "a player who
 // never opens Go is shut in a cleared cave"). Played in kite's hobs' hold (the guest's way in, the pit, the raiders,
@@ -32,7 +35,7 @@ const hold = `
 
 describe('a hold cleared from within', () => {
   it('is led out of by the four, to the gate and its keepers, within the rooms left to see', async () => {
-    const t = await Tiny.start(hold, { party: [{ name: 'Thora', raceId: 'dwarf', classId: 'warrior' }] });
+    const t = await start(hold, { party: [{ name: 'Thora', raceId: 'dwarf', classId: 'warrior' }] });
     await t.perform('light_item(t__party_1__torch)');
     for (const way of ['go(t__throat,t__cavern)', 'go(t__log,t__ledge)', 'go(t__log,t__cavern)']) { await t.perform(way); }
     // The truce over ("THIEVES!"): the hobs on the gate will not let the company by.
