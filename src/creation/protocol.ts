@@ -175,7 +175,9 @@ export type Request =
   // EngineCreation); and setting out as it stands, the start the page's Begin asks.
   | { kind: 'creation'; step?: import('./creation-flow').CreationChoice; value?: string }
   // rolled: Set out now, the life drawn whole from the flow's own defaults (see EngineCreation.rolled).
-  | { kind: 'set-out'; apart?: boolean; rolled?: boolean }
+  // opening: the stock opening asked for, as begin's (the address's ?stock=, for a tester and the cold-play experiment:
+  // OR-2311).
+  | { kind: 'set-out'; apart?: boolean; rolled?: boolean; opening?: string }
   | { kind: 'preview'; party: Member[]; generated: boolean }
   // apart: the page tells the opening apart, before the first place (see Prologue), and its frame says so.
   // opening: the stock opening asked for ("none" for none); unsaid, a new life's country's own (StockOpenings.chosen).

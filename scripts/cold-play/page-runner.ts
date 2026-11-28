@@ -5,10 +5,11 @@
 // word for word, the rows it leads with and the rest, by their ids. Moves come one per line on stdin, as
 // scripts/cold-play.sh feeds `bin/kyrie run`: {"act":"<id>"} (in a fight, "fight:auto" lets the company fight its
 // turn), {"follow":"<aim>"}, {"look":true}.
-//   bun scripts/cold-play/page-runner.ts <url> [query] [--creation [seed]] [--origin <id>]
+//   bun scripts/cold-play/page-runner.ts <url> [query] [--creation [seed]] [--origin <id>] [--opening <id>]
 //     e.g. https://jweissman.github.io/kyrie/mono.html ?world=iscoed
 // --creation: the life made through the creation page's own rows, each drawn by the seed (the query's world, else
-// "cold"), not "A new life, at once"; --origin <id>: so made, beginning in that reason (the page's ?origin=).
+// "cold"), not "A new life, at once"; --origin <id>: so made, beginning in that reason (the page's ?origin=);
+// --opening <id>: begun in that stock opening (the page's ?stock=: the undercroft, OR-2320), however the life is made.
 import { chromium, type Page } from 'playwright-core';
 import { createInterface } from 'node:readline';
 import { MonoDriver, type ChoiceShape } from '../../test/support/mono-driver';
@@ -121,16 +122,19 @@ export class PageRunner {
   }
   // The address and what the runner is asked to begin by: --creation [seed], --origin <id> (see the head).
   static args(argv: string[]): { url: string; query: string; creation?: string } {
-    const origin = argv.indexOf('--origin'), made = argv.indexOf('--creation');
-    const named = origin >= 0 ? argv[origin + 1] : undefined;
+    const origin = argv.indexOf('--origin'), made = argv.indexOf('--creation'), opening = argv.indexOf('--opening');
+    const named = origin >= 0 ? argv[origin + 1] : undefined, stock = opening >= 0 ? argv[opening + 1] : undefined;
     const seeded = made >= 0 && !!argv[made + 1] && !argv[made + 1]!.startsWith('-');
-    const taken = new Set([...origin >= 0 ? [origin, origin + 1] : [], ...made >= 0 ? [made] : [],
-      ...seeded ? [made + 1] : []]);
+    const taken = new Set([...origin >= 0 ? [origin, origin + 1] : [], ...opening >= 0 ? [opening, opening + 1] : [],
+      ...made >= 0 ? [made] : [], ...seeded ? [made + 1] : []]);
     const [url = '', given = ''] = argv.filter((_, i) => !taken.has(i));
-    const query = named ? `${given || '?'}${given.length > 1 ? '&' : ''}origin=${encodeURIComponent(named)}` : given;
+    // What the address is asked besides: the reason (?origin=) and the opening (?stock=, OR-2311's factor).
+    const asked = [...named ? [`origin=${encodeURIComponent(named)}`] : [], ...stock ? [`stock=${encodeURIComponent(stock)}`] : []];
+    const query = asked.length ? `${given || '?'}${given.length > 1 ? '&' : ''}${asked.join('&')}` : given;
     const seed = seeded ? argv[made + 1]! : new URLSearchParams(given).get('world') ?? 'cold';
     return { url, query, ...made >= 0 || named ? { creation: seed } : {} };
   }
+
   static async main(url: string, query: string, creation?: string): Promise<void> {
     const path = process.env.KYRIE_CHROMIUM;
     const browser = await chromium.launch(path ? { executablePath: path } : {});

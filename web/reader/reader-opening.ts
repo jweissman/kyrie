@@ -205,7 +205,8 @@ export class ReaderOpening {
     const armed = one ? [{ ...one, name: CreationDefaults.named(one, s.setting), ...weapon ? { weapon } : {} },
       ...s.party.slice(1)] : s.party;
     return { campaign: s.campaign, seed: s.seed, party: armed, ...terrain ? { terrain } : {},
-      ...s.setting?.generated && s.origin ? { origin: s.origin } : {}, ...s.memorial ? { memorial: s.memorial } : {} };
+      ...s.setting?.generated && s.origin ? { origin: s.origin } : {}, ...s.memorial ? { memorial: s.memorial } : {},
+      ...this.stock() };
   }
   // In a generated region a company may set out as one, and find the rest on the road.
   readonly alone = () => { this.preset(this.app.state.party.slice(0, 1)); };
@@ -217,8 +218,14 @@ export class ReaderOpening {
     await this.rising();
     // The life the engine holds, set out with as it stands (EngineCreation); else the page's own company.
     await this.enter(this.app.state.creation
-      ? this.app.engine.request<Frame>({ kind: 'set-out', apart: this.apart() })
+      ? this.app.engine.request<Frame>({ kind: 'set-out', apart: this.apart(), ...this.stock() })
       : this.app.engine.request<Frame>({ kind: 'begin', ...starting, apart: this.apart() }), 'company');
+  }
+  // The stock opening an address asks a new life to begin in (?stock=undercroft: StockOpenings), for a tester and the
+  // cold-play experiment's runner (OR-2311); unasked, the country's own.
+  private stock(): { opening?: string } {
+    const asked = this.app.props.query.get('stock');
+    return asked ? { opening: asked } : {};
   }
   // Whether the page tells a new game's opening apart, before the first place (see PrologueStage). The engine says
   // whether there is one (an origin's first moment; an authored campaign has none, and opens on its first place).
@@ -348,7 +355,8 @@ export class ReaderOpening {
         named: false, creation });
       await this.rising({ setting, origin: creation.origin, seed });
     } catch (error) { this.fail(error, 'title'); return; }
-    await this.enter(app.engine.request<Frame>({ kind: 'set-out', rolled: true, apart: this.apart() }), 'title', true);
+    await this.enter(app.engine.request<Frame>({ kind: 'set-out', rolled: true, apart: this.apart(), ...this.stock() }),
+      'title', true);
   }
   // Another country, from creation: drawn from a seed of its own, which the save keeps.
   readonly another = () => {
