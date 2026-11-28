@@ -33,9 +33,9 @@ time cannot prove it is still within 21 days.
 The [proposed rubric](../../cold-play/rubric.md) defines the round record; no agent score is inferred from old reports.
 The quality gate requires three qualifying records even though the score itself never gates a landing.
 
-The six aspects have equal weight. For each, the denominator is capabilities with a request at least seven days old;
+The aspects asked anything have equal weight. For each, the denominator is capabilities with a request at least seven days old;
 all declared pins must exist and be met according to the feature map's declared pin states, not a fresh test run.
-No mature requests means 100 for that aspect. The cutoff is the register and
+No mature requests reads "nothing asked" for that aspect, which is left out of the mean, never a vacuous 100 (the owner, 28 November); no aspect asked anything, no feature reading, and the headline is unverified. The cutoff is the register and
 archive at the end of the relevant UTC day, using that revision's kinds and the current feature map. Closed requests
 still count. This needs Git history back through the cutoff; a shallow checkout must fetch it before using `health`
 or `next`. The view prints both historical revisions and blob hashes for its input files.

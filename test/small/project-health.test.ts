@@ -57,7 +57,7 @@ describe('project health calculation', () => {
     expect(HealthScoreModel.compute(low).headline).toBe(0);
     const high = input();
     high.rounds = [round('2026-11-27', 'a', 100), round('2026-11-26', 'b', 100), round('2026-11-25', 'c', 100)];
-    high.aspects.forEach(a => { a.capabilities = []; });
+    high.aspects.forEach(a => { a.capabilities = [{ id: 'met', title: 'Met', due: true, met: true }]; });
     high.p1 = [];
     high.ratchets = [];
     expect(HealthScoreModel.compute(high).headline).toBe(100);
@@ -178,5 +178,34 @@ describe('project health calculation', () => {
     } finally {
       rmSync(root, { recursive: true });
     }
+  });
+});
+
+// The owner, 28 November: an aspect with nothing due reads "nothing asked", not 100 (III Simulation had read 100,
+// 0 of 0).
+describe('project health, an aspect asked nothing', () => {
+  it('reads an aspect with nothing due as nothing asked, outside the mean, never a vacuous 100', () => {
+    const data = input();
+    data.aspects[2]!.capabilities = [{ id: 'new', title: 'New', due: false, met: false }];
+    const result = HealthScoreModel.compute(data);
+    expect(result.feature.aspects[2]).toMatchObject({ value: null, eligible: 0 });
+    expect(result.feature.value).toBe(50);
+    data.aspects[0]!.capabilities = [{ id: 'a', title: 'A', due: true, met: true }];
+    expect(HealthScoreModel.compute(data).feature.value).toBe(60);
+    const none = input();
+    none.rounds = [round('2026-11-27', 'a', 90), round('2026-11-26', 'b', 90), round('2026-11-25', 'c', 90)];
+    none.aspects.forEach(a => { a.capabilities = []; });
+    const unasked = HealthScoreModel.compute(none);
+    expect([unasked.feature.value, unasked.verified]).toEqual([null, false]);
+    expect(unasked.headline).toBe(90 / 2 - 3 - 2);
+    none.rounds = [];
+    const old = { date: none.date, sha: 'a'.repeat(40), sources: {}, historyReferences: { grace: '', yesterday: '' },
+      components: HealthScoreModel.compute(none) };
+    const sources = Object.fromEntries(['scripts/health/cold-play.ts', 'doc/architecture/feature-map.json',
+      'doc/architecture/features.json', 'doc/architecture/open-register.md', 'doc/architecture/register-kinds.json',
+      'doc/architecture/mission-22/planning.json'].map(path => [path, 'b'.repeat(40)]));
+    const text = HealthReport.render({ ...old, sources }, []).join('\n');
+    expect(text).toContain('Feature health: no reading, nothing asked of any aspect');
+    expect(text).toContain('1 Aspect 1: nothing asked');
   });
 });

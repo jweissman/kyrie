@@ -51,7 +51,9 @@ export class HealthReport {
     }
     for (const a of now.feature.aspects) {
       const before = old.feature.aspects.find(x => x.id === a.id);
-      if (before && a.value < before.value) { reasons.push(`aspect ${a.id} feature health fell`); }
+      if (before && a.value !== null && before.value !== null && a.value < before.value) {
+        reasons.push(`aspect ${a.id} feature health fell`);
+      }
     }
     return reasons.length ? reasons : ['the component mix changed'];
   }
@@ -73,14 +75,17 @@ export class HealthReport {
       ...s.cold.rounds.map(r => `  ${r.date} ${r.kind}, ${r.rubric.id} v${r.rubric.version}, ${r.sha}, ${r.total}`),
       `  source: ${this.sources(snapshot, ['scripts/health/cold-play.ts',
         ...s.cold.rounds.map(r => `${ColdPlay.directory}/${r.date}-${r.kind}.json`)])}`,
-      `Feature health: ${this.number(s.feature.value)}`,
+      `Feature health: ${s.feature.value === null ? 'no reading, nothing asked of any aspect'
+        : this.number(s.feature.value)}`,
       `  source: ${this.sources(snapshot, ['doc/architecture/feature-map.json', 'doc/architecture/features.json'])}`,
       `  request history: ${snapshot.historyReferences.grace}; pin-file hashes below`,
       '  Each aspect is the share of capabilities with all pins met among those asked for at least 7 days;',
-      '  the six aspects are equally weighted. An aspect with no mature requests is 100 (nothing due).',
+      '  those asked anything are equally weighted. An aspect with no mature requests reads nothing asked,',
+      '  outside the mean.',
       '  Request age is established by its presence in the register at the seven-day cutoff;',
       '  pin states are as declared by the feature map, not a fresh test run.',
-      ...s.feature.aspects.map(a => `  ${a.id} ${a.name}: ${this.number(a.value)} (${a.met}/${a.eligible})`),
+      ...s.feature.aspects.map(a => `  ${a.id} ${a.name}: `
+        + (a.value === null ? 'nothing asked' : `${this.number(a.value)} (${a.met}/${a.eligible})`)),
       `P1 age cost: −${s.p1.cost}`,
       `  source: ${this.sources(snapshot, ['doc/architecture/open-register.md',
         'doc/architecture/register-kinds.json', 'doc/architecture/mission-22/planning.json'])}`,

@@ -23,14 +23,15 @@ export interface HealthInput {
 }
 export interface Age { id: string; date: string | null; days: number | null; cost: number; newToday: boolean }
 export interface AspectScore {
-  id: string; name: string; value: number; eligible: number; met: number; missing: Capability[];
+  // value: the share met of what is due, or null where nothing is asked (never a vacuous 100: the owner, 28 November).
+  id: string; name: string; value: number | null; eligible: number; met: number; missing: Capability[];
 }
 export interface Move { text: string; points: number; net: number; effort: number }
 export interface HealthScore {
   verified: boolean;
   headline: number;
   cold: { value: number; rounds: ColdRound[] };
-  feature: { value: number; aspects: AspectScore[] };
+  feature: { value: number | null; aspects: AspectScore[] };
   p0: string[];
   p1: { cost: number; defects: Age[] };
   debt: { cost: number; ratchets: Ratchet[] };
@@ -85,7 +86,7 @@ export class HealthScoreModel {
   }
   static aspect(input: AspectInput): AspectScore {
     const due = input.capabilities.filter(c => c.due), met = due.filter(c => c.met);
-    return { id: input.id, name: input.name, value: due.length ? 100 * met.length / due.length : 100,
+    return { id: input.id, name: input.name, value: due.length ? 100 * met.length / due.length : null,
       eligible: due.length, met: met.length, missing: due.filter(c => !c.met) };
   }
   static compute(input: HealthInput): HealthScore {
@@ -93,14 +94,16 @@ export class HealthScoreModel {
     const rounds = ColdPlay.qualifying(input.rounds, input.date);
     const cold = rounds.length ? rounds.reduce((sum, r) => sum + r.total, 0) / rounds.length : 0;
     const aspects = input.aspects.map(a => this.aspect(a));
-    const feature = aspects.reduce((sum, a) => sum + a.value, 0) / aspects.length;
+    // The mean over the aspects asked anything; none asked, no feature reading, and the headline is unverified.
+    const asked = aspects.flatMap(a => a.value === null ? [] : [a.value]);
+    const feature = asked.length ? asked.reduce((sum, v) => sum + v, 0) / asked.length : null;
     const defects = input.p1.map(d => this.defect(d, input.date)), cost = defects.reduce((n, d) => n + d.cost, 0);
     const ratchets = input.ratchets.map(r => r.id === 'slice'
       ? { ...r, recorded: r.count, count: input.p1.filter(d => d.existedYesterday).length } : r);
     const debt = 2 * ratchets.filter(r => r.count > 0).length;
     const start = this.start(input.start);
-    const raw = cold / 2 + feature / 2 - cost - debt - start.cost, headline = this.clamp(raw);
-    const result: HealthScore = { verified: rounds.length === 3, headline,
+    const raw = cold / 2 + (feature ?? 0) / 2 - cost - debt - start.cost, headline = this.clamp(raw);
+    const result: HealthScore = { verified: rounds.length === 3 && feature !== null, headline,
       cold: { value: cold, rounds }, feature: { value: feature, aspects }, p0: input.p0,
       p1: { cost, defects }, debt: { cost: debt, ratchets }, start, moves: [] };
     result.moves = this.moves(result, raw);
@@ -123,9 +126,10 @@ export class HealthScoreModel {
     for (const d of score.p1.defects.filter(d => d.cost > 0)) {
       moves.push(this.move(`${d.id}, P1, ${d.days === null ? 'undated' : `${d.days} days open`}`, d.cost, 1, basis));
     }
+    const asked = score.feature.aspects.filter(a => a.eligible > 0).length;
     for (const a of score.feature.aspects) {
       for (const c of a.missing) {
-        moves.push(this.move(`Aspect ${a.id}: ${c.title} lacks met pins`, 50 / 6 / a.eligible, 1, basis));
+        moves.push(this.move(`Aspect ${a.id}: ${c.title} lacks met pins`, 50 / asked / a.eligible, 1, basis));
       }
     }
     return moves.sort((a, b) => a.effort - b.effort || b.points - a.points || a.text.localeCompare(b.text)).slice(0, 5);
