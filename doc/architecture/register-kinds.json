@@ -3847,6 +3847,18 @@
    "pri": "P2",
    "why": "28 Nov: filed as a requirement: AX-04's measured remainder (a beta performance target), not a violated contract"
   },
+  "OR-2106": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's direction of 28 November: a world to grow in Gamma, no contract broken"
+  },
+  "OR-2107": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "SRD-accurate rules are the project's standing claim; the catalog's peoples were never brought to it"
+  },
   "OR-2105": {
    "kind": "direction",
    "was": "defect",
