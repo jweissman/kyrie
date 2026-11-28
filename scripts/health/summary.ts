@@ -1,6 +1,7 @@
 import { Tui } from '../tui';
 import type { Snapshot } from './read';
 import { HealthReport } from './report';
+import { HealthScoreModel } from './score';
 
 // The health meter as a person reads it (the owner, 28 November: "good information but hardly human readable"): the
 // headline and each component as a meter, the costs summed with their largest parts, the ratchets above zero, the
@@ -15,11 +16,13 @@ export class HealthSummary {
         + `${Tui.meter(s.headline, c)}  ${Tui.dim(`P0 blockers: ${s.p0.length ? s.p0.join(', ') : 'none'}`
           + `${s.verified ? '' : ` · provisional ${this.n(s.headline)}`}`, c)}`,
       this.line('  cold play', s.cold.value, c, rounds.length ? `${rounds.length} rounds: ${rounds.join(' · ')}` : 'none'),
-      this.line('  features', s.feature.value, c, 'pins met among capabilities asked for 7 days or more'),
-      ...s.feature.aspects.map(a => this.line(`    ${a.id} ${a.name}`, a.value, c, `${a.met}/${a.eligible}`)),
-      `  costs${`−${s.p1.cost + s.debt.cost}`.padStart(17)}  ${Tui.dim(`P1s over a week old −${s.p1.cost} `
-        + `(${aged.length} rows, the oldest ${this.oldest(aged)}) · ratchets above zero −${s.debt.cost} `
-        + `(${raised.length})`, c)}`,
+      this.line('  features', s.feature.value, c, s.feature.value === null ? 'nothing asked of any aspect'
+        : 'pins met among capabilities asked for 7 days or more, over the aspects asked anything'),
+      ...s.feature.aspects.map(a => this.line(`    ${a.id} ${a.name}`, a.value, c,
+        a.value === null ? 'nothing asked' : `${a.met}/${a.eligible}`)),
+      `  costs${`−${this.n(s.p1.cost + s.debt.cost + (s.start?.cost ?? 0))}`.padStart(17)}  `
+        + Tui.dim(`P1s over a week old −${s.p1.cost} (${aged.length} rows, the oldest ${this.oldest(aged)}) · `
+        + `ratchets above zero −${s.debt.cost} (${raised.length}) · ${HealthScoreModel.said(s.start)}`, c),
       '', Tui.bold('Ratchets above zero', c), ...raised.map(r => `  ${Tui.row(r.name, 40, String(r.count), 6)}`),
       '', Tui.bold('Five cheapest moves', c), ...s.moves.map(m => `  +${this.n(m.net).padEnd(5)} ${m.text}`),
       ...s.moves.length ? [] : ['  none identified'],
@@ -29,7 +32,8 @@ export class HealthSummary {
     ];
   }
   private static n(x: number): string { return HealthReport.number(Math.round(x * 10) / 10); }
-  private static line(label: string, value: number, c: boolean, note: string): string {
+  private static line(label: string, value: number | null, c: boolean, note: string): string {
+    if (value === null) { return `${Tui.row(label, 18, '—')}  ${' '.repeat(Tui.cells)}  ${Tui.dim(note, c)}`; }
     return `${Tui.row(label, 18, this.n(value))}  ${Tui.meter(value, c)}  ${Tui.dim(note, c)}`;
   }
   private static oldest(aged: { id: string; days: number | null }[]): string {

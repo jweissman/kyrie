@@ -103,8 +103,7 @@ export class PlanningInstruments {
       // A person's reading unless the evidence is asked for (--sources), or the output is not a terminal (the nightly).
       const sources = args.includes('--sources') || !process.stdout.isTTY;
       const { Tui } = await import('./tui');
-      console.log((await HealthReport.run(!args.includes('--no-record'), sources, Tui.colour())).join('
-'));
+      console.log((await HealthReport.run(!args.includes('--no-record'), sources, Tui.colour())).join('\n'));
       // The README's shield, from a snapshot of its own (the report's is the report's).
       const shield = args.find(a => a.startsWith('--shield='))?.slice(9);
       if (shield) {

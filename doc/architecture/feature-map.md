@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 74 capabilities; 263 pins (232 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 774 live rows, 264 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 288 capabilities; 269 pins (238 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 782 live rows, 261 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -105,7 +105,7 @@ page's colours and opportunities.)
 
 ### Conflict
 
-- **Engagements and warnings** · 8 pins · 8 defects · 5 asks
+- **Engagements and warnings** · 8 pins · 7 defects · 5 asks
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -119,7 +119,7 @@ page's colours and opportunities.)
   - requirement OP-04 P2: The owner asks whether foes should fall on a company that walks out of their ground. As the rules…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
-- **Fights that cost** · 11 pins · 18 defects · 19 asks
+- **Fights that cost** · 14 pins · 18 defects · 19 asks
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
@@ -127,9 +127,12 @@ page's colours and opportunities.)
   - ✓ keeps a boss on its feet past the first round
   - ✓ says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less
   - ✓ says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
+  - ✓ counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)
   - ✓ says nothing of it where the blows bite (zombies), nor before the third round
   - ✓ does not tell five rats as able to bring down a warrior they cannot bite through
   - ✓ has a band of rats lose heart, and is over sooner for it
+  - ✓ says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
+  - ✓ stops pressing on at the turn, once, and goes on when pressed on again
   - ✓ offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at once
   - direction CB-20 P2: Balance instruments: an arena, ability "pawn" tournaments, party gauntlets, combat from a few…
   - requirement CB-23 P2: OSR mechanics beyond breath and saves (regeneration, monster spells); spell resistance; hit dice…
@@ -172,7 +175,7 @@ page's colours and opportunities.)
 
 ### Travel
 
-- **Journeys over known ways** · 9 pins · 10 defects · 14 asks
+- **Journeys over known ways** · 9 pins · 11 defects · 14 asks
   - ○ the land is revealed as a journey crosses it, hex by hex, not after it
   - ○ exploring a region is an act of its own, rolled on the region's table of finds
   - ○ crossing into a new hex draws from what that hex may hold
@@ -214,7 +217,7 @@ page's colours and opportunities.)
 
 ### Undertakings
 
-- **Aims and the gold thread** · 18 pins · 22 defects · 18 asks
+- **Aims and the gold thread** · 18 pins · 22 defects · 19 asks
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -243,6 +246,7 @@ page's colours and opportunities.)
   - requirement FF-03 P2: Retreat can be satisfying: going back up keeps what was learned, and a second descent is better…
   - requirement HP-08 P1: HP-01's acceptance walked: after the road scene and one circuit of the square (every place on the…
   - requirement HP-02 P1: Horizons commissioned before they are imagined: the factor gives Icelake, the company's claim, the…
+  - requirement OR-2053 P2: The reference loop is not modelled as transitions: nothing tests that each expedition's return…
   - direction OR-469 P3: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - requirement OR-1390 P1: The reference loop is not measured as a loop: no five-expedition transcript classes each command…
@@ -263,7 +267,7 @@ page's colours and opportunities.)
   - ✓ reveals the keep, the Walk and the career only after asking or searching
   - ✓ turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
-- **Notes, journal and recap** · 2 pins · 1 defects · 3 asks
+- **Notes, journal and recap** · 2 pins · 0 defects · 3 asks
   - ✓ holds the Notes to what still holds, the aims few, and far news to one question a person
   - ○ the notes hold the open threads and the decisions taken, and say what happened since a return
   - direction US-13 P2: Semantic enrichment: history transitions, structural constructs, notes as evidence, dramatic…
@@ -325,6 +329,21 @@ page's colours and opportunities.)
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - direction WD-04 P2: No price follows a country's want: a merchant's stock and prices are by trade, the same wherever…
   - requirement WD-07 P1: Expedition gains open no new way into the world: home ÷ spend 4–5 (sites/economy-now.md); after a…
+
+### Character development, charms and the Book
+
+- **A life from level zero, little trained, to an exceptional figure** · 0 pins · 0 defects · 0 asks
+- **Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions** · 0 pins · 0 defects · 0 asks
+- **Skills as competence, abilities as interventions, perks as exceptional openings** · 0 pins · 0 defects · 0 asks
+- **Combinations of a life's properties that grant perks of their own** · 0 pins · 0 defects · 0 asks
+- **Perks that make possible what was impossible** · 0 pins · 0 defects · 0 asks
+- **Charms with identities and properties of their own, fitted or not** · 0 pins · 0 defects · 0 asks
+- **A charm that gives differently in each slot it fits** · 0 pins · 0 defects · 0 asks
+- **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · 0 pins · 0 defects · 0 asks
+- **Letters, schooling, wealth and standing as different roads to more agency** · 0 pins · 0 defects · 0 asks
+- **Undertakings done that become Deeds, with their skills, perks, recognition and duties** · 0 pins · 0 defects · 0 asks
+- **Epic growth that brings new kinds of identity or power, not bigger numbers** · 0 pins · 0 defects · 0 asks
+- **Every power given traced to its source and its terms** · 0 pins · 0 defects · 0 asks
 
 ## II. World: what there is to meet
 
@@ -406,7 +425,8 @@ page's colours and opportunities.)
 
 ### Places to explore
 
-- **Dungeons and sites** · 19 pins · 9 defects · 27 asks
+- **Dungeons and sites** · 20 pins · 9 defects · 27 asks
+  - ✓ leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
   - ✓ is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
   - ✓ rolls what newcomers carry on Deem by their kind and depth, more deeper
   - ✓ sends one band after another into the room emptied, each leaving what it carried where it fell
@@ -418,7 +438,7 @@ page's colours and opportunities.)
   - ✓ goes on one level below the grave, from the guard room, and leaves the levels above as they were
   - ✓ holds its depth's dwellers and treasure, its den kept for its warden and the hoard under it
   - ✓ trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and descends again
-  - ✓ leads a new life from the town to the shrine, the stones and down into resistance, and nowhere else
+  - ✓ leads a new life from the town to the stones and down into resistance, and nowhere else
   - ✓ shows the stones from the ride, and the way down between them, to one who has asked nobody
   - ✓ has a humming stone among them, whose cut door is the shrine-keeper's answer
   - ✓ leads the herb-wife's word straight to the stones and down, not round by the shrine
@@ -453,7 +473,7 @@ page's colours and opportunities.)
   - requirement ST-03 P1: The last sea-gate: the saboteur's interest acting inside the six-day window (obstruction, blame, a…
   - requirement ST-06 P2: The critique's rebuild set (fever on the green, the cold pans, the boundary stones, the stranger…
   - requirement ST-07 P3: The critique's hierarchy edits: the Bound Howe given one governing question; the Silent Lord's…
-- **Adventures and their endings** · 4 pins · 1 defects · 9 asks
+- **Adventures and their endings** · 4 pins · 1 defects · 10 asks
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -461,6 +481,7 @@ page's colours and opportunities.)
   - requirement CP-10 P3: Unplayed content: the anthology's endings; Low Water never played Begin to ending; the circus…
   - direction CP-11 P3: Grand Tour and planes: the Rose, canonical locations, a premise for any protagonist, two…
   - requirement AI-07 P1: Cold play on the branch: one of three blind players entered a new module; none played one to an…
+  - direction OR-2105 P2: The adventures are not yet consequential situations: the owner's study, with the intervention…
   - requirement OR-670 P3: Windfall's thin parts (doc/adventures/windfall/friction.md): every ending waits for seven on the…
   - requirement OR-780 P3: The Calf in the Tail-Race's thin parts (doc/adventures/tailrace/friction.md): the Dam is a sound…
   - requirement OR-1110 P3: Wet Drusilla's thin parts (doc/adventures/wetdrusilla/friction.md): the cleric and performance…
@@ -490,7 +511,7 @@ page's colours and opportunities.)
   - requirement OR-1422 P3: The old orrery grants Astronomy to the company, where knowledge belongs to characters: the grant…
   - requirement OR-1231 P3: Kinds of the bestiary no generated placement can field: 36 of 135, the tame (placed with people,…
   - direction SR-02 P2: The SRD creature migration by proof slices (rules/proof-slices.md; srd-fidelity.md's creatures,…
-- **Peoples and ancestries** · 0 pins · 2 defects · 4 asks
+- **Peoples and ancestries** · 0 pins · 0 defects · 4 asks
   - direction FH-19 P2: Ancestry and background barely register; no per-member ancestry or background fact; perception by…
   - direction OR-316 P3: Ancestry told as a people: an entry's demographic, social, cultural and physical information, not…
   - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
@@ -505,7 +526,47 @@ page's colours and opportunities.)
   - requirement OR-354 P2: Lore, history and the codex: the capability as its pins hold it (a proper noun met in play is…
   - requirement OR-1201 P2: Explore… as a lottery a few times a day: it spends fatigue and draws a new encounter or…
 
-## III. Simulation: the world going on of itself
+### Exploration and adventure sites
+
+- **A place searched again, finding more by conditions, skill, gear and time** · 0 pins · 0 defects · 0 asks
+- **Exploration finding places, resources, ways, dangers, dwellers and old evidence** · 0 pins · 0 defects · 0 asks
+- **Maps that tell known, inferred, reported and walked ground apart** · 0 pins · 0 defects · 0 asks
+- **Obstacles that need a plausible means across** · 0 pins · 0 defects · 0 asks
+- **Sites with purposes, use, abandonment, damage and later dwellers** · 0 pins · 0 defects · 0 asks
+- **Rooms holding what their history would leave** · 0 pins · 0 defects · 0 asks
+- **Clues that join places and sources** · 0 pins · 0 defects · 0 asks
+- **Deep places with dwellers, change, renewal and repeated expeditions** · 0 pins · 0 defects · 0 asks
+- **Preparation, light, supplies, wounds and retreat in how exploring goes** · 0 pins · 0 defects · 0 asks
+- **New instruments and skills that make known places new** · 0 pins · 0 defects · 0 asks
+- **Rare ways into older, deeper or other-worldly places** · 0 pins · 0 defects · 0 asks
+
+### History, civilizations, artifacts and cosmology
+
+- **Towns and peoples with histories before the company came** · 0 pins · 0 defects · 0 asks
+- **Histories of founding, migration, war, invention, building, succession, loss and change** · 0 pins · 0 defects · 0 asks
+- **History that leaves evidence in places, things, writings, customs and people** · 0 pins · 0 defects · 0 asks
+- **Myth, official history and what happened that differ, but not at random** · 0 pins · 0 defects · 0 asks
+- **Great things with makers, owners, journeys, claims, losses and finds** · 0 pins · 0 defects · 0 asks
+- **Great things that draw expeditions, thefts, quarrels and alliances of their own** · 0 pins · 0 defects · 0 asks
+- **Peoples with tongues, institutions, arts, rites and ways of making** · 0 pins · 0 defects · 0 asks
+- **Old craft and engineered life whose traces become legible** · 0 pins · 0 defects · 0 asks
+- **Planes and great structures bound consistently to the worlds that meet them** · 0 pins · 0 defects · 0 asks
+- **History that goes on in play, the generated past included** · 0 pins · 0 defects · 0 asks
+
+### Art, music and everyday pleasures
+
+- **Singing, playing, dancing, telling, making art and ordinary play** · 0 pins · 0 defects · 0 asks
+- **Arts with learners, practitioners, occasions, institutions and audiences** · 0 pins · 0 defects · 0 asks
+- **Songs, poems, signs and stories remembered, performed, copied and changed** · 0 pins · 0 defects · 0 asks
+- **Performances recognised and answered by what the hearers know and who they are** · 0 pins · 0 defects · 0 asks
+- **Inns, shrines, feasts, homes and workplaces full of social life** · 0 pins · 0 defects · 0 asks
+- **Pleasures taken without becoming an undertaking or a sale** · 0 pins · 0 defects · 0 asks
+- **Art that keeps the memory of people, places and events** · 0 pins · 0 defects · 0 asks
+- **A tune, a practice or a rite that returns changed in meaning** · 0 pins · 0 defects · 0 asks
+- **Differences between peoples that teach and trade, not only colour** · 0 pins · 0 defects · 0 asks
+- **Ordinary life with worth of its own, apart from danger and loot** · 0 pins · 0 defects · 0 asks
+
+## III. Simulation: the world going on of itself: its things, land and seasons, living things, bodies, what people know and why they act (the owner's simulation list, 28 November)
 
 ### Consequence
 
@@ -536,6 +597,210 @@ page's colours and opportunities.)
   - ✓ leaves the world as the wait told hour by hour does, every hour, and tells the same
   - ✓ narrates its last hour, and only the hours between are left untold
   - requirement BO-11 P1: Wonders still not found in play: no rumour of a wonder in the first town; deep sites' wonders…
+
+### Things and their properties
+
+- **Things that keep their identity through movement, ownership, repair and change** · 0 pins · 0 defects · 0 asks
+- **Things measured: mass, size, volume and condition, where they matter** · 0 pins · 0 defects · 0 asks
+- **A body's measures in play: reach, clearance, leverage, carrying, what fits** · 0 pins · 0 defects · 0 asks
+- **Things holding things, with limits of room, weight and reach** · 0 pins · 0 defects · 0 asks
+- **Materials that differ: strength, give, wear, heat and burning** · 0 pins · 0 defects · 0 asks
+- **Things split, joined, used up, taken apart and made again, their parts accounted** · 0 pins · 0 defects · 0 asks
+- **Things that decay, rust, dry, freeze, burn and break** · 0 pins · 0 defects · 0 asks
+- **Repair that mends and leaves its mark** · 0 pins · 0 defects · 0 asks
+- **A thing's history kept through change: a reforged sword remembers** · 0 pins · 0 defects · 0 asks
+- **Wonders and ordinary things under the same rules of identity and change** · 0 pins · 0 defects · 0 asks
+
+### Land, weather and the turning year
+
+- **Land with height, slope and passage, joined to what lies round it** · 0 pins · 0 defects · 0 asks
+- **Rivers, lakes, coasts, springs and watersheds that join up** · 0 pins · 0 defects · 0 asks
+- **Ground that sets the pace: speed, sight, fatigue, burden and shelter** · 0 pins · 0 defects · 0 asks
+- **A place with several points of interest and ways in to find** · 0 pins · 0 defects · 0 asks
+- **Seasons that change daylight, weather, growth, beasts, work and roads** · 0 pins · 0 defects · 0 asks
+- **Weather that changes locally and has effects: flood, fog, exposure** · 0 pins · 0 defects · 0 asks
+- **Fire, smoke, water, light and sound reaching what is near them** · 0 pins · 0 defects · 0 asks
+- **A world that goes on while the company is away, places seen changing too** · 0 pins · 0 defects · 0 asks
+- **Near things simulated closely, far things advanced in aggregate** · 0 pins · 0 defects · 0 asks
+- **The same land and history whatever order it is explored in** · 0 pins · 0 defects · 0 asks
+
+### Living things and their ecology
+
+- **Beasts with homes, territories, food and hours of their own** · 0 pins · 0 defects · 0 asks
+- **Wild numbers that breed, move, fall and recover** · 0 pins · 0 defects · 0 asks
+- **Hunters, hunted and scavengers** · 0 pins · 0 defects · 0 asks
+- **Tracks, spoor, sounds and droppings to read** · 0 pins · 0 defects · 0 asks
+- **A wounded beast that flees, weakens, mends or dies out of sight** · 0 pins · 0 defects · 0 asks
+- **Plants that grow, flower, fruit, seed, spread and die** · 0 pins · 0 defects · 0 asks
+- **Soil, water, warmth and light that make a crop** · 0 pins · 0 defects · 0 asks
+- **Taking from the land that changes what is left** · 0 pins · 0 defects · 0 asks
+- **Disease, parasites, partnership and competition among the living** · 0 pins · 0 defects · 0 asks
+- **Living things studied closer and closer, down to signs of old making** · 0 pins · 0 defects · 0 asks
+
+### Bodies, health and death
+
+- **Bodies with measures, senses, anatomy and powers** · 0 pins · 0 defects · 0 asks
+- **Ancestry, age, growth and training in a body's make** · 0 pins · 0 defects · 0 asks
+- **Fatigue, hunger, thirst, cold, sleep and exposure that matter without chores** · 0 pins · 0 defects · 0 asks
+- **Wounds that take a limb or a power, not only a number** · 0 pins · 0 defects · 0 asks
+- **Bleeding, infection, poison and sickness that run their course** · 0 pins · 0 defects · 0 asks
+- **Rest, medicine, surgery and magic that heal by different means and limits** · 0 pins · 0 defects · 0 asks
+- **Bound, stunned, senseless, yielding and dying as different states** · 0 pins · 0 defects · 0 asks
+- **Death that leaves a body, belongings, debts, grief and loose ends** · 0 pins · 0 defects · 0 asks
+- **Healing and change that keep their history** · 0 pins · 0 defects · 0 asks
+- **Other bodies and changed forms acting in the world as they are able** · 0 pins · 0 defects · 0 asks
+
+### Perception, evidence and knowledge
+
+- **What is true apart from what anyone knows of it** · 0 pins · 0 defects · 0 asks
+- **Senses with their reach, keenness and limits** · 0 pins · 0 defects · 0 asks
+- **Seeing that gives evidence, not the answer** · 0 pins · 0 defects · 0 asks
+- **Mistaken belief, suspicion, testimony and knowledge told apart** · 0 pins · 0 defects · 0 asks
+- **Knowing how a thing is known: seen, taught, remembered, told, inferred, read** · 0 pins · 0 defects · 0 asks
+- **Knowledge passed by talk, letters, books, maps and instruments** · 0 pins · 0 defects · 0 asks
+- **Knowledge that opens what could not be done before** · 0 pins · 0 defects · 0 asks
+- **Letters, reckoning, craft and scholarship that open different understanding** · 0 pins · 0 defects · 0 asks
+- **Instruments that extend the senses and observe as they are made to** · 0 pins · 0 defects · 0 asks
+- **Observations joined into a justified inference or a proof** · 0 pins · 0 defects · 0 asks
+- **Discoveries that overturn an explanation without changing what happened** · 0 pins · 0 defects · 0 asks
+- **A page that shows only what the character may know, uncertainty included** · 0 pins · 0 defects · 0 asks
+
+### People's motives, memory and bonds
+
+- **People with lasting interests, commitments, fears, desires and priorities** · 0 pins · 0 defects · 0 asks
+- **Temperament in how a person acts and speaks, never in what an act means** · 0 pins · 0 defects · 0 asks
+- **Mood and the moment apart from settled disposition** · 0 pins · 0 defects · 0 asks
+- **People who remember what was done to them and with them** · 0 pins · 0 defects · 0 asks
+- **Trust, affection, rivalry, loyalty, resentment and fear grown by experience** · 0 pins · 0 defects · 0 asks
+- **Strangers, friends, enemies, authorities and dependants met differently** · 0 pins · 0 defects · 0 asks
+- **People who refuse, abandon an undertaking or change their minds, for reasons** · 0 pins · 0 defects · 0 asks
+- **Reputation that is local, carried by real sources, and can be wrong** · 0 pins · 0 defects · 0 asks
+- **Relationships that outlive the situations that made them** · 0 pins · 0 defects · 0 asks
+- **People pursuing ordinary and extraordinary aims while the company is elsewhere** · 0 pins · 0 defects · 0 asks
+
+### Speech and social action
+
+- **Asking, telling, persuading, bargaining, deceiving, threatening, inspiring, apologising and promising** · 0 pins · 0 defects · 0 asks
+- **A word said with its proposition, listener, grounds, manner and the resistance it meets** · 0 pins · 0 defects · 0 asks
+- **Listeners who understand only what their tongues, wits and knowledge allow** · 0 pins · 0 defects · 0 asks
+- **Lies and concealment that keep what is said, believed and true apart** · 0 pins · 0 defects · 0 asks
+- **Promises, threats and agreements that leave expectations and obligations** · 0 pins · 0 defects · 0 asks
+- **Topics that come from what is known, never from the world's facts** · 0 pins · 0 defects · 0 asks
+- **Gesture, signs, writing and ritual as ways to speak** · 0 pins · 0 defects · 0 asks
+- **Words that change bonds, chances and what is going on** · 0 pins · 0 defects · 0 asks
+
+### Skills, tools, craft and mechanisms
+
+- **Tools that change what can be done, how well and how fast** · 0 pins · 0 defects · 0 asks
+- **Making that turns declared inputs into outputs, their materials traced** · 0 pins · 0 defects · 0 asks
+- **Workshops with equipment, room, hands and access** · 0 pins · 0 defects · 0 asks
+- **Techniques learnt that open new making and mending** · 0 pins · 0 defects · 0 asks
+- **Things improved, changed, enchanted, grafted or combined, keeping who they are** · 0 pins · 0 defects · 0 asks
+- **Mechanisms whose parts explain what they do** · 0 pins · 0 defects · 0 asks
+- **Locks, springs, gears, counterweights, traps and barriers bound by their physics** · 0 pins · 0 defects · 0 asks
+- **Mechanisms inspected, worked, broken, mended, bypassed or turned to other use** · 0 pins · 0 defects · 0 asks
+- **Instruments with their own controls, without every thing modelled in three dimensions** · 0 pins · 0 defects · 0 asks
+- **A body's and a mind's powers deciding what can be worked** · 0 pins · 0 defects · 0 asks
+- **A skilled hand inventing what no beginner is offered** · 0 pins · 0 defects · 0 asks
+
+### Combat, danger and survival
+
+- **Fighters who see threats imperfectly and act from where they stand, with what they have** · 0 pins · 0 defects · 0 asks
+- **Weapons that differ in reach, handling, harm and fitness against a foe** · 0 pins · 0 defects · 0 asks
+- **Armour that guards its parts of the body or its kinds of harm** · 0 pins · 0 defects · 0 asks
+- **Stance, movement, cover, ground and position that make real differences** · 0 pins · 0 defects · 0 asks
+- **Manoeuvres opened by training, circumstance or an opening seen** · 0 pins · 0 defects · 0 asks
+- **Large and small bodies, with their chances of grappling, reach, evasion and aim** · 0 pins · 0 defects · 0 asks
+- **Morale, fear, wounds, loyalty and the odds as seen, in whether a fight goes on** · 0 pins · 0 defects · 0 asks
+- **Restraint, disarming, surrender, capture, retreat and escape as real choices** · 0 pins · 0 defects · 0 asks
+- **Traps with evidence to find, avoided, disarmed, sprung on purpose or turned** · 0 pins · 0 defects · 0 asks
+- **Defeat with lasting consequence, not a reset** · 0 pins · 0 defects · 0 asks
+- **Great foes that change the field and want an indirect approach** · 0 pins · 0 defects · 0 asks
+- **Danger that stays real: not every challenge scaled to the company** · 0 pins · 0 defects · 0 asks
+
+### Work, production and logistics
+
+- **Hunting, gathering, felling, mining, fishing and other work that takes from the land** · 0 pins · 0 defects · 0 asks
+- **Production by labour, skill, tools, time, place and inputs** · 0 pins · 0 defects · 0 asks
+- **Raw stuff worked through stages before it is of use** · 0 pins · 0 defects · 0 asks
+- **Goods in quantities, stored, spoiled, carried and used up** · 0 pins · 0 defects · 0 asks
+- **Workers with upkeep, needs and their own hours** · 0 pins · 0 defects · 0 asks
+- **Many hands on work beyond one** · 0 pins · 0 defects · 0 asks
+- **Training that costs output now for skill later** · 0 pins · 0 defects · 0 asks
+- **Carrying, roads, beasts, boats and storage setting what trade can do** · 0 pins · 0 defects · 0 asks
+- **An absent worker or a cut road felt by the work that depends on it** · 0 pins · 0 defects · 0 asks
+- **Work scheduled and delegated, not watched every moment** · 0 pins · 0 defects · 0 asks
+
+### Commerce, property and livelihoods
+
+- **Things with keepers, owners and rival claims** · 0 pins · 0 defects · 0 asks
+- **Buying, selling, giving, lending, renting and stealing as different changes of right** · 0 pins · 0 defects · 0 asks
+- **Prices that move with supply, demand, scarcity, quality and circumstance** · 0 pins · 0 defects · 0 asks
+- **Traders with real stock, means, tastes and ways to restock** · 0 pins · 0 defects · 0 asks
+- **Markets, caravans and routes joining the work of different towns** · 0 pins · 0 defects · 0 asks
+- **Knowing prices, shortages and routes as something of worth** · 0 pins · 0 defects · 0 asks
+- **Contracts for payment, delivery, service or repayment to come** · 0 pins · 0 defects · 0 asks
+- **Land, workshops, houses, ships and other holdings got and kept** · 0 pins · 0 defects · 0 asks
+- **A livelihood made, others employed, with profit, loss, obligation and risk** · 0 pins · 0 defects · 0 asks
+- **Fraud, debt, default, generosity and patronage that matter beyond the coin** · 0 pins · 0 defects · 0 asks
+- **Kinds of wealth that support different strategies, not one gold loop** · 0 pins · 0 defects · 0 asks
+
+### Households, companies and institutions
+
+- **People in families, households, parties, companies, orders and guilds** · 0 pins · 0 defects · 0 asks
+- **Groups with identities, members, roles, means and purposes that outlast their people** · 0 pins · 0 defects · 0 asks
+- **Companions given bounded orders, who refuse the unreasonable** · 0 pins · 0 defects · 0 asks
+- **A party that plans manoeuvres and preparations together** · 0 pins · 0 defects · 0 asks
+- **A company setting its people to standing work in different places** · 0 pins · 0 defects · 0 asks
+- **Wages, food, morale, training and trust in whether a group holds** · 0 pins · 0 defects · 0 asks
+- **Shared practice giving what no member has alone** · 0 pins · 0 defects · 0 asks
+- **Groups that own, owe, agree and are known** · 0 pins · 0 defects · 0 asks
+- **Institutions with traditions, procedures, departments and quarrels** · 0 pins · 0 defects · 0 asks
+- **Leadership that sets the scale of what one person can organise** · 0 pins · 0 defects · 0 asks
+- **What a body achieved or failed kept in its history** · 0 pins · 0 defects · 0 asks
+
+### Law, crime and politics
+
+- **Communities with customs, rights, duties, offices and authority** · 0 pins · 0 defects · 0 asks
+- **Status won or lost by birth, service, appointment, purchase, recognition or strife** · 0 pins · 0 defects · 0 asks
+- **Theft and violence known only by evidence and report** · 0 pins · 0 defects · 0 asks
+- **Witnesses who remember faces, names and what happened, imperfectly** · 0 pins · 0 defects · 0 asks
+- **Suspicion leading to searches, investigations, accusations, bounties, arrests and trials** · 0 pins · 0 defects · 0 asks
+- **Justice with degrees of authority, evidence, duty and punishment** · 0 pins · 0 defects · 0 asks
+- **Officials, rivals, criminals and ordinary folk each with their own ends** · 0 pins · 0 defects · 0 asks
+- **Towns and bodies in alliance, rivalry, tribute and claims to land** · 0 pins · 0 defects · 0 asks
+- **Raids, sieges, defence, occupation, parley and surrender between groups** · 0 pins · 0 defects · 0 asks
+- **Changes of rule that change the lives of those under it** · 0 pins · 0 defects · 0 asks
+
+### Religion, magic and transformation
+
+- **Installed domains with their own laws, sources and limits of the uncanny** · 0 pins · 0 defects · 0 asks
+- **Magic learnt, inherited, granted, held in things or got by wonder** · 0 pins · 0 defects · 0 asks
+- **Spells and rites with targets, needs, costs, durations and consequences** · 0 pins · 0 defects · 0 asks
+- **Magic that changes things, bodies, minds, bonds and places** · 0 pins · 0 defects · 0 asks
+- **A changed form that keeps who it is** · 0 pins · 0 defects · 0 asks
+- **Enchantments giving things conditional or lasting properties** · 0 pins · 0 defects · 0 asks
+- **Wards, curses, bindings and haunted places over time** · 0 pins · 0 defects · 0 asks
+- **Summoned and planar comers who keep who and whence they are** · 0 pins · 0 defects · 0 asks
+- **Divination under the same rules of knowing as any inquiry** · 0 pins · 0 defects · 0 asks
+- **Uncanny beings with aims, alliances, homes and history** · 0 pins · 0 defects · 0 asks
+- **Great magic that changes trade, rule, lands and institutions** · 0 pins · 0 defects · 0 asks
+- **Wonders explained and kept by the common machinery of the world** · 0 pins · 0 defects · 0 asks
+
+### Situations, occasions and stories
+
+- **Situations of participants, circumstances, interests, tensions and ways on** · 0 pins · 0 defects · 0 asks
+- **Participants who pursue their aims whether the company acts or not** · 0 pins · 0 defects · 0 asks
+- **Occasions that bring people and circumstance into a meaningful meeting** · 0 pins · 0 defects · 0 asks
+- **Events that change the world and the situations in it** · 0 pins · 0 defects · 0 asks
+- **Undertakings begun by the company, not scripted** · 0 pins · 0 defects · 0 asks
+- **Situations with several causes, rival explanations and many ways to an end** · 0 pins · 0 defects · 0 asks
+- **Intervention by body, word, wealth, wit or magic** · 0 pins · 0 defects · 0 asks
+- **Neglect, delay, retreat and failure as developments in their own right** · 0 pins · 0 defects · 0 asks
+- **Different ends leaving different histories, bonds, conditions and chances** · 0 pins · 0 defects · 0 asks
+- **Stories that keep their participants, stakes, pressures and continuations analysable** · 0 pins · 0 defects · 0 asks
+- **Authored words and events kept specific and tied to the rules** · 0 pins · 0 defects · 0 asks
+- **A story done becoming the stuff of later stories, callings, institutions or Deeds** · 0 pins · 0 defects · 0 asks
 
 ## IV. Experience: how it is met
 
@@ -569,9 +834,11 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 10 pins · 6 defects · 9 asks
+- **Character creation** · 12 pins · 5 defects · 9 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
+  - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
+  - ✓ turns to the next and the last people while open, round again at the ends
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
   - ○ a calling, a people and a past each open a way through one problem the others do not
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
@@ -628,7 +895,7 @@ page's colours and opportunities.)
   - ✓ is blue where the company would know something after it, and what it said is what is learned
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
-- **Rows, lenses and the frame** · 3 pins · 28 defects · 40 asks
+- **Rows, lenses and the frame** · 3 pins · 28 defects · 41 asks
   - ○ every offered act says what it will do or risk before it is taken, in the voice
   - ✓ along the drove road, after every act, and the landing's ways gathered by quarter
   - ✓ along the weir road, after every act
@@ -646,6 +913,7 @@ page's colours and opportunities.)
   - requirement OR-149 P1: Conversation as talking to someone, not operating records (the owner's playtest): one scrolling…
   - requirement OR-170 P2: The engine's own bar under the page's 100 ms: an ordinary act 20 ms of main-thread time (~88…
   - requirement OR-180 P2: The buttons' three states asserted in a browser (split from IG-20): rest, lit and pressed differ…
+  - direction OR-2021 P3: A mechanism's own press, as a short cut past a menu chain (the owner's idea, 28 November: a triple…
   - requirement OR-207 P2: Every mark on a row an attested indicator or a glyph whose meaning is stated…
   - requirement OR-309 P2: One semantic presentation of the rules' things: an ability, a condition, a fight's figures and a…
   - direction OR-314 P3: Reusable instruments for focused things (the constellation filling the view, its twelve in a fixed…
@@ -734,13 +1002,14 @@ page's colours and opportunities.)
 
 ### The terminal
 
-- **Playing in the terminal** · 0 pins · 3 defects · 8 asks
+- **Playing in the terminal** · 0 pins · 3 defects · 9 asks
   - requirement TM-04 P2: The walker exercises every surface the fixture supports: lenses, expanded acts, looking,…
   - requirement TM-05 P2: Cheap and meaningful: budget, parity and projection checks on tiny Kyr worlds in the fast lane; a…
   - requirement TB-03 P1: A taxonomy of 10–12 action types for ordinary scenes, at most one promoted of each; combat and…
   - requirement TB-04 P1: Blind terminal walks with the prose budget: fail a walk averaging over three sentences of…
   - requirement TB-06 P1: The corpus matrix across callings, backgrounds, fates, seeds and policies: available, promoted,…
   - direction TB-07 P2: A small type-constrained System 1 model, for category probabilities in promotion and separately as…
+  - requirement OR-2020 P3: The terminal reads no Press: a numbered line still takes a consequential choice of creation at…
   - requirement OR-747 P2: Beginning again as someone else after an ending, in the runner and the terminal (split from CL-53,…
   - requirement TB-11 P1: A headless intent runner (the owner, 17 November): intents at a player's level ("pursue the aim",…
 
@@ -814,6 +1083,21 @@ page's colours and opportunities.)
   - direction AU-58 P3: A Deem table of sounds and voices (hums, strikes, the words for pitch) so that craft prose is not…
   - direction AU-60 P3: The Eel Bell's own thin parts, as its author lists them, and its place in the world: it plays…
 
+### Generation and coherent worlds
+
+- **Generation that makes material and causal relations, not only random words** · 0 pins · 0 defects · 0 asks
+- **Places whose resources, dwellers, building and troubles come from one history** · 0 pins · 0 defects · 0 asks
+- **People with motives and bonds that matter to what was generated** · 0 pins · 0 defects · 0 asks
+- **Generated stories that play authored patterns with local people, places and facts** · 0 pins · 0 defects · 0 asks
+- **Generated clues pointing to evidence that exists** · 0 pins · 0 defects · 0 asks
+- **Places that are who they were whatever order they are found in** · 0 pins · 0 defects · 0 asks
+- **Lasting histories and beings generated lazily, the world not all in memory** · 0 pins · 0 defects · 0 asks
+- **Generated situations an author can edit and the simulation still runs** · 0 pins · 0 defects · 0 asks
+- **Installed Kyr domains that say what a world holds and what may be done in it** · 0 pins · 0 defects · 0 asks
+- **A world of ships, engines, instruments and crews without Westernesse's fantasy** · 0 pins · 0 defects · 0 asks
+- **Identity, cause, knowledge, change, authority and intent shared across worlds** · 0 pins · 0 defects · 0 asks
+- **Player, author and procedural agent meeting one authoritative fiction** · 0 pins · 0 defects · 0 asks
+
 ## VI. Platform: what it stands on
 
 ### Saves and start-up
@@ -826,7 +1110,7 @@ page's colours and opportunities.)
   - requirement R10-05 P2: Acceptance defect B6 (11 November): one combined replay through the headless projection and the…
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement MT-27 P2: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · 1 pins · 7 defects · 16 asks
+- **Start-up and loading** · 1 pins · 7 defects · 14 asks
   - ✓ keeps the game once, however many legs it goes
   - direction SP-02 P1: Eager instantiation of distant content (130,826 facts, 30 modules, 23.8 MB checkpoint, ~500 MB…
   - requirement SP-03 P2: Reuse compiled module and operator definitions across sessions; cache one player frame per response
@@ -840,14 +1124,12 @@ page's colours and opportunities.)
   - requirement OR-1960 P2: What a fresh world still parses and draws once its templates and shapes are filled (AX-04, 28…
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
-  - requirement OR-1741 P2: Deem keeps every expression it has parsed as its whole ohm MatchResult, the matcher's memo table…
-  - requirement OR-1742 P2: The caches of what was parsed and compiled are keyed by whole texts: CompiledModules' key joins…
   - requirement OR-1746 P2: Kept parses and compiled modules are still copied where they are kept and where a module's own…
   - requirement OR-1822 P2: Lazy placements' remainder (SP-02's second slice): a story whose people act on goals of their own…
 
 ### The engine
 
-- **Incremental computation** · 5 pins · 9 defects · 11 asks
+- **Incremental computation** · 5 pins · 9 defects · 12 asks
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
@@ -856,6 +1138,7 @@ page's colours and opportunities.)
   - requirement AX-03 P1: The shared rules are recomposed and revalidated by each of 39 installs, 15–20 ms each: compile…
   - requirement AX-05 P1: The screen costs more than the turn at full scale (63 % of 0.5 s), and `EngineHost.travel` builds…
   - requirement AX-10 P1: An uninterrupted journey leg in under 5 ms (BRIEF §4): every watch of a leg is simulated whole,…
+  - requirement OR-2000 P2: The experience gate's heap a turn keeps (about 1 MB, 921 KB the local baseline) reads the…
   - requirement OR-183 P1: The decision is checked whole after every act: of the 1,211 action schemas grounded for the…
   - requirement OR-1582 P2: The tiny-world specs still on the whole of the shared rules and the canon (split from OR-407): 234…
   - direction OR-408 P3: World assembly in medallion layers (the owner, 24 November): bronze, the raw sources (Kyr text,…
@@ -864,7 +1147,7 @@ page's colours and opportunities.)
   - direction OR-1205 P2: Form and identity held apart in the kernel: a polymorph keeps identity and changes form, a…
   - requirement OR-726 P1: The player revision's remaining parts (split from OR-740, closed 26 Nov): the session's own state…
   - direction MT-08 P3: Step 8 (D): qualitative placement constraints realized deterministically, coordinates kept where…
-- **Architecture and layers** · 0 pins · 11 defects · 34 asks
+- **Architecture and layers** · 0 pins · 11 defects · 39 asks
   - requirement AR-01 P2: R1: campaign orchestration in one class; explicit command phases; lifecycle assertions around…
   - requirement AR-03 P2: R3: cache invalidation by convention across memo layers; cache and load telemetry;…
   - requirement AR-06 P2: One exported PlayerHost/PlayerFrame facade; nested PlayerSnapshot vs Screen/Leaf/Glance;…
@@ -883,6 +1166,11 @@ page's colours and opportunities.)
   - requirement BX-01 P2: The setting/framework boundary: can another setting define and execute its own game without…
   - requirement OR-1580 P1: The kernel still declares the two acts of conflict (split from BX-02): core's attack and assail,…
   - requirement OR-1581 P2: Things and trade are installed with rule over places: belongings (and with it services and making)…
+  - requirement OR-2050 P2: Retained state has no causal model: the quality baseline records about 921 MB of heap a turn…
+  - direction OR-2051 P3: Attention has no shared contract: journey stopping, the four promoted rows, Atlas witnesses, what…
+  - requirement OR-2055 P2: The engine cannot say why nothing happened: an absent act, a rule that did not wake, a journey…
+  - requirement OR-2056 P2: Optional instruments are not subtractable: an absent map, journal, encyclopedia or lens can still…
+  - requirement OR-2057 P3: No type says what kind of data it is: compiled modules, projected facts, revisions, screens,…
   - requirement OR-1250 P2: SettingPort's reckoning and sky remain process-wide, so distinct installations still take turns…
   - requirement OR-545 P2: Command state still in four places after OpenCommand's transitions were enforced (25 November):…
   - direction OR-1840 P1: One statement grammar, the rest of OR-1333 after its `If` slice: world changes in ability…
@@ -899,7 +1187,7 @@ page's colours and opportunities.)
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
   - requirement MT-28 P2: Shared structures mutable by convention, and identity in strings (Findings J, K): shared…
   - direction MT-31 P3: A journey as one unit: its legs are each a command of their own, committed with its receipt and…
-- **Testing instruments** · 0 pins · 10 defects · 23 asks
+- **Testing instruments** · 0 pins · 10 defects · 24 asks
   - requirement TC-03 P2: Test architecture: content-addressed fixtures, changed-test selection by recorded dependencies,…
   - requirement TC-04 P2: The safe-zone walk at five sizes in CI; atlas states tested as projected data
   - requirement TC-05 P2: The census proves structure, not play: no seven-stage report, no per-world invariants; no…
@@ -910,6 +1198,7 @@ page's colours and opportunities.)
   - requirement TC-11 P3: Long-horizon verification with trace minimisation; boredom and pull measured
   - requirement TC-13 P2: Timing budgets on CI's runners (20 November: three reds in a week were a budget, not a fault: the…
   - requirement TC-14 P2: Creation's page specs each carried their own walk to a step (naming-browser's Naming.on,…
+  - requirement OR-2052 P2: Determinism is proved by seeded replay only, not by schedule independence: no suite proves that…
   - requirement OR-1911 P2: The routine share is still 73% on s0 after the way down made sure (OR-1910). Of the 105 traversal…
   - direction OR-456 P2: Civilization assembled, censused and traversed (gamma G7): Deem assembling anchors, pins and the…
   - requirement OR-384 P3: The ending's menu placed by the frame's tokens (book.css: .ending-col) but measured by no spec: no…
@@ -926,7 +1215,7 @@ page's colours and opportunities.)
 - **The oracle: what is seen, for a developer** · 2 pins · 0 defects · 0 asks
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
   - ✓ is offered by the page only in a dev build, on this machine, or under ?oracle
-- **Documentation and the register** · 0 pins · 0 defects · 7 asks
+- **Documentation and the register** · 0 pins · 1 defects · 9 asks
   - requirement DC-03 P3: R10: a drift review at each closure; a current-invariants appendix; doc freshness checks
   - requirement DC-05 P3: Fixed rows never re-proved after redesigns (PT-09, PRE-03, PT-42, NAV-12, M17's UI rows)
   - requirement DC-06 P3: The builder edited twelve authors' adventures with no notice in their own documents; the…
@@ -934,6 +1223,8 @@ page's colours and opportunities.)
   - requirement DC-08 P3: inherited.md cannot be regenerated from its sources (the closure table is not written by the…
   - requirement OB-03 P3: Unregistered promises: a career rule for how a commoner becomes a warrior, cleric or mage;…
   - direction OB-04 P3: The capstone map's absent features (scripts/capstones.ts, regenerated 16 Nov: 51 features, 22…
+  - requirement OR-2101 P3: The instruments have no shared terminal face: health, the planning views, the world and experience…
+  - requirement OR-2102 P3: The feature map is a markdown file: the owner asks to see it as a web page, beside the lookbook…
 
 ## Negative space
 
@@ -968,8 +1259,222 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** P2: One metropolis many adventures add to: Dun Rìerdan only an identity; the King's Players builds its own; several adventures interleaved in one region;… · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities neither built nor asked for (0)
+### Capabilities neither built nor asked for (214)
 
+- A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
+- Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
+- Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book)
+- Combinations of a life's properties that grant perks of their own (Character development, charms and the Book)
+- Perks that make possible what was impossible (Character development, charms and the Book)
+- Charms with identities and properties of their own, fitted or not (Character development, charms and the Book)
+- A charm that gives differently in each slot it fits (Character development, charms and the Book)
+- The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions (Character development, charms and the Book)
+- Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book)
+- Undertakings done that become Deeds, with their skills, perks, recognition and duties (Character development, charms and the Book)
+- Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book)
+- Every power given traced to its source and its terms (Character development, charms and the Book)
+- A place searched again, finding more by conditions, skill, gear and time (Exploration and adventure sites)
+- Exploration finding places, resources, ways, dangers, dwellers and old evidence (Exploration and adventure sites)
+- Maps that tell known, inferred, reported and walked ground apart (Exploration and adventure sites)
+- Obstacles that need a plausible means across (Exploration and adventure sites)
+- Sites with purposes, use, abandonment, damage and later dwellers (Exploration and adventure sites)
+- Rooms holding what their history would leave (Exploration and adventure sites)
+- Clues that join places and sources (Exploration and adventure sites)
+- Deep places with dwellers, change, renewal and repeated expeditions (Exploration and adventure sites)
+- Preparation, light, supplies, wounds and retreat in how exploring goes (Exploration and adventure sites)
+- New instruments and skills that make known places new (Exploration and adventure sites)
+- Rare ways into older, deeper or other-worldly places (Exploration and adventure sites)
+- Towns and peoples with histories before the company came (History, civilizations, artifacts and cosmology)
+- Histories of founding, migration, war, invention, building, succession, loss and change (History, civilizations, artifacts and cosmology)
+- History that leaves evidence in places, things, writings, customs and people (History, civilizations, artifacts and cosmology)
+- Myth, official history and what happened that differ, but not at random (History, civilizations, artifacts and cosmology)
+- Great things with makers, owners, journeys, claims, losses and finds (History, civilizations, artifacts and cosmology)
+- Great things that draw expeditions, thefts, quarrels and alliances of their own (History, civilizations, artifacts and cosmology)
+- Peoples with tongues, institutions, arts, rites and ways of making (History, civilizations, artifacts and cosmology)
+- Old craft and engineered life whose traces become legible (History, civilizations, artifacts and cosmology)
+- Planes and great structures bound consistently to the worlds that meet them (History, civilizations, artifacts and cosmology)
+- History that goes on in play, the generated past included (History, civilizations, artifacts and cosmology)
+- Singing, playing, dancing, telling, making art and ordinary play (Art, music and everyday pleasures)
+- Arts with learners, practitioners, occasions, institutions and audiences (Art, music and everyday pleasures)
+- Songs, poems, signs and stories remembered, performed, copied and changed (Art, music and everyday pleasures)
+- Performances recognised and answered by what the hearers know and who they are (Art, music and everyday pleasures)
+- Inns, shrines, feasts, homes and workplaces full of social life (Art, music and everyday pleasures)
+- Pleasures taken without becoming an undertaking or a sale (Art, music and everyday pleasures)
+- Art that keeps the memory of people, places and events (Art, music and everyday pleasures)
+- A tune, a practice or a rite that returns changed in meaning (Art, music and everyday pleasures)
+- Differences between peoples that teach and trade, not only colour (Art, music and everyday pleasures)
+- Ordinary life with worth of its own, apart from danger and loot (Art, music and everyday pleasures)
+- Things that keep their identity through movement, ownership, repair and change (Things and their properties)
+- Things measured: mass, size, volume and condition, where they matter (Things and their properties)
+- A body's measures in play: reach, clearance, leverage, carrying, what fits (Things and their properties)
+- Things holding things, with limits of room, weight and reach (Things and their properties)
+- Materials that differ: strength, give, wear, heat and burning (Things and their properties)
+- Things split, joined, used up, taken apart and made again, their parts accounted (Things and their properties)
+- Things that decay, rust, dry, freeze, burn and break (Things and their properties)
+- Repair that mends and leaves its mark (Things and their properties)
+- A thing's history kept through change: a reforged sword remembers (Things and their properties)
+- Wonders and ordinary things under the same rules of identity and change (Things and their properties)
+- Land with height, slope and passage, joined to what lies round it (Land, weather and the turning year)
+- Rivers, lakes, coasts, springs and watersheds that join up (Land, weather and the turning year)
+- Ground that sets the pace: speed, sight, fatigue, burden and shelter (Land, weather and the turning year)
+- A place with several points of interest and ways in to find (Land, weather and the turning year)
+- Seasons that change daylight, weather, growth, beasts, work and roads (Land, weather and the turning year)
+- Weather that changes locally and has effects: flood, fog, exposure (Land, weather and the turning year)
+- Fire, smoke, water, light and sound reaching what is near them (Land, weather and the turning year)
+- A world that goes on while the company is away, places seen changing too (Land, weather and the turning year)
+- Near things simulated closely, far things advanced in aggregate (Land, weather and the turning year)
+- The same land and history whatever order it is explored in (Land, weather and the turning year)
+- Beasts with homes, territories, food and hours of their own (Living things and their ecology)
+- Wild numbers that breed, move, fall and recover (Living things and their ecology)
+- Hunters, hunted and scavengers (Living things and their ecology)
+- Tracks, spoor, sounds and droppings to read (Living things and their ecology)
+- A wounded beast that flees, weakens, mends or dies out of sight (Living things and their ecology)
+- Plants that grow, flower, fruit, seed, spread and die (Living things and their ecology)
+- Soil, water, warmth and light that make a crop (Living things and their ecology)
+- Taking from the land that changes what is left (Living things and their ecology)
+- Disease, parasites, partnership and competition among the living (Living things and their ecology)
+- Living things studied closer and closer, down to signs of old making (Living things and their ecology)
+- Bodies with measures, senses, anatomy and powers (Bodies, health and death)
+- Ancestry, age, growth and training in a body's make (Bodies, health and death)
+- Fatigue, hunger, thirst, cold, sleep and exposure that matter without chores (Bodies, health and death)
+- Wounds that take a limb or a power, not only a number (Bodies, health and death)
+- Bleeding, infection, poison and sickness that run their course (Bodies, health and death)
+- Rest, medicine, surgery and magic that heal by different means and limits (Bodies, health and death)
+- Bound, stunned, senseless, yielding and dying as different states (Bodies, health and death)
+- Death that leaves a body, belongings, debts, grief and loose ends (Bodies, health and death)
+- Healing and change that keep their history (Bodies, health and death)
+- Other bodies and changed forms acting in the world as they are able (Bodies, health and death)
+- What is true apart from what anyone knows of it (Perception, evidence and knowledge)
+- Senses with their reach, keenness and limits (Perception, evidence and knowledge)
+- Seeing that gives evidence, not the answer (Perception, evidence and knowledge)
+- Mistaken belief, suspicion, testimony and knowledge told apart (Perception, evidence and knowledge)
+- Knowing how a thing is known: seen, taught, remembered, told, inferred, read (Perception, evidence and knowledge)
+- Knowledge passed by talk, letters, books, maps and instruments (Perception, evidence and knowledge)
+- Knowledge that opens what could not be done before (Perception, evidence and knowledge)
+- Letters, reckoning, craft and scholarship that open different understanding (Perception, evidence and knowledge)
+- Instruments that extend the senses and observe as they are made to (Perception, evidence and knowledge)
+- Observations joined into a justified inference or a proof (Perception, evidence and knowledge)
+- Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge)
+- A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge)
+- People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds)
+- Temperament in how a person acts and speaks, never in what an act means (People's motives, memory and bonds)
+- Mood and the moment apart from settled disposition (People's motives, memory and bonds)
+- People who remember what was done to them and with them (People's motives, memory and bonds)
+- Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds)
+- Strangers, friends, enemies, authorities and dependants met differently (People's motives, memory and bonds)
+- People who refuse, abandon an undertaking or change their minds, for reasons (People's motives, memory and bonds)
+- Reputation that is local, carried by real sources, and can be wrong (People's motives, memory and bonds)
+- Relationships that outlive the situations that made them (People's motives, memory and bonds)
+- People pursuing ordinary and extraordinary aims while the company is elsewhere (People's motives, memory and bonds)
+- Asking, telling, persuading, bargaining, deceiving, threatening, inspiring, apologising and promising (Speech and social action)
+- A word said with its proposition, listener, grounds, manner and the resistance it meets (Speech and social action)
+- Listeners who understand only what their tongues, wits and knowledge allow (Speech and social action)
+- Lies and concealment that keep what is said, believed and true apart (Speech and social action)
+- Promises, threats and agreements that leave expectations and obligations (Speech and social action)
+- Topics that come from what is known, never from the world's facts (Speech and social action)
+- Gesture, signs, writing and ritual as ways to speak (Speech and social action)
+- Words that change bonds, chances and what is going on (Speech and social action)
+- Tools that change what can be done, how well and how fast (Skills, tools, craft and mechanisms)
+- Making that turns declared inputs into outputs, their materials traced (Skills, tools, craft and mechanisms)
+- Workshops with equipment, room, hands and access (Skills, tools, craft and mechanisms)
+- Techniques learnt that open new making and mending (Skills, tools, craft and mechanisms)
+- Things improved, changed, enchanted, grafted or combined, keeping who they are (Skills, tools, craft and mechanisms)
+- Mechanisms whose parts explain what they do (Skills, tools, craft and mechanisms)
+- Locks, springs, gears, counterweights, traps and barriers bound by their physics (Skills, tools, craft and mechanisms)
+- Mechanisms inspected, worked, broken, mended, bypassed or turned to other use (Skills, tools, craft and mechanisms)
+- Instruments with their own controls, without every thing modelled in three dimensions (Skills, tools, craft and mechanisms)
+- A body's and a mind's powers deciding what can be worked (Skills, tools, craft and mechanisms)
+- A skilled hand inventing what no beginner is offered (Skills, tools, craft and mechanisms)
+- Fighters who see threats imperfectly and act from where they stand, with what they have (Combat, danger and survival)
+- Weapons that differ in reach, handling, harm and fitness against a foe (Combat, danger and survival)
+- Armour that guards its parts of the body or its kinds of harm (Combat, danger and survival)
+- Stance, movement, cover, ground and position that make real differences (Combat, danger and survival)
+- Manoeuvres opened by training, circumstance or an opening seen (Combat, danger and survival)
+- Large and small bodies, with their chances of grappling, reach, evasion and aim (Combat, danger and survival)
+- Morale, fear, wounds, loyalty and the odds as seen, in whether a fight goes on (Combat, danger and survival)
+- Restraint, disarming, surrender, capture, retreat and escape as real choices (Combat, danger and survival)
+- Traps with evidence to find, avoided, disarmed, sprung on purpose or turned (Combat, danger and survival)
+- Defeat with lasting consequence, not a reset (Combat, danger and survival)
+- Great foes that change the field and want an indirect approach (Combat, danger and survival)
+- Danger that stays real: not every challenge scaled to the company (Combat, danger and survival)
+- Hunting, gathering, felling, mining, fishing and other work that takes from the land (Work, production and logistics)
+- Production by labour, skill, tools, time, place and inputs (Work, production and logistics)
+- Raw stuff worked through stages before it is of use (Work, production and logistics)
+- Goods in quantities, stored, spoiled, carried and used up (Work, production and logistics)
+- Workers with upkeep, needs and their own hours (Work, production and logistics)
+- Many hands on work beyond one (Work, production and logistics)
+- Training that costs output now for skill later (Work, production and logistics)
+- Carrying, roads, beasts, boats and storage setting what trade can do (Work, production and logistics)
+- An absent worker or a cut road felt by the work that depends on it (Work, production and logistics)
+- Work scheduled and delegated, not watched every moment (Work, production and logistics)
+- Things with keepers, owners and rival claims (Commerce, property and livelihoods)
+- Buying, selling, giving, lending, renting and stealing as different changes of right (Commerce, property and livelihoods)
+- Prices that move with supply, demand, scarcity, quality and circumstance (Commerce, property and livelihoods)
+- Traders with real stock, means, tastes and ways to restock (Commerce, property and livelihoods)
+- Markets, caravans and routes joining the work of different towns (Commerce, property and livelihoods)
+- Knowing prices, shortages and routes as something of worth (Commerce, property and livelihoods)
+- Contracts for payment, delivery, service or repayment to come (Commerce, property and livelihoods)
+- Land, workshops, houses, ships and other holdings got and kept (Commerce, property and livelihoods)
+- A livelihood made, others employed, with profit, loss, obligation and risk (Commerce, property and livelihoods)
+- Fraud, debt, default, generosity and patronage that matter beyond the coin (Commerce, property and livelihoods)
+- Kinds of wealth that support different strategies, not one gold loop (Commerce, property and livelihoods)
+- People in families, households, parties, companies, orders and guilds (Households, companies and institutions)
+- Groups with identities, members, roles, means and purposes that outlast their people (Households, companies and institutions)
+- Companions given bounded orders, who refuse the unreasonable (Households, companies and institutions)
+- A party that plans manoeuvres and preparations together (Households, companies and institutions)
+- A company setting its people to standing work in different places (Households, companies and institutions)
+- Wages, food, morale, training and trust in whether a group holds (Households, companies and institutions)
+- Shared practice giving what no member has alone (Households, companies and institutions)
+- Groups that own, owe, agree and are known (Households, companies and institutions)
+- Institutions with traditions, procedures, departments and quarrels (Households, companies and institutions)
+- Leadership that sets the scale of what one person can organise (Households, companies and institutions)
+- What a body achieved or failed kept in its history (Households, companies and institutions)
+- Communities with customs, rights, duties, offices and authority (Law, crime and politics)
+- Status won or lost by birth, service, appointment, purchase, recognition or strife (Law, crime and politics)
+- Theft and violence known only by evidence and report (Law, crime and politics)
+- Witnesses who remember faces, names and what happened, imperfectly (Law, crime and politics)
+- Suspicion leading to searches, investigations, accusations, bounties, arrests and trials (Law, crime and politics)
+- Justice with degrees of authority, evidence, duty and punishment (Law, crime and politics)
+- Officials, rivals, criminals and ordinary folk each with their own ends (Law, crime and politics)
+- Towns and bodies in alliance, rivalry, tribute and claims to land (Law, crime and politics)
+- Raids, sieges, defence, occupation, parley and surrender between groups (Law, crime and politics)
+- Changes of rule that change the lives of those under it (Law, crime and politics)
+- Installed domains with their own laws, sources and limits of the uncanny (Religion, magic and transformation)
+- Magic learnt, inherited, granted, held in things or got by wonder (Religion, magic and transformation)
+- Spells and rites with targets, needs, costs, durations and consequences (Religion, magic and transformation)
+- Magic that changes things, bodies, minds, bonds and places (Religion, magic and transformation)
+- A changed form that keeps who it is (Religion, magic and transformation)
+- Enchantments giving things conditional or lasting properties (Religion, magic and transformation)
+- Wards, curses, bindings and haunted places over time (Religion, magic and transformation)
+- Summoned and planar comers who keep who and whence they are (Religion, magic and transformation)
+- Divination under the same rules of knowing as any inquiry (Religion, magic and transformation)
+- Uncanny beings with aims, alliances, homes and history (Religion, magic and transformation)
+- Great magic that changes trade, rule, lands and institutions (Religion, magic and transformation)
+- Wonders explained and kept by the common machinery of the world (Religion, magic and transformation)
+- Situations of participants, circumstances, interests, tensions and ways on (Situations, occasions and stories)
+- Participants who pursue their aims whether the company acts or not (Situations, occasions and stories)
+- Occasions that bring people and circumstance into a meaningful meeting (Situations, occasions and stories)
+- Events that change the world and the situations in it (Situations, occasions and stories)
+- Undertakings begun by the company, not scripted (Situations, occasions and stories)
+- Situations with several causes, rival explanations and many ways to an end (Situations, occasions and stories)
+- Intervention by body, word, wealth, wit or magic (Situations, occasions and stories)
+- Neglect, delay, retreat and failure as developments in their own right (Situations, occasions and stories)
+- Different ends leaving different histories, bonds, conditions and chances (Situations, occasions and stories)
+- Stories that keep their participants, stakes, pressures and continuations analysable (Situations, occasions and stories)
+- Authored words and events kept specific and tied to the rules (Situations, occasions and stories)
+- A story done becoming the stuff of later stories, callings, institutions or Deeds (Situations, occasions and stories)
+- Generation that makes material and causal relations, not only random words (Generation and coherent worlds)
+- Places whose resources, dwellers, building and troubles come from one history (Generation and coherent worlds)
+- People with motives and bonds that matter to what was generated (Generation and coherent worlds)
+- Generated stories that play authored patterns with local people, places and facts (Generation and coherent worlds)
+- Generated clues pointing to evidence that exists (Generation and coherent worlds)
+- Places that are who they were whatever order they are found in (Generation and coherent worlds)
+- Lasting histories and beings generated lazily, the world not all in memory (Generation and coherent worlds)
+- Generated situations an author can edit and the simulation still runs (Generation and coherent worlds)
+- Installed Kyr domains that say what a world holds and what may be done in it (Generation and coherent worlds)
+- A world of ships, engines, instruments and crews without Westernesse's fantasy (Generation and coherent worlds)
+- Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
+- Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
 ### Capabilities pinned that no request asks for (1)
 
@@ -999,12 +1504,12 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **Peoples and ancestries** (Creatures and peoples): FH-19, OR-316, OR-123, OR-124
 - **A terrain's peoples, beasts, gems and materials** (Creatures and peoples): OR-453
 - **Paintings by terrain, subject, season, weather and light** (Pictures): OR-442, OR-454
-- **Playing in the terminal** (The terminal): TM-04, TM-05, TB-03, TB-04, TB-06, TB-07, OR-747, TB-11
+- **Playing in the terminal** (The terminal): TM-04, TM-05, TB-03, TB-04, TB-06, TB-07, OR-2020, OR-747, TB-11
 - **Authoring forms and their lint** (Kyr and Deem): AU-01, AU-03, AU-07, AU-12, AU-13, AU-14, OB-07, OR-164, OR-224, OR-230, OR-522, OR-1112, OR-1113, OR-1116, OR-1212, OR-1213, OR-1215, OR-1216, OR-1841, OR-1339, OR-1340, OR-1341, OR-1342, OR-1105, OR-700, OR-1370, OR-1371, ST-05, ST-08, WB-07, AU-23, AU-24, AU-25, AU-29, AU-30, AU-31, AU-33, AU-39, AU-41, AU-42, AU-44, AU-45, AU-53, AU-57
 - **Generation and tables** (Kyr and Deem): AU-04, AU-10, AU-11, AB-12, OR-150, OR-405, OR-421, OR-671, OR-673, OR-781, OR-1111, OR-1115, OR-1641, KX-02, KX-04, AU-34, AU-51, AU-58, AU-60
-- **Architecture and layers** (The engine): AR-01, AR-03, AR-06, AR-07, AR-08, AR-09, AR-10, AR-12, AR-16, AR-18, AR-19, AX-04, AX-07, AX-08, OR-66, BX-01, OR-1580, OR-1581, OR-1250, OR-545, OR-1840, OR-1334, OR-1335, OR-1336, OR-1202, OR-742, OR-744, OR-1071, OR-1097, OR-634, MT-07, MT-16, MT-28, MT-31
-- **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
-- **Documentation and the register** (The engine): DC-03, DC-05, DC-06, DC-07, DC-08, OB-03, OB-04
+- **Architecture and layers** (The engine): AR-01, AR-03, AR-06, AR-07, AR-08, AR-09, AR-10, AR-12, AR-16, AR-18, AR-19, AX-04, AX-07, AX-08, OR-66, BX-01, OR-1580, OR-1581, OR-2050, OR-2051, OR-2055, OR-2056, OR-2057, OR-1250, OR-545, OR-1840, OR-1334, OR-1335, OR-1336, OR-1202, OR-742, OR-744, OR-1071, OR-1097, OR-634, MT-07, MT-16, MT-28, MT-31
+- **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-2052, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
+- **Documentation and the register** (The engine): DC-03, DC-05, DC-06, DC-07, DC-08, OB-03, OB-04, OR-2101, OR-2102
 
 ### Pins not yet met (31)
 
