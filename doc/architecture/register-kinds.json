@@ -4134,6 +4134,18 @@
    "was": "defect",
    "pri": "P2",
    "why": "28 Nov: platform separation's stage 3, the character ontology behind small optional ports; architecture, no player-facing contract broken"
+  },
+  "OR-2230": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: filed as a requirement: the owner's direction (Kyr as a language in its own right), its first slice; a package wanted, no contract broken"
+  },
+  "OR-2231": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: filed as a requirement: OR-2156's interoperation, split from its layering; levels joined by production, a capability wanted"
   }
  },
  "blockedBy": {
