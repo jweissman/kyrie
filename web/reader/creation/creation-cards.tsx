@@ -131,14 +131,15 @@ export class CreationCards {
           </section>
         </div>
         <footer className="book-foot">{choose}
+          {/* The way back to the cards between the two leaves, the pages either side, by their names. */}
           <nav className="book-pages" aria-label="The other pages">
             {([[-1, before], [1, after]] as const).map(([by, leaf]) => <button key={by} type="button"
               className={`book-leaf ${by > 0 ? 'after' : 'before'}`} data-control="book-page" data-leaf={leaf.id}
               aria-label={`${by > 0 ? 'Next' : 'Before'}: ${leaf.name}`} {...PressGuard.once(() => turn(by))}>
               <Glyphs.View id="back" className="leaf-glyph" /><span>{Typography.curl(leaf.name)}</span></button>)}
-          </nav>
-          <ChoiceRow.Button className="book-out" data={{ action: 'cards' }} label="Back to the cards" glyph="back"
-            plain="neutral" own={{ 'data-nav': true, ...PressGuard.once(back) }} /></footer>
+            <ChoiceRow.Button className="book-out" data={{ action: 'cards' }} label="Back to the cards" glyph="back"
+              plain="neutral" own={{ 'data-nav': true, ...PressGuard.once(back) }} />
+          </nav></footer>
       </article>
     </aside>;
   }

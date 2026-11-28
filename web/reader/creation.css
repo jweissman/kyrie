@@ -356,7 +356,9 @@
 @keyframes leaf-back { from { transform: translateX(-18px); opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .creation-book .book-body[data-went] { animation: none; } }
 .creation-book .book-body { touch-action: pan-y; }
-.creation-book .book-pages { display: flex; justify-content: space-between; gap: 12px; }
+.creation-book .book-pages { display: flex; align-items: center; gap: 8px; }
+.creation-book .book-pages > .book-out { order: 1; flex: 1 1 auto; min-width: 0; }
+.creation-book .book-leaf.after { order: 2; }
 .creation-book .book-leaf { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
   min-height: 36px; padding: 4px 8px; cursor: pointer; border-radius: 3px; font: 500 12px/1.2 var(--do);
   letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
@@ -379,15 +381,8 @@
 @media (max-width: 760px) {
   /* Under the sky's window the sign's sentence is a line or two, the rows close under it. */
   .composed[data-page="sign"] .consider { height: auto; min-height: 3em; }
-  /* The page's foot on a phone: the row that takes it, then the two leaves either side of the way back, by their
-     arrows alone (their names are their pages' heads). */
-  .creation-book .book-foot { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
-  .creation-book .book-foot > :first-child { grid-column: 1 / -1; }
-  .creation-book .book-pages { display: contents; }
-  .creation-book .book-leaf.before { grid-column: 1; grid-row: 2; }
-  .creation-book .book-leaf.after { grid-column: 3; grid-row: 2; }
-  .creation-book .book-foot > .book-out { grid-column: 2; grid-row: 2; }
-  .creation-book .book-leaf > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* On a phone the leaves are their arrows alone (their names are their pages' heads, and said to a reader). */
+  .creation-book .book-leaf > span { display: none; }
   .creation-book .book-leaf { min-width: 40px; justify-content: center; }
 }
 /* The wide page's sky is under the step's page, which lets the hand through to it but for the question and the menu's
