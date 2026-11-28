@@ -48,6 +48,7 @@ import { Serve } from './serve';
 import { JourneyRead } from './journey-read';
 import { ReviewTool } from './review-tool';
 import { DeemWorkbench } from './deem-workbench';
+import { StatsTool } from './stats-tool';
 
 export class KyrieCli {
   static readonly usage = [
@@ -82,6 +83,8 @@ export class KyrieCli {
     '           bin/kyrie deem browse | sample <generator> <study> | show | compare | inspect | select | reject | replay',
     '                (the Deem workbench: generated things drawn by seed, judged, the data revised, drawn again)',
     '           bin/kyrie voice show|moments|coverage|review|orsino | voice repeats <module dir> | handbook [--html <dir>]',
+    '           bin/kyrie stats [<adventure folder or id>]  (the corpus\'s counts and derived figures, or one adventure\'s',
+    '                beside the corpus\'s median; counted from the compiled modules, nothing played)',
     'Check:     bin/kyrie verify <adventure> [--steps n] [--played "who, when"]  (before handing in: compiled, lint, names,',
     '                repeats, tests, traces, reach, and what no play reached; doc/authoring/checklist.md)',
     '           bin/kyrie test [bun test arguments] | validate',
@@ -119,6 +122,7 @@ export class KyrieCli {
       case 'read': return JourneyRead.main(rest);
       case 'review': return ReviewTool.main(rest);
       case 'deem': return DeemWorkbench.main(rest);
+      case 'stats': return StatsTool.main(rest);
       case 'campaign': await Terminal.playCampaign(await Campaign.load(path, TerminalMode.rest(rest)[1] ?? 'campaign',
         NodeBundleSource.shared), TerminalMode.input(rest)); return 0;
       case 'replay': return this.replay(path);
