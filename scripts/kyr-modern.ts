@@ -35,20 +35,20 @@ export class KyrModern {
     console.log(`\n${Object.keys(files).length} files; the most:`);
     for (const [file, n] of top) { console.log(`  ${String(n).padStart(4)}  ${file}`); }
   }
-  private static convert(found: Found[], kinds: string[]): number {
+  private static async convert(found: Found[], kinds: string[]): Promise<number> {
     const files = KyrConvert.apply(found, kinds);
     const latched = found.filter(f => kinds.includes(f.kind) && !f.left && f.edit)
       .map(f => ({ file: f.file, rule: f.id, latch: f.latch!, once: f.kind === 'once' }));
     let bad = 0;
     for (const file of files) {
-      const why = file.endsWith('.kyr') ? KyrVerify.file(file, latched) : 'a template: proved by the drawn worlds';
+      const why = file.endsWith('.kyr') ? await KyrVerify.file(file, latched) : 'a template: proved by the drawn worlds';
       if (why) { console.log(`${file}: ${why}`); }
       if (why && why !== 'unparsed alone' && !why.startsWith('a template')) { bad++; }
     }
     console.log(`${latched.length} written in ${files.length} files; ${bad} differ`);
     return bad ? 1 : 0;
   }
-  static main(args: string[]): number {
+  static async main(args: string[]): Promise<number> {
     const found = KyrCensus.run();
     const convert = args.find(a => a.startsWith('--convert='))?.slice('--convert='.length);
     const under = args.find(a => a.startsWith('--under='))?.slice('--under='.length).split(',');
@@ -63,4 +63,4 @@ export class KyrModern {
     return 0;
   }
 }
-if (import.meta.main) { process.exitCode = KyrModern.main(process.argv.slice(2)); }
+if (import.meta.main) { process.exitCode = await KyrModern.main(process.argv.slice(2)); }
