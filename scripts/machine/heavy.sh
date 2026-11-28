@@ -7,6 +7,9 @@
 #   scripts/machine/heavy.sh bun run test:small
 # KYRIE_HEAVY_MAX overrides the ceiling; KYRIE_HEAVY_LOCKS the lock directory (default /var/tmp/kyrie).
 locks=${KYRIE_HEAVY_LOCKS:-/var/tmp/kyrie}
+# Already inside a slot (a check run through heavy.sh that runs its own suite through it): run here, not in a second
+# slot, which three such runs would wait on for ever.
+if [ -n "${KYRIE_HEAVY_HELD:-}" ]; then exec "$@"; fi
 if [ ! -d "$locks" ] || ! command -v systemd-run > /dev/null || ! command -v flock > /dev/null; then exec "$@"; fi
 while :; do
   for slot in 0 1 2; do
@@ -16,4 +19,5 @@ while :; do
   done
   sleep 5
 done
+export KYRIE_HEAVY_HELD=1
 exec systemd-run --user --scope -q -p MemoryMax="${KYRIE_HEAVY_MAX:-5G}" -p MemorySwapMax=1G -- "$@"
