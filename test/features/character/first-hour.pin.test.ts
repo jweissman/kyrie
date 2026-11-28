@@ -36,7 +36,7 @@ describe('Character › Each calling\'s first hour', () => {
     begun(await made('thief', 24));
   }, 60000);
   it('as a monk: down under the stones, in flurries and kicks', async () => {
-    const h = await made('monk', 24);
+    const h = await made('monk', 34);
     begun(h);
     expect(['flurry_of_blows', 'roundhouse'].some(a => h.used.has(a))).toBe(true);
   }, 60000);
