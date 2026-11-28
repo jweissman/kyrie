@@ -7,8 +7,8 @@ import type { World } from '../lang/world';
 import { ActionTime } from '../campaign/action-time';
 import { FictionalTime } from '../campaign/fictional-time';
 import { ModuleWriter } from '../lang/module-writer';
-import type { Danger } from '../presentation/danger-sense';
 import { Provocation } from '../campaign/provocation';
+import { ChoiceFight, type Reckoned } from './choice-fight';
 import type { PublicChoice } from '../presentation/action-presentation';
 import type { ExitActs } from './passages';
 import type { Act, Passage } from './screen-types';
@@ -64,7 +64,7 @@ export interface GroupingContext {
   // The kinds of thing its campaign knows (see ItemCatalog): what a ware is beside what is worn.
   catalog: ItemCatalog;
   // How a fight with a group would go, for a choice that begins one (see DangerSense).
-  reckon?: (group: string) => { danger: Danger; text: string } | undefined;
+  reckon?: (group: string) => Reckoned | undefined;
   // What an authored act that can hurt the company is done to (see ChoiceGrouping.hurts).
   struck?: Set<string>;
   // What someone of the company has on or in hand, by the item's id: sold, it is asked about first.
@@ -242,7 +242,7 @@ export class ChoiceGrouping {
   // bitter night, or where a band lies in wait after dark (see Exposure); and a choice that sets someone on the
   // company (a challenge to single combat) is a fight, weighed up as an attack is (a fresh play took up Sir Hamo's
   // challenge unwarned, a level-one ranger against a knight, and died in two rounds).
-  private static warn(leaf: object, action: Operator, context: GroupingContext) {
+  private static warn(leaf: object, action: Operator, context: GroupingContext, name: string) {
     const b = action.bindings ?? {}, camp = (action.schema ?? action.id) === 'camp';
     const exposed = Exposure.risked(context, camp, b.site ?? '', action.movement?.destination ?? b.destination ?? '');
     if (exposed) { Object.assign(leaf, { grave: exposed }); }
@@ -251,8 +251,8 @@ export class ChoiceGrouping {
     if (/^sell/.test(action.schema ?? action.id) && b.ware && context.worn?.has(b.ware)) {
       Object.assign(leaf, { grave: `${context.names.get(b.carrier ?? '') ?? 'they'} would go without it` });
     }
-    const foe = Provocation.of(action), reckoned = foe && context.reckon?.(foe);
-    if (reckoned) { Object.assign(leaf, { reckoned, risk: true }); }
+    const reckoned = context.reckon && ChoiceFight.of(action, Provocation.read(action), context.reckon);
+    if (reckoned) { Object.assign(leaf, { reckoned, ...ChoiceFight.risky(reckoned, name) ? { risk: true } : {} }); }
     const on = Object.entries(b).filter(([k]) => k !== 'actor' && k !== 'site').map(([, v]) => v);
     if (!this.rules[action.schema ?? action.id] && !action.grave && !('risk' in leaf)
       && (this.hurts(action) || on.some(v => context.struck?.has(v)))) { Object.assign(leaf, { risk: true }); }
@@ -316,7 +316,7 @@ export class ChoiceGrouping {
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action),
       ...ChoiceGrouping.grounded(action, context) };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
-    ChoiceGrouping.warn(leaf, action, context);
+    ChoiceGrouping.warn(leaf, action, context, choice.name);
     if (action.movement) {
       const verb = b.escorted_group ? `Escort ${context.names.get(b.escorted_group) ?? b.escorted_group}` : 'Go';
       const way = action.movement.passage ?? b.way;

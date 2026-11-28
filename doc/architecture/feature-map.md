@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 864 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 307 pins (276 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 864 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -299,7 +299,7 @@ page's colours and opportunities.)
 - **Each calling with something of its own** · 12 pins · 0 defects · 0 asks
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
-  - ✓ as a thief: down under the stones, still standing
+  - ✓ as a thief: down under the stones, still standing, never led into words that could cost her life
   - ✓ as a monk: down under the stones, in flurries and kicks
   - ✓ casts Light in the dark out of a fight, from a first-level slot, and the company sees
   - ✓ offers a warrior no spell to see by

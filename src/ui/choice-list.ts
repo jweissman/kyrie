@@ -301,7 +301,8 @@ export class ChoiceList {
     const span = a.until ? /^7:00 a\.m\./.test(a.until) ? 'until morning' : `until ${a.until}`
       : /^Make camp/.test(a.label) ? 'until morning' : a.minutes && a.minutes > 10 ? this.minutes(a.minutes) : '';
     // One that cannot be made now says why beneath it (the coin it costs, the skill it wants), not that no one can.
-    const odds = a.reckoned ? this.chances[a.reckoned.danger] : '';
+    // Of a fight only failing would bring on, that it would be one: its odds are the check's, said on the row.
+    const odds = a.reckoned ? a.reckoned.failed ? 'a fight if it fails' : this.chances[a.reckoned.danger] : '';
     const note = a.disabled ? '' : [priced?.[1], span, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...(note ? { note } : {}),

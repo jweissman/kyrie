@@ -1,0 +1,36 @@
+import type { Operator } from '../lang/index';
+import type { Danger } from '../presentation/danger-sense';
+import type { Act } from './screen-types';
+
+export type Reckoned = NonNullable<Act['reckoned']>;
+// The fight a choice begins, as the company reckons it (DangerSense, by the reckon it is given): one its success sets
+// on the company (a challenge taken up), and what it draws out of the next room, reckoned by what is heard there and
+// said without naming what has not been seen (OR-2092: a lone mage of four hit points had drawn the forecourt's dead
+// out of the robbers' camp unwarned, and died to them). And one only its failure sets on the company (words to a band
+// that talks), said so, where that fight could end a life (OR-2091: the robbers' captain's parley, at an even chance,
+// had killed a thief at one blow when it failed).
+export class ChoiceFight {
+  // The fight its success begins (foe) or its failure (failing), as Provocation reads them from the act.
+  static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean } },
+    reckon: (group: string) => Reckoned | undefined): Reckoned | undefined {
+    const { foe, failing } = at, drawn = (action.schema ?? action.id) === 'draw_out';
+    const reckoned = foe ? reckon(foe) : undefined;
+    if (reckoned) { return drawn ? { ...reckoned, text: ChoiceFight.heard[reckoned.danger] } : reckoned; }
+    const after = failing && reckon(failing.band);
+    if (!after || !ChoiceFight.asks(after)) { return undefined; }
+    return { ...after, failed: true, text: `${failing.now ? 'Failed, it comes to a fight.'
+      : 'Failed, it comes to a fight unless you go at once.'} ${after.text}` };
+  }
+  // Whether the row is a risk, as an attack is, and so never the danger's lead (Affordances.gentle): a fight it begins,
+  // and words whose failure could end a life unless the page says they are likely or sure to come off (name: the row's
+  // words, with ChoiceWording's odds: talking a band round "· likely" is led, at "· an even chance" it is not).
+  static risky(r: Reckoned, name: string): boolean { return !r.failed || !/ · (sure|likely)\b/.test(name); }
+  // Where it could be lost, or fell the one who plays (as Marks.asks has it): any other is the words' own risk.
+  private static asks(r: Reckoned): boolean { return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal; }
+  static readonly heard: Record<Danger, string> = {
+    deadly: 'By the sound of it, what is in there is more than you can take.',
+    grave: 'By the sound of it, a fight with what is in there could be lost.',
+    hard: 'By the sound of it, you would likely beat what is in there, but you could fall.',
+    fair: 'By the sound of it, you should beat what is in there.',
+    slight: 'By the sound of it, what is in there is no match for you.' };
+}

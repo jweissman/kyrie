@@ -168,12 +168,15 @@ export class Affordances {
     return Marks.asks(screen.people.find(p => p.id === s.id)?.reckoning ?? { danger: 'grave' });
   }
   private static threat(s: SceneSubject, r: Reading, asked: boolean): Candidate[] {
-    const gentle = this.gentle(s.choices, r), attack = s.choices.find(c => this.kind(c, r) === 'attack');
+    const gentle = this.gentle(s.choices, r, true), attack = s.choices.find(c => this.kind(c, r) === 'attack');
     // At the place the aim followed is about, the gentle way past what holds it (a parley with the hobs at the gate
     // of the old place the debt is to be paid from) is the aim's next step: the gold had gone, and a company led only
     // by it went off and was led back, again and again (the gold walk, 11 November).
-    return [...gentle ? [this.candidate(gentle, { subject: s.id, kind: 'act', r,
-      whys: ['danger', ...this.about([gentle], r) || r.named.has(r.here) ? ['about' as const] : []] })] : [],
+    // Words whose failure is a fight that could end the company, at a toss, are the danger's still, but never led: said
+    // and asked on their row (ChoiceFight.risky; OR-2091: the robbers' captain's parley at an even chance).
+    return [...gentle ? [{ ...this.candidate(gentle, { subject: s.id, kind: 'act', r,
+      whys: ['danger', ...this.about([gentle], r) || r.named.has(r.here) ? ['about' as const] : []] }),
+    ...this.risky(gentle) ? { held: true as const } : {} }] : [],
 
     // A danger the aim followed is about (the old buck rat its nest is kept by) is gone at for the aim, red and gold:
     // the page had led past it, to the drain beyond, as "toward your aim" (round 7, both players).
@@ -182,13 +185,13 @@ export class Affordances {
         ...r.advances?.has(this.command(attack) ?? '') ? ['advance' as const] : []], notes: { danger: s.danger ?? '' } })]
       : []];
   }
-  private static gentle(choices: Choice[], r: Reading): Choice | undefined {
+  private static gentle(choices: Choice[], r: Reading, words = false): Choice | undefined {
     // Never leaving a talk: led with, a danger talked to had been "Take your leave" and then talked to again, round and
     // round (the owner, 9 November). Nor the same question asked again, which changes nothing (OR-416: the man with the
     // black candle asked who he is six times running).
-    const open = choices.filter(c => this.command(c) && !c.disabled && !this.risky(c) && this.kind(c, r) !== 'attack'
+    const open = choices.filter(c => this.command(c) && !c.disabled && (words || !this.risky(c)) && this.kind(c, r) !== 'attack'
       && !Attending.leaving(c) && r.schema.get(this.command(c) ?? '') !== 'take_leave' && !/_again$/.test(this.command(c)!));
-    return open.find(c => c.own) ?? open[0];
+    return open.find(c => c.own && !this.risky(c)) ?? open.find(c => !this.risky(c)) ?? open[0];
   }
   // Someone is led for the question a lead sent the company to ask them (the notice's job: Holgar had been led for the
   // old kingdom, OR-199): a question put to someone, so only ever among a person's (TalkWeight.sought). Not while the
@@ -413,7 +416,7 @@ export class Affordances {
     if (!tried && r.opened?.has(this.command(c) ?? '')) { whys.unshift('opened'); }
     // Into a town from its own country: said as entering it, never what the company has not perceived of it (who is
     // within, what they would ask).
-    const town = !tried && !exit.crosses ? this.entered(screen, dest) : undefined;
+    const town = !tried && !exit.crosses ? AimRoute.entered(screen, dest) : undefined;
     if (town) { whys.push('entry', ...this.fresh(exit, whys)); }
     // Any way along which the company perceives someone who might join (see Perception), however far off: the way is
     // that, as the Go mark says it is (the owner, 17 November: a companion on the mark and on none of its rows).
@@ -424,13 +427,14 @@ export class Affordances {
     if (slip) { whys.unshift('danger'); }
     // A way into the next hex is set out on from the map, as a journey there (see HexBoundary): led with, it is that
     // journey, never the way's own command, which the campaign refuses (the travel-contract review, 9 November).
-    return [this.candidate(town ? { ...c, label: `Enter ${town}` } : c, { exit: exit.id, kind, whys, r, ...slip ? { subject: slip } : {}, ...exit.crosses && !tried ? { command: `travel:${dest}` } : {},
+    // Never into a room whose dwellers, drawn out, the page reckons could end the company (Marks.dreaded).
+    return [{ ...this.candidate(town ? { ...c, label: `Enter ${town}` } : c, { exit: exit.id, kind, whys, r, ...slip ? { subject: slip } : {}, ...exit.crosses && !tried ? { command: `travel:${dest}` } : {},
       ...tried ? Leaves.tries(c, whys, r) : {},
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
         deeper: 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
         night: 'a bed for the night', unlooked: exit.blocked ?? '' }, visited: exit.visited,
-      pointed: r.pointed.has(dest) })];
+      pointed: r.pointed.has(dest) }), ...Marks.dreaded(exit.acts) ? { held: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
   private static joins(id: string, r: Reading): Why[] {
@@ -442,11 +446,6 @@ export class Affordances {
   private static wonder(id: string, at: { person: boolean; leaves: Choice[]; r: Reading }): Why[] {
     const meets = at.leaves.some(c => c.command && !c.disabled && !/^look_closely/.test(c.command));
     return !at.person && meets && !!at.r.marvels?.has(id) ? ['wonder'] : [];
-  }
-  // The town a way goes into, by name, where the company is not in it already; new, until it has been.
-  private static entered(screen: Screen, dest: string): string | undefined {
-    const region = screen.region, area = region?.areas.find(a => a.id === (region.within[dest] ?? dest));
-    return area?.kind === 'settlement' && !screen.path.some(p => p.id === area.id) ? area.name : undefined;
   }
   private static fresh(exit: ExitRow, whys: Why[]): Why[] { return exit.visited || whys.includes('unvisited') ? [] : ['unvisited']; }
   // Into a site, or further in: the way itself, never a risk taken to get through (a trap's switch); back from a dead
