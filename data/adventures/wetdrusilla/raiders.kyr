@@ -64,11 +64,9 @@ Module wetdrusilla "Wet Drusilla" {
   // ── The crust ─────────────────────────────────────────────────────────────────────────────────────────────────────
   // Afternoon on the second day. Three lanes across a field of crusted sand; one carries the Mary, and a world's dice say
   // which (Deem, rolled once when the module is installed). A goat, a trained ear or luck.
-  Rule crust_ahead heard within mary when leg() == 3 and day(clock) == 2 and hour(clock) >= 14 and not crustSeen(party) once
-    says "'Crust,' calls Ravel Balfour from the masthead, without raising his voice. 'Wide. Three lanes: left, middle, right. One of them will carry us.' Captain Pomfret does not look round. 'Which?' 'I hear it,' says Ravel, 'and I'll not say. A man leans on what he's told.' 'Somebody call it,' says the Captain. 'Anybody. We're at the edge.'" {
-    Assert crustSeen(party). Assert crustPending(party).
+  Rule crust_ahead heard within mary when leg() == 3 and day(clock) == 2 and hour(clock) >= 14 once
+    says "'Crust,' calls Ravel Balfour from the masthead, without raising his voice. 'Wide. Three lanes: left, middle, right. One of them will carry us.' Captain Pomfret does not look round. 'Which?' 'I hear it,' says Ravel, 'and I'll not say. A man leans on what he's told.' 'Somebody call it,' says the Captain. 'Anybody. We're at the edge.'" { Assert crustPending(party).
   }
-  Relation crustSeen(group).
   Rule crust_default heard within mary when crustPending(party) and day(clock) == 2 and hour(clock) >= 15 and sinklane() == 2
     says "The Captain gives up on you and takes the middle. It holds." {
     Retract crustPending(party). Assert crustSafe(party).
@@ -135,11 +133,9 @@ Module wetdrusilla "Wet Drusilla" {
   }
   Relation lanesHeard(group).
 
-  Rule crust_safe_told heard within mary when crustSafe(party) and not safeTold(party) once
+  Rule crust_safe_told heard within mary when crustSafe(party) once
     says "Behind the Mary the crust lies wrinkled and quiet, and Mrs Bishop, who did not volunteer, looks back at it with contempt." {
-    Assert safeTold(party).
   }
-  Relation safeTold(group).
 
   // What the goat or a listening ear showed is kept, in the Notes as well as on the page, and the Captain reads it.
   Discovery lane_left "Over the crust, the left-hand lane will carry the Mary.".

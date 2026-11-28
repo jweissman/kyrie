@@ -73,7 +73,7 @@ Module ombra "The Book of Faces" {
   // Where he stands with the company: a measure of how it has gone (1 named, 2 laughed out, 3 fled, 4 resigned, 5 sold the Key).
   Measure ct_lacke_end(group).
   Relation ct_lacke_warm(group). Relation ct_lacke_stiff(group). Relation ct_lacke_cracked(group). Relation ct_lacke_afraid_known(group).
-  Relation ct_lacke_burned(group). Relation ct_lacke_warned(group). Relation ct_lacke_gone(group).
+  Relation ct_lacke_burned(group). Relation ct_lacke_gone(group).
   Person lacke "Ser Corvin Lacke" at locks_office {
     Role "the Warden of Locks".
     Known as "a man in the Key, the Warden of Locks' brass-lock mask" when publicHours() and not knows(party, ct_lacke_face).
@@ -624,7 +624,7 @@ Module ombra "The Book of Faces" {
     Change pick "Pick the strongroom lock" from locked to open needing lockwork.
     Change unlock "Unlock the strongroom with Ashlin's key" from locked to open needing ct_strong_key.
   }
-  Rule ct_caught_in_strongroom when at(party, locks_strongroom) and at(lacke, locks_office) and publicHours() and not ct_lacke_warned(lacke) once says "The small door opens behind you. 'The Office,' says the Key, in the keyhole voice, 'does not receive in its strongroom.' The brass face regards you without any expression at all, and a bell is rung, in the office, by someone who has been waiting a long time to ring it." { Increase heat(party) by 2. Assert ct_lacke_warned(lacke). }
+  Rule ct_caught_in_strongroom when at(party, locks_strongroom) and at(lacke, locks_office) and publicHours() once says "The small door opens behind you. 'The Office,' says the Key, in the keyhole voice, 'does not receive in its strongroom.' The brass face regards you without any expression at all, and a bell is rung, in the office, by someone who has been waiting a long time to ring it." { Increase heat(party) by 2. }
   Action ct_read_ledger(actor: group, site: place) "Read the Lock-tax book against its receipts" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, locks_strongroom) and not ct_lacke_burned(lacke) and not knows(actor, ct_ledger_false) and not benighted(actor).
     Time 3.

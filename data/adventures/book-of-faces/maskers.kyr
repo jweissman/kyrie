@@ -280,7 +280,7 @@ Module ombra "The Book of Faces" {
   Relation mk_dov_holds(group). Relation mk_dov_showed(group). Relation mk_dov_trusts(group). Relation mk_dov_proud(group).
   Relation mk_dov_spooked(group). Relation mk_dov_free(group). Relation mk_dov_keeps(group). Relation mk_dov_will_show(group).
   Relation mk_dov_wont(group). Relation mk_dov_journeyman(group). Relation mk_dov_judged(group). Relation mk_dov_dismissed(group).
-  Relation mk_maule_took_dov(group). Relation mk_maule_has(group). Relation mk_crude_fit(group, face). Relation mk_watch_asked(group).
+  Relation mk_maule_took_dov(group). Relation mk_maule_has(group). Relation mk_crude_fit(group, face).
   Relation mk_drowned_burned(group). Relation mk_drowned_buried(group). Relation mk_drowned_pavane(group). Relation mk_peck_claimed(group).
   Relation mk_freed(group). Measure mk_hold(group).
   Initially Assert mk_dov_holds(dov).
@@ -437,8 +437,7 @@ Module ombra "The Book of Faces" {
   Discovery mk_pallet_son "Goody Pallet, a Rain-Wife, mistook the Drowned Face for her son, lost in the Sluice year; she paid the burial club's four coin into the company's hand for the ferry.".
   Rule mk_hold_warns when mk_hold(party) == 2 and wears(party, mk_face_drowned) and not mk_clinging(party) once says "You have begun to lose the edges of what you meant to say. When the Rain-Wife spoke, you answered in a voice you did not choose; when you try to remember the Hospice, you find the face has put it away. The mask sits very comfortably now." { }
   Rule mk_hold_clings when mk_clinging(party) and (not masked(party) or not wears(party, mk_face_drowned)) { Assert masked(party). Assert wears(party, mk_face_drowned). }
-  Rule mk_hold_says when mk_clinging(party) and wears(party, mk_face_drowned) and not mk_cling_said(party) once says "It does not come off. You take hold of the edge and it is not glued, or tied; it is simply a part of the face, and the face has forgotten it is a mask. By night, when everyone takes theirs off, it will be the only one in Ombra that does not. Someone who made it could take it off you." { Assert mk_cling_said(party). }
-  Relation mk_cling_said(group).
+  Rule mk_hold_says when mk_clinging(party) and wears(party, mk_face_drowned) once says "It does not come off. You take hold of the edge and it is not glued, or tied; it is simply a part of the face, and the face has forgotten it is a mask. By night, when everyone takes theirs off, it will be the only one in Ombra that does not. Someone who made it could take it off you." { }
   Topic mk_p_cut_off with pavane "Ask the Fitter to take the Drowned Face off you" when mk_clinging(actor) and not named(pavane) once {
     Says "She looks at it for a long moment and then, to your surprise, laughs, a short dry bark. 'I told him it was a bad pour.' She takes a little saw and a spoon from the rack. 'Not the Fitter's; this was never mine. Hold your head.' She works for a quarter of an hour, saying very little, and when it comes away there is a line across your brow as thin as a hair. 'He will want it back,' she says. 'Do not give it. He will want it burned, or hidden. Neither is the right thing.'".
     On discuss { Assert mk_freed(actor). Set mk_hold(actor) to 0. Retract masked(actor). Retract wears(actor, mk_face_drowned). }
@@ -499,7 +498,7 @@ Module ombra "The Book of Faces" {
 
   // ── Consequences ──────────────────────────────────────────────────────────────────────────────────────────────────
   // A cast left in the Fitter's hands is a face the Watch may ask for. When heat has begun, she gives them hers.
-  Rule mk_watch_asks when castTaken(party) and heat(party) >= 2 and day(clock) >= 3 and hour(clock) >= 9 and not mk_pavane_trust(party) and not mk_watch_asked(party) once says "Sergeant Vail's Watch has been to the Fitter, politely, and asked for the faces of the Bare it has begun to count. She is a woman who keeps to the law of the Lane. The squeeze of your face is in a Watch satchel now, and every Gull in the city has it described to them." { Assert mk_watch_asked(party). Increase heat(party) by 1. }
+  Rule mk_watch_asks when castTaken(party) and heat(party) >= 2 and day(clock) >= 3 and hour(clock) >= 9 and not mk_pavane_trust(party) once says "Sergeant Vail's Watch has been to the Fitter, politely, and asked for the faces of the Bare it has begun to count. She is a woman who keeps to the law of the Lane. The squeeze of your face is in a Watch satchel now, and every Gull in the city has it described to them." { Increase heat(party) by 1. }
   // A Naming is a door shut: the Fitter does not cast, fit or guide a company that has cried her name; the boy goes quiet.
   Rule mk_pavane_named_says when named(pavane) once says "By dusk the Fitter's name is in every Sleeve, the one from the far side of the delta road. The shutters of the fitting-room are up and the lamp on the sill is out, and in the lane they say she has not been seen. A man in a tallow-coloured coat has been knocking at her door asking, in a foreign voice, about something that is thirty-nine years old." {
     Assert mk_pavane_cold(party). Retract mk_pavane_trust(party). }

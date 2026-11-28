@@ -5,8 +5,8 @@
    "ready": 0
   },
   "double": {
-   "all": 15,
-   "ready": 12
+   "all": 3,
+   "ready": 0
   },
   "pair": {
    "all": 42,
@@ -19,11 +19,8 @@
  },
  "files": {
   "data/adventures/book-of-faces/cisterns.kyr": 1,
-  "data/adventures/book-of-faces/counting.kyr": 1,
-  "data/adventures/book-of-faces/gate.kyr": 1,
   "data/adventures/book-of-faces/local.kyr": 2,
-  "data/adventures/book-of-faces/maskers.kyr": 2,
-  "data/adventures/book-of-faces/thief.kyr": 3,
+  "data/adventures/book-of-faces/thief.kyr": 1,
   "data/adventures/book-of-faces/warrior.kyr": 1,
   "data/adventures/gosses-company/act3.kyr": 1,
   "data/adventures/gosses-company/act5.kyr": 6,
@@ -86,14 +83,11 @@
   "data/adventures/thrume/voices.kyr": 4,
   "data/adventures/thrume/wages.kyr": 1,
   "data/adventures/weatherdrove/voices.kyr": 3,
-  "data/adventures/wetdrusilla/raiders.kyr": 2,
-  "data/adventures/wetdrusilla/ship.kyr": 2,
-  "data/adventures/wetdrusilla/silver.kyr": 1,
+  "data/adventures/wetdrusilla/ship.kyr": 1,
   "data/adventures/what-tessary-owes/callings.kyr": 3,
   "data/adventures/what-tessary-owes/feast.kyr": 2,
   "data/adventures/windfall/orchard.kyr": 1,
   "data/adventures/winter-in-carth/gaol.kyr": 1,
-  "data/adventures/winter-in-carth/road.kyr": 1,
   "data/adventures/wrayford/aftermath.kyr": 1,
   "data/adventures/wrayford/captain.kyr": 2,
   "data/adventures/wrayford/day.kyr": 1,
@@ -108,7 +102,7 @@
   "data/goings-on/iscoed-gate/situation.kyr": 2,
   "data/goings-on/theemptyseat/gathering.kyr": 1,
   "data/goings-on/theemptyseat/siege.kyr": 2,
-  "data/situations/bound-howe/situation.kyr": 4,
+  "data/situations/bound-howe/situation.kyr": 3,
   "data/situations/silent-lord/feast.kyr": 1,
   "data/situations/silent-lord/talk.kyr": 1,
   "data/situations/walk/gathering.kyr": 1

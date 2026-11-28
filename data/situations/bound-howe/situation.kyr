@@ -405,8 +405,7 @@ Module bound_howe "The Bound Howe" {
   Relation seal_fate_applied().
   Rule seal_welcome when state(seal, rolled) and not tolerates(household, party) { Assert tolerates(household, party). }
   Rule seal_roused when state(seal, forced) and tolerates(household, party) and fate(howe, fate_sealed) { Retract tolerates(household, party). }
-  Event seal_forced_noise at forecourt when state(seal, forced) and at(party, forecourt) and fate(howe, fate_sealed) and not forced_told() "As the stone grinds out of its groove, something inside the howe answers: a long dry sound, like the turning of many pages." then { Assert forced_told(). }
-  Relation forced_told().
+  Event seal_forced_noise at forecourt when state(seal, forced) and at(party, forecourt) and fate(howe, fate_sealed) "As the stone grinds out of its groove, something inside the howe answers: a long dry sound, like the turning of many pages." then { }
   Relation salted().
   Action salt_door(actor: group, site: place) "Lay a line of salt across the howe's door" {
     Requires able(actor) and at(actor, site) and at(actor, forecourt) and holding(actor, howe_salt_kind) and not salted().
