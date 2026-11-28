@@ -109,17 +109,17 @@ export class CharacterSheets {
   }
   // A sheet is the record's and its kinds': a record is replaced when it changes, never changed where it lies
   // (CreatureStore), so one worked out for a record is its sheet for as long as it lies there, not worked out again on
-  // every page (OR-1362: every member's sheet, every hour of a wait). Never changed by its reader.
+  // every page (OR-1362: every member's sheet, every hour of a wait). Only the last record's of each creature is kept
+  // (not every record a past world still holds), and the few lately asked for. Never changed by its reader.
   static sheet(catalog: ItemCatalog, c: Creature): CharacterSheet {
-    const kept = this.sheets.get(c) ?? new WeakMap<ItemCatalog, CharacterSheet>();
-    this.sheets.set(c, kept);
-    const had = kept.get(catalog);
-    if (had && this.keeping) { return had; }
+    const had = this.sheets.get(c.id);
+    if (had && had.of === c && had.catalog === catalog && this.keeping) { return had.sheet; }
     const sheet = this.made(catalog, c);
-    kept.set(catalog, sheet);
+    this.sheets.delete(c.id); this.sheets.set(c.id, { of: c, catalog, sheet });
+    if (this.sheets.size > 32) { this.sheets.delete(this.sheets.keys().next().value!); }
     return sheet;
   }
-  private static readonly sheets = new WeakMap<Creature, WeakMap<ItemCatalog, CharacterSheet>>();
+  private static readonly sheets = new Map<string, { of: Creature; catalog: ItemCatalog; sheet: CharacterSheet }>();
   // Off (the screen's oracle), every sheet is worked out afresh.
   static keeping = true;
   private static made(catalog: ItemCatalog, c: Creature): CharacterSheet {
