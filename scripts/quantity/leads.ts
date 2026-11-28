@@ -11,9 +11,10 @@ import { HonestPlayer } from '../../test/support/honest-player';
 import { QuantityWalks } from './walks';
 
 // Pointless wandering on the reference game (the owner's playtest of 27 November: quests thin, few of the Atlas's
-// colours met, the dungeon hard to find, circles walked looking for somewhere worth going; OR-1500). Each calling
-// (warrior, mage, thief) begun in each of the reference town's lives (the five reasons a life comes to Oakhythe, as
-// creation gives them by the kind of past chosen), on the reference seed, played for its first hour two ways:
+// colours met, the dungeon hard to find, circles walked looking for somewhere worth going; OR-1500). Each calling of
+// the core (warrior, mage, thief, monk) begun in each of the reference town's lives (the five reasons a life comes to
+// Oakhythe, as creation gives them by the kind of past chosen), on the reference seed, played for its first hour two
+// ways:
 // - by the page's own leads (HonestPlayer, the gold-follower), and
 // - by a curious wanderer who never follows the gold: a way not yet taken first, else an act the page marks, else
 //   back by the way least walked; whoever is met fought through.
@@ -31,7 +32,8 @@ export interface Led {
 interface Step { held: Set<string>; facts: Set<string>; members: number; history: number }
 export class QuantityLeads {
   static readonly seed = 's0';
-  static readonly callings = ['warrior', 'mage', 'thief'];
+  // The reference game's core (the owner, 28 November: data/origins/making.json): the monk walked beside the three.
+  static readonly callings = ['warrior', 'mage', 'thief', 'monk'];
   static readonly origins = ['order', 'debt', 'wanderer', 'map', 'lost'];
   // The first hour: so many of the page's steps (each a choice the player makes, about a minute of play).
   static readonly steps = 60;

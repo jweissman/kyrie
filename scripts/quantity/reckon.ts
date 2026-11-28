@@ -279,7 +279,7 @@ export class Reckon {
     return this.of(each, this.median(Object.values(each)), r.countries.map(c => `${c.seed} ${c.dungeon?.name ?? 'none'} `
       + `${c.dungeon ? f(c.dungeon) : '—'}`).join(', '));
   }
-  // The reference game's first hour, fifteen lives (QuantityLeads): each reading said by life.
+  // The reference game's first hour, twenty lives (QuantityLeads: the core's four callings): each reading said by life.
   static mouth(r: Readings): Reading {
     if (!r.leads) { return { value: null, note: 'not read' }; }
     const led = r.leads.map(l => l.mouth ?? Infinity);

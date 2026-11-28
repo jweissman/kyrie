@@ -133,8 +133,8 @@ export class QuantityMeasures {
       why: 'an executable spell offered by an installed calling’s SpellSelection plan is reachable without an authored '
         + 'text mention; other content no world reaches is cost without return, so this may only fall', read: 'stranded' },
     // Pointless wandering on the reference game (the owner's playtest of 27 November, OR-1500:
-    // scripts/quantity/leads.ts), over fifteen lives (warrior, mage and thief, each begun for each of the reference
-    // town's five reasons) on s0.
+    // scripts/quantity/leads.ts), over twenty lives (the core's four callings, warrior, mage, thief and monk, each
+    // begun for each of the reference town's five reasons) on s0; fifteen until the monk joined (28 November, OR-2090).
     { id: 'mouth', label: '9. Moves from a new life to the first dungeon\'s mouth, by the page\'s leads (median)',
       kind: 'down', why: 'the first dungeon is unmistakable from the first town: the page\'s gold leads to it within a '
         + 'few acts of a new life (OR-1501); may only fall (27 November: from 22)', read: 'mouth' },

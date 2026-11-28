@@ -56,6 +56,8 @@ export class QuantityExpeditions {
   // The lives the ladder is read over (QuantityLadder.median): the reference seeds whose town is the reference game's.
   static readonly seeds = ['s0', 's4', 's7'];
   static readonly steps = 30;
+  // Who makes them: the walks' warrior, or another of the reference game's four callings (the core's callings group).
+  static as = 'human/warrior/Wenna';
   // The gear the company goes down with, never sold (QuantityStaging.kept).
   static readonly kept = QuantityStaging.kept;
   static kind(id: string): Kind {
@@ -75,7 +77,7 @@ export class QuantityExpeditions {
   static async run(trips = 5, policy: Policy = { grammar: true }, seed = this.seed): Promise<Trip[]> {
     this.policy = policy;
     this.found = new Set();
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna',
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', this.as,
       '--opening', 'none', '--origin', 'wanderer']));
     const s = journey.session, out: Trip[] = [], start = this.coin(s), wares = QuantityLadder.wares(s.campaign);
     this.takes = QuantityDungeon.takes(s.campaign, 'region__s1_ud_site');
