@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 74 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 780 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 134 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 780 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -511,7 +511,7 @@ page's colours and opportunities.)
   - requirement OR-354 P2: Lore, history and the codex: the capability as its pins hold it (a proper noun met in play is…
   - requirement OR-1201 P2: Explore… as a lottery a few times a day: it spends fatigue and draws a new encounter or…
 
-## III. Simulation: the world going on of itself
+## III. Simulation: the world going on of itself: its things, land and seasons, living things, bodies, what people know and why they act (the owner's simulation list, 28 November)
 
 ### Consequence
 
@@ -542,6 +542,84 @@ page's colours and opportunities.)
   - ✓ leaves the world as the wait told hour by hour does, every hour, and tells the same
   - ✓ narrates its last hour, and only the hours between are left untold
   - requirement BO-11 P1: Wonders still not found in play: no rumour of a wonder in the first town; deep sites' wonders…
+
+### Things and their properties
+
+- **Things that keep their identity through movement, ownership, repair and change** · 0 pins · 0 defects · 0 asks
+- **Things measured: mass, size, volume and condition, where they matter** · 0 pins · 0 defects · 0 asks
+- **A body's measures in play: reach, clearance, leverage, carrying, what fits** · 0 pins · 0 defects · 0 asks
+- **Things holding things, with limits of room, weight and reach** · 0 pins · 0 defects · 0 asks
+- **Materials that differ: strength, give, wear, heat and burning** · 0 pins · 0 defects · 0 asks
+- **Things split, joined, used up, taken apart and made again, their parts accounted** · 0 pins · 0 defects · 0 asks
+- **Things that decay, rust, dry, freeze, burn and break** · 0 pins · 0 defects · 0 asks
+- **Repair that mends and leaves its mark** · 0 pins · 0 defects · 0 asks
+- **A thing's history kept through change: a reforged sword remembers** · 0 pins · 0 defects · 0 asks
+- **Wonders and ordinary things under the same rules of identity and change** · 0 pins · 0 defects · 0 asks
+
+### Land, weather and the turning year
+
+- **Land with height, slope and passage, joined to what lies round it** · 0 pins · 0 defects · 0 asks
+- **Rivers, lakes, coasts, springs and watersheds that join up** · 0 pins · 0 defects · 0 asks
+- **Ground that sets the pace: speed, sight, fatigue, burden and shelter** · 0 pins · 0 defects · 0 asks
+- **A place with several points of interest and ways in to find** · 0 pins · 0 defects · 0 asks
+- **Seasons that change daylight, weather, growth, beasts, work and roads** · 0 pins · 0 defects · 0 asks
+- **Weather that changes locally and has effects: flood, fog, exposure** · 0 pins · 0 defects · 0 asks
+- **Fire, smoke, water, light and sound reaching what is near them** · 0 pins · 0 defects · 0 asks
+- **A world that goes on while the company is away, places seen changing too** · 0 pins · 0 defects · 0 asks
+- **Near things simulated closely, far things advanced in aggregate** · 0 pins · 0 defects · 0 asks
+- **The same land and history whatever order it is explored in** · 0 pins · 0 defects · 0 asks
+
+### Living things and their ecology
+
+- **Beasts with homes, territories, food and hours of their own** · 0 pins · 0 defects · 0 asks
+- **Wild numbers that breed, move, fall and recover** · 0 pins · 0 defects · 0 asks
+- **Hunters, hunted and scavengers** · 0 pins · 0 defects · 0 asks
+- **Tracks, spoor, sounds and droppings to read** · 0 pins · 0 defects · 0 asks
+- **A wounded beast that flees, weakens, mends or dies out of sight** · 0 pins · 0 defects · 0 asks
+- **Plants that grow, flower, fruit, seed, spread and die** · 0 pins · 0 defects · 0 asks
+- **Soil, water, warmth and light that make a crop** · 0 pins · 0 defects · 0 asks
+- **Taking from the land that changes what is left** · 0 pins · 0 defects · 0 asks
+- **Disease, parasites, partnership and competition among the living** · 0 pins · 0 defects · 0 asks
+- **Living things studied closer and closer, down to signs of old making** · 0 pins · 0 defects · 0 asks
+
+### Bodies, health and death
+
+- **Bodies with measures, senses, anatomy and powers** · 0 pins · 0 defects · 0 asks
+- **Ancestry, age, growth and training in a body's make** · 0 pins · 0 defects · 0 asks
+- **Fatigue, hunger, thirst, cold, sleep and exposure that matter without chores** · 0 pins · 0 defects · 0 asks
+- **Wounds that take a limb or a power, not only a number** · 0 pins · 0 defects · 0 asks
+- **Bleeding, infection, poison and sickness that run their course** · 0 pins · 0 defects · 0 asks
+- **Rest, medicine, surgery and magic that heal by different means and limits** · 0 pins · 0 defects · 0 asks
+- **Bound, stunned, senseless, yielding and dying as different states** · 0 pins · 0 defects · 0 asks
+- **Death that leaves a body, belongings, debts, grief and loose ends** · 0 pins · 0 defects · 0 asks
+- **Healing and change that keep their history** · 0 pins · 0 defects · 0 asks
+- **Other bodies and changed forms acting in the world as they are able** · 0 pins · 0 defects · 0 asks
+
+### Perception, evidence and knowledge
+
+- **What is true apart from what anyone knows of it** · 0 pins · 0 defects · 0 asks
+- **Senses with their reach, keenness and limits** · 0 pins · 0 defects · 0 asks
+- **Seeing that gives evidence, not the answer** · 0 pins · 0 defects · 0 asks
+- **Mistaken belief, suspicion, testimony and knowledge told apart** · 0 pins · 0 defects · 0 asks
+- **Knowing how a thing is known: seen, taught, remembered, told, inferred, read** · 0 pins · 0 defects · 0 asks
+- **Knowledge passed by talk, letters, books, maps and instruments** · 0 pins · 0 defects · 0 asks
+- **Knowledge that opens what could not be done before** · 0 pins · 0 defects · 0 asks
+- **Letters, reckoning, craft and scholarship that open different understanding** · 0 pins · 0 defects · 0 asks
+- **Instruments that extend the senses and observe as they are made to** · 0 pins · 0 defects · 0 asks
+- **Observations joined into a justified inference or a proof** · 0 pins · 0 defects · 0 asks
+- **Discoveries that overturn an explanation without changing what happened** · 0 pins · 0 defects · 0 asks
+- **A page that shows only what the character may know, uncertainty included** · 0 pins · 0 defects · 0 asks
+
+### People's motives, memory and bonds
+
+- **People with lasting interests, commitments, fears, desires and priorities** · 0 pins · 0 defects · 0 asks
+- **Temperament in how a person acts and speaks, never in what an act means** · 0 pins · 0 defects · 0 asks
+- **Mood and the moment apart from settled disposition** · 0 pins · 0 defects · 0 asks
+- **People who remember what was done to them and with them** · 0 pins · 0 defects · 0 asks
+- **Trust, affection, rivalry, loyalty, resentment and fear grown by experience** · 0 pins · 0 defects · 0 asks
+- **Strangers, friends, enemies, authorities and dependants met differently** · 0 pins · 0 defects · 0 asks
+- **People who refuse, abandon an undertaking or change their minds, for reasons** · 0 pins · 0 defects · 0 asks
+- **Reputation that is partly local** · 0 pins · 0 defects · 0 asks
 
 ## IV. Experience: how it is met
 
@@ -982,8 +1060,68 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** P2: One metropolis many adventures add to: Dun Rìerdan only an identity; the King's Players builds its own; several adventures interleaved in one region;… · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities neither built nor asked for (0)
+### Capabilities neither built nor asked for (60)
 
+- Things that keep their identity through movement, ownership, repair and change (Things and their properties)
+- Things measured: mass, size, volume and condition, where they matter (Things and their properties)
+- A body's measures in play: reach, clearance, leverage, carrying, what fits (Things and their properties)
+- Things holding things, with limits of room, weight and reach (Things and their properties)
+- Materials that differ: strength, give, wear, heat and burning (Things and their properties)
+- Things split, joined, used up, taken apart and made again, their parts accounted (Things and their properties)
+- Things that decay, rust, dry, freeze, burn and break (Things and their properties)
+- Repair that mends and leaves its mark (Things and their properties)
+- A thing's history kept through change: a reforged sword remembers (Things and their properties)
+- Wonders and ordinary things under the same rules of identity and change (Things and their properties)
+- Land with height, slope and passage, joined to what lies round it (Land, weather and the turning year)
+- Rivers, lakes, coasts, springs and watersheds that join up (Land, weather and the turning year)
+- Ground that sets the pace: speed, sight, fatigue, burden and shelter (Land, weather and the turning year)
+- A place with several points of interest and ways in to find (Land, weather and the turning year)
+- Seasons that change daylight, weather, growth, beasts, work and roads (Land, weather and the turning year)
+- Weather that changes locally and has effects: flood, fog, exposure (Land, weather and the turning year)
+- Fire, smoke, water, light and sound reaching what is near them (Land, weather and the turning year)
+- A world that goes on while the company is away, places seen changing too (Land, weather and the turning year)
+- Near things simulated closely, far things advanced in aggregate (Land, weather and the turning year)
+- The same land and history whatever order it is explored in (Land, weather and the turning year)
+- Beasts with homes, territories, food and hours of their own (Living things and their ecology)
+- Wild numbers that breed, move, fall and recover (Living things and their ecology)
+- Hunters, hunted and scavengers (Living things and their ecology)
+- Tracks, spoor, sounds and droppings to read (Living things and their ecology)
+- A wounded beast that flees, weakens, mends or dies out of sight (Living things and their ecology)
+- Plants that grow, flower, fruit, seed, spread and die (Living things and their ecology)
+- Soil, water, warmth and light that make a crop (Living things and their ecology)
+- Taking from the land that changes what is left (Living things and their ecology)
+- Disease, parasites, partnership and competition among the living (Living things and their ecology)
+- Living things studied closer and closer, down to signs of old making (Living things and their ecology)
+- Bodies with measures, senses, anatomy and powers (Bodies, health and death)
+- Ancestry, age, growth and training in a body's make (Bodies, health and death)
+- Fatigue, hunger, thirst, cold, sleep and exposure that matter without chores (Bodies, health and death)
+- Wounds that take a limb or a power, not only a number (Bodies, health and death)
+- Bleeding, infection, poison and sickness that run their course (Bodies, health and death)
+- Rest, medicine, surgery and magic that heal by different means and limits (Bodies, health and death)
+- Bound, stunned, senseless, yielding and dying as different states (Bodies, health and death)
+- Death that leaves a body, belongings, debts, grief and loose ends (Bodies, health and death)
+- Healing and change that keep their history (Bodies, health and death)
+- Other bodies and changed forms acting in the world as they are able (Bodies, health and death)
+- What is true apart from what anyone knows of it (Perception, evidence and knowledge)
+- Senses with their reach, keenness and limits (Perception, evidence and knowledge)
+- Seeing that gives evidence, not the answer (Perception, evidence and knowledge)
+- Mistaken belief, suspicion, testimony and knowledge told apart (Perception, evidence and knowledge)
+- Knowing how a thing is known: seen, taught, remembered, told, inferred, read (Perception, evidence and knowledge)
+- Knowledge passed by talk, letters, books, maps and instruments (Perception, evidence and knowledge)
+- Knowledge that opens what could not be done before (Perception, evidence and knowledge)
+- Letters, reckoning, craft and scholarship that open different understanding (Perception, evidence and knowledge)
+- Instruments that extend the senses and observe as they are made to (Perception, evidence and knowledge)
+- Observations joined into a justified inference or a proof (Perception, evidence and knowledge)
+- Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge)
+- A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge)
+- People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds)
+- Temperament in how a person acts and speaks, never in what an act means (People's motives, memory and bonds)
+- Mood and the moment apart from settled disposition (People's motives, memory and bonds)
+- People who remember what was done to them and with them (People's motives, memory and bonds)
+- Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds)
+- Strangers, friends, enemies, authorities and dependants met differently (People's motives, memory and bonds)
+- People who refuse, abandon an undertaking or change their minds, for reasons (People's motives, memory and bonds)
+- Reputation that is partly local (People's motives, memory and bonds)
 
 ### Capabilities pinned that no request asks for (1)
 

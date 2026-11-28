@@ -854,7 +854,7 @@
   {
    "n": "III",
    "name": "Simulation",
-   "about": "the world going on of itself",
+   "about": "the world going on of itself: its things, land and seasons, living things, bodies, what people know and why they act (the owner's simulation list, 28 November)",
    "sections": [
     {
      "name": "Consequence",
@@ -923,6 +923,336 @@
        "rows": [
         "OR-358"
        ]
+      }
+     ]
+    },
+    {
+     "name": "Things and their properties",
+     "capabilities": [
+      {
+       "id": "thing-identity",
+       "title": "Things that keep their identity through movement, ownership, repair and change",
+       "feature": "world"
+      },
+      {
+       "id": "thing-measures",
+       "title": "Things measured: mass, size, volume and condition, where they matter",
+       "feature": "world"
+      },
+      {
+       "id": "body-fit",
+       "title": "A body's measures in play: reach, clearance, leverage, carrying, what fits",
+       "feature": "world"
+      },
+      {
+       "id": "containers",
+       "title": "Things holding things, with limits of room, weight and reach",
+       "feature": "world"
+      },
+      {
+       "id": "materials",
+       "title": "Materials that differ: strength, give, wear, heat and burning",
+       "feature": "world"
+      },
+      {
+       "id": "making-unmaking",
+       "title": "Things split, joined, used up, taken apart and made again, their parts accounted",
+       "feature": "world"
+      },
+      {
+       "id": "wear-and-weather",
+       "title": "Things that decay, rust, dry, freeze, burn and break",
+       "feature": "world"
+      },
+      {
+       "id": "repair",
+       "title": "Repair that mends and leaves its mark",
+       "feature": "world"
+      },
+      {
+       "id": "provenance",
+       "title": "A thing's history kept through change: a reforged sword remembers",
+       "feature": "world"
+      },
+      {
+       "id": "artifacts",
+       "title": "Wonders and ordinary things under the same rules of identity and change",
+       "feature": "world"
+      }
+     ]
+    },
+    {
+     "name": "Land, weather and the turning year",
+     "capabilities": [
+      {
+       "id": "terrain",
+       "title": "Land with height, slope and passage, joined to what lies round it",
+       "feature": "world"
+      },
+      {
+       "id": "waters",
+       "title": "Rivers, lakes, coasts, springs and watersheds that join up",
+       "feature": "world"
+      },
+      {
+       "id": "terrain-costs",
+       "title": "Ground that sets the pace: speed, sight, fatigue, burden and shelter",
+       "feature": "world"
+      },
+      {
+       "id": "many-entries",
+       "title": "A place with several points of interest and ways in to find",
+       "feature": "world"
+      },
+      {
+       "id": "seasons",
+       "title": "Seasons that change daylight, weather, growth, beasts, work and roads",
+       "feature": "world"
+      },
+      {
+       "id": "local-weather",
+       "title": "Weather that changes locally and has effects: flood, fog, exposure",
+       "feature": "world"
+      },
+      {
+       "id": "elements-spread",
+       "title": "Fire, smoke, water, light and sound reaching what is near them",
+       "feature": "world"
+      },
+      {
+       "id": "world-goes-on",
+       "title": "A world that goes on while the company is away, places seen changing too",
+       "feature": "world"
+      },
+      {
+       "id": "distance-fidelity",
+       "title": "Near things simulated closely, far things advanced in aggregate",
+       "feature": "world"
+      },
+      {
+       "id": "order-free-world",
+       "title": "The same land and history whatever order it is explored in",
+       "feature": "world"
+      }
+     ]
+    },
+    {
+     "name": "Living things and their ecology",
+     "capabilities": [
+      {
+       "id": "habitats",
+       "title": "Beasts with homes, territories, food and hours of their own",
+       "feature": "creatures"
+      },
+      {
+       "id": "populations",
+       "title": "Wild numbers that breed, move, fall and recover",
+       "feature": "creatures"
+      },
+      {
+       "id": "food-chains",
+       "title": "Hunters, hunted and scavengers",
+       "feature": "creatures"
+      },
+      {
+       "id": "signs-of-life",
+       "title": "Tracks, spoor, sounds and droppings to read",
+       "feature": "creatures"
+      },
+      {
+       "id": "wounded-beasts",
+       "title": "A wounded beast that flees, weakens, mends or dies out of sight",
+       "feature": "creatures"
+      },
+      {
+       "id": "plant-life",
+       "title": "Plants that grow, flower, fruit, seed, spread and die",
+       "feature": "creatures"
+      },
+      {
+       "id": "cultivation",
+       "title": "Soil, water, warmth and light that make a crop",
+       "feature": "creatures"
+      },
+      {
+       "id": "harvest-costs",
+       "title": "Taking from the land that changes what is left",
+       "feature": "creatures"
+      },
+      {
+       "id": "disease-ecology",
+       "title": "Disease, parasites, partnership and competition among the living",
+       "feature": "creatures"
+      },
+      {
+       "id": "specimens",
+       "title": "Living things studied closer and closer, down to signs of old making",
+       "feature": "creatures"
+      }
+     ]
+    },
+    {
+     "name": "Bodies, health and death",
+     "capabilities": [
+      {
+       "id": "bodies",
+       "title": "Bodies with measures, senses, anatomy and powers",
+       "feature": "creatures"
+      },
+      {
+       "id": "body-variation",
+       "title": "Ancestry, age, growth and training in a body's make",
+       "feature": "creatures"
+      },
+      {
+       "id": "needs-without-chores",
+       "title": "Fatigue, hunger, thirst, cold, sleep and exposure that matter without chores",
+       "feature": "creatures"
+      },
+      {
+       "id": "located-wounds",
+       "title": "Wounds that take a limb or a power, not only a number",
+       "feature": "creatures"
+      },
+      {
+       "id": "afflictions",
+       "title": "Bleeding, infection, poison and sickness that run their course",
+       "feature": "creatures"
+      },
+      {
+       "id": "healing-ways",
+       "title": "Rest, medicine, surgery and magic that heal by different means and limits",
+       "feature": "creatures"
+      },
+      {
+       "id": "states-of-defeat",
+       "title": "Bound, stunned, senseless, yielding and dying as different states",
+       "feature": "creatures"
+      },
+      {
+       "id": "death-leaves",
+       "title": "Death that leaves a body, belongings, debts, grief and loose ends",
+       "feature": "creatures"
+      },
+      {
+       "id": "bodily-history",
+       "title": "Healing and change that keep their history",
+       "feature": "creatures"
+      },
+      {
+       "id": "other-bodies",
+       "title": "Other bodies and changed forms acting in the world as they are able",
+       "feature": "creatures"
+      }
+     ]
+    },
+    {
+     "name": "Perception, evidence and knowledge",
+     "capabilities": [
+      {
+       "id": "truth-and-knowledge",
+       "title": "What is true apart from what anyone knows of it",
+       "feature": "discovery"
+      },
+      {
+       "id": "senses",
+       "title": "Senses with their reach, keenness and limits",
+       "feature": "discovery"
+      },
+      {
+       "id": "evidence",
+       "title": "Seeing that gives evidence, not the answer",
+       "feature": "discovery"
+      },
+      {
+       "id": "belief",
+       "title": "Mistaken belief, suspicion, testimony and knowledge told apart",
+       "feature": "discovery"
+      },
+      {
+       "id": "knowledge-provenance",
+       "title": "Knowing how a thing is known: seen, taught, remembered, told, inferred, read",
+       "feature": "discovery"
+      },
+      {
+       "id": "telling-and-writing",
+       "title": "Knowledge passed by talk, letters, books, maps and instruments",
+       "feature": "discovery"
+      },
+      {
+       "id": "knowledge-opens",
+       "title": "Knowledge that opens what could not be done before",
+       "feature": "discovery"
+      },
+      {
+       "id": "learning-kinds",
+       "title": "Letters, reckoning, craft and scholarship that open different understanding",
+       "feature": "discovery"
+      },
+      {
+       "id": "instruments-see",
+       "title": "Instruments that extend the senses and observe as they are made to",
+       "feature": "discovery"
+      },
+      {
+       "id": "inference",
+       "title": "Observations joined into a justified inference or a proof",
+       "feature": "discovery"
+      },
+      {
+       "id": "revised-understanding",
+       "title": "Discoveries that overturn an explanation without changing what happened",
+       "feature": "discovery"
+      },
+      {
+       "id": "honest-interface",
+       "title": "A page that shows only what the character may know, uncertainty included",
+       "feature": "discovery"
+      }
+     ]
+    },
+    {
+     "name": "People's motives, memory and bonds",
+     "capabilities": [
+      {
+       "id": "motives",
+       "title": "People with lasting interests, commitments, fears, desires and priorities",
+       "feature": "company"
+      },
+      {
+       "id": "temperament",
+       "title": "Temperament in how a person acts and speaks, never in what an act means",
+       "feature": "company"
+      },
+      {
+       "id": "mood",
+       "title": "Mood and the moment apart from settled disposition",
+       "feature": "company"
+      },
+      {
+       "id": "memory-of-others",
+       "title": "People who remember what was done to them and with them",
+       "feature": "company"
+      },
+      {
+       "id": "feelings-grow",
+       "title": "Trust, affection, rivalry, loyalty, resentment and fear grown by experience",
+       "feature": "company"
+      },
+      {
+       "id": "stations",
+       "title": "Strangers, friends, enemies, authorities and dependants met differently",
+       "feature": "company"
+      },
+      {
+       "id": "refusal",
+       "title": "People who refuse, abandon an undertaking or change their minds, for reasons",
+       "feature": "company"
+      },
+      {
+       "id": "local-reputation",
+       "title": "Reputation that is partly local",
+       "feature": "company"
       }
      ]
     }
