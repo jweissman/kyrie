@@ -24,6 +24,9 @@ by its measure, what is running, and what is next. The register is the record; t
 | Compiler context and typed vocabulary | landed; If in consequences landed | — | — |
 | Module-declared verbs (OR-1332) | Deal, Heal, Apply and Grant, with ability-census parity | verbs-1128 | Mercy's first experiment: a round-trip census of the command language |
 | Situations invoked from Kyr (OR-2152) | installed only by a scenario's JSON | the next builder slot (kits) | the kits staged from adventures' Kyr |
+| Two Kyrs in medallion layers (OR-2153) | the direction written (doc/design/direction-2026-11-28-two-kyrs.md) | — | the silver form's note |
+| Abilities compiled to closures (OR-2154) | interpreted at each use; the grammar inherits scenario Kyr's | — | after the module verbs land, the interpreter kept as oracle |
+| Kyr written by the engine (OR-2155) | 60 files of src emit Kyr text; s0 parses about 970 KB at its start | — | the writers' census as a ratchet; the deep's 14 first |
 | Change-to-reads vocabulary (OR-1436, OR-1700) | keyed reads for rules and groundings, oracle-checked on the golden walk | landing (batch6) | the leg and turn read on CI's quality job after landing |
 
 ## Maturity and separation (the sixth review's order, platform-separation.md)

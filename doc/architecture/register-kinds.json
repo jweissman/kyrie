@@ -3865,6 +3865,24 @@
    "pri": "P2",
    "why": "28 Nov: filed as a requirement: AX-04's measured remainder (a beta performance target), not a violated contract"
   },
+  "OR-2153": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's direction of 28 November: the language's shape, no contract broken"
+  },
+  "OR-2154": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "a capability wanted by the owner's direction (abilities compiled to closures), no contract broken"
+  },
+  "OR-2155": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the separation's rule that only authors and the compiler write Kyr text, taken up as a ratchet"
+  },
   "OR-2151": {
    "kind": "requirement",
    "was": "defect",
