@@ -4122,5 +4122,11 @@
   "kind": "requirement",
   "pri": "P2",
   "why": "the compass as the owner's instrument (points of interest marked on it), beyond the places lens it is today"
+ },
+ "OR-2180": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P2",
+  "why": "28 Nov, filed and classified at once, split from OR-2060 at its closing: the remainder of an architecture step (the sixth review's step 3), a structural requirement of the one player model, not an observed violation"
  }
 }
