@@ -23,8 +23,9 @@ export class QualityBands {
     decision95: 'p95 decision, act and legal actions (headless ms)', leg: 'Median journey leg (headless ms)',
     leg95: 'p95 journey leg (headless ms)', page: 'Median journey leg, the page\'s host (headless ms)',
     page95: 'p95 journey leg, the page\'s host (headless ms)', heap: 'Heap kept a turn, warrior walk (KB)',
+    case: 'Corpus case, six steps of Ombra (headless ms)', case80: 'Corpus case, eighty watches waited (headless ms)',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' } as const;
-  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked, 'ci']);
+  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked, 'case', 'case80', 'ci']);
   static holds(m: string, value: number | null, base: number | undefined): boolean {
     if (value === null || base === undefined) { return true; }
     return value <= this.band(m, base);

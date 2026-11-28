@@ -9,6 +9,8 @@
 //     turn       the median turn; still and still95, a turn that sets out on no journey, median and p95 (budget 30)
 //     decision   the engine's act and the legal actions after it, median, and decision95 its p95 (budget 15)
 //     leg        one leg of a journey whole, median, and leg95 its p95 (budget 5: BRIEF.md §4)
+//   case:      one corpus case of the play-driven specs, its six steps, in ms, and case80 the eighty watches waited
+//              after (scripts/quality/case-timings.ts: a page built every hour waited, which is what the suite pays)
 //   heap:      what a turn of that walk keeps, in KB: the heap after its last turn less the heap after its first, each
 //              after a full collection, over the turns between (25 November: a walk had kept 1.5 MB a step, readings
 //              kept with the worlds they were made in; test/small/kept-holds-no-world)
@@ -30,8 +32,9 @@ import { RegisterTickets } from '../register-tickets';
 import { ColdPlay } from '../health/cold-play';
 import { QualityBands } from './bands';
 import { type Reading, type Walked, WalkTimings } from './walk-timings';
+import { type Cased, CaseTimings } from './case-timings';
 
-type Measure = 'slice' | Walked | 'breaches' | 'ci';
+type Measure = 'slice' | Walked | Cased | 'breaches' | 'ci';
 type Baseline = Record<'ci' | 'local', Partial<Record<Measure, number>>>;
 
 export class Quality {
@@ -39,6 +42,7 @@ export class Quality {
   // The gate's slack and its rule are QualityBands' (scripts/quality/bands.ts), which the health meter reads too.
   static readonly slack = QualityBands.slack;
   static readonly walked: Walked[] = [...QualityBands.walked];
+  static readonly cased: Cased[] = ['case', 'case80'];
   // What a run prints its readings after, for --from to find in its log.
   static readonly said = 'quality readings: ';
   static readonly labels: Record<Measure, string> = QualityBands.labels;
@@ -79,6 +83,10 @@ export class Quality {
     if (this.walked.some(m => this.want(only, m))) {
       const walked = await WalkTimings.played();
       for (const m of this.walked.filter(w => this.want(only, w))) { read[m] = walked[m]; }
+    }
+    if (this.cased.some(m => this.want(only, m))) {
+      const cased = await CaseTimings.played();
+      for (const m of this.cased.filter(c => this.want(only, c))) { read[m] = cased[m]; }
     }
     if (this.want(only, 'breaches')) { read.breaches = await this.breaches(); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
