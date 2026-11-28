@@ -235,7 +235,7 @@
       ]
     },
     "soldier": {
-      "knows": { "of": "forts", "label": "Ask {name} about the old forts",
+      "knows": { "of": "forts", "label": "Ask {name} about soldiering",
         "says": "'I stood a summer's watch at {site}, in {where}, before my company was paid off. Old work, older than anybody thought.' {name} rubs a bad knee. 'Draughty. You could hear the wind in it all night like somebody talking in the next room.'" },
       "remarks": {
         "col": "{name} looks up and down the pass with a soldier's eye. 'Ten could hold this against a hundred. I have been one of the ten.'",

@@ -224,10 +224,13 @@ export class DeepSites {
     // under the stones is the shrine-keeper's to tell first (the woods' riddle), and told before it, the gold had led
     // to a place whose way nobody had found.
     const heard = values.heard ? ` and ${values.heard}` : ` and not knows(actor, ${w}_named)`;
-    return [`  Topic ${w}_rumour with ${values.keeper} ${q(`Ask {${values.keeper}} about ${purpose.hook.topic}`)} when toldMatter(${values.keeper}, actor)${heard} once {`,
+    // Asked by the name the company has heard it by, where it has heard of it (OR-2030): "Ask Finnan about the
+    // king-barrow" had named what only the answer tells, to a company told only of the old dead under the beeches.
+    const about = values.heard ? values.name! : purpose.hook.topic;
+    return [`  Topic ${w}_rumour with ${values.keeper} ${q(`Ask {${values.keeper}} about ${about}`)} when toldMatter(${values.keeper}, actor)${heard} once {`,
       `    Says ${q(`${first} {${values.keeper}} wipes the counter. '${this.lies(values.where!)} Go in daylight, and take more light than you think.'`)}.`,
       `    On discuss { Assert knows(actor, ${w}_named). Assert knows(actor, ${w}_found). }`, '  }', ...saying,
-      ...second && trade ? [`  Topic ${w}_rumour2 with ${values.merchant} ${q(`Ask {${values.merchant}} ${trade.topic}`)} when toldMatter(${values.merchant}, actor)${values.heard ? ` and ${values.heard}` : ''} once {`,
+      ...second && trade ? [`  Topic ${w}_rumour2 with ${values.merchant} ${q(`Ask {${values.merchant}} ${trade.topic.replace(purpose.hook.topic, about)}`)} when toldMatter(${values.merchant}, actor)${values.heard ? ` and ${values.heard}` : ''} once {`,
         `    Says ${q(`${second} {${values.merchant}} ${trade.says}`)}.`,
         // What he names, the map names too (he says Lapisrecs; the mound had stayed "a great long mound with a door of
         // stone", and a cold player went to another: Mission 20's third round, D 104), though not the way there.

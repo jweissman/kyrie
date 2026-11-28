@@ -324,12 +324,12 @@
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- echo carters 1
-  Topic {w}_echo with {teller} "Ask {{teller}} about the road in" when not knows(actor, {w}_named) once {
+  Topic {w}_echo with {teller} "Ask {{teller}} about the road in" when toldMatter({teller}, actor) and not knows(actor, {w}_named) once {
     Says "'Along the old road?' says {{teller}}. 'There is a paved road, God knows from when, that runs straight for no reason, out in {where}. It goes to a stage-house, empty. Some say a ghost keeps the books. I say if it's a ghost, it keeps them well.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- echo toll 1
-  Topic {w}_echo with {teller} "Ask {{teller}} about the road toll" when not knows(actor, {w}_named) once {
+  Topic {w}_echo with {teller} "Ask {{teller}} what is on the road" when toldMatter({teller}, actor) and not knows(actor, {w}_named) once {
     Says "'I came by a place called {name},' says {{teller}}, 'that has a post with a dish on it. The carters pay the dish. I do not know who it's for. I paid, mind you.'".
     On discuss { Assert knows(actor, {w}_named). }
   }

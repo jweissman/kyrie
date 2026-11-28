@@ -102,6 +102,8 @@ export class RegionRecruits {
       `  Initially Set hire(${id}) to ${hire}.`,
       `  Topic ${id}_brings with ${id} ${q(`Ask {${id}} whether ${they} would come along`)} when true once {`,
       `    Says ${q(`'${brings}' {${id}} looks you over. 'If you are going anywhere, I would come along. ${hire} coin, and my keep.'`)}.`,
-      `    On discuss { Assert willing(${id}, actor). }`, '  }'];
+      // Asked, they have said what brings them (toldMatter): the road behind them is theirs to be asked of then, not
+      // before (OR-2031: "Ask Thea about the road toll" had been offered to a company told nothing of any toll).
+      `    On discuss { Assert willing(${id}, actor). Assert toldMatter(${id}, actor). }`, '  }'];
   }
 }
