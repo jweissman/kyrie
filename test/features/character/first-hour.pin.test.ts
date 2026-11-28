@@ -3,7 +3,7 @@ import { FirstHour } from '../../support/first-hour';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › Each calling's first hour (the owner, 28
 // November, "really dialing things back … make sure the game is interesting and plays on this basis"; register
-// OR-2090). On the reference seed, a life made by the engine's own creation as each of the core's four callings (no
+// OR-2090). On the reference seed, a life made by the engine's own creation as each of the core's callings (no
 // ancestry asked and no perk; the reason for coming the world's own) and followed by the page's leads alone: it stands
 // at the stair under the fallen stones within the dozen moves every reason holds to (World › Every life finds the
 // deep), and is still standing through the town, the old woods and the barrow's first rooms. In its fights the warrior
@@ -16,7 +16,7 @@ import { FirstHour } from '../../support/first-hour';
 const made = (calling: string, moves: number) => FirstHour.walk(calling, moves);
 const begun = (h: Awaited<ReturnType<typeof made>>) => {
   expect(h.asked.filter(id => id === 'you' || id === 'perk')).toEqual([]);
-  expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'monk']);
+  expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'ranger', 'monk']);
   expect(h.stair).not.toBeNull();
   expect(h.stair!).toBeLessThanOrEqual(12);
   expect(h.standing).toBe(true);
@@ -39,5 +39,9 @@ describe('Character › Each calling\'s first hour', () => {
     const h = await made('monk', 34);
     begun(h);
     expect(['flurry_of_blows', 'roundhouse'].some(a => h.used.has(a))).toBe(true);
+  }, 60000);
+  // The ranger, offered since the owner's six figures (29 November), to the recess's threshold as the thief.
+  it('as a ranger: down under the stones, still standing', async () => {
+    begun(await made('ranger', 24));
   }, 60000);
 });

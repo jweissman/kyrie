@@ -4224,6 +4224,24 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: a record to make again and read; a defect only if the page still tells everything at once"
+  },
+  "OR-2440": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's sixth calling, the mystic, from the 3.5 SRD's psion; a calling asked for, not yet built"
+  },
+  "OR-2441": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's six calling figures and the ranger offered; closed on its pins"
+  },
+  "OR-2442": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's thought of a volumetric fog behind the embers; a wanted look, not a violated contract"
   }
  },
  "blockedBy": {

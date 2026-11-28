@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 858 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 306 pins (275 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 860 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -296,11 +296,12 @@ page's colours and opportunities.)
   - requirement OR-1126 P2: Pack animals and a carrying limit felt: a mule or pony bought or hired (rung 1) carries more home,…
   - requirement OR-1200 P1: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel…
   - direction PG-01 P3: Character standing as a progression framework (the owner, 19 November,…
-- **Each calling with something of its own** · 12 pins · 0 defects · 0 asks
+- **Each calling with something of its own** · 13 pins · 0 defects · 0 asks
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
   - ✓ as a thief: down under the stones, still standing
   - ✓ as a monk: down under the stones, in flurries and kicks
+  - ✓ as a ranger: down under the stones, still standing
   - ✓ casts Light in the dark out of a fight, from a first-level slot, and the company sees
   - ✓ offers a warrior no spell to see by
   - ✓ goes over the barrow's wire in one clean tumble, and the way is safe
@@ -836,7 +837,7 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 21 pins · 3 defects · 15 asks
+- **The title and Play** · 21 pins · 3 defects · 16 asks
   - ✓ carries each spark in a gust that crosses the dark from the left, the lighter further
   - ✓ moves the sparks only, by the wind's one cycle, in no colour, and not at all for less motion
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
@@ -866,6 +867,7 @@ page's colours and opportunities.)
   - requirement OR-2082 P1: The owner's reading aloud of the roadside vignettes (FM-03's Gate 2): who, what is at risk and…
   - direction OR-2254 P3: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a…
   - requirement OR-2255 P2: The engine begun at the first paint, measured where it matters: its 20 MB now come in beside the…
+  - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
   - requirement OR-290 P2: FM-01's remainder: record the way in frame by frame on the deployed build (remounts, opacity…
   - requirement OR-677 P1: Every new life in the reference game (the owner's playtest, 25 November): play still feels chaotic…
   - requirement OR-1270 P2: The studio's stab passes too quickly to carry weight: drawn out, it would give the opening a…
@@ -873,12 +875,12 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 24 pins · 7 defects · 10 asks
+- **Character creation** · 24 pins · 7 defects · 11 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
   - ✓ turns to the next and the last people while open, round again at the ends
-  - ✓ gives each of the four callings its cell of the sheet, the mage first
+  - ✓ gives each calling offered its cell of the sheet, the mage first, the mystic's kept for its calling
   - ✓ asks the calling as figures, each card its own, and the hold still takes it
   - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
@@ -886,9 +888,9 @@ page's colours and opportunities.)
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
   - ✓ says it tersely, in plain words
   - ✓ is the page creation turns a card over to
-  - ✓ asks no ancestry and no perk, and offers the four callings
+  - ✓ asks no ancestry and no perk, and offers the callings
   - ✓ makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk
-  - ✓ offers the four callings in every other country, its people and its perks whole
+  - ✓ offers the same callings in every other country, its people and its perks whole
   - ✓ offers the whole catalog where the setting narrows nothing
   - ✓ asks a press first, then holds, then the long hold that makes the life, never going back to a lighter
   - ✓ holds setting out three to five seconds, and says so
@@ -901,6 +903,7 @@ page's colours and opportunities.)
   - direction OPR-07 P2: Creation's order unchanged; the pack has no physical model
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
   - direction OR-154 P3: A tarot's major arcana chosen in creation, perhaps only where a perk unlocks it: the old masters'…
+  - requirement OR-2440 P2: The mystic, the sixth of the owner's callings, has no calling under the rules: its figure is drawn…
   - direction OR-511 P3: Creation's choices given weight: the painting shifting with the choice, portraits as framed cameos
   - requirement OR-1273 P2: The sky instrument (the stars at birth) is jerky and not majestic: it wants slow, cool-blue…
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…
