@@ -23,16 +23,19 @@ export class Surfaces {
   // The resting scene's rail (OR-1880, the owner, 27 November, late): the compass and the book from the start; the
   // lenses had folded behind the diamond, the compass's Go never among them; the diamond lit by what they hold, dim
   // with nothing; and the lenses unfolded once act I is over, or while the diamond is lit.
+  // In the pitch dark nothing is drawn the company cannot perceive (the owner, 28 November: "you begin in the dark"):
+  // no compass to read nor book to open until there is a light (the undercroft's first frame, OR-2321).
   // The diamond is drawn only where it holds a lens that would change the menu (the owner's play of 28 November,
   // OR-2108: "We shouldn't even show the Diamond unless there are (a) lenses available and (b) lenses that change/add
   // an action to the list"): a lens had, one of whose acts is not among the menu's four (offer: the glance's).
-  static rail(screen: Pick<Screen, 'surfaces' | 'party'>, lensed?: Partial<Record<Lens, Lensed>>, offer?: Offer): Rail {
+  static rail(screen: Pick<Screen, 'surfaces' | 'party' | 'dark'>, lensed?: Partial<Record<Lens, Lensed>>,
+    offer?: Offer): Rail {
     const lenses = Surfaces.lenses.filter(l => l !== 'go' && Surfaces.has(screen, `lens_${l}`));
     const held = new Set(lenses.flatMap(l => lensed?.[Surfaces.drawn[l]]?.aspects ?? []));
     const diamond = Surfaces.lights.filter(a => held.has(a));
     const over = Math.max(0, ...(screen.party ?? []).map(m => m.level)) >= Earned.act;
     const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
-    return { fold: 'folded', lenses, keep: Surfaces.keep, tools: Surfaces.tools(), diamond,
+    return { fold: 'folded', lenses, keep: Surfaces.keep, tools: screen.dark ? [] : Surfaces.tools(), diamond,
       unfolded: drawn && (over || diamond.length > 0), drawn };
   }
   // Whether a lens, turned on, would show an act the menu's four do not: any, where the four are not known.
