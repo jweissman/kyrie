@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 426 pins (395 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 743 live rows, 312 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 426 pins (395 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 744 live rows, 312 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -466,6 +466,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ in the mine is the cage, hooked to its chain with oil once the winding wheel above is free
   - ✓ is there for every level below the first of every kind of deep site, whatever its draw
   - ✓ meets fewer and stranger things below, and is told the hall under the town once, at the bottom
+  - direction OR-1842 P3: The corpus's ladders written with `If`, where it reads better: a census of 28 November finds 41…
   - requirement HP-03 P1: One complete emotional expedition, in Gone under: image, preparation with a person, a companion's…
   - requirement OA-12 P1: The compact, tense expedition (the M21 brief's Phase 2, "restore the dramatic core"; the…
   - requirement OR-280 P1: The opening dungeon unmistakable in drawn countries, not only Iscoed: from the first town of a…
