@@ -172,13 +172,13 @@ export class CampaignTick {
     return KeyedReads.of(module, rule.when).some(k => {
       const { name, at, arg } = KeyedReads.apart(k);
       return at === 0 ? arg === 'party' : this.company.has(name);
-    }) || this.stands(rule.when) || this.held(rule.when).some(c => c.args.includes('party'));
+    }) || this.stands(rule.when) || this.conjuncts(rule.when).some(c => c.args.includes('party'));
   }
   private static stands(p: Predicate): boolean {
-    return this.held(p).some(c => ['at', 'near', 'within'].includes(c.name) && c.args[0] === 'party');
+    return this.conjuncts(p).some(c => ['at', 'near', 'within'].includes(c.name) && c.args[0] === 'party');
   }
-  private static held(p: Predicate): Call[] {
-    return p.kind === 'and' ? [...this.held(p.left), ...this.held(p.right)] : p.kind === 'call' ? [p] : [];
+  private static conjuncts(p: Predicate): Call[] {
+    return p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : p.kind === 'call' ? [p] : [];
   }
   // Whether a rule's words are heard wherever the company is (OR-1821; horizons-plan.md's invariant 4): it says
   // something, is anchored nowhere (at, near, within), is not a line told as the book closes (upkeep), and does not
