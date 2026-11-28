@@ -14,8 +14,10 @@ import { LensPages } from './support/lens-pages';
 // the town first, then in, where the rail's map has given way to the compass and the column has the way on and the
 // way out; a light; the lenses switched, each the scene's own and nothing done by it; the next place by the compass;
 // a thing looked at; the rats fought with the target changed from one turn to the next; the place as it was after the
-// fight; the way out by the compass, and the town again, where the map is back. At a laptop's 1280 by 800 and an iPad
-// upright; screenshots of each step to KYRIE_CONTINUITY_SHOTS where it is given (aesthetic/continuity/).
+// fight; the way out by the compass, and the town again, where the map is back. At a laptop's 1280 by 800, and the
+// rail and the column at each stop at an iPad upright too (the fight's hand at a tablet's size is
+// test/fight-geometry-browser's); screenshots of each step to KYRIE_CONTINUITY_SHOTS where it is given
+// (aesthetic/continuity/).
 class Interior {
   constructor(readonly page: Page, readonly d: MonoDriver, readonly size: string) {}
   async shot(name: string) {
@@ -43,6 +45,20 @@ class Interior {
     return { compass: await this.count('.scene-rail .opens-compass'), map: await this.count('.scene-rail [data-view="map"]'),
       out: await out.count(), marked: await out.locator('> .row-mark').count() };
   }
+  // What is asked at each size, the screen turned between them as a tablet is, and back to the first: one life walked
+  // for both (a world begun and walked is most of a case's cost: each size had begun and walked its own).
+  async sizes<T>(ask: () => Promise<T>): Promise<T[]> {
+    const out: T[] = [];
+    for (const [width, height] of Interior.sizes) {
+      await this.page.setViewportSize({ width, height }); await this.d.settle();
+      out.push(await ask());
+    }
+    const [width, height] = Interior.sizes[0];
+    await this.page.setViewportSize({ width, height }); await this.d.settle();
+    return out;
+  }
+  static readonly sizes = [[1280, 800], [820, 1180]] as const;
+  static readonly within = { compass: 1, map: 0, out: 1, marked: 1 };
   async told() { return (await this.d.inspect()).log.length; }
   async place() { return (await this.d.inspect()).place?.id; }
 }
@@ -56,7 +72,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  it.each([[1280, 800], [820, 1180]] as const)('at %ix%i', async (width, height) => {
+  it('at 1280x800, its rail and column at 820x1180 too', async () => {
+    const [width, height] = Interior.sizes[0];
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
     const w = new Interior(page, d, `${width}x${height}`), steps: string[] = [];
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
@@ -73,22 +90,25 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     await d.away();
     // In, under the corn-store: the compass, not the map.
     await w.to('region__s2_u_store'); await w.to('region__s2_u_cellar');
-    expect(await w.inside()).toEqual({ compass: 1, map: 0, out: 1, marked: 1 });
+    expect(await w.sizes(() => w.inside())).toEqual(Interior.sizes.map(() => Interior.within));
     await w.shot('02-in-the-cellar'); steps.push('in');
     await d.pick(c => /light|Light/.test(c.label), 'a light');
     // The lenses switched: each drawn in the column, and nothing done by turning one on (nothing told, still here).
     const at = await w.place(), told = await w.told();
-    const turned: string[] = [];
-    for (const part of ['look', 'wait', 'go'] as const) {
-      if (!await w.count(`.rail-mark.opens-${part}:not([disabled])`)) { continue; }
-      turned.push(part);
-      await d.click(`.rail-mark.opens-${part}`);
-      expect([part, await w.count('.glance .lens')]).toEqual([part, 1]);
-      await w.shot(`03-lens-${part}`);
-      await d.click(`.rail-mark.opens-${part}`);
-    }
+    const turned = await w.sizes(async () => {
+      const parts: string[] = [];
+      for (const part of ['look', 'wait', 'go'] as const) {
+        if (!await w.count(`.rail-mark.opens-${part}:not([disabled])`)) { continue; }
+        parts.push(part);
+        await d.click(`.rail-mark.opens-${part}`);
+        expect([part, await w.count('.glance .lens')]).toEqual([part, 1]);
+        await w.shot(`03-lens-${part}`);
+        await d.click(`.rail-mark.opens-${part}`);
+      }
+      return parts;
+    }).then(each => each.flat());
     expect([await w.place(), await w.told()]).toEqual([at, told]);
-    expect(turned.length).toBeGreaterThan(1);
+    expect(turned.length).toBeGreaterThan(2);
     steps.push(`lenses ${turned.join(', ')}`);
     // The warren by its way.
     if (await w.place() !== 'region__s2_u_warren') { await w.to('region__s2_u_warren'); }
@@ -137,13 +157,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     if (picked.length > 1) { expect(new Set(picked).size).toBeGreaterThan(1); steps.push('target changed'); }
     // The place as it was after the fight: still inside, its compass and its lenses.
     expect(await w.place()).toBe('region__s2_u_warren');
-    expect(await w.inside()).toEqual({ compass: 1, map: 0, out: 1, marked: 1 });
+    expect(await w.sizes(() => w.inside())).toEqual(Interior.sizes.map(() => Interior.within));
     await w.shot('07-after-the-fight'); steps.push('after the fight');
     // Out by the way out: walked, and the town again, where the map is back (folded with the lenses, once earned) and
     // the compass still, the character's own from the start (OR-1880).
     await d.click('.glance .choice-row:has-text("Out to") >> nth=0');
-    expect((await w.inside()).compass).toBe(1);
-    expect(await w.count('.scene-rail [data-view="map"]')).toBe(1);
+    expect(await w.sizes(async () => [(await w.inside()).compass, await w.count('.scene-rail [data-view="map"]')]))
+      .toEqual(Interior.sizes.map(() => [1, 1]));
     await w.shot('08-out-in-the-town'); steps.push('out');
     console.log(`INTERIOR ${width}x${height}: ${steps.join(' | ')} (targets ${picked.join(', ')})`);
     expect(errors).toEqual([]);
