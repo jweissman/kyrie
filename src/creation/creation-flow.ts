@@ -485,9 +485,10 @@ export class CreationFlow {
   static readonly presenting = [['she', 'A woman', 'she, her'], ['he', 'A man', 'he, him'],
     ['they', 'Neither', 'they, them']] as const;
   private static has(entry?: CreationEntry): Pick<CreationCard, 'entry'> { return entry ? { entry } : {}; }
-  // A step drawn as figures where every card has one.
+  // A step drawn as figures where every card has one, shown whole: the figures are one set, as the signs are (the
+  // owner's six, 29 November), never four and a page on.
   private static figured(step: CreationStep): CreationStep {
-    return step.cards.length && step.cards.every(c => c.figure) ? { ...step, present: 'figures' } : step;
+    return step.cards.length && step.cards.every(c => c.figure) ? { ...step, present: 'figures', all: true } : step;
   }
   // A people's or a calling's aside and sentence: its line beside it, and the first sentence of its words.
   private static said(x: { line?: string; text?: string }): Pick<CreationCard, 'aside' | 'say'> {

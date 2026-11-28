@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 322 pins (291 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 865 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 306 pins (275 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 860 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -64,13 +64,7 @@ page's colours and opportunities.)
 
 ### Conversation
 
-- **Conversation held to its focus** · 17 pins · 4 defects · 6 asks
-  - ✓ says three things of a long answer in the talk, and the rest as Rudd is asked to go on
-  - ✓ offers the asking at the place too, after the four, in the terminal as on the page
-  - ✓ tells what he does apart from what he says, a paragraph each
-  - ✓ has Orym say the old woods in turns of three things, the five he said at once among them
-  - ✓ has Aster tell where the woundwort grows in turns, each within the bounds
-  - ✓ breaks a turn of four things into two, and of six lines into two, and restores neither
+- **Conversation held to its focus** · 11 pins · 4 defects · 6 asks
   - ✓ draws her topics alone, every one within reach over its pages, and her leave-taking on each
   - ✓ shows a short list whole, with nothing folded
   - ✓ shows three, folds the rest, and sets trading apart
@@ -107,13 +101,12 @@ page's colours and opportunities.)
   - ✓ offers the mill only once it is heard of, and says who told it
   - ✓ writes the reference game's questions with their grounds in their conditions
   - ✓ says where what was known from the first came from
-- **News and rumour** · 0 pins · 1 defects · 2 asks
-  - requirement OR-2505 P3: The talk page's measure on a phone (forty characters a line, SpeechMeasure.perLine) is worked out…
+- **News and rumour** · 0 pins · 1 defects · 1 asks
   - direction OR-365 P3: News and rumour: people tell what they have heard of places and people far off, and the company…
 
 ### Conflict
 
-- **Engagements and warnings** · 8 pins · 8 defects · 6 asks
+- **Engagements and warnings** · 8 pins · 9 defects · 6 asks
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -128,7 +121,7 @@ page's colours and opportunities.)
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
-- **Fights that cost** · 19 pins · 19 defects · 21 asks
+- **Fights that cost** · 14 pins · 20 defects · 20 asks
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
@@ -138,15 +131,10 @@ page's colours and opportunities.)
   - ✓ says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
   - ✓ counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)
   - ✓ says nothing of it where the blows bite (zombies), nor before the third round
-  - ✓ lets a thief steal through the forecourt past the dead of the mound, and not a warrior
-  - ✓ unseen, comes out by the far way with no fight, the dead still where they stood
-  - ✓ seen, is in the forecourt, and the dead fall on it
   - ✓ does not tell five rats as able to bring down a warrior they cannot bite through
   - ✓ has a band of rats lose heart, and is over sooner for it
   - ✓ says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
   - ✓ stops pressing on at the turn, once, and goes on when pressed on again
-  - ✓ says a parley whose failure is a fight that could end a lone thief is one, asks, and leads the way back
-  - ✓ tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in nor at it
   - ✓ offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at once
   - direction CB-20 P2: Balance instruments: an arena, ability "pawn" tournaments, party gauntlets, combat from a few…
   - requirement CB-23 P2: OSR mechanics beyond breath and saves (regeneration, monster spells); spell resistance; hit dice…
@@ -158,7 +146,6 @@ page's colours and opportunities.)
   - requirement OA-08 P2: Review D2, every fight reconciled from events: the forecast, the log, the turning points and "what…
   - requirement PV-05 P2: **The Eye:** a mixed party (warrior, thief, mage) against a discerner or a dragon. **Pinned (15…
   - requirement OR-1780 P2: A press on an enemy's card is no attack: the fight's cards carry no engine row, so a player who…
-  - requirement OR-2432 P2: Striking first from hiding, and stealth met on s0: the barrow's one savage band in its first…
   - direction OR-2159 P3: Who chooses an act: every act records its author (who chose it) and its actor (whose body performs…
   - requirement OR-1952 P3: Two bands to draw out of one room, neither of them the deep's newcomers, would still be two acts…
   - requirement OR-1434 P2: The fight's first frame says what was seen of the foe before, and offers the place's own means and…
@@ -217,10 +204,8 @@ page's colours and opportunities.)
   - direction OB-19 P3: The middle scale inside a hex (the owner, 15 November): a gallery of existing hexes at local scale…
   - direction OB-20 P2: Wander (the owner, 15 November): a deterministic, authoritative exploration policy over known…
   - direction TR-03 P2: Travel cost (F): a six-to-eight-hex journey differs from one hex only in time
-- **Wayfinding and bearings** · 7 pins · 10 defects · 7 asks
+- **Wayfinding and bearings** · 5 pins · 10 defects · 7 asks
   - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex
-  - ✓ as a mage: led on from the first level, never twice between two rooms with nothing changed
-  - ✓ as a monk: led on from the first level, never twice between two rooms with nothing changed
   - ✓ goes down from the stones, up from its head, and out only from the adit mouth
   - ✓ marks the way from the shrine that leads on to the woods not yet seen, the woods' edge walked
   - ✓ marks the way back out of a dead-end recess, toward the gallery not yet entered
@@ -311,11 +296,12 @@ page's colours and opportunities.)
   - requirement OR-1126 P2: Pack animals and a carrying limit felt: a mule or pony bought or hired (rung 1) carries more home,…
   - requirement OR-1200 P1: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel…
   - direction PG-01 P3: Character standing as a progression framework (the owner, 19 November,…
-- **Each calling with something of its own** · 12 pins · 0 defects · 0 asks
+- **Each calling with something of its own** · 13 pins · 0 defects · 0 asks
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
-  - ✓ as a thief: down under the stones, still standing, never led into words that could cost her life
+  - ✓ as a thief: down under the stones, still standing
   - ✓ as a monk: down under the stones, in flurries and kicks
+  - ✓ as a ranger: down under the stones, still standing
   - ✓ casts Light in the dark out of a fight, from a first-level slot, and the company sees
   - ✓ offers a warrior no spell to see by
   - ✓ goes over the barrow's wire in one clean tumble, and the way is safe
@@ -851,7 +837,7 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 25 pins · 2 defects · 15 asks
+- **The title and Play** · 21 pins · 3 defects · 16 asks
   - ✓ carries each spark in a gust that crosses the dark from the left, the lighter further
   - ✓ moves the sparks only, by the wind's one cycle, in no colour, and not at all for less motion
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
@@ -870,10 +856,6 @@ page's colours and opportunities.)
   - ✓ takes every press at once, a quick second tap on the page just drawn among them
   - ✓ strikes sparks from the indicator's tip as it rises, each out before the mark goes
   - ✓ draws them in no colour, once, by their light and place alone
-  - ✓ asks every page of the beginning with a row, or says that it waits
-  - ✓ draws them so on the page: the title's rows, and the wait's row and words
-  - ✓ draws each page of the opening with its way on, or the answers to whoever is met
-  - ✓ is asked so in the terminal: the title's rows numbered, and the wait said
   - ✓ offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
   - ✓ is drawn as those rows and nothing else to press
   - ✓ takes Quit honestly: the game put away, kept, and a way back to the title
@@ -885,6 +867,7 @@ page's colours and opportunities.)
   - requirement OR-2082 P1: The owner's reading aloud of the roadside vignettes (FM-03's Gate 2): who, what is at risk and…
   - direction OR-2254 P3: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a…
   - requirement OR-2255 P2: The engine begun at the first paint, measured where it matters: its 20 MB now come in beside the…
+  - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
   - requirement OR-290 P2: FM-01's remainder: record the way in frame by frame on the deployed build (remounts, opacity…
   - requirement OR-677 P1: Every new life in the reference game (the owner's playtest, 25 November): play still feels chaotic…
   - requirement OR-1270 P2: The studio's stab passes too quickly to carry weight: drawn out, it would give the opening a…
@@ -892,12 +875,12 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 24 pins · 7 defects · 10 asks
+- **Character creation** · 24 pins · 7 defects · 11 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
   - ✓ turns to the next and the last people while open, round again at the ends
-  - ✓ gives each of the four callings its cell of the sheet, the mage first
+  - ✓ gives each calling offered its cell of the sheet, the mage first, the mystic's kept for its calling
   - ✓ asks the calling as figures, each card its own, and the hold still takes it
   - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
@@ -905,9 +888,9 @@ page's colours and opportunities.)
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
   - ✓ says it tersely, in plain words
   - ✓ is the page creation turns a card over to
-  - ✓ asks no ancestry and no perk, and offers the four callings
+  - ✓ asks no ancestry and no perk, and offers the callings
   - ✓ makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk
-  - ✓ offers the four callings in every other country, its people and its perks whole
+  - ✓ offers the same callings in every other country, its people and its perks whole
   - ✓ offers the whole catalog where the setting narrows nothing
   - ✓ asks a press first, then holds, then the long hold that makes the life, never going back to a lighter
   - ✓ holds setting out three to five seconds, and says so
@@ -920,6 +903,7 @@ page's colours and opportunities.)
   - direction OPR-07 P2: Creation's order unchanged; the pack has no physical model
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
   - direction OR-154 P3: A tarot's major arcana chosen in creation, perhaps only where a perk unlocks it: the old masters'…
+  - requirement OR-2440 P2: The mystic, the sixth of the owner's callings, has no calling under the rules: its figure is drawn…
   - direction OR-511 P3: Creation's choices given weight: the painting shifting with the choice, portraits as framed cameos
   - requirement OR-1273 P2: The sky instrument (the stars at birth) is jerky and not majestic: it wants slow, cool-blue…
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…
@@ -939,7 +923,7 @@ page's colours and opportunities.)
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · 7 pins · 6 defects · 18 asks
+- **The Atlas: marks and their witnesses** · 7 pins · 7 defects · 18 asks
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring
@@ -965,11 +949,11 @@ page's colours and opportunities.)
   - direction AT-02 P2: The atlas study's smallest experiment (§7), after AT-01, behind one flag, off by default: an…
   - direction AT-09 P2: The Color Atlas as a semantic design instrument, and a theory of opportunity density (the owner,…
   - direction AT-10 P1: The opportunity architecture's M23 part (AT-07 split, 19 November;…
-- **What an act would teach** · 2 pins · 4 defects · 1 asks
+- **What an act would teach** · 2 pins · 3 defects · 1 asks
   - ✓ is blue where the company would know something after it, and what it said is what is learned
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
-- **Rows, lenses and the frame** · 3 pins · 29 defects · 46 asks
+- **Rows, lenses and the frame** · 3 pins · 28 defects · 47 asks
   - ○ every offered act says what it will do or risk before it is taken, in the voice
   - ✓ along the drove road, after every act, and the landing's ways gathered by quarter
   - ✓ along the weir road, after every act
@@ -989,6 +973,7 @@ page's colours and opportunities.)
   - requirement OR-180 P2: The buttons' three states asserted in a browser (split from IG-20): rest, lit and pressed differ…
   - direction OR-2021 P3: A mechanism's own press, as a short cut past a menu chain (the owner's idea, 28 November: a triple…
   - direction OR-2222 P3: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five…
+  - requirement OR-2223 P2: A row says one thing at one depth: its label is its intent, its full words and why it bears an…
   - requirement OR-2226 P2: The engine takes the same command twice back to back: a duplicate within a short window should be…
   - direction OR-2229 P3: Interaction design beyond the long press (M22's point): a rare triple press for singularities (a…
   - requirement OR-207 P2: Every mark on a row an attested indicator or a glyph whose meaning is stated…
@@ -1031,7 +1016,7 @@ page's colours and opportunities.)
 
 ### Words
 
-- **Narration** · 3 pins · 18 defects · 19 asks
+- **Narration** · 3 pins · 17 defects · 18 asks
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1043,7 +1028,6 @@ page's colours and opportunities.)
   - requirement DN-02 P2: A transition composer above the scene budget: harm or interruption first, then the actionable…
   - requirement DN-03 P1: The first hour's prose made lighter, starting with the laboratory's undertown (62 of 263 heavy),…
   - requirement OR-2367 P3: The first hour's prose record is ten days old (test/fixtures/prose/first-hour.json, 18 November),…
-  - direction OR-2354 P2: No narration architecture over history: the narrator paraphrases state. Wanted: four projections…
   - requirement OR-293 P2: OR-301's remainder: 57 engine-offered labels over forty characters on the warrior's walk…
   - requirement OR-743 P1: Told from facts, said vs held: told text and paintings assert what the world's facts deny…
   - requirement OR-75 P1: The wagoner's prose to be redone (the owner, 18 November)
@@ -1054,9 +1038,8 @@ page's colours and opportunities.)
   - direction SN-05 P2: Perception by subskill (sight, hearing, scent), each member perceiving their own (an elf's ear, a…
   - requirement PP-03 P2: A watchlist of suspicious constructions for an editor, each with its evidence, failing nothing: an…
   - requirement PP-05 P2: The reference corpus: the 30 passages a first hour meets most, read aloud by the owner and…
-- **Voices and dialogue** · 1 pins · 1 defects · 2 asks
+- **Voices and dialogue** · 1 pins · 1 defects · 1 asks
   - ○ two people of different callings and peoples answer the same question in distinct registers
-  - requirement OR-2504 P3: The corpus's dialogue beyond the first hour's speakers still carries what the prose rules find:…
   - requirement OR-362 P2: Voices and dialogue: the capability as its pins hold it (two people of different callings and…
 
 ### Pictures
@@ -1099,7 +1082,7 @@ page's colours and opportunities.)
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · 0 pins · 18 defects · 51 asks
+- **Authoring forms and their lint** · 0 pins · 18 defects · 48 asks
   - requirement AU-01 P2: A bounded, current authoring trail: entry points, examples, the path to play, ownership,…
   - direction AU-03 P2: R8: authoring cost drift; cost lint for unbound parameters, weak conjunctions and broad queries;…
   - direction AU-07 P2: People, pursuit and inhabitants: pursuit re-planned each watch; hidden ways; a lasting rout;…
@@ -1111,9 +1094,6 @@ page's colours and opportunities.)
   - requirement OR-2156 P2: The levels interoperate through strings, and the smaller depends on the larger: a World item's…
   - requirement OR-2364 P3: No census counts the private flags that stand in for changes to the world (the fiction review's…
   - requirement OR-2366 P3: `kyrie stats` compiles every campaign before its cache is warm: 37 s and 1.6 GB resident for the…
-  - requirement OR-2351 P2: Learning and promising are not checked against what they write: a successful learn or teach that…
-  - requirement OR-2352 P2: No consequence census: the prose claims of an act are not compared with its settled writes. A…
-  - requirement OR-2353 P3: The planes' prose asserts laws of place (crushing weight, no ground, warmth as strength) that hold…
   - direction OR-224 P3: A Situation that can be done without its core resolved is not found by the lint: the adit's Done…
   - direction OR-230 P3: The Book of Faces' confessional (cleric.kyr) repeats its bookkeeping in its effects, which a…
   - direction OR-522 P3: data/ has nineteen top-level folders, read by literal paths; for beta an inventory of each…
@@ -1221,7 +1201,7 @@ page's colours and opportunities.)
 
 ### The engine
 
-- **Incremental computation** · 5 pins · 13 defects · 11 asks
+- **Incremental computation** · 5 pins · 13 defects · 10 asks
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
@@ -1236,9 +1216,8 @@ page's colours and opportunities.)
   - direction OR-408 P3: World assembly in medallion layers (the owner, 24 November): bronze, the raw sources (Kyr text,…
   - requirement OR-521 P2: An ordinary turn's time a quarter unattributed (36 ms, above the whole 30 ms target), and a…
   - requirement OR-720 P2: Projection.refresh, a candidate for the act's cost (AX-10): each actor's facts projected again…
-  - direction OR-2284 P3: A world's acts repeat their structure: of an s0 start's 108,520 objects in its actions, 25,537 are…
   - direction MT-08 P3: Step 8 (D): qualitative placement constraints realized deterministically, coordinates kept where…
-- **Architecture and layers** · 0 pins · 14 defects · 49 asks
+- **Architecture and layers** · 0 pins · 14 defects · 48 asks
   - requirement AR-01 P2: R1: campaign orchestration in one class; explicit command phases; lifecycle assertions around…
   - requirement AR-03 P2: R3: cache invalidation by convention across memo layers; cache and load telemetry;…
   - requirement AR-06 P2: One exported PlayerHost/PlayerFrame facade; nested PlayerSnapshot vs Screen/Leaf/Glance;…
@@ -1283,7 +1262,6 @@ page's colours and opportunities.)
   - requirement OR-1071 P1: Every mark the page draws is scanned from one engine tree per turn (the owner: "we definitely need…
   - requirement OR-1097 P1: Kyr does not bridge local and global effects: an ability's effects reach only fighters (the effect…
   - requirement OR-634 P2: The page's host charts the map every frame (EngineHost.frame: Itineraries.charted), the map up or…
-  - direction OR-2285 P3: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000…
   - direction MT-07 P3: Step 7 (E): a bounded projection of generated social facts (person, home, trade, office, kin,…
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
   - requirement MT-28 P2: Shared structures mutable by convention, and identity in strings (Findings J, K): shared…
@@ -1594,7 +1572,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 ### Capabilities asked for that no pin proves (22)
 
 - **Acts offered in a scene** (Scenes and their acts): OR-1102
-- **News and rumour** (Conversation): OR-2505, OR-365
+- **News and rumour** (Conversation): OR-365
 - **Passage arranged between cities** (Travel): OR-452
 - **First Aims, nested and optional** (Undertakings): HP-02, OR-457
 - **Markets and prices** (Trade): CP-07, PV-01, OR-678, OR-610, OR-1128, OR-1210, OR-1394, OR-1204, OR-1206, OR-1440, OR-1721, BO-12, WD-04, WD-07
@@ -1610,9 +1588,9 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **A terrain's peoples, beasts, gems and materials** (Creatures and peoples): OR-453
 - **Paintings by terrain, subject, season, weather and light** (Pictures): OR-442, OR-454
 - **Playing in the terminal** (The terminal): TM-04, TM-05, TB-03, TB-04, TB-06, TB-07, OR-2020, OR-2061, OR-747, TB-11
-- **Authoring forms and their lint** (Kyr and Deem): AU-01, AU-03, AU-07, AU-12, AU-13, AU-14, OB-07, OR-164, OR-2156, OR-2364, OR-2366, OR-2351, OR-2352, OR-2353, OR-224, OR-230, OR-522, OR-1112, OR-1113, OR-1116, OR-1212, OR-1213, OR-1215, OR-1216, OR-1841, OR-2262, OR-1339, OR-1340, OR-1341, OR-1342, OR-1105, OR-700, OR-1370, OR-1371, ST-05, ST-08, WB-07, AU-23, AU-24, AU-25, AU-29, AU-30, AU-31, AU-33, AU-39, AU-41, AU-42, AU-44, AU-45, AU-53, AU-57
+- **Authoring forms and their lint** (Kyr and Deem): AU-01, AU-03, AU-07, AU-12, AU-13, AU-14, OB-07, OR-164, OR-2156, OR-2364, OR-2366, OR-224, OR-230, OR-522, OR-1112, OR-1113, OR-1116, OR-1212, OR-1213, OR-1215, OR-1216, OR-1841, OR-2262, OR-1339, OR-1340, OR-1341, OR-1342, OR-1105, OR-700, OR-1370, OR-1371, ST-05, ST-08, WB-07, AU-23, AU-24, AU-25, AU-29, AU-30, AU-31, AU-33, AU-39, AU-41, AU-42, AU-44, AU-45, AU-53, AU-57
 - **Generation and tables** (Kyr and Deem): AU-04, AU-10, AU-11, AB-12, OR-150, OR-2134, OR-2153, OR-2221, OR-405, OR-421, OR-671, OR-673, OR-781, OR-1111, OR-1115, OR-1641, KX-02, KX-04, AU-34, AU-51, AU-58, AU-60
-- **Architecture and layers** (The engine): AR-01, AR-03, AR-06, AR-07, AR-08, AR-09, AR-10, AR-12, AR-16, AR-18, AR-19, AX-04, AX-07, AX-08, OR-66, BX-01, OR-1580, OR-1581, OR-2050, OR-2051, OR-2055, OR-2056, OR-2057, OR-2155, OR-2157, OR-2241, OR-2242, OR-2330, OR-2331, OR-2332, OR-2333, OR-1250, OR-545, OR-1840, OR-1334, OR-1335, OR-1336, OR-1205, OR-1202, OR-742, OR-744, OR-1071, OR-1097, OR-634, OR-2285, MT-07, MT-16, MT-28, MT-31
+- **Architecture and layers** (The engine): AR-01, AR-03, AR-06, AR-07, AR-08, AR-09, AR-10, AR-12, AR-16, AR-18, AR-19, AX-04, AX-07, AX-08, OR-66, BX-01, OR-1580, OR-1581, OR-2050, OR-2051, OR-2055, OR-2056, OR-2057, OR-2155, OR-2157, OR-2241, OR-2242, OR-2330, OR-2331, OR-2332, OR-2333, OR-1250, OR-545, OR-1840, OR-1334, OR-1335, OR-1336, OR-1205, OR-1202, OR-742, OR-744, OR-1071, OR-1097, OR-634, MT-07, MT-16, MT-28, MT-31
 - **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-2052, OR-2311, OR-2312, OR-2363, OR-2365, OR-2190, OR-2191, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
 - **Documentation and the register** (The engine): DC-03, DC-05, DC-06, DC-07, DC-08, OB-03, OB-04, OR-2102
 
