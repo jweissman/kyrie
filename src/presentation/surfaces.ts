@@ -22,12 +22,14 @@ export class Surfaces {
   // The resting scene's rail (OR-1880, the owner, 27 November, late): the compass and the book from the start; the
   // lenses had folded behind the diamond, the compass's Go never among them; the diamond lit by what they hold, dim
   // with nothing; and the lenses unfolded once act I is over, or while the diamond is lit.
-  static rail(screen: Pick<Screen, 'surfaces' | 'party'>, lensed?: Partial<Record<Lens, Lensed>>): Rail {
+  // In the pitch dark nothing is drawn the company cannot perceive (the owner, 28 November: "you begin in the dark"):
+  // no compass to read nor book to open until there is a light (the undercroft's first frame, OR-2321).
+  static rail(screen: Pick<Screen, 'surfaces' | 'party' | 'dark'>, lensed?: Partial<Record<Lens, Lensed>>): Rail {
     const lenses = Surfaces.lenses.filter(l => l !== 'go' && Surfaces.has(screen, `lens_${l}`));
     const held = new Set(lenses.flatMap(l => lensed?.[Surfaces.drawn[l]]?.aspects ?? []));
     const diamond = Surfaces.lights.filter(a => held.has(a));
     const over = Math.max(0, ...(screen.party ?? []).map(m => m.level)) >= Earned.act;
-    return { fold: 'folded', lenses, keep: Surfaces.keep, tools: Surfaces.tools(), diamond,
+    return { fold: 'folded', lenses, keep: Surfaces.keep, tools: screen.dark ? [] : Surfaces.tools(), diamond,
       unfolded: lenses.length > 0 && (over || diamond.length > 0) };
   }
   // The diamond as every client draws it: the tones of what it holds, in the one precedence, the words for a reader,

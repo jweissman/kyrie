@@ -80,14 +80,16 @@ export class Glance {
     // Not again beneath "A new aim" that has just said it. Coming somewhere new is an occasion only where the aim
     // followed bears on it: it had been said at every new room on the way (the terminal line's second play).
     const bearing = arrival === 'first' && Undertakings.bears(campaign, screen, here);
-    const said = aim && !(arrival === 'opening' && telling.opened) && !told?.feedback.aims?.includes(aim)
+    // Nor in the pitch dark: a life begun in the dark is first the senses (the undercroft's first frame had said the
+    // brothers' errand under the one sentence heard: OR-2321).
+    const said = aim && !screen.dark && !(arrival === 'opening' && telling.opened) && !told?.feedback.aims?.includes(aim)
       && (['opening', 'resume'].includes(arrival) || bearing || turned);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred), !!reading.needs.dark),
       ...Threshold.barred(screen, reading.named, campaign),
       ...continuance?.kind === 'frontier' && continuance.need ? [continuance.said] : []],
       after = told && this.after(campaign, told, { screen, acts, scene });
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
-    const goal = arrival === 'opening' ? screen.aims?.find(a => a.own)?.text : undefined;
+    const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
     LedAgain.led(campaign, acts, cands); const lenses = Promotion.lenses(cands, scene, s, acts);
     // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
     return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
