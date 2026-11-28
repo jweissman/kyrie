@@ -3,8 +3,8 @@
 // reported more than once: "clearly I saw it and then it disappeared and did a slow fade-in, some kind of race
 // condition"; OR-77 had fixed the passage once). Recorded frame by frame in the page, at a desk's size and a phone's,
 // as a player meets it (?opening: automation is otherwise spared the opening): a life set out on at once, the opening
-// read through, and the first scene; and a kept life taken up by Continue. Every animation frame from the press, the
-// painting behind (the ambient's plate and its opacity) and the page drawn over it. Held:
+// read through, and the first scene; and at a desk that life kept and taken up by Continue. Every animation frame
+// from the press, the painting behind (the ambient's plate and its opacity) and the page drawn over it. Held:
 //   - from the opening's first page to the first scene, one painting behind it, which once up never goes down;
 //   - the first scene comes up on its own painting at once, which then stays: no way in under it first, no dissolve;
 //   - nothing of the first scene is shown, then hidden, then shown again.
@@ -60,6 +60,28 @@ class Passage {
   static async on(page: Page): Promise<void> {
     await page.keyboard.press(await page.locator('[data-action="answer"]').count() ? '1' : 'Enter');
   }
+  // One fade from a kept life taken up by Continue: the game kept as it stands, the title come to again (asking for
+  // the opening), Continue pressed, and the first scene as it came up.
+  static async continued(page: Page): Promise<void> {
+    await page.waitForTimeout(3000);
+    await page.goto(`${page.url().split('?')[0]!}?opening`);
+    await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
+    await Passage.record(page);
+    await page.click('[data-action="continue"]');
+    // A life kept before anything was done in it takes up its opening again (ReaderOpening.resume): read through.
+    for (let i = 0; i < 12 && !await page.locator('.world-page').count(); i++) {
+      await page.waitForTimeout(2600);
+      if (await page.locator('[data-mode="prologue"]').count()) { await Passage.on(page); }
+    }
+    await page.waitForSelector('.world-page', { timeout: 30000 });
+    await page.waitForTimeout(2500);
+    const all = await Passage.samples(page), scene = Passage.scene(all);
+    expect(all.some(x => x.page === 'world')).toBe(true);
+    expect(Passage.plates(scene).length).toBeLessThanOrEqual(1);
+    expect(scene.some(x => x.was)).toBe(false);
+    expect(Passage.fell(scene.map(x => x.scene))).toBe(false);
+    expect(Passage.fell(scene.map(x => x.up))).toBe(false);
+  }
   // The first scene as it came up: its samples, from its first frame.
   static scene(s: Sample[]): Sample[] { return s.slice(s.findIndex(x => x.page === 'world')); }
 }
@@ -95,33 +117,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way into the first scene', () =
       expect(new Set(scene.map(x => x.plate)).size).toBe(1);
       expect(scene.some(x => x.was)).toBe(false);
       expect(Passage.fell(scene.map(x => x.scene))).toBe(false);
+      // At a desk, the same life kept and taken up by Continue (it had begun a1 apart for it, a world begun for one
+      // passage).
+      if (size.width > 600) { await Passage.continued(page); }
       expect(errors).toEqual([]);
       await page.close();
     }, 300000);
   }
-  it('is one fade from a kept life taken up by Continue', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1' });
-    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
-    await page.waitForTimeout(3000);
-    await page.goto(`${page.url().split('?')[0]!}?opening`);
-    await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
-    await Passage.record(page);
-    await page.click('[data-action="continue"]');
-    // A life kept before anything was done in it takes up its opening again (ReaderOpening.resume): read through.
-    for (let i = 0; i < 12 && !await page.locator('.world-page').count(); i++) {
-      await page.waitForTimeout(2600);
-      if (await page.locator('[data-mode="prologue"]').count()) { await Passage.on(page); }
-    }
-    await page.waitForSelector('.world-page', { timeout: 30000 });
-    await page.waitForTimeout(2500);
-    const scene = Passage.scene(await Passage.samples(page));
-    expect(Passage.plates(scene).length).toBeLessThanOrEqual(1);
-    expect(scene.some(x => x.was)).toBe(false);
-    expect(Passage.fell(scene.map(x => x.scene))).toBe(false);
-    expect(Passage.fell(scene.map(x => x.up))).toBe(false);
-    expect(errors).toEqual([]);
-    await page.close();
-  }, 300000);
 });
