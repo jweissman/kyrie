@@ -35,7 +35,12 @@ class LetGo {
     this.watch = new FinalizationRegistry<string>(name => gone.add(name));
     const offered = await this.framed(this.watch);
     expect(offered.length).toBeGreaterThan(0);
-    for (let i = 0; i < 20 && gone.size < 4; i++) { await Bun.sleep(1); Bun.gc(true); }
+    // The optimizing JIT may hold the last life framed until another begins (its StrongReferences and JITWorkList:
+    // about one run in three, OR-1740's closure), which no code of ours keeps: so a second life is begun and framed,
+    // unwatched, and the first is read let go after it, as a worker lets go each life when the next begins. Read at
+    // once, the pin failed on CI's main (28 November).
+    await this.framed(new FinalizationRegistry<string>(() => undefined));
+    for (let i = 0; i < 40 && gone.size < 4; i++) { await Bun.sleep(1); Bun.gc(true); }
     this.watch = undefined;
     return gone;
   }
