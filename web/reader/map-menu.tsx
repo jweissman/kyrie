@@ -10,7 +10,6 @@ import { Typography } from '../../src/presentation/typography';
 import { PageFrame } from './page-frame';
 import { PlaceFacets } from '../../src/presentation/place-facets';
 import { Guidance } from './guidance';
-import { Attest } from '../../src/presentation/attest';
 import { Fold, type Leaf } from '../../src/presentation/fold';
 import { Doable } from '../../src/presentation/doable';
 import { Engaged } from '../../src/presentation/engaged';
@@ -26,13 +25,11 @@ export class MapMenu {
   // A journey's mark: the aim's gold where it goes to a place of the followed aim (its leaf: the journey itself, as the
   // glance's following has it, or a step toward that place that the followed aim's route goes by first), else the
   // neutral line.
-  static gold(app: ReaderApp, screen: Screen, act: string): Pick<RowParts, 'indicator' | 'plain'> {
-    const g = app.state.frame?.leaf?.glance, place = act.replace(/^travel:/, ''), own = Attest.witness(g, act);
-    // The journey's own, and the place's aim's step beside it: since a row past the four has its witness, a journey's
-    // own (what it is for) had hidden the aim's gold its place carries (follow-offered, 19 November).
-    const leaves = [...own ? [Fold.step(act, [own])] : [], ...(PlaceFacets.of(screen, g).get(place) ?? [])
-      .filter(l => l.witnesses.some(w => w.aspects.includes('undertaking')))];
-    const indicator = Fold.mark(leaves, Guidance.shown(app));
+  static gold(app: ReaderApp, act: string): Pick<RowParts, 'indicator' | 'plain'> {
+    // The journey's own, and the place's aim's step beside it, as the frame holds them (MenuMarks.journeys): since a
+    // row past the four has its witness, a journey's own (what it is for) had hidden the aim's gold its place carries
+    // (follow-offered, 19 November).
+    const indicator = Fold.mark(app.state.frame?.menu?.marks.journeys?.[act] ?? [], Guidance.shown(app));
     return indicator?.tone === 'gold' ? { indicator } : { plain: 'neutral' };
   }
   // Put away the map: the tone of what the place it returns to leads with (SceneRail.local), never its own colour.
@@ -108,7 +105,7 @@ export class MapMenu {
     }
     const g = app.state.frame?.leaf?.glance;
     const land = screen.region?.land, way = chosen && land ? MapView.way(screen, chosen, g) : undefined, go = way?.go;
-    const aimed = !!go && MapMenu.gold(app, screen, go.id).indicator?.tone === 'gold';
+    const aimed = !!go && MapMenu.gold(app, go.id).indicator?.tone === 'gold';
     const named = chosen && screen.region ? RouteCard.named(screen.region, chosen, way!).title : undefined;
     const taken = [go?.id, onward?.c.id];
     const gilded = Guidance.shown(app), room = MapMenu.four - 1 - (go ? 1 : 0) - (onward ? 1 : 0) - (enter ? 1 : 0);
@@ -116,20 +113,20 @@ export class MapMenu {
       c: { id: r.row.id, label: r.row.label, tone: 'way' as const, command: r.row.does!, minutes: r.minutes } }));
     const paged = MapMenu.paged(all, room, page);
     const gold = (x: Pick<RowParts, 'indicator' | 'plain'>) => x.indicator?.tone === 'gold';
-    const gilt = aimed || (!!onward && gold(MapMenu.gold(app, screen, onward.c.id)))
+    const gilt = aimed || (!!onward && gold(MapMenu.gold(app, onward.c.id)))
       || paged.shown.some(r => gold(MapMenu.marked(r.leaves, gilded)));
     return (
       <ol {...PageFrame.slot('menu')} className="led map-menu" aria-label="On the map">
         {/* The way on in the aim's gold where the journey is the followed aim's (PB-14: it had stayed grey). */}
         {onward && <li><ChoiceRow.Button className="led-act go-on" data={{ action: 'go-on' }} act={onward.c.id}
-          onClick={() => app.choose(onward.c)} {...MapMenu.gold(app, screen, onward.c.id)}
+          onClick={() => app.choose(onward.c)} {...MapMenu.gold(app, onward.c.id)}
           label={Typography.curl(`Go on to ${onward.name}`)} /></li>}
         {enter && <li><ChoiceRow.Button className="led-act rc-enter" data={{ action: 'enter', choice: enter.c.id }} act={enter.c.id}
           onClick={() => app.choose(enter.c)} plain="neutral"
           label={Typography.curl(`Enter ${enter.name}`)} /></li>}
         {go && <li><ChoiceRow.Button className={`led-act rc-go${aimed ? ' aimed' : ''}`}
           data={{ action: 'set-out', choice: go.id }} act={go.id} onClick={() => app.choose(go)}
-          {...go ? MapMenu.gold(app, screen, go.id) : { plain: 'neutral' as const }}
+          {...go ? MapMenu.gold(app, go.id) : { plain: 'neutral' as const }}
           label={Typography.curl(`Travel to ${MapMenu.within(named ?? go.label)}`)}
           aside={way?.d || way?.minutes ? `${aimed ? 'your aim · ' : ''}${Words.span(way.d?.minutes ?? way.minutes!)}`
             : 'across the country'} /></li>}

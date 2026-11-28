@@ -9,7 +9,6 @@ import type { Change } from '../src/lang/module';
 import { MenuModel } from '../src/frame/menu-model';
 import { Act } from '../web/reader/stage/act';
 import { Wayfinder } from '../web/reader/stage/wayfinder';
-import { SceneSurface } from '../web/reader/stage/scene-surface';
 import type { AppState, ReaderApp } from '../web/reader/reader-app';
 import { Glanced } from './support/glanced';
 
@@ -41,7 +40,7 @@ describe('a way that asks who goes first', () => {
     await g.perform('wait');
     const page = new Page({ frame: g.frame(), view: 'here', open: [], cursor: 0, member: '' } as unknown as AppState);
     const way = Wayfinder.ways(page.app).find(x => x.name === 'the garrison strongroom')!;
-    const goings = Wayfinder.goings(way, SceneSurface.choices(page.app));
+    const goings = Wayfinder.goings(way);
     // Each a row of the engine's own, said whole (PB-29), a button each.
     const said = ['Wenna goes first', 'Brand goes first'].map(w => expect.stringMatching(new RegExp(`^To the garrison strongroom — risk .+ — ${w}$`)));
     expect(goings.map(x => x.label)).toEqual(said);

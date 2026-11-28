@@ -13,7 +13,6 @@ import { Pip } from './pip';
 import type { Attested } from '../../../src/presentation/attest';
 import { ChoiceRow } from './choice-row';
 import { Signs } from '../../../src/presentation/signs';
-import { Indicator } from '../../../src/presentation/indicator';
 import { PageFrame } from '../page-frame';
 
 // Mission 21's attention composition (?look=attend; proposal.md, composition B). The owner, 12 November: "There
@@ -100,20 +99,20 @@ export class Attention {
   }
   // Where to go: the aim's way first, then those lit by what the place leads with, then the rest; never the idle first.
   private static wayRows(app: ReaderApp): Row[] {
-    const glance = app.state.frame?.leaf.glance, idle = new Set(glance?.idle ?? []);
-    // What is perceived off along a way (someone who might join you, that way): its tone, faint (see Perception).
-    const sensed = (w: Way) => glance?.sensed?.find(x => x.to === Wayfinder.to(w) || w.holds?.includes(x.to));
-    const rank = (w: Way) => (Wayfinder.bears(app, w).aimed ? 0 : Wayfinder.tone(app, w) ? 1 : sensed(w) ? 2 : idle.has(Wayfinder.to(w)) ? 4 : 3);
+    const glance = app.state.frame?.leaf.glance;
+    // What is perceived off along a way (someone who might join you, that way): its tone, faint (see Perception), as
+    // the frame holds it with the way (PlaceWays).
+    const rank = (w: Way) => (w.marks.aimed ? 0 : Wayfinder.tone(app, w) ? 1 : w.sensed ? 2 : w.idle ? 4 : 3);
     return [...Wayfinder.ways(app)].sort((a, b) => rank(a) - rank(b)).map(w => {
       // In a site, the frontier and the retreat by their direction and a plain word, as the terminal says them (EX-02).
       const bearing = Signs.bearing(glance, w.c.command ?? w.c.id);
-      const mark = Wayfinder.mark(app, w), lit = mark?.faint ? undefined : mark?.tone, far = sensed(w), glyph = bearing?.sign ?? Signs.way(w.whither, !!w.c.disabled), time = (w.c.minutes ?? 0) > 5 ? Words.span(w.c.minutes!) : '';
+      const mark = Wayfinder.mark(app, w), lit = mark?.faint ? undefined : mark?.tone, far = w.sensed, glyph = bearing?.sign ?? Signs.way(w.whither, !!w.c.disabled), time = (w.c.minutes ?? 0) > 5 ? Words.span(w.c.minutes!) : '';
       // A companion perceived that way is said whatever colour the way has of its own (it is an icon, never a tone);
       // anything else perceived is the faint tone of a way with none (the atlas-perception matrix, M21), said in words
       // only where it is so (a danger, someone), never that it is worth a look (the owner's headless review, HP-06).
       const kin = far?.aspect === 'companionship';
       return { id: w.c.id, label: GlanceStage.short(w.name), ...glyph !== '·' ? { glyph } : {},
-        note: [bearing?.said ?? '', w.c.disabled ? `shut: ${w.c.disabled}` : '', far && (kin || !lit) && Indicator.tells(far.aspect) ? Signs.sensed(far.aspect, far.far) : '', time]
+        note: [bearing?.said ?? '', w.c.disabled ? `shut: ${w.c.disabled}` : '', far && (kin || !lit) && far.said ? far.said : '', time]
           .filter(Boolean).join(' · ') || undefined,
         ...mark ? { mark } : {}, ...far && !lit && !kin ? { faint: true } : {}, choice: w.c, pick: () => Wayfinder.go(app, w) } as Row;
     });

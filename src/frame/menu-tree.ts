@@ -8,6 +8,8 @@ import { Attest, type Projected } from '../presentation/attest';
 import { MenuModel, type Menu, type Sheets } from './menu-model';
 import { TalkQuestion, type Question } from './talk-question';
 import { PlaceQuestion } from './place-question';
+import { PlaceWays, type WayNode } from './place-ways';
+import { PlaceFacets } from '../presentation/place-facets';
 import type { Focus, Conversation } from '../session/focus';
 import type { Campaign } from '../campaign/campaign';
 
@@ -22,6 +24,9 @@ export interface MenuNode {
   choices: Choice[]; sections: Section[]; scene: Scene; destinations: Choice[]; around: Choice[];
   overland?: string[]; leads?: Promoted[]; leading?: string[]; said?: [string, string][]; sheets?: Sheets;
   under: Record<string, string>;
+  // Every way from here, with what goes by it and its marks (PlaceWays): the page's Go…, its ways lens and its rail
+  // read them as they are.
+  ways: WayNode[];
   marks: MenuMarks;
 }
 // place: what the place leads with, each act by its leaves (PlaceMark, the rail's mark over the scene); local: the
@@ -39,6 +44,9 @@ export interface MenuMarks {
   // places: each place named beside a way from here, by its id, as what is perceived of its area along the way there
   // (its place-mark, OR-1248); the place the company stands in is place's own.
   places?: Record<string, Leaf[]>;
+  // journeys: each journey the map can set out on that bears the followed aim, by its id (its own witness, and the
+  // aim's steps toward its place: PlaceFacets), the map's gold on its row (MapMenu.gold); one without it is plain.
+  journeys?: Record<string, Leaf[]>;
 }
 
 export class MenuTree {
@@ -64,10 +72,12 @@ export class MenuTree {
     const openers = new Set(Attending.all(tops).filter(c => c.children?.length).map(c => c.id));
     const full = MenuModel.resting(found, openers, frame);
     const node: Omit<MenuNode, 'marks'> = { choices: this.flattened(full.choices, tops), sections: full.sections,
-      scene: full.scene!, destinations: full.destinations ?? [], around: full.around ?? [], under: {},
+      scene: full.scene!, destinations: full.destinations ?? [], around: full.around ?? [], under: {}, ways: [],
       ...full.overland ? { overland: [...full.overland] } : {}, ...full.leads ? { leads: full.leads } : {},
       ...full.leading ? { leading: [...full.leading] } : {}, ...full.said ? { said: [...full.said] } : {},
       ...full.sheets ? { sheets: full.sheets } : {} };
+    // Its ways over the menu as every client draws it (MenuTree.opened: nothing under anything at rest).
+    node.ways = PlaceWays.of(frame, this.opened(node, []));
     // Its marks from the rows as the scene holds them, an opener's the fold of its own rows (MenuTree.marks).
     return { ...node, marks: this.marks(frame, this.opened({ ...node, choices: full.choices, under: this.under(tops) },
       []), raw) };
@@ -109,7 +119,7 @@ export class MenuTree {
     return row;
   }
   // The menu as drawn with the folds the player has open: every row whose openers are all open.
-  static opened(node: Omit<MenuNode, 'marks'>, open: Iterable<string>): Menu {
+  static opened(node: Omit<MenuNode, 'marks' | 'ways'>, open: Iterable<string>): Menu {
     const shown = MenuTree.shown.bind(MenuTree, node.under, new Set(open));
     const sheets = node.sheets && { look: node.sheets.look.filter(shown), ways: node.sheets.ways.filter(shown),
       more: node.sheets.more.filter(shown) };
@@ -152,7 +162,23 @@ export class MenuTree {
       ...this.rows(g, menu, chosen), lensed: this.lensed(g, chosen),
       replies: this.replies(g, raw ?? SceneModel.build(frame.screen), frame.screen.paying ?? []),
       places: Object.fromEntries([...frame.screen.exits.map(e => e.destination.id), ...around.map(d => d.id)]
-        .map(id => [id, [Fold.step(`sensed:${id}`, [Attest.sensed(g, id)])]])) };
+        .map(id => [id, [Fold.step(`sensed:${id}`, [Attest.sensed(g, id)])]])), journeys: this.journeys(frame) };
+  }
+  private static aimed(this: void, l: Leaf): boolean {
+    return l.witnesses.some(w => w.aspects.includes('undertaking'));
+  }
+  // The journeys whose rows on the map bear the followed aim: of every id the glance attests and every place the map
+  // marks (as travel:<place>, and by itself), the journey's own witness and the aim's steps toward where it goes.
+  private static journeys(frame: Pick<Frame, 'leaf' | 'screen'>): Record<string, Leaf[]> {
+    const g = frame.leaf.glance, facets = PlaceFacets.of(frame.screen, g), out: Record<string, Leaf[]> = {};
+    const ids = new Set([...g ? Attest.index(g).keys() : [], ...[...facets.keys()].flatMap(p => [`travel:${p}`, p])]);
+    for (const id of ids) {
+      const own = Attest.witness(g, id);
+      const leaves = [...own ? [Fold.step(id, [own])] : [],
+        ...(facets.get(id.replace(/^travel:/, '')) ?? []).filter(MenuTree.aimed)];
+      if (leaves.some(MenuTree.aimed)) { out[id] = leaves; }
+    }
+    return out;
   }
   private static replies(g: Projected | undefined, scene: Scene, paying: readonly string[]): Record<string, Leaf[]> {
     const out: Record<string, Leaf[]> = {};
