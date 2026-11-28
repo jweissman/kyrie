@@ -10,7 +10,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Relation warrantOurs(concern). Relation warrantFenwick(concern). Relation warrantPell(concern). Relation warrantSallow(concern).
   Query rivalSallow() means not merged(wapshotts).
   Chapter ch_revels "The Revels" when courtCome(wapshotts) and within(party, town_b) "Lamps in every empty window of the King's Rest for the first time in three hundred years. Carriages on the hill road, and a sedan chair with four men sweating under it, and the whole of {town_b} walking up behind in its Sunday clothes to stand in the Long Court and look. At the gatehouse, in a green velvet coat three centuries out of fashion, Jabez Orme bows to everyone, including a dog.".
-  Chapter ch_after "After the Revels" when revelsDone(wapshotts) and onRoad(wapshotts) "The wagons go down the hill road at six in the old order, Bucephalus first; and whatever was given or not given in the Revels Hall last night, the circus does what it has always done. It goes on round. Only, it is a little different now, and everyone in it knows how.".
+  Chapter ch_after "After the Revels" when revelsDone(wapshotts) and onRoad(wapshotts) and metCircus(party) "The wagons go down the hill road at six in the old order, Bucephalus first; and whatever was given or not given in the Revels Hall last night, the circus does what it has always done. It goes on round. Only, it is a little different now, and everyone in it knows how.".
 
   Person steward "Dame Honorine Quarrendon" at tober_a {
     Role "the Steward of the Household of the Progress". Ancestry human. Peaceable. Pronouns she. Manner stoic.

@@ -39,7 +39,7 @@
     State full blocking "The stair goes down the dam's inner face and into the black water, and on down out of sight.".
     State low "The mere has gone down, and the stair down the dam's face stands out of it, wet and hung with weed, from the gate-tower to the valley floor.".
   }
-  Rule {w}_drains when state({w}_gates, open) and state({w}_mere, full) says "Far down in the dam something gives with a sound like a bell, and then the roar begins: the mere going out of the valley through gates nobody has opened in a thousand years. When at last it stops, there are houses where the water was." { Assert state({w}_mere, low). }
+  Rule {w}_drains heard within {w}_site when state({w}_gates, open) and state({w}_mere, full) says "Far down in the dam something gives with a sound like a bell, and then the roar begins: the mere going out of the valley through gates nobody has opened in a thousand years. When at last it stops, there are houses where the water was." { Assert state({w}_mere, low). }
   Observe {w}_face_scene at {w}_face when true "A landing on the stair, cut into the inner face of the dam. The stone here is as true as the day it was laid. Below, the valley.".
   Observe {w}_street_scene at {w}_street when true "A street of stone houses at the bottom of the valley, roofs gone, doors standing, everything grey with silt and hung with weed that is already drying in the air. Fish flap in the gutters.".
   Observe {w}_hall_scene at {w}_hall when true "At the street's end a round hall stands under a dome of glass so thick it is green, and in the middle of the floor a basin of white stone, as wide as a pond, with a rim cut all round with marks. The water in it is perfectly still.".

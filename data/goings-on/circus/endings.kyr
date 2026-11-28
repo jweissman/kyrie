@@ -44,10 +44,10 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule drink_day when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and hour(clock) == 7 and drankDay(wapshotts) < day(clock) {
     Set drankDay(wapshotts) to day(clock). Decrease waterCasks(wapshotts) by 1 or to nothing. }
   Hazard thirst_day "A dry day" means "Deal (1d6) physical damage to ally unless constitution save against (13). Apply weakened to ally for 24 hours unless constitution save against (13).".
-  Rule thirst_bites when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and waterCasks(wapshotts) == 0 and hour(clock) == 10 and thirstDay(wapshotts) < day(clock)
+  Rule thirst_bites heard near mudge when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and waterCasks(wapshotts) == 0 and hour(clock) == 10 and thirstDay(wapshotts) < day(clock)
     says "The last cask is dry. Mr Mudge turns it over, shakes it, and sets it down like a friend who has let him down." {
     Set thirstDay(wapshotts) to day(clock). Assert strikes(thirst_day, party). }
-  Rule water_low when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and waterCasks(wapshotts) == 1 and hour(clock) == 8 and drankDay(wapshotts) == day(clock) and tallyDay(wapshotts) < day(clock)
+  Rule water_low heard near mudge when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and waterCasks(wapshotts) == 1 and hour(clock) == 8 and drankDay(wapshotts) == day(clock) and tallyDay(wapshotts) < day(clock)
     says "Mr Mudge taps the last cask with his knuckle and, for once, says it quietly. 'One,' he says. 'One cask, and a spring in the forest if somebody can follow the runners.'" { Set tallyDay(wapshotts) to day(clock). }
   Measure tallyDay(concern).
   Rule rations_low when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and quantity(party, rations) < 2 and hour(clock) == 8 and rationTallyDay(wapshotts) < day(clock)
@@ -296,7 +296,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Observe home_dab near wapshott when backFromSarn(wapshotts) and dabColonel(wapshotts) "Master Dab, Assistant Zoologist, is polishing a cage with his sleeve and a face of enormous importance.".
   Observe home_dab_told near crewe when backFromSarn(wapshotts) and dabTold(wapshotts) "Dab is at the galley door of the Sundial at the fair town's quay, carrying a bucket. Crewe is pretending not to see the bucket.".
   Observe home_fenwick near fenwick when backFromSarn(wapshotts) and fenwickYielded(wapshotts) "Sir Gervase has pinned his drawings of the lake to the cookhouse wagon. He has drawn his own hand in the margin again.".
-  Chapter ch_reef "The Reef" when berthS(wapshotts) and tideMarked(wapshotts) and day(clock) >= reefDay(wapshotts) - 2 "Three days to the gate. The casks are low.".
+  Chapter ch_reef "The Reef" when berthS(wapshotts) and tideMarked(wapshotts) and day(clock) >= reefDay(wapshotts) - 2 and metCircus(party) "Three days to the gate. The casks are low.".
 
   Observe harrow_camp_beaten at harrow_camp when harrowBeaten(party) "The camp is half struck. A net-man is explaining to the dog how he came to be here.".
   Observe harrow_camp_friend at harrow_camp when harrowFriend(party) and not harrowBeaten(party) "Harrow has set a camp-stool for you by the fire, with the grave air of a man who has not been robbed.".

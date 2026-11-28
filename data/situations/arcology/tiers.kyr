@@ -38,9 +38,9 @@ Module arcology "The Numbered House" {
   // stopped at nightfall on the lilies closing: the integration of the adventure branch, map-set-out).
   Rule lilies_close heard at garden when dark() and state(blossoms, open) says "As the light goes, the bell-lilies close, one after another, like a held breath let out in the dark." { Assert state(blossoms, folded). }
   Rule lilies_open when not dark() and state(blossoms, folded) { Assert state(blossoms, open). }
-  Rule lilies_wilt_town when state(wheel_town, open) and not state(blossoms, wilting) says "Far below the Void, a great wheel has been turned, and the water that fed the fourth ring has gone somewhere else. The waterfall thins to a thread, and the bell-lilies lean." { Assert state(blossoms, wilting). }
-  Rule lilies_wilt_dry when state(wheel_garden, stopped) and not state(blossoms, wilting) says "The waterfall stops as if a hand had closed on it." { Assert state(blossoms, wilting). }
-  Rule lilies_revive when state(wheel_garden, open) and state(wheel_town, stopped) and state(blossoms, wilting) says "The waterfall comes back with a cough and a roar, and runs down the channels of the fourth ring, and the beds drink." { Assert state(blossoms, open). }
+  Rule lilies_wilt_town heard within works when state(wheel_town, open) and not state(blossoms, wilting) says "Far below the Void, a great wheel has been turned, and the water that fed the fourth ring has gone somewhere else. The waterfall thins to a thread, and the bell-lilies lean." { Assert state(blossoms, wilting). }
+  Rule lilies_wilt_dry heard within works when state(wheel_garden, stopped) and not state(blossoms, wilting) says "The waterfall stops as if a hand had closed on it." { Assert state(blossoms, wilting). }
+  Rule lilies_revive heard within works when state(wheel_garden, open) and state(wheel_town, stopped) and state(blossoms, wilting) says "The waterfall comes back with a cough and a roar, and runs down the channels of the fourth ring, and the beds drink." { Assert state(blossoms, open). }
   Observe garden_waterfall at garden as feature when not state(blossoms, wilting) "The waterfall comes out of a square mouth cut in the rock, carrying a thin rainbow of its own, and drops past the garden's lip into the dark of the Great Void. There is a sound in it like a hundred people breathing in.".
   Person gardener "the Gardener" at terrace {
     Role "keeper of the fourth ring". Species dryad. Level 2. Peaceable. Pronouns she.
@@ -48,7 +48,7 @@ Module arcology "The Numbered House" {
     State tending "The Gardener moves along the tiers with a stooping unhurried tread, doing in each bed what is needed there, and something else besides, that is not gardening.".
     State grieving "The Gardener stands among the withered beds with a dead bell-lily in each hand and does not look up.".
   }
-  Rule gardener_grieves when state(blossoms, wilting) and state(gardener, tending) says "The Gardener stops where she stands, and a long moment later bends and picks a dead bell from the bed, and holds it as one holds a child's tooth." {
+  Rule gardener_grieves heard near gardener when state(blossoms, wilting) and state(gardener, tending) says "The Gardener stops where she stands, and a long moment later bends and picks a dead bell from the bed, and holds it as one holds a child's tooth." {
     Assert state(gardener, grieving).
   }
   Topic gardener_bells with gardener "Ask the Gardener about the bell-lilies" when state(gardener, tending) once {
@@ -90,8 +90,8 @@ Module arcology "The Numbered House" {
     Change free_b "Break the far capstan's pawl free and wind it" from rusted to wound needing crowbar.
   }
   Relation lifted(thing).
-  Rule lift_a when state(winch_a, wound) and not lifted(winch_a) says "Out across the gulf, a chain tightens, and a weight the size of a bell goes up the cliff-face through a slot in the glass, slowly." { Assert lifted(winch_a). Increase limit(deck) by 5. }
-  Rule lift_b when state(winch_b, wound) and not lifted(winch_b) says "The far capstan turns under its pawl, grunting, and out in the gulf a second weight begins to climb." { Assert lifted(winch_b). Increase limit(deck) by 5. }
+  Rule lift_a heard within tiers when state(winch_a, wound) and not lifted(winch_a) says "Out across the gulf, a chain tightens, and a weight the size of a bell goes up the cliff-face through a slot in the glass, slowly." { Assert lifted(winch_a). Increase limit(deck) by 5. }
+  Rule lift_b heard within tiers when state(winch_b, wound) and not lifted(winch_b) says "The far capstan turns under its pawl, grunting, and out in the gulf a second weight begins to climb." { Assert lifted(winch_b). Increase limit(deck) by 5. }
   Observe gantry_plate at gantry as reading when true "On the bronze plate over the window, cut in the Empire's numerals and in a form of figures they did not use: THE DECK BEARS {limit(deck) in words} TO THE HEAD. THE WEIGHTS ADD FIVE EACH." teaches deck_known.
   Discovery deck_known "The Bridge of Weights bears only a certain load to the head, and the two counterweights on the gantry add to it.".
 

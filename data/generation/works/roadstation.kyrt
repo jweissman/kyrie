@@ -128,7 +128,7 @@
     State open "The valve-wheel has been turned wide: somewhere in the walls, water begins to run.".
     Change turn "Turn the valve-wheel" from shut to open needing brawn or crowbar.
   }
-  Rule {w}_drains when state({w}_wheel, open) and state({w}_water, full) says "Deep in the walls a gate grinds, and the cistern's black water begins to run down out of the yard and into the bath-house pipes, and on, with a sound like a long breath let go." teaches {w}_cistern_found { Assert state({w}_water, low). }
+  Rule {w}_drains heard within {w}_site when state({w}_wheel, open) and state({w}_water, full) says "Deep in the walls a gate grinds, and the cistern's black water begins to run down out of the yard and into the bath-house pipes, and on, with a sound like a long breath let go." teaches {w}_cistern_found { Assert state({w}_water, low). }
   Thing {w}_water "the water in the cistern" at {w}_cistern {
     State full "The water in the cistern stands to the third step, black and very still.".
     State low "The cistern has run down to a skin of water on the floor, and the plaster of the walls is shown whole to the bottom, red and unbroken.".
@@ -137,7 +137,7 @@
     State dry "The heating-void under the bath floor is dry and black with soot.".
     State wet blocking "The heating-void is knee-deep in black water that came down the pipes, and silted to the roof a little way in.".
   }
-  Rule {w}_floods when state({w}_water, low) and state({w}_flue, dry) says "Somewhere under the floors, water is running down the old pipes; you hear it find every low place." { Retract state({w}_flue, dry). Assert state({w}_flue, wet). }
+  Rule {w}_floods heard within {w}_site when state({w}_water, low) and state({w}_flue, dry) says "Somewhere under the floors, water is running down the old pipes; you hear it find every low place." { Retract state({w}_flue, dry). Assert state({w}_flue, wet). }
   Item {w}_dropped_pouch "{cachename}" is {cache} at {w}_cistern hidden until {w}_cistern_found.
   Discovery {w}_cistern_found "At the bottom of the cistern, where the water has gone down, lie the things the Posts' people dropped in it over centuries: coins mostly, and a lamp.".
   Thing {w}_shrine_bowl "the bowl of offerings" at {w}_shrine {

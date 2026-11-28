@@ -479,9 +479,9 @@ Module bound_howe "The Bound Howe" {
   Rule low_right when state(flute_low, sounded) and kinflute(flute_low) { Assert state(flute_low, idle). Assert voice_answered(). }
   Rule mid_right when state(flute_mid, sounded) and kinflute(flute_mid) { Assert state(flute_mid, idle). Assert voice_answered(). }
   Rule high_right when state(flute_high, sounded) and kinflute(flute_high) { Assert state(flute_high, idle). Assert voice_answered(). }
-  Rule low_wrong when state(flute_low, sounded) and not kinflute(flute_low) says "The low flute speaks in a voice that is not a flute's. All the walls of the chamber answer it." { Assert state(flute_low, idle). Assert strikes(shriek, party). Assert flute_roused(). }
-  Rule mid_wrong when state(flute_mid, sounded) and not kinflute(flute_mid) says "The middle flute speaks in a voice that is not a flute's. All the walls of the chamber answer it." { Assert state(flute_mid, idle). Assert strikes(shriek, party). Assert flute_roused(). }
-  Rule high_wrong when state(flute_high, sounded) and not kinflute(flute_high) says "The high flute speaks in a voice that is not a flute's. All the walls of the chamber answer it." { Assert state(flute_high, idle). Assert strikes(shriek, party). Assert flute_roused(). }
+  Rule low_wrong heard near flute_low when state(flute_low, sounded) and not kinflute(flute_low) says "The low flute speaks in a voice that is not a flute's. All the walls of the chamber answer it." { Assert state(flute_low, idle). Assert strikes(shriek, party). Assert flute_roused(). }
+  Rule mid_wrong heard near flute_mid when state(flute_mid, sounded) and not kinflute(flute_mid) says "The middle flute speaks in a voice that is not a flute's. All the walls of the chamber answer it." { Assert state(flute_mid, idle). Assert strikes(shriek, party). Assert flute_roused(). }
+  Rule high_wrong heard near flute_high when state(flute_high, sounded) and not kinflute(flute_high) says "The high flute speaks in a voice that is not a flute's. All the walls of the chamber answer it." { Assert state(flute_high, idle). Assert strikes(shriek, party). Assert flute_roused(). }
   Relation voice_answered(). Relation flute_roused().
   Rule flute_rouses when flute_roused() and at(party, flutes) and able(household) and not tolerates(household, party) and at(household, gallery) { Bring household to party. Assert assails(household, party). Retract flute_roused(). }
   Rule flute_calm when flute_roused() { Retract flute_roused(). }
@@ -578,9 +578,9 @@ Module bound_howe "The Bound Howe" {
   Observe well_voices at well as sound when not state(mouth, burned) "From the water, close, a voice says: 'Hob, drop the rope.' Then, in a different voice, a woman's, 'Mind the step.' Then your own, saying the last thing you said.".
   Observe well_lip at well as sign when true "On the white stone round the well's lip, deep scratches run down into the water, from outside, as if things had tried to climb out and been taken back.".
   Rule mouth_voice when at(party, ancient) and dice(clock) <= 12 says "From the well comes a voice you have heard, calling for a rope." { Assert strikes(mouth_pull, party). }
-  Rule mouth_sinks when state(mouth, burned) and not peaceable(mouth) says "The skin of fire on the water goes out. Nothing rises through it." { Assert peaceable(mouth). }
+  Rule mouth_sinks heard near mouth when state(mouth, burned) and not peaceable(mouth) says "The skin of fire on the water goes out. Nothing rises through it." { Assert peaceable(mouth). }
   Item well_crown "a crown of the first folk" is ancient_crown at well.
-  Rule mouth_fed when dead(mouth) once says "The water in the well goes still for the last time, and stays still." { }
+  Rule mouth_fed heard near mouth when dead(mouth) once says "The water in the well goes still for the last time, and stays still." { }
 
   // ---- The town: the clerk, the levy, the walking dead, and what the country is told.
   Observe green_levy at green when not levy_met(party) and not bound_broken(party) "A notice is nailed to the clerk's own trestle, under the shire-reeve's mark: THE TALLY OF IRON AND GOLD IS TO BE MADE UP BY MIDWINTER. FOR THE WEIGHT OF IRON AND GOLD WANTING, SEE THE CLERK.".

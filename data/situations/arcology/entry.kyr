@@ -152,15 +152,15 @@ Module arcology "The Numbered House" {
   Initially Assert stepOne(pat_a, plate_mid). Initially Assert stepTwo(pat_a, plate_high). Initially Assert stepThree(pat_a, plate_low).
   Initially Assert stepOne(pat_b, plate_low). Initially Assert stepTwo(pat_b, plate_high). Initially Assert stepThree(pat_b, plate_mid).
   Initially Assert stepOne(pat_c, plate_high). Initially Assert stepTwo(pat_c, plate_mid). Initially Assert stepThree(pat_c, plate_low).
-  Rule seq_one when plate(?p) and state(?p, rung) and pattern(treads, ?q) and stepOne(?q, ?p) and progress(treads) == 0
+  Rule seq_one heard at lodge when plate(?p) and state(?p, rung) and pattern(treads, ?q) and stepOne(?q, ?p) and progress(treads) == 0
     says "A true note, and the stair holds its breath." { Set progress(treads) to 1. Assert state(?p, ready). }
-  Rule seq_two when plate(?p) and state(?p, rung) and pattern(treads, ?q) and stepTwo(?q, ?p) and progress(treads) == 1
+  Rule seq_two heard at lodge when plate(?p) and state(?p, rung) and pattern(treads, ?q) and stepTwo(?q, ?p) and progress(treads) == 1
     says "A second note answers the first, a fifth above it." { Set progress(treads) to 2. Assert state(?p, ready). }
-  Rule seq_three when plate(?p) and state(?p, rung) and pattern(treads, ?q) and stepThree(?q, ?p) and progress(treads) == 2
+  Rule seq_three heard at lodge when plate(?p) and state(?p, rung) and pattern(treads, ?q) and stepThree(?q, ?p) and progress(treads) == 2
     says "The third note goes down through the floor and comes back up the stair as a chord, and the treads settle one after another like a long sigh." {
     Set progress(treads) to 3. Assert state(?p, ready). Assert state(treads, stilled).
   }
-  Rule seq_wrong when plate(?p) and state(?p, rung)
+  Rule seq_wrong heard at lodge when plate(?p) and state(?p, rung)
     says "The disc rings wrong. The note goes up the stair and does not come back, and through the whole hall the brass posts take it up a little, and drop it." {
     Set progress(treads) to 0. Assert state(?p, ready). Increase hum(house) by 1. Set humAt(house) to watch(clock).
   }

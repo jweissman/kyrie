@@ -50,7 +50,7 @@ Module silent_lord "The silent lord" {
   }
   Rule door_unbarred when door_barred(party) and not now(p_dead) and hands_balked(house) { Retract door_barred(party). Retract hands_balked(house). }
   Rule hands_balk_clear when not now(p_dead) and not now(p_night) and hands_balked(house) and not door_barred(party) { Retract hands_balked(house). }
-  Rule hands_bout_over when routed(hands) and not tolerates(hands, party)
+  Rule hands_bout_over heard near hands when routed(hands) and not tolerates(hands, party)
     says "Thole sits down on the well-head with a hand to his ribs and says, with a certain wry respect, 'Well. That was not the house's business.' The lads are not looking at you. Nobody is going to say it was Thole who was beaten, in the morning, in the ward, and everybody will know." {
     Assert tolerates(hands, party). Assert peaceable(hands). Retract temperament(hands, temper_proud).
   }
@@ -96,7 +96,7 @@ Module silent_lord "The silent lord" {
     Says "'My cause,' says Ansel, with enormous relief, as a man puts down a heavy parcel. 'The herald called my uncle indisposed. At table. With his mouth full. I have been waiting for somebody to say it back to him.' He draws, with a flourish, and nearly loses the scabbard. 'First fall. We shall not ruin the floor. And then you may tell the king I was civil.'".
     On discuss { Assert assails(ansel, actor). }
   }
-  Rule ansel_bested when routed(ansel) and not befriended(ansel, party)
+  Rule ansel_bested heard near ansel when routed(ansel) and not befriended(ansel, party)
     says "Ansel sits down in the dirt of the ward with his sword across his knees and looks at you with the wide open face of someone who has just learnt what it is. 'Again,' he says. Then, 'No. Not again. That was... that was a lesson.' He holds up a hand to be pulled up. 'If you are the king's champion the king is better off than I thought, and if you are not, I should like to know what you are.'" {
     Assert befriended(ansel, party). Assert ansel_cleared(house). Assert peaceable(ansel). Retract temperament(ansel, temper_territorial). Assert tolerates(ansel, party). Assert tolerates(hands, party).
   }
@@ -207,11 +207,11 @@ Module silent_lord "The silent lord" {
   Observe garrison_drink at taproom as sign when day(clock) >= 9 and not paid_off(house) and not decided(house) "Two spearmen in the keep's green are drinking by the door, and paying in coppers counted out one at a time. They are not loud. A third man, who is not drinking, watches the street over their heads, and when a stranger comes in he looks at the stranger's hands.".
   Observe garrison_paid at taproom as sign when paid_off(house) and day(clock) >= 9 and not decided(house) "Two spearmen in the keep's green are standing a round, and the whole taproom has noticed, and nobody has said so. One of them has bought his sister a new shawl.".
   // The Hands, left unsettled, follow the keep's trouble down the road: they come to the first green and wait.
-  Rule hands_at_green when decided(house) and day(clock) >= feastDay(house) + 3 and not paid_off(house) and not state(banner, regency) and not tolerates(hands, party) and able(hands)
+  Rule hands_at_green heard at gossip when decided(house) and day(clock) >= feastDay(house) + 3 and not paid_off(house) and not state(banner, regency) and not tolerates(hands, party) and able(hands)
     and at(hands, ?p) and not hands_at_green(house) says "Three men in the keep's old green come up the street at the evening hour, one paring an apple, and take the bench by the well without being asked. People find something to do indoors." {
     Retract at(hands, ?p). Assert at(hands, gossip). Assert occupied(hands). Assert hands_at_green(house). Retract yields(hands).
   }
-  Rule ansel_rides when befriended(ansel, party) and decided(house) and day(clock) >= feastDay(house) + 2 and able(ansel) and not at(ansel, gossip) and at(ansel, ?p)
+  Rule ansel_rides heard at gossip when befriended(ansel, party) and decided(house) and day(clock) >= feastDay(house) + 2 and able(ansel) and not at(ansel, gossip) and at(ansel, ?p)
     says "A boy in a quilted jack rides into the green on a borrowed horse, singing. It is a ballad. It has your name in it, twice, in the wrong order, and there is a verse about a post he hacked to splinters. Half the street comes out to see." {
     Retract at(ansel, ?p). Assert at(ansel, gossip). Assert occupied(ansel).
   }

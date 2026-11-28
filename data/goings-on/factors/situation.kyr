@@ -94,7 +94,7 @@ Module factors "The factor who buys old bronze" {
   }
   // The rest follows from what the Exchange has. A poor one cannot stand a word to the reeve; a rich one buys the
   // inn's goodwill and the company's welcome ends with its custom.
-  Rule exposed_poor when exposed(factor) and stock(factor) < 9 and not routed(hands)
+  Rule exposed_poor heard at taproom when exposed(factor) and stock(factor) < 9 and not routed(hands)
     says "By morning the factor's chair in the taproom is bare, and the carter's place on the bench. There is a ring on the table of the yard gate where a ledger lay, and nobody in the Anchor can say when they went." {
     Assert routed(hands). Retract at(factor, taproom). Assert at(factor, gone). Retract at(carter, taproom). Assert at(carter, gone). Retract at(hands, taproom). Retract at(hands, south_road). Retract postedHand(hands). Retract suspects(factor, party).
   }

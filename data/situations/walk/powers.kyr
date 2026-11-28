@@ -89,11 +89,11 @@ Module walk "The Walk of the Milestones" {
     On success { Assert ledger_shown(walk). Assert exposed(walk). Assert reprieve(walk). }
     Result "{dray} reads the last page and does not read the rest. The colour goes out of him, and then comes back, slowly, as anger. 'I have been,' he says, 'a very obliging man.' He closes the ledger. 'I will hold the Bench's hand until noon. And then I will have a word with a gentleman in a plain coat.'".
   }
-  Rule licence_kin when names_spoken(walk) and bound_by(m_kin) and not licensed(walk) and not bench_blooded(walk) and not decided(walk)
+  Rule licence_kin heard near dray when names_spoken(walk) and bound_by(m_kin) and not licensed(walk) and not bench_blooded(walk) and not decided(walk)
     says "{dray} stands a while with the roll in his hands. 'Leave,' he says, to no one, 'is a thing I find I can give.' He takes the Hundred's seal from his belt and sets it in a blot of wax on the notice; and a little way off, a woman in a grey shawl who has been standing at the edge of the green all day starts to cry." { Assert licensed(walk). Assert reprieve(walk). }
-  Rule licence_duty when grant_shown(walk) and bound_by(m_duty) and not licensed(walk) and not bench_blooded(walk) and not decided(walk)
+  Rule licence_duty heard near dray when grant_shown(walk) and bound_by(m_duty) and not licensed(walk) and not bench_blooded(walk) and not decided(walk)
     says "{dray} writes the leave out himself, in the Bench's round hand, quoting the Office, and has it read aloud on the green by the corporal, who does it in a voice of settled, terrible dignity." { Assert licensed(walk). Assert reprieve(walk). }
-  Rule licence_debt when ledger_shown(walk) and bound_by(m_debt) and not licensed(walk) and not bench_blooded(walk) and not decided(walk)
+  Rule licence_debt heard near dray when ledger_shown(walk) and bound_by(m_debt) and not licensed(walk) and not bench_blooded(walk) and not decided(walk)
     says "{dray} tears the note in four and hands the pieces to the corporal. 'Whoever owns the Bench,' he says, 'it is not a man in a plain coat.' He has the leave written before dinner, and signs it twice." { Assert licensed(walk). Assert reprieve(walk). }
   Rule patron_falls when exposed(walk) and patron_ready(walk) { Retract patron_ready(walk). }
   Rule licensed_calms when licensed(walk) and not raid_off(walk) { Assert raid_off(walk). }

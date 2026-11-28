@@ -48,7 +48,7 @@
     Change gather "Gather up the coins" from lying to gathered.
   }
   Relation {id}_counted().
-  Rule {id}_counted when state({id}, gathered) and not {id}_counted() says "{count} coin, all told, most of it old and some of it good." {
+  Rule {id}_counted heard near {id} when state({id}, gathered) and not {id}_counted() says "{count} coin, all told, most of it old and some of it good." {
     Assert {id}_counted(). Assert tried({id}, looking). Increase quantity(party, gold) by {coin}. }
 --- camp
   // An earlier party's camp, with what their notebook says of what is below ({scene}, {journal}: the site's purpose's).
@@ -170,5 +170,5 @@
     Time 1.
     On success { Assert {id}_pressed{n}(). }
   }
-  Rule {id}_held{n} when {id}_pressed{n}() and {id}_n({id}) == {k} says "{saidheld}" { Retract {id}_pressed{n}(). Increase {id}_n({id}) by 1.{opens} }
-  Rule {id}_back{n} when {id}_pressed{n}() and {id}_n({id}) != {k} says "{wrong}" { Retract {id}_pressed{n}(). Set {id}_n({id}) to 0. }
+  Rule {id}_held{n} heard at {room} when {id}_pressed{n}() and {id}_n({id}) == {k} says "{saidheld}" { Retract {id}_pressed{n}(). Increase {id}_n({id}) by 1.{opens} }
+  Rule {id}_back{n} heard at {room} when {id}_pressed{n}() and {id}_n({id}) != {k} says "{wrong}" { Retract {id}_pressed{n}(). Set {id}_n({id}) to 0. }

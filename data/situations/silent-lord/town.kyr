@@ -20,17 +20,17 @@ Module silent_lord "The silent lord" {
     State abandoned "The levy notice hangs by one nail. Somebody has taken the other three for firewood, and nobody has come to put them back.".
   }
   Rule levy_called_up when day(clock) >= 2 and not at(levy_post, gossip) { Assert at(levy_post, gossip). }
-  Rule muster_passes when day(clock) > 12 and not entered(house) and not decided(house) and (state(levy_post, called) or state(levy_post, pressed))
+  Rule muster_passes heard at gossip when day(clock) > 12 and not entered(house) and not decided(house) and (state(levy_post, called) or state(levy_post, pressed))
     says "The twelfth day passes with no muster. A second paper goes up over the first on the post by the well: POSTPONED, THE LORD BEING INDISPOSED. The levy stands." { Assert state(levy_post, postponed). }
-  Rule levy_regency when decided(house) and state(banner, regency) and day(clock) >= feastDay(house) + 1 and not state(levy_post, commuted) and not quash_forged(house)
+  Rule levy_regency heard at gossip when decided(house) and state(banner, regency) and day(clock) >= feastDay(house) + 1 and not state(levy_post, commuted) and not quash_forged(house)
     says "By noon the crier is back at the well with a new paper and a new tune: ten spears, volunteers if possible, and the rest in coin and grain. The shrine bell begins to toll." { Assert state(levy_post, commuted). }
-  Rule levy_hushed when decided(house) and state(banner, hushed) and day(clock) >= feastDay(house) + 1 and not state(levy_post, quashed)
+  Rule levy_hushed heard at gossip when decided(house) and state(banner, hushed) and day(clock) >= feastDay(house) + 1 and not state(levy_post, quashed)
     says "The crier reads out a remission in the lord's name: no men this year, on account of the winter, and the grain to stand. There is a pause, and then a good deal of noise." { Assert state(levy_post, quashed). }
-  Rule levy_usurped when decided(house) and state(banner, usurped) and day(clock) >= feastDay(house) + 1 and not state(levy_post, raised)
+  Rule levy_usurped heard at gossip when decided(house) and state(banner, usurped) and day(clock) >= feastDay(house) + 1 and not state(levy_post, raised)
     says "A different man reads the levy at the well, in different colours, and he does not read it twice. Every hearth is to send its eldest son, and half its corn." { Assert state(levy_post, raised). }
-  Rule levy_mutiny when decided(house) and state(banner, mutinous) and day(clock) >= feastDay(house) + 1 and not state(levy_post, abandoned) and not quash_forged(house)
+  Rule levy_mutiny heard at gossip when decided(house) and state(banner, mutinous) and day(clock) >= feastDay(house) + 1 and not state(levy_post, abandoned) and not quash_forged(house)
     says "The crier does not come. By evening it is understood that there is no crier, and no muster, and nobody to say so." { Assert state(levy_post, abandoned). }
-  Rule deserters_come when state(banner, mutinous) and aftermath(house) and day(clock) >= feastDay(house) + 2 and not at(deserters, gossip)
+  Rule deserters_come heard at gossip when state(banner, mutinous) and aftermath(house) and day(clock) >= feastDay(house) + 2 and not at(deserters, gossip)
     says "Three men in the keep's old colours come into the town by the north road, spears on their shoulders, and stop at the green, where they stand about as if they had arrived somewhere they had been told of." { Assert at(deserters, gossip). }
   Initially Set tribute(deserters) to 6.
   Measure huntedOn(group).
@@ -93,7 +93,7 @@ Module silent_lord "The silent lord" {
     State posted "A new writ is nailed beside the bailiff's table, sealed with a tower and star and, beside it, a bronze impression of a wheel with a wing: NO DUES ARE ASKED OF ANY HEARTH IN THE MARCH FOR THE KEEPING OF ANY ROAD. WHO COLLECTS THEM IN THE KEEP'S NAME DOES SO AGAINST ITS LAW. A queue of villagers stands in front of it, reading, with their lips moving.".
   }
   Initially Assert state(writ_notice, absent).
-    Rule rider_comes when rider_sent(house) and riderDay(house) > 0 and day(clock) >= riderDay(house) and not at(rider, far_green)
+    Rule rider_comes heard at far_green when rider_sent(house) and riderDay(house) > 0 and day(clock) >= riderDay(house) and not at(rider, far_green)
     says "A boy in the castellan's colours canters down the road and stops at the well, ties a paper to the post, and is gone again before anyone has quite read it." { Assert at(rider, far_green). Assert state(writ_notice, posted). }
   Observe writ_after at far_green when state(writ_notice, posted) "The bailiff's table has a bad week ahead of it.".
 }

@@ -226,9 +226,9 @@ Module walk "The Walk of the Milestones" {
     Result "It takes twenty minutes and the word 'pig', used about all of them. By the end the three of them have agreed that the door was a bit much, and Rhys goes to say so to Teague with his ears red.".
     Otherwise "'Who asked you?' says Rhys. He is not wrong.".
   }
-  Rule duel_sours when day(clock) >= 7 and duel_called(walk) and not duel_settled(walk) and not duel_counted(walk)
+  Rule duel_sours heard near lads when day(clock) >= 7 and duel_called(walk) and not duel_settled(walk) and not duel_counted(walk)
     says "In the night the corporal and Rhys settled it behind the barn, without seconds. Rhys is walking this morning in a way that tells everyone. The Bench's men will not look at the Walk's, and the Walk's will not look away." { Increase strife(walk) by 1. Assert duel_counted(walk). }
-  Rule duel_won when duel_called(walk) and bench_blooded(walk) and not able(teague) and not duel_counted(walk)
+  Rule duel_won heard at green_c when duel_called(walk) and bench_blooded(walk) and not able(teague) and not duel_counted(walk)
     says "The corporal goes down, and the green does not cheer. It is a thing you did for the lads and it is a thing the Bench will remember." { Assert duel_counted(walk). }
   Rule bench_blood when (dead(teague) or dead(hask) or dead(dray)) and not bench_blooded(walk) { Assert bench_blooded(walk). Increase strife(walk) by 1. }
 
@@ -252,18 +252,18 @@ Module walk "The Walk of the Milestones" {
   Rule raid_counts when day(clock) >= 10 and raided(walk) and not raid_counted(walk) and able(riders) {
     Increase strife(walk) by 2. Assert raid_counted(walk).
   }
-  Rule raid_repelled when day(clock) >= 10 and raided(walk) and not raid_counted(walk) and not able(riders)
+  Rule raid_repelled heard near leader when day(clock) >= 10 and raided(walk) and not raid_counted(walk) and not able(riders)
     says "It is understood by morning that the Marcher's riders were met in the camp and did not hold it. It is not understood by anyone whether that is good." { Increase strife(walk) by 1. Assert raid_counted(walk). Assert bench_blooded(walk). }
   Rule gate_counts when day(clock) >= 10 and gate_held(walk) and not raid_counted(walk) { Increase strife(walk) by 1. Assert raid_counted(walk). }
-  Rule gaunt_counts when day(clock) >= 10 and hour(clock) >= 12 and not gaunt_down(walk) and not gaunt_parleyed(walk) and gaunt_here(walk) once
+  Rule gaunt_counts heard near gaunt when day(clock) >= 10 and hour(clock) >= 12 and not gaunt_down(walk) and not gaunt_parleyed(walk) and gaunt_here(walk) once
     says "At noon the Brethren set their staves across the Station arch, shoulder to shoulder, and say a word together. Whoever was going to the Station is not going. It is a thing that was always going to be said, and has been." { Increase strife(walk) by 2. }
   Rule gaunt_down_rule when gaunt_here(walk) and not gaunt_down(walk) and not able(gaunt) and not able(staves) { Assert gaunt_down(walk). }
   Rule interdict_counts when day(clock) >= 10 and hour(clock) >= 12 and (interdict(walk_a) or interdict(walk_b) or interdict(walk_c) or interdict(walk_d)) once { Increase strife(walk) by 1. }
-  Rule riot_breaks when day(clock) >= 10 and hour(clock) >= 14 and strife(walk) >= 5 and not mob_loosed(walk) and not decided(walk) and flashpoint(f_b)
+  Rule riot_breaks heard within town_b when day(clock) >= 10 and hour(clock) >= 14 and strife(walk) >= 5 and not mob_loosed(walk) and not decided(walk) and flashpoint(f_b)
     says "At two in the afternoon the Gathering turns. Nobody sees the first stone. A stall goes over, and then another, and the crowd that was a Walk this morning is, between one breath and the next, a thing with a great many arms." { Assert mob_loosed(walk). Assert at(mob, green_b). }
-  Rule riot_breaks_c when day(clock) >= 10 and hour(clock) >= 14 and strife(walk) >= 5 and not mob_loosed(walk) and not decided(walk) and flashpoint(f_c)
+  Rule riot_breaks_c heard within town_c when day(clock) >= 10 and hour(clock) >= 14 and strife(walk) >= 5 and not mob_loosed(walk) and not decided(walk) and flashpoint(f_c)
     says "At two in the afternoon the Gathering turns. Nobody sees the first stone. A stall goes over, and then another, and the crowd that was a Walk this morning is, between one breath and the next, a thing with a great many arms." { Assert mob_loosed(walk). Assert at(mob, green_c). }
-  Rule riot_breaks_d when day(clock) >= 10 and hour(clock) >= 14 and strife(walk) >= 5 and not mob_loosed(walk) and not decided(walk) and flashpoint(f_d)
+  Rule riot_breaks_d heard within town_d when day(clock) >= 10 and hour(clock) >= 14 and strife(walk) >= 5 and not mob_loosed(walk) and not decided(walk) and flashpoint(f_d)
     says "At two in the afternoon the Gathering turns. Nobody sees the first stone. A stall goes over, and then another, and the crowd that was a Walk this morning is, between one breath and the next, a thing with a great many arms." { Assert mob_loosed(walk). Assert at(mob, green_d). }
 
   // ---- The Reckoning: at four in the afternoon on the tenth day. Exclusive, in order of what the strife makes of it.

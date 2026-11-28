@@ -58,19 +58,19 @@ Module silent_lord "The silent lord" {
   Rule reckon_usurped when reckoned(house) and not decided(house) { Assert decided(house). Assert state(banner, usurped). }
 
   // ---- What the keep becomes. The people of it move; the gate keeps the company's memory; the weeks go on.
-  Rule after_regency when decided(house) and state(banner, regency) and not aftermath(house)
+  Rule after_regency heard within hold when decided(house) and state(banner, regency) and not aftermath(house)
     says "By morning the banner is at half its staff, and the chaplain has begun to toll the bell. The castellan signs her own name at the foot of the lord's last letter." {
     Assert aftermath(house).
   }
-  Rule after_hushed when decided(house) and state(banner, hushed) and not aftermath(house)
+  Rule after_hushed heard within hold when decided(house) and state(banner, hushed) and not aftermath(house)
     says "The herald is gone, and the household sits down to breakfast as if nothing had been said. The lord's cup is filled at the high seat, and cleared untouched." {
     Assert aftermath(house).
   }
-  Rule after_usurped when decided(house) and state(banner, usurped) and not aftermath(house) and at(castellan, ?p)
+  Rule after_usurped heard within hold when decided(house) and state(banner, usurped) and not aftermath(house) and at(castellan, ?p)
     says "In the morning the keep's banner is down. A steward in the herald's master's livery has the castellan's keys, and the castellan is in her own solar with two men outside the door." {
     Assert aftermath(house). Assert occupied(castellan). Retract at(castellan, ?p). Assert at(castellan, solar). Assert at(patron_man, hall).
   }
-  Rule after_mutinous when decided(house) and state(banner, mutinous) and not aftermath(house) and at(marshal, ?p) and at(castellan, ?q)
+  Rule after_mutinous heard within hold when decided(house) and state(banner, mutinous) and not aftermath(house) and at(marshal, ?p) and at(castellan, ?q)
     says "By morning the garrison has the hall. The marshal sits in the lord's chair, and not one of the thirty-one will look at the castellan, who has been put in the oubliette with her own bar across it." {
     Assert aftermath(house). Assert occupied(marshal). Retract at(marshal, ?p). Assert at(marshal, hall).
     Assert occupied(castellan). Retract at(castellan, ?q). Assert at(castellan, oubliette).

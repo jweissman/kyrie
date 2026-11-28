@@ -99,7 +99,7 @@ export class RegionMarvels {
       `  Observe ${id}_seen at ${room} when state(${id}, unwoken) ${q(w.seen)}.`, ...this.fragment(id, room, fragment),
       ...near && near !== room && w.sign ? this.sign(id, { near, room }, w.sign) : [],
       ...power ? [`  Relation ${id}_given().`,
-        `  Rule ${id}_answers when state(${id}, woken) and not ${id}_given() says ${q(w.taken)} {`,
+        `  Rule ${id}_answers heard at ${room} when state(${id}, woken) and not ${id}_given() says ${q(w.taken)} {`,
         `    Assert strikes(${id}_power, party). Assert ${id}_given(). }`] : []];
   }
   // How a wonder is noticed from the place before it, until it is met: told there, and known from then as heard of,

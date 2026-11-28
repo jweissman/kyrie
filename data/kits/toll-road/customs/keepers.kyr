@@ -75,7 +75,7 @@ Module toll_customs "Customs-men on the road" {
   Rule paid_once when tolerates(keepers, party) and not at(party, post) and watch(clock) >= paidAt(party) + 1008 {
     Retract tolerates(keepers, party). Retract tolerates(chief, party). Retract stopped(party).
   }
-  Rule outlawed when (routed(chief) or not able(chief) or routed(keepers)) and not refusesService(provider, party)
+  Rule outlawed heard at post when (routed(chief) or not able(chief) or routed(keepers)) and not refusesService(provider, party)
     says "Word goes down the road ahead of you: the lord's toll-house has been attacked." {
     Assert refusesService(provider, party). Assert hostile(chief, party).
   }
@@ -96,7 +96,7 @@ Module toll_customs "Customs-men on the road" {
   }
   Initially Assert serves(riders, chief). Initially Assert takesPrisoners(riders).
   Relation sent(). Relation summoned(group). Relation jailed(group).
-  Rule sends when hostile(chief, party) and not sent() says "Behind you, word is going along the road: the lord is sending riders out to {market}, asking after a company that turned on his toll." {
+  Rule sends heard at post when hostile(chief, party) and not sent() says "Behind you, word is going along the road: the lord is sending riders out to {market}, asking after a company that turned on his toll." {
     Assert sent(). Retract at(riders, hall). Assert at(riders, market).
   }
   Rule riders_stop when at(riders, market) and at(party, market) and hostile(chief, party) and not summoned(party)
