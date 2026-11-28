@@ -14,6 +14,11 @@ export class Tui {
     const bar = '█'.repeat(full) + '░'.repeat(cells - full);
     return coloured ? `${this.hue(share)}${bar}\x1b[0m` : bar;
   }
+  // A count against the largest beside it, as a neutral bar: a size, not a judgement, so never coloured.
+  static bar(value: number, max: number, cells = 12): string {
+    const full = max > 0 ? Math.round(Math.max(0, Math.min(1, value / max)) * cells) : 0;
+    return '▇'.repeat(full) + ' '.repeat(cells - full);
+  }
   static dim(text: string, coloured: boolean): string { return coloured ? `\x1b[2m${text}\x1b[0m` : text; }
   static bold(text: string, coloured: boolean): string { return coloured ? `\x1b[1m${text}\x1b[0m` : text; }
   // A label padded to a column, and its number right-aligned in the next.
