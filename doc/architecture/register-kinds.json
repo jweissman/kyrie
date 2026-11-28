@@ -43,6 +43,54 @@
    "pri": "P2",
    "why": "27 Nov: the remainder of a slice (more stories held back, reveal as a trigger, the page's starts), an improvement wanted, not a broken contract"
   },
+  "OR-2280": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, filed and classified at once: memory a world's start spends on a cache beside the disk's, an improvement wanted, not a broken contract"
+  },
+  "OR-2281": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, filed and classified at once: as OR-2280, a cache's memory, wanted, not broken"
+  },
+  "OR-2282": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, filed and classified at once: notes kept many times over, an improvement in memory, not a broken contract"
+  },
+  "OR-2283": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, filed and classified at once: OR-1742's remainder, keys holding texts, wanted, not broken"
+  },
+  "OR-2284": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov, filed and classified at once: structure shared where acts are made, a maturity direction with its measure"
+  },
+  "OR-2285": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov, filed and classified at once: a reading of the strings for the symbol-table work, a direction, not a defect"
+  },
+  "OR-2286": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov, filed and classified at once: a question answered by measure, kept; no contract involved"
+  },
+  "OR-2287": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, filed and classified at once: a gate wanted to hold the memory gained, a requirement of the instruments"
+  },
   "OR-1746": {
    "kind": "requirement",
    "was": "defect",
