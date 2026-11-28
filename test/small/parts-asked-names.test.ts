@@ -65,6 +65,17 @@ describe('a part of the page, kept by the names it asks', () => {
     expect(KeptParts.of(there, 'memo', '', () => { worked++; return hen(there); })).toBe('the hen in the yard');
     expect(worked).toBe(2);
   });
+  it('is held by the names as a whole where it went through them all', () => {
+    const w = new World(yard).apply(yard.initial), all = (at: World) => KeptParts.of(at, 'all', '', () => {
+      worked++; return [...ObservationText.presented(at).values()].map(e => e.name).join(', ');
+    });
+    all(w);
+    // The world presents the same names while none has changed, and the part is kept; once one has, it is not.
+    expect(all(w.apply([move('keeper', 'yard')]))).toBe(all(w));
+    expect(worked).toBe(1);
+    expect(all(w.apply([move('hen', 'yard')]))).toContain('the hen in the yard');
+    expect(worked).toBe(2);
+  });
   it('notes what naming read in a reading under way outside every part', () => {
     const w = new World(yard).apply(yard.initial);
     part(w, 'hen', 'hen');

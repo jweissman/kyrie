@@ -2,8 +2,12 @@ import type { Entity } from './module';
 import type { World } from './world';
 
 // What a part kept asked of the entities as the company names them (ObservationText.presented): each id it asked, with
-// the name it had then, or every one where it went through them all. Held by its names, not by what naming them read.
-export interface Asked { asked: ReadonlyMap<string, string | undefined>; every?: ReadonlyMap<string, Entity> }
+// the name it had then, or every one where it went through them all: then by the names as a whole, by a token of their
+// map (the world presents the same map while no name has changed: ObservationText.presented), never the map itself,
+// which a part kept would hold, and with it every name of the world it was worked out in. Held by its names, not by
+// what naming them read.
+// Each id and its name are kept in two lists, not a map: a part kept holds them as long as it is kept (64 of them).
+export interface Asked { ids: readonly string[]; names: readonly (string | undefined)[]; every?: number }
 // A part's names lent for its world; or none lent at all, inside a reading kept by its reads alone (suspended).
 type Lent = { world?: World; entities?: AskedEntities };
 // The entities as the company names them, lent to a part of the page while it is worked out (KeptParts), and noting
@@ -42,9 +46,18 @@ export class AskedEntities extends Map<string, Entity> {
   override clear(): void { throw new Error('AskedEntities: a part reads the names, it does not set them'); }
   // Whether anything was asked, and what, to hold it to later (every one: the names as they were, a world's own).
   get used(): boolean { return this.all || this.asked.size > 0; }
-  said(): Asked { return { asked: this.asked, ...this.all ? { every: AskedEntities.own(this.of) } : {} }; }
-  private static own(m: ReadonlyMap<string, Entity>): ReadonlyMap<string, Entity> {
-    return m instanceof AskedEntities ? this.own(m.of) : m;
+  said(): Asked {
+    if (this.all) { return { ids: [], names: [], every: AskedEntities.token(this.of) }; }
+    return { ids: [...this.asked.keys()], names: [...this.asked.values()] };
+  }
+  // The names' token: the same map, the same token; another, another (an outer part's, the map it asks through).
+  private static readonly tokens = new WeakMap<ReadonlyMap<string, Entity>, number>();
+  private static tokened = 0;
+  private static token(m: ReadonlyMap<string, Entity>): number {
+    if (m instanceof AskedEntities) { return this.token(m.of); }
+    let t = this.tokens.get(m);
+    if (t === undefined) { t = ++this.tokened; this.tokens.set(m, t); }
+    return t;
   }
   // The names lent for this world: the innermost part's being worked out, if any, and none inside a reading lent none.
   static of(world: World): Map<string, Entity> | undefined {
@@ -69,12 +82,14 @@ export class AskedEntities extends Map<string, Entity> {
   }
   // Whether every name asked is still what it was, asked again of these names (an outer part's, which notes it).
   static same(asked: Asked, now: ReadonlyMap<string, Entity>): boolean {
-    if (asked.every) {
-      if (now === asked.every) { return true; }
-      for (const [id, e] of now) { if (asked.every.get(id)?.name !== e.name) { return false; } }
-      return asked.every.size === now.size;
+    if (asked.every !== undefined) {
+      // Through them all again, of an outer part's names, which so goes through them all too.
+      if (now instanceof AskedEntities) { now.all = true; }
+      return this.token(now) === asked.every;
     }
-    for (const [id, name] of asked.asked) { if (now.get(id)?.name !== name) { return false; } }
+    for (let i = 0; i < asked.ids.length; i++) {
+      if (now.get(asked.ids[i]!)?.name !== asked.names[i]) { return false; }
+    }
     return true;
   }
 }
