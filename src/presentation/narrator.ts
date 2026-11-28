@@ -20,6 +20,7 @@ import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-
 import { ToldOnce } from './told-once';
 import { Glance } from './glance'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
+import { GlanceLines } from './glance-lines';
 import { TaughtSigns } from './taught-signs'; import { Charge } from './charge';
 import type { Glance as GlanceView } from './glance-types'; import type { Asked } from './travel-question';
 
@@ -101,7 +102,8 @@ export class Narrator {
     // then for the ruin it is).
     const toldAs = new Set((told?.event.perceptions ?? [])
       .filter(p => echoed.has(Narration.sentence(FictionalTime.prose(p.text)))).map(p => p.id));
-    const all = this.order(kept.filter(l => !changed.includes(FictionalTime.prose(l.text))
+    const all = this.order(GlanceLines.heard(kept, defs, !!screen.dark)
+      .filter(l => !changed.includes(FictionalTime.prose(l.text))
       && !echoed.has(Narration.sentence(l.text)) && !toldAs.has(l.id)), defs);
     const lines = known && told?.moved ? this.recalled(campaign, all, defs) ?? all : all;
     const credited = lines.map(l => ({ ...l, text: this.noticed(campaign, Narrator.def(defs, l.id), l.text) }));
