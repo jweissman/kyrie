@@ -4002,6 +4002,18 @@
    "was": "defect",
    "pri": "P1",
    "why": "28 Nov: filed as a requirement: the owner's experiment (the reference game's core of four callings), closed on its pins; no contract was broken"
+  },
+  "OR-2190": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: the rubric's beginning at its ceiling: an instrument's sensitivity, no contract broken"
+  },
+  "OR-2191": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: a wanted instrument: the readings are kept honestly by hand, no contract broken"
   }
  },
  "blockedBy": {
