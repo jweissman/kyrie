@@ -36,11 +36,10 @@ Module quittance "Quittance" {
   Rule gasket_saved_by_force when (routed(burners) or dead(burners)) and not gasketSaved(party) and not burned(gasket_yard) { Assert gasketSaved(party). }
   Rule candlewick_burns when watch(clock) >= 390 and not burned(candlewick) and not candlewickSaved(party) and not appointedHalted(city) {
     Assert burned(candlewick). }
-  Rule candlewick_burns_dead when burned(candlewick) and not candlewickCounted(city) { Assert candlewickCounted(city). If not candlewickWarned(party), Increase casualties(city) by 19. }
-  Relation candlewickCounted(group). Relation gasketCounted(group).
+  Rule candlewick_burns_dead when burned(candlewick) once { If not candlewickWarned(party), Increase casualties(city) by 19. }
   Rule gasket_burns when watch(clock) >= 822 and not burned(gasket_yard) and not gasketSaved(party) and not appointedHalted(city) {
     Assert burned(gasket_yard). }
-  Rule gasket_burns_dead when burned(gasket_yard) and not gasketCounted(city) { Assert gasketCounted(city). If not gasketWarned(party), Increase casualties(city) by 31. }
+  Rule gasket_burns_dead when burned(gasket_yard) once { If not gasketWarned(party), Increase casualties(city) by 31. }
   Rule torchmen_gone when watch(clock) >= 400 and at(torchmen, candlewick) and (burned(candlewick) or candlewickSaved(party)) and not routed(torchmen) { Assert at(torchmen, skelter_room). }
   Rule burners_gone when watch(clock) >= 832 and at(burners, gasket_yard) and (burned(gasket_yard) or gasketSaved(party)) and not routed(burners) { Assert at(burners, skelter_room). }
 

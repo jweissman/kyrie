@@ -1,8 +1,8 @@
 {
  "kinds": {
   "once": {
-   "all": 105,
-   "ready": 2
+   "all": 103,
+   "ready": 0
   },
   "double": {
    "all": 3,
@@ -52,7 +52,6 @@
   "data/adventures/quittance/q_bakery.kyr": 1,
   "data/adventures/quittance/q_barge.kyr": 2,
   "data/adventures/quittance/q_pennymutual.kyr": 1,
-  "data/adventures/quittance/spine.kyr": 2,
   "data/adventures/quittance/voices.kyr": 4,
   "data/adventures/sallowfield/battle.kyr": 1,
   "data/adventures/skeel/court.kyr": 1,
