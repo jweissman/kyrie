@@ -1,0 +1,68 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { QualityBands } from '../quality/bands';
+
+// The performance synthesis (the owner, 28 November: "maybe you could take a cycle through synthesizing our performance
+// numbers too"): every performance measure the project holds, each with its target, its reading and whence the reading
+// came. The experience gate's (scripts/quality), read tonight where the nightly gives its readings, else the CI
+// baseline kept from a night's; BRIEF.md §4's targets where it states one, else the gate's ratchet alone; and what the
+// performance instruments printed and a builder kept (scripts/performance/readings.json: the fresh start, the walked
+// lives' plateau, an act settled in the browser). Only the start is charged to the headline (HealthScoreModel.start).
+export interface Kept { id: string; label: string; unit: string; low: number; high: number; target?: number;
+  date: string; source: string }
+export interface PerformanceRow { id: string; label: string; target: number | null; unit: string;
+  reading: number | null; high?: number; status: string; source: string }
+
+export class PerformanceSynthesis {
+  static readonly kept = 'scripts/performance/readings.json';
+  static readonly quality = 'scripts/quality/baseline.json';
+  // The gate's measures with BRIEF.md §4's targets (ms) where it states one; the owner's, for the start's.
+  static readonly measures: { id: string; target?: number; unit: string }[] = [
+    { id: 'start', target: 1000, unit: 'ms' }, { id: 'first', target: 1500, unit: 'ms' },
+    { id: 'decision', target: 15, unit: 'ms' }, { id: 'decision95', unit: 'ms' },
+    { id: 'still', target: 30, unit: 'ms' }, { id: 'still95', unit: 'ms' }, { id: 'turn', unit: 'ms' },
+    { id: 'leg', target: 5, unit: 'ms' }, { id: 'leg95', unit: 'ms' },
+    { id: 'page', unit: 'ms' }, { id: 'page95', unit: 'ms' },
+    { id: 'heap', unit: 'KB' }, { id: 'ci', unit: 'min' },
+  ];
+  static json(path: string | undefined): unknown {
+    return path && existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) as unknown : null;
+  }
+  // Where a reading stands against its target: met, or how many times it; with no target, held by its ratchet.
+  // tonight: a gate's reading tonight, read against its kept baseline (the baseline itself holds nothing).
+  static status(reading: number | null, target: number | null, gate?: { m: string; base?: number; tonight: boolean }):
+    string {
+    if (reading === null) { return 'no reading'; }
+    if (target === null) {
+      return !gate ? 'no target' : !gate.tonight || gate.base === undefined ? 'no target; its ratchet'
+        : QualityBands.holds(gate.m, reading, gate.base) ? 'no target; its ratchet holds' : 'no target; ratchet broken';
+    }
+    return reading <= target ? 'met' : `${this.times(reading / target)}× the target`;
+  }
+  static times(x: number): string { return x >= 10 ? String(Math.round(x)) : x.toFixed(1); }
+  static rows(root: string, env = process.env): PerformanceRow[] {
+    const tonight = this.json(env.QUALITY_READINGS) as Record<string, number | null> | null;
+    const base = (this.json(join(root, this.quality)) as Record<string, Record<string, number>> | null)?.ci ?? {};
+    const gate = this.measures.flatMap(m => {
+      const now = tonight?.[m.id], reading = typeof now === 'number' ? now : base[m.id] ?? null;
+      if (reading === null) { return []; }
+      const label = (QualityBands.labels as Record<string, string>)[m.id] ?? m.id, target = m.target ?? null;
+      const gate = { m: m.id, base: base[m.id], tonight: typeof now === 'number' };
+      return [{ id: m.id, label, target, unit: m.unit, reading, status: this.status(reading, target, gate),
+        source: typeof now === 'number' ? 'the experience gate tonight' : `${this.quality}, ci.${m.id}` }];
+    });
+    const kept = (this.json(join(root, this.kept)) as { readings?: Kept[] } | null)?.readings ?? [];
+    return [...gate, ...kept.map(k => ({ id: k.id, label: k.label, target: k.target ?? null, unit: k.unit,
+      reading: k.low, ...k.high !== k.low ? { high: k.high } : {}, status: this.status(k.high, k.target ?? null),
+      source: `${k.source}, ${k.date}` }))];
+  }
+  static amount(x: number, unit: string): string {
+    return unit === 'ms' && x >= 1000 ? `${Math.round(x / 10) / 100} s` : `${x} ${unit}`;
+  }
+  static said(r: PerformanceRow): string {
+    if (r.reading === null) { return '—'; }
+    return r.high === undefined ? this.amount(r.reading, r.unit)
+      : `${this.amount(r.reading, r.unit)} to ${this.amount(r.high, r.unit)}`;
+  }
+  static target(r: PerformanceRow): string { return r.target === null ? '—' : `< ${this.amount(r.target, r.unit)}`; }
+}

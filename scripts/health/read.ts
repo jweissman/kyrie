@@ -128,7 +128,8 @@ export class HealthRead {
       'doc/architecture/mission-22/planning.json', 'scripts/feature-map.ts', 'scripts/planning-instruments.ts',
       'scripts/planning-views.ts', 'scripts/register-kinds.ts', 'scripts/register-tickets.ts',
       'scripts/health/acceptance.ts', 'scripts/health/cold-play.ts', 'scripts/health/read.ts',
-      'scripts/health/report.ts', 'scripts/health/score.ts', 'scripts/health/trees.ts',
+      'scripts/health/performance.ts', 'scripts/health/report.ts', 'scripts/health/score.ts',
+      'scripts/health/trees.ts', 'scripts/performance/readings.json',
       this.quality, 'scripts/quality/bands.ts',
       ...features, ...experience, ...evidence])].sort();
   }

@@ -8,6 +8,9 @@ by its measure, what is running, and what is next. The register is the record; t
 
 ## Performance (BRIEF.md §4 and §11.3; the quality gate's baselines)
 
+Every measure against its target, its reading and its source, synthesized: `scripts/support health` (Performance),
+from the quality gate and scripts/performance/readings.json (what the performance instruments printed, kept by run).
+
 | Measure | Target | Now | Running | Next |
 |---|---|---|---|---|
 | Play to the first act | 1.5 s | 3.9–4.9 s on s0, headless | horizons-1128: stage 1, OR-1821, the far stories' words anchored and about ten stories lazy | Stage 2 (OR-1822): lazy by default, actors caught up |

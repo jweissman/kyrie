@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ColdPlay } from './cold-play';
+import { PerformanceSynthesis, type PerformanceRow } from './performance';
 import { HealthTrees } from './trees';
 import { HealthRead, type Snapshot } from './read';
 import { HealthScoreModel, type HealthScore, type Move } from './score';
@@ -54,6 +55,12 @@ export class HealthReport {
       ...a.instruments.flatMap(i => [`  ${i.name}: ${i.value === null ? 'not read' : `${this.number(i.value)} `
         + `(${i.held}/${i.measures.length})`}; ${i.source}`,
       ...i.measures.filter(m => !m.holds).map(m => `    does not hold: ${m.label}: ${m.said}`)])];
+  }
+  // Every performance measure the project holds, against its target (scripts/health/performance.ts).
+  static performance(rows: PerformanceRow[]): string[] {
+    return ['Performance (outside the score but for the start\'s penalty: a point a second past one):',
+      ...rows.map(r => `  ${r.label}: ${PerformanceSynthesis.said(r)} against ${PerformanceSynthesis.target(r)}, `
+        + `${r.status}; ${r.source}`)];
   }
   static moves(moves: Move[]): string[] {
     return ['Quickest gains (gain for effort; effort counts the work each names: unmet pins, open rows, a count):',
@@ -110,7 +117,6 @@ export class HealthReport {
       `P0 release blockers: ${s.p0.length ? s.p0.join(', ') : 'none'}`,
       `Project health: ${this.headline(snapshot)}`,
       ...this.weighed().map(l => `  ${l}`),
-      'Performance is outside this score and held by its own ratchets.',
       ...this.trees(s),
       `Cold play: ${this.number(s.cold.value)}${s.cold.rounds.length ? `, the rounds' mean ${this.number(s.cold.mean)} `
         + `judged above ${HealthTrees.floor}` : ' (no rounds; provisional zero)'}`,
@@ -146,6 +152,7 @@ export class HealthReport {
       ...Object.entries(snapshot.sources).map(([path, sha]) => `  ${path}: ${sha}`),
       `  measured checkout: ${snapshot.sha}`,
       `World start (charged, the rest of performance aside): ${HealthScoreModel.said(s.start)}, from ${s.start.source}`,
+      ...this.performance(PerformanceSynthesis.rows(HealthRead.root)),
     ];
     return out;
   }

@@ -3,6 +3,8 @@ import type { Snapshot } from './read';
 import type { HealthScore, Move, TreeScore } from './score';
 import { HealthReport } from './report';
 import { HealthScoreModel } from './score';
+import { PerformanceSynthesis, type PerformanceRow } from './performance';
+import { HealthRead } from './read';
 import { HealthTrees } from './trees';
 
 // The health meter as a person reads it (the owner, 28 November: "good information but hardly human readable"): the
@@ -24,9 +26,15 @@ export class HealthSummary {
       '', Tui.dim('gain: headline points if done · effort: the work it names (unmet pins, open rows, a count)', c),
       '', Tui.bold('Trend', c),
       ...[...previous.slice(-4), snapshot].map(p => `  ${p.date}  ${p.sha.slice(0, 9)}  ${HealthReport.headline(p)}`),
-      '', Tui.dim('Performance is held by its own ratchets, outside this score but for the start. The evidence: '
-        + '--sources.', c),
+      ...this.performance(PerformanceSynthesis.rows(HealthRead.root), c),
+      '', Tui.dim('The evidence: --sources.', c),
     ];
+  }
+  // Every performance measure held, its target, its reading, where it stands and whence it came.
+  private static performance(rows: PerformanceRow[], c: boolean): string[] {
+    return ['', Tui.bold('Performance', c), Tui.dim('  outside the score but for the start: a point a second past one, '
+      + 'in Experience', c), ...rows.map(r => `  ${r.label.padEnd(58)} ${PerformanceSynthesis.target(r).padStart(9)}  `
+      + `${PerformanceSynthesis.said(r).padStart(18)}  ${r.status.padEnd(26)} ${Tui.dim(r.source, c)}`)];
   }
   private static whose(tree: string | undefined): string {
     return HealthTrees.all.find(t => t.id === tree)?.name ?? 'Game';

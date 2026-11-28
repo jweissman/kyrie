@@ -1,0 +1,10 @@
+{
+ "about": "What the performance instruments printed that no gate keeps, each with its run: read by the health meter's performance synthesis (scripts/health/performance.ts, scripts/support health). Replace an entry when its instrument is run again, with the run's date and where it is written up; never a number without a run. low and high are the spread of the rounds read (equal for one).",
+ "readings": [
+  {"id": "fresh-start", "label": "A fresh world's start on s0, a new player's", "unit": "ms", "low": 3870, "high": 4000, "target": 1000, "date": "2026-11-28", "source": "scripts/performance/fresh-start.ts rounds, three interleaved (perf3-1128, OR-1960)"},
+  {"id": "settled", "label": "An ordinary act settled in the browser", "unit": "ms", "low": 414, "high": 592, "target": 300, "date": "2026-11-24", "source": "test/input-answered-browser (doc/architecture/mission-22-beta/execution-plan.md, gate one)"},
+  {"id": "play-first-act", "label": "Play to the first act in the browser, returning", "unit": "ms", "low": 10900, "high": 12300, "target": 1500, "date": "2026-11-24", "source": "the lead's measure, headless Chromium on the WSL laptop (AX-04)"},
+  {"id": "plateau", "label": "The heap at a walked life's end, three lives", "unit": "MB", "low": 250, "high": 257, "date": "2026-11-28", "source": "scripts/performance/walked-lives.ts (doc/architecture/mission-22-beta/retention-2026-11-28.md)"},
+  {"id": "kept-by-life", "label": "The heap a later life keeps for good", "unit": "MB", "low": 1, "high": 6, "date": "2026-11-28", "source": "scripts/performance/walked-lives.ts (doc/architecture/mission-22-beta/retention-2026-11-28.md, OR-2050)"}
+ ]
+}
