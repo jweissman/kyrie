@@ -4,6 +4,7 @@
   "walks": ["the gallery", "the passage", "the drift"],
   "plan": {
     "buried": "the old workings under {town}",
+    "wooded": "the old workings under the beeches",
     "id": "deep_mine",
     "kind": "mine",
     "seen": "a timbered adit in a hillside",
@@ -271,6 +272,7 @@
         "the adit mouth"
       ],
       "lit": true,
+      "wooded": ["A timbered mouth is cut square into the rock at the back of the ledge. It is the height of a man and the width of a cart. Its lintel is a single oak beam, black with age. Cold air comes out of it, steady as breath."],
       "buried": ["The stair comes down into a timbered mouth cut square into the rock under {town}. It is the height of a man and the width of a cart. Its lintel is a single oak beam, black with age. Cold air comes out of it, steady as breath."],
       "scenes": [
         "A timbered mouth opens in the hillside, the height of a man and the width of a cart. Its lintel is a single oak beam, black with age. The spoil of the old workings spreads below it in a grey fan that the heather has never taken. Cold air comes out of it, steady as breath."
@@ -707,7 +709,15 @@
       "woodcraft": "There is no track into the adit that is not a man's, and the foxes' runs bend wide of it. Only at noon, with the sun full on the hillside, do the ravens come down and sit on the spoil.",
       "digging": "The last of the spoil, at the top of the heap, is not the same stone as the rest. It is black and glassy, as if fired. The Delvers' last gallery broke into something that was not rock."
     },
-    "healed": "The heather has begun to creep back toward the adit mouth, and a wheatear has a nest in the spoil."
+    "healed": "The heather has begun to creep back toward the adit mouth, and a wheatear has a nest in the spoil.",
+    "wooded": {
+      "blight": "The rock round the adit mouth is scorched black for a long stride all round. Nothing has nested in the spoil the Delvers tipped over the ledge.",
+      "signs": {
+        "woodcraft": "The only tracks on the ledge are men's. The rats' runs bend wide of the adit mouth. Only at noon, when a thread of daylight reaches the ledge, do they cross it.",
+        "digging": "The last of the spoil, at the lip of the ledge, is not the same stone as the rest. It is black and glassy, fired like a potter's glaze. The Delvers' last gallery did not end in rock."
+      },
+      "healed": "Rats have made a run across the ledge to the adit mouth, and a bat hangs in its timbers."
+    }
   },
   "camp": {
     "later": "The same party camped here too, further in: the ring of stones again, smaller, and less left beside it than above, a blanket and an empty water-skin, as if they were travelling lighter by now.",
@@ -720,6 +730,7 @@
     ]
   },
   "outside": "Spoil heaps run down the hillside in grey fans the heather has never taken. Above them a timbered mouth opens into the hill. Cut into the beam in the old script, worn but whole: {oldup}.",
+  "wooded": "The stair ends at a timbered mouth cut square into the rock, older than the woods above it. Cut into the beam in the old script, worn but whole: {oldup}.",
   "under": "The stair ends at a timbered mouth cut square into the rock, older than the town's cellars above it. Cut into the beam in the old script, worn but whole: {oldup}.",
   "hook": {
     "topic": "the old workings",

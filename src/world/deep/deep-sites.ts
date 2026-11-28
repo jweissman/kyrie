@@ -70,7 +70,7 @@ export class DeepSites {
       ...this.hooks(purpose, values, this.bane(purpose, layout).length > 0), ...this.answers(purpose, values, layout),
       ...DeepArgument.lines(layout, values, purpose),
       ...at.rivals === false ? [] : DeepRivals.lines(region, site, { layout, purpose, values }),
-      ...this.land(purpose, layout)];
+      ...this.land(purpose, layout, !!at.wooded)];
   }
   // The makers' marks at the way in, read with lore: what they did and held, which is their history (see marks).
   private static marks(id: string, purpose: DeepPurpose, values: Record<string, string>): string[] {
@@ -133,8 +133,9 @@ export class DeepSites {
     return lines;
   }
   // The land round it, while what keeps its bottom is there and after: told outside, and what each skill reads in it.
-  private static land(purpose: DeepPurpose, layout: DeepLayout): string[] {
-    const land = purpose.land, site = layout.site, keeper = `${site}_keeper`, q = this.q;
+  // Under the old woods, what the ledge at the stair's foot shows of it, never the open country's (OR-1940).
+  private static land(purpose: DeepPurpose, layout: DeepLayout, wooded: boolean): string[] {
+    const land = wooded ? purpose.land?.wooded : purpose.land, site = layout.site, keeper = `${site}_keeper`, q = this.q;
     if (!land) { return []; }
     return [`  Observe ${site}_blight at ${site} as sign when able(${keeper}) ${q(land.blight)}.`,
       ...Object.entries(land.signs).map(([skill, text]) => `  Observe ${site}_${skill}_sign at ${site} as sign`

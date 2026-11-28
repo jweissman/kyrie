@@ -163,7 +163,15 @@
       "rites": "The dead in this mound do not lie still. In the mornings the grass over the chambers is pressed flat in the shape of a large body, though no beast grazes the mound.",
       "woodcraft": "Hares lie out on every field round here but this one, and the owls hunt the mound and nothing else. Whatever comes up out of it by night, the voles keep well away from."
     },
-    "healed": "A blackbird is singing on the mound, and the sheep have come up onto it to graze."
+    "healed": "A blackbird is singing on the mound, and the sheep have come up onto it to graze.",
+    "wooded": {
+      "blight": "Nothing lives on the ledge. Beech roots come down through the rock over the door and stop a hand short of it, dead and grey.",
+      "signs": {
+        "rites": "The dead behind this door do not lie still. The dust before it is pressed flat in the shape of a large body, and no tracks come to it.",
+        "woodcraft": "Bats hang all down the stair, but none over the door. The rats' runs come down the steps and turn back short of the ledge. They know what comes out of the door by night."
+      },
+      "healed": "A bat hangs over the door now, and the beech roots have grown down onto the lintel."
+    }
   },
   "hook": {
     "topic": "the king-barrow",

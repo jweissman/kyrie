@@ -24,8 +24,9 @@ describe('the reference game\'s start', () => {
     const offered = Origins.choices(loaded, region, placements, CanonVocabulary.context());
     expect(offered.map(o => o.id).sort()).toEqual(['debt', 'lost', 'map', 'order', 'wanderer']);
     // Every reason a life has leads under the stones: the map's cross, the sister, the old writing, the debt's pay.
+    // By the deep place's name under the woods, the old dead or the old workings as it is (OR-1940).
     for (const o of offered.filter(x => ['map', 'lost', 'order'].includes(x.id))) {
-      expect([o.id, /the old dead|the fallen stones/.test(o.choice)]).toEqual([o.id, true]);
+      expect([o.id, /under the beeches|the fallen stones/.test(o.choice)]).toEqual([o.id, true]);
     }
     const t = town.id, text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
     // Its keeper counts off none of the country's old places, nor tells of the countries beyond.

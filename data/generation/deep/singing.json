@@ -4,6 +4,7 @@
   "walks": ["the passage", "the curving way", "the smooth passage"],
   "plan": {
     "buried": "the old halls under {town}",
+    "wooded": "the old halls under the beeches",
     "id": "deep_singing",
     "kind": "cave",
     "seen": "a smooth-mouthed cave in a hillside",
@@ -149,7 +150,15 @@
       "rites": "The note the hill gives is a dirge, cut short: the last of a song for the dead that nobody finished singing.",
       "woodcraft": "Nothing nests within earshot of the hill's note. The rooks go round it, and the deer will not drink from the stream below it."
     },
-    "healed": "The hill is quiet in the wind now, and the sheep have come back onto its slope."
+    "healed": "The hill is quiet in the wind now, and the sheep have come back onto its slope.",
+    "wooded": {
+      "blight": "When the wind is up in the woods above, the rock of the ledge gives out a note, low and long. No bat roosts within sound of it.",
+      "signs": {
+        "rites": "The note the rock gives is a dirge, cut short: the last of a song for the dead that nobody finished singing.",
+        "woodcraft": "The rats' runs stop at the last flight of the stair. Nothing that lives on the stair comes within sound of the note."
+      },
+      "healed": "The rock is quiet in the wind now, and bats have come back to the ledge."
+    }
   },
   "hook": {
     "topic": "the singing halls",
@@ -167,6 +176,7 @@
     ]
   },
   "outside": "A cave opens in the hillside, its mouth as round as a sung O and as smooth as the inside of a shell, without a mark of chisel anywhere. Over it, cut in the old script: {oldup}.",
+  "wooded": "The stair ends at a round mouth in the rock, older than the woods above it. It is as smooth as the inside of a shell, and no chisel made it. Over it, cut in the old script: {oldup}.",
   "under": "The stair ends at a round mouth in the rock, as smooth as the inside of a shell. No chisel made it. Over it, cut in the old script: {oldup}.",
   "finds": {
     "negligible": ["cloth_pouch", "candle", "chalk", "iron_figurine", "simple_ring", "broken_flute", "bell", "wooden_figurine"],

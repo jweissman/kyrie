@@ -136,7 +136,9 @@ export interface DeepPurpose {
   rumours: string[];
   // How the land round it shows what keeps its bottom: a blight anyone can see while the keeper is there; what someone
   // with a skill reads in it, which says something of what the keeper is and cannot bear; and the land after.
-  land?: { blight: string; signs: Record<string, string>; healed: string };
+  // land.wooded: the same, told on the ledge at the stair's foot under the old woods, where no land is seen (OR-1940:
+  // the Delvers' mine four storeys down had been told by its hillside's heather, foxes and ravens).
+  land?: Land & { wooded?: Land };
   // What it was dug or built for, left where it was got: so many of a local kind in rooms of these roles.
   ore?: { kind: string; name: string; worth: number; weight: number; text: string; roles: Record<string, number> };
   // What lies about in it, by Orsino's treasure tier: what its makers and those after them would have left; and the
@@ -184,3 +186,4 @@ export class DeepPurposes {
       ground: p.ground as WorkPlan['ground'], seen: p.seen, names: p.names, danger: p.danger, sections: [], deep: true };
   }
 }
+export interface Land { blight: string; signs: Record<string, string>; healed: string }
