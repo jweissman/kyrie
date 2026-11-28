@@ -3,8 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { Obituary } from '../src/narrative/obituary';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 
 // How it came to this, when nobody is left standing, as the company would tell it: what it was doing when it was
 // set upon, and who struck the last blow, by what the company knew them as. Found when a1's company was killed by

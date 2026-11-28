@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { Frontier } from '../src/world/frontier';
 import { GeneratedWorld } from './support/generated';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 
 // A module installed after a campaign began counts its days from the first morning after it was installed (see

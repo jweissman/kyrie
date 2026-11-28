@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { VoiceContext } from '../src/narrative/voice-context';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
 // The brothers' errand in Palewold (heron), as a newcomer met it in Mission 13's first playthrough: the priest has

@@ -1,7 +1,7 @@
 import type { PlayerFrame } from '../presentation/player-frame';
 import type { Screen } from '../ui/screen-types';
 import type { AimLead } from '../presentation/aim-lead';
-import { EntityIndex } from '../lang/entity-index';
+import { EntityIndex } from 'kyr-lang';
 import { Itineraries } from '../ui/itinerary';
 import { Leaving } from '../presentation/leaving';
 import type { Offered } from './runner';

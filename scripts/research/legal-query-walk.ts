@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
 import { Operators } from '../../src/campaign/operators';
-import type { Operator } from '../../src/lang';
+import type { Operator } from 'kyr-lang';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 import { LegalQueryPrototype } from './legal-query-prototype';

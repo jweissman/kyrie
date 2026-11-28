@@ -1,6 +1,4 @@
-import type { Operator } from '../lang/module';
-import type { World } from '../lang/world';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Operator, type World, ModuleWriter } from 'kyr-lang';
 import { FictionalTime } from './fictional-time';
 
 // How long an action takes here and now: a fixed number of ticks, or a measure such as a passage's travel time.

@@ -11,9 +11,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
-import { ModuleParser } from '../../src/lang/module-parser';
+import { ModuleParser, type Module } from 'kyr-lang';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
-import type { Module } from '../../src/lang/module';
 
 interface Hit { file: string; line: number; text: string }
 class Hardcoded {

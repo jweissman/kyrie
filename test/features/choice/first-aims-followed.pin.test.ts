@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner } from '../../../src/cli/runner';
 import { ScreenModel } from '../../../src/ui/screen-model';
-import { Milestones } from '../../../src/lang';
+import { Milestones } from 'kyr-lang';
 import { ContinuityCensus } from '../../../scripts/continuity-census';
 import { AsMeant } from '../../support/as-meant';
 import { GoldenWalk } from '../../support/golden-walk';

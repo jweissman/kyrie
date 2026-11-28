@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { ItemCatalog } from '../item-catalog';
-import type { World } from '../lang/index';
+import type { World } from 'kyr-lang';
 import { Installed } from './installed';
 
 export interface Face { id: string; src: string; medium: string; at?: [number, number] }

@@ -8,7 +8,7 @@ import type { ModuleDraft } from './module-namespace';
 import { Formations } from '../rules/formations';
 import { Canon } from '../canon/canon';
 import { CreatureSchema } from '../creature';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 interface ItemCatalogReader {
   has(id: string): boolean;

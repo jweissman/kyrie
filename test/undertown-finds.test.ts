@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Rooms under the town with something in them that sends the company back up to someone (the owner, 19 November: the
 // dungeons "deathly dull", the quests not circling back): the cellar's strongbox, which the merchant says was the old

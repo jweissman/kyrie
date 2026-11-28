@@ -1,6 +1,6 @@
 import { Deem } from 'deem';
 import type * as ohm from 'ohm-js';
-import type { Amount } from '../lang/parse';
+import type { Amount } from 'kyr-lang';
 import { CastingLevel } from './casting-level';
 import { AmountActions, type Context, type DiceNode, type Die, type MeanNode } from './amount-actions';
 export type { Die } from './amount-actions';

@@ -4,7 +4,7 @@ import '../../src/canon/setting-install';
 import '../../src/paintings/presentation-install';
 import { EngineHost } from './engine-host';
 import { ParseKeep } from './parse-keep';
-import { ParseCache } from '../../src/lang/parse-cache';
+import { ParseCache } from 'kyr-lang';
 import type { Envelope, Message } from '../../src/creation/protocol';
 
 // The engine's worker: Kyrie runs here, away from the page, so the page answers at once whatever the engine is doing.

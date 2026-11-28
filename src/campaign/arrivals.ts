@@ -1,7 +1,5 @@
 import { LocalObservations } from './local-observations';
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
-import type { World } from '../lang/world';
+import { ModuleWriter, ObservationText, type World } from 'kyr-lang';
 import type { Happening } from './campaign-tick';
 
 // Who is where the company stands, and where that is.

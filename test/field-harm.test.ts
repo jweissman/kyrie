@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { Items } from '../src/campaign/items';
-import type { Entity } from '../src/lang/module';
+import type { Entity } from 'kyr-lang';
 
 // Harm met outside a fight hurts, and begins nothing that lasts a fight: a night's cold chills a penitent kneeling on
 // the Steps, and does not leave her encased in ice until the next fight ends (A Winter in Carth's friction 4, the

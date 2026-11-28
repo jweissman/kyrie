@@ -2,7 +2,7 @@ import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Frame } from '../creation/protocol';
 import type { Question } from '../frame/talk-question';
 import type { TalkLine } from '../frame/talk-lines';
-import type { Operator } from '../lang/index';
+import type { Operator } from 'kyr-lang';
 import { Focusing, type Focus, type Conversation } from './focus';
 
 // The session's focus and the conversation under way (OR-1451, engine-focus.md §2 and §3), kept by the session beside

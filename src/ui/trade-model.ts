@@ -1,4 +1,4 @@
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 import type { Names } from './known-names';
 import type { Screen } from './screen-types';
 

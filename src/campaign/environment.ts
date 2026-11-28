@@ -1,8 +1,5 @@
-import type { World } from '../lang/world';
-import { DeclaredReads } from '../lang/index';
-import type { Entity } from '../lang/module';
+import { type World, DeclaredReads, type Entity, ModuleWriter } from 'kyr-lang';
 import type { Terms } from '../model';
-import { ModuleWriter } from '../lang/module-writer';
 import { FallAwaited } from './fall-awaited';
 
 // Orsino's environment for a combatant (a dungeon's terrain: urban, forest, cave, desert), read from where it stands:

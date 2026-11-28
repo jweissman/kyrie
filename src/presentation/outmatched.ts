@@ -1,12 +1,9 @@
 import { PresentationResources } from '../ports/presentation-resources';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import type { Call, Objective, Predicate } from '../lang/module';
-import { World } from '../lang/world';
+import { type Call, type Objective, type Predicate, World, EntityIndex, ModuleWriter,
+  ObservationText } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import type { Screen } from '../ui/screen-types';
-import { EntityIndex } from '../lang/entity-index';
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
 import { Stakes } from '../ui/stakes';
 import { Companions } from './companions';
 import { DangerSense } from './danger-sense';

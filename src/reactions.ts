@@ -1,7 +1,7 @@
 import { AbilityUse } from './ability-use';
 import { Effects, type EffectContext } from './effects';
 import { Targeting } from './targeting';
-import type { ArenaAbility, Effect } from './lang/parse';
+import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter } from './model';
 
 // Orsino's reactions (AbilityHandler.performReactions): a creature's statuses may answer what a creature on the other

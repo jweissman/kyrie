@@ -1,9 +1,6 @@
-import { Spatial } from '../lang/spatial';
-import type { Entity } from '../lang/module';
-import type { World } from '../lang/world';
+import { Spatial, type Entity, type World, EntityIndex, ObservationText } from 'kyr-lang';
 import type { Plan, Screen } from './screen-types';
 import type { CompanyRecall } from '../presentation/company-recall';
-import { EntityIndex, ObservationText } from '../lang/index';
 import { KeptParts } from './kept-parts';
 
 type Cell = Plan['cells'][number];

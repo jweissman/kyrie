@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 
 // An adventure's own names are its own, whatever the shared rules come to name. Found by an architecture review:

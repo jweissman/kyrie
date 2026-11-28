@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // What a fight is fought under (a company's weariness) is the fight's, and goes with it (Battle.held): before, a weary
 // fight wrote the weariness onto whoever fought, for good, and the next weary fight added it again: "Invalid creature

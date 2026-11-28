@@ -5,7 +5,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // A place is told in full the first time the company comes to it; come back to, it is recalled by its first sentence,
 // and what is new in it is told under it (What Tessary Owes' W2, Low Water's 10: every return told as if for the first

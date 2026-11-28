@@ -1,7 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
+import { ModuleWriter, ObservationText } from 'kyr-lang';
 import { Engagement } from './engagement';
 
 // Who is warning the company off where it stands, and how long they will wait: the rest of this watch, however many

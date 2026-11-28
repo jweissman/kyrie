@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Placed } from '../support/placed';
 import { Canon } from '../../src/canon/canon';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { DeepCache } from '../../src/world/deep/deep-cache';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 import type { DeepLayout } from '../../src/world/deep/deep-layout';

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Environment } from '../src/campaign/environment';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ChoiceList, type Choice } from '../src/ui/choice-list';

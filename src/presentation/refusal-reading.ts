@@ -1,7 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Operator, Predicate } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
-import { EntityIndex } from '../lang/entity-index';
+import { type Operator, type Predicate, ModuleWriter, EntityIndex } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';

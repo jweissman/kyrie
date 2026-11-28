@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Change, Operator } from '../lang/module';
-import type { World } from '../lang/world';
+import type { Change, Operator, World } from 'kyr-lang';
 import { Treasure } from './treasure';
 import type { ItemCatalog } from '../item-catalog';
 

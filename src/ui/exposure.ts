@@ -1,6 +1,4 @@
-import type { World } from '../lang/world';
-import { ObservationText } from '../lang/observation-text';
-import { ModuleWriter } from '../lang/module-writer';
+import { type World, ObservationText, ModuleWriter } from 'kyr-lang';
 import { Waylaid } from './waylaid';
 
 // Where a night in the open costs something (the cold on a pass, after dark): the place, and what comes there. It is

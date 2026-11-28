@@ -4,8 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { KyrLint } from '../src/cli/kyr-lint';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 
 // Generated worlds are held to what an author's adventure is: they lint without an error. Linting them as the
 // architecture review asked of hazards found that a1's and wren's arcane symbols, an Orsino wonder, applied a focus

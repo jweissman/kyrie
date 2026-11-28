@@ -1,8 +1,6 @@
 import type { Campaign } from '../../src/campaign/campaign';
 import { Canon } from '../../src/canon/canon';
-import { EntityIndex } from '../../src/lang/index';
-import { ModuleWriter } from '../../src/lang/index';
-import { Spatial } from '../../src/lang/index';
+import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { EconomyMeasure } from '../economy-measure';
 import { NoviceCountry, type Country } from '../novice-country';
 

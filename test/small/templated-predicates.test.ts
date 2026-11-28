@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../../src/lang/module-parser';
-import { TemplatedPredicates } from '../../src/lang/templated-predicates';
+import { ModuleParser, TemplatedPredicates } from 'kyr-lang';
 
 // OR-121: who a topic is put to is parsed once with a stand-in, and the speaker put in its place. What comes back is
 // what parsing the text with the speaker written in gives, for an id of any shape an ident takes (a hyphen, a digit,

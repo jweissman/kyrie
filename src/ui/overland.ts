@@ -1,10 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
-import type { LandChart } from '../lang/module';
-import { ObservationText } from '../lang/observation-text';
+import { type LandChart, ObservationText, Spatial, WorldMemo } from 'kyr-lang';
 import { ActionTime } from '../campaign/action-time';
-import { Spatial } from '../lang/spatial';
 import { VisitedPlaces } from '../presentation/visited-places';
-import { WorldMemo } from '../lang/world-memo';
 import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';
 import type { WayInfo } from './passage-model';

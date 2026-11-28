@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 import { Countries } from '../src/world/countries';
 import { Foundings } from '../src/world/founding';

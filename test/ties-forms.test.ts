@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { KyrTemplates } from '../src/world/kyr-template';
 import { RegionTies } from '../src/world/region-ties';
 import type { Journey } from '../src/session/journey';

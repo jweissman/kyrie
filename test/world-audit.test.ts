@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { WorldAudit } from '../src/world/world-audit';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 import { PlacedSites } from '../src/world/placed-sites';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';

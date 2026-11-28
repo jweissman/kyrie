@@ -23,7 +23,9 @@ import { Glob } from 'bun';
 // (SchemaAsks) reads the world's reads and what is computed directly, as the operators do.
 // 1239 → 1237 on 28 November: the country's writers take the values they declare their Kyr as (ModuleSource) and the
 // parser's types from one door of their own (src/world/kyr-values.ts), not each from the language (AX-04).
-const kept = 1237;
+// 1237 → 0 on 28 November: every import from outside the language re-pointed at its entry, the package's name
+// kyr-lang, by one codemod (OR-2230); a file's imports of it merged into one.
+const kept = 0;
 class Deep {
   static count(): number {
     const roots = ['src/**/*.ts', 'web/**/*.{ts,tsx}', 'scripts/**/*.ts', 'test/**/*.ts', 'bin/**/*.ts'];

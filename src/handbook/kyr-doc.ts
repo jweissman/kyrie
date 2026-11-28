@@ -1,9 +1,7 @@
-import { ModuleParser } from '../lang/module-parser';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Module, Operator, Predicate } from '../lang/module';
+import { ModuleParser, ModuleWriter, type Module, type Operator, type Predicate,
+  type VocabularyContext } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Entry, Section } from './model';
-import type { VocabularyContext } from '../lang';
 
 export interface Declaration { kind: string; name: string; signature: string; comment: string[] }
 

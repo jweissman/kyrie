@@ -3,7 +3,7 @@ import { RunnerFind } from './support/runner-find';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The golden route's return beat for the drove life (Sprint 2, S2-5; mission-22/beat-map.md): cold play 4 freed Bran
 // at its twelfth line, and then the drove dropped out of the story, the landing knew nothing of it, and the road west

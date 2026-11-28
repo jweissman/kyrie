@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { CrossingRefused } from '../../src/campaign/crossing-refused';
 import { Crossing } from '../../src/campaign/crossing';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { CampaignLint } from '../../src/cli/campaign-lint';
 import { CrossingLint } from '../../src/cli/crossing-lint';
 

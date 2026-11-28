@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleCompiler, ModuleParser, ModuleWriter, World, type Change, type Operator } from '../../src/lang';
+import { ModuleCompiler, ModuleParser, ModuleWriter, World, type Change, type Operator } from 'kyr-lang';
 import { ActionSchemas } from '../../src/campaign/action-schemas';
 import { KeptGroundings } from '../../src/campaign/kept-groundings';
 import { Operators } from '../../src/campaign/operators';

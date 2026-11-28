@@ -1,5 +1,5 @@
 import { CanonRuntime } from '../../src/canon/canon-runtime';
-import type { Amount, Effect, Save } from '../../src/lang';
+import type { Amount, Effect, Save } from 'kyr-lang';
 
 // An effect printed as the sentence the effect language (src/lang/Abilities.ohm) reads, or why it cannot be: the field
 // or form the grammar has no word for. The printer is the census's instrument (OR-1098), not the product's: what it

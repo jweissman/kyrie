@@ -4,8 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 
 // Bringing home what a deep site's makers died for: the innkeeper who first told of it hears what the company
 // brought up, in the site's own words, and keeps it a night on the house. Found when a1's king-barrow was played to

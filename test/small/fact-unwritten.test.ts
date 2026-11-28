@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 // The campaign's tick first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
 import { CampaignTick } from '../../src/campaign/campaign-tick';
-import { ModuleParser, ModuleWriter, World } from '../../src/lang/index';
+import { ModuleParser, ModuleWriter, World } from 'kyr-lang';
 import { RuleWakes } from '../../src/campaign/rule-wakes';
 
 // A fact written to what it already is writes nothing (OR-1360), as a measure set to what it is writes nothing: a

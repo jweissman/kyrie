@@ -13,11 +13,9 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, World, type Change } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
-import { World } from '../src/lang/world';
 import type { Creature } from '../src/creature';
-import type { Change } from '../src/lang/module';
 import type { SessionCheckpoint } from '../src/session/play-session';
 
 // Level drain (the owner, 7 November): the touch of a wraith takes a level, as the old games' does, and it matters:

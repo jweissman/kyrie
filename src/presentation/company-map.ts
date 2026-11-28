@@ -1,6 +1,4 @@
-import { EntityIndex } from '../lang/entity-index';
-import { ModuleWriter } from '../lang/module-writer';
-import { Spatial } from '../lang/spatial';
+import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import type { Campaign } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';

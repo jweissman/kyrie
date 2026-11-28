@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { PlaySession } from '../src/session/play-session';
 import type { CreatureStore } from '../src/creature-store';
 

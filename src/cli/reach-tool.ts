@@ -6,7 +6,7 @@
 import { readdir } from 'node:fs/promises';
 import { Journey } from '../session/journey';
 import { Curious, type Reach } from '../autoplay/curious';
-import type { Module } from '../lang/module';
+import type { Module } from 'kyr-lang';
 import { Happened } from './happened';
 
 export interface Written { rooms: string[]; people: string[]; topics: string[]; acts: string[]; observations: string[] }

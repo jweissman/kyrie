@@ -1,6 +1,4 @@
-import type { Entity, Module } from '../lang/module';
-import { ModuleParser } from '../lang/module-parser';
-import type { VocabularyContext } from '../lang';
+import { type Entity, type Module, ModuleParser, type VocabularyContext } from 'kyr-lang';
 import type { BundleSource } from './bundle-source';
 
 // What the canon declares: the ids that are the world's (its manifest's globals), and each one's declaration.

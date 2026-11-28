@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { DangerSense } from '../src/presentation/danger-sense';
 
 // A fight that is not to the death, when its author says so (core.kyr: yields, breaks). Three village lads with their

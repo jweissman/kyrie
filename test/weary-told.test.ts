@@ -6,7 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
 // Weariness come on is told after what came of the action, not in the middle of it (A Winter in Carth's friction 14:

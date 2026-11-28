@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ComputedRelations } from '../src/lang/computed-relations';
-import type { Module } from '../src/lang/module';
+import { ComputedRelations, type Module } from 'kyr-lang';
 
 // Someone is within an area when they stand in a place of it, however deep; and a place is within an area it is, or
 // is a place of (the Grand Tour's 11: within(?room, collegium) had held of no room).

@@ -2,7 +2,7 @@ import type { BundleSource } from './bundle-source';
 import { NodeBundleSource } from './node-bundle-source';
 import { OverlayBundleSource } from './overlay-bundle-source';
 import type { CreatureGenerationContext } from '../content';
-import type { LandChart } from '../lang/module';
+import type { LandChart } from 'kyr-lang';
 import type { CalendarStart } from './calendar';
 
 // A campaign of one Kyr module and nothing else, on the shared rules (Mission 21, Phase 0: the smallest world that

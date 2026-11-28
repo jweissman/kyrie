@@ -7,7 +7,7 @@ import { Travel } from '../session/travel';
 import { Countries, type Country } from '../world/countries';
 import { WorldGrid } from '../world/world-grid';
 import { Borders, type Side } from '../world/land/borders';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { AutoplayRun, type Protagonist } from './run';
 import { AutoPlayer } from './player';
 import { Invariants } from './invariants';

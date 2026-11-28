@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { Wrayford, build, home } from './support/wrayford';
 
 // The Third Night, broad pass (doc/imbar/adventures/wrayford.md): the company's callings speak in the city, a lamp is

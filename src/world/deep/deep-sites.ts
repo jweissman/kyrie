@@ -1,6 +1,6 @@
 import type { Defense } from './woods-counsel';
 import { Canon } from '../../canon/canon';
-import { ItemNames } from '../../lang/item-names';
+import { ItemNames } from 'kyr-lang';
 import { DeepLayouts, type DeepLayout, type DeepLink, type DeepRoom } from './deep-layout';
 import { DeepMechanisms } from './deep-mechanisms';
 import { DeepKnown } from './deep-known';

@@ -3,11 +3,8 @@ import { PlaySession } from '../../src/session/play-session';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PassageModel } from '../../src/ui/passage-model';
-import { ObservationText } from '../../src/lang/observation-text';
-import { ModuleWriter } from '../../src/lang/module-writer';
-import { WorldReads } from '../../src/lang/world-reads';
+import { ObservationText, ModuleWriter, WorldReads, type Change } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
-import type { Change } from '../../src/lang/module';
 
 // The ways from a place are kept from one world to the next while nothing they read has been written (OR-91: the
 // whole open country's ways had been read again for every act). Kept, they must never be stale: a world that writes

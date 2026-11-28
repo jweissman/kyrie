@@ -40,17 +40,17 @@ export class LoadScales {
   }
   // A rule on facts alone: one module parsed and compiled, its actions grounded and tested. No campaign.
   private static async kernel(): Promise<void> {
-    const { ModuleParser } = await import('../src/lang/module-parser');
-    const { ModuleCompiler } = await import('../src/lang/module-compiler');
+    const { ModuleParser } = await import('kyr-lang');
+    const { ModuleCompiler } = await import('kyr-lang');
     const { ActionSchemas } = await import('../src/campaign/action-schemas');
-    const { World } = await import('../src/lang/world');
+    const { World } = await import('kyr-lang');
     const m = new ModuleCompiler().instantiate(ModuleParser.parse(roads), 'roads').module;
     const world = new World(m).apply(m.initial);
     if (!ActionSchemas.ground(m).some(a => world.test(a.requires))) { throw new Error('nothing to do'); }
   }
   // The rules every world loads (data/rules), parsed.
   private static async rules(): Promise<void> {
-    const { ModuleParser } = await import('../src/lang/module-parser');
+    const { ModuleParser } = await import('kyr-lang');
     for (const f of readdirSync('data/rules').filter(x => x.endsWith('.kyr'))) {
       ModuleParser.parse(readFileSync(`data/rules/${f}`, 'utf8'));
     }

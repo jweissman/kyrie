@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFind } from './support/runner-find';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The held drove's still-open answers (doc/design/drove-response-audit.md; CL-32), test/drove-answers' sibling: the
 // reeve, after a quiet settlement at the counter, says what she has heard to the one who did it, until told how; the

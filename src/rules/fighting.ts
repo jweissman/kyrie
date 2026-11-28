@@ -1,5 +1,5 @@
 import type { Modifiers } from './modifiers';
-import type { Effect } from '../lang/parse';
+import type { Effect } from 'kyr-lang';
 import { FantasyRules } from '../fantasy-rules';
 import { Defenses, type Defense, type Mitigated } from './defenses';
 

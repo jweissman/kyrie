@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Patience } from '../src/ui/patience';
 
 // One who warned the company off and has since fallen gives it no more minutes (round 5: a robbers' captain dead on

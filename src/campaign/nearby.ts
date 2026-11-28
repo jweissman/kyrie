@@ -1,6 +1,4 @@
-import type { World } from '../lang/world';
-import { ModuleWriter } from '../lang/module-writer';
-import { WorldReads } from '../lang/world-reads';
+import { type World, ModuleWriter, WorldReads } from 'kyr-lang';
 
 interface Near { near: Set<string>; beside: Set<string> }
 

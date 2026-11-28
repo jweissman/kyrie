@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
 // A world that remembers (Mission 16's Gate D): the free play came back down the north road from a Merrowdale seen

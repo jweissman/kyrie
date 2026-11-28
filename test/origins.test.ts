@@ -4,15 +4,13 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { Undertakings } from '../src/presentation/undertakings';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, type Change, type World } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Origins } from '../src/world/origins';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { SettlementWriter } from '../src/world/settlement-writer';
-import type { Change } from '../src/lang/module';
-import type { World } from '../src/lang/world';
 import type { CombatEvent } from '../src/model';
 import type { CreatureStore } from '../src/creature-store';
 

@@ -1,14 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleCompiler, ModuleWriter, Candidates, World, type Module } from 'kyr-lang';
 import { CampaignTick } from '../src/campaign/campaign-tick';
-import { Candidates } from '../src/lang/candidates';
-import { World } from '../src/lang/world';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import type { Module } from '../src/lang/module';
 
 // A question asked of what is not yet known has the answers asking it of each thing in turn would give: a negation
 // is not asked of nothing at all before what it reads is bound, and a variable asked of twice is one variable. Found

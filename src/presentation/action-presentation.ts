@@ -1,5 +1,5 @@
 import { ActionSchemas } from '../campaign/action-schemas';
-import type { Operator, ExitDefinition } from '../lang/module';
+import type { Operator, ExitDefinition } from 'kyr-lang';
 
 export interface PublicChoice {
   interaction?: 'inventory' | 'training' | 'spell' | 'door' | 'search';

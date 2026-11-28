@@ -1,5 +1,5 @@
 import type { ItemCatalog, ItemDefinition } from '../item-catalog';
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 import type { Names } from './known-names';
 
 // What a thing for sale is beside what its buyer has on in the same place (body, hand): armour that turns less than

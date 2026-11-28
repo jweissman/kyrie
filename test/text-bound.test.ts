@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
-import { Endings } from '../src/lang/endings';
+import { Endings } from 'kyr-lang';
 
 // Text with variables in it says what its condition bound (the architecture review's A17, from its probe
 // lang-compiler-gaps): "Ann counts 0 coins" was said when she had 7; an ending's closing page printed "?g leaves

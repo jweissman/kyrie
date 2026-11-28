@@ -1,6 +1,4 @@
-import type { Call, Operator, Predicate } from '../lang/module';
-import type { World } from '../lang/world';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Call, type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
 
 // Who must be with the actor for an action to be possible at all, read from its precondition (Mission 21: a campaign
 // of 1 292 actions, two in three a word with someone, grounded every one at every step, the speakers nearly all

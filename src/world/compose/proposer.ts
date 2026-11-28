@@ -1,6 +1,6 @@
 import type { DeemValue } from 'deem';
 import { Content } from '../../content';
-import { ModuleParser } from '../../lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import type { Ledger } from './ledger';
 import type { Kit, ProposalSpec, SlotSpec } from './kit';
 import type { Trace } from './trace';

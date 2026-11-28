@@ -4,8 +4,7 @@
 // and the time; and each change by what made it: the act itself (its CommandResolution), a rule (as CampaignTick's
 // witness saw it fire), someone's own act (the event's npc decisions), or not known.
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { World } from '../lang/world';
-import type { Change } from '../lang/module';
+import { World, type Change } from 'kyr-lang';
 import type { ReviewProvenance } from './review-provenance';
 import type { ReviewDelta as Delta, ReviewFrame, SourceRef } from './review-types';
 

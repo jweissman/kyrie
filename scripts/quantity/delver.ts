@@ -1,7 +1,7 @@
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner, type Said } from '../../src/cli/runner';
 import { RunnerOffer } from '../../src/cli/runner-offer';
-import { ModuleWriter, World } from '../../src/lang/index';
+import { ModuleWriter, World } from 'kyr-lang';
 import { PlaySession } from '../../src/session/play-session';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
 import { CreatureStore } from '../../src/creature-store';

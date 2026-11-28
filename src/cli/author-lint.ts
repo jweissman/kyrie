@@ -2,15 +2,12 @@ import { LocalObservations } from '../campaign/local-observations';
 import { ActionSchemas } from '../campaign/action-schemas';
 import { Sentences } from '../presentation/sentences';
 import { CampaignLint } from './campaign-lint';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Change, Module, Predicate } from '../lang/module';
+import { ModuleWriter, type Change, type Module, type Predicate, Situations, Consequence } from 'kyr-lang';
 import { LintSource } from './lint-source';
 
 // What an author would want to know of a campaign and is not told by its play (the Grand Tour's friction X06, X15 and
 // X17): a tame one's own greeting said on arrival, a first place with nothing said of it, a module that gives the
 // company nothing to grow by.
-import { Situations } from '../lang/situations';
-import { Consequence } from '../lang/consequence';
 
 export class AuthorLint {
   // What a whole adventure, one with an ending, should have: a first place said, and something to grow by.

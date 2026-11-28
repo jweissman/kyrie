@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 
 // AUT-20, from the Road's F10, Thrume's F2 and The House That Grows' 13: people who go about errands of their own were
 // moved by rules (a teleport, or a flag and an announcement); a Peaceable person was thought never to pursue; and a

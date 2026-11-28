@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { Glanced } from './support/glanced';
 import { MenuModel } from '../src/frame/menu-model';
 import { AtHand } from '../web/reader/stage/at-hand';

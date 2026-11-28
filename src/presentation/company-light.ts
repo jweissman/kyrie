@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { Screen } from '../ui/screen-types';
 import { CompanyRecall } from './company-recall';
 

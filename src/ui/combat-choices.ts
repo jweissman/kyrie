@@ -1,4 +1,4 @@
-import type { ArenaAbility } from '../lang/parse';
+import type { ArenaAbility } from 'kyr-lang';
 import type { Command } from '../model';
 import { Targeting } from '../targeting';
 import { Positions } from '../rules/positions';

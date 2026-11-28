@@ -1,4 +1,4 @@
-import type { Module, Predicate, Value } from '../lang/module';
+import type { Module, Predicate, Value } from 'kyr-lang';
 import type { CampaignDefinition } from './definition';
 
 type Compare = Extract<Predicate, { kind: 'compare' }>;

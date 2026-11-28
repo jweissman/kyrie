@@ -1,12 +1,9 @@
-import { Spatial } from '../lang/spatial';
-import type { Entity, Module } from '../lang/module';
-import type { World } from '../lang/world';
+import { Spatial, type Entity, type Module, type World, EntityIndex } from 'kyr-lang';
 import type { SpatialScene } from '../presentation/player-view';
 import type { Act, ExitRow, Passage, PlaceRef, Transition } from './screen-types';
 import { PassageModel } from './passage-model';
 import { ModuleCanon } from '../campaign/module-canon';
 import { Depth } from './depth';
-import { EntityIndex } from '../lang/entity-index';
 import { HexBoundary } from '../hex-boundary';
 
 export interface ExitActs { acts: Act[]; passage?: Passage; via?: string }

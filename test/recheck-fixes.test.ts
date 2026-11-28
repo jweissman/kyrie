@@ -3,7 +3,7 @@ import naming from '../data/generation/scenes/naming.json';
 import folk from '../data/generation/scenes/folk.json';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 import { WorldAssembler } from '../src/world/world-assembler';
 

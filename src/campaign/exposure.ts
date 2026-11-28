@@ -1,9 +1,7 @@
 import { Content } from '../content';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter, type World, type Change, type Module, type Operator, type ArenaAbility,
+  type Effect } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
-import type { World } from '../lang/world';
-import type { Change, Module, Operator } from '../lang/module';
-import type { ArenaAbility, Effect } from '../lang';
 import type { CombatEvent } from '../model';
 
 // An element let loose lets it loose in the place where it happens: a fire breath fills the room with fire, not just

@@ -16,7 +16,7 @@ import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { Canon } from '../canon/canon';
 import { batch } from '../arena';
 import { PlaySession, type Transcript } from '../session/play-session';
-import { ModuleParser } from '../lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { KyrLint } from './kyr-lint';
 import { Preview } from './preview';

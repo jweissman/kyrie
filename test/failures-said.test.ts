@@ -2,7 +2,7 @@ import { describe, expect, it, spyOn } from 'bun:test';
 import { CheckpointStore } from '../src/session/checkpoint-store';
 import { MemoryStorage } from './support/memory-storage';
 import { ActionSchemas } from '../src/campaign/action-schemas';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Message } from '../src/creation/protocol';
 import { SaveCodec } from '../web/engine/save-codec';

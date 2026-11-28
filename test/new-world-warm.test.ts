@@ -4,9 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Costs } from '../src/costs';
-import { ParseCache } from '../src/lang/parse-cache';
-import { KeptParses } from '../src/lang';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ParseCache, KeptParses, ModuleParser } from 'kyr-lang';
 
 // A new world started warm (AX-04: what a player gets; OR-144's Set out now): in a process that has started one
 // already, a world of a seed never drawn, its Kyr written new, through its first screen and what it tells. The

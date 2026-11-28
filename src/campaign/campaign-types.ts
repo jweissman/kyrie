@@ -4,7 +4,7 @@ import type { CommandResolution } from './command-resolution';
 import type { CampaignDefinition } from './definition';
 import type { Creature } from '../creature';
 import type { Fighter, CombatEvent } from '../model';
-import type { Module, WorldState } from '../lang/module';
+import type { Module, WorldState } from 'kyr-lang';
 import type { PendingAction } from './campaign-tick';
 
 // What a campaign is and leaves behind: its state, its save, and the record of each command.

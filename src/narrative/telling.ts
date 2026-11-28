@@ -8,9 +8,7 @@ import { Journeys } from './journeys';
 import { Days } from './days'; import { Answers } from './answers';
 import { NightSkies } from './night-skies';
 import { RuleWords } from './rule-words';
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
-import { EntityIndex } from '../lang/entity-index';
+import { ModuleWriter, ObservationText, EntityIndex } from 'kyr-lang';
 
 export type Voiced = NonNullable<CampaignEvent['voiced']>[number];
 // What the company is told of what a command made happen, in the voice tables' words: chosen for the moment, never

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Situations } from '../../src/lang/situations';
+import { Situations } from 'kyr-lang';
 import { WhyProcess } from '../../src/cli/why-process';
 
 // A Situation of Incidents (BRIEF §6; AU-55, OR-196): what a bounded scene is, said over the facts its declarations

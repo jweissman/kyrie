@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Outcome } from '../../src/presentation/outcome';
-import { ModuleCompiler, ModuleParser, ModuleWriter, type Module } from '../../src/lang';
+import { ModuleCompiler, ModuleParser, ModuleWriter, type Module } from 'kyr-lang';
 
 // `If` in an act's consequences (OR-1333's first slice; AU-57, the authors' most repeated ask: "No `If` in an
 // effect"): `If <condition>, <change>.` within On success or On failure, a guard on the change itself (Change.when),

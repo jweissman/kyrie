@@ -1,4 +1,4 @@
-import type { Call, Change, Module, Predicate } from '../lang/index';
+import type { Call, Change, Module, Predicate } from 'kyr-lang';
 
 type Action = Module['actions'][number];
 

@@ -4,7 +4,7 @@ import { Tactics } from '../tactics';
 import { Pressing } from '../pressing';
 import { FoeIntents } from '../foe-intents';
 import { ItemCatalog } from '../item-catalog';
-import { ItemNames } from '../lang/item-names';
+import { ItemNames } from 'kyr-lang';
 import { CombatChoices } from '../ui/combat-choices';
 import { CombatTelling } from '../ui/combat-telling';
 import { ChoiceList } from '../ui/choice-list';

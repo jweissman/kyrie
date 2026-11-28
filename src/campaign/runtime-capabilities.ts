@@ -1,4 +1,4 @@
-import type { Signature } from '../lang/module';
+import type { Signature } from 'kyr-lang';
 export class RuntimeCapabilities {
   static readonly signatures: Signature[] = [
     ...[

@@ -1,5 +1,5 @@
-import { VocabularyContext, type KindsMade, type LocalKindSpec, type LocalSpeciesSpec, type Vocabulary }
-  from '../lang/vocabulary';
+import { VocabularyContext, type KindsMade, type LocalKindSpec, type LocalSpeciesSpec,
+  type Vocabulary } from 'kyr-lang';
 import { LocalKinds, type LocalCatalog } from './local-catalog';
 import { Canon } from './canon';
 import { ItemCatalog } from '../item-catalog';

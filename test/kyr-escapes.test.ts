@@ -3,7 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
-import { StatementParser } from '../src/lang/statement-parser';
+import { StatementParser } from 'kyr-lang';
 
 // A Kyr string reads every escape its grammar allows (the architecture review's A25, from its probe lang-escapes):
 // "it\'s late" and "\{closed\}" would not read, so no author could write a brace that named nothing.

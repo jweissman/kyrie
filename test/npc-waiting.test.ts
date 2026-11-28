@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { Campaign } from '../src/campaign/campaign';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Someone who found no way to a goal after a long look tries again an hour later: a rule of the world, kept with the
 // campaign's own state, so the game goes the same continued or kept and opened again, looked at by the page or not,

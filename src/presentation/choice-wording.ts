@@ -1,12 +1,9 @@
-import { ModuleWriter } from '../lang/module-writer';
-import { EntityIndex } from '../lang/index';
+import { ModuleWriter, EntityIndex, ObservationText, type Call, type Module, type Predicate, type Value,
+  World } from 'kyr-lang';
 import { Knowing } from './knowing';
-import { ObservationText } from '../lang/observation-text';
 import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
 import type { Campaign } from '../campaign/campaign';
-import type { Call, Module, Predicate, Value } from '../lang/module';
-import { World } from '../lang/world';
 import { OutOf } from './out-of';
 import type { Operator } from '../campaign/planner';
 

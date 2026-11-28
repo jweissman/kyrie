@@ -1,12 +1,8 @@
-import { EntityIndex } from '../lang/entity-index';
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
-import type { World } from '../lang/world';
+import { EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex } from 'kyr-lang';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';
 import { VisitedPlaces } from './visited-places';
 import { Outcome } from './outcome';
-import { QueryIndex } from '../lang/query-index';
 
 // What the company knows, and how: seen with its own eyes, found in a source, read, or heard from someone; and when
 // it learned it.

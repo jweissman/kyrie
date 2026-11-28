@@ -10,7 +10,7 @@
 import type { PlaySession } from '../session/play-session';
 import type { CampaignEvent } from '../campaign/campaign';
 import { CampaignTick } from '../campaign/campaign-tick';
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 import { ScreenModel } from '../ui/screen-model';
 import { Runner, type Asked, type Said } from './runner';
 import { JourneyCapture, type Build } from './journey-capture';

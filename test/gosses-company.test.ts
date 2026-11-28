@@ -9,8 +9,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { Frontier } from '../src/world/frontier';
 import { GeneratedWorld } from './support/generated';
 import { News } from './support/news';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 
 // Gosse's Company (doc/adventures/gosses-company): each journey plays by the labels a player sees, from the steps in
 // test/fixtures/gosse, and checks what the world did. The city campaign starts at the Westgate road at eight in the

@@ -1,6 +1,4 @@
-import type { Entity, LandChart, Module } from './lang/module';
-import { EntityIndex } from './lang/entity-index';
-import { Spatial } from './lang/spatial';
+import { type Entity, type LandChart, type Module, EntityIndex, Spatial } from 'kyr-lang';
 
 // Which hex of its country's land a place stands at, and whether a way from one place to another crosses from one hex
 // to the next. One reading for the page, which leaves such a way to the map (see Passages), and for the campaign,

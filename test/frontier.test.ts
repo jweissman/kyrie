@@ -9,7 +9,7 @@ import { RegionLand } from '../src/world/region-land';
 import { GeneratedWorld } from './support/generated';
 import { News } from './support/news';
 import { Journey } from '../src/session/journey';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import recurrent from '../data/scenarios/recurrent.json';
 

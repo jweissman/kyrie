@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Deem } from 'deem';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
-import { KeptParses, ModuleParser, ParseCache, TextHash, VocabularyContext } from '../../src/lang/index';
+import { KeptParses, ModuleParser, ParseCache, TextHash, VocabularyContext } from 'kyr-lang';
 
 // What the process keeps of what it parsed holds each source once, where it is read, and never again as a key
 // (OR-1742: the parses' and the compiled modules' keys had been their texts, 8.6 million characters at an s0 start,

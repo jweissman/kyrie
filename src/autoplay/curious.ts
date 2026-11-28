@@ -1,5 +1,5 @@
 import { Journey, type Offered } from '../session/journey';
-import type { Operator } from '../lang/module';
+import type { Operator } from 'kyr-lang';
 
 // What a curious player came upon in an adventure, against what its author wrote (see Curious).
 export interface Reach {

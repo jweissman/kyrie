@@ -1,6 +1,5 @@
 import { Planner } from './planner';
-import type { Operator } from '../lang/module';
-import type { World } from '../lang/world';
+import type { Operator, World } from 'kyr-lang';
 import type { Operators } from './operators';
 import type { CampaignActor, CampaignDefinition, InstalledModule } from './definition';
 

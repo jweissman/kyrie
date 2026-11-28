@@ -9,7 +9,7 @@ import { PlaySession } from '../src/session/play-session';
 import { Tactics } from '../src/tactics';
 import { WorldAssembler } from '../src/world/world-assembler';
 import type { Campaign } from '../src/campaign/campaign';
-import type { Observation } from '../src/lang/module';
+import type { Observation } from 'kyr-lang';
 
 // Placement invariants (engine-pressure.md, section 6(b); PL-07's decision 4): of a1's hostile groups where real play
 // places them (an origin, one life: the undertown written for a company of one), every one a lone first-level warrior

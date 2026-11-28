@@ -3,10 +3,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import { Runner, type Said } from '../../src/cli/runner';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
-import { WorldReads } from '../../src/lang/world-reads';
-import type { World } from '../../src/lang/world';
-import { ModuleWriter } from '../../src/lang/module-writer';
-import type { Module } from '../../src/lang/module';
+import { WorldReads, type World, ModuleWriter, type Module } from 'kyr-lang';
 import { Nearby } from '../../src/campaign/nearby';
 import { LocalObservations } from '../../src/campaign/local-observations';
 

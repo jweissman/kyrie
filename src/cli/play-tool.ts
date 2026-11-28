@@ -30,7 +30,7 @@ import { Creation } from '../../web/engine/creation';
 import { CreationFlow } from '../creation/creation-flow';
 import type { Member } from '../creation/protocol';
 import { PlayParts } from './play-parts';
-import { Earned } from '../lang/index';
+import { Earned } from 'kyr-lang';
 import { Traces, type Came } from './traces';
 import type { Happened } from './happened';
 

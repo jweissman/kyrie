@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The last sea-gate's claim made by someone with a stake in it (ST-03; mission-22/story-sheets.md): cold play 5 wound
 // the gate shut at its 24th line, and the sawn pin's question had nobody to answer it. Played on from there: Ifan's

@@ -2,7 +2,7 @@ import type { BundleSource } from '../campaign/bundle-source';
 import { Composition, type Composed, type ManifestEntry } from './compose/composition';
 import { RegionRumours } from './region-rumours';
 import type { Region } from './region-writer';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 
 // What the kits' placements have made their own of the sites an inn's count tells of, and what the count says of
 // each (FH-24: an inn had named the hobs' hold as an old place, and no more, its count written with the country before

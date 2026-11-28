@@ -1,13 +1,9 @@
 import { RuleConstants } from '../ports/rule-constants';
 import { Expressions } from '../expressions';
 import { RandomStreams } from '../random-streams';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter, ItemNames, ObservationText, type Call, type Change, type World } from 'kyr-lang';
 import { Items } from './items';
-import { ItemNames } from '../lang/item-names';
 import { Effects } from '../effects';
-import { ObservationText } from '../lang/observation-text';
-import type { Call, Change } from '../lang/module';
-import type { World } from '../lang/world';
 import type { Creature } from '../creature';
 import type { CombatEvent } from '../model';
 import type { TickHost } from './campaign-tick';

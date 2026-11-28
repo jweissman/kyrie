@@ -1,6 +1,6 @@
 import { Operators } from '../../src/campaign/operators';
 import type { CampaignActor } from '../../src/campaign/definition';
-import { KeptReading, type Kept, type Module, type Operator, type World } from '../../src/lang';
+import { KeptReading, type Kept, type Module, type Operator, type World } from 'kyr-lang';
 
 // Research only: one query per actor, scoped to one immutable module and controller list.
 export class LegalQueryPrototype {

@@ -1,5 +1,5 @@
 import offices from '../../data/editorial/offices.json';
-import type { Entity } from '../lang/module';
+import type { Entity } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 import type { BundleSource } from '../campaign/bundle-source';
 import { WhySources } from './why-sources';

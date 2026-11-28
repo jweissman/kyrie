@@ -1,12 +1,10 @@
-import { ItemNames } from './lang/item-names';
+import { ItemNames, type Instance, ModuleWriter } from 'kyr-lang';
 import { Callings } from './ports/callings';
 import { Canon } from './canon/canon';
 import { ItemCatalog, type ItemDefinition } from './item-catalog';
 import { ItemTraits } from './campaign/item-traits';
 import type { Attribute, Creature } from './creature';
-import type { Instance } from './lang/module';
 import type { CampaignInstance } from './campaign/definition';
-import { ModuleWriter } from './lang/module-writer';
 
 export interface Overlay {
   role: 'background' | 'profession'; name: string;

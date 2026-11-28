@@ -6,9 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
-import { World } from '../src/lang/world';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { World, ModuleWriter, type Change } from 'kyr-lang';
 
 // Nobody dead says goodbye. Found by an independent review of the deployed game: the company was talking to Sergeant
 // Mawr at his toll when it attacked him, and with him dead the road still offered to talk to him and to take its leave,

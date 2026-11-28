@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
-import { ModuleWriter } from '../../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The stock opening (BRIEF §3.1; the owner, 23 November): a new life begun in the dark of an old adit above Porthalen,
 // the roof come down behind it, ahead of the drove road's own beginning (data/openings/adit, chosen at creation:

@@ -1,5 +1,5 @@
 import { Tiny } from './tiny';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Indicator } from '../../src/presentation/indicator';
 import { Emphasis } from '../../src/presentation/emphasis';
 import { TerminalSigns } from '../../src/cli/terminal-signs';

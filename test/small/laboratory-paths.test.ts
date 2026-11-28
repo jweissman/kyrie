@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Laboratory } from '../../scripts/laboratory';
 import { PlayTool } from '../../src/cli/play-tool';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The rats under the corn-store, two ways (M21's FF-04 and FF-06, in the laboratory): by force, the hasp wrenched
 // and the rats fought; by craft, the key asked for and the rats laid with ratsbane. Both are paid, and the merchant

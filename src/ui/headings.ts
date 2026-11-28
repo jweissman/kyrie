@@ -1,7 +1,7 @@
 import { AuthoredLand } from '../world/authored-land';
 import { Vantage } from '../world/vantage';
 import { LandModel } from './land-model';
-import type { Entity, Module } from '../lang/module';
+import type { Entity, Module } from 'kyr-lang';
 import type { ExitRow, PlaceRef } from './screen-types';
 
 // Which way a step across the open country goes (see RegionTracts): north-east into the next stretch, as the land is

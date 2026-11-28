@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Carriers } from '../src/ui/carriers';
 import { Runner, type Said } from '../src/cli/runner';
 

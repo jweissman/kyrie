@@ -6,7 +6,7 @@ import { DefenseTelling } from './defense-telling';
 import { Barks } from '../narrative/barks';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';
-import { ItemNames } from '../lang/item-names';
+import { ItemNames } from 'kyr-lang';
 
 // One exchange: what was told, the dice behind it, the round it fell in, and who acted (if anyone did); told as one
 // line of its actor's (the owner, 26 November, the combat experiment's legibility: "one line per actor, cause then

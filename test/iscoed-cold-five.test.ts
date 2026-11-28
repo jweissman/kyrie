@@ -3,8 +3,7 @@ import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { World } from '../src/lang/world';
+import { ModuleWriter, type World } from 'kyr-lang';
 import { BeforeRooms } from './support/before-rooms';
 import { AsMeant } from './support/as-meant';
 

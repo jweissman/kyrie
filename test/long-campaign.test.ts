@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { KyrLint } from '../src/cli/kyr-lint';
-import { Consequence } from '../src/lang';
+import { Consequence } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 
 const campaign = 'data/adventures/tallow/long-campaign.campaign.json';

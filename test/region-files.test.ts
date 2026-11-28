@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 
 // A generated country is written in several files, each read on its own, in order. Found measuring the browser:

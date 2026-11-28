@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Skies } from '../src/ui/skies';
-import type { World } from '../src/lang/world';
+import type { World } from 'kyr-lang';
 
 // The running head's weather is the sky of the country the company is in: a placed country's own storm, not the first
 // region's sunny morning (NAV-08); where a country has no sky of its own, the first region's.

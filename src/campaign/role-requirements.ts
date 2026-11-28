@@ -1,8 +1,5 @@
-import { ModuleParser } from '../lang/module-parser';
-import { ModuleCompiler } from '../lang/module-compiler';
-import type { Module, Predicate, Value } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
-import { World } from '../lang/world';
+import { ModuleParser, ModuleCompiler, type Module, type Predicate, type Value, ModuleWriter,
+  World } from 'kyr-lang';
 
 export interface RoleContract { type: string; conditions?: string[] }
 export interface BoundRole { role: string; entity: string; type: string; conditions: Predicate[] }

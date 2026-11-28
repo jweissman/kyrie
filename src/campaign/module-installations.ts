@@ -1,10 +1,8 @@
 import { LocalKinds } from '../canon/local-catalog';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { RoleRequirements } from './role-requirements';
-import { ModuleCompiler } from '../lang/module-compiler';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Instance, Module, Signature } from '../lang/module';
-import { World } from '../lang/world';
+import { ModuleCompiler, ModuleWriter, type Instance, type Module, type Signature, World, Discovery,
+  EngineOwned } from 'kyr-lang';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 import type { CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
 import { CreatureStore } from '../creature-store';
@@ -16,8 +14,6 @@ import { Progression } from './progression';
 import { Content } from '../content';
 import { InstalledInstance } from './installed-instance';
 import type { Creature } from '../creature';
-import { Discovery } from '../lang/discovery';
-import { EngineOwned } from '../lang/engine-owned';
 import { VenturingSurveys } from './venturing-surveys';
 
 export class ModuleInstallations {

@@ -10,11 +10,8 @@ import { Content } from '../content';
 import { FieldUse } from './field-use';
 import type { CreatureStore } from '../creature-store';
 import { Effects } from '../effects';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter, type Change, type Module, type ArenaAbility, World, Earned } from 'kyr-lang';
 import { Burden } from '../rules/burden';
-import type { Change, Module } from '../lang/module';
-import type { ArenaAbility } from '../lang/parse';
-import { World } from '../lang/world';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import { PartyCapabilities } from './party-capabilities';
@@ -23,7 +20,6 @@ import { Perks, type PerkContext } from '../rules/perks';
 import { Environment } from './environment';
 import { LevelDrain } from '../rules/level-drain';
 import { Conditions as ConditionSense } from '../ports/conditions';
-import { Earned } from '../lang/index';
 
 type Entity = Module['entities'][number];
 interface Declared {

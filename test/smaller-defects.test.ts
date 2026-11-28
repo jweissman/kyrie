@@ -11,8 +11,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { Membership } from '../src/campaign/membership';
 import { CreatureStore } from '../src/creature-store';
-import { ModuleParser } from '../src/lang/module-parser';
-import { World } from '../src/lang/world';
+import { ModuleParser, World } from 'kyr-lang';
 import { ModuleAssembly } from '../src/campaign/module-assembly';
 
 // The architecture review's A22, its smaller defects: a summon called after the oldest was sent away took the id of one

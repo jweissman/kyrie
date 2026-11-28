@@ -1,6 +1,4 @@
-import { World } from '../lang/world';
-import type { Module, WorldState } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { World, type Module, type WorldState, ModuleWriter } from 'kyr-lang';
 
 // A campaign's world as last committed, kept as itself. It is written into the campaign's state as its facts only when
 // the state is read whole (a save, the state, an install), not at every commit: Mission 15's profile found the list

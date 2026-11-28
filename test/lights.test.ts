@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // No one sets out without a light (a candle, which weighs nothing), and a light can be had where travellers are
 // kept: the cold evaluation's ranger went down into a pitch-dark barrow with none, then asked an herb-wife, an

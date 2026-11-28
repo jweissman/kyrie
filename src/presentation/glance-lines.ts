@@ -1,10 +1,7 @@
 import { Words } from './words';
 import { Sentences } from './sentences';
 import type { Campaign } from '../campaign/campaign';
-import type { Module, Observation } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
-import { EntityIndex } from '../lang/index';
-import { ObservationText } from '../lang/observation-text';
+import { type Module, type Observation, ModuleWriter, EntityIndex, ObservationText } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Screen, TargetRow } from '../ui/screen-types';
 import { Typography } from './typography';

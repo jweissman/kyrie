@@ -1,4 +1,4 @@
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 
 // What a fight is drawn from: who is in each group, and the creatures as they stand.
 interface Read {

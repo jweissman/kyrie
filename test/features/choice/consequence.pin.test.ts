@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { PlaySession } from '../../../src/session/play-session';
-import { ModuleWriter } from '../../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });

@@ -1,12 +1,9 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from '../ui/screen-types';
-import type { Entity, Objective, Operator } from '../lang/module';
+import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { Stakes } from '../ui/stakes';
 import { FictionalTime } from '../campaign/fictional-time';
-import { EntityIndex } from '../lang/entity-index';
-import { Spatial } from '../lang/spatial';
-import { ObservationText } from '../lang/observation-text';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
 import type { Promoted } from './glance-types';
 import { Stories } from './stories';

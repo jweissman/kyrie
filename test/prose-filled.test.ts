@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ProseLint } from '../src/presentation/prose-lint';
-import type { Module } from '../src/lang/module';
+import type { Module } from 'kyr-lang';
 
 // The prose lint over a world drawn fresh (doc/authoring/plain-prose.md; test/small/prose-lint reads the recorded
 // first hour): every narrated string of the module a generated country is written as, its templates filled with the

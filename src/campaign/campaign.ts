@@ -1,32 +1,30 @@
 import { RandomStreams } from '../random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
 import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution';
 import { Aftermath } from './aftermath'; import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
-import { ActionParts } from '../lang/action-parts'; import { Operators } from './operators'; import { Shelter } from './shelter';
+import { ActionParts, Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
+  type VocabularyContext, SemanticRecords } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
 import { FieldResolver } from './field-resolver'; import { Perceptions } from './perceptions'; import { Costs } from '../costs';
 import { ModuleBundle, type BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
 import { ModuleInstallations } from './module-installations'; import { CanonInstall } from './canon-install';
 import { CreatureFacts } from './creature-facts'; import { Progression } from './progression';
 import type { InstalledModule, CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
-import { Guards, KeptReading, ModuleCompiler, WorldReads } from '../lang';
-import { ModuleWriter } from '../lang/module-writer';
 import { CreatureStore } from '../creature-store'; import { HeldConditions } from './held-conditions';
-import { CommittedWorld } from './committed-world'; import { Endings } from '../lang/endings';
+import { CommittedWorld } from './committed-world';
 import { Projection } from './projection'; import { CampaignGrounding } from './campaign-grounding';
 import type { Creature } from '../creature'; import { Membership, type LiveCache } from './membership';
 import { CampaignPlan } from './campaign-plan'; import { Battle } from '../arena';
 import { LoadCache, type Assembly } from './load-cache'; import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
-import type { CombatEvent, Fighter } from '../model'; import type { Module } from '../lang/module';
-import { World } from '../lang/world'; import { Beside } from './beside'; import { Checks } from '../rules/checks';
+import type { CombatEvent, Fighter } from '../model';
+import { Beside } from './beside'; import { Checks } from '../rules/checks';
 import type { Operator } from './planner'; import { RuntimeCapabilities } from './runtime-capabilities';
 import { EngineDeclarations } from './engine-declarations'; import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { ActionTime } from './action-time'; import { Engagement } from './engagement';
-import type { VocabularyContext } from '../lang';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
-import { Crossing, type ExecutionContext } from './crossing'; import { SemanticRecords } from '../lang/semantic-record';
+import { Crossing, type ExecutionContext } from './crossing';
 import { SavedSchemas } from './saved-schemas'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
 export class Campaign implements WatchHost {
   private compiled: Module;

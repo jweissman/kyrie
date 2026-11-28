@@ -4,10 +4,8 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Tactics } from '../src/tactics';
-import { ItemNames } from '../src/lang/item-names';
+import { ItemNames, ModuleWriter, type Change } from 'kyr-lang';
 import { Voice } from '../src/narrative/voice';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
 
 // People and things as the company would speak of them, found playing thorn with a ranger. The widow who sits on her
 // step is "the woman in black" in every choice, as she is on the page, not a name nobody has told the company. A

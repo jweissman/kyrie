@@ -1,4 +1,4 @@
-import type { Module } from '../lang/index';
+import type { Module } from 'kyr-lang';
 import type { CampaignDefinition } from './definition';
 
 type Written = { definition?: CampaignDefinition; schemas?: 'actions' };

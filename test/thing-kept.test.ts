@@ -6,8 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { SceneModel } from '../src/ui/scene';
 import { Attending } from '../src/ui/attention';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 
 // What is looked at stays in view when nothing more can be done with it. Found by the follow-up independent review:
 // reading a dead camp's notebook took the page away from it, the notebook having nothing left to do. It is still

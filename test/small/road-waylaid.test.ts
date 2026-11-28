@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ModuleWriter } from '../../src/lang/module-writer';
-import type { World } from '../../src/lang/world';
+import { ModuleWriter, type World } from 'kyr-lang';
 
 // A way watched after dark says so before a camp is made on it, or the company goes onto it at night (CL-58): cold
 // play 7 camped on the road to Gatesend, Weary with one ration, and the hobs' waylay fell on the camp unannounced. It

@@ -1,4 +1,4 @@
-import { parseAbility, type Amount, type Area, type ArenaAbility } from '../lang/parse';
+import { parseAbility, type Amount, type Area, type ArenaAbility } from 'kyr-lang';
 import { Canon, type Family } from './canon';
 import { FantasyVerbs } from './fantasy-verbs';
 import { Amounts } from '../rules/amounts';

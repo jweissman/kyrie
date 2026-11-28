@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { KyrLint } from '../src/cli/kyr-lint';
-import { Consequence, Endings } from '../src/lang/index';
+import { Consequence, Endings } from 'kyr-lang';
 import steps from './fixtures/theemptyseat/journey.json';
 
 describe("The Empty Seat", () => {

@@ -8,7 +8,7 @@ import { QuantityCountry, type Read } from '../../scripts/quantity/country';
 import { QuantityLeads, type Led } from '../../scripts/quantity/leads';
 import { QuantityLadder, type Ladder } from '../../scripts/quantity/ladder';
 import type { Campaign } from '../../src/campaign/campaign';
-import type { Predicate } from '../../src/lang/module';
+import type { Predicate } from 'kyr-lang';
 
 // The quantity gate's wiring (scripts/quantity, doc/architecture/quantity.md), on one fixed reading: each measure
 // worked out from it as said, a band held on every seed's value, a ratchet only the right way, and the baseline

@@ -4,10 +4,9 @@ import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Message } from '../src/creation/protocol';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, World } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
-import { World } from '../src/lang/world';
 import { SaveCodec } from '../web/engine/save-codec';
 
 // The worker plays one game at a time, and one command at a time in it (the architecture review's A2, from its

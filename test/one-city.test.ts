@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Campaign } from '../src/campaign/campaign';
-import { Spatial } from '../src/lang/spatial';
+import { Spatial, ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
 import { ProvincePlay } from './support/province-play';
 import { readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';

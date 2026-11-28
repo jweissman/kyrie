@@ -1,5 +1,5 @@
 import type { Act, Screen, TargetRow } from '../ui/screen-types';
-import type { Operator } from '../lang/module';
+import type { Operator } from 'kyr-lang';
 import type { Row } from './doable';
 
 // An engagement, as the engine's state (OR-163; the owner, 17 November and 20 November late: with a live threat the

@@ -1,5 +1,5 @@
 import type { Journey } from '../session/journey';
-import type { Module } from '../lang/module';
+import type { Module } from 'kyr-lang';
 
 // What of an adventure's own never happened across some plays of it (its journeys, a curious player's, its kept
 // traces): the rules and events that say something and were never told, the endings never reached, the milestones

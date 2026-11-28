@@ -1,6 +1,6 @@
 import type { CreatureGenerationContext } from '../content';
 import type { BoundRole } from './role-requirements';
-import type { Instance, Operator, Predicate } from '../lang/module';
+import type { Instance, Operator, Predicate } from 'kyr-lang';
 
 export interface CampaignGoal {
   id: string; when: Predicate; target: Predicate; priority: number; urgent?: { when: Predicate; priority: number };

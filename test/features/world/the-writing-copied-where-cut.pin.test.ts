@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
-import { ModuleWriter, type Change } from '../../../src/lang/index';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { DeepPurposes } from '../../../src/world/deep/deep-purposes';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The writing copied where it is cut (cold

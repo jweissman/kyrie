@@ -2,8 +2,7 @@ import { RunnerFind } from './support/runner-find';
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 
 // One preparation that changes the descent (Sprint 2, S2-4; mission-22/beat-map.md: the warrior's preparation changed

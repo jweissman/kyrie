@@ -1,11 +1,8 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Call, Operator } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Call, type Operator, ModuleWriter, ObservationText, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { PlayerRevision } from './player-revision';
-import { ObservationText } from '../lang/observation-text';
-import type { World } from '../lang/world';
 
 // The knowledge boundary's one door (OR-527; platform-separation.md, the trust thread, point 3, adopted by the owner on
 // 25 November): what the company knows and perceives, derived from the authoritative state here and nowhere else in

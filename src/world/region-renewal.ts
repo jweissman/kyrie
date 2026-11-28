@@ -1,6 +1,6 @@
 import { Draw } from './land/draw';
 import { WrittenKyr } from './written-kyr';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 import { RegionEcology } from './region-ecology';
 import type { WorkPlan } from './history/work-plans';
 import type { Region, Site } from './region-writer';

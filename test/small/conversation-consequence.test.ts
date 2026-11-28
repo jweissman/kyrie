@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Consequence } from '../../src/lang/index';
+import { Consequence } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 const hall = `

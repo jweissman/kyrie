@@ -8,11 +8,9 @@
 import { PlayTool } from './play-tool';
 import { WhyTool } from './why-tool';
 import { ActionSchemas } from '../campaign/action-schemas';
-import { ModuleWriter } from '../lang/module-writer';
-import { World } from '../lang/world';
+import { ModuleWriter, World, type Operator, type Predicate, type Query, type Value } from 'kyr-lang';
 import { PlayerFrame, type FrameRows } from '../presentation/player-frame';
 import type { Campaign } from '../campaign/campaign';
-import type { Operator, Predicate, Query, Value } from '../lang/module';
 
 type Binding = Record<string, string>;
 // A binding of an action not on offer, by the name it would have, and the conditions it fails.

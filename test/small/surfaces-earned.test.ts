@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Earned, ModuleWriter, type Surface } from '../../src/lang/index';
+import { Earned, ModuleWriter, type Surface } from 'kyr-lang';
 import { TerminalMenus } from '../../src/cli/terminal-menus';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Act } from '../../web/reader/stage/act';

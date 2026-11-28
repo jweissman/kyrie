@@ -1,6 +1,5 @@
-import type { World } from '../lang/world';
-import type { Call, Module, Predicate, Value, WorldRule } from '../lang/module';
-import { ObservationText } from '../lang/observation-text';
+import { type World, type Call, type Module, type Predicate, type Value, type WorldRule,
+  ObservationText } from 'kyr-lang';
 
 // A way watched after dark, read from the rule that falls on whoever is there: one that sets a band on the company
 // where it stands on a way at night (the hobs' waylay: at(party, road) and dark() and fortune(raiders, road) <= 4; a

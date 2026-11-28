@@ -18,7 +18,7 @@ import { Journey } from '../src/session/journey';
 import { Placed } from '../test/support/placed';
 import { MapPlay } from '../test/support/map-play';
 import { WorldAssembler } from '../src/world/world-assembler';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 class HoweWeek {
   constructor(private readonly j: Journey, private readonly bind: Record<string, string>) {}

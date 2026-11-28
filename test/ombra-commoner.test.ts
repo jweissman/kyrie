@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Ombra } from './support/ombra';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 
 // A Trade of One's Own (data/adventures/book-of-faces/commoner.kyr): the Ferry, the Lamp and the Chandler's stall,
 // three beats each and a mask; then the Trades' procession at the Drawing. A check's die depends on seed and history,

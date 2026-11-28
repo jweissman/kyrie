@@ -1,4 +1,4 @@
-import type { Operator } from '../lang/module';
+import type { Operator } from 'kyr-lang';
 
 // The one an action's success sets on whoever does it (a challenge to single combat sets the knight on the one who
 // calls it out): the fight the action begins by the company's own choice, if it begins one.

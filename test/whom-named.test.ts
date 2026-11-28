@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Glanced } from './support/glanced';
 import { Undertakings } from '../src/presentation/undertakings';
 import { SceneModel } from '../src/ui/scene';

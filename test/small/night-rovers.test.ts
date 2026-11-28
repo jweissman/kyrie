@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionRovers } from '../../src/world/region-rovers';
 import { RegionTracts } from '../../src/world/region-tracts';
-import { ModuleSource } from '../../src/lang';
+import { ModuleSource } from 'kyr-lang';
 
 // Danger at night, a little (OR-1235; the owner, 26 November, as AGENTS.md has it: "danger is genuine; roads carry a
 // little"): every country with rovers has one band besides its footpads that goes about by night (a pack, or the

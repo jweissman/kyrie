@@ -9,7 +9,7 @@ import { Expressions } from '../src/expressions';
 import { ModifierSet } from '../src/rules/modifiers';
 import { Canon } from '../src/canon/canon';
 import { Fighting } from '../src/rules/fighting';
-import type { Effect } from '../src/lang/parse';
+import type { Effect } from 'kyr-lang';
 
 // Dice wherever a number is wanted (the SRD adaptation briefing, §1). Hit Dice are an Amount like an effect's harm;
 // their mean is worked out from the expression (never sampled), and listed rounded down as the SRD prints it; a kind

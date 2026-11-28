@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { resolve } from 'node:path';
 import { KyrLint } from '../src/cli/kyr-lint';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 
 // What the engine reads of a world by name (ModuleWriter.call('dark'), world.related('connects')) is its contract
 // with the shared rules: the architecture review's H3 found the rule library to be the engine's hidden ABI. Each name

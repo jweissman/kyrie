@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../../src/lang/module-parser';
-import { ModuleCompiler } from '../../src/lang/module-compiler';
+import { ModuleParser, ModuleCompiler, type Module } from 'kyr-lang';
 import { RuntimeCapabilities } from '../../src/campaign/runtime-capabilities';
-import type { Module } from '../../src/lang/module';
 
 // An action, a rule or an observation checked once is passed again only where every lookup its check made answers the
 // same (AX-04's validator split; CheckedActions): the same objects, checked in a module where they hold, and then in

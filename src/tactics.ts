@@ -8,7 +8,7 @@ import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
 import { Quarry } from './quarry';
 import { Expressions } from './expressions';
-import type { Amount, ArenaAbility } from './lang/parse';
+import type { Amount, ArenaAbility } from 'kyr-lang';
 import { Positions } from './rules/positions';
 
 // The automatic controller's choice: score each legal command, take the best. Ties are broken explicitly, never by

@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // What a raiders' hold speaks of (the smoke going up the cavern's roof as if it had somewhere to go) is a thing to
 // look at closely, and looking finds the back way, as searching does (PT-08: it was found only by "Search here").

@@ -8,8 +8,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleParser } from '../src/lang/module-parser';
-import type { Person } from '../src/lang/module';
+import { ModuleParser, type Person } from 'kyr-lang';
 
 class Party {
   static readonly river = 'test/fixtures/march/serewater-march.campaign.json';

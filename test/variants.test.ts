@@ -1,7 +1,6 @@
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 import { Content } from '../src/content';
 import { CreatureVariants } from '../src/creature-variants';
 import { RegionEcology } from '../src/world/region-ecology';

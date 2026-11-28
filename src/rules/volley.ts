@@ -1,4 +1,4 @@
-import type { Effect } from '../lang/parse';
+import type { Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
 
 // A harm with a count aimed at one chosen foe is a volley (Magic Missile: rules/magic-missile.md): so many separate

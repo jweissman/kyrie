@@ -1,7 +1,7 @@
 import { Content } from '../content';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { SpellSchools } from '../presentation/spell-schools';
-import type { ArenaAbility } from '../lang/parse';
+import type { ArenaAbility } from 'kyr-lang';
 import type { MemberRow } from './screen-types';
 
 // A member's techniques and spells as the company's book shows them: what each does at their level, what it costs,

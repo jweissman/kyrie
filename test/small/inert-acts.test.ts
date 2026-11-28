@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Tiny } from '../support/tiny';
 import { InertCensus } from '../support/inert-census';
-import { Consequence } from '../../src/lang/consequence';
+import { Consequence } from 'kyr-lang';
 import { CampaignLint } from '../../src/cli/campaign-lint';
 import { AuthorLint } from '../../src/cli/author-lint';
 

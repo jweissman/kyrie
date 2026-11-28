@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { Endings } from '../src/lang/endings';
+import { Endings } from 'kyr-lang';
 import { Campaign } from '../src/campaign/campaign';
 
 // An ending an author writes closes the book (Thrume F12, The Patient Star's 28, the Road's F19 and F23): reached

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Diagnostics } from '../src/lang/diagnostics';
-import { ModuleParser } from '../src/lang/module-parser';
+import { Diagnostics, ModuleParser } from 'kyr-lang';
 
 // A parse error says what was being written and what went wrong with it, not the thirty declarations that could have
 // come next (Quittance's friction 20 and A05).

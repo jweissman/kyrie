@@ -7,9 +7,7 @@
 //   bun scripts/economy-measure.ts [--seeds a1,b2,…] [--out doc/history/missions/18/economy]
 import { writeFileSync } from 'node:fs';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
-import type { World } from '../src/lang/world';
+import { ModuleWriter, type Change, type World } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 import { PlaySession } from '../src/session/play-session';
 import { WorldAssembler } from '../src/world/world-assembler';

@@ -1,4 +1,4 @@
-import type { Call, Change, Operator, Predicate } from '../lang/module';
+import type { Call, Change, Operator, Predicate } from 'kyr-lang';
 
 // The ways of one choice (OR-242): acts each of which, done, rules the other out, as the author writes a decision in
 // Kyr. Each asserts what the other's requirement says must not hold (letting Ifan's boat through asserts letThrough,

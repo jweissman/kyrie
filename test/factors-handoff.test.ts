@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Journey } from '../src/session/journey';
 import { Frontier } from '../src/world/frontier';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
 // An authored -> generated -> persistent -> authored handoff (doc/imbar/04-authorability.md). The Long Man's

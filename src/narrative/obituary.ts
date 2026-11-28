@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ObservationText } from '../lang/observation-text';
+import { ObservationText, Endings } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import type { CombatEvent } from '../model';
 import { Content } from '../content';
@@ -9,7 +9,6 @@ import { BandNames } from './band-names';
 import { Provocation } from '../campaign/provocation';
 import { CombatProjection } from '../combat-projection';
 import type { Memorial } from '../memorial';
-import { Endings } from '../lang/endings';
 import { BlowWeight } from '../blows/blow-weight';
 
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;

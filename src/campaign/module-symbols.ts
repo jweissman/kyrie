@@ -1,11 +1,8 @@
 import { SymbolTable, type SymbolDeclaration, type SymbolImport, type SymbolInstallation, type SymbolSource,
-  type VocabularyContext }
-  from '../lang/index';
-import type { SourceFile, FileSource } from '../lang';
+  type VocabularyContext, type SourceFile, type FileSource, type Module } from 'kyr-lang';
 import { ModuleExports, type ExportEntry } from './module-exports';
 import type { InstalledModule } from './definition';
 import type { ModuleDraft } from './module-namespace';
-import type { Module } from '../lang';
 import type { BundleSource } from './bundle-source';
 
 type Unit = SymbolInstallation['modules'][number];

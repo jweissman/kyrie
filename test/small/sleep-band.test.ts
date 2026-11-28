@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../../src/session/play-session';
 import type { CreatureGenerationContext } from '../../src/content';
 import { Laboratory } from '../../scripts/laboratory';

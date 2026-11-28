@@ -1,5 +1,5 @@
 import { Amounts } from './amounts';
-import type { Amount } from '../lang/parse';
+import type { Amount } from 'kyr-lang';
 import type { Expressions } from '../expressions';
 
 // How long what an effect lays lasts (srd-proving-cases.md case 44): a number of turns, or an expression its

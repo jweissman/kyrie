@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ObservationText } from '../lang/observation-text';
+import { ObservationText } from 'kyr-lang';
 import type { VoiceLine } from './voice';
 
 // How the narrator chooses among lines that fit a moment, and names those it speaks of.

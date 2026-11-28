@@ -2,9 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { FictionalTime } from '../src/campaign/fictional-time';
 import { ClockShift } from '../src/campaign/clock-shift';
-import type { Change, Module, Predicate } from '../src/lang/module';
+import { type Change, type Module, type Predicate, ModuleWriter } from 'kyr-lang';
 import type { CampaignDefinition } from '../src/campaign/definition';
-import { ModuleWriter } from '../src/lang/module-writer';
 
 // The Liberty of the Ice's 6 (ICE-06): the day turns at midnight, and the small hours belong to the night before, so
 // "the second night" written as the third day's small hours was the third. nightCount(clock) counts the night that

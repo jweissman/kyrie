@@ -3,8 +3,7 @@ import religion from '../../data/catalog/religion.json';
 import type { Section } from './model';
 import { Counted } from '../counted';
 import making from '../../data/rules/making.kyr' with { type: 'text' };
-import { ModuleParser } from '../lang/module-parser';
-import type { VocabularyContext } from '../lang';
+import { ModuleParser, type VocabularyContext } from 'kyr-lang';
 import type { CanonItemReader } from './catalog';
 
 interface Art { epithet: string; plans: string[]; craft: string; belief: string; fates: string[]; said?: string[] }

@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex } from '../lang/entity-index';
-import { ObservationText } from '../lang/observation-text';
+import { EntityIndex, ObservationText } from 'kyr-lang';
 
 // What a screen's parts ask of the names they word their rows with: an id's name, or nothing for an id no entity has.
 export interface Names { get(id: string): string | undefined }

@@ -4,7 +4,7 @@ import { Effects, type EffectContext } from '../../src/effects';
 import { Targeting } from '../../src/targeting';
 import { Spellcasting } from '../../src/rules/spellcasting';
 import { Amounts } from '../../src/rules/amounts';
-import type { ArenaAbility, Effect } from '../../src/lang/index';
+import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter } from '../../src/model';
 
 export interface EnergyRecipe {

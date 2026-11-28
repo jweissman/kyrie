@@ -1,4 +1,4 @@
-import type { Entity, Module } from '../../lang/module';
+import type { Entity, Module } from 'kyr-lang';
 import type { Ledger, Provenance } from './ledger';
 import { MinHeap } from '../land/min-heap';
 import { ExportedPairs } from './exported-pairs';

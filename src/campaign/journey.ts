@@ -1,9 +1,5 @@
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
-import type { Change, Module, Operator } from '../lang/module';
-import { Reads } from '../lang/index';
+import { ModuleWriter, ObservationText, type Change, type Module, type Operator, Reads, type World } from 'kyr-lang';
 import { QuietWatches } from './quiet-watches';
-import type { World } from '../lang/world';
 
 // effects: what the command does besides moving the company (the ice a risk breaks), by which the way is judged.
 // risked: what a risk taken on the way dared, which does not turn back the company that dared it.

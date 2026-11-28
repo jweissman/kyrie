@@ -1,5 +1,5 @@
 import { Effects, type EffectContext } from '../effects';
-import type { ArenaAbility } from '../lang/parse';
+import type { ArenaAbility } from 'kyr-lang';
 import type { Fighter } from '../model';
 import { Perks } from './perks';
 import { Overlays } from '../overlays';

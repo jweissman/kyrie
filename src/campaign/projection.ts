@@ -4,7 +4,7 @@ import { QuietWatches } from './quiet-watches';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CreatureStore } from '../creature-store';
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 
 interface Scan { world: World; store: CreatureStore; records: boolean; places: boolean; all: boolean;
   touched: Set<string | undefined>; moved: Set<string | undefined>; references: Map<string, string> }

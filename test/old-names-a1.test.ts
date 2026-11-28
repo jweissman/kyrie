@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
-import { ObservationText } from '../src/lang/observation-text';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ObservationText, ModuleWriter } from 'kyr-lang';
 
 // The starting country as play begins in it (a1, as the browser draws it: an origin and one life): its old places are
 // called by their names in Common (Moonwatch), as the census says of the written country (test/old-names), and once

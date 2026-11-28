@@ -3,8 +3,7 @@
 // must be clean; legacy campaigns are reported so the migration can be measured, not hidden.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { ModuleParser } from '../lang/module-parser';
-import { SymbolTable } from '../lang/index';
+import { ModuleParser, SymbolTable, type Module, EngineOwned } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { PlaySession } from '../session/play-session';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
@@ -12,8 +11,6 @@ import type { BundleSource } from '../campaign/bundle-source';
 import { CampaignLint } from './campaign-lint';
 import { AuthorLint } from './author-lint';
 import { AdventureNames } from './adventure-names';
-import type { Module } from '../lang/module';
-import { EngineOwned } from '../lang/engine-owned';
 import { ExportRoles } from './export-roles';
 import { LintSource } from './lint-source';
 import { OfficeLint } from './office-lint';

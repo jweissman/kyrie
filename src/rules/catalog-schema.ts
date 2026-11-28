@@ -1,4 +1,4 @@
-import type { Area, Effect } from '../lang/parse';
+import type { Area, Effect } from 'kyr-lang';
 import type { Modifiers } from './modifiers';
 import type { Defense } from './defenses';
 export type { Modifiers } from './modifiers';

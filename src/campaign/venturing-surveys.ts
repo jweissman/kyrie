@@ -1,4 +1,4 @@
-import { ModuleWriter, type Change, type Module, type World } from '../lang/index';
+import { ModuleWriter, type Change, type Module, type World } from 'kyr-lang';
 
 // Surveys are records of actual finds, not a second quest interpreter. New installations extend the same
 // knowledge, route and objective contracts as authored adventures; no stock of prewritten quests is consumed.

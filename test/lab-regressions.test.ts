@@ -6,7 +6,7 @@ import { Atlases } from '../src/world/land/atlas';
 import { RandomStreams } from '../src/random-streams';
 import { WorldGrid } from '../src/world/world-grid';
 import type { Region } from '../src/world/region-writer';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { Borders } from '../src/world/land/borders';
 import { Terrain } from '../src/world/land/terrain';

@@ -1,4 +1,4 @@
-import { EntityIndex, ModuleWriter, type World } from '../lang/index';
+import { EntityIndex, ModuleWriter, type World } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
 import { KeptParts } from './kept-parts';
 

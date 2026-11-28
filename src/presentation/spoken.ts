@@ -1,7 +1,6 @@
 import { Sentences } from './sentences';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { ObservationText } from '../lang/observation-text';
-import type { Operator } from '../lang/module';
+import { ObservationText, type Operator } from 'kyr-lang';
 import type { ActionFeedback } from './action-feedback';
 import { Words } from './words';
 

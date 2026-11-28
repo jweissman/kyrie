@@ -11,7 +11,7 @@ import { Canon } from '../canon/canon';
 import { Content } from '../content';
 import type { Campaign } from '../campaign/campaign';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { DangerSense, type Danger } from '../presentation/danger-sense';
 import { PlaySession } from '../session/play-session';
 

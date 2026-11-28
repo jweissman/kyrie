@@ -8,8 +8,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Spoken } from '../src/presentation/spoken';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 
 // The narrator chooses what to tell. What someone says when asked is said in their words, where they say it; the sky
 // is told when the company comes out under it, not at every step under the same sky, and never under a roof as if it

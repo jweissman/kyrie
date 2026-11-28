@@ -5,7 +5,7 @@ import { Content } from '../content';
 import { Deem } from 'deem';
 import { Canon } from '../canon/canon';
 import { FantasyRules } from '../fantasy-rules';
-import type { Amount, Area, ArenaAbility, Effect, Save, Target } from '../lang/parse';
+import type { Amount, Area, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
 import { Positions } from '../rules/positions';
 import type { Modifiers } from '../rules/modifiers';
 

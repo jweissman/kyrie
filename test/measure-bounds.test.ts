@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
-import { World } from '../src/lang/world';
+import { ModuleParser, ModuleWriter, World } from 'kyr-lang';
 
 // A measure that cannot pass its most (Low Water's 7, the circus's 9 and its README: fondness, a tally, a larder kept
 // under a ceiling by hand), and arithmetic with a quotient, the less and the greater of two (AUT-05).

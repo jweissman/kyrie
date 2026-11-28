@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 
 // A thing of a module's own that is worn (the item audit, 6 November: a module's kind could be like the catalog's

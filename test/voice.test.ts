@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Voice } from '../src/narrative/voice';
 import { VoiceReview } from '../src/narrative/voice-review';
 import type { CampaignEvent } from '../src/campaign/campaign-types';

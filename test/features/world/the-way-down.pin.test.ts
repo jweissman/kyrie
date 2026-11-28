@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
-import { ModuleWriter } from '../../../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 import { DeepShortcuts } from '../../../src/world/deep/deep-shortcuts';
 import { DeepPurposes } from '../../../src/world/deep/deep-purposes';
 import { DeepLayouts, type DeepLayout, type DeepLevel } from '../../../src/world/deep/deep-layout';

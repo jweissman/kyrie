@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import type { Change } from '../src/lang/module';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { type Change, ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 
 // ADV-05: The Patient Star placed in a world had told the company that came in of its own protagonist's threads: "your

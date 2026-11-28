@@ -1,4 +1,4 @@
-import { VoiceWords } from '../../lang/index';
+import { VoiceWords } from 'kyr-lang';
 import { Overlays } from '../../overlays';
 import { Canon } from '../../canon/canon';
 import { RegionGrowth } from '../region-growth';

@@ -1,6 +1,4 @@
-import type { Call, Module, Predicate } from '../lang/module';
-import type { World } from '../lang/world';
-import { EngineOwned } from '../lang/engine-owned';
+import { type Call, type Module, type Predicate, type World, EngineOwned } from 'kyr-lang';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 

@@ -1,4 +1,4 @@
-import type { Module, Operator } from '../lang/module';
+import type { Module, Operator } from 'kyr-lang';
 
 // Someone who tells of something in their own words is not also asked about it in the shared words (the owner, 3
 // November: the circus could be asked about two ways at once, "Ask Cyril about Wapshott's Circus" beside Cyril's own

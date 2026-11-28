@@ -4,7 +4,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { Beside } from '../src/campaign/beside';
 import type { Campaign } from '../src/campaign/campaign';
-import { KeptReading } from '../src/lang';
+import { KeptReading } from 'kyr-lang';
 import { Guarded } from '../src/presentation/guarded';
 import { Gauntlet } from './support/gauntlet';
 import { AsMeant } from './support/as-meant';

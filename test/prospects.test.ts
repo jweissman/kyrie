@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Prospects } from '../src/presentation/prospects';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // What could come of an act a few decisions on (the forward-design record's third prototype): a good turn to a thrown
 // knight opens his gate, and his hall holds the family plate. Found through hypothetical worlds, nothing committed;

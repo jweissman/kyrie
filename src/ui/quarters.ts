@@ -1,8 +1,5 @@
-import type { Entity } from '../lang/module';
-import type { World } from '../lang/world';
+import { type Entity, type World, Spatial, ObservationText } from 'kyr-lang';
 import table from '../../data/generation/town/quarters.json';
-import { Spatial } from '../lang/spatial';
-import { ObservationText } from '../lang/observation-text';
 import { KeptParts } from './kept-parts';
 
 // One quarter of the town the company is in (see RegionQuarters): its name, the place it is walked to, the places in

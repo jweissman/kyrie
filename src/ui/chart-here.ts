@@ -1,4 +1,4 @@
-import type { Entity, Module } from '../lang';
+import type { Entity, Module } from 'kyr-lang';
 import type { LandModel } from './land-model';
 import type { Chart, RegionChart } from './screen-types';
 

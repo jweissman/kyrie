@@ -7,7 +7,7 @@ import { basename, join } from 'node:path';
 import { PlaySession, type Transcript } from '../session/play-session';
 import { DrawnWorld } from '../world/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Where a play came to.
 export interface Came { at: string; watch: number; told: string }

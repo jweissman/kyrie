@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { Content } from '../src/content';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';

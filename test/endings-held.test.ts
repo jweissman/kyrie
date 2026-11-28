@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { Endings } from '../src/lang/endings';
-import { ModuleParser } from '../src/lang/module-parser';
-import { EndingOrder } from '../src/lang/ending-order';
+import { Endings, ModuleParser, EndingOrder } from 'kyr-lang';
 
 // The Grand Tour's friction 4 (GTR-04): endings are tried in the order they are written, and the first that holds is
 // reached. An accomplice whose hill crushed the Whelm was given the Second Whelming's ending, written first, and not

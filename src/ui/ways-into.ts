@@ -1,5 +1,4 @@
-import type { Call, Entity } from '../lang/module';
-import { Spatial } from '../lang/spatial';
+import { type Call, type Entity, Spatial } from 'kyr-lang';
 
 // The ways into each place from outside it: for every way (connects(way, from, to)), each place its far end is in and
 // its near end is not. Worked out once for a world's ways and its places (what the ways are is the same from world to

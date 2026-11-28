@@ -1,7 +1,7 @@
 import type { Campaign } from '../../src/campaign/campaign';
 import { PlayTool } from '../../src/cli/play-tool';
 import { HexBoundary } from '../../src/hex-boundary';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { LandModel } from '../../src/ui/land-model';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { FirstHourBands } from '../first-hour-bands';

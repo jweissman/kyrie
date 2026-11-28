@@ -1,6 +1,4 @@
-import { ModuleParser } from '../lang/module-parser';
-import type { Module } from '../lang/module';
-import type { VocabularyContext } from '../lang';
+import { ModuleParser, type Module, type VocabularyContext } from 'kyr-lang';
 import { ModuleSource } from './kyr-values';
 
 // Kyr a generator has written (a work's sections, filled), read as Kyr: parsed, and asked of by what it declares,

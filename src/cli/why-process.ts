@@ -1,8 +1,7 @@
 import { CampaignTick } from '../campaign/campaign-tick';
 import type { Journey } from '../session/journey';
-import type { Call, Change, Module, Predicate } from '../lang/module';
-import type { Phase, SemanticRecord } from '../lang/semantic-record';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Call, type Change, type Module, type Predicate, type Phase, type SemanticRecord,
+  ModuleWriter } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { relative } from 'node:path';
 

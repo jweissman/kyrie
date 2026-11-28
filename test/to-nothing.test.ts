@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 
 // An action that would take a count below nothing is not offered: what cannot be paid for is not bought. For a debt
 // that is backwards: a company owing one pain could not kneel a night on the Steps "for six of your pains", and the

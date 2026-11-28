@@ -1,4 +1,4 @@
-import type { Call, Entity, LandChart, Module } from '../lang/module';
+import type { Call, Entity, LandChart, Module } from 'kyr-lang';
 import { Draw } from './land/draw';
 
 type Pt = [number, number];

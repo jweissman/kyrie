@@ -1,6 +1,4 @@
-import type { World } from '../lang/world';
-import { EntityIndex } from '../lang/entity-index';
-import { ObservationText } from '../lang/observation-text';
+import { type World, EntityIndex, ObservationText } from 'kyr-lang';
 
 export interface Unnamed { id: string; name: string; called: string }
 // A name said as it is known: where it stands as a whole name, never inside another word (Tibb in "Tibbet's yard",

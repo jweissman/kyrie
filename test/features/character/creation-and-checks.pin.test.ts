@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
-import { ModuleWriter } from '../../../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 import { Creation } from '../../../web/engine/creation';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import type { Setting } from '../../../src/creation/protocol';

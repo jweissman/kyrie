@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { DeclaredReads, type Operator } from '../lang/index';
-import { ModuleWriter } from '../lang/module-writer';
+import { DeclaredReads, type Operator, ModuleWriter } from 'kyr-lang';
 import { DangerSense } from './danger-sense';
 
 // What stands between the company and where its aim goes, met there already: a keeper that warned it off, still at

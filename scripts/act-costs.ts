@@ -26,7 +26,7 @@ import type { PlaySession } from '../src/session/play-session';
 import { BeforeRooms } from '../test/support/before-rooms';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
-import { WorldReads } from '../src/lang/world-reads';
+import { WorldReads } from 'kyr-lang';
 
 // cpu: the process's own time over the act (every thread's: the collector's and the compiler's too), less swayed than
 // the clock's by whatever else the machine is running.

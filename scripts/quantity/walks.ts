@@ -7,7 +7,7 @@ import { Undertakings } from '../../src/presentation/undertakings';
 import { Stakes } from '../../src/ui/stakes';
 import { StockOpenings } from '../../src/world/stock-openings';
 import type { Aspect } from '../../src/presentation/glance-types';
-import type { Objective, Predicate } from '../../src/lang/module';
+import { type Objective, type Predicate, ModuleWriter } from 'kyr-lang';
 import type { PlaySession } from '../../src/session/play-session';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
@@ -16,7 +16,6 @@ import { BoredomCensus } from '../boredom-census';
 import { DifferenceCensus } from '../difference-census';
 import { NoviceCountry } from '../novice-country';
 import { QuantityPlaces, type Grounds } from './places';
-import { ModuleWriter } from '../../src/lang/index';
 import type { CampaignEvent } from '../../src/campaign/campaign';
 
 // A turn as the Atlas drew it: its rows' colours by tone (the runner's rows, each by the one indicator its aspects

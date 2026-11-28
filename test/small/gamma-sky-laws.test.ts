@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleWriter } from '../../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Tiny } from '../support/tiny';
 

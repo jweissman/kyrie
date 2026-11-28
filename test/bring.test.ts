@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { ModuleParser } from '../src/lang/module-parser';
-import { Bringing } from '../src/lang/bringing';
+import { ModuleParser, Bringing } from 'kyr-lang';
 import { Journey } from '../src/session/journey';
 
 // The Imbar author's friction 2 (M19-94): a fight that follows a failed act had to be someone parked nowhere and moved

@@ -1,6 +1,4 @@
-import type { Module, Predicate } from '../../lang/module';
-import { World } from '../../lang/world';
-import { ModuleWriter } from '../../lang/module-writer';
+import { type Module, type Predicate, World, ModuleWriter } from 'kyr-lang';
 
 // Where a commitment came from: the region module it was read from, a kit placement, an author fixing a binding.
 export interface Provenance { by: string; why?: string }

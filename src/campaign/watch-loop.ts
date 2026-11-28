@@ -6,8 +6,7 @@ import { Interruption } from './interruption';
 import { Arrivals } from './arrivals';
 import { Journey, type Leg } from './journey';
 import { QuietWatches } from './quiet-watches';
-import type { Operator } from '../lang/module';
-import type { World } from '../lang/world';
+import type { Operator, World } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 
 interface Passing { before: World; combat: CombatEvent[]; journey?: { leg: Leg; arrive: () => void } }

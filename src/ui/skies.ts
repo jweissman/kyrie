@@ -1,5 +1,5 @@
 import { Narrator } from '../presentation/narrator';
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 
 // The sky over the company: its own country's, a placed country's storm with it (NAV-08: the running head said the
 // first region's sunny morning in a country under snow); else the first region's.

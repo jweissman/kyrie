@@ -1,10 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Operator } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
-import { World } from '../lang/world';
-import { Discovery } from '../lang/discovery';
+import { type Operator, ModuleWriter, World, Discovery, ObservationText } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
-import { ObservationText } from '../lang/observation-text';
 
 export interface InformationChoice { id: string; name: string; time: number }
 export interface InformationSnapshot {

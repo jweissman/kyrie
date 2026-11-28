@@ -1,4 +1,4 @@
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { Journey } from '../../src/session/journey';
 
 // A company set down in a place by the test, with its darkness lifted: for specs that exercise a room's contents, not

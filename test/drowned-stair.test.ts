@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The foot of Ruberport's flooded stair (seed kin, the cold review of 1 November): under the water it is told as
 // under the water, not as "a floor of grey silt, ridged where the water went out of it", which a company took for

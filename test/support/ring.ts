@@ -4,7 +4,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Journey } from '../../src/session/journey';
 import { Frontier } from '../../src/world/frontier';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './generated';
 
 // The Ring (doc/imbar/17-the-ring.md): a Deem-cast smuggling ring in the largest town, whose lieutenant sits in a store

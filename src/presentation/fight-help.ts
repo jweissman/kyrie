@@ -1,8 +1,7 @@
 import { PresentationResources } from '../ports/presentation-resources';
 import type { Campaign } from '../campaign/campaign';
 import type { Act, Screen, TargetRow } from '../ui/screen-types';
-import { ObservationText } from '../lang/observation-text';
-import { ModuleWriter } from '../lang/module-writer';
+import { ObservationText, ModuleWriter } from 'kyr-lang';
 import { DangerSense } from './danger-sense';
 import { CompanyRecall } from './company-recall';
 import { Outmatched } from './outmatched';

@@ -2,7 +2,7 @@ import type { Guarded } from './rules/defenses';
 import type { Companion, ConditionInstance } from './creature';
 export type { Creature } from './creature';
 
-import type { ArenaAbility } from './lang/parse';
+import type { ArenaAbility } from 'kyr-lang';
 import type { Equipment } from './item-catalog';
 import type { Daily } from './rules/daily-uses';
 

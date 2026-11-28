@@ -1,8 +1,5 @@
 import type { Campaign } from '../../src/campaign/campaign';
-import type { Change } from '../../src/lang/index';
-import { EntityIndex } from '../../src/lang/index';
-import { ModuleWriter } from '../../src/lang/index';
-import { Spatial } from '../../src/lang/index';
+import { type Change, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { EconomyMeasure } from '../economy-measure';
 import type { Country } from '../novice-country';
 

@@ -2,7 +2,7 @@ import { Telling } from '../src/narrative/telling';
 import { describe, expect, it } from 'bun:test';
 import { Campaign } from '../src/campaign/campaign';
 import { MemoryBundleSource } from '../src/campaign/memory-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Horizon } from './support/horizon';
 
 // Someone met in play can join the company: once willing, for their hire, they are one of the company from then on,

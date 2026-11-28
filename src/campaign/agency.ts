@@ -1,10 +1,7 @@
 import { Planner } from './planner';
 import type { CampaignActor } from './definition';
-import type { Operator } from '../lang/module';
-import { World } from '../lang/world';
+import { type Operator, World, Reads, ModuleWriter } from 'kyr-lang';
 import type { Operators } from './operators';
-import { Reads } from '../lang/reads';
-import { ModuleWriter } from '../lang/module-writer';
 
 export interface GoalAssessment {
   id: string; priority: number; urgent: boolean; applicable: boolean; satisfied: boolean; plan?: string[] | null;

@@ -1,4 +1,4 @@
-import type { Operator } from './lang/module';
+import type { Operator } from 'kyr-lang';
 import type { InstalledModule } from './campaign/definition';
 
 export class RandomStreams {

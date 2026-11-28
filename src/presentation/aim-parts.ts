@@ -2,7 +2,7 @@
 // the caller, so that no import of the language's is added within the folders' cycle); knows no setting. An aim's
 // parts as the Notes tell them (OR-468).
 import type { Campaign } from '../campaign/campaign';
-import type { Objective, Predicate } from '../lang';
+import type { Objective, Predicate } from 'kyr-lang';
 
 export interface AimPart { text: string; done: boolean }
 

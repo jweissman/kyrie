@@ -1,4 +1,4 @@
-import { EntityIndex, ModuleWriter, ObservationText, type World } from '../lang/index';
+import { EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
 
 // A relation of a module, by its name.
 interface Named { name: string }

@@ -1,4 +1,4 @@
-import { KeyedReads, WorldReads, type World, type WorldRule } from '../lang/index';
+import { KeyedReads, WorldReads, type World, type WorldRule } from 'kyr-lang';
 import { CampaignTick } from './campaign-tick';
 import { KeptGroundings, type Given } from './kept-groundings';
 import { RuleWakes } from './rule-wakes';

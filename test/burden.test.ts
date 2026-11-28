@@ -5,9 +5,8 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { Burden } from '../src/rules/burden';
-import type { Change } from '../src/lang/module';
 
 // What a company carries weighs on it: each member carries what their gear and finds weigh (a lump of ore 2, a ring
 // nothing, scale mail 8, the heart of the vein 30) against ten and twice their strength; carrying more, the company

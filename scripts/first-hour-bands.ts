@@ -4,7 +4,7 @@ import type { CombatEvent } from '../src/model';
 import { DangerSense, type Danger } from '../src/presentation/danger-sense';
 import { Marks } from '../src/ui/marks';
 import { Environment } from '../src/campaign/environment';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { NoviceCountry, type Band } from './novice-country';
 import { NoviceFights, type Policy, type Setup } from './novice-fights';
 import { NoviceMeeting, type Meeting } from './novice-meeting';

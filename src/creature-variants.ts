@@ -6,7 +6,7 @@ import type { Creature } from './model';
 import { Creation } from './rules/creation';
 import type { Defense } from './rules/defenses';
 import type { Species } from './rules/catalog-schema';
-import type { Effect } from './lang/parse';
+import type { Effect } from 'kyr-lang';
 
 // A way a creature can be other than its kind, as the runtime reads it (data/catalog/orsino/variants.json): what it
 // adds to the attributes, the abilities it gives and the traits it brings. The shape is the runtime's, the setting's

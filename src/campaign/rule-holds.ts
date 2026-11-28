@@ -1,5 +1,5 @@
-import { ComputedRelations, KeyedReads, type Call, type Module, type Predicate, type World, type WorldRule }
-  from '../lang/index';
+import { ComputedRelations, KeyedReads, type Call, type Module, type Predicate, type World,
+  type WorldRule } from 'kyr-lang';
 
 // What a rule found idle is held on (see CampaignTick.instances), in keyed reads (KeyedReads): the part of its
 // condition that keeps it from holding at all, read longest ago, where one does; else all its condition reads, each by

@@ -6,7 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator, type Leaf } from '../src/presentation/narrator';
-import { ObservationText } from '../src/lang/observation-text';
+import { ObservationText } from 'kyr-lang';
 import { Expressions } from '../src/expressions';
 
 // What the page tells, checked over a seeded walk through fresh countries, as a player would read it: nothing said

@@ -2,7 +2,7 @@ import { Memorials } from './memorial'; import type { Memorial } from '../memori
 import { RegionWeather } from './region-weather';
 import type { DeemValue } from 'deem';
 import { Content, type CreatureGenerationContext } from '../content';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 import { RandomStreams } from '../random-streams'; import { Costs } from '../costs';
 import type { BundleSource } from '../campaign/bundle-source'; import type { BundleRequest } from '../campaign/module-bundle';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source'; import { Expressions } from '../expressions';

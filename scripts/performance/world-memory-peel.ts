@@ -6,8 +6,8 @@ import { CompiledModules } from '../../src/campaign/compiled-modules';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { ModuleCanon } from '../../src/campaign/module-canon';
 import { Agency } from '../../src/campaign/agency';
-import { DeclarationParses, KeptPredicates, KeptReading, ParseCache, TemplatedPredicates, type Module }
-  from '../../src/lang';
+import { DeclarationParses, KeptPredicates, KeptReading, ParseCache, TemplatedPredicates,
+  type Module } from 'kyr-lang';
 import { WorldGrid } from '../../src/world/world-grid';
 import { WorldDrawings } from '../../src/world/world-drawings';
 import { Composition } from '../../src/world/compose/composition';

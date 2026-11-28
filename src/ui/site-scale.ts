@@ -1,4 +1,4 @@
-import type { Call, Entity } from '../lang/module';
+import type { Call, Entity } from 'kyr-lang';
 
 interface Size { rooms: number; levels: number; up: boolean }
 

@@ -1,6 +1,5 @@
-import type { Module } from '../../src/lang/module';
+import { type Module, TextHash } from 'kyr-lang';
 import { BuildStamp } from '../../src/session/build-stamp';
-import { TextHash } from '../../src/lang/text-hash';
 
 // Parsed Kyr kept in the browser between visits, as a process with a file system keeps it on disk (ParseStore): a new
 // game had parsed every adventure and rule afresh, every time, and that was most of Setting out's wait (M19-49). Kept

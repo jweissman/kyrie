@@ -6,7 +6,7 @@ import { RegionWeather } from './region-weather';
 import type { Region, Site } from './region-writer';
 import { RegionKey } from './region-key';
 import { Canon } from '../canon/canon';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 
 // What a makers' work holds besides what its plan wrote: its rooms had been bare but for one keeper and two
 // treasures, five to nine rooms with nothing in them (the owner, 31 October: interiors thin, secrets and treasure too

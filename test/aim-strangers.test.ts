@@ -3,9 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleWriter } from '../src/lang/module-writer';
-import { ObservationText } from '../src/lang/observation-text';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, ObservationText, type Change } from 'kyr-lang';
 
 // The fresh playtest of 7 November broke the bone lantern in the unquiet tower without ever coming to the shrine whose
 // priest the tower's story binds, and was given "The dead in the tower are still. Kellen will want to know.", of a

@@ -1,5 +1,5 @@
 import { Placed } from './placed';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { Journey } from '../../src/session/journey';
 
 // What every Bound Howe spec shares, drawn country or alone: the module's ids, the companies, and how a spec reads and

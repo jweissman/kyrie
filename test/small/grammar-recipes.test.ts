@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { GrammarRecipes } from '../../scripts/grammar-recipes';
-import { ModuleParser } from '../../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 
 // The Kyr grammars the parser loads are its sources' (see Grammars): each recipe kept is the one its .ohm source makes
 // now, so a grammar edited and not made again fails here, not at play (run `bun scripts/grammar-recipes.ts`); and Kyr

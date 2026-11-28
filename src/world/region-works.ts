@@ -26,10 +26,9 @@ import { RegionRiddles } from './region-riddles';
 import { Draw } from './land/draw';
 import { Foundings } from './founding';
 import { Canon } from '../canon/canon';
-import { ItemNames } from '../lang/item-names';
+import { ItemNames, type VocabularyContext } from 'kyr-lang';
 import type { Region, Settlement, Site } from './region-writer';
 import { RegionKey } from './region-key';
-import type { VocabularyContext } from '../lang';
 
 // The makers' works in a generated region, as Kyr, from their plans (data/generation/works). Every work has its
 // outside: how it looks and the name cut over it. One a scenario has not taken is written whole: its rooms and ways,

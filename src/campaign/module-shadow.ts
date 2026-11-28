@@ -1,4 +1,4 @@
-import type { Module } from '../lang/module';
+import type { Module } from 'kyr-lang';
 
 // The names a module declares that the shared rules declare too.
 export interface Shadowed { functions: string[]; actions: string[] }

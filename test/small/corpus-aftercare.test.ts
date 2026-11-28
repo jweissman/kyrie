@@ -9,7 +9,7 @@ import wake from '../../data/adventures/wrongboat/wake.kyr' with { type: 'text' 
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionMeetings } from '../../src/world/region-meetings';
-import { Consequence } from '../../src/lang';
+import { Consequence } from 'kyr-lang';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import { KyrLint } from '../../src/cli/kyr-lint';

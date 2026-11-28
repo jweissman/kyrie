@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Discovery } from '../src/lang/discovery';
-import { World } from '../src/lang/world';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change, Module } from '../src/lang/module';
+import { Discovery, World, ModuleWriter, type Change, type Module } from 'kyr-lang';
 
 // The check of a world's discovery sources, as each crossing makes it of the whole joined world, costs what the world
 // holds and not that times its sources (T24-11: every source had gone through every installation's initial facts

@@ -10,9 +10,7 @@ import { Withheld } from '../src/ui/withheld';
 import { SceneModel } from '../src/ui/scene';
 import type { Choice } from '../src/ui/choice-list';
 import { Narrator } from '../src/presentation/narrator';
-import { ObservationText } from '../src/lang/observation-text';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ObservationText, ModuleWriter, type Change } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 
 // What the page tells a company of what it cannot do yet, and what something would do to it: found playing a1's

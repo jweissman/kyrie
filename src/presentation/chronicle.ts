@@ -1,9 +1,7 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import type { Change } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Change, ModuleWriter, ObservationText } from 'kyr-lang';
 import { CombatPresenter } from '../ui/combat-presenter';
 import { CombatProjection } from '../combat-projection';
-import { ObservationText } from '../lang/observation-text';
 import { Spoken } from './spoken';
 import { VisitedPlaces } from './visited-places';
 import { Fought } from './fought';

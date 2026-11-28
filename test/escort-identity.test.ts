@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
-import { ModuleWriter } from '../src/lang/module-writer';
-import { ObservationText } from '../src/lang/observation-text';
-import { Spatial } from '../src/lang/spatial';
+import { ModuleWriter, ObservationText, Spatial } from 'kyr-lang';
 import { AimWords } from '../src/presentation/aim-words';
 
 // Someone the company takes home is someone (OR-304; the owner's playtest of 23-24 November, "the boy. And just like

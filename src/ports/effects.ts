@@ -1,5 +1,5 @@
 import { Installed } from './installed';
-import type { Change, Effect, VerbResolver, World } from '../lang';
+import type { Change, Effect, VerbResolver, World } from 'kyr-lang';
 
 // What an ability's effects mean for the world they land in, through the rules domain a setting installs (the world
 // shadow: doc/design/research-abilities-and-the-world-2026-11-26.md §3.1, §3.4; OR-1100): the kernel's element a kind

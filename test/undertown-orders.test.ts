@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The first town's jobs played in an order their author did not walk (the cold review's REV-21): the rats killed by
 // ratsbane, not a fight; told dead before their nest is cleared, for half the pay; then the nest burned out with a

@@ -9,11 +9,10 @@ import { Expressions } from '../expressions';
 import { Perks, type PerkContext } from '../rules/perks';
 import { Searching } from '../rules/searching';
 import { Effects, type EffectContext } from '../effects';
-import { parseAbility, type ArenaAbility } from '../lang/parse';
+import { parseAbility, type ArenaAbility, type Entity } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 import type { CreatureStore } from '../creature-store';
 import type { Creature } from '../creature';
-import type { Entity } from '../lang/module';
 import type { CombatEvent } from '../model';
 
 export interface ItemRef { id: string; label?: string }

@@ -3,7 +3,7 @@ import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The last castellan's question can be answered: "Who comes to the lord's hall?", and a bard could only fight him or
 // go (round 7, L 147). In the lord's name, to see what he is owed, he lets the company be; one who knows the old lords'

@@ -11,10 +11,9 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { HexBoundary } from '../src/hex-boundary';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, type Change, type Module, type Predicate } from 'kyr-lang';
 import { Crossing } from '../src/campaign/crossing';
 import type { Campaign } from '../src/campaign/campaign';
-import type { Change, Module, Predicate } from '../src/lang/module';
 
 export class CrossHexActs {
   static readonly company = new Set(['party', 'actor']);

@@ -1,9 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Entity, Operator } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
-import { EntityIndex } from '../lang/entity-index';
-import { ObservationText } from '../lang/observation-text';
-import { Spatial } from '../lang/spatial';
+import { type Entity, type Operator, ModuleWriter, EntityIndex, ObservationText, Spatial } from 'kyr-lang';
 import { Itineraries } from '../ui/itinerary';
 import type { Screen } from '../ui/screen-types';
 import type { Successor } from './glance-types';

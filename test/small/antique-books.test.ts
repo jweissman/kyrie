@@ -5,7 +5,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import type { Site, Region } from '../../src/world/region-writer';
 import { Terrain } from '../../src/world/land/terrain';
-import { Consequence } from '../../src/lang';
+import { Consequence } from 'kyr-lang';
 
 const site: Site = { id: 'ruin', name: 'the deep workings', kind: 'mine', hours: 1,
   work: { plan: 'deep', art: 'deep', deep: true, made: 'The Second Stair' } };

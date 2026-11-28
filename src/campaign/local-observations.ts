@@ -1,11 +1,5 @@
-import { ObservationText } from '../lang/observation-text';
-import type { Anchor, Predicate } from '../lang/module';
-import type { World } from '../lang/world';
-import { ModuleWriter } from '../lang/module-writer';
-import { KeptPredicates } from '../lang/kept-predicates';
-import { EntityIndex } from '../lang/entity-index';
-import { Spatial } from '../lang/spatial';
-import { QueryIndex } from '../lang/query-index';
+import { ObservationText, type Anchor, type Predicate, type World, ModuleWriter, KeptPredicates, EntityIndex,
+  Spatial, QueryIndex } from 'kyr-lang';
 import { Nearby } from './nearby';
 
 // Explicitly authored local claims. Reading a description does not grant formal knowledge. A claim is anchored at a

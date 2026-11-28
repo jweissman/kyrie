@@ -1,7 +1,7 @@
 import { Canon } from '../canon/canon';
 import { CanonValidation } from '../canon/canon-validation';
 import { Likeness } from './likeness';
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 import type { ItemCatalog } from '../item-catalog';
 
 // A thing by its kind's plate (the owner's sheets: gear, arms, armour, consumables, valuables, stones), where one is

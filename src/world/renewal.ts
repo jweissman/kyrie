@@ -10,8 +10,7 @@ import { RegionWriter } from './region-writer';
 import { ScenarioWord } from './scenario-word';
 import { WorldAssembler, type Entry, type Placement } from './world-assembler';
 import type { DeemValue } from 'deem';
-import type { Predicate } from '../lang/module';
-import type { World } from '../lang/world';
+import type { Predicate, World } from 'kyr-lang';
 import { RegionKey } from './region-key';
 
 // A country goes on after its first troubles: what goes on in its towns that it did not draw at the start (a fever, a

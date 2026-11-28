@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Campaign } from '../src/campaign/campaign';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import type { Operator, Predicate } from '../src/lang/module';
+import type { Operator, Predicate } from 'kyr-lang';
 
 // Every question that can be asked again can be: none of the copies waits on its own fact being unknown (the
 // architecture review's A19, from its probe new-topic-again: 10 of What Tessary Owes' and 12 of a generated country's

@@ -3,13 +3,12 @@ import { Canon } from './canon/canon';
 import type { HookKey, Hooks, ItemKind, Species, Statistics } from './rules/catalog-schema';
 import type { Defense } from './rules/defenses';
 import { StatExpressions } from './rules/stat-expressions';
-import { parseAbility, type ArenaAbility, type Effect } from './lang/parse';
+import { parseAbility, type ArenaAbility, type Effect, type KindsMade } from 'kyr-lang';
 import { EffectShadows } from './ports/effects';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
 import type { WeaponProfile } from './rules/fighting';
 import type { Attribute, Creature } from './creature';
 import { CreatureVariants } from './creature-variants';
-import type { KindsMade } from './lang/vocabulary';
 export type ItemDefinition = RuntimeItem;
 export interface BodyStatistics {
   kind?: string;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { DangerSense } from '../src/presentation/danger-sense';
-import { EntityIndex } from '../src/lang/entity-index';
+import { EntityIndex } from 'kyr-lang';
 
 // Whether a fight is beyond the company, by as few fights as settle it (DangerSense.beyond, OR-145 (b)), is what the
 // whole reckoning says of it (grave or deadly): the same fights, keyed alike, stopped only where the rest could not

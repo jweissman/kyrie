@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 
 // The House That Grows' ledger 6 (HTH-06): no count of what holds, so a tally was kept by hand at every change.
 // count(…) is how many ways a condition holds as it is read (test/fixtures/probes/counted).

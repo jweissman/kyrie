@@ -1,7 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Entity } from '../lang/module';
-import { ObservationText } from '../lang/observation-text';
-import { World } from '../lang/world';
+import { type Entity, ObservationText, World } from 'kyr-lang';
 import { PlayerView } from './player-view';
 import { PlayerFrame } from './player-frame';
 import { Knowing } from './knowing';

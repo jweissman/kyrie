@@ -2,7 +2,7 @@ import { ItemCatalog } from '../../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { Progression } from '../../src/campaign/progression';
 import { CreatureStore } from '../../src/creature-store';
-import { Milestones, ModuleParser, ModuleWriter, World } from '../../src/lang/index';
+import { Milestones, ModuleParser, ModuleWriter, World } from 'kyr-lang';
 
 // The milestones achieved are read whole (each one's title and worth) only where one has not been seen yet: asked
 // after every watch and resolution of an act, they had been looked up among every entity of the country each time,

@@ -1,5 +1,5 @@
 import type { QuarterRow } from './quarters';
-import type { Surface } from '../lang/index';
+import type { Surface } from 'kyr-lang';
 import type { Counter } from './trade-model';
 import type { Danger } from '../presentation/danger-sense';
 import type { CharacterSheet, Development, Recruit } from '../presentation/character-sheet';

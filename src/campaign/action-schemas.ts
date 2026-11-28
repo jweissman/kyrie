@@ -1,8 +1,6 @@
-import { World } from '../lang/world';
-import { ObservationText } from '../lang/observation-text';
+import { World, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
+  ModuleWriter } from 'kyr-lang';
 import type { CampaignActor } from './definition';
-import type { Call, Change, Module, Operator, Predicate, Value } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
 import { EngineWrites } from './engine-writes';
 
 // What grounding reads: the relations nothing writes, the facts they start with, the entities by type, and who acts.

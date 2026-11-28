@@ -1,7 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Operator } from '../lang/module';
-import type { World } from '../lang/world';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Operator, type World, ModuleWriter } from 'kyr-lang';
 
 // What could come of the acts offered now, a few decisions on (the forward-design record's third prototype): a bounded
 // search over the company's own moves through hypothetical worlds (a World forks by what it changes, and nothing here

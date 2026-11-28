@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Battle, createArena } from '../src/arena';
 import { Content } from '../src/content';
-import { parseAbility } from '../src/lang/parse';
+import { parseAbility } from 'kyr-lang';
 import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import type { Fighter, Scenario } from '../src/model';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { Endings } from '../src/lang/endings';
+import { Endings } from 'kyr-lang';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 
 // What Tessary Owes asked for two things a long authored adventure needs (its authoring-friction report): a company

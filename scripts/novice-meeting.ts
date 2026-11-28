@@ -4,10 +4,7 @@ import { Engagement } from '../src/campaign/engagement';
 import { LocalObservations } from '../src/campaign/local-observations';
 import { PartyCapabilities } from '../src/campaign/party-capabilities';
 import type { Creature } from '../src/creature';
-import { EntityIndex } from '../src/lang/entity-index';
-import type { Change, WorldRule } from '../src/lang/module';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { World } from '../src/lang/world';
+import { EntityIndex, type Change, type WorldRule, ModuleWriter, type World } from 'kyr-lang';
 import type { Moment } from '../src/model';
 import type { Band } from './novice-country';
 

@@ -6,7 +6,7 @@ import { ChoiceList } from '../src/ui/choice-list';
 import { Marks } from '../src/ui/marks';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // A trap's answers show on a closer look, and a risk taken without one says so: play 9 risked a hidden switch ("Hild
 // goes first") whose answer, the cleric's insight, was a look away (M17-56).

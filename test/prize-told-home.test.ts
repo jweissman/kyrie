@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // What a deep site's prize is, told at home, is told of it as the company has it (cold play 2, CL-09): "Tell Kynes what
 // you brought up out of Holyking", and Kynes "looks a long while at the crown, and does not touch it", an hour after

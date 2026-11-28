@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { ModuleParser } from '../../src/lang/module-parser';
-import type { Pursuit } from '../../src/lang/module';
+import { ModuleParser, type Pursuit } from 'kyr-lang';
 
 // A Route (the maturity track's step 5): someone who keeps a round on the clock, lowered into the pursuits an author
 // had written by hand, one for each leg, each repeating its window and the condition. The two modules that had

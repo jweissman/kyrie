@@ -2,7 +2,7 @@ import { describe, expect, it, spyOn } from 'bun:test';
 import { ScaleCosts } from '../scripts/scale-costs';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
-import { ObservationText } from '../src/lang/observation-text';
+import { ObservationText } from 'kyr-lang';
 import { Operators } from '../src/campaign/operators';
 import { PlayerView } from '../src/presentation/player-view';
 

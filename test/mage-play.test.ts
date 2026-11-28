@@ -10,8 +10,7 @@ import { Obituary } from '../src/narrative/obituary';
 import { Voice } from '../src/narrative/voice';
 import { GeneratedWorld } from './support/generated';
 import type { CreatureGenerationContext } from '../src/content';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 
 // What a mage's first afternoon in cov7's king-barrow found. Tharash, a warrior, saw off three beetles that "were no
 // match for you" while they bit Wenna, at seven hit points, down; her conjured light went out as she fell; she died

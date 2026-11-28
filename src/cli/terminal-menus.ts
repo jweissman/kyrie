@@ -5,7 +5,7 @@ import { TerminalColour } from './terminal-colour';
 import type { Instrument } from '../presentation/instruments';
 import type { Aspect, Lens, Rail, RailLens } from '../presentation/glance-types';
 import { Surfaces } from '../presentation/surfaces';
-import { Earned, type Surface } from '../lang/index';
+import { Earned, type Surface } from 'kyr-lang';
 import type { ActType } from '../presentation/offer';
 import type { Menu, Row } from './terminal-picker';
 import type { Signed } from './terminal-signs';

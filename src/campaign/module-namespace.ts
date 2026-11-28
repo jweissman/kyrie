@@ -1,9 +1,6 @@
-import { Spatial } from '../lang/spatial';
-import { ObservationText } from '../lang/observation-text';
+import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
+  type WorldRule, ModuleWriter, type SemanticRecord } from 'kyr-lang';
 import type { BoundRole } from './role-requirements';
-import type { Call, Change, Module, Operator, Predicate, Value, WorldRule } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
-import type { SemanticRecord } from '../lang/semantic-record';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import type { ExportRole } from './module-exports';
 

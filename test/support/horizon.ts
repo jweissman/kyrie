@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { RulePackages, type RulePackageDeclaration } from '../../src/campaign/rule-packages';
-import { ModuleParser } from '../../src/lang/index';
+import { ModuleParser } from 'kyr-lang';
 
 // What a fragment is proved among (OR-407; the owner, 24 November: "just testing a tiny rule doesn't pull in the
 // universe"): the kernel of the shared rules (places and ways, people and talk, what is known) and the packages named,

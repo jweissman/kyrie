@@ -5,8 +5,7 @@ import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { WorldAssembler } from '../src/world/world-assembler';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
 // Wapshott's Peregrine Circus (doc/adventures/wapshotts-circus): played by the labels a player sees over a host of

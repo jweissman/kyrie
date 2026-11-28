@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // What one of the company carries goes to another and back (data/rules/belongings.kyr: transfer_item), and
 // out of the company to one who wants it (give): each change is the carrier's and the recipient's, and nothing else

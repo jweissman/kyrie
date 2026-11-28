@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../../src/session/journey';
-import { Endings } from '../../src/lang/index';
+import { Endings } from 'kyr-lang';
 import { PlaySession } from '../../src/session/play-session';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Narrator } from '../../src/presentation/narrator';

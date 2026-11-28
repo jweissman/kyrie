@@ -1,10 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Entity } from '../lang/module';
-import { ObservationText } from '../lang/observation-text';
-import { EntityIndex } from '../lang/entity-index';
-import { Spatial } from '../lang/spatial';
+import { type Entity, ObservationText, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
 import { VisitedPlaces } from '../presentation/visited-places';
-import { WorldMemo } from '../lang/world-memo';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';

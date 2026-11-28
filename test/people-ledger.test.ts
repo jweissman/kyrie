@@ -7,7 +7,7 @@ import { Kits } from '../src/world/compose/kit';
 import type { Ledger } from '../src/world/compose/ledger';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { WhyTool } from '../src/cli/why-tool';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 
 // People in the assembler's ledger (data/assembly/vocabulary.kyr: practises, dwells): each settlement's folk whose

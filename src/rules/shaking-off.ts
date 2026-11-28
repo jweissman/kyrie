@@ -1,6 +1,6 @@
 import { Effects, type EffectContext } from '../effects';
 import type { Expressions } from '../expressions';
-import type { Effect } from '../lang/parse';
+import type { Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
 
 // A hold shaken off (the SRD's Hold Person: "each round on its turn, the subject may attempt a new saving throw to end

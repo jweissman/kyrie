@@ -1,5 +1,5 @@
 import { Journey } from '../../src/session/journey';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { readFileSync } from 'node:fs';
 
 // The King's Players (doc/adventures/anthology/the-kings-players.md): Gosse's Company in Dun Rierdan, played by the

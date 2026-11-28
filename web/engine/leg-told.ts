@@ -1,7 +1,7 @@
 import type { Campaign } from '../../src/campaign/campaign';
 import type { PlayerSnapshot } from '../../src/presentation/player-view';
 import { FictionalTime } from '../../src/campaign/fictional-time';
-import { ObservationText } from '../../src/lang';
+import { ObservationText } from 'kyr-lang';
 import { Passages } from '../../src/ui/passages';
 import { Patience } from '../../src/ui/patience';
 import { PlayerFrame } from '../../src/presentation/player-frame';

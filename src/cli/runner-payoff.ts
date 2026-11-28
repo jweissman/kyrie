@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../campaign/campaign-types';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // What an act changed of the world beyond time and position (the event's own changes, as the engine diffs them), and
 // whether what it made of a relationship or a fact still holds when the company comes back where it was made: the

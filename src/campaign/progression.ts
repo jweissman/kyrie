@@ -1,13 +1,9 @@
 import type { CreatureStore } from '../creature-store';
 import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
-import { World } from '../lang/world';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Change } from '../lang/module';
+import { World, ModuleWriter, type Change, Milestones, ObservationText } from 'kyr-lang';
 import type { CampaignDefinition, InstalledModule } from './definition';
 import type { ModuleStatus } from './campaign-types';
-import { Milestones } from '../lang/milestones';
-import { ObservationText } from '../lang/observation-text';
 
 export class Progression {
   // Each installed module's standing: failed by an unmet pressure, succeeded by its goal, or still active.

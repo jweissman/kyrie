@@ -1,10 +1,6 @@
 import type { BundleSource } from '../../campaign/bundle-source';
 import type { BundleManifest, BundleRequest } from '../../campaign/module-bundle';
-import type { Module } from '../../lang/module';
-import { ModuleParser } from '../../lang/module-parser';
-import { ModuleSource } from '../../lang/module-source';
-import { KeptParses } from '../../lang/kept-parses';
-import type { VocabularyContext } from '../../lang';
+import { type Module, ModuleParser, ModuleSource, KeptParses, type VocabularyContext } from 'kyr-lang';
 import { Composer, type Placement } from './composer';
 import { Geography } from './geography';
 import { Kits } from './kit';

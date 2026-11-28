@@ -16,7 +16,7 @@ import type { Campaign } from '../src/campaign/campaign';
 import { Environment } from '../src/campaign/environment';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import type { Creature } from '../src/creature';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 import { RegionWriter } from '../src/world/region-writer';
 import { WorldAssembler } from '../src/world/world-assembler';

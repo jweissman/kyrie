@@ -6,7 +6,7 @@ import { Runner } from '../src/cli/runner';
 import { RunnerWalk } from '../src/cli/runner-walk';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Earned } from '../src/lang/index';
+import { Earned } from 'kyr-lang';
 
 // At the place the followed aim names, its grave choices are its business: promoted into the four with their grave
 // mark and no gold, and nothing gilds the way back out (the lead's ruling, 15 November). At Mistlake's speaking door,

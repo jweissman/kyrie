@@ -5,7 +5,7 @@ import belongings from '../../data/rules/belongings.kyr' with { type: 'text' };
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
 import fight from '../../data/rules/fantasy-fight.kyr' with { type: 'text' };
 import { ModuleParser, SymbolTable, VerbIndex, VocabularyContext, type Amount, type Change, type Effect,
-  type SymbolSource, type Target, type Value, type VerbOperand, type VerbResolver } from '../lang/index';
+  type SymbolSource, type Target, type Value, type VerbOperand, type VerbResolver } from 'kyr-lang';
 
 interface BoundVerbs { resolve: VerbResolver; key: string }
 // The ability verbs the fantasy rules declare, each read as the effect the fight and the world execute, by the change

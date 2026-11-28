@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Runner } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // A place's description names only what the place holds (CO-17, the owner on Wrenbridge's market: "is there even a
 // fishmonger there?"), over a drawn country: every place of its first town, arrived at as the terminal says it, names

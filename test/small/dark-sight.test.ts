@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // What is learned by seeing is not learned in the dark, nor does an aim arise from it: a new aim had described a
 // flag in pitch dark (R10-11, round 10, S 62; it came by another way than this, and is open). In an unlit hall a flag

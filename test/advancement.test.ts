@@ -9,7 +9,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { CreatureStore } from '../src/creature-store';
 import { FieldUse } from '../src/campaign/field-use';
 import { CombatProjection } from '../src/combat-projection';
-import type { World } from '../src/lang/world';
+import type { World } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { Checks } from '../src/rules/checks';
 import { PartyCapabilities } from '../src/campaign/party-capabilities';

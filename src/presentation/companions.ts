@@ -1,7 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Operator, Predicate } from '../lang/module';
-import type { World } from '../lang/world';
+import { ModuleWriter, type Operator, type Predicate, type World } from 'kyr-lang';
 
 // Who could join the company (the owner, 11 November: companionship its own facet, grounded in a real recruitment,
 // never in mere friendliness): someone willing to come now, or someone with something to be asked of them whose

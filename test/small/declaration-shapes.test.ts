@@ -2,11 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import '../../src/campaign/node-bundle-source';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionWriter } from '../../src/world/region-writer';
-import { ModuleParser } from '../../src/lang/module-parser';
+import { ModuleParser, DeclarationParses, DeclarationShapes, type Declared } from 'kyr-lang';
 import { Content } from '../../src/content';
-import { DeclarationParses } from '../../src/lang/declaration-parses';
-import { DeclarationShapes } from '../../src/lang/declaration-shapes';
-import type { Declared } from '../../src/lang/module-source';
 
 // A declaration filled from its shape is the declaration its own parse makes (AX-04: a new world's Kyr is some fifteen
 // hundred shapes filled with its own names and words, parsed once and filled after). Two countries drawn, each of

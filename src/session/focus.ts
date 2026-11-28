@@ -1,5 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import type { Operator } from '../lang/index';
+import type { Operator } from 'kyr-lang';
 import type { TalkLine } from '../frame/talk-lines';
 
 // What the company is attending to: the step the question is asked from (OR-1451, engine-focus.md §2). The place, or
