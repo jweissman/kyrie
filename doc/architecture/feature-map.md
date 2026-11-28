@@ -5,13 +5,13 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 312 pins (281 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 864 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities; 318 pins (287 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 874 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · 0 pins · 2 defects · 1 asks
+- **Acts offered in a scene** · 0 pins · 3 defects · 1 asks
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
 - **Looking, searching and reading a place** · 3 pins · 3 defects · 9 asks
   - ○ a second look or search at a place gives something its first look did not
@@ -210,7 +210,7 @@ page's colours and opportunities.)
   - direction OB-19 P3: The middle scale inside a hex (the owner, 15 November): a gallery of existing hexes at local scale…
   - direction OB-20 P2: Wander (the owner, 15 November): a deterministic, authoritative exploration policy over known…
   - direction TR-03 P2: Travel cost (F): a six-to-eight-hex journey differs from one hex only in time
-- **Wayfinding and bearings** · 7 pins · 10 defects · 7 asks
+- **Wayfinding and bearings** · 7 pins · 10 defects · 8 asks
   - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex
   - ✓ as a mage: led on from the first level, never twice between two rooms with nothing changed
   - ✓ as a monk: led on from the first level, never twice between two rooms with nothing changed
@@ -220,6 +220,7 @@ page's colours and opportunities.)
   - ✓ is said alike by the terminal and the page, by the way's own command
   - requirement NM-17 P2: The map panel's hierarchy below its title unpinned: no spec asserts the eyebrow…
   - requirement CO-20 P1: The map menu's verbs by cell asserted by no spec: View for a place not in view, Travel to the one…
+  - requirement OR-2415 P3: The Spectrum leaves the world map raised over the land (Stage.overworld, Stage.mapped) to the…
   - requirement OR-345 P2: Wayfinding and bearings: the capability as its pins hold it (a strategic map of countries above…
   - direction OR-510 P3: The map as the character's own parchment: ink paths, small drawn marks for kinds of place, unknown…
   - requirement OR-679 P2: Several hexes crossed without the map (the owner's playtest, 25 November: "I'm pretty sure I was…
@@ -881,7 +882,7 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 24 pins · 7 defects · 10 asks
+- **Character creation** · 24 pins · 8 defects · 10 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
@@ -916,7 +917,7 @@ page's colours and opportunities.)
   - requirement OR-118 P2: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
   - requirement OR-136 P2: Set out now's first wording: under 100 ms from the click to the first scene; 80-150 ms measured…
   - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
-- **Openings** · 5 pins · 1 defects · 3 asks
+- **Openings** · 5 pins · 2 defects · 3 asks
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ learns light, food, help and risk by doing, by the offered rows alone, and comes out to the drove story
   - ✓ lets a careless life out, without a light and without Dai, at a cost
@@ -958,7 +959,7 @@ page's colours and opportunities.)
   - ✓ is blue where the company would know something after it, and what it said is what is learned
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
-- **Rows, lenses and the frame** · 3 pins · 29 defects · 46 asks
+- **Rows, lenses and the frame** · 3 pins · 29 defects · 45 asks
   - ○ every offered act says what it will do or risk before it is taken, in the voice
   - ✓ along the drove road, after every act, and the landing's ways gathered by quarter
   - ✓ along the weir road, after every act
@@ -977,7 +978,6 @@ page's colours and opportunities.)
   - requirement OR-170 P2: The engine's own bar under the page's 100 ms: an ordinary act 20 ms of main-thread time (~88…
   - requirement OR-180 P2: The buttons' three states asserted in a browser (split from IG-20): rest, lit and pressed differ…
   - direction OR-2021 P3: A mechanism's own press, as a short cut past a menu chain (the owner's idea, 28 November: a triple…
-  - direction OR-2222 P3: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five…
   - requirement OR-2226 P2: The engine takes the same command twice back to back: a duplicate within a short window should be…
   - direction OR-2229 P3: Interaction design beyond the long press (M22's point): a rare triple press for singularities (a…
   - requirement OR-207 P2: Every mark on a row an attested indicator or a glyph whose meaning is stated…
@@ -1008,7 +1008,7 @@ page's colours and opportunities.)
   - direction PA-10 P2: Phase B: audit the testing arrangements; a small vocabulary of adventure expectations;…
   - direction PA-11 P2: Phase C: the atlas of actions: diversity-aware promotion, the five-colour lens hypothesis, social…
   - requirement FM-09 P2: After a consequential act: a semantic assertion that green marks only a real gain across the page;…
-- **Free-form input** · 1 pins · 0 defects · 1 asks
+- **Free-form input** · 1 pins · 1 defects · 1 asks
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
 - **Accessibility and readability** · 1 pins · 3 defects · 4 asks
@@ -1017,6 +1017,16 @@ page's colours and opportunities.)
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - requirement OB-06 P2: The owner's rulings of 16 Nov, their unverified remainders (owner-rulings-nov16.md's status): #3…
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
+- **The Spectrum: the player descaled, a rendering option** · 6 pins · 3 defects · 3 asks
+  - ✓ gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
+  - ✓ mixes a cell's two colours by the 2×2 dither, the nearer of them flat
+  - ✓ lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
+  - ✓ filters a screen in a few milliseconds once warm
+  - ✓ is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
+  - ✓ is applied by the frame to every page, the title too, and asked for by the address
+  - direction OR-2222 P3: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five…
+  - requirement OR-2414 P3: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=,…
+  - requirement OR-2419 P3: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold JIT)…
 
 ### Words
 
@@ -1322,12 +1332,12 @@ page's colours and opportunities.)
 
 ## Negative space
 
-### Common blockers (13)
+### Common blockers (14)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 14 (9 P0/P1) over 8 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal)
+- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 19 (9 P0/P1) over 13 capabilities
+  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene), OR-2416 (The Spectrum: the player descaled, a rendering option)
 - **OR-743** P1: Told from facts, said vs held: told text and paintings assert what the world's facts deny (lanterns lit in a sealed room, "hundreds" of two bats, a door… · blocks 10 (2 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CO-19 (Narration), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts with): an act whose effects give the company something to… · blocks 7 (5 P0/P1) over 7 capabilities
@@ -1352,6 +1362,8 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1720 (Dungeons and sites)
 - **WM-06** P2: One metropolis many adventures add to: Dun Rìerdan only an identity; the King's Players builds its own; several adventures interleaved in one region;… · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
+- **OR-2223** P2: A row says one thing at one depth: its label is its intent, its full words and why it bears an Atlas colour are not separate engine readings, and the page… · blocks 1 (0 P0/P1) over 1 capabilities
+  - OR-2418 (The Spectrum: the player descaled, a rendering option)
 
 ### Capabilities neither built nor asked for (215)
 
