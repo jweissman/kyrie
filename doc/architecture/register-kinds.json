@@ -3871,6 +3871,24 @@
    "pri": "P2",
    "why": "a capability the owner asks of the engine: duplicate commands refused and hinted"
   },
+  "OR-2310": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "the owner's direction of 28 November for the first minutes: openings to build, no contract broken"
+  },
+  "OR-2311": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "an instrument the owner asks for: which opening helps, measured"
+  },
+  "OR-2312": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "an instrument the owner asks for: the first minutes' beats measured"
+  },
   "OR-2229": {
    "kind": "direction",
    "was": "defect",
