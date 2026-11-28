@@ -1,3 +1,4 @@
+import { NarratorWords } from './narrator-words';
 import { Sentences } from './sentences';
 import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
@@ -489,9 +490,9 @@ export class Narrator {
     const aimed = [...feedback.aims ?? [], ...feedback.offered ?? [], ...feedback.amended ?? []];
     // Each note by its kind, for the page that sets each apart (AR-05: it had known them by their words).
     const noted = Noted.of({ ...feedback, resources: feedback.resources.map(r => this.resource(r)),
-      learned: (spoken.length ? [] : feedback.discoveries.filter(d => !this.heard(d, said, aimed)))
-        .map(d => this.gist(d)),
-      borne: (feedback.borne ?? []).map(b => `${this.gist(b.text)}${b.from ? ` (${b.from})` : ''}`) });
+      learned: (spoken.length ? [] : feedback.discoveries.filter(d => !NarratorWords.heard(d, said, aimed)))
+        .map(d => NarratorWords.gist(d)),
+      borne: (feedback.borne ?? []).map(b => `${NarratorWords.gist(b.text)}${b.from ? ` (${b.from})` : ''}`) });
     // A fight that fell on the company is not an activity it began (its action is the attack it was drawn into: "You
     // begin to attack the wheel-keeper" was told of a company that walked into the wheel-room and fled).
     const operator = campaign.operator(event.action), act = operator?.schema;
@@ -501,7 +502,7 @@ export class Narrator {
     // of the keeper of the vault, Wenna never moved, and was told only the last of four rounds (cold play 6, CL-51).
     const turned = Narration.tidied(unique, fight && FightSeen.acted(campaign, event)).map(l => me && ['telling', 'event', 'change'].includes(l.kind)
       ? { ...l, text: SecondPerson.turn(l.text, me) } : l)
-      .map(l => revealed.has(this.plain(l.text)) ? { ...l, kind: 'revelation' as const } : l);
+      .map(l => revealed.has(NarratorWords.plain(l.text)) ? { ...l, kind: 'revelation' as const } : l);
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
     const { lines: out, owed } = this.spoken(campaign, turned, operator, { informant, fight });
     return { ...told.said ? { said: begun ? Narrator.begun(begun) : Spoken.said(operator, told.said) } : {},
@@ -517,10 +518,8 @@ export class Narrator {
   private static revealed(campaign: Campaign, event: CampaignEvent): Set<string> {
     const defs = this.defs(campaign), teaching = RuleWords.teaching(campaign);
     return new Set((event.perceptions ?? []).filter(p => this.def(defs, p.id)?.aspect === 'revelation'
-      || (p.kind === 'event' && teaching.has(p.id.split('@')[0]!))).map(p => this.plain(FictionalTime.prose(p.text))));
+      || (p.kind === 'event' && teaching.has(p.id.split('@')[0]!))).map(p => NarratorWords.plain(FictionalTime.prose(p.text))));
   }
-  // A line as words, whatever its quotes were curled to.
-  private static plain(text: string): string { return text.replace(/[‘’]/g, '\'').replace(/[“”]/g, '"').trim(); }
   // An activity broken off is told as begun, not done, in its own words (a heading's choice may have no verb: "Until
   // first light"), and what broke it off follows. "You wait until first light" was told at night, the wait cut short
   // by the storm.
@@ -536,27 +535,8 @@ export class Narrator {
   }
   // "A drover went out and did not come home. His dog did." told by Eamon is
   // "‘A drover went out and did not come home,’ says Eamon. ‘His dog did.’"
-  // "Coin: 22 → 21" reads "−1 coin (21 now)".
-  static resource(line: string): string {
-    const m = /^(.+): (\d+) → (\d+)$/.exec(line);
-    if (!m) { return line; }
-    const [, name, a, b] = m, delta = Number(b) - Number(a);
-    return `${delta > 0 ? '+' : '−'}${Math.abs(delta)} ${name!.toLowerCase()} (${b} now)`;
-  }
-  // Whether what was learned has just been said, if in the middle of a longer line (OR-30: a priest "tells you what the
-  // shrine has always kept of it: what sleeps in the king's grave cannot abide the light of day; …", and "You know
-  // now" said it again word for word), or an aim says it again, in its first words.
-  private static heard(learned: string, said: Set<string>, aims: string[]): boolean {
-    const fact = this.flat(learned), gist = this.gist(learned).replace(/\.$/, '');
-    return [...said].some(l => this.flat(l).includes(fact)) || aims.some(a => a.startsWith(gist));
-  }
-  private static flat(text: string): string { return this.plain(text).toLowerCase().replace(/\s+/g, ' ').replace(/[.!?'"]+$/, ''); }
-  // What was learned, as much of it as can be acted on: its first sentence ("The way to the round tower on the
-  // Sharpmunt: north from the ford, then..."), or its first part when the sentence runs long, never cut mid-thought.
-  static gist(fact: string): string {
-    const sentence = Sentences.first(fact).replace(/\.$/, ''), part = sentence.split(/[;:]\s/)[0]!;
-    return this.words(sentence) <= 30 ? sentence : this.words(part) <= 30 ? part
-      : `${sentence.split(/\s+/).slice(0, 24).join(' ')}…`;
-  }
-  private static words(text: string): number { return text.split(/\s+/).length; }
+  // "Coin: 22 → 21" reads "−1 coin (21 now)" (NarratorWords).
+  static resource(line: string): string { return NarratorWords.resource(line); }
+  // What was learned, as much of it as can be acted on (NarratorWords.gist).
+  static gist(fact: string): string { return NarratorWords.gist(fact); }
 }
