@@ -20,13 +20,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place chosen on the map', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  it('is laid on the map before setting out, over the mist too', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
+  // Its card's "Around Lowmouth, 13 places" is the way back to where the company stands, among them: it had only shut
+  // the map, a list promised and none shown (the second blind playtest, BL-05: "Around Harewater, 25 places"). It
+  // opens the place's ways (Go…). One life for both (a world begun is most of a case's cost; they had begun two).
+  it('is laid on the map before setting out, over the mist too, and is put away from its own menu, back to the place', async () => {
+    const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?world=a1&origin=debt' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
-    await page.keyboard.press('m');
+    // The map is earned (OR-1245): the spec stands on the earned stage.
+    await driver.mode('m');
     await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 120000 });
     await page.focus('[data-action="map-place"][data-id="region__s4"]');
     await page.keyboard.press('Enter');
@@ -36,23 +40,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place chosen on the map', () => {
     expect(await page.textContent('.enter-card, .plan, .route-card')).toContain('Mistshaw');
     // Lowmouth's hex, the road's three, Mistshaw's (JourneyCourse.planned: 42, 43, 44, 45, 46).
     expect(laid).toBe(5);
-    expect(errors).toEqual([]);
-    await page.close();
-  }, 300000);
-  // Its card's "Around Lowmouth, 13 places" is the way back to where the company stands, among them: it had only shut
-  // the map, a list promised and none shown (the second blind playtest, BL-05: "Around Harewater, 25 places"). It
-  // opens the place's ways (Go…).
-  it('is put away from its own menu, back to the place', async () => {
-    const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
-      { site, pointer: false, query: '?world=a1&origin=debt' });
-    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
-    await page.keyboard.press('m');
-    await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 120000 });
     await page.focus('[data-action="map-place"][data-id="region__z3_edge"]');
     await page.keyboard.press('Enter');
     // The map's own menu: the chosen place's travel, the nearest roads, and Put away the map, last.
+    await page.waitForSelector('.map-menu [data-action="put-away-map"]');
     const rows = await page.locator('.map-menu [data-action]').evaluateAll(es => es.map(e => e.getAttribute('data-action')));
     expect(rows.length).toBeLessThanOrEqual(4);
     expect(rows.at(-1)).toBe('put-away-map');
