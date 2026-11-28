@@ -9,8 +9,9 @@
 //   roadmap:  the platform's requirements and defects (architecture, startup, testing) and capabilities.json's state.
 //   trend:    the live defects and the slice's P0/P1 at past revisions, so improvement is read off the record.
 //   next:     a candidate active queue: the slice's P0/P1 defects not queued, densest feature first.
-//   health:   the project health score, its evidence, moves and recorded trend.
-//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|health [--no-record] [--sources]]
+//   health:   the project health score: the overall numbers, performance and the largest drivers (--full: the trees
+//             in full, the ratchets, gains and trend; --sources: the evidence), recorded unless --no-record.
+//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|health [--no-record] [--full | --sources]]
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -103,7 +104,8 @@ export class PlanningInstruments {
       // A person's reading unless the evidence is asked for (--sources), or the output is not a terminal (the nightly).
       const sources = args.includes('--sources') || !process.stdout.isTTY;
       const { Tui } = await import('./tui');
-      console.log((await HealthReport.run(!args.includes('--no-record'), sources, Tui.colour())).join('\n'));
+      console.log((await HealthReport.run(!args.includes('--no-record'), sources, Tui.colour(), args.includes('--full')))
+        .join('\n'));
       return 0;
     }
     const rows = this.placed();
