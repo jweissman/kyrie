@@ -31,7 +31,7 @@ correctness and specification, error handling, language features, code quality a
 
 | Criterion | Score | Why |
 |---|---|---|
-| **Expressiveness** | 3 of 4 | Declarations read close to the fiction: `Rule x heard at place when … says "…"`, If in consequences, module verbs, Stage. Still latch-heavy (96 once-latches, 41 rule pairs that are one rule with If), and an act's effect is a string inside World Kyr. |
+| **Expressiveness** | 3 of 4 | Declarations read close to the fiction: `Rule x heard at place when … says "…"`, If in consequences, module verbs, Stage. Still latch-heavy (96 once-latches, 41 rule pairs that are one rule with If), and an act's effect was a string inside World Kyr (written in place since 29 November, OR-2231: unchanged at 3). |
 | **Type safety** | 2.5 of 4 | A symbol table, a typed vocabulary, declared reads, and Stage's roles checked at their line. But effect strings are checked only when used, identity is carried in id strings (AR-11), and nothing is generic over kinds. |
 | **Performance** | 2 of 4 | A PEG parser, about 170 µs for an effect sentence. A world's 1.4 MB of written Kyr needs a parse store and filled shapes to start in time. Evaluation is interpreted and kept incrementally (the keyed reads), with no compiled form yet. |
 | **Ecosystem** | 2 of 4 | Rule packages (data/rules), a situations library and kits, authoring docs and lint. No package, no editor support, no user outside Kyrie. |
