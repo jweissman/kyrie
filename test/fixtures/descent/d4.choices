@@ -15,11 +15,11 @@
 ^Take the passage to the hall of doors
 ^Gather up the coins
 ^Unstrap the notebook and read it
-^Collect a cantor's token for Wenna
+^Collect a rose-quartz note for Wenna
 ^Collect a coil of rope for Gareth
 ^Collect a torch for Gareth
-^Press the word “Feather”
-^Take a rose-quartz note out of the stone casket for Wenna
+^Take gloves of dexterity out of a rotted pack for Wenna
+^Equip gloves of dexterity on Wenna
 ^Take the smooth passage to the echoing gallery
 ^Gather up the coins
 ^Take the curving way to the head of the stair
@@ -34,7 +34,6 @@
 ^Ask Liora what the matter is
 ^Ask Liora what is in the singing halls
 ^Sell a rose-quartz note to Liora
-^Sell a cantor's token to Liora
 ^Buy a crowbar for Gareth
 ^Buy a ten-foot pole for Wenna
 ^Buy a lantern for Gareth
@@ -60,25 +59,17 @@
 ^Take the smooth passage to the choir
 ^Gather up the coins
 ^Unstrap the notebook and read it
-^Collect a stone flute for Akarn
+^Gather up what lies here, for Wenna
 ^Look closely at the (?:arcane glyph|shimmering glyph)
 ^Unsay the glyph
 ^Take .* to the cantors' rooms
-^Collect tourmaline pipes for Akarn
 ^Take the crack in the unsung stone to the hall of echoes
 ^Gather up the coins
-^Look closely at the (?:pressure plate|uneven flag)
-^Lean on the plate with the pole
-^Collect tourmaline pipes for Akarn
 ^Take .* to the chorus
-^Press the letter “E”
-^Collect a ring of minor protection for Wenna
-^Take a ring of protection out of the stone casket for Akarn
-^Equip a ring of minor protection on Wenna
-^Equip a ring of protection on Akarn
+^Press the letter “O”
+^Take a golden idol out of the stone casket for Akarn
 ^Take the smooth passage to the long hall
-^Look closely at the (?:arcane glyph|shimmering glyph)
-^Unsay the glyph
+^Knock it over with the pole
 ^Take the passage to the unfinished hall
 ^Collect a dirge bell for Gareth
 ^Equip a dirge bell on Gareth
