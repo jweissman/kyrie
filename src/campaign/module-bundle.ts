@@ -28,6 +28,7 @@ import { ModuleFiles } from './module-files';
 import { StandardRules } from './standard-rules';
 import { ModuleSymbols } from './module-symbols';
 import { StoryCasts } from './story-casts'; import { PendingPlacements } from './pending-placements';
+import { StagedSituations } from './staged-situations'; import { ModuleDrafts } from './module-drafts';
 // A file read ahead: its text, the kinds it was read among, and what was declared for it as values.
 interface Ahead { text: string; kinds: string; declared: FileSource['declared'] }
 
@@ -246,6 +247,7 @@ export class ModuleBundle {
       pursuits: modules.flatMap(m => m.pursuits ?? []), rules: Bringing.once(modules.flatMap(m => m.rules ?? [])),
       observations: modules.flatMap(m => m.observations ?? []), objectives: modules.flatMap(m => m.objectives ?? []),
       ...modules.some(m => m.semantic) ? { semantic: modules.flatMap(m => m.semantic ?? []) } : {},
+      ...modules.some(m => m.stagings) ? { stagings: modules.flatMap(m => m.stagings ?? []) } : {},
       ...LocalKinds.merge(...modules.map(m => m.catalog)) });
   }
   // A relation declared alike in two files is one relation: what an Ending declares for itself in each file it is in
@@ -282,18 +284,6 @@ export class ModuleBundle {
       if (installed?.some(m => Object.values(m.exports).includes(name))) { imports[name] = name; }
     }
     return imports;
-  }
-  // A chart's places, roads and parts named as the installed module names them.
-  private static chart(chart: import('../lang/module').LandChart, id: string): import('../lang/module').LandChart {
-    return { ...chart, roads: this.scoped(chart.roads, id), parts: this.scoped(chart.parts, id),
-      places: this.scoped(chart.places, id), ...chart.glosses ? { glosses: this.scoped(chart.glosses, id) } : {},
-      ...chart.kinds ? { kinds: this.scoped(chart.kinds, id) } : {},
-      ...chart.rooms ? { rooms: this.scoped(chart.rooms, id) } : {} };
-  }
-  // A chart's own ids, scoped to its module; one of another module's already (a province's region, drawn on the land
-  // of the country it is a part of) is kept as it is.
-  private static scoped<T>(o: Record<string, T>, id: string): Record<string, T> {
-    return Object.fromEntries(Object.entries(o).map(([k, v]) => [k.includes('__') ? k : `${id}__${k}`, v]));
   }
   // Reads and parses a module's files ahead of its loading (a country while its protagonist is chosen), one file at a
   // time with a pause between, so that whatever else is asked meanwhile is answered; its loading then finds them.
@@ -414,6 +404,7 @@ export class ModuleBundle {
     const composed = kept ? ModuleBundle.owned(CompiledModules.filed(kept, own.map(f => f.path))) : made.module;
     const told = made.told;
     ModuleBundle.sized(composed, options.party);
+    const staged = await StagedSituations.read(composed, source, own);
     // What it names of the canon is given it, and bound as the world's own (see ModuleCanon).
     const given = ModuleCanon.give(composed, manifest.canon ?? [], canon, path);
     const bound = given.length ? { ...manifest, globals: [...manifest.globals ?? [], ...given] } : manifest;
@@ -424,11 +415,12 @@ export class ModuleBundle {
       const instance = ModuleAssembly.compose(composed, combined, generated,
         { seed, kinds: options.kinds, vocabulary });
       ModuleCanon.settle(instance.module, given);
+      StagedSituations.check(staged, instance.module, own);
       if (told.length) { instance.campaign = { ...instance.campaign!, shadows: told }; }
       imports = this.imports(options.unbound ? { ...bound, optional: bound.imports } : bound, request,
         options.installed, instance.module);
-      draft = new ModuleNamespace(instance, combined, { id: request.id, seed,
-        imports, globals: bound.globals ?? [], exports: ModuleExports.locals(manifest.exports), kinds: options.kinds })
+      draft = new ModuleNamespace(instance, combined, { id: request.id, seed, imports, globals: bound.globals ?? [],
+        exports: StagedSituations.exports(ModuleExports.locals(manifest.exports), staged), kinds: options.kinds })
         .draft();
       ModuleSymbols.prepare(draft, { id: request.id, context: vocabulary, imports, source, module: instance.module,
         requested: request.imports, exports: manifest.exports, installed: options.installed, unbound: options.unbound,
@@ -437,11 +429,7 @@ export class ModuleBundle {
       throw Diagnostics.explain(error, files.slice(0, situationPaths.length), files.slice(situationPaths.length));
     }
     draft.roles = options.unbound ? [] : RoleRequirements.bind(manifest.roles ?? {}, imports);
-    if (manifest.chart) { draft.instance.module.charts = { [`${request.id}__region`]: this.chart(manifest.chart, request.id) }; }
-    if (request.within) { ModuleBundle.nest(draft, request.within); }
-    if (manifest.experience) { draft.experience = manifest.experience; }
-    if (request.chapter) { draft.chapter = true; }
-    return draft;
+    return ModuleDrafts.finish(draft, { request, manifest, staged });
   }
   // A module's own files joined, and what it names that the shared rules name too made its own, within it (see
   // ModuleShadow); kept by its texts and the rules' edition.
@@ -482,18 +470,5 @@ export class ModuleBundle {
     if (!c?.most || chosen === undefined) { return; }
     if (chosen < c.size || chosen > c.most) { throw new Error(`Choose ${c.size} to ${c.most} companions`); }
     c.size = chosen;
-  }
-  // Sets a province's own country inside a host place: the region its manifest exports as its region, or, if it
-  // names none, each region it sets in Imbar or in no plane. Never a region elsewhere (Parliament's Commonplace, which
-  // every city that writes has), nor one in another plane (its Cthelll, in Cthelll), nor, where it names its own
-  // country, any other (Thrume's Between, under every sleeping thing): those are where they are, whatever country the
-  // province is part of.
-  private static nest(draft: ModuleDraft, host: string) {
-    const own = draft.exports.region;
-    for (const e of draft.instance.module.entities) {
-      const material = e.space?.kind === 'region' && e.space.shelter !== 'elsewhere'
-        && (!e.space.parent || e.space.parent === ModuleCanon.imbar);
-      if (material && (!own || e.id === own)) { e.space = { ...e.space!, parent: host }; }
-    }
   }
 }

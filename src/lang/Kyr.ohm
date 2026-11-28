@@ -1,6 +1,6 @@
 Kyr {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Situation | During | Milestone | Company | ItemDecl | HazardDecl
+  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Situation | Stage | During | Milestone | Company | ItemDecl | HazardDecl
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -99,6 +99,15 @@ Kyr {
   MatterCondition = "until" Predicate
   OccasionCloses = "Closes" string "."
   // What holds over every declaration within (a phase of an ordered sequence: a scene of a play) said once.
+  // A situation of the library staged at a place, its roles bound, its tables drawn by its identity (see Stagings).
+  Stage = "Stage" StageHead StageBody
+  StageHead = ident string StageOf
+  StageOf = "of" ident StageAt
+  StageAt = "at" ident
+  StageBody = "{" StagePart* "}"
+  StagePart = StageBinding | StageGiven
+  StageBinding = ident MemberBinding "."
+  StageGiven = "Given" ident string "."
   During = "During" Predicate DuringBody
   DuringBody = "{" Declaration* "}"
   Situation = "Situation" SituationHead SituationBody

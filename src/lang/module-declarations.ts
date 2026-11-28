@@ -5,13 +5,14 @@ import type { Change, Module, NumberValue, Operator, Predicate, Query, Signature
 import { WorldConstructs, type EventSpec, type PassageSpec, type ThingSpec } from './world-constructs';
 import type { VocabularyContext } from './vocabulary';
 import { PersonParser } from './person-parser';
-import { Endings, type EndingSpec } from './endings';
-import { Chapters, type ChapterSpec } from './chapters';
-import { Promises, type PromiseSpec } from './promises';
-import { Occasions, type OccasionSpec } from './occasions';
-import { Situations, type SituationSpec } from './situations';
-import { Routes, type RouteSpec } from './routes';
-import { Milestones, type MilestoneSpec } from './milestones';
+import { Endings } from './endings';
+import { Chapters } from './chapters';
+import { Promises } from './promises';
+import { Occasions } from './occasions';
+import { Situations } from './situations';
+import { Stagings } from './stagings';
+import { Routes } from './routes';
+import { Milestones } from './milestones';
 
 type Field = { field: string; value: unknown };
 type During = { when: Predicate; fields: Field[] };
@@ -68,10 +69,18 @@ export class ModuleDeclarations {
       }
     });
   }
+  // The high-level declarations, each lowered by its own construct into what it stands for (an ending's rule, a
+  // route's pursuits), its record kept beside them.
+  private static readonly lowered: Record<string, (module: Module, value: never) => void> = {
+    ending: Endings.lower.bind(Endings), chapter: Chapters.lower.bind(Chapters),
+    promise: Promises.lower.bind(Promises), occasion: Occasions.lower.bind(Occasions),
+    situation: Situations.lower.bind(Situations), stage: Stagings.lower.bind(Stagings),
+    route: Routes.lower.bind(Routes), milestone: Milestones.lower.bind(Milestones) };
   // One declaration, joined to the module it is in.
   static declare(context: VocabularyContext, module: Module, { field, value }: Field,
     into: { information: DiscoveryDefinition[]; singleton: Set<string> }) {
-    const { information, singleton } = into;
+    const { information, singleton } = into, lower = ModuleDeclarations.lowered[field];
+    if (lower) { lower(module, value as never); return; }
     switch (field) {
       case 'person': PersonParser.declare(context, module, value); break;
       case 'passage': WorldConstructs.passage(module, value as PassageSpec); break;
@@ -80,14 +89,7 @@ export class ModuleDeclarations {
         context.kind((value as { kind: string }).kind)?.name); break;
       case 'thing': WorldConstructs.thing(context, module, value as ThingSpec); break;
       case 'event': WorldConstructs.event(context, module, value as EventSpec); break;
-      case 'ending': Endings.lower(module, value as EndingSpec); break;
-      case 'chapter': Chapters.lower(module, value as ChapterSpec); break;
-      case 'promise': Promises.lower(module, value as PromiseSpec); break;
-      case 'occasion': Occasions.lower(module, value as OccasionSpec); break;
-      case 'situation': Situations.lower(module, value as SituationSpec); break;
       case 'during': for (const f of ModuleDeclarations.during(value as During)) { this.declare(context, module, f, into); } break;
-      case 'route': Routes.lower(module, value as RouteSpec); break;
-      case 'milestone': Milestones.lower(module, value as MilestoneSpec); break;
       case 'objective': (module.objectives ??= []).push(value as NonNullable<Module['objectives']>[number]); break;
       case 'place': case 'hazard': module.entities.push(value as Module['entities'][number]); break;
       case 'exit': ModuleDeclarations.exit(module, value as Module['entities'][number]); break;

@@ -15,6 +15,8 @@ export interface ModuleDraft {
   symbols?: import('./module-symbols').InstalledSymbols;
   // Installed into a world already under way (a country beyond a march): its ending closes its chapter, not the book.
   chapter?: boolean;
+  // The situations it stages (StagedSituations), to be installed after it.
+  staged?: import('./module-bundle').BundleRequest[];
 }
 export interface ModuleBindings {
   id: string; seed: string; imports: Record<string, string>; globals: string[]; exports: Record<string, string>;

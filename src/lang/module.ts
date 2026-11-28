@@ -180,6 +180,8 @@ export interface Module {
   // Each high-level declaration (a Route, a Promise, an Occasion) as written, beside what it was lowered into: for
   // the tools, never the runtime, and never saved (MT-30; see SemanticRecords).
   semantic?: import('./semantic-record').SemanticRecord[];
+  // The situations of the library it stages, as written (see Stagings): installed after it, its roles bound.
+  stagings?: import('./stagings').StagingSpec[];
   // Where each name it declares was declared in the text it was parsed from: a parse's, for the symbol table (see
   // DeclarationSites); a module joined of several files, or installed, has none.
   sites?: import('./declaration-sites').Sites;

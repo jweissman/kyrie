@@ -44,6 +44,8 @@ export class CampaignAssembly {
       // The names its world holds, for what it installs after (see StoryCasts).
       if (names.length) { first.campaign!.names = names; }
       campaign = new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
+      // What the first stages, after it (StagedSituations), joined as the rest are.
+      for (const staged of draft.staged ?? []) { await campaign.install(staged, source, false, i === last); }
       // What it may hold back until the company nears it, held back, the country being in (see PendingPlacements).
       if (at.lazy && manifest.lazy?.length) {
         const pending = await PendingPlacements.hold(campaign, manifest.lazy, modules, { source, path });

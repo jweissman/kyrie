@@ -140,10 +140,11 @@ export class Campaign implements WatchHost {
       // Settled unless joined unchecked and for its newcomers only, as a game assembled joins all but its last (a start
       // had asked its country's every rule once for each of its 37 installs: 0.6 s; see assemble).
       if (checked || everyone) { CampaignTick.settle(this); } this.updateOutcome();
+      // What it stages, after it, as a scenario's modules are (StagedSituations).
+      for (const staged of draft.staged ?? []) { await this.install(staged, source, checked, everyone); }
   }); }
   private installBoundary() {
-    if (this.executing || this.creatures.hasActiveLeases) { throw new Error('Install only between commands'); }
-  }
+    if (this.executing || this.creatures.hasActiveLeases) { throw new Error('Install only between commands'); } }
   // Read many times a turn (the page's observation reads both), so given as they are, for reading only.
   get installations(): readonly InstalledModule[] { return this.definition?.installations ?? []; }
   get schemas(): Operator[] { return structuredClone(this.definition?.schemas ?? []); }
