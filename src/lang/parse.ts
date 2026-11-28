@@ -105,7 +105,6 @@ export class AbilityParser {
     DrainLevel: AbilityParser.DrainLevel,
     Revive: AbilityParser.Revive,
     Flee: AbilityParser.Flee,
-    Gain: AbilityParser.Gain,
     Summon: AbilityParser.Summon,
     Travel: AbilityParser.Travel,
     Cast: AbilityParser.Cast,
@@ -202,10 +201,6 @@ export class AbilityParser {
     return { kind: 'revive', amount: (amount as AstNode).ast() as Amount, target: target.sourceString as Target };
   }
   static Flee(_flee: ohm.Node): Effect { return { kind: 'flee', target: 'self' }; }
-  static Gain(_grant: ohm.Node, amount: ohm.Node, resource: ohm.Node, _to: ohm.Node, target: ohm.Node): Effect {
-    return { kind: 'gain', amount: (amount as AstNode).ast() as Amount,
-      resource: resource.sourceString as Resource, target: target.sourceString as Target };
-  }
   static Summon(_summon: ohm.Node, creature: ohm.Node, _for: ohm.Node, target: ohm.Node): Effect {
     return { kind: 'summon', creature: creature.sourceString, target: target.sourceString as Target };
   }

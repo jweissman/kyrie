@@ -12,6 +12,8 @@ const declared: [string, string, object][] = [
   ['Kill', 'Kill enemy.', { kind: 'kill', target: 'enemy' }],
   ['Heal', 'Heal (1d8 + cappedLevel(5)) health to ally.',
     { kind: 'heal', amount: { kind: 'deem', expression: '1d8 + cappedLevel(5)' }, target: 'ally' }],
+  ['Grant', 'Grant 8 gold to self.',
+    { kind: 'gain', amount: { kind: 'literal', value: 8 }, resource: 'gold', target: 'self' }],
 ];
 
 describe('the ability verbs the rules declare', () => {
@@ -26,6 +28,7 @@ describe('the ability verbs the rules declare', () => {
     expect(FantasyVerbs.resolve('Kill random enemy')).toEqual({ kind: 'kill', target: 'random enemy' });
     expect(FantasyVerbs.resolve('Heal 4 health to allies')).toEqual(
       { kind: 'heal', amount: { kind: 'literal', value: 4 }, target: 'allies' });
+    expect(() => FantasyVerbs.resolve('Grant 3 nonexistent_resource to self')).toThrow('No declared verb matches');
   });
   it('reads a save, a condition and an outcome around a declared verb as it did around the alternative', () => {
     expect(parseAbility('x', 'X', 'If (#level > 2), Heal 2 health to self unless wisdom save against (12).',

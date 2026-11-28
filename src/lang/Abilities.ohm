@@ -1,7 +1,7 @@
 KyrAbilities <: Kyr {
   Program = Statement+
   Statement = AbilityAction Save? Outcome* "."
-  AbilityAction = Conditional | Damage | Defend | Apply | Remove | DrainLevel | Drain | Revive | Flee | Gain | Summon | Travel | Cast | VerbCall
+  AbilityAction = Conditional | Damage | Defend | Apply | Remove | DrainLevel | Drain | Revive | Flee | Summon | Travel | Cast | VerbCall
   Conditional = "If" expression "," AbilityAction
   Save = "unless" ident "save" "against" Amount
   Outcome = ";" "a" ident "save" "against" Amount Verdict "it"  -- saved
@@ -18,7 +18,6 @@ KyrAbilities <: Kyr {
   Levels = "levels" | "level"
   Revive = "Revive" Target "with" Amount "health"
   Flee = "Flee"
-  Gain = "Grant" Amount Resource "to" Target
   Summon = "Summon" ident "for" Target
   Travel = "Travel" "to" ident
   Cast = "Cast" ident "on" Target
@@ -31,5 +30,4 @@ KyrAbilities <: Kyr {
   Amount = expression | integer
   DamageType = ident
   Target = "dead ally" | "random enemy" | "enemies" | "allies" | "party" | "enemy" | "ally" | "self" | "all" | "it" | "here"
-  Resource = ident
 }

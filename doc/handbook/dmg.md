@@ -1618,13 +1618,19 @@ An ability whose harm lets loose an element a try answers (Fire Bolt's fire, bur
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 0 | 0 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 2 | 0 | 0 | 0 |
 
 #### hp
 
 *Kyr · measure(member)* · `rule:fantasy_fight.hp`
 
 What a fight keeps of each who is in it: its hit points, the creature store's and never a fact of the world. A verb that lowers to it is the fight's to execute (src/effects.ts), as the effect its declaration binds; the world neither writes it nor foresees it (OR-1332). Read with the shared rules by the fantasy rules' verbs alone (src/canon/fantasy-verbs.ts), not installed in a world.
+
+#### resource, resourceHeld
+
+*Kyr · kind; measure(member, resource)* · `rule:fantasy_fight.resource`
+
+What else a fighter keeps and spends: coin, experience, mana, spell slots and a day's uses.
 
 ### Fantasy ability verbs
 
