@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "about": "Fallen into a ravine in the ruined arcology (OR-2310; doc/design/direction-2026-11-28-openings.md): the third opening. The ground has given way under the company in the old House's flank and it lies at the bottom of the cut in the dark, beside another who fell with it, hurt; it begins with five things one for each Atlas promise (a cave spider, a purse among the scree, the numbers painted on the cut wall, the sheer wall itself, and a wheel of the House still turning in the dark with an empty socket in its hub) and goes out by the service ladder behind the wheel, climbing up through the House's levels: its engine gallery, where the gallery's tender fought pays and gives the wheel's mark, and the long stair up to the open air, where the wheel's governor lies in the tender's sweepings. Set back, the wheel's count runs true again, teaches mathematics and shows what the House is counting toward. Staged at the ravine (Stage … of ravine at <place> { deep bound to <place>. further bound to <place>. fellow bound to <person>. }), its tables drawing by the country's terrain.",
+  "unclocked": "a confinement, not a race: the sheer walls hold the company until it finds the service ladder, and nothing below grows worse for its waiting",
+  "source": "situation.kyr",
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "ravine",
+    "deep",
+    "further",
+    "fellow"
+  ],
+  "at": "ravine",
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "ravine": {
+      "type": "place"
+    },
+    "deep": {
+      "type": "place"
+    },
+    "further": {
+      "type": "place"
+    },
+    "fellow": {
+      "type": "group"
+    }
+  },
+  "exports": {
+    "counting": "wheel",
+    "out": "way_found",
+    "mark": "wheel_mark"
+  },
+  "generation": {
+    "type": "ravine",
+    "context": {
+      "terrain": "marsh",
+      "ancestry": "human"
+    },
+    "tables": "tables.json",
+    "templates": "templates.json"
+  }
+}

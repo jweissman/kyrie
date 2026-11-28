@@ -1,0 +1,22 @@
+{
+  "ravine": {
+    "__no_id": true,
+    "terrain": "marsh",
+    "ancestry": "human",
+    "name": "Fallen into the ravine",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(ravine_labels)"
+  },
+  "ravine_labels": {
+    "__no_id": true,
+    "water": "=lookup(ravineWater, #terrain)",
+    "purse": "=lookup(ravinePurse, #terrain)",
+    "wheel": "=lookup(ravineWheel, #terrain)",
+    "count": "=lookup(ravineCount, #terrain)"
+  }
+}
