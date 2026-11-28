@@ -118,6 +118,61 @@ for meaning.
 - **Macros and module management.** A definition that expands to acts; a module that declares its verbs and what it
   reads (the dependency vocabulary, OR-1436); a situation staged by its roles (OR-2152).
 
+## Mercy's proving cases: wish, polymorph, and who chooses an act
+
+**The owner, 28 November, evening:**
+
+> might be interesting to think about 'wish' and maybe it's just more of an omniscient state, where lots of actions
+> now exist but with 'perform with miracle/wish' and cast any spell but also just lots of quasimundane things in the
+> world could now be miracled/wished into different shapes. it sort of gets into the kyr layers question and how well
+> we can model effects like polymorph in the world maybe.
+>
+> it would also be fun to think about necromancy and to get very precise about how we handle similar actions that
+> change alignment and 'ownership' of actions (persuasion but also confusion should randomize actions etc)
+
+These are the cases that show whether Mercy is complete. If the language can say them plainly, it can say the rest.
+
+**Wish is a mode, not a spell.** Under a wish the four's rows gain a variant of every act the ontology knows, "… by
+wish". Each variant is performed without its usual preconditions and costs, paying the wish's own cost instead (the
+SRD's stress, and its chance of never wishing again). A "Wish that …" composer adds changes drawn from what the world
+could hold: a thing made whole, a way opened, a river turned, a person's form changed. Both come from Mercy's own
+vocabulary:
+- **a wished act** is a Mercy act expression with its guards lifted;
+- **a wished change** is a Mercy change expression grounded against the world (the facts it may set, the forms it
+  may give), bounded by what the language can say.
+
+The proof: a wish's rows are derived, not authored, and every one is an act or change the rest of the game also knows.
+
+**Polymorph keeps identity and changes form** (doc/design/direction-2026-11-26-transformations.md §2). Mercy needs form
+as a value. `Set form(target) to wolf` changes what the target looks like, can do and is made as. Its id, relations and
+memory are untouched, so its debts, its friends and its quest still find it. A disguise changes only what others
+believe of its form.
+
+**Who chooses an act.** Every act records two parties: its **author** (who chose it) and its **actor** (whose body
+performs it). Most acts have one party in both roles. The effects that change agency are changes to exactly two
+relations, `chooses(author, body)` and `allegiance(body, side)`, each with its duration:
+
+| Effect | What changes |
+|---|---|
+| Persuasion | what they want (a goal or an attitude); they choose freely after |
+| Charm | their allegiance, for its duration; their choices are their own, aimed at different friends |
+| Dominate, compel | the controller authors the body's acts |
+| Confusion | chance authors them: the act drawn from the body's legal acts, keyed by identity so a replay draws the same |
+| Fear | the legal acts narrowed, toward flight |
+| Raise dead | a body without its person: its form animated, the raiser its author, the person's identity gone from it |
+| Speak with dead | the person's memory read without the body |
+| Possession | an author from outside, in a body that keeps its own identity |
+
+Because every act carries its author, the rest can read it. Narration says who did it, consequences blame the author,
+the Atlas does not colour an act the character does not choose, and alignment moves with what an author chose, not
+with what a dominated body did.
+
+**Rows:**
+- OR-2158 (wish as a mode);
+- OR-2159 (author and actor, with one vocabulary of agency).
+
+Both are directions, taken up after the command census (OR-2157).
+
 ## The medallion layers
 
 | Layer | What | Who writes it |
