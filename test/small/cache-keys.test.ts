@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'bun:test';
+import { afterEach, describe, expect, it } from 'bun:test';
+import { deserialize, serialize } from 'node:v8';
 import { Deem } from 'deem';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
+import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { KeptParses, ModuleParser, ParseCache, TextHash, VocabularyContext } from '../../src/lang/index';
 
 // What the process keeps of what it parsed holds each source once, where it is read, and never again as a key
@@ -8,8 +10,18 @@ import { KeptParses, ModuleParser, ParseCache, TextHash, VocabularyContext } fro
 // most of them two bytes wide); and Deem keeps an expression as what evaluating it needs, never its ohm match and the
 // matcher's memo table with it (OR-1741: 21.6 MB of an s0 start, 0.4 MB compiled).
 type Open = Record<string, unknown>;
+type Store = NonNullable<typeof ParseCache.store>;
+// A store between processes that copies, as the disk's does (ParseStore: v8's serialization).
+const disk = (): Store & { kept: Map<string, Buffer> } => {
+  const kept = new Map<string, Buffer>();
+  return { kept, copies: true, get: (key: string) => kept.has(key) ? deserialize(kept.get(key)!) : undefined,
+    set: (key: string, module: Parameters<Store['set']>[1]) => { kept.set(key, serialize(module)); } };
+};
+const store = ParseCache.store;
+afterEach(() => { ParseCache.store = store; });
 describe('the caches of what was parsed', () => {
   it('keep a parse by its text\'s hash, and are kept by how much text', () => {
+    ParseCache.store = undefined;
     const context = VocabularyContext.none.fork();
     const text = 'Module cache_keys "Cache keys" { Relation walked(place). '
       + 'Place far_end "the road’s far end" is room at 0, 0 outdoors. }';
@@ -24,6 +36,40 @@ describe('the caches of what was parsed', () => {
     expect([...parsed.keys()].some(k => k.includes('far_end'))).toBe(false);
     const sizes = (ParseCache as unknown as Open).sizes as Map<string, number>;
     expect(sizes.get(KeptParses.key(context, text))).toBe(text.length);
+  });
+  // What a store that copies holds is not kept in the process again: read from it, each reader's is its own (OR-2280,
+  // OR-2281: a world's compiled modules and parses had stayed in the heap beside the disk's, 40 MB of an s0 start).
+  it('keep nothing in the process that a store that copies holds', () => {
+    const kept = disk(); ParseCache.store = kept;
+    const context = VocabularyContext.none.fork();
+    const text = 'Module cache_copies "Cache copies" { Relation walked(place). '
+      + 'Place near_end "the road’s near end" is room at 0, 0 outdoors. }';
+    const key = KeptParses.key(context, text), module = ModuleParser.parseWithin(context, text);
+    expect(kept.kept.has(key)).toBe(true);
+    expect((ParseCache as unknown as Open).parsed as Map<string, unknown>).not.toContainKey(key);
+    const read = ParseCache.get(context, key, text.length);
+    expect(read).toEqual(module);
+    expect(read).not.toBe(ParseCache.get(context, key, text.length));
+    const compiled = { module: read!, id: 'cache_copies', told: [] };
+    CompiledModules.set(context, '\u0004compiled-copies', compiled, []);
+    expect((CompiledModules as unknown as Open).kept as Map<string, unknown>).not.toContainKey('\u0004compiled-copies');
+    const again = CompiledModules.get(context, '\u0004compiled-copies', true);
+    expect(again).toEqual(compiled);
+    expect(again).not.toBe(compiled);
+  });
+  // And the bundle's own, of each file's parse and of the shared rules joined (OR-2283: kept by the texts themselves,
+  // the world's rules were held three times over as keys).
+  it('keep a file\'s parse and the shared rules joined by their texts\' hashes', () => {
+    ParseCache.store = undefined;
+    const text = 'Module cache_rules "Cache rules" { Relation tolled(place). '
+      + 'Place bell_yard "the bell yard" is room at 0, 0 outdoors. }';
+    const shared = (ModuleBundle as unknown as { shared: (c: VocabularyContext, f: unknown[]) => unknown }).shared;
+    shared.call(ModuleBundle, VocabularyContext.none.fork(), [{ path: 'cache-rules.kyr', text }]);
+    for (const name of ['parses', 'rulesets']) {
+      const keys = [...((ModuleBundle as unknown as Open)[name] as Map<string, unknown>).keys()];
+      expect(keys.some(k => k.includes(TextHash.of(text)))).toBe(true);
+      expect(keys.some(k => k.includes('bell_yard'))).toBe(false);
+    }
   });
   it('keep a compiled module by its texts\' hashes', () => {
     const texts = ['Module a "A" { Relation one(place). }', 'Module a "A" { Relation two(place). }'];

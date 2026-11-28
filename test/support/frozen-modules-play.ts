@@ -19,6 +19,11 @@ function freeze<T>(value: T, seen = new Set<unknown>()): T {
   }
   return value;
 }
+// Through a store that does not copy (as the browser's keeps what it reads: web/engine/parse-keep.ts), so that what is
+// compiled and parsed is kept in the process, shared, as it is there; the disk's own copies, and keeps nothing
+// (OR-2280).
+const disk = ParseCache.store;
+if (disk) { ParseCache.store = { get: disk.get.bind(disk), set: disk.set.bind(disk) }; }
 const party = { origin: 'wanderer', party: [{ name: 'W', raceId: 'human', classId: 'warrior' }] };
 const first = await DrawnWorld.start('frozen-a', party, NodeBundleSource.shared);
 const kept = (CompiledModules as unknown as { kept: Map<string, unknown> }).kept;

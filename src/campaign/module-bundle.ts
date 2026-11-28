@@ -5,14 +5,13 @@ import { WorldConstructs } from '../lang/world-constructs';
 import { LocalKinds } from '../canon/local-catalog';
 import { RandomStreams } from '../random-streams';
 import { ModuleParser } from '../lang/module-parser';
-import { KeptParses } from '../lang/kept-parses';
-import type { VocabularyContext, ReadAmong, KindReads } from '../lang';
+import { KeptParses } from '../lang/kept-parses'; import { TextHash } from '../lang/text-hash';
+import type { VocabularyContext, ReadAmong, KindReads, Module } from '../lang';
 import { Diagnostics, type SourceFile } from '../lang/diagnostics';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 import type { InstalledModule } from './definition';
 import type { BundleSource } from './bundle-source';
-import type { Module } from '../lang/module';
 import { Superseded } from '../lang/superseded';
 import { Bringing } from '../lang/bringing';
 import { ModuleShadow } from './module-shadow';
@@ -177,7 +176,7 @@ export class ModuleBundle {
   // been most of what reading a generated world cost (M19-49). Kept, never changed: compose writes nothing of it.
   private static readonly rulesets = new Map<string, ReadAmong<Module>[]>();
   private static shared(context: VocabularyContext, files: SourceFile[]): ReadAmong<Module> {
-    const key = `${context.verbKey}\u0000${files.map(f => f.text).join('\u0001')}`;
+    const key = `${context.verbKey}\u0000${files.map(f => TextHash.of(f.text)).join('\u0001')}`;
     const variants = this.rulesets.get(key);
     const known = context.kept(variants);
     if (known) { context.install(known.value.catalog); return known; }
@@ -190,8 +189,10 @@ export class ModuleBundle {
     return merged;
   }
   // And what a generator declared for it as values, where it did (the same text with other values is another module).
+  // By their hashes (TextHash), as the parse cache keeps them: kept by the text itself, each parse and set of shared
+  // rules kept held its sources again as its key, the world's rules three times over (OR-2283).
   private static key(text: string, declared: FileSource['declared'] = []): string {
-    return `${text}${declared.length ? `\u0000${JSON.stringify(declared)}` : ''}`;
+    return `${TextHash.of(text)}${declared.length ? `\u0000${TextHash.of(JSON.stringify(declared))}` : ''}`;
   }
   private static catalogs(contexts: VocabularyContext[], catalogs: readonly Module['catalog'][]): void {
     for (const context of contexts) { for (const catalog of catalogs) { context.install(catalog); } }

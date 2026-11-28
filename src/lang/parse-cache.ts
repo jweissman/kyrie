@@ -12,7 +12,10 @@ export class ParseCache {
   private static readonly parsed = new Map<string, ReadAmong<Module>[]>();
   // Where a process keeps what it parsed between runs, when it has one: under a text's key, its parses (each with what
   // it read), and under the keys of their own, what else the language keeps there (DeclarationShapes).
-  static store?: { get(key: string): Module | undefined; set(key: string, module: Module): void };
+  // copies: what the store is given is written out at once and what it gives is read back afresh (the disk's: v8's
+  // serialization), so that what is read from it is the reader's own, and what is given it needs no copy and no
+  // keeping in the process besides (CompiledModules; OR-2280).
+  static store?: { get(key: string): Module | undefined; set(key: string, module: Module): void; copies?: boolean };
   // Where what a parse cost is noted, when the process counts it: the runtime's Costs, which gives itself here as it
   // is loaded (src/costs.ts), so that the language counts nothing of its own and imports none of the runtime.
   static costs?: { note(stage: 'parse' | 'parse kept' | 'parse match' | 'parse lower' | 'parse clone' | 'parse store',
@@ -24,8 +27,10 @@ export class ParseCache {
   static get(context: VocabularyContext, key: string, size = key.length): Module | undefined {
     const known = this.parsed.get(key), variants = known ?? this.variants(key), kept = context.kept(variants);
     if (kept) { this.costs?.note('parse kept', 0, { bytes: size }); }
-    // Those from the store remembered even where none is good now, for the parse kept beside them (set).
-    if (variants && (kept || !known)) { this.remember(key, variants, size); }
+    // Those from the store remembered even where none is good now, for the parse kept beside them (set); but not
+    // those from a store that copies, which are the reader's own and read again from it: kept, they had been 12.5 MB
+    // of an s0 start's heap, for nine reads of the disk (OR-2281).
+    if (variants && (kept || !known) && !this.store?.copies) { this.remember(key, variants, size); }
     return kept?.value;
   }
   private static variants(key: string): ReadAmong<Module>[] | undefined {
@@ -40,10 +45,12 @@ export class ParseCache {
     measure: { ms?: number; bytes?: number; size?: number } = {}) {
     const { ms = 0, size = key.length, bytes = size } = measure;
     this.costs?.note('parse', ms, { bytes });
-    const cloned = performance.now();
-    const variants = context.keep(this.parsed.get(key), { value: structuredClone(reading.value),
-      reads: reading.reads });
-    this.remember(key, variants, size);
+    const cloned = performance.now(), copies = this.store?.copies;
+    // Given a store that copies, its writing is the copy (made before the caller changes what it parsed), and the
+    // readings it holds already are kept beside it.
+    const variants = copies ? context.keep(this.variants(key), reading)
+      : context.keep(this.parsed.get(key), { value: structuredClone(reading.value), reads: reading.reads });
+    if (!copies) { this.remember(key, variants, size); }
     const stored = performance.now();
     this.store?.set(key, variants as unknown as Module);
     this.costs?.note('parse clone', stored - cloned, { bytes });

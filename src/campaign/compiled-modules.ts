@@ -48,9 +48,11 @@ export class CompiledModules {
   // changes: the company's size, the canon's entities given it; test/small/frozen-modules: AX-04).
   // size: what its texts come to, for the costs (its key is their hashes).
   static get(context: VocabularyContext, key: string, shared = false, size = key.length): Compiled | undefined {
-    const known = this.kept.get(key), stored = known ? undefined : ParseCache.store?.get(key) as unknown;
-    const variants = known ?? (Array.isArray(stored) ? stored as ReadAmong<Compiled>[] : undefined);
-    if (variants && !known) { this.remember(key, variants); }
+    const known = this.kept.get(key), variants = known ?? this.stored(key);
+    // Read from a store that copies (the disk's), it is this caller's own, and not kept in the process again: kept,
+    // each world's compiled modules stayed in the heap for a world that might install them again, 28 MB of an s0
+    // start's 166 for 85 ms of reads on another life's start (OR-2280).
+    if (variants && !known && !ParseCache.store?.copies) { this.remember(key, variants); }
     const kept = context.kept(variants)?.value;
     if (!kept?.module) { return undefined; }
     Costs.note('compiled kept', 0, { bytes: size });
@@ -69,10 +71,22 @@ export class CompiledModules {
       return file === undefined ? r : { ...r, span: { ...r.span!, file } };
     }) };
   }
+  // Given a store that copies, written out as it is (the store's writing is its copy, made before the caller changes
+  // it) beside the readings it keeps already, and kept nowhere else; otherwise a copy kept, in the process and the
+  // store.
   static set(context: VocabularyContext, key: string, compiled: Compiled, reads: KindReads) {
+    const store = ParseCache.store;
+    if (store?.copies) {
+      store.set(key, context.keep(this.stored(key), { value: compiled, reads }) as unknown as Module);
+      return;
+    }
     const variants = context.keep(this.kept.get(key), { value: structuredClone(compiled), reads });
     this.remember(key, variants);
-    ParseCache.store?.set(key, variants as unknown as Module);
+    store?.set(key, variants as unknown as Module);
+  }
+  private static stored(key: string): ReadAmong<Compiled>[] | undefined {
+    const stored = ParseCache.store?.get(key) as unknown;
+    return Array.isArray(stored) ? stored as ReadAmong<Compiled>[] : undefined;
   }
   private static remember(key: string, variants: ReadAmong<Compiled>[]) {
     this.kept.delete(key);

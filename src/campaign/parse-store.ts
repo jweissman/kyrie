@@ -13,6 +13,8 @@ import type { Module } from '../lang/module';
 // build's stamp, so that each deploy reads afresh (AX-09).
 export class ParseStore {
   private constructor(private readonly dir: string, private readonly version: string) {}
+  // Written out as it is given and read back afresh: what it gives is the reader's own (see ParseCache.store).
+  readonly copies = true;
   // And what a module's own files are compiled by, kept beside their parses (see CompiledModules).
   static readonly sources = ['src/lang', 'src/information', 'src/canon', 'data/catalog',
     'src/campaign/module-bundle.ts', 'src/campaign/module-shadow.ts', 'src/campaign/compiled-modules.ts',
