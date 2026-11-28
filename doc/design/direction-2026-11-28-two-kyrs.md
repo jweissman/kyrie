@@ -68,3 +68,57 @@ only the engine permits, and separation removes the permission. It also removes 
    boundaries, made the language's).
 4. **The scenario language's next constructs,** taken one at a time, each with a proving case: situation staging
    (OR-2152) first, then the ambient reads a saga needs.
+
+## The second part: interoperation, the grain of the language, and the command language
+
+**The owner, continuing:**
+
+> The second part of the "Two Kyrs" is about why interoperation between the layers is seemingly so hard -- ie can a
+> Kyr scenario define an item with an ability itself written as Kyr? But the bigger idea -- if we can isolate parsing
+> of the subset of Kyr used for abilities, maybe it speeds up at least part of the ability loading. IR would help us
+> even more, as would thinking more clearly about data flow and medallion structure for our pipeline. However, if we
+> can identify the 'layer' of Kyr we're parsing and choose the faster, ability-only subset when we just need that (and
+> maybe we do, but it seems worth checking carefully). More broadly, it is suggestive, again, of some superset of
+> scenario Kyr that can help with whatever we need: internal command language, define macros and anything else that
+> would help with module management; the clearest idea to me is that 'action Kyr' could function as an internal
+> command language for the engine, so that not only could player actions in the recommended four be derived from Kyr
+> expressions, but that the rules engine itself could be scripted in Kyr. In any case it would be nice to think about
+> climbing the abstraction tower and I think the grain of language is part of how we get leverage there.
+
+**Interoperation today is a language inside a string.** A scenario can define an item whose ability is action Kyr
+(src/lang/catalog-parser.ts: `Kind day_tonic "a day tonic" is consumable worth 3 using "Heal (2d4) health to ally."`).
+The ability, though, is a string literal, matched later by the other grammar. The seam is the string: the scenario
+compiler cannot check the ability's names, types or targets, and an error in it is found only when the item is
+used, or by lint. The fix is that action Kyr is a production of scenario Kyr wherever an act is said (a `using`, an
+`On` body, a rule's consequence), parsed once into the same silver form, not a string handed on.
+
+**The parsing cost, measured (28 November, s0, a loaded machine).**
+- **The start's parsing:** a world's start parses 190 abilities, 87 distinct texts, in 41 ms of a 10 s start (0.4%).
+  The ability grammar is already its own entry (`Grammars.abilities`, rule Program), and Ohm touches only the rules it
+  reaches, so inheriting Kyr costs little.
+- **A warm match:** about 170 µs each.
+- **What would help:** keeping each distinct text's parse would halve the 41 ms, which is not worth a layer of its own.
+
+So a separate, faster ability parser is not a speed lever. The start's cost is the scenario Kyr the engine writes and
+parses (about 970 KB, 0.57 s; OR-2155) and the world's composing (about 3 s). Silver removes the first. Closures
+(OR-2154) are for the fight's run time, unmeasured as yet, and for meaning.
+
+**Where the leverage is: action Kyr as the engine's command language.**
+- **Every act the four can offer is an action Kyr expression:** the legal actions derived by grounding such
+  expressions against the world, and a client's command one of them (Mercy). The round-trip census is the first
+  proof: every command any client sends parses as an action Kyr expression and back, unchanged.
+- **The rules engine is scripted in it.** A rule module's verbs (OR-1332) are action Kyr definitions; a rule's
+  consequence is an action Kyr body; the engine's own procedures (a rest, a journey's leg, a fight's round) are
+  sequences of them, each step a named act with a trace.
+- **Macros and module management** in the same grain: a definition that expands to acts, a module that declares its
+  verbs and what it reads (the dependency vocabulary, OR-1436), and a situation staged by its roles (OR-2152).
+
+**The abstraction tower, in grains:**
+1. Deem expressions: amounts and draws.
+2. Action Kyr: one act, its targets, saves and outcomes.
+3. Scenario Kyr: what is, and what happens when.
+4. Situations and kits: a staged trouble with roles.
+5. Sagas: the arc that asks for situations by need.
+
+Each grain is compiled to silver, and each is read by the one above through silver, never through text. The work of
+climbing the tower is to make each grain's unit a first-class value the next one can name, bind and inspect.
