@@ -244,7 +244,7 @@ export class AuthorLint {
   // place there is (Half the Hive's 10). Not one its label names, which is a choice among them meant ("Cast the
   // Lampoon as {form}": the Book of Faces' three shapes).
   static unbound(lint: CampaignLint) {
-    for (const a of lint.module.actions.filter(x => x.id.includes('__') && !x.schema)) {
+    for (const a of lint.module.actions.filter(x => x.id.includes('__') && !x.schema && !CampaignLint.never(x.requires))) {
       const asked = JSON.stringify(a.requires), shown = ActionSchemas.placeholders(a.name);
       for (const p of (a.parameters ?? []).filter(x => !asked.includes(`"${x.name}"`) && !shown.includes(x.name))) {
         lint.add('warning', 'unbound', `Action ${a.id}: nothing in its condition names ${p.name}, so it is offered `

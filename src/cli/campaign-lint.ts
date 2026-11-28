@@ -318,7 +318,7 @@ export class CampaignLint {
     for (const [id, why] of failed) { this.add('error', 'applicability', `action ${id} cannot be grounded: ${why}`); }
     const chosen = new DrawnChoice(this.module, this.world, this.session.campaign.playerActor);
     for (const schema of this.session.campaign.schemas.filter(x => x.id.includes('__'))) {
-      if (grounded.has(schema.id)) { continue; }
+      if (grounded.has(schema.id) || CampaignLint.never(schema.requires)) { continue; }
       // One that waits on a world event (befell) no module of this world brings about is meant to wait: advice, not a
       // warning on every reader of a canonical event (register M19-177); so is one of a staging the draw did not
       // choose (DrawnChoice).
@@ -328,6 +328,12 @@ export class CampaignLint {
         : drawn ? `action ${schema.id} waits on ${drawn}, not so in this world, and nothing makes it so`
           : `action ${schema.id} has no possible target in this world`);
     }
+  }
+  // An act whose condition is false outright is never offered by design: a question theirs to put, put by a rule in
+  // their words, not a row to press (PutQuestions; Liberty of the Ice's Callow, since OR-853).
+  static never(p: unknown): boolean {
+    const o = p as { kind?: string; value?: unknown } | undefined;
+    return o?.kind === 'boolean' && o.value === false;
   }
   private static befell(p: unknown): boolean {
     if (!p || typeof p !== 'object') { return false; }
