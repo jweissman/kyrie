@@ -3774,6 +3774,12 @@
    "was": "defect",
    "pri": "P3",
    "why": "28 Nov: OR-1950's remainder, a case no world is yet seen to reach (two drawable bands, neither the deep's newcomers, in one room); a guard wanted, not an observed failure"
+  },
+  "OR-1960": {
+   "kind": "requirement",
+   "was": "requirement",
+   "pri": "P2",
+   "why": "28 Nov: AX-04's measured remainder (a beta performance target), not a violated contract"
   }
  },
  "blockedBy": {
