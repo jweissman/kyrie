@@ -3301,6 +3301,30 @@
    "pri": "P2",
    "why": "what the language cannot yet say, wanted (AU-57, OR-781): not a broken contract"
   },
+  "OR-2260": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: the corpus written more plainly where the language now says it (the owner's ask); no contract broken"
+  },
+  "OR-2261": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: the rest of the corpus's latches written once, with the specs that name them; content written more plainly, no contract broken"
+  },
+  "OR-2262": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: what the census would need to read Topics; an instrument's reach, no contract broken"
+  },
+  "OR-2263": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: an author's choice for nine anchored rules and what the anchor lint should read; no failure observed in play"
+  },
   "OR-1842": {
    "kind": "direction",
    "was": "defect",
