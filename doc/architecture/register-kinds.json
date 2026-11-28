@@ -3871,6 +3871,42 @@
    "pri": "P2",
    "why": "a capability the owner asks of the engine: duplicate commands refused and hinted"
   },
+  "OR-2330": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the middle architecture review of 28 November, adopted: a direction, no contract broken"
+  },
+  "OR-2331": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the middle architecture review of 28 November, adopted: a direction, no contract broken"
+  },
+  "OR-2332": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the middle architecture review of 28 November, adopted: a direction, no contract broken"
+  },
+  "OR-2333": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the middle architecture review of 28 November, adopted: a direction, no contract broken"
+  },
+  "OR-2334": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the middle architecture review of 28 November, adopted: a direction, no contract broken"
+  },
+  "OR-2335": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the middle architecture review of 28 November, adopted: a direction, no contract broken"
+  },
   "OR-2310": {
    "kind": "requirement",
    "was": "defect",
