@@ -62,9 +62,12 @@ export class ChoiceRow {
     const drawn = number ?? shown;
     if (!RowWords.said(parts.label)) { return RowWords.refuse(choice.id, 'ChoiceRow.Act'); }
     if (RowWords.signed(parts.label)) { RowWords.unsigned(choice.id, 'ChoiceRow.Act'); }
+    // The act just done, offered again, says it is held to repeat (Frame.repeat, OR-2226) in place of its own aside.
+    const repeat = choice.command && draw.app.state.frame?.repeat?.command === choice.command
+      ? draw.app.state.frame.repeat.press.take : undefined;
     return <Act.View choice={choice} draw={draw} quiet={quiet} number={number}
       className={`${ChoiceRow.cls}${className ? ` ${className}` : ''}`}>
-      <ChoiceRow.Parts {...parts} glyph={parts.glyph ?? choice.emblem}
+      <ChoiceRow.Parts {...parts} {...repeat ? { aside: repeat } : {}} glyph={parts.glyph ?? choice.emblem}
         {...drawn !== undefined ? { number: drawn } : {}} /></Act.View>;
   }
   // Anything else that is chosen as a row (a fight's move, Trade): a button with its own data.

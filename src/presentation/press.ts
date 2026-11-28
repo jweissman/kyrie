@@ -10,6 +10,9 @@
 // short cut past a menu chain, a kind of its own here, which a client that cannot draw it takes as a tap.
 export type Press = { kind: 'tap' } | { kind: 'hold'; ms: number; take: string };
 export type Held = Extract<Press, { kind: 'hold' }>;
+// The act just done, where it is offered again: held, it is done again (OR-2226: RepeatGuard); refused: a hand's press
+// of it back to back was not taken.
+export interface Repeat { command: string; press: Held; refused?: boolean }
 export class Presses {
   // Long enough not to be a tap that lingered (a phone's own long press is about half a second), short enough not to be
   // a wait: the fill says how long while it is held.

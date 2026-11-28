@@ -27,6 +27,7 @@ import { Tactics } from '../tactics'; import { Foregone } from '../ui/foregone';
 import { BandNames } from '../narrative/band-names'; import { FoeIntents } from '../foe-intents';
 import { CombatTelling } from '../ui/combat-telling';
 import { PlaySession } from '../session/play-session';
+import { RepeatGuard } from '../session/repeat-guard';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { ScreenModel } from '../ui/screen-model';
@@ -276,6 +277,8 @@ export class Terminal {
         console.log('Choose a number, or type a choice as it is written (all lists every one; ? the commands).');
         continue;
       }
+      // Picked again at once, the act just done (Enter struck twice): not taken, and said so (OR-2226; RepeatGuard).
+      if (human && session.repeats.refuses(choice.id)) { console.log(RepeatGuard.said); continue; }
       turn.focus = undefined;
       if (!await this.act(session, choice, turn, input)) { return undefined; }
     }

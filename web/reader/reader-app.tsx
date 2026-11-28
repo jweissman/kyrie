@@ -258,7 +258,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (this.state.pending) { return; }
     await this.perform({ id: command, label: 'Follow this', tone: 'company', command }, 'Follow this');
   }
-  readonly choose = (choice: Choice) => {
+  // again: a repeat meant, the act just done held to be done again (Frame.repeat, OR-2226).
+  readonly choose = (choice: Choice, again = false) => {
     const { frame, pending } = this.state;
     if (pending || choice.disabled || !frame) { return; }
     if (frame.combat?.outcome) { this.onward(); return; }
@@ -288,7 +289,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       this.engine.request({ kind: 'fight', choice: choice.command }).catch(this.failed);
       return;
     }
-    void this.perform(choice, said);
+    void this.perform(choice, said, { again });
   };
   // Attention turned to a thing, or back from it to the place.
   private attend(choice: Choice, attention: Attention) {
@@ -336,7 +337,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   private readonly failed = (error: unknown) => {
     this.setState({ pending: undefined, error: error instanceof Error ? error.message : String(error) });
   };
-  private async perform(choice: Choice, said: string) {
+  // hand: chosen by the player's hand, which the engine refuses as the act just done, again back to back, unless again.
+  private async perform(choice: Choice, said: string, hand?: { again: boolean }) {
     performance.mark('page:perform');
     const frame = this.state.frame!, travel = MenuModel.travel(choice, frame), going = /^travel:/.test(choice.command!);
     // A command of the focus (the talk's page, its wares, turning to someone) is not said: nothing is said by it.
@@ -347,7 +349,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       const journey = /^travel:(.+)$/.exec(choice.command!)?.[1], unbind = choice.command === MenuModel.unbind;
       const next = journey ? await this.engine.request<Frame>({ kind: 'travel', destination: journey })
         : unbind ? await this.engine.request<Frame>({ kind: 'unbind' })
-          : await this.engine.request<Frame>({ kind: 'perform', command: choice.command! });
+          : await this.engine.request<Frame>({ kind: 'perform', command: choice.command!,
+            ...hand ? { hand: true, ...hand.again ? { again: true } : {} } : {} });
       // Every crossing of a hex is walked on the map, to the hex it came to, before what came of it is told: a journey
       // wherever it was set out from (the map, or the menu that proposed it), and what the world carried the company
       // over by (a wagon ridden on, a way found out of the lost: see Crossing). Set out on from the scene, the walk is

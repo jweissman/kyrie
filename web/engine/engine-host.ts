@@ -11,7 +11,7 @@ import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src
 import type { Battle } from '../../src/battle';
 import type { Command } from '../../src/model';
 import type { Screen } from '../../src/ui/screen-types';
-import { Creation } from './creation';
+import { Creation } from './creation'; import { EngineRepeat } from './engine-repeat';
 import { EngineCreation, type CreationState } from './engine-creation';
 import type { CreationChoice } from '../../src/creation/creation-flow'; import { Foregone } from '../../src/ui/foregone';
 import { EngineStarts, type Starting } from './engine-starts';
@@ -59,14 +59,15 @@ export class EngineHost {
   private country?: string; private crossed = false;
   // Whether the page tells the game's opening apart, before the first place (see Prologue).
   private apart = false;
-  // Whether the next page is the first of a game taken up again: it opens on what the company was about.
-  private resumed = false;
-  // How long the last command took the engine, before the screen was built and told.
-  private spent = 0;
+  // Whether the next page is the first of a game taken up again: it opens on what the company was about; and how long
+  // the last command took the engine, before the screen was built and told.
+  private resumed = false; private spent = 0;
   private turn?: { battle: Battle; resolve: (c: Command) => void };
   // The last fight the company chose in, held on its page once it has ended, until the player goes on.
   private fought?: Battle;
   private readonly creation = new Creation(); private readonly made = new EngineCreation();
+  // A hand's press of the act just answered, again at once, not taken; the act just done held to repeat (OR-2226).
+  private readonly repeats = new EngineRepeat(() => this.session, () => this.settled());
   private readonly starts = new EngineStarts(this.creation, m => this.post(m));
   private readonly foresight = new EngineForesight(this.creation, this.made, this.starts);
   // Idle at last: nothing more begun, and what was under way finished (a country drawn ahead, and the start it asks:
@@ -102,7 +103,7 @@ export class EngineHost {
       case 'begin': return this.begin(request);
       case 'ready': this.starts.prepare(request); return null;
       case 'resume': return this.resume(request.saved, { world: request.world, apart: request.apart });
-      case 'perform': return this.command(() => this.perform(request.command));
+      case 'perform': return this.command(() => this.repeats.pressed(request) ?? this.perform(request.command));
       case 'fight': this.pressing = !!request.through; this.fight(request.choice); return null;
       case 'travel': return this.command(() => this.travel(request.destination));
       case 'plan': return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
@@ -369,7 +370,7 @@ export class EngineHost {
     frame.timing = { engine: Math.round(this.spent), screen: Math.round(built - started),
       narrative: Math.round(told - built), ...this.starts.phases };
     this.last = Oracle.timed(this.last, frame.timing);
-    this.starts.phases = {}; this.spent = 0;
+    this.starts.phases = {}; this.spent = 0; this.repeats.hint(frame);
     if (!this.travelling) { this.saving(); }
     return frame;
   }

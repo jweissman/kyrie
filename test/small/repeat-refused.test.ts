@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { RepeatGuard } from '../../src/session/repeat-guard';
+import { EngineRepeat } from '../../web/engine/engine-repeat';
+import type { Frame } from '../../src/creation/protocol';
+import type { PlaySession } from '../../src/session/play-session';
+import type { Choice } from '../../src/ui/choice-list';
+
+// The engine refuses a duplicate (the owner, 28 November, evening, OR-2226: "the engine itself should also reject
+// duplicate back to back commands within a certain timeframe (could be hinted to presentation layer as 'this must be
+// long-pressed [again etc]')"). The session weighs a hand's command against the act it last answered: the same, within
+// half a second, is refused, unless it is meant (sent by the hold the frame asks for it); another act, or the same
+// after the window, is taken; a command of no hand is never weighed. The frame says of the act just done, where it is
+// offered again, that it is held to repeat, and a refused press is told the frame again, saying so.
+const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.
+  Action pat(actor: group) "Pat the dog" { Requires at(actor, yard). Result "He leans on you.". }
+  Action whistle(actor: group) "Whistle for the dog" { Requires at(actor, yard). Result "He looks up.". }`;
+
+describe('the same act twice by a hand, back to back', () => {
+  it('is refused within the window, unless meant; another act, or after the window, is taken', async () => {
+    const t = await Tiny.start(yard, { horizon: [] });
+    await t.play('Pat the dog');
+    const pat = t.session.transcript.steps.at(-1)!.command;
+    await t.play('Whistle for the dog');
+    const whistle = t.session.transcript.steps.at(-1)!.command;
+    expect([t.session.repeats.refuses(whistle), t.session.repeats.refuses(whistle, true),
+      t.session.repeats.refuses(pat)]).toEqual([true, false, false]);
+    // A command of no hand is never weighed: the session does it again at once.
+    await t.session.perform(whistle);
+    expect(t.session.transcript.steps.slice(-2).map(s => s.command)).toEqual([whistle, whistle]);
+    await Bun.sleep(RepeatGuard.window + 20);
+    expect(t.session.repeats.refuses(whistle)).toBe(false);
+  });
+  it('is weighed by its clock: refused until the window from its answer is out', () => {
+    let now = 1000;
+    const guard = new RepeatGuard(() => now);
+    expect(guard.refuses('wait')).toBe(false);
+    guard.answered('wait');
+    now += RepeatGuard.window - 1;
+    expect(guard.refuses('wait')).toBe(true);
+    now += 1;
+    expect(guard.refuses('wait')).toBe(false);
+  });
+  it('says in the frame that the act just done, offered again, is held to repeat; refused, told so', async () => {
+    let now = 0;
+    const guard = new RepeatGuard(() => now), session = { repeats: guard } as unknown as PlaySession;
+    const menu = (...commands: string[]) => ({ choices: [{ id: 'wait…', label: 'Wait…', children: commands.map(command =>
+      ({ id: command, label: command, command }) as Choice) }] }) as unknown as Frame['menu'];
+    let shown: Frame = { menu: menu('wait', 'rest') } as Frame;
+    const repeats = new EngineRepeat(() => session, () => { repeats.hint(shown); return shown; });
+    guard.answered('wait');
+    repeats.hint(shown);
+    expect(shown.repeat).toEqual({ command: 'wait', press: { kind: 'hold', ms: 650, take: RepeatGuard.hint } });
+    expect(RepeatGuard.hint).toBe('Long-press again to repeat');
+    // Pressed again at once by a hand: the frame told again, refused; held (again), or by no hand, done.
+    expect((await repeats.pressed({ kind: 'perform', command: 'wait', hand: true }))?.repeat?.refused).toBe(true);
+    expect(repeats.pressed({ kind: 'perform', command: 'wait', hand: true, again: true })).toBeUndefined();
+    expect(repeats.pressed({ kind: 'perform', command: 'wait' })).toBeUndefined();
+    expect(repeats.pressed({ kind: 'perform', command: 'rest', hand: true })).toBeUndefined();
+    now += RepeatGuard.window;
+    expect(repeats.pressed({ kind: 'perform', command: 'wait', hand: true })).toBeUndefined();
+    // Where the act is offered no more, nothing is said of it.
+    shown = { menu: menu('rest') } as Frame;
+    repeats.hint(shown);
+    expect(shown.repeat).toBeUndefined();
+  });
+});

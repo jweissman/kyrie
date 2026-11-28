@@ -1,5 +1,6 @@
 import type { CreatureGenerationContext } from '../content';
 import type { Transcript } from '../session/play-session';
+import type { Repeat } from '../presentation/press';
 import type { CombatScreen, Screen } from '../ui/screen-types';
 import type { Exchange, Leaf } from '../presentation/narrator';
 import type { Memorial } from '../memorial';
@@ -154,6 +155,9 @@ export interface Frame {
   // leg by leg, and how long (see EngineHost.bound).
   bound?: { id: string; name: string; minutes: number; legs: { way: string; to: string; minutes: number }[];
     toward?: string };
+  // The act just done, where it is offered again: held, it is done again ("Long-press again to repeat"); refused: a
+  // hand's press of it back to back was not taken (RepeatGuard, OR-2226).
+  repeat?: Repeat;
 }
 
 export type Request =
@@ -190,7 +194,9 @@ export type Request =
   | { kind: 'resume'; saved: string; world?: string; apart?: boolean }
   // The page only chooses: what was done is worded by the engine, a way by the label its own screen gave it (the page's
   // words had been kept as the story: the architecture review's H2).
-  | { kind: 'perform'; command: string }
+  // hand: pressed by a player's hand, so refused when it repeats the act just answered, back to back, unless again: a
+  // repeat meant, sent by the hold the frame asks for it (Frame.repeat, OR-2226).
+  | { kind: 'perform'; command: string; hand?: boolean; again?: boolean }
   // A companion's choice in a fight ("ability>target"); none lets them fight this turn on their own.
   | { kind: 'fight'; choice?: string; through?: boolean }
   // Travel along known ways to a place the company knows (see Travel): leg after leg, until it arrives or something

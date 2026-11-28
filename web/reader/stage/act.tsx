@@ -8,6 +8,7 @@ import { Words } from '../../../src/presentation/words';
 import { Signs } from '../../../src/presentation/signs';
 import { Grave } from '../../../src/presentation/grave';
 import { RowAside } from './row-aside';
+import { HeldPress } from '../held-press';
 import { RowWords } from './row-words';
 import { PageFrame } from '../page-frame';
 import { Surfaces } from '../../../src/presentation/surfaces';
@@ -45,6 +46,10 @@ export class Act {
     const warned = !!c.about && (c.risk || c.grave) && !children && !quiet;
     // The act taken, drawn so while the engine answers.
     const taken = s.pending?.taken === c.id || undefined;
+    // The act just done, offered again: held to be done again (Frame.repeat, OR-2226: "this must be long-pressed
+    // again"), a press of it alone reading nothing; held, it is chosen as a repeat meant, and drawn committed.
+    const repeat = c.command && s.frame?.repeat?.command === c.command ? s.frame.repeat : undefined;
+    const held = HeldPress.use(repeat?.press, { read: Act.none, take: () => draw.app.choose(c, true) });
     // Words a player can read, or the row is not drawn (RowWords; the owner, 20 November, P0): a row's own, else its
     // choice's whole words; a glyph (a likeness, the fight's reticle on its card) the words of the act it is the face
     // of, or what it is said to be.
@@ -57,8 +62,10 @@ export class Act {
         data-number={number}
         aria-current={selected || undefined} aria-disabled={c.disabled ? true : undefined}
         aria-expanded={opens ? draw.open.has(c.id) : undefined} data-taken={taken} aria-label={said}
-        onClick={i >= 0 ? Act.click.bind(null, draw.app) : Act.direct.bind(null, draw.app, c)}>
-        {children ?? <><span className="row-label">{Typography.curl(words)}</span>{c.note
+        onClick={i >= 0 ? Act.click.bind(null, draw.app) : Act.direct.bind(null, draw.app, c)}
+        {...repeat ? held : {}}>
+        {children ?? <><span className="row-label">{Typography.curl(words)}</span>{repeat && !warned
+          ? <RowAside.View note>{repeat.press.take}</RowAside.View> : c.note
           && !warned && <RowAside.View note>{Typography.curl(c.note)}</RowAside.View>}</>}
         {tags.map(m => <span key={m.kind} className={`mark-tag mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}>
           {Signs.marks[m.kind]}</span>)}
@@ -131,5 +138,6 @@ export class Act {
     if (choice) { app.setState({ cursor: i, keyed: false }); app.choose(choice); }
   }
   private static direct(app: ReaderApp, c: Choice) { app.choose(c); }
+  private static none(): void { /* a press of a repeat reads nothing: it is held to be done again */ }
   private static open(app: ReaderApp, e: MouseEvent<HTMLButtonElement>) { app.show(e.currentTarget.dataset.view as View); }
 }

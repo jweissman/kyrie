@@ -18,6 +18,7 @@ import { Travel, type Journeyed } from './travel';
 import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
 import { Digest } from './digest';
+import { RepeatGuard } from './repeat-guard';
 import { SessionFocus, type Focused, type Told } from './session-focus';
 import { Focusing, type Focus, type Conversation } from './focus';
 import type { Owed } from '../presentation/speech-turns';
@@ -60,6 +61,8 @@ export class PlaySession {
   readonly receipts: Receipt[] = [];
   // The last command, by its phases (MT-24: OpenCommand), for whoever asks how far it went.
   last?: OpenCommand;
+  // The same act again by a hand, back to back, refused (OR-2226: RepeatGuard).
+  readonly repeats = new RepeatGuard();
   // What the game was last kept at: its receipts and the journey it holds (see keeping).
   private keptAt?: string;
   // Whether there is anything to keep since the game was last kept: a command committed (a receipt), or the journey
@@ -246,6 +249,8 @@ export class PlaySession {
       if (voiced.length || words.unsaid.length) { event.voiced = voiced; }
       if (words.unsaid.length) { event.unsaid = words.unsaid; }
       this.receipts.push(open.receipt(this.steps.length, event.result));
+      // The act answered, which a hand's next command is weighed against (RepeatGuard); a journey's leg is none.
+      if (id === undefined) { this.repeats.answered(command); }
       return event;
     } catch (error) {
       this.receipts.push(open.receipt(this.steps.length, 'undone'));
