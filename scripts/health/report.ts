@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ColdPlay } from './cold-play';
+import { HealthTrees } from './trees';
 import { HealthRead, type Snapshot } from './read';
 import { HealthScoreModel, type HealthScore, type Move } from './score';
 
@@ -24,9 +25,24 @@ export class HealthReport {
     return s.verified ? this.number(s.headline) : `unverified (provisional ${this.number(s.headline)})`;
   }
   // The headline's parts, as its weights say them.
-  static weighed(): string {
-    const w = HealthScoreModel.weights;
-    return `the headline: ${w.cold} × cold play + ${w.feature} × features + ${w.acceptance} × acceptance, less the costs`;
+  static weighed(): string[] {
+    const e = HealthTrees.weights(HealthTrees.all.find(t => t.cold)!), g = HealthTrees.weights(HealthTrees.all[1]!);
+    return ['the headline: the sum of the three trees\' thirds, each tree less what it pays',
+      `Experience ${e.cold} × cold play + ${e.feature} × its aspect + ${e.acceptance} × acceptance; Game and World `
+        + `${g.feature} × their aspects + ${g.acceptance} × acceptance`,
+      `cold play counts above ${HealthTrees.floor}: each round's (total − ${HealthTrees.floor}) / `
+        + `${100 - HealthTrees.floor}, so 75 reads 37.5`];
+  }
+  // Each tree's parts and what it pays, as the headline is summed from them.
+  static trees(s: HealthScore): string[] {
+    if (!s.trees) { return ['Trees: none (a snapshot from before them)']; }
+    return ['Trees (each 0 to 100; the headline the sum of their thirds):', ...s.trees.map(t => `  ${t.name} `
+      + `${this.number(t.value)}: ${t.cold === null ? '' : `cold play ${this.number(t.cold)}, `}aspects `
+      + `${t.feature === null ? 'nothing asked' : this.number(t.feature)}, acceptance ${t.acceptance.value === null
+        ? 'not read' : this.number(t.acceptance.value)}; −${t.p1} P1s, −${t.debt} ratchets`
+      + `${t.cold === null ? '' : `, −${this.number(t.start)} start`}${t.engine ? `; the engine `
+        + `${t.engine.feature === null ? 'nothing asked' : this.number(t.engine.feature)}, its ratchets −${t.engine.cost}`
+        : ''}`)];
   }
   // Each acceptance instrument's share held, and each measure that does not hold.
   static acceptance(s: HealthScore): string[] {
@@ -93,9 +109,11 @@ export class HealthReport {
     const s = snapshot.components, out = [
       `P0 release blockers: ${s.p0.length ? s.p0.join(', ') : 'none'}`,
       `Project health: ${this.headline(snapshot)}`,
-      `  ${this.weighed()}`,
+      ...this.weighed().map(l => `  ${l}`),
       'Performance is outside this score and held by its own ratchets.',
-      `Cold play: ${this.number(s.cold.value)}${s.cold.rounds.length ? '' : ' (no rounds; provisional zero)'}`,
+      ...this.trees(s),
+      `Cold play: ${this.number(s.cold.value)}${s.cold.rounds.length ? `, the rounds' mean ${this.number(s.cold.mean)} `
+        + `judged above ${HealthTrees.floor}` : ' (no rounds; provisional zero)'}`,
       ...s.cold.rounds.map(r => `  ${r.date} ${r.kind}, ${r.rubric.id} v${r.rubric.version}, ${r.sha}, ${r.total}`),
       `  source: ${this.sources(snapshot, ['scripts/health/cold-play.ts',
         ...s.cold.rounds.map(r => `${ColdPlay.directory}/${r.date}-${r.kind}.json`)])}`,

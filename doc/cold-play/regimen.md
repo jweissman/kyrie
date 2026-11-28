@@ -64,7 +64,9 @@ and free to depart from:
 
    Its transcript and screens are checked in beside it.
 5. **Freshness:** the health meter counts the last three rounds of different sessions within 21 days. A round older
-   than that is expired, never reused.
+   than that is expired, never reused. It judges each round above a baseline (the owner, 28 November: "a 7.5/10
+   should be less than 50% of the way to a perfect score"): (total − 60) / 40, so 75 counts as 37.5 and 60 or less as
+   nothing, in the Experience tree (scripts/health/trees.ts).
 
 ### Calibration
 

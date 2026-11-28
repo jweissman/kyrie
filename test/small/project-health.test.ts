@@ -31,12 +31,14 @@ describe('project health calculation', () => {
   it('uses mature asks and recent independent rounds, with grace and undated P1s', () => {
     const result = HealthScoreModel.compute(input());
     expect(result.verified).toBe(false);
-    expect(result.cold.value).toBe(60);
+    expect([result.cold.mean, result.cold.value]).toEqual([60, 0]); // only above 60 counts
     expect(result.feature.value).toBe(50);
     expect(result.feature.aspects.map(a => a.value)).toEqual([50, 50, 50, 50, 50, 50]);
     expect(result.p1.defects.map(d => d.cost)).toEqual([0, 2, 1, 0]);
     expect(result.debt.cost).toBe(0.2); // one finding: 0.7 × log10(2)
-    expect(result.headline).toBeCloseTo(0.45 * 60 + 0.45 * 50 - 3.2); // no acceptance read: its tenth, 0
+    // The sum of the trees' thirds: Experience its aspect; Game its aspects less the P1s and the ratchet; World.
+    expect(result.trees.map(t => t.value)).toEqual([0.45 * 50, 0.9 * 50 - 3 - 0.2, 0.9 * 50]);
+    expect(result.headline).toBeCloseTo((0.45 * 50 + 0.9 * 50 - 3.2 + 0.9 * 50) / 3);
     expect(result.p0).toEqual(['OR-900']);
   });
   it('applies the exact seven- and fourteen-day boundaries and caps P1 cost', () => {
@@ -52,15 +54,16 @@ describe('project health calculation', () => {
   });
   it('clamps both ends, while new undated discoveries cost nothing on filing day', () => {
     const low = input();
-    low.p1 = Array.from({ length: 60 }, (_, i) => ({ id: String(i), status: 'open', existedYesterday: true }));
+    low.p1 = Array.from({ length: 180 }, (_, i) => ({ id: String(i), status: 'open', existedYesterday: true,
+      aspect: [3, 0, 1][i % 3] }));
     expect(HealthScoreModel.compute(low).headline).toBe(0);
     const high = input();
     high.rounds = [round('2026-11-27', 'a', 100), round('2026-11-26', 'b', 100), round('2026-11-25', 'c', 100)];
     high.aspects.forEach(a => { a.capabilities = [{ id: 'met', title: 'Met', due: true, met: true }]; });
     high.p1 = [];
     high.ratchets = [];
-    high.acceptance = [{ id: 'quality', name: 'Q', source: 'tonight', measures: [{ id: 'turn', label: 'Turn',
-      holds: true, said: '90' }] }];
+    high.acceptance = ['atlas', 'quality', 'quantity'].map(id => ({ id, name: id, source: 'tonight',
+      measures: [{ id: 'm', label: 'M', holds: true, said: '' }] }));
     expect(HealthScoreModel.compute(high).headline).toBe(100);
     expect(HealthScoreModel.compute(high).verified).toBe(true);
     expect(HealthScoreModel.clamp(105)).toBe(100);
@@ -90,7 +93,7 @@ describe('project health calculation', () => {
     slow.start = { ms: 4900, source: 'scripts/quality/baseline.json, ci.start' };
     const result = HealthScoreModel.compute(slow);
     expect(result.start.cost).toBeCloseTo(3.9);
-    expect(result.headline).toBeCloseTo(base - 3.9);
+    expect(result.headline).toBeCloseTo(base - 3.9 / 3); // Experience's cost, a third of the headline
     expect(HealthScoreModel.said(result.start)).toBe('start 4.9 s: −3.9');
     slow.start = { ms: 800, source: 'tonight' };
     expect(HealthScoreModel.compute(slow).start.cost).toBe(0);
@@ -98,7 +101,8 @@ describe('project health calculation', () => {
     expect([none.start.ms, none.start.cost, none.headline]).toEqual([null, 0, base]);
     expect(HealthScoreModel.said(none.start)).toBe('start: no reading, no penalty');
     const low = input();
-    low.p1 = Array.from({ length: 50 }, (_, i) => ({ id: String(i), status: 'open', existedYesterday: true }));
+    low.p1 = Array.from({ length: 100 }, (_, i) => ({ id: String(i), status: 'open', existedYesterday: true,
+      aspect: i % 2 }));
     low.start = { ms: 60_000, source: 'tonight' };
     expect(HealthScoreModel.compute(low).headline).toBe(0);
   });
@@ -183,7 +187,7 @@ describe('project health, an aspect asked nothing', () => {
     none.aspects.forEach(a => { a.capabilities = []; });
     const unasked = HealthScoreModel.compute(none);
     expect([unasked.feature.value, unasked.verified]).toEqual([null, false]);
-    expect(unasked.headline).toBeCloseTo(0.45 * 90 - 3 - 0.2);
+    expect(unasked.headline).toBeCloseTo(0.45 * 75 / 3); // 90 judged above 60 is 75; Game pays past nothing
     none.rounds = [];
     const old = { date: none.date, sha: 'a'.repeat(40), sources: {}, historyReferences: { grace: '', yesterday: '' },
       components: HealthScoreModel.compute(none) };

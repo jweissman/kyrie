@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Acceptance } from '../../scripts/health/acceptance';
 import { HealthScoreModel, type HealthInput } from '../../scripts/health/score';
+import { HealthTrees } from '../../scripts/health/trees';
 import { QualityBands } from '../../scripts/quality/bands';
 
 // The health meter's acceptance component (the owner, 28 November: "10% for any similar measurements we have
@@ -28,28 +29,34 @@ describe('the health meter\'s acceptance component', () => {
       { id: 'b', label: 'B', kind: 'down', value: 3, ok: false }, { id: 'c', label: 'C', kind: 'report', value: 2,
         ok: true }, { id: 'd', label: 'D', kind: 'up', value: null, ok: true }], 'tonight');
     expect(w.measures.map(m => m.id)).toEqual(['a', 'b']);
-    const c = Acceptance.ofCensuses([{ id: 'offer', label: 'Offer', count: 0, path: 'x' },
-      { id: 'focus', label: 'Focus', count: 8, path: 'y' }], { strict: true, passed: true, bare: 0, unjustified: 0 });
-    expect(c.measures.map(m => [m.id, m.holds, m.effort])).toEqual([['offer', true, 1], ['focus', false, 8],
-      ['atlas-strict', true, undefined]]);
-    expect(Acceptance.ofCensuses([], { strict: false, passed: true, bare: 0, unjustified: 0 }).measures).toEqual([]);
+    const c = Acceptance.ofParity([{ id: 'offer', label: 'Offer', count: 0, path: 'x' },
+      { id: 'focus', label: 'Focus', count: 8, path: 'y' }]);
+    expect(c.measures.map(m => [m.id, m.holds, m.effort])).toEqual([['offer', true, 1], ['focus', false, 8]]);
+    expect(Acceptance.ofAtlas({ strict: true, passed: true, bare: 0, unjustified: 0 }).measures.map(m => m.holds))
+      .toEqual([true]);
+    expect(Acceptance.ofAtlas({ strict: false, passed: true, bare: 0, unjustified: 0 }).measures).toEqual([]);
   });
-  it('weighs each instrument read alike, leaves one not read out, and gives the headline its tenth', () => {
+  it('weighs each instrument read alike, leaves one not read out, and gives each tree its tenth', () => {
     const data = input();
     data.acceptance = [
       { id: 'quality', name: 'Q', source: 's', measures: [{ id: 'a', label: 'A', holds: true, said: '' },
         { id: 'b', label: 'B', holds: false, said: '' }] },
       { id: 'quantity', name: 'W', source: 's', measures: [] },
-      { id: 'censuses', name: 'C', source: 's', measures: [{ id: 'c', label: 'C', holds: true, said: '' }] },
+      { id: 'parity', name: 'C', source: 's', measures: [{ id: 'c', label: 'C', holds: true, said: '' }] },
     ];
     const result = HealthScoreModel.compute(data);
     expect(result.acceptance.value).toBe(75);
     expect(result.acceptance.instruments.map(i => i.value)).toEqual([50, null, 100]);
-    expect(result.headline).toBeCloseTo(0.45 * 0 + 0.45 * 100 + 0.1 * 75);
+    // The quality gate and the parity censuses are Game's; the world gate, not read, World's.
+    expect(result.trees.map(t => [t.id, t.acceptance.value])).toEqual([['experience', null], ['game', 75],
+      ['world', null]]);
+    expect(result.headline).toBeCloseTo((0.45 * 100 + (0.9 * 100 + 0.1 * 75) + 0.9 * 100) / 3);
     const move = result.moves.find(m => m.text === 'Bring within its band "B"');
-    expect(move?.points).toBeCloseTo(10 / 2 / 2);
-    expect(HealthScoreModel.weights.cold + HealthScoreModel.weights.feature + HealthScoreModel.weights.acceptance)
-      .toBeCloseTo(1);
+    expect([move?.tree, move?.points]).toEqual(['game', 10 / 2 / 2 / 3]);
+    for (const t of HealthTrees.all) {
+      const w = HealthTrees.weights(t);
+      expect(w.cold + w.feature + w.acceptance).toBeCloseTo(1);
+    }
   });
   it('reads tonight\'s readings where the nightly names them, and says an instrument not read', () => {
     const root = mkdtempSync(join(tmpdir(), 'kyrie-health-acceptance-'));
@@ -60,7 +67,8 @@ describe('the health meter\'s acceptance component', () => {
       writeFileSync(join(root, 'w.json'), JSON.stringify({ at: '2026-11-28T08:00:00Z',
         rows: [{ id: 'a', label: 'A', kind: 'band', value: 1, ok: true }] }));
       const none = Acceptance.read(root, {});
-      expect(none.map(i => [i.id, i.measures.length])).toEqual([['quality', 0], ['quantity', 0], ['censuses', 0]]);
+      expect(none.map(i => [i.id, i.measures.length])).toEqual([['quality', 0], ['quantity', 0], ['parity', 0],
+        ['atlas', 0]]);
       const ci = Acceptance.read(root, { CI: '1', QUALITY_READINGS: join(root, 'q.json'),
         QUANTITY_READINGS: join(root, 'w.json') });
       expect(ci[0]!.measures[0]!.holds).toBe(false); // 150 past 94 × 1.5
@@ -69,5 +77,34 @@ describe('the health meter\'s acceptance component', () => {
     } finally {
       rmSync(root, { recursive: true });
     }
+  });
+});
+
+// The owner, 28 November, evening: three trees (Experience, Game, World), each with its own meter and gains, and cold
+// play judged above a baseline ("a 7.5/10 should be less than 50% of the way to a perfect score").
+describe('the health meter\'s three trees', () => {
+  it('judges cold play only above sixty, linearly', () => {
+    expect([50, 60, 75, 80, 100].map(t => HealthTrees.harsh(t))).toEqual([0, 0, 37.5, 50, 100]);
+  });
+  it('charges each P1 and ratchet to its tree, the start to Experience, and keeps each tree\'s gains', () => {
+    const data = input();
+    data.rounds = [{ date: '2026-11-28', session: 's', total: 80, kind: 'reader', sha: 'a'.repeat(40),
+      rubric: { id: 'first-hour', version: '1' }, criteria: {}, evidence: ['x'] }];
+    data.p1 = [{ id: 'talk', status: 'open (1 Nov)', existedYesterday: true, aspect: 3 },
+      { id: 'world', status: 'open (1 Nov)', existedYesterday: true, aspect: 1 },
+      { id: 'nowhere', status: 'open (1 Nov)', existedYesterday: true }];
+    data.ratchets = [{ id: 'slice', name: 'Slice', why: 'zero', count: 30 },
+      { id: 'layers', name: 'Layers', why: 'zero', count: 9, tree: 'game', engine: true },
+      { id: 'stranded', name: 'Stranded', why: 'zero', count: 9, tree: 'world' }];
+    data.start = { ms: 3000, source: 'tonight' };
+    const r = HealthScoreModel.compute(data), [e, g, w] = r.trees;
+    expect(r.p1.defects.map(d => d.tree)).toEqual(['experience', 'world', 'game']);
+    expect(r.debt.ratchets.filter(x => x.id.startsWith('slice')).map(x => [x.tree, x.count]))
+      .toEqual([['experience', 1], ['game', 1], ['world', 1]]);
+    expect([e!.cold, e!.start, g!.start, g!.engine?.cost, w!.debt]).toEqual([50, 2, 0, 0.7, 0.9]);
+    expect(e!.value).toBeCloseTo(0.45 * 50 + 0.45 * 100 - 2 - 0.2 - 2); // a P1 27 days, its slice, the start
+    expect(r.headline).toBeCloseTo((e!.value + g!.value + w!.value) / 3);
+    expect(e!.moves.every(m => m.tree === 'experience') && g!.largest.every(m => m.tree === 'game')).toBe(true);
+    expect(e!.moves.map(m => m.text)).toContain('Close or split talk');
   });
 });

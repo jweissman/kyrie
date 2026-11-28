@@ -7,7 +7,8 @@ import { QualityBands } from '../quality/bands';
 // instrument's measures read as the instrument itself judges them, never re-timed here, and each instrument's share
 // held. The experience gate (scripts/quality) by its bands over tonight's readings; the world gate (scripts/quantity)
 // by its own verdicts, its reports aside; the censuses at their contracts (the parity censuses at zero, the Atlas
-// census's strict pass). An instrument not read tonight is said and left out of the mean, never counted held.
+// census's strict pass). Each instrument belongs to one of the meter's trees (scripts/health/trees.ts). An
+// instrument not read tonight is said and left out of the mean, never counted held.
 // effort: the work bringing it back would name (a parity census's divergences); one measure re-read, else.
 export interface Held { id: string; label: string; holds: boolean; said: string; effort?: number }
 export interface Instrument { id: string; name: string; source: string; measures: Held[] }
@@ -49,18 +50,21 @@ export class Acceptance {
       holds: r.ok, said: String(r.value) }));
     return { id: 'quantity', name: 'The world gate (scripts/quantity)', source, measures };
   }
-  static ofCensuses(parity: { id: string; label: string; count: number; path: string }[],
-    atlas: { passed: boolean; strict: boolean; bare: number; unjustified: number; error?: string } | null): Instrument {
-    const measures: Held[] = parity.map(p => ({ id: p.id, label: p.label, holds: p.count === 0,
-      said: `${p.count} kept in ${p.path}`, effort: Math.max(1, p.count) }));
-    if (atlas?.strict) {
-      measures.push({ id: 'atlas-strict', label: 'The Atlas census, strict: every claim of the first act grounded',
-        holds: atlas.passed, said: atlas.error ? `failed: ${atlas.error.slice(0, 80)}`
-          : `${atlas.bare} without a ground, ${atlas.unjustified} unjustified` });
-    }
-    return { id: 'censuses', name: 'The censuses at their contracts', source: atlas?.strict
-      ? 'the parity baselines; the Atlas census tonight (ATLAS_READINGS)'
-      : 'the parity baselines (the Atlas census not read tonight)', measures };
+  // The parity censuses at their contract, zero (Game's: the clients the same).
+  static ofParity(parity: { id: string; label: string; count: number; path: string }[]): Instrument {
+    return { id: 'parity', name: 'The parity censuses, at zero', source: 'their kept baselines',
+      measures: parity.map(p => ({ id: p.id, label: p.label, holds: p.count === 0, said: `${p.count} kept in ${p.path}`,
+        effort: Math.max(1, p.count) })) };
+  }
+  // The Atlas census's strict pass over the first act (Experience's: every coloured claim grounded), where it ran.
+  static ofAtlas(atlas: { passed: boolean; strict: boolean; bare: number; unjustified: number; error?: string } | null):
+    Instrument {
+    const measures: Held[] = atlas?.strict ? [{ id: 'atlas-strict', holds: atlas.passed,
+      label: 'The Atlas census, strict: every claim of the first act grounded', said: atlas.error
+        ? `failed: ${atlas.error.slice(0, 80)}` : `${atlas.bare} without a ground, ${atlas.unjustified} unjustified` }]
+      : [];
+    return { id: 'atlas', name: 'The Atlas census (scripts/atlas-census.ts --strict)', measures,
+      source: atlas?.strict ? 'tonight (ATLAS_READINGS)' : 'no reading tonight (ATLAS_READINGS, the nightly\'s health job)' };
   }
   static round(n: number): number { return Math.round(n * 10) / 10; }
   static json(path: string | undefined): unknown {
@@ -91,8 +95,8 @@ export class Acceptance {
       const value = (this.json(join(root, p.path)) as Record<string, unknown> | null)?.[p.field];
       return { ...p, count: Array.isArray(value) ? value.length : typeof value === 'number' ? value : NaN };
     }).filter(p => Number.isFinite(p.count));
-    const atlas = this.json(env.ATLAS_READINGS) as Parameters<typeof Acceptance.ofCensuses>[1];
-    out.push(this.ofCensuses(parity, atlas));
+    const atlas = this.json(env.ATLAS_READINGS) as Parameters<typeof Acceptance.ofAtlas>[0];
+    out.push(this.ofParity(parity), this.ofAtlas(atlas));
     return out;
   }
 }

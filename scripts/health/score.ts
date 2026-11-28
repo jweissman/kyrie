@@ -1,5 +1,6 @@
 import { Acceptance, type AcceptanceScore, type Instrument, type InstrumentScore } from './acceptance';
 import { ColdPlay, type ColdRound } from './cold-play';
+import { HealthTrees, type TreeDef, type TreeId } from './trees';
 
 export interface Capability {
   id: string;
@@ -12,8 +13,11 @@ export interface Capability {
   open?: string[];
 }
 export interface AspectInput { id: string; name: string; capabilities: Capability[] }
-export interface DefectInput { id: string; status: string; existedYesterday: boolean }
-export interface Ratchet { id: string; name: string; why: string; count: number; recorded?: number }
+// aspect: the position (0 to 5) of the aspect its capability is in, which says its tree; none, and it is Game's.
+export interface DefectInput { id: string; status: string; existedYesterday: boolean; aspect?: number }
+// tree: whose cost it is (Game where unsaid); engine: shown in Game's line for the engine.
+export interface Ratchet { id: string; name: string; why: string; count: number; recorded?: number; tree?: TreeId;
+  engine?: boolean }
 // The experience gate's own measure of a new world's start, "a new life to its first frame" (scripts/quality), in ms,
 // and whence it was read: the night's CI reading, or the CI baseline kept from one. None, and there is no penalty.
 export interface StartReading { ms: number; source: string }
@@ -25,23 +29,35 @@ export interface HealthInput {
   p0: string[];
   p1: DefectInput[];
   ratchets: Ratchet[];
-  // The acceptance instruments as read tonight (scripts/health/acceptance.ts); none, and the component reads nothing.
+  // The acceptance instruments as read tonight (scripts/health/acceptance.ts); none, and each tree's tenth is nothing.
   acceptance?: Instrument[];
 }
-export interface Age { id: string; date: string | null; days: number | null; cost: number; newToday: boolean }
+export interface Age { id: string; date: string | null; days: number | null; cost: number; newToday: boolean;
+  tree: TreeId }
 export interface AspectScore {
   // value: the share met of what is due, or null where nothing is asked (never a vacuous 100: the owner, 28 November).
   id: string; name: string; value: number | null; eligible: number; met: number; missing: Capability[];
 }
-// A move: what to do (text), why it counts (why), the headline points it would bring (points; net after the clamp), and
-// its effort counted from the work it names (basis): a capability's unmet pins and open rows, a ratchet's count.
-export interface Move { text: string; why: string; basis: string; points: number; net: number; effort: number }
+// A move: what to do (text), why it counts (why), the headline points it would bring (points; net after its tree's
+// clamp), its effort counted from the work it names (basis), and the tree it moves.
+export interface Move { text: string; why: string; basis: string; points: number; net: number; effort: number;
+  tree: TreeId }
+export interface TreeScore {
+  id: TreeId; name: string; value: number; raw: number;
+  cold: number | null; feature: number | null; aspects: AspectScore[];
+  // Game's line for the engine: aspects V and VI, and the engine's ratchets.
+  engine: { feature: number | null; cost: number } | null;
+  acceptance: AcceptanceScore; p1: number; debt: number; start: number;
+  moves: Move[]; largest: Move[];
+}
 export interface HealthScore {
   verified: boolean;
   headline: number;
-  cold: { value: number; rounds: ColdRound[] };
+  // value: judged above the baseline (HealthTrees.harsh), each round's; mean: the rounds' totals as scored.
+  cold: { value: number; mean: number; rounds: ColdRound[] };
   feature: { value: number | null; aspects: AspectScore[] };
   acceptance: AcceptanceScore;
+  trees: TreeScore[];
   p0: string[];
   p1: { cost: number; defects: Age[] };
   debt: { cost: number; ratchets: Ratchet[] };
@@ -49,13 +65,16 @@ export interface HealthScore {
   moves: Move[];
   largest: Move[];
 }
+interface Parts { cold: number; rounds: ColdRound[]; aspects: AspectScore[]; defects: Age[]; ratchets: Ratchet[];
+  start: HealthScore['start']; instruments: Instrument[] }
 
 export class HealthScoreModel {
-  // The headline's parts (the owner, 28 November: 10% for the acceptance instruments there are): cold play and the
-  // features alike, the acceptance instruments a tenth; each a share of 100, a part with no reading counting nothing.
-  static readonly weights = { cold: 0.45, feature: 0.45, acceptance: 0.1 } as const;
   static readonly months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   static clamp(n: number): number { return Math.max(0, Math.min(100, n)); }
+  static mean(xs: (number | null)[]): number | null {
+    const read = xs.filter((x): x is number => x !== null);
+    return read.length ? read.reduce((a, b) => a + b, 0) / read.length : null;
+  }
   static age(today: string, date: string): number {
     return (ColdPlay.date(today) - ColdPlay.date(date)) / ColdPlay.day;
   }
@@ -86,7 +105,7 @@ export class HealthScoreModel {
     const date = this.statusDate(input.status, today), days = date ? this.age(today, date) : null;
     const cost = !input.existedYesterday ? 0 : days === null ? 1
       : days < 7 ? 0 : Math.min(3, 1 + Math.floor((days - 7) / 14));
-    return { id: input.id, date, days, cost, newToday: !input.existedYesterday };
+    return { id: input.id, date, days, cost, newToday: !input.existedYesterday, tree: HealthTrees.of(input.aspect) };
   }
   // A point for each second past one that a new world takes to start (the owner, 28 November), never below nothing.
   static start(reading: StartReading | null | undefined): HealthScore['start'] {
@@ -103,72 +122,105 @@ export class HealthScoreModel {
     return { id: input.id, name: input.name, value: due.length ? 100 * met.length / due.length : null,
       eligible: due.length, met: met.length, missing: due.filter(c => !c.met) };
   }
+  // The slice's P1 count (a ratchet recorded in CI) read live and paid by each tree for its own P1s that existed
+  // yesterday (P0s and today's filings aside).
+  static ratchets(input: HealthInput, defects: Age[]): Ratchet[] {
+    return input.ratchets.flatMap(r => r.id !== 'slice' ? [{ ...r, tree: r.tree ?? 'game' }]
+      : HealthTrees.all.map(t => ({ ...r, id: `slice:${t.id}`, name: `${r.name}, ${t.name}`, tree: t.id,
+        recorded: r.count,
+        count: input.p1.filter((d, i) => d.existedYesterday && defects[i]!.tree === t.id).length })));
+  }
   static compute(input: HealthInput): HealthScore {
     if (input.aspects.length !== 6) { throw new Error('Health requires six aspects'); }
     const rounds = ColdPlay.qualifying(input.rounds, input.date);
-    const cold = rounds.length ? rounds.reduce((sum, r) => sum + r.total, 0) / rounds.length : 0;
-    const aspects = input.aspects.map(a => this.aspect(a));
-    // The mean over the aspects asked anything; none asked, no feature reading, and the headline is unverified.
-    const asked = aspects.flatMap(a => a.value === null ? [] : [a.value]);
-    const feature = asked.length ? asked.reduce((sum, v) => sum + v, 0) / asked.length : null;
-    const defects = input.p1.map(d => this.defect(d, input.date)), cost = defects.reduce((n, d) => n + d.cost, 0);
-    const ratchets = input.ratchets.map(r => r.id === 'slice'
-      ? { ...r, recorded: r.count, count: input.p1.filter(d => d.existedYesterday).length } : r);
-    const debt = Math.round(10 * ratchets.reduce((n, r) => n + this.owed(r), 0)) / 10;
-    const start = this.start(input.start), acceptance = Acceptance.score(input.acceptance ?? []), w = this.weights;
-    const raw = w.cold * cold + w.feature * (feature ?? 0) + w.acceptance * (acceptance.value ?? 0) - cost - debt
-      - start.cost, headline = this.clamp(raw);
-    const result: HealthScore = { verified: rounds.length === 3 && feature !== null, headline,
-      cold: { value: cold, rounds }, feature: { value: feature, aspects }, acceptance, p0: input.p0,
-      p1: { cost, defects }, debt: { cost: debt, ratchets }, start, moves: [], largest: [] };
-    const all = this.candidates(result, raw);
-    result.moves = [...all].sort((a, b) => b.points / b.effort - a.points / a.effort || b.points - a.points
-      || a.text.localeCompare(b.text)).slice(0, 5);
-    result.largest = [...all].sort((a, b) => b.points - a.points || a.effort - b.effort || a.text.localeCompare(b.text))
-      .slice(0, 5);
+    const mean = this.mean(rounds.map(r => r.total)) ?? 0;
+    const cold = this.mean(rounds.map(r => HealthTrees.harsh(r.total))) ?? 0;
+    const aspects = input.aspects.map(a => this.aspect(a)), feature = this.mean(aspects.map(a => a.value));
+    const defects = input.p1.map(d => this.defect(d, input.date)), ratchets = this.ratchets(input, defects);
+    const parts: Parts = { cold, rounds, aspects, defects, ratchets, start: this.start(input.start),
+      instruments: input.acceptance ?? [] };
+    const trees = HealthTrees.all.map(t => this.tree(t, parts));
+    const result: HealthScore = { verified: rounds.length === 3 && feature !== null,
+      headline: this.clamp(trees.reduce((n, t) => n + t.value, 0) / trees.length),
+      cold: { value: cold, mean, rounds }, feature: { value: feature, aspects },
+      acceptance: Acceptance.score(parts.instruments), trees, p0: input.p0,
+      p1: { cost: defects.reduce((n, d) => n + d.cost, 0), defects },
+      debt: { cost: Math.round(10 * trees.reduce((n, t) => n + t.debt, 0)) / 10, ratchets }, start: parts.start,
+      moves: [], largest: [] };
+    const all = trees.flatMap(t => this.candidates(t, parts, rounds.length === 3));
+    result.moves = this.quickest(all, 5);
+    result.largest = this.biggest(all, 5);
+    for (const t of trees) {
+      const own = all.filter(m => m.tree === t.id);
+      t.moves = this.quickest(own, 3);
+      t.largest = this.biggest(own, 3);
+    }
     return result;
+  }
+  static quickest(moves: Move[], n: number): Move[] {
+    return [...moves].sort((a, b) => b.points / b.effort - a.points / a.effort || b.points - a.points
+      || a.text.localeCompare(b.text)).slice(0, n);
+  }
+  static biggest(moves: Move[], n: number): Move[] {
+    return [...moves].sort((a, b) => b.points - a.points || a.effort - b.effort || a.text.localeCompare(b.text))
+      .slice(0, n);
+  }
+  // A tree's reading: its parts weighed (HealthTrees.weights), less what it pays, held between 0 and 100.
+  static tree(t: TreeDef, parts: Parts): TreeScore {
+    const aspects = t.aspects.map(i => parts.aspects[i]!), feature = this.mean(aspects.map(a => a.value));
+    const mine = parts.ratchets.filter(r => r.tree === t.id);
+    const acceptance = Acceptance.score(parts.instruments.filter(i => HealthTrees.instrument(i) === t.id));
+    const p1 = parts.defects.filter(d => d.tree === t.id).reduce((n, d) => n + d.cost, 0);
+    const debt = Math.round(10 * mine.reduce((n, r) => n + this.owed(r), 0)) / 10;
+    const start = t.cold ? parts.start.cost : 0, w = HealthTrees.weights(t);
+    const raw = w.cold * (t.cold ? parts.cold : 0) + w.feature * (feature ?? 0) + w.acceptance * (acceptance.value ?? 0)
+      - p1 - debt - start;
+    const engine = t.engine ? { feature: this.mean(t.engine.map(i => parts.aspects[i]!.value)),
+      cost: Math.round(10 * mine.filter(r => r.engine).reduce((n, r) => n + this.owed(r), 0)) / 10 } : null;
+    return { id: t.id, name: t.name, value: this.clamp(raw), raw, cold: t.cold ? parts.cold : null, feature, aspects,
+      engine, acceptance, p1, debt, start, moves: [], largest: [] };
   }
   // A zero-target ratchet owes by its own count, absolutely: 0.7 × log10(1 + count), so that halving any analyzer's
   // count is worth the same (about 0.2) wherever it stands, and a count at zero owes nothing (the owner, 28 November:
   // "favor absolute measurements … summing the outputs of static analyzers").
   static owed(r: Ratchet): number { return r.count <= 0 ? 0 : 0.7 * Math.log10(1 + r.count); }
-  static move(said: Pick<Move, 'text' | 'why' | 'basis'>, points: number, effort: number,
-    at: { raw: number; headline: number }): Move {
-    return { ...said, points, effort, net: this.clamp(at.raw + points) - at.headline };
+  // A move's points in the headline: a third of what it brings its tree, and net of the tree's clamp.
+  static move(said: Pick<Move, 'text' | 'why' | 'basis'>, points: number, effort: number, tree: TreeScore): Move {
+    const share = HealthTrees.all.length;
+    return { ...said, points: points / share, effort, tree: tree.id,
+      net: (this.clamp(tree.raw + points) - tree.value) / share };
   }
-  static candidates(score: HealthScore, raw: number): Move[] {
-    const moves: Move[] = [], at = { raw, headline: score.headline };
-    if (!score.verified) {
-      const rounds = score.cold.rounds;
-      const potential = (rounds.reduce((sum, r) => sum + r.total, 0) + 100) / (rounds.length + 1);
+  static candidates(t: TreeScore, parts: Parts, verified: boolean): Move[] {
+    const moves: Move[] = [], w = HealthTrees.weights(HealthTrees.all.find(d => d.id === t.id)!);
+    if (t.cold !== null && !verified) {
+      const potential = this.mean([...parts.rounds.map(r => HealthTrees.harsh(r.total)), 100]) ?? 0;
       moves.push(this.move({ text: 'Run a cold-play round', why: 'the meter is unverified without three recent rounds',
-        basis: 'one round' }, Math.max(0, (potential - score.cold.value) * this.weights.cold), 1, at));
+        basis: 'one round' }, Math.max(0, (potential - parts.cold) * w.cold), 1, t));
     }
-    for (const r of score.debt.ratchets.filter(r => r.count > 0)) {
+    for (const r of parts.ratchets.filter(r => r.tree === t.id && r.count > 0)) {
       moves.push(this.move({ text: `Bring "${r.name}" to zero`, why: r.why, basis: `${r.count} left` },
-        this.owed(r), r.count, at));
+        this.owed(r), r.count, t));
     }
-    for (const d of score.p1.defects.filter(d => d.cost > 0)) {
+    for (const d of parts.defects.filter(d => d.tree === t.id && d.cost > 0)) {
       moves.push(this.move({ text: `Close or split ${d.id}`, basis: 'one row, re-checked',
-        why: `a P1 ${d.days === null ? 'undated' : `${d.days} days open`}` }, d.cost, 1, at));
+        why: `a P1 ${d.days === null ? 'undated' : `${d.days} days open`}` }, d.cost, 1, t));
     }
-    const asked = score.feature.aspects.filter(a => a.eligible > 0).length;
-    for (const a of score.feature.aspects) {
-      const each = 100 * this.weights.feature / asked / a.eligible;
-      for (const c of a.missing) { moves.push(this.capability(a, c, each, at)); }
+    const asked = t.aspects.filter(a => a.eligible > 0).length;
+    for (const a of t.aspects) {
+      const each = 100 * w.feature / asked / a.eligible;
+      for (const c of a.missing) { moves.push(this.capability(a, c, each, t)); }
     }
-    return [...moves, ...this.accepted(score.acceptance.instruments, at)];
+    return [...moves, ...this.accepted(t.acceptance.instruments, 100 * w.acceptance, t)];
   }
   // A measure an acceptance instrument holds that does not hold tonight: brought back within its band or contract.
-  private static accepted(instruments: InstrumentScore[], at: { raw: number; headline: number }): Move[] {
+  private static accepted(instruments: InstrumentScore[], weight: number, t: TreeScore): Move[] {
     const read = instruments.filter(i => i.value !== null);
     return read.flatMap(i => i.measures.filter(m => !m.holds).map(m => this.move({
-      text: `${i.id === 'censuses' ? 'Meet' : 'Bring within its band'} "${m.label}"`, basis: `one measure: ${m.said}`,
-      why: `${i.name}: ${i.held} of ${i.measures.length} held` },
-    100 * this.weights.acceptance / read.length / i.measures.length, m.effort ?? 1, at)));
+      text: `${i.id === 'quality' || i.id === 'quantity' ? 'Bring within its band' : 'Meet'} "${m.label}"`,
+      basis: `one measure: ${m.said}`, why: `${i.name}: ${i.held} of ${i.measures.length} held` },
+    weight / read.length / i.measures.length, m.effort ?? 1, t)));
   }
-  private static capability(a: AspectScore, c: Capability, points: number,
-    at: { raw: number; headline: number }): Move {
+  private static capability(a: AspectScore, c: Capability, points: number, t: TreeScore): Move {
     const unmet = c.unmet ?? [], open = c.open ?? [], more = open.length > 3 ? ', …' : '';
     const rows = open.length ? `${open.length} open row${open.length > 1 ? 's' : ''} on it (${open.slice(0, 3).join(', ')}${more})`
       : 'no open rows on it';
@@ -177,6 +229,6 @@ export class HealthScoreModel {
     const basis = c.named ? `${unmet.slice(0, 2).join('; ')}${unmet.length > 2 ? '; …' : ''} · ${rows}`
       : `no pin names it · ${rows}`;
     return this.move({ text, why: `${a.id} ${a.name}: ${a.met} of ${a.eligible} capabilities proved`, basis }, points,
-      Math.max(1, unmet.length + open.length), at);
+      Math.max(1, unmet.length + open.length), t);
   }
 }

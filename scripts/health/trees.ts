@@ -1,0 +1,39 @@
+import type { Instrument } from './acceptance';
+
+// The meter as three trees, as the organization is (the owner, 28 November, evening: "maybe most of what's there
+// currently falls into 'game'"): Experience, the felt first minutes; Game, the play loop and its engine; World, its
+// breadth. Each reads its own parts and pays its own costs, shows its own meter and its own gains; the headline is
+// the sum of their thirds. What goes where:
+//   Experience  cold play (judged above its baseline), aspect IV (the interface and prose), the Atlas census's
+//               strict pass, the cold start's penalty
+//   Game        aspect I (play), and the engine: aspects V and VI (language, platform), the layer, cycle, parity and
+//               closure ratchets, shown as a line of their own; the experience gate's measures; the continuity census
+//   World       aspects II and III, the world gate's verdicts and its ratchets (stranded content, the first dungeon
+//               missed, moves without a lead, marks without witnesses), the compound kinds
+// A P1 goes to the tree its capability's aspect is in (FeatureMap.placed), and pays there with the slice's count; one
+// placed nowhere, to Game.
+export type TreeId = 'experience' | 'game' | 'world';
+export interface TreeDef { id: TreeId; name: string; aspects: number[]; engine?: number[]; cold?: boolean;
+  instruments: string[] }
+
+export class HealthTrees {
+  // The six aspects in their order (I Play … VI Platform), by position.
+  static readonly all: readonly TreeDef[] = [
+    { id: 'experience', name: 'Experience', aspects: [3], cold: true, instruments: ['atlas'] },
+    { id: 'game', name: 'Game', aspects: [0, 4, 5], engine: [4, 5], instruments: ['quality', 'parity'] },
+    { id: 'world', name: 'World', aspects: [1, 2], instruments: ['quantity'] },
+  ];
+  // Each tree's parts, a share of 100 each: cold play and its aspect alike in Experience; the acceptance instruments a
+  // tenth of every tree (the owner: "10% for any similar measurements we have already").
+  static weights(tree: TreeDef): { cold: number; feature: number; acceptance: number } {
+    return tree.cold ? { cold: 0.45, feature: 0.45, acceptance: 0.1 } : { cold: 0, feature: 0.9, acceptance: 0.1 };
+  }
+  static of(aspect: number | undefined): TreeId {
+    return this.all.find(t => aspect !== undefined && t.aspects.includes(aspect))?.id ?? 'game';
+  }
+  static instrument(i: Instrument): TreeId { return this.all.find(t => t.instruments.includes(i.id))?.id ?? 'game'; }
+  // Cold play judged above a baseline (the owner, 28 November, evening: "a 7.5/10 should be less than 50% of the way
+  // to a perfect score"): only what a round scores past 60 counts, linearly to 100.
+  static readonly floor = 60;
+  static harsh(total: number): number { return Math.max(0, (total - this.floor) / (100 - this.floor)) * 100; }
+}

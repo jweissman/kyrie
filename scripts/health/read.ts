@@ -9,10 +9,11 @@ import { RegisterKinds } from '../register-kinds';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { Acceptance } from './acceptance';
 import { ColdPlay } from './cold-play';
+import type { TreeId } from './trees';
 import { HealthScoreModel, type AspectInput, type HealthInput, type HealthScore, type Ratchet,
   type StartReading } from './score';
 
-interface Target { id: string; name: string; path: string; field: string; why: string }
+interface Target { id: string; name: string; path: string; field: string; why: string; tree?: TreeId; engine?: boolean }
 interface Reference { sha: string; ids: Set<string>; rows: Row[]; kinds: ReturnType<typeof RegisterKinds.read>;
   sources: Record<string, string> }
 export interface Snapshot {
@@ -84,7 +85,8 @@ export class HealthRead {
       if (typeof count !== 'number' || !Number.isFinite(count) || count < 0) {
         throw new Error(`Invalid ratchet ${t.id} in ${t.path}`);
       }
-      return { id: t.id, name: t.name, why: t.why, count };
+      return { id: t.id, name: t.name, why: t.why, count, ...t.tree ? { tree: t.tree } : {},
+        ...t.engine ? { engine: true } : {} };
     });
   }
   static aspects(reference: Reference): AspectInput[] {
@@ -108,6 +110,12 @@ export class HealthRead {
         return { id: cap.id, title: cap.title, due, met, named: names.length, unmet, open };
       })) }));
   }
+  // The position of the aspect a row's capability is in (FeatureMap.placed), which says the tree it pays in.
+  static aspectOf(row: { what: string; feature: string }, tree = FeatureMap.tree()): { aspect?: number } {
+    const cap = FeatureMap.placed(row, tree.flatMap(a => a.sections.flatMap(s => s.capabilities)));
+    const at = cap ? tree.findIndex(a => a.sections.some(s => s.capabilities.some(c => c.id === cap.id))) : -1;
+    return at < 0 ? {} : { aspect: at };
+  }
   static paths(targets: Target[]): string[] {
     const atlas = FeatureMap.read();
     const features = [...new Glob('test/features/*/*.pin.test.ts').scanSync(this.root)];
@@ -120,7 +128,7 @@ export class HealthRead {
       'doc/architecture/mission-22/planning.json', 'scripts/feature-map.ts', 'scripts/planning-instruments.ts',
       'scripts/planning-views.ts', 'scripts/register-kinds.ts', 'scripts/register-tickets.ts',
       'scripts/health/acceptance.ts', 'scripts/health/cold-play.ts', 'scripts/health/read.ts',
-      'scripts/health/report.ts', 'scripts/health/score.ts',
+      'scripts/health/report.ts', 'scripts/health/score.ts', 'scripts/health/trees.ts',
       this.quality, 'scripts/quality/bands.ts',
       ...features, ...experience, ...evidence])].sort();
   }
@@ -130,11 +138,12 @@ export class HealthRead {
     const cutoff = new Date(day - 6 * ColdPlay.day).toISOString().slice(0, 10);
     const grace = this.before(cutoff), yesterday = this.before(date);
     const targets = JSON.parse(readFileSync(join(this.root, this.targets), 'utf8')) as Target[];
-    const rows = PlanningInstruments.placed().filter(r => r.kind === 'defect' && r.slice);
+    const rows = PlanningInstruments.placed().filter(r => r.kind === 'defect' && r.slice), tree = FeatureMap.tree();
     const input: HealthInput = { date, rounds: ColdPlay.read(this.root), aspects: this.aspects(grace),
       p0: rows.filter(r => r.pri === 'P0').map(r => r.id),
       p1: rows.filter(r => r.pri === 'P1').map(r => ({ id: r.id, status: r.status,
-        existedYesterday: yesterday.ids.has(r.id) })), ratchets: this.ratchets(targets), start: this.start(),
+        existedYesterday: yesterday.ids.has(r.id), ...this.aspectOf(r, tree) })), ratchets: this.ratchets(targets),
+      start: this.start(),
       acceptance: Acceptance.read(this.root) };
     const sources = Object.fromEntries(this.paths(targets)
       .map(path => [path, this.blob(readFileSync(join(this.root, path)))]));
