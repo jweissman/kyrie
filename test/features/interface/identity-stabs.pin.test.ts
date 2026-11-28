@@ -7,12 +7,14 @@ import { Identity } from '../../../src/presentation/identity';
 import { OpeningPages, type Starting } from '../../../src/creation/opening-pages';
 import { SiteBuild } from '../../../src/cli/site-build';
 import { EngineClient } from '../../../web/reader/engine-client';
+import { Creation } from '../../../web/engine/creation';
+import { Figures } from '../../../web/reader/creation/figures';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The studio's stab and the game's (the
 // owner, 28 November, evening: "I like the idea of Kyr having it's own studio stab and then 'Westernesse' having a
 // tiny stab afterwards … we should really only show the studio stab if there's some useful precomputation we can do;
 // if everything is already built we should just go … 'kyr studios' -> kyr console lights up, does basic startup …
-// then the wizard from these icons in prismatic colors and 'Westernesse' below it, plain white"; OR-2252).
+// then the wizard from these icons in prismatic colors and 'Westernesse' below it, plain white"; OR-2252, OR-2253).
 const frame = readFileSync('web/reader/frame.css', 'utf8');
 const html = renderToStaticMarkup(createElement(Ident.View, { studio: Identity.studio }));
 // Each keyframes' body in the sheet, by its name.
@@ -41,9 +43,18 @@ describe('Interface › The studio\'s stab and the game\'s', () => {
     expect(html).toContain(`<p class="studio" style="animation-delay:${Ident.at.name}ms">${Identity.studio}</p>`);
     expect(Identity.studio).toBe('KYR STUDIOS');
   });
+  it('then draws the mage\'s figure in the five tones, and the game\'s name under it', () => {
+    const mage = Creation.catalog().callings.find(c => c.id === 'mage')!.figure!;
+    expect(Identity.figure).toEqual(mage);
+    expect(html).toContain(`<image href="${Figures.src('callings')}" x="0" y="0" width="64" height="256">`);
+    expect(html).toContain(`fill="url(#${Ident.prism})"`);
+    expect([...html.matchAll(/stop-color:var\(--tone-(\w+)\)/g)].map(m => m[1])).toEqual([...Ident.tones]);
+    expect(html).toContain(`<p class="game" style="animation-delay:${Ident.at.game}ms">${Identity.game}</p>`);
+    expect([Ident.at.gone < Ident.at.figure, Ident.at.game < Ident.length * 0.85]).toEqual([true, true]);
+  });
   it('moves every part by its opacity and transform alone, which no script beneath it can hold', () => {
     const used = [...frame.matchAll(/^\.ident[^{]*\{[^}]*?animation: ([\w-]+)/gm)].map(m => m[1]!);
-    expect(used.length).toBeGreaterThanOrEqual(7);
+    expect(used.length).toBeGreaterThanOrEqual(10);
     const moved = used.flatMap(name => [...(keyframes.get(name) ?? 'missing: x').matchAll(/([\w-]+)\s*:/g)]
       .map(m => `${name} ${m[1]}`)).filter(p => !/ (opacity|transform)$/.test(p));
     expect(moved).toEqual([]);

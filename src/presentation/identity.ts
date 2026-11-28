@@ -1,3 +1,5 @@
+import type { Figure } from '../creation/protocol';
+
 // The names the player is shown, each kept here and nowhere else. The game's: its mark on the title (and that mark read
 // aloud as a word) and the line under it, the browser's tab, the head of Options, the encyclopedia's way back to the
 // game, and what a file that is no save of it is told. The studio's: set beneath its mark (Ident) before
@@ -17,6 +19,10 @@ export class Identity {
   // The studio's names on the owner's list, and the namer's, by the word an address asks for them by.
   static readonly studios: ReadonlyMap<string, string> = new Map([['kyr-studios', Identity.studio],
     ['seventh-star', 'SEVENTH STAR'], ['freehaven', 'FREEHAVEN'], ['seven-lamps', 'SEVEN LAMPS']]);
+  // The game's own figure, drawn in its stab after the studio's (the owner: "the wizard from these icons … in prismatic
+  // colors and 'Westernesse' below it, plain white"): the mage's, the first cell of the callings' sheet
+  // (data/origins/making.json's figures).
+  static readonly figure: Figure = { sheet: 'callings', at: 0, of: 4 };
   // As long a name as a mark will carry on a phone held upright.
   static readonly longest = 24;
   // The names this address asks for, or the game's and the studio's own.

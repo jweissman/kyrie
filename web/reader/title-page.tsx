@@ -48,7 +48,7 @@ export class TitlePage {
       attrs={{ 'data-mode': over ? s.phase : 'title' }}
       body="title-main" hidden={beat === 'ident' || beat === 'dark'}
       backdrop={beat !== 'ident' ? asked.hints.backdrop : undefined}
-      background={beat === 'ident' && !TitlePage.early() && <Ident.View studio={named.studio} />}
+      background={beat === 'ident' && !TitlePage.early() && <Ident.View studio={named.studio} game={named.game} />}
       // No hero (OR-501, the owner, 24 November: "it doesn't need a huge 'Westernesse'"): the game's name, the page's
       // heading, small in the frame's own type at the head of the ways in, at the hard right, the studio's emblem
       // beside it and the page's line under it (OR-529); the embers keep the space. How a new game begins asks in its place (BeginMenu), the name not kept over it.

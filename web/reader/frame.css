@@ -169,12 +169,14 @@ html, body { overflow: hidden; }
 .beat-reveal .credit { animation: fade-in 1.1s 2s var(--ease) both; }
 @keyframes rise { from { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
-/* The studio's mark (Ident): its timings are the page's, set on each part; here only how each part
+/* The studio's mark, then the game's (Ident): their timings are the page's, set on each part; here only how each part
    arrives. Every part moves by its opacity and its transform alone, which the compositor plays without the page's
    thread: the page's script is read beneath the mark, and no frame of it waits on that (OR-2252). */
 .ident { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--ground);
-  animation: ident-out 2.8s ease-in-out both; }
+  animation: ident-out 3.9s ease-in-out both; }
 .ident .stab { grid-area: 1 / 1; display: grid; justify-items: center; gap: clamp(10px, 2.2vh, 20px); }
+.ident .stab-studio { animation: stab-gone .3s ease-in both; }
+@keyframes stab-gone { to { opacity: 0; } }
 /* The mark in the page itself, before the script (SiteBuild.mark): the whole screen, put away where not to be played. */
 #pre-ident { position: fixed; }
 .no-pre-ident #pre-ident { display: none; }
@@ -189,7 +191,7 @@ html, body { overflow: hidden; }
   --blue-t: var(--tone-blue); --violet-t: var(--tone-violet); display: block; height: 300%;
   background: linear-gradient(in oklab 180deg, var(--gold-t), var(--red-t), var(--green-t), var(--blue-t),
     var(--violet-t), var(--gold-t), var(--red-t), var(--green-t));
-  animation: indicator-flow 2.8s linear both; }
+  animation: indicator-flow 3.9s linear both; }
 /* The indicator stands in its own place, the sparks struck from it set by it (Ident.sparks, OR-1804): each a point of
    neutral light at the height the tip had risen to, thrown up and aside and gone, once. */
 .ident .stand { position: relative; display: block; }
@@ -218,6 +220,16 @@ html, body { overflow: hidden; }
 .ident .studio { margin: 0; font: 300 clamp(11px, 1.15vw, 15px)/1 var(--do); letter-spacing: .5em; padding-left: .5em;
   color: var(--ivory); white-space: nowrap; opacity: 0; animation: studio .8s var(--ease) both; }
 @keyframes studio { from { opacity: 0; transform: translateY(4px) scaleX(1.06); } to { opacity: .82; transform: none; } }
+/* The game's own stab, tiny, after the studio's (the owner: "the wizard from these icons … in prismatic colors and
+   'Westernesse' below it, plain white"): the mage's figure in the Atlas's five tones (Ident.prism), its name under it
+   in white. */
+.ident .stab-game { gap: clamp(12px, 1.8vh, 16px); }
+.ident .game-figure { display: block; width: 64px; height: 64px; opacity: 0; animation: game-figure .6s var(--ease) both; }
+.ident .game-figure .figure { display: block; width: 100%; height: 100%; }
+@keyframes game-figure { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ident .game { margin: 0; font: 400 clamp(11px, 1.05vw, 14px)/1 var(--do); letter-spacing: .5em; padding-left: .5em;
+  color: #fff; white-space: nowrap; opacity: 0; animation: game-name .7s var(--ease) both; }
+@keyframes game-name { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ident-out { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .title-page *, .sky-page *, .ident, .shell .ambient { animation: none !important; }
   .motes { display: none; }

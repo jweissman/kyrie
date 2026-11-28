@@ -10,8 +10,8 @@ import { ColourCensus } from '../../support/colour-census';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The studio's stab, a little more interesting (the
 // owner, 27 November: "Studio stab could be more interesting"; OR-1804): as the indicator rises, sparks are struck
 // from its tip and go up into the dark, the title's embers' first, the mark itself still the studio's, small, with no
-// wordmark. Within its timing: every spark is out before the mark goes to black, so that it plays whole as it did
-// (test/studio-mark-browser). In no colour, and once.
+// wordmark. Within its timing: every spark is out before the studio's mark gives way to the game's (OR-2253), so that
+// it plays whole as it did (test/studio-mark-browser). In no colour, and once.
 const frame = readFileSync('web/reader/frame.css', 'utf8');
 const rule = (selector: string) => [...ColourCensus.rules(frame)].find(r => r.selector === selector)?.body ?? '';
 
@@ -23,7 +23,9 @@ describe('Interface › The studio\'s mark, struck', () => {
     expect((SiteBuild.mark().match(/class="spark"/g) ?? []).length).toBe(Ident.sparks.length);
     for (const s of Ident.sparks) {
       expect(s.at).toBeGreaterThanOrEqual(Ident.at.rise);
-      expect(s.at + s.lasts).toBeLessThanOrEqual(Ident.length * 0.85);
+      // Out before the studio's mark gives way to the game's (OR-2253), and so before the whole goes to black.
+      expect(s.at + s.lasts).toBeLessThanOrEqual(Ident.at.gone);
+      expect(Ident.at.gone).toBeLessThanOrEqual(Ident.length * 0.85);
     }
     // Struck higher on the indicator the later it is, as its tip rises.
     const heights = Ident.sparks.map(s => s.height);
