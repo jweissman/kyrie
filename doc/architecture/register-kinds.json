@@ -3858,6 +3858,18 @@
    "was": "defect",
    "pri": "P2",
    "why": "28 Nov: an instrument's reading to make sound (the gate's heap a turn measured once the caches are full), not a violated contract"
+  },
+  "OR-2101": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the owner, 28 November: a wanted instrument, no contract broken by its absence"
+  },
+  "OR-2102": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the owner, 28 November: a wanted instrument, no contract broken by its absence"
   }
  },
  "blockedBy": {

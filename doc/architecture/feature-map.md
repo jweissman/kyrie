@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 288 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 780 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 288 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 782 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1214,7 +1214,7 @@ page's colours and opportunities.)
 - **The oracle: what is seen, for a developer** · 2 pins · 0 defects · 0 asks
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
   - ✓ is offered by the page only in a dev build, on this machine, or under ?oracle
-- **Documentation and the register** · 0 pins · 1 defects · 7 asks
+- **Documentation and the register** · 0 pins · 1 defects · 9 asks
   - requirement DC-03 P3: R10: a drift review at each closure; a current-invariants appendix; doc freshness checks
   - requirement DC-05 P3: Fixed rows never re-proved after redesigns (PT-09, PRE-03, PT-42, NAV-12, M17's UI rows)
   - requirement DC-06 P3: The builder edited twelve authors' adventures with no notice in their own documents; the…
@@ -1222,6 +1222,8 @@ page's colours and opportunities.)
   - requirement DC-08 P3: inherited.md cannot be regenerated from its sources (the closure table is not written by the…
   - requirement OB-03 P3: Unregistered promises: a career rule for how a commoner becomes a warrior, cleric or mage;…
   - direction OB-04 P3: The capstone map's absent features (scripts/capstones.ts, regenerated 16 Nov: 51 features, 22…
+  - requirement OR-2101 P3: The instruments have no shared terminal face: health, the planning views, the world and experience…
+  - requirement OR-2102 P3: The feature map is a markdown file: the owner asks to see it as a web page, beside the lookbook…
 
 ## Negative space
 
@@ -1506,7 +1508,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **Generation and tables** (Kyr and Deem): AU-04, AU-10, AU-11, AB-12, OR-150, OR-405, OR-421, OR-671, OR-673, OR-781, OR-1111, OR-1115, OR-1641, KX-02, KX-04, AU-34, AU-51, AU-58, AU-60
 - **Architecture and layers** (The engine): AR-01, AR-03, AR-06, AR-07, AR-08, AR-09, AR-10, AR-12, AR-16, AR-18, AR-19, AX-04, AX-07, AX-08, OR-66, BX-01, OR-1580, OR-1581, OR-2050, OR-2051, OR-2055, OR-2056, OR-2057, OR-1250, OR-545, OR-1840, OR-1334, OR-1335, OR-1336, OR-1202, OR-2060, OR-742, OR-744, OR-1071, OR-1097, OR-634, MT-07, MT-16, MT-28, MT-31
 - **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-2052, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
-- **Documentation and the register** (The engine): DC-03, DC-05, DC-06, DC-07, DC-08, OB-03, OB-04
+- **Documentation and the register** (The engine): DC-03, DC-05, DC-06, DC-07, DC-08, OB-03, OB-04, OR-2101, OR-2102
 
 ### Pins not yet met (31)
 

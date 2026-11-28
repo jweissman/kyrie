@@ -100,13 +100,17 @@ export class HealthReport {
     ];
     return out;
   }
-  static run(record = true): string[] {
+  // The evidence (sources: every hash and each row's age) or the summary a person reads; CI's step summary is always
+  // given the evidence.
+  static async run(record = true, sources = true, coloured = false): Promise<string[]> {
     const previous = this.history(), date = new Date().toISOString().slice(0, 10), snapshot = HealthRead.snapshot(date);
     const lines = this.render(snapshot, previous);
+    const { HealthSummary } = await import('./summary');
+    const shown = sources ? lines : HealthSummary.render(snapshot, previous, coloured);
     if (record) { appendFileSync(join(HealthRead.root, HealthRead.history), `${JSON.stringify(snapshot)}\n`); }
     if (process.env.GITHUB_STEP_SUMMARY) {
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Project health\n\n\`\`\`\n${lines.join('\n')}\n\`\`\`\n`);
     }
-    return lines;
+    return shown;
   }
 }

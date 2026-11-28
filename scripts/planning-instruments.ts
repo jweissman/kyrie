@@ -100,7 +100,10 @@ export class PlanningInstruments {
     if (view === 'trend') { console.log(this.trend().join('\n')); return 0; }
     if (view === 'health') {
       const { HealthReport } = await import('./health/report');
-      console.log(HealthReport.run(!args.includes('--no-record')).join('\n'));
+      // A person's reading unless the evidence is asked for (--sources), or the output is not a terminal (the nightly).
+      const sources = args.includes('--sources') || !process.stdout.isTTY;
+      const { Tui } = await import('./tui');
+      console.log((await HealthReport.run(!args.includes('--no-record'), sources, Tui.colour())).join('\n'));
       return 0;
     }
     const rows = this.placed();
