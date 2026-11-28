@@ -33,7 +33,7 @@ export class OptionsPage {
     const page = OpeningPages.options(options, !!frame, read), groups = [...new Set(page.rows.flatMap(r => r.group ?? []))];
     const ways = page.rows.filter(r => !r.group);
     return <PageFrame.View kind="options" className="opening options-page" attrs={{ 'data-mode': 'options' }}
-      {...page.hints.theme ? { theme: page.hints.theme } : {}}
+      {...page.hints.theme === 'folio' ? { theme: page.hints.theme } : {}}
       header={<p className="label folio-head">{Identity.spoken(named.game)}</p>}
       narrative={<h1>{page.ask}</h1>}
       menu={<>

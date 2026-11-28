@@ -136,6 +136,8 @@ export class Shell {
   // words begin over it.
   static readonly waited = 1200;
   static had(plate: string): Promise<void> { return Plates.had(plate); }
+  // Where a painting is had (the Spectrum filters it: ZxPainting).
+  static url(plate: string): string { return Plates.url(plate); }
   // The hour, for the ground's tint: morning, afternoon, evening or night; none before play.
   static hour(app: ReaderApp): string {
     const frame = app.state.phase === 'play' ? app.state.frame : undefined;

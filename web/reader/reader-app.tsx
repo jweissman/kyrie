@@ -31,6 +31,7 @@ import { PlayPage } from './play-page';
 import { OptionsPage } from './options-page';
 import { ReaderOptions, type Options } from './reader-options';
 import { Shell } from './shell';
+import { Spectrum } from './spectrum/spectrum';
 import { Stage } from './stage/stage';
 import { Act } from './stage/act';
 import { GlanceStage } from './stage/glance';
@@ -138,9 +139,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // The page's own start (the catalog read, the new game's country asked for), which automation waits on before the
   // engine's own idle (OR-121: the title is up before the country is asked for).
   booted: Promise<void> = Promise.resolve();
-  override state: AppState = ReaderApp.initial(ReaderStore.read());
-  private static initial(saved?: SavedGame): AppState {
-    return { phase: 'title', options: ReaderOptions.read(), campaign: '', seed: '', party: [], editing: -1, view: 'here',
+  override state: AppState = ReaderApp.initial(ReaderStore.read(), this.props.query);
+  private static initial(saved?: SavedGame, query?: URLSearchParams): AppState {
+    return { phase: 'title', options: ReaderOptions.read(query), campaign: '', seed: '', party: [], editing: -1, view: 'here',
       cursor: 0, open: [],
       member: '', stage: '', error: '', help: false, ...saved ? { saved } : {} };
   }
@@ -536,8 +537,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       keeps: Timings.keeps };
   }
   exportTranscript() { return this.state.frame?.transcript; }
+  // The frame: every page in the one shell, or, where the engine's settings make the Spectrum the application's theme
+  // (OpeningPages.theme, OR-2222), every page the Spectrum draws in its dress, the title too (Spectrum.dressed), and
+  // the rest as painted.
   override render(): ReactNode {
-    return <Shell.View app={this}>{this.page()}</Shell.View>;
+    return Spectrum.dressed(this) ? <Spectrum.View app={this} /> : <Shell.View app={this}>{this.page()}</Shell.View>;
   }
   private page(): ReactNode {
     switch (this.state.phase) {
