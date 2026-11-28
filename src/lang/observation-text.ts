@@ -152,10 +152,30 @@ export class ObservationText {
       kept.stamped = world.stamped(naming);
       return kept.presented;
     }
-    const read = KeptReading.read(world, () => new Map(entities.map(e => [e.id, this.present(world, e)])));
+    const was = kept?.size === entities.length ? kept.presented : undefined;
+    const read = KeptReading.read(world, () => this.presenting(world, entities, was));
     this.presentations.set(entities, { size: entities.length, naming, stamped: world.stamped(naming),
       presented: read.value, ...read.kept ? { kept: read.kept } : {} });
     return read.value;
+  }
+  // The entities as the company names them, worked out again only for those whose name can turn on the world (a role,
+  // an alias, a reference in it), and the names as they were where none of those has changed: who someone is had
+  // been made again for every entity of the world every hour of a wait (OR-1362), and a new list of the same names
+  // had made every reading kept by them (PlayerView's labels, a part that went through them all) new too.
+  private static presenting(world: World, entities: readonly Entity[], was?: Map<string, Entity>): Map<string, Entity> {
+    const changing = this.changing(entities), now = changing.map(e => this.present(world, e));
+    if (was && now.every((e, i) => was.get(changing[i]!.id)?.name === e.name)) { return was; }
+    const out = new Map(entities.map(e => [e.id, e]));
+    for (const e of now) { out.set(e.id, e); }
+    return out;
+  }
+  private static readonly changes = new WeakMap<readonly Entity[], { length: number; changing: Entity[] }>();
+  private static changing(entities: readonly Entity[]): Entity[] {
+    const had = this.changes.get(entities);
+    if (had?.length === entities.length) { return had.changing; }
+    const changing = entities.filter(e => e.roles?.length || e.alias || e.name.includes('{'));
+    this.changes.set(entities, { length: entities.length, changing });
+    return changing;
   }
   // A part of the page worked out with the names lent it (AskedEntities), and what it asked of them; none asked, none.
   static lent<T>(world: World, read: () => T): { value: T; asked?: Asked } {
