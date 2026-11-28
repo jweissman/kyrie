@@ -166,6 +166,12 @@ export class RegionUndertown {
     return (ReferenceSettlement.is(region, s) ? plan?.wooded ?? 'the old dead under the old woods'
       : plan?.buried ?? 'the old dead under {town}').replace('{town}', s.name);
   }
+  // The way into the deep under the town: its first level's mouth, and the room the mouth opens on (DeepSites.entry).
+  static entry(region: Region, s: Settlement): { mouth: string; in: string } | undefined {
+    const purpose = DeepPurposes.of(this.art(region));
+    return purpose && region.history ? DeepSites.entry(region, `${s.id}_ud`, purpose, ReferenceSettlement.is(region, s))
+      : undefined;
+  }
   private static catacombs(region: Region, s: Settlement): string[] {
     const art = this.art(region), purpose = DeepPurposes.of(art), taken = region.sites.find(x => x.work?.deep);
     const history = region.history;

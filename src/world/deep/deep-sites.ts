@@ -72,6 +72,15 @@ export class DeepSites {
       ...at.rivals === false ? [] : DeepRivals.lines(region, site, { layout, purpose, values }),
       ...this.land(purpose, layout, !!at.wooded)];
   }
+  // How it is entered, as it is laid out (the same draw as lines): its first level's mouth, and the room the mouth
+  // opens on, where a way from outside comes in (the undercroft's old way: StockOpenings, OR-2320).
+  static entry(region: Region, site: string, purpose: DeepPurpose, wooded: boolean)
+    : { mouth: string; in: string } | undefined {
+    const laid = DeepLayouts.make(wooded ? DeepBelow.extend(purpose) : purpose, site,
+      `${RegionKey.of(region)}:${site}:deep`);
+    const [mouth, next] = laid.levels[0]?.rooms ?? [];
+    return mouth && next ? { mouth: mouth.id, in: next.id } : undefined;
+  }
   // The makers' marks at the way in, read with lore: what they did and held, which is their history (see marks).
   private static marks(id: string, purpose: DeepPurpose, values: Record<string, string>): string[] {
     const m = purpose.marks, q = this.q;
