@@ -1,0 +1,22 @@
+{
+  "hole": {
+    "__no_id": true,
+    "terrain": "forest",
+    "ancestry": "human",
+    "name": "Hiding from the army",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(hole_labels)"
+  },
+  "hole_labels": {
+    "__no_id": true,
+    "army": "=lookup(holeArmy, #terrain)",
+    "crock": "=lookup(holeCrock, #terrain)",
+    "standard": "=lookup(holeStandard, #terrain)",
+    "beyond": "=lookup(holeBeyond, #terrain)"
+  }
+}
