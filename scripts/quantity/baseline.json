@@ -84,6 +84,12 @@
   },
   "swift": {
    "ceiling": 3
+  },
+  "origins": {
+   "ceiling": 12
+  },
+  "unfound": {
+   "ceiling": 0
   }
  },
  "ratchets": {

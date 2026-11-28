@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 74 capabilities; 266 pins (235 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 779 live rows, 259 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 74 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 779 live rows, 259 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -410,7 +410,8 @@ page's colours and opportunities.)
 
 ### Places to explore
 
-- **Dungeons and sites** · 19 pins · 9 defects · 27 asks
+- **Dungeons and sites** · 20 pins · 9 defects · 27 asks
+  - ✓ leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
   - ✓ is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
   - ✓ rolls what newcomers carry on Deem by their kind and depth, more deeper
   - ✓ sends one band after another into the room emptied, each leaving what it carried where it fell
@@ -422,7 +423,7 @@ page's colours and opportunities.)
   - ✓ goes on one level below the grave, from the guard room, and leaves the levels above as they were
   - ✓ holds its depth's dwellers and treasure, its den kept for its warden and the hoard under it
   - ✓ trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and descends again
-  - ✓ leads a new life from the town to the shrine, the stones and down into resistance, and nowhere else
+  - ✓ leads a new life from the town to the stones and down into resistance, and nowhere else
   - ✓ shows the stones from the ride, and the way down between them, to one who has asked nobody
   - ✓ has a humming stone among them, whose cut door is the shrine-keeper's answer
   - ✓ leads the herb-wife's word straight to the stones and down, not round by the shrine

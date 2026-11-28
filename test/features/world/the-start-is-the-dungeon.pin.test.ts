@@ -9,14 +9,15 @@ import { ReferenceSettlement } from '../../../src/world/reference-settlement';
 // resistance; that the world is still too full (ideally in the starting area, I'd like the First Town and the Big
 // Dungeon and not much else around at all; at least one companion in the Dungeon)"; register OR-1074, OR-1075). A new
 // life come over the hills to the reference game's town, following only the page's gold: work is asked after at the
-// house of the one who buys what the woods give, and it is the woods; the shrine-keeper, asked what lies under the
-// fallen stones, tests what the company says was cut on them, and sends it up to look; told then, the way down is
-// taken, with someone on the ledge who would come down with the company for a fee, and below, a fight. Nowhere but the
-// town, its woods and the deep place under them is gone to.
+// house of the one who buys what the woods give, and it is the woods; told where the stones are, the way there is gold
+// from the town, and the way down between them is in plain sight once the company stands there (OR-1501); it is taken,
+// with someone on the ledge who would come down with the company for a fee, and below, a fight. Nowhere but the town,
+// its woods and the deep place under them is gone to. The shrine is not on the way: the walk had come by it only
+// because the stones' fact told no way to them, and a night was slept there between (OR-1972).
 type Row = { label: string; opens?: Row[] };
 const flat = (rs: Row[]): Row[] => rs.flatMap(x => [x, ...flat(x.opens ?? [])]);
 describe('World › The start is the dungeon', () => {
-  it('leads a new life from the town to the shrine, the stones and down into resistance, and nowhere else', async () => {
+  it('leads a new life from the town to the stones and down into resistance, and nowhere else', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
       '--opening', 'none', '--origin', 'wanderer']));
     const s = journey.session, c = s.campaign, h = new HonestPlayer(s), r = new Runner(s);
@@ -39,7 +40,7 @@ describe('World › The start is the dungeon', () => {
     }
     // The town's three, its woods, and the deep place under them: nothing else in the country.
     expect([...been].filter(p => !/^region__s1_(approach|green|taproom|shop|shrine|wood|ud)/.test(p))).toEqual([]);
-    expect(been.has('region__s1_shrine') && been.has('region__s1_wood_stones')).toBe(true);
+    expect(been.has('region__s1_taproom') && been.has('region__s1_wood_stones')).toBe(true);
     expect([...been].some(p => p.startsWith('region__s1_ud_'))).toBe(true);
     // Someone on the ledge, inside, to take on for a fee, and talked to there.
     const waiting = c.module.entities.find(e => e.id === 'region__s1_ud_waiting')!;

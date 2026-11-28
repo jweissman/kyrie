@@ -143,7 +143,7 @@ jobs:
           path: kyrie/node_modules/.cache/kyrie-parse
           key: kyrie-parse-${{ hashFiles('kyrie/src/lang/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/src/lang/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bun run quantity -- --only walks,delve,expeditions,leads,countries,stranded
+      - run: bun run quantity -- --only walks,delve,expeditions,leads,origins,countries,stranded
   # The world gate's painting misses (scripts/quantity/painted.ts, OR-1762): a new life begun in each of the hundred
   # named worlds (pw01 to pw100) and played five steps by the page's leads, every frame's painting judged; held at 2%
   # or fewer unresolved (the owner, 27 November). Its own job, for it takes about twenty minutes.

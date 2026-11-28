@@ -285,6 +285,19 @@ export class Reckon {
     const led = r.leads.map(l => l.mouth ?? Infinity);
     return { value: this.median(led), note: r.leads.map(l => `${l.name} ${l.mouth ?? '—'}`).join(', ') };
   }
+  // Each life creation offers, by seed and origin (QuantityOrigins): the worst of its moves to the stair, one never
+  // come there counted as the moves allowed and one more.
+  static origins(r: Readings): Reading {
+    if (!r.origins) { return { value: null, note: 'not read' }; }
+    const each = this.each(r.origins, f => `${f.seed} ${f.origin}`, f => f.moves ?? 41);
+    return this.of(each, Math.max(...Object.values(each)), r.origins.map(f => `${f.seed} ${f.origin} ${f.moves ?? '—'}`
+      + `${f.minutes === null ? '' : ` (${f.minutes} min)`}`).join(', '));
+  }
+  static unfound(r: Readings): Reading {
+    if (!r.origins) { return { value: null, note: 'not read' }; }
+    const lost = r.origins.filter(f => f.moves === null);
+    return { value: lost.length, note: `of ${r.origins.length}${lost.length ? `: ${lost.map(f => `${f.seed} ${f.origin}`).join(', ')}` : ''}` };
+  }
   static strayed(r: Readings): Reading {
     if (!r.leads) { return { value: null, note: 'not read' }; }
     return { value: r.leads.filter(l => l.wandered === null).length, note: `of ${r.leads.length}; wandered to it in `

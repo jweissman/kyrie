@@ -73,12 +73,19 @@ export class ReferenceOrigins {
     // The copies shown, the shrine-keeper reads in them what the makers feared below (OR-1505): the jar of day.
     const then = '  Entity bane: fact "What the makers feared below".\n  Rule copies_read when copied(party) and not knows(party, bane) says "The shrine-keeper reads your'
       + ' copy again at the door. ‘The makers kept day in a jar,’ she says. ‘Against what sleeps below.’"'
-      + ' teaches bane { }\n';
+      + ' teaches bane { }\n'
+      // The way told with the letter is the way to the stones, up the old ride and the slope under the beeches: told
+      // only of the door between them, the errand had gilded nothing out of the town, and a life begun on it wandered
+      // the landing and the houses round it (the owner's play of 28 November, OR-1972).
+      + '  Entity stones: fact "Where the old stones are".\n'
+      + '  Rule way_told when delivered(party) and not knows(party, stones) says "{priest} draws the way on the back of'
+      + ' the letter with a burnt stick: the field path up from {homename}, then the old ride. Where the oaks give way to'
+      + ' beeches, a slope goes up to the fallen stones." teaches stones { }\n';
     return { values: { ...by.approach(region, s), work: RegionUndertown.called(region, s), cult: cult.name,
       where: this.where(region, s), priestly: SettlementWriter.called(region, s), then }, start: { place: holy },
     imports: { shrine: [`region.${holy}`, 'place'], priest: [`region.${s.id}_priest`, 'group'], ...this.down(s, 'stair', true),
       history: [`region.history_${makers.art}`, 'fact'], fate: [`region.history_${makers.art}_fate`, 'fact'],
-      bane: [`region.${s.id}_ud_bane`, 'fact'] } };
+      bane: [`region.${s.id}_ud_bane`, 'fact'], stones: [`region.${s.id}_wood_stones_known`, 'fact'] } };
   }
   // The debt is paid from what lies with the old dead under the stones: asked about the old woods (the stones then
   // known), the aim is the deep place. No load to carry to another town, nor an old place two hexes off.

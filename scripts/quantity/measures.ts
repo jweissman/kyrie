@@ -5,10 +5,11 @@ import type { Trip } from './expeditions';
 import type { Led } from './leads';
 import type { Ladder } from './ladder';
 import type { Painted } from './painted';
+import type { Found } from './origins';
 
 // What the quantity gate reads, over the worlds and the walks (scripts/quantity/quantity.ts gathers them).
 export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; stranded?: Record<string, string[]>;
-  delved?: Delved[]; expeditions?: Trip[]; ladder?: Ladder; leads?: Led[];
+  delved?: Delved[]; expeditions?: Trip[]; ladder?: Ladder; leads?: Led[]; origins?: Found[];
   // The five expeditions of each reference life (QuantityExpeditions.lives), the first's also as expeditions.
   lives?: Record<string, Trip[]>;
   takes?: { id: string; take: number }[]; painted?: Painted[] }
@@ -24,7 +25,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'reach' | 'variety' | 'recurrence' | 'errand' | 'nowhere' | 'minutes' | 'hexes' | 'ready' | 'levels' | 'outfit' | 'handed'
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
-  | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'unpainted' | 'forebode' | 'swift' | 'forced';
+  | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -137,6 +138,16 @@ export class QuantityMeasures {
     { id: 'mouth', label: '9. Moves from a new life to the first dungeon\'s mouth, by the page\'s leads (median)',
       kind: 'down', why: 'the first dungeon is unmistakable from the first town: the page\'s gold leads to it within a '
         + 'few acts of a new life (OR-1501); may only fall (27 November: from 22)', read: 'mouth' },
+    // Every life creation offers finds the deep (the owner's play of 28 November, OR-1972:
+    // scripts/quantity/origins.ts): each origin the creation page offers on s0 and s4, followed by the page's leads to
+    // the stair under the stones.
+    { id: 'origins',
+      label: '9. Moves from each life creation offers to the stair under the fallen stones, by the page\'s leads (worst)',
+      kind: 'band', ceiling: 12, why: 'every life\'s first errand or its second step sends the company to the deep '
+        + '(OR-1972: the brothers\' errand had taken 20, the shops and the landing first, and come over the hills 17, '
+        + 'eleven hours of the game); each life held, never widened', read: 'origins' },
+    { id: 'unfound', label: '9. Lives creation offers that never come to the stair within 40 moves', kind: 'band',
+      ceiling: 0, why: 'no life begins with nothing leading to the deep (OR-1972)', read: 'unfound' },
     { id: 'strayed', label: '9. Lives whose wanderer never comes to the first dungeon\'s mouth in the first hour',
       kind: 'down', why: 'its mouth is a named, seen point of interest, never found by circling (OR-1501): a player '
         + 'who never follows the gold still comes on it; may only fall (27 November: from 4)', read: 'strayed' },
