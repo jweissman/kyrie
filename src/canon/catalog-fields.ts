@@ -1,4 +1,5 @@
 import { Canon } from './canon';
+import type { Homeland } from '../rules/catalog-schema';
 
 // The fields each catalog record may have (the SRD adaptation briefing, §14: unknown fields are errors at every
 // catalog boundary). A field Kyr does not read is refused as the canon loads, never carried inert: the unicorn's `dr`
@@ -47,6 +48,9 @@ type Record_ = Record<string, unknown>;
 
 export class CatalogFields {
   static readonly fields: Readonly<Record<keyof typeof fields, readonly string[]>> = fields;
+  // The terrains a people may be from (Ancestry.homeland): the owner's eight principal terrains and the marsh.
+  static readonly homelands: readonly Homeland[] = ['plains', 'coast', 'desert', 'valley', 'waste', 'sky', 'mountain',
+    'woodland', 'marsh'];
   // Every resolved record's fields (after Orsino's generated entries and Kyr's hand-written ones are merged, as the
   // canon reads them), and the fields of what each holds: a body's statistics, a weapon's and armour's stats, a source.
   static problems(): string[] {

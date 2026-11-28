@@ -290,9 +290,7 @@ Jack of All Trades: +1 to searching.
 
 > **Where they live.** A tribe is fifty to a hundred, on islands and causeways of the marsh. Lizardfolk live among the dykers and in the reed country, and are seldom seen a day from water.
 
-> **How they live.** Lizardfolk hold to one end above every other: the survival of the group as a healthy and complete unit. Tribes differ in how far they have come. Many make weapons and shields and build shelters; most live in swamps or caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary.
-
-> **How they are seen.** Fishers and dykers trade with a tribe they know and keep clear of one they do not. A lizardfolk bargain is kept to the letter; so is a lizardfolk hunt.
+> **How they live.** Lizardfolk hold to one end above every other: the survival of the group as a healthy and complete unit. Tribes differ in how far they have come. Many make weapons and shields and build shelters; most live in swamps or caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary. Fishers and dykers trade with a tribe they know and keep clear of one they do not. A lizardfolk bargain is kept to the letter; so is a lizardfolk hunt.
 
 *Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
 
@@ -478,9 +476,7 @@ Enduring: +2 hit points each level.
 
 > **Where they live.** A family of three to six keeps a cave or a ruin in the waste and the hills above it. Ogres are seldom more than a handful together, except where a chief has gathered them.
 
-> **How they live.** Ogres are lazier than goblins and keep no craft. Their days are idle until hunger moves them, and they will fight for any reason or none. They fear only adventurers, and a wrong done to one is paid back swiftly. Their hands are too large for art or music, but they talk without end, of food and of stories; their humour is bawdy, their boasts long, their tales crude. An ogre mage is another creature: a master of wit and high culture, at home in most societies, and with polymorph able to pass among humans unnoticed.
-
-> **How they are seen.** Every people keeps clear of an ogre, and pays for it later if it does not. Its stories are worth hearing, from a distance.
+> **How they live.** Ogres are lazier than goblins and keep no craft. Their days are idle until hunger moves them, and they will fight for any reason or none. They fear only adventurers, and a wrong done to one is paid back swiftly. Their hands are too large for art or music, but they talk without end, of food and of stories; their humour is bawdy, their boasts long, their tales crude. An ogre mage is another creature: a master of wit and high culture, at home in most societies, and with polymorph able to pass among humans unnoticed. Every people keeps clear of an ogre, and pays for it later if it does not. Its stories are worth hearing, from a distance.
 
 *Adapted: The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
@@ -506,9 +502,7 @@ Faerie Charm: what they cast lasts 1 turn longer.
 
 > **Where they live.** A pod is twenty to sixty, in the caves under a coast or a reef, and moves on within a generation.
 
-> **How they live.** Merfolk live for grace and play. They forsake their duties to frolic in the waves, are easily distracted, and would rather play hide and seek in the seaweed forests than finish a task. Pods of porpoises gather near their communities to play with children and adults alike. They prefer underwater caves and now and then build shelters of stone, but they seldom improve a place for good: they rarely mean to stay long. They fashion shell, coral and lapis lazuli into beautiful jewellery, and their music carries a tragic pathos.
-
-> **How they are seen.** Sailors call them good luck and lose a week's work to their games. Their jewellery fetches a high price in any port.
+> **How they live.** Merfolk live for grace and play. They forsake their duties to frolic in the waves, are easily distracted, and would rather play hide and seek in the seaweed forests than finish a task. Pods of porpoises gather near their communities to play with children and adults alike. They prefer underwater caves and now and then build shelters of stone, but they seldom improve a place for good: they rarely mean to stay long. They fashion shell, coral and lapis lazuli into beautiful jewellery, and their music carries a tragic pathos. Sailors call them good luck and lose a week's work to their games. Their jewellery fetches a high price in any port.
 
 *Adapted: The SRD merfolk's +2 Dexterity, +2 Constitution and +2 Charisma, halved to this scale. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
@@ -534,9 +528,7 @@ Keen Senses: +4 to searching.
 
 > **Where they live.** A band is twenty to forty, along a warm coast, and is gone from it by the next season.
 
-> **How they live.** Fishfolk wander the warm coastal waters in bands, hunting fish and gathering crustaceans. They build nothing that will not move with them. A band follows the shoals and the season, and keeps its own counsel.
-
-> **How they are seen.** Fishers count fishfolk rivals for the same shoals. Few have heard one speak.
+> **How they live.** Fishfolk wander the warm coastal waters in bands, hunting fish and gathering crustaceans. They build nothing that will not move with them. A band follows the shoals and the season, and keeps its own counsel. Fishers count fishfolk rivals for the same shoals. Few have heard one speak.
 
 *Adapted: The SRD locathah's +2 Dexterity, +2 Intelligence and +2 Wisdom, halved to this scale; the bestiary's Locatah made a people. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 

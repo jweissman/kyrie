@@ -126,8 +126,7 @@ export interface Ancestry {
   attributes: Partial<Record<Attribute, number>>; traits: string[]; forbiddenTraits?: string[];
   techniques?: string[]; feature?: string; source: Source;
 }
-export const Homelands = ['plains', 'coast', 'desert', 'valley', 'waste', 'sky', 'mountain', 'woodland', 'marsh'] as const;
-export type Homeland = typeof Homelands[number];
+export type Homeland = 'plains' | 'coast' | 'desert' | 'valley' | 'waste' | 'sky' | 'mountain' | 'woodland' | 'marsh';
 export interface Statistics {
   attributes: 'rolled' | Record<Attribute, number>; hitPoints?: number; hitDie?: number;
   level?: number; weapon: string; armor?: string; primary: Attribute;
