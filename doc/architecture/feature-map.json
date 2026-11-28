@@ -2075,11 +2075,7 @@
         "Interface › Ways in",
         "Interface › The title's core four",
         "Interface › Pages the engine draws",
-<<<<<<< HEAD
-=======
         "Interface › The beginning says how to go on",
-        "Interface › Play",
->>>>>>> 050f88653 (The beginning says how to go on (OR-2104, the owner's play of 28 November: "We can't have a page that doesn't tell you what to do. If it's a forced wait, say that"): the page that said nothing was the opening's first page, shown while the world was made under it (LoadingPage, setting out with an origin's opening): its words over the way in, and no row and no word of the wait. The engine's waiting page (OpeningPages.waiting: the opening's way on, Go on…, and "Wait a moment: the world is being made."; EnginePage.waits) is drawn there, the row standing waiting until the opening can go on and coming in after the page's words as the opening's does, and said on the plain setting-out page and in the terminal (TerminalPlay.waiting, on standard error, both ways of setting out); the first page then takes the row up as it stood (PrologueStage.waited), with no fade in again. Held by test/features/interface/the-beginning-says-how.pin, a census of the beginning's pages (the title, New Game, Quit's page, Options, every step of creation, the wait, each page of the opening), the engine's and as the page and the terminal draw them: each draws a row or says that it waits (OpeningPages.says). OR-2104 closed and gone from the active queue; the feature map written.)
         "Interface › No long presses on the way in",
         "Interface › The title's embers in the wind",
         "Interface › The studio's mark, struck",
