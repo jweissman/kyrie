@@ -2785,6 +2785,24 @@
    "pri": "P1",
    "why": "28 Nov, filed and classified at once, split from OR-726 at its closing: the sixth review's step 3, a structural requirement of the one player model, not an observed violation"
   },
+  "OR-2061": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, filed and classified at once: the remainder of an architecture step, a structural requirement (one projection), not an observed violation of a claimed contract"
+  },
+  "OR-2062": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, filed and classified at once: the remainder of an architecture step, a structural requirement (the engine owns the question), not an observed violation"
+  },
+  "OR-2063": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov, filed and classified at once: a structural requirement (one projection) on a mark the player sees drawn alike either way, not an observed violation"
+  },
   "OR-860": {
    "kind": "requirement",
    "was": "defect",

@@ -3,7 +3,7 @@
  "counts": {
   "src/cli/terminal-colour.ts": 3,
   "src/cli/terminal-menus.ts": 2,
-  "src/cli/terminal.ts": 3,
+  "src/cli/terminal.ts": 2,
   "web/reader/creation/signature.tsx": 1
  }
 }

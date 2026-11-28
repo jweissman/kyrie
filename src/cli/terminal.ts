@@ -225,14 +225,6 @@ export class Terminal {
     ...r.teaches ? { told: ['teaches'] } : {} } as Listed]);
     return first.length ? { first, talk: true, rest: [] } : undefined;
   }
-  // What a question does, from its act's own fields: that it teaches, that it bears on an aim (what it costs or why it
-  // waits is its note, said with every row's). Talk's rows had carried their words and little else.
-  private static topic(c: Choice, acts: Promoted[]): string[] {
-    return [...c.teaches ? ['teaches'] : [], ...Emphasis.within(acts, c).includes('undertaking') ? ['bears on an aim'] : []];
-  }
-  private static leaves(c: Choice): Choice[] {
-    return c.children?.length ? c.children.flatMap(k => this.leaves(k)) : c.command ? [c] : [];
-  }
   // A choice typed as it is printed, or without its notes: what comes before the first " · " (its minutes, its odds),
   // without its signal in brackets, stress or curled quotes, in any case. "Read the notice on the well-post · 1 min",
   // typed as shown, had been refused (round 12, B: T10, T24-19).
