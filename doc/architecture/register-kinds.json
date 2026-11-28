@@ -3852,6 +3852,12 @@
    "was": "defect",
    "pri": "P2",
    "why": "the owner's commission of 28 November: a content study preparing Gamma, no contract broken"
+  },
+  "OR-2000": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: an instrument's reading to make sound (the gate's heap a turn measured once the caches are full), not a violated contract"
   }
  },
  "blockedBy": {
