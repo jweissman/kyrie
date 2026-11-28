@@ -4,9 +4,8 @@ import care from '../../data/rules/care.kyr' with { type: 'text' };
 import belongings from '../../data/rules/belongings.kyr' with { type: 'text' };
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
 import fight from '../../data/rules/fantasy-fight.kyr' with { type: 'text' };
-import { ModuleParser, SymbolTable, VerbIndex, VocabularyContext, type Change, type Effect, type Target,
-  type VerbOperand, type VerbResolver, type SymbolSource }
-  from '../lang/index';
+import { ModuleParser, SymbolTable, VerbIndex, VocabularyContext, type Amount, type Change, type Effect,
+  type SymbolSource, type Target, type Value, type VerbOperand, type VerbResolver } from '../lang/index';
 
 interface BoundVerbs { resolve: VerbResolver; key: string }
 // The ability verbs the fantasy rules declare, each read as the effect the fight and the world execute, by the change
@@ -58,11 +57,18 @@ export class FantasyVerbs {
       default: throw new Error(`Fantasy rules cannot execute verb ${text}`);
     }
   }
-  // The effect the fight executes, by the change of its hit points a verb lowers to.
+  // The effect the fight executes, by the change of its hit points a verb lowers to: none left, or so many more.
   private static fought(change: Change, target: Target, text: string): Effect {
-    if (change.call.name === 'hp' && change.kind === 'set' && change.value.kind === 'number'
-      && change.value.value === 0) { return { kind: 'kill', target }; }
+    const amount = 'value' in change ? FantasyVerbs.amount(change.value) : undefined;
+    if (change.call.name === 'hp' && amount) {
+      if (change.kind === 'set' && amount.kind === 'literal' && amount.value === 0) { return { kind: 'kill', target }; }
+      if (change.kind === 'increase') { return { kind: 'heal', amount, target }; }
+    }
     throw new Error(`The fight cannot execute verb ${text}`);
+  }
+  private static amount(value: Value): Amount | undefined {
+    return value.kind === 'number' ? { kind: 'literal', value: value.value }
+      : value.kind === 'deem' ? { kind: 'deem', expression: value.expression } : undefined;
   }
   static resolve(text: string): Effect { return FantasyVerbs.standard.resolve(text); }
   static get key(): string { return FantasyVerbs.standard.key; }

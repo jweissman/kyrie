@@ -6,4 +6,6 @@ Module fantasy_fight "The fight's verbs: what an ability does to those in a figh
   Measure hp(member).
   // Whoever it falls on, dead (Power Word Kill): no hit point left.
   Verb kill(target: member) "Kill {target}" lowers to Set hp(target) to 0.
+  // Hit points given back, by a figure or a roll (Cure Light Wounds: "Heal (1d8 + cappedLevel(5)) health to ally.").
+  Verb heal(amount: number, target: member) "Heal {amount} health to {target}" lowers to Increase hp(target) by amount.
 }

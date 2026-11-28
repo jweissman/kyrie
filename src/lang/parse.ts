@@ -97,7 +97,6 @@ export class AbilityParser {
     Statement: AbilityParser.Statement,
     Conditional: AbilityParser.Conditional,
     Damage: AbilityParser.Damage,
-    Healing: AbilityParser.Healing,
     Defend: AbilityParser.Defend,
     Apply: AbilityParser.Apply,
     Remove_one: AbilityParser.Remove,
@@ -167,9 +166,6 @@ export class AbilityParser {
   ): Effect {
     return { kind: 'damage', amount: (amount as AstNode).ast() as Amount,
       damageType: damageType.sourceString, target: target.sourceString as Target };
-  }
-  static Healing(_heal: ohm.Node, amount: ohm.Node, _health: ohm.Node, _to: ohm.Node, target: ohm.Node): Effect {
-    return { kind: 'heal', amount: (amount as AstNode).ast() as Amount, target: target.sourceString as Target };
   }
   static Defend(_word: ohm.Node): Effect { return { kind: 'defend', target: 'self' }; }
   static Apply(

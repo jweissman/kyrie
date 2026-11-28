@@ -10,6 +10,8 @@ const grammar = readFileSync('src/lang/Abilities.ohm', 'utf8');
 const declared: [string, string, object][] = [
   ['Try', 'Try opening on it.', { kind: 'try', verb: 'opening', target: 'it' }],
   ['Kill', 'Kill enemy.', { kind: 'kill', target: 'enemy' }],
+  ['Heal', 'Heal (1d8 + cappedLevel(5)) health to ally.',
+    { kind: 'heal', amount: { kind: 'deem', expression: '1d8 + cappedLevel(5)' }, target: 'ally' }],
 ];
 
 describe('the ability verbs the rules declare', () => {
@@ -20,7 +22,14 @@ describe('the ability verbs the rules declare', () => {
       expect(() => parseAbility('x', 'X', sentence)).toThrow('No vocabulary for');
     });
   }
-  it('keeps what a fight alone keeps out of the world: Kill carries no change for the world to read', () => {
+  it('keeps what a fight alone keeps out of the world: its verbs carry no change for the world to read', () => {
     expect(FantasyVerbs.resolve('Kill random enemy')).toEqual({ kind: 'kill', target: 'random enemy' });
+    expect(FantasyVerbs.resolve('Heal 4 health to allies')).toEqual(
+      { kind: 'heal', amount: { kind: 'literal', value: 4 }, target: 'allies' });
+  });
+  it('reads a save, a condition and an outcome around a declared verb as it did around the alternative', () => {
+    expect(parseAbility('x', 'X', 'If (#level > 2), Heal 2 health to self unless wisdom save against (12).',
+      FantasyVerbs.resolve).effects).toEqual([{ kind: 'heal', amount: { kind: 'literal', value: 2 }, target: 'self',
+      when: '#level > 2', save: { stat: 'wisdom', difficulty: { kind: 'deem', expression: '12' } } }]);
   });
 });
