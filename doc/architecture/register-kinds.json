@@ -4176,6 +4176,54 @@
    "was": "defect",
    "pri": "P1",
    "why": "28 Nov, evening: the owner's play asks the review page to hold only real acts, the life as an instrument and the phases as a rail; a surface asked for, closed on its pins"
+  },
+  "OR-2360": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: a wanted instrument (the owner's stats page), no contract broken by its absence"
+  },
+  "OR-2361": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a wanted authoring tool (AU-11's stats), no contract broken by its absence"
+  },
+  "OR-2362": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the health meter's default reading as the owner asks for it, no contract broken"
+  },
+  "OR-2363": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov, split from OR-2101: a wanted face for the instruments, no contract broken"
+  },
+  "OR-2364": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a census wanted for kyrie stats's derived figures, no contract broken by its absence"
+  },
+  "OR-2365": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: an instrument's reading wanted on the stats page, no contract broken"
+  },
+  "OR-2366": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a tool's cost, within no stated budget; a wanted improvement, not a violation"
+  },
+  "OR-2367": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a record to make again and read; a defect only if the page still tells everything at once"
   }
  },
  "blockedBy": {
