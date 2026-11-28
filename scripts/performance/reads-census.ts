@@ -84,8 +84,11 @@ export class ReadsCensus {
       wakes.set(k, by); by.set(id, (by.get(id) ?? 0) + 1);
     }
   }
+  // Walked with the country whole (--whole), so that what is held is each turn's own work: walked as a life begins it,
+  // lazily, the two placements it takes up are caught up and grounded again within the walk (29 November: rules
+  // solved 5,575 -> 7,962, held 600 -> 601, groundings 3,417 -> 3,949, of which nothing 2,899 -> 3,417; OR-2403).
   static async walk(): Promise<number> {
-    const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
+    const { journey } = await PlayTool.start(PlayTool.parse([...GoldenWalk.args(), '--whole']));
     const r = new Runner(journey.session);
     r.said();
     // The start's own asking (the prime) is not the walk's.
