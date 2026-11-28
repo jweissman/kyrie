@@ -50,10 +50,12 @@ export class ReferenceSettlement {
       : [RegionZones.room(z, i)]));
     return [s.id, `${s.id}_green`, ...ways, ...wild].map(id => ['quiet', id]);
   }
-  // What a life begun in the reference game's country may be (data/origins/making.json: a human of four callings, no
-  // perk; the owner, 28 November); a country without its town offers the whole catalog.
-  static offers(region: Region): { ancestries: string[]; callings: string[]; perks: string[] } | undefined {
-    if (!this.of(region)) { return undefined; }
+  // What a life begun in a country may be (data/origins/making.json): in the reference game's, a human of four callings
+  // with no perk (the owner, 28 November); in every other, any people and any perk, and the same four callings (the
+  // owner, 28 November, evening: "just figure out four classes for now, not seven"). The other callings stay the
+  // world's, its people's and its foes', and are not offered to a new life.
+  static offers(region: Region): { ancestries?: string[]; callings: string[]; perks?: string[] } {
+    if (!this.of(region)) { return { callings: [...making.callings] }; }
     return { ancestries: [...making.ancestries], callings: [...making.callings], perks: [...making.perks] };
   }
   // The country's settlements but the reference game's.

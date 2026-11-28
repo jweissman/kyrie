@@ -3,14 +3,17 @@ import { Creation } from '../../../web/engine/creation';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
+import { ReferenceSettlement } from '../../../src/world/reference-settlement';
+import type { Region } from '../../../src/world/region-writer';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The core's making (the owner, 28
 // November, "really dialing things back": "assume the character is human … one of four classes: wizard, monk, thief,
 // fighter/warrior … no perks"; register OR-2090). A reference country offers what data/origins/making.json declares:
 // one people, so the ancestry is not asked (a step with one card asks nothing and is not shown); the warrior, the mage,
 // the thief and the monk; and no perk, so none is asked or drawn. The touch grammar's how is said at the first step
-// that is asked. A life set out at once is of the same set. A setting that offers nothing in particular offers the
-// whole catalog, as other worlds and the specs of the wider sets do.
+// that is asked. A life set out at once is of the same set. Every other drawn country offers the same four callings
+// (the owner, 28 November, evening; OR-2250), its people and perks whole: an elf, who is no monk, is offered three. A
+// setting that offers nothing in particular offers the whole catalog, as the specs of the wider sets do.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] }, elf: { she: ['Aelin'], he: ['Ivo'],
   they: ['Sefa'] } };
 const wide: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
@@ -34,6 +37,16 @@ describe('Character › The core\'s making', () => {
     flow.rolled();
     expect([flow.member.raceId, flow.member.classId, flow.member.perk]).toEqual(['human', 'warrior', undefined]);
     expect(flow.life()[0]).toBe('A human warrior.');
+  });
+  // Every other drawn country offers the same four callings, its people and perks whole (the owner, 28 November,
+  // evening: "just figure out four classes for now, not seven"); the other callings stay the world's.
+  it('offers the four callings in every other country, its people and its perks whole', () => {
+    const offers = ReferenceSettlement.offers({ settlements: [] } as unknown as Region);
+    expect(offers).toEqual({ callings: making.callings });
+    const steps = new CreationFlow({ ...wide, offers }, Creation.catalog()).steps();
+    expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief']);
+    expect(steps.map(s => s.id)).toContain('you');
+    expect(steps.map(s => s.id)).toContain('perk');
   });
   it('offers the whole catalog where the setting narrows nothing', () => {
     const steps = new CreationFlow(wide, Creation.catalog()).steps();

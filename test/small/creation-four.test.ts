@@ -33,15 +33,16 @@ describe('creation', () => {
     flow.choose('sign', sign.at(-1)!);
     expect([order('you'), order('sign')]).toEqual([you, sign]);
   });
-  // In a country that offers every calling (iscoed: not the reference game's, whose core offers four: CreationOffers).
+  // In a country that offers every people (iscoed: not the reference game's, whose core offers one: CreationOffers):
+  // its five peoples. The callings had been this step's seven until every country offered four (OR-2250).
   it('is shown four at a time in the terminal, the rest under more', async () => {
     const said: string[] = [], input = { ask: async () => '', close: () => undefined } as Asking;
     const host = new EngineHost(() => undefined);
     await new TerminalCreation(input, l => said.push(l)).choose(host, 'iscoed');
     // What it made ready while choosing finished here, not in the next spec (its costs had been counted there).
     await host.idle();
-    const calling = said.slice(said.indexOf('\nChoose your calling') + 1);
-    const shape = calling.slice(0, 5).map(l => /^ {2}(\d)\./.exec(l)?.[1] ?? l.trim().replace(/\d+/, 'n'));
+    const people = said.slice(said.indexOf('\nChoose your ancestry') + 1);
+    const shape = people.slice(0, 5).map(l => /^ {2}(\d)\./.exec(l)?.[1] ?? l.trim().replace(/\d+/, 'n'));
     expect(shape).toEqual(['1', '2', '3', '4', '(n more: more)']);
   }, 60000);
   // No second creator: the terminal holds no flow of its own, and asks the engine for every step (see EngineCreation);

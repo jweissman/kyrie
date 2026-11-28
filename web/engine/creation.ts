@@ -202,7 +202,7 @@ export class Creation {
     const title = region.name;
     const origins = Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
     const names = ProtagonistNames.drawn(region, seed), offers = ReferenceSettlement.offers(region);
-    return { title, generated: true, origins, terrain: region.terrain, names, ...offers ? { offers } : {},
+    return { title, generated: true, origins, terrain: region.terrain, names, offers,
       pitch: { heading: `Who comes to ${title}?`, text: `${title} is ${Creation.country(region.terrain)} country. `
         + 'You come into it alone, for a reason of your own; whoever goes with you, you will meet on the way.' },
       party: [Creation.protagonist(Creation.people(region.ancestry, offers), seed, names)] };

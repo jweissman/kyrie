@@ -14,8 +14,10 @@ import type { Asking } from '../src/cli/terminal-input';
 // the four each first page leads with, and what each of them is, are the same.
 const seed = 'conform';
 // What is chosen, by step: a card by its id; and the name written. Where the life begins is not asked (OB-16).
+// An elf mage, of the four callings every drawn country offers (the owner, 28 November, evening; OR-2250): a dwarf
+// cleric had been made here, and a dwarf, who may be only a warrior of the four, is now asked no calling.
 const chosen = (_setting: Setting): Partial<Record<CreationStep['id'], string>> => ({
-  you: 'dwarf', calling: 'cleric', before: 'learning', presenting: 'she', name: 'Hild' });
+  you: 'elf', calling: 'mage', before: 'learning', presenting: 'she', name: 'Hild' });
 class Conform {
   // As the terminal plays, blind: the number printed beside the card's name, read off the lines as a player reads
   // them, or `more` first where it is not among the four shown.
@@ -63,7 +65,7 @@ describe('one player journey, from no character, in the terminal and as the page
     const terminal = await Conform.terminal(), page = await Conform.page();
     expect(terminal.state.member).toEqual(page.state.member);
     expect(terminal.state.origin).toBe(page.state.origin);
-    expect([page.state.member.raceId, page.state.member.classId, page.state.member.name]).toEqual(['dwarf', 'cleric', 'Hild']);
+    expect([page.state.member.raceId, page.state.member.classId, page.state.member.name]).toEqual(['elf', 'mage', 'Hild']);
     expect(Conform.seen(terminal.frame)).toEqual(Conform.seen(page.frame));
     expect(Conform.seen(page.frame).four?.length).toBe(4);
   }, 300000);
