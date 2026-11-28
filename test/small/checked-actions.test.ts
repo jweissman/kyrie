@@ -3,6 +3,7 @@ import { ModuleParser } from '../../src/lang/module-parser';
 import { ModuleCompiler } from '../../src/lang/module-compiler';
 import { RuntimeCapabilities } from '../../src/campaign/runtime-capabilities';
 import type { Module } from '../../src/lang/module';
+import { CheckedActions } from '../../src/lang';
 
 // An action, a rule or an observation checked once is passed again only where every lookup its check made answers the
 // same (AX-04's validator split; CheckedActions): the same objects, checked in a module where they hold, and then in
@@ -61,5 +62,20 @@ describe('an action, a rule and an observation checked once', () => {
     const bad = Checked.parse(Checked.kyr.replace('Assert rung(bell)', 'Assert rung(nobell)'));
     expect(Checked.said(bad)).toBe(Checked.said(bad));
     expect(Checked.said(bad)).toMatch(/Invalid argument nobell/);
+  });
+  // What each check looked up is kept once among every check's (OR-2282: an s0 start's 100,699 notes were 7,751, each
+  // kept as it was made, 8 MB): the same acts parsed again and checked note nothing new.
+  it('keeps each lookup noted once among every check\'s', () => {
+    type Open = { kept: WeakMap<object, { noted: string[] }>; notes: Map<string, string> };
+    const open = CheckedActions as unknown as Open, first = Checked.parse();
+    expect(Checked.said(first)).toBe('held');
+    const noted = open.kept.get(first.actions[0]!)!.noted, size = open.notes.size;
+    expect(noted.length).toBeGreaterThan(3);
+    for (const n of noted) { expect(open.notes.get(n)).toBe(n); }
+    const again = Checked.parse();
+    expect(again.actions[0]).not.toBe(first.actions[0]);
+    expect(Checked.said(again)).toBe('held');
+    expect(open.kept.get(again.actions[0]!)!.noted).toEqual(noted);
+    expect(open.notes.size).toBe(size);
   });
 });

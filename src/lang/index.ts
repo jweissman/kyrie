@@ -7,6 +7,7 @@ export * from './action-parts';
 export * from './bringing';
 export * from './candidates';
 export * from './chapters';
+export * from './checked-actions';
 export * from './computed-relations';
 export * from './consequence';
 export * from './declaration-parses';

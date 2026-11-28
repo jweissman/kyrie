@@ -22,7 +22,18 @@ export class CheckedActions {
   }
   static keep(action: object, at: { joined: boolean; capabilities: Signature[] }, noted: string[]) {
     if (noted.includes(CheckedActions.unknown)) { return; }
-    this.kept.set(action, { ...at, noted });
+    this.kept.set(action, { ...at, noted: noted.map(n => this.note(n)) });
+  }
+  // Each note kept once among every check's: a world's thousands of acts look up the same few things (an s0 start's
+  // 100,699 notes are 7,751), and each had been kept as it was made, a string of its parts joined (a rope, its parts
+  // kept until it is read), 8 MB of the start's heap (OR-2282). Let go when they are many, as many worlds' are.
+  private static readonly notes = new Map<string, string>();
+  private static note(n: string): string {
+    const kept = this.notes.get(n);
+    if (kept !== undefined) { return kept; }
+    if (this.notes.size >= 1 << 16) { this.notes.clear(); }
+    this.notes.set(n, n);
+    return n;
   }
   // A lookup in a list of functions it cannot name: the check is not kept.
   static readonly unknown = '?';
