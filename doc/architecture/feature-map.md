@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 312 pins (281 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 864 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 312 pins (281 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 865 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -377,7 +377,7 @@ page's colours and opportunities.)
 
 ### The land
 
-- **Countries and regions** · 0 pins · 8 defects · 27 asks
+- **Countries and regions** · 0 pins · 7 defects · 28 asks
   - requirement PV-03 P2: **The Landholder:** acquire a parcel, commission a change, leave, return, find it part of the…
   - direction OR-155 P3: Cards gathered in the world, a collectible game: cards found, won and traded, each granting a…
   - direction OR-156 P3: Charms: permanent improvements made to an object that are not "enchant" or "improve" but grafted…
@@ -394,6 +394,7 @@ page's colours and opportunities.)
   - requirement OR-1393 P2: Generated trouble varies its enemy and its payer but not its crux (understand, influence,…
   - direction OR-1208 P3: A civilizational-industrial algebra of professions: a profession raises the productivity of its…
   - requirement OR-1106 P3: Slice 8: weather and terrain: the sky tried by a verb, or a change on it needing a granted…
+  - requirement OR-2121 P3: The advice-everywhere census beyond the first country of s0: on a1, 28 of the region's own lines…
   - direction WD-01 P2: The canon city is an oversized village: Dun Rìerdan is the `town` of a seed-drawn country (a1 a…
   - requirement WD-02 P1: The first country is composed by accretion: its own seed's land, then 27 authored provinces and 13…
   - direction WD-03 P3: A country's land is one terrain: the atlas (Atlases.make) lays one kind of country, so a fen with…
@@ -1190,7 +1191,7 @@ page's colours and opportunities.)
   - requirement R10-05 P2: Acceptance defect B6 (11 November): one combined replay through the headless projection and the…
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement MT-27 P2: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · 1 pins · 7 defects · 14 asks
+- **Start-up and loading** · 1 pins · 7 defects · 15 asks
   - ✓ keeps the game once, however many legs it goes
   - direction SP-02 P1: Eager instantiation of distant content (130,826 facts, 30 modules, 23.8 MB checkpoint, ~500 MB…
   - requirement SP-03 P2: Reuse compiled module and operator definitions across sessions; cache one player frame per response
@@ -1206,6 +1207,7 @@ page's colours and opportunities.)
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-1746 P2: Kept parses and compiled modules are still copied where they are kept and where a module's own…
   - requirement OR-1822 P2: Lazy placements' remainder (SP-02's second slice): a story whose people act on goals of their own…
+  - requirement OR-2122 P3: CampaignTick.heardAnywhere lets a rule be that waits on the company in any way it reads (the…
 
 ### The engine
 
@@ -1322,7 +1324,7 @@ page's colours and opportunities.)
 
 ## Negative space
 
-### Common blockers (13)
+### Common blockers (14)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
@@ -1336,14 +1338,16 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1350 (Fights that cost), OR-145 (Rows, lenses and the frame), OR-182 (Accessibility and readability), AR-15 (Architecture and layers), OA-06 (Journeys over known ways), PL-04 (Fights that cost)
 - **OR-741** P2: The knowledge door as a capability boundary (the fifth review's step 6), slice by slice: the door is declarative (ScreenModel takes the campaign and hands it… · blocks 6 (0 P0/P1) over 4 capabilities
   - OR-774 (Journeys over known ways), OR-533 (News and rumour), AP-13 (The Atlas: marks and their witnesses), R7-04 (Journeys over known ways), NM-07 (Wayfinding and bearings), OR-920 (The Atlas: marks and their witnesses)
-- **AX-04** P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the 1.7 MB of Kyr the generators just wrote: generate to the AST,… · blocks 4 (4 P0/P1) over 2 capabilities
-  - OR-144 (Start-up and loading), OR-137 (Start-up and loading), OR-23 (Openings), OR-127 (Start-up and loading)
 - **OR-310** P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of travel for trivial reasons to places with nothing worth… · blocks 4 (2 P0/P1) over 4 capabilities
   - CO-03 (Countries and regions), BO-12 (Markets and prices), WD-17 (The title and Play), US-04 (Aims and the gold thread)
 - **OR-442** P2: Asset metadata and placement interfaces (the direction's §6 and §11, beta case 6): a painting's terrain, subject (overview, shelter, hamlet/town,… · blocks 4 (1 P0/P1) over 2 capabilities
   - OR-454 (Paintings by terrain, subject, season, weather and light), OA-14 (Paintings and portraits), CP-04 (Paintings and portraits), OR-46 (Paintings and portraits)
 - **OR-521** P2: An ordinary turn's time a quarter unattributed (36 ms, above the whole 30 ms target), and a journey leg builds a full frame (some 14 times its 5 ms target):… · blocks 4 (0 P0/P1) over 3 capabilities
   - OR-532 (Aims and the gold thread), TB-12 (Playing in the terminal), GR-09 (Aims and the gold thread), OR-219 (Architecture and layers)
+- **AX-04** P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the 1.7 MB of Kyr the generators just wrote: generate to the AST,… · blocks 3 (3 P0/P1) over 1 capabilities
+  - OR-144 (Start-up and loading), OR-137 (Start-up and loading), OR-127 (Start-up and loading)
+- **OR-1822** P2: Lazy placements' remainder (SP-02's second slice): a story whose people act on goals of their own (the brood's Garth, the circus and the walk on their… · blocks 1 (1 P0/P1) over 1 capabilities
+  - OR-23 (Openings)
 - **OR-451** P2: Canonical cities as stable anchors (gamma G2): Aline, Marith, Dun Rìerdan, Garzab, Ydgn, the Lizardfolk name, rendered Andayeen by Northerners (the owner, 24… · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-452 (Passage arranged between cities)
 - **OR-745** P2: The page cold play's driver spec red on the nightly of 25 Nov (run 45574847769, browser specs 3/3): test/page-walk-browser's walk out of the adit finds no row… · blocks 1 (0 P0/P1) over 1 capabilities
@@ -1586,7 +1590,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **Passage arranged between cities** (Travel): OR-452
 - **First Aims, nested and optional** (Undertakings): HP-02, OR-457
 - **Markets and prices** (Trade): CP-07, PV-01, OR-678, OR-610, OR-1128, OR-1210, OR-1394, OR-1204, OR-1206, OR-1440, OR-1721, BO-12, WD-04, WD-07
-- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-173, OR-2106, OR-210, OR-221, OR-234, OR-312, OR-640, OR-642, OR-1393, OR-1208, OR-1106, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, IM-01, WB-01, WB-02, WB-03, WB-05
+- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-173, OR-2106, OR-210, OR-221, OR-234, OR-312, OR-640, OR-642, OR-1393, OR-1208, OR-1106, OR-2121, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, IM-01, WB-01, WB-02, WB-03, WB-05
 - **The planes** (The land): GT-01, GT-03
 - **Settlements by terrain and scale** (Settlements): OR-450
 - **Cities of the canon, seated by rule** (Settlements): OR-451

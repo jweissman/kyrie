@@ -16,7 +16,7 @@ their horizon reaches.
 |---|---|---|
 | A spec's | 112 spec files start a tiny world on the rule packages they declare; 176 still on the whole shared rules | test/small/spec-horizons (24 → 112 on the night of 27 November) |
 | A world's provinces | lazy since Mission 18: a province costs nothing at a start, 0.9–2.0 s and 4–20 MB when first reached | Frontier.province, Frontier.expand |
-| A world's placements | lazy behind `KYRIE_LAZY_PLACEMENTS` (off): four small stories of about twenty held back; start 4.1 → 3.9 s | lazy-provinces.md, test/lazy-placements, test/lazy-placements-s0 |
+| A world's placements | lazy behind `KYRIE_LAZY_PLACEMENTS` (off): ten stories marked lazy, nine held back on s0 (stage 1, 28 November); a lazy start 4.74 → 4.29 s, eager about 5.3 s in the same rounds | lazy-provinces.md, test/lazy-placements, test/lazy-placements-s0 |
 | A world's hexes | eager: 88–95% of a world's places and creatures lie outside the start hex (s0: 44 of 873 places, 46 of 604 creatures in it) | the lead's census of 27 November |
 | A character's knowledge | a witness per mark (Attest); the census of what each coloured claim is justified by is under way | atlas-1128 |
 
@@ -47,6 +47,17 @@ will count each second beyond it.
 | 4 | **Hexes generated on approach.** The region writers emit per-hex modules (as values: AX-04, OR-1900), and the start installs only the hexes within reach, the rest pending as placements are. A hex's needs are read from the symbol table's declared reads (OR-1370, OR-1371): which declarations a hex's modules read, so that nothing it needs is missing. | the bulk of a world's cost: 88–95% of its places and creatures | start ≤ 1.5 s on s0 and a1, peak RSS and heap kept halved, eager-equal at every hex installed |
 | 5 | **A world that goes on.** Unvisited hexes keep a clock, not a simulation, and are caught up to the moment they are met (procgen programme 6). | offscreen life, renewal at scale | an absence of N days changes the town by named rules, identical across a save and resume |
 | — | **Specs on the same footing,** throughout. Every stage's fragment proof runs on a declared horizon, and the whole-rules count falls toward zero for the push lane. | tests run from several agents at once, and wider bun parallelism (a worker's memory is mostly the worlds it starts) | spec-horizons' rules count ratcheted down each week; the push lane's peak per worker under 1 GB |
+
+**Stage 1, as it landed (28 November, horizons-1128).** One census, CampaignTick.heardAnywhere, read by kyr lint's
+"advice everywhere" and by PendingPlacements.unfit alike; on s0 at zero (245 lines before; the stories' and kits' own
+anchored where they are heard, the region's by their templates). The circus, the howe, the arcology, the walk, the keep
+and the factors are marked lazy beside the four; s0 holds back nine (the circus is near the first town). Extending the
+fragment proof found that a story taken up by the very command that enters it lost what it said in that watch, and
+that its catch-up read the company where it stands now in watches it had been elsewhere (OR-2120, mended: those rules
+that stand the company somewhere wait for the last watch, and what it says is told with the command). The start fell
+less than the plan hoped: interleaved, a lazy start 4.74 → 4.29 s (composing the world 2.83 → 2.36 s), not 2.5 s. What
+is left is the country itself, drawn (1.6 s) and composed (2.4 s): stage 4's, and OR-23 waits on stages 2 and 4. The
+remaining census on a1 is OR-2121; a sharper reading of "waits on the company" is OR-2122.
 
 Stages 1 and 3 are small and can start now. Stage 2 follows 1. Stage 4 is the large one: it wants its own short design
 note, writer by writer, after AX-04's remaining phases (OR-1960). Stage 5 rides on 4.

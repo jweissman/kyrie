@@ -293,7 +293,7 @@
   "blockers": [
    {
     "id": "OR-23",
-    "owner": "lead (horizons stage 1, then 2)",
+    "owner": "lead (horizons stage 2, OR-1822: lazy on by default; then stage 4, hexes on approach; stage 1 landed, 28 Nov)",
     "accept": "from Play to the opening's first act in 1.5 s; the start's composing and drawing deferred by the horizons plan (doc/architecture/mission-22-beta/horizons-plan.md)"
    },
    {
@@ -342,11 +342,6 @@
     "id": "OR-1436",
     "owner": "reads-1128 (builder)",
     "accept": "rules woken only by their changed reads through one dependency vocabulary with OR-1700, the full evaluator as oracle; the journey leg and the turn measured against 5 and 30 ms on CI's baseline"
-   },
-   {
-    "id": "OR-1821",
-    "owner": "next builder slot (horizons stage 1)",
-    "accept": "lint's advice-everywhere at zero for the first country; ten stories lazy, start 4.1 → about 2.5 s on s0, equal to eager at every install"
    }
   ],
   "urgent": []
