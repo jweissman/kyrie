@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 859 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 860 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1180,7 +1180,7 @@ page's colours and opportunities.)
   - requirement R10-05 P2: Acceptance defect B6 (11 November): one combined replay through the headless projection and the…
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement MT-27 P2: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · 1 pins · 7 defects · 15 asks
+- **Start-up and loading** · 1 pins · 7 defects · 16 asks
   - ✓ keeps the game once, however many legs it goes
   - direction SP-02 P1: Eager instantiation of distant content (130,826 facts, 30 modules, 23.8 MB checkpoint, ~500 MB…
   - requirement SP-03 P2: Reuse compiled module and operator definitions across sessions; cache one player frame per response
@@ -1195,8 +1195,9 @@ page's colours and opportunities.)
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-1746 P2: Kept parses and compiled modules are still copied where they are kept and where a module's own…
-  - requirement OR-1822 P2: Lazy placements' remainder (SP-02's second slice): a story whose people act on goals of their own…
   - requirement OR-2122 P3: CampaignTick.heardAnywhere lets a rule be that waits on the company in any way it reads (the…
+  - requirement OR-2402 P2: Horizons stage 4: a world's hexes generated on approach. 88–95% of a world's places and creatures…
+  - requirement OR-2403 P3: Catching up a placement taken up late costs what the watches it waited cost: every watch is run,…
 
 ### The engine
 
@@ -1333,7 +1334,7 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-532 (Aims and the gold thread), TB-12 (Playing in the terminal), GR-09 (Aims and the gold thread), OR-219 (Architecture and layers)
 - **AX-04** P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the 1.7 MB of Kyr the generators just wrote: generate to the AST,… · blocks 3 (3 P0/P1) over 1 capabilities
   - OR-144 (Start-up and loading), OR-137 (Start-up and loading), OR-127 (Start-up and loading)
-- **OR-1822** P2: Lazy placements' remainder (SP-02's second slice): a story whose people act on goals of their own (the brood's Garth, the circus and the walk on their… · blocks 1 (1 P0/P1) over 1 capabilities
+- **OR-2402** P2: Horizons stage 4: a world's hexes generated on approach. 88–95% of a world's places and creatures lie outside the start hex, and every one is drawn and… · blocks 1 (1 P0/P1) over 1 capabilities
   - OR-23 (Openings)
 - **OR-451** P2: Canonical cities as stable anchors (gamma G2): Aline, Marith, Dun Rìerdan, Garzab, Ydgn, the Lizardfolk name, rendered Andayeen by Northerners (the owner, 24… · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-452 (Passage arranged between cities)

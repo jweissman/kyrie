@@ -208,3 +208,14 @@ the company somewhere in the watches before, and what it says in the watch it is
 (OR-2120). Interleaved, five rounds, `fresh-start.ts rounds s0 --against` the base, both lazy: 4.74 → 4.29 s. The walk
 and the circus move on their routines, not on goals, so unfit lets them be; the walk, held, agreed at 30 and 100 hours.
 
+## Stage 2 (29 November): its people caught up, and lazy by default
+
+A placement taken up late now catches up its people as well as its rules: its own actors act through every watch it
+waited, by their planner over the world as it then was, before its rules, and what they did comes of it in the watch
+(the Consequences of the world's watch: struck, handed, made whole, slain). Offscreen life of the second kind above
+("stories with actors who move") is so caught up; a story whose people's goals ask after the company is still unfit.
+The brood, the den and the drover are marked lazy. A revealed place (a leadsTo fact witnessed or read in something: a
+lookout, a map) takes its placement up after the command, beside nearing. `KYRIE_LAZY_PLACEMENTS` is removed: every
+client begins a life lazily (PlayTool, serve, and the page's drawn starts, EngineStarts), kept in its transcript as
+`Drawn.lazy`. A held placement keeps its paths by the installation's identity, not the machine's (OR-2400). See
+horizons-plan.md's "Stage 2, as it landed" for the proof and the measures.
