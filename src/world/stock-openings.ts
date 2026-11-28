@@ -3,6 +3,9 @@ import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
 import { KyrTemplates } from './kyr-template';
 import { StrategicAtlas } from './strategic-atlas';
+import { RegionUndertown } from './region-undertown';
+import { RegionKey } from './region-key';
+import { StoryPeople } from './story-people';
 
 // A stock opening (BRIEF §3.1; the owner, 23 November: two rooms, one person, one ration, one fight, a small hazard,
 // then the open world): a short situation a new life begins in, ahead of where its origin begins, chosen at creation
@@ -12,17 +15,23 @@ import { StrategicAtlas } from './strategic-atlas';
 // room's way leads to where the origin begins, which stays the start's place (the town the life belongs to). What the
 // origin told in its first watches it tells, once the life has come up, by the opening's after-template
 // (data/openings/<id>/after.kyrt, a section by the origin's id).
+// binds: what else of the region its module is bound to, by the region's id ({s}: the town's, s1_shrine) and type: the
+// people and places a situation it stages is bound to (the undercroft's shrine, its keeper, the barrow it opens on).
+// exit: the road from its last room to where the origin begins; none where the module makes its own ways out.
 export interface OpeningManifest {
   id: string; title: string; source: string; after?: string; start: string;
   rooms: { id: string; name: string; under?: boolean; unlit?: boolean }[];
-  exit: { from: string; way: string; minutes: number };
+  binds?: Record<string, { region: string; type: string }>;
+  exit?: { from: string; way: string; minutes: number };
 }
 type Room = OpeningManifest['rooms'][number];
 // The opening as the region writes it: its rooms (ids the region's own), the one the life begins in, and the way from
 // the last of them to where the origin begins.
 export interface Opened {
   settlement: string; start: string; to: string; rooms: Room[];
-  exit: { id: string; from: string; way: string; minutes: number };
+  exit?: { id: string; from: string; way: string; minutes: number };
+  // The region's own it binds besides its rooms, for the region to export.
+  bound?: string[];
 }
 export interface StockOpening { manifest: OpeningManifest; source: string; after?: string }
 type Start = NonNullable<Company['start']>;
@@ -55,20 +64,38 @@ export class StockOpenings {
     : { request: BundleRequest; start: Start } {
     const s = at.start.approach?.settlement ?? /^(s\d+)_/.exec(at.start.place)?.[1] ?? at.region.settlements[0]!.id;
     const town = at.region.settlements.find(x => x.id === s)?.name ?? '', m = o.manifest, dir = `${at.root}/opening`;
-    const names = m.rooms.map(r => r.id);
+    const names = m.rooms.map(r => r.id), binds = Object.entries(m.binds ?? {});
     const opening: Opened = { settlement: s, start: this.own(s, m, m.start), to: at.start.place,
       rooms: m.rooms.map(r => ({ ...r, id: this.own(s, m, r.id), name: this.town(r.name, town) })),
-      exit: { id: this.own(s, m, 'exit'), from: this.own(s, m, m.exit.from), way: this.town(m.exit.way, town),
-        minutes: m.exit.minutes } };
+      ...m.exit ? { exit: { id: this.own(s, m, 'exit'), from: this.own(s, m, m.exit.from),
+        way: this.town(m.exit.way, town), minutes: m.exit.minutes } } : {},
+      ...binds.length ? { bound: binds.map(([, b]) => this.bound(b.region, at.region, s)) } : {} };
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'opening.kyr', rules: ['world'],
-      globals: ['party'], imports: ['party', ...names],
-      roles: Object.fromEntries([['party', { type: 'group' }], ...names.map(n => [n, { type: 'place' }])]) });
-    at.files[`${dir}/opening.kyr`] = this.town(o.source, town);
+      globals: ['party'], imports: ['party', ...names, ...binds.map(([n]) => n)],
+      roles: Object.fromEntries([['party', { type: 'group' }], ...names.map(n => [n, { type: 'place' }]),
+        ...binds.map(([n, b]) => [n, { type: b.type }])]) });
+    at.files[`${dir}/opening.kyr`] = this.filled(this.town(o.source, town), at.region, s, m.id);
     return { request: { id: m.id, bundle: `${dir}/module.json`,
-      imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, `region.${this.own(s, m, n)}`])) } },
+      imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, `region.${this.own(s, m, n)}`])),
+        ...Object.fromEntries(binds.map(([n, b]) => [n, `region.${this.bound(b.region, at.region, s)}`])) } },
     start: { ...at.start, opening } };
   }
+  // A region id bound: the town's ({s}), and the way into the deep under it as it is laid out ({deep.mouth}, its first
+  // level's mouth; {deep.in}, the room the mouth opens on), which differ by country (a barrow's, an adit's).
+  private static bound(id: string, region: Region, settlement: string): string {
+    const s = region.settlements.find(x => x.id === settlement), entry = s && /\{deep\./.test(id)
+      ? RegionUndertown.entry(region, s) : undefined;
+    return id.replace(/\{s\}/g, settlement).replace(/\{deep\.(mouth|in)\}/g, (whole, k: 'mouth' | 'in') => entry?.[k] ?? whole);
+  }
   private static town(text: string, town: string): string { return text.replace(/\{town\}/g, town); }
+  // And the country's terrain, and the names of whoever its module brings in drawn from the town's people by the
+  // opening's own key ({handhe}, {handshe}: the undercroft's novice), never by the order anything is drawn in.
+  private static filled(text: string, region: Region, settlement: string, id: string): string {
+    const named = /\{hand(?:he|she)\}/.test(text)
+      ? RegionUndertown.named(`${RegionKey.of(region)}:${settlement}:${id}`, StoryPeople.country(region)) : undefined;
+    return text.replace(/\{terrain\}/g, region.terrain)
+      .replace(/\{(handhe|handshe)\}/g, (whole, k: 'handhe' | 'handshe') => named?.[k].split(' ')[0] ?? whole);
+  }
   // A room's id in the region: the town's, the opening's and its own (s1_adit_fall).
   private static own(settlement: string, m: OpeningManifest, room: string): string { return `${settlement}_${m.id}_${room}`; }
   // What the origin tells in place of its first watches' lines, once the life has come up out of the opening.
@@ -85,7 +112,10 @@ export class StockOpenings {
     return [...o.rooms.map(r => `  Place ${r.id} ${q(r.name)} is room within ${o.settlement} `
       + `${r.under ? 'underground' : 'outdoors'}.`),
     ...o.rooms.filter(r => r.unlit).map(r => `  Initially Assert unlit(${r.id}).`),
-    `  Passage ${o.exit.id} ${q(o.exit.way)} is road between ${o.exit.from} and ${o.to} taking ${o.exit.minutes} minutes.`];
+    ...o.exit ? [`  Passage ${o.exit.id} ${q(o.exit.way)} is road between ${o.exit.from} and ${o.to} taking `
+      + `${o.exit.minutes} minutes.`] : []];
   }
-  static ids(o: Opened | undefined): string[] { return o ? [...o.rooms.map(r => r.id), o.exit.id] : []; }
+  static ids(o: Opened | undefined): string[] {
+    return o ? [...o.rooms.map(r => r.id), ...o.exit ? [o.exit.id] : [], ...o.bound ?? []] : [];
+  }
 }
