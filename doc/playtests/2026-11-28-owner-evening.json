@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-28",
+  "player": "the owner",
+  "kind": "human",
+  "page": "https://jweissman.github.io/kyrie/",
+  "p1": [
+    "OR-2224",
+    "OR-2225",
+    "OR-2227",
+    "OR-2228"
+  ],
+  "other": [
+    "OR-2226",
+    "OR-2229"
+  ],
+  "words": [
+    "We really don't need the periodic background highlightings -- embers are one thing, and a single spotlight might be okay but this is adding flatness when we want depth and texture. I'd rather there were a much more convincing particle sim of the embers already there than a completely separate decorative lighting scheme",
+    "Long-presses, if accepted, need to shift the row visibly into a 'committed' state, and arguably the whole menu into a disable state, although I don't want to invite any issues from timing there and not re-enabling it and so on. But I think the engine itself should also reject duplicate back to back commands within a certain timeframe (could be hinted to presentation layer as 'this much be long-pressed [again etc]'). But it's jarring to see the UI apparently \"lose\" the progress you've made holding the thing.",
+    "There should be one final celebratory 'ultralong' press for 3-5 seconds or so to finalize our character.",
+    "Step 7 is still the forbidden one (\"what did you do\") that at this point I think we have to say _must_ be answered diegetically or not at all. We need to start condensing detail and thinking about conservation/compactifying where we can. This is maybe just the most obvious one.",
+    "Annoyingly it's weirdly inconsistent with the other pages about whether it needs short or long press. We shouldn't vary it up within a segment, although we should use character creation flow as a way to _document_ all the different ways we ask you to commit (ie short press/single tap, long press, 'ultralong' press",
+    "interaction design on this was the point on m22! why not a very rare/sparing triple click (maybe for singularities in the game like puzzles, but possibly also organic maps like knocking on a door or casting _knock_ etc); why not a _contested_ long press, where you have to hold an indefinite amount of time based on a cat-and-mouse game with your stamina and (relevant skill and attribute) versus their stamina and relevant skill"
+  ],
+  "note": "Raw playtesting notes, the evening of 28 November."
+}
