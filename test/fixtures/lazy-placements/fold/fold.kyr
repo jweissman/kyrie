@@ -1,0 +1,22 @@
+Module fold "The Farholm fold" {
+  // A story held back at Farholm whose shepherd acts on a goal of his own (OR-1822): restless from the second morning,
+  // he walks out of his fold onto the green and puts the gate-torch to the old hay there, whether or not anyone is in
+  // the town. A world holding the fold back catches him up by his planner over the watches it waited, so that taken up
+  // he is where the world installed whole has him, and the hay is burnt as it is there.
+  Entity party: group "Your company".
+  Place town "The town" is settlement.
+  Place green "The green" is room.
+  Place fold "the Farholm fold" is room within town.
+  Passage fold_gate "the fold gate" is path between fold and green taking 10 minutes.
+  Relation restless().
+  Person shepherd "the shepherd" at fold {
+    Role "shepherd". Ancestry human. Peaceable. Pronouns he. Uses go, change_thing. Plans 4 steps. Carries torch.
+  }
+  Thing hay "the old hay" at green {
+    State stacked "A stack of old hay leans by the well, black with damp.".
+    State burnt "A ring of ash by the well is all that is left of the old hay.".
+    Change burn "Put a torch to the hay" from stacked to burnt needing torch or flame.
+  }
+  Rule wakes when day(clock) >= 2 and hour(clock) >= 8 and not restless() { Assert restless(). }
+  Pursuit clear for shepherd "clearing the old hay" priority 20 when restless() seeks state(hay, burnt).
+}
