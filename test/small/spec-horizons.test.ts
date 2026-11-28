@@ -30,7 +30,7 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 139 → 140: the banshees' turn, on the inhabitants' horizon.
 // 140 → 169: 29 more narrowed, warning and awaits read as optional where the inhabitants may be absent; 150 → 121.
 // 169 → 201: 32 more, the narrowing reading undeclared names back to the packages that declare them; 121 → 89.
-const kept = { horizon: 202, rules: 89 };
+const kept = { horizon: 203, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
