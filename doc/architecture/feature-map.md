@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 291 pins (260 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 852 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 300 pins (269 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 854 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -836,12 +836,17 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 16 pins · 3 defects · 12 asks
+- **The title and Play** · 21 pins · 3 defects · 15 asks
   - ✓ carries each spark in a gust that crosses the dark from the left, the lighter further
   - ✓ moves the sparks only, by the wind's one cycle, in no colour, and not at all for less motion
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
   - ✓ is drawn by the page as the engine gives it, no row of the page's own
   - ✓ is asked in the terminal by the same rows, Options said to be the page's
+  - ✓ is played only while the engine is starting, once a session, never to less motion
+  - ✓ is decided by the page's first words of script by the engine's rule itself, which begin the engine there
+  - ✓ lights Kyr's console at the indicator's tip, facet by facet in the Atlas's tones, under the studio's name
+  - ✓ then draws the mage's figure in the five tones, and the game's name under it
+  - ✓ moves every part by its opacity and transform alone, which no script beneath it can hold
   - ✓ offers New Game alone with nothing kept; New Game and Continue over a kept game
   - ✓ then asks one thing: create a character, or a new life at once, never which map (OR-1271)
   - ✓ pauses a game with two ways: back to it, or Return to title
@@ -859,17 +864,23 @@ page's colours and opportunities.)
   - requirement TO-06 P1: Evaluated as one experience at desktop and tablet, by keyboard, touch and reduced motion, with the…
   - requirement IG-20 P2: The buttons' feel unasserted: the three states (rest, lit, pressed) differ on each surface (title,…
   - requirement OR-2082 P1: The owner's reading aloud of the roadside vignettes (FM-03's Gate 2): who, what is at risk and…
+  - direction OR-2254 P3: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a…
+  - requirement OR-2255 P2: The engine begun at the first paint, measured where it matters: its 20 MB now come in beside the…
   - requirement OR-290 P2: FM-01's remainder: record the way in frame by frame on the deployed build (remounts, opacity…
   - requirement OR-677 P1: Every new life in the reference game (the owner's playtest, 25 November): play still feels chaotic…
+  - requirement OR-1270 P2: The studio's stab passes too quickly to carry weight: drawn out, it would give the opening a…
   - requirement OR-133 P1: Stories made plain on the page: the brief's Story/Incident block for an authored title and problem…
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 15 pins · 7 defects · 10 asks
+- **Character creation** · 19 pins · 7 defects · 10 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
   - ✓ turns to the next and the last people while open, round again at the ends
+  - ✓ gives each of the four callings its cell of the sheet, the mage first
+  - ✓ asks the calling as figures, each card its own, and the hold still takes it
+  - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
   - ○ a calling, a people and a past each open a way through one problem the others do not
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
@@ -877,6 +888,7 @@ page's colours and opportunities.)
   - ✓ is the page creation turns a card over to
   - ✓ asks no ancestry and no perk, and offers the four callings
   - ✓ makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk
+  - ✓ offers the four callings in every other country, its people and its perks whole
   - ✓ offers the whole catalog where the setting narrows nothing
   - ✓ hints the curtain for every page of the making, and the stars where the sky is asked
   - ✓ is drawn by the frame, the embers before it, and no painting behind it
@@ -891,7 +903,7 @@ page's colours and opportunities.)
   - requirement OR-118 P2: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
   - requirement OR-136 P2: Set out now's first wording: under 100 ms from the click to the first scene; 80-150 ms measured…
   - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
-- **Openings** · 5 pins · 1 defects · 4 asks
+- **Openings** · 5 pins · 1 defects · 3 asks
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ learns light, food, help and risk by doing, by the offered rows alone, and comes out to the drove story
   - ✓ lets a careless life out, without a light and without Dai, at a cost
@@ -899,7 +911,6 @@ page's colours and opportunities.)
   - ✓ tells the pans and the weir on coming down to them, and teaches what their lives begin knowing
   - requirement OPR-06 P2: Names of the opening from mixed tongues
   - requirement OR-2310 P1: Openings: several confined beginnings, each a staging (the undercroft beneath the shrine, the…
-  - requirement OR-1270 P2: The studio's stab passes too quickly to carry weight: drawn out, it would give the opening a…
   - direction ST-09 P2: Clear opening beats, and the starting scenarios made variable: an origin's opening elaborated beat…
 
 ### The page

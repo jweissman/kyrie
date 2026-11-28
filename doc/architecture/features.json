@@ -93,7 +93,9 @@
    "world/the-way-on": "travel",
    "world/the-burners-bench": "undertakings",
    "world/finds-open-the-deep": "undertakings",
-   "interface/oracle": "testing"
+   "interface/oracle": "testing",
+   "character/calling-figures": "creation",
+   "interface/identity-stabs": "opening"
   },
   "describes": {
    "Character › Stat checks woven into narrative moments": "talk",
@@ -2040,7 +2042,13 @@
   "OR-1801": "creation",
   "OR-1802": "creation",
   "OR-1803": "opening",
-  "OR-1804": "opening"
+  "OR-1804": "opening",
+  "OR-2250": "creation",
+  "OR-2251": "creation",
+  "OR-2252": "opening",
+  "OR-2253": "opening",
+  "OR-2254": "opening",
+  "OR-2255": "opening"
  },
  "aspects": [
   {

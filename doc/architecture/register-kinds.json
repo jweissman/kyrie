@@ -4134,6 +4134,42 @@
    "was": "defect",
    "pri": "P2",
    "why": "28 Nov: platform separation's stage 3, the character ontology behind small optional ports; architecture, no player-facing contract broken"
+  },
+  "OR-2250": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "28 Nov, evening: the owner's narrowing (four callings for now, not seven) carried to every drawn country; closed on its pins; no contract was broken"
+  },
+  "OR-2251": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, evening: the owner's class icons on the calling step, a surface asked for; closed on its pin"
+  },
+  "OR-2252": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, evening: the owner's studio stab and its two-phase rule; closed on its pins and the frame timings"
+  },
+  "OR-2253": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, evening: the owner's tiny Westernesse stab; closed on its pin"
+  },
+  "OR-2254": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: a wanted future (the console lit by the start-up's own stages), not a broken contract"
+  },
+  "OR-2255": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: a measure owed (the engine begun at the first paint, on a slow connection and on Pages); nothing observed broken"
   }
  },
  "blockedBy": {
