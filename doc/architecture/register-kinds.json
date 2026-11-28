@@ -3865,6 +3865,18 @@
    "pri": "P2",
    "why": "28 Nov: filed as a requirement: AX-04's measured remainder (a beta performance target), not a violated contract"
   },
+  "OR-2156": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's direction of 28 November: levels interoperating by production, a capability wanted"
+  },
+  "OR-2157": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's direction of 28 November: Mercy's first spike, a capability wanted"
+  },
   "OR-2153": {
    "kind": "direction",
    "was": "defect",
