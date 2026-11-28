@@ -63,6 +63,16 @@ export class ModuleParser {
     for (const child of node.asIteration().children) { values.push(ModuleParser.ast(child)); }
     return values;
   }
+  // Consequence*: a change, a guarded one, or a block of several under one guard, as the changes they are.
+  static consequences(node: ohm.Node): Change[] {
+    return ModuleParser.list(node).flatMap(c => Array.isArray(c) ? c as Change[] : [c as Change]);
+  }
+  // "If not lit(lamp) { Assert lit(lamp). Increase oil_burnt(party) by 1. }": each change with the one guard, read
+  // once before them all (see Guards.read: changes under one guard, written together, are one).
+  static Block(_if: Node, when: Node, _open: Node, changes: Node, _close: Node): Change[] {
+    const guard = ModuleParser.ast(when) as Predicate;
+    return (ModuleParser.list(changes) as Change[]).map(c => ({ ...c, when: guard }));
+  }
   // Ohm calls an action with one node per element of its rule; these take the elements that matter to PersonParser.
   static Person(_p: Node, id: Node, name: Node, where: Node, _open: Node, parts: Node, _close: Node) {
     return PersonParser.person(id, name, where, parts);
@@ -188,9 +198,11 @@ export class ModuleParser {
     return { field: 'event', value: { id: id.sourceString,
       ...(anchor.children.length ? { anchor: ModuleParser.ast(anchor.children[0]!) } : {}),
       when: ModuleParser.ast(when), text: ModuleParser.ast(text), ...InformationParser.teaching(taught),
-      effects: ModuleParser.ast(tail) } };
+      effects: Guards.read(`Event ${id.sourceString}`, ModuleParser.ast(tail) as Change[]) } };
   }
-  static EventEffects(_then: Node, _open: Node, changes: Node, _close: Node) { return ModuleParser.list(changes); }
+  static EventEffects(_then: Node, _open: Node, changes: Node, _close: Node) {
+    return ModuleParser.consequences(changes);
+  }
   static EventPlain(_dot: Node) { return []; }
   static Objective(_o: Node, id: Node, _when: Node, when: Node, toward: Node, text: Node, _dot: Node): Field {
     return ObjectiveParser.of(id, when, toward, text);
@@ -225,7 +237,7 @@ export class ModuleParser {
       ...u.startsWith('minute') && n < 10 ? { minutes: n } : {} };
   }
   static TopicEffects(_on: Node, _discuss: Node, _open: Node, changes: Node, _close: Node): Change[] {
-    return ModuleParser.list(changes) as Change[];
+    return ModuleParser.consequences(changes);
   }
   // A topic is put to someone where they are; one "travelling" to someone who has joined the company, wherever it is.
   // One that cannot be undone (a hand shaken on a bargain) says so before or after its words, and the page asks first
@@ -247,8 +259,8 @@ export class ModuleParser {
       parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
       requires: { kind: 'and', left: TemplatedPredicates.topic(who, travelling.children.length > 0,
         ModuleParser.predicate), right: ModuleParser.ast(condition) },
-      success: PersonParser.told(effects.children.length ? ModuleParser.ast(effects.children[0]!) as Change[] : [],
-        who),
+      success: PersonParser.told(Guards.read(`Topic ${id.sourceString}`, effects.children.length
+        ? ModuleParser.ast(effects.children[0]!) as Change[] : [], new Set(['actor', 'site'])), who),
       failure: [], cost: 1, time: 0 } };
   }
   // A discovery with nothing to say of where it is learnt: something people know, or a scene teaches.
@@ -290,7 +302,7 @@ export class ModuleParser {
     const where = anchor.children.length ?
       ModuleParser.ast(anchor.children[0]!) as { kind: string; id: string; heard?: true } : undefined;
     return { field: 'rule', value: { id: id.sourceString, when: ModuleParser.ast(predicate),
-      effects: ModuleParser.list(changes), ...(where ? { place: where.id, anchor: where.kind } : {}),
+      effects: Guards.read(`Rule ${id.sourceString}`, ModuleParser.consequences(changes)), ...(where ? { place: where.id, anchor: where.kind } : {}),
       ...where?.heard ? { heard: true } : {},
       ...(says.children.length ? ModuleParser.ast(says.children[0]!) as object : {}),
       ...once.children.length ? { once: true } : {}, ...InformationParser.teaching(teaches) } };
@@ -364,10 +376,10 @@ export class ModuleParser {
     return { field: 'action', value: action };
   }
   static Success(_on: Node, _success: Node, _open: Node, changes: Node, _close: Node): Field {
-    return { field: 'success', value: ModuleParser.list(changes) };
+    return { field: 'success', value: ModuleParser.consequences(changes) };
   }
   static Failure(_on: Node, _failure: Node, _open: Node, changes: Node, _close: Node): Field {
-    return { field: 'failure', value: ModuleParser.list(changes) };
+    return { field: 'failure', value: ModuleParser.consequences(changes) };
   }
   static ast(node: Node): unknown { return (node as AstNode).ast(); }
   static text(node: ohm.Node): string { return node.sourceString; }

@@ -125,6 +125,7 @@ export class ModuleCompiler {
         + `"Words that teach"`);
     }
     r.effects.forEach(c => this.change(module, c)); ModuleCompiler.writes(`Rule ${r.id}`, r.when, r.effects);
+    Guards.asked(module, { id: `Rule ${r.id}`, consequences: [r.effects] }, this.positions);
     if (r.effects.some(c => EngineOwned.rules.has(c.call.name))) {
       throw new Error(`Rule ${r.id} cannot change canonical projections, clocks, records or discovery knowledge`
         + ' (a rule teaches what it says: says "…" teaches fact)');
@@ -191,7 +192,7 @@ export class ModuleCompiler {
     if (action.interrupt) { this.predicate(module, action.interrupt, bindings); }
     for (const call of action.meanwhile ?? []) { this.predicate(module, call, bindings); }
     [...action.success, ...action.failure].forEach(change => this.change(module, change, bindings));
-    Guards.asked(module, action, this.positions);
+    Guards.asked(module, { id: `Action ${action.id}`, consequences: [action.success, action.failure] }, this.positions);
     // What it writes is what its requirement binds, as a rule's is (ARV-A9: `Assert stale(?nobody)` had loaded).
     ModuleCompiler.writes(`Action ${action.id}`, action.requires, [...action.success, ...action.failure]);
     if (action.speaker && this.type(module, action.speaker) !== 'group') {
