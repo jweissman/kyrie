@@ -13,6 +13,7 @@ import { Glanced } from './support/glanced';
 import { Pellam } from './support/pellam';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { Turned } from './support/turned';
 
 // A place at a glance on the page (OWN-18, OWN-19): one column under the place's head, at most three things worth
 // doing, no foot of status and acts, no panes side by side, nothing wider or taller than the screen; Look about, Every
@@ -62,6 +63,26 @@ class Glancing {
     for (const hop of p.route('freezeland')) { await p.play(hop); }
     return p.j.session.campaign.history.map(e => e.action);
   }
+  // Thorn Hole met with what can be done about it, and the fells with their own (their own act led, with the beasts
+  // that rove onto them gone, is test/glance-kite's, headless, as are the den's danger and the way back).
+  static async thornHole(page: Page, d: MonoDriver) {
+    for (const step of await Glancing.way((await d.inspect()).place!.id, 'region__w11')) { await Glancing.act(page, d, step); }
+    await Glancing.enter(page, d);
+    const den = (await d.inspect()).glance!;
+    // The way back is led only from a fight that could be lost (the owner, 4 November: led from every fight, it had
+    // taken a player following the page out of each site at its first foe). The den's beasts could fell the one who
+    // plays, alone, with no one to get her up (their reckoning mortal: Marks.asks, OR-412), which ends the life
+    // (OR-683): so the leader is led, and then the way back, not the attack on the beasts.
+    expect(den.acts.slice(0, 2).map(a => a.why)).toEqual(['danger', 'retreat']);
+    expect(den.acts[0]!.marks).toContain('fight');
+    expect(await page.locator('[data-region="glance"] .threat').count()).toBe(1);
+    expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
+    await Glancing.shot(page, 'thorn-hole');
+    await Glancing.act(page, d, (await Glancing.way('region__w11', 'region__t2'))[0]!);
+    // And no step across the country on the page: that is the map's alone (the owner, 4 November).
+    expect(await page.locator('[data-region="glance"] .glance-row li.step').count()).toBe(0);
+    await Glancing.shot(page, 'fells');
+  }
   // A place at rest (the owner, 4 November, late, and 5 November, late): the picture, with whoever is here a touch away
   // under Talk (12 November), the place told whole and never folded away, and a few quiet touches; no ways, no list of
   // what can be done.
@@ -94,41 +115,54 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  it.each([[1440, 900, false], [1024, 1366, true], [390, 844, true]] as const)(
-    'at %i by %i: leads with three at most, keeps the rest a touch away, and is quiet', async (width, height, pointer) => {
+  // Two lives, not three (a world begun is most of a case's cost): a desk's by the mouse, which goes on to Thorn Hole;
+  // a tablet's and a phone's by touch, one life, the screen turned between them as a tablet is, everything after the
+  // first arrival asked at each. On the earned stage (OR-1245): the lenses and who is here on the picture are earned.
+  it.each([[[1440, 900]], [[1024, 1366], [390, 844]]] as [number, number][][])(
+    'at %p %p: leads with three at most, keeps the rest a touch away, and is quiet', async (...sizes) => {
+      const pointer = sizes[0]![0] !== 1440, [width, height] = sizes[0]!;
       const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
         { site, pointer, query: '?world=kite' });
+      const each = <T>(ask: () => Promise<T>) => Turned.each(page, sizes as [number, number][], async () => {
+        await d.settle();
+        return ask();
+      });
+      const quiet = { scroll: false, panes: 0, led: true };
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-      expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
+      await Rail.earn(page);
+      expect(await each(() => Glancing.quiet(page))).toEqual(sizes.map(() => quiet));
       await d.pick(c => /^To the bridge-foot/.test(c.label), 'the bridge-foot');
-      expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
+      expect(await each(() => Glancing.quiet(page))).toEqual(sizes.map(() => quiet));
       expect((await d.inspect()).glance?.arrival).toBe('first');
       await Glancing.shot(page, 'first-arrival');
-      // Go… is for going, and only for going (the owner, 5 November, late).
-      expect(await Glancing.atRest(page)).toEqual({ talk: 1, go: 1, told: true, folds: 0, listed: 0, keys: 0,
-        ways: true, page: 0, kept: true, others: 0, waits: true });
-      // A digit beyond what it leads with does nothing out of sight.
-      if (!pointer) {
-        const at = (await d.inspect()).place?.id;
-        await d.key('9');
-        const now = await d.inspect();
-        expect([now.mode, now.place?.id]).toEqual(['explore', at]);
-      }
-      // Your brother, by his likeness on the picture: someone in sight is talked to by touching them (the owner,
-      // 4 November, late).
-      await d.talk();
-      await d.click('.surface .portraits [data-subject="drover__son"] .portrait');
-      expect((await d.inspect()).mode).toBe('talk');
-      expect(await page.locator('.dialogue').count()).toBe(1);
-      await d.away();
-      // Into the taproom and back: a return, briefer.
-      await d.pick(c => c.id === 'exit:region__s2_taproom', 'the taproom');
-      await d.pick(c => c.id === 'exit:region__s2_green', 'back to the bridge-foot');
-      expect((await d.inspect()).glance?.arrival).toBe('return');
-      expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
-      await Glancing.shot(page, 'return');
+      await each(async () => {
+        // Go… is for going, and only for going (the owner, 5 November, late).
+        expect(await Glancing.atRest(page)).toEqual({ talk: 1, go: 1, told: true, folds: 0, listed: 0, keys: 0,
+          ways: true, page: 0, kept: true, others: 0, waits: true });
+        // A digit beyond what it leads with does nothing out of sight.
+        if (!pointer) {
+          const at = (await d.inspect()).place?.id;
+          await d.key('9');
+          const now = await d.inspect();
+          expect([now.mode, now.place?.id]).toEqual(['explore', at]);
+        }
+        // Your brother, by his likeness on the picture: someone in sight is talked to by touching them (the owner,
+        // 4 November, late).
+        await d.talk();
+        await d.click('.surface .portraits [data-subject="drover__son"] .portrait');
+        expect((await d.inspect()).mode).toBe('talk');
+        expect(await page.locator('.dialogue').count()).toBe(1);
+        await d.away();
+        // Into the taproom and back: a return, briefer.
+        await d.pick(c => c.id === 'exit:region__s2_taproom', 'the taproom');
+        await d.pick(c => c.id === 'exit:region__s2_green', 'back to the bridge-foot');
+        expect((await d.inspect()).glance?.arrival).toBe('return');
+        expect(await Glancing.quiet(page)).toEqual(quiet);
+        await Glancing.shot(page, 'return');
+      });
+      if (!pointer) { await Glancing.thornHole(page, d); }
       expect(errors).toEqual([]);
       await page.close();
     }, 300000);
@@ -161,32 +195,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
     expect(errors).toEqual([]);
     await page.close();
   }, 120000);
-  it('meets Thorn Hole with what can be done about it, and the fells with their own', async () => {
-    const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
-      { site, pointer: false, query: '?world=kite' });
-    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    for (const step of await Glancing.way((await d.inspect()).place!.id, 'region__w11')) { await Glancing.act(page, d, step); }
-    await Glancing.enter(page, d);
-    const den = (await d.inspect()).glance!;
-    // The way back is led only from a fight that could be lost (the owner, 4 November: led from every fight, it had
-    // taken a player following the page out of each site at its first foe). The den's beasts could fell the one who
-    // plays, alone, with no one to get her up (their reckoning mortal: Marks.asks, OR-412), which ends the life
-    // (OR-683): so the leader is led, and then the way back, not the attack on the beasts.
-    expect(den.acts.slice(0, 2).map(a => a.why)).toEqual(['danger', 'retreat']);
-    expect(den.acts[0]!.marks).toContain('fight');
-    expect(await page.locator('[data-region="glance"] .threat').count()).toBe(1);
-    expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
-    await Glancing.shot(page, 'thorn-hole');
-    await Glancing.act(page, d, (await Glancing.way('region__w11', 'region__t2'))[0]!);
-    expect((await d.inspect()).glance!.acts.map(a => a.why)).toContain('own');
-    // And no step across the country on the page: that is the map's alone (the owner, 4 November).
-    expect(await page.locator('[data-region="glance"] .glance-row li.step').count()).toBe(0);
-    await Glancing.shot(page, 'fells');
-    expect(errors).toEqual([]);
-    await page.close();
-  }, 300000);
   it('comes to Freezeland Street by its own line and someone at their doings', async () => {
     const steps = await Glancing.freezeland();
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
