@@ -8,7 +8,7 @@ Module pans "The cold pans" {
   Place fuelgreen "The green at the fuel village" is room.
   Entity trader: group "The salter".
   Relation fuelled(group). Relation spoiled(group). Relation hired(group). Relation paid(group). Relation asked(group).
-  Relation carted(group). Relation shared(group). Relation laidoff(group).
+  Relation carted(group). Relation shared(group).
   // The boat poled off the staithe and going down the cut with the company: the company's own journey to the town,
   // walked on the map, brings her in (TR-20: the act had put the company in the boiling-house, hexes off, with no
   // journey and no map; an act is never the way into another hex).
@@ -109,7 +109,7 @@ Module pans "The cold pans" {
     Says "'Cold as {trader}'s, and colder,' says Ffion. 'When the boat comes, the boat is his. Ianto has always sold to him first: he's the bigger man, and pays on the nail.' She looks up the quay at her own dead chimney. 'My rakers have had nothing since the feast. Two days more and I let them go. If a third of that load came my way, I'd give a fair price for it.'".
     On discuss { Assert knows(actor, ffion_need). }
   }
-  Rule rakers_off when not fuelled(party) and not spoiled(party) and not laidoff(party) and watch(clock) >= 216 says "Ffion Wyn has laid off her rakers. They stand on the quay in a knot, owed since the feast, watching the river for a boat." { Assert laidoff(party). }
+  Rule rakers_off when not fuelled(party) and not spoiled(party) and watch(clock) >= 216 once says "Ffion Wyn has laid off her rakers. They stand on the quay in a knot, owed since the feast, watching the river for a boat." { }
   Action share_load(actor: group, site: place) "Tell {trader} the fuel boat is at the quay, and that a third of it is Ffion's" {
     Speaker trader. Time 10 minutes.
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, shop) and carted(actor) and knows(actor, ffion_need) and not fuelled(party) and not spoiled(party).

@@ -7,7 +7,7 @@ Module circus "Wapshott's Peregrine Circus" {
   // band's books, the wire, a cage pin. At the Fair the clowns of both circuses meet on the green, both play on the
   // last night before the Clerk of the Fair and his jury, and the Note is reckoned.
   Measure note(concern). Measure servedDay(concern). Measure fairDay(concern). Measure evidence(group). Measure fairScore(concern).
-  Relation noteServed(concern). Relation fairSet(concern). Relation fairOn(concern). Relation sallowPlaying(place). Relation noteSettled(concern).
+  Relation noteServed(concern). Relation fairOn(concern). Relation sallowPlaying(place). Relation noteSettled(concern).
   Relation noteDischarged(concern). Relation noteTorn(concern). Relation merged(concern). Relation sleeExposed(group). Relation contestWon(concern). Relation contestLost(concern).
   Query fairFirst() means fairOn(wapshotts) and day(clock) == fairDay(wapshotts).
   Query fairSecond() means fairOn(wapshotts) and day(clock) == fairDay(wapshotts) + 1.
@@ -133,13 +133,10 @@ Module circus "Wapshott's Peregrine Circus" {
     State left "A fat hymnal, THE PENITENT'S PSALTER, lies open on Fipps's music-stand where his band-book should be.".
     Tries looking.
   }
-  Rule hymnal_left when musicSpoiled(wapshotts) and not hymnalLeft(wapshotts) and current(wapshotts, ?g) and groundRoom(?g, rk_yard, ?y) {
-    Assert hymnalLeft(wapshotts). Retract offstage(hymnal). Assert at(hymnal, ?y). Assert travels(hymnal). Assert post(hymnal, rk_yard). }
-  Relation hymnalLeft(concern).
+  Rule hymnal_left when musicSpoiled(wapshotts) and current(wapshotts, ?g) and groundRoom(?g, rk_yard, ?y) once { Retract offstage(hymnal). Assert at(hymnal, ?y). Assert travels(hymnal). Assert post(hymnal, rk_yard). }
   Observe hymnal_inside near hymnal when tried(hymnal, looking) and not knows(party, hymnal_ticket) "Inside the cover, pressed flat to mark a page, is a ticket: blue, with gold edges. SALLOW'S IMPERIAL HIPPODROME. COMPLIMENTARY. ADMIT THE BEARER. On the back, in a neat grey hand: For W.C., with thanks. V.S." teaches hymnal_ticket.
   Entity hymnal_ticket: fact "In the hymnal left on Fipps's stand was a complimentary ticket to Sallow's Imperial Hippodrome, inscribed on the back: For W.C., with thanks. V.S.".
-  Rule hymnal_counts when knows(party, hymnal_ticket) and not hymnalCounted(party) { Increase evidence(party) by 1. Assert hymnalCounted(party). }
-  Relation hymnalCounted(group).
+  Rule hymnal_counts when knows(party, hymnal_ticket) once { Increase evidence(party) by 1. }
   // The wire, at the Fair's first night, unless someone looks at the rigging first.
   Rule wire_greasing when fairFirst() and hour(clock) >= 18 and not wireChecked(wapshotts) and not wireSpoiled(zephyrine) and not wireGreased(zephyrine) {
     Assert wireGreased(zephyrine). }
@@ -188,13 +185,10 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // ── The Goose Fair ─────────────────────────────────────────────────────────────────────────────────────────
-  Rule fair_set when noteServed(wapshotts) and here(tober_a) and day(clock) == arrivedDay(wapshotts) and arrivedDay(wapshotts) >= servedDay(wapshotts) + 3 and not fairSet(wapshotts) {
-    Assert fairSet(wapshotts). Assert fairOn(wapshotts). Set fairDay(wapshotts) to day(clock). Retract offstage(pettigrew). Assert at(pettigrew, green_a). }
+  Rule fair_set when noteServed(wapshotts) and here(tober_a) and day(clock) == arrivedDay(wapshotts) and arrivedDay(wapshotts) >= servedDay(wapshotts) + 3 once { Assert fairOn(wapshotts). Set fairDay(wapshotts) to day(clock). Retract offstage(pettigrew). Assert at(pettigrew, green_a). }
   Rule fair_ends when fairOn(wapshotts) and day(clock) > fairDay(wapshotts) + 2 and hour(clock) >= 6 { Retract fairOn(wapshotts). Assert offstage(pettigrew). }
-  Rule fair_opens at green_a when fairFirst() and hour(clock) >= 14 and not fairOpened(wapshotts)
-    says "The Goose Fair has come to {town_a}. Every road into the town is white with geese: geese driven in flocks of a hundred by girls with long sticks, geese in carts, geese under arms, geese loose and furious. {green_a} is booths and smoke and bells and shouting, gingerbread and ribbons and roast goose; and in the middle of it all, on a mounting-block, a small round man in a black gown with a silver goose on a chain is ringing a hand-bell for silence and not getting it." {
-    Assert fairOpened(wapshotts). }
-  Relation fairOpened(concern).
+  Rule fair_opens at green_a when fairFirst() and hour(clock) >= 14 once
+    says "The Goose Fair has come to {town_a}. Every road into the town is white with geese: geese driven in flocks of a hundred by girls with long sticks, geese in carts, geese under arms, geese loose and furious. {green_a} is booths and smoke and bells and shouting, gingerbread and ribbons and roast goose; and in the middle of it all, on a mounting-block, a small round man in a black gown with a silver goose on a chain is ringing a hand-bell for silence and not getting it." { }
   Observe fair_green at green_a when fairOn(wapshotts) and not dark() "{green_a} is given over to the Goose Fair: booths, smoke, gingerbread, ribbons, a man selling a cure for everything, girls with long sticks driving geese through the crowd, and geese, everywhere geese, hissing at the ankles of the quality.".
   Topic pettigrew_contest with pettigrew "Ask the Clerk of the Fair about the contest" when fairOn(wapshotts) once {
     Says "Master Pettigrew draws himself up. 'By the charter of the Fair,' he says, 'the Great Pitch, which is the meadow by the green, with water and the right of the bell, goes each year to the show the Fair thinks best, together with a purse of forty coin from the tolls. This year there are two shows. Most irregular.' He consults his ledger. 'On the Fair's second afternoon, the clowns of both will meet upon the green, as of old custom, in the Flyting. On the third night the jury,' he indicates himself, '{keeper_a}, and {priest_a}, will attend both performances and decide. The verdict is mine to give, at the pump, at nine.' He lowers his voice. 'Madame Sallow has been very civil to me. She sent me a goose.' A pause. 'I have a great many geese.'".
@@ -246,21 +240,18 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule bomb_home when flytingDone(wapshotts) and at(bombazine, green_a) and hour(clock) >= 17 { Assert at(bombazine, sallow_ground). }
 
   // The last night: both shows; the jury sees both; the verdict at nine; the reckoning at ten.
-  Rule fair_scores when fairThird() and showOn(wapshotts) and act(wapshotts) == 1 and not fairCounted(wapshotts) and current(wapshotts, ?g) {
-    Assert fairCounted(wapshotts). Assert juryIn(wapshotts). }
-  Relation fairCounted(concern). Relation juryIn(concern).
-  Rule jury_seen near ringpost when juryIn(wapshotts) and showOn(wapshotts) and not juryTold(wapshotts)
-    says "On the front bench tonight, very upright, sit the jury of the Goose Fair: Master Pettigrew in his gown with his silver goose, and beside him {keeper_a} and {priest_a}, looking as if they would rather be anywhere and are secretly enjoying themselves. Behind them the benches are full to the canvas. At the very back, in dove-grey, with her account-book on her knee, sits Madame Sallow." { Assert juryTold(wapshotts). }
-  Relation juryTold(concern).
-  Rule jury_menagerie when juryIn(wapshotts) and exhibits(wapshotts) >= 3 and not juryMenagerie(wapshotts) { Assert juryMenagerie(wapshotts). Increase fairScore(wapshotts) by 1. }
+  Rule fair_scores when fairThird() and showOn(wapshotts) and act(wapshotts) == 1 and current(wapshotts, ?g) once { Assert juryIn(wapshotts). }
+  Relation juryIn(concern).
+  Rule jury_seen near ringpost when juryIn(wapshotts) and showOn(wapshotts) once
+    says "On the front bench tonight, very upright, sit the jury of the Goose Fair: Master Pettigrew in his gown with his silver goose, and beside him {keeper_a} and {priest_a}, looking as if they would rather be anywhere and are secretly enjoying themselves. Behind them the benches are full to the canvas. At the very back, in dove-grey, with her account-book on her knee, sits Madame Sallow." { }
+  Rule jury_menagerie when juryIn(wapshotts) and exhibits(wapshotts) >= 3 once { Increase fairScore(wapshotts) by 1. }
   Rule jury_basilisk when juryIn(wapshotts) and basiliskBilled(wapshotts) and not juryBasilisk(wapshotts) { Assert juryBasilisk(wapshotts). Decrease fairScore(wapshotts) by 2. }
   Rule jury_honest when juryIn(wapshotts) and basiliskHonest(wapshotts) and not juryBasilisk(wapshotts) { Assert juryBasilisk(wapshotts). Increase fairScore(wapshotts) by 1. }
-  Rule jury_town when juryIn(wapshotts) and standing(tober_a) >= 5 and not juryTown(wapshotts) { Assert juryTown(wapshotts). Increase fairScore(wapshotts) by 2. }
-  Rule jury_mother when juryIn(wapshotts) and reunited(pruett) and not juryMother(wapshotts) { Assert juryMother(wapshotts). Assert at(pruett, ring_a). }
-  Relation juryMenagerie(concern). Relation juryBasilisk(concern). Relation juryTown(concern). Relation juryMother(concern).
-  Rule basilisk_found_out near ringpost when juryIn(wapshotts) and basiliskBilled(wapshotts) and showOn(wapshotts) and act(wapshotts) == 3 and not exposedTold(wapshotts)
-    says "In the interval a farmer's boy who went into the menagerie to see THE BASILISK, LIVING comes back out and stands up on the bench and shouts, 'IT'S OUR SIR RODERICK! IT'S GRANFER TULL'S BANTAM, HE SOLD IT AT MICHAELMAS, IT'S GOT DYE ON!' The house laughs. The jury does not. Master Pettigrew writes something in his ledger." { Assert exposedTold(wapshotts). }
-  Relation exposedTold(concern).
+  Rule jury_town when juryIn(wapshotts) and standing(tober_a) >= 5 once { Increase fairScore(wapshotts) by 2. }
+  Rule jury_mother when juryIn(wapshotts) and reunited(pruett) once { Assert at(pruett, ring_a). }
+  Relation juryBasilisk(concern).
+  Rule basilisk_found_out near ringpost when juryIn(wapshotts) and basiliskBilled(wapshotts) and showOn(wapshotts) and act(wapshotts) == 3 once
+    says "In the interval a farmer's boy who went into the menagerie to see THE BASILISK, LIVING comes back out and stands up on the bench and shouts, 'IT'S OUR SIR RODERICK! IT'S GRANFER TULL'S BANTAM, HE SOLD IT AT MICHAELMAS, IT'S GOT DYE ON!' The house laughs. The jury does not. Master Pettigrew writes something in his ledger." { }
   Rule verdict at green_a when fairThird() and hour(clock) >= 21 and juryIn(wapshotts) and not contestWon(wapshotts) and not contestLost(wapshotts) and quality(wapshotts) + fairScore(wapshotts) >= 12
     says "At the pump on the green, under a ring of lanterns, Master Pettigrew climbs onto his mounting-block and rings his bell until the whole Fair is quiet, even the geese. 'By the charter of the Goose Fair,' he says, 'the jury has seen both shows. Madame Sallow's Hippodrome is magnificent. It is everything a show should be. And this town,' he says, and seems surprised at himself, 'is fond of the other one.' He holds up a purse. 'The Great Pitch of the Fair, and forty coin, to WAPSHOTT'S.' The roar goes up and up. The Colonel, in his crimson coat, does not roar. He takes off his hat, and holds it over his heart, and weeps openly, and at the back of the crowd Madame Sallow closes her account-book and claps, twice, precisely." {
     Assert contestWon(wapshotts). Increase strongbox(wapshotts) by 40. Increase standing(tober_a) by 1. }

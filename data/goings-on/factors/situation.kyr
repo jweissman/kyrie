@@ -10,7 +10,7 @@ Module factors "The factor who buys old bronze" {
   Place south_road "The south road, past the Exchange's yard" is room.
   Passage yard_gate "the Exchange's yard gate" is door between taproom and south_road opening when not postedHand(hands) "".
   Measure run(entity). Measure dueAt(entity). Measure stock(entity). Measure muscle(entity).
-  Relation lotKnown(group). Relation suspects(group, group). Relation dispatched(group). Relation postedHand(group).
+  Relation lotKnown(group). Relation suspects(group, group). Relation postedHand(group).
   Relation exposed(group). Relation quieted(group). Relation shutOut(group).
   Place gone "gone" is room.
 
@@ -71,9 +71,9 @@ Module factors "The factor who buys old bronze" {
   // What the factor does about being asked: she knows what is said at her table and what her carter and hands see,
   // and nothing else. A lot she is holding is got out of the way; a rich house posts a hand at the yard gate; a poor
   // one does not.
-  Rule factor_dispatches_early at taproom when suspects(factor, party) and keeps(factor, ?t) and itemKind(?t, bell_teeth) and at(carter, taproom) and not carterGone(carter) and not dispatched(factor) and dueAt(factor) > 0
+  Rule factor_dispatches_early at taproom when suspects(factor, party) and keeps(factor, ?t) and itemKind(?t, bell_teeth) and at(carter, taproom) and not carterGone(carter) and dueAt(factor) > 0 once
     says "The factor glances once at the corner behind the chair, and says a word to the carter, low. The carter finishes the cup, and gets up." {
-    Set dueAt(factor) to watch(clock). Assert dispatched(factor).
+    Set dueAt(factor) to watch(clock).
   }
   Rule factor_posts_a_hand when suspects(factor, party) and muscle(hands) >= 4 and not postedHand(hands) and not routed(hands) {
     Assert postedHand(hands). Assert at(hands, south_road).

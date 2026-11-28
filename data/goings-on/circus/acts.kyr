@@ -46,9 +46,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Relation raidOn(concern). Relation raidStopped(concern). Relation canvasCut(concern). Measure raidAt(concern).
   Rule raid_comes when fairFirst() and hour(clock) >= 23 and not raidOn(wapshotts) and not raidStopped(wapshotts) and not canvasCut(wapshotts) and not sleeExposed(slee) {
     Assert raidOn(wapshotts). Set raidAt(wapshotts) to watch(clock). Retract offstage(raiders). Assert at(raiders, tober_a). }
-  Rule raid_heard near beastpost when raidOn(wapshotts) and at(party, beasts_a) and not raidHeard(wapshotts)
-    says "Out on the front, in the dark, voices, low; and then a sound you know, the creak of a guy-rope taking a knife, and the snap as it goes." { Assert raidHeard(wapshotts). }
-  Relation raidHeard(concern).
+  Rule raid_heard near beastpost when raidOn(wapshotts) and at(party, beasts_a) once
+    says "Out on the front, in the dark, voices, low; and then a sound you know, the creak of a guy-rope taking a knife, and the snap as it goes." { }
   Rule raid_done near pole when raidOn(wapshotts) and watch(clock) >= raidAt(wapshotts) + 6 and not raidStopped(wapshotts) and able(raiders)
     says "In the small hours, with a long groan of canvas, the big top of Wapshott's sags, and leans, and comes down on one side across the ring, with the guy-ropes cut on the side toward the hedge. Lusk is out in his nightshirt with a lantern before it has finished falling. By first light the whole circus is sewing." {
     Assert canvasCut(wapshotts). Retract raidOn(wapshotts). Assert offstage(raiders). Set canvas(wapshotts) to 0. }
@@ -106,17 +105,15 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   Relation ledRaiders(group).
   Observe canvas_patched near ringpost when canvasCut(wapshotts) and fairOn(wapshotts) "The big top has been sewn back together in a day: a long scar of new stitching runs down one side, and two of the guy-ropes are knotted where they were cut, and through a seam near the king-pole you can see a strip of sky.".
-  Rule contest_patched when fairThird() and showOn(wapshotts) and act(wapshotts) == 1 and canvasCut(wapshotts) and not patchedCounted(wapshotts) {
-    Assert patchedCounted(wapshotts). Decrease quality(wapshotts) by 2. }
-  Relation patchedCounted(concern).
+  Rule contest_patched when fairThird() and showOn(wapshotts) and act(wapshotts) == 1 and canvasCut(wapshotts) once { Decrease quality(wapshotts) by 2. }
 
   // ── The jury, aloud, at the pump at nine ──────────────────────────────────────────────────────────────────
   Rule jury_clerk at green_a when fairThird() and hour(clock) >= 21 and juryIn(wapshotts) and not juryClerkSaid(wapshotts)
     says "Before the verdict, by the charter, each of the jury gives a reason. Master Pettigrew first, consulting his ledger: 'The Hippodrome's pitch-toll was paid on the day it came, in full, with a goose. Wapshott's,' he looks over the ledger, 'is noted.'" {
     Assert juryClerkSaid(wapshotts). }
-  Rule jury_clerk_paid at green_a when juryClerkSaid(wapshotts) and feePaid(wapshotts) and not juryClerkPaid(wapshotts)
-    says "'Noted,' he adds, 'as paid. For the first time in nineteen years. I have told my wife.'" { Assert juryClerkPaid(wapshotts). }
-  Relation juryClerkSaid(concern). Relation juryClerkPaid(concern).
+  Rule jury_clerk_paid at green_a when juryClerkSaid(wapshotts) and feePaid(wapshotts) once
+    says "'Noted,' he adds, 'as paid. For the first time in nineteen years. I have told my wife.'" { }
+  Relation juryClerkSaid(concern).
   Rule jury_keeper_lie at green_a when juryClerkSaid(wapshotts) and basiliskBilled(wapshotts) and not juryKeeperSaid(wapshotts)
     says "Then {keeper_a}: 'A full house both nights, and nobody hurt. But I'll not give a prize to a basilisk with a bantam's legs. I've had the Colonel's mermaid.'" { Assert juryKeeperSaid(wapshotts). }
   Rule jury_keeper_cut at green_a when juryClerkSaid(wapshotts) and canvasCut(wapshotts) and not juryKeeperSaid(wapshotts)

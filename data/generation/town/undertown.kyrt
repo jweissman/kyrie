@@ -703,8 +703,7 @@
   Rule {t}_u_pickers_young_go when {t}_u_done({t}_u_pickers) and able({t}_u_pickers) and at({t}_u_pickers_young, {t}_u_charnel) { Retract at({t}_u_pickers_young, {t}_u_charnel). }
   Rule {t}_u_pickers_cleared when {t}_u_done({t}_u_pickers) and not {t}_u_done({t}_u_pickers_job) { Assert {t}_u_done({t}_u_pickers_job). }
   // The town answers it: the sexton found out is talked of at the inn, once; and he is seen mending what he spoiled.
-  Relation {t}_u_sexton_told().
-  Rule {t}_u_sexton_talk when {t}_u_done({t}_u_pickers) and knows(party, {t}_u_sexton_sold) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) and not {t}_u_sexton_told() says "'Job Dunstall was in last night,' says {{t}_innkeeper}, low. 'Bought nobody a drink, for once. He says you found him out. He said it like a man let off a debt.'" { Assert {t}_u_sexton_told(). }
+  Rule {t}_u_sexton_talk when {t}_u_done({t}_u_pickers) and knows(party, {t}_u_sexton_sold) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) once says "'Job Dunstall was in last night,' says {{t}_innkeeper}, low. 'Bought nobody a drink, for once. He says you found him out. He said it like a man let off a debt.'" { }
   Observe {t}_u_sexton_mending near {t}_u_sexton as sign when {t}_u_done({t}_u_pickers) and knows(party, {t}_u_sexton_sold) "Job Dunstall is stitching the cut cloth of the old dead's shelves back together with a sail-needle. He does not look up.".
   Milestone {t}_u_pickers_laid "laid to rest what was eating the churchyard's old dead" worth 150 when {t}_u_done({t}_u_pickers).
   Objective {t}_u_pickers_job_aim when {t}_u_given({t}_u_pickers_job) and not {t}_u_done({t}_u_pickers_job) toward {t}_u_pickers by {t}_u_yard "Find what comes up out of {{t}_u_crypt} under {{t}_u_yard} at {town}, and lay it.".

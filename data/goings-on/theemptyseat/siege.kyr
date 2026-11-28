@@ -22,8 +22,7 @@ Module theemptyseat "The Empty Seat" {
     Retract at(aled, song_hall). Assert at(aled, oath_hall).
     Retract at(seren, song_hall). Assert at(seren, oath_hall).
   }
-  Rule betrayed_assault when befell(ri_siege_begun) and befell(ri_court_betrayed) and not enemyInformed(party) {
-    Assert enemyInformed(party). Increase assaultStrength(ward) by 2.
+  Rule betrayed_assault when befell(ri_siege_begun) and befell(ri_court_betrayed) once { Increase assaultStrength(ward) by 2.
   }
   Rule pledged_watch when befell(ri_siege_begun) and watchPledged(party) and not pledgedWatchArrived(party) {
     Assert pledgedWatchArrived(party). Increase escortReserve(ward) by 1.
@@ -37,7 +36,6 @@ Module theemptyseat "The Empty Seat" {
     and not travelsWith(scout, party) {
     Retract at(scout, guild_hall). Assert at(scout, oath_hall).
   }
-  Relation enemyInformed(group).
   Observe siege_report at oath_hall when befell(ri_siege_begun) and not siegeSettled(party)
     "{pressure_report} The captain lays six wooden counters on the open-gate plan, eight on the Disk's, seven on the sealed gate. 'The last plan leaves the carts out.'" teaches siege_warning.
   Observe enemy_approach at oath_hall as feature when befell(ri_siege_begun) and befell(ri_court_betrayed)

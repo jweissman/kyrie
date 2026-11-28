@@ -361,7 +361,7 @@ Module gate "The last sea-gate" {
   // Back at {town} with what the reeve did not see for herself, who it was is the company's to tell or to keep (the
   // defect-centres review's sea-gate increment: one new choice after the return). Told, she writes his name down, and
   // the hamlet knows by the next time the company comes (ifan_named); kept, nothing is said, and Ifan goes on.
-  Relation named(group). Relation ifanNamed(group).
+  Relation named(group).
   Topic reeve_name with reeve "Tell the reeve it is Ifan Rhys's boat that comes up the cut" when (boatCome(actor) or ifanHeard(actor)) and not reeveSaw(actor) and not letThrough(actor) and not named(actor) once {
     Says "'Ifan Rhys,' says the reeve, and writes it on her tablet. 'His grandfather ran that cut, and his father paid the Rì for it, and he has been paying nobody.' She looks up. 'The toll on every sack since the new moon, or the boat. You will not be thanked for this on the lane.'".
     On discuss { Assert named(actor). }
@@ -370,7 +370,7 @@ Module gate "The last sea-gate" {
     Says "The reeve writes the name down before you have finished. Then she waits. 'And on the night after you shut it,' she says, 'did his boat come up against the gate?' You say nothing, and she writes something else. 'The thirty crowns are for a gate that shuts. Do not bring me half of a thing again.'".
     On discuss { Assert named(actor). }
   }
-  Rule ifan_named when named(party) and at(party, hamletgreen) and not ifanNamed(party) says "Ifan Rhys's boat is drawn up on the bank below his door, with the reeve's chalk on its bow. Ifan is on his step. He watches you come the length of the lane and does not get up." { Assert ifanNamed(party). }
+  Rule ifan_named when named(party) and at(party, hamletgreen) once says "Ifan Rhys's boat is drawn up on the bank below his door, with the reeve's chalk on its bow. Ifan is on his step. He watches you come the length of the lane and does not get up." { }
   // The cold pans' fuel boat poled down the cut by day (data/goings-on/iscoed-pans): on the eel-men's water, seen.
   Relation ifanPoled(group).
   Rule ifan_poled heard at hamletgreen when knows(party, poledword) and at(party, hamletgreen) and at(ifan, hamletgreen) and not boatCome(party) and not ifanPoled(party) says "Ifan Rhys looks up from his trap as you come along the lane. 'You poled Ianto's boat down our cut in broad day,' he says. 'Half {hamlet} watched you go by. Next time you're on our water, ask.'" { Assert ifanPoled(party). }

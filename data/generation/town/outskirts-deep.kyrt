@@ -56,8 +56,8 @@
   // Put out of the Hall for what was carried off (outskirts.kyrt), the company finds the kitchen door still open: the
   // cook says why, and takes the thing back to its place, and the steward's doors open again (cold play 5's 34, 36:
   // no way to give it back, and a cook who had heard nothing).
-  Relation {t}_manor_backdoor(group). Relation {t}_manor_amends(group).
-  Rule {t}_manor_cook_heard when state({t}_manor_bar, barred) and at(party, {t}_manor_kitchen) and not {t}_manor_backdoor(party) says "Orla Pennick looks up as you come in, and does not smile. 'The steward says you are put out of the house. The steward does not come in my kitchen.' She holds out her hand. 'If you have it still, give it here. It goes back on its shelf, and nobody says another word.'" { Assert {t}_manor_backdoor(party). }
+  Relation {t}_manor_amends(group).
+  Rule {t}_manor_cook_heard when state({t}_manor_bar, barred) and at(party, {t}_manor_kitchen) once says "Orla Pennick looks up as you come in, and does not smile. 'The steward says you are put out of the house. The steward does not come in my kitchen.' She holds out her hand. 'If you have it still, give it here. It goes back on its shelf, and nobody says another word.'" { }
   Topic {t}_manor_cook_amends with {t}_manor_cook "Give {{t}_manor_cook} the music box to put back" when carries(actor, {t}_manor_box) and objected({t}_manor_steward, {t}_manor_box) once {
     Says "{{t}_manor_cook} takes the box, wipes it on her apron, and goes out through the house with it without a word. When she comes back she says, 'It's on its shelf. The steward has counted it. The front door is open.' She looks at you. 'Don't.'".
     On discuss { Spend {t}_manor_box from actor. Assert at({t}_manor_box, {t}_manor_library). Retract objected({t}_manor_steward, {t}_manor_box).
@@ -65,8 +65,7 @@
       Assert {t}_manor_amends(party). }
   }
   // And the one it was taken from, once, the next time the company comes into his hall: he has counted it back.
-  Relation {t}_manor_steward_counted(group).
-  Rule {t}_manor_steward_back heard at {t}_manor_hall when {t}_manor_amends(party) and at(party, {t}_manor_hall) and at({t}_manor_steward, {t}_manor_hall) and not {t}_manor_steward_counted(party) says "The steward looks up from his ledger and turns a page. 'Fourteen spoons,' he says, 'and the box. We will say no more about it.'" { Assert {t}_manor_steward_counted(party). }
+  Rule {t}_manor_steward_back heard at {t}_manor_hall when {t}_manor_amends(party) and at(party, {t}_manor_hall) and at({t}_manor_steward, {t}_manor_hall) once says "The steward looks up from his ledger and turns a page. 'Fourteen spoons,' he says, 'and the box. We will say no more about it.'" { }
   Entity {t}_manor_key_told: fact "The cook knows where the old press key is kept: on a nail behind the dresser, where she hung it when the steward lost it.".
   // Sent to her by the steward before the cellar is seen to, she says what the key waits on: she had had no word of it
   // (cold play 5, CL-36's 29).
@@ -113,8 +112,7 @@
   Observe {t}_stones_chime_rung at {t}_stones_under of {t}_stones_chime as revelation when state({t}_stones_chime, struck) and not been(party, {t}_manor_kitchen) "Three notes down and one up, and the chamber rings with them. Whoever the makers were, they sent this signal to their dead, or from them.".
   Entity {t}_boy_tune: fact "Wimble's humming is the old stones' chime: three notes down, one up. He must have heard it struck.".
   Observe {t}_stones_cup_sign at {t}_stones_under when at({t}_stones_cup, {t}_stones_under) "At the foot of the lowest niche a small bronze cup stands in a ring of dust. Of everything in the round room it alone has been set out, as a place is laid for someone; the ring says it has stood so for longer than the Hall has had a name. To lift it would be to take from the dead what the dead were given.".
-  Relation {t}_cup_felt(group).
-  Rule {t}_cup_taken when holding(party, {t}_stones_cup_kind) and at(party, {t}_stones_under) and not {t}_cup_felt(party) says "The stillness of the undercroft changes the moment the cup is out of its ring: not a sound, nothing moves, but it is no longer the stillness of a place left alone. The bare ring at the foot of the niche waits, exactly the size of what you hold. Whatever sent a boy up the stair with his name gone, you have just done a part of it." { Assert {t}_cup_felt(party). }
+  Rule {t}_cup_taken when holding(party, {t}_stones_cup_kind) and at(party, {t}_stones_under) once says "The stillness of the undercroft changes the moment the cup is out of its ring: not a sound, nothing moves, but it is no longer the stillness of a place left alone. The bare ring at the foot of the niche waits, exactly the size of what you hold. Whatever sent a boy up the stair with his name gone, you have just done a part of it." { }
   // Not a treasure to be found (no find's experience, no payoff drawn on it): the prose says to lift it would be to
   // take from the dead what they were given (cold play 5, CL-39's 40).
   Kind {t}_stones_cup_kind "a bronze cup of the old stones" is gear worth 35 weighing 1 described "A shallow bronze cup no bigger than a hand, green with age, with a lip bent from being dropped. It was the offering of the least of the dead, placed at the foot of the niche that is lowest. Taken, it is stolen from the dead; returned, it is only a cup.".

@@ -28,7 +28,7 @@ Module theemptyseat "The Empty Seat" {
   }
   Entity inhabited: fact "the record room has a living resident".
   Entity station_empty: fact "the resident has left the record room".
-  Relation stationProfile(place, fact). Relation residentPlaced(group).
+  Relation stationProfile(place, fact).
   Relation recoveredMeal(group). Relation instrumentsReady(group).
   Relation testedExchange(group). Relation comparedRubbing(group). Relation engineCommitted(group).
   Relation domesticAccountReturned(group). Relation causewayEmplaced(place).
@@ -76,8 +76,7 @@ Module theemptyseat "The Empty Seat" {
     Assert instrumentsReady(party). Set instrumentAt(party) to watch(clock) + 3.
     Set emplaceAt(ward) to watch(clock) + 51.
   }
-  Rule station_resident when stationProfile(record_room, inhabited) and not residentPlaced(resident) {
-    Assert residentPlaced(resident). Retract at(resident, station_offstage). Assert at(resident, record_room).
+  Rule station_resident when stationProfile(record_room, inhabited) once { Retract at(resident, station_offstage). Assert at(resident, record_room).
   }
   Topic kitchen_recovery with guildkeeper "Share the kettle after the first incursion" when siegeSettled(party)
     and not recoveredMeal(actor) once {
@@ -260,9 +259,7 @@ Module theemptyseat "The Empty Seat" {
   Thing siege_weight "the causeway's marked counterweight" at station_offstage is scenery {
     State resting "A platform-sized counterweight supports the enemy supply span.".
   }
-  Relation causewayRaised(place).
-  Rule raise_causeway when siegeSettled(party) and not causewayRaised(ward) {
-    Assert causewayRaised(ward). Retract at(siege_causeway, station_offstage).
+  Rule raise_causeway when siegeSettled(party) once { Retract at(siege_causeway, station_offstage).
     Retract at(siege_weight, station_offstage). Assert at(siege_causeway, north_gate). Assert at(siege_weight, north_gate).
   }
   Rule counterweight_fixed when instrumentsReady(party) and watch(clock) >= emplaceAt(ward)

@@ -380,8 +380,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule bramble_fed_reset when brambleFedToday(bramble) and hour(clock) == 8 { Retract brambleFedToday(bramble). }
   Relation brambleFedToday(group).
   Observe bramble_shown near bramble when exhibit(bramble) and not brambleLoose(wapshotts) "In the iron-strapped cage-wagon Bramble the owlbear sits with her round white face pressed to the bars, hooting softly at anyone who will stand still, and screaming at anyone who won't. A board says: BRAMBLE, THE OWLBEAR OF THE ORCHARDS. CAPTURED ALIVE. FED ON MUTTON. DO NOT PUT HANDS THROUGH BARS. And under that, in someone else's writing: AGAIN.".
-  Rule bramble_killed when dead(bramble) and not brambleDied(wapshotts) { Assert brambleDied(wapshotts). Decrease regard(billie) by 2 or to nothing. }
-  Relation brambleDied(concern).
+  Rule bramble_killed when dead(bramble) once { Decrease regard(billie) by 2 or to nothing. }
   Topic tarrant_thanks with tarrant "Tell Goody Tarrant the beast will not come back" when (exhibit(bramble) or dead(bramble)) once {
     Says "Goody Tarrant puts down her smoker. 'Alive or dead?' she says. You tell her. She nods slowly, and goes to the skep nearest, and takes out a second comb and gives it to you. 'For your Colonel,' she says. 'Tell him to come and see the orchards in blossom. He'll not have seen anything like it in his circus.'".
     On discuss { Increase standing(tober_a) by 1. }
@@ -391,9 +390,8 @@ Module circus "Wapshott's Peregrine Circus" {
     and current(wapshotts, ?g) and greenOf(?g, ?green) {
     Assert brambleLoose(wapshotts). Assert at(bramble, ?green). Retract peaceable(bramble). Retract tolerates(bramble, party). Retract travels(bramble). Set looseSince(wapshotts) to watch(clock). }
   Measure looseSince(concern). Relation pinDrawn(concern).
-  Rule bramble_loose_told near bramble when brambleLoose(wapshotts) and not looseTold(wapshotts)
-    says "There is screaming on the green: people screaming, and under it a long, tearing, ridiculous scream that is not people. Bramble is out. She is standing in the middle of the green with the baker's whole tray of buns in her beak and the baker up the pump, and every child in the town is either running away from her or toward her." { Assert looseTold(wapshotts). }
-  Relation looseTold(concern).
+  Rule bramble_loose_told near bramble when brambleLoose(wapshotts) once
+    says "There is screaming on the green: people screaming, and under it a long, tearing, ridiculous scream that is not people. Bramble is out. She is standing in the middle of the green with the baker's whole tray of buns in her beak and the baker up the pump, and every child in the town is either running away from her or toward her." { }
   Action recapture_honey(actor: group, site: place) "Walk out to Bramble with honey on your hands, low and slow, the way Billie showed you, and lead her home" {
     Time 3.
     Requires able(actor) and company(actor) and at(actor, site) and at(bramble, site) and brambleLoose(wapshotts) and knows(actor, owlbear_ways) and not dead(bramble).

@@ -15,7 +15,7 @@ Module bound_howe "The Bound Howe" {
   //            if the priest or the clerk has been turned (town.kyr).
   Measure breachDay(group). Measure rivalDay(group). Measure stirDay(group). Measure shoredOn(group). Measure rival_step(group).
   Relation host_stirs(). Relation host_abroad(). Relation raid_done(). Relation crew_fled(). Relation levy_against(). Relation levy_marched().
-  Relation howe_overrun(group). Relation breach_bells_told(). Relation torc_restored().
+  Relation howe_overrun(group). Relation torc_restored().
   Query crew_digging() means able(crew) and not turned(foreman) and not crew_fled().
   Query torc_home() means at(king_torc_item, throne) or torc_restored().
   Query howe_open() means not state(seal, set) or state(face_wall, broken) or not torc_home().
@@ -51,8 +51,8 @@ Module bound_howe "The Bound Howe" {
   Rule shore_undone heard at face when state(face_wall, shored) and shoredOn(crew) > 0 and day(clock) >= shoredOn(crew) + 3 and crew_digging()
     says "The diggers have chiselled out your wedges, one at a time, and thrown them on the spoil. The face is as thin as it was." { Assert state(face_wall, thin). Set shoredOn(crew) to 0. }
   Rule breach_stirs when state(face_wall, broken) and not host_stirs() { Assert host_stirs(). Set stirDay(crew) to day(clock). }
-  Rule breach_bells heard at horses when state(face_wall, broken) and not breach_bells_told()
-    says "Cold daylight comes in at the far end of the hall through a hole that was not there, and every bell on every picket is ringing." { Assert breach_bells_told(). }
+  Rule breach_bells heard at horses when state(face_wall, broken) once
+    says "Cold daylight comes in at the far end of the hall through a hole that was not there, and every bell on every picket is ringing." { }
   Observe face_scene at face when true "The cutting runs out here against the howe's flank: a wall of dressed stone, the shoring stacked beside it, a barrow, a brazier going out. Behind you ten paces of ditch, and a strip of sky.".
   Observe face_chalk at face as sign when state(face_wall, sound) or state(face_wall, thin) "Tally-marks run down the stone in fives. A day is a stroke. The red ring is the day the foreman has told the reeve the face will open.".
   Observe face_rings at face as sound when state(face_wall, thin) "Somewhere on the other side of the stone, very small, a bell turns over once and is still." teaches face_thin.

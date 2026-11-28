@@ -8,7 +8,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Relation huntDiverted(group). Relation crewLost(concern). Relation crewHurt(concern). Relation colonelDragged(concern).
   Relation colonelHurt(concern). Relation colonelStays(concern). Relation fever(group). Relation feverHit(group). Relation hullHoled(concern).
   Relation tideMarked(concern). Relation reefRun(concern). Relation springKnown(group). Relation specimensCaught(concern).
-  Relation fenwickWants(concern). Relation hunted(group). Relation huntAbsent(concern). Relation dragTried(concern). Relation colonelWentIn(concern). Relation billieGlad(concern).
+  Relation fenwickWants(concern). Relation hunted(group). Relation huntAbsent(concern). Relation dragTried(concern). Relation colonelWentIn(concern).
   Measure packDay(concern). Measure reefDay(concern). Measure landDay(concern). Measure huntAt(concern). Measure waterCasks(concern). Measure drankDay(concern). Measure feverDay(concern). Measure thirstDay(concern). Measure huntedDay(group).
 
   // ── The camp ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -271,7 +271,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert colonelStays(wapshotts). Retract following(wapshott, party). Assert at(wapshott, landing). }
   }
   Rule billie_resigns when billieAboard(wapshotts) and not billieResigned(wapshotts) and (takeEgg(wapshotts) or takeSpecimens(wapshotts) or colonelStays(wapshotts)) { Assert billieResigned(wapshotts). }
-  Rule billie_pleased when billieAboard(wapshotts) and takeLeave(wapshotts) and not billieGlad(wapshotts) { Assert billieGlad(wapshotts). Increase regard(billie) by 2. }
+  Rule billie_pleased when billieAboard(wapshotts) and takeLeave(wapshotts) once { Increase regard(billie) by 2. }
   Observe billie_leave_note near billie when takeLeave(wapshotts) and berthS(wapshotts) and billieAboard(wapshotts) "Billie, ten yards off, has stopped coiling the rope.".
   Observe billie_egg_note near billie when takeEgg(wapshotts) and berthS(wapshotts) and billieAboard(wapshotts) "Billie says 'Aye,' to nobody, and goes on coiling the rope as if it were a neck.".
   Observe billie_specimen_note near billie when takeSpecimens(wapshotts) and berthS(wapshotts) and billieAboard(wapshotts) "Billie watches the pen. When the Colonel has signed she goes up the Sundial's gangway without being told, and down into the hold, and shuts the hatch.".

@@ -39,6 +39,5 @@ Module silent_lord "The silent lord" {
     says "A bell begins to ring in the gatehouse. The men of the watch come out of the guardroom with their spears levelled, and they are not smiling." { Retract peaceable(gatewatch). Assert assails(gatewatch, party). Bring gatewatch to party. }
   Rule herald_catches when (state(trunk, open) or state(purse, taken)) and at(party, guest) and at(herald, guest) and peaceable(bravos)
     says "The herald comes in from the stair and stops, and looks at the trunk, and then at you. He does not say anything. The two men behind him do not need him to." { Retract peaceable(bravos). Assert assails(bravos, party). Bring bravos to party. }
-  Rule trunk_noticed when state(trunk, open) and at(herald, guest) and not at(party, guest) and not trunk_seen(house) and not unmasked(house) { Assert trunk_seen(house). }
-  Relation trunk_seen(group).
+  Rule trunk_noticed when state(trunk, open) and at(herald, guest) and not at(party, guest) and not unmasked(house) once { }
 }

@@ -293,9 +293,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Retract travels(hench). Assert offstage(hench). }
   Rule sallow_goes_after when revelsDone(wapshotts) and rivalSallow() and day(clock) > revelsDay(wapshotts) and sallowAtRevels(sallow) and not offstage(sallow) { Assert offstage(sallow). }
   Rule neb_goes_after when revelsDone(wapshotts) and rivalSallow() and day(clock) > revelsDay(wapshotts) and not exhibit(neb) and not offstage(neb) { Assert offstage(neb). }
-  Rule hob_to_rest near jabez when revelsDone(wapshotts) and hobInvited(ninepence) and warrantOurs(wapshotts) and not hobAtRest(ninepence) and day(clock) > revelsDay(wapshotts)
-    says "Ninepence does not come down the hill with the wagons. In the Keeper's Lodge at the King's Rest the porridge, from this morning, is very good." {
-    Assert hobAtRest(ninepence). Retract travels(ninepence). Assert at(ninepence, keeper_lodge). Retract hobJoined(ninepence). Retract hobAtInn(ninepence). }
+  Rule hob_to_rest near jabez when revelsDone(wapshotts) and hobInvited(ninepence) and warrantOurs(wapshotts) and day(clock) > revelsDay(wapshotts) once
+    says "Ninepence does not come down the hill with the wagons. In the Keeper's Lodge at the King's Rest the porridge, from this morning, is very good." { Retract travels(ninepence). Assert at(ninepence, keeper_lodge). Retract hobJoined(ninepence). Retract hobAtInn(ninepence). }
 
   // ── After: what each says ──────────────────────────────────────────────────────────────────────────────────
   Topic wap_after_revels with wapshott "Ask the Colonel what the Revels have made of Wapshott's" when revelsDone(wapshotts) and warrantOurs(wapshotts) once {

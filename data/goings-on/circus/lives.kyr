@@ -83,7 +83,7 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // The hob of the kitchen comes home.
-  Relation hobKnowsRest(group). Relation hobAtRest(group).
+  Relation hobKnowsRest(group).
   Topic hob_kitchen with ninepence "Ask Ninepence whether he knows the King's Rest" when (hobJoined(ninepence) or hobAtInn(ninepence)) and knows(actor, inventory_known) once {
     Says "Ninepence does not answer. He is looking up the hill. 'A Hobbe of the Kitchenne,' he says at last. 'In Service. Not to be Thanked.' He says it as if reading it, though he cannot have seen the Book. 'I swept that kitchen for the old kings. Turned the spits, scoured the coppers, in the dark, for two hundred years. And then they went away one spring and nobody came back, and there was nobody to cook for.' He rubs his long hands. 'A hob without a kitchen is a sad thing. I walked down the hill to the fulling-mill because they were working in the night there, and that's near enough to a kitchen if you're lonely.' He looks at you. 'Is there anybody to cook for, up there? Now?'".
     On discuss { Assert hobKnowsRest(ninepence). }

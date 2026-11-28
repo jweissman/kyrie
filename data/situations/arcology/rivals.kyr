@@ -11,8 +11,7 @@ Module arcology "The Numbered House" {
   // A company that never comes finds, from the ninth day, a House the Collegium has been through.
   Measure rivalStage(entity). Measure rivalAt(entity).
   Relation wedged(thing). Relation crewHasGov(thing). Relation crewRolled(thing). Relation quillHushed(thing).
-  Relation crewSuspects(thing).
-  Relation quillAlly(group). Relation crewAlly(group). Relation cowed(group). Relation crewRead(group).
+  Relation quillAlly(group). Relation crewAlly(group). Relation cowed(group).
   Relation toldQuill(group). Relation paidShare(group). Relation paidFee(group).
 
   Kind pass_kind "the Collegium's pass" is document worth 6 weighing 0 described "A half-sheet of good paper in a scribe's round hand, sealed with a wheel inside a milestone: THE BEARER TRAVELS WITH THE COLLEGIUM OF THE MEASURED ROAD AND IS TO BE COUNTED AMONG ITS NUMBER, ASSES EXCEPTED. Below it, in another hand, quick and cross: Mind the stair.".
@@ -70,8 +69,7 @@ Module arcology "The Numbered House" {
   Rule rv_take_governor when rivalStage(house) == 5 and inside(governor, drawer) and not crewHasGov(house) and at(crew, drawers) and able(crew) {
     Retract inside(governor, drawer). Assert crewHasGov(house).
   }
-  Rule rv_empty_drawer when rivalStage(house) == 5 and not inside(governor, drawer) and not crewHasGov(house) and not crewSuspects(house) {
-    Assert crewSuspects(house).
+  Rule rv_empty_drawer when rivalStage(house) == 5 and not inside(governor, drawer) and not crewHasGov(house) once {
   }
   // 5 to 6: the disc. The Prior rides it down, counted, to a floor that has been waiting; the hands bring the brass up.
   Rule rv_disc when rivalStage(house) == 5 and rivalAt(house) + 60 <= watch(clock) and at(quill, ?q) and at(crew, ?c) {
@@ -236,9 +234,8 @@ Module arcology "The Numbered House" {
   }
   // The warrior reads the rival's formation: two spears in front and two behind a foreman who hires his own, and the
   // right of the line is a man who is thinking about his knee.
-  Rule read_the_line when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and together(crew, party) and able(crew) and not crewRead(party)
+  Rule read_the_line when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and together(crew, party) and able(crew) once
     says "{?m} does not look at the foreman. {?m} looks at the hands, and counts them, and counts them again. 'Two up, two back,' {?m} says, very low. 'The two in front are paid, and stand wide, to stay out of each other's way, and the foreman is behind the left of them, where he can reach both. The man on the right is thinking about his knee.' A breath. 'None of them is thinking about the person behind him. That line breaks at the right. It is a hired line. A man who is afraid of the foreman is not afraid of you.'" teaches crew_read {
-    Assert crewRead(party).
   }
   Discovery crew_read "Brannock's line is a hired one: two paid spears up and two back, a foreman behind the left, and the man on the right thinking about his knee.".
   Action break_the_line(actor: group, site: place, m: member) "Have {m} step out and face Brannock's line, at the right" {

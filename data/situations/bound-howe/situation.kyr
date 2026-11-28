@@ -581,8 +581,7 @@ Module bound_howe "The Bound Howe" {
   Rule mouth_voice when at(party, ancient) and dice(clock) <= 12 says "From the well comes a voice you have heard, calling for a rope." { Assert strikes(mouth_pull, party). }
   Rule mouth_sinks when state(mouth, burned) and not peaceable(mouth) says "The skin of fire on the water goes out. Nothing rises through it." { Assert peaceable(mouth). }
   Item well_crown "a crown of the first folk" is ancient_crown at well.
-  Rule mouth_fed when dead(mouth) and not mouth_down() says "The water in the well goes still for the last time, and stays still." { Assert mouth_down(). }
-  Relation mouth_down().
+  Rule mouth_fed when dead(mouth) once says "The water in the well goes still for the last time, and stays still." { }
 
   // ---- The town: the clerk, the levy, the walking dead, and what the country is told.
   Observe green_levy at green when not levy_met(party) and not bound_broken(party) "A notice is nailed to the clerk's own trestle, under the shire-reeve's mark: THE TALLY OF IRON AND GOLD IS TO BE MADE UP BY MIDWINTER. FOR THE WEIGHT OF IRON AND GOLD WANTING, SEE THE CLERK.".

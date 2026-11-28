@@ -86,13 +86,11 @@ Module walk "The Walk of the Milestones" {
   Rule wenna_leg5b when flashpoint(f_b) and day(clock) >= 9 and at_leg(wenna) == 4 and not dead(wenna) { Assert at(wenna, camp_b). Set at_leg(wenna) to 5. }
   Rule wenna_leg5c when flashpoint(f_c) and day(clock) >= 9 and at_leg(wenna) == 4 and not dead(wenna) { Assert at(wenna, camp_c). Set at_leg(wenna) to 5. }
   Rule wenna_leg5d when flashpoint(f_d) and day(clock) >= 9 and at_leg(wenna) == 4 and not dead(wenna) { Assert at(wenna, camp_d). Set at_leg(wenna) to 5. }
-  Rule curate_gone_said heard at green_a when curate_gone(walk) and not wenna_said(walk)
-    says "The shrine door has a chain on it this morning, and a card. The curate's grey cloak is gone from its peg, and the old priest is standing on the step with his arms folded, looking at the road the way a man looks at a thing he has done and is not sure of." { Assert wenna_said(walk). }
-  Relation wenna_said(group).
+  Rule curate_gone_said heard at green_a when curate_gone(walk) once
+    says "The shrine door has a chain on it this morning, and a card. The curate's grey cloak is gone from its peg, and the old priest is standing on the step with his arms folded, looking at the road the way a man looks at a thing he has done and is not sure of." { }
   // The camp is struck when the Walk goes: those who are there when it happens are told, the rest find the chalk.
-  Rule camp_struck_a heard at camp_a when at_leg(leader) >= 2 and not struck_a(walk) says "The camp at the first town is struck before light: the fire-rings kicked out, the staves gone, a wheel with a wing in chalk on the gatepost and under it a number, 'Two'." { Assert struck_a(walk). }
-  Rule camp_struck_b heard at camp_b when at_leg(leader) >= 3 and not struck_b(walk) says "The camp at the second town is struck: nothing left but fire-rings and a wheel with a wing on the gatepost." { Assert struck_b(walk). }
-  Relation struck_a(group). Relation struck_b(group).
+  Rule camp_struck_a heard at camp_a when at_leg(leader) >= 2 once says "The camp at the first town is struck before light: the fire-rings kicked out, the staves gone, a wheel with a wing in chalk on the gatepost and under it a number, 'Two'." { }
+  Rule camp_struck_b heard at camp_b when at_leg(leader) >= 3 once says "The camp at the second town is struck: nothing left but fire-rings and a wheel with a wing on the gatepost." { }
   Action keep_mile_a(actor: group, site: place) "Keep a mile with the walkers, barefoot, and chalk its number" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, green_a) and at(band_a, site) and not kept_a(actor).
     Time 90 minutes.

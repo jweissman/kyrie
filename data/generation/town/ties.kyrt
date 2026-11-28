@@ -19,9 +19,9 @@
 --- base
   // What happens in a town on its clock is heard on its green, not wherever the company is: three towns' tie had
   // been told at once, over and over, and cut a wait for dark in the first town (M20's integration).
-  Relation {t}_tie_done(group). Relation {t}_tie_lost(group). Relation {t}_tie_asked(group). Relation {t}_tie_noted(group).
+  Relation {t}_tie_done(group). Relation {t}_tie_lost(group). Relation {t}_tie_asked(group).
   Measure {t}_tie_at(group).
-  Rule {t}_tie_note when {t}_tie_asked(party) and not {t}_tie_noted(party) { Set {t}_tie_at(party) to watch(clock). Assert {t}_tie_noted(party). }
+  Rule {t}_tie_note when {t}_tie_asked(party) once { Set {t}_tie_at(party) to watch(clock). }
 --- shape kin 3
   Relation {t}_tie_nan_first(group). Relation {t}_tie_hope(group).
   Kind {t}_tie_kind "a hand-sewn pouch" is treasure worth 3 weighing 1 described "A small pouch of grey linen, sewn by someone who took care, with two letters stitched on the flap in red thread: the way a mother marks what her child will carry.".

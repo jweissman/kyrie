@@ -13,8 +13,8 @@ Module theemptyseat "The Empty Seat" {
   Person burned_guest "a visitor without the letters" at travellers_room { Role "a returning witness". Ancestry human. Calling commoner. Level 2. Peaceable. }
   Relation visitor(group). Relation guestAid(group, fact). Relation aidAccepted(group).
   Relation welcomed(group). Relation guestConfided(group). Relation detained(group).
-  Relation visitorArrived(group). Relation royalGuest(group). Relation royalsGathered(group).
-  Relation invitationsSent(group). Relation councilScheduled(group). Relation guardCompromised(group).
+  Relation visitorArrived(group). Relation royalGuest(group).
+  Relation invitationsSent(group). Relation councilScheduled(group).
   Measure invitationAt(group). Measure councilAt(group).
   Measure escortReserve(place). Measure stores(place).
   Initially Assert visitor(kept_guest). Initially Assert visitor(burned_guest).
@@ -25,8 +25,7 @@ Module theemptyseat "The Empty Seat" {
   Rule invitations when (befell(ri_evidence_kept) or befell(ri_evidence_sacrificed)) and not invitationsSent(party) {
     Assert invitationsSent(party). Set invitationAt(party) to watch(clock) + 3.
   }
-  Rule compromised_watch when befell(ri_court_betrayed) and not guardCompromised(party) {
-    Assert guardCompromised(party). Decrease escortReserve(ward) by 1 or to nothing.
+  Rule compromised_watch when befell(ri_court_betrayed) once { Decrease escortReserve(ward) by 1 or to nothing.
   }
   Rule letters_guest when invitationsSent(party) and watch(clock) >= invitationAt(party) and befell(ri_evidence_kept)
     and not visitorArrived(kept_guest) and at(kept_guest, travellers_room)
@@ -63,8 +62,7 @@ Module theemptyseat "The Empty Seat" {
     Matter confidences "The plates are being cleared. The visitor stays behind. Things that could not be said across the table may be said now." for 20 minutes until guestConfided(kept_guest) or guestConfided(burned_guest).
     Closes "Hest folds the unused seating plan. Outside, the first wagons from the north have stopped under the wall.".
   }
-  Rule royals_to_supper when occasionBegun(supper) and not royalsGathered(party) {
-    Assert royalsGathered(party).
+  Rule royals_to_supper when occasionBegun(supper) once {
     Retract at(queen, oath_hall). Assert at(queen, guild_hall).
     Retract at(gareth, oath_hall). Assert at(gareth, guild_hall).
     Retract at(aled, song_hall). Assert at(aled, guild_hall).

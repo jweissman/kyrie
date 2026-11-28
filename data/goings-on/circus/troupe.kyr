@@ -323,13 +323,10 @@ Module circus "Wapshott's Peregrine Circus" {
   Entity bills_torn: fact "Somebody has been pasting over Wapshott's bills with Sallow's Imperial Hippodrome's, gold and blue.".
 
   // Talk among them, as the company stands by: what one says of another.
-  Rule overheard_hench near hench when at(party, ?r) and at(hench, ?r) and at(hal, ?r) and not overheardHench(party)
-    says "'Your knee's out again,' Hench says to Hal Quincey, without looking up from his needle. 'Not your knee, your costume. Though now I look, your knee as well.'" { Assert overheardHench(party). }
-  Relation overheardHench(group).
-  Rule overheard_cook near honoria when at(party, ?r) and at(honoria, ?r) and at(mumchance, ?r) and not overheardCook(party)
-    says "'You've not eaten,' Honoria says to Mumchance. 'I've eaten,' says Mumchance. 'You've not eaten properly,' says Honoria, and gives him a bowl, and he eats it, and neither of them says anything else, and it is the most married thing you have ever seen." { Assert overheardCook(party). }
-  Relation overheardCook(group).
-  Rule overheard_ada near ada when at(party, ?r) and at(ada, ?r) and at(wapshott, ?r) and not overheardAda(party)
-    says "'Ada,' says the Colonel, 'I have had an idea.' 'No,' says Ada. 'You haven't heard it.' 'I don't need to hear it, I can see its shadow.'" { Assert overheardAda(party). }
-  Relation overheardAda(group).
+  Rule overheard_hench near hench when at(party, ?r) and at(hench, ?r) and at(hal, ?r) once
+    says "'Your knee's out again,' Hench says to Hal Quincey, without looking up from his needle. 'Not your knee, your costume. Though now I look, your knee as well.'" { }
+  Rule overheard_cook near honoria when at(party, ?r) and at(honoria, ?r) and at(mumchance, ?r) once
+    says "'You've not eaten,' Honoria says to Mumchance. 'I've eaten,' says Mumchance. 'You've not eaten properly,' says Honoria, and gives him a bowl, and he eats it, and neither of them says anything else, and it is the most married thing you have ever seen." { }
+  Rule overheard_ada near ada when at(party, ?r) and at(ada, ?r) and at(wapshott, ?r) once
+    says "'Ada,' says the Colonel, 'I have had an idea.' 'No,' says Ada. 'You haven't heard it.' 'I don't need to hear it, I can see its shadow.'" { }
 }

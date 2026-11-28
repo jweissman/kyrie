@@ -22,10 +22,8 @@ Module circus "Wapshott's Peregrine Circus" {
     and not letterCome(wapshotts) and groundRoom(tober_b, rk_wagons, ?w) {
     Assert letterCome(wapshotts). Set letterDay(wapshotts) to day(clock). Set revelsDay(wapshotts) to day(clock) + 11.
     Retract offstage(tobias). Assert at(tobias, ?w). Assert travels(tobias). Assert post(tobias, rk_wagons). Assert sealLost(tobias). }
-  Rule letter_told near tobias when letterCome(wapshotts) and at(tobias, ?w) and at(wapshott, ?w) and not letterTold(wapshotts)
-    says "A tall young man in a shiny black coat is on the Colonel's steps with a letter held out in both hands, as if it might go off. The Colonel takes it. The seal is red, a crowned wheel. He reads it, and sits down on his own boot-scraper, and reads it again, and then reads it aloud to the wagon-ring in a voice that goes up and up: 'The Steward of the Household of the Progress, having the Crown's leave for a Little Progress, will hold Revels at the King's Rest on the twelfth night from this, and will hear the claims of any company to the office of MASTER OF THE REVELS AND KEEPER OF THE MENAGERIE ROYAL, vacant these three hundred years.' The Colonel lowers the letter. Nobody in the backyard says anything. Then Bucephalus, in the horse lines, sneezes." {
-    Assert letterTold(wapshotts). }
-  Relation letterTold(concern).
+  Rule letter_told near tobias when letterCome(wapshotts) and at(tobias, ?w) and at(wapshott, ?w) once
+    says "A tall young man in a shiny black coat is on the Colonel's steps with a letter held out in both hands, as if it might go off. The Colonel takes it. The seal is red, a crowned wheel. He reads it, and sits down on his own boot-scraper, and reads it again, and then reads it aloud to the wagon-ring in a voice that goes up and up: 'The Steward of the Household of the Progress, having the Crown's leave for a Little Progress, will hold Revels at the King's Rest on the twelfth night from this, and will hear the claims of any company to the office of MASTER OF THE REVELS AND KEEPER OF THE MENAGERIE ROYAL, vacant these three hundred years.' The Colonel lowers the letter. Nobody in the backyard says anything. Then Bucephalus, in the horse lines, sneezes." { }
   Entity letter_known: fact "The Steward of the Household of the Progress will hold Revels at the King's Rest, above {town_b}, on the twelfth night after the letter came, and give the vacant office of Master of the Revels and Keeper of the Menagerie Royal to the company that best deserves it.".
   Topic tobias_letter with tobias "Ask Tobias what the Household is, and what the Revels are" when letterCome(wapshotts) once {
     Says "Tobias sits on the steps and explains, with his hands. 'The Household of the Progress went round the country with the old kings: two hundred wagons, a chapel on wheels, the Treasury in an iron cart, and the Menagerie Royal behind, so the country could see what the king had. The King's Rest, on the hill above this town, was its winter seat. Then there was a war, or a wedding, nobody agrees, and the Progress never came back, and the Household went on existing. On paper. In a house near the sea.' He smiles. 'My great-aunt has been Steward for fifty years and has never once had anything to steward. Then the Crown said she might hold one Little Progress, a night of Revels at the Rest, and give the old office, if anyone deserves it.' He looks at the big top. 'I was at your Goose Fair. At the back. I wrote to her that night. I said: they have been going round the Progress road for nineteen years and do not know it.'".
@@ -59,9 +57,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Retract nextGround(tober_a, tober_b). Assert nextGround(tober_a, tober_r). Assert restRound(wapshotts). }
   Rule rest_round_ends when restRound(wapshotts) and revelsDone(wapshotts) and nextGround(tober_a, tober_r) and current(wapshotts, tober_c) {
     Retract nextGround(tober_a, tober_r). Assert nextGround(tober_a, tober_b). }
-  Rule wap_up_hill near wapshott when here(tober_r) and day(clock) == arrivedDay(wapshotts) and not upHillTold(wapshotts)
-    says "The wagons come up the hill road one after another with the horses blowing, under the gatehouse arch and into the Long Court, and stop. The Colonel climbs down off the box and stands on the swept setts where two hundred royal wagons stood, and takes off his hat, and for once does not say anything at all. Jabez Orme, at the far end with his broom, takes off his." { Assert upHillTold(wapshotts). }
-  Relation upHillTold(concern).
+  Rule wap_up_hill near wapshott when here(tober_r) and day(clock) == arrivedDay(wapshotts) once
+    says "The wagons come up the hill road one after another with the horses blowing, under the gatehouse arch and into the Long Court, and stop. The Colonel climbs down off the box and stands on the swept setts where two hundred royal wagons stood, and takes off his hat, and for once does not say anything at all. Jabez Orme, at the far end with his broom, takes off his." { }
 
   // ── Sir Gervase Fenwick, and his money ───────────────────────────────────────────────────────────────────
   Person fenwick "Sir Gervase Fenwick" at tober_a {
@@ -114,9 +111,8 @@ Module circus "Wapshott's Peregrine Circus" {
   // The Colonel signs, whatever is struck, three days after Sir Gervase comes, unless the money is found elsewhere.
   Rule colonel_signs when fenwickCome(fenwick) and day(clock) >= letterDay(wapshotts) + 4 and not fenwickSigned(wapshotts) and not fenwickRefused(wapshotts) and not fundsFound(wapshotts) {
     Assert fenwickSigned(wapshotts). Increase strongbox(wapshotts) by 100. }
-  Rule colonel_signs_told near wapshott when fenwickSigned(wapshotts) and not signedTold(wapshotts)
-    says "The Colonel signs Sir Gervase's contract on the cookhouse table with a flourish that takes the pen through the paper, and Sir Gervase counts a hundred coin into the strongbox in little gold piles, humming. Ada watches from the hatch with her hand flat on the ledger, as if it might get up and leave." { Assert signedTold(wapshotts). }
-  Relation signedTold(concern).
+  Rule colonel_signs_told near wapshott when fenwickSigned(wapshotts) once
+    says "The Colonel signs Sir Gervase's contract on the cookhouse table with a flourish that takes the pen through the paper, and Sir Gervase counts a hundred coin into the strongbox in little gold piles, humming. Ada watches from the hatch with her hand flat on the ledger, as if it might get up and leave." { }
   Rule billie_quits near billie when fenwickSigned(wapshotts) and clauseBeasts(wapshotts) and not billieQuit(billie)
     says "Billie Ostrander takes off her keeper's apron in the menagerie and hangs it on the tent-pole. 'Horses,' she says to the Colonel. 'I'll keep your horses. The rest you can keep for Sir Gervase.' She goes out to the horse lines and does not come back into the menagerie tent." {
     Assert billieQuit(billie). Assert post(billie, rk_yard). }
@@ -142,10 +138,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule subscription_in near ada when subscribed(keeper_a) and day(clock) > subscribedDay(keeper_a) and not fundsFound(wapshotts) and not fenwickSigned(wapshotts) and standing(tober_a) >= 4
     says "Word comes up from {town_a}: the box on the bar at the inn holds thirty-two coin, a lock of hair, two buttons and a receipt from the Clerk of the Fair for five coin in his own hand. The fair town has subscribed to the Revels." {
     Assert fundsFound(wapshotts). Increase strongbox(wapshotts) by 32. Assert fenwickRefused(wapshotts). }
-  Rule subscription_thin near ada when subscribed(keeper_a) and day(clock) > subscribedDay(keeper_a) and not fundsFound(wapshotts) and not fenwickSigned(wapshotts) and standing(tober_a) < 4 and not thinTold(keeper_a)
-    says "Word comes up from {town_a}: the box on the bar at the inn holds eleven coin and a button. The fair town is fond of the circus, but not that fond." {
-    Assert thinTold(keeper_a). Increase strongbox(wapshotts) by 11. }
-  Relation thinTold(group).
+  Rule subscription_thin near ada when subscribed(keeper_a) and day(clock) > subscribedDay(keeper_a) and not fundsFound(wapshotts) and not fenwickSigned(wapshotts) and standing(tober_a) < 4 once
+    says "Word comes up from {town_a}: the box on the bar at the inn holds eleven coin and a button. The fair town is fond of the circus, but not that fond." { Increase strongbox(wapshotts) by 11. }
   Topic tell_wap_refuse with wapshott "Tell the Colonel the money is found without Sir Gervase, and he need not sign" when fundsFound(wapshotts) and not fenwickSigned(wapshotts) and not merged(wapshotts) once {
     Says "The Colonel looks at the contract in his hand, and at you, and at the strongbox. 'Without the small print,' he says. 'I have never in my life been offered money without small print.' He gives the contract back to Sir Gervase with a bow. Sir Gervase takes it without the least offence. 'Then I shall come as a guest,' he says, 'and look at everything for nothing, which is better.'".
   }
