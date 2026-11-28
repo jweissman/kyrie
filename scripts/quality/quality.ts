@@ -16,6 +16,10 @@
 //              kept with the worlds they were made in; test/small/kept-holds-no-world)
 //   wide:      a count from the same walk: the rows its questions ask whose intent is wider than one of the four on a
 //              phone (scripts/row-depths.ts, OR-2223)
+//   begun:     the heap after the walk's start and its first act, in MB, each collected: what a world holds; and
+//   plateau:   the heap after its last turn, one life's plateau (retention-2026-11-28.md), held as the times are
+//              (OR-2287: a world's memory had been held by no gate, and 49 MB of an s0 start's 166 were caches beside
+//              the disk's and notes kept many times over)
 //   breaches:  the continuity census's opportunity and undertaking breaches over its three walks
 //   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
 // Each is compared with scripts/quality/baseline.json, kept apart for CI and for a local machine (times differ): a

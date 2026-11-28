@@ -14,7 +14,7 @@ import { RowDepths } from '../row-depths';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
-  | 'page' | 'page95' | 'heap' | 'wide';
+  | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
@@ -37,6 +37,9 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[] }
 //   heap:       what a turn keeps, in KB (the heap after the last turn less the heap after the first, each collected)
 //   wide:       a count, not a time: the rows the walk's questions ask whose intent is wider than one of the four on a
 //               phone (scripts/row-depths.ts, OR-2223), each title once, read after each turn is timed
+//   begun:      the heap after the start and its first act, collected, in MB: what a world holds (OR-2287)
+//   plateau:    the heap after the walk's last turn, collected, in MB: one life's plateau, which later lives hold
+//               within a few MB of (doc/architecture/mission-22-beta/retention-2026-11-28.md; OR-2287)
 export class WalkTimings {
   private static legs: number[] = [];
   static async played(): Promise<Record<Walked, Reading>> {
@@ -58,7 +61,7 @@ export class WalkTimings {
     held.push(this.heap());
     const wide = depths.read();
     return { ...this.started(begun, turns), ...this.turned(turns), ...this.decided(turns), ...this.legged(turns),
-      heap: this.kept(held, turns.length), ...await this.hosted(),
+      heap: this.kept(held, turns.length), ...this.held(held), ...await this.hosted(),
       wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
   }
   private static async turn(r: Runner, line: string): Promise<Turn> {
@@ -121,6 +124,12 @@ export class WalkTimings {
       note: `${Math.round(held[0]! / 1048576)} → ${Math.round(held[1]! / 1048576)} MB over ${turns - 1} turns, `
         + `rss ${Math.round(process.memoryUsage().rss / 1048576)} MB` };
   }
+  private static held(held: number[]): Pick<Record<Walked, Reading>, 'begun' | 'plateau'> {
+    return { begun: { value: this.mb(held[0]!), note: 'the heap after the start and its first act, collected' },
+      plateau: { value: this.mb(held[1]!),
+        note: 'the heap after the walk\'s last turn, collected: one life\'s plateau' } };
+  }
+  private static mb(bytes: number): number { return Math.round(bytes / 104857.6) / 10; }
   // The heap after a full collection, in bytes.
   static heap(): number { Bun.gc(true); return heapStats().heapSize; }
   // The engine's own act timed (each leg of a journey its own), and apart from it what the player may do worked out,

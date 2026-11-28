@@ -8,12 +8,13 @@ export class QualityBands {
   // across a day's commits). More where the readings spread more: the start, cold on every runner (five CI runs
   // 1.58, a cold local one twice a warm); the leg's median, of about seventeen legs of two kinds (1.76 locally); and a
   // p95, one of the walk's three slowest turns, acts or legs, which one pause moves (1.27 to 1.38 locally, CI's p90s
-  // 1.52 and 1.58).
+  // 1.52 and 1.58). The heap's far less: a tenth, its readings spreading within half a MB (three local runs, 28
+  // November: begun 157.1-157.5, plateau 223.7-224.6).
   static readonly slack: Readonly<Record<string, number>> = { start: 1.75, leg: 2, still95: 2, decision95: 2,
-    leg95: 2, page: 2, page95: 2 };
+    leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
-    'page', 'page95', 'heap', 'wide'] as const;
+    'page', 'page95', 'heap', 'wide', 'begun', 'plateau'] as const;
   // What each measure is, as the gate's table says it.
   static readonly labels = { slice: 'Supported slice P0/P1 defects',
     start: 'New life to first frame (headless ms)', first: 'New life to first act answered (headless ms)',
@@ -25,6 +26,8 @@ export class QualityBands {
     page95: 'p95 journey leg, the page\'s host (headless ms)', heap: 'Heap kept a turn, warrior walk (KB)',
     wide: 'Intents wider than one of the four on a phone, warrior walk',
     case: 'Corpus case, six steps of Ombra (headless ms)', case80: 'Corpus case, eighty watches waited (headless ms)',
+    begun: 'Heap after the start and first act, warrior walk (MB)',
+    plateau: 'Heap after the last turn, warrior walk (MB)',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' } as const;
   // Of the walk's readings, the one count: the four's intents wider than a phone's line (OR-2223), which may not rise.
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'), 'case',
