@@ -11,7 +11,7 @@ import geology from '../../data/catalog/geology.json';
 import weather from '../../data/generation/tables/weather.json';
 import { Canon } from './canon';
 import { CastingLevel } from '../rules/casting-level';
-import type { Modifiers, Species } from '../rules/catalog-schema';
+import { Homelands, type Modifiers, type Species } from '../rules/catalog-schema';
 import { Amounts } from '../rules/amounts';
 import { StatExpressions } from '../rules/stat-expressions';
 import { StatBlockCheck } from './stat-block-check';
@@ -106,7 +106,7 @@ export class CanonValidation {
       for (const c of a.classes.filter(c => !Canon.classes[c])) { this.fail(where, `takes unknown class ${c}`); }
       for (const t of a.traits.filter(t => !Canon.traits[t])) { this.fail(where, `is born with unknown trait ${t}`); }
       for (const t of (a.forbiddenTraits ?? []).filter(t => !Canon.traits[t])) { this.fail(where, `forbids unknown trait ${t}`); }
-      if (a.homeland && !CatalogFields.homelands.includes(a.homeland)) { this.fail(where, `is from no principal terrain: ${a.homeland}`); }
+      if (a.homeland && !Homelands.includes(a.homeland)) { this.fail(where, `is from no principal terrain: ${a.homeland}`); }
       for (const k of Object.keys(a.attributes).filter(k => !Canon.rules.attributes.includes(k))) {
         this.fail(where, `modifies unknown attribute ${k}`);
       }

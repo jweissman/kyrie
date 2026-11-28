@@ -15,11 +15,10 @@ describe('the encyclopedia\'s peoples and callings', () => {
       // Its qualities as the six, drawn as the stat block's row (StatBlock).
       expect(e.abilities).toBeDefined();
       expect(StatBlock.html(e, x => x)).toContain('<b>STR</b>');
-      // These peoples can appear in the deeper world without being settled in the towns' regional mix; the ogre,
-      // merfolk and fishfolk are catalogued before they are placed (doc/design/direction-2026-11-28-peoples.md).
-      const unsettled = ['goblin', 'glimmerkin', 'gnoll', 'minotaur', 'ogre', 'merfolk', 'fishfolk'];
-      expect([e.id, facts.has('Folk of') || facts.has('Lives among others in')
-        || unsettled.includes(e.id.replace('ancestry:', ''))]).toEqual([e.id, true]);
+      // These peoples can appear in the deeper world without being settled in the towns' regional mix.
+      expect([e.id, facts.has('Folk of') || facts.has('Lives among others in') || e.id === 'ancestry:goblin'
+        || e.id === 'ancestry:glimmerkin' || e.id === 'ancestry:gnoll'
+        || e.id === 'ancestry:minotaur']).toEqual([e.id, true]);
       // Its description, and under their heads how it looks, where it lives and how it lives together (OR-1801); a
       // people a life may begin as, how it is seen and what that means too (OR-1802).
       const heads = ['How they look', 'Where they live', 'How they live',
