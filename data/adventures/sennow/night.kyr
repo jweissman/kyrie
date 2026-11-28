@@ -1,0 +1,113 @@
+Module sennow "The Looking-Water" {
+  // ── Who comes down to the water ─────────────────────────────────────────────────────────────────────────────────
+  Rule idris_comes_down at quay when turned() and idrisComes(party) and at(idris, taproom)
+    says "The door of the Plumb-Line opens, and Idris Corvane stands in it with his coat buttoned wrong. He looks at the tarn as a man looks at a creditor he has not seen in forty years. Then he comes down the shingle, and does not look at the house with the window." {
+    Retract at(idris, taproom). Assert at(idris, quay).
+  }
+  Rule tegwen_comes_down at quay when turned() and tegwenComes(party) and at(tegwen, kitchen)
+    says "Eluned comes down the shingle with a chair on her back and Tegwen Corvane on the chair, in a fringed shawl, with her chin up like a ship's figurehead. 'Do not say anything,' says Tegwen, to the whole quay. Nobody does." {
+    Retract at(tegwen, kitchen). Assert at(tegwen, quay).
+  }
+  Rule ffion_rows at mid when at(party, mid) and at(ffion, quay)
+    says "Ffion pushes off with her back to the water and her face to the sky, and sets the oars like someone who has done it since she could walk. 'Face down,' she says. 'Both of you. Don't forget.'" {
+    Retract at(ffion, quay). Assert at(ffion, mid).
+  }
+  Rule idris_rows at mid when at(party, mid) and at(idris, quay) and idrisComes(party)
+    says "Idris gets into the boat as a man gets into a cold bath, all at once, with his dignity in his hand." {
+    Retract at(idris, quay). Assert at(idris, mid).
+  }
+  Rule tegwen_rows at mid when at(party, mid) and at(tegwen, quay) and tegwenComes(party)
+    says "Eluned lifts the old woman over the gunwale as one lifts a hen, and Tegwen settles on the thwart, and arranges her shawl, and does not look at anyone." {
+    Retract at(tegwen, quay). Assert at(tegwen, mid).
+  }
+  Rule ffion_home at quay when at(party, quay) and at(ffion, mid)
+    says "Ffion beaches the boat on the shingle with a sound like a cough." {
+    Retract at(ffion, mid). Assert at(ffion, quay).
+  }
+  Rule idris_home at quay when at(party, quay) and at(idris, mid) {
+    Retract at(idris, mid). Assert at(idris, quay).
+  }
+  Rule tegwen_home at quay when at(party, quay) and at(tegwen, mid) {
+    Retract at(tegwen, mid). Assert at(tegwen, quay).
+  }
+  Rule idris_rested when not turned() and watch(clock) >= 120 and at(idris, quay) and not at(party, quay) {
+    Retract at(idris, quay). Assert at(idris, taproom).
+  }
+  Rule tegwen_rested when not turned() and watch(clock) >= 120 and at(tegwen, quay) and not at(party, quay) {
+    Retract at(tegwen, quay). Assert at(tegwen, kitchen).
+  }
+
+  // ── What happens on the water ───────────────────────────────────────────────────────────────────────────────────
+  Rule water_turns at mid when at(party, mid) and turned() and not knows(party, lowersky_known)
+    says "The oars lift, and the quay lamps drop away, and then the tarn tips. Under the keel there are stars. Not the reflection of the ones overhead: the depth of them, a floor of stars a long way down, and the boat hangs over it as over a street at night. For a moment nobody breathes. Then the oar-drip falls from the blade into it, and makes no ring at all." teaches lowersky_known { }
+  Rule idris_looks at mid when at(party, mid) and at(idris, mid) and turned() and knows(party, lowersky_known) and not knows(party, idris_saw)
+    says "Idris has been looking at his hands for a hundred strokes. Then he looks down. For a time he says nothing. Then, in a voice nobody at the Plumb-Line has heard: 'That is not in the tables. There is a star in it where no star is.' A little later, 'It is red. Ffion, is it red? It is moving.' And then very quietly, like a man saying a prayer he learned as a child and has refused to say since: 'There you are.'" teaches idris_saw { }
+  Rule siblings_aboard at mid when knows(party, idris_saw) and at(party, mid) and at(idris, mid) and at(tegwen, mid) and turned() and not siblingsMet(party)
+    says "Tegwen reaches out without looking and finds her brother's sleeve, and he lets her keep it. 'Your window is dark,' says Idris, who has counted. 'I know,' says Tegwen. 'It is because I am not in it. I am here.' Neither of them believes it. Both of them decide to." {
+    Assert siblingsMet(party).
+  }
+  Rule tegwen_alone at mid when at(party, mid) and at(tegwen, mid) and not at(idris, mid) and turned() and not knows(party, tegwen_reads)
+    says "Tegwen puts her face over the side and says, to the water, in the voice of one greeting a house guest: 'Well. You've come back.' For a long time she reads aloud, to Ffion's back, the Bear, the Swan, the Sower; and when she has done she says, quietly, 'No Idris in it. It is a good year for the sky, and a bad one for the people who like it.'" teaches tegwen_reads { }
+  Discovery tegwen_reads "Tegwen has read the water for the first time in three years, and found it unchanged.".
+
+  // ── The lamp, and the hood, and the hammer ─────────────────────────────────────────────────────────────────────
+  Thing lens "the lamp's lens" at works {
+    State crated "Under sacking on a trestle lies the lens, as tall as a man and as clear as a held breath.".
+    State caged "The lens stands in its brass cage, riveted, with the forty wicks beneath it unlit.".
+    State smashed "The lens is in a thousand pieces on the stone, and the wind is moving them like sand.".
+    Change smash "Bring a mason's maul down on the lens" from crated to smashed when dark() and not riveted() "Cadell's men are at the lamp-house by day, and the lens is guarded by a good many opinions.".
+  }
+  Thing hood "the hood on the lamp" at works {
+    State none "No hood stands by the cage; the tinsmith's bench is bare.".
+    State fitted "A half-drum of beaten iron stands against the lamp's north-west quarter, still smelling of the forge. Someone has scratched a notch in the rim, and a small hart over it.".
+  }
+  Rule hood_made when hoodCut(party) and state(hood, none) { Assert state(hood, fitted). }
+  Rule lens_caged when riveted() and state(lens, crated) { Assert state(lens, caged). }
+  Observe works_hood at works as sign when state(hood, fitted) "The tinsmith's hammer rings on the rim of the hood, and rings again.".
+  Observe works_morning at works as sign when dayTwo() and not riveted() and state(lens, crated) "Sixty men's worth of scaffolding is up round the cage. Cadell is on it, with his sleeves rolled, giving orders in a tone of enormous contentment.".
+
+  // ── The grey hour: what each of them did ───────────────────────────────────────────────────────────────────────
+  Rule fate_idris_stays within country when closing() and hoodCut(party) and siblingsMet(party) and not fateTold(idris)
+    says "Idris Corvane writes to the Lower Tower that afternoon, a single sheet, in a hand that does not shake at all. He asks for the post of examiner of nothing. He takes the room over the Plumb-Line and the chair at the end of the table, and by the first frost he has hung a plumb-line from the beam by the fire, new thread, lead gone dull, and is on speaking terms with Mabon's cat." { Assert fateTold(idris). }
+  Rule fate_idris_visits within country when closing() and hoodCut(party) and not siblingsMet(party) and not fateTold(idris)
+    says "Idris Corvane goes back to the Tower with a sheet of figures for the Rì's lamp-office, in which the Gate beacon is declared to exceed specification and to do no harm to anything that matters. He walks the forty steps to his sister's door on the way out, and stands outside it, and does not knock, and goes on. In the autumn he is back." { Assert fateTold(idris). }
+  Rule fate_idris_goes within country when closing() and not hoodCut(party) and not fateTold(idris)
+    says "Idris Corvane signs the Rì's certificate with the lamp's ugly specification, and goes up the pass in a mule-cart with his brass ring on his knee, and does not look at the tarn. Forty years from now, in another tower, he will be asked what a certain red star was, and say that he was told it was weather." { Assert fateTold(idris). }
+  Rule fate_tegwen_met within country when closing() and siblingsMet(party) and not fateTold(tegwen)
+    says "Tegwen Corvane hangs a lamp in her window at dusk, so that the tarn will see it. She is not sure what a year ahead can be asked to see, and does not mind finding out." { Assert fateTold(tegwen). }
+  Rule fate_tegwen_alone within country when closing() and not siblingsMet(party) and not fateTold(tegwen)
+    says "Tegwen Corvane sits at the kitchen window with the empty nail in front of her, and counts the lights on the quay, and finds the same number as she did last year, and the same one dark." { Assert fateTold(tegwen). }
+  Rule fate_eluned_hooded within country when closing() and hoodCut(party) and not fateTold(eluned)
+    says "Eluned Teasel stands on the shingle in the noon, looking up at the Gate, where a drum of new stone has a half-hood bolted to it, turned to the road. She watches the men on the scaffolding for a very long time. Then she goes down and turns over the sixth boat, which does not need it." { Assert fateTold(eluned). }
+  Rule fate_eluned_bright within country when closing() and not hoodCut(party) and state(lens, caged) and not fateTold(eluned)
+    says "Eluned Teasel puts her hand on the Gate road's first milestone as the riveters finish, and takes it away again. She does not say anything to Ffion about the water. When Ffion says it herself, in a very small voice, Eluned says, 'Then we shall read it by lamplight,' and means it kindly." { Assert fateTold(eluned). }
+  Rule fate_eluned_dark within country when closing() and state(lens, smashed) and not fateTold(eluned)
+    says "Eluned Teasel stands on the quay all that day and does not speak to you. When you pass she looks at the water, and when you have passed she looks at the Gate road, and at the mules." { Assert fateTold(eluned). }
+  Rule fate_ffion_taught within country when closing() and taught(party) and not fateTold(ffion)
+    says "Ffion Teasel has been given the beans, and sets them out on the quay with a limpet-shell for the Hart, and counts them with her lips." { Assert fateTold(ffion). }
+  Rule fate_ffion within country when closing() and not taught(party) and not fateTold(ffion)
+    says "Ffion Teasel scrapes the bottom of a boat, and watches the Gate, where something has changed that she has not got a name for." { Assert fateTold(ffion). }
+  Rule fate_cadell_hood within country when closing() and hoodCut(party) and not fateTold(cadell)
+    says "Cadell Dunmarrow signs the inside of the hood with his name and a small hart, and tells the Rì's clerk that the lamp has 'a modification, for the water,' in a tone that discourages a second question." { Assert fateTold(cadell). }
+  Rule fate_cadell_rivets within country when closing() and not hoodCut(party) and state(lens, caged) and not fateTold(cadell)
+    says "Cadell Dunmarrow drives the last rivet himself, and sings, and stands back, and says to nobody, 'Nine miles,' and is right." { Assert fateTold(cadell). }
+  Rule fate_cadell_dark within country when closing() and state(lens, smashed) and not fateTold(cadell)
+    says "Cadell Dunmarrow sits on the trestle with a piece of lens in his hand, and turns it in the light until it throws a coin on the stone, and does not say anything about who." { Assert fateTold(cadell). }
+
+  // ── What a company grows by here ───────────────────────────────────────────────────────────────────────────────
+  Milestone m_rule "swore the rule to Eluned Teasel" worth 30 when promised(party).
+  Milestone m_saw "saw the sky under the boat" worth 150 when knows(party, lowersky_known).
+  Milestone m_glare "read the Rì's lamp in next year's water" worth 100 when knows(party, glare_known).
+  Milestone m_window "counted the lit windows in the water" worth 60 when knows(party, window_known).
+  Milestone m_plumb "carried a plumb-bob forty steps" worth 120 when plumbSent(party).
+  Milestone m_idris "took Idris Corvane out on the Looking-Water" worth 180 when knows(party, idris_saw).
+  Milestone m_siblings "put a brother and a sister in one boat" worth 250 when siblingsMet(party).
+  Milestone m_bearing "found where the lamp would foul the water" worth 100 when knows(party, bearing_known).
+  Milestone m_hood "had a hood cut for the Gate lamp" worth 300 when hoodCut(party).
+  Milestone m_taught "learned to read the sky from Tegwen Corvane" worth 120 when taught(party).
+
+  // ── Endings ────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ending dark_pass "The Dark Pass" when closing() and state(lens, smashed) "The Rì's lamp is not built. The sky stays as it was, and in the autumn Sennow rows out in the dark, and reads the water, and finds it good, and nobody is much pleased. In Frost a drover and a boy go off the Gate road with their pack-ponies, in a wind you could lean on, and are found in the spring. Eluned Teasel brings them down herself. She does not say anything about the lamp. She does not look at the Reader's house. Ffion goes on rowing, with her back to the real sky, and she is the only one of them who says, in time, what she thinks she saw in the water the year it was smoke.".
+  Ending hooded_lamp "The Hooded Lamp" when closing() and hoodCut(party) "The lamp is lit on the first night of Frost, and the Gate road is a line of gold down the pass, as far as Brynach. Nobody goes off it that winter. At the next turning the water stills, and the Hart stands over the Gate with clean feet, and Sennow rows out with its back to the sky, and finds the lit windows in the tarn twenty-four, the sixth from the quay among them. They do not say what that means. They count it twice, and Tegwen counts it a third time with her lips, and for a long while nobody speaks above a whisper. By the end of the evening someone has put another lamp in the window, to be sure.".
+  Ending bright_pass "The Bright Pass" when closing() "The lamp is riveted at one o'clock, and lit in Frost, and no one goes off the Gate road that winter, or the next. It is very good. At the turning the water stills, and the Hart's feet stand in smoke, and in the years after the smoke rises. By the third year there are stars the Reader cannot name, and by the fifth the reading is a thing Sennow says it used to do. Eluned lets Ffion row for the fun of it. Ffion rows with her back to the sky, and the other one, in the water, is small and yellow and a long way off, like something remembered.".
+}

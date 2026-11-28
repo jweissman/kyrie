@@ -1,0 +1,52 @@
+{
+  "arrive": [
+    "^To the quay"
+  ],
+  "swear": [
+    "Ask Eluned whether she will take you out tonight",
+    "Swear the rule to Eluned"
+  ],
+  "tegwen": [
+    "^Into Tegwen's house",
+    "Ask Tegwen about the Reading",
+    "Ask Tegwen about her brother",
+    "Ask Tegwen about the plumb-bob in the window",
+    "Ask to carry the plumb-bob to the Plumb-Line"
+  ],
+  "idris": [
+    "^Out to the quay",
+    "^Into the Plumb-Line",
+    "Ask Idris what brings a Star-Reader to Sennow",
+    "Give Idris the plumb-bob"
+  ],
+  "tell": [
+    "^Out to the quay",
+    "^Into Tegwen's house",
+    "Tell Tegwen that Idris will be on the water tonight",
+    "^Out to the quay"
+  ],
+  "out": [
+    "=until turned()",
+    "^To the middle of the Looking-Water"
+  ],
+  "read": [
+    "Read the water, eyes down"
+  ],
+  "back": [
+    "^To the quay",
+    "Ask Idris to take the glare's bearing"
+  ],
+  "gate": [
+    "^To the lamp-house at the Gate",
+    "Ask Cadell about the lamp",
+    "Show Cadell where the lamp would foul the water"
+  ],
+  "wait": [
+    "=until closing()"
+  ],
+  "smash": [
+    "^To the lamp-house at the Gate",
+    "=until turned()",
+    "Bring a mason's maul down on the lens"
+  ]
+}

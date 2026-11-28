@@ -1,0 +1,178 @@
+Module sennow "The Looking-Water" {
+  // ── Ffion Teasel, who rows ──────────────────────────────────────────────────────────────────────────────────────
+  Person ffion "Ffion Teasel" at quay {
+    Role "a girl of twelve, who rows". Ancestry human. Pronouns she. Manner cheerful. Peaceable.
+    Greets "A girl is scraping the bottom of a boat with a limpet-shell, and does not stop. 'Don't touch the thwarts,' she says. 'They're oiled. Are you the ones who've come to look at the water? It's only water now. Tonight it's different.'".
+    Greets again "'Still not touching the thwarts?' says Ffion. 'Good.'".
+    Farewell "'Mind the shingle,' says Ffion. 'It moves when you're not watching it.'".
+  }
+  Topic ffion_night with ffion "Ask Ffion what happens tonight" when true once {
+    Says "'It goes flat,' says Ffion. 'At ten, when the summer turns. Flat like a tray. And you can see down, and it isn't the same sky. Granny says it's next year's. I think it's only a different one.' She picks at the boat. 'Mam says you can go out with us if you swear. Granny says you can go out if you don't, and Mam can mind her own boats.'".
+    On discuss { Assert knows(actor, reading_known). }
+  }
+  Topic ffion_rule with ffion "Ask Ffion what the rule is" when true once {
+    Says "'I face the back of the boat, so I see the real sky and you see the water,' says Ffion. 'Nobody looks up from the water. Not ever, not once, while it's turned. My grandfather did, and he said above when he meant under for a month. And he was dry. He was found sitting up in the shallows, and dry.' She thinks. 'You swear to Mam. She says it very seriously. I think she's practising for something.'".
+    On discuss { Assert knows(actor, rule_known). }
+  }
+  Topic ffion_sky with ffion "Ask Ffion what the Hart looks like" when knows(actor, reading_known) once {
+    Says "'I'm the Hart,' says Ffion, 'in the Blossom month. It's the one that looks like a runner stopped to listen. At the turning it stands right over the notch in the Gate. Last year its feet were in smoke.' She frowns at the limpet-shell. 'Granny said not to say. I think I wasn't supposed to have seen. It was only a little smoke. I thought it was weather.'".
+    On discuss { Assert knows(actor, hartgate_known). Assert knows(actor, smoke_rumour). }
+  }
+  Topic ffion_mid with ffion "Ask Ffion what the real sky looks like, from where she sits" when at(ffion, mid) once {
+    Says "'The dull one,' says Ffion. 'That's the one I get. You get the good one and I get the one I can always see. Don't tell Mam.' She pulls once on the oars, and the boat does not so much move as consider moving. 'It's all right. It's very clear tonight. It's got a star in it for everyone.'".
+  }
+
+  // ── Eluned Teasel, who keeps the boats ──────────────────────────────────────────────────────────────────────────
+  Person eluned "Eluned Teasel" at quay {
+    Role "who keeps the six boats". Ancestry human. Pronouns she. Manner grim. Peaceable.
+    Greets "A short woman stands on the shingle with her arms folded, looking at the sky as if it owed her money. 'Boats are not for hire,' says Eluned Teasel. 'They are for the Turning, and they are for fish. If you want to ask me something, ask it where I can see your hands.'".
+    Greets again "'Well,' says Eluned.".
+    Farewell "'Keep off the moorings,' says Eluned.".
+  }
+  Topic eluned_boats with eluned "Ask Eluned whether she will take you out tonight" when true once {
+    Says "'I do not take. Ffion rows. I stand here.' Eluned looks at the water. 'You go out if you swear the rule. The rower faces the stern, the reader faces the water, and nobody looks up from the one to the other while it is turned. I do not say it twice and I do not say it kindly. If either of you looks up, I put you in the tarn.' She pauses. 'I mean it kindly.'".
+    On discuss { Assert knows(actor, rule_known). }
+  }
+  Topic eluned_swear with eluned "Swear the rule to Eluned" when knows(actor, rule_known) and not promised(actor) once {
+    Grave "Eluned will hold you to it, on the water, with an oar.".
+    Says "'Say it,' says Eluned. You say it. She makes you say it again, and listens to the second time more closely than the first, and nods. 'There. You may go out at ten, when it stills. Not before. It is not a trick, the water. It does not hurry for anyone.'".
+    On discuss { Assert promised(actor). }
+  }
+  Topic eluned_aled with eluned "Ask Eluned about the lamp at the Gate" when true once {
+    Says "'Aled went off the Gate road last Frost,' says Eluned, 'in the dark, with two mules, in a wind you could lean on. They found the mules in the spring.' She does not look at the water. 'I do not care what it does to the tarn. I do not say that to be hard. You will hear that the lamp spoils the Reading. If it does, we will read the water by a lamp. A lamp is a thing that shines on a road, and nobody was ever found in the spring because he could not read the sky.'".
+    On discuss { Assert knows(actor, drover_known). }
+  }
+  Topic eluned_hood with eluned "Ask Eluned whether she would grudge a hood on the lamp, if the road lost nothing by it" when knows(actor, hood_known) and knows(actor, drover_known) once {
+    Says "Eluned is a long time answering. 'If the road lost nothing,' she says, 'I would carry the iron up myself. If it lost one yard, I would put a hammer through the Reading, and mean that kindly too.' She looks at you. 'Ask the mason. And do not ask me again whether I am a hard woman. I was asked that at the funeral, by a man with a pie.'".
+  }
+  Topic eluned_tegwen with eluned "Ask Eluned whether she could carry Tegwen down to the water" when knows(actor, brother_known) once {
+    Says "'Carry Tegwen Corvane?' Eluned laughs, not unkindly. 'I carried her mother. I will carry Tegwen. She will say a great deal on the way, and none of it will be thanks.' She looks at the sky. 'Three years she has not come down. Her knees, she says. I think it is that she does not wish to see her window. But if she says yes, I will come for her at nine, with the chair.'".
+  }
+
+  // ── Tegwen Corvane, the Reader of the Water ─────────────────────────────────────────────────────────────────────
+  Person tegwen "Tegwen Corvane" at kitchen {
+    Role "the Reader of the Water". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+    Greets "A very old woman sits at a table with her hands flat on it, facing the window. 'You've come about the Reading,' says Tegwen Corvane. 'Everyone does, and then they want it to be about weather. Sit. Not there, that's the cat's. The cat is not here, but it is hers.'".
+    Greets again "'Back,' says Tegwen. 'I had hoped you'd be someone else.'".
+    Farewell "'Don't let the door slam,' says Tegwen. 'It wakes the cat.'".
+  }
+  Topic tegwen_reading with tegwen "Ask Tegwen about the Reading" when true once {
+    Says "'It is a sky,' says Tegwen. 'I do not know why it is a year ahead. Nobody does. My grandmother said the tarn was holding the sky up to be looked at, as you hold up a coat for a child. You row out at ten, when it stills, with your back to the real one.' She taps the table. 'The rower faces the stern. The reader faces the water. Nobody looks up from the water while it is turned. If you want more science, my brother is at the Plumb-Line. He has a great deal.'".
+    On discuss { Assert knows(actor, reading_known). Assert knows(actor, rule_known). }
+  }
+  Topic tegwen_brother with tegwen "Ask Tegwen about her brother" when knows(actor, reading_known) once {
+    Says "'Is he my brother? He is what is left of my father's side. He has been at the Plumb-Line two days, forty steps from my door, and I have heard how he takes his tea.' She picks a thread from her sleeve. 'He went to the Tower when he was twenty. I stayed to see our father out, which took eleven years. He wrote very beautifully at the end. It is a gift, writing beautifully at the end of anything.'".
+    On discuss { Assert knows(actor, brother_known). }
+  }
+  Topic tegwen_hart with tegwen "Ask Tegwen where the Hart stands at the turning" when knows(actor, reading_known) once {
+    Says "'Over the Gate. In the notch,' says Tegwen. 'It stands there at midnight on the night the summer turns, in the sky and in the water, and always has, and I have known ever since I was ten that that was the place the Gate was *for*. My grandmother said it was where the sky went in.' She considers. 'They are building a lamp in it.'".
+    On discuss { Assert knows(actor, hartgate_known). }
+  }
+  Topic tegwen_plumb with tegwen "Ask Tegwen about the plumb-bob in the window" when knows(actor, brother_known) once {
+    Says "'That is Idris's. He sounded the tarn with it the night he was eleven, and got the depth wrong, and our father laughed. He left it on the sill the day he went to the Tower, and I have not touched it.' She does not look at it. 'It will want dusting. It will want a better reason. If you were going to carry it to him, which I do not say you should, I would not say that I sent it. He will know it. It's the only thing in this house he could not forgive me for keeping.'".
+    On discuss { Assert knows(actor, plumb_known). }
+  }
+  Topic tegwen_lend with tegwen "Ask to carry the plumb-bob to the Plumb-Line" when knows(actor, plumb_known) once {
+    Says "Tegwen reaches up and takes it off the nail, and dusts it with the heel of her hand, quickly, like a woman wiping a child's face. 'Tell him it is for the thread,' she says. 'Tell him it wants new thread. Tell him whatever you like that is not a lie, and is not me.'".
+    On discuss { Give cv_plumb to actor. }
+  }
+  Topic tegwen_window with tegwen "Tell Tegwen what the water shows of her window" when knows(actor, window_known) once {
+    Says "Tegwen does not say anything for a time. 'The sixth from the quay,' she says. 'Yes. It has been dark three years running. I have not told anyone, for you would have told the cat.' She laughs, a very small dry sound. 'I have watched them go dark in the water a year before they go dark on the shore, a great many of them. I used to think it was a kind of mercy, to be told. It is only information.' She puts her hands flat on the table. 'Now. If I were in the boat, it would be dark, wouldn't it? Because I would not be at home.'".
+  }
+  Topic tegwen_idris_out with tegwen "Tell Tegwen that Idris will be on the water tonight" when idrisComes(actor) and not tegwenComes(actor) once {
+    Says "'Tonight,' says Tegwen. 'In a boat. With his *feet* wet.' For a moment she looks twelve. Then she pulls her face together, very firmly, like a woman folding a sheet. 'Eluned may come for me at nine. I shall want the shawl with the fringe. I shall not want a conversation.'".
+    On discuss { Assert tegwenComes(actor). }
+  }
+  Topic tegwen_idris_not with tegwen "Ask Tegwen to come down to the water tonight" when not idrisComes(actor) and not tegwenComes(actor) once {
+    Says "'To the *quay*? And do what, watch my own window?' Tegwen snorts. 'No. Ask me again when somebody has made it worth the stair.'".
+  }
+  Action tegwen_teach(actor: group, pupil: member, site: place) "Ask Tegwen to teach {pupil} to read the sky" {
+    Speaker tegwen.
+    Requires able(actor) and at(actor, site) and at(tegwen, site) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, lore) and state(lowersky, read).
+    Time 6.
+    Resolve tutor(pupil, lore).
+    On success { Assert taught(actor). }
+    Result "'I do not charge for what the water has already taught you,' says Tegwen. For an hour she has {pupil} count the stars of the Hart on the kitchen table in beans, and then take them away one at a time, and say which is missing. 'The sky is not a book,' she says. 'It is a person who is out. You do not read it. You wait up.'".
+    Otherwise "Tegwen shakes her head. 'You have not read the water. I do not teach people to read what they have not looked at.'".
+  }
+
+  // ── Idris Corvane, the Star-Reader ──────────────────────────────────────────────────────────────────────────────
+  Person idris "Idris Corvane" at taproom {
+    Role "Star-Reader of the Lower Tower, and examiner of lamps". Ancestry human. Pronouns he. Manner proud. Peaceable.
+    Known as "a man in the grey of the Star-Readers" when not acquainted(idris, party).
+    Greets "A man in a Star-Reader's grey sits at the end of the table with ink to the wrists, a brass ring open among the beer-rings, and an air of being in the middle of an argument he is winning. 'I am not here for the water,' says Idris Corvane, before you have said anything. 'I am here to measure the Rì's lamp against the Tower's specification. It will exceed it. Lamps do.'".
+    Greets again "'Ah,' says Idris. 'The persistent.'".
+    Farewell "'Close the door,' says Idris, 'it lets in the sky.'".
+  }
+  Topic idris_here with idris "Ask Idris what brings a Star-Reader to Sennow" when true once {
+    Says "'The lamp. The Tower examines the Rì's lamps; I am the Tower's examiner.' He turns the ring a notch. 'You know what we call them, at the Tower? Luminous nuisances. Forty years I have been trying to read the sky through the Rì's lamps. Every year a better lamp. Every year, less sky.' He smiles, without any pleasure at all. 'I was asked to take the post. It was thought I might take the hint.'".
+    On discuss { Assert knows(actor, tower_known). }
+  }
+  Topic idris_comet with idris "Ask Idris what he means by taking the hint" when knows(actor, tower_known) once {
+    Says "'My tables foretold a returning light four years ago. A comet. A great red one, with a tail like—' He stops. 'I put my name to the date. It did not come. It has not been seen from Dun Rìerdan by any observer in any tower, and the Rì's lamps have not been quiet at night in my lifetime.' He taps the slate. 'I do not say the tables were wrong. I say the sky is hidden from the people who need to check them. Those are different statements, and only one of them is science.'".
+    On discuss { Assert knows(actor, wander_story). }
+  }
+  Topic idris_sister with idris "Ask Idris about his sister" when knows(actor, brother_known) once {
+    Says "'My sister has views on all matters. They are very old and very well kept.' He turns the ring. 'It is forty steps. I have counted them. I count everything, it is a disease of the profession. I have been very busy with the lamp.' He looks at the door, and away from it. 'She kept the plumb. I know she kept the plumb. She would. It is the one thing she kept that was ever mine.'".
+  }
+  Topic idris_reading with idris "Ask Idris what he makes of the Reading" when knows(actor, reading_known) once {
+    Says "'It is a folk practice,' says Idris. 'A tarn in a bowl of rock, with the surface very still. A trick of refraction and the credulity of the district.' He says it quickly, like a man locking a door. 'I have never seen it. I left before I was permitted to row. If the sky in that water were a year ahead, madam, I should have heard, I should have been *told*—' He does not finish.".
+  }
+  Topic idris_plumb with idris "Give Idris the plumb-bob" when holding(actor, cv_plumb) once {
+    Grave "Idris will know whose it was, and what it means that you carried it.".
+    Says "He does not take it at first. Then he does, in his palm, and weighs it, and for a moment his whole face is eleven years old. 'The thread is new,' he says. 'No. It is not new. It is *the same thread*. It has simply been looked after.' He closes his hand. 'I shall come out on the water tonight. Not for her. For the thread. Tell Eluned Teasel to keep a seat that is not wet.'".
+    On discuss { Spend cv_plumb from actor. Assert idrisComes(actor). Assert plumbSent(actor). }
+  }
+  Topic idris_slate with idris "Ask Idris to take the glare's bearing" when knows(actor, idris_saw) and not knows(actor, bearing_known) once {
+    Says "'You want it in notches.' He has the ring out already. He sights it over the end of the table at nothing, at the wall, at the place the Gate would be. 'The Hart stands on the Gate at the turning. The lamp lies on the Gate. The Rì's lens throws nine miles in a circle, and the circle has the Hart in it, and the water. A quarter-hood on the north-west would save it. I have counted it twice.' He writes it on the slate, and rubs a thumb through the first figure, and writes it again. 'The mason will want my mark, since he can't read the other kind. Take it. I should like to be at the Gate when it is shown him, but I will not be; I will be here, being rude to the beer.'".
+    On discuss { Give cv_slate to actor. Assert knows(actor, bearing_known). Assert knows(actor, hood_known). }
+  }
+  Topic idris_water with idris "Ask Idris what he saw" when at(idris, mid) and knows(actor, idris_saw) once {
+    Says "'I thought it would be the sky,' says Idris. 'It is the sky. It is simply the sky one has been trying to see for forty years, without a single lamp in it.' He looks down. 'The Tower has an instrument that cost two thousand marks, to see what you are looking at now with your eyes. I wonder who we were being polite to.'".
+  }
+
+  // ── Cadell Dunmarrow, who builds the lamp ───────────────────────────────────────────────────────────────────────
+  Person cadell "Cadell Dunmarrow" at works {
+    Role "foreman of the Gate beacon". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+    Greets "A very large man is walking round a lens the height of a man, with his hand flat on the sacking, as one walks round a horse. 'Nine miles,' he says, without turning. 'On a black night you'll see her from Brynach. Come and say good morning to her. Mind the trestle.'".
+    Greets again "'Still here,' says Cadell, pleased, as if you'd turned up on his account.".
+    Farewell "'Mind the Gate road,' says Cadell. 'Eight good men have said it's easier going down.'".
+  }
+  Topic cadell_lamp with cadell "Ask Cadell about the lamp" when true once {
+    Says "'The Great Lamp of Sennow Gate,' says Cadell, and takes his cap off, which he does not do for the Rì. 'Forty wicks in a brass crown, the lens ground at Dun Rìerdan and hauled up the Gate road by sixty men and a lot of language. Oil from the coast, Tolt mostly; the Rì buys what gets pressed. Nine miles on a clear night. When the cage is riveted in at one tomorrow afternoon she is the best thing I ever made.' He smiles. 'And I have made a great many walls.'".
+    On discuss { Assert knows(actor, lamp_known). }
+  }
+  Topic cadell_aled with cadell "Ask Cadell why the Rì wants a lamp here" when true once {
+    Says "'The drove road. The Gate is the only pass for forty miles, and in Frost the wind blows the lanterns out on it. Last winter a man went off the edge, with his mules, and the Rì was told, and sent me.' He puts his cap on again, as he would on a stone. 'His name was Aled. I have thought about him every day I have laid a course of stone. You will hear that the lamp is a nuisance. It is. It is a lamp.'".
+    On discuss { Assert knows(actor, drover_known). }
+  }
+  Topic cadell_tarn with cadell "Ask Cadell whether the lamp can be seen from the tarn" when knows(actor, reading_known) once {
+    Says "'It can be seen from everywhere,' says Cadell, proudly, and then more slowly, 'It will be seen from the tarn, yes. I have not been down. They say the water is a mirror, once a year. Well, it will have a very good lamp in it.' He frowns. 'Nobody said to me, mind the water. People say all sorts of things to the mason. They say mind the sheep.'".
+  }
+  Topic cadell_hood with cadell "Show Cadell where the lamp would foul the water" when knows(actor, bearing_known) and not riveted() once {
+    Says "Cadell takes the slate, or hears you out, and walks round the lens twice with his lips moving. 'A hood,' he says slowly. 'Half a drum of beaten iron on the north-west quarter. The road lies east and south. The water lies north-west.' He taps the stone. 'It'd throw the light along the road and keep it off the tarn. I'd lose a quarter-circle I don't need. It'd cost me till the rivets.' He looks at you. 'You would put a pond against a road?' 'I would put a road and a pond in the same sentence.' 'That is more than the Rì has done,' says Cadell, and sends a boy running for the tinsmith.".
+    On discuss { Assert hoodCut(actor). }
+  }
+  Topic cadell_late with cadell "Ask Cadell whether the lamp can still be altered" when riveted() once {
+    Says "'The cage is riveted,' says Cadell, and he is almost gentle about it. 'Once she's in the cage, she's the lamp. I would need a month and the Rì's leave and a good reason. I'll say this: I would have done it, if you had come before one.'".
+  }
+  Action work_bearing(actor: group, site: place) "Work out, from the Hart's rising, where the lamp will foul the water" {
+    Requires able(actor) and company(actor) and at(actor, site) and knows(actor, hartgate_known) and not knows(actor, bearing_known) and not riveted().
+    Time 6.
+    Resolve check(actor, lore, dc_hard).
+    On success { Assert knows(actor, bearing_known). Assert knows(actor, hood_known). }
+    Result "You set the Hart over the Gate's notch on the stone with a stick and some patience, and walk round the lens, and the figure comes out in your head like a sum in a child's: the circle of the lamp has the Hart in it, and the north-west quarter of the circle is where the water is. A hood on that quarter. The rest of it is only road.".
+    Otherwise "You fill an hour with sticks and angles, and the Hart will not stay where you put it. You will have to know the sky better, or ask someone who does.".
+  }
+
+  // ── Mabon, who keeps the Plumb-Line ─────────────────────────────────────────────────────────────────────────────
+  Person mabon "Mabon" at taproom {
+    Role "the innkeeper". Ancestry human. Profession innkeeper. Pronouns he. Manner cheerful. Peaceable.
+    Sells rations for 2 coin from 6.
+    Greets "'Sit anywhere,' says Mabon, 'except the Star-Reader's end. He is working. We think.'".
+    Greets again "'Again!' says Mabon.".
+  }
+  Topic mabon_tarn with mabon "Ask Mabon what the plumb-lines are for" when true once {
+    Says "'The beams?' Mabon looks up. 'Every boy in Sennow sounds the tarn once, the night he's eleven, and hangs the line here when he's done. It is not a tradition. It is just that nobody will take them down.' He nods at a bare nail near the fire. 'That one is the Star-Reader's. He took his with him, when he went, so it isn't there; it is on Tegwen's sill. It's why he'll not look at the wall.'".
+  }
+}

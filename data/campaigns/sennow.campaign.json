@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Looking-Water",
+  "pitch": {
+    "heading": "The Looking-Water",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "sennow",
+      "bundle": "../adventures/sennow/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

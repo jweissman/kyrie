@@ -1,0 +1,92 @@
+Module sennow "The Looking-Water" {
+  Description "Sennow, a hamlet at the head of a high tarn: a night when the water shows next year's sky, a reader too old to row, her brother come home as the Rì's examiner of lamps, and a lamp at the Gate not yet riveted.".
+
+  Place country "the Sennow country" is region within imbar.
+  Place sennow "Sennow" is settlement within country at 0, 0.
+  Place gate_land "the Gate" is wilderness within country at 1, 0.
+  Place water_land "the Looking-Water" is wilderness within country at 0, 1.
+  Place plumb_inn "the Plumb-Line" is building within sennow.
+  Place reader_house "Tegwen's house" is building within sennow.
+
+  Place road "the tarn road" is room within sennow at 0, 0 outdoors.
+  Place quay "the quay" is room within sennow at 1, 0 outdoors.
+  Place taproom "the taproom of the Plumb-Line" is room within plumb_inn at 1, 1.
+  Place kitchen "Tegwen's kitchen" is room within reader_house at 1, 1.
+  Place works "the lamp-house at the Gate" is room within gate_land at 0, 0 outdoors.
+  Place mid "the middle of the Looking-Water" is room within water_land at 0, 0 outdoors.
+
+  Passage tarn_road "the tarn road" is path between road and quay taking 10 minutes.
+  Passage inn_door "the Plumb-Line's door" is door between quay and taproom.
+  Passage house_door "Tegwen's door" is door between quay and kitchen.
+  Passage gate_road "the Gate road" is path between quay and works taking 40 minutes.
+  Passage boat_out "the boat out onto the water" is ferry between quay and mid taking 30 minutes
+    opening when turned() and promised(party) "Nobody pushes a boat off for a company that has not sworn the rule, and nobody pushes one off at all while the water is only water.".
+
+  Observe road_scene at road when true "The road comes down off the shoulder of the hill, and the tarn is below it: long, dark, held in a bowl of rock, with a few grey roofs at its head and a pass behind them cut like a notch in a plank.".
+  Observe road_gate at road as sign when not been(party, works) "High on the notch, small as a tooth, a stone drum stands with scaffolding about it. It is the only thing up there that has been made.".
+  Observe quay_day at quay when not turned() "Six boats lie bottom-up on the shingle like sleeping beetles. The Plumb-Line's sign hangs over one door, and a window looks out at the water from a house with a plumb-bob in it.".
+  Observe quay_dusk at quay when turned() "The lamps along the quay are out, by custom. Every window in Sennow that has a light in it has put it low. The tarn has gone flat as a tray.".
+  Observe quay_hush at quay as ambience when not turned() "Nobody in Sennow raises a voice by the water. Not even the children, and not even the geese.".
+  Observe quay_stars at quay as sign when turned() and not been(party, mid) "Out on the water, where the sky should be reflected, there is something else. It is a long way down, and it is not the same.".
+  Observe taproom_scene at taproom when true "A low room with a peat fire and a long table scarred by a hundred winters of dice. Rope-ends and plumb-lines hang from the beams, as if the tarn had been measured here, in jest, a great many times.".
+  Observe taproom_ink at taproom as ambience when at(idris, taproom) "At the end of the table a brass ring lies open among the beer-rings, graduated in notches, with a slate beside it written over and rubbed out and written over.".
+  Observe kitchen_scene at kitchen when true "One room, a stove, a table, a bed in the corner. The window faces the tarn, and on the sill, hung from a nail by a thread gone brown with age, is a plumb-bob.".
+  Observe works_scene at works when true "At the head of the Gate road a drum of new stone stands with its roof open, and a copper bell waits on the ground beside it. Under sacking on a trestle lies the lens, as tall as a man and as clear as a held breath. A hundred feet below, very small, the tarn lies in its bowl.".
+  Observe works_wind at works as ambience when true "The wind comes through the Gate like a thing with an errand.".
+
+  Observe works_lens at works as sign when state(lens, crated) and not turned() "Where the sun comes on the lens it throws a coin of light on the stone, and the coin is too bright to look at.".
+
+  // ── The night the water stills ──────────────────────────────────────────────────────────────────────────────────
+  // It stills at ten and lifts at four. The lamp is riveted into its cage at one in the afternoon, and the fates are told at two.
+  Query turned() means watch(clock) >= 84 and watch(clock) < 120.
+  Query riveted() means watch(clock) >= 174.
+  Query dayTwo() means watch(clock) >= 150.
+  Query closing() means watch(clock) >= 180.
+
+  Measure wander().
+  Initially Set wander() to (1d3).
+
+  Relation promised(group). Relation idrisComes(group). Relation tegwenComes(group). Relation plumbSent(group).
+  Relation hoodCut(group). Relation siblingsMet(group). Relation taught(group). Relation fateTold(entity).
+
+  Chapter ch_day "A Hamlet by a Tarn" when within(party, sennow) "Sennow has twenty-four houses, six boats and a custom. Tonight the water stills at ten.".
+  Chapter ch_night "The Water Stills" when turned() and within(party, country) "The wind drops at the hour the summer turns, and the tarn stops being a mirror and becomes a window.".
+  Chapter ch_rivets "The Rivets" when dayTwo() and within(party, country) "Cadell Dunmarrow's men are at the lamp-house since first light, and the rivets are laid out on a cloth in rows.".
+
+  Kind cv_plumb "Idris Corvane's plumb-bob" is treasure worth 0 weighing 0 described "A lead bob the size of a plum, on a thread gone brown with fifty-nine years of one window's light. It has been dusted once, recently.".
+  Kind cv_slate "the Magister's slate" is treasure worth 0 weighing 0 described "A slate in a wooden frame. On it, in a small furious hand: the Hart stands on the Gate at the turning, and the lamp lies on the Gate. At the foot, a line drawn under the notch.".
+
+  Discovery rule_known "Sennow's rule for the Reading: the rower faces the stern and the reader faces the water, and nobody looks up from the water while it is turned.".
+  Discovery reading_known "Once a year, on the night the summer turns, the Looking-Water stills and shows the sky a year ahead. Sennow rows out to read it.".
+  Discovery hartgate_known "At the turning the Hart stands over the Gate's notch, in the real sky and in the water.".
+  Discovery smoke_rumour "Ffion says that in the water the Hart's feet stand in smoke.".
+  Discovery brother_known "Tegwen Corvane's brother is the Star-Reader at the Plumb-Line. They have not spoken in forty-one years.".
+  Discovery tower_known "Idris Corvane was the Lower Tower's astronomer. His tables foretold a comet four years ago, and none came. He was made the Tower's examiner of lamps.".
+  Discovery lamp_known "The Great Lamp of Sennow Gate has forty wicks and a lens from Dun Rìerdan, and throws nine miles. It will be riveted into its cage at one in the afternoon on the day after the Turning.".
+  Discovery drover_known "Eluned Teasel's husband Aled went off the Gate road in the dark last Frost, with two mules. She wants the lamp more than anyone.".
+  Discovery plumb_known "Tegwen has kept her brother's plumb-bob on her window-sill since he left, and will lend it to carry to him.".
+  Discovery wander_story "Idris's tables foretold a returning light in the heavens four years ago. It did not come. He has not forgiven the sky, or himself.".
+  Discovery lowersky_known "In the Looking-Water, under the boat, lies the sky of a year from now: every star in its place.".
+  Discovery glare_known "In the water the Hart's feet stand in a wash of yellow light that is the Rì's lamp, lit, over the Gate. Next autumn the lamp will drown the Hart, and the tarn's sky with it.".
+  Discovery window_known "In the water the shore has its windows, a year on. Twenty-three are lit, and the sixth from the quay, Tegwen's, is dark.".
+  Discovery wanderer_known "A red star is crossing the lower sky, where no chart has one.".
+  Discovery idris_saw "Idris Corvane has looked down into the Looking-Water, and said something he has not said in forty years.".
+  Discovery bearing_known "The lamp's glare falls on the Hart: a hood of iron on the lamp's north-west quarter would keep it off the water.".
+  Discovery hood_known "Cadell Dunmarrow can cut a hood for the lamp from the same sheet, if he is told in time and told where.".
+
+  Thing lowersky "the water under the boat" at mid {
+    State unread "Under the boat the sky goes down a long way, and nobody has yet read it.".
+    State read "You have read the water. It lies under the boat as it did, patient, and does not need you.".
+    Change read "Read the water, eyes down" from unread to read when turned() "Only the tarn, now: slate-coloured, and rather cold.".
+    Wonder natural unique for aesthetic, spiritual, scientific "Not the reflection of the sky overhead but another, a year on: the stars where they will stand, the wandering lights where they will wander, and along the shore every window that will be lit.".
+  }
+  Observe mid_day at mid when not turned() "The tarn is wide here, and slate-coloured, and rather cold. The shore is a long way off, and a little higher than you expected.".
+  Observe mid_turned at mid when turned() "The boat hangs between two skies. Over you the real one, which you are not to look at; under you the other, which you are.".
+  Observe mid_lights at mid as sign when turned() and state(lowersky, unread) "Down in the water the twelve figures are laid out as on a table, and the oar-drip leaves no ripple on them.".
+  Observe mid_read_sky at mid as sign when state(lowersky, read) and turned() "Here is the Waking Bear, with the pale star in his shoulder, and the Sower, and the Swan with her neck laid on the water. No glare in the south. Not a lamp anywhere on the real shore: Sennow has put its own out.".
+  Observe mid_glare at mid as sign when state(lowersky, read) and turned() "The Hart is under the Gate's notch, as it always is. Its feet stand in a wash of yellow light, thick as smoke, and above it the best of the sky has gone to a bruise." teaches glare_known.
+  Observe mid_windows at mid as sign when state(lowersky, read) and turned() "Along the lower shore are the windows of Sennow, a year on. You count them, as Sennow counts them. Twenty-three lit, and the sixth from the quay dark." teaches window_known.
+  Observe mid_wander_bear at mid as sign when state(lowersky, read) and turned() and wander() == 1 "Over the Waking Bear's flank, where no chart has a star, a red one moves. It is slow, and it has a tail like a thought not finished." teaches wanderer_known.
+  Observe mid_wander_sower at mid as sign when state(lowersky, read) and turned() and wander() == 2 "Through the Sower's left arm, where no chart has a star, a red one moves. It is slow, and it has a tail like a thought not finished." teaches wanderer_known.
+  Observe mid_wander_fox at mid as sign when state(lowersky, read) and turned() and wander() == 3 "Between the Fox's brush and the Crown, where no chart has a star, a red one moves. It is slow, and it has a tail like a thought not finished." teaches wanderer_known.
+}
