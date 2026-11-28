@@ -11,6 +11,10 @@ describe('the feature map', () => {
     expect(pins.length).toBeGreaterThan(0);
     expect(pins.filter(p => !ids.includes(p.feature)).map(p => `${p.file}: ${p.describe}`)).toEqual([]);
     expect(FeatureMap.data().negative.unplaced).toEqual([]);
+    // A capability names only pins there are: a name left behind when its pin was renamed or retired had kept the
+    // title's capability unmet for good ("Interface › Play", retired with OR-300).
+    const named = new Set(pins.map(p => p.describe));
+    expect(caps.flatMap(c => (c.pins ?? []).filter(n => !named.has(n)).map(n => `${c.id}: ${n}`))).toEqual([]);
   });
   it('gives each feature exactly one capability its rows fall to, and each capability a feature that exists', () => {
     expect(ids.filter(id => caps.filter(c => c.feature === id && c.default).length !== 1)).toEqual([]);
