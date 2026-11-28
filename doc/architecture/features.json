@@ -114,7 +114,9 @@
    "interface/creation-phases": "creation",
    "interface/sky-drift": "creation",
    "interface/place-mark-places": "page-ui",
-   "character/calling-instrument": "creation"
+   "character/calling-instrument": "creation",
+   "world/the-undercroft": "opening",
+   "world/the-undercroft-opening": "opening"
   },
   "describes": {
    "Character › Stat checks woven into narrative moments": "talk",
@@ -1165,6 +1167,16 @@
   "OR-2290": "page-ui",
   "OR-2291": "page-ui",
   "OR-2292": "testing",
+  "OR-2310": "opening",
+  "OR-2311": "testing",
+  "OR-2312": "testing",
+  "OR-2320": "opening",
+  "OR-2321": "atlas",
+  "OR-2322": "atlas",
+  "OR-2323": "atlas",
+  "OR-2324": "talk",
+  "OR-2325": "undertakings",
+  "OR-2326": "undertakings",
   "OR-2100": "docs",
   "OR-2101": "docs",
   "OR-2102": "docs",
