@@ -154,14 +154,16 @@ export class EngineStarts {
     if (asked) { this.said('Placing its people'); }
     const drawn = performance.now();
     // An origin makes the protagonist what it says (their background, what they carry): the world's telling of them.
+    // A drawn country's far placements are held back until neared or shown, as every client begins (OR-1822).
+    const lazy = r.campaign === Creation.generated;
     const session = await PlaySession.start(origin.path, r.seed, origin.source,
-      { ...r.origin ? {} : { party: r.party }, step: this.step.bind(this, key, asked) });
+      { ...r.origin ? {} : { party: r.party }, ...lazy ? { lazy } : {}, step: this.step.bind(this, key, asked) });
     this.phases = { draw: Math.round(drawn - began), place: Math.round(performance.now() - drawn) };
     // One made ready looks once at where it begins, as the first page will: the first look at a world is 0.4 s, a
     // second 0.05 s, and looking changes nothing of the game (test/set-out-ready: the checkpoint is a cold start's).
     if (!asked) { ScreenModel.build(session.campaign); }
     // A generated world keeps what it was drawn for, so that its transcript can be replayed (see DrawnWorld).
-    return r.campaign === Creation.generated ? session.drawnFor({ party: r.party, ...at }) : session;
+    return lazy ? session.drawnFor({ party: r.party, ...at, lazy }) : session;
   }
   // Each part of the world taken in: said while it is waited for; given up if made ready for choices since changed.
   // It yields first, a turn of the worker's own loop, so that a Begin asked meanwhile is heard (an await alone does not

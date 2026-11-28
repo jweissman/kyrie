@@ -29,8 +29,9 @@ class Played {
 describe('a game in a generated world', () => {
   it('is replayed in the terminal from its transcript, to the same game', async () => {
     const session = await Played.game(), transcript = session.transcript;
+    // Its far placements held back, as every client begins a life (OR-1822): the replay draws it so again.
     expect(transcript.drawn).toEqual({ party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }],
-      origin: 'wanderer' });
+      origin: 'wanderer', lazy: true });
     expect(transcript.steps.length).toBe(3);
     expect(session.canonical()).not.toContain(process.cwd());
     const dir = mkdtempSync(join(tmpdir(), 'kyrie-replay-')), file = join(dir, 'a1.transcript.json');
