@@ -92,7 +92,7 @@ describe('the terminal\'s keys, by what is earned', () => {
   // With the engine's rail (OR-1880), the compass's G from the start, and the lenses it holds.
   it('offers the compass from the start, and a lens as the rail holds it', () => {
     const keys = (lenses: RailLens[]) => Object.keys(TerminalMenus.scene({ first: [], all: [], surfaces: [],
-      rail: { fold: 'folded', lenses, tools: ['compass', 'book'], diamond: [], unfolded: false } }).keys ?? {})
+      rail: { fold: 'folded', lenses, tools: ['compass', 'book'], diamond: [], unfolded: false, drawn: true } }).keys ?? {})
       .sort().join('');
     expect(keys([])).toBe('acgos');
     expect(keys(['look'])).toBe('acglos');

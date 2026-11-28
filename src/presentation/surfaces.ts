@@ -3,6 +3,7 @@ import type { Screen } from '../ui/screen-types';
 import type { Aspect, Keep, Lens, Lensed, Rail, RailLens, RailTool } from './glance-types';
 import { Emphasis, type Tone } from './emphasis';
 import { Indicator } from './indicator';
+import type { Offer } from './offer';
 
 // The game's own surfaces as every client shows them (compactification, the owner, 26 November): each only once the
 // company has earned it (Earned, Screen.surfaces): the rail's lenses by a perk or the end of act I; the world map, by
@@ -22,13 +23,25 @@ export class Surfaces {
   // The resting scene's rail (OR-1880, the owner, 27 November, late): the compass and the book from the start; the
   // lenses had folded behind the diamond, the compass's Go never among them; the diamond lit by what they hold, dim
   // with nothing; and the lenses unfolded once act I is over, or while the diamond is lit.
-  static rail(screen: Pick<Screen, 'surfaces' | 'party'>, lensed?: Partial<Record<Lens, Lensed>>): Rail {
+  // The diamond is drawn only where it holds a lens that would change the menu (the owner's play of 28 November,
+  // OR-2108: "We shouldn't even show the Diamond unless there are (a) lenses available and (b) lenses that change/add
+  // an action to the list"): a lens had, one of whose acts is not among the menu's four (offer: the glance's).
+  static rail(screen: Pick<Screen, 'surfaces' | 'party'>, lensed?: Partial<Record<Lens, Lensed>>, offer?: Offer): Rail {
     const lenses = Surfaces.lenses.filter(l => l !== 'go' && Surfaces.has(screen, `lens_${l}`));
     const held = new Set(lenses.flatMap(l => lensed?.[Surfaces.drawn[l]]?.aspects ?? []));
     const diamond = Surfaces.lights.filter(a => held.has(a));
     const over = Math.max(0, ...(screen.party ?? []).map(m => m.level)) >= Earned.act;
+    const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
     return { fold: 'folded', lenses, keep: Surfaces.keep, tools: Surfaces.tools(), diamond,
-      unfolded: lenses.length > 0 && (over || diamond.length > 0) };
+      unfolded: drawn && (over || diamond.length > 0), drawn };
+  }
+  // Whether a lens, turned on, would show an act the menu's four do not: any, where the four are not known.
+  static adds(lens: Lensed | undefined, offer?: Offer): boolean {
+    if (!lens) { return false; }
+    const acts = [...lens.promoted, ...lens.rest];
+    if (!offer) { return acts.length > 0; }
+    const four = new Set(offer.primary.flatMap(o => [o.choice, o.command ?? '']));
+    return acts.some(a => !four.has(a.choice) && !(a.command && four.has(a.command)));
   }
   // The diamond as every client draws it: the tones of what it holds, in the one precedence, the words for a reader,
   // and whether someone who might join is among it (an icon); the aim's gold only where the way is shown (gilded).

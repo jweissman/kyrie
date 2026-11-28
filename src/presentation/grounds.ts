@@ -39,7 +39,7 @@ export class Grounds {
     this.subjects(k, scene, acts);
     if (this.mode !== 'production') { out.push(...GroundWords.over(at, scene)); }
     if (this.mode === 'strict' && out.length) { throw this.failed(out); }
-    const rail = this.rail(k, Surfaces.rail(screen, lenses), lenses);
+    const rail = this.rail(k, Surfaces.rail(screen, lenses, offer ?? view.offer), lenses);
     return { ...view, acts, lenses, ...offer ? { offer } : {}, ...sensed.length ? { sensed } : {},
       rail, grounds, ...this.mode === 'census' && out.length ? { unjustified: out } : {} };
   }

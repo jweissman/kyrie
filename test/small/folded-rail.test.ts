@@ -3,12 +3,17 @@ import { Tiny } from '../support/tiny';
 import { Folded } from '../../web/reader/stage/folded-rail';
 import { Surfaces } from '../../src/presentation/surfaces';
 import type { Attested } from '../../src/presentation/attest';
-import type { Lensed } from '../../src/presentation/glance-types';
+import type { Lensed, Rail } from '../../src/presentation/glance-types';
+import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { ReaderApp } from '../../web/reader/reader-app';
 
 // The rail as the owner set it (27 November, late; OR-1880), refining the lenses folded at rest (OR-1084): the engine
-// says it of the resting scene, for every client (Glance.rail). The diamond always; the character's compass and book
-// from the start; the lenses had (a perk's early, all of them after act I) folded behind the diamond, which is lit by
-// what they hold and dim with nothing; and the lenses unfolded after act I, or while one of them holds something.
+// says it of the resting scene, for every client (Glance.rail). The character's compass and book from the start; the
+// lenses had (a perk's early, all of them after act I) folded behind the diamond, which is lit by what they hold and
+// dim with nothing; and the lenses unfolded after act I, or while one of them holds something. The diamond drawn only
+// with a lens had that adds a row to the menu (the owner's play of 28 November, OR-2108: Rail.drawn).
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Company party "You" of 1 at yard.`;
@@ -16,35 +21,59 @@ const wenna = (more: { level?: number; perk?: string } = {}) => ({ name: 'Wenna'
   level: 1, backgroundId: 'soldier', ...more });
 const keep = { view: 'company' as const, label: 'Your character' };
 describe('the rail', () => {
-  it('is, in act I, the diamond dim beside the compass and the book, nothing folded behind it', async () => {
+  it('is, in act I, the compass and the book, no lens had and no diamond drawn', async () => {
     const first = await Tiny.start(yard, { party: [wenna()] });
     expect(first.leaf.glance?.rail).toEqual({ fold: 'folded', lenses: [], keep, tools: ['compass', 'book'],
-      diamond: [], unfolded: false });
+      diamond: [], unfolded: false, drawn: false });
   });
   it('holds a perk\'s lens early: a keen eye has the look lens and the search, folded', async () => {
     const keen = await Tiny.start(yard, { party: [wenna({ perk: 'keen_eyed' })] });
     expect(keen.screen.surfaces).toEqual(['lens_look', 'lens_search']);
     expect(keen.leaf.glance?.rail).toMatchObject({ lenses: ['look', 'search'], diamond: [], unfolded: false });
   });
-  it('holds every lens but the compass\'s once act I is over, and stands unfolded', async () => {
+  it('holds every lens but the compass\'s once act I is over, and stands unfolded where one adds a row', async () => {
     const later = await Tiny.start(yard, { party: [wenna({ level: 4 })] });
     expect(later.leaf.glance?.rail).toMatchObject({ lenses: ['talk', 'look', 'wait', 'search'],
-      tools: ['compass', 'book'], unfolded: true });
+      tools: ['compass', 'book'] });
+    const rail = later.leaf.glance!.rail!;
+    expect(rail.unfolded).toBe(rail.drawn);
   });
   // The diamond from the folded lenses' own rows (Lensed.aspects), never the compass's; and unfolded while lit.
   it('is lit by what the folded lenses hold, and unfolds while it is', () => {
     const lensed = (...aspects: Lensed['aspects']) => ({ promoted: [], rest: [], aspects }) as Lensed;
     const screen = { surfaces: ['lens_look' as const], party: [{ level: 1 }] } as never;
-    expect(Surfaces.rail(screen, { things: lensed('knowledge', 'exploration'), places: lensed('undertaking') }))
-      .toMatchObject({ lenses: ['look'], diamond: ['knowledge'], unfolded: true });
-    expect(Surfaces.rail(screen, { things: lensed('exploration'), people: lensed('danger') }))
-      .toMatchObject({ diamond: [], unfolded: false });
+    const look = { choice: 'look:t__well', label: 'Look at the well', command: 'look(t__well)' };
+    const things = (...aspects: Lensed['aspects']) => ({ ...lensed(...aspects), rest: [look] }) as Lensed;
+    expect(Surfaces.rail(screen, { things: things('knowledge', 'exploration'), places: lensed('undertaking') }))
+      .toMatchObject({ lenses: ['look'], diamond: ['knowledge'], unfolded: true, drawn: true });
+    expect(Surfaces.rail(screen, { things: things('exploration'), people: lensed('danger') }))
+      .toMatchObject({ diamond: [], unfolded: false, drawn: true });
+  });
+  // The owner's play of 28 November (OR-2108): "We shouldn't even show the Diamond unless there are (a) lenses
+  // available and (b) lenses that change/add an action to the list."
+  it('draws the diamond only with a lens had whose acts are not all among the four', () => {
+    const look = { choice: 'look:t__well', label: 'Look at the well', command: 'look(t__well)' };
+    const things = { promoted: [], rest: [look], aspects: ['knowledge'] } as unknown as Lensed;
+    const screen = (surfaces: string[]) => ({ surfaces, party: [{ level: 1 }] }) as never;
+    const four = (...choices: string[]) => ({ primary: choices.map(choice => ({ choice, label: choice, type: 'act',
+      aspects: [], marks: [] })), rest: [] }) as never;
+    // No lens had: no diamond, whatever the scene holds.
+    expect(Surfaces.rail(screen([]), { things }, four()).drawn).toBe(false);
+    // A lens had, its one act already among the four (by its id, or by its command): it changes nothing.
+    expect(Surfaces.rail(screen(['lens_look']), { things }, four('look:t__well')).drawn).toBe(false);
+    expect(Surfaces.rail(screen(['lens_look']), { things }, four('look(t__well)')).drawn).toBe(false);
+    // A lens had with nothing in it: none.
+    expect(Surfaces.rail(screen(['lens_look']), {}, four()).drawn).toBe(false);
+    // A lens had that adds a row: drawn, and only it may unfold.
+    expect(Surfaces.rail(screen(['lens_look']), { things }, four('wait')))
+      .toMatchObject({ drawn: true, unfolded: true, diamond: ['knowledge'] });
+    expect(Surfaces.rail(screen(['lens_look']), { things }, four('look:t__well')).unfolded).toBe(false);
   });
 });
 describe('the diamond', () => {
   it('is filled with the tones of what it holds, one or a still gradient, and none without', () => {
     const fill = (...diamond: Lensed['aspects']) => Folded.fill(Surfaces.diamond({ fold: 'folded', lenses: ['look'],
-      tools: [], diamond, unfolded: false }).tones);
+      tools: [], diamond, unfolded: false, drawn: true }).tones);
     expect(fill()).toBeUndefined();
     expect(fill('companionship')).toBeUndefined();
     expect(fill('knowledge')).toBe('var(--tone-blue)');
@@ -56,5 +85,29 @@ describe('the diamond', () => {
     expect(Folded.glint([mark()])).toBeUndefined();
     expect(Folded.glint([mark('gold'), mark('blue'), mark('gold')]))
       .toBe('linear-gradient(135deg in oklab, var(--tone-gold), var(--tone-blue))');
+  });
+});
+describe('the rail\'s marks on the page', () => {
+  const app = (rail: Partial<Rail>) => ({ state: { options: { guide: 'shown' }, frame: { screen: { place: { id: 'p' } },
+    leaf: { glance: { rail: { fold: 'folded', lenses: ['look'], tools: ['compass', 'book'], diamond: [],
+      unfolded: false, drawn: true, ...rail } } } } } }) as unknown as ReaderApp;
+  const mark = (rail: Partial<Rail>) => renderToStaticMarkup(createElement(Folded.Mark,
+    { app: app(rail), open: false }));
+  it('draws the diamond only where the engine says (Rail.drawn), lit only with a pip in it', () => {
+    expect(mark({ drawn: false })).toBe('');
+    expect(mark({ drawn: true })).toContain('lenses-mark dim');
+    expect(mark({ drawn: true, diamond: ['knowledge'] })).toContain('lenses-mark glinting');
+  });
+  // The owner's play of 28 November (OR-2108): "Rail items with no active pips … shouldn't have an on-hover action
+  // that highlights them."
+  it('gives a hover only to a mark with an active pip', () => {
+    const css = ['web/reader/rest.css', 'web/reader/row.css', 'web/reader/frame.css']
+      .map(f => readFileSync(f, 'utf8')).join('\n');
+    const hovers = [...css.matchAll(/([^{}]*\.rail-mark[^{}]*):hover[^{}]*\{/g)].map(m => m[0]);
+    expect(hovers.length).toBeGreaterThan(0);
+    for (const h of hovers) {
+      const each = h.split(',').filter(x => x.includes('.rail-mark') && x.includes(':hover'));
+      for (const x of each) { expect(x).toMatch(/\.rail-mark:is\(\.lit, \.glinting, :has\(/); }
+    }
   });
 });

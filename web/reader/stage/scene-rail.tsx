@@ -37,7 +37,7 @@ export class SceneRail {
     // lenses had folded behind it, unfolded where the engine says so or where it is taken up; the compass and the book
     // beside it. Folded, the strip cannot be pressed: the diamond alone is. With no hint (a frame made without one),
     // every lens stands, Go among them.
-    const rail = app.state.frame?.leaf.glance?.rail, open = !!rail && Folded.open(app);
+    const rail = app.state.frame?.leaf.glance?.rail, open = !!rail && Folded.open(app), folds = !!rail && rail.drawn;
     const lenses = <>
         {Surfaces.lens(rail, 'talk') && <SceneRail.Talk app={app} />}
         {/* With the hint, Go is the compass's (SceneRail.Compass), never a second mark beside it. */}
@@ -56,14 +56,15 @@ export class SceneRail {
           disabled={!search} aria-label={search ? 'Search: look closely' : 'Search: nothing here to search'}
           onClick={() => app.explore('look')}><Glyphs.View id="search" className="rail-glyph" /></button>}
         {/* The world map, a tool beyond the compass, folded with the lenses once a map of the land is carried. */}
-        {rail && <SceneRail.MapMark app={app} />}
+        {rail?.drawn && <SceneRail.MapMark app={app} />}
     </>;
     return (
       <nav {...PageFrame.slot('rail')} className={`scene-rail${open ? ' unfolded' : ''}`}
         {...rail ? { 'data-fold': 'folded' } : {}} aria-label="The lenses, the compass and your book">
-        {rail ? <><div className="lenses-fold" id="lenses-fold" role="group" aria-label="The lenses">{lenses}</div>
-          <Folded.Mark app={app} open={open} /></> : lenses}
-        <span className="rail-gap" aria-hidden="true" />
+        {/* The diamond and the lenses behind it only where a lens adds a row to the menu (Rail.drawn, OR-2108). */}
+        {folds ? <><div className="lenses-fold" id="lenses-fold" role="group" aria-label="The lenses">{lenses}</div>
+          <Folded.Mark app={app} open={open} /></> : rail ? null : lenses}
+        {(!rail || folds) && <span className="rail-gap" aria-hidden="true" />}
         <SceneRail.Books app={app} />
       </nav>
     );
@@ -101,7 +102,8 @@ export class SceneRail {
       {onMap ? <SceneRail.MapMark app={app} onMap /> : Surfaces.tool(rail, 'compass') ? <SceneRail.Compass app={app} />
         : null}
       {/* Without the engine's rail (the map, a thing looked at), the map's own mark beside the compass, once earned. */}
-      {!onMap && !rail && <SceneRail.MapMark app={app} />}
+      {/* So where the diamond is not drawn (OR-2108). */}
+      {!onMap && (!rail || !rail.drawn) && <SceneRail.MapMark app={app} />}
       {!Surfaces.tool(rail, 'book') ? null : journal ? <button type="button" className="rail-mark"
         data-action="book" aria-label="Your book" onClick={() => app.show(SceneRail.book(app))}>
         <Glyphs.View id="the_book" className="rail-glyph" /><News.Pip app={app} /></button> : <SceneRail.Keep app={app} />}

@@ -52,7 +52,8 @@
   > .row-mark {
   opacity: var(--cond-afar); }
 :is(.wf-row, .rail-mark, .place-mark, .lens-tile)[data-condition="idle"] { opacity: var(--cond-idle); }
-:is(.wf-row, .rail-mark)[data-condition="idle"]:is(:hover, :focus-visible) { opacity: var(--cond-idle-lit); }
+.wf-row[data-condition="idle"]:is(:hover, :focus-visible), .rail-mark[data-condition="idle"]:focus-visible {
+  opacity: var(--cond-idle-lit); }
 :root .talk .replies [data-condition="spent"] .choice-row.choice-row { color: var(--dim); }
 
 /* An emblem beside a row's words (a people's, a calling's, a school's, a spell's school: OR-92), small, in ink: the
