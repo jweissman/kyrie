@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { PlayTool } from '../../src/cli/play-tool';
+import { LastReading } from '../last-reading';
 import { Runner } from '../../src/cli/runner';
 import { CampaignTick } from '../../src/campaign/campaign-tick';
 import { KeptGroundings } from '../../src/campaign/kept-groundings';
@@ -15,7 +16,7 @@ import { GoldenWalk } from '../../test/support/golden-walk';
 // (RuleHolds.still); how many schema groundings were asked again, and how many of those gave nothing. And what woke
 // each, by the keys (KeyedReads) written since it was filed (ReadDependents.why). Counts, not times: the work done is
 // the evidence on a loaded machine, the times the experience gate's (scripts/quality/walk-timings.ts).
-//   bun scripts/performance/reads-census.ts [--top=N]
+//   bun scripts/performance/reads-census.ts [--top=N]   (its counts kept in reads-census.last.json)
 type Fn = (...a: unknown[]) => unknown;
 interface Tally { asked: number; held: number; ms: number }
 interface Asked { held: boolean; ms: number; woke: string[] }
@@ -115,6 +116,11 @@ export class ReadsCensus {
     this.table('Schema', this.schemas, this.schemaWakes, top);
     console.log(`READS-CENSUS ${JSON.stringify(c)}`);
   }
+  // The counts kept beside the script (LastReading), for the stats page.
+  static keep(turns: number): void {
+    LastReading.keep(import.meta.path, 'The rules solved and groundings asked again over the golden walk, counted: '
+      + 'bun scripts/performance/reads-census.ts', { turns, ...this.counts() });
+  }
   private static total(by: Map<string, number>): number { return [...by.values()].reduce((a, b) => a + b, 0); }
   private static table(what: string, map: Map<string, Tally>, wakes: Map<string, Map<string, number>>, top: number) {
     console.log(`| ${what} | Asked | Gave some | ms |\n|---|---:|---:|---:|`);
@@ -132,5 +138,7 @@ export class ReadsCensus {
 if (import.meta.main) {
   const top = Number(process.argv.find(a => a.startsWith('--top='))?.slice(6) ?? 15);
   ReadsCensus.install();
-  ReadsCensus.report(await ReadsCensus.walk(), top);
+  const turns = await ReadsCensus.walk();
+  ReadsCensus.report(turns, top);
+  ReadsCensus.keep(turns);
 }
