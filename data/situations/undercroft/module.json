@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "about": "Shut in under the shrine (OR-2320; doc/design/direction-2026-11-28-openings.md): the first opening. A storm brings the shrine's roof down across the trapdoor of its undercroft; the company begins below in the dark, with five things one for each Atlas promise (a rat, the bread, words on the wall, the pinned trapdoor, the broken orrery) and a companion, and goes out by the old way through the far wall into the barrow, where a fight pays and gives the gear's mark, and the gear set back in the orrery teaches astronomy and shows what is coming back among the stars. Staged at the undercroft (Stage … of undercroft at <place> { above bound to <place>. deep bound to <place>. further bound to <place>. keeper bound to <person>. companion bound to <person>. }), its tables drawing by the country's terrain.",
+  "unclocked": "a confinement, not a race: the pinned trapdoor holds the company until it finds the old way, and nothing below grows worse for its waiting",
+  "source": "situation.kyr",
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "cellar",
+    "above",
+    "deep",
+    "further",
+    "keeper",
+    "fellow"
+  ],
+  "at": "cellar",
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "cellar": {
+      "type": "place"
+    },
+    "above": {
+      "type": "place"
+    },
+    "deep": {
+      "type": "place"
+    },
+    "further": {
+      "type": "place"
+    },
+    "keeper": {
+      "type": "group"
+    },
+    "fellow": {
+      "type": "group"
+    }
+  },
+  "exports": {
+    "turning": "orrery",
+    "out": "way_found",
+    "mark": "gear_mark"
+  },
+  "generation": {
+    "type": "undercroft",
+    "context": {
+      "terrain": "forest",
+      "ancestry": "human"
+    },
+    "tables": "tables.json",
+    "templates": "templates.json"
+  }
+}

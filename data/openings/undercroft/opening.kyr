@@ -1,0 +1,24 @@
+Module undercroft "Under the shrine" {
+  Description "A life that begins in the dark under the shrine at {town}: the storm has brought its roof down across the trapdoor of the undercroft, with you and the shrine's novice below. The old way the dead were carried runs from its far wall into the barrow under the old woods.".
+  Entity party: group "You".
+  // The reference country's binding of the undercroft (data/situations/undercroft, OR-2320): the undercroft is the
+  // opening's own room under the town's shrine; above is the shrine, its keeper the shrine's priest; the old way
+  // through its far wall comes out in the barrow's long passage, and the rats' runs go on out to its forecourt.
+  Place cellar "The undercroft" is room.
+  Place shrine "The shrine" is room.
+  Place passage "Where the old way comes out" is room.
+  Place forecourt "The way into the deep" is room.
+  Entity keeper: group "The shrine's keeper".
+  // The shrine's novice, the younger of its two, shut in below with you: heard in the dark, seen by the light.
+  Person novice "Brother {handhe}" nowhere {
+    Role "the shrine's novice, sent down with you for lamp-oil". Pronouns he. Peaceable. Ancestry human. Calling monk.
+    Joins "'Stay close,' you say, and {handhe} lets out a breath. 'I was going to say that to you,' he says.".
+  }
+  Stage storm_night "the night the shrine's roof came down" of undercroft at cellar {
+    above bound to shrine.
+    deep bound to passage.
+    further bound to forecourt.
+    keeper bound to keeper.
+    fellow bound to novice.
+  }
+}

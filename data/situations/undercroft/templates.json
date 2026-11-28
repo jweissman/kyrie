@@ -1,0 +1,23 @@
+{
+  "undercroft": {
+    "__no_id": true,
+    "terrain": "forest",
+    "ancestry": "human",
+    "name": "Shut in under the shrine",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(undercroft_labels)"
+  },
+  "undercroft_labels": {
+    "__no_id": true,
+    "storm": "=lookup(undercroftStorm, #terrain)",
+    "coin": "=lookup(undercroftCoin, #terrain)",
+    "orrery": "=lookup(undercroftOrrery, #terrain)",
+    "gear": "=lookup(undercroftGear, #terrain)",
+    "star": "=lookup(undercroftStar, #terrain)"
+  }
+}

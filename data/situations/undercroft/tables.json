@@ -1,0 +1,135 @@
+{
+ "undercroftStorm": {
+  "about": "Shut in under the shrine's draws by the country's terrain (#terrain): the storm that brought the roof down, the coin fallen through the boards, the orrery and its gear, and what its rings show coming back.",
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the storm off the fen",
+    "the gale off the salt-marsh"
+   ],
+   "hills": [
+    "the storm",
+    "the gale off the tops"
+   ],
+   "mountain": [
+    "the snow-storm",
+    "the storm off the pass"
+   ],
+   "forest": [
+    "the storm",
+    "the gale"
+   ],
+   "frost": [
+    "the blizzard",
+    "the ice-storm"
+   ],
+   "desert": [
+    "the sandstorm",
+    "the dust-storm"
+   ]
+  }
+ },
+ "undercroftCoin": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "an offering-coin",
+    "a silver eel-penny"
+   ],
+   "hills": [
+    "an offering-coin",
+    "a shepherd's silver penny"
+   ],
+   "mountain": [
+    "an offering-coin",
+    "a silver pass-penny"
+   ],
+   "forest": [
+    "an offering-coin",
+    "a silver penny"
+   ],
+   "frost": [
+    "an offering-coin",
+    "a silver sledge-penny"
+   ],
+   "desert": [
+    "an offering-coin",
+    "a silver well-penny"
+   ]
+  }
+ },
+ "undercroftOrrery": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the shrine's orrery",
+    "the shrine's tide-orrery"
+   ],
+   "hills": [
+    "the shrine's orrery",
+    "the shrine's star-wheel"
+   ],
+   "mountain": [
+    "the shrine's orrery",
+    "the shrine's sky-wheel"
+   ],
+   "forest": [
+    "the shrine's orrery"
+   ],
+   "frost": [
+    "the shrine's orrery",
+    "the shrine's night-wheel"
+   ],
+   "desert": [
+    "the shrine's orrery",
+    "the shrine's star-wheel"
+   ]
+  }
+ },
+ "undercroftGear": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the orrery's brass gear"
+   ],
+   "hills": [
+    "the orrery's brass gear"
+   ],
+   "mountain": [
+    "the orrery's brass gear"
+   ],
+   "forest": [
+    "the orrery's brass gear"
+   ],
+   "frost": [
+    "the orrery's brass gear"
+   ],
+   "desert": [
+    "the orrery's brass gear"
+   ]
+  }
+ },
+ "undercroftStar": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the Wandering Star"
+   ],
+   "hills": [
+    "the Wandering Star"
+   ],
+   "mountain": [
+    "the Wandering Star"
+   ],
+   "forest": [
+    "the Wandering Star"
+   ],
+   "frost": [
+    "the Wandering Star"
+   ],
+   "desert": [
+    "the Wandering Star"
+   ]
+  }
+ }
+}
