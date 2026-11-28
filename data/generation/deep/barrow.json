@@ -325,6 +325,9 @@
     "lore": "Under each boss is a count in the makers' letters. In that count: {first}, then {second}, then {third}.",
     "loreno": "The marks under the bosses are worn. You cannot make the count out.",
     "forcelabel": "Break the chest's lid off by main force",
-    "force": "It takes an hour, and the lid comes off in two pieces. What the chest held is crushed under it."
+    "force": "It takes an hour, and the lid comes off in two pieces. What the chest held is crushed under it.",
+    "picklabel": "Feel behind the bosses for the catch",
+    "pick": "Behind the third boss your fingers find the catch the order would have turned. You turn it yourself, and the lid swings up on its pivot.",
+    "pickno": "The catch is there behind the bosses, but it will not turn for you. Every boss springs back up with a crack that goes down the halls."
   }
 }

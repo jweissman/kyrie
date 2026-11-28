@@ -345,6 +345,9 @@
     "lore": "Each disc carries a month in the Wardens' count: {first}, then {second}, then {third}.",
     "loreno": "The months on the discs are worn smooth. You cannot read them.",
     "forcelabel": "Break the stone box open",
-    "force": "It takes an hour to crack the lid. It falls in, and what was inside is broken."
+    "force": "It takes an hour to crack the lid. It falls in, and what was inside is broken.",
+    "picklabel": "Feel behind the discs for the catch",
+    "pick": "Behind the discs the catch is a stone pin, worn smooth. You ease it back, and the lid lifts.",
+    "pickno": "The pin will not move for you. The discs spin back with a grinding the water carries away down the channels."
   }
 }

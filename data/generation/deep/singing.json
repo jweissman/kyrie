@@ -308,6 +308,9 @@
     "lore": "Each key is marked with its place in a song: {first}, then {second}, then {third}.",
     "loreno": "The marks on the keys are too small and worn to read.",
     "forcelabel": "Break the cantors' chest open",
-    "force": "It takes an hour to split the chest. What was inside is broken with it."
+    "force": "It takes an hour to split the chest. What was inside is broken with it.",
+    "picklabel": "Feel under the bone keys for the catch",
+    "pick": "Under the keys the catch is a peg of bone. You work it free, and the lid comes up.",
+    "pickno": "The peg will not come for you. The keys snap back up with a note that goes on sounding down the halls."
   }
 }

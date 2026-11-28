@@ -1061,6 +1061,9 @@
     "lore": "Each stamp has a shift's number cut beside it in the Delvers' count: {first}, then {second}, then {third}.",
     "loreno": "The numbers by the stamps are rusted over. You cannot read them.",
     "forcelabel": "Prise the strong-box open by main force",
-    "force": "It takes an hour of prising and the hammer of your boots. The lid tears open, and what was inside is broken."
+    "force": "It takes an hour of prising and the hammer of your boots. The lid tears open, and what was inside is broken.",
+    "picklabel": "Work the strong-box's catch from under the stamps",
+    "pick": "Under the stamps the catch is a plain iron tongue. You work it back, and the lid comes up without a sound.",
+    "pickno": "The tongue will not go back for you. The stamps jump up with a clang that rings down the workings."
   }
 }

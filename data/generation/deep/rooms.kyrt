@@ -12,6 +12,18 @@
     State sealed closed "A casket of grey stone stands against the wall, its lid one piece with it. Words are cut across the lid in the old script, and under them, scratched in a later hand: '{question}' Below is a row of {row}, each with a hollow beside it for a finger.".
     State open "The casket's lid has turned on a pivot you could not see, and stands open.".
   }
+  // A hand for locks feels out the catch the right word works and turns it without a word (the owner, 28 November: a
+  // thief's locks come up in the first hour): one try, a while, and it may not come; missed, the casket breathes.
+  Relation {id}_picked().
+  Action {id}_pick(actor: group) "Feel along the casket's lid for the catch" {
+    Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor) and capable(actor, lockwork) and not {id}_picked().
+    Time 2.
+    Resolve check(actor, lockwork, dc_fair).
+    On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
+    On failure { Assert {id}_picked(). Assert strikes({id}_cold, actor). }
+    Result "Under the lip of the lid your fingers find a catch no word was needed for. It turns over, and the lid swings up on its pivot.".
+    Otherwise "The catch is there, under the lip, but it will not turn for you. The casket breathes out cold as a well in winter. Its lid stays shut.".
+  }
 --- right
   // A word on the casket, the right one: {n} its place in the row, {word} the word, {unit} "letter" or "word".
   Action {id}_word{n}(actor: group) "Press the {unit} “{word}” on the casket" {
@@ -133,6 +145,18 @@
     Time 6.
     On success { Retract state({id}, sealed). Assert state({id}, open). Retract inside({id}_gift, {id}). }
     Result "{force}".
+  }
+  // A hand for locks works the catch the marks turn, without the order (the owner, 28 November: a thief's locks come
+  // up in the first hour): one try, a while, and it may not come; missed, every mark springs back, and is heard.
+  Relation {id}_picked().
+  Action {id}_pick(actor: group, site: place) "{picklabel}" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {room}) and state({id}, sealed) and capable(actor, lockwork) and not {id}_picked().
+    Time 2.
+    Resolve check(actor, lockwork, dc_fair).
+    On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
+    On failure { Assert {id}_picked(). Set {id}_n({id}) to 0. }
+    Result "{pick}".
+    Otherwise "{pickno}".
   }
 --- orderright
   // A mark, pressed: one act a mark, whatever has gone before it, so that the act a mark is pressed by is the same
