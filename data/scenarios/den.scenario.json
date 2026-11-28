@@ -36,5 +36,6 @@
         "tavern"
       ]
     }
-  ]
+  ],
+  "lazy": true
 }
