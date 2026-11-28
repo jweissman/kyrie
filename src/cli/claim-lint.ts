@@ -1,5 +1,4 @@
-import type { Module, Operator, Predicate } from '../lang/module';
-import { Consequence } from '../lang/consequence';
+import { Consequence, type Module, type Operator, type Predicate } from '../lang';
 import type { CampaignLint } from './campaign-lint';
 import { LintSource } from './lint-source';
 
