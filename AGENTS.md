@@ -93,7 +93,7 @@ this help the player forget the interface and become interested in what happens 
 
   Colour belongs to indicators; action text is neutral. Every selectable row has a nonempty, intelligible label.
 - **Layers,** each importing only from those below:
-  - Kyr the language (src/lang);
+  - Kyr the language (packages/kyr-lang);
   - the runtime (campaign, rules);
   - a generic player that knows no setting (session, presentation, creation);
   - setting modules (Westernesse canon, world, data; Tethys).

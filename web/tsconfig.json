@@ -1,6 +1,6 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": { "lib": ["ESNext", "DOM", "DOM.Iterable"] },
-  "include": ["./**/*.ts", "./**/*.tsx", "../src/lang/ohm.d.ts"],
+  "include": ["./**/*.ts", "./**/*.tsx", "../packages/kyr-lang/src/ohm.d.ts"],
   "exclude": []
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-// The world first: Kyr's entry (src/lang/index) cannot be the first of the language loaded, which the light's parts,
-// reading through the knowledge door, would make it (OR-952).
+// The world first: Kyr's entry (packages/kyr-lang/src/index) cannot be the first of the language loaded, which the
+// light's parts, reading through the knowledge door, would make it (OR-952).
 import { Tiny } from '../support/tiny';
 import { CompanyLight } from '../../src/presentation/company-light';
 

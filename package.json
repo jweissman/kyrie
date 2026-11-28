@@ -3,6 +3,7 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "workspaces": ["packages/*"],
   "devDependencies": {
     "@eslint/js": "9.39.5",
     "@stylistic/eslint-plugin": "5.10.0",
@@ -21,6 +22,7 @@
   "dependencies": {
     "deem": "git+https://github.com:443/jweissman/deem.git#0327e1111e8db782a2857b27e3852e3f70f5ad51",
     "eslint": "^10.13.0",
+    "kyr-lang": "workspace:*",
     "languages": "git+https://github.com:443/jweissman/languages.git#f0456fab886d5e0f3f5d4776178d700452b9ceb6",
     "ohm-js": "^17.5.0",
     "react": "19.2.0",

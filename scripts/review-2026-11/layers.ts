@@ -58,7 +58,7 @@ if (asked) {
   process.exit(0);
 }
 // The layering the review proposes, lowest first: a layer may import only those below it.
-const rank: Record<string, number> = { 'src/lang': 0, 'src/information': 0, 'src/(root)': 1, 'src/canon': 1,
+const rank: Record<string, number> = { 'packages/kyr-lang/src': 0, 'src/information': 0, 'src/(root)': 1, 'src/canon': 1,
   'src/rules': 1, 'data': 1, 'src/campaign': 2, 'src/session': 3, 'src/world': 3, 'src/narrative': 4,
   'src/presentation': 4, 'src/paintings': 4, 'src/ui': 4, 'src/autoplay': 5, 'src/cli': 5, 'src/handbook': 5,
   'src/registry': 5, 'web/engine': 5, 'web/reader': 6, 'web/compositions': 6, 'web': 5 };

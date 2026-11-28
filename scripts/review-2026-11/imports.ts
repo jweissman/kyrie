@@ -3,7 +3,7 @@
 // `bun build <entry> --target=bun --metafile=<file>` writes. Files and bytes by layer; the data files imported at
 // module load (JSON bundled into the code, read whether or not the caller needs them); the packages left external;
 // and the shortest chain of imports from the entry to each layer it ought not to need.
-//   bun build src/lang/module-parser.ts --target=bun --metafile=/tmp/m.json --outdir=/tmp/out
+//   bun build packages/kyr-lang/src/module-parser.ts --target=bun --metafile=/tmp/m.json --outdir=/tmp/out
 //   bun scripts/review-2026-11/imports.ts /tmp/m.json [entry]
 import { readFileSync } from 'node:fs';
 

@@ -1,5 +1,5 @@
 // A light reading of Kyr's text for the modernity census (scripts/kyr-modern.ts): the declarations that may latch,
-// read where they are written, so that a conversion can rewrite them in place. Not the parser (src/lang): a template
+// read where they are written, so that a conversion can rewrite them in place. Not the parser (kyr-lang): a template
 // (.kyrt) does not parse until it is filled, and the census reads both alike. Comments and the words of strings are
 // blanked and a template's placeholders made names of the same length ({s} is _s_), so every offset is the source's.
 export interface Span { from: number; to: number }

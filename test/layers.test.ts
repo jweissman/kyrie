@@ -20,12 +20,15 @@ class Layers {
   ];
   static crossings(): string[] {
     const out: string[] = [], imports = /^import\s+(?!type\b)[^;]*?from\s+'(\.[^']+)'/gm;
-    for (const file of new Bun.Glob('**/*.ts').scanSync('src')) {
-      const layer = file.split('/')[0]!, barred = this.forbidden[layer];
-      if (!barred) { continue; }
-      for (const m of readFileSync(join('src', file), 'utf8').matchAll(imports)) {
-        const target = relative('src', normalize(join('src', dirname(file), m[1]!)));
-        if (barred.includes(target.split('/')[0]!)) { out.push(`${file} -> ${target}`); }
+    // The language in its package (packages/kyr-lang), each of its files of the layer lang.
+    for (const [root, unit] of [['src', undefined], ['packages/kyr-lang/src', 'lang']] as const) {
+      for (const file of new Bun.Glob('**/*.ts').scanSync(root)) {
+        const layer = unit ?? file.split('/')[0]!, barred = this.forbidden[layer];
+        if (!barred) { continue; }
+        for (const m of readFileSync(join(root, file), 'utf8').matchAll(imports)) {
+          const target = relative('src', normalize(join(root, dirname(file), m[1]!)));
+          if (barred.includes(target.split('/')[0]!)) { out.push(`${file} -> ${target}`); }
+        }
       }
     }
     return out.sort();

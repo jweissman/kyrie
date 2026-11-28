@@ -20,7 +20,7 @@ export class KyrVerify {
   private static parser?: Parser;
   static async language(): Promise<Parser> {
     if (!this.parser) {
-      const places = ['kyr-lang', new URL('../../src/lang/index.ts', import.meta.url).href];
+      const places = ['kyr-lang', new URL('../../packages/kyr-lang/src/index.ts', import.meta.url).href];
       for (const place of places) {
         try { this.parser = ((await import(place)) as { ModuleParser: Parser }).ModuleParser; break; }
         catch { continue; }

@@ -18,9 +18,9 @@ export class LoadScales {
   static readonly names = ['kernel', 'rules', 'tiny', 'scenario', 'region', 'full'] as const;
   // What each scale imports, for its import to be measured apart from its run.
   static readonly modules: Record<string, string[]> = {
-    kernel: ['../src/lang/module-parser', '../src/lang/module-compiler', '../src/campaign/action-schemas',
-      '../src/lang/world'],
-    rules: ['../src/lang/module-parser'], region: ['../src/world/world-assembler'],
+    kernel: ['../packages/kyr-lang/src/module-parser', '../packages/kyr-lang/src/module-compiler', '../src/campaign/action-schemas',
+      '../packages/kyr-lang/src/world'],
+    rules: ['../packages/kyr-lang/src/module-parser'], region: ['../src/world/world-assembler'],
     tiny: ['../src/campaign/single-module', '../src/session/play-session', '../src/ui/screen-model',
       '../src/presentation/narrator'],
     scenario: ['../src/campaign/node-bundle-source', '../src/session/play-session', '../src/ui/screen-model',

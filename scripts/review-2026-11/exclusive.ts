@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 // The architecture review of November 2026: what asserting into an exclusive relation costs as the relation grows.
-// World.change (src/lang/world.ts) copies every fact of an exclusive relation into an array and scans it on each
-// assert, to retract the one with the same leading arguments; so filling one (a world's initial `at`, thousands of
-// facts) is quadratic. N things each put at a place, N doubling, one apply each.
+// World.change (packages/kyr-lang/src/world.ts) copies every fact of an exclusive relation into an array and scans it
+// on each assert, to retract the one with the same leading arguments; so filling one (a world's initial `at`, thousands
+// of facts) is quadratic. N things each put at a place, N doubling, one apply each.
 //   bun scripts/review-2026-11/exclusive.ts
 import { World, type Change, type Module } from 'kyr-lang';
 

@@ -16,7 +16,7 @@ import { ModuleBundle } from '../../src/campaign/module-bundle';
 
 interface Hit { file: string; line: number; text: string }
 class Hardcoded {
-  static readonly layers = ['src/lang', 'src/canon', 'src/rules', 'src/campaign', 'src/world', 'src/session',
+  static readonly layers = ['packages/kyr-lang/src', 'src/canon', 'src/rules', 'src/campaign', 'src/world', 'src/session',
     'src/presentation', 'src/narrative', 'src/ui', 'src/cli', 'src/(root)', 'src/other', 'web/engine', 'web/reader',
     'web/other'];
   // Ids too generic to tell from ordinary words in code are left out ('at', 'name', 'fire' would count everything).

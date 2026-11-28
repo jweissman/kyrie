@@ -1,4 +1,4 @@
-import { type Module, TextHash } from 'kyr-lang';
+import { TextHash, type Module, type ParseStorage } from 'kyr-lang';
 import { BuildStamp } from '../../src/session/build-stamp';
 
 // Parsed Kyr kept in the browser between visits, as a process with a file system keeps it on disk (ParseStore): a new
@@ -10,7 +10,7 @@ import { BuildStamp } from '../../src/session/build-stamp';
 // when each was last used is kept beside them: past a budget, those least lately used are let go as the engine starts,
 // a country left behind before the rules every game reads (three countries begun had kept 372 parses, 33 MB, all
 // read in at every start: the owner's iPad, 11 November). It is a cache: nothing kept here is a game.
-export class ParseKeep {
+export class ParseKeep implements ParseStorage {
   static readonly database = 'kyrie-parse';
   static readonly most = 240;
   private static readonly touchedKey = '\u0001touched';

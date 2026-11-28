@@ -72,7 +72,7 @@ a generated country draws for wonders and traps, the voice tables for barks.
 | rule | rule.formula | 8 | 8 | 0 | 0 | 0 | src/expressions.ts | every roll | `test/effects.test.ts` `test/deem-cli.test.ts` |
 | rule | rule.saveKind | 15 | 15 | 0 | 0 | 0 | data/catalog/vocabulary.json#saveKinds | every save | `test/effects.test.ts` |
 | rule | rule.statusModifier | 149 | 149 | 0 | 0 | 0 | src/effects.ts (Modifiers), data/sources/orsino/kyr-support.json | conditions, traits, equipment | `test/effects.test.ts` `test/orsino-registry.test.ts` |
-| rule | rule.targetKind | 9 | 9 | 0 | 0 | 0 | src/lang/parse.ts (targets) | every effect | `test/effects.test.ts` |
+| rule | rule.targetKind | 9 | 9 | 0 | 0 | 0 | packages/kyr-lang/src/parse.ts (targets) | every effect | `test/effects.test.ts` |
 | world | climate | 9 | 9 | 0 | 0 | 0 | data/generation/tables/weather.json#climateWeather | a region's weather, by watch (src/world/region-weather.ts) | `test/variants.test.ts` |
 | world | deity | 15 | 0 | 15 | 0 | 0 | data/catalog/religion.json | a region's faith and shrines (src/world/region-faith.ts) | `test/devotion.test.ts` |
 | world | deityDraft | 14 | 0 | 0 | 14 | 0 | data/generation/tables/names.json#deityName | none | — |

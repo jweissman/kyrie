@@ -65,7 +65,7 @@ export class FeatureMap {
     return [...new Set(f.paths.map(p => this.layer(p)))].sort();
   }
   static layer(p: string): string {
-    return /^src\/lang\b/.test(p) ? 'language' : /^src\/(campaign|rules)\b/.test(p) ? 'runtime'
+    return /^packages\/kyr-lang\b/.test(p) ? 'language' : /^src\/(campaign|rules)\b/.test(p) ? 'runtime'
       : /^(src\/(world|canon|imbar)|data)\b/.test(p) ? 'setting'
         : /^(src\/(session|presentation|creation|ui|narrative|paintings)|web)\b/.test(p) ? 'player'
           : /^(test|scripts|bin|doc)\b/.test(p) ? 'instruments' : 'other';

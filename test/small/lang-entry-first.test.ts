@@ -6,7 +6,7 @@ import { describe, expect, it } from 'bun:test';
 // a process of its own, as the push lane shares one module cache across its files.
 describe("Kyr's entry, loaded first", () => {
   it('parses a module with nothing of the runtime loaded before it', () => {
-    const run = Bun.spawnSync(['bun', '-e', `const { ModuleParser } = await import('${process.cwd()}/src/lang');
+    const run = Bun.spawnSync(['bun', '-e', `const { ModuleParser } = await import('kyr-lang');
       console.log(ModuleParser.parse('Module m "M" { }').id);`]);
     expect([run.exitCode, run.stdout.toString().trim()]).toEqual([0, 'm']);
   });

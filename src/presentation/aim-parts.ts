@@ -1,6 +1,6 @@
-// Layer: the generic player (presentation). Reads the language's types through src/lang only (its values come in by
-// the caller, so that no import of the language's is added within the folders' cycle); knows no setting. An aim's
-// parts as the Notes tell them (OR-468).
+// Layer: the generic player (presentation). Reads the language's types through packages/kyr-lang/src only (its values
+// come in by the caller, so that no import of the language's is added within the folders' cycle); knows no setting. An
+// aim's parts as the Notes tell them (OR-468).
 import type { Campaign } from '../campaign/campaign';
 import type { Objective, Predicate } from 'kyr-lang';
 

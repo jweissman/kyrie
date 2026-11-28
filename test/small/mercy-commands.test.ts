@@ -3,7 +3,7 @@ import { MercyCommands } from 'kyr-lang';
 import { MercyCensus } from '../../scripts/mercy-census';
 
 // The command language, Mercy's first spike (OR-2157; doc/design/direction-2026-11-28-two-kyrs.md): a command any
-// client sends is a Mercy expression (src/lang/Mercy.ohm, on World Kyr), read as a value with parts and printed back as
+// client sends is a Mercy expression (Mercy.ohm, on World Kyr), read as a value with parts and printed back as
 // it was sent. Each shape the clients send, read into its parts; every act the warrior's golden walk and the cold
 // plays' kept lines sent, read and printed back unchanged (what the engine offers along the walk: test/mercy-census).
 describe('a command as Mercy reads it', () => {

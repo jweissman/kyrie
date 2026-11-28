@@ -1,8 +1,7 @@
-// Kyr's public surface (the platform's first package, kyr-lang: platform-separation.md, stage 1): what code outside
-// the language may import, one entry, so that the language's own files can move and change behind it. Everything the
-// rest of Kyrie used of src/lang on 24 November, but the parse store (node's file system: the runtime's adapter, so
-// that this surface is the same in a browser and a process). New code imports from here; deep imports into
-// src/lang/ only fall (test/small/lang-entry).
+// Kyr's public surface, the package kyr-lang's one entry (platform-separation.md, stage 2; its README.md):
+// what code outside the language may import, so that the language's own files can move and change behind it. The
+// package's exports name this file alone; test/small/lang-entry fails on an import of a file within it. Its one port
+// to a process is the parse store (ParseStorage), which a composition root fills: the package touches no file system.
 export * from './action-parts';
 export * from './bringing';
 export * from './candidates';

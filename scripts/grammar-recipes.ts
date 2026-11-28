@@ -1,14 +1,14 @@
 #!/usr/bin/env bun
-// The Kyr grammars kept as ohm's recipes (src/lang/*.recipe.json), for the parser to load rather than compile from
-// their source in every process: compiling Kyr.ohm and Abilities.ohm had been 0.22 s of every worker's, every
-// command's and the page's start, and a recipe loads in 7 ms (the loading boundaries, 14 November). Run after any
+// The Kyr grammars kept as ohm's recipes (packages/kyr-lang/src/*.recipe.json), for the parser to load rather than
+// compile from their source in every process: compiling Kyr.ohm and Abilities.ohm had been 0.22 s of every worker's,
+// every command's and the page's start, and a recipe loads in 7 ms (the loading boundaries, 14 November). Run after any
 // change to a .ohm file; test/small/grammar-recipes fails while a recipe and its source differ.
 //   bun scripts/grammar-recipes.ts
 import * as ohm from 'ohm-js';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 export class GrammarRecipes {
-  static readonly dir = 'src/lang';
+  static readonly dir = 'packages/kyr-lang/src';
   // Each grammar as its recipe, built from the sources as the parser had built it.
   static built(): Record<string, string> {
     const [core, abilities, quick, mercy] = ['Kyr', 'Abilities', 'KyrQuick', 'Mercy']

@@ -6,7 +6,7 @@ import { parseAbility } from 'kyr-lang';
 // The effect language's verbs declared by the rules, not the grammar (OR-1332): each sentence reads as the effect it
 // read as when its verb was a grammar alternative, by the change its declaration lowers to; with no vocabulary it is
 // no sentence at all, so that no hard-coded alternative is left behind.
-const grammar = readFileSync('src/lang/Abilities.ohm', 'utf8');
+const grammar = readFileSync('packages/kyr-lang/src/Abilities.ohm', 'utf8');
 const declared: [string, string, object][] = [
   ['Try', 'Try opening on it.', { kind: 'try', verb: 'opening', target: 'it' }],
   ['Deal', 'Deal (3d6 + statMod(#wisdom)) radiant damage to enemies.', { kind: 'damage',

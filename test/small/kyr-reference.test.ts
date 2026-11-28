@@ -5,10 +5,10 @@ import { Tiny } from '../support/tiny';
 
 // Kyr's reference interpreter (OR-2221; doc/design/direction-2026-11-28-kyr-product.md, doc/authoring/semantics.md):
 // a module, a World and an act to the next World and a trace of why, on the language alone. Its hello-world is a room,
-// a key and a door (src/lang/examples/door.kyr), checked and run by bin/kyrie kyr; its semantics are the two lamps'
-// (lamps.kyr). And it is the oracle Kyrie's runtime is held to: each example played on Kyrie's runtime (Tiny, the
-// kernel alone) by the same acts comes to the same facts of the module's own after every act.
-const read = (file: string) => readFileSync(`src/lang/examples/${file}`, 'utf8');
+// a key and a door (packages/kyr-lang/src/examples/door.kyr), checked and run by bin/kyrie kyr; its semantics are the
+// two lamps' (lamps.kyr). And it is the oracle Kyrie's runtime is held to: each example played on Kyrie's runtime
+// (Tiny, the kernel alone) by the same acts comes to the same facts of the module's own after every act.
+const read = (file: string) => readFileSync(`packages/kyr-lang/src/examples/${file}`, 'utf8');
 const module = (file: string): Module => {
   const checked = KyrInterpreter.check(read(file));
   if ('error' in checked) { throw new Error(checked.error); }

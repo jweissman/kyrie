@@ -4,7 +4,7 @@
 // generator's `Relation …`, `Observe … at …`, `  Topic … with …` in a string), by how many declarations each writes,
 // and the templates (.kyrt) it fills. A generator should declare its values (ModuleSource), the silver form, not text.
 // Held as a ratchet that may only fall (test/small/kyr-writers, test/small/kyr-writers.baseline.json): no new writer,
-// no writer writing more. The language's own files (src/lang) and the authoring tools that write a module for an
+// no writer writing more. The language's own files (kyr-lang) and the authoring tools that write a module for an
 // author to keep (src/cli: kyrie new, the lints' advice) are not the engine's writers. And, beside it, what a new world
 // on s0 writes and parses at its start (--start: the parse store set aside, so that every text is read afresh).
 //   bun scripts/kyr-writers.ts                the counts, by folder and by the files with most
@@ -26,7 +26,7 @@ export class KyrWriters {
   static census(root = '.'): Writers {
     const files: Record<string, number> = {};
     for (const f of [...new Glob('src/**/*.ts').scanSync(root)].sort()) {
-      if (f.startsWith('src/lang/') || f.startsWith('src/cli/')) { continue; }
+      if (f.startsWith('src/cli/')) { continue; }
       const n = [...readFileSync(`${root}/${f}`, 'utf8').matchAll(this.declaration)].length;
       if (n) { files[f] = n; }
     }

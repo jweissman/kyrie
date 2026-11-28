@@ -22,7 +22,7 @@ describe('the feature map', () => {
     expect(new Set(caps.map(c => c.id)).size).toBe(caps.length);
   });
   it('reads each feature\'s layers from its paths', () => {
-    const lang = atlas.features.find(f => f.paths.some(p => p.startsWith('src/lang')))!;
+    const lang = atlas.features.find(f => f.paths.some(p => p.startsWith('packages/kyr-lang/src')))!;
     expect(FeatureMap.layers(lang)).toContain('language');
   });
   it('reads every experience family\'s specs, and draws the tree, then the negative space', () => {

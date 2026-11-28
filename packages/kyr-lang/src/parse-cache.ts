@@ -8,14 +8,24 @@ import type { VocabularyContext, ReadAmong } from './vocabulary';
 // (Kind figurine like dreg_ox, or like a token worth 9 where it is worth 1) is not taken for one read among others
 // (the review's H7; the compilation-context review of 26 November). On disk too: a text's few parses are kept
 // together.
-export class ParseCache {
-  private static readonly parsed = new Map<string, ReadAmong<Module>[]>();
-  // Where a process keeps what it parsed between runs, when it has one: under a text's key, its parses (each with what
-  // it read), and under the keys of their own, what else the language keeps there (DeclarationShapes).
-  // copies: what the store is given is written out at once and what it gives is read back afresh (the disk's: v8's
+
+// Where a process keeps what it parsed between runs, the language's one port to a store (platform-separation.md,
+// stage 2): the package reads and writes nothing itself. A process's composition root fills it, or leaves it empty and
+// keeps parses only in memory: a process with a file system with its directory of parses (the runtime's ParseStore,
+// given by NodeBundleSource), the browser with IndexedDB (web/engine/parse-keep.ts). Under a text's key, its parses
+// (each with what it read), and under keys of their own, what else the language keeps there (DeclarationShapes).
+export interface ParseStorage {
+  get(key: string): Module | undefined;
+  set(key: string, module: Module): void;
+  // What the store is given is written out at once and what it gives is read back afresh (the disk's: v8's
   // serialization), so that what is read from it is the reader's own, and what is given it needs no copy and no
   // keeping in the process besides (CompiledModules; OR-2280).
-  static store?: { get(key: string): Module | undefined; set(key: string, module: Module): void; copies?: boolean };
+  copies?: boolean;
+}
+export class ParseCache {
+  private static readonly parsed = new Map<string, ReadAmong<Module>[]>();
+  // Where a process keeps what it parsed between runs, when its composition root gives one (see ParseStorage).
+  static store?: ParseStorage;
   // Where what a parse cost is noted, when the process counts it: the runtime's Costs, which gives itself here as it
   // is loaded (src/costs.ts), so that the language counts nothing of its own and imports none of the runtime.
   static costs?: { note(stage: 'parse' | 'parse kept' | 'parse match' | 'parse lower' | 'parse clone' | 'parse store',

@@ -68,7 +68,7 @@ export class Probes {
       return { status: bands ? 'present' : 'absent', evidence: `encounter bands and placed troubles ${bands}` };
     },
     weather: () => {
-      const state = found(/Relation weather|weather\(/, 'data/rules'), telling = found(/weather/i, 'data/rules', 'src/lang/occasions.ts');
+      const state = found(/Relation weather|weather\(/, 'data/rules'), telling = found(/weather/i, 'data/rules', 'packages/kyr-lang/src/occasions.ts');
       return { status: state ? 'present' : telling ? 'partial' : 'absent', evidence: `weather state ${state}, weather in the telling ${telling}` };
     },
     schedules: () => {

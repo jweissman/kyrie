@@ -1,0 +1,15 @@
+{
+  "name": "kyr-lang",
+  "version": "0.1.0",
+  "description": "Kyr, a language for worlds: its grammars, parser, compiler and the World it solves",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "deem": "git+https://github.com:443/jweissman/deem.git#0327e1111e8db782a2857b27e3852e3f70f5ad51",
+    "ohm-js": "^17.5.0"
+  }
+}

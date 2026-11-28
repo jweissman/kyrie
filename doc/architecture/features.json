@@ -324,7 +324,7 @@
    "name": "The map, travel and wayfinding",
    "paths": [
     "src/world",
-    "src/lang/spatial.ts",
+    "packages/kyr-lang/src/spatial.ts",
     "src/session/journey.ts",
     "web/reader/map-view.tsx",
     "web/reader/stage/wayfinder.tsx"
@@ -594,7 +594,7 @@
    "id": "authoring",
    "name": "The Kyr language and compiler",
    "paths": [
-    "src/lang"
+    "packages/kyr-lang/src"
    ],
    "specs": [
     "kyr",
