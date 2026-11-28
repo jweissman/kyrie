@@ -43,6 +43,18 @@
    "pri": "P2",
    "why": "27 Nov: the remainder of a slice (more stories held back, reveal as a trigger, the page's starts), an improvement wanted, not a broken contract"
   },
+  "OR-2121": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: the census carried past the first country of s0, which was OR-1821's acceptance; lint advice, no contract broken on a seed that holds nothing back"
+  },
+  "OR-2122": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: a sharper census wanted (waiting on the company read from declared reads); the eager-equal proof holds the contract meanwhile"
+  },
   "OR-1746": {
    "kind": "requirement",
    "was": "defect",
@@ -4250,7 +4262,7 @@
   "R11-02": "AP-03",
   "BO-11": "AP-03",
   "OR-137": "AX-04",
-  "OR-23": "AX-04",
+  "OR-23": "OR-1822",
   "OR-127": "AX-04",
   "OR-145": "AX-05",
   "OR-182": "AX-05",

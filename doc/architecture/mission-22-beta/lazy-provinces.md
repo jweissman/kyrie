@@ -196,3 +196,15 @@ bound): the circus and the walk move people on circuits, the brood's Garth acts,
 company is. With every story marked lazy for the comparison (ten held back: the den, the drover and the circus stay
 eager, being imported or near), the lazy start took 2.3 to 2.7 s against an eager 4.1 to 6.1 s in the same runs (single
 runs, not interleaved): what OR-1821 and a catch-up for actors (OR-1822) would buy.
+
+## Stage 1 (28 November): the large stories' words anchored
+
+Every rule of the first country's stories that said something wherever the company was is anchored where it is heard
+(`heard at`, `near`, `within` its own places: what it does still happens, and only its words wait), or waits on the
+company (OR-1821; horizons-plan.md's stage 1). The circus, the howe, the arcology, the walk, the keep and the factors
+are marked lazy; s0 holds back nine of the ten, each fit, the same to the company for thirty hours (and, by hand, for a
+hundred), each equal to the eager world taken up. A placement taken up is now caught up without the rules that stand
+the company somewhere in the watches before, and what it says in the watch it is taken up in is told with the command
+(OR-2120). Interleaved, five rounds, `fresh-start.ts rounds s0 --against` the base, both lazy: 4.74 → 4.29 s. The walk
+and the circus move on their routines, not on goals, so unfit lets them be; the walk, held, agreed at 30 and 100 hours.
+
