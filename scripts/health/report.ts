@@ -164,11 +164,14 @@ export class HealthReport {
   }
   // The evidence (sources: every hash and each row's age) or the summary a person reads; CI's step summary is always
   // given the evidence.
-  static async run(record = true, sources = true, coloured = false): Promise<string[]> {
+  // full: the trees in full, every ratchet, the gains and the trend (HealthSummary); else the compact default
+  // (HealthCompact: the overall numbers, performance against its targets, the largest drivers each way).
+  static async run(record = true, sources = true, coloured = false, full = false): Promise<string[]> {
     const previous = this.history(), date = new Date().toISOString().slice(0, 10), snapshot = HealthRead.snapshot(date);
     const lines = this.render(snapshot, previous);
-    const { HealthSummary } = await import('./summary');
-    const shown = sources ? lines : HealthSummary.render(snapshot, previous, coloured);
+    const { HealthSummary } = await import('./summary'), { HealthCompact } = await import('./compact');
+    const shown = sources ? lines : full ? HealthSummary.render(snapshot, previous, coloured)
+      : HealthCompact.render(snapshot, previous, coloured);
     if (record) { appendFileSync(join(HealthRead.root, HealthRead.history), `${JSON.stringify(snapshot)}\n`); }
     if (process.env.GITHUB_STEP_SUMMARY) {
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Project health\n\n\`\`\`\n${lines.join('\n')}\n\`\`\`\n`);

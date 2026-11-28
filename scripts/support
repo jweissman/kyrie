@@ -10,7 +10,7 @@
 #   scripts/support guard                                   the reverts guard, after a rebase
 #   scripts/support cache-seed in|out <worktree>            seed a worktree's caches, or keep a warm one's as the seed
 #   scripts/support red                                     is main's last push run red? (exit 0 if it is)
-#   scripts/support health                                  the project health meter, read only (the nightly records it)
+#   scripts/support health [--full | --sources]             the project health meter, read only (the nightly records it)
 D=$(cd "$(dirname "$0")" && pwd)
 cmd=${1:-help}; shift
 case "$cmd" in
