@@ -408,8 +408,12 @@ export class Terminal {
     turn.opened = choice.opens ? choice : undefined;
     if (choice.opens) { return true; }
     // A command of the focus (a page of the talk, its wares, turning to someone): the session's own, no time.
+    // Asked to go on, what is said next is told, a paragraph of its own (SpeechOwed).
     if (Focusing.is(choice.id)) {
-      try { await session.leg(choice.id); } catch (error) { console.log(`! ${error instanceof Error ? error.message : String(error)}`); }
+      try {
+        const said = (await session.leg(choice.id)).response;
+        if (said) { console.log(TerminalColour.italic(Typography.plain(said), TerminalColour.depth())); }
+      } catch (error) { console.log(`! ${error instanceof Error ? error.message : String(error)}`); }
       turn.told = undefined; turn.attended = true; turn.current = undefined;
       return true;
     }

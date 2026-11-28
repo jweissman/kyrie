@@ -1,5 +1,6 @@
 import type { Runner, Said } from '../../src/cli/runner';
 import { RunnerFight } from '../../src/cli/runner-fight';
+import { RunnerFind } from './runner-find';
 
 // A kept play's line asked as it was meant, by what it does and to whom, not by where its row stood (MT-15: the
 // owner, 19 November). A line is its act's id, as the play sent it; where the world has more in it than when it was
@@ -15,7 +16,8 @@ import { RunnerFight } from '../../src/cli/runner-fight';
 export class AsMeant {
   static async ask(r: Runner, line: string): Promise<Said | { error: string }> {
     const said = await r.ask(line);
-    if (!('error' in said) || !said.error.startsWith('not offered')) { return said; }
+    if (!('error' in said)) { return RunnerFind.heard(r, said); }
+    if (!said.error.startsWith('not offered')) { return said; }
     const act = (JSON.parse(line) as { act?: unknown }).act;
     if (typeof act === 'string' && !act.startsWith('fight:') && said.error.startsWith('not offered in the fight')) {
       for (let i = 0; i < 40 && 'error' in (await r.ask(JSON.stringify({ act: RunnerFight.through }))) === false; i++) {
@@ -28,7 +30,8 @@ export class AsMeant {
       const step = way.length > 1 ? await r.ask(JSON.stringify({ act: way[0] })) : undefined;
       if (step && 'error' in step) { continue; }
       const done = await r.ask(JSON.stringify({ act: way.at(-1) }));
-      if (!('error' in done)) { return done; }
+      // Heard out, as a player who asks the speaker to go on (SpeechOwed, OR-2103).
+      if (!('error' in done)) { return RunnerFind.heard(r, done); }
     }
     return said;
   }

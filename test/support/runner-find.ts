@@ -62,6 +62,21 @@ export class RunnerFind {
     if (!o) { throw new Error(`no ${label} among ${[...s.offer.primary, ...s.offer.rest].map(x => x.label).join(' | ')}`); }
     const done = await r.ask(JSON.stringify({ act: o.id }));
     if ('error' in done) { throw new Error(done.error); }
-    return done;
+    return RunnerFind.heard(r, done);
+  }
+  // A speaker heard out, as a player who asks them to go on (SpeechOwed, OR-2103: a turn is three sentences): each
+  // turn after the first said after it, in the lines of the act that began it; the offer as it stands after the last.
+  static async heard(r: Runner, s: Said): Promise<Said> {
+    let now = s;
+    const lines = [...s.scene.lines], prose = [...s.scene.prose];
+    for (let i = 0; i < 12; i++) {
+      const on = [...now.offer.primary, ...now.offer.rest].find(x => x.does === 'focus:on' || x.id === 'focus:on');
+      if (!on) { break; }
+      const next = await r.ask(JSON.stringify({ act: on.id }));
+      if ('error' in next) { throw new Error(next.error); }
+      lines.push(...next.scene.lines); prose.push(...next.scene.prose);
+      now = next;
+    }
+    return now === s ? s : { ...now, scene: { lines, prose } };
   }
 }

@@ -21,6 +21,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { ClientParity } from './client-parity';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { RunnerFight } from '../src/cli/runner-fight';
+import { Focusing } from '../src/session/focus';
 
 export interface Walk { world: string; as: string; lines: string }
 interface EngineAct { words: string; id: string; under?: string; within?: string; map?: true; pack?: true; led?: true }
@@ -111,7 +112,11 @@ export class OfferParity {
     }
     // A row the runner names by an id that is no row of the engine's.
     const rowIds = new Set(Doable.flat(rows).map(r => r.id));
-    for (const o of offered) { if (!rowIds.has(o.id)) { out.add(`runner only: ${o.id.replace(/\(.*$/, '(…)')}`); } }
+    // (A step of the session's own focus is the engine's question's row, no act of the world's: asking the one who last
+    // spoke to go on, SpeechOwed, as the page and the terminal draw it.)
+    for (const o of offered) {
+      if (!rowIds.has(o.id) && !Focusing.is(o.id)) { out.add(`runner only: ${o.id.replace(/\(.*$/, '(…)')}`); }
+    }
     // A step across the country is named by the row that opens the map at where it goes (Row.chart).
     const step = said.going?.act, charted = step && drawn.has(step.replace(/^travel:/, 'view:map:'));
     if (step && !drawn.has(step) && !ids.has(step) && !charted) { out.add(`lead names no row: ${step.replace(/[(:/].*$/, '…')}`); }

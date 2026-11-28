@@ -3,13 +3,13 @@ import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { SecondPerson } from './second-person';
-import type { Entity, Observation, Shelter } from '../lang/module';
+import type { Entity, Observation, Operator, Shelter } from '../lang/module';
 import type { Screen, TargetRow } from '../ui/screen-types';
 import { ActionFeedbackView, type ActionFeedback } from './action-feedback';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
 import { Narration } from './narration'; import { LineMoments, type Typed } from './line-moments';
-import { Spoken } from './spoken';
+import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { EntityIndex } from '../lang/entity-index';
 import { Chapters } from '../lang/chapters';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
@@ -34,7 +34,8 @@ export interface ExchangeLine extends Typed {
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).
 // act: the action told, by its name; struck: someone was hurt by it (a trap's blade on the way in).
 // held: a fight that had a page of its own, whose blows and end were told there (the page's host says so).
-export interface Exchange { said?: string; lines: ExchangeLine[]; notes: string[]; noted?: Note[];
+// owed: what a speaker has yet to say, past their turn's three sentences (SpeechOwed).
+export interface Exchange { said?: string; lines: ExchangeLine[]; notes: string[]; noted?: Note[]; owed?: Owed;
   tone: 'act' | 'fight' | 'fail'; aims?: { id: string; text: string; now?: true; begins?: string }[]; act?: string;
   struck?: true; held?: true }
 // What the page tells, kept apart by what it is for: the present situation (what this place is, and who and what
@@ -466,7 +467,7 @@ export class Narrator {
     const lines: ExchangeLine[] = [
       ...first ? opened : [], ...(feedback.way ?? []).map(text => ({ text, kind: 'event' as const })),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
-      ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const })),
+      ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
       ...changing || fight ? [] : events, ...voiced, ...put,
       ...feedback.immediate.filter(t => !rolled.some(r => r.text === t)).map(text => ({ text: text.replace(/^You witness: /, ''), kind: feedback.lapsed?.includes(text)
         ? 'event' as const : fight ? 'fight' as const : feedback.rolls.includes(text) ? 'roll' as const : 'event' as const })),
@@ -501,9 +502,11 @@ export class Narrator {
     const turned = Narration.tidied(unique, fight && FightSeen.acted(campaign, event)).map(l => me && ['telling', 'event', 'change'].includes(l.kind)
       ? { ...l, text: SecondPerson.turn(l.text, me) } : l)
       .map(l => revealed.has(this.plain(l.text)) ? { ...l, kind: 'revelation' as const } : l);
-    const out = LineMoments.typed(Spoken.by(turned, campaign, operator));
+    // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
+    const { lines: out, owed } = this.spoken(campaign, turned, operator, { informant, fight });
     return { ...told.said ? { said: begun ? Narrator.begun(begun) : Spoken.said(operator, told.said) } : {},
-      lines: out, notes: noted.map(n => Noted.said(n)), ...noted.length ? { noted } : {}, ...act ? { act } : {},
+      lines: out, ...owed ? { owed } : {}, notes: noted.map(n => Noted.said(n)), ...noted.length ? { noted } : {},
+      ...act ? { act } : {},
       tone: fight ? 'fight' : event.result === 'failure' ? 'fail' : 'act', ...feedback.taken?.length
         ? { aims: feedback.taken } : {}, ...Narration.placeFirst(true, out) ? {} : { struck: true } };
   }
@@ -522,6 +525,12 @@ export class Narrator {
   // first light"), and what broke it off follows. "You wait until first light" was told at night, the wait cut short
   // by the storm.
   static begun(name: string): string { return `Begin to ${name.charAt(0).toLowerCase()}${name.slice(1)}`; }
+  private static spoken(campaign: Campaign, lines: ExchangeLine[], operator: Operator | undefined,
+    at: { informant?: string; fight: boolean }): ReturnType<typeof SpeechOwed.told> {
+    const id = operator?.speaker ?? at.informant;
+    return SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator)),
+      id ? { id, name: this.nameOf(campaign, id) } : undefined, at.fight);
+  }
   private static nameOf(campaign: Campaign, id: string): string {
     return this.short(campaign.module.entities.find(e => e.id === id)?.name ?? id);
   }

@@ -4,6 +4,7 @@ import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { TalkWay } from '../../support/talk-way';
+import { RunnerFind } from '../../support/runner-find';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The reference loop (the owner, 25 November:
 // doc/design/direction-2026-11-25-reference-game.md §1, "one tiny settlement → one nearby wilderness → discoverable
@@ -37,7 +38,8 @@ describe('World › The reference loop', () => {
       moves++;
       const said = await r.ask(JSON.stringify({ act: id }));
       expect([id, 'error' in said ? said.error : '']).toEqual([id, '']);
-      s = said as Said;
+      // Heard out, as a player who asks the speaker to go on (SpeechOwed, OR-2103).
+      s = await RunnerFind.heard(r, said as Said);
       for (let i = 0; i < 40 && s.moment === 'fight' && !s.end; i++) {
         s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
       }

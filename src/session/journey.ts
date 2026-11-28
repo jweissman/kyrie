@@ -239,7 +239,9 @@ export class Journey {
     // What the page says: the way there, a chapter opened, then as the stage sets it: coming somewhere, the place
     // and what has changed in it and then what happened there; staying, what happened (see Narration.placeFirst).
     const lines = leaf.exchange?.lines ?? [], opening = lines.filter(l => l.kind === 'opening').map(l => l.text);
-    const happened = lines.filter(l => l.kind !== 'opening').map(l => l.text);
+    // A speaker's turn is three sentences (SpeechOwed, OR-2103): a journey reads as a player who asks them to go on, so
+    // the rest of what they say follows their turn on its page, as the page tells it at each asking.
+    const happened = [...lines.filter(l => l.kind !== 'opening').map(l => l.text), ...leaf.exchange?.owed?.turns ?? []];
     const place = [...(moved ? [...leaf.situation, ...leaf.presence] : []), ...leaf.changed];
     const page = [...(leaf.journey ?? []), ...opening,
       ...Narration.placeFirst(moved, lines) ? [...place, ...happened] : [...happened, ...place]].join(' ');

@@ -7,6 +7,7 @@ import { ModuleWriter } from '../src/lang/module-writer';
 import type { World } from '../src/lang/world';
 import { BeforeRooms } from './support/before-rooms';
 import { AsMeant } from './support/as-meant';
+import { RunnerFind } from './support/runner-find';
 
 // The fifth cold play of the golden route (mission-22/cold/cold-5-report.md, the elf mage from Gatesend) and the
 // fourth's threads (cold-4-report.md), replayed by their own lines: the world answers what the company found and did
@@ -23,7 +24,8 @@ async function play(as: string, acts: string[]) {
   // The plays' own lines, with the few it sent that were not offered then (an act refused is kept in the log).
   let s = r.said();
   for (const line of acts) { const x = await AsMeant.ask(r, line); if (!('error' in x)) { s = x; } }
-  return { r, s, journey, ask: async (act: string) => said(await r.ask(JSON.stringify({ act }))) };
+  // Each act's speaker heard out, as a player who asks them to go on (SpeechOwed, OR-2103).
+  return { r, s, journey, ask: async (act: string) => RunnerFind.heard(r, said(await r.ask(JSON.stringify({ act })))) };
 }
 describe('Gatesend, after the fifth cold play', () => {
   // CL-35: the lease is the heir's from the start, not taken on reading a notice ("You take Tegwen's lease.").

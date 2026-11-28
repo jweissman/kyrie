@@ -4,6 +4,7 @@ import type { Question } from '../frame/talk-question';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Operator } from '../lang/index';
 import { Focusing, type Focus, type Conversation } from './focus';
+import type { Owed } from '../presentation/speech-turns';
 
 // The session's focus and the conversation under way (OR-1451, engine-focus.md §2 and §3), kept by the session beside
 // its steps: set by its own commands (focus:…) and by the kind of each act of the world. Each client tells it the
@@ -18,6 +19,8 @@ export class SessionFocus {
   private now: Focused = { focus: Focusing.place };
   // What was there when the company turned to someone, and the words of what was then said.
   private seen?: Told;
+  // An act of the world done, and no frame told of it yet (see owe).
+  private fresh = false;
   constructor(kept?: Focused) { if (kept) { this.now = structuredClone(kept); } }
   get focus(): Focus { return this.now.focus; }
   get conversation(): Conversation | undefined { return this.now.conversation; }
@@ -26,12 +29,39 @@ export class SessionFocus {
   // the player's revision reads of the session (PlayerRevision.attend), compared by identity. Never to be changed.
   get state(): Focused { return this.now; }
   get before(): Told | undefined { return this.seen; }
-  // A command of its own (focus:…): no time, no world fact.
-  command(command: string, campaign: Campaign): void {
+  // A command of its own (focus:…): no time, no world fact. Asked to go on, the turn said (SpeechOwed).
+  command(command: string, campaign: Campaign): string | undefined {
     const parsed = Focusing.parse(command);
     if (!parsed) { throw new Error(`Unknown focus: ${command}`); }
+    if (parsed.kind === 'on') { return this.on(); }
     const turned = parsed.kind === 'talk' ? this.turned(parsed.with) : [];
     this.now = Focusing.turned({ ...this.now, command: parsed, campaign, turned });
+    return undefined;
+  }
+  // What the one who last spoke had yet to say, as the frame told after an act of the world owes it: taken once, by
+  // the first frame told after the act (a frame told again for a command of the focus owes nothing new).
+  owe(owed: Owed | undefined): void {
+    if (!this.fresh) { return; }
+    this.fresh = false;
+    if (owed) { this.now = { ...this.now, focus: { ...this.now.focus, owed } }; }
+  }
+  // Asked to go on: their next turn, said (in their talk, among its lines), and what is left owed. Nothing owed (a
+  // replay, which tells no frame), nothing is said.
+  private on(): string | undefined {
+    const { focus, conversation: c } = this.now, owed = focus.owed;
+    if (!owed) { return undefined; }
+    const [said, ...turns] = owed.turns, rest = SessionFocus.bare(focus);
+    if (!said) { this.now = { ...this.now, focus: rest }; return undefined; }
+    const theirs = c && focus.kind === 'talk' && focus.with === owed.with;
+    const lines: TalkLine[] = [{ kind: 'you', text: owed.said }, { kind: 'speech', text: said }];
+    this.now = { focus: turns.length ? { ...rest, owed: { ...owed, turns } } : rest,
+      ...c ? { conversation: theirs ? { ...c, lines: [...c.lines, ...lines] } : c } : {} };
+    return said;
+  }
+  private static bare(focus: Focus): Focus {
+    const out = { ...focus };
+    delete out.owed;
+    return out;
   }
   // What the act about to be done is, as the focus reads it after: the act, where the company stands, how long since,
   // and (in a talk) what could be said to them as the question last asked had it.
@@ -51,8 +81,10 @@ export class SessionFocus {
     const next = Focusing.after({ ...this.now, ...op ? { op } : {}, command: act.command, event: act.event, moved,
       fought: act.fought, campaign, before: elapsed, turned: person ? this.turned(person) : [],
       ...row ? { asked: row.id } : {}, ...heard ? { heard } : {} });
-    this.now = next.conversation?.untold && said
-      ? { ...next, conversation: { ...next.conversation, untold: { ...next.conversation.untold, said } } } : next;
+    const kept = { ...next, focus: SessionFocus.bare(next.focus) };
+    this.now = kept.conversation?.untold && said
+      ? { ...kept, conversation: { ...kept.conversation, untold: { ...kept.conversation.untold, said } } } : kept;
+    this.fresh = true;
   }
   // The lines a frame told the step untold with, added to the conversation.
   told(lines: TalkLine[]): void {

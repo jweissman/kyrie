@@ -79,9 +79,10 @@ export class MenuTree {
   static question(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode }, focus: Focus,
     conversation?: Conversation, campaign?: Campaign): Question {
     const asked = TalkQuestion.of(frame, focus, conversation, campaign);
-    // Each row with its three depths (OR-2223: RowDepths), for every client alike.
+    // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
+    // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk) } : asked; }
-    const place = PlaceQuestion.of(frame, asked.focus.page ?? 0);
+    const place = PlaceQuestion.of(frame, asked.focus.page ?? 0, asked.focus.owed);
     return place && frame.menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(frame.menu, [])) }
       : asked;
   }
