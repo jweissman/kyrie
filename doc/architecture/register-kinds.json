@@ -3865,6 +3865,12 @@
    "pri": "P2",
    "why": "28 Nov: filed as a requirement: AX-04's measured remainder (a beta performance target), not a violated contract"
   },
+  "OR-2221": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's direction of 28 November: Kyr as a language in its own right, no contract broken"
+  },
   "OR-2220": {
    "kind": "direction",
    "was": "defect",

@@ -1,0 +1,79 @@
+# Kyr as a language in its own right
+
+**28 November, the owner's direction,** with the lead's honest scoring of Kyr against the owner's rubric and the plan
+that follows. It extends the separation plan's two language packages (platform-separation.md: "Kyr's interpreter, a
+thin package in the runtime's kernel") and the three Kyrs (direction-2026-11-28-two-kyrs.md).
+
+## The owner's words
+
+> It is sort of interesting, and I suppose part of the point, would be to think about Kyr as a product *distinct* from
+> Kyrie and arguably even from its interpreter, although presumably kind of intrinsically bound up with the
+> interpreter in different ways. But the language package alone should be a viable tiny product, able to interact
+> with your code via a toy intrinsic interpreter against a tiny static world. We should think about it (maybe for the
+> first time) as a language in its own right.
+
+The owner's rubric: expressiveness, type safety, performance, ecosystem and maintainability (each scored 1 to 4); then
+correctness and specification, error handling, language features, code quality and architecture, and documentation
+(each scored fail, pass or exemplary).
+
+## Kyr today, scored (28 November, read from the code)
+
+**What there is:**
+- the grammar: src/lang/Kyr.ohm, 354 lines, with its fast twin KyrQuick.ohm (22 lines, held to parity) and the effect
+  language, Abilities.ohm (31 lines);
+- src/lang: 94 files and about 8,800 lines of parsing, compiling, lowering, the symbol table, semantic records, the World
+  and its solving. It imports only ohm-js and deem;
+- the dynamics (rules fired to rest, acts applied, effects interpreted) live in Kyrie's runtime (src/campaign,
+  src/effects.ts);
+- tools: `bin/kyrie lint`, `names`, `handbook`;
+- docs: doc/authoring (guide, forms, checklist, prose);
+- tests: about 19 small language specs, plus every fragment spec on a declared horizon (Tiny.start).
+
+| Criterion | Score | Why |
+|---|---|---|
+| **Expressiveness** | 3 of 4 | Declarations read close to the fiction: `Rule x heard at place when … says "…"`, If in consequences, module verbs, Stage. Still latch-heavy (96 once-latches, 41 rule pairs that are one rule with If), and an act's effect is a string inside World Kyr. |
+| **Type safety** | 2.5 of 4 | A symbol table, a typed vocabulary, declared reads, and Stage's roles checked at their line. But effect strings are checked only when used, identity is carried in id strings (AR-11), and nothing is generic over kinds. |
+| **Performance** | 2 of 4 | A PEG parser, about 170 µs for an effect sentence. A world's 1.4 MB of written Kyr needs a parse store and filled shapes to start in time. Evaluation is interpreted and kept incrementally (the keyed reads), with no compiled form yet. |
+| **Ecosystem** | 2 of 4 | Rule packages (data/rules), a situations library and kits, authoring docs and lint. No package, no editor support, no user outside Kyrie. |
+| **Maintainability** | 2.5 of 4 | A lint gate, diagnostics at file and line, modules with imports and roles. But one monolithic grammar, the setting's words built into it (`Kind … worth … using`), and a flat folder of 94 files. |
+| Correctness and specification | pass | The grammar is the only specification; KyrQuick is held to it. No written semantics. |
+| Error handling | exemplary for parsing and lint; pass at run time | Line and column, the author's usual mistake named (Grammars.why), lint's advice. A run-time failure is a thrown error from deep in the runtime. |
+| Language features | pass, of its own kind | Relations, measures, queries, verbs, kinds, modules and imports, templates (.kyrt), If, Stage. No user-defined functions and no first-class values: by design a rules language, not a general one. |
+| Code quality and architecture | pass | Grammar, parser, compiler, lowering, the symbol table and the World are apart, with semantic records. No package, and the dynamics are not Kyr's own. |
+| Documentation | pass | An authoring guide and a forms cookbook. No language manual, no formal grammar document, no getting-started for Kyr alone. |
+
+## Kyr 0.1, the product
+
+A tiny language product that stands without Kyrie:
+1. **`kyr` as a workspace package:** kyr-lang (the statics) and a reference interpreter, depending on nothing of Kyrie.
+   - The reference interpreter is intrinsic and small: given a module, a World and an act, it returns the next World
+     and a trace of what fired and why (the keyed reads' `why`).
+   - It covers rules fired to rest, acts offered by their guards and applied by their changes, queries answered, and
+     no dice or fighters beyond what a module declares.
+   - Kyrie's runtime is one host of it. The reference interpreter is the oracle the runtime is differential-tested
+     against, over the fragment corpus.
+2. **A tiny static world as its hello-world.** A room, a key and a door, in one `.kyr` file:
+   - `kyr check door.kyr` compiles it and reports what is wrong, at its line;
+   - `kyr run door.kyr` lists the legal acts, takes one, and shows what changed and why.
+
+   Its examples are tested.
+3. **The setting's words out of the grammar.** Kinds, callings and effects are named by installed vocabulary, not by
+   keywords. This is the three Kyrs' base-first inversion (OR-2156): KyrCore, then Effect, then World, then Mercy.
+4. **A manual:**
+   - a language reference generated from the grammar (EBNF from the Ohm source);
+   - a tutorial that grows the door into a small story;
+   - the semantics of a rule, an act and a query written down, each with its example tested.
+5. **Tools of its own:** check, run, fmt (module-writer exists), explain, and a language server later.
+6. **The rubric as a ratchet:** re-scored at each milestone, with the evidence beside each score.
+
+**What it gives Kyrie:**
+- the interpreter's dynamics move out of the runtime's setting edges, which is the separation plan's root blocker
+  seen from the language's side;
+- the fragment harness gets cheaper, since a fragment runs on the reference interpreter with no world;
+- authors get a language they can learn on its own.
+
+## Rows
+
+OR-2221 holds this direction, in the lead's block. Its first slice is the language's house: the kyr-lang package
+(src/lang has no outward imports; 276 files import deep into it) and the grammars base first (OR-2156). The reference
+interpreter, the door and the manual follow.
