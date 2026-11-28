@@ -4272,5 +4272,41 @@
   "was": "defect",
   "pri": "P2",
   "why": "28 Nov, filed and classified at once, split from OR-2060 at its closing: the remainder of an architecture step (the sixth review's step 3), a structural requirement of the one player model, not an observed violation"
+ },
+ "OR-2160": {
+  "kind": "direction",
+  "was": "defect",
+  "pri": "P3",
+  "why": "the owner's direction of 28 November for Gamma's content: sagas over the library, a future scope with one Beta proving case"
+ },
+ "OR-2161": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P3",
+  "why": "OR-2151's remainder: a re-expression wanted, no contract broken"
+ },
+ "OR-2162": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P2",
+  "why": "the census's finding: text written forty times, a kit wanted, no contract broken"
+ },
+ "OR-2163": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P3",
+  "why": "OR-2151's remainder: three approved kits not yet made"
+ },
+ "OR-2164": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P3",
+  "why": "the staging construct's remainder: a language maturity step, no contract broken"
+ },
+ "OR-2165": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P3",
+  "why": "OR-2151's remainder: a prose economy wanted against a standing contract, no contract broken"
  }
 }
