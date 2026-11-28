@@ -3895,6 +3895,24 @@
    "pri": "P2",
    "why": "a capability the owner asks of the engine: duplicate commands refused and hinted"
   },
+  "OR-2351": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the fiction-against-state review of 29 November, adopted: a check or a rule wanted"
+  },
+  "OR-2352": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the fiction-against-state review of 29 November, adopted: a check or a rule wanted"
+  },
+  "OR-2353": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the fiction-against-state review of 29 November, adopted: a check or a rule wanted"
+  },
   "OR-2330": {
    "kind": "direction",
    "was": "defect",

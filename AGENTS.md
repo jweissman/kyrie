@@ -159,6 +159,11 @@ this help the player forget the interface and become interested in what happens 
 ## Design and experience
 
 - **The doctrine governs.** Invitation, not inventory; attention repaid; a quiet, stable, game-native interface.
+- **What the world keeps** (the owner, 29 November; doc/architecture/mission-22-beta/review-2026-11-29-fiction.md):
+  prose may enrich how an event felt, but it must not be the only place where a consequential event exists. A
+  private flag may remember a scene; it may not stand in for the world change the scene claims. Told things (the
+  past, rumour, myth, a claim, an ending's aftermath) may exceed the simulation when framed as told; a present-tense
+  consequence of the player's act must be written to the world.
 - **Prose:** empty words are an obstacle. Avoid compound "X, and Y, and Z" clauses and "someone/something". The
   first-hour ratchets in test/small hold this.
 - **The resting scene:** the painting dominates. Add a short description, small floating portraits of those present,
