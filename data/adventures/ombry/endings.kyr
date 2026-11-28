@@ -1,0 +1,29 @@
+Module ombry "When the Moths Are Late" {
+  // ── What the morning made of it ──────────────────────────────────────────────────────────────────────────────────
+  Rule fate_ferrand_thorn within country when accounting() and flight() == 1 and not spoke(told_ferrand)
+    says "Ferrand Opie filled four lamp-glasses, wrote to the Chamberlain that the Rì had been a modest man, and went home on the third day with the four wrapped in his own coat on his knee. It is said that he is the only lamp-factor ever to drive the Dun Rì road at a walk." { Assert spoke(told_ferrand). }
+  Rule fate_ferrand_street within country when accounting() and flight() == 2 and not spoke(told_ferrand)
+    says "Ferrand Opie's nine hundred glasses each had a moth in them by morning, which no lamp-factor has ever been able to say. He took them to Dun Rì in straw. The vigil of the Rì was lit with Ombry's light, and the Llys, they say, went quiet at the first lamp." { Assert spoke(told_ferrand). }
+  Rule fate_ferrand_bell within country when accounting() and flight() == 3 and not spoke(told_ferrand)
+    says "Ferrand Opie filled nine hundred glasses by noon and was on the road by two. He did not stop to be thanked, and he did not stop at the Seventh Year, which Tomos Pugh remarked on." { Assert spoke(told_ferrand). }
+  Rule fate_ferrand_by within country when accounting() and flight() == 4 and not spoke(told_ferrand)
+    says "Ferrand Opie drove away at dawn with nine hundred empty glasses, wrapped in straw and rattling. He was seen, a mile down the road, lighting one of them, and looking at it." { Assert spoke(told_ferrand). }
+  Rule fate_cuthra within country when accounting() and named(cuthra) and not spoke(told_cuthra)
+    says "Sister Cuthra went down the hill at dawn without her cord. She had left it in the thorn, tied to a branch, and nobody has untied it." { Assert spoke(told_cuthra). }
+  Rule fate_cuthra_unnamed within country when accounting() and not named(cuthra) and not spoke(told_cuthra)
+    says "Sister Cuthra went down the hill at dawn with her cord in her hand, and a name still in her mouth. She said she would bring it again next time, if she was spared, and the way she said it, she did not expect to be." { Assert spoke(told_cuthra). }
+  Rule fate_nettie within country when accounting() and not spoke(told_nettie)
+    says "Nettie Perrow chalked the number on the wall above the inn, and rubbed it out, and chalked the year instead." { Assert spoke(told_nettie). }
+  Rule fate_corwen within country when accounting() and furnace() == 1 and not spoke(told_corwen)
+    says "Corwen Lisk unbanked the furnace at first light, and for the first time in nineteen years it took him an hour to bring it up, and he watched it all the way." { Assert spoke(told_corwen). }
+  Entity told_ferrand: fact "Ferrand". Entity told_cuthra: fact "Cuthra". Entity told_nettie: fact "Nettie". Entity told_corwen: fact "Corwen".
+
+  Relation spoke(fact).
+  // ── The endings ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Ending e_caller "The Caller's Daughter" when flight() == 1 and (singer() == 2 or taught() == 1) and spared() == 1 and accounting() "Hesper Teasel is the Caller now, and knows it, and is furious. The stool has been moved a foot to the left, which is the whole of her revolution. In seven years she will sit on it, and the scarp will say its shape, and she will turn it over. Nettie Perrow has already asked if she may sit underneath.".
+  Ending e_lampfall "The Lampfall" when flight() == 1 and spared() == 1 and accounting() "Under the moss the thorn holds the next flight, close-set as a rash, waiting. Nobody in Ombry Steps can sing the answer. They have copied the lintel on to the chapel wall in lamp-black, and Nettie Perrow, who will be sixteen, has been told to learn it. Seven years is a long time, and just enough.".
+  Ending e_swept "The Swept Thorn" when flight() == 1 and accounting() "It is the richest sweep in a generation, and the sweepers go home with their arms full and nobody saying much. The thorn is bare to the wood. When the seventh summer comes round the scarp will say its shape to a village standing on the Calling Terrace, and nothing will come down, and somebody will say that the moths have gone somewhere else. Nobody will ask who was told about the eggs.".
+  Ending e_street "Streetlight" when flight() == 2 and accounting() "It is the most beautiful harvest anyone alive has seen, and the last. The thorn is bare under its moss, and the village is knee-deep in light, and in the spring the sweepers will find the Rì's lamps lit in every window of the Llys. The scarp will say its shape again, in its time, and the thorn will have nothing to answer with.".
+  Ending e_gammer "Old Gammer" when flight() == 3 and accounting() "The sweepers do not look at each other. It is the richest harvest in three generations, grey dust to the knee, and half of it is still moving slightly. By noon the road is full of carts. Old Gammer hangs on its frame, a little out of true. It will be a long while before anyone has the heart to ring it again, and a longer while before anyone sings.".
+  Ending e_by "The Flight Goes By" when flight() == 4 and accounting() "In the morning the thorn is bare, black and exactly as it was. Ombry Steps has had seven years of nothing, and will have another seven, and the scarp, somewhere over the ridge, has a new valley to ask. Hesper Teasel walks the length of the empty terrace with her feathers, and then sits down on her mother's stool for a long time, and does not sing.".
+}

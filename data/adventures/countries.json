@@ -1224,6 +1224,30 @@
    "heard": "North, where the carriers' road ends, lies Stairfoot under the Organ Stair. A mule train waits there to carry a humming mirror over the Cut to the Star-Readers. The Rì's succession is open as the Ash advances; Marta Vellacott will not carry for a king who spares people as he saves labour.",
    "skyline": "a mountain road in seven pale zigzags, and near the top a crack in the rock that sounds when the wind is up",
    "far": "a mule train waits to carry a humming mirror over a pass whose rock plays in the wind"
+  },
+  {
+   "id": "ombry",
+   "province": true,
+   "bundle": "ombry/placed.json",
+   "entry": "road",
+   "marker": "hesper",
+   "side": "west",
+   "beside": [
+    "hills",
+    "forest",
+    "mountain"
+   ],
+   "name": "Ombry Steps",
+   "topic": "the moths at Ombry Steps",
+   "terrain": "hills",
+   "rumour": "'Up in the hills there is Ombry Steps,' says {keeper}, 'a village built as a stair, nine terraces and a black thorn orchard on the top. Once in seven years the lampmoths come down off the scarp into it, for one night, and the Llys buys what they leave to light the dead. This is the year. They say the old Caller died at midwinter and nobody knows how to ask the moths down.' {keeper} lowers a cup. 'Word from Dun R\u00ec is that the succession is open and the Ash is advancing. The Chamberlain wants nine hundred lamps for the old R\u00ec's vigil, and has sent a man with a trunk to wait for them.'",
+   "heard": "West of here, in the hills, lies Ombry Steps, a village built as a stair, where the lampmoths come down off the scarp once in seven years for a single night. The old Caller died at midwinter and nobody knows how to answer them. The Chamberlain of the Llys has sent a lamp-factor for nine hundred lamps for the R\u00ec's vigil, as the succession stays open and the Ash advances.",
+   "skyline": "a hill built up in terraces like a stair, and over it a long scarp with a grey haze that does not move with the wind",
+   "far": "a village built as a stair waits for the moths that come once in seven years, and nobody in it knows how to call them down",
+   "after": {
+    "talk": "The talk in the taverns is of Ombry Steps in the west hills, and of whether the moths came down. Everyone has an opinion, and nobody has been.",
+    "told": "{keeper} hears you out about the scarp, and the thorn, and the lights going out in the village one window at a time, and does not interrupt, which for {keeper} is a kind of tribute. 'Seven years,' {keeper} says at the end. 'My mother saw the last one from a cart, a long way off, and cried, and could not say why.' {keeper} sets a cup in front of you and does not name a price."
+   }
   }
  ]
 }

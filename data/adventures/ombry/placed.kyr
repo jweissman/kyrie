@@ -1,0 +1,7 @@
+Module ombry "When the Moths Are Late" {
+  // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
+  Entity party: group "Your company".
+  // What is said of Ombry Steps in the country behind it: once the night is over, it is old news there.
+  Entity word: fact "What is said of Ombry Steps in the country behind it.".
+  Rule word_old when accounting() and not stale(word) { Assert stale(word). }
+}

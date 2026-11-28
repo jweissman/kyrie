@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "When the Moths Are Late",
+  "pitch": {
+    "heading": "When the Moths Are Late",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "ombry",
+      "bundle": "../adventures/ombry/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
