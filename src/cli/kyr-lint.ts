@@ -19,6 +19,7 @@ import { LintSource } from './lint-source';
 import { OfficeLint } from './office-lint';
 import { CrossingLint } from './crossing-lint';
 import { FictionLint } from './fiction-lint';
+import { ClaimLint } from './claim-lint';
 import { SiteKindLint } from './site-kind-lint';
 import { CompoundKindLint } from './compound-kind-lint';
 import { FateChainLint } from './fate-chain-lint';
@@ -139,6 +140,8 @@ export class KyrLint {
     CrossingLint.run(lint);
     // Fiction standing in for the rules: a blow, a wound, a defeat or a spell told with nothing of it done (OR-147).
     FictionLint.run(lint);
+    // A lesson that teaches nothing, and an "I will" asked for that the world does not keep (OR-2351).
+    ClaimLint.run(lint);
     // A chain of fates told at the close with no case for some state, so that its ending waits for ever (AU-37).
     FateChainLint.run(lint);
     // A drawn world's towns, where generated people and every module placed there each say who holds what.
