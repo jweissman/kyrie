@@ -83,3 +83,10 @@ sell it (crisis), traded for or won back in the town (falling), and read at the 
 
 OR-2160s belong to the kits builder. This direction is OR-2220 in the lead's block, a direction taken up after the
 Barrow saga's first episode (doc/design/direction-2026-11-28-sagas.md).
+
+## Beats require capabilities (the middle architecture review, adopted)
+
+A beat also declares the semantic capability it needs (a custody transfer, an adverse claim, discoverable evidence),
+and staging fails if the installed world cannot supply it. "Story shapes must arrange opportunities; they must not
+author outcomes the world machinery cannot produce." The proving case, the brothers' writing, is the review's first
+slice too (OR-2334): see doc/architecture/mission-22-beta/review-2026-11-28-middle.md.
