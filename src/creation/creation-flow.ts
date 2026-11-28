@@ -253,8 +253,10 @@ export class CreationFlow {
           .map(k => ({ id: k.id, name: k.name, line: k.does, emblem: `life_${k.id}`, ...k.life ? { say: k.life } : {},
             entry: k.entry })) },
       ...this.trades(),
-      // A perk, the last thing chosen of who one is (OR-153): one of each of the Atlas's five families (CreationPerks).
-      ...c.perks?.length ? [{ id: 'perk' as const, ask: 'What sets you apart?', present: 'rows' as const, all: true as const,
+      // A perk, the last thing chosen of who one is (OR-153): one of each of the Atlas's five families (CreationPerks),
+      // all five at once as one list among the four, as the kinds of life are: as rows, five in the menu had passed the
+      // four (the nightly's census, 28 November; OR-2012).
+      ...c.perks?.length ? [{ id: 'perk' as const, ask: 'What sets you apart?', present: 'list' as const, all: true as const,
         ...this.mine('perk', m.perk), cards: c.perks.map(x => ({ id: x.id, name: x.name, line: x.line,
           say: CreationPerks.said(x),
           emblem: CreationPerks.emblems[x.id] ?? x.id })) }] : [],

@@ -16,7 +16,9 @@ describe('creation as the engine asks it', () => {
     const steps = new CreationFlow(setting, Creation.catalog()).steps();
     const of = (id: string) => steps.find(x => x.id === id)!;
     expect(steps.map(x => [x.id, x.present])).toEqual([['you', 'cards'], ['presenting', 'rows'], ['sign', 'sky'],
-      ['calling', 'rows'], ['before', 'list'], ['perk', 'rows'], ['name', 'list']]);
+      ['calling', 'rows'], ['before', 'list'], ['perk', 'list'], ['name', 'list']]);
+    // A step shown whole as rows is four at most, the menu's four (the census's 28 November: five perks as rows).
+    expect(steps.filter(x => x.present === 'rows' && x.all && x.cards.length > 4).map(x => x.id)).toEqual([]);
     expect(of('presenting').cards.map(c => c.aside)).toEqual(['she, her', 'he, him', 'they, them']);
     // The cards are the ancestry's alone (OR-1801); the calling's rows keep their emblems.
     expect([of('calling').emblems, of('calling').cards.every(c => c.emblem)]).toEqual([true, true]);
