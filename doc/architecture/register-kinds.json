@@ -3865,6 +3865,18 @@
    "pri": "P2",
    "why": "28 Nov: filed as a requirement: AX-04's measured remainder (a beta performance target), not a violated contract"
   },
+  "OR-2158": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the owner's direction of 28 November: a proving case for the command language, no contract broken"
+  },
+  "OR-2159": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the owner's direction of 28 November: one vocabulary of agency, no contract broken"
+  },
   "OR-2156": {
    "kind": "requirement",
    "was": "defect",

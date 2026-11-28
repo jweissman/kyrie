@@ -62,8 +62,15 @@ The Glimmerkin of the deep caves are their likeliest traders.
 
 The owner's eight terrains each carry a demonym: Low (plains), Sea (coast), Sand (desert), River (valley), Wild
 (waste), High (sky), Deep (mountain and cave) and Wood (woodlands). **A subancestry is a demonym joined to a people:**
-Sand trolls, Deep gnomes, Sea orcs, High elves. Every people has one home terrain, and its home subancestry is the
+Sand trolls, Sea orcs, High elves, a deep cat. Every people has one home terrain, and its home subancestry is the
 canonical one. Any other pairing is a **variation**.
+
+**The home subancestry goes unnamed** (the owner, 28 November, evening): "if it's the 'expected' adapted sub-archetype
+of the ancestry (a human from the valley) it doesn't need to be called 'valley-human' or eg 'plains-cat' or 'deep
+gnome' (since for the most part, gnomes *are* deep gnomes). but a cat from the deepworks is a 'deep cat'". A people
+at home is said by its people's name alone: a gnome, a halfling, a catfolk hunter. The demonym is said only of a
+variation, where it tells the player something: a deep cat, Sand trolls, a Sea orc. The tables below name each home
+subancestry for the design's sake; the player never sees it so.
 
 That makes twelve peoples by eight terrains, 96 pairings. **Each adventure introduces one variation not yet in the
 corpus.** It enters the catalog with:
