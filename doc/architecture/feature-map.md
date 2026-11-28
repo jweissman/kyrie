@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 288 capabilities; 270 pins (239 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 811 live rows, 272 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 288 capabilities; 270 pins (239 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 812 live rows, 273 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -153,7 +153,7 @@ page's colours and opportunities.)
   - requirement OR-1220 P2: A thing thrown in a fight lets nothing loose: Exposure reads the abilities used…
   - requirement OR-135 P2: A fight's kinds (Spells, Items) unfolding to the right as a tree rather than replacing the menu:…
   - direction SR-04 P2: Allegiance as a ladder beyond the fight (the owner, 19 November, on CB-11): persuaded (a talk…
-- **Spellcasting** · 5 pins · 5 defects · 14 asks
+- **Spellcasting** · 5 pins · 6 defects · 14 asks
   - ○ a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
   - ✓ burns the embalmers' linen by a torch held to it
   - ✓ burns it alike by Fire Bolt cast at it, from its own row
