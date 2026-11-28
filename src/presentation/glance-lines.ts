@@ -54,7 +54,7 @@ export class GlanceLines {
     const back = ['return', 'resume'].includes(at.arrival);
     const told = back ? [...new Set([...at.changed, ...this.left(campaign, screen, defs)])] : [];
     const changed = told.map(t => Typography.curl(t))
-      .filter(t => t !== sight?.text && !passing.has(t) && t !== life?.text).slice(0, 2);
+      .filter(t => t !== sight?.text && !passing.has(t) && !life?.text.includes(t)).slice(0, 2);
     // What the lines told now name, of someone here or of the place (the taproom a dog lies at the door of).
     const pointed = new Set(screen.observed.flatMap(l => this.named(this.def(defs, l.id)?.text ?? '')));
     const contents = ['first', 'opening'].includes(at.arrival) && !screen.dark && !at.apart?.met
@@ -144,8 +144,10 @@ export class GlanceLines {
     const fresh = this.fresh.bind(this, first, at.recall);
     // Something heard from the next room, which the way there is marked by: the barrow's whetstone had been held for a
     // look, the north recess marked heard and nothing heard in the prose (cold play 4, CL-48).
-    const sound = at.kept.find(l => this.def(at.defs, l.id)?.aspect === 'sound' && fresh(l.text));
-    if (sound) { return { id: sound.id, text: this.curl(sound.text) }; }
+    // Every one heard, not the first alone: from s7's long gallery the ossuary's band moving about had been told, and
+    // the embalmers' mummy beside it ("a sound you do not like at all") never was, and was drawn out unseen (OR-1951).
+    const sounds = at.kept.filter(l => this.def(at.defs, l.id)?.aspect === 'sound' && fresh(l.text));
+    if (sounds.length) { return { id: sounds[0]!.id, text: sounds.map(l => this.curl(l.text)).join(' ') }; }
     const stake = people.find(p => p.stake && p.says?.some(fresh));
     if (stake) { return { text: this.curl(stake.says!.find(fresh)!), subject: stake.id }; }
     const busy = first ? people.find(p => p.kind === 'person' && p.activity) : undefined;
