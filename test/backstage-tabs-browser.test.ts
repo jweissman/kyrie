@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Turned } from './support/turned';
 
 const at = (page: Page) => page.evaluate(() => {
   const on = document.querySelector<HTMLElement>('.sheet-key[aria-pressed="true"]');
@@ -20,23 +21,31 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the backstage tabs', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => { site = await mkdtemp(join(tmpdir(), 'kyrie-tabs-')); await SiteBuild.site(site, {}); browser = await MonoBrowser.launch(); }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
-  for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
-    it(`are cycled by left and right, fixed at the top, at ${size.width}×${size.height}`, async () => {
-      const { page, driver, errors } = await MonoBrowser.page(browser, size, { site, pointer: false, query: '?world=a1' });
-      await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
-      await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-      await driver.settle();
-      await page.keyboard.press('j');
-      await page.waitForSelector('.sheet-key[aria-pressed="true"][data-view="journal"]');
-      const seen = [await at(page)];
-      for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft']) {
-        await page.keyboard.press(key); await driver.settle(); seen.push(await at(page));
-      }
-      expect(seen.map(s => s.view)).toEqual(['journal', 'pack', 'story', 'company', 'journal', 'company']);
-      expect(new Set(seen.map(s => `${s.top},${s.left}`)).size).toBe(1);
-      expect(errors).toEqual([]);
-      await page.close();
-    }, 300000);
-  }
+  // One life for both sizes (Turned: each page of the Book measured at each, the screen turned between them), on the
+  // earned stage, where the journal and the rest of the Book are (OR-1245); it had begun a life a size.
+  const sizes = [[1280, 800], [390, 844]] as const;
+  it('are cycled by left and right, fixed at the top, at 1280×800 and 390×844', async () => {
+    const { page, driver, errors } = await MonoBrowser.page(browser, { width: sizes[0][0], height: sizes[0][1] },
+      { site, pointer: false, query: '?world=a1' });
+    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
+    await page.click('[data-action="start"]');
+    await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
+    await driver.settle();
+    await driver.mode('j');
+    await page.waitForSelector('.sheet-key[aria-pressed="true"][data-view="journal"]');
+    const seen = [await Turned.each(page, sizes, () => at(page))];
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft']) {
+      await page.keyboard.press(key); await driver.settle(); seen.push(await Turned.each(page, sizes, () => at(page)));
+    }
+    // The tabs as drawn (the Book's pages are what is earned: the pack folded into the company's page, OR-1685), each
+    // the next by the right arrow and round again at the end, the one before by the left.
+    const tabs = await page.locator('.sheet-key').evaluateAll(es => es.map(e => (e as HTMLElement).dataset.view));
+    expect(tabs.length).toBeGreaterThan(2);
+    const from = tabs.indexOf('journal'), turn = (k: number) => tabs[(from + k + tabs.length * 4) % tabs.length];
+    expect(seen.map(s => s.map(x => x.view))).toEqual([0, 1, 2, 3, 4, 3].map(k => sizes.map(() => turn(k))));
+    // At each size, the tabs at one place on every page.
+    for (const [i] of sizes.entries()) { expect(new Set(seen.map(s => `${s[i]!.top},${s[i]!.left}`)).size).toBe(1); }
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 300000);
 });
