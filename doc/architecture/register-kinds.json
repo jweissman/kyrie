@@ -3865,6 +3865,12 @@
    "pri": "P2",
    "why": "the owner's ask of 28 November: reusable situations invoked from Kyr, a capability wanted"
   },
+  "OR-2107": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "SRD-accurate rules are the project's standing claim; the catalog's peoples were never brought to it"
+  },
   "OR-2106": {
    "kind": "direction",
    "was": "defect",
