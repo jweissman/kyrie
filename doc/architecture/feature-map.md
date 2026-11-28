@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 291 pins (260 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 855 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 291 pins (260 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 856 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -997,7 +997,7 @@ page's colours and opportunities.)
 
 ### Words
 
-- **Narration** · 3 pins · 17 defects · 17 asks
+- **Narration** · 3 pins · 17 defects · 18 asks
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1008,6 +1008,7 @@ page's colours and opportunities.)
   - requirement DN-08 P1: A fight's resolution in three beats (the decisive turn, the cost, the consequential discovery),…
   - requirement DN-02 P2: A transition composer above the scene budget: harm or interruption first, then the actionable…
   - requirement DN-03 P1: The first hour's prose made lighter, starting with the laboratory's undertown (62 of 263 heavy),…
+  - direction OR-2354 P2: No narration architecture over history: the narrator paraphrases state. Wanted: four projections…
   - requirement OR-293 P2: OR-301's remainder: 57 engine-offered labels over forty characters on the warrior's walk…
   - requirement OR-743 P1: Told from facts, said vs held: told text and paintings assert what the world's facts deny…
   - requirement OR-75 P1: The wagoner's prose to be redone (the owner, 18 November)
