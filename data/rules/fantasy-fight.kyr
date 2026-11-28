@@ -1,0 +1,9 @@
+Module fantasy_fight "The fight's verbs: what an ability does to those in a fight" {
+  // What a fight keeps of each who is in it: its hit points, the creature store's and never a fact of the world. A
+  // verb that lowers to it is the fight's to execute (src/effects.ts), as the effect its declaration binds; the world
+  // neither writes it nor foresees it (OR-1332). Read with the shared rules by the fantasy rules' verbs alone
+  // (src/canon/fantasy-verbs.ts), not installed in a world.
+  Measure hp(member).
+  // Whoever it falls on, dead (Power Word Kill): no hit point left.
+  Verb kill(target: member) "Kill {target}" lowers to Set hp(target) to 0.
+}

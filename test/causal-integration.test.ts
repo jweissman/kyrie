@@ -1,4 +1,5 @@
 import { ItemCatalog } from '../src/item-catalog';
+import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { Spellcasting } from '../src/rules/spellcasting';
 import { expect, it } from 'bun:test';
 import { Content } from '../src/content';
@@ -76,12 +77,12 @@ it('honors immunity and vulnerability, and rejects malformed typed mechanics', (
   const context: EffectContext = { fighters: [target], recipients: [target], source: { id: 'vent', kind: 'trap' },
     content, events: [], abilities: [], turn: 0, retreat: false, location: null };
   const hp = target.hp;
-  AbilityUse.perform(parseAbility('venom', 'Venom', 'Deal 10 poison damage to ally.'), target.id,
+  AbilityUse.perform(parseAbility('venom', 'Venom', 'Deal 10 poison damage to ally.', FantasyVerbs.resolve), target.id,
     new Expressions('immune'), context);
   expect(target.hp).toBe(hp);
   expect(context.events.find(e => e.type === 'damage')).toMatchObject({ amount: 0, modifiers: { resistance: 1 } });
   expect(context.actor).toBeUndefined(); expect(context.fighters).toHaveLength(1);
-  AbilityUse.perform(parseAbility('sun', 'Sun', 'Deal 4 radiant damage to ally.'), target.id,
+  AbilityUse.perform(parseAbility('sun', 'Sun', 'Deal 4 radiant damage to ally.', FantasyVerbs.resolve), target.id,
     new Expressions('vulnerable'), context);
   expect(context.events.filter(e => e.type === 'damage').at(-1)).toMatchObject({ amount: 5 });
   expect(() => Effects.validate({ kind: 'undefined_magic', target: 'ally' } as unknown as Effect, []))
@@ -101,7 +102,7 @@ it('resolves source-only hazards without synthetic creatures and rejects creatur
     source: { id: 'vent', kind: 'trap' }, turn: 0, events: [], content: new Content('invalid'), abilities: [],
     retreat: false, location: null };
   const before = JSON.stringify(target);
-  expect(() => AbilityUse.perform(parseAbility('invalid', 'Invalid', 'Deal 3 fire damage to ally. Defend.'), c.id,
+  expect(() => AbilityUse.perform(parseAbility('invalid', 'Invalid', 'Deal 3 fire damage to ally. Defend.', FantasyVerbs.resolve), c.id,
     new Expressions('invalid'), context)).toThrow('requires a creature actor');
   expect(JSON.stringify(target)).toBe(before); expect(context.events).toEqual([]);
 });

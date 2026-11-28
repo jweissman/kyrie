@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { parseAbility } from '../src/lang/parse';
 import { ItemCatalog } from '../src/item-catalog';
 
@@ -6,7 +7,7 @@ import { ItemCatalog } from '../src/item-catalog';
 // and the antidote had taken away only the world's poisoned, "to no effect" on a bitten companion (round 7).
 describe('an antidote', () => {
   it('takes away both the world\'s poisoned and the fight\'s poison', () => {
-    const def = ItemCatalog.canon.get('antidote'), ability = parseAbility('antidote', def.name, def.use!);
+    const def = ItemCatalog.canon.get('antidote'), ability = parseAbility('antidote', def.name, def.use!, FantasyVerbs.resolve);
     const removes = JSON.stringify(ability.effects);
     expect(removes).toContain('"poisoned"');
     expect(removes).toContain('"poison"');

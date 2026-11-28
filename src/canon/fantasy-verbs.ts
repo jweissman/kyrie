@@ -3,13 +3,16 @@ import passages from '../../data/rules/passages.kyr' with { type: 'text' };
 import care from '../../data/rules/care.kyr' with { type: 'text' };
 import belongings from '../../data/rules/belongings.kyr' with { type: 'text' };
 import fantasy from '../../data/rules/fantasy.kyr' with { type: 'text' };
-import { ModuleParser, SymbolTable, VerbIndex, VocabularyContext, type BoundVerb, type Effect, type Target,
+import fight from '../../data/rules/fantasy-fight.kyr' with { type: 'text' };
+import { ModuleParser, SymbolTable, VerbIndex, VocabularyContext, type Change, type Effect, type Target,
   type VerbOperand, type VerbResolver, type SymbolSource }
   from '../lang/index';
 
 interface BoundVerbs { resolve: VerbResolver; key: string }
-// The ability verbs the fantasy rules declare (data/rules/fantasy.kyr), each read as the effect the fight and the
-// world execute, by the change it lowers to (OR-1332): by the relation it writes, never by its word.
+// The ability verbs the fantasy rules declare, each read as the effect the fight and the world execute, by the change
+// it lowers to (OR-1332): by the relation or measure it writes, never by its word. A verb of the world's rules
+// (data/rules/fantasy.kyr: Teach, Try) carries its change for the forecast and the world to read; a verb of the
+// fight's (data/rules/fantasy-fight.kyr: Kill) changes what only the fight keeps, and is the fight's to execute.
 export class FantasyVerbs {
   private static readonly targets = ['dead ally', 'random enemy', 'enemies', 'allies', 'party', 'enemy', 'ally',
     'self', 'all', 'it', 'here'] as const;
@@ -18,6 +21,7 @@ export class FantasyVerbs {
   private static readonly operands: readonly [string, VerbOperand][] = [['ability', { kind: 'identifier' }],
     ['verb', { kind: 'identifier' }], ['member', { kind: 'choice', values: this.targets }],
     ['place', { kind: 'choice', values: ['here'] }]];
+  private static readonly fight: SymbolSource = { file: 'fantasy-fight.kyr', module: ModuleParser.parse(fight) };
   private static readonly standard = this.fromSources([
     ...[core, passages, care, belongings, fantasy].map((text, i) => ({
       file: ['core.kyr', 'passages.kyr', 'care.kyr', 'belongings.kyr', 'fantasy.kyr'][i]!,
@@ -28,9 +32,10 @@ export class FantasyVerbs {
     return FantasyVerbs.fromSources(sources, context);
   }
   private static fromSources(sources: SymbolSource[], context: VocabularyContext): BoundVerbs {
-    const symbols = SymbolTable.of(context, { shared: sources, modules: [] });
+    const symbols = SymbolTable.of(context, { shared: [...sources, FantasyVerbs.fight], modules: [] });
     const units = [...new Set(symbols.declarations().filter(d => d.namespace === 'verb').map(d => d.unit))];
-    const operands = new Map<string, VerbOperand>([[VerbIndex.top, { kind: 'choice', values: this.targets }]]);
+    const operands = new Map<string, VerbOperand>([[VerbIndex.top, { kind: 'choice', values: this.targets }],
+      [VerbIndex.number, { kind: 'amount' }]]);
     for (const unit of units) {
       for (const [name, syntax] of this.operands) {
         const binding = symbols.resolve(unit, name, 'kind');
@@ -42,18 +47,22 @@ export class FantasyVerbs {
   }
   static effect(index: VerbIndex, text: string): Effect {
     const bound = index.match(text), { change } = bound;
-    if (change.kind !== 'assert') { throw new Error(`Fantasy rules cannot execute verb ${text}`); }
-    const [first, second] = change.call.args, target = FantasyVerbs.targets.find(t => t === first);
-    if (!target || !second) { throw new Error(`Invalid operands in ${text}`); }
-    return { ...FantasyVerbs.body(bound, target, second, text), lowering: change };
-  }
-  // The effect a lowered change is, by the relation it writes.
-  private static body(bound: BoundVerb, target: Target, second: string, text: string): Effect {
+    const target = FantasyVerbs.targets.find(t => t === change.call.args[0]);
+    if (!target) { throw new Error(`Invalid target in ${text}`); }
+    if (bound.relation.module === FantasyVerbs.fight.module.id) { return FantasyVerbs.fought(change, target, text); }
+    const second = change.call.args[1];
+    if (change.kind !== 'assert' || !second) { throw new Error(`Fantasy rules cannot execute verb ${text}`); }
     switch (bound.relation.name) {
-      case 'learned': return { kind: 'learn', ability: second, target };
-      case 'tried': return { kind: 'try', verb: second, target };
+      case 'learned': return { kind: 'learn', ability: second, target, lowering: change };
+      case 'tried': return { kind: 'try', verb: second, target, lowering: change };
       default: throw new Error(`Fantasy rules cannot execute verb ${text}`);
     }
+  }
+  // The effect the fight executes, by the change of its hit points a verb lowers to.
+  private static fought(change: Change, target: Target, text: string): Effect {
+    if (change.call.name === 'hp' && change.kind === 'set' && change.value.kind === 'number'
+      && change.value.value === 0) { return { kind: 'kill', target }; }
+    throw new Error(`The fight cannot execute verb ${text}`);
   }
   static resolve(text: string): Effect { return FantasyVerbs.standard.resolve(text); }
   static get key(): string { return FantasyVerbs.standard.key; }

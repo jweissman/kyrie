@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { Battle, batch, createArena, simulate } from '../src/arena';
 import { parseAbility } from '../src/lang/parse';
 import { Expressions } from '../src/expressions';
@@ -7,18 +8,18 @@ import { Fighting } from '../src/rules/fighting';
 
 describe('ability language', () => {
   it('preserves nested Deem expressions and parses multiple typed effects', () => {
-    expect(parseAbility('a', 'A', 'Deal (max(1, #strength) + 1d6) physical damage to enemy. Deal 2 fire damage to enemy.').effects).toEqual([
+    expect(parseAbility('a', 'A', 'Deal (max(1, #strength) + 1d6) physical damage to enemy. Deal 2 fire damage to enemy.', FantasyVerbs.resolve).effects).toEqual([
       { kind: 'damage', amount: { kind: 'deem', expression: 'max(1, #strength) + 1d6' }, damageType: 'physical', target: 'enemy' },
       { kind: 'damage', amount: { kind: 'literal', value: 2 }, damageType: 'fire', target: 'enemy' },
     ]);
   });
   it('preserves parentheses inside quoted expressions', () => {
-    const ability = parseAbility('a', 'A', 'Heal (if(")" == ")", 3, 1)) health to self.');
+    const ability = parseAbility('a', 'A', 'Heal (if(")" == ")", 3, 1)) health to self.', FantasyVerbs.resolve);
     expect(ability.effects[0]?.kind).toBe('heal');
   });
   it('rejects malformed authoring', () => {
     for (const source of ['Deal (1d6 physical damage to enemy.', 'Heal 2 health to anyone.', '']) {
-      expect(() => parseAbility('bad', 'Bad', source)).toThrow();
+      expect(() => parseAbility('bad', 'Bad', source, FantasyVerbs.resolve)).toThrow();
     }
   });
   it('evaluates Deem with context and rejects nonnumeric magnitudes', () => {
@@ -72,7 +73,7 @@ describe('arena', () => {
     fighter!.abilities = ['defend', 'mend', 'end'];
     goblin!.abilities = ['wait'];
     scenario.abilities = [...scenario.abilities.filter(a => ['defend', 'wait', 'melee'].includes(a.id)),
-      parseAbility('mend', 'Mend', 'Heal 99 health to self.'), parseAbility('end', 'End', 'Kill enemy.')];
+      parseAbility('mend', 'Mend', 'Heal 99 health to self.', FantasyVerbs.resolve), parseAbility('end', 'End', 'Kill enemy.', FantasyVerbs.resolve)];
     const battle = new Battle(scenario, 'rules');
     const ac = () => Fighting.armorClass(Effects.combatant(battle.state.combatants[0]!));
     const open = ac();

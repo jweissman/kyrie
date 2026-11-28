@@ -1,4 +1,5 @@
 import { ItemCatalog } from '../src/item-catalog';
+import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { PlayerView } from '../src/presentation/player-view';
 import { Items } from '../src/campaign/items';
 import { CreatureFacts } from '../src/campaign/creature-facts';
@@ -28,7 +29,7 @@ class ContractProbe {
       abilities: Content.abilities.map(a => a.id), retreat: false, location: null };
   }
   // An Orsino weapon attack followed by a rider: the rider happens only if the attack hits (perform stops at a miss).
-  static readonly weapon: ArenaAbility = { ...parseAbility('probe', 'Probe', 'Deal 3 fire damage to enemy.'),
+  static readonly weapon: ArenaAbility = { ...parseAbility('probe', 'Probe', 'Deal 3 fire damage to enemy.', FantasyVerbs.resolve),
     cost: 1 };
   static { ContractProbe.weapon.effects.unshift({ kind: 'attack', target: 'enemy' }); }
   static async start() {
@@ -63,7 +64,7 @@ it('applies Orsino hit arithmetic to every hit: bonus damage, then resistance, t
   target.equipment = { ...target.equipment, modifiers: { damageReduction: 2, resistances: { fire: 0.5 } } };
   ctx.actor!.equipment = { ...ctx.actor!.equipment, modifiers: { bonusDamage: 2 } };
   const ability = { ...parseAbility('packets', 'Packets',
-    'Deal 4 physical damage to enemy. Deal 4 fire damage to enemy. Deal 4 true damage to enemy.'), cost: 1 };
+    'Deal 4 physical damage to enemy. Deal 4 fire damage to enemy. Deal 4 true damage to enemy.', FantasyVerbs.resolve), cost: 1 };
   AbilityUse.perform(ability, 'enemy', new Expressions('packet'), ctx);
   expect(ctx.events.filter(e => e.type === 'damage').map(e => 'amount' in e ? e.amount : 0)).toEqual([4, 1, 6]);
   expect(ctx.events.find(e => e.type === 'damage')).toMatchObject({ modifiers: { bonus: 2, reduction: 2 } });
@@ -211,7 +212,7 @@ it('removes an equipment-granted field ability when its item leaves, retaining t
 
 it('makes half saves an explicit partial resolution with committed cost', () => {
   const ctx = ContractProbe.context(), mana = ctx.actor!.mana;
-  const ability: ArenaAbility = { ...parseAbility('half', 'Half', 'Deal 7 fire damage to enemy.'), cost: 1 };
+  const ability: ArenaAbility = { ...parseAbility('half', 'Half', 'Deal 7 fire damage to enemy.', FantasyVerbs.resolve), cost: 1 };
   ability.effects[0]!.save = { stat: 'dexterity', difficulty: { kind: 'literal', value: 0 }, success: 'half' };
   const result = AbilityUse.perform(ability, 'enemy', new Expressions('half'), ctx);
   expect(result.outcome).toBe('partial'); expect(ctx.actor!.mana).toBe(mana - 1);

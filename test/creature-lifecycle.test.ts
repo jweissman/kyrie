@@ -12,7 +12,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 
 class Lifecycle {
   // A blow that always lands and leaves a wound that lasts beyond the fight: Kyr's persistent bleeding.
-  static readonly wound = parseAbility('wound', 'Wound', 'Deal 2 physical damage to enemy. Apply bleeding to enemy for 2 turns.');
+  static readonly wound = parseAbility('wound', 'Wound', 'Deal 2 physical damage to enemy. Apply bleeding to enemy for 2 turns.', FantasyVerbs.resolve);
   static setup(seed = 'lifecycle') {
     const content = new Content(seed);
     const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior', traits: ['brave'],
@@ -133,7 +133,7 @@ describe('canonical creature lifecycle', () => {
   it('keeps encounter conditions, guarding and cooldowns local, with no blanket clearing of persistent conditions', () => {
     const { store } = Lifecycle.setup();
     const ability = { ...parseAbility('local_ward', 'Ward',
-      'Apply blessed to self for 5 turns. Apply bleeding to enemy for 5 turns.'), cooldown: 3 };
+      'Apply blessed to self for 5 turns. Apply bleeding to enemy for 5 turns.', FantasyVerbs.resolve), cooldown: 3 };
     const lease = store.acquire(['hero']);
     lease.creatures[0]!.state.learnedAbilities.push('local_ward');
     lease.commit(lease.creatures); lease.release();

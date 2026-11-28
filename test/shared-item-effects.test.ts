@@ -1,4 +1,5 @@
 import { ItemCatalog } from '../src/item-catalog';
+import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { describe, expect, it } from 'bun:test';
 import { Campaign } from '../src/campaign/campaign';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -53,7 +54,7 @@ describe('shared item and environmental effects', () => {
     const context: EffectContext = { actor: { ...equipped, id: 'attacker', team: 'goblins' },
       fighters: [equipped], turn: 1, events: [], content: new Content('hit'), abilities: [], retreat: false, location: null };
     context.fighters.push(context.actor!);
-    AbilityUse.perform(parseAbility('test-hit', 'Hit', 'Deal 4 physical damage to enemy.'), 'hero',
+    AbilityUse.perform(parseAbility('test-hit', 'Hit', 'Deal 4 physical damage to enemy.', FantasyVerbs.resolve), 'hero',
       new Expressions('hit'), context);
     const damage = context.events.find(e => e.type === 'damage');
     expect(damage?.type === 'damage' && damage.amount).toBe(3);

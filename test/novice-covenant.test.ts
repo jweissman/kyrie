@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { Battle } from '../src/battle';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
@@ -57,7 +58,7 @@ class Covenant {
   // Whether an item gives whoever uses it light: its use lays a condition that grants it (a torch, a candle).
   static lights(id: string): boolean {
     const use = ItemCatalog.canon.find(id)?.use;
-    return !!use && parseAbility(id, id, use).effects.some(e => e.kind === 'apply'
+    return !!use && parseAbility(id, id, use, FantasyVerbs.resolve).effects.some(e => e.kind === 'apply'
       && !!Canon.conditions[Canon.resolve('conditions', e.status)]?.grants?.includes('light'));
   }
   static operator(requires: Operator['requires'], failure: Operator['failure']): Operator {
