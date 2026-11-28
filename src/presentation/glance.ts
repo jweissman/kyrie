@@ -19,10 +19,9 @@ import { Undertakings } from './undertakings'; import { TalkWeight } from './tal
 import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimContinuity } from './aim-continuity';
 import { AimAside } from './aim-aside'; import { LedAgain } from './led-again';
 import { Perception } from './perception'; import { Companions } from './companions';
-import { Alternatives } from './alternatives';
-import { CompanyRecall } from './company-recall';
+import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
-import { Charge } from './charge'; import { Surfaces } from './surfaces';
+import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { Grounds } from './grounds';
 import { GlanceLines } from './glance-lines'; import { SiteOutsides } from './site-outsides'; import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
@@ -90,13 +89,15 @@ export class Glance {
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = arrival === 'opening' ? screen.aims?.find(a => a.own)?.text : undefined;
     LedAgain.led(campaign, acts, cands); const lenses = Promotion.lenses(cands, scene, s, acts);
-    return { arrival, ...asks.length ? { asks } : {}, ...GlanceLines.said(lines), acts, ways,
+    // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
+    return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
+      ...GlanceLines.said(lines), acts, ways,
       offer: Offers.scene(acts, ways, cands, { campaign, out, screen }),
       ...this.aimed(campaign, screen, reading, continuance), ...Threshold.leads(campaign, screen, reading.named),
       ...recall.back(screen, Itineraries.enclosed(campaign, here)), lenses,
       ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...sensed.length ? { sensed } : {},
       ...said ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {}, ...after ? { after } : {},
-      rail: Surfaces.rail(screen, lenses) };
+      rail: Surfaces.rail(screen, lenses) });
   }
   // What came of the act just done, and what it made relevant (REV-05; see DecisionFrame).
   private static after(campaign: Campaign, told: Told, at: { screen: Screen; acts: Promoted[]; scene: Scene }) {

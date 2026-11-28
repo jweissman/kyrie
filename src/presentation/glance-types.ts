@@ -87,13 +87,15 @@ export interface Promoted {
   // Within an opener, the act each of its aspects is for, best first (see Promotion.inside): the page draws each where
   // the player finds it, the topic that teaches in blue, the asking to come along in rose.
   // borne: an act that bears what the opener is drawn as, and nothing it is led for (Promotion.inside).
-  inside?: { command: string; aspects: Aspect[]; borne?: true }[];
+  inside?: { command: string; aspects: Aspect[]; whys?: Why[]; borne?: true }[];
   label: string;
   why: Why; facets: Facet[]; tier: Tier;
   // Drawn for an aim held and not followed (why held): which aim, by id (see Undertakings.heldFor).
   aim?: string;
   // What it is to the company, chiefly first (see Aspects); none for a need or the way back.
   aspects: Aspect[];
+  // Every reason it is worth doing, best first (why among them): what each aspect stands on (see Grounds).
+  whys?: Why[];
   // The one led act that is the followed aim's known next step, where one is known (see Promotion.continued): the
   // foreground's recommended continuation, whether or not the page shows it as such.
   continues?: true;
@@ -201,7 +203,26 @@ export interface Glance {
   // there (OR-1880), which unfolds to the lenses had when the engine says so or when taken up, by a pointer or the
   // keys; the compass and the book stay beside it. A render hint every client takes alike (see Rail).
   rail?: Rail;
+  // Why the company is justified in seeing each aspect it is shown (see Grounds), by the witness's id: the knowledge
+  // and how it came by it. An id named here with an aspect it does not ground is drawn without that aspect.
+  grounds?: Record<string, Ground[]>;
+  // What the engine knows of an opportunity and the company does not (Grounds, its census and strict modes): each
+  // claim left undrawn, and why.
+  unjustified?: Unjustified[];
 }
+// How the company came to know what an indicator claims (the Atlas epistemology census, 28 November): seen or heard
+// for itself (perception), told by someone (testimony), read (reading), remembered of its own doings and goings
+// (memory), worked out from what it knows (inference), or brought with it into the world (background).
+export type Source = 'perception' | 'testimony' | 'reading' | 'memory' | 'inference' | 'background';
+// How the signal stands to the company: before it now (immediate), held and waiting on a step (latent), perceived off
+// along a way (distant), worked out (inferred), or possible and no more (uncertain).
+export type Signal = 'immediate' | 'latent' | 'distant' | 'inferred' | 'uncertain';
+// One aspect's justification: its source and signal, the words the interface is entitled to say of it, and the known
+// fact or the one it came from, where there is one.
+export interface Ground { aspect: Aspect; source: Source; signal: Signal; said: string; fact?: string; from?: string }
+// A claim the engine could make and the company has no grounds for: by the witness's id, the aspect, the words it is
+// drawn by, and why it is unjustified.
+export interface Unjustified { id: string; aspect: Aspect; label: string; why: string }
 export type RailLens = 'talk' | 'go' | 'look' | 'wait' | 'search';
 // The rail as the owner set it (27 November, late, OR-1880), every client drawing it alike:
 // tools: what the character has from the start, beside the diamond and never folded: the compass (the ways out of a
@@ -215,8 +236,10 @@ export type RailLens = 'talk' | 'go' | 'look' | 'wait' | 'search';
 // keep: the company's own page, reachable from every resting scene whatever is earned (the owner's play, 27 November,
 // OR-1685: "minimally we may always want the book available, even if tucked away"): what the book opens.
 export type RailTool = 'compass' | 'book';
+// why: what each colour of the diamond signifies here, and how the company knows it, each from the grounds of the
+// folded lenses' rows (Grounds.rail): the near-diamond explanation's one source.
 export interface Rail { fold: 'folded'; lenses: RailLens[]; keep?: Keep; tools: RailTool[]; diamond: Aspect[];
-  unfolded: boolean }
+  unfolded: boolean; why?: { aspect: Aspect; said: string; source: Source; signal: Signal }[] }
 export interface Keep { view: 'company'; label: string }
 // What pulls once an aim is seen through (PL-06): the deed's own consequence (the yoke, to be hung over the drover's
 // hearth: at, where) or a lead not followed (an aim held, to follow; or a place something known leads to). Its words

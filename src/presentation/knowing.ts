@@ -70,6 +70,24 @@ export class Knowing {
   private seen?: string;
   // Learnt: whether the company knows a fact (or has heard of a thing).
   knows(fact: string): boolean { return this.world.test(ModuleWriter.call('knows', this.actor, fact)); }
+  // Heard: whether someone has told the company what the matter is where they are (toldMatter), the testimony that
+  // opens their particular troubles to asking (data/rules/discovery.kyr).
+  told(speaker: string): boolean {
+    return this.world.relates('toldMatter') && this.world.test(ModuleWriter.call('toldMatter', speaker, this.actor));
+  }
+  // Asked: whether someone has put a question to the company that waits on its answer (asks), which its answers are
+  // grounded on (a woodwright's "What brings you up to the old woods?").
+  asks(speaker: string): boolean {
+    return this.world.relates('asks') && this.world.test(ModuleWriter.call('asks', speaker, this.actor));
+  }
+  // Met and named: whether the company is acquainted with someone; and whether someone would come with it, as the world
+  // holds (willing), which the company has from them only where it is acquainted with them (see Grounds).
+  acquainted(who: string): boolean {
+    return this.world.relates('acquainted') && this.world.test(ModuleWriter.call('acquainted', who, this.actor));
+  }
+  willing(who: string): boolean {
+    return this.world.relates('willing') && this.world.test(ModuleWriter.call('willing', who, this.actor));
+  }
   // Whether the company could tell that a fact holds or does not, by what it perceives, remembers or knows: a fact of
   // the company itself, of what is in view, of a place it has been, or of what it knows of. One of something unseen
   // (a letter inside a shut chest) it cannot.

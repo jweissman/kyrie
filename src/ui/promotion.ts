@@ -452,7 +452,8 @@ export class Promotion {
       ...c.for ? { for: c.for } : {},
       ...c.subject ? { subject: c.subject } : {}, ...c.unmet ? { unmet: true as const } : {},
       ...c.exit ? { exit: c.exit } : {}, label: c.label, why, facets, tier: this.tiers[why][0],
-      aspects: this.aspects(c, why, whys), ...note ? { note } : {}, marks: c.marks,
+      aspects: this.aspects(c, why, whys), whys: [why, ...whys.filter(w => w !== why)], ...note ? { note } : {},
+      marks: c.marks,
       ...whys.includes('entry') ? { enters: true as const, afar: true as const } : {},
       ...whys.includes('advance') && why !== 'advance' ? { advances: true as const } : {} };
   }
@@ -466,18 +467,19 @@ export class Promotion {
   // its likeness is drawn as is found again within it (the owner, 12 November: a blue pip, and no blue question).
   // borne: an act inside that bears what the opener is drawn as and nothing it is led for (the place's own act: AT-07),
   // so that no client does the opener by it (see Doable.row).
-  static inside(c: Candidate, whys: Why[]): { command: string; aspects: Aspect[]; borne?: true }[] {
-    const out: { command: string; aspects: Aspect[]; borne?: true }[] = [];
+  static inside(c: Candidate, whys: Why[]): { command: string; aspects: Aspect[]; whys: Why[]; borne?: true }[] {
+    const out: { command: string; aspects: Aspect[]; whys: Why[]; borne?: true }[] = [];
     for (const w of whys) {
       const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own';
       // What is next to ask whoever is spoken to is found inside their talk, drawn by nothing of its own.
       if (!command || (!aspect && w !== 'talking')) { continue; }
       const at = out.find(x => x.command === command);
       if (!at) {
-        out.push({ command, aspects: aspect ? [aspect] : [], ...borne ? { borne: true as const } : {} });
+        out.push({ command, aspects: aspect ? [aspect] : [], whys: [w], ...borne ? { borne: true as const } : {} });
         continue;
       }
       if (aspect && !at.aspects.includes(aspect)) { at.aspects.push(aspect); }
+      if (!at.whys.includes(w)) { at.whys.push(w); }
       if (!borne) { delete at.borne; }
     }
     return out;

@@ -14,6 +14,8 @@
 //   bin/kyrie play scene|character <id> --in <adventure> [--context <name>] [step ...]
 // --keep <name> keeps the play as a regression test (see Traces): the command it was, and where it came to.
 // --roll pass|fail has every check come out so, as a journey's roll() does (Quittance's friction 7, QTC-07).
+// --strict-atlas fails on any coloured claim the company has no grounds for (Grounds, the Atlas epistemology census).
+import { Grounds } from '../presentation/grounds';
 import { readFile } from 'node:fs/promises';
 import type { CreatureGenerationContext } from '../content';
 import type { Stopwatch } from '../stopwatch';
@@ -42,7 +44,7 @@ export class PlayTool {
     for (let i = 0; i < args.length; i++) {
       const a = args[i]!, flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening)$/.exec(a);
       if (flag) { flags.set(flag[1]!, [...flags.get(flag[1]!) ?? [], args[++i] ?? '']); }
-      else if (a === '--choices' || a === '--profile' || a === '--earned') { flags.set(a.slice(2), ['yes']); }
+      else if (['--choices', '--profile', '--earned', '--strict-atlas'].includes(a)) { flags.set(a.slice(2), ['yes']); }
       else { rest.push(a); }
     }
     const world = flags.get('world')?.[0], into = flags.get('in')?.[0];
@@ -53,6 +55,7 @@ export class PlayTool {
       opening: flags.get('opening')?.[0],
       seed: flags.get('seed')?.[0] ?? 'journey', file: flags.get('steps')?.[0], probes: flags.get('probe') ?? [],
       choices: flags.has('choices'), keep: flags.get('keep')?.[0], profile: flags.has('profile'), earned: flags.has('earned'),
+      strict: flags.has('strict-atlas'),
       roll: (['pass', 'fail'] as const).find(r => r === flags.get('roll')?.[0]) };
   }
   // The game the options name (a campaign, or a generated world drawn for one protagonist), and the steps that lead
@@ -62,6 +65,8 @@ export class PlayTool {
   // the stage a walk across the country, or a spec of an earned surface, plays on (compactification, OR-1245).
   static async start(o: ReturnType<typeof PlayTool.parse>, watch?: Stopwatch, made?: CreatureGenerationContext)
     : Promise<{ journey: Journey; lead: string[]; source?: BundleSource; report?: WorldReport }> {
+    // --strict-atlas: every glance fails on a coloured claim the company has no grounds for (Grounds, OR-2033).
+    if (o.strict) { Grounds.mode = 'strict'; }
     const started = await PlayTool.begun(o, watch, made);
     if (o.earned) { Earned.grant(started.journey.session.campaign); }
     return started;

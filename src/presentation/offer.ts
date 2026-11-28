@@ -6,7 +6,7 @@ import { Patience } from '../ui/patience';
 import { PlayerFrame } from './player-frame';
 import { Aspects } from './aspects';
 import { PileLead } from './pile-lead';
-import type { Aspect, Mark, Promoted } from './glance-types';
+import type { Aspect, Mark, Promoted, Why } from './glance-types';
 
 // The kinds of act a player is offered, few enough to read at a glance (the owner, 14 November: a taxonomy of ten or
 // twelve, at most one of each promoted): speaking, fighting, doing something to someone or something, searching,
@@ -20,6 +20,8 @@ export type ActType = 'talk' | 'fight' | 'act' | 'search' | 'go' | 'journey' | '
 export interface Offered {
   choice: string; command?: string; for?: string; label: string; type: ActType; aspects: Aspect[]; marks: Mark[];
   continues?: true; minutes?: number; bearing?: Bearing;
+  // Every reason it is worth doing, best first (Promoted.whys): what each aspect stands on (see Grounds).
+  whys?: Why[];
   // Within an opener, the act each of its reasons is for (Promotion.inside), as the four's are: what it is drawn as is
   // borne by a row inside it, or by none (AT-07 I2).
   inside?: Promoted['inside'];
@@ -211,7 +213,8 @@ export class Offers {
   private static promoted(a: Promoted, c: Candidate | undefined): Offered {
     return { choice: a.choice, ...a.command ? { command: a.command } : {}, ...a.for ? { for: a.for } : {},
       label: a.label,
-      type: c ? this.types[c.kind] : a.choice.startsWith('follow:') ? 'act' : 'other', aspects: a.aspects, marks: a.marks, ...a.continues ? { continues: true } : {},
+      type: c ? this.types[c.kind] : a.choice.startsWith('follow:') ? 'act' : 'other', aspects: a.aspects,
+      ...a.whys ? { whys: a.whys } : {}, marks: a.marks, ...a.continues ? { continues: true } : {},
       ...c?.minutes ? { minutes: c.minutes } : {} };
   }
   // A choice offered for no reason the place leads with: what it is to the company is its reasons' aspects, the aim's
@@ -220,7 +223,8 @@ export class Offers {
     const inside = Promotion.inside(c, c.whys);
     return { choice: c.choice, ...c.command ? { command: c.command } : {}, label: c.label, type: this.types[c.kind],
       ...inside.length ? { inside } : {},
-      aspects: Aspects.of(c.whys, c.marks, c.visited === true, !!c.teaches).filter(a => a !== 'undertaking'), marks: c.marks,
+      aspects: Aspects.of(c.whys, c.marks, c.visited === true, !!c.teaches).filter(a => a !== 'undertaking'),
+      whys: c.whys, marks: c.marks,
       ...c.minutes ? { minutes: c.minutes } : {} };
   }
 }

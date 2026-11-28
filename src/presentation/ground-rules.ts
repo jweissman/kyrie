@@ -1,0 +1,209 @@
+import type { Campaign } from '../campaign/campaign';
+import type { Call, Operator, Predicate } from '../lang';
+import type { Screen } from '../ui/screen-types';
+import { Knowing } from './knowing';
+import { Undertakings } from './undertakings';
+import { CompanySenses } from './company-senses';
+import { PlayerView, type PlayerSnapshot } from './player-view';
+import type { Aspect, Ground, Mark, Signal, Source, Why } from './glance-types';
+
+// What one claim of an indicator stands on (the Atlas epistemology census, 28 November): for each aspect an act is
+// drawn with, the knowledge the company has of it and how it came by it, read of the projection (what it perceives,
+// remembers, was told or read: Knowing, PlayerView), never of the world as it is. Each reason an aspect comes of
+// (Aspects.by, the marks, what an act teaches) has its ground here, or it has none and the claim is the engine's alone.
+// A ground's words are what the interface is entitled to say of it, and no more.
+export interface Claim {
+  choice: string; command?: string; subject?: string; exit?: string; label: string; why?: Why; whys?: Why[];
+  aspects: Aspect[]; marks: Mark[]; continues?: true; note?: string;
+}
+// What the rules read; the projection (Knowing, PlayerView, each kept for the revision) asked only when a claim needs
+// it: a fight's frame needs none of it.
+export interface GroundsAt { readonly campaign: Campaign; readonly screen: Screen; readonly ops: Map<string, Operator> }
+type Made = Omit<Ground, 'aspect'>;
+type Known = PlayerSnapshot['knowledge'][number]['source'];
+export class GroundRules {
+  static at(campaign: Campaign, screen: Screen): GroundsAt {
+    return { campaign, screen, ops: this.operators(campaign) };
+  }
+  private static readonly kept = new WeakMap<object, Map<string, Operator>>();
+  private static operators(campaign: Campaign): Map<string, Operator> {
+    const m = campaign.module, had = this.kept.get(m);
+    if (had) { return had; }
+    const out = new Map(m.actions.map(o => [o.id, o]));
+    this.kept.set(m, out);
+    return out;
+  }
+  static knowing(at: GroundsAt): Knowing { return Knowing.of(at.campaign); }
+  static view(at: GroundsAt): PlayerSnapshot { return PlayerView.observe(at.campaign); }
+  static op(at: GroundsAt, command: string | undefined): Operator | undefined {
+    return command ? at.ops.get(command.replace(/\(.*$/, '')) : undefined;
+  }
+  // The ground of one aspect of a claim, or none.
+  static of(at: GroundsAt, c: Claim, aspect: Aspect): Ground | undefined {
+    const made = this.made(at, c, aspect);
+    return made && { aspect, ...made };
+  }
+  private static made(at: GroundsAt, c: Claim, aspect: Aspect): Made | undefined {
+    const whys = c.whys ?? (c.why ? [c.why] : []);
+    switch (aspect) {
+      case 'undertaking': return this.aim(at, c);
+      case 'danger': return this.danger(c.marks, whys);
+      case 'exploration': return this.explored(at, c, whys);
+      case 'knowledge': return this.learnt(at, c, whys);
+      case 'payoff': return this.gained(at, c, whys);
+      case 'companionship': return c.subject ? this.companion(at, c.subject) : undefined;
+      case 'wonder': return { source: 'perception', signal: 'immediate', said: 'something uncanny before you' };
+    }
+  }
+  // The aim followed, the company's own choosing (else its own errand, as the opening's charge leads it, or an aim it
+  // holds): its next step here, or a way toward it.
+  private static aim(at: GroundsAt, c: Claim): Made | undefined {
+    const aims = at.screen.aims ?? [], aim = aims.find(a => a.followed) ?? aims.find(a => a.own) ?? aims[0];
+    return aim && { source: 'memory', signal: c.continues ? 'immediate' : 'latent', said: `your aim: ${aim.text}` };
+  }
+  private static readonly marked: Partial<Record<Mark['kind'], [Source, Signal]>> = {
+    fight: ['perception', 'immediate'], trap: ['perception', 'immediate'], heard: ['perception', 'distant'],
+    lurks: ['perception', 'latent'], warned: ['testimony', 'immediate'] };
+  private static danger(marks: readonly Mark[], whys: readonly Why[]): Made | undefined {
+    const m = marks.find(x => this.marked[x.kind]);
+    if (m) { const [source, signal] = this.marked[m.kind]!; return { source, signal, said: m.said }; }
+    if (whys.includes('warned')) { return { source: 'testimony', signal: 'immediate', said: 'you were warned' }; }
+    return whys.includes('danger') ? { source: 'perception', signal: 'immediate', said: 'a danger before you' }
+      : undefined;
+  }
+  private static readonly ways: Partial<Record<Why, Made>> = {
+    unvisited: { source: 'perception', signal: 'immediate', said: 'a way you see and have not taken' },
+    deeper: { source: 'perception', signal: 'immediate', said: 'further in, not yet gone' },
+    onward: { source: 'perception', signal: 'immediate', said: 'onward, not yet gone' },
+    out: { source: 'memory', signal: 'immediate', said: 'the way out, as you came' },
+    sign: { source: 'perception', signal: 'immediate', said: 'a sign you noticed' },
+    unlooked: { source: 'perception', signal: 'immediate', said: 'not yet looked at closely' },
+    own: { source: 'perception', signal: 'immediate', said: 'something to be done here' } };
+  private static explored(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {
+    for (const w of whys) {
+      const way = this.ways[w];
+      if (way) { return way; }
+      // A way been along that leads on to a place the company knows of and has not been (LeadsOn, by known ways).
+      if (w === 'leads') {
+        return { source: 'memory', signal: 'inferred', said: c.note ?? 'on to somewhere not yet seen' };
+      }
+      if (w === 'held') { const aim = this.heldFor(at, c); if (aim) { return aim; } }
+    }
+    return undefined;
+  }
+  // An aim the company holds and does not follow that names the one an act is with, or the place it goes; or a lead it
+  // holds (a notice read, a word heard) that says whom to ask (Undertakings.leads).
+  private static heldFor(at: GroundsAt, c: Claim): Made | undefined {
+    const who = c.subject && CompanySenses.label(at.campaign, c.subject);
+    const lead = who ? at.screen.leads?.find(l => l.ask.includes(who)) : undefined;
+    if (lead) { return { source: 'memory', signal: 'latent', said: `a lead you hold: ${lead.text}` }; }
+    const to = c.command && /^(?:go|travel)/.test(c.command) ? c.command : undefined;
+    const aim = (c.subject ? this.aimFor(at, c.subject) : undefined)
+      ?? at.screen.aims?.find(a => (to && a.places?.some(p => to.includes(p))) || !a.followed);
+    return aim && { source: 'memory', signal: 'latent', said: `an aim you hold: ${aim.text}` };
+  }
+  private static learnt(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {
+    const op = this.op(at, c.command ?? c.choice);
+    // A thing said to someone (a topic, or an answer with a check in it, said to whoever asked).
+    if (op && (op.speaker || (c.subject && this.knowing(at).asks(c.subject)))) { return this.topic(at, op, c.subject); }
+    // A thing before the company to be looked at or read (a notice, a tablet, a sign noticed).
+    const looked = whys.some(w => w === 'sign' || w === 'own' || w === 'unlooked');
+    return looked || (c.subject && this.knowing(at).inView.has(c.subject))
+      ? { source: 'perception', signal: 'inferred', said: 'a closer look would tell you something' } : undefined;
+  }
+  private static gained(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {
+    const who = c.subject ?? this.op(at, c.command ?? c.choice)?.speaker, name = who && this.name(at, who);
+    if (whys.includes('spoils')) {
+      return { source: 'inference', signal: 'inferred', said: `${name ?? 'they'} would buy what you carry` };
+    }
+    if (whys.includes('means')) {
+      return { source: 'perception', signal: 'inferred', said: `${name ?? 'they'} would teach, for coin` };
+    }
+    // A payment the world would make when something is said (Owed): known only where an aim the company holds is an
+    // errand for them (thanks at its end), or the company was told it would be paid.
+    const aim = who ? this.aimFor(at, who) : undefined;
+    if (aim) { return { source: 'inference', signal: 'inferred', said: `an errand for ${name ?? 'them'}: ${aim.text}` }; }
+    // Else what the world would pay is not the company's to know (the wagoner's thanks, a deed's): no more than may.
+    return who ? { source: 'inference', signal: 'uncertain', said: `${name} may have something for you` } : undefined;
+  }
+  // Someone who might join the company: known from them (acquainted, and willing: they said so), or from something the
+  // company knows that names them (the inn's traveller, known before setting out), or before it and able to be asked
+  // (they might, and no more). Off along a way and unknown, nothing tells their willingness: Perception's companion
+  // "one place away, for anyone" perceives no one through a wall or a door.
+  static companion(at: GroundsAt, who: string): Made | undefined {
+    const name = this.name(at, who);
+    if (this.knowing(at).acquainted(who) && this.knowing(at).willing(who)) {
+      return { source: 'testimony', signal: 'immediate', said: `${name} said they would come`, from: name };
+    }
+    const first = CompanySenses.label(at.campaign, who).split(/[ ,]/)[0]!.replace(/[^\p{L}'’-]/gu, '');
+    const named = new RegExp(`(^|[^\\p{L}])${first}([^\\p{L}]|$)`, 'u');
+    const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;
+    if (k) {
+      return { ...this.source(k.source), signal: 'latent', said: k.text, fact: k.id, ...k.from ? { from: k.from } : {} };
+    }
+    // Before the company, and able to be asked: no more than that they might.
+    return this.knowing(at).present.has(who)
+      ? { source: 'perception', signal: 'uncertain', said: `${name} might go with you` } : undefined;
+  }
+  // Someone perceived off along a way who might join (Glance.sensed): who the company knows of, as above; else the
+  // company's one declared reach (Perception.reach: a possible companion a place off, for anyone), which tells that
+  // someone may be found that way and no more, drawn faint.
+  static sensed(at: GroundsAt, who: string | undefined, far: number): Made {
+    return (who && this.companion(at, who)) || { source: 'perception', signal: 'uncertain',
+      said: `perhaps someone ${far > 1 ? 'farther on' : 'that way'} who might go with you` };
+  }
+  // A topic's knowledge: a question put on grounds the company holds (TopicGrounds: a fact known, a place been; or the
+  // one asked has told it what the matter is, or has asked it something), or one an aim it holds puts; else a question
+  // anyone may put to anyone, which may tell something and no more.
+  static topic(at: GroundsAt, op: Operator, subject?: string): Made | undefined {
+    const who = op.speaker ?? subject, name = who ? this.name(at, who) : 'they';
+    const held = this.grounds(op.requires).map(g => this.held(at, g)).find(Boolean);
+    if (held) { return held; }
+    if (who && this.knowing(at).told(who)) {
+      return { source: 'testimony', signal: 'inferred', said: `${name} told you what the matter is`, from: name };
+    }
+    // An answer to what the one spoken with has just asked the company: its own words, put because it was asked.
+    if (who && this.knowing(at).asks(who)) { return { source: 'testimony', signal: 'immediate', said: `${name} asked you`, from: name }; }
+    const aim = who ? this.aimFor(at, who) : undefined;
+    if (aim) { return { source: 'inference', signal: 'inferred', said: `an aim you hold: ${aim.text}` }; }
+    // A question anyone may put to whoever is before them, though what it would tell is the engine's to know (a hook,
+    // offered for the company's not knowing it, among them): no more than may. Whether its words name more than the
+    // company has met is GroundWords's, in the census and strict modes.
+    return who ? { source: 'perception', signal: 'uncertain', said: `${name} may tell you something` } : undefined;
+  }
+  // The grounds a topic's condition asks of whoever puts it, positively, as TopicGrounds reads them for its row's
+  // words: its knowing a fact, its having been somewhere.
+  static grounds(p: Predicate, negated = false): { kind: 'knows' | 'been'; on: string }[] {
+    if (p.kind === 'not') { return this.grounds(p.value, !negated); }
+    if (p.kind === 'and' || p.kind === 'or') { return [...this.grounds(p.left, negated), ...this.grounds(p.right, negated)]; }
+    const c = p as Call, [a, b] = c.args ?? [];
+    return p.kind === 'call' && !negated && (c.name === 'knows' || c.name === 'been') && a === 'actor' && b
+      && !b.startsWith('?') && b !== 'site' ? [{ kind: c.name, on: b }] : [];
+  }
+  // A ground the company holds, in the words its row says it by: who told it, what it read, seen for itself, been.
+  private static held(at: GroundsAt, g: { kind: 'knows' | 'been'; on: string }): Made | undefined {
+    if (g.kind === 'been') {
+      return this.knowing(at).visited.has(g.on) ? { source: 'memory', signal: 'inferred', fact: g.on,
+        said: `been to ${CompanySenses.label(at.campaign, g.on).split(', ')[0]}` } : undefined;
+    }
+    const k = this.knowing(at).knows(g.on) ? this.view(at).knowledge.find(x => x.id === g.on) : undefined;
+    if (!k) { return undefined; }
+    const by = k.from?.split(', ')[0], said = { heard: by ? `${by} told you` : 'heard said',
+      found: by ? `from ${by}` : 'found for yourself', read: by ? `read in ${by}` : 'read for yourself',
+      seen: 'seen for yourself', did: 'your own doing' }[k.source ?? 'did'] ?? 'known';
+    return { ...this.source(k.source), signal: 'inferred', said, fact: g.on, ...by ? { from: by } : {} };
+  }
+  private static source(s: Known): { source: Source } {
+    const by: Record<string, Source> = { seen: 'perception', heard: 'testimony', read: 'reading', found: 'reading',
+      did: 'memory' };
+    return { source: (s && by[s]) ?? 'background' };
+  }
+  // An aim the company holds that names someone (by id: Undertakings.names, its toward or its words).
+  static aimFor(at: GroundsAt, who: string): { text: string } | undefined {
+    const o = Undertakings.held(at.campaign).find(x => Undertakings.names(at.campaign, x).has(who));
+    return o && (at.screen.aims?.find(a => a.id === o.id) ?? { text: o.text });
+  }
+  static name(at: GroundsAt, who: string): string {
+    return CompanySenses.label(at.campaign, who).split(', ')[0] || 'someone';
+  }
+}
