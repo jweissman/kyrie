@@ -53,5 +53,6 @@
       ],
       "opens": false
     }
-  ]
+  ],
+  "lazy": true
 }

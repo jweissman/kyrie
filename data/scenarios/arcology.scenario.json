@@ -34,5 +34,6 @@
     { "fact": "arcology.rumour", "topic": "the bend in the old road at {works}", "channels": ["road", "tavern", "market"], "opens": false },
     { "fact": "arcology.hum_talk", "topic": "the hum in the hollow beyond {works}", "channels": ["temple", "tavern"], "opens": false },
     { "fact": "arcology.culvert_talk", "topic": "the arch where the brook comes out under the road at {works}", "channels": ["road", "market"] }
-  ]
+  ],
+  "lazy": true
 }

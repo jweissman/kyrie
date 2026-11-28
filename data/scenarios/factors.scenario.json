@@ -31,5 +31,6 @@
       ],
       "opens": false
     }
-  ]
+  ],
+  "lazy": true
 }
