@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 285 pins (254 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 823 live rows, 279 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 285 pins (254 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 823 live rows, 280 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -368,7 +368,7 @@ page's colours and opportunities.)
 
 ### The land
 
-- **Countries and regions** · 0 pins · 8 defects · 28 asks
+- **Countries and regions** · 0 pins · 8 defects · 27 asks
   - requirement PV-03 P2: **The Landholder:** acquire a parcel, commission a change, leave, return, find it part of the…
   - direction OR-155 P3: Cards gathered in the world, a collectible game: cards found, won and traded, each granting a…
   - direction OR-156 P3: Charms: permanent improvements made to an object that are not "enchant" or "improve" but grafted…
@@ -376,7 +376,6 @@ page's colours and opportunities.)
   - requirement OR-158 P2: Creatures composed at generation: a table names the base kind and the overlay comes from context…
   - requirement OR-173 P1: Activities fictionalized without participation: the Fun Friday pins say what is done and remember…
   - direction OR-2106 P2: The peoples' wheel: twelve folk on the twelve signs (the known peoples, the monstrous, the small…
-  - requirement OR-2107 P3: The SRD peoples' ability modifiers are not the SRD's: the catalog's elf, dwarf, halfling, gnome…
   - requirement OR-210 P2: The ladder under Porthalen for a mage: a first-life elf mage (four hit points) cannot come to the…
   - direction OR-221 P3: The heath's meeting is one option in fifty draws (yarrow), and the wild meetings have no fix by…
   - direction OR-234 P3: In every drawn country the innkeepers' "Tell her you have been to …" (src/world/region-borders.ts…
@@ -495,7 +494,7 @@ page's colours and opportunities.)
   - requirement ST-03 P1: The last sea-gate: the saboteur's interest acting inside the six-day window (obstruction, blame, a…
   - requirement ST-06 P2: The critique's rebuild set (fever on the green, the cold pans, the boundary stones, the stranger…
   - requirement ST-07 P3: The critique's hierarchy edits: the Bound Howe given one governing question; the Silent Lord's…
-- **Adventures and their endings** · 4 pins · 2 defects · 11 asks
+- **Adventures and their endings** · 4 pins · 3 defects · 11 asks
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -1532,7 +1531,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **Passage arranged between cities** (Travel): OR-452
 - **First Aims, nested and optional** (Undertakings): HP-02, OR-457
 - **Markets and prices** (Trade): CP-07, PV-01, OR-678, OR-610, OR-1128, OR-1210, OR-1394, OR-1204, OR-1206, OR-1440, OR-1721, BO-12, WD-04, WD-07
-- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-173, OR-2106, OR-2107, OR-210, OR-221, OR-234, OR-312, OR-640, OR-642, OR-1393, OR-1208, OR-1106, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, IM-01, WB-01, WB-02, WB-03, WB-05
+- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-173, OR-2106, OR-210, OR-221, OR-234, OR-312, OR-640, OR-642, OR-1393, OR-1208, OR-1106, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, IM-01, WB-01, WB-02, WB-03, WB-05
 - **The planes** (The land): GT-01, GT-03
 - **Settlements by terrain and scale** (Settlements): OR-450
 - **Cities of the canon, seated by rule** (Settlements): OR-451
