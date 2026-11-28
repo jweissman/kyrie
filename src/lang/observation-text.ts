@@ -5,6 +5,7 @@ import { World } from './world';
 import { Reads } from './reads'; import { WorldReads } from './world-reads';
 import { KeptReading, type Kept } from './kept-reading';
 import { KyrText } from './kyr-text';
+import { AskedEntities, type Asked } from './asked-entities';
 
 // How a measure in a text asks to be said: in words ("one", not "1"), as a time of day, and with the one of two forms
 // of a phrase that agrees with it.
@@ -137,7 +138,10 @@ export class ObservationText {
   private static readonly presentations = new WeakMap<readonly Entity[],
     { size: number; naming: string[]; stamped: number[]; presented: Map<string, Entity>; kept?: Kept<unknown> }>();
   private static readonly naming = ['company', 'knows'];
+  // While a part of the page is worked out, the names lent it (AskedEntities), held by what it asks of them.
   static presented(world: World): Map<string, Entity> {
+    const lent = AskedEntities.of(world);
+    if (lent) { return lent; }
     const entities = world.module.entities, kept = this.presentations.get(entities);
     const naming = kept?.size === entities.length ? kept.naming : [...this.naming,
       ...Reads.names(world.module, entities.flatMap(e => e.roles?.map(r => r.when) ?? []))];
@@ -152,6 +156,20 @@ export class ObservationText {
     this.presentations.set(entities, { size: entities.length, naming, stamped: world.stamped(naming),
       presented: read.value, ...read.kept ? { kept: read.kept } : {} });
     return read.value;
+  }
+  // A part of the page worked out with the names lent it (AskedEntities), and what it asked of them; none asked, none.
+  static lent<T>(world: World, read: () => T): { value: T; asked?: Asked } {
+    const { value, asked } = AskedEntities.lending(world, this.apart.bind(this, world), read);
+    return { value, ...asked.used ? { asked: asked.said() } : {} };
+  }
+  // The names as the world presents them, worked out apart from any reading under way and any part's names.
+  private static apart(world: World): Map<string, Entity> {
+    return WorldReads.apart(() => AskedEntities.suspended(() => this.presented(world))).value;
+  }
+  // Whether each name a part asked is what it was, asked again of the names now: those lent the part it is within,
+  // which so asks them too; or the world's, whose reading under way then notes what naming read.
+  static held(world: World, asked: Asked | undefined): boolean {
+    return !asked || AskedEntities.same(asked, this.presented(world));
   }
   private static present(world: World, e: Entity): Entity {
     const role = e.roles?.find(r => world.test(r.when)), now = role ? { ...e, name: role.name } : e;

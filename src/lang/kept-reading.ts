@@ -1,5 +1,6 @@
 import type { World } from './world';
 import { WorldReads, type Picks } from './world-reads';
+import { AskedEntities } from './asked-entities';
 
 type Held = ReturnType<World['held']>;
 // A reading of the world kept with what it read (see WorldReads): the names, their stamps (and the line) of the world
@@ -32,9 +33,10 @@ export class KeptReading {
     else { scoped.delete(key); }
     return now.value;
   }
-  // A reading done afresh, and kept if it read by name (none where it read everything).
+  // A reading done afresh, and kept if it read by name (none where it read everything); lent no names (AskedEntities),
+  // so that what naming read is its own.
   static read<T>(world: World, read: () => T): { value: T; kept?: Kept<T> } {
-    const { value, reads, picks } = WorldReads.of(read);
+    const { value, reads, picks } = WorldReads.of(() => AskedEntities.suspended(read));
     if (!reads) { return { value }; }
     const was = picks && { picks, was: this.held(world, picks) };
     return { value, kept: { value, reads, stamped: world.stamped(reads), ...was } };

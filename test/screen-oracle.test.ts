@@ -10,13 +10,16 @@ import { TravelCensus } from '../scripts/travel-census';
 import { AsMeant } from './support/as-meant';
 import { GoldenWalk } from './support/golden-walk';
 import type { Campaign } from '../src/campaign/campaign';
+import { Journey } from '../src/session/journey';
+import { Ombra } from './support/ombra';
 
 // The screen as the game builds it, with every part it keeps and carries from one revision to the next and every part
 // it leaves unasked, is the screen built afresh (OR-860 to OR-864): with the player's revision, the page's kept parts
 // and what an act would teach carried off (PlayerRevision.keeping, KeptParts.keeping, Outcome.carrying), every reading
 // is worked out whole at every ask. At every
 // turn of the golden walk, and at every stop of a seeded journey on a1, the screen and the narrator's leaf are the same
-// either way, on the same campaign.
+// either way, on the same campaign. And at every hour of a wait in Ombra, whose people's roles turn on where they are
+// and the hour (a part is kept by the names it asks: AskedEntities), each hour's page built as a journey builds it.
 const afresh = <T>(f: () => T): T => {
   PlayerRevision.keeping = false; KeptParts.keeping = false; Outcome.carrying = false;
   try { return f(); } finally { PlayerRevision.keeping = true; KeptParts.keeping = true; Outcome.carrying = true; }
@@ -54,5 +57,19 @@ describe('the screen, as kept or afresh', () => {
       }
     }
     expect(stops).toBeGreaterThan(1);
+  }, 400000);
+  it('is the same at every hour of a wait in Ombra', async () => {
+    const o = await Ombra.start(undefined, 'a', Ombra.one('bard', undefined, 'human', 'Lyra'));
+    const proto = Journey.prototype as unknown as { perform: Journey['perform'] }, perform = proto.perform;
+    let hours = 0;
+    proto.perform = async function (this: Journey, ...a: Parameters<Journey['perform']>) {
+      const told = await perform.apply(this, a);
+      same(this.campaign); hours++;
+      return told;
+    };
+    try {
+      await o.play('^To the Customs Steps', '>ombra__umbrella_row', '=day 3 14:10', "Take the Judge's stool");
+    } finally { proto.perform = perform; }
+    expect(hours).toBeGreaterThan(40);
   }, 400000);
 });
