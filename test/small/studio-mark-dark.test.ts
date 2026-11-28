@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { SiteBuild } from '../../src/cli/site-build';
+
+// No white before the studio's mark (OR-37; the owner, 16 November: "a white flash and a long wait before the studio's
+// mark"). The page is dark before anything it fetches has come: its head says the dark scheme (theme-color and
+// color-scheme, which the browser reads for its own canvas before the page paints) and paints the ground dark by a
+// style of its own, ahead of every stylesheet and script; and the mark is in the page itself, first in its body, ahead
+// of the script that will take it up (SiteBuild.mark, SiteBuild.early). That the first frame painted in a browser is
+// dark, with the mark in it, is test/studio-first-frame-browser's.
+const html = readFileSync(join(import.meta.dir, '../../web/reader/index.html'), 'utf8');
+const luminance = (hex: string): number => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+
+describe('the page before anything has come', () => {
+  it('says it is dark and paints its ground dark, ahead of every stylesheet and script', () => {
+    const head = html.slice(0, html.indexOf('</head>'));
+    expect(head).toMatch(/<meta name="color-scheme" content="dark">/);
+    const theme = /<meta name="theme-color" content="(#[0-9A-Fa-f]{6})">/.exec(head)![1]!;
+    const style = /<style>([^<]*)<\/style>/.exec(head)!;
+    const ground = /html, body \{[^}]*background: (#[0-9A-Fa-f]{6});[^}]*color-scheme: dark;/.exec(style[1]!)![1]!;
+    for (const c of [theme, ground]) { expect([c, luminance(c) < 0.01]).toEqual([c, true]); }
+    const first = Math.min(...['<link rel="stylesheet"', '<script'].map(t => head.indexOf(t)).filter(i => i >= 0));
+    expect(style.index).toBeLessThan(first);
+    expect(head.indexOf('<meta name="color-scheme"')).toBeLessThan(first);
+  });
+  it('holds the studio\'s mark in its own body, first, ahead of the script', () => {
+    const mark = SiteBuild.mark();
+    expect(mark).toMatch(/^<div class="ident" id="pre-ident"/);
+    const body = html.slice(html.indexOf('<body>')).replace('<body>', `<body>${SiteBuild.early}${mark}`);
+    expect(body.indexOf('id="pre-ident"')).toBeGreaterThan(0);
+    expect(body.indexOf('id="pre-ident"')).toBeLessThan(body.indexOf('<script src='));
+    // The few words of script before it put it away only where it is not to be played (automation, less motion, seen
+    // already this session, another studio asked for).
+    expect(SiteBuild.early).toMatch(/no-pre-ident/);
+  });
+});
