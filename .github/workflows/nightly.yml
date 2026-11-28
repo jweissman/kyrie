@@ -92,6 +92,47 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "quality-readings-${{ github.run_attempt }}", path: kyrie/quality-readings.json, if-no-files-found: ignore }
+      # The README's cold-start shield, from the gate's start tonight (scripts/health/start-shield.ts).
+      - name: The cold-start shield
+        id: start
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: bun scripts/health/start-shield.ts start.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
+        continue-on-error: true
+        with: { name: "start-shield-${{ github.run_attempt }}", path: kyrie/start.json }
+  # The README's cold-start shield (the owner, 28 November: "red until it's less than a second, ideally less than 20
+  # milliseconds"): a new life to its first frame as the gate measured it tonight, a shields.io endpoint at the badges
+  # branch's start.json, pushed on main's nights. Labelled "cold start", never "health"; the only job that writes,
+  # outside the funnel and allowed to fail, so the night's greenness never waits on it.
+  start-shield:
+    name: the cold-start shield
+    needs: [quality]
+    if: ${{ always() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions: { contents: write }
+    defaults: { run: { working-directory: . } }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: "start-shield-${{ github.run_attempt }}", path: shield }
+      - name: Push the shield to the badges branch
+        env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
+        run: |
+          jq -e '.schemaVersion == 1 and .label == "cold start" and (.message | length > 0)' shield/start.json
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          git clone -q --depth 1 --branch badges "$url" badges || git init -q -b badges badges
+          cp shield/start.json badges/
+          cd badges || exit 1
+          # The health shield the owner took down (28 November) goes with it; start.json is the branch's one shield.
+          git rm -q --ignore-unmatch health.json
+          git add start.json
+          if git diff --cached --quiet; then echo "the shield is unchanged"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "cold start: $(jq -r .message start.json) (nightly run ${{ github.run_id }})"
+          git push -q "$url" HEAD:badges
   # The health meter, read and recorded each night as a window, never a gate (the owner, 28 November: "we could still
   # run it nightly and track progress but it doesn't have to gate anything"): after the gates, so that its acceptance
   # component reads their readings tonight (the experience gate's, the world gate's two jobs'), with the Atlas census's
