@@ -75,7 +75,7 @@ Module silent_lord "The silent lord" {
     Otherwise "{herald} sets down his cup. 'Did you mean that for a bribe?' he says, very gently, and nods once to the men by the door.".
   }
   Relation herald_goes(group). Relation herald_bought(group). Relation read_out(group). Relation poison_deed(group).
-  Rule herald_leaves when herald_goes(house) and at(herald, ?p) and at(bravos, ?q) and distinct(?p, outside) and not dead(herald)
+  Rule herald_leaves heard within hold when herald_goes(house) and at(herald, ?p) and at(bravos, ?q) and distinct(?p, outside) and not dead(herald)
     says "The herald's baggage is carried down and out of the keep, and the herald after it, and the two men after him, with the household watching." {
     Assert occupied(herald). Assert occupied(bravos). Retract at(herald, ?p). Assert at(herald, outside). Retract at(bravos, ?q). Assert at(bravos, outside).
   }

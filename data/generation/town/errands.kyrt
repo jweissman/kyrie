@@ -26,7 +26,7 @@
     Says "'{goatname} has had her tether through again,' says {name}. 'She will be in somebody's garden. If you see her, bring her home. She comes for anyone who walks like they mean it.'".
   }
 --- home
-  Rule {goat}_thanks when cameHome({goat}) and not grateful({r}, party) says "{name} catches {goatname}'s broken tether and ties it twice. 'Thank you. Here.' A coin, warm from a pocket." {
+  Rule {goat}_thanks heard near {r} when cameHome({goat}) and not grateful({r}, party) says "{name} catches {goatname}'s broken tether and ties it twice. 'Thank you. Here.' A coin, warm from a pocket." {
     Assert grateful({r}, party). Increase quantity(party, gold) by 1. Retract acceptsEscort({goat}, party). }
 --- wants
   // Someone needs a thing the shop sells ({wants} its kind, {thing} what they call it), and pays for it brought.
@@ -34,5 +34,5 @@
   Topic {r}_wants with {r} "Ask {name} what the matter is" when not grateful({r}, party) once {
     Says "'I need a {thing} and I've no time to go for one,' says {name}. 'If you can get one, I'd pay you back and a bit over.'".
   }
-  Rule {r}_thanks when keeps({r}, ?g) and not grateful({r}, party) says "'That's the one,' says {name}, and pays you for it and a coin besides." {
+  Rule {r}_thanks heard near {r} when keeps({r}, ?g) and not grateful({r}, party) says "'That's the one,' says {name}, and pays you for it and a coin besides." {
     Assert grateful({r}, party). Increase quantity(party, gold) by price(?g). Increase quantity(party, gold) by 1. }

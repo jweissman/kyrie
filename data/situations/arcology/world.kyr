@@ -106,7 +106,7 @@ Module arcology "The Numbered House" {
     State stilled "The figure stands in the middle of the green, its eyes dark, its key gone from its back. Someone has put a cloak round its shoulders against the rain, as one does for a scarecrow.".
     Change wind_down "Wind the counting figure down with the Marshal's key" from counting to stilled needing winding_key_kind.
   }
-  Rule counter_dawn when not dark() and at(counter, gossip) and state(counter, counting)
+  Rule counter_dawn heard at gossip when not dark() and at(counter, gossip) and state(counter, counting)
     says "At first light the figure turns, and goes back up the road toward the hill in step, as it came. The street breathes out." { Retract at(counter, gossip). }
   Observe counter_green at gossip when rolled(house) and not dark() and state(counter, counting) "The mud by the well is printed with the round flat marks of a heavy tread, in a line from the road to the well and back again, as regular as a ruled line.".
   Topic keeper_counter with keeper "Tell {keeper} the counting at the green is stilled" when state(counter, stilled) and not paid_counter(party) once {

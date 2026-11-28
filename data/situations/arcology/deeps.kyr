@@ -48,17 +48,17 @@ Module arcology "The Numbered House" {
     Change shut_drain "Shut the wheel with the tipped bucket" from open to stopped needing brawn.
   }
   Initially Assert state(wheel_garden, open). Initially Assert state(wheel_town, stopped). Initially Assert state(wheel_drain, stopped).
-  Rule drain_runs when state(wheel_drain, open) and state(waterlevel, full) says "Under the grating, the black water begins to move. It runs down between the pillars with a long sound like the world breathing out, and the numerals on the pillars stand up out of it one after another." { Assert state(waterlevel, low). }
+  Rule drain_runs heard within deeps when state(wheel_drain, open) and state(waterlevel, full) says "Under the grating, the black water begins to move. It runs down between the pillars with a long sound like the world breathing out, and the numerals on the pillars stand up out of it one after another." { Assert state(waterlevel, low). }
   Observe wheels_read at valves of wheel_town as reading when capable(party, lore) "The plate beside the wheel names the pipe: THE HOUSE'S EXCESS GOES TO THE SHRINE, WHICH WAS BUILT OVER THE WELL. A later hand has scratched under it: THE HOUSE'S EXCESS IS ALL THE HOUSE'S WATER.".
-  Rule spring_runs when state(wheel_town, open) and state(spring, failing) says "Under the hills, a very long way off, there is a sound like a drawn breath, and then a sound like a river." { Assert state(spring, running). }
-  Rule spring_fails when state(wheel_town, stopped) and state(spring, running) says "Under the hills, a very long way off, a sound that had begun stops." { Assert state(spring, failing). }
+  Rule spring_runs heard within works when state(wheel_town, open) and state(spring, failing) says "Under the hills, a very long way off, there is a sound like a drawn breath, and then a sound like a river." { Assert state(spring, running). }
+  Rule spring_fails heard within works when state(wheel_town, stopped) and state(spring, running) says "Under the hills, a very long way off, a sound that had begun stops." { Assert state(spring, failing). }
   Thing culvert_water "the water in the culvert" on culvert {
     State shallow "The brook runs ankle-deep under the road-wall, clear and cold, and the culvert is a crawl through silt.".
     State flowing dangerous "The brook is running full and fast through the culvert, brown with silt, and it will take anyone that goes in.".
     Hurts with race_cold when flowing then flowing.
   }
   Hazard race_cold "The cold fast water of the race" means "Deal (1d6) physical damage to ally unless constitution save against (12).".
-  Rule race_floods when state(wheel_drain, open) and state(culvert_water, shallow) says "Far below, the drain roars, and the water that was in the Drowned Level comes out into the race, and into the brook." { Assert state(culvert_water, flowing). }
+  Rule race_floods heard within works when state(wheel_drain, open) and state(culvert_water, shallow) says "Far below, the drain roars, and the water that was in the Drowned Level comes out into the race, and into the brook." { Assert state(culvert_water, flowing). }
   Rule race_ebbs when state(wheel_drain, stopped) and state(culvert_water, flowing) { Assert state(culvert_water, shallow). }
 
   // --- the sluice-race ------------------------------------------------------------------------------------------
@@ -85,7 +85,7 @@ Module arcology "The Numbered House" {
     Hurts with dead_air when foul then foul.
   }
   Hazard dead_air "Air with nothing in it" means "Deal (1d8) physical damage to ally unless constitution save against (13).".
-  Rule vault_vents when state(vent_wheel, open) and state(vault_air, foul) says "The draught from the vent runs into the vault; there is a sigh, a long rush, as the air in it changes." { Assert state(vault_air, clean). }
+  Rule vault_vents heard at roots when state(vent_wheel, open) and state(vault_air, foul) says "The draught from the vent runs into the vault; there is a sigh, a long rush, as the air in it changes." { Assert state(vault_air, clean). }
   Observe vault_scene at vault when true "A dry vault of iron shelves, each with a hundred cells, and each cell with a screw-top jar of green glass in it, and each jar with a numeral and a leaf pressed behind its glass. A sealed room, kept cool and dry for something to come back to.".
   Item seed_a "a jar of seed" is seed_kind at vault.
   Item seed_b "a jar of seed" is seed_kind at vault.

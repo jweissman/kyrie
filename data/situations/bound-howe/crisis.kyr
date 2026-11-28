@@ -111,7 +111,7 @@ Module bound_howe "The Bound Howe" {
   Rule torc_stirs when bound_broken(party) and not host_stirs() { Assert host_stirs(). Set stirDay(crew) to day(clock). }
   Rule torc_stirs_other when not torc_home() and not host_stirs() { Assert host_stirs(). Set stirDay(crew) to day(clock). }
   Rule host_abroads when host_stirs() and not host_abroad() and day(clock) >= stirDay(crew) + 3 and howe_open() { Assert host_abroad(). Assert howe_overrun(party). }
-  Rule host_settles when host_stirs() and not howe_open() says "The cold goes out of the ridge by degrees, like a fever that has broken. The dead are in their niches." {
+  Rule host_settles heard within howe when host_stirs() and not howe_open() says "The cold goes out of the ridge by degrees, like a fever that has broken. The dead are in their niches." {
     Retract host_stirs(). Retract host_abroad(). Retract at(household, green). Assert at(household, gallery). }
   Rule host_stays when host_abroad() and not howe_open() { Retract host_abroad(). }
   Rule unkept_if_face when howe_kept(party) and state(face_wall, broken) { Retract howe_kept(party). }

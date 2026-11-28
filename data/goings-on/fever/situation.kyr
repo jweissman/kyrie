@@ -35,7 +35,7 @@ Module fever "A fever on the green" {
   // does. She has not slept in three days. Somebody must keep the cups: the company, sitting with the child, or the
   // sister, if she is asked; or nobody, and the mother falls asleep in her chair, the fever comes back, and the herbs
   // are spent (the feverwort errand had been over the moment the cloth changed hands: Mission 17's M17-21).
-  Rule dosed_by when keeps(mother, ?i) and not dosed(mother) and not mended(mother) and not lost(mother) says "{mother} takes the herbs inside and puts the kettle on. 'A cup every hour till it breaks,' she says. 'That is how the herb-wife always had it. And it gets worse before it breaks.'" { Assert dosed(mother). Assert brought(mother). Set dosedAt(mother) to watch(clock). }
+  Rule dosed_by heard near mother when keeps(mother, ?i) and not dosed(mother) and not mended(mother) and not lost(mother) says "{mother} takes the herbs inside and puts the kettle on. 'A cup every hour till it breaks,' she says. 'That is how the herb-wife always had it. And it gets worse before it breaks.'" { Assert dosed(mother). Assert brought(mother). Set dosedAt(mother) to watch(clock). }
   Observe weary at green when dosed(mother) and not mended(mother) and not lost(mother) "The shutters are still drawn. Inside, {mother} is counting the hours aloud so as not to fall asleep in her chair.".
   Topic mother_dosed with mother "Ask {mother} how the child is" when dosed(mother) and not mended(mother) and not lost(mother) once {
     Says "'Hotter,' says {mother}. 'The herb-wife said it would be: a cup every hour, and the worst before it breaks.' She has not sat down. 'I have not slept since it started. If I sit down now I will not get up again.'".

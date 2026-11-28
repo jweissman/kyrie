@@ -146,14 +146,14 @@ Module silent_lord "The silent lord" {
     Change key_c "Turn the chaplain's key in the third lock" from locked to turned needing chaplain_key_kind.
     Change pick_c "Pick the third lock" from locked to turned needing lockwork.
   }
-  Rule strong_open when state(strong_lock_a, turned) and state(strong_lock_b, turned) and state(strong_lock_c, turned)
+  Rule strong_open heard within below_l when state(strong_lock_a, turned) and state(strong_lock_b, turned) and state(strong_lock_c, turned)
     and not state(strong_door_leaf, ajar) says "The third lock gives, and the door can be pushed." { Assert state(strong_door_leaf, ajar). }
   Thing strong_door_leaf "the strong-room door" on strong_door {
     State shut blocking "The door itself is oak sheeted in iron, and the three locks hold it.".
     State ajar "The door stands ajar.".
     Change force "Force the strong-room door with a crowbar, locks and all" from shut to ajar needing crowbar.
   }
-  Rule strong_forced when state(strong_door_leaf, ajar) and state(strong_lock_a, locked) and not hunted(house) says "The door gives with a crack that rings through the undercroft and up the buttery steps." { Assert hunted(house). }
+  Rule strong_forced heard within hold when state(strong_door_leaf, ajar) and state(strong_lock_a, locked) and not hunted(house) says "The door gives with a crack that rings through the undercroft and up the buttery steps." { Assert hunted(house). }
 
   Thing strongbox "the keep's strongbox" at strongroom {
     Holds.

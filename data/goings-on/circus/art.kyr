@@ -182,7 +182,7 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   Rule bout_next when inBout(?o) and answered(party) and composure(?o) >= 1 and poise(party) >= 1 and jab(?o) < 3 {
     Increase jab(?o) by 1. Retract answered(party). Retract jabTold(?o). }
-  Rule bout_won when inBout(?o) and composure(?o) < 1 and current(wapshotts, ?g)
+  Rule bout_won heard near ?o when inBout(?o) and composure(?o) < 1 and current(wapshotts, ?g)
     says "{?o} sits down. Then, after a moment, from the seat, he begins to clap, slowly, and the whole house claps with him, and it is for you." {
     Retract inBout(?o). Assert boutWon(party, ?o). Increase standing(?g) by 1. Increase renown(party) by 1. Assert wonABout(party). }
   Rule bout_lost when inBout(?o) and poise(party) < 1

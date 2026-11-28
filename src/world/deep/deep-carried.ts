@@ -46,7 +46,7 @@ export class DeepCarried {
   private static dropped(at: { id: string; beyond: string; said?: string }, things: string[]): string[] {
     const { id, beyond } = at, moved = things.map(x => `Retract at(${x}, ${beyond}). Assert at(${x}, ?r).`).join(' ');
     return [`  Relation ${id}_dropped().`,
-      `  Rule ${id}_drops when dead(${id}) and at(${id}, ?r) and distinct(?r, ${beyond}) and not ${id}_dropped()`
+      `  Rule ${id}_drops heard near ${id} when dead(${id}) and at(${id}, ?r) and distinct(?r, ${beyond}) and not ${id}_dropped()`
         + ` says ${this.q(at.said ?? this.said)} { Assert ${id}_dropped(). ${moved} }`];
   }
 }

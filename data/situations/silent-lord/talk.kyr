@@ -53,7 +53,7 @@ Module silent_lord "The silent lord" {
     On success { Spend bone_kind from actor. Assert tolerates(hounds, actor). Retract warned(hounds, actor). }
     Result "You roll the bone across the dirt. The first hound is on it, and the other two are on the first, and while they decide among themselves you walk past them as if you had been invited.".
   }
-  Rule hounds_slain when dead(hounds) and not grudge(houndsman) says "From the dark by the kennels a woman's voice says, quite quietly, a single word, and then nothing." { Assert grudge(houndsman). Retract warms_to(houndsman, party). }
+  Rule hounds_slain heard near hounds when dead(hounds) and not grudge(houndsman) says "From the dark by the kennels a woman's voice says, quite quietly, a single word, and then nothing." { Assert grudge(houndsman). Retract warms_to(houndsman, party). }
   Relation grudge(group). Relation cross(group).
   Topic porter_regency with porter "Ask {porter} how the keep stands, with the banner low" when state(banner, regency) once {
     Says "'Half-mast till the burial,' says {porter}, 'and the chaplain tolls from dawn. I am to say that the household keeps open house for the lord's funeral, and that the castellan is regent for the lord's ward, who is on her way.' He lowers his voice. 'There was a day I thought we were done. I would not like to say what held it, but I have my guesses, and they are not far from where you are standing.'".
@@ -130,7 +130,7 @@ Module silent_lord "The silent lord" {
     Says "{steward} goes the colour of tallow. He takes the key from the ring with fingers that will not do what he tells them, and lets it fall in your palm. 'It was for the men,' he says. 'You will remember that I said so.'".
     On discuss { Assert shamed(steward). Give steward_key_kind to actor. }
   }
-  Rule steward_tells when shamed(steward) and now(p_noon) and not hunted(house) says "At the high table the steward leans to the castellan and says something short. She does not look at you, and the doorward's halberd, which was across his knees, is in his hands." { Assert hunted(house). }
+  Rule steward_tells heard at hall when shamed(steward) and now(p_noon) and not hunted(house) says "At the high table the steward leans to the castellan and says something short. She does not look at you, and the doorward's halberd, which was across his knees, is in his hands." { Assert hunted(house). }
 
   // ---- The chaplain. The lord's death is hers to have written, and the Empire's end is a judgement.
   Topic chaplain_reading with chaplain "Ask {chaplain} what became of the Empire" when true once {

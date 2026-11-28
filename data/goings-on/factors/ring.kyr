@@ -212,7 +212,7 @@ Module factors "The factor who buys old bronze" {
     says "The Principal stands and takes their coat off the chair. 'No,' they say. 'No, I shall not go. I have a good many years in this, and I do not run from a waybill.' The black book goes into the trunk and the trunk is locked, and the door behind you opens and shuts on a man who has been waiting on the ladder. 'Go down it,' says the Principal, not unkindly. 'An hour. After that I shall not be able to help what is done in this room.'" {
     Assert stood(principal). Assert tolerates(principal, party). Set standAt(principal) to watch(clock). Increase standAt(principal) by 6. Retract principalMet(party).
   }
-  Rule principal_door_closes when stood(principal) and standAt(principal) > 0 and watch(clock) >= standAt(principal) and together(principal, party) and tolerates(principal, party) and not routed(principal) and not dead(principal)
+  Rule principal_door_closes heard near principal when stood(principal) and standAt(principal) > 0 and watch(clock) >= standAt(principal) and together(principal, party) and tolerates(principal, party) and not routed(principal) and not dead(principal)
     says "The man on the ladder has come up it. The Principal puts on the coat, and the black trunk is under the table, and the hour is over." {
     Retract tolerates(principal, party). Set standAt(principal) to 0.
   }
@@ -233,7 +233,7 @@ Module factors "The factor who buys old bronze" {
   // The ring knows only what its people see. The cellar-men saw you in the cellar, the factor heard you at her table,
   // the lieutenant sees who comes to his store. Nothing here is told it by magic.
   // R-A: the cellar is beaten or bought and searched. The Principal hires muscle for the counting-room.
-  Rule muscle_hired when (seenSearch(cell) or routed(cell) or dead(cell)) and not hired(principal) and not routed(principal) and not dead(principal)
+  Rule muscle_hired heard at taproom when (seenSearch(cell) or routed(cell) or dead(cell)) and not hired(principal) and not routed(principal) and not dead(principal)
     says "In the Exchange's yard, after dark, a boat's lantern goes out, and a cart comes in under a tarpaulin. There are more men in the yard in the morning than there were, and they are not here for the bronze. Somebody is carrying coal up the back stair, and it is not cold." {
     Assert hired(principal). Set hireAt(principal) to watch(clock). Increase hireAt(principal) by 18. Set burnAt(principal) to watch(clock). Increase burnAt(principal) by 144.
   }
@@ -271,7 +271,7 @@ Module factors "The factor who buys old bronze" {
   Rule lieutenant_marked when talkedLieutenant(lieutenant) and not turned(lieutenant) and cutAt(lieutenant) == 0 and not lieutenantCut(lieutenant) and not routed(lieutenant) and not dead(lieutenant) {
     Set cutAt(lieutenant) to watch(clock). Increase cutAt(lieutenant) by 3.
   }
-  Rule lieutenant_cut when cutAt(lieutenant) > 0 and watch(clock) >= cutAt(lieutenant) and not turned(lieutenant) and not lieutenantCut(lieutenant) and not routed(lieutenant) and not dead(lieutenant) and at(lieutenant, ?q)
+  Rule lieutenant_cut heard near lieutenant when cutAt(lieutenant) > 0 and watch(clock) >= cutAt(lieutenant) and not turned(lieutenant) and not lieutenantCut(lieutenant) and not routed(lieutenant) and not dead(lieutenant) and at(lieutenant, ?q)
     says "A letter goes down the coast on the evening boat, in a clerk's hand, to the harbourmaster's office, and it is about R, the House's man at the bonded store. It says that the House's accounts at the bonded store do not agree, and that the man who kept them has absconded." {
     Assert lieutenantCut(lieutenant). Assert routed(lieutenant). Retract at(lieutenant, ?q). Assert at(lieutenant, abroad). Set cutAt(lieutenant) to 0.
   }
@@ -280,7 +280,7 @@ Module factors "The factor who buys old bronze" {
     Set seenAbroad(principal) to watch(clock). Increase seenAbroad(principal) by 1.
   }
   Rule abroad_left when not at(principal, abroad) and seenAbroad(principal) > 0 { Set seenAbroad(principal) to 0. }
-  Rule principal_returns when at(principal, abroad) and seenAbroad(principal) > 0 and watch(clock) >= seenAbroad(principal) + away(principal) and not routed(principal) and not dead(principal)
+  Rule principal_returns heard at taproom when at(principal, abroad) and seenAbroad(principal) > 0 and watch(clock) >= seenAbroad(principal) + away(principal) and not routed(principal) and not dead(principal)
     says "A lantern turns in the yard, and a boat's crew carries a black trunk across it. Somebody has come in over the back wall of the Exchange who does not use the front." {
     Retract at(principal, abroad). Assert at(principal, counting_room). Set seenAbroad(principal) to 0. Set leaveAt(principal) to watch(clock). Increase leaveAt(principal) by stay(principal).
   }

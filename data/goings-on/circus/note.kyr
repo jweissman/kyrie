@@ -232,7 +232,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Assert flytingDone(wapshotts). Increase fairScore(wapshotts) by 2. Increase standing(tober_a) by 1. Increase regard(mumchance) by 2. }
   Rule flyting_lost when boutLost(party, bombazine) and not flytingDone(wapshotts) says "Master Pettigrew rings his bell. 'The Flyting to the Hippodrome!' Bombazine is carried off on the shoulders of the Hippodrome's canvasmen. Mumchance pats your arm, once, as he passes, and says very softly: 'I lost my first Flyting at Dunmere to a man with a trumpet. Never mind.'" {
     Assert flytingDone(wapshotts). Decrease fairScore(wapshotts) by 1. }
-  Rule flyting_drawn when flytingCalled(wapshotts) and not inBout(bombazine) and not flytingDone(wapshotts) says "Master Pettigrew rings his bell, and consults nobody, and declares the Flyting a draw by ancient precedent, and goes to lunch." {
+  Rule flyting_drawn heard near pettigrew when flytingCalled(wapshotts) and not inBout(bombazine) and not flytingDone(wapshotts) says "Master Pettigrew rings his bell, and consults nobody, and declares the Flyting a draw by ancient precedent, and goes to lunch." {
     Assert flytingDone(wapshotts). }
   Rule flyting_unanswered at green_a when fairSecond() and hour(clock) >= 16 and not flytingCalled(wapshotts) and not flytingDone(wapshotts)
     says "On the green, the Flyting is called, and Captain Bombazine abuses Wapshott's for a quarter of an hour, and Mumchance stands and looks at him without a word, as he always does, and nobody else from Wapshott's comes forward; and in the end Master Pettigrew gives it to the Hippodrome, regretfully, on the ground that silence, however eloquent, is not strictly speaking abuse." {
