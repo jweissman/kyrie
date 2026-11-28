@@ -58,6 +58,14 @@ describe('If in a rule\'s changes, an event\'s, a promise\'s and a topic\'s', ()
       for (const rest of [guarded, block, event]) { expect(await played(lit, rest)).toEqual(was); }
     });
   }
+  for (const was of [true, false]) {
+    it(`turns a toggle either way, a condition and its not one choice, it ${was ? 'held' : 'did not'}`, async () => {
+      const toggle = `Rule turn when peering(party) and not heard(party) {
+        Assert heard(party). If lit(lamp), Retract lit(lamp). If not lit(lamp), Assert lit(lamp).
+      }`;
+      expect(await played(was, toggle)).toEqual(was ? ['heard party', 'owls 0'] : ['heard party', 'lit t__lamp', 'owls 0']);
+    });
+  }
   it('is bound as its rule is: a guard on the rule\'s variable reads what each binding gives it', async () => {
     const each = `Relation watcher(group). Initially Assert watcher(party).
       Rule peer when peering(?g) and watcher(?g) and not heard(?g) {
@@ -123,6 +131,12 @@ describe('If in a rule\'s changes, an event\'s, a promise\'s and a topic\'s', ()
       ['Promise p', `Promise p "to" to party kept when true broken when false "x." { ${above.slice(18, -2)} }.`]]) {
       expect(() => read(yard(false, text!))).toThrow(new RegExp(`${what}: its guard .* reads heard, which a change above`));
     }
+    // A condition and its not, one after the other, are one choice: the toggle each branch of which writes what the
+    // other reads (thrume's breath, written as a pair of rules for want of it). Apart, they are refused.
+    const toggle = 'Rule r when true { If heard(party), Retract heard(party). If not heard(party), Assert heard(party). }';
+    expect(() => read(yard(false, toggle))).not.toThrow();
+    expect(() => read(yard(false, toggle.replace('If not heard(party), Assert', 'Assert lit(lamp). If not heard(party), Assert'))))
+      .toThrow(/Rule r: its guard "If not \(heard\(party\)\)" reads heard, which a change above/);
     // Read through a query, it is refused as the module is checked, at the query's call.
     const asked = `Module one "One" {
   Kind group. Entity party: group "you". Relation heard(group). Measure owls(group). Query rested(g: group) means heard(g).
