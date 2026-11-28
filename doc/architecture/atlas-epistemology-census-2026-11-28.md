@@ -96,6 +96,8 @@ than its grounds.
 | by aspect: knowledge, companionship, exploration, payoff, undertaking, wonder | 42, 17, 10, 5, 3, 1 |
 | folded-lens (diamond) claims | 0: the diamond is dim at all 24 frames |
 
+**Re-read over batch4 (28 November, afternoon).** Finnan's question on the old woods is now asked as "Ask what the old folk say of the old dead under the beeches"; the sequence's tenth step follows it. Over the same 23 steps the census traces 86 claims, every one grounded. The table below is the first reading's.
+
 ## Where claims became unjustified, and the mends
 
 | step | row (claim, aspect) | witness | what the engine knew | what the company knew, and how | the point it became unjustified | mend |
