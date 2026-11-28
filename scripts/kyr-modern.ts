@@ -1,0 +1,66 @@
+#!/usr/bin/env bun
+// The modernity census of the Kyr corpus (the owner, 28 November: "modernizing old Kyr code if things could be
+// expressed more nicely"): where data/'s Kyr and templates write by hand what the language now says plainly, by kind
+// (scripts/kyr-modern/census.ts), ready to write so or left with why, and by file. Held as a ratchet that may only
+// fall (test/small/kyr-modern.test.ts, test/small/kyr-modern.baseline.json).
+//   bun scripts/kyr-modern.ts                 the counts, by kind and by the files with most
+//   bun scripts/kyr-modern.ts --left          each one left, and why
+//   bun scripts/kyr-modern.ts --write         the baseline written again (it may only fall)
+//   bun scripts/kyr-modern.ts --convert=once  the ready ones of those kinds written so, each file proved the same
+//     [--under=data/adventures,…]             module but for its latch against HEAD (scripts/kyr-modern/verify.ts);
+//                                             only those under the paths given, if any
+import { writeFileSync } from 'node:fs';
+import { KyrCensus, type Found, type Kind } from './kyr-modern/census';
+import { KyrConvert } from './kyr-modern/convert';
+import { KyrVerify } from './kyr-modern/verify';
+
+export interface Counted { kinds: Record<Kind, { all: number; ready: number }>; files: Record<string, number> }
+export class KyrModern {
+  static readonly baseline = 'test/small/kyr-modern.baseline.json';
+  static readonly kinds: Kind[] = ['once', 'double', 'pair', 'legacy'];
+  static counted(found: Found[]): Counted {
+    const kinds = Object.fromEntries(this.kinds.map(k => [k, { all: 0, ready: 0 }])) as Counted['kinds'];
+    const files: Record<string, number> = {};
+    for (const f of found) {
+      kinds[f.kind].all++;
+      if (!f.left) { kinds[f.kind].ready++; }
+      files[f.file] = (files[f.file] ?? 0) + 1;
+    }
+    return { kinds, files: Object.fromEntries(Object.entries(files).sort(([a], [b]) => a.localeCompare(b))) };
+  }
+  private static report(found: Found[]) {
+    const { kinds, files } = this.counted(found);
+    for (const k of this.kinds) { console.log(`${k.padEnd(7)} ${kinds[k].all} (${kinds[k].ready} ready)`); }
+    const top = Object.entries(files).sort(([, a], [, b]) => b - a).slice(0, 15);
+    console.log(`\n${Object.keys(files).length} files; the most:`);
+    for (const [file, n] of top) { console.log(`  ${String(n).padStart(4)}  ${file}`); }
+  }
+  private static convert(found: Found[], kinds: string[]): number {
+    const files = KyrConvert.apply(found, kinds);
+    const latched = found.filter(f => kinds.includes(f.kind) && !f.left && f.edit)
+      .map(f => ({ file: f.file, rule: f.id, latch: f.latch!, once: f.kind === 'once' }));
+    let bad = 0;
+    for (const file of files) {
+      const why = file.endsWith('.kyr') ? KyrVerify.file(file, latched) : 'a template: proved by the drawn worlds';
+      if (why) { console.log(`${file}: ${why}`); }
+      if (why && why !== 'unparsed alone' && !why.startsWith('a template')) { bad++; }
+    }
+    console.log(`${latched.length} written in ${files.length} files; ${bad} differ`);
+    return bad ? 1 : 0;
+  }
+  static main(args: string[]): number {
+    const found = KyrCensus.run();
+    const convert = args.find(a => a.startsWith('--convert='))?.slice('--convert='.length);
+    const under = args.find(a => a.startsWith('--under='))?.slice('--under='.length).split(',');
+    const within = found.filter(f => !under || under.some(u => f.file.startsWith(u)));
+    if (convert) { return this.convert(within, convert.split(',')); }
+    if (args.includes('--left')) {
+      for (const f of found.filter(x => x.left)) { console.log(`${f.kind}\t${f.file}:${f.line}\t${f.id}\t${f.left}`); }
+      return 0;
+    }
+    if (args.includes('--write')) { writeFileSync(this.baseline, JSON.stringify(this.counted(found), null, 1) + '\n'); }
+    this.report(found);
+    return 0;
+  }
+}
+if (import.meta.main) { process.exitCode = KyrModern.main(process.argv.slice(2)); }
