@@ -1,0 +1,6 @@
+unscii-8-thin.woff: Unscii, by Viznut (http://viznut.fi/unscii/), the 8×8 "thin" variant, unmodified.
+
+The Spectrum's type (doc/design/direction-2026-11-28-spectrum.md, OR-2222): an 8×8 bitmap face, not the Spectrum
+ROM's own. Its author's page says of it: "unscii-16-full falls under GPL because of how Unifont is licensed; the other
+variants are in the Public Domain." This variant (unscii-8-thin) is one of the others: it is in the public domain.
+Fetched 28 November 2026 from http://viznut.fi/unscii/unscii-8-thin.woff.
