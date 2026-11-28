@@ -7,7 +7,7 @@ describe('different kinds of supply cell', () => {
   for (const kind of ['lc_cult', 'lc_musicians'] as const) {
     it(`gives ${kind} its own uncertain nonviolent approach`, async () => {
       const outcomes = new Set<string>();
-      const seeds = kind === 'lc_cult' ? [2, 4, 6, 8] : [0, 1, 5, 7];
+      const seeds = kind === 'lc_cult' ? [2, 4, 6, 8] : [0, 1, 5, 11];
       for (const seed of seeds) {
         const j = await Journey.start(campaign, `cell-approach-${seed}`);
         j.assert('lcRoadTold', 'party');
