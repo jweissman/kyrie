@@ -1,0 +1,111 @@
+{
+ "holeArmy": {
+  "about": "Hiding from the army's draws by the country's terrain (#terrain): the army that went over, the farm's crock and what it is called, and where the old standard's roads run.",
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the army",
+    "the host off the causeway"
+   ],
+   "hills": [
+    "the army",
+    "the host off the tops"
+   ],
+   "mountain": [
+    "the army",
+    "the host off the pass"
+   ],
+   "forest": [
+    "the army",
+    "the host out of the trees"
+   ],
+   "frost": [
+    "the army",
+    "the host off the snow-road"
+   ],
+   "desert": [
+    "the army",
+    "the host off the dunes"
+   ]
+  }
+ },
+ "holeCrock": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the farm's crock",
+    "the farm's eel-crock"
+   ],
+   "hills": [
+    "the farm's crock",
+    "the shepherd's crock"
+   ],
+   "mountain": [
+    "the farm's crock",
+    "the herder's crock"
+   ],
+   "forest": [
+    "the farm's crock"
+   ],
+   "frost": [
+    "the farm's crock",
+    "the farm's winter-crock"
+   ],
+   "desert": [
+    "the farm's crock",
+    "the farm's well-crock"
+   ]
+  }
+ },
+ "holeStandard": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the army's standard"
+   ],
+   "hills": [
+    "the army's standard"
+   ],
+   "mountain": [
+    "the army's standard"
+   ],
+   "forest": [
+    "the army's standard"
+   ],
+   "frost": [
+    "the army's standard"
+   ],
+   "desert": [
+    "the army's standard"
+   ]
+  }
+ },
+ "holeBeyond": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the Muster Stone",
+    "the Causeway Stones"
+   ],
+   "hills": [
+    "the Muster Stone",
+    "the Ring on the Tops"
+   ],
+   "mountain": [
+    "the Muster Stone",
+    "the Stones of the Pass"
+   ],
+   "forest": [
+    "the Muster Stone"
+   ],
+   "frost": [
+    "the Muster Stone",
+    "the Ring under the Snow"
+   ],
+   "desert": [
+    "the Muster Stone",
+    "the Stones in the Sand"
+   ]
+  }
+ }
+}

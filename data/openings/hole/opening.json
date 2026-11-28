@@ -1,0 +1,8 @@
+{ "id": "hole", "title": "The morning of the army", "source": "opening.kyr",
+  "rooms": [
+    { "id": "hole", "name": "the hiding-hole under the orchard", "under": true, "unlit": true },
+    { "id": "farm", "name": "the burned farm" },
+    { "id": "road", "name": "the army's road over the ridge" }
+  ],
+  "start": "hole",
+  "exit": { "from": "farm", "way": "the lane down to {town}", "minutes": 20 } }
