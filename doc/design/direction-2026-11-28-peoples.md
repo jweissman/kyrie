@@ -74,10 +74,25 @@ corpus.** It enters the catalog with:
 The SRD already works this way: high and wood elves, hill and mountain dwarves, rock and forest gnomes, lightfoot and
 stout halflings. Its subraces are terrain subancestries in all but name.
 
-**The rule for modifiers is nature and nurture.** A people gives +2 to its nature's ability, and its homeland gives +1
-and one trait. Each terrain names two abilities in order. Where the first would fall on the people's own +2, the
-homeland's +1 goes to the second. Every people nets +3 (the large folk trade a point down), except humans, who keep the
-SRD's +1 to every ability and take only the homeland's trait.
+**The SRD comes first, and spirit before numbers** (the owner, 28 November: "in general we should favor the SRD. More
+important I think is the spirit of them, roleplaying as them"). A people's home subancestry takes the SRD's numbers:
+- **SRD 5.1 peoples** take its race and subrace (the catalog's elf is the SRD's high elf in numbers, its home the
+  woodland).
+- **Other peoples** take the SRD 3.5 monster's racial adjustments, halved to this scale (the minotaur's convention,
+  srd35-westernesse-v1).
+- **Where the owner's portrait of a people contradicts an SRD penalty, the portrait wins:** the lizardfolk keep no
+  Intelligence penalty ("in no way unintelligent"), the ogres no Dexterity penalty ("swift").
+
+The rule below is for **variations**, peoples away from home, where the SRD says nothing.
+
+**Variations: nature and nurture.** A people keeps its +2 (its nature), and the variation's terrain replaces the +1
+and gives one trait. Each terrain names two abilities in order. Where the first would fall on the people's own +2, the
++1 goes to the second. Humans keep the SRD's +1 to every ability and take only the terrain's trait.
+
+**A ninth terrain, the marsh** (demonym Fen: Con, else Wis; *Fen-born*: foul water does not sicken them, and wading
+costs nothing). The owner's portrait puts most lizardfolk in swamps or caves. OR-450 names the marsh first among the
+terrains wanted beyond the eight. The Fen lizardfolk are the home subancestry; the desert's tribes, Sand lizardfolk with
+weapons, shields and shelters, are a variation.
 
 | Terrain | Demonym | +1, else | Homeland trait (what it does in play) |
 |---|---|---|---|
@@ -90,30 +105,73 @@ SRD's +1 to every ability and take only the homeland's trait.
 | Mountain, cave | Deep | Con, else Str | Darkvision, and a sense for stonework |
 | Woodlands | Wood | Wis, else Dex | Woodland stride: undergrowth does not slow or betray them |
 
-The rule reproduces the SRD where it should:
-- a High elf is +2 Dex and +1 Int;
+The variation rule agrees with the SRD's other subraces:
 - a Wood elf is +2 Dex and +1 Wis;
-- a Deep gnome is +2 Int and +1 Con, the rock gnome;
 - a Low halfling is +2 Dex and +1 Con, the stout halfling;
-- a Wild orc is +2 Str and +1 Con, the half-orc;
-- a Deep goblin is +2 Dex and +1 Con, the Volo's goblin.
+- a Wild orc is +2 Str and +1 Con, the half-orc.
+
+**In the catalog** (data/catalog/ancestries.json, 28 November): every ancestry has a `homeland`, validated against the
+nine terrains.
+- **Corrected to SRD 5.1:** human, elf, dwarf, halfling, gnome, half-elf and half-orc. They were Orsino's
+  racialModifiers, which summed from 0 to +6.
+- **Lizardfolk:** brought to the SRD 3.5 line, with the owner's portrait as its society.
+- **Added, not playable:** ogre, merfolk and fishfolk (from the bestiary's Locatah). Each has the SRD line and its
+  encyclopedia descriptors.
+- **Not yet touched:** goblin, gnoll, catfolk, birdfolk, sylph, undine, fae and glimmerkin keep their Orsino numbers
+  until they are taken up. Catfolk and birdfolk are playable, and their numbers move creation cards.
 
 ## The twelve peoples
 
-| People | Sign | Nature (+2) | Home | Home subancestry | Distinguishing nature | In the catalog today |
+| People | Sign | Home | Home subancestry | The SRD's numbers at home | Distinguishing nature | Catalog, 28 Nov |
 |---|---|---|---|---|---|---|
-| Human | the Scythe | +1 to all | Valley | River humans | Quick to learn: a skill more at the start | yes; matches the SRD |
-| Elf | the Hart | Dex | Woodlands | Wood elves (+1 Wis) | Trance in place of sleep; keen senses | yes; to correct |
-| Dwarf | the Lantern | Con | Mountain | Deep dwarves (+1 Str) | Resists poison; steady under a load | yes; to correct |
-| Orc | the Ship | Str | Waste | Wild orcs (+1 Con) | Relentless: once a day, falls to 1 HP rather than 0 | half-orc only; orc to add |
-| Kobold | the Sheaf | Dex, −1 Str | Desert | Sand kobolds (+1 Con) | Pack tactics; small | to add |
-| Ogre | the Crown | Str, −1 Int | Waste | Wild ogres (+1 Con) | Large: carries double, fits no narrow way | to add |
-| Troll | the Swan | Con, −1 Int | Woodlands | Wood trolls (+1 Wis) | Regenerates unless burned or soured by acid | to add |
-| Goblin | the Fox | Dex | Mountain | Deep goblins (+1 Con) | Nimble escape: a step away costs nothing | yes, as the river warrens'; to correct |
-| Halfling | the Sower | Dex | Plains | Low halflings (+1 Con) | Lucky: a 1 is rolled again | yes; to correct |
-| Gnome | the Hearth | Int | Mountain | Deep gnomes (+1 Con) | Gnome cunning against magic | yes; to correct |
-| Fae | the Waking Bear | Cha | Sky | High fae (+1 Int) | Iron burns them; a short flight; bargains bind them | yes, unplayable; to correct |
-| Menagerie | the Wolf | by folk (below) | Plains, the city | by folk | One place on the wheel, eight folk within it | catfolk playable; others below |
+| Human | the Scythe | Valley | River humans | +1 to all (5.1) | Quick to learn | SRD |
+| Elf | the Hart | Woodland | Wood elves | +2 Dex, +1 Int (5.1, the high elf) | Trance in place of sleep; keen senses | corrected |
+| Dwarf | the Lantern | Mountain | Deep dwarves | +2 Con, +1 Wis (5.1, the hill dwarf) | Resists poison; steady under a load | corrected |
+| Orc | the Ship | Waste | Wild orcs | +2 Str, +1 Con (5.1, the half-orc) | Relentless | half-orc corrected; orc to add |
+| Kobold | the Sheaf | Desert | Sand kobolds | 3.5's, halved | Pack tactics; small | to add |
+| Ogre | the Crown | Waste | Wild ogres | +5 Str, +2 Con, −2 Int, −2 Cha (3.5, halved; no Dex penalty) | Large; idle until hungry | added, not playable |
+| Troll | the Swan | Woodland | Wood trolls | 3.5's, halved | Regenerates unless burned or soured by acid | to add |
+| Goblin | the Fox | Mountain | Deep goblins | Orsino's still | Nimble escape | kept for now |
+| Halfling | the Sower | Plains | Low halflings | +2 Dex, +1 Cha (5.1, the lightfoot) | Lucky | corrected |
+| Gnome | the Hearth | Mountain | Deep gnomes | +2 Int, +1 Con (5.1, the rock gnome) | Gnome cunning against magic | corrected |
+| Fae | the Waking Bear | Sky | High fae | Orsino's still | Iron burns them; bargains bind them | kept for now |
+| Menagerie | the Wolf | Plains, the city | by folk | by folk | One place on the wheel, eight folk within it | below |
+
+## The spirit of the peoples, in the owner's words
+
+These are how the peoples are played and met: in their encyclopedia descriptors, in what they want in a situation,
+and in how a talk with one goes. Kept whole (28 November); where a portrait and an SRD penalty disagree, the portrait
+wins.
+
+> **Lizardfolk** are focused at all costs on the survival of the group as a healthy and complete unit. They are
+> primitive in some respects but in no way unintelligent. Different tribes have varying level of advancement.
+> Weapons, shields and the construction of shelter are common in many regions. But most lizardfolk live in swamps or
+> caves, and fight only with natural weapons. They eat anything, as a general matter and point of pride, but prefer
+> the flesh of sentient creature. They almost never pass up an opportunity to hunt. Humans who wander into their
+> territory must be wary.
+
+> **Merfolk** embody grace and play. They forsake their duties to frolic in the waves. They are easily distracted.
+> They would prefer to play games of hide and seek in the seaweed forests. Pods of porpoises often gather near merfolk
+> communities to play with children and adults. Merfolk prefer to live in underwater caves but occasionally construct
+> stone shelters for themselves. But they generally do not improve areas permanently, as they usually do not intend to
+> stay very long when they move into an area. Merfolk are skilled at fashioning shell, coral and lapis lazuli into
+> beautiful jewelry, and make music imbued with tragic pathos.
+
+> **Ogres** are lazier and less industrious than goblinoids. They only fear adventurers but will fight for nearly any
+> reason or none at all; they are swift, vengeful, and deadly. Their daily life is idleness, broken only by the need to
+> acquire food. They lack fine motor skills due to their extraordinary size, so they are unable to create art or
+> music. But they are verbose in their way, although the topics mainly center around food and stories. They are fond
+> of bawdy humor and boasting. Their stories are almost uniformly crude. Mages of ogre ancestry are masters of wit and
+> high culture, and can fit into most societies, and with *polymorph* they are able to pass within human societies
+> almost completely unnoticed.
+
+What each portrait asks of the engine, beyond words:
+- **The lizardfolk:** a tribe's wants read the group's health (its numbers, its young, its stores), and a hunt is a
+  standing want. A human in their country is prey until shown otherwise.
+- **The merfolk:** a distraction a company can offer or suffer. A game is a way into a pod's trust, and a task given
+  to merfolk may be left half done.
+- **The ogres:** a talk with one runs to food and boasts and can be steered by both. A grudge is kept. The ogre mage
+  disguised among humans is a situation, not a monster: a polymorphed person somewhere in a town.
 
 ## Menagerie Ecumenon
 
@@ -123,64 +181,82 @@ a quarter there with its own wards: its own law, temple, market and gate. The ci
 under the Wolf (the hungry month, the hunt, a city that eats the plains' grain), and it guarantees at least eight
 playable folk. Each folk also keeps a homeland of its own, so it can live both in its ward and in its terrain.
 
-| Folk | Nature (+2) | Homeland | Home subancestry | Today | Source |
-|---|---|---|---|---|---|
-| Catfolk | Dex | Plains | Low catfolk (+1 Con) | playable ancestry | the city's majority |
-| Hyenafolk (gnolls) | Str | Plains | Low gnolls (+1 Dex) | ancestry, unplayable | promoted |
-| Lizardfolk | Con | Desert | Sand lizardfolk (+1 Wis) | ancestry, unplayable | promoted; Volo's line |
-| Fishfolk | Str | Coast | Sea fishfolk (+1 Dex) | the monster Locatah | **monster to ancestry**; the Locathah line |
-| Birdfolk | Dex | Sky | High birdfolk (+1 Int) | playable ancestry | kept |
-| Minotaur | Str | Waste | Wild minotaurs (+1 Con) | ancestry, unplayable | promoted |
-| Centaur | Str | Plains | Low centaurs (+1 Dex) | none | new; a chimera |
-| Merfolk | Cha | Coast | Sea merfolk (+1 Str) | none | new; a chimera |
+| Folk | Homeland | Home subancestry | The SRD's numbers | Catalog, 28 Nov |
+|---|---|---|---|---|
+| Catfolk | Plains | Low catfolk | Orsino's still | playable, kept for now |
+| Hyenafolk (gnolls) | Plains | Low gnolls | Orsino's still | not playable |
+| Lizardfolk | Marsh | Fen lizardfolk | +1 Str, +1 Con (3.5, halved; no Int penalty) | not playable; corrected, the owner's portrait its society |
+| Fishfolk | Coast | Sea fishfolk | +1 Dex, +1 Int, +1 Wis (the 3.5 locathah, halved) | **added from the bestiary's Locatah**, not playable |
+| Birdfolk | Sky | High birdfolk | Orsino's still | playable, kept for now |
+| Minotaur | Waste | Wild minotaurs | 3.5's, halved (already so) | not playable |
+| Centaur | Plains | Low centaurs | 3.5's, halved | to add; a chimera |
+| Merfolk | Coast | Sea merfolk | +1 Dex, +1 Con, +1 Cha (3.5, halved) | added, not playable; a chimera |
 
-Two more monsters could become peoples the same way: the **Yuanti** (Cha; Sand yuanti, +1 Con), or a ward of their
-own, and the **Satyr** (Cha; Wood satyrs, +1 Wis). The satyr belongs with the fae rather than the menagerie.
+Two more monsters could become peoples the same way: the **Yuanti** (Sand yuanti), perhaps with a ward of their own,
+and the **Satyr** (Wood satyrs), who belongs with the fae rather than the menagerie.
 - **The fae as a second batch.** The same batching serves the fae. Pixie, Sprite, Dryad and Satyr are fey in the
   bestiary today. Sylph and Undine are in the catalog, unplayable.
 - **What stays off the wheel.** Half-elf and half-orc remain peoples of mixed descent, off the wheel (OR-453: orcs as
-  peoples of admixture).
+  peoples of admixture). Their homelands are the valley and the waste.
 
 Generic members are described by the encyclopedia, and heroes are given colourful portraits. A portrait is drawn by
 calling, never by name (AGENTS.md, the conversation page). A ward's people therefore need paintings by calling and
 folk, which the corpus mostly lacks.
 
-## Twelve modules
+## The table of correspondences
 
-Each module is one adventure shape whose components a Deem table swaps. Its codename is its sign, and it takes its
-month, its people's home terrain and its element's verb. Each module opens with a variation that is new to the corpus.
-The owner's novelistic matrix (a flower, a month, a sign) gives each its colour.
+Each module is one adventure shape whose components a Deem table swaps. Its codename is its sign; it takes its month
+and flower, its people's homeland and its element's verb. Each opens with a variation new to the corpus. This table is
+the home of each adventure's decomposition: an adventure placed in a module inherits its row.
 
-| Sign | Month | Element, verb | People | Terrain | Its situation, in one line | Its first variation |
-|---|---|---|---|---|---|---|
-| the Sower | Sowing | Earth, sow | Halfling | Plains | A field that will not take seed, and a planting that must be in before the rains | River halflings |
-| the Scythe | Haysel | Earth, reap | Human | Valley | **The reference game:** the first town's hay, and the barrow above it | River gnolls, a warband in the barrow |
-| the Sheaf | Harvest | Earth, store | Kobold | Desert | A warren's hoard of what the desert gives, and who would take it | Sand trolls |
-| the Lantern | Greening | Fire, kindle | Dwarf | Mountain | A light that must not go out in the deep, and its keepers | Deep orcs, who mine |
-| the Crown | Midsummer | Fire, reign | Ogre | Waste | A chief who rules by size, and a succession | Wild elves |
-| the Hearth | Smoke | Fire, bank | Gnome | Mountain | A forge banked for winter, and a tinker's debt | Wood gnomes |
-| the Waking Bear | Thaw | Water, melt | Fae | Sky | A winter bargain that comes due when the court wakes | High dwarves of the floating rock |
-| the Swan | Frost | Water, freeze | Troll | Woodlands | The river frozen, and what lives under its bridges | Sea trolls of the frozen cliffs |
-| the Ship | Deepwinter | Water, sail | Orc | Waste, then the sea | The long raid by the winter sea | Sea orcs |
-| the Hart | Blossom | Air, chase | Elf | Woodlands | The white hart's hunt, and who may follow it | High elves |
-| the Fox | Leaffall | Air, trick | Goblin | Mountain | A trickster's market where every bargain has a second meaning | Wood goblins |
-| the Wolf | Wolfmoon | Air, hunger | the menagerie | Plains, the city | A hungry month in Menagerie Ecumenon, when the wards' gates shut | Wild catfolk, the city's outcasts |
+**Each element leans to one Atlas promise,** and the Wandering Star keeps the fifth:
+- **Earth: green, gain.** Sowing, reaping, storing.
+- **Fire: gold, undertaking.** Kindling, reigning, banking.
+- **Water: violet, wonder.** Melting, freezing, sailing into the strange.
+- **Air: red, danger.** The chase, the trick, the hunger.
+- **The Wandering Star (crystal-folk): blue, knowledge.**
+
+A lean is where a module's situation starts. It is not its only colour.
+
+The intervention modes are the three the situation is built to admit, from the owner's matrix (physical, social,
+economic, intellectual, magical; doc/design/direction-2026-11-28-intervention-matrix.md). The first mode is the one
+the people favour.
+
+| Sign | Month | Flower | Element, verb | Atlas lean | People | Homeland | Its situation, in one line | Modes it admits | Its first variation |
+|---|---|---|---|---|---|---|---|---|---|
+| the Waking Bear | Thaw | snowdrop | Water, melt | violet | Fae | Sky | A winter bargain comes due when the court wakes | magical, social, intellectual | High dwarves of the floating rock |
+| the Sower | Sowing | primrose | Earth, sow | green | Halfling | Plains | A field that will not take seed, and a planting due before the rains | economic, intellectual, magical | River halflings |
+| the Hart | Blossom | hawthorn | Air, chase | red | Elf | Woodland | The white hart's hunt, and who may follow it | physical, social, magical | High elves |
+| the Lantern | Greening | bluebell | Fire, kindle | gold | Dwarf | Mountain | A light that must not go out in the deep, and its keepers | economic, physical, intellectual | Deep orcs, who mine |
+| the Crown | Midsummer | rose | Fire, reign | gold | Ogre | Waste | A chief who rules by size, and a succession | physical, social, intellectual | Wild elves |
+| the Scythe | Haysel | poppy | Earth, reap | green | Human | Valley | **The reference game:** the first town's hay, and the barrow above it | social, physical, economic | River gnolls, a warband in the barrow |
+| the Sheaf | Harvest | cornflower | Earth, store | green | Kobold | Desert | A warren's hoard of what the desert gives, and who would take it | economic, physical, social | Sand trolls |
+| the Fox | Leaffall | heather | Air, trick | red | Goblin | Mountain | A market where every bargain has a second meaning | intellectual, economic, social | Wood goblins |
+| the Hearth | Smoke | michaelmas daisy | Fire, bank | gold | Gnome | Mountain | A forge banked for winter, and a tinker's debt | intellectual, economic, magical | Wood gnomes |
+| the Swan | Frost | hellebore | Water, freeze | violet | Troll | Woodland | The river frozen, and what lives under its bridges | physical, magical, social | Sea trolls of the frozen cliffs |
+| the Ship | Deepwinter | winter aconite | Water, sail | violet | Orc | Waste, then the sea | The long raid by the winter sea | physical, social, economic | Sea orcs |
+| the Wolf | Wolfmoon | witch hazel | Air, hunger | red | the menagerie | Plains, the city | A hungry month in Menagerie Ecumenon, when the wards' gates shut | social, economic, physical | Wild catfolk, the city's outcasts |
+| the Wandering Star | none | none | none | blue | Crystal-folk | the deep, by the Glimmerkin's trade | What a crystal remembers, and who would read it | intellectual, magical, economic | (the first crystal-folk met) |
 
 The Scythe stays the template for the intervention-matrix study (OR-2105). It is the reference game's own module, and
 gnolls in its barrow are the first monster people a human life would meet.
 
+The flowers are the lead's proposals, one for each month as an English hedgerow keeps them. The calendar holds none
+yet (data/imbar/calendar.json).
+
 ## What follows, in order
 
-1. **Correct the SRD peoples' modifiers (OR-2107):** human, elf, dwarf, halfling, gnome, half-orc and half-elf to
-   their SRD values at their home subancestry. SRD-accurate changes land without a ruling. The quantity gate's combat
-   fairness is read before and after.
-2. **Give ancestries homelands and subancestries (OR-2106, deferred to Gamma):**
-   - each ancestry gets a `homeland` terrain;
-   - each terrain's demonym, modifiers and trait go in one table;
-   - a variation is a catalog entry made when an adventure introduces it, and a census counts the pairings in the
-     corpus.
-3. **Let monster peoples into the world as generic members.** The menagerie's eight folk, orc, kobold, ogre and
-   troll, with encyclopedia descriptors, are made Westernesse ancestries rather than monsters where the bestiary has
-   them (Locatah first). The reference game meets them first as River gnolls.
-4. **Make playable only after the dial-back.** Lizardfolk first, as the owner suggested.
-5. **Add crystal-folk to the catalog** once the Glimmerkin's trade with them has a place in the deep.
+1. **Done (28 November), OR-2107:** the SRD peoples' modifiers corrected and lizardfolk brought to their SRD line. A
+   homeland is on every ancestry, validated against the nine terrains. Ogre, merfolk and fishfolk added, not playable.
+   The quantity gate's combat fairness is CI's to read.
+2. **The variations, OR-2106 (deferred to Gamma):**
+   - the terrains' demonyms, +1s and traits as one table in data;
+   - a variation made a catalog entry when an adventure introduces it;
+   - a census counting the pairings in the corpus.
+3. **Monster peoples in the world as generic members.** The menagerie's folk, orc, kobold, ogre and troll, with
+   encyclopedia descriptors, live in their homelands' generated regions and may be met there. The reference game meets
+   them first as River gnolls. The portraits' wants (a lizardfolk tribe's health, a merfolk game, an ogre's grudge)
+   become situations' kits.
+4. **Playable only after the dial-back,** lizardfolk first, as the owner suggested.
+5. **The rest brought to the SRD** when taken up: goblin, gnoll, catfolk, birdfolk, sylph, undine, fae and glimmerkin.
+6. **Crystal-folk in the catalog** once the Glimmerkin's trade with them has a place in the deep.
