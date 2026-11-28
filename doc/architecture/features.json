@@ -119,7 +119,11 @@
    "interface/place-mark-places": "page-ui",
    "character/calling-instrument": "creation",
    "world/the-undercroft": "opening",
-   "world/the-undercroft-opening": "opening"
+   "world/the-undercroft-opening": "opening",
+   "world/the-hole": "opening",
+   "world/the-hole-opening": "opening",
+   "world/the-ravine": "opening",
+   "world/the-ravine-opening": "opening"
   },
   "describes": {
    "Character › Stat checks woven into narrative moments": "talk",
@@ -1184,6 +1188,15 @@
   "OR-2324": "talk",
   "OR-2325": "undertakings",
   "OR-2326": "undertakings",
+  "OR-2420": "opening",
+  "OR-2421": "opening",
+  "OR-2422": "page-ui",
+  "OR-2423": "undertakings",
+  "OR-2424": "fight",
+  "OR-2425": "opening",
+  "OR-2426": "startup",
+  "OR-2427": "opening",
+  "OR-2428": "page-ui",
   "OR-2100": "docs",
   "OR-2101": "docs",
   "OR-2102": "docs",
