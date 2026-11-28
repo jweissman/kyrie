@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 74 capabilities; 263 pins (232 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 763 live rows, 253 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 74 capabilities; 263 pins (232 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 762 live rows, 252 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -105,7 +105,7 @@ page's colours and opportunities.)
 
 ### Conflict
 
-- **Engagements and warnings** · 8 pins · 8 defects · 5 asks
+- **Engagements and warnings** · 8 pins · 7 defects · 5 asks
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -330,7 +330,7 @@ page's colours and opportunities.)
 
 ### The land
 
-- **Countries and regions** · 0 pins · 9 defects · 22 asks
+- **Countries and regions** · 0 pins · 8 defects · 22 asks
   - requirement PV-03 P2: **The Landholder:** acquire a parcel, commission a change, leave, return, find it part of the…
   - direction OR-155 P3: Cards gathered in the world, a collectible game: cards found, won and traded, each granting a…
   - direction OR-156 P3: Charms: permanent improvements made to an object that are not "enchant" or "improve" but grafted…
@@ -362,7 +362,7 @@ page's colours and opportunities.)
 
 ### Settlements
 
-- **Towns and their frames** · 7 pins · 0 defects · 3 asks
+- **Towns and their frames** · 7 pins · 1 defects · 3 asks
   - ✓ under the churchyard, the sexton's selling and the bone-pickers, laid by putting back what was taken
   - ✓ talks at the inn of the sexton found out, once the bone-pickers are laid by what he gave back
   - ✓ in the quarry, the she-bear's den and her wolves, a real fight, and the house pays
