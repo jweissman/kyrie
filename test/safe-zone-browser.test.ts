@@ -10,24 +10,30 @@ import { MonoDriver } from './support/mono-driver';
 import { SafeZone } from './support/safe-zone';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { Turned } from './support/turned';
 
 // Everything that can be touched stays inside the safe zone the page itself draws (?safe), through the first hour's
 // pages, as a player goes through them: the life chosen, the road in, the town, Go… opened, a talk, the corn-store and
 // its cellar, the rats fought and after, the map, and a town's own country, where the way into the town is offered on
 // the map's card (the owner, 11 November late: safe zones not reliably respected; and in a town's hex the town had
-// been only under Go…). At an iPad held either way, a desktop and a phone (SAFE_SIZES); SAFE_SHOTS keeps a picture of
-// each page with the zone drawn. Opt in with KYRIE_BROWSER=1.
+// been only under Go…). At an iPad held either way, a desktop and a phone (SAFE_SIZES), by one life walked at the
+// first and turned to each at every page (it had begun a life for each size); SAFE_SHOTS keeps a picture of each page
+// with the zone drawn. Opt in with KYRIE_BROWSER=1.
 const sizes = (process.env.SAFE_SIZES ?? '1180x820,390x844').split(',').map(s => s.split('x').map(Number) as [number, number]);
+// One life walked for every size, each page checked at each (Turned), and the walk itself done at the first size.
 class Pages {
   readonly found: string[] = [];
-  constructor(readonly page: Page, readonly d: MonoDriver, readonly size: string) {}
+  constructor(readonly page: Page, readonly d: MonoDriver) {}
   async check(name: string) {
     await this.d.settle();
-    for (const b of await SafeZone.breaches(this.page)) { this.found.push(`${this.size} ${name}: ${b}`); }
-    if (process.env.SAFE_SHOTS) {
-      await mkdir(process.env.SAFE_SHOTS, { recursive: true });
-      await this.page.screenshot({ path: join(process.env.SAFE_SHOTS, `${this.size}-${name}.png`) });
-    }
+    await Turned.each(this.page, sizes, async size => {
+      for (const b of await SafeZone.breaches(this.page)) { this.found.push(`${size} ${name}: ${b}`); }
+      if (process.env.SAFE_SHOTS) {
+        await mkdir(process.env.SAFE_SHOTS, { recursive: true });
+        await this.page.screenshot({ path: join(process.env.SAFE_SHOTS, `${size}-${name}.png`) });
+      }
+    });
+    await this.d.settle();
   }
   async here(): Promise<string | undefined> { return (await this.d.inspect()).place?.id; }
   // Gone to by the places lens (CN-01): the way there or the walk there, among its four or the rest unfolded.
@@ -52,11 +58,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  for (const [width, height] of sizes) {
-    it(`holds everything that can be touched at ${width}×${height}`, async () => {
+  {
+    const [width, height] = sizes[0]!;
+    it(`holds everything that can be touched at ${sizes.map(s => s.join('×')).join(' and ')}`, async () => {
       const { page, driver } = await MonoBrowser.page(browser, { width, height },
         { site, pointer: false, query: '?world=a1&safe' });
-      const p = new Pages(page, driver, `${width}x${height}`);
+      const p = new Pages(page, driver);
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await p.check('creation');
       await page.click('[data-action="start"]');
