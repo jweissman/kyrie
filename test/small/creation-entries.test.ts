@@ -21,7 +21,7 @@ const card = (steps: CreationStep[], step: string, id?: string) => {
 describe('the entry beside a choice', () => {
   it('says a people by its qualities and its gifts by birth', () => {
     const flow = new CreationFlow(setting, Creation.catalog()), elf = card(flow.steps(), 'you', 'elf');
-    expect(elf.play).toBe('Str −1 · Dex +2 · Con −1 · Int +1 · Wis +2 · Cha +1');
+    expect(elf.play).toBe('Dex +2 · Int +1');
     expect(card(flow.steps(), 'you', 'human').play).toBe('+1 to every quality');
     expect(elf.groups![0]!.heading).toBe('Born with');
     expect(elf.groups![0]!.rows).toContainEqual({ id: 'perceptive', name: 'Keen Senses', line: '+4 to searching' });
