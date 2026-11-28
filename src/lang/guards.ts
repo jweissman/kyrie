@@ -14,7 +14,8 @@ import type { World } from './world';
 // variable may be anything. Changes under one guard, written together (a block, `If not lit(lamp) { … }`, or one
 // after another), are one: their guard is read once, before them all, as it is written above them all (OR-1841). The
 // same holds of a Rule's changes as it fires, an Event's as it comes, a Promise's as it is kept or broken and a
-// Topic's as it is put.
+// Topic's as it is put. So are the changes under a condition and those under its not directly after them: two
+// branches, one choice (`If exhaling(fells), … If not exhaling(fells), …`).
 export class Guards {
   // As the act (or rule, event, promise, topic) is read, said at it: each guard's own calls, against the changes
   // above it; the consequence itself, to read on.
@@ -43,14 +44,28 @@ export class Guards {
       });
     }
   }
-  // The changes above the i-th but those under its own guard written together with it, directly above it.
+  // The changes above the i-th but those under its own guard written together with it, directly above it, and those
+  // under its other branch directly above them (`If exhaling(fells), Retract exhaling(fells).` then `If not
+  // exhaling(fells), Assert exhaling(fells).`): a change under a condition's not is never made where the condition
+  // holds, nor the other way round, so the two branches are one choice, read once.
   private static above(consequence: readonly Change[], i: number): readonly Change[] {
-    const guard = consequence[i]!.when, same = guard && JSON.stringify(guard);
+    const guard = consequence[i]!.when;
+    if (!guard) { return consequence.slice(0, i); }
+    const from = Guards.run(consequence, i, JSON.stringify(guard)), before = consequence[from - 1]?.when;
+    const other = before && Guards.other(guard, before)
+      ? Guards.run(consequence, from - 1, JSON.stringify(before)) : from;
+    return consequence.slice(0, other);
+  }
+  // Where the run of changes under one guard that holds the i-th begins.
+  private static run(consequence: readonly Change[], i: number, guard: string): number {
     let from = i;
-    while (same && from > 0 && consequence[from - 1]!.when && JSON.stringify(consequence[from - 1]!.when) === same) {
-      from--;
-    }
-    return consequence.slice(0, from);
+    while (from > 0 && consequence[from - 1]!.when && JSON.stringify(consequence[from - 1]!.when) === guard) { from--; }
+    return from;
+  }
+  // Whether two guards are a condition and its not.
+  private static other(a: Predicate, b: Predicate): boolean {
+    return (a.kind === 'not' && JSON.stringify(a.value) === JSON.stringify(b))
+      || (b.kind === 'not' && JSON.stringify(b.value) === JSON.stringify(a));
   }
   // The act with its guards read in this world, the world as its consequence begins: each guarded change kept, its
   // guard gone, where its guard holds, and dropped where it does not. An act that takes effect later (a journey, as it

@@ -1631,7 +1631,9 @@ its changes are made, so it may not read what a change written above it makes: o
 written (`If peered(actor)` under `Assert peered(actor).`), and one that reads it through a query as the module is
 checked. What it reads of a change below it, of its own or of those under the same condition with it, it reads as it
 was: the reeve is moved to the green only where she was at the gate, and `If not lit(lamp) { Assert lit(lamp). … }`
-lights the lamp and does the rest only where it was dark. What the act would teach is foreseen on the branch the world
+lights the lamp and does the rest only where it was dark. A condition and its `not` written one after the other
+are one choice, so each branch may write what the other reads: `If exhaling(fells), Retract exhaling(fells). If not
+exhaling(fells), Assert exhaling(fells).` turns the breath either way. What the act would teach is foreseen on the branch the world
 is on, and an act that takes some time (a journey, a long task) makes what was due as it began. The words for the
 moment (`Result … when`) are read after the act, so they can say which way it went.
 
