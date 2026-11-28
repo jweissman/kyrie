@@ -4,14 +4,15 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from '../src/lang/module-writer';
+import type { CreatureGenerationContext } from '../src/content';
 
 // What the company does to a power, the power answers. In a1 a lord's customs-men keep the toll on the road from
 // Millholm to Sedgebrook, and Millholm's inn feeds them. Walk on past the bar without paying and the lord hears of
 // it: the inn bars its door, and riders go out to Millholm to wait for the company. There they warn it: twenty coin
 // for the toll-house, or come with them. Paid, they go home, and the inn serves the company again.
 class Lord {
-  static async start() {
-    const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared);
+  static async start(party?: CreatureGenerationContext[]) {
+    const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared, party ? { party } : {});
     return PlaySession.start(w.path, 'a1', w.source);
   }
   static change(s: PlaySession, ...calls: [string, string, ...string[]][]) {
@@ -49,8 +50,10 @@ describe('a power answering the company', () => {
 
   // The toll case: one person, little coin, three armed riders. What they want is said; going with them is offered;
   // and a fight with them, lost, ends in their lockup, not in death.
+  // The one person is the fellowship's warrior alone: the fellowship whole, its elf and dwarf at the SRD's numbers
+  // (OR-2107), beats the three riders with two of its three down, and a won fight proves no mercy.
   it('lets a company without the fine go with the riders, and spares one that fights them and loses', async () => {
-    const s = await Lord.start();
+    const s = await Lord.start([{ name: 'Bran', raceId: 'human', classId: 'warrior', backgroundId: 'locksmith' }]);
     Lord.change(s, ['assert', 'hostile', 'tollKeepers__chief', 'party'], ['set', 'quantity', 'party', 'gold', '5']);
     await s.leg('wait');
     Lord.change(s, ['assert', 'at', 'party', 'region__s2_green']);

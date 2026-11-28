@@ -44,7 +44,13 @@ describe('The Quiet in the Sky: the Account, kept', () => {
     expect(j.page).toMatch(/Forty days/);
     await j.play('Talk to Torold', 'Ask Torold Hame who lies', '=18:10', 'Ask Torold Hame why he wants', 'Ask Torold Hame what Halvard was', '^Take your leave');
     // The grave in the ice is the Sitters' to tell: past the bear, and Aulus's board.
-    await j.play('>larum__ice_stair', 'speak to the bear', '?Search the back of the ice shelf', '?Search the back of the ice shelf', '?Search the back of the ice shelf', '>larum__sitters_cave', 'Talk to Aulus', '^Take your leave');
+    // A search that finds nothing is made again by a company that has gone down and come back (old-ice.kyr's
+    // stair_search_again): one insight roll is not the whole of it.
+    await j.play('>larum__ice_stair', 'speak to the bear', 'Search the back of the ice shelf');
+    for (let i = 0; i < 4 && !j.holds('knows', 'party', k('sitters_known')); i++) {
+      await j.play('>larum__the_ring', '>larum__ice_stair', 'Search the back of the ice shelf');
+    }
+    await j.play('>larum__sitters_cave', 'Talk to Aulus', '^Take your leave');
     for (let i = 0; i < 4 && !j.holds('knows', 'party', k('ice_burial')); i++) { await j.play('Play Aulus a game'); }
     expect(j.holds('knows', 'party', k('ice_burial'))).toBe(true);
     await j.play('>larum__the_ring', 'Talk to Torold', 'Offer to help Torold Hame bury', '^Take your leave');
