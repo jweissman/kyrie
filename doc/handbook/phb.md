@@ -37,9 +37,9 @@ Jack of All Trades: +1 to searching.
 
 ### Elf
 
-*Faithful · playable ancestry* · `ancestry:elf`
+*Adapted · playable ancestry* · `ancestry:elf`
 
-- STR −1 · DEX +2 · CON −1 · INT +1 · WIS +2 · CHA +1
+- STR 0 · DEX +2 · CON 0 · INT +1 · WIS 0 · CHA 0
 - Build: A little taller than humans and lighter: slender, long in the limb.
 - Ages: Grown at a hundred; old at seven hundred.
 - Folk of: forest country and marsh country
@@ -67,11 +67,13 @@ Keen Senses: +4 to searching.
 
 > **A life begun as one.** An elf who leaves the woods young has still lived a hundred years. The eyes are keen, the step light, and spells take poorly on them. In a human town an elf is noticed and remembered, and seldom asked to stay.
 
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 elf, its high elf: +2 Dexterity, +1 Intelligence (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
 ### Dwarf
 
-*Faithful · playable ancestry* · `ancestry:dwarf`
+*Adapted · playable ancestry* · `ancestry:dwarf`
 
-- STR +1 · DEX −1 · CON +2 · INT +1 · WIS +2 · CHA −1
+- STR 0 · DEX 0 · CON +2 · INT 0 · WIS +1 · CHA 0
 - Build: Four to five feet tall and as heavy as a tall man, broad and thick in the bone.
 - Ages: Grown at fifty; old at three hundred and fifty.
 - Folk of: mountain country, frost country and desert country
@@ -97,6 +99,8 @@ Enduring: +2 hit points each level.
 > **How they are seen.** Valley folk trust a dwarf's weights and fear a dwarf's memory. A debt to a hold outlives the debtor: it passes to the children, and the hold sends a collector.
 
 > **A life begun as one.** A dwarf stands up to poison, sickness and hard knocks better than any other people, and hardens with every fight survived. Two callings only are open: arms and a god's service. A dwarf abroad is still of a hold, and its debts and grudges travel too.
+
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 dwarf, its hill dwarf: +2 Constitution, +1 Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
 ### Goblin
 
@@ -164,9 +168,9 @@ Enduring: +2 hit points each level.
 
 ### Halfling
 
-*Faithful · not chosen by players* · `ancestry:halfling`
+*Adapted · not chosen by players* · `ancestry:halfling`
 
-- STR −1 · DEX +2 · CON −2 · INT +1 · WIS −1 · CHA +1
+- STR 0 · DEX +2 · CON 0 · INT 0 · WIS 0 · CHA +1
 - Build: About three feet tall, round-faced and solid.
 - Ages: Grown at twenty; old at a hundred and fifty.
 - Lives among others in: forest country, marsh country, mountain country and desert country
@@ -186,11 +190,13 @@ Enduring: +2 hit points each level.
 
 > **How they live.** Halflings live in the pastoral country, in villages of low houses dug half into the hillside, with gardens, orchards and long tables. Their mayors are elected and change often. They are hospitable, curious about other folk's business, and wary of anything that might spoil a harvest.
 
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 halfling, its lightfoot: +2 Dexterity, +1 Charisma (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
 ### Gnome
 
-*Faithful · not chosen by players* · `ancestry:gnome`
+*Adapted · not chosen by players* · `ancestry:gnome`
 
-- STR −1 · DEX +1 · CON −1 · INT +2 · WIS +1 · CHA 0
+- STR 0 · DEX 0 · CON +1 · INT +2 · WIS 0 · CHA 0
 - Build: Three feet or a little more, small and wiry.
 - Ages: Grown at forty; old at four hundred.
 - Lives among others in: forest country and mountain country
@@ -209,11 +215,13 @@ Enduring: +2 hit points each level.
 
 > **How they live.** Gnomes live among others: in the corners of human towns, near the dwarf holds, wherever there is metal to work and a problem to solve. A gnome workshop is a family, and an apprentice is a child of the house. They love a clever trick, and tell the same jokes for a hundred years.
 
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 gnome, its rock gnome: +2 Intelligence, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
 ### Half-elf
 
-*Faithful · not chosen by players* · `ancestry:half_elf`
+*Adapted · not chosen by players* · `ancestry:half_elf`
 
-- STR 0 · DEX +1 · CON 0 · INT +1 · WIS +1 · CHA +2
+- STR 0 · DEX +1 · CON 0 · INT 0 · WIS +1 · CHA +2
 - Build: Of human height, a little more slender.
 - Ages: Grown at twenty; old at a hundred and eighty.
 - Lives among others in: forest country and marsh country
@@ -232,11 +240,13 @@ Enduring: +2 hit points each level.
 
 > **How they live.** Half-elves have no country of their own. They grow up in a human town or an elven wood, belonging to neither quite, and often leave both. Many become go-betweens: interpreters, traders, envoys. They make friends easily and keep them a long time, outliving the human ones.
 
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-elf: +2 Charisma and +1 to two others, here Dexterity and Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
 ### Half-orc
 
-*Faithful · not chosen by players* · `ancestry:half_orc`
+*Adapted · not chosen by players* · `ancestry:half_orc`
 
-- STR +2 · DEX −1 · CON +1 · INT −1 · WIS +2 · CHA +1
+- STR +2 · DEX 0 · CON +1 · INT 0 · WIS 0 · CHA 0
 - Build: Taller and heavier than most humans, six feet and more.
 - Ages: Grown at fourteen; old at seventy-five.
 - Lives among others in: mountain country, frost country and desert country
@@ -257,11 +267,13 @@ Jack of All Trades: +1 to searching.
 
 > **How they live.** Half-orcs live where they can: at the edges of human towns, in mining camps and soldiers' quarters, with a mother's or a father's people. They are hired for strength and doubted for their faces. A half-orc who has earned a town's trust has earned it twice.
 
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-orc: +2 Strength, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
 ### Lizardfolk
 
-*Faithful · not chosen by players* · `ancestry:lizardfolk`
+*Adapted · not chosen by players* · `ancestry:lizardfolk`
 
-- STR +1 · DEX +1 · CON +2 · INT −1 · WIS −1 · CHA −1
+- STR +1 · DEX 0 · CON +1 · INT 0 · WIS 0 · CHA 0
 - Build: Of human height and heavier, with a thick tail.
 - Ages: Grown at fourteen; old at sixty.
 - Lives among others in: marsh country
@@ -278,7 +290,11 @@ Jack of All Trades: +1 to searching.
 
 > **Where they live.** A tribe is fifty to a hundred, on islands and causeways of the marsh. Lizardfolk live among the dykers and in the reed country, and are seldom seen a day from water.
 
-> **How they live.** Lizardfolk live in the swamps and along the water's edge, in tribes ruled by their oldest hunters. They waste nothing: a kill is food, tools and clothing. They trade with the dykers and the fishers and keep their bargains, but find warm-blooded grief strange.
+> **How they live.** Lizardfolk hold to one end above every other: the survival of the group as a healthy and complete unit. Tribes differ in how far they have come. Many make weapons and shields and build shelters; most live in swamps or caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary.
+
+> **How they are seen.** Fishers and dykers trade with a tribe they know and keep clear of one they do not. A lizardfolk bargain is kept to the letter; so is a lizardfolk hunt.
+
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
 
 ### Catfolk
 
@@ -439,6 +455,90 @@ Enduring: +2 hit points each level.
 > **How they live.** Minotaurs live alone or in pairs, each keeping one difficult way: a maze, a ford or a mill-race. A keeper takes a toll and keeps the way open in return. They count debts carefully and do not forget them.
 
 *Adapted: Kyr's keepers of difficult ways, met in the long campaign's hall of angles. The SRD minotaur's +8 Strength, +4 Constitution, -4 Intelligence and -2 Charisma, halved to this scale; its charge is the warrior's. A people rather than a catalogued monster until a minotaur is painted (every monster is painted by its own picture). Not a player ancestry.*
+
+### Ogre
+
+*Kyr · not chosen by players* · `ancestry:ogre`
+
+- STR +5 · DEX 0 · CON +2 · INT −2 · WIS 0 · CHA −2
+- Build: Nine or ten feet tall and broad to match.
+- Ages: Grown at fifteen; old at sixty.
+- Callings: Warrior, Mage, Commoner
+- Born with: Humanoid Traits, Enduring, Berserker Rage
+
++1 against charms, +1 against fear.
+
+Enduring: +2 hit points each level.
+
++1 damage.
+
+> A huge, idle person of the waste, quick to anger and slow to forget.
+
+> **How they look.** Half again a man's height, heavy-jawed, with hands too large for a needle or a string.
+
+> **Where they live.** A family of three to six keeps a cave or a ruin in the waste and the hills above it. Ogres are seldom more than a handful together, except where a chief has gathered them.
+
+> **How they live.** Ogres are lazier than goblins and keep no craft. Their days are idle until hunger moves them, and they will fight for any reason or none. They fear only adventurers, and a wrong done to one is paid back swiftly. Their hands are too large for art or music, but they talk without end, of food and of stories; their humour is bawdy, their boasts long, their tales crude. An ogre mage is another creature: a master of wit and high culture, at home in most societies, and with polymorph able to pass among humans unnoticed.
+
+> **How they are seen.** Every people keeps clear of an ogre, and pays for it later if it does not. Its stories are worth hearing, from a distance.
+
+*Adapted: The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
+### Merfolk
+
+*Kyr · not chosen by players* · `ancestry:merfolk`
+
+- STR 0 · DEX +1 · CON +1 · INT 0 · WIS 0 · CHA +1
+- Build: Of human length from crown to tail-fin, and light in the water.
+- Ages: Grown at eighteen; old at a hundred and twenty.
+- Callings: Bard, Ranger, Thief, Mage, Commoner
+- Born with: Humanoid Traits, Graceful, Faerie Charm
+
++1 against charms, +1 against fear.
+
+1 harder to hit, +1 against magic.
+
+Faerie Charm: what they cast lasts 1 turn longer.
+
+> A graceful, playful person of the sea, human above and fish below.
+
+> **How they look.** Human to the waist and fish below it, scaled in silver, green or blue, with hair worn long and threaded with shell.
+
+> **Where they live.** A pod is twenty to sixty, in the caves under a coast or a reef, and moves on within a generation.
+
+> **How they live.** Merfolk live for grace and play. They forsake their duties to frolic in the waves, are easily distracted, and would rather play hide and seek in the seaweed forests than finish a task. Pods of porpoises gather near their communities to play with children and adults alike. They prefer underwater caves and now and then build shelters of stone, but they seldom improve a place for good: they rarely mean to stay long. They fashion shell, coral and lapis lazuli into beautiful jewellery, and their music carries a tragic pathos.
+
+> **How they are seen.** Sailors call them good luck and lose a week's work to their games. Their jewellery fetches a high price in any port.
+
+*Adapted: The SRD merfolk's +2 Dexterity, +2 Constitution and +2 Charisma, halved to this scale. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
+### Fishfolk
+
+*Kyr · not chosen by players* · `ancestry:fishfolk`
+
+- STR 0 · DEX +1 · CON 0 · INT +1 · WIS +1 · CHA 0
+- Build: Of human height, lean and finned.
+- Ages: Grown at twelve; old at fifty.
+- Callings: Warrior, Ranger, Cleric, Commoner
+- Born with: Humanoid Traits, Stout Constitution, Keen Senses
+
++1 against charms, +1 against fear.
+
++1 against poison, +1 against disease, +1 against death, +1 against magic, +1 against madness, +1 against charms, +1 against fear, +1 against stunning, +1 to will saves, resists 50% of poison.
+
+Keen Senses: +4 to searching.
+
+> A nomadic fish-like person of the warm coastal waters.
+
+> **How they look.** Humanoid in shape but more fish than human: scaled, finned at the elbow and skull, with round, lidless eyes.
+
+> **Where they live.** A band is twenty to forty, along a warm coast, and is gone from it by the next season.
+
+> **How they live.** Fishfolk wander the warm coastal waters in bands, hunting fish and gathering crustaceans. They build nothing that will not move with them. A band follows the shoals and the season, and keeps its own counsel.
+
+> **How they are seen.** Fishers count fishfolk rivals for the same shoals. Few have heard one speak.
+
+*Adapted: The SRD locathah's +2 Dexterity, +2 Intelligence and +2 Wisdom, halved to this scale; the bestiary's Locatah made a people. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
 ## Callings
 
