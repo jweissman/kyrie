@@ -8,7 +8,7 @@ import { ItemNames } from '../lang/item-names';
 import { CombatChoices } from '../ui/combat-choices';
 import { CombatTelling } from '../ui/combat-telling';
 import { ChoiceList } from '../ui/choice-list';
-import { FightTurn } from '../ui/fight-turn';
+import { FightTurn } from '../fight-turn';
 import type { ActType } from '../presentation/offer';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
 
@@ -84,11 +84,13 @@ export class RunnerFight {
     const who = `${RunnerFight.side(b, true)} | against you: ${RunnerFight.side(b, false)}`;
     // What is coming before the company's turn comes round again (see FoeIntents).
     const halted = this.halted ? [`${this.halted} Choose again.`] : [], coming = FoeIntents.lines(b);
-    this.halted = undefined;
-    // A fight the company's blows barely bite, said once as it is seen (see FightTurn).
+    // A fight the company's blows barely bite, said once as it is seen (see FightTurn), and not again where pressing
+    // on stopped for it.
     const grind = this.ground ? undefined : FightTurn.grind(b.events, b.state.combatants);
     if (grind) { this.ground = true; }
-    return [...opening, ...told, ...coming, ...grind ? [grind] : [], ...halted, who];
+    const turned = grind && grind !== this.halted ? [grind] : [];
+    this.halted = undefined;
+    return [...opening, ...told, ...coming, ...turned, ...halted, who];
   }
   choices(): FightChoice[] {
     const b = this.pending?.battle;

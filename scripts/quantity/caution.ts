@@ -2,7 +2,7 @@ import { Journey } from '../../src/session/journey';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import type { PlaySession } from '../../src/session/play-session';
 import type { CombatEvent, Fighter } from '../../src/model';
-import { FightTurn } from '../../src/ui/fight-turn';
+import { FightTurn } from '../../src/fight-turn';
 import { QuantityStaging } from './staging';
 
 // The careful company of the five expeditions (OR-1860): what a player who reads the page does with what it says of a

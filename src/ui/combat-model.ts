@@ -18,7 +18,7 @@ import { CombatTelling } from './combat-telling';
 import { Tactics } from '../tactics';
 import { Positions } from '../rules/positions';
 import { DangerSense } from '../presentation/danger-sense';
-import { FoeLore } from './foe-lore'; import { FightTurn } from './fight-turn';
+import { FoeLore } from './foe-lore';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames } from '../lang/item-names';
 import type { CombatantRow, CombatScreen } from './screen-types';
@@ -82,7 +82,7 @@ export class CombatModel {
   }
   // A fight the company's blows barely bite, said in its own turn (see FightTurn).
   private static grind(battle: Battle, ours: boolean): Pick<CombatScreen, 'grind'> {
-    const grind = ours && !battle.state.outcome ? FightTurn.grind(battle.events, battle.state.combatants) : undefined;
+    const grind = ours && !battle.state.outcome ? Tactics.turned(battle.events, battle.state.combatants) : undefined;
     return grind ? { grind } : {};
   }
   // In the fight's first round, what the company's skills tell of the kinds it faces (OR-1432: FoeLore).

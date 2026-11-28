@@ -3,6 +3,7 @@ import { Effects } from './effects';
 import { Peril } from './peril';
 import type { BattleState, Fighter } from './model';
 import { Tactics } from './tactics';
+import { FightTurn } from './fight-turn';
 
 type ArenaAbility = Battle['repertoire'][number];
 
@@ -16,21 +17,24 @@ type ArenaAbility = Battle['repertoire'][number];
 // - the blows the other side has declared for the rest of the round could bring one of the company down, each at the
 //   worst its dice can do, a critical and all: a killing blow is possible;
 // - someone new joins the other side (one called up, or come late);
-// - some of the other side break and run, so that the company may let them go or go after them.
+// - some of the other side break and run, so that the company may let them go or go after them;
+// - the company's blows barely bite its foes, who keep most of their strength (FightTurn: OR-1971, the fight's turn,
+//   which "Let Ulf fight this turn" and pressing on had both gone by).
 // Each is said once in a fight: pressed on again after it, the fight goes on until something new is the matter. What
 // stood so when pressing on was first asked for was there to be seen, and is not said.
 export class PressOn {
   private readonly said = new Set<string>();
-  private constructor(state: Readonly<BattleState>) {
+  private constructor(state: Readonly<BattleState>, events?: Battle['events']) {
     for (const f of state.combatants) {
       if (f.team !== 'fighters') { this.said.add(`come:${f.id}`); }
       else if (f.hp <= f.maxHp / 3) { this.said.add(`${f.hp ? 'low' : 'down'}:${f.id}`); }
       if (f.hp === 0) { this.said.add(`low:${f.id}`); }
     }
     for (const f of state.departed ?? []) { this.said.add(`fled:${f.id}`); }
+    if (events && FightTurn.grind(events, state.combatants)) { this.said.add('grind'); }
   }
-  // Pressing on from the fight as it stands now.
-  static from(state: Readonly<BattleState>): PressOn { return new PressOn(state); }
+  // Pressing on from the fight as it stands now; its blows so far, where they are known (see FightTurn).
+  static from(state: Readonly<BattleState>, events?: Battle['events']): PressOn { return new PressOn(state, events); }
   // Why pressing on stops before this turn of the company's, in words, or nothing if it goes on. called: what the
   // company calls each in the fight (BandNames), where a client knows it.
   halt(battle: Battle, called?: ReadonlyMap<string, string>): string | undefined {
@@ -51,7 +55,13 @@ export class PressOn {
         .map(f => [`come:${f.id}`, `${name(f)} joins the fight.`] as [string, string]),
       ...ours.filter(f => f.hp > 0 && (threat.get(f.id)?.harm ?? 0) >= f.hp)
         .map(f => [`threat:${f.id}`, PressOn.peril(battle, f, { threat: threat.get(f.id)!, name })] as [string, string]),
+      ...this.turned(battle),
     ];
+  }
+  // The fight's turn, once it has come (see FightTurn), read only while it has not been said.
+  private turned(battle: Battle): [string, string][] {
+    const grind = this.said.has('grind') ? undefined : FightTurn.grind(battle.events, battle.view.combatants);
+    return grind ? [['grind', grind]] : [];
   }
   // How a killing blow possible is said: by its striker where one blow could do it and the chance is worth weighing
   // (Peril); by the blows coming where it would take them together; and, where it would take every blow landing hard,

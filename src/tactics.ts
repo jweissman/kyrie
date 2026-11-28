@@ -3,7 +3,8 @@ import { Canon } from './canon/canon';
 import { Content } from './content';
 import { Effects } from './effects';
 import { ItemCatalog } from './item-catalog';
-import type { BattleState, Command, Fighter } from './model';
+import type { BattleState, CombatEvent, Command, Fighter } from './model';
+import { FightTurn } from './fight-turn';
 import { Quarry } from './quarry';
 import { Expressions } from './expressions';
 import type { Amount, ArenaAbility } from './lang/parse';
@@ -21,6 +22,12 @@ export class Tactics {
   // only more slowly, and a blow at it weighs more than a stance, a boast or a guard not needed (two warriors had dug
   // in, taunted and steeled themselves at three glass men half proof against their axes, and never swung at them).
   private static blunted(resistance: number): number { return resistance >= 1 ? 10 * resistance : 5 * resistance; }
+  // And a fight whose blows have stopped telling, by the third round, in words (see FightTurn): the company's own
+  // reading of its blows, which the page's model reads here as pressing on does, through the runtime's door it already
+  // has (the folders' cycles held: test/small/cycles).
+  static turned(events: readonly CombatEvent[], fighters: readonly Fighter[]): string | undefined {
+    return FightTurn.grind(events, fighters);
+  }
   // An area catches whoever stands where it is aimed (see Positions). Each friend it catches weighs against it more
   // than a foe for it; one it could fell, at the worst its dice can do, rules it out: a cleric had let a burst of
   // radiance loose in the press at three glass men and burned the warrior beside them to death. But a burst that

@@ -79,8 +79,9 @@ export class FightStage {
             {/* What is coming, said where the eye is, before the player answers it (see FoeIntents). */}
             {combat.ours && !combat.outcome && (combat.coming ?? []).map(l => <p key={l} className="coming">
               {Typography.curl(l)}</p>)}
-            {/* Pressed on, and handed back: why, under what brought it to it (see PressOn). */}
-            {combat.halted && !combat.outcome && <p className="moment halted" data-region="halted">
+            {/* Pressed on, and handed back: why, under what brought it to it (see PressOn); the fight's turn is said
+                over the rows instead (below). */}
+            {combat.halted && combat.halted !== combat.grind && !combat.outcome && <p className="moment halted" data-region="halted">
               {Typography.curl(combat.halted)}</p>}
             {after.map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
             {combat.outcome && <FightStage.Aftermath app={app} />}
@@ -92,6 +93,10 @@ export class FightStage {
         </div>
         <div className="turn"><p className="now">{turn}
           {s.pending && <span className="working"> · {Typography.curl(Words.lastSaid(s.pending.said))}…</span>}</p>
+          {/* The fight's turn (see FightTurn: OR-1971), over the rows that answer it, the way out beside the blow, while
+              it holds: in the beat it had been under the round's blows, out of view on a desk and on a phone. */}
+          {combat.ours && !combat.outcome && combat.grind && <p className="grind" data-region="grind">
+            {Typography.curl(combat.grind)}</p>}
           {!combat.outcome && combat.order.length > 1 && <ol className="order" aria-label="Who acts, in turn">
             {combat.order.map((n, i) => <li key={`${i}:${n}`} className={i ? undefined : 'next'}>
               {Typography.curl(Words.upper(n))}</li>)}</ol>}</div></>}

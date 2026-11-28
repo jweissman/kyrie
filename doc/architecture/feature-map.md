@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 74 capabilities; 263 pins (232 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 780 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 74 capabilities; 266 pins (235 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 780 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -119,7 +119,7 @@ page's colours and opportunities.)
   - requirement OP-04 P2: The owner asks whether foes should fall on a company that walks out of their ground. As the rules…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
-- **Fights that cost** · 11 pins · 18 defects · 19 asks
+- **Fights that cost** · 14 pins · 18 defects · 19 asks
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
@@ -127,9 +127,12 @@ page's colours and opportunities.)
   - ✓ keeps a boss on its feet past the first round
   - ✓ says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less
   - ✓ says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
+  - ✓ counts a blow missed as one that does not bite (OR-1971: cold round F6, most of the blows missing)
   - ✓ says nothing of it where the blows bite (zombies), nor before the third round
   - ✓ does not tell five rats as able to bring down a warrior they cannot bite through
   - ✓ has a band of rats lose heart, and is over sooner for it
+  - ✓ says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
+  - ✓ stops pressing on at the turn, once, and goes on when pressed on again
   - ✓ offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at once
   - direction CB-20 P2: Balance instruments: an arena, ability "pawn" tournaments, party gauntlets, combat from a few…
   - requirement CB-23 P2: OSR mechanics beyond breath and saves (regeneration, monster spells); spell resistance; hit dice…

@@ -10,7 +10,7 @@ export class Pressing {
   // Why the last turn asked of it was handed back, if it was.
   halted?: string;
   halt(battle: Battle, called?: ReadonlyMap<string, string>): string | undefined {
-    const rule = this.rules.get(battle) ?? PressOn.from(battle.view);
+    const rule = this.rules.get(battle) ?? PressOn.from(battle.view, battle.events);
     this.rules.set(battle, rule);
     return rule.halt(battle, called);
   }

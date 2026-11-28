@@ -4,8 +4,8 @@ import { Content } from '../../../src/content';
 import { Tactics } from '../../../src/tactics';
 import { CombatModel } from '../../../src/ui/combat-model';
 import { ChoiceList } from '../../../src/ui/choice-list';
-import { FightTurn } from '../../../src/ui/fight-turn';
-import type { Fighter } from '../../../src/model';
+import { FightTurn } from '../../../src/fight-turn';
+import type { CombatEvent, Fighter } from '../../../src/model';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › A fight blows cannot win has a turn in it
 // (cold round D4, 28 November: OR-1858). Three banshees resisting every weapon the company had were some sixteen
@@ -43,6 +43,19 @@ describe('Conflict › A fight blows cannot win has a turn in it', () => {
       expect(away?.choices.map(c => c.id)).toEqual(['ability:flee']);
       expect(away?.choices[0]?.about).toContain(screen.grind);
     }
+  });
+  it('counts a blow missed as one that does not bite (OR-1971: cold round F6, most of the blows missing)', () => {
+    const w = warrior(), foes = band('zombie', 2), [z] = foes;
+    const round = (turn: number): CombatEvent => ({ type: 'initiative', turn, order: [] });
+    const swing = (turn: number, success: boolean): CombatEvent => ({ type: 'attack', turn, actor: w.id, target: z!.id,
+      die: success ? 15 : 3, need: 10, toHit: 0, armorClass: 10, weapon: 'battleaxe', success, critical: false });
+    const bite = (turn: number): CombatEvent => ({ type: 'damage', turn, actor: w.id, target: z!.id, rolled: 1, amount: 1,
+      hp: z!.hp, modifiers: { bonus: 0, resistance: 0, reduction: 0 } });
+    const rounds = [round(0), round(1), round(2)];
+    expect(FightTurn.grind([...rounds, swing(0, false), swing(1, false), swing(2, true), bite(2)], [w, ...foes]))
+      .toBe('Your blows barely bite them, and they keep most of their strength: you could fall back.');
+    expect(FightTurn.grind([...rounds, swing(0, true), bite(0), swing(1, false), swing(2, true), bite(2)],
+      [w, ...foes])).toBeUndefined();
   });
   it('says nothing of it where the blows bite (zombies), nor before the third round', () => {
     for (const s of seeds) {

@@ -40,9 +40,12 @@ export class PageRunner {
   private static row(c: ChoiceShape): Row {
     return { id: c.id, label: c.label, ...c.disabled ? { aspects: [`shut: ${c.disabled}`] } : {} };
   }
-  // The rows the page's menu draws and shows, but its turning to the next page (place:more, said among the rest).
+  // The rows the page's menu draws and shows, but its turning to the next page (place:more, said among the rest); in a
+  // fight, the hand's own rows too, the blow and the way out beside it (OR-1971: cold round F6's Flee, drawn beside
+  // Attack for ten rounds of the banshees, had been listed among the rest, the fight's pace alone led with).
   private drawn(): Promise<Row[]> {
-    return this.page.locator('.intentions [data-action="choice"][data-choice]').evaluateAll(ns => ns
+    return this.page.locator(['choice', 'attack', 'words'].map(a => `.intentions [data-action="${a}"][data-choice]`)
+      .join(', ')).evaluateAll(ns => ns
       .filter(n => (n as HTMLElement).checkVisibility() && !n.getAttribute('data-choice')!.startsWith('place:'))
       .map(n => ({ id: n.getAttribute('data-choice')!,
         label: (n.querySelector('.row-label')?.textContent ?? (n as HTMLElement).innerText).trim() })));
