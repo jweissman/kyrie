@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 330 pins (299 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 862 live rows, 289 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 330 pins (299 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 861 live rows, 287 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -848,7 +848,12 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 25 pins · 2 defects · 15 asks
+- **The title and Play** · 30 pins · 2 defects · 15 asks
+  - ✓ hangs the curtain with no bands of light: one still light from below, the dark at its edges
+  - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
+  - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
+  - ✓ is the same every time, and cheap: a minute of a desk's field stepped in well under a frame a second
+  - ✓ stops while the page is put away and goes on where it was, never leaping
   - ✓ blows by one cycle of breath, gust and lull that crosses the dark from the left
   - ✓ carries the near sparks further than the far, and none at all for less motion
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
@@ -966,7 +971,13 @@ page's colours and opportunities.)
   - ✓ is blue where the company would know something after it, and what it said is what is learned
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
-- **Rows, lenses and the frame** · 3 pins · 29 defects · 46 asks
+- **Rows, lenses and the frame** · 9 pins · 27 defects · 46 asks
+  - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
+  - ✓ lets go when the control taken is gone, and not for another control gone
+  - ✓ is never left held: with no answer it lets go at its time, and says so for a while
+  - ✓ lets one take go as another is held, never two at once
+  - ✓ drops the click of a hand still down as the screen changes, as the making goes on to its next step
+  - ✓ draws the taken full, at once, and the held page faded and taking no press
   - ○ every offered act says what it will do or risk before it is taken, in the voice
   - ✓ along the drove road, after every act, and the landing's ways gathered by quarter
   - ✓ along the weir road, after every act
@@ -986,8 +997,8 @@ page's colours and opportunities.)
   - requirement OR-180 P2: The buttons' three states asserted in a browser (split from IG-20): rest, lit and pressed differ…
   - direction OR-2021 P3: A mechanism's own press, as a short cut past a menu chain (the owner's idea, 28 November: a triple…
   - direction OR-2222 P3: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five…
-  - requirement OR-2226 P2: The engine takes the same command twice back to back: a duplicate within a short window should be…
   - direction OR-2229 P3: Interaction design beyond the long press (M22's point): a rare triple press for singularities (a…
+  - requirement OR-2291 P3: OR-2225's and OR-2226's remainder. The keys' digit takes the act just done by a press, refused…
   - requirement OR-207 P2: Every mark on a row an attested indicator or a glyph whose meaning is stated…
   - requirement OR-309 P2: One semantic presentation of the rules' things: an ability, a condition, a fight's figures and a…
   - direction OR-314 P3: Reusable instruments for focused things (the constellation filling the view, its twelve in a fixed…
@@ -1285,7 +1296,7 @@ page's colours and opportunities.)
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
   - requirement MT-28 P2: Shared structures mutable by convention, and identity in strings (Findings J, K): shared…
   - direction MT-31 P3: A journey as one unit: its legs are each a command of their own, committed with its receipt and…
-- **Testing instruments** · 0 pins · 10 defects · 30 asks
+- **Testing instruments** · 0 pins · 10 defects · 31 asks
   - requirement TC-03 P2: Test architecture: content-addressed fixtures, changed-test selection by recorded dependencies,…
   - requirement TC-04 P2: The safe-zone walk at five sizes in CI; atlas states tested as projected data
   - requirement TC-05 P2: The census proves structure, not play: no seven-stage report, no per-world invariants; no…
@@ -1301,6 +1312,7 @@ page's colours and opportunities.)
   - requirement OR-2312 P2: The first minutes are not measured by their beats: seconds and acts to first light, to all five…
   - requirement OR-2363 P3: The instruments' tables still print their own plain text (split from OR-2101 at its closing): the…
   - requirement OR-2365 P3: The screen's parts by part (scripts/screen-parts.ts, on screen-1128, not on main) keep no reading:…
+  - requirement OR-2292 P3: Timing the embers (OR-2224), the title at 1280 had one frame of 67 to 88 ms in most 10 s runs (one…
   - requirement OR-2190 P2: The cold-play rubric's beginning criterion cannot show a better beginning: every round of 28…
   - requirement OR-2191 P2: Three performance readings are kept by hand: an act settled in the browser and Play to the first…
   - requirement OR-1911 P2: The routine share is still 73% on s0 after the way down made sure (OR-1910). Of the 105 traversal…
@@ -1612,7 +1624,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **Authoring forms and their lint** (Kyr and Deem): AU-01, AU-03, AU-07, AU-12, AU-13, AU-14, OB-07, OR-164, OR-2156, OR-2364, OR-2366, OR-2351, OR-2352, OR-2353, OR-224, OR-230, OR-522, OR-1112, OR-1113, OR-1116, OR-1212, OR-1213, OR-1215, OR-1216, OR-1841, OR-2262, OR-1339, OR-1340, OR-1341, OR-1342, OR-1105, OR-700, OR-1370, OR-1371, ST-05, ST-08, WB-07, AU-23, AU-24, AU-25, AU-29, AU-30, AU-31, AU-33, AU-39, AU-41, AU-42, AU-44, AU-45, AU-53, AU-57
 - **Generation and tables** (Kyr and Deem): AU-04, AU-10, AU-11, AB-12, OR-150, OR-2134, OR-2153, OR-2221, OR-405, OR-421, OR-671, OR-673, OR-781, OR-1111, OR-1115, OR-1641, KX-02, KX-04, AU-34, AU-51, AU-58, AU-60
 - **Architecture and layers** (The engine): AR-01, AR-03, AR-06, AR-07, AR-08, AR-09, AR-10, AR-12, AR-16, AR-18, AR-19, AX-04, AX-07, AX-08, OR-66, BX-01, OR-1580, OR-1581, OR-2050, OR-2051, OR-2055, OR-2056, OR-2057, OR-2155, OR-2157, OR-2241, OR-2242, OR-2330, OR-2331, OR-2332, OR-2333, OR-1250, OR-545, OR-1840, OR-1334, OR-1335, OR-1336, OR-1205, OR-1202, OR-742, OR-744, OR-1071, OR-1097, OR-634, OR-2285, MT-07, MT-16, MT-28, MT-31
-- **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-2052, OR-2311, OR-2312, OR-2363, OR-2365, OR-2190, OR-2191, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
+- **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-2052, OR-2311, OR-2312, OR-2363, OR-2365, OR-2292, OR-2190, OR-2191, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
 - **Documentation and the register** (The engine): DC-03, DC-05, DC-06, DC-07, DC-08, OB-03, OB-04, OR-2102
 
 ### Pins not yet met (31)

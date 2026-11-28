@@ -2079,7 +2079,9 @@
         "Interface › No long presses on the way in",
         "Interface › The title's embers in the wind",
         "Interface › The studio's mark, struck",
-        "Interface › The studio's stab and the game's"
+        "Interface › The studio's stab and the game's",
+        "Interface › The embers, a field with depth",
+        "Interface › The embers drawn only while seen"
        ],
        "words": [
         "title",
@@ -2167,7 +2169,8 @@
        "feature": "page-ui",
        "pins": [
         "every row a lens draws has words and a target",
-        "Interface › Choices with clear feedback"
+        "Interface › Choices with clear feedback",
+        "Interface › A long press that commits visibly"
        ],
        "default": true
       },

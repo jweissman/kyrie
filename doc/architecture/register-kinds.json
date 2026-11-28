@@ -4374,6 +4374,18 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the owner's chancery features as a graded character model for narration and people; a direction"
+  },
+  "OR-2291": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: OR-2225's and OR-2226's remainder, the same grammar carried to the keys' digits and the press-twice take; no contract observed broken"
+  },
+  "OR-2292": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: an instrument wanted (what a long frame with no script in it is), measured while OR-2224's frames were timed; no target missed"
   }
  },
  "blockedBy": {
