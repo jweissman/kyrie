@@ -3853,6 +3853,18 @@
    "pri": "P2",
    "why": "28 Nov: filed as a requirement: AX-04's measured remainder (a beta performance target), not a violated contract"
   },
+  "OR-2151": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's commission of 28 November: the corpus decomposed into kits, no contract broken"
+  },
+  "OR-2152": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's ask of 28 November: reusable situations invoked from Kyr, a capability wanted"
+  },
   "OR-2106": {
    "kind": "direction",
    "was": "defect",
