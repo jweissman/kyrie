@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 74 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 779 live rows, 259 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 74 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 780 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -175,7 +175,7 @@ page's colours and opportunities.)
 
 ### Travel
 
-- **Journeys over known ways** · 9 pins · 10 defects · 14 asks
+- **Journeys over known ways** · 9 pins · 11 defects · 14 asks
   - ○ the land is revealed as a journey crosses it, hex by hex, not after it
   - ○ exploring a region is an act of its own, rolled on the region's table of finds
   - ○ crossing into a new hex draws from what that hex may hold
@@ -267,7 +267,7 @@ page's colours and opportunities.)
   - ✓ reveals the keep, the Walk and the career only after asking or searching
   - ✓ turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
-- **Notes, journal and recap** · 2 pins · 1 defects · 3 asks
+- **Notes, journal and recap** · 2 pins · 0 defects · 3 asks
   - ✓ holds the Notes to what still holds, the aims few, and far news to one question a person
   - ○ the notes hold the open threads and the decisions taken, and say what happened since a return
   - direction US-13 P2: Semantic enrichment: history transitions, structural constructs, notes as evidence, dramatic…
@@ -575,7 +575,7 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 10 pins · 6 defects · 9 asks
+- **Character creation** · 10 pins · 7 defects · 9 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
