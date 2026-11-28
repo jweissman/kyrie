@@ -2123,7 +2123,11 @@
         "a new life begun under the fall in the old adit",
         "the first town's green, by the life begun",
         "the undercroft, staged",
-        "the undercroft, opened in the reference country"
+        "the undercroft, opened in the reference country",
+        "the hole, staged",
+        "the hole, opened in the reference country",
+        "the ravine, staged",
+        "the ravine, opened where the arcology stands"
        ],
        "words": [
         "opening",
@@ -2134,7 +2138,9 @@
        "rows": [
         "OR-359",
         "OR-441",
-        "OR-2320"
+        "OR-2320",
+        "OR-2420",
+        "OR-2421"
        ]
       }
      ]
