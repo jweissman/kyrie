@@ -477,6 +477,118 @@ concrete:
 - lowers a structural count;
 - lands on its own before the next slice begins.
 
+## One authoritative player model (the sixth review, 28 November, adopted)
+
+An external review shared by the owner on 28 November, read from the code. Its judgement: **the critical path has
+shifted from establishing basic seams to finishing them into the one authoritative player model.** Campaign isolation
+and command integrity are no longer the leading risks.
+
+**What it found genuinely improved:**
+- **One row derivation, largely achieved.** The product path has zero direct `PlayerView.choices` bypasses.
+  PlayerRevision owns cached readings, and PlayerFrame supplies the canonical immutable row set.
+- **Journey attention needs no whole page.** ArrivalAttention is the engine's account of why an arrival needs the
+  player, and a leg asks only for movement or fight schemas (`PlayerFrame.only`). A leg's page-side cost fell from about
+  103 ms to 36 ms; what remains is world execution.
+- **Command transitions are enforced** (OpenCommand).
+- **Compilation and catalog isolation are mostly real.** Wrong-way setting edges went from 150 (25 November) to 71
+  (28 November). SettingPort stays process-wide, a bounded portability limit with one shipping installation.
+- **Knowledge migration is moving.** Direct reads outside the knowledge door went from 738 to 624.
+
+**The problems now, in its order:**
+
+1. **Finish the frame tree as the engine's complete question.** 19 client-side mark derivations remain. Talk, fights,
+   the pack, the company, the map menu and parts of the terminal's emphasis still assemble their own presentation. The
+   target is a tree whose nodes carry rows, opened rows, marks and witnesses, promotion, placement and render hints, and
+   the command each leaf submits:
+
+   ```text
+   PlayerRevision
+     └── Question
+         └── Menu tree
+             ├── rows
+             ├── nested/opened rows
+             ├── marks and witnesses
+             ├── promotion
+             ├── placement/render hints
+             └── command submitted by each leaf
+   ```
+
+   A client only chooses which supplied node is expanded, renders, and submits a node's command. Acceptance is by
+   deletion: `scripts/frame-marks.ts` at zero on product paths, with page and terminal rendering the same tree. It comes
+   first because it is the one-menu design, closes the marks' trust gap, is TB-09's public contract, removes client
+   behaviour before `kyrie-player` is extracted, and gives talk and fight their stable structure.
+2. **Bring question and session state into PlayerRevision.** Today a revision's identity has the world, the offered
+   actions, the installed-module count, the clock, running, the followed aim, the log and the creature-store version. It
+   has no question and no session display state, so ScreenModel, glance, narration and the host still join a campaign
+   revision to state held apart. Wanted:
+
+   ```ts
+   interface PlayerRevision {
+     campaign: CampaignReading;
+     question: EngineQuestion;
+     session: SessionViewState;
+   }
+   ```
+
+   Its readings are the projected knowledge, rows, screen, menu tree, glance, narration leaf and hints. A changed
+   question is a new revision even when the world is unchanged. "Which fold is visibly open" may be the renderer's;
+   "what question is active and what belongs to it" is the engine's.
+3. **Make rule settlement incremental by actual dependencies.** On CI's baseline:
+
+   | Measure | Target | Now |
+   |---|---|---|
+   | decision, median | 15 ms | 28 ms |
+   | non-journey turn | 30 ms | 88 ms |
+   | journey leg | 5 ms | 53 ms (p95 117.5) |
+
+   The time is repeated rule watches, Campaign.refresh, settling, and schema grounding that finds nothing again. Two
+   repairs: wake only the rules whose reads changed (OR-1436), and use query proposals as grounding prerequisites
+   (OR-1700). Both go through one shared vocabulary: a change set becomes affected keyed reads, which become the rules to
+   wake and the schemas whose candidates may have changed. Every optimised result keeps the full evaluator as its
+   oracle, and every incremental computation can say what it depends on, why it ran or was reused, and what full
+   computation it equals.
+4. **Stop building the hidden parts of the screen (OR-1362).** Build by engine question, not by visual component. A
+   resting question gets the local scene and one menu; the map question the chart, destinations and itineraries; the
+   store question wares and prices; the talk question the speaker and dialectic; the fight question the combat state and
+   hand. Unavailable surfaces then have no runtime cost and no accidental authority.
+5. **Continue the knowledge boundary where it changes decisions:** ways and destinations, specific world questions,
+   undertaking leads, talk subjects, danger and combat visibility, then character and inventory. Each slice ends by
+   changing signatures, for example `AimLead.of(projectedAim, knownWays, rows)` and not `AimLead.of(campaign, …)`. The
+   proof is walk-level noninterference: perturb a hidden person, way, enemy or condition and compare the player's tree
+   at every turn.
+6. **Finish logical separation before package extraction.** The edges are 47 runtime → setting and 24 player →
+   setting. The order: player presentation resources (terms, paintings, voice, telegraphs); the runtime's fantasy
+   families still reading Canon; SettingPort's reckoning and sky into the installation context; BX-01 through the whole
+   public lifecycle; then physical packages. BX-01 proves the boundary and does not dictate the reference game's
+   architecture.
+7. **Consolidate command state, but keep it secondary:** PlaySession.last, the session's busy and acting,
+   Campaign.command, Campaign.executing and Campaign.fighting become one lifecycle with derived predicates (maySave,
+   mayBuildFrame, awaitingCombatInput, mayInstall, ended).
+
+**Its priority order, adopted:**
+1. the engine-owned frame and menu tree;
+2. question and session state in PlayerRevision;
+3. screen, menu, glance and narration derived once from that revision;
+4. rules and schemas woken through one dependency and change vocabulary;
+5. only the projection the active question requires;
+6. decision-affecting knowledge reads behind the projector;
+7. installed presentation and fantasy-rule capabilities;
+8. BX-01 through the lifecycle;
+9. command flags consolidated;
+10. physical packages.
+
+The single value it asks the engine for: **what is the player being asked now, what can they do, and why does each
+visible mark belong there?**
+
+**The lead's reading (28 November):**
+- This supersedes "An order of work that does not interrupt" below where they differ: `kyr-lang` as a package moves
+  from stage 2 to last.
+- The owner's commissions of the same day sit inside items 1 and 2:
+  - the Atlas epistemology census (why each mark belongs) is the tree's witnesses with their justification;
+  - the diamond absorbing the rail is the tree's folded node;
+  - the touch grammar (tap reads, long press commits) is a render hint on a leaf.
+- The horizons plan (horizons-plan.md) is item 3's sibling: both are "pay only for what is reached".
+
 ## An order of work that does not interrupt
 
 Each stage is small, lands alone, and is held by a ratchet. None needs the Game or World streams to stop. They are
