@@ -5,6 +5,10 @@ export interface Capability {
   title: string;
   due: boolean;
   met: boolean;
+  // What meeting it would take: how many pins it names, those not met, and the live rows placed on it.
+  named?: number;
+  unmet?: string[];
+  open?: string[];
 }
 export interface AspectInput { id: string; name: string; capabilities: Capability[] }
 export interface DefectInput { id: string; status: string; existedYesterday: boolean }
@@ -26,7 +30,9 @@ export interface AspectScore {
   // value: the share met of what is due, or null where nothing is asked (never a vacuous 100: the owner, 28 November).
   id: string; name: string; value: number | null; eligible: number; met: number; missing: Capability[];
 }
-export interface Move { text: string; points: number; net: number; effort: number }
+// A move: what to do (text), why it counts (why), the headline points it would bring (points; net after the clamp), and
+// its effort counted from the work it names (basis): a capability's unmet pins and open rows, a ratchet's count.
+export interface Move { text: string; why: string; basis: string; points: number; net: number; effort: number }
 export interface HealthScore {
   verified: boolean;
   headline: number;
@@ -37,6 +43,7 @@ export interface HealthScore {
   debt: { cost: number; ratchets: Ratchet[] };
   start: { ms: number | null; source: string; cost: number };
   moves: Move[];
+  largest: Move[];
 }
 
 export class HealthScoreModel {
@@ -100,38 +107,59 @@ export class HealthScoreModel {
     const defects = input.p1.map(d => this.defect(d, input.date)), cost = defects.reduce((n, d) => n + d.cost, 0);
     const ratchets = input.ratchets.map(r => r.id === 'slice'
       ? { ...r, recorded: r.count, count: input.p1.filter(d => d.existedYesterday).length } : r);
-    const debt = 2 * ratchets.filter(r => r.count > 0).length;
+    const debt = Math.round(10 * ratchets.reduce((n, r) => n + this.owed(r), 0)) / 10;
     const start = this.start(input.start);
     const raw = cold / 2 + (feature ?? 0) / 2 - cost - debt - start.cost, headline = this.clamp(raw);
     const result: HealthScore = { verified: rounds.length === 3 && feature !== null, headline,
       cold: { value: cold, rounds }, feature: { value: feature, aspects }, p0: input.p0,
-      p1: { cost, defects }, debt: { cost: debt, ratchets }, start, moves: [] };
-    result.moves = this.moves(result, raw);
+      p1: { cost, defects }, debt: { cost: debt, ratchets }, start, moves: [], largest: [] };
+    const all = this.candidates(result, raw);
+    result.moves = [...all].sort((a, b) => b.points / b.effort - a.points / a.effort || b.points - a.points
+      || a.text.localeCompare(b.text)).slice(0, 5);
+    result.largest = [...all].sort((a, b) => b.points - a.points || a.effort - b.effort || a.text.localeCompare(b.text))
+      .slice(0, 5);
     return result;
   }
-  static move(text: string, points: number, effort: number, basis: { raw: number; headline: number }): Move {
-    return { text, points, effort, net: this.clamp(basis.raw + points) - basis.headline };
+  // A zero-target ratchet owes by its own count, absolutely: 0.7 × log10(1 + count), so that halving any analyzer's
+  // count is worth the same (about 0.2) wherever it stands, and a count at zero owes nothing (the owner, 28 November:
+  // "favor absolute measurements … summing the outputs of static analyzers").
+  static owed(r: Ratchet): number { return r.count <= 0 ? 0 : 0.7 * Math.log10(1 + r.count); }
+  static move(said: Pick<Move, 'text' | 'why' | 'basis'>, points: number, effort: number,
+    at: { raw: number; headline: number }): Move {
+    return { ...said, points, effort, net: this.clamp(at.raw + points) - at.headline };
   }
-  static moves(score: HealthScore, raw: number): Move[] {
-    const moves: Move[] = [], basis = { raw, headline: score.headline };
+  static candidates(score: HealthScore, raw: number): Move[] {
+    const moves: Move[] = [], at = { raw, headline: score.headline };
     if (!score.verified) {
       const rounds = score.cold.rounds;
       const potential = (rounds.reduce((sum, r) => sum + r.total, 0) + 100) / (rounds.length + 1);
-      moves.push(this.move('Cold play is stale: run a round (up to)',
-        Math.max(0, (potential - score.cold.value) / 2), 1, basis));
+      moves.push(this.move({ text: 'Run a cold-play round', why: 'the meter is unverified without three recent rounds',
+        basis: 'one round' }, Math.max(0, (potential - score.cold.value) / 2), 1, at));
     }
     for (const r of score.debt.ratchets.filter(r => r.count > 0)) {
-      moves.push(this.move(`${r.name}: ${r.count} away from zero`, 2, r.count, basis));
+      moves.push(this.move({ text: `Bring "${r.name}" to zero`, why: r.why, basis: `${r.count} left` },
+        this.owed(r), r.count, at));
     }
     for (const d of score.p1.defects.filter(d => d.cost > 0)) {
-      moves.push(this.move(`${d.id}, P1, ${d.days === null ? 'undated' : `${d.days} days open`}`, d.cost, 1, basis));
+      moves.push(this.move({ text: `Close or split ${d.id}`, basis: 'one row, re-checked',
+        why: `a P1 ${d.days === null ? 'undated' : `${d.days} days open`}` }, d.cost, 1, at));
     }
     const asked = score.feature.aspects.filter(a => a.eligible > 0).length;
     for (const a of score.feature.aspects) {
-      for (const c of a.missing) {
-        moves.push(this.move(`Aspect ${a.id}: ${c.title} lacks met pins`, 50 / asked / a.eligible, 1, basis));
-      }
+      for (const c of a.missing) { moves.push(this.capability(a, c, 50 / asked / a.eligible, at)); }
     }
-    return moves.sort((a, b) => a.effort - b.effort || b.points - a.points || a.text.localeCompare(b.text)).slice(0, 5);
+    return moves;
+  }
+  private static capability(a: AspectScore, c: Capability, points: number,
+    at: { raw: number; headline: number }): Move {
+    const unmet = c.unmet ?? [], open = c.open ?? [], more = open.length > 3 ? ', …' : '';
+    const rows = open.length ? `${open.length} open row${open.length > 1 ? 's' : ''} on it (${open.slice(0, 3).join(', ')}${more})`
+      : 'no open rows on it';
+    const text = c.named ? `Meet "${c.title}": ${unmet.length} of its ${c.named} pins not met`
+      : `Prove "${c.title}" with a feature pin`;
+    const basis = c.named ? `${unmet.slice(0, 2).join('; ')}${unmet.length > 2 ? '; …' : ''} · ${rows}`
+      : `no pin names it · ${rows}`;
+    return this.move({ text, why: `${a.id} ${a.name}: ${a.met} of ${a.eligible} capabilities proved`, basis }, points,
+      Math.max(1, unmet.length + open.length), at);
   }
 }

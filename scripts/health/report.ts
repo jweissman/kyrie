@@ -24,8 +24,9 @@ export class HealthReport {
     return s.verified ? this.number(s.headline) : `unverified (provisional ${this.number(s.headline)})`;
   }
   static moves(moves: Move[]): string[] {
-    return ['Five cheapest moves (one unit per round, P1 or capability; a ratchet takes its count in units):',
-      ...moves.map(m => `  ${m.text}: +${this.number(m.points)} raw points, +${this.number(m.net)} after clamp`),
+    return ['Quickest gains (gain for effort; effort counts the work each names: unmet pins, open rows, a count):',
+      ...moves.map(m => `  ${m.text}: +${this.number(m.points)} raw points, +${this.number(m.net)} after clamp; `
+        + `effort ${m.effort} (${m.basis}); ${m.why}`),
       ...moves.length ? [] : ['  none currently identified']];
   }
   static reasons(previous: Snapshot, current: Snapshot): string[] {

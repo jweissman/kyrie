@@ -1,12 +1,13 @@
 import { Tui } from '../tui';
 import type { Snapshot } from './read';
+import type { Move } from './score';
 import { HealthReport } from './report';
 import { HealthScoreModel } from './score';
 
 // The health meter as a person reads it (the owner, 28 November: "good information but hardly human readable"): the
 // headline and each component as a meter, the costs summed with their largest parts, the ratchets above zero, the
-// cheapest moves and the trend. The evidence (every source's hash, each P1's age, the method) is HealthReport.render,
-// shown by `scripts/support health --sources`.
+// quickest and largest gains and the trend. The evidence (every source's hash, each P1's age, the method) is
+// HealthReport.render, shown by `scripts/support health --sources`.
 export class HealthSummary {
   static render(snapshot: Snapshot, previous: Snapshot[], c: boolean): string[] {
     const s = snapshot.components, aged = s.p1.defects.filter(d => d.cost > 0);
@@ -24,12 +25,18 @@ export class HealthSummary {
         + Tui.dim(`P1s over a week old −${s.p1.cost} (${aged.length} rows, the oldest ${this.oldest(aged)}) · `
         + `ratchets above zero −${s.debt.cost} (${raised.length}) · ${HealthScoreModel.said(s.start)}`, c),
       '', Tui.bold('Ratchets above zero', c), ...raised.map(r => `  ${Tui.row(r.name, 40, String(r.count), 6)}`),
-      '', Tui.bold('Five cheapest moves', c), ...s.moves.map(m => `  +${this.n(m.net).padEnd(5)} ${m.text}`),
-      ...s.moves.length ? [] : ['  none identified'],
+      '', Tui.dim('gain: headline points if done · effort: the work it names (unmet pins, open rows, a count)', c),
+      ...this.list('Quickest gains, by gain for effort', snapshot.components.moves, c),
+      ...this.list('Largest gains', snapshot.components.largest ?? [], c),
       '', Tui.bold('Trend', c),
       ...[...previous.slice(-4), snapshot].map(p => `  ${p.date}  ${p.sha.slice(0, 9)}  ${HealthReport.headline(p)}`),
       '', Tui.dim('Performance is held by its own ratchets, outside this score. The evidence: --sources.', c),
     ];
+  }
+  // A list of moves: what to do with its gain, and under it the effort and what it is counted from, and why it counts.
+  private static list(title: string, moves: Move[], c: boolean): string[] {
+    return ['', Tui.bold(title, c), ...moves.flatMap(m => [`  +${this.n(m.net).padEnd(5)} ${m.text}`,
+      `         ${Tui.dim(`effort ${m.effort}: ${m.basis} · ${m.why}`, c)}`]), ...moves.length ? [] : ['  none identified']];
   }
   private static n(x: number): string { return HealthReport.number(Math.round(x * 10) / 10); }
   private static line(label: string, value: number | null, c: boolean, note: string): string {

@@ -96,11 +96,15 @@ export class HealthRead {
           && (filed.has(row.id) || RegisterKinds.kind(row.id, reference.kinds) !== 'defect')
           && FeatureMap.placed(row, caps)?.id === cap.id);
         const names = cap.pins ?? [];
-        const met = names.length > 0 && names.every(name => {
+        const unmet = names.filter(name => {
           const matches = pins.filter(pin => pin.describe === name);
-          return matches.length > 0 && matches.every(pin => pin.state === 'met');
+          return !matches.length || matches.some(pin => pin.state !== 'met');
         });
-        return { id: cap.id, title: cap.title, due, met };
+        const met = names.length > 0 && !unmet.length;
+        // What doing it would take: its pins not met, and the live rows on it.
+        const open = reference.rows.filter(row => RegisterTickets.live.includes(row.state)
+          && FeatureMap.placed(row, caps)?.id === cap.id).map(row => row.id);
+        return { id: cap.id, title: cap.title, due, met, named: names.length, unmet, open };
       })) }));
   }
   static paths(targets: Target[]): string[] {

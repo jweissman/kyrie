@@ -35,8 +35,8 @@ describe('project health calculation', () => {
     expect(result.feature.value).toBe(50);
     expect(result.feature.aspects.map(a => a.value)).toEqual([50, 50, 50, 50, 50, 50]);
     expect(result.p1.defects.map(d => d.cost)).toEqual([0, 2, 1, 0]);
-    expect(result.debt.cost).toBe(2);
-    expect(result.headline).toBe(50);
+    expect(result.debt.cost).toBe(0.2); // one finding: 0.7 × log10(2)
+    expect(result.headline).toBe(51.8);
     expect(result.p0).toEqual(['OR-900']);
   });
   it('applies the exact seven- and fourteen-day boundaries and caps P1 cost', () => {
@@ -80,7 +80,7 @@ describe('project health calculation', () => {
     expect(result.debt.cost).toBe(0);
     expect(result.debt.ratchets[0]).toMatchObject({ recorded: 10, count: 0 });
     data.p1[0]!.existedYesterday = true;
-    expect(HealthScoreModel.compute(data).debt.cost).toBe(2);
+    expect(HealthScoreModel.compute(data).debt.cost).toBe(0.2);
   });
   it('takes a point for each second past one that a new world takes to start, as the gate measured it', () => {
     const base = HealthScoreModel.compute(input()).headline;
@@ -181,7 +181,7 @@ describe('project health, an aspect asked nothing', () => {
     none.aspects.forEach(a => { a.capabilities = []; });
     const unasked = HealthScoreModel.compute(none);
     expect([unasked.feature.value, unasked.verified]).toEqual([null, false]);
-    expect(unasked.headline).toBe(90 / 2 - 3 - 2);
+    expect(unasked.headline).toBe(90 / 2 - 3 - 0.2);
     none.rounds = [];
     const old = { date: none.date, sha: 'a'.repeat(40), sources: {}, historyReferences: { grace: '', yesterday: '' },
       components: HealthScoreModel.compute(none) };
