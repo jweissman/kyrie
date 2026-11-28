@@ -41,7 +41,7 @@ page's colours and opportunities.)
   - ✓ finds no rat under the corn-store: a swept path first, then a night's watch and a word decide it
   - ✓ finds a child at the corn-store's grain: her prints first, then bread, not a blow, and where she is sent
   - requirement RI-01 P1: One existing place worth returning to: repeatable, time-consuming investigation with…
-- **Pastimes and pleasures** · 18 pins · 0 defects · 0 asks
+- **Pastimes and pleasures** · 18 pins · 1 defects · 0 asks
   - ✓ is answered by the character's own people: the drover's and the weir's heir's differ
   - ✓ is written for a penny, and its answer is under the stone a day later, read for nothing
   - ✓ has someone invite the company to sit before it asks anything
@@ -870,7 +870,7 @@ page's colours and opportunities.)
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · 7 pins · 7 defects · 18 asks
+- **The Atlas: marks and their witnesses** · 7 pins · 6 defects · 18 asks
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring
@@ -1241,8 +1241,8 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-71 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal)
 - **OR-743** P1: Told from facts, said vs held: told text and paintings assert what the world's facts deny (lanterns lit in a sealed room, "hundreds" of two bats, a door… · blocks 10 (2 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CO-19 (Narration), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
-- **AP-03** P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts with): an act whose effects give the company something to… · blocks 8 (6 P0/P1) over 8 capabilities
-  - OR-140 (Rows, lenses and the frame), CL-31 (Dungeons and sites), AP-07 (The Atlas: marks and their witnesses), BO-07 (Interlocutors who ask, test and teach), R11-02 (Conversation held to its focus), BO-11 (Days, hours and waiting), PL-31 (Spellcasting), AP-11 (What an act would teach)
+- **AP-03** P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts with): an act whose effects give the company something to… · blocks 7 (5 P0/P1) over 7 capabilities
+  - OR-140 (Rows, lenses and the frame), CL-31 (Dungeons and sites), BO-07 (Interlocutors who ask, test and teach), R11-02 (Conversation held to its focus), BO-11 (Days, hours and waiting), PL-31 (Spellcasting), AP-11 (What an act would teach)
 - **AX-05** P1: The screen costs more than the turn at full scale (63 % of 0.5 s), and `EngineHost.travel` builds a full screen per leg of a journey · **Partly (the lead, 15… · blocks 6 (2 P0/P1) over 5 capabilities
   - OR-1350 (Fights that cost), OR-145 (Rows, lenses and the frame), OR-182 (Accessibility and readability), AR-15 (Architecture and layers), OA-06 (Journeys over known ways), PL-04 (Fights that cost)
 - **OR-741** P2: The knowledge door as a capability boundary (the fifth review's step 6), slice by slice: the door is declarative (ScreenModel takes the campaign and hands it… · blocks 6 (0 P0/P1) over 4 capabilities
