@@ -11,6 +11,7 @@ import { Typography } from '../src/presentation/typography';
 import { MonoBrowser } from './support/mono-browser';
 import { Identity } from '../src/presentation/identity';
 import { MonoDriver } from './support/mono-driver';
+import { Rail } from './support/rail';
 
 // The opening and the choice of a life (Mission 18's A3 and A6), and the stage held inside the screen (A1). The studio
 // mark plays when asked for (automation is otherwise spared it, and so is one who asks for less motion), its name set
@@ -91,6 +92,39 @@ class Stage {
       const r = document.querySelector('.title-menu .mark')!.getBoundingClientRect();
       return { left: Math.round(r.left), right: Math.round(r.right), width: innerWidth };
     });
+  }
+  // The scene held to the screen at each of two sizes by one life: in creation, in play and on the map.
+  static async whole(browser: Awaited<ReturnType<typeof MonoBrowser.launch>>, site: string, sizes: [number, number][]) {
+    const touch = sizes[0]![0] < 900, [w, h] = sizes[0]!;
+    const { page, errors, driver } = await MonoBrowser.page(browser, { width: w, height: h }, { site, pointer: touch,
+      query: '?world=kite' });
+    const each = async () => {
+      const said: Record<string, Awaited<ReturnType<typeof Stage.bounds>>> = {};
+      for (const [width, height] of sizes) {
+        await page.setViewportSize({ width: width!, height: height! });
+        await page.evaluate(() => new Promise(r => requestAnimationFrame(() => setTimeout(r, 300))));
+        said[`${width}x${height}`] = await Stage.bounds(page);
+      }
+      return said;
+    };
+    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
+    const creating = await each();
+    await page.click('[data-action="start"]');
+    await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
+    // Play begins in the town (Mission 20's amendment 1); the map raised over it, earned (OR-1245).
+    const playing = await each();
+    await Rail.earn(page);
+    await page.keyboard.press('m');
+    await page.waitForSelector('.world-page.scale-board', { timeout: 60000 });
+    const mapped = await each();
+    // Creation is the whole screen, as the title is (OWN-14: no window frame), and so are the world map (the owner,
+    // 5 November: edge to edge) and a place entered.
+    const whole = { inside: true, margin: 0, scrolls: false };
+    for (const at of [creating, mapped, playing]) {
+      expect(Object.values(at)).toEqual(sizes.map(() => whole));
+    }
+    expect([errors, driver.pointer]).toEqual([[], touch]);
+    await page.close();
   }
   // The keys alone, as a player at a keyboard finds the title: New game is lit, so Enter held begins, whether the title
   // is still coming up or has come (M22: the reveal swallowed the press, and after it nothing had the keys' focus).
@@ -249,7 +283,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
       // Each page goes on only by its one Continue, at a press (the owner, 16 November: some sign that input is wanted;
       // nothing by itself, nor at a touch anywhere else; 23 November, OR-169: no long presses, it had been held).
       const first = (await page.textContent('[data-id="beat"]'))!;
-      expect(await page.locator('[data-action="book"], .place-foot, .on-pane, [data-action="choice"]').count()).toBe(0);
+      expect(await page.locator('[data-action="book"], [data-action="keep"], .place-foot, .on-pane, [data-action="choice"]')
+        .count()).toBe(0);
       expect((await Stage.bounds(page)).margin).toBe(0);
       const on = async (action: string) => {
         await page.waitForSelector(`[data-action="${action}"]`, { state: 'visible' });
@@ -284,32 +319,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
       const place = (await page.textContent('.world-page .focus'))!, opens = (t: string) => /^.*?[.!?](?=\s|$)/.exec(t)?.[0] ?? t;
       expect([place.includes(opens(first)), place.includes(opens(second)), place.includes('looking for work')])
         .toEqual([false, false, false]);
-      expect(await page.locator('[data-action="book"]').count()).toBe(1);
+      // The character's book in reach: the notes where the journal is earned, else the company's own page tucked at
+      // the rail's place (OR-1685, OR-1880; the book had been asked for alone, which a life with no scribe has not).
+      expect(await page.locator('[data-action="book"], [data-action="keep"]').count()).toBe(1);
       expect(errors).toEqual([]);
       await page.close();
     }, 240000);
 
   // The scene first (amendment 6, A): a place is the whole screen, its painting edge to edge and what is told over it;
-  // ?scene=split keeps the bounded stage it replaced. Never a page that scrolls.
-  it.each([[1440, 900], [1180, 820], [820, 1180], [390, 844]])(
-    'at %i by %i holds the scene to the screen, the page still', async (width, height) => {
-      const { page, errors } = await MonoBrowser.page(browser, { width, height }, { site, pointer: width < 900,
-        query: '?world=kite' });
-      await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      const creating = await Stage.bounds(page);
-      await page.click('[data-action="start"]');
-      await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-      // Play begins in the town (Mission 20's amendment 1); the map raised over it, then put away again.
-      const playing = await Stage.bounds(page);
-      await page.keyboard.press('m');
-      await page.waitForSelector('.world-page.scale-board', { timeout: 60000 });
-      const mapped = await Stage.bounds(page);
-      // Creation is the whole screen, as the title is (OWN-14: no window frame), and so are the world map (the owner,
-      // 5 November: edge to edge) and a place entered.
-      expect([creating.inside, creating.margin, creating.scrolls]).toEqual([true, 0, false]);
-      expect([mapped.inside, mapped.margin, mapped.scrolls]).toEqual([true, 0, false]);
-      expect([playing.inside, playing.margin, playing.scrolls]).toEqual([true, 0, false]);
-      expect(errors).toEqual([]);
-      await page.close();
-    }, 240000);
+  // ?scene=split keeps the bounded stage it replaced. Never a page that scrolls. Two lives, not four (a world begun is
+  // most of a case's cost): a desk's two sizes by the mouse, a tablet's and a phone's by touch, each life measured at
+  // both of its sizes in creation, in play and on the map, the screen turned between them as a tablet is.
+  it.each([[[1440, 900], [1180, 820]], [[820, 1180], [390, 844]]] as [number, number][][])(
+    'at %p and %p holds the scene to the screen, the page still', (...sizes) => Stage.whole(browser, site, sizes),
+    240000);
 });
+
