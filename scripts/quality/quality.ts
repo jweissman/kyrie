@@ -140,6 +140,11 @@ export class Quality {
     if (process.env.GITHUB_STEP_SUMMARY) {
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Quality (${env})\n\n${rows.join('\n')}\n`);
     }
+    // The readings, for the health score's world-start penalty to read as measured (scripts/health/read.ts).
+    if (process.env.QUALITY_READINGS) {
+      writeFileSync(process.env.QUALITY_READINGS, JSON.stringify(Object.fromEntries(Object.entries(read)
+        .map(([m, r]) => [m, r.value]))));
+    }
     if (update) {
       for (const [m, r] of Object.entries(read) as [Measure, Reading][]) {
         if (r.value !== null) { baseline[env][m] = r.value; }

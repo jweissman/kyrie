@@ -8,7 +8,8 @@ import { PlanningInstruments } from '../planning-instruments';
 import { RegisterKinds } from '../register-kinds';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { ColdPlay } from './cold-play';
-import { HealthScoreModel, type AspectInput, type HealthInput, type HealthScore, type Ratchet } from './score';
+import { HealthScoreModel, type AspectInput, type HealthInput, type HealthScore, type Ratchet,
+  type StartReading } from './score';
 
 interface Target { id: string; name: string; path: string; field: string; why: string }
 interface Reference { sha: string; ids: Set<string>; rows: Row[]; kinds: ReturnType<typeof RegisterKinds.read>;
@@ -25,6 +26,20 @@ export class HealthRead {
   static readonly root = RegisterTickets.root;
   static readonly targets = 'scripts/health/zero-targets.json';
   static readonly history = 'doc/architecture/health-history.jsonl';
+  static readonly quality = 'scripts/quality/baseline.json';
+  // A new world's start as the experience gate measured it, never timed here: the readings this run's gate wrote
+  // (QUALITY_READINGS, set by the nightly's quality job), else the CI baseline kept from a night's reading.
+  static start(root = this.root): StartReading | null {
+    const night = process.env.QUALITY_READINGS;
+    if (night && existsSync(night)) {
+      const ms = (JSON.parse(readFileSync(night, 'utf8')) as Record<string, unknown>).start;
+      if (typeof ms === 'number' && Number.isFinite(ms)) { return { ms, source: 'the experience gate\'s reading tonight' }; }
+    }
+    const path = join(root, this.quality);
+    const ms = existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as { ci?: { start?: unknown } }).ci?.start
+      : undefined;
+    return typeof ms === 'number' && Number.isFinite(ms) ? { ms, source: `${this.quality}, ci.start` } : null;
+  }
   static git(args: string[], root = this.root): string {
     return execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
   }
@@ -100,6 +115,7 @@ export class HealthRead {
       'doc/architecture/mission-22/planning.json', 'scripts/feature-map.ts', 'scripts/planning-instruments.ts',
       'scripts/planning-views.ts', 'scripts/register-kinds.ts', 'scripts/register-tickets.ts',
       'scripts/health/cold-play.ts', 'scripts/health/read.ts', 'scripts/health/report.ts', 'scripts/health/score.ts',
+      this.quality,
       ...features, ...experience, ...evidence])].sort();
   }
   static snapshot(date: string): Snapshot {
@@ -112,7 +128,7 @@ export class HealthRead {
     const input: HealthInput = { date, rounds: ColdPlay.read(this.root), aspects: this.aspects(grace),
       p0: rows.filter(r => r.pri === 'P0').map(r => r.id),
       p1: rows.filter(r => r.pri === 'P1').map(r => ({ id: r.id, status: r.status,
-        existedYesterday: yesterday.ids.has(r.id) })), ratchets: this.ratchets(targets) };
+        existedYesterday: yesterday.ids.has(r.id) })), ratchets: this.ratchets(targets), start: this.start() };
     const sources = Object.fromEntries(this.paths(targets)
       .map(path => [path, this.blob(readFileSync(join(this.root, path)))]));
     return { date, sha: this.git(['rev-parse', 'HEAD']), sources: { ...sources, ...grace.sources, ...yesterday.sources },

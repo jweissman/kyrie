@@ -11,10 +11,14 @@ version, which is built: `bun scripts/planning-instruments.ts [defects|atlas|roa
 `bun scripts/planning-instruments.ts health` reports a derived, non-blocking score and appends a generated snapshot
 to `doc/architecture/health-history.jsonl`; `--no-record` prints without appending. `next` includes the same five
 estimated cheapest moves. The nightly quality job restores and saves its generated history separately, and publishes
-it as an artifact. Performance stays in the quality ratchets, not this score.
+it as an artifact. Performance stays in the quality ratchets, but for a new world's start (below).
 
-The score averages cold play and feature health equally, then subtracts P1 age and two points per nonzero zero-target
-ratchet, clamped to 0–100. P0s are named as blockers above the score and excluded from the slice ratchet's score.
+The score averages cold play and feature health equally, then subtracts P1 age, two points per nonzero zero-target
+ratchet, and a point for each second past one that a new world takes to start (the owner, 28 November), clamped to
+0–100. The start is the experience gate's own measure, "a new life to its first frame" (scripts/quality/walk-timings.ts),
+never timed by the score: the nightly's quality job hands its reading over (`QUALITY_READINGS`), and elsewhere the
+CI baseline in scripts/quality/baseline.json, itself a night's reading, is read. No reading, no penalty, and the report
+says so. P0s are named as blockers above the score and excluded from the slice ratchet's score.
 Fewer than three independent rounds dated within
 21 UTC calendar days (today and the preceding 20) gives an unverified provisional score; with no rounds its
 provisional cold component is zero. A date-only record from 21 days ago is conservatively expired: its completion

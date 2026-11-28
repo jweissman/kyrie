@@ -9,8 +9,12 @@ export interface Capability {
 export interface AspectInput { id: string; name: string; capabilities: Capability[] }
 export interface DefectInput { id: string; status: string; existedYesterday: boolean }
 export interface Ratchet { id: string; name: string; why: string; count: number; recorded?: number }
+// The experience gate's own measure of a new world's start, "a new life to its first frame" (scripts/quality), in ms,
+// and whence it was read: the night's CI reading, or the CI baseline kept from one. None, and there is no penalty.
+export interface StartReading { ms: number; source: string }
 export interface HealthInput {
   date: string;
+  start?: StartReading | null;
   rounds: ColdRound[];
   aspects: AspectInput[];
   p0: string[];
@@ -30,6 +34,7 @@ export interface HealthScore {
   p0: string[];
   p1: { cost: number; defects: Age[] };
   debt: { cost: number; ratchets: Ratchet[] };
+  start: { ms: number | null; source: string; cost: number };
   moves: Move[];
 }
 
@@ -68,6 +73,16 @@ export class HealthScoreModel {
       : days < 7 ? 0 : Math.min(3, 1 + Math.floor((days - 7) / 14));
     return { id: input.id, date, days, cost, newToday: !input.existedYesterday };
   }
+  // A point for each second past one that a new world takes to start (the owner, 28 November), never below nothing.
+  static start(reading: StartReading | null | undefined): HealthScore['start'] {
+    if (!reading || !Number.isFinite(reading.ms)) { return { ms: null, source: 'no reading', cost: 0 }; }
+    return { ms: reading.ms, source: reading.source, cost: Math.max(0, reading.ms / 1000 - 1) };
+  }
+  // The penalty as the report and the shield say it: "start 4.9 s: −3.9", or that there was no reading.
+  static said(start: HealthScore['start'] | undefined): string {
+    return !start || start.ms === null ? 'start: no reading, no penalty'
+      : `start ${(start.ms / 1000).toFixed(1)} s: −${start.cost.toFixed(1)}`;
+  }
   static aspect(input: AspectInput): AspectScore {
     const due = input.capabilities.filter(c => c.due), met = due.filter(c => c.met);
     return { id: input.id, name: input.name, value: due.length ? 100 * met.length / due.length : 100,
@@ -83,10 +98,11 @@ export class HealthScoreModel {
     const ratchets = input.ratchets.map(r => r.id === 'slice'
       ? { ...r, recorded: r.count, count: input.p1.filter(d => d.existedYesterday).length } : r);
     const debt = 2 * ratchets.filter(r => r.count > 0).length;
-    const raw = cold / 2 + feature / 2 - cost - debt, headline = this.clamp(raw);
+    const start = this.start(input.start);
+    const raw = cold / 2 + feature / 2 - cost - debt - start.cost, headline = this.clamp(raw);
     const result: HealthScore = { verified: rounds.length === 3, headline,
       cold: { value: cold, rounds }, feature: { value: feature, aspects }, p0: input.p0,
-      p1: { cost, defects }, debt: { cost: debt, ratchets }, moves: [] };
+      p1: { cost, defects }, debt: { cost: debt, ratchets }, start, moves: [] };
     result.moves = this.moves(result, raw);
     return result;
   }

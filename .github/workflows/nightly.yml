@@ -71,6 +71,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions: { contents: read, actions: read }
+    # The gate's readings, written by it and read by the health score's world-start penalty (scripts/health/read.ts).
+    env: { QUALITY_READINGS: quality-readings.json }
     steps:
       - uses: actions/checkout@v4
         with:

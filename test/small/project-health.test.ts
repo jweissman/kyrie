@@ -82,6 +82,41 @@ describe('project health calculation', () => {
     data.p1[0]!.existedYesterday = true;
     expect(HealthScoreModel.compute(data).debt.cost).toBe(2);
   });
+  it('takes a point for each second past one that a new world takes to start, as the gate measured it', () => {
+    const base = HealthScoreModel.compute(input()).headline;
+    const slow = input();
+    slow.start = { ms: 4900, source: 'scripts/quality/baseline.json, ci.start' };
+    const result = HealthScoreModel.compute(slow);
+    expect(result.start.cost).toBeCloseTo(3.9);
+    expect(result.headline).toBeCloseTo(base - 3.9);
+    expect(HealthScoreModel.said(result.start)).toBe('start 4.9 s: −3.9');
+    slow.start = { ms: 800, source: 'tonight' };
+    expect(HealthScoreModel.compute(slow).start.cost).toBe(0);
+    const none = HealthScoreModel.compute({ ...input(), start: null });
+    expect([none.start.ms, none.start.cost, none.headline]).toEqual([null, 0, base]);
+    expect(HealthScoreModel.said(none.start)).toBe('start: no reading, no penalty');
+    const low = input();
+    low.p1 = Array.from({ length: 50 }, (_, i) => ({ id: String(i), status: 'open', existedYesterday: true }));
+    low.start = { ms: 60_000, source: 'tonight' };
+    expect(HealthScoreModel.compute(low).headline).toBe(0);
+  });
+  it('reads the start from the gate\'s readings tonight, else the kept CI baseline, never timing it itself', () => {
+    const root = mkdtempSync(join(tmpdir(), 'kyrie-health-start-'));
+    const was = process.env.QUALITY_READINGS;
+    try {
+      delete process.env.QUALITY_READINGS;
+      expect(HealthRead.start(root)).toBeNull();
+      mkdirSync(join(root, 'scripts/quality'), { recursive: true });
+      writeFileSync(join(root, HealthRead.quality), JSON.stringify({ ci: { start: 5361 }, local: { start: 5126 } }));
+      expect(HealthRead.start(root)).toEqual({ ms: 5361, source: 'scripts/quality/baseline.json, ci.start' });
+      process.env.QUALITY_READINGS = join(root, 'readings.json');
+      writeFileSync(process.env.QUALITY_READINGS, JSON.stringify({ start: 4321, turn: 90 }));
+      expect(HealthRead.start(root)?.ms).toBe(4321);
+    } finally {
+      if (was === undefined) { delete process.env.QUALITY_READINGS; } else { process.env.QUALITY_READINGS = was; }
+      rmSync(root, { recursive: true });
+    }
+  });
   it('refuses to count one ratchet twice under different names', () => {
     const target = { id: 'a', name: 'First', path: 'example.json', field: 'count', why: 'zero' };
     expect(() => HealthRead.ratchets([target, { ...target, id: 'b', name: 'Second' }]))

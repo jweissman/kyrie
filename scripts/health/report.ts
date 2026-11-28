@@ -2,7 +2,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ColdPlay } from './cold-play';
 import { HealthRead, type Snapshot } from './read';
-import type { Move } from './score';
+import { HealthScoreModel, type Move } from './score';
 
 export class HealthReport {
   static history(): Snapshot[] {
@@ -97,6 +97,7 @@ export class HealthReport {
       ...this.moves(s.moves), ...this.trend(previous, snapshot), 'Source blob SHAs:',
       ...Object.entries(snapshot.sources).map(([path, sha]) => `  ${path}: ${sha}`),
       `  measured checkout: ${snapshot.sha}`,
+      `World start (charged, the rest of performance aside): ${HealthScoreModel.said(s.start)}, from ${s.start.source}`,
     ];
     return out;
   }
