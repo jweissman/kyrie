@@ -53,10 +53,23 @@ export class Depth {
     const [a, b] = [this.level(w.from), this.level(w.to)];
     const kind = Depth.down.has(this.world.one('passageKind', w.passage) ?? '') ? 1 : 0;
     if (b && (!a || (a.id !== b.id && a.space?.parent === b.space?.parent))) {
-      const levels = [...this.entities.values()]
-        .filter(e => e.space?.kind === 'level' && e.space.parent === b.space?.parent);
+      const levels = this.levels(b.space?.parent);
       return a ? Math.max(1, levels.indexOf(b) - levels.indexOf(a)) : Math.max(kind, levels.indexOf(b));
     }
     return kind;
+  }
+  // The levels of each site, in the order the entities list them, gathered once for a reckoning: each way down had
+  // gone through every entity of the world for them (OR-1362: a fifth of the screen's place, on a world grown).
+  private levelsOf?: Map<string | undefined, Entity[]>;
+  private levels(parent: string | undefined): Entity[] {
+    if (!this.levelsOf) {
+      this.levelsOf = new Map();
+      for (const e of this.entities.values()) {
+        if (e.space?.kind !== 'level') { continue; }
+        const at = this.levelsOf.get(e.space.parent);
+        if (at) { at.push(e); } else { this.levelsOf.set(e.space.parent, [e]); }
+      }
+    }
+    return this.levelsOf.get(parent) ?? [];
   }
 }
