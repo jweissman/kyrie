@@ -45,8 +45,10 @@ export class QuantityCountry {
   static readonly provisions = /^(ration|rations|trail_rations|rashers|bread|cheese|bread_and_cheese|food)$/;
   static readonly rope = /^rope$/;
   static async begin(seed: string): Promise<Campaign> {
+    // The country whole (--whole): every band it holds is the world's measure, whether or not a life would have
+    // neared it yet (PendingPlacements holds the far ones back).
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna',
-      '--opening', StockOpenings.none]));
+      '--opening', StockOpenings.none, '--whole']));
     return journey.session.campaign;
   }
   static async read(seed: string): Promise<Read> {

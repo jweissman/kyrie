@@ -22,7 +22,9 @@ const sum = (xs: Banded[], k: 'won' | 'fled' | 'beaten' | 'fell' | 'trials') => 
 describe('a first-level thief alone against the bands away from a town', () => {
   let stand: Banded[] = [], careful: Banded[] = [];
   beforeAll(async () => {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/thief/Wren']));
+    // The country whole (--whole): every band it holds, whether or not a life has neared it yet (OR-1822).
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/thief/Wren',
+      '--whole']));
     const c = journey.session.campaign, wren = c.readout.creatures.find(x => x.id === c.readout.partyIds[0])!;
     expect([wren.raceId, wren.classId, wren.base.level, wren.base.maxHp]).toEqual(['human', 'thief', 1, 8]);
     stand = FirstHourBands.bands(c, trials, { who: 'alone', reach: all });
