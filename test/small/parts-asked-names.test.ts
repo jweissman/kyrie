@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 // The campaign's tick first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
 import '../../src/campaign/campaign-tick';
-import { ModuleParser, ModuleWriter, World, type Change } from '../../src/lang/index';
-import { ObservationText } from '../../src/lang/observation-text';
-import { WorldMemo } from '../../src/lang/world-memo';
-import { WorldReads } from '../../src/lang/world-reads';
+import { ModuleParser, ModuleWriter, ObservationText, World, WorldMemo, WorldReads, type Change }
+  from '../../src/lang/index';
 import { KeptParts } from '../../src/ui/kept-parts';
 
 // A part of the page is kept by the names it asks of things, not by what naming them read (OR-1362, AskedEntities):

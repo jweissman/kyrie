@@ -2,8 +2,7 @@ import type { Module } from '../lang/module';
 import type { World } from '../lang/world';
 import { KeptReading, type Kept } from '../lang/kept-reading';
 import { AskedNames } from './asked-names';
-import type { Asked } from '../lang/asked-entities';
-import { ObservationText } from '../lang/observation-text';
+import { ObservationText, type Asked } from '../lang/index';
 import type { Names } from './known-names';
 
 type Part = Kept<unknown> & { from: string; shape: string; asked?: ReadonlyMap<string, string | undefined>;

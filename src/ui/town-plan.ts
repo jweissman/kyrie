@@ -3,9 +3,8 @@ import type { Entity } from '../lang/module';
 import type { World } from '../lang/world';
 import type { Plan, Screen } from './screen-types';
 import type { CompanyRecall } from '../presentation/company-recall';
-import { ObservationText } from '../lang/observation-text';
+import { EntityIndex, ObservationText } from '../lang/index';
 import { KeptParts } from './kept-parts';
-import { EntityIndex } from '../lang/entity-index';
 
 type Cell = Plan['cells'][number];
 // What of the screen a plan is drawn from: where the company stands, the ways out it knows and its walks about the
