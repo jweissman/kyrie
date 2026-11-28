@@ -1,0 +1,131 @@
+#!/usr/bin/env bun
+// The Atlas provenance and epistemology census (the owner's commission, 28 November;
+// doc/architecture/atlas-epistemology-census-2026-11-28.md): a life begun as "A new life, at once" begins one on s0
+// (the reference game's first town, Oakhythe, and the old woods above it), played by a fixed sequence a careful player
+// makes, the page's own host driving it as the page does. At every step, every row of the one menu drawn with an
+// Atlas indicator, every likeness and the folded lenses' diamond, each traced through its claim and aspect, its
+// witness (Attest), the act or fact in the world it stands for, the company's knowledge of it and its source
+// (Grounds), the signal's class, and the words the interface is entitled to; and every claim the engine could make
+// and the company has no grounds for (Glance.unjustified), with why.
+//   bun scripts/atlas-census.ts [--strict] [--more step...]
+import { EngineHost } from '../web/engine/engine-host';
+import { Fold, type Leaf } from '../src/presentation/fold';
+import { Grounds, type GroundsMode } from '../src/presentation/grounds';
+import type { Frame } from '../src/creation/protocol';
+import type { Choice } from '../src/ui/choice-list';
+import type { Aspect, Ground, Unjustified } from '../src/presentation/glance-types';
+
+export interface Traced {
+  step: number; did: string; at: string; row: string; aspect: Aspect; witness: string; act: string;
+  ground?: Ground; tone?: string;
+}
+export interface Walked {
+  traced: Traced[]; unjustified: (Unjustified & { step: number; did: string })[];
+  diamond: { step: number; aspects: Aspect[]; why: NonNullable<NonNullable<Frame['leaf']['glance']>['rail']>['why'] }[];
+  steps: number;
+  // Every surface the company had earned at any step (Screen.surfaces): the compact opening earns no map.
+  earned: string[];
+  played: { step: number; did: string; at: string }[];
+}
+export class AtlasCensus {
+  static readonly seed = 's0';
+  // The careful player's first act on s0 (the brothers' errand: the rolled life's origin there): the priestess and the
+  // letter, the landing, the woodwright's house and the soldier there, the store, and up the old ride to the fallen
+  // stones and down to the stair
+  // under the fallen stones. Each a row's words as the one menu draws them, matched from its start.
+  static readonly steps: readonly string[] = ['Talk to Samwise', "Give the brothers' letter", 'Ask what the matter is',
+    'Take your leave', 'The brothers want the old writing', 'To the landing at Oakhythe', "To Finnan's house",
+    'Talk to Finnan', 'Say you are going up to the old stones', 'Ask about the old woods', 'Ask what the matter is',
+    'Ask about the', 'Take your leave', 'Talk to Thea', 'Ask whether she would come along', 'Ask Thea to join',
+    'Take your leave', 'To the landing at Oakhythe', "To Levan's store", 'To the edge of the old woods',
+    'To the old ride', 'To the fallen stones under the beeches', 'Down to the stair under the fallen stones'];
+  static async walk(mode: GroundsMode, steps = this.steps): Promise<Walked> {
+    const was = Grounds.mode;
+    const out: Walked = { traced: [], unjustified: [], diamond: [], steps: 0, earned: [], played: [] };
+    Grounds.mode = mode;
+    try {
+      const host = new EngineHost(() => undefined);
+      await host.handle({ kind: 'ahead', seed: this.seed });
+      await host.handle({ kind: 'world', seed: this.seed });
+      let frame = await host.handle({ kind: 'set-out', rolled: true }) as Frame;
+      this.read(frame, 0, 'set out', out);
+      for (const [n, step] of steps.entries()) {
+        const row = this.rows(frame).rows.find(r => r.label.startsWith(step));
+        if (!row) { throw new Error(`step ${n + 1}: no row "${step}" among ${this.labels(frame)}`); }
+        const command = row.command ?? row.id;
+        frame = await host.handle(command.startsWith('travel:') ? { kind: 'travel', destination: command.slice(7) }
+          : { kind: 'perform', command }) as Frame;
+        this.read(frame, n + 1, row.label, out);
+        out.steps = n + 1;
+      }
+      return out;
+    } finally { Grounds.mode = was; }
+  }
+  private static labels(f: Frame): string { return this.rows(f).rows.map(r => r.label).join(' | '); }
+  // The question's rows and the leaves each one's mark is the fold of: at the place, or in a talk.
+  static rows(f: Frame): { rows: Choice[]; marks: Record<string, Leaf[]> } {
+    const q = f.question;
+    return q?.talk ? { rows: q.talk.rows, marks: q.talk.marks }
+      : q?.place ? { rows: q.place.rows, marks: q.place.marks }
+      : { rows: [], marks: {} };
+  }
+  private static read(f: Frame, step: number, did: string, out: Walked): void {
+    const g = f.leaf.glance, at = f.screen.place.name, { rows, marks } = this.rows(f);
+    out.played.push({ step, did, at });
+    for (const r of rows) {
+      const mark = Fold.mark(marks[r.id] ?? [], true);
+      for (const w of mark?.witnesses ?? []) {
+        for (const aspect of w.aspects) {
+          out.traced.push({ step, did, at, row: r.label, aspect, witness: w.id, act: r.command ?? r.id,
+            ...mark?.tone ? { tone: mark.tone } : {}, ...this.ground(w.grounds, aspect) });
+        }
+      }
+    }
+    for (const [who, l] of Object.entries(g?.likenesses ?? {})) {
+      for (const aspect of l.aspects) {
+        out.traced.push({ step, did, at, row: `(likeness) ${who}`, aspect, witness: `subject:${who}`, act: who,
+          ...this.ground(g?.grounds?.[`subject:${who}`], aspect) });
+      }
+    }
+    out.earned = [...new Set([...out.earned, ...f.screen.surfaces ?? []])];
+    if (g?.rail) { out.diamond.push({ step, aspects: g.rail.diamond, why: g.rail.why }); }
+    for (const u of g?.unjustified ?? []) {
+      if (!out.unjustified.some(x => x.id === u.id && x.aspect === u.aspect)) {
+        out.unjustified.push({ ...u, step, did });
+      }
+    }
+  }
+  private static ground(grounds: readonly Ground[] | undefined, aspect: Aspect): { ground?: Ground } {
+    const ground = grounds?.find(x => x.aspect === aspect);
+    return ground ? { ground } : {};
+  }
+  static cell(s: string | undefined): string { return (s ?? '').replace(/\|/g, '\\|'); }
+  static table(w: Walked): string[] {
+    const cell = AtlasCensus.cell.bind(AtlasCensus);
+    return ['| # | row (claim) | aspect (drawn) | witness | act in the world | known fact, or from | entitled words | source '
+      + '| signal |', '|---|---|---|---|---|---|---|---|---|', ...w.traced.map(t => `| ${t.step} | ${cell(t.row)} | `
+        + `${t.aspect}${t.tone ? ` (${t.tone})` : ''} | \`${t.witness}\` | \`${cell(t.act)}\` | `
+        + `${cell(t.ground?.fact ? `\`${t.ground.fact}\`` : t.ground?.from)} | ${cell(t.ground?.said ?? '**none**')} | `
+        + `${t.ground?.source ?? ''} | ${t.ground?.signal ?? ''} |`)];
+  }
+  // The sequence as played: each step, what was done and where the company came.
+  static walked(w: Walked): string[] {
+    return ['| # | done | at |', '|---|---|---|',
+      ...w.played.map(t => `| ${t.step} | ${t.did} | ${t.at} |`)];
+  }
+  static async main(args: string[]): Promise<number> {
+    // --more "a" "b": steps played after the sequence (to find the next of it).
+    const more = args.includes('--more') ? args.slice(args.indexOf('--more') + 1) : [];
+    const w = await this.walk(args.includes('--strict') ? 'strict' : 'census', [...this.steps, ...more]);
+    for (const line of [...this.walked(w), '', ...this.table(w)]) { console.log(line); }
+    const bare = w.traced.filter(t => !t.ground).length;
+    console.log(`\n${w.traced.length} claims traced over ${w.steps} steps; ${bare} without a ground`);
+    for (const u of w.unjustified) {
+      console.log(`unjustified at ${u.step} (${u.did}): ${u.id} ${u.aspect} "${u.label}": ${u.why}`);
+    }
+    for (const d of w.diamond.filter(x => x.aspects.length)) { console.log(`diamond at ${d.step}: ${JSON.stringify(d)}`); }
+    return 0;
+  }
+}
+
+if (import.meta.main) { process.exit(await AtlasCensus.main(process.argv.slice(2))); }

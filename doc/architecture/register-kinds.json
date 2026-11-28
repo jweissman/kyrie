@@ -3882,6 +3882,24 @@
    "was": "defect",
    "pri": "P3",
    "why": "28 Nov: the owner's idea for later (presses as play), kept as a direction, not commissioned"
+  },
+  "OR-2037": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: whether the declared companion reach is kept, grounded in a percept or narrowed is the owner's direction, no contract broken: it is said as perhaps"
+  },
+  "OR-2038": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: a surface wanted beside the diamond (the commission's optional part), its data built; no contract broken"
+  },
+  "OR-2039": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: an instrument's improvement (a structural specificity reading for the census heuristic), not a violated contract"
   }
  },
  "blockedBy": {

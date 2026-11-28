@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 288 capabilities; 269 pins (238 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 782 live rows, 261 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 288 capabilities; 269 pins (238 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 788 live rows, 264 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -217,7 +217,7 @@ page's colours and opportunities.)
 
 ### Undertakings
 
-- **Aims and the gold thread** · 18 pins · 22 defects · 19 asks
+- **Aims and the gold thread** · 18 pins · 23 defects · 19 asks
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -868,7 +868,7 @@ page's colours and opportunities.)
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · 7 pins · 5 defects · 15 asks
+- **The Atlas: marks and their witnesses** · 7 pins · 7 defects · 18 asks
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring
@@ -882,6 +882,9 @@ page's colours and opportunities.)
   - requirement AP-12 P2: Verify the existing character-specific perception in real play (owner's "M20 now" item 5)
   - direction AP-14 P3: Compound opportunities: one subject, several approaches; no authored opportunity naming its…
   - direction AP-16 P3: What each member of the company knows; claims two sources tell differently
+  - direction OR-2037 P3: The one declared perception reach has no percept in the world: a possible companion one place off,…
+  - requirement OR-2038 P3: The near-diamond explanation drawn on the page: what each colour of the diamond signifies here and…
+  - requirement OR-2039 P3: A question's specificity is read by a heuristic: GroundWords stems a question's words (less a…
   - requirement OR-292 P2: OR-302's remainder: a place's mark on the Atlas (the map's place facets, a way's tile) held…
   - requirement OR-313 P2: Latent and immediate opportunities told apart: what the company knows may be had, quieter…
   - requirement OR-534 P1: Knowledge integrity across walks (split from OR-524, 25 Nov): the noninterference cases are…

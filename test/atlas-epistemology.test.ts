@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'bun:test';
+import { AtlasCensus } from '../scripts/atlas-census';
+
+// The acceptance question of the owner's commission (28 November): can the engine explain, for every coloured
+// opportunity the player sees, why this particular character is justified in seeing it? The census's proving
+// sequence (doc/architecture/atlas-epistemology-census-2026-11-28.md): "A new life, at once" on s0, a careful player's
+// first act through Oakhythe and up into the old woods to the fallen stones, every glance in strict mode (Grounds),
+// which fails on any claim the company has no grounds for, or a question more specific than its grounds. Each
+// indicator drawn on a row or a likeness carries its ground; the world map stays unearned throughout. The mends it
+// holds: OR-2030 (the king-barrow asked by its own name), OR-2031 (the road's toll asked of a traveller unprompted),
+// OR-2032 (the soldier asked about the old forts). The rules themselves, on the kernel: test/small/atlas-grounds.
+describe('the Atlas\'s claims in the first act', () => {
+  it('are each grounded in what the character perceives, was told, read or remembers, at every step', async () => {
+    const w = await AtlasCensus.walk('strict');
+    expect(w.steps).toBe(AtlasCensus.steps.length);
+    expect(w.traced.filter(t => !t.ground).map(t => `${t.step} ${t.row} ${t.aspect}`)).toEqual([]);
+    expect(w.unjustified).toEqual([]);
+    expect(w.traced.length).toBeGreaterThan(40);
+    // The compact opening keeps the world map unearned, and a life starts with nothing folded behind the diamond.
+    expect(w.earned.filter(s => s === 'the_map')).toEqual([]);
+    expect(w.diamond.every(d => d.aspects.length === 0)).toBe(true);
+  }, 180000);
+});
