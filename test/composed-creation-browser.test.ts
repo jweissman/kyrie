@@ -116,11 +116,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation, composed', () => {
     const shown = await page.locator('.creation-entry [data-entry-row]').evaluateAll(es => es.map(e => e.getAttribute('data-entry-row')));
     expect(shown).toEqual(expect.arrayContaining(hand));
     expect(shown).not.toContain(gone);
-    // One press learns them, and the making goes on (OR-169: nothing held; it had been held).
-    await page.click('[data-option="learned"]');
-    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') === 'before',
+    // Held, the row learns them, and the making goes on (OR-2228: the row that learns is held, a spell a press).
+    await MonoDriver.enter(page, '[data-option="learned"]');
+    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'learn',
       null, { timeout: 8000 });
-    expect(await Shape.at(page)).toBe('before');
+    expect(await Shape.at(page)).toBe('perk');
     expect(errors).toEqual([]);
     await page.close();
   }, 200000);

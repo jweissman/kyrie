@@ -17,6 +17,8 @@ import { Signature } from './signature';
 import { CreationCards } from './creation-cards';
 import { TakeRow } from './take-row';
 import { FigureCard } from './figure-card';
+import { ComposedGo } from './composed-go';
+import { StagesRail } from '../stages-rail';
 import { Presses, type Press } from '../../../src/presentation/press';
 
 // Creation as one composition in the game's own grammar (the owner, 15 November): every step
@@ -117,9 +119,11 @@ export class ComposedCreation {
       if (narrow) { ComposedCreation.reveal(); }
     };
     if (shown !== step?.id) { show(step?.id); consider(first); flared(undefined); open(undefined); leaving.current = false; out(); }
-    if (!step) { return ComposedCreation.go(app, frame); }
+    if (!step) { return <ComposedGo.View app={app} frame={frame} />; }
     const held = Presses.held(step.press) ? step.press : undefined, card = step.cards.find(c => c.id === lit);
-    const take = held && card && !card.shut ? <TakeRow.View press={held} id={card.id} name={card.name} take={choose} /> : undefined;
+    // At a step of many, only the row that goes on with them is held: a spell is taken or let go at a press.
+    const takes = card && !card.shut && (!step.many || card.id === step.cards.at(-1)?.id);
+    const take = held && takes ? <TakeRow.View press={held} id={card.id} name={card.name} take={choose} /> : undefined;
     const entry = <ComposedCreation.Entry card={card} take={take} />;
     // The sky the signs are read in (OR-1976): behind the page on a wide screen, set in it under the question on a phone.
     const instrument = (inset: boolean) => <Observatory.View signs={app.state.catalog!.signs} focus={lit}
@@ -134,8 +138,8 @@ export class ComposedCreation {
       background={sky && !narrow && <>{sky && instrument(false)}
         {zoom && <ChoiceRow.Button className="sky-out" data={{ action: 'whole-sky' }} label="All twelve"
           plain="neutral" onClick={out} />}</>}
-      header={<>{step.place && <p className="step-place" data-region="step-place">
-        Step {step.place.at} of {step.place.of}</p>}
+      header={<>{app.state.creation && <StagesRail.View stages={app.state.creation.stages} at={step.id} label="The making's stages"
+        go={id => app.opening.to(id as never)} />}
         <h1 className="ask">{Typography.curl(step.ask)}</h1>
         {sky && narrow && <div className="sky-window" data-region="sky">{instrument(true)}</div>}{step.present === 'cards'
           ? <CreationCards.Beside step={step} offer={offer} lit={lit} book={book} look={look} choose={choose} />
@@ -246,7 +250,7 @@ export class ComposedCreation {
     const Drawn = offer.figures ? FigureCard.View : ComposedRow.View;
     const rows = shown.map((o, k) => <Drawn key={o.id} option={o} n={k < 9 ? k + 1 : undefined}
       chosen={chosen === o.id || !!picked?.includes(o.id)} lit={lit === o.id} taken={committed === o.id}
-      onConsider={consider} {...read ? { onRead: read } : {}} {...press ? { press } : {}}
+      onConsider={consider} {...read ? { onRead: read } : {}} {...press && (!learn || o.id === learn) ? { press } : {}}
       onChoose={id => choose(id)} />);
     // A list is one of the four, its options set close together in it (creation's one dense menu: a people's names);
     // the row that learns a hand stands under it, the step's one way on.
@@ -296,25 +300,7 @@ export class ComposedCreation {
       {take && <div className="entry-take">{take}</div>}
     </aside>;
   }
-  // Setting out: the life chosen in a line, and the one row that sets out, at a press.
   static readonly none: Offer = { options: [], say: () => '' };
-  // Setting out, the page's last (a part of Step's page, not a page of its own: see View): the life in a few sentences,
-  // what each step took, each a row that goes back to its step to read it again or change it (the engine's review,
-  // OR-1975: "what was chosen reviewable before the life begins"), and the one row that sets out, at a press.
-  static go(app: ReaderApp, frame: Frame) {
-    const name = app.state.party[0]?.name ?? '', country = app.state.setting?.title ?? 'the country';
-    const go = () => app.opening.begin(), review = app.state.creation?.review ?? [];
-    return <PageFrame.View kind="creation" {...frame} body="composed-step composed-go" column="composed-col"
-      header={<h1 className="ask">{Typography.curl(name)}</h1>}
-      narrative={<p className="life">{Typography.curl((app.state.creation?.life ?? []).join(' '))}</p>}
-      menu={<div className="composed-rows" role="menu">
-        <ComposedRow.View option={{ id: 'set-out', name: `Set out into ${country}` }}
-          n={1} lit onConsider={() => undefined} onChoose={go} />
-        {review.length > 0 && <section className="composed-review" aria-label="What you have chosen" data-region="review">
-          {review.map(r => <ComposedRow.View key={r.step} option={{ id: `review-${r.step}`, name: r.name, aside: r.head }}
-            onConsider={() => undefined} onChoose={() => app.opening.to(r.step)} />)}</section>}
-      </div>} />;
-  }
   // The option already chosen, or the first, in focus as a step comes: the keys are on it at once.
   static focus() {
     const page = document.querySelector('.composed');

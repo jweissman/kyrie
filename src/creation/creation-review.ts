@@ -1,4 +1,4 @@
-import { Presses, type Press } from '../presentation/press';
+import { Presses, type Held, type Press } from '../presentation/press';
 import type { CreationStep, CreationStepId } from './creation-flow';
 import type { PageHints } from './opening-pages';
 
@@ -8,7 +8,9 @@ import type { PageHints } from './opening-pages';
 // - The press: each step that settles who the life is (its people, its stars, its calling and art, its life before and
 //   its trade, what sets it apart) is taken by a hold, a press reading it; how one presents, the first spells (each a
 //   press that takes or lets go, the hand read as it is made) and the name (written, or another hand drawn) are taken
-//   at a press, being read where they are chosen.
+//   at a press, being read where they are chosen. Since the owner's evening play of 28 November (OR-2228) the steps
+//   are taken in order of their weight, the presses first, and the first spells and the name are held too (a spell
+//   is still taken or let go at a press; the row that learns them is held); setting out is held long.
 // - The review: before the life begins, what each step took (or would set out with, unchosen), each by the step it is
 //   of, for a client to set out and go back to (CreationChoice 'to').
 // - The sky: where each sign stands round the ring, by its month (a sign a twelfth of the turn), and the one overhead
@@ -19,13 +21,22 @@ export class CreationReview {
   // Each consequential step, and the words of the row that takes what is read there.
   static readonly takes: Partial<Record<CreationStepId, string>> = { you: 'Be born of this people',
     sign: 'Be born under these stars', calling: 'Take up this calling', specialty: 'Follow this way',
-    before: 'Have lived this life', trade: 'Have followed this trade', perk: 'Take this to heart' };
+    before: 'Have lived this life', trade: 'Have followed this trade', perk: 'Take this to heart',
+    learn: 'Learn these', name: 'Be called this' };
   static press(id: CreationStepId): Press | undefined {
     const take = CreationReview.takes[id];
     return take ? Presses.hold(take) : undefined;
   }
-  // How a choice is made, said once at the first step (OR-255, OR-1975).
-  static readonly how = 'Press one to read of it; hold it to take it. Back undoes the choice.';
+  // How a choice is made, said at the first step taken each way (OR-255, OR-1975, OR-2228): creation teaches the
+  // grammar of commitment in turn (the owner, 28 November, evening: "we should use character creation flow as a way to
+  // _document_ all the different ways we ask you to commit (ie short press/single tap, long press, 'ultralong' press"):
+  // first the steps a press takes, then those a hold takes, and last the long hold that makes the life.
+  static readonly hows = { tap: 'Press one to choose it.',
+    hold: 'From here a choice is held: press one to read of it; hold it to take it. Back undoes the choice.',
+    made: 'Hold it a long while to make your character.' };
+  static readonly how = CreationReview.hows.hold;
+  // Setting out, the making's last: the long hold (Presses.made).
+  static readonly made: Held = Presses.made('Make this life');
   // What each step is called in the review.
   static readonly heads: Record<CreationStepId, string> = { you: 'Ancestry', presenting: 'Presents', sign: 'Born under',
     calling: 'Calling', specialty: 'Way', learn: 'First spells', before: 'Before this', trade: 'Trade',

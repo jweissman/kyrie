@@ -5,7 +5,10 @@ import { CreationFlow, type CreationChoice, type CreationStep, type CreationStep
 import type { Starting } from './engine-starts';
 import type { Catalog, Member, Setting } from '../../src/creation/protocol';
 import type { PageHints } from '../../src/creation/opening-pages';
-import type { Reviewed } from '../../src/creation/creation-review';
+import { CreationReview, type Reviewed } from '../../src/creation/creation-review';
+import type { Held } from '../../src/presentation/press';
+import { CreationPortrait, type Portrait } from '../../src/creation/creation-portrait';
+import type { Stage } from '../../src/presentation/stages';
 
 // Where making a life stands, as the engine holds it for any client: every step as it now is (its question, its
 // cards, the four it leads with first, which is chosen), whom the choices have made so far, why they came, and the
@@ -16,10 +19,15 @@ import type { Reviewed } from '../../src/creation/creation-review';
 // where there is one (so that a client shows a press at once, before the engine's answer: see ReaderOpening.pressed).
 // hints: what every page of the making is drawn over, setting out's too (CreationFlow.hints: the curtain).
 // review: what each step took, for setting out to show before the life begins and go back to (OR-1975).
+// made: how setting out is taken, the making's long hold, and how that is said (OR-2228: the owner, 28 November,
+// evening, "one final celebratory 'ultralong' press for 3-5 seconds or so to finalize our character").
 type At = CreationStepId | 'go';
 export interface CreationState {
   steps: CreationStep[]; member: Member; origin?: string; country: string; at: At; on: At; back?: At; life: string[];
-  hints: PageHints; review: Reviewed[];
+  hints: PageHints; review: Reviewed[]; made: { press: Held; how: string };
+  // The life made so far, an instrument beside the making; its stages, a rail apart from the menu; and setting out's
+  // second act, the steps to change among (CreationPortrait, OR-2256).
+  portrait: Portrait; stages: Stage[]; change: typeof CreationPortrait.change;
 }
 // The making of a life held by the engine (the owner, 14 November: Kyrie the source of truth for the structure and
 // progression of player workflows; the terminal and the page consume the same decisions rather than each making
@@ -44,7 +52,8 @@ export class EngineCreation {
     const flow = this.made();
     return { steps: flow.steps(), member: structuredClone(flow.member), ...flow.origin ? { origin: flow.origin } : {},
       country: this.at!.seed, at: flow.current(), on: flow.next(), life: flow.life(), hints: CreationFlow.hints,
-      review: flow.review(),
+      review: flow.review(), made: { press: CreationReview.made, how: CreationReview.hows.made },
+      portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
       ...flow.beside(-1) ? { back: flow.beside(-1) } : {} };
   }
   choose(step: CreationChoice, value: string): CreationState {

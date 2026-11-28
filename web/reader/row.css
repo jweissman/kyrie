@@ -126,6 +126,9 @@
   border-bottom: 2px solid var(--accent, #d9b46a); transition: transform 160ms var(--ease); }
 :root .choice-row.choice-row[data-press="hold"][data-holding]::after { transform: scaleX(1);
   transition: transform var(--hold, 650ms) linear; }
+/* Held to its end and taken, where the page keeps it so (HeldPress kept, OR-2225: "it's jarring to see the UI apparently
+   'lose' the progress you've made holding the thing"): the fill stays whole, the row taken, until the page moves on. */
+:root .choice-row.choice-row[data-press="hold"][data-held]::after { transform: scaleX(1); transition: none; }
 @media (prefers-reduced-motion: reduce) {
   :root .choice-row.choice-row[data-press="hold"][data-holding]::after { transition: transform var(--hold, 650ms) steps(4); }
 }

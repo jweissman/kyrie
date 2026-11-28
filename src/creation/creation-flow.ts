@@ -9,7 +9,7 @@ import { CreationPerks } from './creation-perks';
 import { CreationSpells, type SpellStepId } from './creation-spells';
 import { CreationEntries } from './creation-entries';
 import { CreationReview, type Reviewed } from './creation-review';
-import type { Press } from '../presentation/press';
+import { Presses, type Press } from '../presentation/press';
 import { CreationOffers } from './creation-offers';
 
 // One card of a step: what it is, in a few words and a sentence, the group it is shown under (a trade's kind), and why
@@ -156,11 +156,20 @@ export class CreationFlow {
     return value === undefined ? {} : this.owned.has(step) ? { chosen: value } : { drawn: value };
   }
   steps(): CreationStep[] {
-    const all = this.unranked().filter(step => CreationFlow.asking(step));
-    // How a choice is made is said at the first step asked, whichever it is (the people's, where there is a choice).
+    // Not the steps the setting leaves unasked (the life before and its trade: the owner, 28 November, evening,
+    // OR-2227: "must be answered diegetically or not at all"), their answers drawn as a life set out at once draws
+    // them. The rest in order of how each is taken, the presses before the holds, so that the making teaches its
+    // grammar in turn (OR-2228), each kept in its own order within.
+    const unasked = this.setting.offers?.unasked ?? [];
+    const all = this.unranked().filter(step => CreationFlow.asking(step) && !unasked.includes(step.id))
+      .map((step, i) => ({ step, i, weight: Presses.weight(CreationReview.press(step.id)) }))
+      .sort((a, b) => a.weight - b.weight || a.i - b.i).map(x => x.step);
+    // How a choice is made is said at the first step taken each way (CreationReview.hows).
     return all.map((step, i) => {
-      const press = CreationReview.press(step.id);
-      return { ...step, ...i ? {} : { how: CreationFlow.how }, cards: this.ranked(step),
+      const press = CreationReview.press(step.id), weight = Presses.weight(press);
+      const first = all.findIndex(x => Presses.weight(CreationReview.press(x.id)) === weight) === i;
+      const how = first ? weight ? CreationReview.hows.hold : CreationReview.hows.tap : undefined;
+      return { ...step, ...how ? { how } : {}, cards: this.ranked(step),
         place: { at: i + 1, of: all.length + 1 },
         hints: step.present === 'sky' ? { ...CreationFlow.hints, instrument: 'stars', sky: CreationReview.sky(step) }
           : CreationFlow.hints,
@@ -363,8 +372,10 @@ export class CreationFlow {
   choose(step: CreationChoice, value: string) {
     const here = this.current();
     if (step === 'back' || step === 'onward') { this.revising = false; this.move(step === 'back' ? -1 : 1); return; }
+    // Back to a step done: from setting out, a step revised comes back to it (OR-1975); from a step on the way (the
+    // stages' rail, OR-2256), the making goes on from there as before.
     if (step === 'to') {
-      if (this.steps().some(x => x.id === value)) { this.at = value as CreationStepId; this.revising = true; }
+      if (this.steps().some(x => x.id === value)) { this.revising = here === 'go'; this.at = value as CreationStepId; }
       return;
     }
     if (step === 'roll') { if (here === 'trade') { this.dealt++; } else { this.rolls++; } return; }

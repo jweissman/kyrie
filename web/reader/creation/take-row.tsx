@@ -14,7 +14,7 @@ export class TakeRow {
     const [armed, arm] = useState(false);
     useEffect(() => { arm(false); }, [id]);
     const pressed = HeldPress.use(press, { read: () => { if (armed) { take(id); } else { arm(true); } },
-      take: () => take(id) });
+      take: () => take(id) }, true);
     return <ChoiceRow.Button className="take-row" data={{ action: 'take', take: id }} label={Typography.curl(press.take)}
       aside={armed ? 'Hold it, or press again' : Typography.curl(name)} plain="neutral"
       own={{ 'data-nav': true, ...pressed, ...armed ? { 'data-armed': true } : {} }} />;

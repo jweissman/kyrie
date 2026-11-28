@@ -16,5 +16,14 @@ export class Presses {
   static readonly ms = 650;
   static readonly tap: Press = { kind: 'tap' };
   static hold(take: string): Held { return { kind: 'hold', ms: Presses.ms, take }; }
+  // The long one, held three to five seconds, for a commitment made once and celebrated (the owner, 28 November,
+  // evening: "one final celebratory 'ultralong' press for 3-5 seconds or so to finalize our character"; OR-2228): the
+  // fill crosses its row over the whole of it.
+  static readonly long = 4000;
+  static made(take: string): Held { return { kind: 'hold', ms: Presses.long, take }; }
+  // A press's weight, for a census of a segment's (OR-2228): a tap, a hold, or the long one.
+  static weight(press: Press | undefined): 0 | 1 | 2 {
+    return !Presses.held(press) ? 0 : press.ms >= Presses.long ? 2 : 1;
+  }
   static held(press: Press | undefined): press is Held { return press?.kind === 'hold'; }
 }

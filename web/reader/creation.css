@@ -209,12 +209,32 @@
    taken (row.css's [data-taken]), the others quiet, and no press is taken until the answer comes. */
 .composed-rows[data-committed] { pointer-events: none; }
 .composed-rows[data-committed] .composed-row:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
-/* Where the making stands (CreationStep.place, OR-1136): a quiet line over the question, in the label role, neutral;
-   on a phone in the question's flow. */
-.composed .step-place { position: absolute; left: 10%; top: calc(max(72px, 9vh) - 24px); margin: 0; z-index: 1;
-  font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--dim); }
+/* Where the making stands (the engine's stages, OR-2256; OR-1136's line before it): a rail over the question apart from
+   the menu, a short mark for each stage with its name in the label role, faint ahead, lit where done, the ivory where it
+   stands; a stage done is a press back to it. On a phone in the question's flow, only the stage it stands at named. */
+.stages-rail { position: absolute; left: 10%; top: calc(max(72px, 9vh) - 30px); z-index: 1; }
+.stages-rail ol { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
+.stages-rail li > :is(button, .stage-mark) { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0;
+  padding: 0; border: 0; background: none; font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase;
+  color: var(--faint); outline: none; }
+.stages-rail i { display: block; width: 28px; height: 2px; border-radius: 1px; background: currentColor; opacity: .45; }
+.stages-rail [data-stage="done"] > * { color: var(--dim); }
+.stages-rail [data-stage="done"] i, .stages-rail [data-stage="here"] i { opacity: 1; }
+.stages-rail [data-stage="here"] > * { color: var(--ivory); }
+.stages-rail button { cursor: pointer; }
+.stages-rail button:is(:hover, :focus-visible) { color: var(--ivory); }
 @media (max-width: 760px) {
-  .composed .step-place { position: relative; inset: auto; padding: 0 var(--safe-r) 6px var(--safe-l); }
+  .stages-rail { position: relative; inset: auto; padding: 0 var(--safe-r) 8px var(--safe-l); }
+  .stages-rail ol { gap: 8px; }
+  .stages-rail i { width: 20px; }
+  .stages-rail li:not([data-stage="here"]) span { display: none; }
+}
+/* The life made, an instrument beside the making's last page (LifeCard, OR-2256), in the entry's room; on a phone over
+   the two acts, in the question's flow. */
+.composed .creation-life .life-figure { display: inline-block; width: 18px; height: 18px; margin: 0 8px -3px 0; }
+@media (orientation: portrait), (max-width: 899px) {
+  .composed .creation-life { display: block; position: static; width: auto; max-width: none; max-height: none;
+    padding: 10px var(--safe-r) 0 var(--safe-l); }
 }
 
 /* ---- The ancestry's cards (CreationCards, OR-1801): the step's own cards beside the menu, in the room the entry had,
@@ -389,7 +409,7 @@
    column: the sky turned by a drag where no words stand (OR-1976). */
 @media (min-width: 761px) {
   .composed[data-page="sign"] .composed-step { pointer-events: none; }
-  .composed[data-page="sign"] .composed-step :is(.ask, .step-place, .composed-col) { pointer-events: auto; }
+  .composed[data-page="sign"] .composed-step :is(.ask, .stages-rail, .composed-col) { pointer-events: auto; }
 }
 /* The callings as figures (CreationPresent 'figures', FigureCard; the owner, 28 November, evening: "the four characters
    in gray, selecting brings one forward … simple cards (no borders, just a subtitle with what they are)"): two to a
@@ -406,4 +426,15 @@
   background: rgba(236, 230, 217, .85); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
   transition: transform 160ms var(--ease); }
 .figure-card[data-press="hold"][data-holding]::after { transform: scaleX(1); transition: transform var(--hold, 650ms) linear; }
+.figure-card[data-press="hold"][data-held]::after { transform: scaleX(1); transition: none; }
 .composed-rows[data-committed] .figure-card:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
+/* Setting out held long (SetOut, OR-2228), and the life made: the row's fill whole and held, a light crossing it once,
+   the name over the page come forward and the review behind it quiet. Opacity and transform alone; once, no colour. */
+.composed-go .set-out .made-light { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(90deg, rgba(236, 234, 230, 0), rgba(236, 234, 230, .42), rgba(236, 234, 230, 0));
+  transform: translateX(-100%); animation: made-light .8s var(--ease) forwards; }
+@keyframes made-light { to { transform: translateX(100%); } }
+.composed-go .ask, .composed-go .composed-review { transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.composed-go:has([data-made]) .ask { transform: scale(1.06); transform-origin: 0 50%; }
+.composed-go:has([data-made]) .composed-review { opacity: .3; }
+.composed-go .set-out { overflow: hidden; }

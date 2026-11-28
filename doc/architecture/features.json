@@ -95,7 +95,9 @@
    "world/finds-open-the-deep": "undertakings",
    "interface/oracle": "testing",
    "character/calling-figures": "creation",
-   "interface/identity-stabs": "opening"
+   "interface/identity-stabs": "opening",
+   "interface/commit-grammar": "creation",
+   "interface/creation-stages": "creation"
   },
   "describes": {
    "Character › Stat checks woven into narrative moments": "talk",
@@ -2048,7 +2050,8 @@
   "OR-2252": "opening",
   "OR-2253": "opening",
   "OR-2254": "opening",
-  "OR-2255": "opening"
+  "OR-2255": "opening",
+  "OR-2256": "creation"
  },
  "aspects": [
   {

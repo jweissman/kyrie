@@ -128,6 +128,55 @@ measure on a real slow device and on Pages; the worker may yet be begun a little
   comes back to it, and goes grey when another is considered: two white cards would say two things are chosen.
 - **Two to a line,** at a desk and on a phone: four in a row would crowd the names in the menu column's width.
 
+## Folded in after: the owner's evening play (OR-2225's creation side, OR-2227, OR-2228, OR-2256)
+
+> Step 7 is still the forbidden one ("what did you do") that at this point I think we have to say _must_ be answered
+> diegetically or not at all. We need to start condensing detail and thinking about conservation/compactifying where
+> we can. This is maybe just the most obvious one.
+
+> Annoyingly it's weirdly inconsistent with the other pages about whether it needs short or long press. We shouldn't
+> vary it up within a segment, although we should use character creation flow as a way to _document_ all the
+> different ways we ask you to commit (ie short press/single tap, long press, 'ultralong' press
+
+> There should be one final celebratory 'ultralong' press for 3-5 seconds or so to finalize our character.
+
+> Long-presses, if accepted, need to shift the row visibly into a 'committed' state … it's jarring to see the UI
+> apparently "lose" the progress you've made holding the thing.
+
+> The final page for selecting your character (title is just their name, only action is "set out") -- we use/abuse
+> the menu action items to tell the current state of the character, rather than displaying the information as an
+> instrument on the left. They should only even show real actions. We should in accordance with previous design
+> feedback probably show a rail of stages/phases for complex actions like character creation (and maybe combat
+> targeting). I get that the menu items are _links_ to the previous phases but phases need to be distinct from actions
+> you're taking within those phases (menu items). I'm actually okay with them potentially if they were worded more
+> nicely but currently they feel like a backwards form ("[value] [key]" for each one). But again ideally they go away;
+> if the decision is set out or change something, let those be the two actions
+
+**Built.** No drawn country asks what the life did before, nor its trade (making.json's `unasked`); a life is given its
+calling's own trade, as setting out at once had given it. The steps are taken in order of their weight
+(`Presses.weight`): how one presents, the one step a press takes, first ("Press one to choose it."); then every step a
+hold takes, the first of them saying so; the first spells' row that learns them and the name are held now too (a spell
+itself is still taken or let go at a press: choosing among many is not committing). Setting out is the long one,
+`Presses.made`, 4 s: its fill crosses the row over the whole hold, and held to its end the row stays full and taken, a
+light crosses it once, the name over the page comes forward and the rest goes quiet, and 0.9 s later the life sets out.
+A hold taken anywhere in creation now keeps its fill whole and its row taken until the page moves on, or three seconds
+pass with nothing come of it (`HeldPress` kept). A census pin holds the making's weights to never going back to a
+lighter one, in the reference country, in any other drawn country and in a setting that narrows nothing, for each of
+the four callings.
+
+The last page's menu holds two acts: Set out (the long hold) and Change something, which asks which step to change,
+each by its name with what it is now beside it, or to keep it as it is. The life made is a card beside the name, the
+engine's portrait: the calling with its figure, the stars, the life before where one was drawn, what it carries. Every
+step's page carries the making's stages as a rail over the question, where "Step n of m" had stood: a short mark for
+each, lit where done, ivory where it stands, faint ahead, a done one a press back to it (and on from there, not
+straight back to setting out). The stages are the engine's (`Stages`), written so that a fight's targeting can say its
+own; nothing of that is built.
+
+**Calls.** `unasked` is a setting's, as the four callings are, so the specs of a wide setting still ask the life
+before. The terminal and cold play's page runner take setting out by a press and a second press (the armed fallback a
+hold always has); the specs' driver holds a control as long as its own `--hold` says. OR-2225's menu-wide commit and
+the engine's refusal of a repeat are another builder's; OR-2227 and OR-2228 are rows on the lead's branch, met here.
+
 ## What could not be checked here
 
 - The stab on a real phone or iPad, and on Pages; and a hand's feel of the cards' hold on a touch screen (the specs

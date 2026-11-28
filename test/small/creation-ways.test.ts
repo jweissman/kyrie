@@ -33,15 +33,15 @@ describe('a life before, and a caster\'s art', () => {
   // Who one is comes before what one did (the owner, 19 November: "you can be a male abbess"): how one presents is
   // asked second, so every trade is named for the one choosing it, in the one flow every client reads.
   it('asks how one presents before any trade, and names the trade for them', () => {
-    expect(new CreationFlow(setting, Creation.catalog()).steps().map(x => x.id).slice(0, 2)).toEqual(['you', 'presenting']);
+    expect(new CreationFlow(setting, Creation.catalog()).steps().map(x => x.id).slice(0, 2)).toEqual(['presenting', 'you']);
     for (const [who, word] of [['she', 'fisherwoman'], ['he', 'fisherman']] as const) {
-      const flow = made(['you', 'human'], ['presenting', who], ['sign', 'sign_ship'], ['calling', 'warrior']);
+      const flow = made(['presenting', who], ['you', 'human'], ['sign', 'sign_ship'], ['calling', 'warrior']);
       flow.choose('before', 'water');
       expect(step(flow, 'trade')!.cards.find(c => c.id === 'fisherman')?.name.toLowerCase()).toBe(word);
     }
   });
   it('asks the trade within the kind chosen, in its words, and the life says it', () => {
-    const flow = made(['you', 'human'], ['presenting', 'he'], ['sign', 'sign_ship'], ['calling', 'warrior']);
+    const flow = made(['presenting', 'he'], ['you', 'human'], ['sign', 'sign_ship'], ['calling', 'warrior']);
     expect(step(flow, 'trade')).toBeUndefined();
     flow.choose('before', 'water');
     expect(flow.current()).toBe('trade');
@@ -57,7 +57,7 @@ describe('a life before, and a caster\'s art', () => {
   });
 
   it('deals the trades of a large kind a hand at a time', () => {
-    const flow = made(['you', 'human'], ['presenting', 'he'], ['sign', 'sign_ship'], ['calling', 'warrior'], ['before', 'trade']);
+    const flow = made(['presenting', 'he'], ['you', 'human'], ['sign', 'sign_ship'], ['calling', 'warrior'], ['before', 'trade']);
     const hand = () => step(flow, 'trade')!.cards.map(c => c.id), first = hand();
     expect([first.length <= CreationFlow.trades, step(flow, 'trade')!.roll]).toEqual([true, 'other trades']);
     flow.choose('roll', '');
@@ -65,7 +65,7 @@ describe('a life before, and a caster\'s art', () => {
   });
 
   it('asks a mage the art learnt and a cleric what their god keeps, each way with its entry', () => {
-    const flow = made(['you', 'human'], ['presenting', 'he'], ['sign', 'sign_ship'], ['calling', 'mage']);
+    const flow = made(['presenting', 'he'], ['you', 'human'], ['sign', 'sign_ship'], ['calling', 'mage']);
     expect(flow.current()).toBe('specialty');
     const school = step(flow, 'specialty')!;
     expect([school.ask, school.cards.length]).toEqual(['Which art did you learn?', 8]);
@@ -83,7 +83,7 @@ describe('a life before, and a caster\'s art', () => {
 // best suited first, so another hand is "More…". The words are the engine's, every client alike.
 describe('another hand of a step\'s options', () => {
   it('is a roll where the hand is drawn, and more where it is the list\'s next', () => {
-    const flow = made(['you', 'human'], ['presenting', 'he'], ['sign', 'sign_ship'], ['calling', 'warrior']);
+    const flow = made(['presenting', 'he'], ['you', 'human'], ['sign', 'sign_ship'], ['calling', 'warrior']);
     flow.choose('before', 'stage');
     const trade = step(flow, 'trade')!;
     if (trade.roll) { expect(trade.again).toBe('More…'); }

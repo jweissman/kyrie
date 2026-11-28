@@ -5,6 +5,7 @@ import type { Exchange, Leaf } from '../presentation/narrator';
 import type { Memorial } from '../memorial';
 import type { MenuNode } from '../frame/menu-tree';
 import type { Question } from '../frame/talk-question';
+import type { CreationStepId } from './creation-flow';
 export type { Exchange, Leaf };
 
 // What passes between the page and the engine. The engine (Kyrie, in a worker) is the only authority on what
@@ -44,7 +45,9 @@ export interface Setting {
 }
 // The ancestries, callings and perks a setting offers by id, each list unsaid where all are offered, and empty where
 // none is (no perk).
-export interface Offers { ancestries?: string[]; callings?: string[]; perks?: string[] }
+// unasked: the steps a setting does not ask, their answers drawn as a life set out at once draws them (the life before
+// and its trade: the owner, 28 November, evening, OR-2227).
+export interface Offers { ancestries?: string[]; callings?: string[]; perks?: string[]; unasked?: CreationStepId[] }
 // A small figure drawn beside a name (the callings': the owner, 28 November, evening), as a cell of a sheet of square
 // figures one above another, light on dark: the sheet by its name, the cell by its place from the top, and how many
 // the sheet holds. Every client may draw it or leave it; the page draws it in the ink of the name beside it.

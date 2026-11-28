@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Creation } from '../../../web/engine/creation';
 import { CreationFlow } from '../../../src/creation/creation-flow';
+import { CreationReview } from '../../../src/creation/creation-review';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
 import { ReferenceSettlement } from '../../../src/world/reference-settlement';
@@ -25,8 +26,9 @@ describe('Character › The core\'s making', () => {
     const flow = new CreationFlow(core, Creation.catalog()), steps = flow.steps();
     expect(steps.map(s => s.id).filter(id => id === 'you' || id === 'perk')).toEqual([]);
     expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief', 'monk']);
-    expect(steps[0]!.how).toBe(CreationFlow.how);
-    expect(steps.slice(1).filter(s => s.how)).toEqual([]);
+    // How a choice is taken, said where each way is first asked: a press at the first, a hold at the stars (OR-2228).
+    expect(steps.filter(s => s.how).map(s => [s.id, s.how])).toEqual([['presenting', CreationReview.hows.tap],
+      ['sign', CreationReview.hows.hold]]);
     expect(steps.at(-1)!.place).toEqual({ at: steps.length, of: steps.length + 1 });
   });
   it('makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk', () => {
@@ -41,12 +43,14 @@ describe('Character › The core\'s making', () => {
   // Every other drawn country offers the same four callings, its people and perks whole (the owner, 28 November,
   // evening: "just figure out four classes for now, not seven"); the other callings stay the world's.
   it('offers the four callings in every other country, its people and its perks whole', () => {
-    const offers = ReferenceSettlement.offers({ settlements: [] } as unknown as Region);
-    expect(offers).toEqual({ callings: making.callings });
+    const offers = ReferenceSettlement.offers({ settlements: [] } as unknown as Region) as Setting['offers'];
+    expect(offers).toEqual({ callings: making.callings, unasked: ['before', 'trade'] });
     const steps = new CreationFlow({ ...wide, offers }, Creation.catalog()).steps();
     expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief']);
     expect(steps.map(s => s.id)).toContain('you');
     expect(steps.map(s => s.id)).toContain('perk');
+    // And what the life did before is asked nowhere drawn (OR-2227).
+    expect(steps.map(s => s.id).filter(id => id === 'before' || id === 'trade')).toEqual([]);
   });
   it('offers the whole catalog where the setting narrows nothing', () => {
     const steps = new CreationFlow(wide, Creation.catalog()).steps();

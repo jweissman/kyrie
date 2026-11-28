@@ -15,7 +15,7 @@ describe('creation as the engine asks it', () => {
   it('says how each step may be drawn, and with what beside its options', () => {
     const steps = new CreationFlow(setting, Creation.catalog()).steps();
     const of = (id: string) => steps.find(x => x.id === id)!;
-    expect(steps.map(x => [x.id, x.present])).toEqual([['you', 'cards'], ['presenting', 'rows'], ['sign', 'sky'],
+    expect(steps.map(x => [x.id, x.present])).toEqual([['presenting', 'rows'], ['you', 'cards'], ['sign', 'sky'],
       ['calling', 'rows'], ['before', 'list'], ['perk', 'list'], ['name', 'list']]);
     // A step shown whole as rows is four at most, the menu's four (the census's 28 November: five perks as rows).
     expect(steps.filter(x => x.present === 'rows' && x.all && x.cards.length > 4).map(x => x.id)).toEqual([]);
@@ -30,14 +30,15 @@ describe('creation as the engine asks it', () => {
 
   it('stands at a step until a card of it is chosen, and goes back and on as asked', () => {
     const flow = new CreationFlow(setting, Creation.catalog());
-    expect([flow.current(), flow.beside(-1), flow.beside(1)]).toEqual(['you', undefined, 'presenting']);
-    flow.choose('you', 'human');
-    expect([flow.current(), flow.beside(-1)]).toEqual(['presenting', 'you']);
+    // How one presents first, the one step a press takes (OR-2228).
+    expect([flow.current(), flow.beside(-1), flow.beside(1)]).toEqual(['presenting', undefined, 'you']);
+    flow.choose('presenting', 'he');
+    expect([flow.current(), flow.beside(-1)]).toEqual(['you', 'presenting']);
     // A choice behind Details, or of another step, settles it and stays.
     flow.choose('weapon', 'dagger');
-    expect(flow.current()).toBe('presenting');
-    flow.choose('back', '');
     expect(flow.current()).toBe('you');
+    flow.choose('back', '');
+    expect(flow.current()).toBe('presenting');
     for (const id of ['onward', 'onward', 'onward', 'onward', 'onward']) { flow.choose(id as 'onward', ''); }
     // The perk is the last thing asked of who one is, before the name (OR-153).
     expect(flow.current()).toBe('perk');

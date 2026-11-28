@@ -81,7 +81,11 @@ export class PageRunner {
     for (let i = 0; i < PageRunner.steps; i++) {
       await page.waitForSelector('[data-mode="create"] [data-option]', { timeout: 180000 });
       const at = await page.getAttribute('[data-mode="create"]', 'data-page') ?? '';
-      if (at === 'go') { chose.push('go:set-out'); await page.click('[data-option="set-out"]'); return chose; }
+      // Setting out is held long (OR-2228); a press arms it and a second takes it, as for one who cannot hold.
+      if (at === 'go') {
+        chose.push('go:set-out'); await page.click('[data-option="set-out"]'); await page.click('[data-option="set-out"]');
+        return chose;
+      }
       const rows = await page.locator('[data-mode="create"] [data-option]:not(:disabled)').evaluateAll(ns => ns
         .filter(n => (n as HTMLElement).checkVisibility()).map(n => n.getAttribute('data-option')!));
       if (!rows.length) { break; }

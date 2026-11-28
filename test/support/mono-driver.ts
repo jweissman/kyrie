@@ -40,11 +40,16 @@ export class MonoDriver {
     await at.focus();
     if (await at.getAttribute('data-press') !== 'hold') { await page.keyboard.press('Enter'); return; }
     await page.keyboard.down('Enter');
-    await page.waitForTimeout(MonoDriver.held);
+    await page.waitForTimeout(await MonoDriver.holds(at));
     await page.keyboard.up('Enter');
   }
-  // Longer than any hold the engine asks (Presses.ms), as a player holds it.
+  // Longer than the hold the engine asks of the control (its --hold: Presses.ms, or the long one that makes a life,
+  // Presses.long), as a player holds it.
   static readonly held = 900;
+  static async holds(at: ReturnType<Page['locator']>): Promise<number> {
+    const ms = parseInt(await at.evaluate(e => getComputedStyle(e).getPropertyValue('--hold')), 10);
+    return Math.max(MonoDriver.held, (Number.isFinite(ms) ? ms : 0) + 250);
+  }
   // A control held by a finger past the hold's time (a touch's long press), where it is held; else tapped.
   static async hold(page: Page, selector: string) {
     const at = page.locator(selector).first();
@@ -52,7 +57,7 @@ export class MonoDriver {
     const b = (await at.boundingBox())!, cdp = await page.context().newCDPSession(page);
     const point = [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }];
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point });
-    await page.waitForTimeout(MonoDriver.held);
+    await page.waitForTimeout(await MonoDriver.holds(at));
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await cdp.detach();
   }

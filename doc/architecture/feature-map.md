@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 300 pins (269 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 854 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 854 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -873,7 +873,7 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 19 pins · 7 defects · 10 asks
+- **Character creation** · 24 pins · 7 defects · 10 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
@@ -890,8 +890,13 @@ page's colours and opportunities.)
   - ✓ makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk
   - ✓ offers the four callings in every other country, its people and its perks whole
   - ✓ offers the whole catalog where the setting narrows nothing
+  - ✓ asks a press first, then holds, then the long hold that makes the life, never going back to a lighter
+  - ✓ holds setting out three to five seconds, and says so
+  - ✓ asks nowhere drawn what the life did before, nor its trade
   - ✓ hints the curtain for every page of the making, and the stars where the sky is asked
   - ✓ is drawn by the frame, the embers before it, and no painting behind it
+  - ✓ says the making's stages, setting out last, the done ones reached back to from the rail
+  - ✓ draws the life made as an instrument, the calling by its figure, and offers two acts at its end
   - ✓ each see acts the others do not
   - direction OPR-07 P2: Creation's order unchanged; the pack has no physical model
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…

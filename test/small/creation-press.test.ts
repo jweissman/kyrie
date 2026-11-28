@@ -8,9 +8,10 @@ import type { Setting } from '../../src/creation/protocol';
 // should be long touch, if only so that a single touch to inspect isn't conflated with long-press to commit ... these
 // are consequential decisions; you should commit to them, and again at least be able to read about them"). In the
 // engine's own state of the making (CreationState, what the page and the terminal draw), each step that settles who the
-// life is says it is held, with the words of the row that takes it; how one presents, the first spells and the name
-// are taken at a press. The sky says where its signs stand (OR-1976), and the making says what each step took, to be
-// gone back to before setting out. The title holds only what cannot be undone.
+// life is says it is held, with the words of the row that takes it, as the first spells and the name are since OR-2228;
+// how one presents is taken at a press, and asked first; setting out is held long. The sky says where its signs stand
+// (OR-1976), and the making says what each step took, to be gone back to before setting out. The title holds only what
+// cannot be undone.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] }, elf: { she: ['Ithil'], he: ['Lorin'],
   they: ['Aerin'] } };
 const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
@@ -20,17 +21,22 @@ const made = () => { const e = new EngineCreation(); e.begun(setting, { campaign
 describe('the press each choice of creation is taken by', () => {
   it('is a hold, said in the engine\'s state, on every consequential step, and a press elsewhere', () => {
     const e = made();
-    for (const [step, value] of [['you', 'elf'], ['presenting', 'she'], ['sign', 'sign_fox'], ['calling', 'mage']] as const) {
+    for (const [step, value] of [['presenting', 'she'], ['you', 'elf'], ['sign', 'sign_fox'], ['calling', 'mage']] as const) {
       e.choose(step, value);
     }
     e.choose('specialty', 'abjurer');
     const steps = e.state().steps;
     const held = steps.filter(s => s.press?.kind === 'hold').map(s => s.id);
-    expect(held).toEqual(['you', 'sign', 'calling', 'specialty', 'before', 'perk']);
-    expect(steps.filter(s => !s.press).map(s => s.id)).toEqual(['presenting', 'learn', 'name']);
+    // The first spells and the name held too since OR-2228 (a spell itself still taken or let go at a press), and how
+    // one presents, the one step a press takes, asked first: the making teaches its grammar in turn.
+    expect(held).toEqual(['you', 'sign', 'calling', 'specialty', 'learn', 'before', 'perk', 'name']);
+    expect(steps.filter(s => !s.press).map(s => s.id)).toEqual(['presenting']);
+    expect(steps[0]!.how).toBe('Press one to choose it.');
     const you = steps.find(s => s.id === 'you')!;
     expect(you.press).toEqual({ kind: 'hold', ms: 650, take: 'Be born of this people' });
-    expect(you.how).toBe('Press one to read of it; hold it to take it. Back undoes the choice.');
+    expect(you.how).toBe('From here a choice is held: press one to read of it; hold it to take it. Back undoes the choice.');
+    // Setting out, held long (Presses.long).
+    expect(e.state().made.press).toEqual({ kind: 'hold', ms: 4000, take: 'Make this life' });
   });
   it('says where the sky\'s signs stand, a month apart from overhead, and the one overhead as the page comes', () => {
     const sign = made().state().steps.find(s => s.id === 'sign')!;
@@ -42,13 +48,13 @@ describe('the press each choice of creation is taken by', () => {
   });
   it('says what each step took before setting out, and a step gone back to from there comes back to it', () => {
     const e = made();
-    for (const [step, value] of [['you', 'elf'], ['presenting', 'she'], ['sign', 'sign_fox'], ['calling', 'warrior']] as const) {
+    for (const [step, value] of [['presenting', 'she'], ['you', 'elf'], ['sign', 'sign_fox'], ['calling', 'warrior']] as const) {
       e.choose(step, value);
     }
     for (let i = 0; i < 6 && e.state().at !== 'go'; i++) { e.choose('onward', ''); }
     const review = e.state().review;
-    expect(review.slice(0, 4)).toEqual([{ step: 'you', head: 'Ancestry', name: 'Elf' },
-      { step: 'presenting', head: 'Presents', name: 'A woman' }, { step: 'sign', head: 'Born under', name: 'The Fox' },
+    expect(review.slice(0, 4)).toEqual([{ step: 'presenting', head: 'Presents', name: 'A woman' },
+      { step: 'you', head: 'Ancestry', name: 'Elf' }, { step: 'sign', head: 'Born under', name: 'The Fox' },
       { step: 'calling', head: 'Calling', name: 'Warrior' }]);
     expect(review.at(-1)).toEqual({ step: 'name', head: 'Name', name: e.state().member.name! });
     e.choose('to', 'sign');

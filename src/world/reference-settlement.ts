@@ -54,9 +54,12 @@ export class ReferenceSettlement {
   // with no perk (the owner, 28 November); in every other, any people and any perk, and the same four callings (the
   // owner, 28 November, evening: "just figure out four classes for now, not seven"). The other callings stay the
   // world's, its people's and its foes', and are not offered to a new life.
-  static offers(region: Region): { ancestries?: string[]; callings: string[]; perks?: string[] } {
-    if (!this.of(region)) { return { callings: [...making.callings] }; }
-    return { ancestries: [...making.ancestries], callings: [...making.callings], perks: [...making.perks] };
+  // No drawn country asks what the life did before, nor its trade (the owner, 28 November, evening, OR-2227: "must be
+  // answered diegetically or not at all"): drawn, as a life set out at once draws them.
+  static offers(region: Region): { ancestries?: string[]; callings: string[]; perks?: string[]; unasked: string[] } {
+    const unasked = [...making.unasked];
+    if (!this.of(region)) { return { callings: [...making.callings], unasked }; }
+    return { ancestries: [...making.ancestries], callings: [...making.callings], perks: [...making.perks], unasked };
   }
   // The country's settlements but the reference game's.
   static others(region: Region): Settlement[] { return region.settlements.filter(s => !this.is(region, s)); }

@@ -52,6 +52,8 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/creation/creation-cards.tsx': [['card', 'before play'], ['book-page', 'book']],
   // A calling drawn as its figure (CreationPresent 'figures', OR-2251): the engine's card, borderless, before play.
   'web/reader/creation/figure-card.tsx': [['figure', 'before play']],
+  // The engine's stages of a long act (Stages, OR-2256: creation's), a stage done gone back to from the rail.
+  'web/reader/stages-rail.tsx': [['stage', 'before play']],
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
@@ -66,6 +68,8 @@ const rows: Record<string, string[]> = {
   'web/reader/creation/creation-cards.tsx': ['cards'],
   // The row that takes what is read, in the engine's words for it (CreationStep.press, OR-1975): the engine's choice.
   'web/reader/creation/take-row.tsx': ['take'],
+  // Setting out, held long (CreationState.made, OR-2228): the engine's last choice of the making.
+  'web/reader/creation/set-out.tsx': ['option'],
   'web/reader/map-menu.tsx': ['go-on', 'enter', 'set-out', 'action', 'more-places', 'put-away-map'],
   'web/reader/notices.tsx': ['download'],
   // Options: the engine's page, every row by its own id (OpeningPages.options, OR-382).
@@ -136,10 +140,11 @@ describe('the page\'s own controls', () => {
   // that opens a page and chooses nothing. 41 with the page's leaves (OR-1974, the owner, 28 November: "we should be
   // able to page through the cards without closing them"), the book's own instrument, one kind for its two.
   // 42 with the calling's figure (OR-2251, the owner, 28 November, evening: "simple cards (no borders, just a subtitle
-  // with what they are)"), the engine's card drawn without the row's mark.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 42 now', async () => {
+  // with what they are)"), the engine's card drawn without the row's mark. 43 with the stages' rail (OR-2256: "phases
+  // need to be distinct from actions you're taking within those phases"), the engine's stages, apart from the menu.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 43 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(42);
+    expect(Object.values(drawn).flat().length).toBe(43);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

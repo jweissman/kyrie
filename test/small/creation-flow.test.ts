@@ -56,7 +56,7 @@ describe('making the protagonist', () => {
     // A perk is asked last before the name (OR-153).
     // A warrior's way is not asked, but the calling's own until chosen in play; the trade within a kind of life is
     // asked once there is one (OR-90).
-    expect(ids()).toEqual(['you', 'presenting', 'sign', 'calling', 'before', 'perk', 'name']);
+    expect(ids()).toEqual(['presenting', 'you', 'sign', 'calling', 'before', 'perk', 'name']);
     flow.choose('you', 'elf');
     expect(flow.steps().find(s => s.id === 'calling')!.cards.map(c => c.id)).not.toContain('cleric');
     flow.choose('calling', 'mage');
