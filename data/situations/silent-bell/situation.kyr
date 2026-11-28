@@ -1,0 +1,73 @@
+Module silent_bell "A silent bell" {
+  Description "The bell that calls this town's people home in the dark has lost its voice, and the dark is coming. Its keeper knows how to give it a new one: metal, a fire and hands.".
+  Entity party: group "Your company".
+  Place town "the town" is room.
+  Entity keeper: group "the keeper".
+
+  // What the tables draw by the country: the bell, who it calls home, why it is silent, the beacon that will do if it
+  // must, and the two gifts of metal a new voice is cast from.
+  Entity bell: fact "the bell".
+  Entity out: fact "the boats".
+  Entity beacon: fact "a fire on the bank".
+  Entity fault: fact "The bell cracked in the cold, and has not rung since.".
+  Entity wants_metal: fact "A new voice is cast from two gifts of metal melted with the old, and four hours of the fire.".
+  Entity gift_a: fact "a copper kettle".
+  Entity gift_b: fact "a pewter plate".
+  Person giver_a "a neighbour" at town { Role "a neighbour". }
+  Person giver_b "a neighbour" at town { Role "a neighbour". }
+
+  Relation begun(place). Measure begunAt(place). Measure metal(place).
+  Relation gave(group). Relation poured(entity). Relation rung(entity). Relation lit(entity).
+
+  // ── The clock: from the company's coming, twelve hours to dark ─────────────────────────────────────────────────
+  Rule bell_begins when at(party, town) and not begun(town) { Assert begun(town). Set begunAt(town) to watch(clock). }
+  Query nightfall() means begun(town) and watch(clock) >= begunAt(town) + 72.
+
+  // ── What the keeper knows, and what the town gives ─────────────────────────────────────────────────────────────
+  Topic why_silent with keeper "Ask {keeper} why {bell} is silent" when not knows(actor, fault) {
+    Says "{keeper} does not look up at it. {fault} '{bell} calls {out} home after dark,' says {keeper}. 'Tonight it will not.'".
+    On discuss { Assert knows(actor, fault). }
+  }
+  Topic what_needs with keeper "Ask {keeper} what a new voice wants" when knows(actor, fault) and not knows(actor, wants_metal) {
+    Says "'Metal,' says {keeper}. 'Two good gifts of it, melted with what is left of the old. Four hours of the fire. Then hands to hang it, before dark.'".
+    On discuss { Assert knows(actor, wants_metal). }
+  }
+  Topic ask_giver_a with giver_a "Ask {giver_a} for {gift_a}" when knows(actor, wants_metal) and not gave(giver_a) {
+    Says "{giver_a} brings out {gift_a} and holds it a moment. 'For the bell,' {giver_a} says, and gives it to you.".
+    On discuss { Assert gave(giver_a). Increase metal(town) by 1. }
+  }
+  Topic ask_giver_b with giver_b "Ask {giver_b} for {gift_b}" when knows(actor, wants_metal) and not gave(giver_b) {
+    Says "{giver_b} is a long time finding {gift_b}. 'Mind it goes in whole,' {giver_b} says.".
+    On discuss { Assert gave(giver_b). Increase metal(town) by 1. }
+  }
+
+  // ── The pour, the hanging, and the beacon that will do ──────────────────────────────────────────────────────────
+  Action pour_bell(actor: group, site: place) "Cast {bell} again with {keeper}" {
+    Requires able(actor) and at(actor, site) and at(actor, town) and at(keeper, town) and metal(town) >= 2
+      and not poured(bell) and not nightfall().
+    Time 4 hours.
+    On success { Assert poured(bell). }
+    Result "The metal goes in, the old pieces last. For four hours {keeper} does not speak. Then the mould is broken, and there it is, dull and warm.".
+  }
+  Action ring_bell(actor: group, site: place) "Hang {bell} and ring it" {
+    Requires able(actor) and at(actor, site) and at(actor, town) and poured(bell) and not rung(bell).
+    Time 1 hour.
+    On success { Assert rung(bell). }
+    Result "It takes every hand in the town to hang it. The first stroke goes out over the roofs, and a dog stops barking.".
+  }
+  Action light_fire(actor: group, site: place) "Light {beacon} for {out} to steer by" {
+    Requires able(actor) and at(actor, site) and at(actor, town) and not lit(beacon) and not rung(bell).
+    Time 1 hour.
+    On success { Assert lit(beacon). }
+    Result "You build it high and dry. It will burn till morning, if somebody feeds it.".
+  }
+
+  Objective a_voice when knows(party, fault) and not rung(bell) and not nightfall() "Give {bell} a voice again before dark: {keeper} knows how.".
+  Milestone m_rung "gave a silent town its bell again" worth 200 when rung(bell).
+
+  // ── Dark ───────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ending voice "The Voice in the Dark" when nightfall() and rung(bell) "At dark {bell} begins. {out} come in on it one after another, the last of them before midnight. {keeper} stands under the bell with one hand on the wall.".
+  Ending fire "By the Fire" when nightfall() and lit(beacon) and not rung(bell) "There is no bell, only {beacon}. Most of {out} come home by it. Not all of them.".
+  Ending dark_night "The Dark" when nightfall() and not rung(bell) and not lit(beacon) "Dark comes and nothing calls. {out} are out all night. In the morning the town counts them, twice.".
+  Goal rung(bell).
+}

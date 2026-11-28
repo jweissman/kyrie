@@ -1,0 +1,219 @@
+{
+ "bellName": {
+  "about": "The Silent Bell's draws by the country's terrain (#terrain): the bell, who it calls home, why it is silent, the light that will do, the gifts of metal and who gives them.",
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the Grandam",
+    "the Tide Bell",
+    "Old Sorrow"
+   ],
+   "hills": [
+    "Long Margery",
+    "the Dusk Bell",
+    "Old Hob"
+   ],
+   "mountain": [
+    "the Pass Bell",
+    "Great Tom",
+    "the Saddle Bell"
+   ],
+   "forest": [
+    "the Forest Bell",
+    "Old Oak",
+    "the Ride Bell"
+   ],
+   "frost": [
+    "the Ice Bell",
+    "the Snow Bell",
+    "Old Rime"
+   ],
+   "desert": [
+    "the Well Bell",
+    "the Night Bell",
+    "Old Thirst"
+   ]
+  }
+ },
+ "bellOut": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the eel-boats",
+    "the punts",
+    "the fowlers"
+   ],
+   "hills": [
+    "the peat-cutters",
+    "the shepherds"
+   ],
+   "mountain": [
+    "the muleteers",
+    "the carriers"
+   ],
+   "forest": [
+    "the charcoal-burners",
+    "the woodcutters"
+   ],
+   "frost": [
+    "the sledges",
+    "the seal-hunters"
+   ],
+   "desert": [
+    "the caravans",
+    "the salt-carriers"
+   ]
+  }
+ },
+ "bellLight": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "a fire on the sea-bank",
+    "a cresset on the gate"
+   ],
+   "hills": [
+    "lamps along the edge",
+    "a fire on the hill"
+   ],
+   "mountain": [
+    "a fire on the saddle",
+    "lamps on the zigzags"
+   ],
+   "forest": [
+    "a fire in the clearing",
+    "torches on the ride"
+   ],
+   "frost": [
+    "a fire on the ice",
+    "lamps on poles"
+   ],
+   "desert": [
+    "a fire on the dune",
+    "a lamp on the well-tower"
+   ]
+  }
+ },
+ "bellFault": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "The bell cracked on the flood tide, and has not rung since.",
+    "Iron got into the last casting, and the bell split on its third stroke."
+   ],
+   "hills": [
+    "The bell cracked with nobody near it. A key was cast into its metal, where the crack began.",
+    "The bell split in a hard frost, rung too soon after the fire."
+   ],
+   "mountain": [
+    "The bell came down in the avalanche, and lies in pieces under the snow-shed.",
+    "Its clapper wore through, and the bell cracked on the next stroke."
+   ],
+   "forest": [
+    "The bell's beam rotted, and it fell and split.",
+    "Lightning struck the bell-cote, and the bell split in the heat."
+   ],
+   "frost": [
+    "The bell cracked in the great cold, rung once too often.",
+    "The bell froze to its stock and split when the ringers pulled."
+   ],
+   "desert": [
+    "Sand got into the bell's casting, and its voice went flat, then went.",
+    "The bell cracked in the heat of noon, struck by a boy for a dare."
+   ]
+  }
+ },
+ "bellGiftA": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "a copper kettle",
+    "a brass pan"
+   ],
+   "hills": [
+    "a brewer's copper",
+    "a brass bed-warmer"
+   ],
+   "mountain": [
+    "a copper cauldron",
+    "a brass mule-bell"
+   ],
+   "forest": [
+    "a copper still",
+    "a brass lantern"
+   ],
+   "frost": [
+    "a copper pot",
+    "a brass harpoon-head"
+   ],
+   "desert": [
+    "a copper ewer",
+    "a brass lamp"
+   ]
+  }
+ },
+ "bellGiftB": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "a pewter plate",
+    "three silver spoons"
+   ],
+   "hills": [
+    "a pewter tankard",
+    "a tin soldier"
+   ],
+   "mountain": [
+    "a pewter flask",
+    "a silver buckle"
+   ],
+   "forest": [
+    "a pewter dish",
+    "a silver thimble"
+   ],
+   "frost": [
+    "a pewter cup",
+    "a silver comb"
+   ],
+   "desert": [
+    "a pewter tray",
+    "a silver anklet"
+   ]
+  }
+ },
+ "bellGiver": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "an eel-wife",
+    "a weir-keeper",
+    "an innkeeper"
+   ],
+   "hills": [
+    "a brewer",
+    "a cutter's widow",
+    "a tinker"
+   ],
+   "mountain": [
+    "a carrier's wife",
+    "an innkeeper",
+    "a smith"
+   ],
+   "forest": [
+    "a charcoal-burner's widow",
+    "a sawyer",
+    "a brewer"
+   ],
+   "frost": [
+    "a hunter's widow",
+    "a net-maker",
+    "a boat-builder"
+   ],
+   "desert": [
+    "a well-keeper",
+    "a salt-wife",
+    "a potter"
+   ]
+  }
+ }
+}

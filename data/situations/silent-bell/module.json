@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "about": "The Silent Bell (OR-2151; doc/adventures/shapes-2026-11-28.md): a town whose bell calls its people home in the dark has lost its voice, and the dark is coming; the bell's keeper knows how to give it a new one. Staged at the town (Stage … of silent-bell at <place> { keeper bound to <person>. }), the keeper bound to one of the world's people; its tables draw the bell, the people out, the fault, the gifts of metal, the light and the givers by the country's terrain. Its authored examples are The Eel Bell (data/adventures/eelbell) and A Voice for Hexworth (data/adventures/hexworth).",
+  "source": "situation.kyr",
+  "rules": ["core"],
+  "globals": ["party"],
+  "imports": ["party", "town", "keeper"],
+  "at": "town",
+  "roles": {
+    "party": { "type": "group" },
+    "town": { "type": "place" },
+    "keeper": { "type": "group" }
+  },
+  "generation": {
+    "type": "silent_bell",
+    "context": { "terrain": "marsh", "ancestry": "human" },
+    "tables": "tables.json",
+    "templates": "templates.json"
+  },
+  "exports": {
+    "voice": "voice",
+    "fire": "fire",
+    "dark": "dark_night",
+    "silent": "fault"
+  }
+}

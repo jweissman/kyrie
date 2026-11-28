@@ -1,0 +1,44 @@
+{
+  "silent_bell": {
+    "__no_id": true,
+    "terrain": "marsh",
+    "ancestry": "human",
+    "name": "A silent bell",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(silent_bell_labels)",
+    "casting": "=gen(silent_bell_casting)"
+  },
+  "silent_bell_labels": {
+    "__no_id": true,
+    "bell": "=lookup(bellName, #terrain)",
+    "out": "=lookup(bellOut, #terrain)",
+    "beacon": "=lookup(bellLight, #terrain)",
+    "fault": "=lookup(bellFault, #terrain)",
+    "gift_a": "=lookup(bellGiftA, #terrain)",
+    "gift_b": "=lookup(bellGiftB, #terrain)"
+  },
+  "silent_bell_casting": {
+    "__no_id": true,
+    "giver_a": "=gen(silent_bell_giver_a)",
+    "giver_b": "=gen(silent_bell_giver_b)"
+  },
+  "silent_bell_giver_a": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:silent_bell_giver_a')",
+    ">raceId": "=#ancestry",
+    ">role": "=lookup(bellGiver, #terrain)"
+  },
+  "silent_bell_giver_b": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:silent_bell_giver_b')",
+    ">raceId": "=#ancestry",
+    ">role": "=lookup(bellGiver, #terrain)"
+  }
+}
