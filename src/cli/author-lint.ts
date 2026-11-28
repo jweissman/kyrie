@@ -5,6 +5,7 @@ import { CampaignLint } from './campaign-lint';
 import { ModuleWriter } from '../lang/module-writer';
 import type { Change, Module, Predicate } from '../lang/module';
 import { LintSource } from './lint-source';
+import { CampaignTick } from '../campaign/campaign-tick';
 
 // What an author would want to know of a campaign and is not told by its play (the Grand Tour's friction X06, X15 and
 // X17): a tame one's own greeting said on arrival, a first place with nothing said of it, a module that gives the
@@ -109,11 +110,14 @@ export class AuthorLint {
   // the heard-anywhere form passed its tests silently, found only by reading the page): each one said, as advice, so
   // that verify can count them. Not the shared rules' (the world's own news), nor the lines told as the book closes
   // (upkeep), which are for wherever the company is; nor one whose condition holds the company somewhere (at, near,
-  // within): "when at(party, square)" is heard in the square (the author's path's Mary, humming at the well).
+  // within): "when at(party, square)" is heard in the square (the author's path's Mary, humming at the well); nor one
+  // that waits on the company itself (what it knows, carries or is with: CampaignTick.waitsOnCompany), said to the
+  // company that did what it answers. What is left is what a story held back would not say where it is not
+  // (PendingPlacements.unfit, OR-1821), and its census.
   static everywhere(lint: CampaignLint) {
     const company = lint.session.campaign.playerActor;
-    for (const r of (lint.module.rules ?? []).filter(x => x.say && !x.place && !x.upkeep && x.id.includes('__')
-      && !this.placed(x.when, company))) {
+    for (const r of (lint.module.rules ?? []).filter(x => x.id.includes('__') && !this.placed(x.when, company)
+      && CampaignTick.heardAnywhere(lint.module, x))) {
       lint.add('advice', 'everywhere', `${r.id} says "${r.say!.slice(0, 50)}${r.say!.length > 50 ? '…' : ''}" `
         + 'wherever the company is: anchor it (at, near, within) if it is not news for everywhere');
     }

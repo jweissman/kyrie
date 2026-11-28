@@ -124,8 +124,8 @@ export class PendingPlacements {
     const acting = new Set(installed.flatMap(m => m.actors));
     return [...campaign.actors.filter(a => acting.has(a.id) && a.goals.length).map(a => `${a.id} acts`),
       ...installed.flatMap(m => m.pressures.map(p => `${p} falls due`)),
-      ...rules.filter(r => own.some(p => r.id.startsWith(p)) && r.say && !r.place)
-        .filter(r => !CampaignTick.waitsOnCompany(campaign.module, r)).map(r => `${r.id} is heard anywhere`)];
+      ...rules.filter(r => own.some(p => r.id.startsWith(p)) && CampaignTick.heardAnywhere(campaign.module, r))
+        .map(r => `${r.id} is heard anywhere`)];
   }
   private static source(p: PendingPlacement, source: BundleSource): BundleSource {
     return p.files ? new OverlayBundleSource(source, p.files) : source;

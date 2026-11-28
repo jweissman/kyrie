@@ -157,14 +157,26 @@ export class CampaignTick {
       this.pass(host, these, true, { happenings: [], began });
     }
   }
-  // Whether a rule waits on the company itself (what it knows, carries or is with, where it is), and so cannot fire
-  // where the company is not: its words said anywhere are said to the company that did what they answer.
+  // Whether a rule waits on the company itself (what it knows, carries or is with, where it is: at, near or within a
+  // place), and so cannot fire where the company is not: its words said anywhere are said to the company that did
+  // what they answer.
   private static readonly company = new Set(['memberOf', 'travelsWith', 'holding', 'carries', 'carried']);
   static waitsOnCompany(module: Module, rule: WorldRule): boolean {
     return KeyedReads.of(module, rule.when).some(k => {
       const { name, at, arg } = KeyedReads.apart(k);
       return at === 0 ? arg === 'party' : this.company.has(name);
-    });
+    }) || this.stands(rule.when);
+  }
+  private static stands(p: Predicate): boolean {
+    if (p.kind === 'and') { return this.stands(p.left) || this.stands(p.right); }
+    return p.kind === 'call' && ['at', 'near', 'within'].includes(p.name) && p.args[0] === 'party';
+  }
+  // Whether a rule's words are heard wherever the company is (OR-1821; horizons-plan.md's invariant 4): it says
+  // something, is anchored nowhere (at, near, within), is not a line told as the book closes (upkeep), and does not
+  // wait on the company. A story held back would not say it where the company is not (PendingPlacements.unfit), and
+  // kyr lint's "advice everywhere" is the census of a module's own (AuthorLint.everywhere).
+  static heardAnywhere(module: Module, rule: WorldRule): boolean {
+    return !!rule.say && !rule.place && !rule.upkeep && !this.waitsOnCompany(module, rule);
   }
   // A spec's look at the world as each watch's rules leave it (test/rule-wakes-watches: the oracle, every rule asked
   // afresh, against the rules a write wakes).
