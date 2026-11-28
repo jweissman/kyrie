@@ -1,7 +1,7 @@
 import { Words } from './words';
 import { Sentences } from './sentences';
 import type { Campaign } from '../campaign/campaign';
-import type { Module, Observation } from '../lang/module';
+import type { Module, Observation, Predicate } from '../lang/module';
 import { ModuleWriter } from '../lang/module-writer';
 import { EntityIndex } from '../lang/index';
 import { ObservationText } from '../lang/observation-text';
@@ -107,18 +107,37 @@ export class GlanceLines {
       && !along.has(this.def(defs, o.id)?.about ?? '') && !read.has(this.def(defs, o.id)?.about ?? ''))
       .map(o => FictionalTime.prose(o.text));
   }
-  // The place's lead line: in the dark, the dark; else its own lasting line before its passing life, the first written.
+  // The place's lead line: in the dark, the dark, unless something here is heard or felt, which is told alone (the
+  // undercroft's first frame had said "It is pitch dark. Without a light…" over the one sentence heard there, three
+  // sentences where the dark is one: OR-2310); else its own lasting line before its passing life, the first written.
   // Come back to, a line never seen here before (the night's, an authored "again") is told whole, and is no change; one
   // seen before is recalled by its first sentence.
   private static sight(screen: Screen, own: Line[], at: { defs: Map<string, Observation>; recall: CompanyRecall;
     back: boolean }): Glance['sight'] {
-    const dark = screen.dark ? screen.observed.find(o => o.id === PlayerView.darkness.id) : undefined;
+    const sensed = own.some(l => this.sensed(at.defs, l.id));
+    const dark = screen.dark && !sensed ? screen.observed.find(o => o.id === PlayerView.darkness.id) : undefined;
+    if (screen.dark && !dark) { return undefined; }
     const line = dark ?? own.find(l => (this.def(at.defs, l.id)?.aspect ?? 'fixture') === 'fixture')
       ?? own.find(l => this.def(at.defs, l.id)?.aspect === 'ambience');
     if (!line) { return undefined; }
     const text = Typography.curl(FictionalTime.prose(line.text));
     const recalled = at.back && !dark && at.recall.saw(line.id);
     return { id: line.id, text: recalled ? this.sentences(text)[0]! : this.trim(text) };
+  }
+  // In the dark, what its author wrote to be heard or felt in the dark here is told alone, not under "It is pitch
+  // dark" (see sight): the place's telling as the narrator keeps it (Narrator.leaf), for every client that draws it
+  // whole. A sound heard whatever the light (a deep's dwellers, heard from the next room) leaves the dark said.
+  static heard<L extends { id: string }>(lines: L[], defs: Map<string, Observation>, dark: boolean): L[] {
+    if (!dark || !lines.some(l => this.sensed(defs, l.id))) { return lines; }
+    return lines.filter(l => l.id !== PlayerView.darkness.id);
+  }
+  private static sensed(defs: Map<string, Observation>, id: string): boolean {
+    const def = this.def(defs, id);
+    return ['sound', 'felt'].includes(def?.aspect ?? '') && !!def && this.benighted(def.when);
+  }
+  // Whether a condition holds only in the dark: benighted(…), required and not denied.
+  private static benighted(p: Predicate): boolean {
+    return p.kind === 'call' ? p.name === 'benighted' : p.kind === 'and' && (this.benighted(p.left) || this.benighted(p.right));
   }
   // At most two sentences and fifty words: two that run longer are one; one sentence is never cut.
   static trim(text: string): string {
