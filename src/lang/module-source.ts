@@ -161,9 +161,23 @@ export class ModuleSource {
   }
   // A file's text with what was declared beside it put back where its lines were (see parted): the file as its writer
   // wrote it, for what reads a file's words (who the country's people are, as they come).
+  // In one pass from the start, each declaration's Kyr in place of its empty lines (put back from the end, each into
+  // the whole text made so far, a country's files had cost some 0.15 s of an s0 start); from the end, as before,
+  // where two declarations' lines overlap (no file parted so: see parted).
   static whole(text: string, source: FileSource | undefined): string {
+    const declared = [...source?.declared ?? []].sort((a, b) => (a.at ?? 0) - (b.at ?? 0)), parts: string[] = [];
+    let from = 0;
+    for (const d of declared) {
+      const at = d.at ?? 0;
+      if (at < from) { return ModuleSource.backward(text, declared); }
+      parts.push(text.slice(from, at), d.kyr, '\n'); from = at + d.kyr.split('\n').length;
+    }
+    parts.push(text.slice(from));
+    return parts.join('');
+  }
+  private static backward(text: string, declared: readonly Declared[]): string {
     let out = text;
-    for (const d of [...source?.declared ?? []].sort((a, b) => (b.at ?? 0) - (a.at ?? 0))) {
+    for (const d of [...declared].sort((a, b) => (b.at ?? 0) - (a.at ?? 0))) {
       const at = d.at ?? 0;
       out = `${out.slice(0, at)}${d.kyr}\n${out.slice(at + d.kyr.split('\n').length)}`;
     }

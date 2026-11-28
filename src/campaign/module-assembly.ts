@@ -310,18 +310,20 @@ export class ModuleAssembly {
           name: creature.context.name ?? creature.id, type: 'member' });
       }
     }
+    // Each feat and ability not declared already, by the ids declared (each had been looked for among every entity
+    // of the joined module, some 0.1 s of an s0 start).
+    const declared = new Set(module.entities.map(e => e.id));
     if (module.kinds.includes('feat')) {
       for (const [id, t] of Object.entries(Traits.table()).filter(([, t]) => t.category === 'feat')) {
-        if (!module.entities.some(e => e.id === id)) { module.entities.push({ id, type: 'feat', name: t.name }); }
+        ModuleAssembly.declare(module, declared, { id, type: 'feat', name: t.name });
       }
     }
     if (module.kinds.includes('ability')) {
-      for (const ability of Content.abilities) {
-        if (!module.entities.some(e => e.id === ability.id)) {
-          module.entities.push({ id: ability.id, type: 'ability', name: ability.name });
-        }
-      }
+      for (const a of Content.abilities) { ModuleAssembly.declare(module, declared, { id: a.id, type: 'ability', name: a.name }); }
     }
+  }
+  private static declare(module: Module, declared: Set<string>, e: Module['entities'][number]) {
+    if (!declared.has(e.id)) { declared.add(e.id); module.entities.push(e); }
   }
   private static validate(actors: CampaignActor[], entities: { id: string; type: string }[],
     schemas: Operator[], definition: CampaignDefinition) {

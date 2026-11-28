@@ -51,6 +51,8 @@ all();
 const drawn = await WorldAssembler.assemble('frozen-c', NodeBundleSource.shared, DrawnWorld.options(party));
 await Creation.warm(drawn.path, drawn.source);
 all();
+// And the shared rules joined again from the parses frozen (ModuleBundle.shared reads each file's parse uncopied).
+rules.clear();
 const third = await PlaySession.start(drawn.path, 'frozen-c', drawn.source);
 for (let i = 0; i < 4; i++) {
   const c = PlayerView.choices(third.campaign).find(x => !/^travel:/.test(x.choice.id));

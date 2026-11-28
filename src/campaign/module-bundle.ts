@@ -180,7 +180,9 @@ export class ModuleBundle {
     const variants = this.rulesets.get(key);
     const known = context.kept(variants);
     if (known) { context.install(known.value.catalog); return known; }
-    const read = context.reading(() => this.merge(context, files.map(f => this.parsed(context, f))));
+    // Each file's parse as kept, uncopied: joining them makes arrays of their own, and writes nothing of any file's
+    // (test/frozen-modules: the parses frozen, the rules joined again from them).
+    const read = context.reading(() => this.merge(context, files.map(f => this.uncopied(context, f))));
     const merged = { value: read.value, reads: context.apart(read.reads, read.value.catalog) };
     if (this.rulesets.size > 8) { this.rulesets.clear(); }
     this.rulesets.set(key, context.keep(variants, merged));

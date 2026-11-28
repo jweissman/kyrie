@@ -32,10 +32,18 @@ export class CreatureStore {
     creature = SkyGifts.borne(Spellcasting.equip(structuredClone(creature)));
     CreatureSchema.validate(creature, this.catalog);
     if (this.records.has(creature.id)) { throw new Error(`Duplicate creature ${creature.id}`); }
-    const existingItems = new Set([...this.records.values()].flatMap(c => (c.state.inventory ?? []).map(i => i.id)));
-    if (creature.state.inventory?.some(i => existingItems.has(i.id))) { throw new Error('Item has multiple owners'); }
+    const owned = this.owned();
+    if (creature.state.inventory?.some(i => owned.has(i.id))) { throw new Error('Item has multiple owners'); }
     this.records.set(creature.id, creature);
+    for (const i of creature.state.inventory ?? []) { owned.add(i.id); }
     this.revision++;
+  }
+  // The ids of the things its creatures hold, made once and added to as each is inserted (each insert had gathered
+  // every record's things again: a world's six hundred creatures, some 0.1 s of an s0 start), made again after a
+  // commit replaces records.
+  private items?: Set<string>;
+  private owned(): Set<string> {
+    return this.items ??= new Set([...this.records.values()].flatMap(c => (c.state.inventory ?? []).map(i => i.id)));
   }
   // A store with these creatures besides. Records are replaced when they change, never changed where they lie, so
   // the two stores can share the ones they both hold.
@@ -109,6 +117,7 @@ export class CreatureStore {
     // projected again (CreatureFacts) for every watch of a journey (OR-145, M22-beta's journey leg).
     const changed = next.filter(c => !Equality.deep(c, this.records.get(c.id)));
     changed.forEach(c => this.records.set(c.id, structuredClone(c)));
+    if (changed.length) { this.items = undefined; }
     if (changed.length) { this.revision++; }
   }
   private static kept(base: Creature['base'], options: { advancement?: boolean }) {
