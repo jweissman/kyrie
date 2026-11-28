@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 
 // Every input answered at once (OR-91; the owner, 18 November: "we really should never have a user input that we don't
 // respond to immediately somehow"), and nothing held (OR-185, 23 November: "No long presses"; a journey had been held
@@ -186,6 +187,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     // A journey set out on from the map (none in a1's first town, whose four lead over the country to the map, OR-159):
     // the map opened, a place further off viewed, and its Travel to pressed once.
     const held = '[data-action="set-out"][data-act^="travel:"]';
+    // The map is earned (OR-1245): the journey half stands on the earned stage, where M raises it.
+    await Rail.earn(page); await Answered.idle(page);
     await page.keyboard.press('m');
     const far = page.locator('[data-action="map-view"][data-choice^="travel:"]:not(:has-text("Enter "))').first();
     if (await far.count()) {
