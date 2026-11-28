@@ -1,44 +1,57 @@
 // A world's stamps: for each relation or measure name, the stamp of the last write to it, globally unique (so views
 // derived from some names can tell whether those names changed between two worlds of one line); and for each name and
 // first argument, the stamp of the last write to a fact or measure of that name whose first argument is that one
-// (OR-1438). A rule held idle on a part that asks of one thing (state(bell, rung), at(party, ?p), patience(boar)) is
-// held to that thing's stamp, not its relation's, which every write of the relation moves: the weather's state, set
-// every few watches, had woken every rule held on any thing's state, and every resident walking about every rule held
-// on where the company is. Shared with the world forked from it until either writes a name (copy-on-write, as World's
-// facts are).
+// (OR-1438); and the same by its second argument (OR-1436). A rule held idle on a part that asks of one thing
+// (state(bell, rung), at(party, ?p), patience(boar)) is held to that thing's stamp, not its relation's, which every
+// write of the relation moves: the weather's state, set every few watches, had woken every rule held on any thing's
+// state, and every resident walking about every rule held on where the company is. One that asks who is at one place
+// (at(?c, green)) is held to the place's stamp as a second argument: the keepers' remarks on coming to a room, some
+// three hundred rules, had each been woken by anyone walking anywhere. These are the keys of KeyedReads, the one
+// vocabulary of what a reading depends on. Shared with the world forked from it until either writes a name
+// (copy-on-write, as World's facts are).
 export class Stamps {
+  // What sets a key's name apart from its argument: a first argument's, a second's.
   static readonly mark = '\u0000';
+  static readonly second = '\u0001';
   private static writes = 0;
   private names = new Map<string, number>();
-  private by = new Map<string, Map<string, number>>();
-  private owned = new Set<string>();
-  // A name's stamp for one first argument, as a key (see stamp).
-  static key(name: string, arg: string): string { return `${name}${Stamps.mark}${arg}`; }
+  // By first argument, and by second.
+  private by: [Map<string, Map<string, number>>, Map<string, Map<string, number>>] = [new Map(), new Map()];
+  private owned: [Set<string>, Set<string>] = [new Set(), new Set()];
+  // A name's stamp for one first argument, as a key (see stamp); or for one second argument.
+  static key(name: string, arg: string, at: 0 | 1 = 0): string {
+    return `${name}${at ? Stamps.second : Stamps.mark}${arg}`;
+  }
   fork(): Stamps {
     const next = new Stamps();
-    next.names = new Map(this.names); next.by = new Map(this.by);
+    next.names = new Map(this.names); next.by = [new Map(this.by[0]), new Map(this.by[1])];
     return next;
   }
-  // A name's stamp, or a name's for one first argument (a key).
+  // A name's stamp, or a name's for one first or second argument (a key).
   stamp(key: string): number {
-    const at = key.indexOf(Stamps.mark);
-    return at < 0 ? this.names.get(key) ?? 0 : this.of(key.slice(0, at), key.slice(at + 1));
+    const first = key.indexOf(Stamps.mark);
+    if (first >= 0) { return this.of(key.slice(0, first), key.slice(first + 1), 0); }
+    const second = key.indexOf(Stamps.second);
+    return second < 0 ? this.names.get(key) ?? 0 : this.of(key.slice(0, second), key.slice(second + 1), 1);
   }
-  // The same, its name and first argument already apart (a reader that asks often: RuleWakes).
-  of(name: string, arg?: string): number {
-    return arg === undefined ? this.names.get(name) ?? 0 : this.by.get(name)?.get(arg) ?? 0;
+  // The same, its name and argument already apart (a reader that asks often: ReadDependents).
+  of(name: string, arg?: string, at: 0 | 1 = 0): number {
+    return arg === undefined ? this.names.get(name) ?? 0 : this.by[at].get(name)?.get(arg) ?? 0;
   }
-  // A write to a name, of a fact or measure whose first argument is arg (and of those it displaces: also).
-  write(name: string, ...args: (string | undefined)[]) {
+  // A write to a name, of a fact or measure with these arguments: its first and its second are stamped.
+  write(name: string, args: readonly string[]) {
     const stamp = ++Stamps.writes;
     this.names.set(name, stamp);
-    for (const arg of args) { if (arg !== undefined) { this.argument(name, arg, stamp); } }
+    if (args[0] !== undefined) { this.argument(name, args[0], stamp, 0); }
+    if (args[1] !== undefined) { this.argument(name, args[1], stamp, 1); }
   }
-  // A write's stamp given to the first arguments of the facts it displaces (by their keys, among a relation's facts).
+  // A write's stamp given to the first and second arguments of the facts it displaces (by their keys, among a
+  // relation's facts): a thing gone from one place to another is gone from the place it left.
   displaced(name: string, facts: ReadonlyMap<string, { args: readonly string[] }>, keys: string[]): string[] {
     for (const k of keys) {
-      const arg = facts.get(k)?.args[0];
-      if (arg !== undefined) { this.argument(name, arg, this.names.get(name)!); }
+      const args = facts.get(k)?.args, stamp = this.names.get(name)!;
+      if (args?.[0] !== undefined) { this.argument(name, args[0], stamp, 0); }
+      if (args?.[1] !== undefined) { this.argument(name, args[1], stamp, 1); }
     }
     return keys;
   }
@@ -52,9 +65,10 @@ export class Stamps {
     const out = [...this.names].filter(([n, s]) => from.names.get(n) !== s).map(([n]) => n);
     return both ? [...new Set([...out, ...[...from.names.keys()].filter(n => !this.names.has(n))])] : out;
   }
-  private argument(name: string, arg: string, stamp: number) {
-    let own = this.by.get(name);
-    if (!this.owned.has(name)) { own = new Map(own ?? []); this.by.set(name, own); this.owned.add(name); }
+  private argument(name: string, arg: string, stamp: number, at: 0 | 1) {
+    const by = this.by[at], owned = this.owned[at];
+    let own = by.get(name);
+    if (!owned.has(name)) { own = new Map(own ?? []); by.set(name, own); owned.add(name); }
     own!.set(arg, stamp);
   }
 }

@@ -11,19 +11,21 @@ import { ModuleWriter } from '../lang/module-writer';
 import { ObservationText } from '../lang/observation-text';
 import { LocalObservations } from './local-observations';
 import { World } from '../lang/world';
-import { ComputedRelations, Reads, Stamps } from '../lang/index';
+import { KeyedReads, Reads } from '../lang/index';
 import { EndingOrder } from '../lang/ending-order';
 import { Journey } from './journey';
 import { Consequences } from './consequences';
 import { RuleWakes } from './rule-wakes';
+import { RuleHolds, type Held } from './rule-holds';
 import type { Call, Change, Module, Operator, Predicate, WorldRule, WorldState } from '../lang/module';
 import type { CampaignDefinition } from './definition';
 import type { CreatureStore } from '../creature-store';
 
 export interface PendingAction { action: string; until: number }
-// What a rule found idle is held to (see CampaignTick.instances): all its condition reads; the names it is held idle
-// by, and their stamps where it was found so; the module it was found idle in.
-interface Idle { reads: string[]; held?: string[]; stamped?: number[]; module?: Module }
+// What a rule found idle is held to (see CampaignTick.instances): all its condition reads, by name; the keys it is held
+// idle by (KeyedReads), and their stamps where it was found so; the part of its condition it is held idle by, where one
+// keeps it from holding alone (RuleHolds); the module it was found idle in.
+interface Idle { reads: string[]; held?: string[]; part?: Predicate; stamped?: number[]; module?: Module }
 export interface TickHost {
   readonly world: World; readonly module: Module; readonly playerActor: string | undefined;
   readonly operators: Operators;
@@ -159,7 +161,10 @@ export class CampaignTick {
   // where the company is not: its words said anywhere are said to the company that did what they answer.
   private static readonly company = new Set(['memberOf', 'travelsWith', 'holding', 'carries', 'carried']);
   static waitsOnCompany(module: Module, rule: WorldRule): boolean {
-    return Reads.keyed(module, rule.when).some(k => k.endsWith(`${Stamps.mark}party`) || this.company.has(k));
+    return KeyedReads.of(module, rule.when).some(k => {
+      const { name, at, arg } = KeyedReads.apart(k);
+      return at === 0 ? arg === 'party' : this.company.has(name);
+    });
   }
   // A spec's look at the world as each watch's rules leave it (test/rule-wakes-watches: the oracle, every rule asked
   // afresh, against the rules a write wakes).
@@ -172,7 +177,7 @@ export class CampaignTick {
     let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
     for (const rule of rules) {
       if (again ? !rule.upkeep && !rule.late : rule.late) { continue; }
-      if (!this.afresh && wakes.sleeps(asleep, rule)) { continue; }
+      if (!this.afresh && wakes.sleeps(asleep, rule)) { this.oracle?.(rule, world, 'asleep'); continue; }
       this.fire(host, rule, happenings, { began });
       if (host.world === world) { continue; }
       world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
@@ -334,57 +339,41 @@ export class CampaignTick {
   private static readonly idle = new WeakMap<WorldRule, Idle>();
   // The oracle (test/rule-wakeups): every rule asked and solved afresh in every pass, nothing held idle.
   static afresh = false;
+  // The oracle beside play (ReadsOracle): told of every rule passed over unsolved, and why (asleep in a pass, nothing
+  // it is held on written, or the part it is held on failing still), to solve it afresh. Unset in play.
+  static oracle?: (rule: WorldRule, world: World, why: 'asleep' | 'unwritten' | 'still') => void;
+  // A rule solved afresh, as an oracle asks (see oracle).
+  static solved(rule: WorldRule, world: World): [Change[], Record<string, string>][] { return this.found(rule, world); }
   static instances(rule: WorldRule, world: World): [Change[], Record<string, string>][] {
     if (this.afresh) { return this.found(rule, world); }
     let idle = this.idle.get(rule);
     if (!idle) { idle = { reads: Reads.names(world.module, [rule.when]) }; this.idle.set(rule, idle); }
-    if (idle.module === world.module && world.agrees(idle.held ?? idle.reads, idle.stamped)) { return []; }
+    if (idle.module === world.module && world.agrees(idle.held ?? idle.reads, idle.stamped)) {
+      this.oracle?.(rule, world, 'unwritten'); return [];
+    }
+    // Woken by what the part it was held on reads: that part asked again first (see RuleHolds.still).
+    const still = idle.module === world.module && idle.part ? RuleHolds.still(idle.part, world) : undefined;
+    if (still) {
+      this.held(rule, idle, world, { reads: still, part: idle.part }); this.oracle?.(rule, world, 'still'); return [];
+    }
     // One with ?variables is first read for a part that keeps it from holding at all, and solved only where none
     // does: of the rules a watch woke, four in five had been solved for every binding only for a part asking of no
     // variable, or a fact of which there is none, to fail them all (AX-10). One with none is asked whole.
-    const open = World.variables(rule.when), blocked = open ? this.stays(rule, world) : undefined;
+    const open = World.variables(rule.when), blocked = open ? RuleHolds.stays(rule, world) : undefined;
     const found = blocked ? [] : this.found(rule, world);
-    idle.held = found.length ? undefined : blocked ?? (open ? undefined : this.stays(rule, world)) ?? idle.reads;
+    const held = found.length ? undefined : blocked ?? (open ? undefined : RuleHolds.stays(rule, world))
+      ?? { reads: RuleHolds.keyed(rule, world.module) };
+    this.held(rule, idle, world, held);
+    return found;
+  }
+  // A rule asked, held idle on these keys (or none: it held), and filed by them where it is (RuleWakes).
+  private static held(rule: WorldRule, idle: Idle, world: World, held: Partial<Held> | undefined) {
+    idle.held = held?.reads; idle.part = held?.part;
     idle.stamped = idle.held && world.stamped(idle.held);
     if (idle.module && idle.module !== world.module) { RuleWakes.of(idle.module).free(rule); }
     idle.module = world.module;
     const wakes = RuleWakes.of(world.module);
-    if (idle.held) { wakes.hold(rule, idle.held, idle.stamped!, world); } else { wakes.free(rule); }
-    return found;
-  }
-  // The names of the part of a rule's condition that keeps it from holding (see idle), read longest ago; none where
-  // no part fails alone. A part fails alone where it asks of no variable and does not hold, or where it asks for a fact
-  // of a relation, of which the world holds none that fits (granted(?c, ?k), nothing yet granted anyone): no binding
-  // of the whole can hold then. A fact compared, or computed (distinct), or a query's, is not read so.
-  private static stays(rule: WorldRule, world: World): string[] | undefined {
-    let best: { reads: string[]; at: number } | undefined;
-    const { closed, atoms } = this.closed(rule);
-    for (const part of [...closed, ...atoms]) {
-      if (closed.includes(part) ? world.test(part) : !this.none(world, part as Call)) { continue; }
-      // Held on what it reads of the one thing it asks of, where it asks of one (Reads.keyed: OR-1438).
-      const reads = Reads.keyed(world.module, part), at = Math.max(0, ...reads.map(n => world.stamp(n)));
-      if (!best || at < best.at) { best = { reads, at }; }
-    }
-    return best?.reads;
-  }
-  // Whether the world holds no fact of a relation that fits a part asking of it with ?variables.
-  private static none(world: World, atom: Call): boolean {
-    return world.relates(atom.name) && !ComputedRelations.has(atom.name) && !!world.solve(atom, {}).next().done;
-  }
-  // A condition's parts joined by and that name no variable anywhere in them (not even one compared: price(?ware) > 1,
-  // which World.variables does not see), each once a rule; and those that ask a fact with ?variables (see stays).
-  private static readonly conjoined = new WeakMap<WorldRule, { closed: Predicate[]; atoms: Predicate[] }>();
-  private static closed(rule: WorldRule): { closed: Predicate[]; atoms: Predicate[] } {
-    let parts = this.conjoined.get(rule);
-    if (!parts) {
-      const all = this.conjuncts(rule.when), open = new Set(all.filter(p => JSON.stringify(p).includes('"?')));
-      parts = { closed: all.filter(p => !open.has(p)), atoms: all.filter(p => p.kind === 'call' && open.has(p)) };
-      this.conjoined.set(rule, parts);
-    }
-    return parts;
-  }
-  private static conjuncts(p: Predicate): Predicate[] {
-    return p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];
+    if (idle.held) { wakes.file(rule, idle.held, idle.stamped!, world); } else { wakes.free(rule); }
   }
   private static found(rule: WorldRule, world: World): [Change[], Record<string, string>][] {
     if (!World.variables(rule.when)) { return world.test(rule.when) ? [[rule.effects, {}]] : []; }

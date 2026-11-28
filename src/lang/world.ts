@@ -320,7 +320,7 @@ export class World {
     this.measuresByName.set(name, own); this.ownedMeasures.add(name);
     return own;
   }
-  // A name's stamp, or a name's for one first argument (Stamps.key).
+  // A name's stamp, or a name's for one first or second argument (Stamps.key: a KeyedRead).
   stamp(name: string): number { return this.stamps.stamp(name); }
   // Its stamps, for a reader that asks often of one thing's (RuleWakes: Stamps.of, Stamps.written).
   get stamping(): Stamps { return this.stamps; }
@@ -345,7 +345,7 @@ export class World {
     // written whole, what it displaces within its list being the list's.
     const held = this.byName.get(change.call.name)?.has(key) ?? false;
     if (change.kind === 'retract' ? !held : held && !relation.exclusive) { return; }
-    this.memoSnapshot = undefined; this.stamps.write(change.call.name, change.call.args[0]);
+    this.memoSnapshot = undefined; this.stamps.write(change.call.name, change.call.args);
     const named = this.named(change.call.name);
     RelationViews.forget(named);
     if (named.delete(key)) { this.sum(key, -1); this.count--; displaced.removed(change.call, key); }
@@ -370,7 +370,7 @@ export class World {
     if (!Number.isSafeInteger(value)) { throw new Error(`Invalid quantity for ${World.format(change.call)}`); }
     if ((this.measuresByName.get(change.call.name)?.get(key)?.value ?? 0) === value) { return; }
     this.memoSnapshot = undefined;
-    this.stamps.write(change.call.name, change.call.args[0]);
+    this.stamps.write(change.call.name, change.call.args);
     const { name } = change.call, named = this.namedMeasures(name), held = named.get(key);
     RelationViews.forget(named);
     if (held) { named.delete(key); this.sum(`${key}=${held.value}`, -1); this.measureCount--; }

@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 // The world's rules woken by what was written, held at every watch (OR-1438): the continuity census's walks (the
 // warrior's golden walk, the mage's cold walk, and eighty steps of the page's lead) each played with every rule asked
 // and solved afresh in every pass (CampaignTick.afresh: no rule held idle), and played as the game plays it, each rule
-// held on what it reads of the one thing it asks of (Reads.keyed), and a pass reading only the names written since.
+// held on what it reads of the one thing it asks of (KeyedReads), and a pass reading only the names written since.
 // After every watch's rules the world holds the same facts and measures both ways, and the same rules fired, in the
 // same order, for the same bindings, with the same changes.
 class Watched {

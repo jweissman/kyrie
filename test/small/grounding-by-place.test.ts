@@ -117,10 +117,12 @@ describe('a move re-grounds only the schemas whose reads it changed', () => {
     expect(checked).toBe(600);
   });
   it('leaves a schema whose reads a move did not change as it was: not grounded again, the same operators', () => {
-    const grounded: string[] = [], of = KeptGroundings.prototype.of;
-    KeptGroundings.prototype.of = function (this: KeptGroundings, ...args: Parameters<KeptGroundings['of']>) {
+    // Each schema's grounding as an actor's groundings take it, kept or asked again (KeptGroundings.take).
+    type Take = (...a: Parameters<KeptGroundings['of']>) => unknown;
+    const grounded: string[] = [], kept = KeptGroundings.prototype as unknown as { take: Take }, take = kept.take;
+    kept.take = function (this: KeptGroundings, ...args: Parameters<KeptGroundings['of']>) {
       const [, schema, , ground] = args;
-      return of.call(this, args[0], schema, args[2], () => { grounded.push(schema.id); return ground(); });
+      return take.call(this, args[0], schema, args[2], () => { grounded.push(schema.id); return ground(); });
     };
     try {
       const operators = new Operators(module), start = new World(module).apply(module.initial);
@@ -148,7 +150,7 @@ describe('a move re-grounds only the schemas whose reads it changed', () => {
       expect(after.length).toBe(1);
       expect(after[0]).toBe(counting[0]!);
       expect(after[0]).toBe(counted[0]!);
-    } finally { KeptGroundings.prototype.of = of; }
+    } finally { kept.take = take; }
   });
   it('asks a schema whose need of the place is unmet only what it asks of the place it moved to', () => {
     const operators = new Operators(module), start = new World(module).apply(module.initial);
