@@ -127,7 +127,7 @@ page's colours and opportunities.)
   - ✓ keeps a boss on its feet past the first round
   - ✓ says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less
   - ✓ says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
-  - ✓ counts a blow missed as one that does not bite (OR-1971: cold round F6, most of the blows missing)
+  - ✓ counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)
   - ✓ says nothing of it where the blows bite (zombies), nor before the third round
   - ✓ does not tell five rats as able to bring down a warrior they cannot bite through
   - ✓ has a band of rats lose heart, and is over sooner for it

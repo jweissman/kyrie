@@ -44,18 +44,23 @@ describe('Conflict › A fight blows cannot win has a turn in it', () => {
       expect(away?.choices[0]?.about).toContain(screen.grind);
     }
   });
-  it('counts a blow missed as one that does not bite (OR-1971: cold round F6, most of the blows missing)', () => {
+  it('counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)', () => {
     const w = warrior(), foes = band('zombie', 2), [z] = foes;
     const round = (turn: number): CombatEvent => ({ type: 'initiative', turn, order: [] });
-    const swing = (turn: number, success: boolean): CombatEvent => ({ type: 'attack', turn, actor: w.id, target: z!.id,
-      die: success ? 15 : 3, need: 10, toHit: 0, armorClass: 10, weapon: 'battleaxe', success, critical: false });
+    // Thrown against a need of 14 (seven in twenty to land), or of 6 (three in four).
+    const swing = (turn: number, success: boolean, need = 14): CombatEvent => ({ type: 'attack', turn, actor: w.id,
+      target: z!.id, die: success ? 15 : 3, need, toHit: 0, armorClass: 10, weapon: 'battleaxe', success, critical: false });
     const bite = (turn: number): CombatEvent => ({ type: 'damage', turn, actor: w.id, target: z!.id, rolled: 1, amount: 1,
       hp: z!.hp, modifiers: { bonus: 0, resistance: 0, reduction: 0 } });
     const rounds = [round(0), round(1), round(2)];
-    expect(FightTurn.grind([...rounds, swing(0, false), swing(1, false), swing(2, true), bite(2)], [w, ...foes]))
+    expect(FightTurn.grind([...rounds, swing(0, false), swing(1, false), swing(1, false), swing(2, true), bite(2)],
+      [w, ...foes]))
       .toBe('Your blows barely bite them, and they keep most of their strength: you could fall back.');
-    expect(FightTurn.grind([...rounds, swing(0, true), bite(0), swing(1, false), swing(2, true), bite(2)],
-      [w, ...foes])).toBeUndefined();
+    expect(FightTurn.grind([...rounds, swing(0, true), bite(0), swing(1, false), swing(1, true), bite(1),
+      swing(2, true), bite(2)], [w, ...foes])).toBeUndefined();
+    // Misses against the odds are ill luck, not the foe: not counted.
+    expect(FightTurn.grind([...rounds, swing(0, false, 6), swing(1, false, 6), swing(1, false, 6), swing(2, false, 6),
+      swing(2, true, 6), bite(2)], [w, ...foes])).toBeUndefined();
   });
   it('says nothing of it where the blows bite (zombies), nor before the third round', () => {
     for (const s of seeds) {
