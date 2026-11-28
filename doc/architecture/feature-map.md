@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 134 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 780 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 288 capabilities; 267 pins (236 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 780 live rows, 260 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -330,6 +330,21 @@ page's colours and opportunities.)
   - direction WD-04 P2: No price follows a country's want: a merchant's stock and prices are by trade, the same wherever…
   - requirement WD-07 P1: Expedition gains open no new way into the world: home ÷ spend 4–5 (sites/economy-now.md); after a…
 
+### Character development, charms and the Book
+
+- **A life from level zero, little trained, to an exceptional figure** · 0 pins · 0 defects · 0 asks
+- **Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions** · 0 pins · 0 defects · 0 asks
+- **Skills as competence, abilities as interventions, perks as exceptional openings** · 0 pins · 0 defects · 0 asks
+- **Combinations of a life's properties that grant perks of their own** · 0 pins · 0 defects · 0 asks
+- **Perks that make possible what was impossible** · 0 pins · 0 defects · 0 asks
+- **Charms with identities and properties of their own, fitted or not** · 0 pins · 0 defects · 0 asks
+- **A charm that gives differently in each slot it fits** · 0 pins · 0 defects · 0 asks
+- **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · 0 pins · 0 defects · 0 asks
+- **Letters, schooling, wealth and standing as different roads to more agency** · 0 pins · 0 defects · 0 asks
+- **Undertakings done that become Deeds, with their skills, perks, recognition and duties** · 0 pins · 0 defects · 0 asks
+- **Epic growth that brings new kinds of identity or power, not bigger numbers** · 0 pins · 0 defects · 0 asks
+- **Every power given traced to its source and its terms** · 0 pins · 0 defects · 0 asks
+
 ## II. World: what there is to meet
 
 ### The land
@@ -511,6 +526,46 @@ page's colours and opportunities.)
   - requirement OR-354 P2: Lore, history and the codex: the capability as its pins hold it (a proper noun met in play is…
   - requirement OR-1201 P2: Explore… as a lottery a few times a day: it spends fatigue and draws a new encounter or…
 
+### Exploration and adventure sites
+
+- **A place searched again, finding more by conditions, skill, gear and time** · 0 pins · 0 defects · 0 asks
+- **Exploration finding places, resources, ways, dangers, dwellers and old evidence** · 0 pins · 0 defects · 0 asks
+- **Maps that tell known, inferred, reported and walked ground apart** · 0 pins · 0 defects · 0 asks
+- **Obstacles that need a plausible means across** · 0 pins · 0 defects · 0 asks
+- **Sites with purposes, use, abandonment, damage and later dwellers** · 0 pins · 0 defects · 0 asks
+- **Rooms holding what their history would leave** · 0 pins · 0 defects · 0 asks
+- **Clues that join places and sources** · 0 pins · 0 defects · 0 asks
+- **Deep places with dwellers, change, renewal and repeated expeditions** · 0 pins · 0 defects · 0 asks
+- **Preparation, light, supplies, wounds and retreat in how exploring goes** · 0 pins · 0 defects · 0 asks
+- **New instruments and skills that make known places new** · 0 pins · 0 defects · 0 asks
+- **Rare ways into older, deeper or other-worldly places** · 0 pins · 0 defects · 0 asks
+
+### History, civilizations, artifacts and cosmology
+
+- **Towns and peoples with histories before the company came** · 0 pins · 0 defects · 0 asks
+- **Histories of founding, migration, war, invention, building, succession, loss and change** · 0 pins · 0 defects · 0 asks
+- **History that leaves evidence in places, things, writings, customs and people** · 0 pins · 0 defects · 0 asks
+- **Myth, official history and what happened that differ, but not at random** · 0 pins · 0 defects · 0 asks
+- **Great things with makers, owners, journeys, claims, losses and finds** · 0 pins · 0 defects · 0 asks
+- **Great things that draw expeditions, thefts, quarrels and alliances of their own** · 0 pins · 0 defects · 0 asks
+- **Peoples with tongues, institutions, arts, rites and ways of making** · 0 pins · 0 defects · 0 asks
+- **Old craft and engineered life whose traces become legible** · 0 pins · 0 defects · 0 asks
+- **Planes and great structures bound consistently to the worlds that meet them** · 0 pins · 0 defects · 0 asks
+- **History that goes on in play, the generated past included** · 0 pins · 0 defects · 0 asks
+
+### Art, music and everyday pleasures
+
+- **Singing, playing, dancing, telling, making art and ordinary play** · 0 pins · 0 defects · 0 asks
+- **Arts with learners, practitioners, occasions, institutions and audiences** · 0 pins · 0 defects · 0 asks
+- **Songs, poems, signs and stories remembered, performed, copied and changed** · 0 pins · 0 defects · 0 asks
+- **Performances recognised and answered by what the hearers know and who they are** · 0 pins · 0 defects · 0 asks
+- **Inns, shrines, feasts, homes and workplaces full of social life** · 0 pins · 0 defects · 0 asks
+- **Pleasures taken without becoming an undertaking or a sale** · 0 pins · 0 defects · 0 asks
+- **Art that keeps the memory of people, places and events** · 0 pins · 0 defects · 0 asks
+- **A tune, a practice or a rite that returns changed in meaning** · 0 pins · 0 defects · 0 asks
+- **Differences between peoples that teach and trade, not only colour** · 0 pins · 0 defects · 0 asks
+- **Ordinary life with worth of its own, apart from danger and loot** · 0 pins · 0 defects · 0 asks
+
 ## III. Simulation: the world going on of itself: its things, land and seasons, living things, bodies, what people know and why they act (the owner's simulation list, 28 November)
 
 ### Consequence
@@ -619,7 +674,133 @@ page's colours and opportunities.)
 - **Trust, affection, rivalry, loyalty, resentment and fear grown by experience** · 0 pins · 0 defects · 0 asks
 - **Strangers, friends, enemies, authorities and dependants met differently** · 0 pins · 0 defects · 0 asks
 - **People who refuse, abandon an undertaking or change their minds, for reasons** · 0 pins · 0 defects · 0 asks
-- **Reputation that is partly local** · 0 pins · 0 defects · 0 asks
+- **Reputation that is local, carried by real sources, and can be wrong** · 0 pins · 0 defects · 0 asks
+- **Relationships that outlive the situations that made them** · 0 pins · 0 defects · 0 asks
+- **People pursuing ordinary and extraordinary aims while the company is elsewhere** · 0 pins · 0 defects · 0 asks
+
+### Speech and social action
+
+- **Asking, telling, persuading, bargaining, deceiving, threatening, inspiring, apologising and promising** · 0 pins · 0 defects · 0 asks
+- **A word said with its proposition, listener, grounds, manner and the resistance it meets** · 0 pins · 0 defects · 0 asks
+- **Listeners who understand only what their tongues, wits and knowledge allow** · 0 pins · 0 defects · 0 asks
+- **Lies and concealment that keep what is said, believed and true apart** · 0 pins · 0 defects · 0 asks
+- **Promises, threats and agreements that leave expectations and obligations** · 0 pins · 0 defects · 0 asks
+- **Topics that come from what is known, never from the world's facts** · 0 pins · 0 defects · 0 asks
+- **Gesture, signs, writing and ritual as ways to speak** · 0 pins · 0 defects · 0 asks
+- **Words that change bonds, chances and what is going on** · 0 pins · 0 defects · 0 asks
+
+### Skills, tools, craft and mechanisms
+
+- **Tools that change what can be done, how well and how fast** · 0 pins · 0 defects · 0 asks
+- **Making that turns declared inputs into outputs, their materials traced** · 0 pins · 0 defects · 0 asks
+- **Workshops with equipment, room, hands and access** · 0 pins · 0 defects · 0 asks
+- **Techniques learnt that open new making and mending** · 0 pins · 0 defects · 0 asks
+- **Things improved, changed, enchanted, grafted or combined, keeping who they are** · 0 pins · 0 defects · 0 asks
+- **Mechanisms whose parts explain what they do** · 0 pins · 0 defects · 0 asks
+- **Locks, springs, gears, counterweights, traps and barriers bound by their physics** · 0 pins · 0 defects · 0 asks
+- **Mechanisms inspected, worked, broken, mended, bypassed or turned to other use** · 0 pins · 0 defects · 0 asks
+- **Instruments with their own controls, without every thing modelled in three dimensions** · 0 pins · 0 defects · 0 asks
+- **A body's and a mind's powers deciding what can be worked** · 0 pins · 0 defects · 0 asks
+- **A skilled hand inventing what no beginner is offered** · 0 pins · 0 defects · 0 asks
+
+### Combat, danger and survival
+
+- **Fighters who see threats imperfectly and act from where they stand, with what they have** · 0 pins · 0 defects · 0 asks
+- **Weapons that differ in reach, handling, harm and fitness against a foe** · 0 pins · 0 defects · 0 asks
+- **Armour that guards its parts of the body or its kinds of harm** · 0 pins · 0 defects · 0 asks
+- **Stance, movement, cover, ground and position that make real differences** · 0 pins · 0 defects · 0 asks
+- **Manoeuvres opened by training, circumstance or an opening seen** · 0 pins · 0 defects · 0 asks
+- **Large and small bodies, with their chances of grappling, reach, evasion and aim** · 0 pins · 0 defects · 0 asks
+- **Morale, fear, wounds, loyalty and the odds as seen, in whether a fight goes on** · 0 pins · 0 defects · 0 asks
+- **Restraint, disarming, surrender, capture, retreat and escape as real choices** · 0 pins · 0 defects · 0 asks
+- **Traps with evidence to find, avoided, disarmed, sprung on purpose or turned** · 0 pins · 0 defects · 0 asks
+- **Defeat with lasting consequence, not a reset** · 0 pins · 0 defects · 0 asks
+- **Great foes that change the field and want an indirect approach** · 0 pins · 0 defects · 0 asks
+- **Danger that stays real: not every challenge scaled to the company** · 0 pins · 0 defects · 0 asks
+
+### Work, production and logistics
+
+- **Hunting, gathering, felling, mining, fishing and other work that takes from the land** · 0 pins · 0 defects · 0 asks
+- **Production by labour, skill, tools, time, place and inputs** · 0 pins · 0 defects · 0 asks
+- **Raw stuff worked through stages before it is of use** · 0 pins · 0 defects · 0 asks
+- **Goods in quantities, stored, spoiled, carried and used up** · 0 pins · 0 defects · 0 asks
+- **Workers with upkeep, needs and their own hours** · 0 pins · 0 defects · 0 asks
+- **Many hands on work beyond one** · 0 pins · 0 defects · 0 asks
+- **Training that costs output now for skill later** · 0 pins · 0 defects · 0 asks
+- **Carrying, roads, beasts, boats and storage setting what trade can do** · 0 pins · 0 defects · 0 asks
+- **An absent worker or a cut road felt by the work that depends on it** · 0 pins · 0 defects · 0 asks
+- **Work scheduled and delegated, not watched every moment** · 0 pins · 0 defects · 0 asks
+
+### Commerce, property and livelihoods
+
+- **Things with keepers, owners and rival claims** · 0 pins · 0 defects · 0 asks
+- **Buying, selling, giving, lending, renting and stealing as different changes of right** · 0 pins · 0 defects · 0 asks
+- **Prices that move with supply, demand, scarcity, quality and circumstance** · 0 pins · 0 defects · 0 asks
+- **Traders with real stock, means, tastes and ways to restock** · 0 pins · 0 defects · 0 asks
+- **Markets, caravans and routes joining the work of different towns** · 0 pins · 0 defects · 0 asks
+- **Knowing prices, shortages and routes as something of worth** · 0 pins · 0 defects · 0 asks
+- **Contracts for payment, delivery, service or repayment to come** · 0 pins · 0 defects · 0 asks
+- **Land, workshops, houses, ships and other holdings got and kept** · 0 pins · 0 defects · 0 asks
+- **A livelihood made, others employed, with profit, loss, obligation and risk** · 0 pins · 0 defects · 0 asks
+- **Fraud, debt, default, generosity and patronage that matter beyond the coin** · 0 pins · 0 defects · 0 asks
+- **Kinds of wealth that support different strategies, not one gold loop** · 0 pins · 0 defects · 0 asks
+
+### Households, companies and institutions
+
+- **People in families, households, parties, companies, orders and guilds** · 0 pins · 0 defects · 0 asks
+- **Groups with identities, members, roles, means and purposes that outlast their people** · 0 pins · 0 defects · 0 asks
+- **Companions given bounded orders, who refuse the unreasonable** · 0 pins · 0 defects · 0 asks
+- **A party that plans manoeuvres and preparations together** · 0 pins · 0 defects · 0 asks
+- **A company setting its people to standing work in different places** · 0 pins · 0 defects · 0 asks
+- **Wages, food, morale, training and trust in whether a group holds** · 0 pins · 0 defects · 0 asks
+- **Shared practice giving what no member has alone** · 0 pins · 0 defects · 0 asks
+- **Groups that own, owe, agree and are known** · 0 pins · 0 defects · 0 asks
+- **Institutions with traditions, procedures, departments and quarrels** · 0 pins · 0 defects · 0 asks
+- **Leadership that sets the scale of what one person can organise** · 0 pins · 0 defects · 0 asks
+- **What a body achieved or failed kept in its history** · 0 pins · 0 defects · 0 asks
+
+### Law, crime and politics
+
+- **Communities with customs, rights, duties, offices and authority** · 0 pins · 0 defects · 0 asks
+- **Status won or lost by birth, service, appointment, purchase, recognition or strife** · 0 pins · 0 defects · 0 asks
+- **Theft and violence known only by evidence and report** · 0 pins · 0 defects · 0 asks
+- **Witnesses who remember faces, names and what happened, imperfectly** · 0 pins · 0 defects · 0 asks
+- **Suspicion leading to searches, investigations, accusations, bounties, arrests and trials** · 0 pins · 0 defects · 0 asks
+- **Justice with degrees of authority, evidence, duty and punishment** · 0 pins · 0 defects · 0 asks
+- **Officials, rivals, criminals and ordinary folk each with their own ends** · 0 pins · 0 defects · 0 asks
+- **Towns and bodies in alliance, rivalry, tribute and claims to land** · 0 pins · 0 defects · 0 asks
+- **Raids, sieges, defence, occupation, parley and surrender between groups** · 0 pins · 0 defects · 0 asks
+- **Changes of rule that change the lives of those under it** · 0 pins · 0 defects · 0 asks
+
+### Religion, magic and transformation
+
+- **Installed domains with their own laws, sources and limits of the uncanny** · 0 pins · 0 defects · 0 asks
+- **Magic learnt, inherited, granted, held in things or got by wonder** · 0 pins · 0 defects · 0 asks
+- **Spells and rites with targets, needs, costs, durations and consequences** · 0 pins · 0 defects · 0 asks
+- **Magic that changes things, bodies, minds, bonds and places** · 0 pins · 0 defects · 0 asks
+- **A changed form that keeps who it is** · 0 pins · 0 defects · 0 asks
+- **Enchantments giving things conditional or lasting properties** · 0 pins · 0 defects · 0 asks
+- **Wards, curses, bindings and haunted places over time** · 0 pins · 0 defects · 0 asks
+- **Summoned and planar comers who keep who and whence they are** · 0 pins · 0 defects · 0 asks
+- **Divination under the same rules of knowing as any inquiry** · 0 pins · 0 defects · 0 asks
+- **Uncanny beings with aims, alliances, homes and history** · 0 pins · 0 defects · 0 asks
+- **Great magic that changes trade, rule, lands and institutions** · 0 pins · 0 defects · 0 asks
+- **Wonders explained and kept by the common machinery of the world** · 0 pins · 0 defects · 0 asks
+
+### Situations, occasions and stories
+
+- **Situations of participants, circumstances, interests, tensions and ways on** · 0 pins · 0 defects · 0 asks
+- **Participants who pursue their aims whether the company acts or not** · 0 pins · 0 defects · 0 asks
+- **Occasions that bring people and circumstance into a meaningful meeting** · 0 pins · 0 defects · 0 asks
+- **Events that change the world and the situations in it** · 0 pins · 0 defects · 0 asks
+- **Undertakings begun by the company, not scripted** · 0 pins · 0 defects · 0 asks
+- **Situations with several causes, rival explanations and many ways to an end** · 0 pins · 0 defects · 0 asks
+- **Intervention by body, word, wealth, wit or magic** · 0 pins · 0 defects · 0 asks
+- **Neglect, delay, retreat and failure as developments in their own right** · 0 pins · 0 defects · 0 asks
+- **Different ends leaving different histories, bonds, conditions and chances** · 0 pins · 0 defects · 0 asks
+- **Stories that keep their participants, stakes, pressures and continuations analysable** · 0 pins · 0 defects · 0 asks
+- **Authored words and events kept specific and tied to the rules** · 0 pins · 0 defects · 0 asks
+- **A story done becoming the stuff of later stories, callings, institutions or Deeds** · 0 pins · 0 defects · 0 asks
 
 ## IV. Experience: how it is met
 
@@ -900,6 +1081,21 @@ page's colours and opportunities.)
   - direction AU-58 P3: A Deem table of sounds and voices (hums, strikes, the words for pitch) so that craft prose is not…
   - direction AU-60 P3: The Eel Bell's own thin parts, as its author lists them, and its place in the world: it plays…
 
+### Generation and coherent worlds
+
+- **Generation that makes material and causal relations, not only random words** · 0 pins · 0 defects · 0 asks
+- **Places whose resources, dwellers, building and troubles come from one history** · 0 pins · 0 defects · 0 asks
+- **People with motives and bonds that matter to what was generated** · 0 pins · 0 defects · 0 asks
+- **Generated stories that play authored patterns with local people, places and facts** · 0 pins · 0 defects · 0 asks
+- **Generated clues pointing to evidence that exists** · 0 pins · 0 defects · 0 asks
+- **Places that are who they were whatever order they are found in** · 0 pins · 0 defects · 0 asks
+- **Lasting histories and beings generated lazily, the world not all in memory** · 0 pins · 0 defects · 0 asks
+- **Generated situations an author can edit and the simulation still runs** · 0 pins · 0 defects · 0 asks
+- **Installed Kyr domains that say what a world holds and what may be done in it** · 0 pins · 0 defects · 0 asks
+- **A world of ships, engines, instruments and crews without Westernesse's fantasy** · 0 pins · 0 defects · 0 asks
+- **Identity, cause, knowledge, change, authority and intent shared across worlds** · 0 pins · 0 defects · 0 asks
+- **Player, author and procedural agent meeting one authoritative fiction** · 0 pins · 0 defects · 0 asks
+
 ## VI. Platform: what it stands on
 
 ### Saves and start-up
@@ -1060,8 +1256,51 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** P2: One metropolis many adventures add to: Dun Rìerdan only an identity; the King's Players builds its own; several adventures interleaved in one region;… · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities neither built nor asked for (60)
+### Capabilities neither built nor asked for (214)
 
+- A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
+- Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
+- Skills as competence, abilities as interventions, perks as exceptional openings (Character development, charms and the Book)
+- Combinations of a life's properties that grant perks of their own (Character development, charms and the Book)
+- Perks that make possible what was impossible (Character development, charms and the Book)
+- Charms with identities and properties of their own, fitted or not (Character development, charms and the Book)
+- A charm that gives differently in each slot it fits (Character development, charms and the Book)
+- The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions (Character development, charms and the Book)
+- Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book)
+- Undertakings done that become Deeds, with their skills, perks, recognition and duties (Character development, charms and the Book)
+- Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book)
+- Every power given traced to its source and its terms (Character development, charms and the Book)
+- A place searched again, finding more by conditions, skill, gear and time (Exploration and adventure sites)
+- Exploration finding places, resources, ways, dangers, dwellers and old evidence (Exploration and adventure sites)
+- Maps that tell known, inferred, reported and walked ground apart (Exploration and adventure sites)
+- Obstacles that need a plausible means across (Exploration and adventure sites)
+- Sites with purposes, use, abandonment, damage and later dwellers (Exploration and adventure sites)
+- Rooms holding what their history would leave (Exploration and adventure sites)
+- Clues that join places and sources (Exploration and adventure sites)
+- Deep places with dwellers, change, renewal and repeated expeditions (Exploration and adventure sites)
+- Preparation, light, supplies, wounds and retreat in how exploring goes (Exploration and adventure sites)
+- New instruments and skills that make known places new (Exploration and adventure sites)
+- Rare ways into older, deeper or other-worldly places (Exploration and adventure sites)
+- Towns and peoples with histories before the company came (History, civilizations, artifacts and cosmology)
+- Histories of founding, migration, war, invention, building, succession, loss and change (History, civilizations, artifacts and cosmology)
+- History that leaves evidence in places, things, writings, customs and people (History, civilizations, artifacts and cosmology)
+- Myth, official history and what happened that differ, but not at random (History, civilizations, artifacts and cosmology)
+- Great things with makers, owners, journeys, claims, losses and finds (History, civilizations, artifacts and cosmology)
+- Great things that draw expeditions, thefts, quarrels and alliances of their own (History, civilizations, artifacts and cosmology)
+- Peoples with tongues, institutions, arts, rites and ways of making (History, civilizations, artifacts and cosmology)
+- Old craft and engineered life whose traces become legible (History, civilizations, artifacts and cosmology)
+- Planes and great structures bound consistently to the worlds that meet them (History, civilizations, artifacts and cosmology)
+- History that goes on in play, the generated past included (History, civilizations, artifacts and cosmology)
+- Singing, playing, dancing, telling, making art and ordinary play (Art, music and everyday pleasures)
+- Arts with learners, practitioners, occasions, institutions and audiences (Art, music and everyday pleasures)
+- Songs, poems, signs and stories remembered, performed, copied and changed (Art, music and everyday pleasures)
+- Performances recognised and answered by what the hearers know and who they are (Art, music and everyday pleasures)
+- Inns, shrines, feasts, homes and workplaces full of social life (Art, music and everyday pleasures)
+- Pleasures taken without becoming an undertaking or a sale (Art, music and everyday pleasures)
+- Art that keeps the memory of people, places and events (Art, music and everyday pleasures)
+- A tune, a practice or a rite that returns changed in meaning (Art, music and everyday pleasures)
+- Differences between peoples that teach and trade, not only colour (Art, music and everyday pleasures)
+- Ordinary life with worth of its own, apart from danger and loot (Art, music and everyday pleasures)
 - Things that keep their identity through movement, ownership, repair and change (Things and their properties)
 - Things measured: mass, size, volume and condition, where they matter (Things and their properties)
 - A body's measures in play: reach, clearance, leverage, carrying, what fits (Things and their properties)
@@ -1121,7 +1360,118 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds)
 - Strangers, friends, enemies, authorities and dependants met differently (People's motives, memory and bonds)
 - People who refuse, abandon an undertaking or change their minds, for reasons (People's motives, memory and bonds)
-- Reputation that is partly local (People's motives, memory and bonds)
+- Reputation that is local, carried by real sources, and can be wrong (People's motives, memory and bonds)
+- Relationships that outlive the situations that made them (People's motives, memory and bonds)
+- People pursuing ordinary and extraordinary aims while the company is elsewhere (People's motives, memory and bonds)
+- Asking, telling, persuading, bargaining, deceiving, threatening, inspiring, apologising and promising (Speech and social action)
+- A word said with its proposition, listener, grounds, manner and the resistance it meets (Speech and social action)
+- Listeners who understand only what their tongues, wits and knowledge allow (Speech and social action)
+- Lies and concealment that keep what is said, believed and true apart (Speech and social action)
+- Promises, threats and agreements that leave expectations and obligations (Speech and social action)
+- Topics that come from what is known, never from the world's facts (Speech and social action)
+- Gesture, signs, writing and ritual as ways to speak (Speech and social action)
+- Words that change bonds, chances and what is going on (Speech and social action)
+- Tools that change what can be done, how well and how fast (Skills, tools, craft and mechanisms)
+- Making that turns declared inputs into outputs, their materials traced (Skills, tools, craft and mechanisms)
+- Workshops with equipment, room, hands and access (Skills, tools, craft and mechanisms)
+- Techniques learnt that open new making and mending (Skills, tools, craft and mechanisms)
+- Things improved, changed, enchanted, grafted or combined, keeping who they are (Skills, tools, craft and mechanisms)
+- Mechanisms whose parts explain what they do (Skills, tools, craft and mechanisms)
+- Locks, springs, gears, counterweights, traps and barriers bound by their physics (Skills, tools, craft and mechanisms)
+- Mechanisms inspected, worked, broken, mended, bypassed or turned to other use (Skills, tools, craft and mechanisms)
+- Instruments with their own controls, without every thing modelled in three dimensions (Skills, tools, craft and mechanisms)
+- A body's and a mind's powers deciding what can be worked (Skills, tools, craft and mechanisms)
+- A skilled hand inventing what no beginner is offered (Skills, tools, craft and mechanisms)
+- Fighters who see threats imperfectly and act from where they stand, with what they have (Combat, danger and survival)
+- Weapons that differ in reach, handling, harm and fitness against a foe (Combat, danger and survival)
+- Armour that guards its parts of the body or its kinds of harm (Combat, danger and survival)
+- Stance, movement, cover, ground and position that make real differences (Combat, danger and survival)
+- Manoeuvres opened by training, circumstance or an opening seen (Combat, danger and survival)
+- Large and small bodies, with their chances of grappling, reach, evasion and aim (Combat, danger and survival)
+- Morale, fear, wounds, loyalty and the odds as seen, in whether a fight goes on (Combat, danger and survival)
+- Restraint, disarming, surrender, capture, retreat and escape as real choices (Combat, danger and survival)
+- Traps with evidence to find, avoided, disarmed, sprung on purpose or turned (Combat, danger and survival)
+- Defeat with lasting consequence, not a reset (Combat, danger and survival)
+- Great foes that change the field and want an indirect approach (Combat, danger and survival)
+- Danger that stays real: not every challenge scaled to the company (Combat, danger and survival)
+- Hunting, gathering, felling, mining, fishing and other work that takes from the land (Work, production and logistics)
+- Production by labour, skill, tools, time, place and inputs (Work, production and logistics)
+- Raw stuff worked through stages before it is of use (Work, production and logistics)
+- Goods in quantities, stored, spoiled, carried and used up (Work, production and logistics)
+- Workers with upkeep, needs and their own hours (Work, production and logistics)
+- Many hands on work beyond one (Work, production and logistics)
+- Training that costs output now for skill later (Work, production and logistics)
+- Carrying, roads, beasts, boats and storage setting what trade can do (Work, production and logistics)
+- An absent worker or a cut road felt by the work that depends on it (Work, production and logistics)
+- Work scheduled and delegated, not watched every moment (Work, production and logistics)
+- Things with keepers, owners and rival claims (Commerce, property and livelihoods)
+- Buying, selling, giving, lending, renting and stealing as different changes of right (Commerce, property and livelihoods)
+- Prices that move with supply, demand, scarcity, quality and circumstance (Commerce, property and livelihoods)
+- Traders with real stock, means, tastes and ways to restock (Commerce, property and livelihoods)
+- Markets, caravans and routes joining the work of different towns (Commerce, property and livelihoods)
+- Knowing prices, shortages and routes as something of worth (Commerce, property and livelihoods)
+- Contracts for payment, delivery, service or repayment to come (Commerce, property and livelihoods)
+- Land, workshops, houses, ships and other holdings got and kept (Commerce, property and livelihoods)
+- A livelihood made, others employed, with profit, loss, obligation and risk (Commerce, property and livelihoods)
+- Fraud, debt, default, generosity and patronage that matter beyond the coin (Commerce, property and livelihoods)
+- Kinds of wealth that support different strategies, not one gold loop (Commerce, property and livelihoods)
+- People in families, households, parties, companies, orders and guilds (Households, companies and institutions)
+- Groups with identities, members, roles, means and purposes that outlast their people (Households, companies and institutions)
+- Companions given bounded orders, who refuse the unreasonable (Households, companies and institutions)
+- A party that plans manoeuvres and preparations together (Households, companies and institutions)
+- A company setting its people to standing work in different places (Households, companies and institutions)
+- Wages, food, morale, training and trust in whether a group holds (Households, companies and institutions)
+- Shared practice giving what no member has alone (Households, companies and institutions)
+- Groups that own, owe, agree and are known (Households, companies and institutions)
+- Institutions with traditions, procedures, departments and quarrels (Households, companies and institutions)
+- Leadership that sets the scale of what one person can organise (Households, companies and institutions)
+- What a body achieved or failed kept in its history (Households, companies and institutions)
+- Communities with customs, rights, duties, offices and authority (Law, crime and politics)
+- Status won or lost by birth, service, appointment, purchase, recognition or strife (Law, crime and politics)
+- Theft and violence known only by evidence and report (Law, crime and politics)
+- Witnesses who remember faces, names and what happened, imperfectly (Law, crime and politics)
+- Suspicion leading to searches, investigations, accusations, bounties, arrests and trials (Law, crime and politics)
+- Justice with degrees of authority, evidence, duty and punishment (Law, crime and politics)
+- Officials, rivals, criminals and ordinary folk each with their own ends (Law, crime and politics)
+- Towns and bodies in alliance, rivalry, tribute and claims to land (Law, crime and politics)
+- Raids, sieges, defence, occupation, parley and surrender between groups (Law, crime and politics)
+- Changes of rule that change the lives of those under it (Law, crime and politics)
+- Installed domains with their own laws, sources and limits of the uncanny (Religion, magic and transformation)
+- Magic learnt, inherited, granted, held in things or got by wonder (Religion, magic and transformation)
+- Spells and rites with targets, needs, costs, durations and consequences (Religion, magic and transformation)
+- Magic that changes things, bodies, minds, bonds and places (Religion, magic and transformation)
+- A changed form that keeps who it is (Religion, magic and transformation)
+- Enchantments giving things conditional or lasting properties (Religion, magic and transformation)
+- Wards, curses, bindings and haunted places over time (Religion, magic and transformation)
+- Summoned and planar comers who keep who and whence they are (Religion, magic and transformation)
+- Divination under the same rules of knowing as any inquiry (Religion, magic and transformation)
+- Uncanny beings with aims, alliances, homes and history (Religion, magic and transformation)
+- Great magic that changes trade, rule, lands and institutions (Religion, magic and transformation)
+- Wonders explained and kept by the common machinery of the world (Religion, magic and transformation)
+- Situations of participants, circumstances, interests, tensions and ways on (Situations, occasions and stories)
+- Participants who pursue their aims whether the company acts or not (Situations, occasions and stories)
+- Occasions that bring people and circumstance into a meaningful meeting (Situations, occasions and stories)
+- Events that change the world and the situations in it (Situations, occasions and stories)
+- Undertakings begun by the company, not scripted (Situations, occasions and stories)
+- Situations with several causes, rival explanations and many ways to an end (Situations, occasions and stories)
+- Intervention by body, word, wealth, wit or magic (Situations, occasions and stories)
+- Neglect, delay, retreat and failure as developments in their own right (Situations, occasions and stories)
+- Different ends leaving different histories, bonds, conditions and chances (Situations, occasions and stories)
+- Stories that keep their participants, stakes, pressures and continuations analysable (Situations, occasions and stories)
+- Authored words and events kept specific and tied to the rules (Situations, occasions and stories)
+- A story done becoming the stuff of later stories, callings, institutions or Deeds (Situations, occasions and stories)
+- Generation that makes material and causal relations, not only random words (Generation and coherent worlds)
+- Places whose resources, dwellers, building and troubles come from one history (Generation and coherent worlds)
+- People with motives and bonds that matter to what was generated (Generation and coherent worlds)
+- Generated stories that play authored patterns with local people, places and facts (Generation and coherent worlds)
+- Generated clues pointing to evidence that exists (Generation and coherent worlds)
+- Places that are who they were whatever order they are found in (Generation and coherent worlds)
+- Lasting histories and beings generated lazily, the world not all in memory (Generation and coherent worlds)
+- Generated situations an author can edit and the simulation still runs (Generation and coherent worlds)
+- Installed Kyr domains that say what a world holds and what may be done in it (Generation and coherent worlds)
+- A world of ships, engines, instruments and crews without Westernesse's fantasy (Generation and coherent worlds)
+- Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
+- Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
 ### Capabilities pinned that no request asks for (1)
 
