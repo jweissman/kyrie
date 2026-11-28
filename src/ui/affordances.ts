@@ -218,8 +218,13 @@ export class Affordances {
     // November: the innkeeper led fifteen times over, each time for another of the lands beyond). Family on the
     // company's own errand as kin, while there is anything new to say to them.
     // Among everything done about them, not only what is said (sitting up with the child stands beside the talk).
+    // While they wait on an answer to what they asked, nothing else is said to them: an answer that moves the aim on is
+    // its step, never a question the talk will not put until it is answered (the woodwright asking what brings the
+    // company up to the woods, the wanderer's gold had been on "Ask about the old woods", and every reply blue:
+    // talked to and left forty times; OR-2036's walk of every origin).
+    const answering = leaves.some(x => x.answer);
     const moving = Attending.all(s.choices).filter(c => c.command && !c.disabled && r.advances?.has(c.command)
-      && !r.done.has(c.command));
+      && !r.done.has(c.command) && (!answering || !!c.answer || !r.speakers.has(c.command)));
     // What brings it about, by what it does (AimAdvances, AimLeads), not a question whose words echo the aim's: every
     // question in the creditor's shop binds the shop (M21's PL-15).
     const serving = moving;

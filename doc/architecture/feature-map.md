@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 288 capabilities; 269 pins (238 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 801 live rows, 270 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 288 capabilities; 270 pins (239 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 802 live rows, 269 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -217,7 +217,7 @@ page's colours and opportunities.)
 
 ### Undertakings
 
-- **Aims and the gold thread** · 18 pins · 24 defects · 19 asks
+- **Aims and the gold thread** · 19 pins · 23 defects · 20 asks
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -225,6 +225,7 @@ page's colours and opportunities.)
   - ✓ waits for the day where only the night stands in its way
   - ✓ goes down by the wheel on the gold alone, never twice in one place under one lead
   - ✓ leads back to the room the way down was seen from, not into a recess not yet seen
+  - ✓ leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
   - ✓ is copied at the stair where it is read, and not offered further in
   - ✓ says of what the makers feared below that it is found on the way down, after the way in
   - ✓ at the gate-well, the pawl found: taking it (cold play 5's 6)
@@ -247,6 +248,7 @@ page's colours and opportunities.)
   - requirement HP-08 P1: HP-01's acceptance walked: after the road scene and one circuit of the square (every place on the…
   - requirement HP-02 P1: Horizons commissioned before they are imagined: the factor gives Icelake, the company's claim, the…
   - requirement OR-2053 P2: The reference loop is not modelled as transitions: nothing tests that each expedition's return…
+  - direction OR-2131 P2: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to…
   - direction OR-469 P3: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - requirement OR-1390 P1: The reference loop is not measured as a loop: no five-expedition transcript classes each command…
@@ -349,13 +351,14 @@ page's colours and opportunities.)
 
 ### The land
 
-- **Countries and regions** · 0 pins · 8 defects · 23 asks
+- **Countries and regions** · 0 pins · 8 defects · 24 asks
   - requirement PV-03 P2: **The Landholder:** acquire a parcel, commission a change, leave, return, find it part of the…
   - direction OR-155 P3: Cards gathered in the world, a collectible game: cards found, won and traded, each granting a…
   - direction OR-156 P3: Charms: permanent improvements made to an object that are not "enchant" or "improve" but grafted…
   - requirement OR-157 P2: Lesser and greater (superb) versions of spells, items and creatures, the SRD's tradition, as one…
   - requirement OR-158 P2: Creatures composed at generation: a table names the base kind and the overlay comes from context…
   - direction OR-2106 P2: The peoples' wheel: twelve folk on the twelve signs (the known peoples, the monstrous, the small…
+  - requirement OR-2107 P3: The SRD peoples' ability modifiers are not the SRD's: the catalog's elf, dwarf, halfling, gnome…
   - requirement OR-210 P2: The ladder under Porthalen for a mage: a first-life elf mage (four hit points) cannot come to the…
   - direction OR-221 P3: The heath's meeting is one option in fifty draws (yarrow), and the wild meetings have no fix by…
   - direction OR-234 P3: In every drawn country the innkeepers' "Tell her you have been to …" (src/world/region-borders.ts…
@@ -1501,7 +1504,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **Passage arranged between cities** (Travel): OR-452
 - **First Aims, nested and optional** (Undertakings): OR-457
 - **Markets and prices** (Trade): CP-07, PV-01, OR-678, OR-1128, OR-1210, OR-1394, OR-1204, OR-1206, OR-1440, OR-1721, BO-12, WD-04, WD-07
-- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-2106, OR-210, OR-221, OR-234, OR-312, OR-640, OR-642, OR-1208, OR-1106, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, WB-01, WB-02, WB-03
+- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-2106, OR-2107, OR-210, OR-221, OR-234, OR-312, OR-640, OR-642, OR-1208, OR-1106, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, WB-01, WB-02, WB-03
 - **Weather, sky and season** (The land): OR-1393, IM-01
 - **The planes** (The land): GT-01, GT-03
 - **Settlements by terrain and scale** (Settlements): OR-450

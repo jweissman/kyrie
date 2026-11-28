@@ -55,6 +55,11 @@
   // life told of the stones in the town, by the shrine-keeper or a letter, had no way there it knew of, and nothing in
   // the town was gold toward them).
   Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  // And the field path up from the town's heart, as the shrine-keeper draws it and the woods' dealer says it ("Go up by
+  // the field path"): told only from the woods' edge on, a life told of the stones anywhere in the town but its heart
+  // had no way there it knew of, and nothing gold led on (OR-2036, the Atlas census: the brothers' errand followed at
+  // the shrine; the lost sister, followed on the road in).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path).
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
   Discovery {t}_wood_hut "A lamp lies under the turf bench in the burners' hut. Scratched in the bench above it is a door drawn shut." {
     Found by searching {t}_wood_burners "Under the turf bench in the hut is a lamp with oil still in it. Scratched into the bench above it are a row of standing stones and a mark like a shut door.".

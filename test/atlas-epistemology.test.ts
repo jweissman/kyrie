@@ -8,7 +8,8 @@ import { AtlasCensus } from '../scripts/atlas-census';
 // which fails on any claim the company has no grounds for, or a question more specific than its grounds. Each
 // indicator drawn on a row or a likeness carries its ground; the world map stays unearned throughout. The mends it
 // holds: OR-2030 (the king-barrow asked by its own name), OR-2031 (the road's toll asked of a traveller unprompted),
-// OR-2032 (the soldier asked about the old forts). The rules themselves, on the kernel: test/small/atlas-grounds.
+// OR-2032 (the soldier asked about the old forts); and OR-2036, the followed aim's gold at every step on to the
+// stair. The rules themselves, on the kernel: test/small/atlas-grounds.
 describe('the Atlas\'s claims in the first act', () => {
   it('are each grounded in what the character perceives, was told, read or remembers, at every step', async () => {
     const w = await AtlasCensus.walk('strict');
@@ -19,5 +20,8 @@ describe('the Atlas\'s claims in the first act', () => {
     // The compact opening keeps the world map unearned, and a life starts with nothing folded behind the diamond.
     expect(w.earned.filter(s => s === 'the_map')).toEqual([]);
     expect(w.diamond.every(d => d.aspects.length === 0)).toBe(true);
+    // OR-2036: from the aim followed (step 5, at the shrine), every step at a place has a row in its gold, toward the
+    // stair, as far as the stair itself; in a talk, nothing need be.
+    expect(w.gold.filter(g => g.step >= 5 && !g.talk && !g.rows.length).map(g => `${g.step} ${g.at}`)).toEqual([]);
   }, 180000);
 });

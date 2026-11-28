@@ -92,7 +92,12 @@ export class ReferenceOrigins {
   private static debt(region: Region, s: Settlement, by: Arrive): OriginBound {
     const owing = 'owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, '
       + 'gold) < owed(loan) and not worthSelling(party) and knows(party, told)';
+    // A life of the town knows the house the woods' trade comes in at, and the way to it: told only of the house by
+    // name, the aim had led nowhere out of the shop, and no way was gold (OR-2036's walk of every origin).
     const out = ['  Entity door: fact "The way down".',
+      '  Entity house: fact "{keeper} buys what comes out of the old woods, at {inn}". Entity indoor: passage "The way in".',
+      '  Initially Assert established(house). Initially Assert knows(party, house).',
+      '  Initially Assert leadsTo(house, inn). Initially Assert leadsVia(house, indoor).',
       `  Objective owing_work when ${owing.replace(' and knows(party, told)', '')} and not knows(party, told)`
       + ' toward keeper "You owe {creditor} {owed(loan)} coin by market day. Whatever pays that comes out of the old woods:'
       + ' ask {keeper} at {inn} about them.".',
@@ -105,8 +110,8 @@ export class ReferenceOrigins {
       lost: (tables.lost as Record<string, string>)[s.trade] ?? 'a cartload of goods' },
     start: { place: `${s.id}_shop` }, imports: { shop: [`region.${s.id}_shop`, 'place'],
       inn: [`region.${s.id}_taproom`, 'place'], keeper: [`region.${s.id}_innkeeper`, 'group'],
-      told: [`region.${s.id}_wood_stones_known`, 'fact'], near: [`region.${s.id}_ud`, 'place'],
-      door: [`region.${s.id}_wood_door`, 'fact'],
+      indoor: [`region.${s.id}_inn_door`, 'passage'], told: [`region.${s.id}_wood_stones_known`, 'fact'],
+      near: [`region.${s.id}_ud`, 'place'], door: [`region.${s.id}_wood_door`, 'fact'],
       creditor: [`region.${s.id}_merchant`, 'group'] } };
   }
   // Come over the hills: the work is heard of at the house of the one who buys what the woods give: it is the woods.

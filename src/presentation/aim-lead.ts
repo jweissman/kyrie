@@ -64,9 +64,19 @@ export class AimLeading {
     if (!this.at(campaign, screen, this.told(campaign, def, named)) && !this.entered(campaign, screen, named)) {
       return unshut ?? within ?? AimMeans.lead(campaign, def, named) ?? { aim, source: 'toward', next: [...named] };
     }
-    return unshut ?? within ?? this.level(campaign, screen, named, aim) ?? this.deeper(campaign, screen, named, aim)
-      ?? AimMeans.lead(campaign, def, named)
+    return unshut ?? within ?? this.level(campaign, screen, named, aim) ?? this.ahead(campaign, screen, named, aim)
+      ?? this.deeper(campaign, screen, named, aim) ?? AimMeans.lead(campaign, def, named)
       ?? { aim, source: 'here', next: [screen.place.id] };
+  }
+  // In a site a place the aim names is come down to from (the old woods, the stair down between their stones), not at
+  // it and not yet been there, with a way known on to it: that way, never the site's rooms not yet seen (OR-2036, the
+  // Atlas census: on the old ride, the stones and the stair below them known, the gold had gone into the burners'
+  // clearing, and there said the woods were still to be explored).
+  private static ahead(campaign: Campaign, screen: Screen, named: Set<string>, aim: string): AimLead | undefined {
+    const recall = CompanyRecall.of(campaign), here = screen.place.id;
+    const unbeen = new Set([...named].filter(id => id !== here && !recall.been(id)));
+    return unbeen.size && KnownWays.way(campaign, here, id => unbeen.has(id))
+      ? { aim, source: 'toward', next: [...unbeen] } : undefined;
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).

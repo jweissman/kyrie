@@ -10,9 +10,10 @@ particular character is justified in seeing it?**
 **Answer: yes, on this sequence, once three claims are mended.** Before the mends, three claims were unjustified. All
 three were blue questions: one named a place by a name only its answer gives (OR-2030), one asked after its own answer
 (OR-2031), and one named a thing the character had never met (OR-2032). After the mends, all 78 claims the sequence
-draws carry a ground, and the strict mode passes over every step (test/atlas-epistemology). One gap remains, and it
-is not an unjustified claim: an absent one. The aim the player follows has grounds for gold from step 5 onward, and
-no row is gold until step 22 (OR-2036).
+draws carry a ground, and the strict mode passes over every step (test/atlas-epistemology). One gap remained, and it
+was not an unjustified claim but an absent one: the aim the player follows had grounds for gold from step 5 onward,
+and no row was gold until step 22 (OR-2036). Mended on matrix-1128: every step at a place from step 5 has a gold row
+on to the stair (the sequence's gold column; held by test/atlas-epistemology).
 
 ## The proving ground
 
@@ -96,7 +97,7 @@ than its grounds.
 | by aspect: knowledge, companionship, exploration, payoff, undertaking, wonder | 42, 17, 10, 5, 3, 1 |
 | folded-lens (diamond) claims | 0: the diamond is dim at all 24 frames |
 
-**Re-read over batch4 (28 November, afternoon).** Finnan's question on the old woods is now asked as "Ask what the old folk say of the old dead under the beeches"; the sequence's tenth step follows it. Over the same 23 steps the census traces 86 claims, every one grounded. The table below is the first reading's.
+**Re-read over batch4 (28 November, afternoon).** Finnan's question on the old woods is now asked as "Ask what the old folk say of the old dead under the beeches"; the sequence's tenth step follows it. Over the same 23 steps the census traces 86 claims, every one grounded. The table below is the first reading's. **Re-read on matrix-1128 (28 November, evening),** with the gold mended (OR-2036): 88 claims, every one grounded, the gold among them from step 5 on; the sequence and the census at the foot of this page are this reading's, the headline and the mends above the first's.
 
 ## Where claims became unjustified, and the mends
 
@@ -135,8 +136,11 @@ than its grounds.
 - **The humming stone (step 22, violet).** Perception, immediate.
 - **Gold (steps 22 and 23).** The aim followed (memory). The way down, the torch at the stair, and the next page
   holding the barrow's mouth.
-- **The absent gold (steps 5 to 21).** The aim was followed at step 5 and its way told at steps 2, 9 and 12, yet no way
-  was gold before the stones. The company had grounds and was shown nothing: the gold's continuity, OR-2036.
+- **The absent gold (steps 5 to 21), mended.** The aim was followed at step 5 and its way told at steps 2, 9 and 12,
+  yet the first reading drew no way gold before the stones. Over batch4 the gold was drawn from the landing on, but
+  not at the shrine (the field path up from the town's heart was no part of the way the stones were told by) and, on
+  the old ride, round by the burners' clearing. Both mended (OR-2036): the walk now keeps each step's gold rows, and
+  every step at a place from step 5 has one, on to the stair.
 
 ## The diamond and its explanation
 
@@ -156,32 +160,32 @@ life earns no lens in act I. Its contact sheets at 1280 and 390 need a full work
 
 ## The sequence
 
-| # | done | at |
-|---|---|---|
-| 0 | set out | the shrine of Lugh |
-| 1 | Talk to Samwise | the shrine of Lugh |
-| 2 | Give the brothers' letter | the shrine of Lugh |
-| 3 | Ask what the matter is in Oakhythe | the shrine of Lugh |
-| 4 | Take your leave | the shrine of Lugh |
-| 5 | The brothers want the old writing | the shrine of Lugh |
-| 6 | To the landing at Oakhythe | the landing at Oakhythe |
-| 7 | To Finnan's house | Finnan's house |
-| 8 | Talk to Finnan | Finnan's house |
-| 9 | Say you are going up to the old stones | Finnan's house |
-| 10 | Ask about the old woods | Finnan's house |
-| 11 | Ask what the matter is in Oakhythe | Finnan's house |
-| 12 | Ask about the old dead under the beeches | Finnan's house |
-| 13 | Take your leave | Finnan's house |
-| 14 | Talk to Thea | Finnan's house |
-| 15 | Ask whether she would come along | Finnan's house |
-| 16 | Ask Thea to join the company | Finnan's house |
-| 17 | Take your leave | Finnan's house |
-| 18 | To the landing at Oakhythe | the landing at Oakhythe |
-| 19 | To Levan's store | Levan's store |
-| 20 | To the edge of the old woods | the edge of the old woods |
-| 21 | To the old ride | the old ride |
-| 22 | To the fallen stones under the beeches | the fallen stones under the beeches |
-| 23 | Down to the stair under the fallen stones | the stair under the fallen stones |
+| # | done | at | gold |
+|---|---|---|---|
+| 0 | set out | the shrine of Lugh | **none** |
+| 1 | Talk to Samwise | the shrine of Lugh | (a talk) |
+| 2 | Give the brothers' letter | the shrine of Lugh | (a talk) |
+| 3 | Ask what the matter is in Oakhythe | the shrine of Lugh | (a talk) |
+| 4 | Take your leave | the shrine of Lugh | **none** |
+| 5 | The brothers want the old writing | the shrine of Lugh | To the landing at Oakhythe |
+| 6 | To the landing at Oakhythe | the landing at Oakhythe | Into the old woods above Oakhythe |
+| 7 | To Finnan's house | Finnan's house | To the landing at Oakhythe |
+| 8 | Talk to Finnan | Finnan's house | (a talk) |
+| 9 | Say you are going up to the old stones | Finnan's house | (a talk) |
+| 10 | Ask what the old folk say of the old dead under the beeches | Finnan's house | (a talk) |
+| 11 | Ask what the matter is in Oakhythe | Finnan's house | (a talk) |
+| 12 | Ask about the old woods | Finnan's house | (a talk) |
+| 13 | Take your leave | Finnan's house | To the landing at Oakhythe |
+| 14 | Talk to Thea | Finnan's house | (a talk) |
+| 15 | Ask whether she would come along | Finnan's house | (a talk) |
+| 16 | Ask Thea to join the company | Finnan's house | (a talk) |
+| 17 | Take your leave | Finnan's house | To the landing at Oakhythe |
+| 18 | To the landing at Oakhythe | the landing at Oakhythe | Into the old woods above Oakhythe |
+| 19 | To Levan's store | Levan's store | To the landing at Oakhythe |
+| 20 | To the edge of the old woods | the edge of the old woods | To the old ride |
+| 21 | To the old ride | the old ride | To the fallen stones under the beeches |
+| 22 | To the fallen stones under the beeches | the fallen stones under the beeches | Down to the stair under the fallen stones |
+| 23 | Down to the stair under the fallen stones | the stair under the fallen stones | Oswy: light a torch; Something else… |
 
 ## The census, every claim drawn (generated by `bun scripts/atlas-census.ts`)
 
@@ -201,60 +205,70 @@ life earns no lens in act I. Its contact sheets at 1280 and 390 need a full work
 | 1 | (likeness) region__s1_priest | exploration | `subject:region__s1_priest` | `region__s1_priest` |  | an aim you hold: The brothers want the old writing at the stair under the fallen stones read and set down: who made the place, or how its makers ended. Their letter is for Samwise, who will show you the way. | memory | latent |
 | 1 | (likeness) region__s1_priest | payoff | `subject:region__s1_priest` | `region__s1_priest` |  | an errand for Samwise: The brothers want the old writing at the stair under the fallen stones read and set down: who made the place, or how its makers ended. Their letter is for Samwise, who will show you the way. | inference | inferred |
 | 1 | (likeness) region__s1_priest | knowledge | `subject:region__s1_priest` | `region__s1_priest` |  | an aim you hold: The brothers want the old writing at the stair under the fallen stones read and set down: who made the place, or how its makers ended. Their letter is for Samwise, who will show you the way. | inference | inferred |
+| 5 | To the landing at Oakhythe | undertaking (gold) | `exit:region__s1_green` | `go(region__s1_shrine_door,region__s1_green)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
+| 5 | To the landing at Oakhythe | exploration (gold) | `exit:region__s1_green` | `go(region__s1_shrine_door,region__s1_green)` |  | a way you see and have not taken | perception | immediate |
+| 6 | Into the old woods above Oakhythe | undertaking (gold) | `exit:region__s1_wood_edge` | `go(region__s1_wood_path,region__s1_wood_edge)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
+| 6 | Into the old woods above Oakhythe | exploration (gold) | `exit:region__s1_wood_edge` | `go(region__s1_wood_path,region__s1_wood_edge)` |  | a way you see and have not taken | perception | immediate |
 | 6 | To Finnan's house | exploration | `exit:region__s1_taproom` | `go(region__s1_inn_door,region__s1_taproom)` |  | a way you see and have not taken | perception | immediate |
 | 6 | To Finnan's house | companionship | `exit:region__s1_taproom` | `go(region__s1_inn_door,region__s1_taproom)` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
+| 7 | To the landing at Oakhythe | undertaking (gold) | `exit:region__s1_green` | `go(region__s1_inn_door,region__s1_green)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
 | 7 | Talk to Thea | companionship | `region__s1_traveller#talk` | `talk_to(region__s1_traveller)` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
-| 7 | Talk to Finnan | knowledge (blue) | `region__s1_innkeeper#talk` | `talk_to(region__s1_innkeeper)` | `region__s1_wood_seen` | seen for yourself | perception | inferred |
+| 7 | Talk to Finnan | knowledge (blue) | `region__s1_innkeeper#talk` | `talk_to(region__s1_innkeeper)` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
 | 7 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
-| 7 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_seen` | seen for yourself | perception | inferred |
+| 7 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
 | 8 | Say you have come for what grows there | knowledge (blue) | `region__s1_wood_why_herbs` | `region__s1_wood_why_herbs` | Finnan | Finnan asked you | testimony | immediate |
-| 8 | Say you are going up to the old stones | knowledge (blue) | `region__s1_wood_why_stones` | `region__s1_wood_why_stones` | Finnan | Finnan asked you | testimony | immediate |
+| 8 | Say you have come for what grows there | knowledge (blue) | `region__s1_wood_why_herbs` | `region__s1_wood_why_herbs` | Finnan | Finnan asked you | testimony | immediate |
 | 8 | Say you are only passing through · an even chance · one try | knowledge (blue) | `region__s1_wood_why_lie` | `region__s1_wood_why_lie` | Finnan | Finnan asked you | testimony | immediate |
-| 8 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_seen` | seen for yourself | perception | inferred |
+| 8 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | Finnan | Finnan asked you | testimony | immediate |
 | 8 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
-| 9 | Something else… | knowledge (blue) | `region__s1_ud_saying` | `focus:page:1` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
-| 9 | Something else… | knowledge (blue) | `region__s1_ud_saying` | `focus:page:1` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
+| 9 | Ask what the old folk say of the old dead under the beeches | knowledge (blue) | `region__s1_ud_saying` | `region__s1_ud_saying` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
+| 9 | Ask what the old folk say of the old dead under the beeches | knowledge (blue) | `region__s1_ud_saying` | `region__s1_ud_saying` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
 | 9 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
 | 9 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
-| 10 | Ask what the old folk say of the old dead under the beeches | knowledge (blue) | `region__s1_ud_saying` | `region__s1_ud_saying` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
-| 10 | Ask what the old folk say of the old dead under the beeches | knowledge (blue) | `region__s1_ud_saying` | `region__s1_ud_saying` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
-| 10 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
 | 10 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
 | 11 | Ask about the old dead under the beeches | knowledge (blue) | `region__s1_ud_rumour` | `region__s1_ud_rumour` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
 | 11 | Ask about the old dead under the beeches | knowledge (blue) | `region__s1_ud_rumour` | `region__s1_ud_rumour` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
-| 11 | Ask what the old folk say of the old dead under the beeches | knowledge (blue) | `region__s1_ud_saying` | `region__s1_ud_saying` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
 | 11 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
 | 11 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
-| 12 | Ask what the old folk say of the old dead under the beeches | knowledge (blue) | `region__s1_ud_saying` | `region__s1_ud_saying` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
-| 12 | Ask what the old folk say of the old dead under the beeches | knowledge (blue) | `region__s1_ud_saying` | `region__s1_ud_saying` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
-| 12 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
+| 12 | Ask about the old dead under the beeches | knowledge (blue) | `region__s1_ud_rumour` | `region__s1_ud_rumour` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
+| 12 | Ask about the old dead under the beeches | knowledge (blue) | `region__s1_ud_rumour` | `region__s1_ud_rumour` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
+| 12 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
 | 12 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
+| 13 | To the landing at Oakhythe | undertaking (gold) | `exit:region__s1_green` | `go(region__s1_inn_door,region__s1_green)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
 | 13 | Talk to Thea | companionship | `region__s1_traveller#talk` | `talk_to(region__s1_traveller)` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
 | 13 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
 | 13 | (likeness) region__s1_innkeeper | exploration | `subject:region__s1_innkeeper` | `region__s1_innkeeper` |  | something to be done here | perception | immediate |
-| 13 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
+| 13 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
 | 14 | Ask whether she would come along | companionship | `region__s1_traveller_brings` | `region__s1_traveller_brings` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
 | 14 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | `arrival__hire` | At the inn at Oakhythe, Thea, a soldier, is looking for work, and would come with you for a few coins and their keep; the inns of Acornwood's other towns have others. | background | latent |
 | 14 | (likeness) region__s1_innkeeper | exploration | `subject:region__s1_innkeeper` | `region__s1_innkeeper` |  | something to be done here | perception | immediate |
-| 14 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
+| 14 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
 | 15 | Ask Thea to join the company | companionship | `recruit(region__s1_traveller)` | `recruit(region__s1_traveller)` | Thea | Thea said they would come | testimony | immediate |
 | 15 | Ask what is on the road | knowledge (blue) | `region__e1_echo` | `region__e1_echo` | Thea | Thea told you what the matter is | testimony | inferred |
 | 15 | Ask what is on the road | knowledge (blue) | `region__e1_echo` | `region__e1_echo` | Thea | Thea told you what the matter is | testimony | inferred |
 | 15 | (likeness) region__s1_traveller | companionship | `subject:region__s1_traveller` | `region__s1_traveller` | Thea | Thea said they would come | testimony | immediate |
 | 15 | (likeness) region__s1_traveller | knowledge | `subject:region__s1_traveller` | `region__s1_traveller` | Thea | Thea told you what the matter is | testimony | inferred |
 | 15 | (likeness) region__s1_innkeeper | exploration | `subject:region__s1_innkeeper` | `region__s1_innkeeper` |  | something to be done here | perception | immediate |
-| 15 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
+| 15 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
 | 16 | Ask what is on the road | knowledge (blue) | `region__e1_echo` | `region__e1_echo` | Thea | Thea told you what the matter is | testimony | inferred |
 | 16 | Ask about soldiering | knowledge (blue) | `region__s1_traveller_knows` | `region__s1_traveller_knows` | Thea | Thea told you what the matter is | testimony | inferred |
 | 16 | (likeness) region__s1_innkeeper | exploration | `subject:region__s1_innkeeper` | `region__s1_innkeeper` |  | something to be done here | perception | immediate |
-| 16 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
+| 16 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
 | 16 | (likeness) region__s1_traveller | knowledge | `subject:region__s1_traveller` | `region__s1_traveller` | Thea | Thea told you what the matter is | testimony | inferred |
+| 17 | To the landing at Oakhythe | undertaking (gold) | `exit:region__s1_green` | `go(region__s1_inn_door,region__s1_green)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
 | 17 | (likeness) region__s1_innkeeper | exploration | `subject:region__s1_innkeeper` | `region__s1_innkeeper` |  | something to be done here | perception | immediate |
-| 17 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_ud_named` | from the brothers' letter | reading | inferred |
+| 17 | (likeness) region__s1_innkeeper | knowledge | `subject:region__s1_innkeeper` | `region__s1_innkeeper` | `region__s1_wood_door` | Samwise told you | testimony | inferred |
 | 17 | (likeness) region__s1_traveller | knowledge | `subject:region__s1_traveller` | `region__s1_traveller` | Thea | Thea told you what the matter is | testimony | inferred |
+| 18 | Into the old woods above Oakhythe | undertaking (gold) | `exit:region__s1_wood_edge` | `go(region__s1_wood_path,region__s1_wood_edge)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
+| 18 | Into the old woods above Oakhythe | exploration (gold) | `exit:region__s1_wood_edge` | `go(region__s1_wood_path,region__s1_wood_edge)` |  | a way you see and have not taken | perception | immediate |
 | 18 | (likeness) region__s1_traveller | knowledge | `subject:region__s1_traveller` | `region__s1_traveller` | Thea | Thea told you what the matter is | testimony | inferred |
+| 19 | To the landing at Oakhythe | undertaking (gold) | `exit:region__s1_green` | `go(region__s1_shop_door,region__s1_green)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
 | 19 | (likeness) region__s1_traveller | knowledge | `subject:region__s1_traveller` | `region__s1_traveller` | Thea | Thea told you what the matter is | testimony | inferred |
+| 20 | To the old ride | undertaking (gold) | `exit:region__s1_wood_ride` | `go(region__s1_wood_into,region__s1_wood_ride)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
+| 20 | To the old ride | exploration (gold) | `exit:region__s1_wood_ride` | `go(region__s1_wood_into,region__s1_wood_ride)` |  | further in, not yet gone | perception | immediate |
 | 20 | (likeness) region__s1_traveller | knowledge | `subject:region__s1_traveller` | `region__s1_traveller` | Thea | Thea told you what the matter is | testimony | inferred |
+| 21 | To the fallen stones under the beeches | undertaking (gold) | `exit:region__s1_wood_stones` | `go(region__s1_wood_slope,region__s1_wood_stones)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
+| 21 | To the fallen stones under the beeches | exploration (gold) | `exit:region__s1_wood_stones` | `go(region__s1_wood_slope,region__s1_wood_stones)` |  | further in, not yet gone | perception | immediate |
 | 21 | (likeness) region__s1_traveller | knowledge | `subject:region__s1_traveller` | `region__s1_traveller` | Thea | Thea told you what the matter is | testimony | inferred |
 | 22 | Down to the stair under the fallen stones | undertaking (gold) | `exit:region__s1_ud` | `go(region__s1_wood_down,region__s1_ud)` |  | your aim: The brothers want the old writing at the stair under the fallen stones read and set down. Find what is written there of who made the place, or how its makers ended. | memory | immediate |
 | 22 | Down to the stair under the fallen stones | companionship (gold) | `exit:region__s1_ud` | `go(region__s1_wood_down,region__s1_ud)` |  | perhaps someone that way who might go with you | perception | uncertain |

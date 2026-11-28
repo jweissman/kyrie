@@ -26,6 +26,9 @@ export interface Walked {
   // Every surface the company had earned at any step (Screen.surfaces): the compact opening earns no map.
   earned: string[];
   played: { step: number; did: string; at: string }[];
+  // Each step's rows drawn in the aim's gold, and whether the step was in a talk (OR-2036: from the aim followed, each
+  // step at the place has a gold row toward the stair).
+  gold: { step: number; at: string; talk: boolean; rows: string[] }[];
 }
 export class AtlasCensus {
   static readonly seed = 's0';
@@ -41,7 +44,7 @@ export class AtlasCensus {
     'To the old ride', 'To the fallen stones under the beeches', 'Down to the stair under the fallen stones'];
   static async walk(mode: GroundsMode, steps = this.steps): Promise<Walked> {
     const was = Grounds.mode;
-    const out: Walked = { traced: [], unjustified: [], diamond: [], steps: 0, earned: [], played: [] };
+    const out: Walked = { traced: [], unjustified: [], diamond: [], steps: 0, earned: [], played: [], gold: [] };
     Grounds.mode = mode;
     try {
       const host = new EngineHost(() => undefined);
@@ -72,6 +75,8 @@ export class AtlasCensus {
   private static read(f: Frame, step: number, did: string, out: Walked): void {
     const g = f.leaf.glance, at = f.screen.place.name, { rows, marks } = this.rows(f);
     out.played.push({ step, did, at });
+    out.gold.push({ step, at, talk: !!f.question?.talk,
+      rows: rows.filter(r => Fold.mark(marks[r.id] ?? [], true)?.tone === 'gold').map(r => r.label) });
     for (const r of rows) {
       const mark = Fold.mark(marks[r.id] ?? [], true);
       for (const w of mark?.witnesses ?? []) {
@@ -110,8 +115,9 @@ export class AtlasCensus {
   }
   // The sequence as played: each step, what was done and where the company came.
   static walked(w: Walked): string[] {
-    return ['| # | done | at |', '|---|---|---|',
-      ...w.played.map(t => `| ${t.step} | ${t.did} | ${t.at} |`)];
+    const gold = new Map(w.gold.map(g => [g.step, g.rows.join('; ') || (g.talk ? '(a talk)' : '**none**')]));
+    return ['| # | done | at | gold |', '|---|---|---|---|',
+      ...w.played.map(t => `| ${t.step} | ${t.did} | ${t.at} | ${AtlasCensus.cell(gold.get(t.step))} |`)];
   }
   static async main(args: string[]): Promise<number> {
     // --more "a" "b": steps played after the sequence (to find the next of it).

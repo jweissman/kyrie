@@ -1,0 +1,73 @@
+import { EngineHost } from '../../web/engine/engine-host';
+import { Fold } from '../../src/presentation/fold';
+import { Creation } from '../../web/engine/creation';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import type { Frame } from '../../src/creation/protocol';
+import type { Choice } from '../../src/ui/choice-list';
+
+// A player who follows the gold and nothing else (the owner, 28 November, afternoon: "I still feel like I'm wandering
+// and can't find a dungeon"; OR-2036, OR-2130): a life begun as the page's creation begins one, by the origin chosen,
+// on the page's own host, then at every frame the one row of the question drawn in the aim's gold (at the place, in a
+// talk, or inside a thing's opener drawn gold); where none is, the aim to take up (the page's "take it up as your aim"
+// row, the player's own choice: nothing is followed for them); and in a talk that has nothing gold, leaving it. No row
+// is ever chosen for its words. Each act is logged, and where nothing leads on, what the page drew there.
+export interface Followed { origin: string; reached: boolean; acts: number; log: string[]; stopped?: string }
+export class GoldFollower {
+  static readonly most = 30;
+  // The origins the creation page offers on a seed, as it offers them.
+  static async offered(seed: string): Promise<string[]> {
+    const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
+    return (setting.origins ?? []).map(o => o.id);
+  }
+  // Whether the company stands on the stair under the fallen stones, the deep's mouth (RegionWoods).
+  static stair(f: Frame): boolean { return /_ud$/.test(f.screen.place.id); }
+  static async walk(seed: string, origin: string, most = this.most): Promise<Followed> {
+    const host = new EngineHost(() => undefined), log: string[] = [], seen = new Map<string, number>();
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed, origin,
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    for (let acts = 0; acts <= most; acts++) {
+      if (this.stair(f)) { return { origin, reached: true, acts, log }; }
+      const pick = this.pick(f);
+      if (!pick || acts === most) {
+        const stopped = `at ${f.screen.place.name}: ${this.drawn(f)}`;
+        return { origin, reached: false, acts, log, stopped };
+      }
+      // The same row at the same place a third time: the gold has led round (OR-417), and nothing leads on.
+      const key = `${f.screen.place.id}|${pick.command}`, n = (seen.get(key) ?? 0) + 1;
+      seen.set(key, n);
+      if (n > 2) {
+        return { origin, reached: false, acts, log, stopped: `led round at ${f.screen.place.name}: ${pick.label}` };
+      }
+      log.push(`${acts + 1}. ${f.screen.place.name}${f.question?.talk ? ' (talk)' : ''}: ${pick.label}`);
+      const c = pick.command!;
+      f = await host.handle(c.startsWith('travel:') ? { kind: 'travel', destination: c.slice(7) }
+        : { kind: 'perform', command: c }) as Frame;
+    }
+    return { origin, reached: false, acts: most, log };
+  }
+  // The rows the question draws, each with the tone of its mark, an opener's rows as the menu holds them.
+  static rows(f: Frame): { row: Choice; tone?: string }[] {
+    const q = f.question, talk = q?.talk, rows = talk ? talk.rows : q?.place?.rows ?? [];
+    const marks = talk ? talk.marks : q?.place?.marks ?? {};
+    // An opener's rows as the menu holds them: in its sections and the scene's subjects (a thing to look at).
+    const all = [...f.menu.choices, ...f.menu.sections.flatMap(x => x.choices),
+      ...f.menu.scene.subjects.flatMap(x => x.choices)];
+    const full = new Map(this.flat(all).filter(c => c.children?.length || c.command).map(c => [c.id, c]));
+    return this.flat(rows).map(r => ({ row: full.get(r.id) ?? r, tone: Fold.mark(marks[r.id] ?? [], true)?.tone }));
+  }
+  private static pick(f: Frame): Choice | undefined {
+    const rows = this.rows(f), gold = rows.filter(x => x.tone === 'gold');
+    const act = gold.find(x => x.row.command && !x.row.command.startsWith('focus:'))?.row;
+    const opener = gold.find(x => !x.row.command && x.row.children?.length)?.row;
+    const inside = opener ? this.flat(opener.children!).filter(c => c.command) : [];
+    const within = inside.find(c => Fold.mark(f.menu.marks.within[c.id] ?? [], true)?.tone === 'gold') ?? inside[0];
+    const page = gold.find(x => x.row.command?.startsWith('focus:'))?.row;
+    const follow = rows.find(x => x.row.command?.startsWith('follow:'))?.row;
+    const leave = f.question?.talk ? rows.find(x => /^take_leave\(/.test(x.row.command ?? ''))?.row : undefined;
+    return act ?? within ?? page ?? follow ?? leave;
+  }
+  private static drawn(f: Frame): string {
+    return this.rows(f).map(x => `${x.row.label}${x.tone ? ` (${x.tone})` : ''}`).join(' | ');
+  }
+  private static flat(cs: readonly Choice[]): Choice[] { return cs.flatMap(c => [c, ...this.flat(c.children ?? [])]); }
+}

@@ -85,10 +85,8 @@ export class AimContinuity {
     if (gold && back && AimLeading.lies(campaign, screen)) {
       return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) });
     }
-    const weighed = !!gold && !!back && !['route', 'toward', 'means'].includes(lead.source);
-    const on = weighed ? this.acting(campaign, screen, lead, eligible) : [];
-    const off = weighed && (on.length > 0 || !!back.visited) && !on.some(c => c.choice === gold.choice)
-      && !this.sought(campaign, screen, back.destination.id, lead.aim);
+    const off = this.astray(campaign, screen, { lead, gold, back, eligible })
+      || this.aside(campaign, screen, { lead, gold, back, eligible });
     if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
     if (gold) { return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) }); }
     // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its rooms exploration.
@@ -237,6 +235,28 @@ export class AimContinuity {
   private static retry(campaign: Campaign, cands: Candidate[]): Candidate | undefined {
     const last = campaign.history.at(-1);
     return last?.result === 'failure' ? cands.find(c => !c.barred && c.command === last.action) : undefined;
+  }
+  // Whether the glance's gold goes off the lead's way: back to a place been to, or where another way here goes on it.
+  private static aside(campaign: Campaign, screen: Screen,
+    at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {
+    const { lead, gold, back, eligible } = at;
+    if (!gold || !back || ['route', 'toward', 'means'].includes(lead.source)) { return false; }
+    const on = this.acting(campaign, screen, lead, eligible);
+    return (on.length > 0 || !!back.visited) && !on.some(c => c.choice === gold.choice)
+      && !this.sought(campaign, screen, back.destination.id, lead.aim);
+  }
+  // A way toward the aim's place gilded by the glance's own reading that is not the first leg of the way the company
+  // knows there, where that leg is offered here: the known way's, by the ways themselves (OR-2036, the Atlas census: on
+  // the old ride, the stair known by the slope up to the stones, the gold had gone round by the burners' clearing).
+  private static astray(campaign: Campaign, screen: Screen,
+    at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {
+    const { lead, back, eligible } = at;
+    // Only a way gilded as toward the aim's place: never one led for what the step needs (the chandler's, for a light).
+    if (lead.source !== 'toward' || !back || at.gold?.why !== 'toward') { return false; }
+    const first = KnownWays.first(campaign, screen.place.id, id => lead.next.includes(id), { able: true });
+    if (!first || first === back.destination.id) { return false; }
+    const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
+    return eligible.some(c => !!c.exit && ways.get(c.exit) === first);
   }
   // What stands, where nothing offered acts on the step.
   private static frontier(campaign: Campaign, lead: AimLead, tried: boolean): string {

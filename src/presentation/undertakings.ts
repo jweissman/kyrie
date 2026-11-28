@@ -270,8 +270,12 @@ export class Undertakings {
       // cleared, the nest down their run, beside the old ways onward: the owner's play of 11 November had fallen back
       // from the rats, chosen, to the errand, and no way was gold).
       const part = arisen.filter(o => this.part(o.id, followed));
+      // Or, where the same command gave rise to aims of other stories as well, the company's own errand of its story
+      // alone: the brothers' letter given, the errand's next part had arisen with the woods' own aim to go down, and
+      // nothing was followed on, so that no way out of the shrine was gold (OR-2036, the Atlas census).
+      const same = arisen.filter(o => this.errand(campaign, o) && this.story(o.id) === this.story(followed));
       const lone = arisen.length === 1 && (this.errand(campaign, arisen[0]!)
-        || this.story(arisen[0]!.id) === this.story(followed)) ? arisen[0] : undefined;
+        || this.story(arisen[0]!.id) === this.story(followed)) ? arisen[0] : same.length === 1 ? same[0] : undefined;
       const next = part.length === 1 ? part[0] : lone, aside = (kept?.aside ?? []).filter(a => now.has(a));
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
