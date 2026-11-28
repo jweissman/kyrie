@@ -5,7 +5,10 @@
 // word for word, the rows it leads with and the rest, by their ids. Moves come one per line on stdin, as
 // scripts/cold-play.sh feeds `bin/kyrie run`: {"act":"<id>"} (in a fight, "fight:auto" lets the company fight its
 // turn), {"follow":"<aim>"}, {"look":true}.
-//   bun scripts/cold-play/page-runner.ts <url> [query]   e.g. https://jweissman.github.io/kyrie/mono.html ?world=iscoed
+//   bun scripts/cold-play/page-runner.ts <url> [query] [--creation [seed]] [--origin <id>]
+//     e.g. https://jweissman.github.io/kyrie/mono.html ?world=iscoed
+// --creation: the life made through the creation page's own rows, each drawn by the seed (the query's world, else
+// "cold"), not "A new life, at once"; --origin <id>: so made, beginning in that reason (the page's ?origin=).
 import { chromium, type Page } from 'playwright-core';
 import { createInterface } from 'node:readline';
 import { MonoDriver, type ChoiceShape } from '../../test/support/mono-driver';
@@ -68,7 +71,63 @@ export class PageRunner {
   private static out(o: Record<string, unknown>, errors: string[]): void {
     process.stdout.write(`${JSON.stringify({ ...o, ...errors.length ? { pageErrors: errors.splice(0) } : {} })}\n`);
   }
-  static async main(url: string, query: string): Promise<void> {
+  // A life made through the creation page, as a player makes it (OR-1972: "A new life, at once" always begins the one
+  // reason, the brothers' errand, so a life begun otherwise was never played cold): Create a character, then at each
+  // step one of the page's own rows, drawn by the seed (a step of many, its last row once a press leaves the page
+  // where it was), and at the last, setting out.
+  static async create(page: Page, seed: string): Promise<string[]> {
+    const draw = PageRunner.draw(seed), chose: string[] = [];
+    if (await page.$('[data-action="build"]')) { await page.click('[data-action="build"]'); }
+    for (let i = 0; i < PageRunner.steps; i++) {
+      await page.waitForSelector('[data-mode="create"] [data-option]', { timeout: 180000 });
+      const at = await page.getAttribute('[data-mode="create"]', 'data-page') ?? '';
+      if (at === 'go') { chose.push('go:set-out'); await page.click('[data-option="set-out"]'); return chose; }
+      const rows = await page.locator('[data-mode="create"] [data-option]:not(:disabled)').evaluateAll(ns => ns
+        .filter(n => (n as HTMLElement).checkVisibility()).map(n => n.getAttribute('data-option')!));
+      if (!rows.length) { break; }
+      const pick = rows[Math.floor(PageRunner.next(draw) * rows.length)]!;
+      chose.push(`${at}:${pick}`);
+      await page.click(`[data-mode="create"] [data-option="${pick}"]`);
+      // A step of many keeps its page at a press: its last row goes on.
+      if (!await PageRunner.left(page, at)) {
+        await page.click(`[data-mode="create"] [data-option="${rows.at(-1)!}"]`);
+        await PageRunner.left(page, at);
+      }
+    }
+    throw new Error(`creation did not set out: ${chose.join(' ')}`);
+  }
+  static readonly steps = 40;
+  // Whether the page has gone on from a step (its data-page changed, or play begun), within a few seconds.
+  private static async left(page: Page, at: string): Promise<boolean> {
+    return page.waitForFunction(was => {
+      const c = document.querySelector('[data-mode="create"]');
+      return !c || c.getAttribute('data-page') !== was;
+    }, at, { timeout: 4000 }).then(() => true, () => false);
+  }
+  // A draw in [0, 1) by a seed (mulberry32 of its hash), so that one seed makes one life again: its state, then each
+  // draw from it.
+  static draw(seed: string): { a: number } {
+    return { a: [...seed].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0, 7) };
+  }
+  static next(state: { a: number }): number {
+    state.a = (state.a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(state.a ^ (state.a >>> 15), 1 | state.a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  // The address and what the runner is asked to begin by: --creation [seed], --origin <id> (see the head).
+  static args(argv: string[]): { url: string; query: string; creation?: string } {
+    const origin = argv.indexOf('--origin'), made = argv.indexOf('--creation');
+    const named = origin >= 0 ? argv[origin + 1] : undefined;
+    const seeded = made >= 0 && !!argv[made + 1] && !argv[made + 1]!.startsWith('-');
+    const taken = new Set([...origin >= 0 ? [origin, origin + 1] : [], ...made >= 0 ? [made] : [],
+      ...seeded ? [made + 1] : []]);
+    const [url = '', given = ''] = argv.filter((_, i) => !taken.has(i));
+    const query = named ? `${given || '?'}${given.length > 1 ? '&' : ''}origin=${encodeURIComponent(named)}` : given;
+    const seed = seeded ? argv[made + 1]! : new URLSearchParams(given).get('world') ?? 'cold';
+    return { url, query, ...made >= 0 || named ? { creation: seed } : {} };
+  }
+  static async main(url: string, query: string, creation?: string): Promise<void> {
     const path = process.env.KYRIE_CHROMIUM;
     const browser = await chromium.launch(path ? { executablePath: path } : {});
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
@@ -78,22 +137,30 @@ export class PageRunner {
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(`${url}${query}`);
     // A new visit opens on the title: New Game first, as a player begins (the title's own first row, OR-1683); then a
-    // new life at once, the stock opening (the runner hands the player no creation's steps yet: the round says so).
-    await page.waitForSelector('[data-mode="create"], [data-action="begin"]', { timeout: 180000 });
+    // new life at once, the stock opening, or, asked (--creation, --origin), a life made through creation's rows.
+    // A life made in a country the address names waits for that country's creation page: New Game pressed on the
+    // title as it comes up draws a country of its own (three lives asked of ?world=s0 had begun in three others).
+    const named = creation !== undefined && new URLSearchParams(query).has('world');
+    await page.waitForSelector(named ? '[data-mode="create"]' : '[data-mode="create"], [data-action="begin"]',
+      { timeout: 180000 });
     if (await page.$('[data-action="begin"]')) {
       await page.click('[data-action="begin"]');
       await page.waitForSelector('[data-action="set-out-now"], [data-mode="create"]', { timeout: 180000 });
     }
-    if (await page.$('[data-action="set-out-now"]')) { await page.click('[data-action="set-out-now"]'); } else {
-      await page.click('[data-action="start"]');
-    }
+    const made = creation === undefined ? undefined : await PageRunner.create(page, creation);
+    if (made) { /* made through creation, row by row */ } else if (await page.$('[data-action="set-out-now"]')) {
+      await page.click('[data-action="set-out-now"]');
+    } else { await page.click('[data-action="start"]'); }
     await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
     const r = new PageRunner(page, new MonoDriver(page));
-    PageRunner.out(await r.said(), errors);
+    PageRunner.out({ ...await r.said(), ...made ? { made } : {} }, errors);
     for await (const line of createInterface({ input: process.stdin })) {
       if (line.trim()) { PageRunner.out(await r.move(line), errors); }
     }
     await browser.close();
   }
 }
-if (import.meta.main) { await PageRunner.main(process.argv[2]!, process.argv[3] ?? ''); }
+if (import.meta.main) {
+  const a = PageRunner.args(process.argv.slice(2));
+  await PageRunner.main(a.url, a.query, a.creation);
+}

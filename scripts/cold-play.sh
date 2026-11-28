@@ -11,15 +11,18 @@
 # --kind '<disposition>': the player's kind as doc/cold-play/regimen.md names them (default the careful reader).
 # --page <url> [--query '?world=iscoed']: on the deployed page in one headless Chromium (scripts/cold-play/page-runner.ts,
 #   OB-05), not the runner on a revision built here; the browser's libraries as the host needs them (LD_LIBRARY_PATH).
+#   With --creation <seed> the life is made through the creation page's own rows, drawn by the seed, and with
+#   --origin <id> made so in that reason (OR-1972: "A new life, at once" always begins the brothers' errand).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; repo="$(cd "$here/.." && pwd)"; kit="$here/cold-play"
-n=""; world=""; as=""; rev="origin/main"; agent="none"; turns=120; dir=""; stop=""; page=""; query=""; kind="a careful reader: you read everything, and follow what the world suggests"
+made=""; n=""; world=""; as=""; rev="origin/main"; agent="none"; turns=120; dir=""; stop=""; page=""; query=""; kind="a careful reader: you read everything, and follow what the world suggests"
 while [ $# -gt 0 ]; do
   case "$1" in
     --n) n="$2"; shift 2 ;; --world) world="$2"; shift 2 ;; --as) as="$2"; shift 2 ;; --rev) rev="$2"; shift 2 ;;
     --agent) agent="$2"; shift 2 ;; --turns) turns="$2"; shift 2 ;; --dir) dir="$2"; shift 2 ;;
     --stop) stop="$2"; shift 2 ;; --page) page="$2"; shift 2 ;; --query) query="$2"; shift 2 ;;
     --kind) kind="$2"; shift 2 ;;
+    --creation) made="$made --creation $2"; shift 2 ;; --origin) made="$made --origin $2"; shift 2 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -38,7 +41,7 @@ if [ -n "$page" ]; then
   sed -e "s#{DIR}#$dir#g" -e "s#{N}#$n#g" -e "s#{TURNS}#$turns#g" -e "s#{KIND}#$kind#g" "$kit/prompt.md" > "$dir/prompt.md"
   built=$(curl -s "${page%/*}/version.json" || echo '?')
   printf 'the deployed page %s%s, built %s\n' "$page" "$query" "$built" > "$dir/played.txt"
-  setsid bash -c "cd '$repo' && tail -n +1 -f '$dir/lines.txt' | bun scripts/cold-play/page-runner.ts '$page' '$query' \
+  setsid bash -c "cd '$repo' && tail -n +1 -f '$dir/lines.txt' | bun scripts/cold-play/page-runner.ts '$page' '$query'$made \
     > '$dir/out.jsonl' 2> '$dir/err.txt'" < /dev/null > /dev/null 2>&1 &
   echo $! > "$dir/runner.pgid"
 else
