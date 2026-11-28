@@ -3,8 +3,13 @@ import type { Entity } from '../lang/module';
 import type { World } from '../lang/world';
 import type { Plan, Screen } from './screen-types';
 import type { CompanyRecall } from '../presentation/company-recall';
+import { ObservationText } from '../lang/observation-text';
+import { KeptParts } from './kept-parts';
 
 type Cell = Plan['cells'][number];
+// What of the screen a plan is drawn from: where the company stands, the ways out it knows and its walks about the
+// town, by where they go, and where it has been.
+interface Seen { here: string; exits: string[]; around: string[]; visited: Set<string> }
 
 // The plan of the town or the building the company is in, above ground (the owner, 3 November: a town read like a
 // wiki, its way list thirty-three long, and nothing said where anything lay; NVR-20, a plan of every structure;
@@ -19,23 +24,28 @@ export class TownPlan {
   private lines = new Map<string, Set<string>>();
   constructor(private entities: Map<string, Entity>, public links: [string, string][]) {}
   // With whom the company last spoke at each place (recall), when the company's story is to hand.
+  // Kept from one world to the next while the ways it read and the names it asked are as they were, and the company
+  // stands where it stood, knowing the same ways out and walks about the town and having been where it had been (see
+  // KeptParts): the plan had been drawn again for every page, every hour of a wait (OR-1362).
   static of(screen: Screen, entities: Map<string, Entity>, world: World, at: { visited: Set<string>;
     recall?: CompanyRecall }): Pick<Screen, 'plan'> {
-    const drawn = this.drawn(screen, entities, world, at.visited);
+    const seen: Seen = { here: screen.place.id, exits: screen.exits.map(e => e.destination.id),
+      around: (screen.around ?? []).map(d => d.id), visited: at.visited };
+    const drawn = entities !== ObservationText.presented(world) ? this.drawn(seen, entities, world)
+      : KeptParts.of(world, 'town plan', [seen.here, ...seen.exits, '', ...seen.around, '', ...[...seen.visited].sort()]
+        .join('\u0000'), () => this.drawn(seen, ObservationText.presented(world), world));
     return at.recall ? this.met(drawn, at.recall, entities) : drawn;
   }
-  private static drawn(screen: Screen, entities: Map<string, Entity>, world: World, visited: Set<string>)
-    : Pick<Screen, 'plan'> {
-    const here = screen.place.id, line = Spatial.ancestry(entities, here);
+  private static drawn(seen: Seen, entities: Map<string, Entity>, world: World): Pick<Screen, 'plan'> {
+    const { here, visited } = seen, line = Spatial.ancestry(entities, here);
     if (!here) { return {}; }
     // Under the ground, the rooms known down there, apart from what is above them: the undertown under a town, a
     // level of a site (the product-design review's PD-09: a dungeon's ways had been a list).
-    if (entities.get(here)?.space?.shelter === 'underground') { return this.under(screen, entities, world, visited); }
+    if (entities.get(here)?.space?.shelter === 'underground') { return this.under(seen, entities, world); }
     // A site above ground is drawn as a town is (Ísencepan's gate, bailey, hall and wall-walk: NVR-16, a site's Map
     // had shown nothing of where the company was in it).
     const within = line.slice(1).filter(e => ['level', 'building', 'settlement', 'site'].includes(e.space?.kind ?? ''));
-    const known = new Set([here, ...visited, ...screen.exits.map(e => e.destination.id),
-      ...(screen.around ?? []).map(d => d.id)]);
+    const known = new Set([here, ...visited, ...seen.exits, ...seen.around]);
     // A building of a room or two is better shown as where it stands in the town (the guest-hall and its door out
     // had been a plan of two cells).
     for (const enclosure of within) {
@@ -58,9 +68,8 @@ export class TownPlan {
       return met.length ? { ...c, met } : c;
     }) } };
   }
-  private static under(screen: Screen, entities: Map<string, Entity>, world: World, visited: Set<string>)
-    : Pick<Screen, 'plan'> {
-    const here = screen.place.id, known = new Set([here, ...visited, ...screen.exits.map(e => e.destination.id)]);
+  private static under(seen: Seen, entities: Map<string, Entity>, world: World): Pick<Screen, 'plan'> {
+    const { here, visited } = seen, known = new Set([here, ...visited, ...seen.exits]);
     const within = Spatial.ancestry(entities, here).slice(1)
       .filter(e => ['level', 'site', 'building', 'settlement'].includes(e.space?.kind ?? ''));
     for (const enclosure of within) {
