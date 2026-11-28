@@ -13,7 +13,7 @@ from the quality gate and scripts/performance/readings.json (what the performanc
 
 | Measure | Target | Now | Running | Next |
 |---|---|---|---|---|
-| Play to the first act | 1.5 s | 3.9–4.9 s on s0, headless | horizons-1128: stage 1, OR-1821, the far stories' words anchored and about ten stories lazy | Stage 2 (OR-1822): lazy by default, actors caught up |
+| Play to the first act | 1.5 s | 3.8–4.1 s on s0, headless, lazily (eager 5.0) | horizons2-1129: stage 2, OR-1822, lazy by default, actors caught up | Stage 4 (OR-2402): hexes on approach |
 | A decision, median | 15 ms | about 28 ms | — | OR-2060: the screen, glance, narrator's leaf and menu tree derived once per revision |
 | A turn without a journey, median | 30 ms | about 88 ms; presentation about 73% of it | — | OR-2060 |
 | A journey leg, median | 5 ms | 31–45 ms after the keyed reads (reads-1128, landing) | — | OR-2070 (rules woken through a query), OR-2071 (watch timers) |

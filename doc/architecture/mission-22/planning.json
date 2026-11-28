@@ -296,7 +296,7 @@
   "blockers": [
    {
     "id": "OR-23",
-    "owner": "lead (horizons stage 2, OR-1822: lazy on by default; then stage 4, hexes on approach; stage 1 landed, 28 Nov)",
+    "owner": "lead (horizons stage 4, OR-2402: hexes on approach; stages 1 and 2 landed or landing, 28–29 Nov: lazy by default, actors caught up)",
     "accept": "from Play to the opening's first act in 1.5 s; the start's composing and drawing deferred by the horizons plan (doc/architecture/mission-22-beta/horizons-plan.md)"
    },
    {

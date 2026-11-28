@@ -16,7 +16,7 @@ their horizon reaches.
 |---|---|---|
 | A spec's | 112 spec files start a tiny world on the rule packages they declare; 176 still on the whole shared rules | test/small/spec-horizons (24 → 112 on the night of 27 November) |
 | A world's provinces | lazy since Mission 18: a province costs nothing at a start, 0.9–2.0 s and 4–20 MB when first reached | Frontier.province, Frontier.expand |
-| A world's placements | lazy behind `KYRIE_LAZY_PLACEMENTS` (off): ten stories marked lazy, nine held back on s0 (stage 1, 28 November); a lazy start 4.74 → 4.29 s, eager about 5.3 s in the same rounds | lazy-provinces.md, test/lazy-placements, test/lazy-placements-s0 |
+| A world's placements | lazy, how every client begins (stage 2, 29 November): thirteen stories marked lazy, ten held back on s0, their people caught up by their planner; a start 4.99 s eager → 3.81–4.11 s in the same rounds | lazy-provinces.md, test/lazy-placements, test/lazy-placements-s0 |
 | A world's hexes | eager: 88–95% of a world's places and creatures lie outside the start hex (s0: 44 of 873 places, 46 of 604 creatures in it) | the lead's census of 27 November |
 | A character's knowledge | a witness per mark (Attest); the census of what each coloured claim is justified by is under way | atlas-1128 |
 
@@ -58,6 +58,24 @@ that stand the company somewhere wait for the last watch, and what it says is to
 less than the plan hoped: interleaved, a lazy start 4.74 → 4.29 s (composing the world 2.83 → 2.36 s), not 2.5 s. What
 is left is the country itself, drawn (1.6 s) and composed (2.4 s): stage 4's, and OR-23 waits on stages 2 and 4. The
 remaining census on a1 is OR-2121; a sharper reading of "waits on the company" is OR-2122.
+
+**Stage 2, as it landed (29 November, horizons2-1129).** A placement taken up late is caught up with its people:
+CampaignTick.caughtUp runs its own actors through every watch it waited, by their planner, before its rules, and what
+they did comes of it in the watch (Consequences: struck, handed, made whole, slain), each watch at its own elapsed. So
+PendingPlacements.unfit refuses only a story whose people's goals ask after the company, and the brood (Garth burns the
+hollow out offscreen), the den and the drover are marked lazy. A place an earned instrument shows (a leadsTo fact
+witnessed from a height or read in something) takes its placement up as nearing does. `KYRIE_LAZY_PLACEMENTS` is gone:
+the terminal and the page's drawn starts begin lazily, kept in the transcript (Drawn.lazy), so a transcript kept before
+replays eagerly. test/lazy-placements-s0 holds two hundred hours at the first inn equal step by step, and every held
+placement equal to eager taken up at 0, 30, 100 and 200 hours (at 200 the howe's levy had differed until the catch-up
+ran what its rules strike); the golden walk is byte-identical lazy and eager. Two defects found on the way: a held
+placement's paths kept the machine's checkout in a save (OR-2400), and a module joined under way kept the one before it
+alive through the rules' idle caches, 15 to 20 MB a placement taken up (OR-2401; the golden walk's last heap 290 → 227
+MB lazily, 252 eager). Interleaved, five rounds: s0 eager 4.99 s → 3.81–4.11 s lazily (stage 1's lazy 3.99 s), its
+composing 3.05 → 2.0–2.1 s; a1 5.41 → 5.26–5.37 s (its held three are small); the page's engine, a cold Set out headless,
+s0 9.2 → 8.1–9.1 s and a1 10.5–11.3 → 9.9–10.0 s; the heap after an s0 start 185 → 138 MB. What is left of the start is
+the country itself, drawn and composed: stage 4 (OR-2402). A catch-up costs what its watches cost (OR-2403: the brood
+1.3 s after a hundred hours, most of it Garth's planner).
 
 Stages 1 and 3 are small and can start now. Stage 2 follows 1. Stage 4 is the large one: it wants its own short design
 note, writer by writer, after AX-04's remaining phases (OR-1960). Stage 5 rides on 4.

@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 324 pins (293 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 863 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 860 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -64,7 +64,7 @@ page's colours and opportunities.)
 
 ### Conversation
 
-- **Conversation held to its focus** · 11 pins · 5 defects · 6 asks
+- **Conversation held to its focus** · 11 pins · 4 defects · 6 asks
   - ✓ draws her topics alone, every one within reach over its pages, and her leave-taking on each
   - ✓ shows a short list whole, with nothing folded
   - ✓ shows three, folds the rest, and sets trading apart
@@ -106,7 +106,7 @@ page's colours and opportunities.)
 
 ### Conflict
 
-- **Engagements and warnings** · 8 pins · 10 defects · 6 asks
+- **Engagements and warnings** · 8 pins · 9 defects · 6 asks
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -222,7 +222,7 @@ page's colours and opportunities.)
 
 ### Undertakings
 
-- **Aims and the gold thread** · 19 pins · 25 defects · 19 asks
+- **Aims and the gold thread** · 19 pins · 23 defects · 19 asks
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -369,7 +369,7 @@ page's colours and opportunities.)
 
 ### The land
 
-- **Countries and regions** · 0 pins · 8 defects · 27 asks
+- **Countries and regions** · 0 pins · 7 defects · 28 asks
   - requirement PV-03 P2: **The Landholder:** acquire a parcel, commission a change, leave, return, find it part of the…
   - direction OR-155 P3: Cards gathered in the world, a collectible game: cards found, won and traded, each granting a…
   - direction OR-156 P3: Charms: permanent improvements made to an object that are not "enchant" or "improve" but grafted…
@@ -386,6 +386,7 @@ page's colours and opportunities.)
   - requirement OR-1393 P2: Generated trouble varies its enemy and its payer but not its crux (understand, influence,…
   - direction OR-1208 P3: A civilizational-industrial algebra of professions: a profession raises the productivity of its…
   - requirement OR-1106 P3: Slice 8: weather and terrain: the sky tried by a verb, or a change on it needing a granted…
+  - requirement OR-2121 P3: The advice-everywhere census beyond the first country of s0: on a1, 28 of the region's own lines…
   - direction WD-01 P2: The canon city is an oversized village: Dun Rìerdan is the `town` of a seed-drawn country (a1 a…
   - requirement WD-02 P1: The first country is composed by accretion: its own seed's land, then 27 authored provinces and 13…
   - direction WD-03 P3: A country's land is one terrain: the atlas (Atlases.make) lays one kind of country, so a fen with…
@@ -534,7 +535,7 @@ page's colours and opportunities.)
 
 ### Creatures and peoples
 
-- **Creatures with lore** · 1 pins · 3 defects · 6 asks
+- **Creatures with lore** · 1 pins · 2 defects · 6 asks
   - ○ a creature met has an entry with its habits, its weakness and its place in the world
   - direction AB-08 P2: Band against band; bands that lose members
   - direction OR-526 P3: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at alpha's…
@@ -836,7 +837,7 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 21 pins · 5 defects · 15 asks
+- **The title and Play** · 21 pins · 3 defects · 15 asks
   - ✓ carries each spark in a gust that crosses the dark from the left, the lighter further
   - ✓ moves the sparks only, by the wind's one cycle, in no colour, and not at all for less motion
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
@@ -908,32 +909,14 @@ page's colours and opportunities.)
   - requirement OR-118 P2: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
   - requirement OR-136 P2: Set out now's first wording: under 100 ms from the click to the first scene; 80-150 ms measured…
   - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
-- **Openings** · 24 pins · 1 defects · 2 asks
+- **Openings** · 5 pins · 1 defects · 3 asks
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
-  - ✓ holds its beats, by act, in the strict grounds
-  - ✓ is begun only when asked: the country keeps its own start
-  - ✓ begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light let in
-  - ✓ by the light holds five things, one for each promise, each grounded, the way out gold once taken up
-  - ✓ goes out by the creep, and closes the chain: a fight that pays and marks, the head back, the old roads
-  - ✓ talked round, the straggler gives up the tassel and where the head went, without the coins
-  - ✓ draws its army, its crock and where the roads run by the country, the same for the same staging
-  - ✓ holds its beats, by act, in the strict grounds
-  - ✓ is begun only when asked: the country keeps its own start
-  - ✓ begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light made by touch
-  - ✓ by the light holds five things, one for each promise, each grounded, the way out gold once taken up
-  - ✓ climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count
-  - ✓ draws its water, its purse and what the count runs to by the country, the same for the same staging
-  - ✓ holds its beats, by act, in the strict grounds
-  - ✓ is begun only when asked: the country keeps its own start
-  - ✓ begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light made by touch
-  - ✓ by the light holds five things, one for each promise, each grounded, the way out gold once taken up
-  - ✓ goes out by the old way, and closes the chain: a fight that pays and marks, the gear back, the stars
-  - ✓ draws its storm, its coin and its instrument by the country, the same for the same staging
   - ✓ learns light, food, help and risk by doing, by the offered rows alone, and comes out to the drove story
   - ✓ lets a careless life out, without a light and without Dai, at a cost
   - ✓ is a bout by a light, a fight to the end in the dark
   - ✓ tells the pans and the weir on coming down to them, and teaches what their lives begin knowing
   - requirement OPR-06 P2: Names of the opening from mixed tongues
+  - requirement OR-2310 P1: Openings: several confined beginnings, each a staging (the undercroft beneath the shrine, the…
   - direction ST-09 P2: Clear opening beats, and the starting scenarios made variable: an origin's opening elaborated beat…
 
 ### The page
@@ -964,12 +947,11 @@ page's colours and opportunities.)
   - direction AT-02 P2: The atlas study's smallest experiment (§7), after AT-01, behind one flag, off by default: an…
   - direction AT-09 P2: The Color Atlas as a semantic design instrument, and a theory of opportunity density (the owner,…
   - direction AT-10 P1: The opportunity architecture's M23 part (AT-07 split, 19 November;…
-- **What an act would teach** · 2 pins · 3 defects · 2 asks
+- **What an act would teach** · 2 pins · 3 defects · 1 asks
   - ✓ is blue where the company would know something after it, and what it said is what is learned
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
-  - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · 3 pins · 28 defects · 48 asks
+- **Rows, lenses and the frame** · 3 pins · 28 defects · 47 asks
   - ○ every offered act says what it will do or risk before it is taken, in the voice
   - ✓ along the drove road, after every act, and the landing's ways gathered by quarter
   - ✓ along the weir road, after every act
@@ -992,7 +974,6 @@ page's colours and opportunities.)
   - requirement OR-2223 P2: A row says one thing at one depth: its label is its intent, its full words and why it bears an…
   - requirement OR-2226 P2: The engine takes the same command twice back to back: a duplicate within a short window should be…
   - direction OR-2229 P3: Interaction design beyond the long press (M22's point): a rare triple press for singularities (a…
-  - requirement OR-2428 P3: The page still says one thing of the dark in its own words: to a company the engine says has no…
   - requirement OR-207 P2: Every mark on a row an attested indicator or a glyph whose meaning is stated…
   - requirement OR-309 P2: One semantic presentation of the rules' things: an ability, a condition, a fight's figures and a…
   - direction OR-314 P3: Reusable instruments for focused things (the constellation filling the view, its twelve in a fixed…
@@ -1033,7 +1014,7 @@ page's colours and opportunities.)
 
 ### Words
 
-- **Narration** · 3 pins · 17 defects · 17 asks
+- **Narration** · 3 pins · 17 defects · 18 asks
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1044,6 +1025,7 @@ page's colours and opportunities.)
   - requirement DN-08 P1: A fight's resolution in three beats (the decisive turn, the cost, the consequential discovery),…
   - requirement DN-02 P2: A transition composer above the scene budget: harm or interruption first, then the actionable…
   - requirement DN-03 P1: The first hour's prose made lighter, starting with the laboratory's undertown (62 of 263 heavy),…
+  - requirement OR-2367 P3: The first hour's prose record is ten days old (test/fixtures/prose/first-hour.json, 18 November),…
   - requirement OR-293 P2: OR-301's remainder: 57 engine-offered labels over forty characters on the warrior's walk…
   - requirement OR-743 P1: Told from facts, said vs held: told text and paintings assert what the world's facts deny…
   - requirement OR-75 P1: The wagoner's prose to be redone (the owner, 18 November)
@@ -1098,7 +1080,7 @@ page's colours and opportunities.)
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · 0 pins · 18 defects · 46 asks
+- **Authoring forms and their lint** · 0 pins · 18 defects · 48 asks
   - requirement AU-01 P2: A bounded, current authoring trail: entry points, examples, the path to play, ownership,…
   - direction AU-03 P2: R8: authoring cost drift; cost lint for unbound parameters, weak conjunctions and broad queries;…
   - direction AU-07 P2: People, pursuit and inhabitants: pursuit re-planned each watch; hidden ways; a lasting rout;…
@@ -1108,6 +1090,8 @@ page's colours and opportunities.)
   - direction OB-07 P2: An author-defined item kind cannot be used: Kyr's `Kind` (Kyr.ohm LocalKind; K1 in…
   - direction OR-164 P2: A studio for human authors, live: in the first version, the engine-side player knows it is served…
   - requirement OR-2156 P2: The levels interoperate through strings, and the smaller depends on the larger: a World item's…
+  - requirement OR-2364 P3: No census counts the private flags that stand in for changes to the world (the fiction review's…
+  - requirement OR-2366 P3: `kyrie stats` compiles every campaign before its cache is warm: 37 s and 1.6 GB resident for the…
   - direction OR-224 P3: A Situation that can be done without its core resolved is not found by the lint: the adit's Done…
   - direction OR-230 P3: The Book of Faces' confessional (cleric.kyr) repeats its bookkeeping in its effects, which a…
   - direction OR-522 P3: data/ has nineteen top-level folders, read by literal paths; for beta an inventory of each…
@@ -1196,7 +1180,7 @@ page's colours and opportunities.)
   - requirement R10-05 P2: Acceptance defect B6 (11 November): one combined replay through the headless projection and the…
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement MT-27 P2: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · 1 pins · 8 defects · 14 asks
+- **Start-up and loading** · 1 pins · 7 defects · 16 asks
   - ✓ keeps the game once, however many legs it goes
   - direction SP-02 P1: Eager instantiation of distant content (130,826 facts, 30 modules, 23.8 MB checkpoint, ~500 MB…
   - requirement SP-03 P2: Reuse compiled module and operator definitions across sessions; cache one player frame per response
@@ -1211,7 +1195,9 @@ page's colours and opportunities.)
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-1746 P2: Kept parses and compiled modules are still copied where they are kept and where a module's own…
-  - requirement OR-1822 P2: Lazy placements' remainder (SP-02's second slice): a story whose people act on goals of their own…
+  - requirement OR-2122 P3: CampaignTick.heardAnywhere lets a rule be that waits on the company in any way it reads (the…
+  - requirement OR-2402 P2: Horizons stage 4: a world's hexes generated on approach. 88–95% of a world's places and creatures…
+  - requirement OR-2403 P3: Catching up a placement taken up late costs what the watches it waited cost: every watch is run,…
 
 ### The engine
 
@@ -1280,7 +1266,7 @@ page's colours and opportunities.)
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
   - requirement MT-28 P2: Shared structures mutable by convention, and identity in strings (Findings J, K): shared…
   - direction MT-31 P3: A journey as one unit: its legs are each a command of their own, committed with its receipt and…
-- **Testing instruments** · 0 pins · 10 defects · 28 asks
+- **Testing instruments** · 0 pins · 10 defects · 30 asks
   - requirement TC-03 P2: Test architecture: content-addressed fixtures, changed-test selection by recorded dependencies,…
   - requirement TC-04 P2: The safe-zone walk at five sizes in CI; atlas states tested as projected data
   - requirement TC-05 P2: The census proves structure, not play: no seven-stage report, no per-world invariants; no…
@@ -1294,6 +1280,8 @@ page's colours and opportunities.)
   - requirement OR-2052 P2: Determinism is proved by seeded replay only, not by schedule independence: no suite proves that…
   - requirement OR-2311 P2: Which opening helps is not measured: a factorial cold-play experiment (each opening on the same…
   - requirement OR-2312 P2: The first minutes are not measured by their beats: seconds and acts to first light, to all five…
+  - requirement OR-2363 P3: The instruments' tables still print their own plain text (split from OR-2101 at its closing): the…
+  - requirement OR-2365 P3: The screen's parts by part (scripts/screen-parts.ts, on screen-1128, not on main) keep no reading:…
   - requirement OR-2190 P2: The cold-play rubric's beginning criterion cannot show a better beginning: every round of 28…
   - requirement OR-2191 P2: Three performance readings are kept by hand: an act settled in the browser and Play to the first…
   - requirement OR-1911 P2: The routine share is still 73% on s0 after the way down made sure (OR-1910). Of the 105 traversal…
@@ -1312,7 +1300,7 @@ page's colours and opportunities.)
 - **The oracle: what is seen, for a developer** · 2 pins · 0 defects · 0 asks
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
   - ✓ is offered by the page only in a dev build, on this machine, or under ?oracle
-- **Documentation and the register** · 0 pins · 1 defects · 9 asks
+- **Documentation and the register** · 0 pins · 1 defects · 8 asks
   - requirement DC-03 P3: R10: a drift review at each closure; a current-invariants appendix; doc freshness checks
   - requirement DC-05 P3: Fixed rows never re-proved after redesigns (PT-09, PRE-03, PT-42, NAV-12, M17's UI rows)
   - requirement DC-06 P3: The builder edited twelve authors' adventures with no notice in their own documents; the…
@@ -1320,12 +1308,11 @@ page's colours and opportunities.)
   - requirement DC-08 P3: inherited.md cannot be regenerated from its sources (the closure table is not written by the…
   - requirement OB-03 P3: Unregistered promises: a career rule for how a commoner becomes a warrior, cleric or mage;…
   - direction OB-04 P3: The capstone map's absent features (scripts/capstones.ts, regenerated 16 Nov: 51 features, 22…
-  - requirement OR-2101 P3: The instruments have no shared terminal face: health, the planning views, the world and experience…
   - requirement OR-2102 P3: The feature map is a markdown file: the owner asks to see it as a web page, beside the lookbook…
 
 ## Negative space
 
-### Common blockers (13)
+### Common blockers (14)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
@@ -1339,14 +1326,16 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1350 (Fights that cost), OR-145 (Rows, lenses and the frame), OR-182 (Accessibility and readability), AR-15 (Architecture and layers), OA-06 (Journeys over known ways), PL-04 (Fights that cost)
 - **OR-741** P2: The knowledge door as a capability boundary (the fifth review's step 6), slice by slice: the door is declarative (ScreenModel takes the campaign and hands it… · blocks 6 (0 P0/P1) over 4 capabilities
   - OR-774 (Journeys over known ways), OR-533 (News and rumour), AP-13 (The Atlas: marks and their witnesses), R7-04 (Journeys over known ways), NM-07 (Wayfinding and bearings), OR-920 (The Atlas: marks and their witnesses)
-- **AX-04** P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the 1.7 MB of Kyr the generators just wrote: generate to the AST,… · blocks 4 (4 P0/P1) over 2 capabilities
-  - OR-144 (Start-up and loading), OR-137 (Start-up and loading), OR-23 (Openings), OR-127 (Start-up and loading)
 - **OR-310** P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of travel for trivial reasons to places with nothing worth… · blocks 4 (2 P0/P1) over 4 capabilities
   - CO-03 (Countries and regions), BO-12 (Markets and prices), WD-17 (The title and Play), US-04 (Aims and the gold thread)
 - **OR-442** P2: Asset metadata and placement interfaces (the direction's §6 and §11, beta case 6): a painting's terrain, subject (overview, shelter, hamlet/town,… · blocks 4 (1 P0/P1) over 2 capabilities
   - OR-454 (Paintings by terrain, subject, season, weather and light), OA-14 (Paintings and portraits), CP-04 (Paintings and portraits), OR-46 (Paintings and portraits)
 - **OR-521** P2: An ordinary turn's time a quarter unattributed (36 ms, above the whole 30 ms target), and a journey leg builds a full frame (some 14 times its 5 ms target):… · blocks 4 (0 P0/P1) over 3 capabilities
   - OR-532 (Aims and the gold thread), TB-12 (Playing in the terminal), GR-09 (Aims and the gold thread), OR-219 (Architecture and layers)
+- **AX-04** P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the 1.7 MB of Kyr the generators just wrote: generate to the AST,… · blocks 3 (3 P0/P1) over 1 capabilities
+  - OR-144 (Start-up and loading), OR-137 (Start-up and loading), OR-127 (Start-up and loading)
+- **OR-2402** P2: Horizons stage 4: a world's hexes generated on approach. 88–95% of a world's places and creatures lie outside the start hex, and every one is drawn and… · blocks 1 (1 P0/P1) over 1 capabilities
+  - OR-23 (Openings)
 - **OR-451** P2: Canonical cities as stable anchors (gamma G2): Aline, Marith, Dun Rìerdan, Garzab, Ydgn, the Lizardfolk name, rendered Andayeen by Northerners (the owner, 24… · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-452 (Passage arranged between cities)
 - **OR-745** P2: The page cold play's driver spec red on the nightly of 25 Nov (run 45574847769, browser specs 3/3): test/page-walk-browser's walk out of the adit finds no row… · blocks 1 (0 P0/P1) over 1 capabilities
@@ -1589,7 +1578,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **Passage arranged between cities** (Travel): OR-452
 - **First Aims, nested and optional** (Undertakings): HP-02, OR-457
 - **Markets and prices** (Trade): CP-07, PV-01, OR-678, OR-610, OR-1128, OR-1210, OR-1394, OR-1204, OR-1206, OR-1440, OR-1721, BO-12, WD-04, WD-07
-- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-173, OR-2106, OR-210, OR-221, OR-234, OR-312, OR-640, OR-642, OR-1393, OR-1208, OR-1106, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, IM-01, WB-01, WB-02, WB-03, WB-05
+- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-173, OR-2106, OR-210, OR-221, OR-234, OR-312, OR-640, OR-642, OR-1393, OR-1208, OR-1106, OR-2121, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, IM-01, WB-01, WB-02, WB-03, WB-05
 - **The planes** (The land): GT-01, GT-03
 - **Settlements by terrain and scale** (Settlements): OR-450
 - **Cities of the canon, seated by rule** (Settlements): OR-451
@@ -1601,11 +1590,11 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **A terrain's peoples, beasts, gems and materials** (Creatures and peoples): OR-453
 - **Paintings by terrain, subject, season, weather and light** (Pictures): OR-442, OR-454
 - **Playing in the terminal** (The terminal): TM-04, TM-05, TB-03, TB-04, TB-06, TB-07, OR-2020, OR-2061, OR-747, TB-11
-- **Authoring forms and their lint** (Kyr and Deem): AU-01, AU-03, AU-07, AU-12, AU-13, AU-14, OB-07, OR-164, OR-2156, OR-224, OR-230, OR-522, OR-1112, OR-1113, OR-1116, OR-1212, OR-1213, OR-1215, OR-1216, OR-1841, OR-2262, OR-1339, OR-1340, OR-1341, OR-1342, OR-1105, OR-700, OR-1370, OR-1371, ST-05, ST-08, WB-07, AU-23, AU-24, AU-25, AU-29, AU-30, AU-31, AU-33, AU-39, AU-41, AU-42, AU-44, AU-45, AU-53, AU-57
+- **Authoring forms and their lint** (Kyr and Deem): AU-01, AU-03, AU-07, AU-12, AU-13, AU-14, OB-07, OR-164, OR-2156, OR-2364, OR-2366, OR-224, OR-230, OR-522, OR-1112, OR-1113, OR-1116, OR-1212, OR-1213, OR-1215, OR-1216, OR-1841, OR-2262, OR-1339, OR-1340, OR-1341, OR-1342, OR-1105, OR-700, OR-1370, OR-1371, ST-05, ST-08, WB-07, AU-23, AU-24, AU-25, AU-29, AU-30, AU-31, AU-33, AU-39, AU-41, AU-42, AU-44, AU-45, AU-53, AU-57
 - **Generation and tables** (Kyr and Deem): AU-04, AU-10, AU-11, AB-12, OR-150, OR-2134, OR-2153, OR-2221, OR-405, OR-421, OR-671, OR-673, OR-781, OR-1111, OR-1115, OR-1641, KX-02, KX-04, AU-34, AU-51, AU-58, AU-60
 - **Architecture and layers** (The engine): AR-01, AR-03, AR-06, AR-07, AR-08, AR-09, AR-10, AR-12, AR-16, AR-18, AR-19, AX-04, AX-07, AX-08, OR-66, BX-01, OR-1580, OR-1581, OR-2050, OR-2051, OR-2055, OR-2056, OR-2057, OR-2155, OR-2157, OR-2241, OR-2242, OR-2330, OR-2331, OR-2332, OR-2333, OR-1250, OR-545, OR-1840, OR-1334, OR-1335, OR-1336, OR-1205, OR-1202, OR-742, OR-744, OR-1071, OR-1097, OR-634, MT-07, MT-16, MT-28, MT-31
-- **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-2052, OR-2311, OR-2312, OR-2190, OR-2191, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
-- **Documentation and the register** (The engine): DC-03, DC-05, DC-06, DC-07, DC-08, OB-03, OB-04, OR-2101, OR-2102
+- **Testing instruments** (The engine): TC-03, TC-04, TC-05, TC-07, TC-08, TC-09, TC-10, TC-11, TC-13, TC-14, OR-2052, OR-2311, OR-2312, OR-2363, OR-2365, OR-2190, OR-2191, OR-1911, OR-456, OR-384, OR-389, OR-465, OR-508, OR-1151, OR-1080, OR-761, OR-1442, OR-1446, OR-1461, MT-29
+- **Documentation and the register** (The engine): DC-03, DC-05, DC-06, DC-07, DC-08, OB-03, OB-04, OR-2102
 
 ### Pins not yet met (31)
 

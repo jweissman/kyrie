@@ -4608,6 +4608,18 @@
    "was": "defect",
    "pri": "P3",
    "why": "the page's own words for where a light is had moved to the engine: an architecture ruling's remainder, no contract broken in play"
+  },
+  "OR-2402": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: a stage of the horizons plan, the start's remaining cost (OR-23's blocker), a committed obligation unmet, not a broken contract"
+  },
+  "OR-2403": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a cheaper catch-up wanted; the watch-by-watch catch-up is correct (eager-equal), only its cost is at issue"
   }
  },
  "blockedBy": {
@@ -4634,7 +4646,7 @@
   "R11-02": "AP-03",
   "BO-11": "AP-03",
   "OR-137": "AX-04",
-  "OR-23": "OR-1822",
+  "OR-23": "OR-2402",
   "OR-127": "AX-04",
   "OR-145": "AX-05",
   "OR-182": "AX-05",

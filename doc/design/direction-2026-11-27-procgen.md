@@ -25,7 +25,7 @@ out.** This is composition by contrast (direction-2026-11-26-composition.md) app
 | Foundation (state) | Unlocks |
 |---|---|
 | **Identity-keyed draws** (OR-418 landed; OR-1745 in progress) | Generation that is the same whatever order a world is met in; lazy placement; a world that goes on while unvisited |
-| **Lazy placements** (in progress, behind `KYRIE_LAZY_PLACEMENTS`) | A world as large as the setting deserves, paying only for what is near: start 5.3 → 3.2 s |
+| **Lazy placements** (how every client begins, since 29 November: horizons stage 2) | A world as large as the setting deserves, paying only for what is near: start 5.3 → 3.2 s |
 | **The region IR** (AX-04, designed; 2 of 37 writers) | Generated worlds without the text round-trip: 1.0–2.3 s of a fresh world's start; generators that build values, not strings |
 | **Deem's compiler and structured expressions** (merged) | Richer templates at no cost: paths, literals, `??`, and declared reads for incremental generation later |
 | **`If` in act consequences** (OR-1333 slice 1, next) | Generated situations with branches written as one act, not ladders of rules |
