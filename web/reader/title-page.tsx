@@ -78,7 +78,6 @@ export class TitlePage {
   }
   // The title's embers (see Embers), by its old name: what the specs and the loading page draw.
   static readonly Motes = Embers.View;
-  static readonly motes = Embers.count;
   // How long the title takes to come up.
   static readonly reveal = 3200;
   // Where the opening has got to: the ident once a session (and when the address asks, ?ident or ?studio=), then

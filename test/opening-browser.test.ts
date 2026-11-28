@@ -9,7 +9,6 @@ import { Origins } from '../src/world/origins';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Typography } from '../src/presentation/typography';
 import { MonoBrowser } from './support/mono-browser';
-import { TitlePage } from '../web/reader/title-page';
 import { Identity } from '../src/presentation/identity';
 import { MonoDriver } from './support/mono-driver';
 
@@ -49,7 +48,7 @@ class Stage {
     }));
   }
   // The title's sky as drawn: each layer's light, place and size, and how many of its animations run without end; and
-  // the embers going up through it (IG-14), each by its own drift, its name and pace.
+  // the embers going up through it (IG-14), a field drawn on one canvas (OR-2224), no animation of the stylesheet's.
   static sky(page: Page) {
     return page.evaluate(() => {
       const layers = [...document.querySelectorAll<HTMLElement>('.title-sky > *')].map(l => {
@@ -61,11 +60,11 @@ class Stage {
         return target instanceof Element && !!target.closest('.title-sky, .ambient')
           && a.effect?.getTiming().iterations === Infinity;
       }).length;
-      const embers = document.getAnimations().flatMap(a => {
+      const animated = document.getAnimations().filter(a => {
         const target = (a.effect as KeyframeEffect | null)?.target;
-        return target instanceof Element && target.closest('.motes') && a.effect?.getTiming().iterations === Infinity
-          ? [`${(a as CSSAnimation).animationName} ${String(a.effect.getTiming().duration)}`] : [];
-      });
+        return target instanceof Element && target.closest('.motes') && a.effect?.getTiming().iterations === Infinity;
+      }).length;
+      const embers = { canvases: document.querySelectorAll('.motes canvas').length, animated };
       return { layers, running, embers };
     });
   }
@@ -145,9 +144,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
     expect(after.filter(w => w.marked).map(w => w.way)).toEqual(['options']);
     expect([after.filter(w => w.gold), before.filter(w => /new tab/i.test(w.said))]).toEqual([[], []]);
     expect(after.map(w => w.box)).toEqual(before.map(w => w.box));
-    // Each ember its own rise, and the wind it is carried in (OR-1803).
-    expect([sky.running, sky.embers.filter(e => e.startsWith('mote ')).length, await Stage.sky(page)])
-      .toEqual([0, TitlePage.motes, sky]);
+    // The embers one field on one canvas, carried in its wind (OR-1803, OR-2224).
+    expect([sky.running, sky.embers, await Stage.sky(page)]).toEqual([0, { canvases: 1, animated: 0 }, sky]);
     expect(errors).toEqual([]);
     await page.close();
   }, 120000);

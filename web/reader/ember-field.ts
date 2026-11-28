@@ -1,0 +1,131 @@
+// The embers as a field of particles (the owner, 28 November, evening, OR-2224: "a much more convincing particle sim of
+// the embers already there than a completely separate decorative lighting scheme"): sparks going up through the dark
+// off a fire out of sight below the page, each carried by its heat, which rises and cools. A hot spark is pale warm
+// white and rises fast; as it cools it slows, takes the night's blue-white (the first step of its becoming the sky,
+// OR-530) and fades. Each has a depth: the near are larger, quicker and carried further by the wind, the far small,
+// slow and dim, so that the dark has depth as they pass one another. The air is never still (a turbulence of a few
+// slow waves), and the wind's breath, gust and lull crosses it from the left (OR-1803). Now and then a spark is thrown
+// up fast and short-lived, a streak. Every colour is within grey's own range (a spark and not a hue), and nothing
+// flashes. No chance in it: drawn from one seed, the same every time.
+// Kept apart from the page (no DOM) so that a spec can step it by a clock of its own; EmberLoop draws it.
+export interface Ember {
+  x: number; y: number; px: number; py: number; vx: number; vy: number;
+  // depth: 0 far to 1 near; heat: 1 new to 0 gone out; life: how long its heat lasts, in seconds.
+  z: number; heat: number; life: number; age: number; phase: number; spark: boolean;
+}
+export type Rgb = readonly [number, number, number];
+export class EmberField {
+  // The hot and the cooled, both pale (no channel more than 40 from another: within grey, ColourCensus.greyless).
+  static readonly hot: Rgb = [255, 233, 216];
+  static readonly cool: Rgb = [212, 224, 248];
+  // One spark for so many square pixels of the page, within bounds.
+  static readonly per = 11000;
+  static readonly fewest = 30;
+  static readonly most = 110;
+  // The wind's one cycle of breath, gust and lull, in seconds, and how far behind the left the right is reached.
+  static readonly cycle = 13;
+  static readonly crossing = 3;
+  // How hard the wind pushes, in px/s, at a gust's height on the nearest, lightest spark.
+  static readonly gust = 46;
+  // The wind's breath over its cycle (where, how strong), as the motes' had been (a breath, a gust, a lull).
+  private static readonly breath: [number, number][] = [[0, 0], [0.18, 0.2], [0.36, 1], [0.48, 0.65], [0.64, 1.4],
+    [0.82, 0.35], [1, 0]];
+  readonly embers: Ember[] = [];
+  private seed: number;
+  // Seconds since the field was lit: the field's one clock, carried on wherever it is drawn.
+  t = 0;
+  w = 0; h = 0;
+  constructor(seed = 7919) { this.seed = seed >>> 0 || 1; }
+  // How many sparks a page of this size holds.
+  static count(w: number, h: number): number {
+    return Math.max(EmberField.fewest, Math.min(EmberField.most, Math.round(w * h / EmberField.per)));
+  }
+  // The page's size, now or anew: the sparks kept where they were in its proportion, as many added or let go as it
+  // holds.
+  size(w: number, h: number) {
+    if (w <= 0 || h <= 0) { return; }
+    const was = this.w ? [this.w, this.h] : undefined;
+    this.w = w; this.h = h;
+    if (was) {
+      for (const e of this.embers) {
+        e.x *= w / was[0]!; e.y *= h / was[1]!; e.px = e.x; e.py = e.y;
+      }
+    }
+    const n = EmberField.count(w, h);
+    this.embers.length = Math.min(this.embers.length, n);
+    while (this.embers.length < n) { this.embers.push(this.born(true)); }
+  }
+  // Lit already: a page first drawn with its sparks in the air, as a fire that was burning before it was seen.
+  warm(seconds = 9) { for (let s = 0; s < seconds * 30; s++) { this.step(1 / 30); } }
+  // On by dt seconds (at most a twentieth: a page put away and come back to does not leap).
+  step(dt: number) {
+    const d = Math.min(Math.max(dt, 0), 1 / 20);
+    this.t += d;
+    for (let i = 0; i < this.embers.length; i++) {
+      const e = this.embers[i]!;
+      this.move(e, d);
+      if (e.heat <= 0 || e.y < -24 || e.x < -40 || e.x > this.w + 40) { this.embers[i] = this.born(false); }
+    }
+  }
+  private move(e: Ember, d: number) {
+    e.px = e.x; e.py = e.y; e.age += d;
+    e.heat -= d / e.life;
+    // Heat rises: the hotter and the nearer, the harder; the air holds it back.
+    const lift = (e.spark ? 260 : 66) * (0.35 + 0.65 * Math.max(e.heat, 0)) * (0.45 + 0.55 * e.z);
+    const [tx, ty] = this.turbulence(e);
+    const pull = this.wind(e.x) * (0.3 + 0.7 * e.z) - e.vx;
+    e.vx += (pull * 1.4 + tx) * d;
+    e.vy += (-lift - e.vy * 0.9 + ty) * d;
+    e.x += e.vx * d; e.y += e.vy * d;
+  }
+  // The air's own stirring at a spark: a few slow waves across the dark, each spark at its own phase in them.
+  private turbulence(e: Ember): [number, number] {
+    const t = this.t, k = 18 + 26 * e.z;
+    return [k * Math.sin(e.y * 0.013 + t * 0.9 + e.phase) * Math.cos(e.x * 0.006 - t * 0.35),
+      k * 0.5 * Math.sin(e.x * 0.011 - t * 0.6 + e.phase * 1.7)];
+  }
+  // The wind at x now: the breath's cycle, reaching the right a little after the left.
+  wind(x: number): number {
+    const at = ((this.t - (this.w ? x / this.w : 0) * EmberField.crossing) / EmberField.cycle % 1 + 1) % 1;
+    const b = EmberField.breath, i = b.findIndex(p => p[0] >= at), [x1, y1] = b[i]!, [x0, y0] = b[Math.max(i - 1, 0)]!;
+    const f = x1 > x0 ? (at - x0) / (x1 - x0) : 0, s = f * f * (3 - 2 * f);
+    return EmberField.gust * (y0 + (y1 - y0) * s);
+  }
+  // A spark's colour at its heat: hot pale warm white, cooling to the night's blue-white.
+  static colour(heat: number): Rgb {
+    const h = Math.min(Math.max(heat, 0), 1), c = EmberField.cool, w = EmberField.hot;
+    return [0, 1, 2].map(i => Math.round(c[i]! + (w[i]! - c[i]!) * h)) as unknown as Rgb;
+  }
+  // How much light a spark gives: coming up out of the dark at first, then as its heat goes; the far dimmer; a slight
+  // unsteadiness, never a blink.
+  light(e: Ember): number {
+    const rise = Math.min(e.age / 0.6, 1), depth = 0.35 + 0.65 * e.z;
+    const flicker = 0.9 + 0.1 * Math.sin(this.t * 7 + e.phase * 5);
+    return Math.max(0, rise * Math.pow(Math.max(e.heat, 0), 0.5) * depth * flicker * (e.spark ? 1 : 0.85));
+  }
+  // How large: the near larger, a cooling spark a little smaller.
+  static radius(e: Ember): number {
+    return (0.6 + 1.9 * e.z * e.z) * (0.7 + 0.3 * Math.max(e.heat, 0)) * (e.spark ? 0.8 : 1);
+  }
+  // A new spark at the foot of the dark (anywhere in it, for a field lit already). A few in a hundred are thrown up
+  // fast.
+  private born(anywhere: boolean): Ember {
+    const spark = !anywhere && this.sparks() < 3 && this.random() < 0.035;
+    const z = spark ? 0.7 + 0.3 * this.random() : Math.pow(this.random(), 1.6);
+    const x = this.w * (0.04 + 0.92 * this.random());
+    const y = anywhere ? this.h * this.random() : this.h + 6 + 10 * this.random();
+    const life = spark ? 0.7 + 0.6 * this.random() : 13 + 11 * this.random();
+    return { x, y, px: x, py: y, vx: (this.random() - 0.5) * 12, vy: spark ? -140 - 120 * this.random() : -8 - 22 * z,
+      z, heat: anywhere ? 0.2 + 0.8 * this.random() : 0.85 + 0.15 * this.random(), life, age: anywhere ? 1 : 0,
+      phase: this.random() * Math.PI * 2, spark };
+  }
+  private sparks(): number { let n = 0; for (const e of this.embers) { if (e.spark) { n++; } } return n; }
+  // A small seeded generator (mulberry32): the same field every time.
+  private random(): number {
+    this.seed = (this.seed + 0x6D2B79F5) >>> 0;
+    let r = this.seed;
+    r = Math.imul(r ^ (r >>> 15), r | 1);
+    r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  }
+}
