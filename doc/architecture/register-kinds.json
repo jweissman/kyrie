@@ -3870,6 +3870,18 @@
    "was": "defect",
    "pri": "P3",
    "why": "the owner, 28 November: a wanted instrument, no contract broken by its absence"
+  },
+  "OR-2020": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: filed as a requirement: the other client's reading of a hint the page already draws; no contract the terminal claims is broken"
+  },
+  "OR-2021": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "28 Nov: the owner's idea for later (presses as play), kept as a direction, not commissioned"
   }
  },
  "blockedBy": {
