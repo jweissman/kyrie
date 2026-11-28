@@ -153,7 +153,10 @@ export class MonoDriver {
     await this.click(await has(raised) ? raised : shown);
   }
   // Who is here, shown: the talk lens turned on where it is off (see SceneRail.Talk).
+  // Who is here is drawn, their likenesses over the picture, while the talk lens is on (WorldStage.Portraits), and the
+  // lenses are earned (OR-1245): a spec that talks by a likeness stands on the earned stage, as one that opens a lens.
   async talk() {
+    await Rail.earned(this.page, '.opens-talk');
     if (await this.page.locator('.opens-talk[aria-pressed="false"]').count()) { await this.click('.opens-talk'); }
   }
   // A choice found in what a place at rest opens: the way chosen in Go… and gone by; the thing whose pane holds it in
