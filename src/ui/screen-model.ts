@@ -45,8 +45,15 @@ export class ScreenModel {
   // that must draw meanwhile draws the last frame it was given. A fight of it waiting on the player is drawn where it
   // is fought (the page's fight, the company perhaps just come there): that frame is the fight's.
   // Its rows are the player's frame's (PlayerFrame): those the leaf and the glance read too.
-  static build(c: Campaign, f?: PlayerFrame): Screen {
-    return c.command && !c.fighting ? this.refused(c) : Costs.time('screen', () => c.within(() => this.built(c, f)));
+  // A reading of the player's revision (OR-2060, the sixth review's step 3): worked out once for the campaign as the
+  // player reads it and read by every client (the page's host, the terminal, the runners) as the one object, kept
+  // across a question changed alone (a page turned, someone turned to), since nothing of it turns on the question.
+  // Never changed by a reader (a client's own, the map's journeys laid on it, is a new object: Itineraries.charted).
+  static build(c: Campaign): Screen {
+    if (c.command && !c.fighting) { return this.refused(c); }
+    const frame = PlayerFrame.of(c);
+    return frame.revision.reading(`screen ${c.command ?? ''}`,
+      () => Costs.time('screen', () => c.within(() => this.built(c, frame))));
   }
   private static refused(c: Campaign): never { throw new Error(`Frame only between commands (${c.command} is under way)`); }
   private static built(campaign: Campaign, frame = PlayerFrame.of(campaign)): Screen {

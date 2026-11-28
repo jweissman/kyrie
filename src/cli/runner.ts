@@ -112,14 +112,12 @@ export class Runner {
     const focus = this.session.focus;
     return focus.kind === 'talk' ? focus.with : undefined;
   }
-  // The turn as it stands, built once until anything is done: its screen, its glance and its choices' words (OR-91:
-  // the screen had been built up to five times a turn, most of an act's time). Kept while the world it was built of
-  // is the world (a world changed is a new one: an act, or a change made from outside, as a spec's coin).
+  // The turn as it stands: its frame, its screen and its leaf are readings of the player's revision, worked out once
+  // for it and read by every client alike (OR-2060; OR-91: the screen had been built up to five times a turn), never
+  // kept here. What the runner keeps is only the glance it told the turn with (its opening's, or a journey's end said
+  // over it: see said), for as long as the campaign's reading it was told of stands.
   // Its rows are the frame's, read by the screen, the glance and the runner's own account alike (see PlayerFrame).
-  // charted: the same turn with the map's journeys laid, worked out only where the map is asked for (its journeys
-  // looked through, or one of them set out on): an ordinary turn's lays only the aim's (Itineraries.charted).
-  private now?: { world: object; frame: PlayerFrame; screen: Screen; glance?: { of: Leaf['glance'] };
-    charted?: { screen: Screen; glance: Leaf['glance'] } };
+  private now?: { read: object; glance?: { of: Leaf['glance'] } };
   // The narrator's leaf the last turn said was told from, for a review of the journey (src/cli/journey-review.ts).
   private leafed?: Leaf;
   get leaf(): Leaf | undefined { return this.leafed; }
@@ -145,7 +143,7 @@ export class Runner {
   said(turned: Turned = !this.told || this.told.moved ? 'arrive' : 'act'): Said {
     const c = this.campaign, now = this.standing, screen = now.screen;
     const leaf = this.journeyed(this.scene.leaf(c, screen, this.told), screen);
-    now.glance = { of: leaf.glance }; this.leafed = leaf;
+    now.told.glance = { of: leaf.glance }; this.leafed = leaf;
     // The question asked of the turn told (the session's focus: a talk's rows, as every client has them).
     // Over the frame's menu, so that the place's pages are asked of it as the page's are (OR-1494).
     const question = c.running ? QuestionAsked.settle(this.session, MenuTree.framed({ screen, leaf } as
@@ -249,24 +247,21 @@ export class Runner {
   private names(): Map<string, string> {
     return this.standing.frame.names;
   }
-  private get standing(): NonNullable<Runner['now']> {
-    const world = this.campaign.world;
-    if (this.now?.world !== world) {
-      const frame = PlayerFrame.of(this.campaign);
-      this.now = { world, frame, screen: ScreenModel.build(this.campaign, frame) };
-    }
-    return this.now;
+  private get standing(): { frame: PlayerFrame; screen: Screen; told: NonNullable<Runner['now']> } {
+    const c = this.campaign, frame = PlayerFrame.of(c);
+    if (this.now?.read !== frame.revision.read) { this.now = { read: frame.revision.read }; }
+    return { frame, screen: ScreenModel.build(c), told: this.now };
   }
-  // The turn as the map has it: its screen charted, glanced at as the page's map is (see now).
-  private chart(): NonNullable<NonNullable<Runner['now']>['charted']> {
-    const now = this.standing;
-    if (now.charted) { return now.charted; }
-    const screen = Itineraries.charted(this.campaign, now.screen);
-    return now.charted = { screen, glance: Narrator.leaf(this.campaign, screen, this.told).glance };
+  // The turn as the map has it: its screen charted, glanced at as the page's map is (both the revision's readings:
+  // Itineraries.charted, Narrator.leaf), worked out only where the map is asked for (its journeys looked through, or
+  // one of them set out on): an ordinary turn's lays only the aim's.
+  private chart(): { screen: Screen; glance: Leaf['glance'] } {
+    const screen = Itineraries.charted(this.campaign, this.standing.screen);
+    return { screen, glance: Narrator.leaf(this.campaign, screen, this.told).glance };
   }
   private glanced(): Leaf['glance'] {
     const now = this.standing;
-    return (now.glance ??= { of: Narrator.leaf(this.campaign, now.screen, this.told).glance }).of;
+    return (now.told.glance ??= { of: Narrator.leaf(this.campaign, now.screen, this.told).glance }).of;
   }
   // What came of the last act as the narrator types it (someone's words, the telling, an event, a change), for the
   // journey reader's step inspector (src/cli/journey-capture.ts); none on arriving at the start.

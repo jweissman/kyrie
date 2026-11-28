@@ -47,4 +47,17 @@ export class CampaignReading {
     if (!this.readings.has(name)) { this.readings.set(name, derive()); }
     return this.readings.get(name) as T;
   }
+  // A reading of this one and of what it is read with (a screen of it, the command it is told from), by their
+  // identity: worked out once for each.
+  keyed<T>(name: string, by: readonly unknown[], derive: () => T): T {
+    const kept = this.reading(name, () => new Map<unknown, unknown>());
+    let at = kept;
+    for (const k of by.slice(0, -1)) {
+      if (!at.has(k)) { at.set(k, new Map<unknown, unknown>()); }
+      at = at.get(k) as Map<unknown, unknown>;
+    }
+    const last = by.at(-1);
+    if (!at.has(last)) { at.set(last, derive()); }
+    return at.get(last) as T;
+  }
 }

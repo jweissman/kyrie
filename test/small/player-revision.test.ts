@@ -7,6 +7,12 @@ import { Knowing } from '../../src/presentation/knowing';
 import { SkillReading } from '../../src/presentation/skill-reading';
 import { CoinReading } from '../../src/presentation/coin-reading';
 import { RefusalReading } from '../../src/presentation/refusal-reading';
+import { ScreenModel } from '../../src/ui/screen-model';
+import { Narrator } from '../../src/presentation/narrator';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { Costs, type Stage } from '../../src/costs';
+import { Runner } from '../../src/cli/runner';
+import type { Frame } from '../../src/creation/protocol';
 import type { Campaign } from '../../src/campaign/campaign';
 
 // One player revision (OR-740's first slice): one value for a campaign as it stands, which the frame, what is
@@ -99,5 +105,55 @@ describe('a player revision', () => {
       expect(afresh(() => PlayerRevision.of(c))).not.toBe(afresh(() => PlayerRevision.of(c)));
       await s.leg(Arrivals.way(s, passage));
     }
+  });
+  // The sixth review's third step (OR-2060): the screen, the narrator's leaf (and its glance) and the menu tree are
+  // readings of the revision, each worked out once for it and read by every client as the one object; a question
+  // changed alone (a page of the place turned) works out again only what turns on it (the frame, the question), the
+  // screen, the leaf and the tree kept.
+  const built = (stages: Stage[], run: () => void) => {
+    const mark = Costs.mark();
+    run();
+    const spent = Costs.since(mark);
+    return Object.fromEntries(stages.map(s => [s, spent[s]?.n ?? 0]));
+  };
+  const read = (c: Campaign) => {
+    const screen = ScreenModel.build(c), leaf = Narrator.leaf(c, screen);
+    return { screen, leaf, menu: MenuTree.framed({ screen, leaf } as Omit<Frame, 'menu'>).menu };
+  };
+  it('works out its screen, leaf and menu tree once, for every reader', async () => {
+    const c = (await Arrivals.start()).campaign;
+    let once!: ReturnType<typeof read>, again!: ReturnType<typeof read>;
+    expect(built(['screen', 'leaf', 'menu'], () => { once = read(c); again = read(c); }))
+      .toEqual({ screen: 1, leaf: 1, menu: 1 });
+    expect(again.screen).toBe(once.screen);
+    expect(again.leaf).toBe(once.leaf);
+    expect(again.leaf.glance).toBe(once.leaf.glance!);
+    expect(again.menu).toBe(once.menu);
+    // And worked out afresh, the same.
+    const fresh = afresh(() => read(c));
+    expect(fresh.screen).not.toBe(once.screen);
+    expect(fresh).toEqual(once);
+  });
+  it('is read by the runner as by any other client', async () => {
+    const s = await Arrivals.start(), c = s.campaign, r = new Runner(s);
+    r.said();
+    await r.ask(JSON.stringify({ act: Arrivals.way(s, 'p1') }));
+    const screen = ScreenModel.build(c);
+    expect(built(['screen', 'leaf'], () => {
+      expect(Narrator.leaf(c, screen, r.last)).toBe(r.leaf!);
+      expect(ScreenModel.build(c)).toBe(screen);
+    })).toEqual({ screen: 0, leaf: 0 });
+  });
+  it('works out again only what turns on the question where the question alone changes', async () => {
+    const s = await Arrivals.start(), c = s.campaign, before = read(c), frame = PlayerFrame.of(c);
+    let after!: ReturnType<typeof read>;
+    await s.perform('focus:page:1');
+    expect(built(['screen', 'leaf', 'menu', 'rows', 'observe'], () => { after = read(c); }))
+      .toEqual({ screen: 0, leaf: 0, menu: 0, rows: 0, observe: 0 });
+    expect(PlayerRevision.of(c).question.focus).toEqual({ kind: 'place', page: 1 });
+    expect(PlayerFrame.of(c)).not.toBe(frame);
+    expect(after.screen).toBe(before.screen);
+    expect(after.leaf).toBe(before.leaf);
+    expect(after.menu).toBe(before.menu);
   });
 });

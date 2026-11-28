@@ -19,10 +19,11 @@ export class TravelQuestion {
   static readonly asked = 'Where to?';
   // The leaf with its travel question, where it has a glance: asked of a screen charted (Itineraries.charted, the
   // map's places planned), by a client that draws the map; within the campaign's installation, where one is given.
+  // Always a new leaf, which its client may head as its own: the narrator's is the revision's (Narrator.leaf).
   static on<L extends { glance?: Glance }>(leaf: L, screen: Screen, campaign?: Pick<Campaign, 'within'>):
     L & { travel?: Asked } {
     const g = leaf.glance;
-    if (!g) { return leaf; }
+    if (!g) { return { ...leaf }; }
     const of = this.of.bind(this, g, screen);
     return { ...leaf, travel: campaign ? campaign.within(of) : of() };
   }

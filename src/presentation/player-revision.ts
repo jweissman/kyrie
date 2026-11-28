@@ -54,6 +54,8 @@ export class PlayerRevision {
   // What a reader derives from the campaign as this revision reads it, worked out once for its campaign's reading
   // (kept across revisions of the question): its name says what it is and whose.
   reading<T>(name: string, derive: () => T): T { return this.read.reading(name, derive); }
+  // The same, of what the campaign's reading is read with (a screen of it, the command told from), by their identity.
+  keyed<T>(name: string, by: readonly unknown[], derive: () => T): T { return this.read.keyed(name, by, derive); }
   // What a reader derives from this revision's question as well (a talk's rows, the place's page): worked out once
   // for this revision, and again for the next question.
   asked<T>(name: string, derive: () => T): T {

@@ -46,7 +46,7 @@
    "facts": 1
   },
   "src/cli/runner.ts": {
-   "world": 2,
+   "world": 1,
    "facts": 1
   },
   "src/presentation/acquainted.ts": {

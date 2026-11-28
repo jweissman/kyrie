@@ -363,7 +363,7 @@ export class EngineHost {
   // A frame once a command is done, with the game to keep in this browser sent after it.
   private settled(): Frame {
     const started = performance.now();
-    this.screen = ScreenModel.build(this.session!.campaign, PlayerFrame.of(this.session!.campaign));
+    this.screen = ScreenModel.build(this.session!.campaign);
     const built = performance.now(), frame = this.frame(), told = performance.now();
     this.fought = undefined;
     frame.timing = { engine: Math.round(this.spent), screen: Math.round(built - started),
@@ -439,6 +439,8 @@ export class EngineHost {
     // nor why the company came, nor how it came in; the story begins with it, once.
     const chapter = Prologue.title(campaign, screen);
     const prologue = opening && this.apart ? Prologue.of(campaign, screen, chapter) : undefined;
+    // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on the
+    // copy its travel question is asked on (TravelQuestion.on).
     const leaf = TravelQuestion.on(Narrator.leaf(campaign, screen, this.told, prologue?.opening), screen, campaign);
     // A fight held on its own page is told there, not again over the place; one foregone, fought through as one act
     // with no page, is told nowhere else (OP-03).

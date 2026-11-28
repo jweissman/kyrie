@@ -10,6 +10,8 @@ import { TalkQuestion, type Question } from './talk-question';
 import { PlaceQuestion } from './place-question';
 import { PlaceWays, type WayNode } from './place-ways';
 import { PlaceFacets } from '../presentation/place-facets';
+import { PlayerRevision } from '../presentation/player-revision';
+import { Costs } from '../costs';
 import type { Focus, Conversation } from '../session/focus';
 import type { Campaign } from '../campaign/campaign';
 
@@ -52,7 +54,21 @@ export interface MenuMarks {
 export class MenuTree {
   // The frame with its menu: worked out where the frame leaves the engine (EngineHost), once all of it is settled.
   static framed<F extends Omit<Frame, 'menu'>>(frame: F): F & Pick<Frame, 'menu'> {
-    return { ...frame, menu: this.of(frame) };
+    return { ...frame, menu: this.kept(frame) };
+  }
+  // The menu of what it is worked out from (the screen, the glance and the journey held), worked out once for each and
+  // read by every client that frames them as the one tree (OR-2060): the screen a reading of the player's revision
+  // (ScreenModel.build), it is the revision's, kept with its screen across a question changed alone (a page turned,
+  // someone turned to), since none of it turns on the question. Never changed by a reader.
+  private static readonly trees = new WeakMap<object, Map<unknown, Map<string, MenuNode>>>();
+  private static kept(frame: Omit<Frame, 'menu'>): MenuNode {
+    if (!PlayerRevision.keeping) { return this.of(frame); }
+    const by = this.trees.get(frame.screen) ?? new Map<unknown, Map<string, MenuNode>>();
+    this.trees.set(frame.screen, by);
+    const of = by.get(frame.leaf.glance) ?? new Map<string, MenuNode>(), bound = JSON.stringify(frame.bound ?? null);
+    by.set(frame.leaf.glance, of);
+    if (!of.has(bound)) { of.set(bound, Costs.time('menu', () => this.of(frame))); }
+    return of.get(bound)!;
   }
   // The question asked from the session's focus (OR-1451): while it is a talk, the talk's menu, built once here over
   // the frame for every client (TalkQuestion). Its rows come from the player's immutable kept rows, never a fresh

@@ -17,7 +17,7 @@ import { Succession } from './succession'; import { Readings } from './readings'
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
 import { ToldOnce } from './told-once';
-import { Glance } from './glance'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
+import { Glance } from './glance'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { TaughtSigns } from './taught-signs'; import { Charge } from './charge';
 import type { Glance as GlanceView } from './glance-types'; import type { Asked } from './travel-question';
@@ -78,7 +78,16 @@ export class Narrator {
   // The composer's naming of a place for a kit's word (see KitWord.requests): it teaches, and says nothing.
   static readonly naming = /Name__named(@|$)/;
   // opening: what an opening told before the first place (see Prologue), which the place leaves out.
+  // A reading of the player's revision (OR-2060): told once for each screen of it and each command told from (Told),
+  // under the grounds' mode it is told in (a diagnostic's: Grounds.mode),
+  // and read by every client that tells that screen from that command as the one leaf, never changed by a reader (the
+  // page's host heads a copy). An opening is told once, as it is asked.
   static leaf(...a: Parameters<typeof Narrator.leafed>): Leaf {
+    const [campaign, screen, told, opening] = a;
+    return opening ? this.told(...a) : PlayerRevision.of(campaign).keyed('leaf', [Grounds.mode, screen, told],
+      () => this.told(...a));
+  }
+  private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {
     return Costs.time('leaf', () => a[0].within(() => Narrator.leafed(...a)));
   }
   private static leafed(campaign: Campaign, screen: Screen, told?: Told, opening?: Opening): Leaf {

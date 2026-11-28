@@ -22,8 +22,9 @@ export type Stage =
   | 'creature' | 'region' | 'world' | 'kits'
   // A campaign loaded and a session started; a screen built; what is told and led with (the glance). A session's
   // start is its campaign's load and the record begun beside it, so the two are nearly one figure: the session's own
-  // share is what it is less the campaign's.
-  | 'campaign' | 'session' | 'screen' | 'leaf'
+  // share is what it is less the campaign's. And the frame's menu tree worked out (MenuTree, once for each screen and
+  // glance a client frames: OR-2060).
+  | 'campaign' | 'session' | 'screen' | 'leaf' | 'menu'
   // Within a turn: what the company perceives worked out (PlayerView.observe, not taken from what it kept), the glance
   // (within the leaf), the ways set out on (Itineraries.shown, within the screen), and a command done (the engine's own
   // act, a fight's waits on its controller within it); and what the player may do worked out (Campaign.offered, timed
