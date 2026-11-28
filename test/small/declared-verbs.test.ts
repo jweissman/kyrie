@@ -9,6 +9,8 @@ import { parseAbility } from '../../src/lang';
 const grammar = readFileSync('src/lang/Abilities.ohm', 'utf8');
 const declared: [string, string, object][] = [
   ['Try', 'Try opening on it.', { kind: 'try', verb: 'opening', target: 'it' }],
+  ['Deal', 'Deal (3d6 + statMod(#wisdom)) radiant damage to enemies.', { kind: 'damage',
+    amount: { kind: 'deem', expression: '3d6 + statMod(#wisdom)' }, damageType: 'radiant', target: 'enemies' }],
   ['Kill', 'Kill enemy.', { kind: 'kill', target: 'enemy' }],
   ['Heal', 'Heal (1d8 + cappedLevel(5)) health to ally.',
     { kind: 'heal', amount: { kind: 'deem', expression: '1d8 + cappedLevel(5)' }, target: 'ally' }],

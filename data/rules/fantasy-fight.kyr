@@ -6,6 +6,13 @@ Module fantasy_fight "The fight's verbs: what an ability does to those in a figh
   Measure hp(member).
   // What else a fighter keeps and spends: coin, experience, mana, spell slots and a day's uses.
   Kind resource. Measure resourceHeld(member, resource).
+  // The harm a fighter takes of a kind (fire, piercing, radiant…), which its defenses answer before its hit points
+  // (KindDefenses: a resistance, an immunity, a weakness); the fight's, as its hit points are.
+  Kind damagekind. Measure damageTaken(member, damagekind).
+  // A blow of a kind of harm, by a figure or a roll ("Deal (1d8) physical damage to enemy unless dexterity save
+  // against (13).").
+  Verb deal(amount: number, kind: damagekind, target: member) "Deal {amount} {kind} damage to {target}"
+    lowers to Increase damageTaken(target, kind) by amount.
   // Whoever it falls on, dead (Power Word Kill): no hit point left.
   Verb kill(target: member) "Kill {target}" lowers to Set hp(target) to 0.
   // Hit points given back, by a figure or a roll (Cure Light Wounds: "Heal (1d8 + cappedLevel(5)) health to ally.").

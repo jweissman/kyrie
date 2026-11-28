@@ -82,7 +82,9 @@ export interface ArenaAbility {
 }
 export type Area = 'burst' | 'cone' | 'line';
 
-type UnboundVerb = { kind: 'verb'; text: string; line: number; column: number; target: 'self';
+// source: where it is written, told as a line and a column only when it cannot be read (counting the lines of every
+// sentence read had been an eighth of reading the catalog's).
+type UnboundVerb = { kind: 'verb'; text: string; source: ohm.Interval; target: 'self';
   when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string };
 type AbilityForm = Effect | UnboundVerb;
 export type VerbResolver = (text: string) => Effect;
@@ -96,7 +98,6 @@ export class AbilityParser {
     Program: AbilityParser.Program,
     Statement: AbilityParser.Statement,
     Conditional: AbilityParser.Conditional,
-    Damage: AbilityParser.Damage,
     Defend: AbilityParser.Defend,
     Apply: AbilityParser.Apply,
     Remove_one: AbilityParser.Remove,
@@ -155,17 +156,6 @@ export class AbilityParser {
     effect.when = effect.when ? `(${condition}) && (${effect.when})` : condition;
     return effect;
   }
-  static Damage(
-    _deal: ohm.Node,
-    amount: ohm.Node,
-    damageType: ohm.Node,
-    _damage: ohm.Node,
-    _to: ohm.Node,
-    target: ohm.Node,
-  ): Effect {
-    return { kind: 'damage', amount: (amount as AstNode).ast() as Amount,
-      damageType: damageType.sourceString, target: target.sourceString as Target };
-  }
   static Defend(_word: ohm.Node): Effect { return { kind: 'defend', target: 'self' }; }
   static Apply(
     _apply: ohm.Node,
@@ -212,8 +202,7 @@ export class AbilityParser {
     return { kind: 'cast', ability: ability.sourceString, target: target.sourceString as Target };
   }
   static VerbCall(this: ohm.Node, _head: ohm.Node, _words: ohm.Node): UnboundVerb {
-    const at = this.source.getLineAndColumn();
-    return { kind: 'verb', text: this.sourceString, line: at.lineNum, column: at.colNum, target: 'self' };
+    return { kind: 'verb', text: this.sourceString, source: this.source, target: 'self' };
   }
   static expression(_open: ohm.Node, content: ohm.Node, _close: ohm.Node): Amount {
     return { kind: 'deem', expression: content.sourceString.trim() };
@@ -249,14 +238,18 @@ export class AbilityParser {
       }
     }
   }
+  private static where(form: UnboundVerb): string {
+    const at = form.source.getLineAndColumn();
+    return `Line ${at.lineNum}, col ${at.colNum}`;
+  }
   private static resolve(form: AbilityForm, resolve?: VerbResolver): Effect {
     if (form.kind !== 'verb') { return form; }
-    if (!resolve) { throw new Error(`Line ${form.line}, col ${form.column}: No vocabulary for ${form.text}`); }
+    if (!resolve) { throw new Error(`${AbilityParser.where(form)}: No vocabulary for ${form.text}`); }
     let effect: Effect;
     try { effect = resolve(form.text); }
     catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      throw new Error(`Line ${form.line}, col ${form.column}: ${message}`, { cause: error });
+      throw new Error(`${AbilityParser.where(form)}: ${message}`, { cause: error });
     }
     return { ...effect, ...form.when ? { when: form.when } : {}, ...form.save ? { save: form.save } : {},
       ...form.onResist ? { onResist: form.onResist } : {},

@@ -1618,7 +1618,7 @@ An ability whose harm lets loose an element a try answers (Fire Bolt's fire, bur
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 1 | 0 | 2 | 0 | 0 | 0 |
+| 2 | 0 | 3 | 0 | 0 | 0 |
 
 #### hp
 
@@ -1631,6 +1631,12 @@ What a fight keeps of each who is in it: its hit points, the creature store's an
 *Kyr · kind; measure(member, resource)* · `rule:fantasy_fight.resource`
 
 What else a fighter keeps and spends: coin, experience, mana, spell slots and a day's uses.
+
+#### damagekind, damageTaken
+
+*Kyr · kind; measure(member, damagekind)* · `rule:fantasy_fight.damagekind`
+
+The harm a fighter takes of a kind (fire, piercing, radiant…), which its defenses answer before its hit points (KindDefenses: a resistance, an immunity, a weakness); the fight's, as its hit points are.
 
 ### Fantasy ability verbs
 

@@ -11,8 +11,8 @@ interface BoundVerbs { resolve: VerbResolver; key: string }
 // The ability verbs the fantasy rules declare, each read as the effect the fight and the world execute, by the change
 // it lowers to (OR-1332): by the relation or measure it writes, never by its word. A verb of the world's rules
 // (data/rules/fantasy.kyr: Teach, Try) carries its change for the forecast and the world to read; a verb of the
-// fight's (data/rules/fantasy-fight.kyr: Kill, Heal, Grant) changes what only the fight keeps, and is the fight's to
-// execute.
+// fight's (data/rules/fantasy-fight.kyr: Deal, Kill, Heal, Grant) changes what only the fight keeps, and is the
+// fight's to execute.
 export class FantasyVerbs {
   private static readonly targets = ['dead ally', 'random enemy', 'enemies', 'allies', 'party', 'enemy', 'ally',
     'self', 'all', 'it', 'here'] as const;
@@ -20,7 +20,8 @@ export class FantasyVerbs {
   // What each kind of operand is written as: an ability or a verb by its id, a member or any entity by the role it
   // is aimed at, a place by the one it is used in.
   private static readonly operands: readonly [string, VerbOperand][] = [['ability', { kind: 'identifier' }],
-    ['verb', { kind: 'identifier' }], ['member', { kind: 'choice', values: this.targets }],
+    ['verb', { kind: 'identifier' }], ['damagekind', { kind: 'identifier' }],
+    ['member', { kind: 'choice', values: this.targets }],
     ['place', { kind: 'choice', values: ['here'] }], ['resource', { kind: 'choice', values: this.resources }]];
   private static readonly fight: SymbolSource = { file: 'fantasy-fight.kyr', module: ModuleParser.parse(fight) };
   private static readonly standard = this.fromSources([
@@ -66,7 +67,10 @@ export class FantasyVerbs {
       if (change.kind === 'set' && amount.kind === 'literal' && amount.value === 0) { return { kind: 'kill', target }; }
       if (change.kind === 'increase') { return { kind: 'heal', amount, target }; }
     }
-    const resource = FantasyVerbs.resources.find(r => r === change.call.args[1]);
+    const second = change.call.args[1], resource = FantasyVerbs.resources.find(r => r === second);
+    if (change.call.name === 'damageTaken' && change.kind === 'increase' && amount && second) {
+      return { kind: 'damage', amount, damageType: second, target };
+    }
     if (change.call.name === 'resourceHeld' && change.kind === 'increase' && amount && resource) {
       return { kind: 'gain', amount, resource, target };
     }

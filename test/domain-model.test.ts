@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import snapshot from '../data/sources/orsino/registry.json';
 import { AbilityUse } from '../src/ability-use';
 import { Canon } from '../src/canon/canon';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { CanonValidation } from '../src/canon/canon-validation';
 import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
@@ -201,7 +202,8 @@ describe('7-11: equipment, monsters, theology, ecology and local mechanisms', ()
   });
 
   it('declares a site mechanism inside its site, never in the global ability catalog', () => {
-    const site = ModuleParser.parse('Module m "m" { Hazard rotten_rung "A rotten rung" means "Deal (1d6) physical damage to ally unless dexterity save against (12).". Goal false. }');
+    // Read among the canon's vocabulary: Deal is the fight's declared verb (OR-1332), no word of the grammar's.
+    const site = ModuleParser.parseWithin(CanonVocabulary.context(), 'Module m "m" { Hazard rotten_rung "A rotten rung" means "Deal (1d6) physical damage to ally unless dexterity save against (12).". Goal false. }');
     expect(site.entities).toEqual([{ id: 'rotten_rung', type: 'hazard', name: 'A rotten rung',
       effect: 'Deal (1d6) physical damage to ally unless dexterity save against (12).' }]);
     expect(ModuleWriter.write(site)).toContain('Hazard rotten_rung "A rotten rung" means');
