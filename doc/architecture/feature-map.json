@@ -2212,6 +2212,24 @@
         "touch",
         "screen reader"
        ]
+      },
+      {
+       "id": "spectrum",
+       "title": "The Spectrum: the player descaled, a rendering option",
+       "feature": "page-ui",
+       "pins": [
+        "Interface › The Spectrum's painting filter",
+        "Interface › The Spectrum, a rendering of the main player"
+       ],
+       "words": [
+        "spectrum"
+       ],
+       "rows": [
+        "OR-2222",
+        "OR-2417",
+        "OR-2418",
+        "OR-2419"
+       ]
       }
      ]
     },
