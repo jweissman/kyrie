@@ -18,9 +18,11 @@ class Foreground {
   static async seen(page: Page): Promise<Seen> {
     return page.evaluate(() => {
       // The likenesses of who is here are the way of attending to someone (a focus; the talk it opens replaces the
-      // foreground), not acts of the foreground: they are counted apart.
+      // foreground), not acts of the foreground: they are counted apart, as is Something else…, which turns the menu's
+      // page under the four in the same list and does nothing (PlaceQuestion's place:more, OR-1490).
       const acts = [...document.querySelectorAll('[data-act]')]
-        .filter(e => (e as HTMLElement).offsetParent !== null && !e.closest('.portraits, details:not([open])'));
+        .filter(e => (e as HTMLElement).offsetParent !== null && !e.closest('.portraits, details:not([open])')
+          && !/^(place:more|focus:page:)/.test(e.getAttribute('data-act') ?? ''));
       const words = acts.map(e => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 60));
       return { mode: document.querySelector('[data-mode]')?.getAttribute('data-mode') ?? '', n: acts.length, rows: words,
         ids: acts.map(e => e.getAttribute('data-act') ?? ''),
@@ -64,7 +66,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the foreground, as a player meets i
       if (s.mode === 'combat') { await page.keyboard.press('1'); continue; }
       if (s.mode === 'explore' && !lensed) {
         // Each lens of the rail is one menu in place of the four, never beside them: the one way is not drawn twice.
+        // The lenses are earned (OR-1245): the walk stands on the earned stage once it is in play.
         lensed = true;
+        await Rail.earn(page);
         await Rail.unfold(page);
         const rail = page.locator('[data-action="explore"]:visible').first();
         if (await rail.count()) {
