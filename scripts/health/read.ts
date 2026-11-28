@@ -115,7 +115,7 @@ export class HealthRead {
       'doc/architecture/mission-22/planning.json', 'scripts/feature-map.ts', 'scripts/planning-instruments.ts',
       'scripts/planning-views.ts', 'scripts/register-kinds.ts', 'scripts/register-tickets.ts',
       'scripts/health/cold-play.ts', 'scripts/health/read.ts', 'scripts/health/report.ts', 'scripts/health/score.ts',
-      'scripts/health/shield.ts', this.quality,
+      this.quality,
       ...features, ...experience, ...evidence])].sort();
   }
   static snapshot(date: string): Snapshot {

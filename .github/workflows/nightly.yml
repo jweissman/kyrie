@@ -15,11 +15,6 @@ name: Nightly
 on:
   schedule: [{ cron: '0 8 * * *' }]
   workflow_dispatch:
-    inputs:
-      shield:
-        description: "Push this run's health shield to the badges branch (main's runs always do)"
-        type: boolean
-        default: false
 permissions: { contents: read }
 concurrency: { group: "nightly-${{ github.ref }}", cancel-in-progress: true }
 defaults:
@@ -90,72 +85,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
-      - uses: actions/cache/restore@v4
-        continue-on-error: true
-        with:
-          path: kyrie/.health-cache/history.jsonl
-          key: project-health-history-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: project-health-history-
-      - name: Merge generated health history
-        continue-on-error: true
-        run: |
-          if [ -f .health-cache/history.jsonl ]; then
-            test -f doc/architecture/health-history.jsonl || touch doc/architecture/health-history.jsonl
-            awk '!seen[$0]++' .health-cache/history.jsonl doc/architecture/health-history.jsonl > .health-cache/merged.jsonl
-            mv .health-cache/merged.jsonl doc/architecture/health-history.jsonl
-          fi
       - run: bun run quality
         env: { GH_TOKEN: "${{ github.token }}" }
-      - name: Record project health
-        id: health
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        run: |
-          mkdir -p .health-cache
-          bun scripts/planning-instruments.ts health --shield=.health-cache/health.json
-          cp doc/architecture/health-history.jsonl .health-cache/history.jsonl
-      - uses: actions/cache/save@v4
-        if: ${{ always() && steps.health.outcome == 'success' }}
-        continue-on-error: true
-        with:
-          path: kyrie/.health-cache/history.jsonl
-          key: project-health-history-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && steps.health.outcome == 'success' }}
-        continue-on-error: true
-        with:
-          name: project-health-history-${{ github.run_attempt }}
-          path: kyrie/doc/architecture/health-history.jsonl
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && steps.health.outcome == 'success' }}
-        continue-on-error: true
-        with: { name: "health-shield-${{ github.run_attempt }}", path: kyrie/.health-cache/health.json }
-  # The README's health shield (scripts/health/shield.ts): the night's headline, or "unverified", as a shields.io
-  # endpoint at the badges branch's health.json, pushed fresh each night. The only job that writes; outside the
-  # funnel and allowed to fail, so the night's greenness never waits on the score (the owner).
-  badge:
-    name: the health shield
-    needs: [quality]
-    if: ${{ always() && (github.ref == 'refs/heads/main' || inputs.shield) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    continue-on-error: true
-    permissions: { contents: write }
-    defaults: { run: { working-directory: . } }
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { name: "health-shield-${{ github.run_attempt }}", path: shield }
-      - name: Push the shield to the badges branch
-        env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
-        run: |
-          jq -e '.schemaVersion == 1 and .label == "health" and (.message | length > 0)' shield/health.json
-          git init -q -b badges badges
-          cp shield/health.json badges/
-          cd badges || exit 1
-          git add health.json
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -q -m "health: $(jq -r .message health.json) (nightly run ${{ github.run_id }})"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" badges
   # The world gate (scripts/quantity): combat density and fairness, the economy, Atlas density, reach, situations,
   # errands, the first dungeon and stranded content, each in its band or under its ratchet (AGENTS.md: a band passes
   # because the world is right, never by widening it). Run only on a builder's machine until 26 November.

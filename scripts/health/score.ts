@@ -79,7 +79,7 @@ export class HealthScoreModel {
     if (!reading || !Number.isFinite(reading.ms)) { return { ms: null, source: 'no reading', cost: 0 }; }
     return { ms: reading.ms, source: reading.source, cost: Math.max(0, reading.ms / 1000 - 1) };
   }
-  // The penalty as the report and the shield say it: "start 4.9 s: −3.9", or that there was no reading.
+  // The penalty as the report says it: "start 4.9 s: −3.9", or that there was no reading.
   static said(start: HealthScore['start'] | undefined): string {
     return !start || start.ms === null ? 'start: no reading, no penalty'
       : `start ${(start.ms / 1000).toFixed(1)} s: −${start.cost.toFixed(1)}`;
