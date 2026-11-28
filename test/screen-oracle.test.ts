@@ -4,6 +4,8 @@ import { Runner } from '../src/cli/runner';
 import { PlayerRevision } from '../src/presentation/player-revision';
 import { KeptParts } from '../src/ui/kept-parts';
 import { Outcome } from '../src/presentation/outcome';
+import { CharacterSheets } from '../src/presentation/character-sheet';
+import { AbilityRows } from '../src/ui/ability-rows';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { TravelCensus } from '../scripts/travel-census';
@@ -14,15 +16,18 @@ import { Journey } from '../src/session/journey';
 import { Ombra } from './support/ombra';
 
 // The screen as the game builds it, with every part it keeps and carries from one revision to the next and every part
-// it leaves unasked, is the screen built afresh (OR-860 to OR-864): with the player's revision, the page's kept parts
-// and what an act would teach carried off (PlayerRevision.keeping, KeptParts.keeping, Outcome.carrying), every reading
+// it leaves unasked, is the screen built afresh (OR-860 to OR-864): with the player's revision, the page's kept parts,
+// the members' sheets and techniques and what an act would teach carried off (PlayerRevision.keeping,
+// KeptParts.keeping, CharacterSheets.keeping, AbilityRows.keeping, Outcome.carrying), every reading
 // is worked out whole at every ask. At every
 // turn of the golden walk, and at every stop of a seeded journey on a1, the screen and the narrator's leaf are the same
 // either way, on the same campaign. And at every hour of a wait in Ombra, whose people's roles turn on where they are
 // and the hour (a part is kept by the names it asks: AskedEntities), each hour's page built as a journey builds it.
+const keepers = [PlayerRevision, KeptParts, CharacterSheets, AbilityRows];
 const afresh = <T>(f: () => T): T => {
-  PlayerRevision.keeping = false; KeptParts.keeping = false; Outcome.carrying = false;
-  try { return f(); } finally { PlayerRevision.keeping = true; KeptParts.keeping = true; Outcome.carrying = true; }
+  for (const k of keepers) { k.keeping = false; }
+  Outcome.carrying = false;
+  try { return f(); } finally { for (const k of keepers) { k.keeping = true; } Outcome.carrying = true; }
 };
 const seen = (c: Campaign) => {
   const screen = ScreenModel.build(c);

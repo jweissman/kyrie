@@ -107,7 +107,22 @@ export class CharacterSheets {
   private static asks(acts: { command?: string; children?: unknown[] }[]): boolean {
     return acts.some(a => a.command?.startsWith('recruit(') || this.asks((a.children ?? []) as typeof acts));
   }
+  // A sheet is the record's and its kinds': a record is replaced when it changes, never changed where it lies
+  // (CreatureStore), so one worked out for a record is its sheet for as long as it lies there, not worked out again on
+  // every page (OR-1362: every member's sheet, every hour of a wait). Never changed by its reader.
   static sheet(catalog: ItemCatalog, c: Creature): CharacterSheet {
+    const kept = this.sheets.get(c) ?? new WeakMap<ItemCatalog, CharacterSheet>();
+    this.sheets.set(c, kept);
+    const had = kept.get(catalog);
+    if (had && this.keeping) { return had; }
+    const sheet = this.made(catalog, c);
+    kept.set(catalog, sheet);
+    return sheet;
+  }
+  private static readonly sheets = new WeakMap<Creature, WeakMap<ItemCatalog, CharacterSheet>>();
+  // Off (the screen's oracle), every sheet is worked out afresh.
+  static keeping = true;
+  private static made(catalog: ItemCatalog, c: Creature): CharacterSheet {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
     return {
       qualities: CreatureSchema.attributes.map(id => ({ id, name: this.names[id], score: scores[id], base: c.base[id],
