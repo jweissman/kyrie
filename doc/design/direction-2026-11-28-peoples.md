@@ -122,10 +122,13 @@ nine terrains.
 - **Corrected to SRD 5.1:** human, elf, dwarf, halfling, gnome, half-elf and half-orc. They were Orsino's
   racialModifiers, which summed from 0 to +6.
 - **Lizardfolk:** brought to the SRD 3.5 line, with the owner's portrait as its society.
-- **Added, not playable:** ogre, merfolk and fishfolk (from the bestiary's Locatah). Each has the SRD line and its
-  encyclopedia descriptors.
-- **Not yet touched:** goblin, gnoll, catfolk, birdfolk, sylph, undine, fae and glimmerkin keep their Orsino numbers
-  until they are taken up. Catfolk and birdfolk are playable, and their numbers move creation cards.
+- **Added, not playable:** ogre, merfolk, fishfolk (from the bestiary's Locatah), kobold and troll. Each has the SRD
+  line and its encyclopedia descriptors. The troll's regeneration is Rises Again until fire and acid are modelled; the
+  kobold's trapmaking is the inventive lineage.
+- **Not yet touched in numbers:** goblin, gnoll, catfolk, birdfolk, sylph, undine, fae and glimmerkin keep their
+  Orsino numbers until they are taken up. Catfolk and birdfolk are playable, and their numbers move creation cards.
+- **The descriptors** are the portraits below: the owner's for the lizardfolk, merfolk, ogres, goblins and kobolds,
+  the lead's drafts for the rest (re-landed 28 November, evening). Centaurs are not yet in the catalog.
 
 ## The twelve peoples
 
@@ -135,9 +138,9 @@ nine terrains.
 | Elf | the Hart | Woodland | Wood elves | +2 Dex, +1 Int (5.1, the high elf) | Trance in place of sleep; keen senses | corrected |
 | Dwarf | the Lantern | Mountain | Deep dwarves | +2 Con, +1 Wis (5.1, the hill dwarf) | Resists poison; steady under a load | corrected |
 | Orc | the Ship | Waste | Wild orcs | +2 Str, +1 Con (5.1, the half-orc) | Relentless | half-orc corrected; orc to add |
-| Kobold | the Sheaf | Desert | Sand kobolds | 3.5's, halved | Pack tactics; small | to add |
+| Kobold | the Sheaf | Desert | Sand kobolds | −2 Str, +1 Dex, −1 Con (3.5, halved) | Pack tactics; small | added, not playable |
 | Ogre | the Crown | Waste | Wild ogres | +5 Str, +2 Con, −2 Int, −2 Cha (3.5, halved; no Dex penalty) | Large; idle until hungry | added, not playable |
-| Troll | the Swan | Woodland | Wood trolls | 3.5's, halved | Regenerates unless burned or soured by acid | to add |
+| Troll | the Swan | Woodland | Wood trolls | +6 Str, +2 Dex, +6 Con, −2 Int, −1 Wis, −2 Cha (3.5, halved) | Regenerates unless burned or soured by acid | added, not playable |
 | Goblin | the Fox | Mountain | Deep goblins | Orsino's still | Nimble escape | kept for now |
 | Halfling | the Sower | Plains | Low halflings | +2 Dex, +1 Cha (5.1, the lightfoot) | Lucky | corrected |
 | Gnome | the Hearth | Mountain | Deep gnomes | +2 Int, +1 Con (5.1, the rock gnome) | Gnome cunning against magic | corrected |
@@ -341,7 +344,8 @@ yet (data/imbar/calendar.json).
 
 1. **Done (28 November), OR-2107:** the SRD peoples' modifiers corrected and lizardfolk brought to their SRD line. A
    homeland is on every ancestry, validated against the nine terrains. Ogre, merfolk and fishfolk added, not playable.
-   The quantity gate's combat fairness is CI's to read.
+   The quantity gate's combat fairness is CI's to read. Reverted the same day for the specs it moved, and landed again
+   with them mended (srd-1128), kobold and troll added with it and the portraits made the descriptors.
 2. **The variations, OR-2106 (deferred to Gamma):**
    - the terrains' demonyms, +1s and traits as one table in data;
    - a variation made a catalog entry when an adventure introduces it;
