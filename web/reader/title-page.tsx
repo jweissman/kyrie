@@ -162,14 +162,18 @@ export class TitlePage {
   // How long after the press is let go its click may still come, in milliseconds.
   static readonly swallowed = 350;
   private static shown = false;
+  // The beat the title begins at, by the engine's rule (OpeningPages.stabbed): the studio's mark where the engine is
+  // starting with the page and the mark is to be played; the title coming up where it is starting but the mark was
+  // seen this session; at once where the engine is running already (the title come back to) or less motion is asked
+  // for, or automation drives it unasked.
   private static first(asked: boolean): Beat {
     const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const again = TitlePage.shown;
+    const starting = !TitlePage.shown, automation = !!navigator.webdriver;
     TitlePage.shown = true;
-    if (still || (navigator.webdriver && !asked) || again) { return 'ready'; }
+    if (!starting || still || (automation && !asked)) { return 'ready'; }
     let seen = false;
     try { seen = sessionStorage.getItem('kyrie.ident') === '1'; sessionStorage.setItem('kyrie.ident', '1'); } catch { /* no storage */ }
-    return seen && !asked ? 'reveal' : 'ident';
+    return OpeningPages.stabbed({ starting, seen, asked, still, automation }) ? 'ident' : 'reveal';
   }
   private static options(app: ReaderApp) { app.setState({ phase: 'options' }); }
   static load(app: ReaderApp, e: ChangeEvent<HTMLInputElement>) {

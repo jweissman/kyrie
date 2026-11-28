@@ -14,9 +14,22 @@ export class EngineClient {
   private serial = 0;
   private readonly waiting = new Map<number, Waiting>();
   constructor(private readonly listener: (message: Message) => void) {
+    const begun = EngineClient.taken();
+    if (begun) { this.started(begun); return; }
     try { this.started(new Worker(EngineClient.script)); } catch { EngineClient.drawn(this.read); }
   }
   static readonly script = 'engine.js';
+  // The worker the page's first words of script began at its first paint (SiteBuild.early), by its name on the window,
+  // and the mark it bears where it could not load; taken up once, where it loaded.
+  static readonly begun = 'kyrieWorker';
+  static readonly failed = 'kyrieFailed';
+  private static taken(): Worker | undefined {
+    const scope = typeof window === 'undefined' ? undefined : window as unknown as Record<string, unknown>;
+    const w = scope?.[EngineClient.begun] as (Worker & Record<string, unknown>) | undefined;
+    if (scope) { delete scope[EngineClient.begun]; }
+    if (!w || w[EngineClient.failed]) { w?.terminate(); return undefined; }
+    return w;
+  }
   // Once the page has drawn its first frame (two frames on, then a turn of the loop: the title is up).
   private static drawn(then: () => void) {
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(then, 0)));

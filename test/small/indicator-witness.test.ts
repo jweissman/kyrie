@@ -15,7 +15,10 @@ describe('a semantic indicator', () => {
     const allowed = new Set(['web/reader/stage/pip.tsx', 'web/reader/stage/choice-row.tsx', 'web/reader/notices.tsx',
       'web/reader/stage/wayfinder.tsx', 'web/reader/board/board-labels.ts',
       // The folded lenses' diamond, glittering with the tones of their own indicators (OR-1084: Folded.held).
-      'web/reader/stage/folded-rail.tsx']);
+      'web/reader/stage/folded-rail.tsx',
+      // The studio's stab: the Atlas's indicator in heroic size, its console's facets and the game's figure in its
+      // tones (OR-2252, OR-2253), the Atlas's own mark shown once before the title, no opportunity's.
+      'web/reader/ident.tsx']);
     const tones = files.filter(f => f.startsWith('web/') && !allowed.has(f) && /var\(--tone-|`var\(--tone-\$\{/.test(read(f)));
     expect(tones).toEqual([]);
     // Where a tone is drawn from a variable, it is an indicator's.

@@ -44,7 +44,23 @@ export interface Settings { size: 'smaller' | 'usual' | 'larger'; rolls: 'shown'
 type Value = { id: string; label: string; note: string };
 type Setting = { key: keyof Settings; label: string; glyph: string; values: Value[] };
 
+// What the page knows as it is first painted, before its script: whether the engine is starting with it (a page
+// loaded, not the title come back to with the engine running), whether the stab was played already this session,
+// whether the address asks for it (?ident), whether less motion is asked for, and whether automation drives it.
+export interface Starting { starting: boolean; seen: boolean; asked: boolean; still: boolean; automation: boolean }
 export class OpeningPages {
+  // Whether the studio's stab, and the game's after it, are played as the page comes (the owner, 28 November, evening:
+  // "we should really only show the studio stab if there's some useful precomputation we can do; if everything is
+  // already built we should just go … part of the point of the stabs is that they don't load the whole system"). Only
+  // while the engine is starting: then it has its whole start to make behind the stab (the worker begun at the page's
+  // first paint, SiteBuild.early; the parsed texts opened and the rules read; the country a new game begins in drawn
+  // ahead, ten seconds and more after the first paint, OR-2252), and the stab, drawn by the page itself before its
+  // script, loads none of it. Come back to the title with the engine running, everything is built: straight on. Once a
+  // session, unless the address asks; never to one who asks for less motion, nor to automation unless asked.
+  // An arrow of its own words alone, so that the page's first few words of script are this very rule
+  // (SiteBuild.early writes it in), not a copy of it.
+  static readonly stabbed = (at: Starting): boolean => at.starting && !at.still
+    && (at.asked || (!at.seen && !at.automation));
   // The title: the core four and nothing else (the owner, 26 November, OR-1072: "I was even a little taken aback by how
   // much complexity is creeping back into the title page"): New Game, Continue where a game is kept to continue,
   // Options and Quit, in that order (OR-1683: New Game at the top; test/features/interface/title-four.pin holds it).

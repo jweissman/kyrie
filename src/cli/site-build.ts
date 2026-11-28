@@ -8,6 +8,8 @@ import { BuildStamp } from '../session/build-stamp';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Ident } from '../../web/reader/ident';
+import { EngineClient } from '../../web/reader/engine-client';
+import { OpeningPages } from '../creation/opening-pages';
 import { Identity } from '../presentation/identity';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { CatalogContext } from '../item-catalog';
@@ -114,15 +116,23 @@ export class SiteBuild {
   // The studio's mark in the page itself, drawn by its stylesheet from the first frame while the script is fetched and
   // read beneath it (the owner, 16 November: a blank screen, then a long wait, before the mark); the title takes it up
   // where it has got to (TitlePage.useBeat). Where it is not to be played, a few words of script put it away before
-  // anything is painted: seen already this session, less motion asked for, automation, another studio asked for.
+  // anything is painted, by the engine's own rule (OpeningPages.stabbed: seen already this session, less motion asked
+  // for, automation), or where another studio is asked for (the page draws that one).
   static mark(): string {
     return renderToStaticMarkup(createElement(Ident.View, { studio: Identity.studio }))
       .replace('<div class="ident"', '<div class="ident" id="pre-ident"');
   }
+  // And the engine begun at once, at the page's first paint, beneath the mark (the owner, 28 November, evening: the
+  // stab shown while there is "useful precomputation"; OR-2252): its worker had been begun only once the page's own
+  // script was read, a second in (EngineClient takes up the one begun here). From a file, where a worker may not be
+  // begun, nothing is begun, and the page reads the engine in as before.
   static readonly early = '<script>(function(){var q=location.search,a=/[?&]ident\\b/.test(q),seen=false;'
     + 'try{seen=sessionStorage.getItem("kyrie.ident")==="1";}catch(e){}'
-    + 'if(matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]studio=/.test(q)||(navigator.webdriver&&!a)'
-    + '||(seen&&!a)){document.documentElement.className+=" no-pre-ident";}})();</script>';
+    + `var play=(${OpeningPages.stabbed.toString()})({starting:true,seen:seen,asked:a,`
+    + 'still:matchMedia("(prefers-reduced-motion: reduce)").matches,automation:!!navigator.webdriver});'
+    + 'if(!play||/[?&]studio=/.test(q)){document.documentElement.className+=" no-pre-ident";}'
+    + `try{var w=new Worker("${EngineClient.script}");w.onerror=function(){w.${EngineClient.failed}=true;};`
+    + `window.${EngineClient.begun}=w;}catch(e){}})();</script>`;
   static async serve(out: string, request: Request): Promise<Response> {
     const path = resolve(out, new URL(request.url).pathname.replace(/^\/+/, '') || 'index.html');
     const file = Bun.file(path);
