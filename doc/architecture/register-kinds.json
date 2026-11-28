@@ -3865,6 +3865,18 @@
    "pri": "P2",
    "why": "28 Nov: filed as a requirement: AX-04's measured remainder (a beta performance target), not a violated contract"
   },
+  "OR-2222": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the owner's direction of 28 November: a descaled second client, no contract broken"
+  },
+  "OR-2223": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "a capability the owner asks of the engine: a row's intent, title and why apart"
+  },
   "OR-2221": {
    "kind": "direction",
    "was": "defect",
