@@ -4026,6 +4026,24 @@
    "was": "defect",
    "pri": "P2",
    "why": "28 Nov: a wanted instrument: the readings are kept honestly by hand, no contract broken"
+  },
+  "OR-2240": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: platform separation's stage 3, the rule constants behind a port the runtime declares; architecture, no player-facing contract broken; closed on its ratchets"
+  },
+  "OR-2241": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: platform separation's stage 3, resolution behind the families' ports and the catalog; architecture, no player-facing contract broken"
+  },
+  "OR-2242": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov: platform separation's stage 3, the character ontology behind small optional ports; architecture, no player-facing contract broken"
   }
  },
  "blockedBy": {

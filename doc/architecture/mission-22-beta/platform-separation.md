@@ -619,7 +619,9 @@ work for the maturity stream when an agent slot frees: the quantity gate first, 
 
 Stages 1 and 2 are cheap, and safe to start while everything else runs. Stage 3 is where the architecture changes;
 it wants its own short design note, the one asked of every port: what the runtime asks, what a setting answers, and
-how a second setting answers it (Tethys, and the allotment society).
+how a second setting answers it (Tethys, and the allotment society). That note is [canon-ports.md](canon-ports.md) (28 November): the
+generic layers' Canon reads classed under three ports and counted (scripts/canon-ports.ts), the first of them, the
+rule constants, cut to zero.
 
 ## Within the packages: the reviewer's consolidations
 
