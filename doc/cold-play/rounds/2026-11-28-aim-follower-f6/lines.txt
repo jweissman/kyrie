@@ -1,0 +1,103 @@
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest/0:Talk/0:Give Peren the brothers' letter"}
+{"act":"region__s1_priest/0:Talk/0:Ask Peren what the matter is in Reedmere"}
+{"act":"talk:trade"}
+{"act":"talk:back"}
+{"act":"region__s1_priest#leave"}
+{"follow":"region__s1_wood_below"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"talk:trade"}
+{"act":"region__s1_merchant/0:Buy/0:Hide armor — 10 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A spear — 2 coin"}
+{"act":"talk:back"}
+{"act":"region__s1_merchant#leave"}
+{"act":"travel:region__s1_wood_edge"}
+{"act":"exit:region__s1_wood_ride"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"region__s1_wood_doorstone/0:Listen at it"}
+{"act":"exit:region__s1_ud"}
+{"act":"light:region__party_1__torch"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting/0:Talk/0:Ask Magot whether she would come down with you"}
+{"act":"region__s1_ud_waiting#leave"}
+{"act":"region__s1_ud_makers#look"}
+{"act":"region__s1_ud_makers#look"}
+{"act":"company/0:Search here"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud_barrow_passage/0:Look at the tripwire/0:Look closely"}
+{"act":"exit:region__s1_ud_barrow_passage/0:Hook the wire with the pole and pull, from well back"}
+{"look":true}
+{"act":"exit:region__s1_ud_barrow_passage/0:Draw out what is in there, and wait for it here"}
+{"act":"ability:cleave"}
+{"act":"ability:cleave/region__s1_ud_barrow_passage_dwellers_person"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"onward"}
+{"act":"exit:region__s1_ud_barrow_passage"}
+{"act":"region__s1_ud_barrow_passage_after1_doc/0:Read the words on the passage stone"}
+{"act":"exit:region__s1_ud_barrow_chamber"}
+{"act":"region__s1_ud_barrow_chamber_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"onward"}
+{"act":"region__s1_ud_barrow_chamber_coins#look"}
+{"act":"region__s1_ud_barrow_chamber_coins/0:Gather up the coins"}
+{"act":"region__s1_ud_barrow_chamber_coins#look"}
+{"act":"company/0:Search here"}
+{"act":"light:region__party_1__candle"}
+{"act":"region__s1_ud_barrow_chamber_coins/0:Gather up the coins"}
+{"act":"region__s1_ud_barrow_chamber_coins/0:Look closely at scattered coins"}
+{"act":"exit:region__s1_ud_barrow_back_stone"}
+{"act":"region__s1_ud_barrow_back_stone_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"onward"}
+{"act":"exit:region__s1_ud_halls_stair_foot"}
+{"act":"region__s1_ud_halls_stair_foot_short/0:Climb the dead-shaft and leave a rope hanging in it using the shrine's coil of rope"}
+{"act":"exit:region__s1_ud_halls_bone_hall"}
+{"act":"region__s1_ud_halls_bone_hall_find0#look"}
+{"act":"region__s1_ud_halls_bone_hall_find0/0:Take"}
+{"act":"region__s1_ud_halls_bone_hall_casket#look"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"onward"}
+{"act":"exit:region__s1_ud_halls_gallery"}
+{"act":"exit:region__s1_ud_halls_kings_door"}
+{"act":"region__s1_ud_halls_kings_door__s1_ud_grave_antechamber_cut/0:Read what is cut round the king's door"}
+{"act":"exit:region__s1_ud_halls_stair_foot"}
+{"follow":"origin__errand"}
+{"act":"travel:region__s1_shop"}
+{"act":"exit:region__s1_ud"}
+{"act":"region__s1_ud_makers/0:Read the marks on the kerb-stones"}
+{"look":true}
+{"act":"company/0:Copy the old writing into your book, stroke by stroke"}
+{"act":"travel:region__s1_green"}
+{"act":"exit:region__s1_shrine"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest/0:Talk/0:Show Peren what you copied at the old dead under the beeches"}

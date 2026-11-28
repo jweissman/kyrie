@@ -1,0 +1,1 @@
+the deployed page https://jweissman.github.io/kyrie/, built {"commit":"37fec5ea","built":"2026-11-28T12:28:04.824Z"}

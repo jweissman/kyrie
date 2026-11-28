@@ -1,9 +1,10 @@
-# Calibration: the first five rounds, 28 November
+# Calibration: the first six rounds, 28 November
 
-Regimen v1 asks that the first three rounds calibrate rubric v1 (regimen.md, "Calibration"). Five were played on the
-night of 27–28 November, one of each kind and a second careful reader, on the deployed page as the night's work
-landed. Each record is in this directory's `rounds/`, with its transcript; the fifth is kept here, since the round
-format holds one record of a kind a day.
+Regimen v1 asks that the first three rounds calibrate rubric v1 (regimen.md, "Calibration"). Six were played on the
+night of 27–28 November on the deployed page as the night's work landed: one of each kind, a second careful reader and
+a second aim-follower. Each record is in this directory's `rounds/`, with its transcript. The fifth and sixth are kept
+here (`rounds/2026-11-28-careful-reader-e5/`, `rounds/2026-11-28-aim-follower-f6/`), since the round format holds one
+record of a kind a day.
 
 | Round | Kind | Build | Clarity | Wanting to go on | Beginning | Agency | Trust | Discovery | Continuation | Total |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -12,6 +13,7 @@ format holds one record of a kind a day.
 | C3 | wanderer | 95043a89 (the runner mended: OR-1850) | 8 | 8 | 4 | 3 | 2 | 4 | 3 | 80 |
 | D4 | impatient presser | 530091964 (honest forecasts, morale, foreboding, one haggle, piles, the rail) | 8 | 6 | 4 | 3 | 3 | 3 | 3 | 80 |
 | E5 | careful reader | 576ecfe81 (the careful delver, the deep's routs, the secured descent) | 8 | 7 | 3 | 3 | 3 | 3 | 3 | 75 |
+| F6 | aim-follower | 37fec5ea4 (fights foreboded and turned, the company's headway, the stair's words, templates as values) | 8 | 7 | 4 | 3 | 3 | 3 | 3 | 80 |
 
 ## What the rounds say
 
@@ -42,3 +44,15 @@ owner's judgement and not applied:
 
 The owner's own play is the test the rubric answers to. Where it disagrees with these rounds, the anchors are what
 change.
+
+## F6, the night's last
+
+On the build with every fix of the night but the mine's words, the aim-follower held clarity 8, wanting to go on 7 and
+trust 3. Its reasons to return are the companion it can now afford, the ghouls behind the king's door and a question
+just opened about the sealed door. Its friction:
+
+- **The banshee slog came again,** about 27 rounds, and the fight's new turn (OR-1858) never fired in it. Filed as
+  OR-1971 (P1): proved only on seeded fragments, it must come in the reference dungeon's own banshee fight.
+- **Coins named in the telling had no act to gather them.** This is OR-1871, the pile leaving out a room's scattered
+  coins.
+- **Nothing said that spending all 12 coin on gear left none for the companion.**
