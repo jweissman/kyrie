@@ -10,10 +10,15 @@ import { FirstHour } from '../../support/first-hour';
 // sweeps and cleaves, and the monk strikes in flurries and kicks round; the mage is offered Light in the dark. What
 // each alone can do with the barrow's locks, traps and dark is pinned in a fragment beside this one (the thief's, the
 // monk's, the mage's and the warrior's first hours). The warrior and the mage are walked on through the robbers'
-// captain in a side recess (34 moves: the warrior fights him there); the thief and the monk to the recess's threshold
-// (24), since the captain's parley, led in gold at an even chance, kills either at the next move when it fails
-// (OR-2091).
-const made = (calling: string, moves: number) => FirstHour.walk(calling, moves);
+// captain in a side recess (34 moves: the warrior fights him there). The thief and the monk, for whom the captain's
+// parley failed is a fight that could end them, are walked forty moves with any words to a band the page leads with
+// made to fail: the page had led them into her parley at an even chance, and failed, she killed either at one blow
+// (OR-2091). Now it leads the way back from her, the parley there to be chosen, said to be a fight if it fails
+// (Conflict › Words that could cost a life).
+const made = (calling: string, moves: number, failing = false) => FirstHour.walk(calling, moves, failing);
+// Never led into words to a band at odds below likely (the page's lead, by its words).
+const unled = (h: Awaited<ReturnType<typeof made>>) => h.log
+  .filter(l => /\] (Ask .+ to let you by|Warn .+ off|Tell .+ you are after)/.test(l) && !/ · (sure|likely)\b/.test(l));
 const begun = (h: Awaited<ReturnType<typeof made>>) => {
   expect(h.asked.filter(id => id === 'you' || id === 'perk')).toEqual([]);
   expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'monk']);
@@ -32,12 +37,15 @@ describe('Character › Each calling\'s first hour', () => {
     begun(h);
     expect([...h.offered].some(l => /use Light on|cast Light on/.test(l))).toBe(true);
   }, 60000);
-  it('as a thief: down under the stones, still standing', async () => {
-    begun(await made('thief', 24));
+  it('as a thief: down under the stones, still standing, never led into words that could cost her life', async () => {
+    const h = await made('thief', 40, true);
+    begun(h);
+    expect(unled(h)).toEqual([]);
   }, 60000);
   it('as a monk: down under the stones, in flurries and kicks', async () => {
-    const h = await made('monk', 34);
+    const h = await made('monk', 40, true);
     begun(h);
+    expect(unled(h)).toEqual([]);
     expect(['flurry_of_blows', 'roundhouse'].some(a => h.used.has(a))).toBe(true);
   }, 60000);
 });

@@ -29,7 +29,12 @@ export class FirstHour {
     await host.handle({ kind: 'set-out' });
     return { s: host.played!, state: { ...state, steps: first.steps } };
   }
-  static async walk(calling: string, moves = 40): Promise<Hour> {
+  // Words to a band that could fail, as the page offers them ("Ask the robbers' captain to let you by · an even
+  // chance").
+  static readonly words = /^(Ask .+ to let you by|Warn .+ off|Tell .+ you are after the same thing)\b/;
+  // failing: whether words to a band the page leads with fail, whatever the die would say (OR-2091: the robbers'
+  // captain's parley, led at an even chance, had killed a thief and a monk when it failed).
+  static async walk(calling: string, moves = 40, failing = false): Promise<Hour> {
     const { s, state } = await this.made(calling), c = s.campaign, h = new HonestPlayer(s);
     const offered = new Set<string>(), used = new Map<string, number>();
     const stones = c.module.entities.find(e => /_wood_stones$/.test(e.id))?.id ?? '';
@@ -39,7 +44,10 @@ export class FirstHour {
       for (const r of PlayerView.choices(c)) { offered.add(r.choice.name); }
       const here = c.world.one('at', 'party') ?? '';
       if (at === null && stair && (here === stair || here.startsWith(`${stair}_`))) { at = i; }
+      const forced = failing && this.words.test(h.glanced.glance.acts[0]?.label ?? '');
+      if (forced) { c.forced = 'fail'; }
       const from = c.history.length, ok = await h.step();
+      if (forced) { c.forced = undefined; }
       for (const x of c.history.slice(from).flatMap(e => e.combat)) {
         if (x.type === 'action' && x.command.actor === c.readout.partyIds[0]) {
           used.set(x.command.ability, (used.get(x.command.ability) ?? 0) + 1);

@@ -119,6 +119,11 @@ export class AimRoute {
   // A way down, or under the ground.
   static down(e: ExitRow): boolean { return !!e.destination.underground || e.transition === 'descend'; }
   // Whether the company stands in a town, and not in a site.
+  // The town a way goes into, by name, where the company is not in it already; new, until it has been.
+  static entered(screen: Screen, dest: string): string | undefined {
+    const region = screen.region, area = region?.areas.find(a => a.id === (region.within[dest] ?? dest));
+    return area?.kind === 'settlement' && !screen.path.some(p => p.id === area.id) ? area.name : undefined;
+  }
   static town(screen: Screen): boolean {
     return screen.path.some(p => p.kind === 'settlement') && !screen.path.some(p => p.kind === 'site');
   }

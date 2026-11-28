@@ -83,6 +83,14 @@ export class Marks {
   static asks(r: { danger: string; mortal?: boolean }): boolean {
     return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal;
   }
+  // A way into a room whose dwellers, drawn out, the company reckons could end it (by its acts: the draw-out's fight
+  // asks) is never led, as a fight the page asks of is not (OR-412): gone round, or in by the company's own choice. A
+  // lone mage of four hit points come over the hills had been led into the robbers' camp, "unvisited", and the
+  // forecourt's dead killed her there (OR-2092).
+  static dreaded(acts: readonly Act[]): boolean {
+    return acts.some(a => a.children?.length ? this.dreaded(a.children)
+      : !!a.command?.startsWith('draw_out(') && !!a.reckoned && this.asks(a.reckoned));
+  }
   // A danger here: someone the company could fight who is not with it, nor down (as SceneModel.threat has it).
   static threat(this: void, row: TargetRow): boolean { return !!row.reckoning && !row.companion && !row.state; }
   // What is heard in there, said on the way in: a band that can be drawn out is one that fights, and may be met on
