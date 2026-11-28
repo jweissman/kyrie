@@ -1,5 +1,5 @@
+import { RuleConstants, type AdvancementTable } from '../ports/rule-constants';
 import type { ItemCatalog } from '../item-catalog';
-import { Canon } from '../canon/canon';
 import { Traits } from '../ports/traits';
 import { Callings } from '../ports/callings';
 import { Abilities } from '../ports/abilities';
@@ -13,15 +13,11 @@ import { Perks } from './perks';
 import type { CombatEvent } from '../model';
 import { PartyCapabilities } from '../campaign/party-capabilities';
 
-interface Table {
-  thresholds: number[]; species: Record<string, number>; ancestry: Record<string, number>; person: number;
-}
-
 // Old-school advancement: experience from defeated creatures and resolved situations; a level is gained at the
 // next sheltered rest once its threshold is reached. Each level rolls the class hit die (plus Constitution, at
 // least 1), and a caster's slot table moves on; saves and attacks already scale with level.
 export class Advancement {
-  static get table(): Table { return (Canon.rules as unknown as { advancement: Table }).advancement; }
+  static get table(): AdvancementTable { return RuleConstants.advancement; }
   // Experience needed to reach a level; level 1 needs none.
   static threshold(level: number): number {
     const t = this.table.thresholds;

@@ -20,7 +20,7 @@ const yard = `
   Item coil "a coil of rope" is rope at yard.
   Goal false.`;
 const t = await Tiny.start(yard);
-freeze(Content.abilities); freeze(Content.statuses); freeze(Content.rules);
+freeze(Content.abilities); freeze(Content.statuses); freeze(Canon.rules);
 for (const d of Object.values(ItemCatalog.canon.ids.map(id => ItemCatalog.canon.get(id)))) { freeze(d); }
 for (const s of Object.values(Canon.species)) { freeze(s); }
 for (const kind of ['take_item', 'light_item', 'wait']) {

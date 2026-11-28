@@ -1,4 +1,4 @@
-import { Content } from './content';
+import { RuleConstants } from './ports/rule-constants';
 import { Effects, type EffectContext } from './effects';
 import { Defenses, type Defense, type Mitigated } from './rules/defenses';
 import { Fighting } from './rules/fighting';
@@ -34,7 +34,7 @@ export class KindDefenses {
   }
   static told(fighter: Fighter): KindTold {
     const fractions = Effects.modifiers(fighter).resistances ?? {}, defenses = this.of(fighter);
-    const physical = Content.rules.physicalDamage.filter(k => k !== 'physical');
+    const physical = RuleConstants.physicalDamage.filter(k => k !== 'physical');
     const immune = defenses.flatMap(d => d.kind === 'immunity' ? d.to : []);
     const halved = Object.entries(fractions).filter(([k, v]) => v >= 0.5 && k !== 'all' && !immune.includes(k))
       .map(([k]) => k);
@@ -66,7 +66,7 @@ export class KindDefenses {
   // tags, and a spell's (spell, magic). Harm of a kind its regeneration cannot mend stops it at the turn's end.
   static mitigate(target: Fighter, hit: { amount: number; bonus: number; type: string; tags?: string[] },
     context: EffectContext): Mitigated {
-    const defenses = KindDefenses.of(target), physical = Content.rules.physicalDamage;
+    const defenses = KindDefenses.of(target), physical = RuleConstants.physicalDamage;
     const expressions = context.expressions;
     const mitigated = Fighting.mitigate(hit.amount, hit.type, { bonus: hit.bonus, defender: Effects.modifiers(target),
       physical, defenses, tags: [hit.type, ...hit.tags ?? [], ...context.spell ? ['spell', 'magic'] : []],
@@ -81,7 +81,7 @@ export class KindDefenses {
     delete actor.unmended;
     for (const d of KindDefenses.of(actor)) {
       if (d.kind !== 'regeneration' || actor.hp === 0) { continue; }
-      if (stopped && Defenses.selects(d.stoppedBy ?? [], stopped, Content.rules.physicalDamage)) {
+      if (stopped && Defenses.selects(d.stoppedBy ?? [], stopped, RuleConstants.physicalDamage)) {
         context.events.push({ type: 'heal', turn: context.turn, actor: actor.id, target: actor.id, rolled: 0, amount: 0,
           hp: actor.hp, stoppedBy: stopped });
         continue;

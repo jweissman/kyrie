@@ -1,4 +1,4 @@
-import { Canon } from '../canon/canon';
+import { RuleConstants } from '../ports/rule-constants';
 import type { CombatEvent } from '../model';
 
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
@@ -10,7 +10,7 @@ export class DefenseTelling {
   // A sentence for each thing a defense did to a blow or a mending; a blow it turned entirely is told as no harm
   // already (CombatTelling), and is not said twice.
   static said(e: Harm, target: string): string[] {
-    const told = Canon.rules.combat.defenses.told;
+    const told = RuleConstants.combat.defenses.told;
     if (e.type === 'heal') { return e.stoppedBy ? [DefenseTelling.fill(told.stopped, { type: e.stoppedBy, target })] : []; }
     const m = e.modifiers, type = e.damageType ?? 'harm';
     return [...(m?.bypassed ?? []).map(b => DefenseTelling.fill(told.passed, { by: (b.by ?? '').replace(/_/g, ' '), target })),

@@ -1,3 +1,4 @@
+import { RuleConstants } from '../ports/rule-constants';
 import { Lasting, type Duration } from '../rules/lasting';
 import { Spellcasting } from '../rules/spellcasting';
 import { Content } from '../content';
@@ -122,7 +123,7 @@ export class MechanicsText {
   // The chance of getting away on each try, as the rules have it: "1 in 2, then 3 in 4, then sure". It had said "an
   // even chance" of every try, where each that fails makes the next surer.
   static flight(): string {
-    return [...Canon.rules.combat.flee.map(o => `${o.atMost} in ${o.die.split('d')[1]}`), 'sure'].join(', then ');
+    return [...RuleConstants.combat.flee.map(o => `${o.atMost} in ${o.die.split('d')[1]}`), 'sure'].join(', then ');
   }
   // Conditions a damage type sets off on whoever it hurts (Orsino's status triggers): fire may set a creature burning.
   static triggered(e: Effect): [string, (typeof Content.statuses)[string]][] {
@@ -145,7 +146,7 @@ export class MechanicsText {
   }
   private static an(word: string): string { return `${/^[aeiouAEIOU]/.test(word) ? 'an' : 'a'} ${word}`; }
   static quality(kind: string): string {
-    const q = (Content.rules.saveKinds as Record<string, string>)[kind] ?? kind;
+    const q = (RuleConstants.saveKinds as Record<string, string>)[kind] ?? kind;
     return /^(strength|dexterity|constitution|intelligence|wisdom|charisma)$/.test(q) ? this.capitalize(q) : q;
   }
   // Someone who is in a condition said as one (charmed, asleep, marked as prey), or who gains it when it is a thing

@@ -1,9 +1,9 @@
+import { RuleConstants } from '../ports/rule-constants';
 import { Amounts } from './amounts';
 import { Callings } from '../ports/callings';
 import { Conditions } from '../ports/conditions';
 import { Fighting } from './fighting';
 import { Spellcasting } from './spellcasting';
-import { Canon } from '../canon/canon';
 import type { Attribute, ConditionInstance } from '../creature';
 import type { CombatEvent, Fighter } from '../model';
 
@@ -22,7 +22,7 @@ interface Drained extends Partial<Record<Attribute, number>> {
 // ruling of 7 November): it kills only as any wound does. The levels are held
 // down, not unlearned: what it knows, and its experience, are as they were, and come back whole when it is lifted.
 export class LevelDrain {
-  static get id(): string { return Canon.rules.combat.ids.drained; }
+  static get id(): string { return RuleConstants.combat.ids.drained; }
   static drains(id: string): boolean { return !!Conditions.of(id)?.drains; }
   // The levels taken, of what it holds.
   static levels(conditions: readonly ConditionInstance[]): number {

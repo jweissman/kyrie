@@ -1,5 +1,5 @@
+import { RuleConstants } from '../ports/rule-constants';
 import { Expressions } from '../expressions';
-import { Canon } from '../canon/canon';
 import { RandomStreams } from '../random-streams';
 import { ModuleWriter } from '../lang/module-writer';
 import { Items } from './items';
@@ -62,7 +62,7 @@ export class Consequences {
   static slay(host: TickHost): boolean {
     const doomed = Consequences.held(host.world, 'struckDead');
     if (!doomed.length) { return false; }
-    const { definition, creatures } = host.tickState, slain = Canon.rules.combat.ids.slain;
+    const { definition, creatures } = host.tickState, slain = RuleConstants.combat.ids.slain;
     const ids = [...new Set(doomed.flatMap(r => definition.actors.find(a => a.id === r.args[0])?.members ?? []))];
     const lease = creatures.acquire(ids);
     try {

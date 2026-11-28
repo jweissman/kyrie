@@ -1,3 +1,4 @@
+import { RuleConstants } from '../ports/rule-constants';
 import { Spellcasting } from '../rules/spellcasting';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { Narration } from '../presentation/narration';
@@ -168,7 +169,7 @@ export class CombatModel {
     const target = state.combatants.find(f => f.id === id);
     const types = ability.effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
       : e.kind === 'attack' ? [actor.equipment.weapon.type] : []);
-    const defender = target && Effects.modifiers(target), physical = Content.rules.physicalDamage;
+    const defender = target && Effects.modifiers(target), physical = RuleConstants.physicalDamage;
     const strongest = (defender ? types.map(t => Fighting.mitigate(0, t, { bonus: 0, defender, physical }).resistance)
       : []).sort((a, b) => Math.abs(b) - Math.abs(a))[0] ?? 0;
     const against = strongest >= 1 ? 'immune' : strongest > 0 ? 'resists' : strongest < 0 ? 'vulnerable' : '';

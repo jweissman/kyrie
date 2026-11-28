@@ -1,3 +1,4 @@
+import { RuleConstants } from './ports/rule-constants';
 import { Flight } from './rules/flight'; import { Conditions } from './ports/conditions'; import { Traits } from './ports/traits';
 import { FixedStatBlock } from './rules/fixed-stat-block';
 import { ActorValues } from './rules/actor-values';
@@ -59,7 +60,7 @@ export class Effects {
   static combatant(fighter: Fighter): Combatant {
     const scores = Effects.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter);
     return { level: fighter.level, strength: scores.strength, dexterity: scores.dexterity,
-      armorAc: fighter.equipment?.armorAc ?? 0, weapon: fighter.equipment?.weapon ?? { ...Canon.rules.combat.fist },
+      armorAc: fighter.equipment?.armorAc ?? 0, weapon: fighter.equipment?.weapon ?? { ...RuleConstants.combat.fist },
       modifiers: Effects.modifiers(fighter), ...fixedToHit !== undefined ? { fixedToHit } : {} };
   }
   static saveModifier(fighter: Fighter, kind?: string): number {
@@ -95,11 +96,11 @@ export class Effects {
         throw new Error('Invalid typed effect amount');
       }
     }
-    if (effect.kind === 'gain' && !Content.rules.resources.includes(effect.resource)) {
+    if (effect.kind === 'gain' && !RuleConstants.resources.includes(effect.resource)) {
       throw new Error(`Unknown resource ${effect.resource}`);
     }
     if ((effect.kind === 'damage' || (effect.kind === 'drain' && effect.damageType))
-      && !Content.rules.damageTypes.includes(effect.damageType!)) {
+      && !RuleConstants.damageTypes.includes(effect.damageType!)) {
       throw new Error(`Unknown damage type ${effect.damageType}`);
     }
     if (effect.onResist && !['damage', 'drain'].includes(effect.kind)) { throw new Error('Only damage halves on a resisted spell'); }
@@ -110,7 +111,7 @@ export class Effects {
     if (effect.save?.stat !== undefined && !ATTRIBUTES.includes(effect.save.stat as Attribute)) {
       throw new Error(`Unknown saving stat ${effect.save.stat}`);
     }
-    if (effect.save?.kind !== undefined && !Object.hasOwn(Content.rules.saveKinds, effect.save.kind)) {
+    if (effect.save?.kind !== undefined && !Object.hasOwn(RuleConstants.saveKinds, effect.save.kind)) {
       throw new Error(`Unknown save category ${effect.save.kind}`);
     }
     if (effect.kind === 'apply') { Effects.status(effect.status); }
@@ -162,11 +163,11 @@ export class Effects {
         kind, immune: true });
       return true;
     }
-    const attribute = Content.rules.saveKinds[kind as keyof typeof Content.rules.saveKinds] as Attribute;
+    const attribute = RuleConstants.saveKinds[kind] as Attribute;
     const die = Fighting.d20(() => context.expressions!.number('1d20'), Effects.modifiers(target));
     const modifier = Fighting.statMod(Effects.scores(target)[attribute]), bonus = Effects.saveModifier(target, kind);
     const total = die + modifier + target.level + bonus;
-    const limit = (target.saved?.[kind] ?? 0) >= Content.rules.saveLimit;
+    const limit = (target.saved?.[kind] ?? 0) >= RuleConstants.saveLimit;
     const success = !limit && total >= difficulty;
     if (success) { (target.saved ??= {})[kind] = (target.saved[kind] ?? 0) + 1; }
     context.events.push({ type: 'save', turn, actor, target: target.id, rolled: total, die, modifier, stat: attribute,
@@ -208,7 +209,7 @@ export class Effects {
       // The company keeps Orsino's save; a foe brought to 0 is dead unless its kind rises again (CO-05: "falls",
       // told, had been followed by "returns with 1 HP").
       const rises = !!target.traits?.includes('rises_again');
-      if ((target.team === 'fighters' || rises) && Effects.save(target, 'death', Canon.rules.combat.deathSave, context)) {
+      if ((target.team === 'fighters' || rises) && Effects.save(target, 'death', RuleConstants.combat.deathSave, context)) {
         target.hp = 1;
         if (death >= 0) { context.events.splice(death, 1); }
         context.events.push({ type: 'revive', turn: context.turn, actor: target.id, target: target.id,
@@ -224,11 +225,11 @@ export class Effects {
       .filter(([id, c]) => wounded && c.trigger === type && Canon.resolve('conditions', id) === id && !context.applies?.has(id)
         && !(context.field && c.lifetime === 'encounter'))) {
       if (target.hp === 0) { continue; }
-      const saved = Effects.save(target, status.saveKind ?? 'magic', Canon.rules.combat.triggerSave, context);
+      const saved = Effects.save(target, status.saveKind ?? 'magic', RuleConstants.combat.triggerSave, context);
       const roll = context.events.at(-1);
       if (roll?.type === 'save') { roll.against = id; }
       if (!saved) {
-        Effects.condition({ kind: 'apply', status: id, duration: status.duration ?? Canon.rules.combat.triggerTurns,
+        Effects.condition({ kind: 'apply', status: id, duration: status.duration ?? RuleConstants.combat.triggerTurns,
           target: 'enemy' }, target, context);
       }
     }
@@ -302,7 +303,7 @@ export class Effects {
   // What is left of a body's conditions once it is raised: not its death. A raising in a fight and one at a shrine are
   // the same raising (FieldUse.raise).
   static raised<T extends { id: string }>(conditions: T[]): T[] {
-    return conditions.filter(c => c.id !== Canon.rules.combat.ids.slain);
+    return conditions.filter(c => c.id !== RuleConstants.combat.ids.slain);
   }
   static apply(effect: Effect, target: Fighter, rolled: number, context: EffectContext) {
     const actor = context.actor;

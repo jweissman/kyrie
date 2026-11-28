@@ -1,9 +1,9 @@
+import { RuleConstants } from '../ports/rule-constants';
 import type { Recovery } from '../rules/daily-uses';
 import { Traits } from '../ports/traits';
 import { Tended } from '../rules/tended';
 import { Advancement } from '../rules/advancement';
 import { LevelDrain } from '../rules/level-drain';
-import { Canon } from '../canon/canon';
 import type { CampaignActor } from './definition';
 import { ModuleWriter } from '../lang/module-writer';
 import type { World } from '../lang/world';
@@ -58,9 +58,9 @@ export class FieldUse {
       const c = lease.creatures[0]!;
       // One already up and not dead needs no raising; one left "slain" with breath in them (raised in a fight before
       // a raising lifted death: the review's A4) is raised whole.
-      const dead = c.state.conditions.some(s => s.id === Canon.rules.combat.ids.slain);
+      const dead = c.state.conditions.some(s => s.id === RuleConstants.combat.ids.slain);
       if (c.state.hp > 0 && !dead) { return []; }
-      const revive = Content.abilities.find(a => a.id === Canon.rules.combat.ids.raising)?.effects.find(e => e.kind === 'revive');
+      const revive = Content.abilities.find(a => a.id === RuleConstants.combat.ids.raising)?.effects.find(e => e.kind === 'revive');
       const percent = revive && 'percent' in revive ? Math.min(revive.percent ?? 50, 100) : 50;
       c.state.hp = Math.max(c.state.hp, 1, Math.floor(percent / 100 * c.base.maxHp)); c.state.conditions = [];
       lease.commit([c]);
@@ -87,17 +87,17 @@ export class FieldUse {
     const events: CombatEvent[] = [];
     if (!members.some(id => store.get(id).state.hp > 0)) { return events; }
     const lease = store.acquire(members.filter(id => store.get(id).state.hp === 0
-      && !store.get(id).state.conditions.some(s => s.id === Canon.rules.combat.ids.slain)));
+      && !store.get(id).state.conditions.some(s => s.id === RuleConstants.combat.ids.slain)));
     try {
       for (const c of lease.creatures) {
         const die = new Expressions(RandomStreams.key(seed, 'shock', c.id)).number('1d20');
         const modifier = Fighting.statMod(c.base.constitution);
-        const success = die + modifier >= Canon.rules.combat.systemShock;
-        events.push({ type: 'save', turn: 0, actor: c.id, target: c.id, rolled: die + modifier, difficulty: Canon.rules.combat.systemShock, success,
+        const success = die + modifier >= RuleConstants.combat.systemShock;
+        events.push({ type: 'save', turn: 0, actor: c.id, target: c.id, rolled: die + modifier, difficulty: RuleConstants.combat.systemShock, success,
           die, stat: 'constitution', modifier, kind: 'system shock' });
-        if (success) { c.state.hp = 1; } else { c.state.conditions.push({ id: Canon.rules.combat.ids.slain, remaining: 1, clock: 'until-removed' }); }
+        if (success) { c.state.hp = 1; } else { c.state.conditions.push({ id: RuleConstants.combat.ids.slain, remaining: 1, clock: 'until-removed' }); }
         events.push(success ? { type: 'revive', turn: 0, actor: c.id, target: c.id, detail: 'comes round', amount: 1 }
-          : { type: 'status', turn: 0, actor: c.id, target: c.id, detail: Canon.rules.combat.ids.slain,
+          : { type: 'status', turn: 0, actor: c.id, target: c.id, detail: RuleConstants.combat.ids.slain,
             clock: 'until-removed' });
       }
       lease.commit(lease.creatures);

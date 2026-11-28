@@ -1,7 +1,6 @@
 {
  "about": "Direct Canon reads outside the setting, by layer and member (scripts/canon-reads.ts); each may only fall (test/small/canon-reads).",
  "counts": {
-  "runtime rules": 28,
   "runtime traits": 25,
   "runtime resolve": 18,
   "runtime classes": 16,
@@ -21,6 +20,7 @@
   "runtime isSpecies": 5,
   "player ancestries": 5,
   "player conditions": 5,
+  "runtime rules": 5,
   "runtime items": 5,
   "tools abilities": 5,
   "tools creature": 5,
@@ -44,7 +44,6 @@
   "runtime temperament": 2,
   "runtime habitats": 2,
   "runtime wonders": 2,
-  "player rules": 2,
   "runtime conditions": 2,
   "runtime domains": 2,
   "runtime plants": 2,

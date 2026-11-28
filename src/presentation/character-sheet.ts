@@ -1,3 +1,4 @@
+import { RuleConstants } from '../ports/rule-constants';
 import type { ItemCatalog } from '../item-catalog';
 import { Canon } from '../canon/canon';
 import { Content } from '../content';
@@ -164,7 +165,7 @@ export class CharacterSheets {
   // The saves, by the quality each rests on: the die, and the quality's modifier and the member's level added.
   static saves(catalog: ItemCatalog, c: Creature): Bearing[] {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
-    const kinds = Content.rules.saveKinds as Record<string, Attribute>, by = new Map<Attribute, string[]>();
+    const kinds = RuleConstants.saveKinds as Record<string, Attribute>, by = new Map<Attribute, string[]>();
     for (const [kind, quality] of Object.entries(kinds)) {
       const word = this.harms[kind];
       if (word) { by.set(quality, [...by.get(quality) ?? [], word]); }

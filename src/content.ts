@@ -26,7 +26,6 @@ import { CreatureVariants } from './creature-variants';
 import { SkyGifts } from './rules/sky-gifts';
 const { tables, templates } = GenerationSetting;
 
-const rules = Canon.rules;
 export type ClassId = string;
 export type RaceId = string;
 // What an author or the creation screen may say about a creature. traits are the chosen ones (a specialization);
@@ -74,7 +73,6 @@ export class Content {
   static readonly playableClasses = Object.entries(Callings.table()).filter(([, c]) => c.playable).map(([id]) => id);
   static readonly playableRaces = Object.entries(Canon.ancestries).filter(([, a]) => a.playable).map(([id]) => id);
   static readonly statuses = CanonRuntime.conditions();
-  static readonly rules = rules;
   static readonly abilities: ArenaAbility[] = CanonRuntime.abilities();
   private static readonly setting = buildSetting(
     tables as unknown as Parameters<typeof buildSetting>[0], templates);

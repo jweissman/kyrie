@@ -1,4 +1,4 @@
-import { Canon } from '../canon/canon';
+import { RuleConstants } from '../ports/rule-constants';
 import { Abilities } from '../ports/abilities';
 
 // What a creature has used today of what it can do only so often a day: its kind's own spells cast (cast), and each
@@ -16,7 +16,7 @@ interface Use { id?: string; spell?: { level: number }; uses?: number }
 // and an ability that says how often a day it can be used (a dragon's breath, three times) is used no more often.
 export class DailyUses {
   static castings(level: number): number {
-    const { base, perLevel } = Canon.rules.combat.castings;
+    const { base, perLevel } = RuleConstants.combat.castings;
     return base + perLevel * level;
   }
   static innate(user: User, ability: Use): boolean { return !!ability.spell && !!user.innate?.includes(ability.id ?? ''); }

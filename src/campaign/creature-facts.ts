@@ -1,3 +1,4 @@
+import { RuleConstants } from '../ports/rule-constants';
 import { Lasting } from '../rules/lasting';
 import { Tended } from '../rules/tended';
 import { Canon } from '../canon/canon';
@@ -315,7 +316,7 @@ export class CreatureFacts {
   // What would do them good: for the dead, only a raising (a healing does not mend the dead); for the living, a
   // healing where they are hurt, a cleansing of what they carry, a ward they have not got.
   private static helps(a: ArenaAbility, c: Creature): boolean {
-    if (c.state.conditions.some(s => s.id === Canon.rules.combat.ids.slain)) { return a.effects.some(e => e.kind === 'revive'); }
+    if (c.state.conditions.some(s => s.id === RuleConstants.combat.ids.slain)) { return a.effects.some(e => e.kind === 'revive'); }
     return a.effects.some(e => (e.kind === 'heal' && c.state.hp < c.base.maxHp)
       || (e.kind === 'remove' && c.state.conditions.some(s => s.id === e.status))
       || (e.kind === 'apply' && !c.state.conditions.some(s => s.id === e.status && s.remaining * 2 > Lasting.at(e.duration, Lasting.nominal))));

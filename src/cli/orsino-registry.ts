@@ -1,4 +1,5 @@
 // The Orsino registry and the catalogs, tables and inventory generated from it (bin/kyrie orsino <command>).
+import { RuleConstants } from '../ports/rule-constants';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { OrsinoCorpus } from './orsino-corpus';
 import { Options } from './options';
@@ -107,7 +108,7 @@ export class OrsinoRegistryTool {
     const trade = (await import('../../data/generation/tables/trade.json')).default as unknown as
       { merchantType: { groups: Record<string, { stock: [string, number, number][] }> } };
     const tables = new OrsinoWorld(this.snapshot().entries, { statuses: new Set(Object.keys(Canon.conditions)),
-      abilities: new Set(Content.abilities.map(a => a.id)), damage: new Set(Content.rules.damageTypes),
+      abilities: new Set(Content.abilities.map(a => a.id)), damage: new Set(RuleConstants.damageTypes),
       items: new Set(ItemCatalog.canon.definitions),
       catalog: Object.fromEntries(ItemCatalog.canon.definitions.map(id =>
         [id, ItemCatalog.canon.definition(id)])) as Record<string, { source?: { orsino?: string }; value?: number }>,

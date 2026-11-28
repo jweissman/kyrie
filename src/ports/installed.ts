@@ -3,6 +3,7 @@ import type { CallingsDomain } from './callings';
 import type { ConditionDomain } from './conditions';
 import type { EffectDomain } from './effects';
 import type { PresentationDomain } from './presentation-resources';
+import type { RuleConstantsDomain } from './rule-constants';
 import type { TraitsDomain } from './traits';
 
 // What a setting installs for the runtime's rules to ask of (the installed context, OR-520; platform-separation.md,
@@ -16,6 +17,7 @@ export interface InstalledDomain {
   readonly traits?: TraitsDomain;
   readonly callings?: CallingsDomain;
   readonly effects?: EffectDomain;
+  readonly ruleConstants?: RuleConstantsDomain;
   readonly presentation?: PresentationDomain;
 }
 // What carries an installation along an asynchronous operation, through its awaits, apart from any other under way at

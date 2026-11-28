@@ -1,5 +1,5 @@
+import { RuleConstants } from '../ports/rule-constants';
 import { FantasyRules } from '../fantasy-rules';
-import { Canon } from '../canon/canon';
 import type { Fighter } from '../model';
 
 // A fixed stat block's saves and the bonus its blows are struck at (Statistics.saves, attackBonus: proof-slices.md,
@@ -33,7 +33,7 @@ export class FixedStatBlock {
   }
   // The bonus to a save of this kind that makes it the block's: none for a creature of a calling, or of a kind without.
   static save(f: Pick<Fighter, 'classId' | 'equipment' | 'level'>, kind: string, scores: Record<string, number>) {
-    const block = this.fixed(f)?.saves, attribute = Canon.rules.saveKinds[kind];
+    const block = this.fixed(f)?.saves, attribute = RuleConstants.saveKinds[kind];
     if (!block || !attribute) { return 0; }
     return block[this.families[attribute]!] - FantasyRules.statMod(scores[attribute]!) - f.level;
   }

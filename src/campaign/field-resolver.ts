@@ -1,7 +1,7 @@
+import { RuleConstants } from '../ports/rule-constants';
 import { FictionalTime } from './fictional-time';
 import type { Recovery } from '../rules/daily-uses';
 import type { Operator } from './planner';
-import { Canon } from '../canon/canon';
 import type { CampaignActor } from './definition';
 import type { CreatureStore } from '../creature-store';
 import type { Call, Module } from '../lang/module';
@@ -25,7 +25,7 @@ export class FieldResolver {
   // What recovery an act is (Ability.recharges): a night's, where the rules name it one (an inn's bed, a camp), else a
   // rest's (six hours, a healer's hour); on the day the clock says.
   static recovery(action: Operator, host: FieldHost): Recovery {
-    const nights = Canon.rules.combat.recharge.nights, id = action.id.split('__').at(-1)!;
+    const nights = RuleConstants.combat.recharge.nights, id = action.id.split('__').at(-1)!;
     return { kind: nights.includes(id) ? 'night' : 'rest',
       day: FictionalTime.day(host.world.number(ModuleWriter.call('watch', 'clock'))) };
   }
@@ -36,8 +36,8 @@ export class FieldResolver {
       const actor = host.actors.find(a => a.id === call.args[0])!;
       // Whoever can still tend the others: up, and not dead.
       const caster = actor.members.find(id => creatures.get(id).state.hp > 0
-        && !creatures.get(id).state.conditions.some(s => s.id === Canon.rules.combat.ids.slain))!;
-      const { roughRest, shelteredRest } = Canon.rules.combat.ids;
+        && !creatures.get(id).state.conditions.some(s => s.id === RuleConstants.combat.ids.slain))!;
+      const { roughRest, shelteredRest } = RuleConstants.combat.ids;
       const rested = FieldUse.perform(creatures, actor.members, { ability: call.name === 'rough' ? roughRest
         : shelteredRest, caster, target: caster, seed, service: 'recover', recovery: FieldResolver.recovery(action, host) });
       // Whoever has fallen comes round, or does not; a night under a roof is also when a companion takes in what

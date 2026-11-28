@@ -1,3 +1,4 @@
+import { RuleConstants } from './ports/rule-constants';
 import type { Effect } from './lang/parse';
 import type { EffectContext } from './effects';
 import type { Fighter } from './model';
@@ -10,7 +11,7 @@ type Summon = Extract<Effect, { kind: 'summon' }>;
 // They are the fight's alone: none outlasts it.
 export class Summoning {
   static limit(owner: Fighter): number {
-    const { base, perLevels } = Canon.rules.combat.summons;
+    const { base, perLevels } = RuleConstants.combat.summons;
     return base + Math.floor(owner.level / perLevels);
   }
   static call(effect: Summon, owner: Fighter, context: EffectContext) {

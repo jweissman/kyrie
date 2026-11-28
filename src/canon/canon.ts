@@ -3,6 +3,7 @@ import { Installed, type InstalledDomain } from '../ports/installed';
 import { FantasyVerbs } from './fantasy-verbs';
 import type { Call, Change, Effect, World } from '../lang';
 import { EffectShadows } from '../ports/effects';
+import type { RuleConstantsDomain } from '../ports/rule-constants';
 import aliases from '../../data/catalog/aliases.json';
 import ancestries from '../../data/catalog/ancestries.json';
 import backgrounds from '../../data/catalog/backgrounds.json';
@@ -37,7 +38,7 @@ import forms from '../../data/catalog/forms.json';
 import { Defenses } from '../rules/defenses';
 import { BackgroundCatalog, type BackgroundTables, type CompiledBackground, type Forms, type KyrProfession } from '../rules/background-catalog';
 import type {
-  Ability, Ancestry, CharacterClass, Combat, Condition, Deity, Domain, Habitat, ItemKind, Plant, Procedure, Skill,
+  Ability, Ancestry, CharacterClass, Condition, Deity, Domain, Habitat, ItemKind, Plant, Procedure, Skill,
   Material, Overlay, Source, Species, Trait,
 } from '../rules/catalog-schema';
 
@@ -103,10 +104,10 @@ export class Canon {
     }
     return out;
   }
-  static readonly rules = rules as unknown as {
-    attributes: string[]; damageTypes: string[]; physicalDamage: string[]; resources: string[];
-    elements: Record<string, string>;
-    saveKinds: Record<string, string>; saveLimit: number; procedures: Record<string, Procedure>; combat: Combat;
+  // The rules' vocabulary: what the runtime asks of it through the rule constants' port (src/ports/rule-constants.ts),
+  // and what the canon reads of it itself (the attributes, the elements, the procedures).
+  static readonly rules = rules as unknown as RuleConstantsDomain & {
+    attributes: string[]; elements: Record<string, string>; procedures: Record<string, Procedure>;
   };
   static readonly abilities = Canon.merge<Ability>('ability', orsinoAbilities.abilities, abilities.abilities);
   static readonly conditions = Canon.merge<Condition>('condition', orsinoConditions.conditions,
@@ -364,8 +365,9 @@ export class Canon {
       && !!pronoun && pronoun !== 'pron_it';
   }
 }
-// The fantasy rules as the runtime asks of them (src/ports/installed.ts): their conditions, abilities, traits and
-// callings, one installation; named the composition root's where they load, and a campaign's unless it brings its own.
+// The fantasy rules as the runtime asks of them (src/ports/installed.ts): their conditions, abilities, traits,
+// callings and rule constants, one installation; named the composition root's where they load, and a campaign's
+// unless it brings its own.
 export const FantasyRules: InstalledDomain = Object.freeze({
   id: 'fantasy-rules',
   conditions: { condition: Canon.conditionOf.bind(Canon), exact: Canon.conditionExact.bind(Canon),
@@ -374,5 +376,6 @@ export const FantasyRules: InstalledDomain = Object.freeze({
   traits: { one: Canon.traitOf.bind(Canon), table: Canon.traitTable.bind(Canon) },
   callings: { one: Canon.callingOf.bind(Canon), table: Canon.callingTable.bind(Canon) },
   effects: { element: Canon.elementOf.bind(Canon), lower: Canon.lowerAbility.bind(Canon), verb: FantasyVerbs.resolve },
+  ruleConstants: Canon.rules,
 });
 Installed.base(FantasyRules);

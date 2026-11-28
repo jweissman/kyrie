@@ -1,3 +1,4 @@
+import { RuleConstants } from './ports/rule-constants';
 import { AbilityUse } from './ability-use';
 import { Canon } from './canon/canon';
 import { Content } from './content';
@@ -16,7 +17,7 @@ import { Positions } from './rules/positions';
 export class Tactics {
   private static resistance(target: Fighter, type: string): number {
     const r = Effects.modifiers(target).resistances ?? {};
-    return (r.all ?? 0) + (r[type] ?? (Content.rules.physicalDamage.includes(type) ? r.physical ?? 0 : 0));
+    return (r.all ?? 0) + (r[type] ?? (RuleConstants.physicalDamage.includes(type) ? r.physical ?? 0 : 0));
   }
   // A foe that turns all of a kind of harm is not worth striking with it; one that turns some of it still falls to it,
   // only more slowly, and a blow at it weighs more than a stance, a boast or a guard not needed (two warriors had dug

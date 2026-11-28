@@ -29,7 +29,8 @@ export class Layers {
     // the handbook, the world and the clients, the runtime reading only the files it writes (MT-16).
     if (/^src\/(world|canon|paintings|registry)\//.test(path)
       || path.startsWith('data/') || path === 'src/generation-setting.ts') { return 'setting'; }
-    if (/^src\/(campaign|rules)\//.test(path) || /^src\/[^/]+$/.test(path)) { return 'runtime'; }
+    // The ports are the runtime's (src/ports): what it asks of an installed domain, declared by the layer that asks.
+    if (/^src\/(campaign|rules|ports)\//.test(path) || /^src\/[^/]+$/.test(path)) { return 'runtime'; }
     // The frame's menu and its marks, worked out once a frame for every client (src/frame, OR-1071), are the player's.
     // Creation is the player's (MT-16, S5): the making of a life as a flow of questions (CreationFlow and its entries,
     // spells, defaults, rules and cards, the first choice) and the protocol the engine and the page speak, moved out

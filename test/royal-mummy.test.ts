@@ -31,7 +31,7 @@ const sheet = (c: Creature) => {
 const blow = (kind: string, amount: number, type: string) => {
   const f = content.creature(kind, 'k', 'goblins', 12);
   return Fighting.mitigate(amount, type, { bonus: 0, defender: Effects.modifiers(f),
-    physical: Content.rules.physicalDamage, defenses: KindDefenses.of(f) }).amount;
+    physical: Canon.rules.physicalDamage, defenses: KindDefenses.of(f) }).amount;
 };
 describe('the king under the mound by the SRD mummy\'s numbers', () => {
   it('is the same mummy at every rank it is met at: 55, AC 1, one slam of 1d6+3 and its Strength, +4/+2/+8', () => {
