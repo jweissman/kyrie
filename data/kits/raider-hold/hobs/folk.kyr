@@ -231,7 +231,7 @@ Module hob_folk "Hobs" {
     and ((capable(party, stealth) and dice(clock) <= 15) or (not capable(party, stealth) and dice(clock) <= 50))
     says "'OI!' A hob in the doorway points at you with his whole arm. 'THIEVES!'" { Assert alarmed(gaffer). }
   // The truce is over, and the page says so: the hobs who let the company by will not again.
-  Rule truce_broken heard near gaffer when alarmed(gaffer) and tolerates(watchers, party)
+  Rule truce_broken when alarmed(gaffer) and tolerates(watchers, party)
     says "Every hob in the hold is shrieking now. Whatever the Gaffer said at the gate, nobody here will let you by." {
     Retract tolerates(watchers, party). Retract tolerates(raiders, party). Retract tolerates(gaffer, party).
   }

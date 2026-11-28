@@ -40,7 +40,8 @@ describe('World › The old dark below the makers\' works', () => {
     // What it lies on waits under it, and is set down where it falls.
     expect(lines).toContain('Place ud_below_hoard "under the hoard" is room within ud_below.');
     expect(lines).toMatch(/Item ud_below_warden_carried0 "[^"]+" is \w+ at ud_below_hoard\./);
-    expect(lines).toMatch(/Rule ud_below_warden_drops when dead\(ud_below_warden\) and at\(ud_below_warden, \?r\)/);
+    expect(lines).toMatch(new RegExp('Rule ud_below_warden_drops heard near ud_below_warden when '
+      + String.raw`dead\(ud_below_warden\) and at\(ud_below_warden, \?r\)`));
     expect(DeepBelow.lines(deep, layout, key)).toEqual(DeepBelow.lines(deep, DeepLayouts.make(deep, 'ud', key), key));
     // A purpose that names no way down is as it was.
     expect(DeepBelow.extend({ ...barrow, below: undefined })).toEqual({ ...barrow, below: undefined });
