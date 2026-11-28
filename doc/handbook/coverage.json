@@ -798,10 +798,10 @@
   "phb": {
    "title": "Player's Handbook",
    "counts": {
-    "faithful": 718,
-    "adapted": 432,
+    "faithful": 725,
+    "adapted": 425,
     "represented": 4,
-    "kyr": 643,
+    "kyr": 640,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -811,10 +811,10 @@
      "id": "ancestries",
      "title": "Ancestries",
      "counts": {
-      "faithful": 6,
-      "adapted": 9,
+      "faithful": 13,
+      "adapted": 2,
       "represented": 0,
-      "kyr": 5,
+      "kyr": 2,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -1187,14 +1187,14 @@
   {
    "id": "ancestry:elf",
    "title": "Elf",
-   "status": "adapted",
+   "status": "faithful",
    "book": "phb",
    "section": "ancestries"
   },
   {
    "id": "ancestry:dwarf",
    "title": "Dwarf",
-   "status": "adapted",
+   "status": "faithful",
    "book": "phb",
    "section": "ancestries"
   },
@@ -1222,35 +1222,35 @@
   {
    "id": "ancestry:halfling",
    "title": "Halfling",
-   "status": "adapted",
+   "status": "faithful",
    "book": "phb",
    "section": "ancestries"
   },
   {
    "id": "ancestry:gnome",
    "title": "Gnome",
-   "status": "adapted",
+   "status": "faithful",
    "book": "phb",
    "section": "ancestries"
   },
   {
    "id": "ancestry:half_elf",
    "title": "Half-elf",
-   "status": "adapted",
+   "status": "faithful",
    "book": "phb",
    "section": "ancestries"
   },
   {
    "id": "ancestry:half_orc",
    "title": "Half-orc",
-   "status": "adapted",
+   "status": "faithful",
    "book": "phb",
    "section": "ancestries"
   },
   {
    "id": "ancestry:lizardfolk",
    "title": "Lizardfolk",
-   "status": "adapted",
+   "status": "faithful",
    "book": "phb",
    "section": "ancestries"
   },
@@ -1292,27 +1292,6 @@
   {
    "id": "ancestry:minotaur",
    "title": "Minotaur",
-   "status": "kyr",
-   "book": "phb",
-   "section": "ancestries"
-  },
-  {
-   "id": "ancestry:ogre",
-   "title": "Ogre",
-   "status": "kyr",
-   "book": "phb",
-   "section": "ancestries"
-  },
-  {
-   "id": "ancestry:merfolk",
-   "title": "Merfolk",
-   "status": "kyr",
-   "book": "phb",
-   "section": "ancestries"
-  },
-  {
-   "id": "ancestry:fishfolk",
-   "title": "Fishfolk",
    "status": "kyr",
    "book": "phb",
    "section": "ancestries"

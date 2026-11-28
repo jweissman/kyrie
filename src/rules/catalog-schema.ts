@@ -120,14 +120,9 @@ export interface Ancestry {
   // them (regard), and what that means for a life begun as one (life): the owner, 27 November, OR-1802.
   appearance?: string; society?: string; build?: string; ages?: string; demography?: string; regard?: string;
   life?: string;
-  // The principal terrain a people is from, whose demonym names its home subancestry (Wood elves, Deep dwarves): the
-  // owner, 28 November (doc/design/direction-2026-11-28-peoples.md). Its attributes are that subancestry's.
-  homeland?: Homeland;
   attributes: Partial<Record<Attribute, number>>; traits: string[]; forbiddenTraits?: string[];
   techniques?: string[]; feature?: string; source: Source;
 }
-export const Homelands = ['plains', 'coast', 'desert', 'valley', 'waste', 'sky', 'mountain', 'woodland', 'marsh'] as const;
-export type Homeland = typeof Homelands[number];
 export interface Statistics {
   attributes: 'rolled' | Record<Attribute, number>; hitPoints?: number; hitDie?: number;
   level?: number; weapon: string; armor?: string; primary: Attribute;
