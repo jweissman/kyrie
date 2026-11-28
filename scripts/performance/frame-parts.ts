@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { PlayTool } from '../../src/cli/play-tool';
+import { LastReading } from '../last-reading';
 import { Runner } from '../../src/cli/runner';
 import { Agency } from '../../src/campaign/agency';
 import { DangerSense } from '../../src/presentation/danger-sense';
@@ -43,6 +44,15 @@ class FrameParts {
     const sorted = [...values].sort((a, b) => a - b);
     return sorted[Math.floor(q * (sorted.length - 1))] ?? 0;
   }
+  // Each part's median and p95 a turn, kept beside the script (LastReading), for the stats page.
+  static keep(): void {
+    LastReading.keep(import.meta.path, 'The screen\'s parts over the golden walk, inclusive and nested (ms a turn, '
+      + 'median and p95): bun scripts/performance/frame-parts.ts', { turns: this.samples.get('screen')!.length,
+      parts: Object.fromEntries(parts.map(n => [n, { p50: this.at(n, 0.5), p95: this.at(n, 0.95) }])) });
+  }
+  private static at(part: string, q: number): number {
+    return Math.round(10 * this.quantile(this.samples.get(part)!.map(x => x.ms), q)) / 10;
+  }
   static async run() {
     this.measure(ScreenModel, 'built', 'screen');
     this.measure(PlayerFrame, 'of', 'playerFrame');
@@ -77,6 +87,7 @@ class FrameParts {
       await AsMeant.ask(runner, line);
       for (const name of parts) { this.samples.get(name)!.push(this.current.get(name) ?? { ms: 0, calls: 0 }); }
     }
+    this.keep();
     console.log(`Golden walk, ${this.samples.get('screen')!.length} turns; timings are inclusive and nested.`);
     console.log('| Part | p50 ms/turn | p95 ms/turn | Total calls | Turns called |');
     console.log('|---|---:|---:|---:|---:|');

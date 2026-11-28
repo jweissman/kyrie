@@ -30,6 +30,7 @@ import { ContinuityCensus } from '../continuity-census';
 import { PlanningInstruments } from '../planning-instruments';
 import { RegisterTickets } from '../register-tickets';
 import { ColdPlay } from '../health/cold-play';
+import { LastReading } from '../last-reading';
 import { QualityBands } from './bands';
 import { type Reading, type Walked, WalkTimings } from './walk-timings';
 import { type Cased, CaseTimings } from './case-timings';
@@ -113,6 +114,18 @@ export class Quality {
     }
     return { rows, failed };
   }
+  // The readings kept beside the gate (LastReading: quality.last.json), each measure with its day and where it was
+  // read, over what an earlier run kept (an --only run reads a few): the stats page's last reading, never a baseline.
+  static keep(read: Partial<Record<Measure, Reading>>, env: string): void {
+    type Kept = Record<string, { value: number; at: string; env: string }>;
+    const kept: Kept = LastReading.read<Kept>(import.meta.path)?.reading ?? {};
+    const at = new Date().toISOString().slice(0, 10);
+    for (const [m, r] of Object.entries(read) as [Measure, Reading][]) {
+      if (r.value !== null) { kept[m] = { value: r.value, at, env }; }
+    }
+    LastReading.keep(import.meta.path, 'The experience gate\'s last readings, each with its day and where it was read '
+      + '(ci or local): bun scripts/quality/quality.ts', kept);
+  }
   static async run(args: string[]): Promise<number> {
     const only = args.find(a => a.startsWith('--only='))?.slice(7).split(',');
     const from = args.find(a => a.startsWith('--from='))?.slice(7), update = args.includes('--update');
@@ -131,6 +144,7 @@ export class Quality {
     if (process.env.GITHUB_STEP_SUMMARY) {
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Quality (${env})\n\n${rows.join('\n')}\n`);
     }
+    this.keep(read, env);
     // The readings, for the health score's world-start penalty to read as measured (scripts/health/read.ts).
     if (process.env.QUALITY_READINGS) {
       writeFileSync(process.env.QUALITY_READINGS, JSON.stringify(Object.fromEntries(Object.entries(read)

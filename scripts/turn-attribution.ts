@@ -5,8 +5,9 @@
 // company may do after it, the country beyond, what is told, the aims, the digest, the receipt and the transcript, the
 // frame and its rows, the screen and its ways, the narrator's leaf and its glance, what the company perceives, and the
 // runner's own answer. What no part holds is the turn's unexplained share, held under a tenth (test/turn-attribution).
-//   bun scripts/turn-attribution.ts [--json]
+//   bun scripts/turn-attribution.ts [--json]   (its last reading kept in turn-attribution.last.json)
 import { PlayTool } from '../src/cli/play-tool';
+import { LastReading } from './last-reading';
 import { Runner } from '../src/cli/runner';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
@@ -123,6 +124,7 @@ export class TurnAttribution {
   static async run(args: string[]): Promise<number> {
     const { turns, total, parts } = await this.walk();
     const rows = [...parts].sort((a, b) => b[1] - a[1]);
+    this.keep(turns, total, rows);
     if (args.includes('--json')) {
       console.log(JSON.stringify({ turns, total, parts: Object.fromEntries(rows), calls: Object.fromEntries(this.calls),
         legs: this.legs() }));
@@ -140,6 +142,14 @@ export class TurnAttribution {
       console.log(`  ${part.padEnd(10)} ${ms.toFixed(1).padStart(7)} ms a leg  ${calls.toFixed(1)} a leg`);
     }
     return 0;
+  }
+  // The reading kept beside the script (LastReading), a turn's parts in ms a turn, for the stats page.
+  static keep(turns: number, total: number, rows: [Part, number][]): void {
+    const legs = this.legs();
+    LastReading.keep(import.meta.path, 'Where a turn of the golden walk goes, by part (ms a turn, self time) and its '
+      + 'journey legs (ms a leg): bun scripts/turn-attribution.ts', { turns, turn: Math.round(10 * total / turns) / 10,
+      parts: Object.fromEntries(rows.map(([p, ms]) => [p, Math.round(10 * ms / turns) / 10])),
+      legs: { n: legs.n, ms: Math.round(10 * legs.ms) / 10, stop: Math.round(10 * legs.stop) / 10 } });
   }
   // A journey's legs: how many, and what each took whole.
   static legs(): { n: number; ms: number; stop: number; parts: Record<Part, { ms: number; calls: number }> } {
