@@ -1,9 +1,11 @@
-import type { CSSProperties } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Toast } from './toast';
 import { TitlePage } from './title-page';
 import { PageFrame } from './page-frame';
 import { Typography } from '../../src/presentation/typography';
+import { OpeningPages, type EnginePage } from '../../src/creation/opening-pages';
+import { PrologueStage } from './stage/prologue-stage';
 
 // While the engine draws the country or finds where you left off: what it is doing, said once. Setting out from the
 // choice of a life, only that, over the country chosen in: the country's question ("Who comes to Acornweald?") had
@@ -17,12 +19,15 @@ export class LoadingPage {
     // Setting out on a life whose opening its origin tells (OR-23): while the world is made, that opening's first page,
     // the chapter and why the company came, over its painting; not a checklist, nor a dark frame. When the world is
     // ready the opening's own first page is this one, the same words on the same painting, and goes on from it.
-    const opening = LoadingPage.opening(app);
+    // And it says it waits (OR-2104: the page had stood with no row and nothing said): the opening's way on stands under
+    // its first page, waiting, the engine's words beside it (OpeningPages.waiting); setting out, they are said too.
+    const opening = LoadingPage.opening(app), page = OpeningPages.waiting(s.stage || undefined);
     if (opening) {
       return <PageFrame.View kind="opening" body="prologue-body" className="prologue-page page-beat loading"
         attrs={{ 'data-mode': 'loading', 'data-beat': '0', 'aria-busy': 'true', 'aria-label': 'The opening' }}
         header={<p className="kicker chapter kind-opening" data-id="chapter">{Typography.curl(opening.title)}</p>}
-        narrative={<p className="beat" data-id="beat" aria-live="polite">{Typography.curl(opening.beats[0]!)}</p>} />;
+        narrative={<p className="beat" data-id="beat" aria-live="polite">{Typography.curl(opening.beats[0]!)}</p>}
+        menu={<LoadingPage.Waiting page={page} />} />;
     }
     return (
       <div className={`opening loading sky-page${s.leaving ? ' leaving' : ''}`} data-mode="loading" aria-busy="true">
@@ -31,11 +36,21 @@ export class LoadingPage {
           {!s.leaving && heading && <h1>{heading}</h1>}
           <p className="stage" role="status" aria-live="polite">{s.leaving ? 'Setting out' : s.stage || 'Opening'}…</p>
           {s.leaving && <LoadingPage.Steps stage={s.stage} step={s.step} />}
+          {s.leaving && <p className="waits">{page.waits}</p>}
         </main>
         <Toast.View app={app} />
       </div>
     );
   }
+  // The page's one row, waiting (it cannot yet be pressed), and what the engine says of the wait.
+  static Waiting({ page }: { page: EnginePage }) {
+    const row = page.rows[0]!;
+    // Its row already seen, the opening's first page takes it up as it stands, with no fade in again (PrologueStage).
+    useEffect(() => { PrologueStage.waited = true; }, []);
+    return <><PrologueStage.Continue action={row.id} label={row.label} waiting then={LoadingPage.nothing} />
+      <p className="waits" data-id="waits" role="status">{page.waits}</p></>;
+  }
+  private static nothing(): void { /* a row waiting does nothing */ }
   // The opening shown while setting out: the life's origin's, as the country gives it (Setting.origins), where the
   // page tells openings apart (ReaderOpening.apart) and the painting is up (ReaderOpening.rising).
   static opening(app: ReaderApp): { title: string; beats: string[] } | undefined {

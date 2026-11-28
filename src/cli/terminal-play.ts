@@ -41,9 +41,16 @@ export class TerminalPlay {
       // Back, where the title was never asked (one way in): leaving, as Quit there would be.
       if (!begun && !TerminalPlay.asks(page)) { input.close(); return 0; }
     }
+    TerminalPlay.waiting();
     await host.handle({ kind: 'set-out', ...begun.rolled ? { rolled: true } : {} });
     await Terminal.play(host.played!, { input, ...played });
     return 0;
+  }
+  // While the world is made, the page that waits says so (OpeningPages.waiting, OR-2104): on standard error, as the
+  // start's phases are, so that a pipe's output is only the game's.
+  static waiting(say: (line: string) => void = console.error): void {
+    const page = OpeningPages.waiting();
+    if (page.waits) { say(page.waits); }
   }
   // A way in, asked of the title's rows as the page draws them (OpeningPages.title, OR-382). Options are the page's
   // (its letters, its dice, the encyclopedia, a book in a browser): taken here, where they are said, and the title

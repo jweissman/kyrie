@@ -1,6 +1,7 @@
 import { FirstChoice, type Kept, type Where } from './first-choice';
 import { Identity } from '../presentation/identity';
 import { Presses, type Press } from '../presentation/press';
+import { Prologue } from '../presentation/prologue';
 
 // The pages before play as the engine's (the owner's ruling on OR-382, 24 November: "every screen in the app is just
 // the engine telling the presentation layer what to do within a fixed, simple layout with different hints"): the
@@ -31,13 +32,16 @@ export interface PageRow {
   // A setting this row sets, and to what (Options): read by its field, never from the row's id.
   setting?: { key: keyof Settings; value: string };
 }
-export type PageId = 'title' | 'begin' | 'options' | 'closed';
+export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
   // A line said under the rows, plainly, never a row (a kept game this build could not open).
   told?: string;
   // A line set under the page's heading, small: the title's, what the game is (Identity.line, OR-529).
   line?: string;
+  // What a page that cannot yet go on says of it, plainly: that it waits, its row standing under it until it can be
+  // taken (OR-2104).
+  waits?: string;
 }
 // How the page is read (the settings Options sets): the size of its letters, and whether the dice are told.
 export interface Settings { size: 'smaller' | 'usual' | 'larger'; rolls: 'shown' | 'hidden' }
@@ -94,6 +98,16 @@ export class OpeningPages {
       line: kept ? 'It is kept in this browser as you left it. This page may be closed.' : 'This page may be closed.',
       rows: [{ id: 'title', label: 'Back to the title' }] };
   }
+  // While the world is made for a life set out (the owner's play of 28 November, OR-2104: "We can't have a page that
+  // doesn't tell you what to do. If it's a forced wait, say that"): the opening's first page had stood with no row and
+  // nothing said while the world was drawn under it. Its way on stands, waiting, and the page says it waits.
+  static waiting(stage?: string): EnginePage {
+    return { id: 'waiting', ask: stage ?? 'Setting out', chosen: Prologue.onward.id, hints: { backdrop: 'embers' },
+      rows: [{ id: Prologue.onward.id, label: Prologue.onward.label }], waits: OpeningPages.waits };
+  }
+  static readonly waits = 'Wait a moment: the world is being made.';
+  // Whether a page says how to go on: a row to take, or that it waits (OR-2104).
+  static says(page: EnginePage): boolean { return page.rows.some(r => !!r.label.trim()) || !!page.waits; }
   static readonly settings: readonly Setting[] = [
     { key: 'size', label: 'Letters', glyph: 'look_about', values: [
       { id: 'smaller', label: 'Smaller', note: '' }, { id: 'usual', label: 'Usual', note: '' },
