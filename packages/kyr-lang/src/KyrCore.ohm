@@ -1,0 +1,32 @@
+// Kyr's base (the three Kyrs, base first: OR-2156): what every level of the language reads alike, and nothing of what
+// any level says. Names (an identifier, a variable, the words kept from being names), literals (a string, a whole
+// number, a signed one), the Deem slot (a parenthesised Deem expression, read whole and handed to Deem), a typed
+// parameter (`who: person`), and comments as space. KyrEffect stands on it, Kyr (World) on KyrEffect, and KyrQuick
+// follows Kyr; none of them names a level above its own.
+KyrCore {
+  // A parameter and the kind it is of (a relation's, a query's, a verb's, an action's).
+  Parameter = ident ":" ident
+  term = variable | ident
+  variable = "?" ident
+  // A Deem slot: a Deem expression in parentheses, read whole, its own parentheses and quotes balanced.
+  expression = "(" expressionPart* ")"
+  expressionPart = expression | quoted | plain
+  quoted = "\"" (escaped | ~"\"" any)* "\"" -- double
+         | "'" (escaped | ~"'" any)* "'" -- single
+  escaped = "\\" any
+  plain = ~("(" | ")" | "\"" | "'") any
+  string = "\"" (escaped | ~("\"" | "\n" | "\r") any)* "\""
+  signed = "-"? digit+
+  integer = digit+
+  kwNot = "not" ~identPart
+  kwIf = "If" ~identPart
+  kwIn = "in" ~identPart
+  kwAnd = "and" ~identPart
+  kwOr = "or" ~identPart
+  kwTrue = "true" ~identPart
+  kwFalse = "false" ~identPart
+  identPart = letter | digit | "_" | "-"
+  ident = letter identPart*
+  comment = "//" (~"\n" any)*
+  space += comment
+}

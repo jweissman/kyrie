@@ -48,9 +48,10 @@ export class ClosureLint {
       : d.name.endsWith('.test.ts') ? [`${dir}/${d.name}`] : []);
   }
   private static readonly ends = ['', '.test.ts', '.ts', '.tsx', '.json', '.md', '.kyr', '.css', '.js', '.pin.test.ts'];
-  // Where a folder a row may cite has moved, the row's words kept as they were written: the language into its package
-  // (OR-2230).
-  static readonly moved: [string, string][] = [['src/lang', 'packages/kyr-lang/src']];
+  // Where a file or folder a row may cite has moved, the row's words kept as they were written, the first that matches
+  // taken: the effect grammar renamed as its level (OR-2156), the language into its package (OR-2230).
+  static readonly moved: [string, string][] = [['src/lang/Abilities.ohm', 'packages/kyr-lang/src/KyrEffect.ohm'],
+    ['src/lang', 'packages/kyr-lang/src']];
   // A path as written, or with the extension a row leaves off (test/wares for test/wares.test.ts); history/ is doc's.
   static resolve(said: string): string[] {
     const [from, to] = this.moved.find(([m]) => said === m || said.startsWith(`${m}/`)) ?? ['', ''];

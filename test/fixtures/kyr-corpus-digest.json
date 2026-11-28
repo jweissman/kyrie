@@ -1,0 +1,3849 @@
+{
+ "about": "What Kyr makes of each text of the corpus, as hashes (scripts/kyr-corpus-digest.ts; OR-2230)",
+ "digests": {
+  "data/adventures/book-of-faces/aftermath.kyr": {
+   "text": "3vuuy7n9efe06",
+   "made": "awravbpg5m70"
+  },
+  "data/adventures/book-of-faces/bard.kyr": {
+   "text": "1w3q06dyza6bd",
+   "made": "142kmqk6pgm2t"
+  },
+  "data/adventures/book-of-faces/body.kyr": {
+   "text": "3oi39vf41jjo2",
+   "made": "1f85g2tklzehv"
+  },
+  "data/adventures/book-of-faces/chapel.kyr": {
+   "text": "1fdlnn1t9h87e",
+   "made": "3gd5ikmzfnntx"
+  },
+  "data/adventures/book-of-faces/cisterns.kyr": {
+   "text": "33f388m2ecvvi",
+   "made": "2dapdg1jwyhji"
+  },
+  "data/adventures/book-of-faces/city.kyr": {
+   "text": "24mxpi1v84sqb",
+   "made": "7v49622xnkq8"
+  },
+  "data/adventures/book-of-faces/cleric.kyr": {
+   "text": "2bhub5ur0izce",
+   "made": "14n89dqv3hl0y"
+  },
+  "data/adventures/book-of-faces/clock.kyr": {
+   "text": "3jhs7wufjbto9",
+   "made": "3vrhzg1nvj5u2"
+  },
+  "data/adventures/book-of-faces/commoner.kyr": {
+   "text": "1u32demynkm8g",
+   "made": "2uwkm3cnx0gti"
+  },
+  "data/adventures/book-of-faces/company.kyr": {
+   "text": "10u11ys21igyo",
+   "made": "wjozugsqjd9l"
+  },
+  "data/adventures/book-of-faces/count.kyr": {
+   "text": "1ileltxwxj8bs",
+   "made": "34h1lz8wxthmk"
+  },
+  "data/adventures/book-of-faces/counting.kyr": {
+   "text": "1uoa5al0ra1ym",
+   "made": "whs38vi89ojc"
+  },
+  "data/adventures/book-of-faces/drawing.kyr": {
+   "text": "3vkdfqb7czc68",
+   "made": "215ojqp3ul1bz"
+  },
+  "data/adventures/book-of-faces/drip.kyr": {
+   "text": "21d81juj1g2do",
+   "made": "1ew8mrdnpuezx"
+  },
+  "data/adventures/book-of-faces/endings.kyr": {
+   "text": "1bqflqid0te8e",
+   "made": "1h8isjhfpjhmn"
+  },
+  "data/adventures/book-of-faces/faces.kyr": {
+   "text": "9xgbywhjmsv2",
+   "made": "35lv947qmcp7j"
+  },
+  "data/adventures/book-of-faces/gate.kyr": {
+   "text": "2mcfe3dx1is0h",
+   "made": "3mzlb4mc2mn4k"
+  },
+  "data/adventures/book-of-faces/growth.kyr": {
+   "text": "29qnrvxzwz6b1",
+   "made": "32mfma7zwhs1u"
+  },
+  "data/adventures/book-of-faces/hearing.kyr": {
+   "text": "w8pmrib6nvbb",
+   "made": "257hap1oyqztu"
+  },
+  "data/adventures/book-of-faces/heronry.kyr": {
+   "text": "1t2lyhegwra12",
+   "made": "2m5i8raopehzz"
+  },
+  "data/adventures/book-of-faces/hill.kyr": {
+   "text": "18hhi0v4x5y5b",
+   "made": "1niwtvjenl3ky"
+  },
+  "data/adventures/book-of-faces/local.kyr": {
+   "text": "wbvne7pp6f0o",
+   "made": "3chhk8nqi9ohk"
+  },
+  "data/adventures/book-of-faces/mage.kyr": {
+   "text": "3gh41gnaab3z2",
+   "made": "4f0ipcushb8"
+  },
+  "data/adventures/book-of-faces/maskers.kyr": {
+   "text": "13k2nb0ji71e9",
+   "made": "14oysssmdepog"
+  },
+  "data/adventures/book-of-faces/monk.kyr": {
+   "text": "2m4a1z7dlqyrg",
+   "made": "1mjhl854kuch4"
+  },
+  "data/adventures/book-of-faces/placed.kyr": {
+   "text": "1ltsgam0gc57j",
+   "made": "rak0h7vm4zyh"
+  },
+  "data/adventures/book-of-faces/post.kyr": {
+   "text": "1z3iroj210t22",
+   "made": "384igms01sm1q"
+  },
+  "data/adventures/book-of-faces/ranger.kyr": {
+   "text": "24ti1807k6k5r",
+   "made": "ww7urmw72bxk"
+  },
+  "data/adventures/book-of-faces/registry.kyr": {
+   "text": "18rr84075ed95",
+   "made": "v3qsncnrmomm"
+  },
+  "data/adventures/book-of-faces/revision.kyr": {
+   "text": "7kf1t54beqid",
+   "made": "3kprp3kwwz7cc"
+  },
+  "data/adventures/book-of-faces/rounds.kyr": {
+   "text": "2w341elj00wz8",
+   "made": "1lab41mava43x"
+  },
+  "data/adventures/book-of-faces/serene.kyr": {
+   "text": "29prr1067kill",
+   "made": "oyy5ccitp2yy"
+  },
+  "data/adventures/book-of-faces/state.kyr": {
+   "text": "377ofwfp5t1cn",
+   "made": "5kk9thcn3tzx"
+  },
+  "data/adventures/book-of-faces/thief.kyr": {
+   "text": "36z7jiu2vj8po",
+   "made": "2s60e1fka4cmn"
+  },
+  "data/adventures/book-of-faces/vane.kyr": {
+   "text": "1c9x2sqs8amkn",
+   "made": "3q0kyp0p8ntkz"
+  },
+  "data/adventures/book-of-faces/warrant.kyr": {
+   "text": "3g57o7xtwme3z",
+   "made": "fvacsysvad8x"
+  },
+  "data/adventures/book-of-faces/warrior.kyr": {
+   "text": "rppady06jtvb",
+   "made": "ybhndph68kez"
+  },
+  "data/adventures/cleave/birth.kyr": {
+   "text": "eto2dgwk4gxi",
+   "made": "2r0wpx55jqjrn"
+  },
+  "data/adventures/cleave/company.kyr": {
+   "text": "35or51p6cbch9",
+   "made": "ys8tteappmpp"
+  },
+  "data/adventures/cleave/count.kyr": {
+   "text": "25lml01tr8hj7",
+   "made": "14ixilo0lx9t8"
+  },
+  "data/adventures/cleave/crossing.kyr": {
+   "text": "3vtuvemyi9bi2",
+   "made": "u4r7mzebrnmu"
+  },
+  "data/adventures/cleave/folk.kyr": {
+   "text": "2dz3761uuvctc",
+   "made": "xyc11gu1lop2"
+  },
+  "data/adventures/cleave/hub.kyr": {
+   "text": "1w7k6c8n1y449",
+   "made": "397g3d96k3ym0"
+  },
+  "data/adventures/cleave/placed.kyr": {
+   "text": "14tciudjjg4fi",
+   "made": "3gwijjbrg933c"
+  },
+  "data/adventures/cleave/site.kyr": {
+   "text": "rqn9mg63rv1j",
+   "made": "1tttahif1rmhx"
+  },
+  "data/adventures/eelbell/company.kyr": {
+   "text": "2duvvt433jq8z",
+   "made": "3levmk1y1hv32"
+  },
+  "data/adventures/eelbell/count.kyr": {
+   "text": "3irjfg2rt6ge2",
+   "made": "74ildbd6nyjk"
+  },
+  "data/adventures/eelbell/foundry.kyr": {
+   "text": "vzc5ub27dus7",
+   "made": "3ilstxx3jlgy4"
+  },
+  "data/adventures/eelbell/night.kyr": {
+   "text": "7c42vmvago9r",
+   "made": "2a2uhb2506kqz"
+  },
+  "data/adventures/eelbell/people.kyr": {
+   "text": "352lt6zv861qm",
+   "made": "17azstidx99xy"
+  },
+  "data/adventures/eelbell/placed.kyr": {
+   "text": "50l63pwkq3hd",
+   "made": "6pz7elw589re"
+  },
+  "data/adventures/eelbell/site.kyr": {
+   "text": "2cserknl5jecb",
+   "made": "20157tgag3q6q"
+  },
+  "data/adventures/goingbank/company.kyr": {
+   "text": "2ldsqz2csp4i",
+   "made": "25e9c6uxl44ge"
+  },
+  "data/adventures/goingbank/count.kyr": {
+   "text": "vgyifc1r6lt1",
+   "made": "3rqttxg09pbs5"
+  },
+  "data/adventures/goingbank/endings.kyr": {
+   "text": "3qh6k0ofxqrq1",
+   "made": "109dsetzw6zth"
+  },
+  "data/adventures/goingbank/folk.kyr": {
+   "text": "3vhjdfemer1ir",
+   "made": "78ib8true7u2"
+  },
+  "data/adventures/goingbank/gape.kyr": {
+   "text": "klvh0u2r5tog",
+   "made": "1njjelibdtsxa"
+  },
+  "data/adventures/goingbank/placed.kyr": {
+   "text": "1elmkkfgpld5g",
+   "made": "21ocjlmujqrip"
+  },
+  "data/adventures/goingbank/site.kyr": {
+   "text": "2gb4hzgj87js6",
+   "made": "317tafgm0an19"
+  },
+  "data/adventures/goingbank/voices.kyr": {
+   "text": "6i0ym1o1d3do",
+   "made": "36f6x6xie8j9q"
+  },
+  "data/adventures/gosses-company/act1.kyr": {
+   "text": "1t8dd10mtfvl4",
+   "made": "3d2jk7m6jbwcj"
+  },
+  "data/adventures/gosses-company/act2.kyr": {
+   "text": "b4dt6r6o1uh5",
+   "made": "3qeppwtrcu86e"
+  },
+  "data/adventures/gosses-company/act3.kyr": {
+   "text": "1sf3ttdy4gju8",
+   "made": "zfdbmqbjdmd"
+  },
+  "data/adventures/gosses-company/act4.kyr": {
+   "text": "1hqai1jymu2gt",
+   "made": "qaoez2seulqr"
+  },
+  "data/adventures/gosses-company/act5.kyr": {
+   "text": "28nnsv08vt63h",
+   "made": "2jv7lk4t6svep"
+  },
+  "data/adventures/gosses-company/bench.kyr": {
+   "text": "dvm7ais5zcd4",
+   "made": "byyfrcmqgrhq"
+  },
+  "data/adventures/gosses-company/city.kyr": {
+   "text": "1leutkse7yk19",
+   "made": "1l02pofykc7wv"
+  },
+  "data/adventures/gosses-company/clock.kyr": {
+   "text": "2y1ju0ielusbo",
+   "made": "3gyw2fnybabyx"
+  },
+  "data/adventures/gosses-company/combat.kyr": {
+   "text": "pp99xiocbyhp",
+   "made": "3e3p8lo6tabib"
+  },
+  "data/adventures/gosses-company/company.kyr": {
+   "text": "2n07fxjdmaate",
+   "made": "19j4tqud3v8kj"
+  },
+  "data/adventures/gosses-company/count.kyr": {
+   "text": "1iq4jez8qfa3i",
+   "made": "2tqbbfmygar6g"
+  },
+  "data/adventures/gosses-company/history.kyr": {
+   "text": "318a9x8cceaih",
+   "made": "32r1a4wmen9bb"
+  },
+  "data/adventures/gosses-company/night.kyr": {
+   "text": "uyd7bclcy7zm",
+   "made": "2ubfc4m5uts19"
+  },
+  "data/adventures/gosses-company/nights.kyr": {
+   "text": "j9lpacmlotvq",
+   "made": "2tj2lr1yoph0x"
+  },
+  "data/adventures/gosses-company/office.kyr": {
+   "text": "2b8k9u5xmggxw",
+   "made": "epj38il20u1p"
+  },
+  "data/adventures/gosses-company/placed.kyr": {
+   "text": "2zj3tww7aayd2",
+   "made": "iwe6ocnu6oyd"
+  },
+  "data/adventures/gosses-company/rep_circuit.kyr": {
+   "text": "60xx1mrpipoc",
+   "made": "1rvgvo4uc4ta2"
+  },
+  "data/adventures/gosses-company/rep_errors.kyr": {
+   "text": "2xa7e5w7w93m7",
+   "made": "1a9q816z4gwel"
+  },
+  "data/adventures/gosses-company/rep_prince.kyr": {
+   "text": "2bkow55mzz4w6",
+   "made": "qlx8k1p64pbs"
+  },
+  "data/adventures/gosses-company/rep_three.kyr": {
+   "text": "16iu4swsd9ldx",
+   "made": "18dpr2inbus9r"
+  },
+  "data/adventures/gosses-company/rep_wood.kyr": {
+   "text": "3let5tx959koy",
+   "made": "2r1rlukuyc3fk"
+  },
+  "data/adventures/gosses-company/rier_cast.kyr": {
+   "text": "126vjttn98loq",
+   "made": "3li6yzyxcm8pd"
+  },
+  "data/adventures/gosses-company/rier_side.kyr": {
+   "text": "2q3rjke6i5j8h",
+   "made": "bkqi46b8b6ns"
+  },
+  "data/adventures/gosses-company/rierdan.kyr": {
+   "text": "otmd4kh5xjkc",
+   "made": "rzt684n3bmkg"
+  },
+  "data/adventures/gosses-company/supper.kyr": {
+   "text": "1a9qka47pda4a",
+   "made": "13zjjuf6nz75f"
+  },
+  "data/adventures/gosses-company/town.kyr": {
+   "text": "hzyp4tiypuro",
+   "made": "2phnl00j4xc8h"
+  },
+  "data/adventures/gosses-company/troupe.kyr": {
+   "text": "gmvooqwghixr",
+   "made": "2qf51rzode1j1"
+  },
+  "data/adventures/gosses-company/verdict.kyr": {
+   "text": "1as1oe9hfgvpo",
+   "made": "2a6949c29ama4"
+  },
+  "data/adventures/gosses-company/voices.kyr": {
+   "text": "3jd4a1666a7ej",
+   "made": "refused wcs7cogj2zgd"
+  },
+  "data/adventures/gosses-company/road/link.kyr": {
+   "text": "3764e37xp53td",
+   "made": "umwqlk0c5xd3"
+  },
+  "data/adventures/gosses-company/road/village.kyr": {
+   "text": "1kob5z330wluk",
+   "made": "3v05e4b2g4ppn"
+  },
+  "data/adventures/half-the-hive/after.kyr": {
+   "text": "31y6qtkb3jdtb",
+   "made": "2ngokw75e76r9"
+  },
+  "data/adventures/half-the-hive/apron.kyr": {
+   "text": "jo440zsjd05b",
+   "made": "1aw1khgtgcei0"
+  },
+  "data/adventures/half-the-hive/calling.kyr": {
+   "text": "s50gwso9etp4",
+   "made": "15ig9d9rbfq40"
+  },
+  "data/adventures/half-the-hive/clock.kyr": {
+   "text": "2z05rra2atea6",
+   "made": "hez8b9ht7uid"
+  },
+  "data/adventures/half-the-hive/company.kyr": {
+   "text": "z55tfud8uacb",
+   "made": "6b9v6o0wbde0"
+  },
+  "data/adventures/half-the-hive/count.kyr": {
+   "text": "vmf6v04j5mqv",
+   "made": "649h1rajxxwk"
+  },
+  "data/adventures/half-the-hive/country.kyr": {
+   "text": "vecxgrjyk68u",
+   "made": "2ninwdn0yjiql"
+  },
+  "data/adventures/half-the-hive/dance.kyr": {
+   "text": "2tx4v7srx7939",
+   "made": "1aq99bjd0u3of"
+  },
+  "data/adventures/half-the-hive/daughters.kyr": {
+   "text": "30sn27pchtlyi",
+   "made": "3a2edh2owe7bi"
+  },
+  "data/adventures/half-the-hive/dell.kyr": {
+   "text": "2dlj6yp11t8le",
+   "made": "bl00r77zfsc8"
+  },
+  "data/adventures/half-the-hive/endings.kyr": {
+   "text": "3dgo07e0u808y",
+   "made": "1iobg6g5devdu"
+  },
+  "data/adventures/half-the-hive/gallow.kyr": {
+   "text": "8wc9bmoyhwz6",
+   "made": "10ehc5ef5pcob"
+  },
+  "data/adventures/half-the-hive/growth.kyr": {
+   "text": "j60to7zpmt1u",
+   "made": "1n5us1129m21b"
+  },
+  "data/adventures/half-the-hive/ivo.kyr": {
+   "text": "3mih4gc8wdgt0",
+   "made": "ncbm4aju466i"
+  },
+  "data/adventures/half-the-hive/lark.kyr": {
+   "text": "1akkz35jni6uj",
+   "made": "9k53wsi2fi"
+  },
+  "data/adventures/half-the-hive/leaving.kyr": {
+   "text": "1sz8y4p26h2cl",
+   "made": "13r43zmja88p0"
+  },
+  "data/adventures/half-the-hive/lore.kyr": {
+   "text": "1n0ecbyxkhqtd",
+   "made": "p9kxqr7afyc6"
+  },
+  "data/adventures/half-the-hive/lovers.kyr": {
+   "text": "3nz8c74qti3uf",
+   "made": "3kl2gbft6iyo7"
+  },
+  "data/adventures/half-the-hive/placed.kyr": {
+   "text": "2a6kwgbpv5xqu",
+   "made": "325fw136dz0vf"
+  },
+  "data/adventures/half-the-hive/smoke.kyr": {
+   "text": "a8721aab2k8i",
+   "made": "6nolfmbczry8"
+  },
+  "data/adventures/half-the-hive/stores.kyr": {
+   "text": "2xmst6opyegjh",
+   "made": "2z748c6wmxyhk"
+  },
+  "data/adventures/half-the-hive/turning.kyr": {
+   "text": "1qkp1ieev22te",
+   "made": "1loryc6md64aj"
+  },
+  "data/adventures/half-the-hive/wake.kyr": {
+   "text": "1a7ixrtd4o9e7",
+   "made": "1sdie069cwx17"
+  },
+  "data/adventures/half-the-hive/wold.kyr": {
+   "text": "7wdwi4ag8saf",
+   "made": "3d8n0wyl1z098"
+  },
+  "data/adventures/hessel/ball.kyr": {
+   "text": "246h81f3fjr8l",
+   "made": "o92sywy4id39"
+  },
+  "data/adventures/hessel/banns.kyr": {
+   "text": "19c4tblsgisaj",
+   "made": "2b6ir4cwgyxde"
+  },
+  "data/adventures/hessel/carth.kyr": {
+   "text": "1lma2j6hzplqb",
+   "made": "1mbjres2s6nm1"
+  },
+  "data/adventures/hessel/cherretts.kyr": {
+   "text": "namucpnfpiw6",
+   "made": "2xo2vwc9jzrg9"
+  },
+  "data/adventures/hessel/city.kyr": {
+   "text": "ks0gy7bmgjiw",
+   "made": "3g3qwimpeb6cj"
+  },
+  "data/adventures/hessel/clock.kyr": {
+   "text": "1zoflo0ap18vf",
+   "made": "1375k0l5v6mqs"
+  },
+  "data/adventures/hessel/company.kyr": {
+   "text": "1urehdrq6fz1e",
+   "made": "1jsury373vn7x"
+  },
+  "data/adventures/hessel/count.kyr": {
+   "text": "1zim74t96lx22",
+   "made": "1h28sx3c66ml5"
+  },
+  "data/adventures/hessel/endings.kyr": {
+   "text": "l0qn48fn8j82",
+   "made": "2gqgff4icjp2w"
+  },
+  "data/adventures/hessel/growth.kyr": {
+   "text": "3d3xywr62rf8l",
+   "made": "a8ru9977b6fo"
+  },
+  "data/adventures/hessel/lore.kyr": {
+   "text": "1emyx1nr459wy",
+   "made": "rmr3gvilak8q"
+  },
+  "data/adventures/hessel/oldtown.kyr": {
+   "text": "zwtea9iogzt",
+   "made": "4jv33mh5rgep"
+  },
+  "data/adventures/hessel/orm.kyr": {
+   "text": "2gh2eb9nl6cy5",
+   "made": "1aqmymc2elx8e"
+  },
+  "data/adventures/hessel/placed.kyr": {
+   "text": "uuwuh9d3ifro",
+   "made": "xruy0p2l9owf"
+  },
+  "data/adventures/hessel/rooms.kyr": {
+   "text": "1l8pcfbrldivd",
+   "made": "36d8q4edp4j7"
+  },
+  "data/adventures/hessel/season.kyr": {
+   "text": "3aykstxhacqx7",
+   "made": "mquf9c56ijik"
+  },
+  "data/adventures/hexworth/company.kyr": {
+   "text": "3atdcyuq1u9m2",
+   "made": "27t6j1b8cyclw"
+  },
+  "data/adventures/hexworth/count.kyr": {
+   "text": "2rb6deauogn5e",
+   "made": "2iyg8m1d402p8"
+  },
+  "data/adventures/hexworth/endings.kyr": {
+   "text": "2ph1pwnfxbi61",
+   "made": "2bhmin070y0y6"
+  },
+  "data/adventures/hexworth/folk.kyr": {
+   "text": "fpdbsp4p72rn",
+   "made": "3hudla3qsi55e"
+  },
+  "data/adventures/hexworth/foundry.kyr": {
+   "text": "2p4q3ngy5fvy0",
+   "made": "1fa5iybyrvrin"
+  },
+  "data/adventures/hexworth/placed.kyr": {
+   "text": "28dqc6e67zxgu",
+   "made": "1wqfpaptig3t0"
+  },
+  "data/adventures/hexworth/pour.kyr": {
+   "text": "23kefolnh0pt2",
+   "made": "22j5www9ub7h1"
+  },
+  "data/adventures/hexworth/site.kyr": {
+   "text": "n2xyho2qniya",
+   "made": "13gnhkj064a3l"
+  },
+  "data/adventures/hollins/acts.kyr": {
+   "text": "2kng7kqt3ndbu",
+   "made": "fcy5in8dnow6"
+  },
+  "data/adventures/hollins/after.kyr": {
+   "text": "b7hx9dl0t02l",
+   "made": "l2wtd16g8rqn"
+  },
+  "data/adventures/hollins/bedroom.kyr": {
+   "text": "2zex382pcl7f1",
+   "made": "3rinzlscstlhy"
+  },
+  "data/adventures/hollins/bootscrape.kyr": {
+   "text": "101hhz4lzy26z",
+   "made": "1elob4mbz3d8g"
+  },
+  "data/adventures/hollins/cellar.kyr": {
+   "text": "2bjm9npml7to1",
+   "made": "2aas5teuqkqv3"
+  },
+  "data/adventures/hollins/clock.kyr": {
+   "text": "1k770z2ldhfhp",
+   "made": "iyvf28x7bcaf"
+  },
+  "data/adventures/hollins/company.kyr": {
+   "text": "61l66gmnd6p2",
+   "made": "2ft1e2ddw0pp8"
+  },
+  "data/adventures/hollins/count.kyr": {
+   "text": "3qb5i35bmsiyi",
+   "made": "2adqflq8e9nj9"
+  },
+  "data/adventures/hollins/drawing.kyr": {
+   "text": "34j14h3j6aemh",
+   "made": "3lgwcdl63yd85"
+  },
+  "data/adventures/hollins/endings.kyr": {
+   "text": "3j419ja7pwnss",
+   "made": "3kt2ogjkdcbtm"
+  },
+  "data/adventures/hollins/hall.kyr": {
+   "text": "2qti46s438uwd",
+   "made": "219hiye6wnevo"
+  },
+  "data/adventures/hollins/kitchen.kyr": {
+   "text": "11r9fuffewf0z",
+   "made": "30fw6fzobfitn"
+  },
+  "data/adventures/hollins/lady.kyr": {
+   "text": "1kpew4tipf10c",
+   "made": "2t3phl02ckw99"
+  },
+  "data/adventures/hollins/library.kyr": {
+   "text": "29vxmmjqt67xs",
+   "made": "22thpugbbss9l"
+  },
+  "data/adventures/hollins/lore.kyr": {
+   "text": "1zgypnapgdcpm",
+   "made": "19kleyf1zffcm"
+  },
+  "data/adventures/hollins/nursery.kyr": {
+   "text": "34t0aq0fcjlcv",
+   "made": "1eoegwjt9l6g6"
+  },
+  "data/adventures/hollins/placed.kyr": {
+   "text": "1yhcimk80563j",
+   "made": "2zrp3glbb3e1a"
+  },
+  "data/adventures/hollins/plots.kyr": {
+   "text": "1dmw5ftasfn7z",
+   "made": "1tux3719i85so"
+  },
+  "data/adventures/hollins/pye.kyr": {
+   "text": "1xbxmy2kvks0u",
+   "made": "1n243v1iasd28"
+  },
+  "data/adventures/hollins/wainscot.kyr": {
+   "text": "34om6xd3go9fa",
+   "made": "e67yh3f6fp8f"
+  },
+  "data/adventures/hollins/winders.kyr": {
+   "text": "x8jguvzcnsv1",
+   "made": "23qdgbi1x4xp2"
+  },
+  "data/adventures/house-that-grows/annex.kyr": {
+   "text": "2ew1t1tktkv3p",
+   "made": "3479es1gwm9ag"
+  },
+  "data/adventures/house-that-grows/attention.kyr": {
+   "text": "cgkirn3cq7nk",
+   "made": "1hzj9ar73vmtu"
+  },
+  "data/adventures/house-that-grows/cobble-ring.kyr": {
+   "text": "tx8x094rk4iw",
+   "made": "14jhf5u3vcsec"
+  },
+  "data/adventures/house-that-grows/company.kyr": {
+   "text": "1kff36icoe0mp",
+   "made": "2r41rwtnajwh8"
+  },
+  "data/adventures/house-that-grows/count.kyr": {
+   "text": "3i2p779x0tmb6",
+   "made": "gjlikmq3vo81"
+  },
+  "data/adventures/house-that-grows/keel.kyr": {
+   "text": "2wj5wpaqarb2n",
+   "made": "3t4pvj8hr08pn"
+  },
+  "data/adventures/house-that-grows/lore.kyr": {
+   "text": "1q8r1ud0b6eh2",
+   "made": "26ow6f3h91vc8"
+  },
+  "data/adventures/house-that-grows/lowmere.kyr": {
+   "text": "95z92po4qbiw",
+   "made": "3ur1br4pgpqx5"
+  },
+  "data/adventures/house-that-grows/placed.kyr": {
+   "text": "29jr99253z7rc",
+   "made": "3midagf0g19ko"
+  },
+  "data/adventures/house-that-grows/slope.kyr": {
+   "text": "3gei01vjlab1k",
+   "made": "2k1bzt0fdk08f"
+  },
+  "data/adventures/leaving/company.kyr": {
+   "text": "3o5j4n3ztiif1",
+   "made": "1m6jlxu8u83au"
+  },
+  "data/adventures/leaving/count.kyr": {
+   "text": "16r99g1d6xcxb",
+   "made": "1w5t1n8fun8lt"
+  },
+  "data/adventures/leaving/folk.kyr": {
+   "text": "2zd3nxi4ejb6",
+   "made": "38no7i0u7azhm"
+  },
+  "data/adventures/leaving/placed.kyr": {
+   "text": "1lbvy495pdwhl",
+   "made": "1vuhw4f67goc3"
+  },
+  "data/adventures/leaving/pot.kyr": {
+   "text": "284hkhzvt0qnt",
+   "made": "7th4nx92zg6r"
+  },
+  "data/adventures/leaving/site.kyr": {
+   "text": "3tpwn2qn2zdh6",
+   "made": "18wlu48pry1fu"
+  },
+  "data/adventures/leaving/supper.kyr": {
+   "text": "17g1p1lg0t2qb",
+   "made": "13sticja1fwo2"
+  },
+  "data/adventures/let-one-remember/act2_margin.kyr": {
+   "text": "z10qt3f26z9l",
+   "made": "1gar8ad5qa9ir"
+  },
+  "data/adventures/let-one-remember/act3_kin.kyr": {
+   "text": "35qdxya9jah8c",
+   "made": "1k3ufwypn4avn"
+  },
+  "data/adventures/let-one-remember/act4_voyage.kyr": {
+   "text": "s02nr77r2y26",
+   "made": "2bq2sco7fone6"
+  },
+  "data/adventures/let-one-remember/act5_road.kyr": {
+   "text": "2iqs06p02j9qb",
+   "made": "1umg4rbldad8s"
+  },
+  "data/adventures/let-one-remember/clocks.kyr": {
+   "text": "1pwgps9fs1odm",
+   "made": "70n0l6nq1joe"
+  },
+  "data/adventures/let-one-remember/company.kyr": {
+   "text": "9fky2i3ddo4",
+   "made": "1u0bavmfp5hyo"
+  },
+  "data/adventures/let-one-remember/count.kyr": {
+   "text": "1x2xajotrlsbj",
+   "made": "23hck2shfkccq"
+  },
+  "data/adventures/let-one-remember/growth.kyr": {
+   "text": "3ar6608r2ucae",
+   "made": "2yu11owlw1vdm"
+  },
+  "data/adventures/let-one-remember/hightown.kyr": {
+   "text": "3sqjud5ijb4bt",
+   "made": "hid11zmhzekc"
+  },
+  "data/adventures/let-one-remember/hornwake.kyr": {
+   "text": "phx34cjou1sf",
+   "made": "g8j397kv20vy"
+  },
+  "data/adventures/let-one-remember/keld.kyr": {
+   "text": "9721h6xfpg6k",
+   "made": "13o35qunumjpk"
+  },
+  "data/adventures/let-one-remember/lore.kyr": {
+   "text": "2uz9sssbh9pq3",
+   "made": "2d56j5fmz43fq"
+  },
+  "data/adventures/let-one-remember/placed.kyr": {
+   "text": "2h9c4lriehvhx",
+   "made": "2nnhtvcu876au"
+  },
+  "data/adventures/let-one-remember/scarp.kyr": {
+   "text": "2egjwyqq16k7t",
+   "made": "2k34uqnnebcfi"
+  },
+  "data/adventures/let-one-remember/well.kyr": {
+   "text": "1ue3vkfoct6of",
+   "made": "26i9nlf41g9nx"
+  },
+  "data/adventures/let-one-remember/wendmouth.kyr": {
+   "text": "1rxlczxm76lwc",
+   "made": "1yx7i7lt3axsh"
+  },
+  "data/adventures/let-one-remember/witness.kyr": {
+   "text": "2ncffbngs8mk2",
+   "made": "1sv4tmn6duuyv"
+  },
+  "data/adventures/liberty-of-the-ice/aftermath.kyr": {
+   "text": "10782zx8drkph",
+   "made": "3go2erfpsmms5"
+  },
+  "data/adventures/liberty-of-the-ice/bear.kyr": {
+   "text": "1sh36wvchqs6x",
+   "made": "yi0u6f5vj1iu"
+  },
+  "data/adventures/liberty-of-the-ice/callings.kyr": {
+   "text": "38hl3jyhks7xy",
+   "made": "1tvt1s9s95qjk"
+  },
+  "data/adventures/liberty-of-the-ice/callow.kyr": {
+   "text": "w4k3f6n0keyv",
+   "made": "3efjcvvcu7k1x"
+  },
+  "data/adventures/liberty-of-the-ice/city.kyr": {
+   "text": "g1d8aqxj05xt",
+   "made": "brenpb71th7u"
+  },
+  "data/adventures/liberty-of-the-ice/clock.kyr": {
+   "text": "3fj2nkhcbt23i",
+   "made": "rryk3baxuepn"
+  },
+  "data/adventures/liberty-of-the-ice/company.kyr": {
+   "text": "2yv5c375e0tr9",
+   "made": "28j2xgytgujq8"
+  },
+  "data/adventures/liberty-of-the-ice/con.kyr": {
+   "text": "20loy7uxq9n7m",
+   "made": "kkyw0m29xlru"
+  },
+  "data/adventures/liberty-of-the-ice/count.kyr": {
+   "text": "m07gpvjo50e8",
+   "made": "2p59titeiaqov"
+  },
+  "data/adventures/liberty-of-the-ice/debate.kyr": {
+   "text": "1cl9v4b41omj2",
+   "made": "1qz90wqyd4a26"
+  },
+  "data/adventures/liberty-of-the-ice/deeper.kyr": {
+   "text": "2zqxk0gbbbvg0",
+   "made": "14t8a9lq10ys5"
+  },
+  "data/adventures/liberty-of-the-ice/disputation.kyr": {
+   "text": "3563ypv7nt235",
+   "made": "1pip86ex6fmnk"
+  },
+  "data/adventures/liberty-of-the-ice/drowned.kyr": {
+   "text": "11jfw1owxatio",
+   "made": "t9ygl0zly35k"
+  },
+  "data/adventures/liberty-of-the-ice/endings.kyr": {
+   "text": "rqqyv51t0j06",
+   "made": "1ix9ogj5zkwpz"
+  },
+  "data/adventures/liberty-of-the-ice/fair.kyr": {
+   "text": "154tws5rzgdau",
+   "made": "3kaamgu93bnfv"
+  },
+  "data/adventures/liberty-of-the-ice/frosts.kyr": {
+   "text": "2pm2srl8cg3r5",
+   "made": "1ox5c1bjnd0p4"
+  },
+  "data/adventures/liberty-of-the-ice/gant.kyr": {
+   "text": "37pldml57e4il",
+   "made": "grlpbyip3jjk"
+  },
+  "data/adventures/liberty-of-the-ice/gosling.kyr": {
+   "text": "1hxk39adk0u5v",
+   "made": "3dk8bkwocgmkb"
+  },
+  "data/adventures/liberty-of-the-ice/growth.kyr": {
+   "text": "3wm145f4jdrp",
+   "made": "19n6qollt9uer"
+  },
+  "data/adventures/liberty-of-the-ice/harker.kyr": {
+   "text": "156bonrqm3alg",
+   "made": "ab9k5wpf8fde"
+  },
+  "data/adventures/liberty-of-the-ice/ice.kyr": {
+   "text": "2dkd0asez1cwn",
+   "made": "yc3xmloaydbt"
+  },
+  "data/adventures/liberty-of-the-ice/landing.kyr": {
+   "text": "d0zi1px3qyyq",
+   "made": "1dtixdjl8jnt9"
+  },
+  "data/adventures/liberty-of-the-ice/liberty.kyr": {
+   "text": "3bi4crbvuk2ci",
+   "made": "3tnw7rhcsciql"
+  },
+  "data/adventures/liberty-of-the-ice/lore.kyr": {
+   "text": "162o58w8y5g51",
+   "made": "z8iu58n2x6vf"
+  },
+  "data/adventures/liberty-of-the-ice/mariner.kyr": {
+   "text": "3qoif2ak0q18i",
+   "made": "3tl9pqaqmhwj5"
+  },
+  "data/adventures/liberty-of-the-ice/night.kyr": {
+   "text": "32czfkmd3hix9",
+   "made": "ytknvapd3d7r"
+  },
+  "data/adventures/liberty-of-the-ice/placed.kyr": {
+   "text": "wzs5nf5l4onz",
+   "made": "1nzrfdahnukbu"
+  },
+  "data/adventures/liberty-of-the-ice/quarle.kyr": {
+   "text": "2jewmyte06raz",
+   "made": "3swyddhfzzzfg"
+  },
+  "data/adventures/liberty-of-the-ice/streets.kyr": {
+   "text": "3oc0inkwnrd95",
+   "made": "34fn0ln595olx"
+  },
+  "data/adventures/liberty-of-the-ice/supper.kyr": {
+   "text": "3pif63vxjf7qv",
+   "made": "29pwobgpqkuq0"
+  },
+  "data/adventures/liberty-of-the-ice/thaw.kyr": {
+   "text": "27e3awrvxdv9m",
+   "made": "3mveel495pk0o"
+  },
+  "data/adventures/liberty-of-the-ice/ursel.kyr": {
+   "text": "10tos2363h276",
+   "made": "2jz6fdzczrrzi"
+  },
+  "data/adventures/liberty-of-the-ice/watermen.kyr": {
+   "text": "wy40f87m7kzw",
+   "made": "8t4ydl7ssee"
+  },
+  "data/adventures/liberty-of-the-ice/wolves.kyr": {
+   "text": "fyloh78zufua",
+   "made": "1nah7l45x4gb5"
+  },
+  "data/adventures/low-water/after.kyr": {
+   "text": "185xyeety51in",
+   "made": "3d0atjatjom63"
+  },
+  "data/adventures/low-water/auditor.kyr": {
+   "text": "72g7zs5s2stu",
+   "made": "1uz1hzrbg2l02"
+  },
+  "data/adventures/low-water/bowl.kyr": {
+   "text": "354q4oxyi5c7c",
+   "made": "36y9s3tto1kxs"
+  },
+  "data/adventures/low-water/callings.kyr": {
+   "text": "2arwkdfgwacw4",
+   "made": "3c4h9z1ur8n8h"
+  },
+  "data/adventures/low-water/citadel.kyr": {
+   "text": "3tbws12uxzlhd",
+   "made": "aloklkyd3c85"
+  },
+  "data/adventures/low-water/company.kyr": {
+   "text": "392u5roshkxwu",
+   "made": "14i1qhx09i6p7"
+  },
+  "data/adventures/low-water/council.kyr": {
+   "text": "10wck4soxaw0a",
+   "made": "113q88gwipw2h"
+  },
+  "data/adventures/low-water/count.kyr": {
+   "text": "mzgklckljwie",
+   "made": "2mkbbq2bvnjj5"
+  },
+  "data/adventures/low-water/dyers.kyr": {
+   "text": "1no80mpqjam8j",
+   "made": "3njfcazltkjhr"
+  },
+  "data/adventures/low-water/echoes.kyr": {
+   "text": "11ci5s91feyrh",
+   "made": "2160v6t7lkb6e"
+  },
+  "data/adventures/low-water/endings.kyr": {
+   "text": "5yqizrz0hvig",
+   "made": "298emjsm0c657"
+  },
+  "data/adventures/low-water/halm.kyr": {
+   "text": "3iajn3o0dbv8g",
+   "made": "refused 1mfngmfcqy8s0"
+  },
+  "data/adventures/low-water/hearing.kyr": {
+   "text": "3rzshd1yqg1g1",
+   "made": "2gn7apxvpswzu"
+  },
+  "data/adventures/low-water/interval.kyr": {
+   "text": "1wwox3xtd14ug",
+   "made": "3h34jwm4hokv6"
+  },
+  "data/adventures/low-water/isaura.kyr": {
+   "text": "1c0gfvs9lq609",
+   "made": "1xw5masmtd9lj"
+  },
+  "data/adventures/low-water/library.kyr": {
+   "text": "1tsnfawvnx405",
+   "made": "2bnlxhtvud9ky"
+  },
+  "data/adventures/low-water/locks.kyr": {
+   "text": "21rp8oyejdfhz",
+   "made": "us4ld7r0nshh"
+  },
+  "data/adventures/low-water/lore.kyr": {
+   "text": "3lh31hscqxv4h",
+   "made": "3sm7sh0bsmi2x"
+  },
+  "data/adventures/low-water/measures.kyr": {
+   "text": "z40s68stwgsm",
+   "made": "w22tyxu8lfeb"
+  },
+  "data/adventures/low-water/merebed.kyr": {
+   "text": "31ejaiowrrceo",
+   "made": "29ig6cefkwn8p"
+  },
+  "data/adventures/low-water/placed.kyr": {
+   "text": "2o9396to85v9b",
+   "made": "203ard5wp8jun"
+  },
+  "data/adventures/low-water/rim.kyr": {
+   "text": "z5g7mzd30tkz",
+   "made": "4ww425ztdd9j"
+  },
+  "data/adventures/low-water/sounding.kyr": {
+   "text": "3gcmj77eypjkb",
+   "made": "26wdfg8yyba4n"
+  },
+  "data/adventures/low-water/undercroft.kyr": {
+   "text": "1vwewuoo3mq4w",
+   "made": "2w9qkmngrzsxk"
+  },
+  "data/adventures/low-water/ward.kyr": {
+   "text": "5wz9cds7abyd",
+   "made": "5s6v3iv2hiou"
+  },
+  "data/adventures/low-water/wheels.kyr": {
+   "text": "1j5rhdxk80dvm",
+   "made": "1milysasyo8j1"
+  },
+  "data/adventures/muster/beasts.kyr": {
+   "text": "khjqmqtq56ai",
+   "made": "2h81t1v4bcvz1"
+  },
+  "data/adventures/muster/cohort.kyr": {
+   "text": "24fk1ryulpbkt",
+   "made": "epevgwwelctv"
+  },
+  "data/adventures/muster/companions.kyr": {
+   "text": "1n3zfir9kd5x0",
+   "made": "av9fkw5z6dvv"
+  },
+  "data/adventures/muster/company.kyr": {
+   "text": "1h3schhdu2woz",
+   "made": "2e3jnwah4q0qn"
+  },
+  "data/adventures/muster/count.kyr": {
+   "text": "2rydnx7jnc2ni",
+   "made": "20pfds1pk8lva"
+  },
+  "data/adventures/muster/endings.kyr": {
+   "text": "2z86kzoc6pguz",
+   "made": "1bfzd1tjvbmtv"
+  },
+  "data/adventures/muster/finds.kyr": {
+   "text": "1rjkw2m3863eg",
+   "made": "d2gke5klhmm0"
+  },
+  "data/adventures/muster/folk.kyr": {
+   "text": "2rh48a88bu6rc",
+   "made": "12xc918yu8log"
+  },
+  "data/adventures/muster/folk2.kyr": {
+   "text": "3p0nlavua4g3g",
+   "made": "2swqtj9wtdmaa"
+  },
+  "data/adventures/muster/gauntlet.kyr": {
+   "text": "1uc642ah8eb3h",
+   "made": "tnd8olwmpdc1"
+  },
+  "data/adventures/muster/graffiti.kyr": {
+   "text": "1pl3d0w8zqodg",
+   "made": "2l6zl0qtgb6wv"
+  },
+  "data/adventures/muster/history.kyr": {
+   "text": "31xsqc82f1nal",
+   "made": "ogoc2a6e948t"
+  },
+  "data/adventures/muster/interview.kyr": {
+   "text": "13ntq85g7kkfo",
+   "made": "6do6kpqzlp5b"
+  },
+  "data/adventures/muster/placed.kyr": {
+   "text": "1zsrikv6qs6kv",
+   "made": "25bcj1jj4nysu"
+  },
+  "data/adventures/muster/places.kyr": {
+   "text": "2blzdz7tu1fik",
+   "made": "3k2lvgwayoemk"
+  },
+  "data/adventures/muster/quests.kyr": {
+   "text": "21vlh9q44ovsv",
+   "made": "2n72lcmzyqizt"
+  },
+  "data/adventures/muster/road.kyr": {
+   "text": "1omebw8sdljn2",
+   "made": "3u8vf3abeothd"
+  },
+  "data/adventures/muster/scenes.kyr": {
+   "text": "2hd06312j9iap",
+   "made": "293bd0l5yuxn8"
+  },
+  "data/adventures/muster/valley.kyr": {
+   "text": "3uzmzs3glmdpk",
+   "made": "2rorsyvrinixv"
+  },
+  "data/adventures/muster/wake.kyr": {
+   "text": "lr0co3jkeryw",
+   "made": "3jyeou46fectd"
+  },
+  "data/adventures/overexall/company.kyr": {
+   "text": "3fnz3yrg3a5ca",
+   "made": "31dqednfm98xg"
+  },
+  "data/adventures/overexall/count.kyr": {
+   "text": "1r9lipsyl7p1i",
+   "made": "wwinu404g7ai"
+  },
+  "data/adventures/overexall/dorcas.kyr": {
+   "text": "jz8j57g4nves",
+   "made": "w55zb9ef68l6"
+  },
+  "data/adventures/overexall/endings.kyr": {
+   "text": "1fn7zs9ngpwb7",
+   "made": "sbb2p1x2geqi"
+  },
+  "data/adventures/overexall/lodger.kyr": {
+   "text": "onv554sekte",
+   "made": "1f5jh233bcgo"
+  },
+  "data/adventures/overexall/people.kyr": {
+   "text": "1q7jp216mvd7n",
+   "made": "ilj3uwnzkkm9"
+  },
+  "data/adventures/overexall/placed.kyr": {
+   "text": "1h3u2aerz62t1",
+   "made": "15j0ee3511xvg"
+  },
+  "data/adventures/overexall/site.kyr": {
+   "text": "32krco8ajvjni",
+   "made": "107a0v8z2gji5"
+  },
+  "data/adventures/parliament-of-books/almanack.kyr": {
+   "text": "26h5hmb2wtima",
+   "made": "3l4w5vg7bo0xe"
+  },
+  "data/adventures/parliament-of-books/ash.kyr": {
+   "text": "3od8a1loar6k3",
+   "made": "3gmywn3yrxlry"
+  },
+  "data/adventures/parliament-of-books/beyond.kyr": {
+   "text": "km1wgvhgnew",
+   "made": "1zok5gauticro"
+  },
+  "data/adventures/parliament-of-books/bond.kyr": {
+   "text": "2pxqyky2aij44",
+   "made": "3905wlcilyezk"
+  },
+  "data/adventures/parliament-of-books/bridge.kyr": {
+   "text": "orh2dyousv8q",
+   "made": "ukejth34w1p2"
+  },
+  "data/adventures/parliament-of-books/calamies.kyr": {
+   "text": "2fk07o2dr7k8o",
+   "made": "3fut8a90r3shk"
+  },
+  "data/adventures/parliament-of-books/calamy.kyr": {
+   "text": "1v4dps8smj1cp",
+   "made": "xdw3q7twxqom"
+  },
+  "data/adventures/parliament-of-books/close.kyr": {
+   "text": "1umjacmmwcgp3",
+   "made": "2yasew661nhu9"
+  },
+  "data/adventures/parliament-of-books/colophon.kyr": {
+   "text": "upne7kcr9bp8",
+   "made": "2vwqwbbp6inp"
+  },
+  "data/adventures/parliament-of-books/commonplace.kyr": {
+   "text": "2te9ao9lq7wha",
+   "made": "3gc10iei3fyvd"
+  },
+  "data/adventures/parliament-of-books/company.kyr": {
+   "text": "3dw4qu7yfklqd",
+   "made": "2rt51i0mhc31b"
+  },
+  "data/adventures/parliament-of-books/concordance.kyr": {
+   "text": "1rwqsd771zjln",
+   "made": "3uc85y1fl37pv"
+  },
+  "data/adventures/parliament-of-books/count.kyr": {
+   "text": "1tckev9n51tc2",
+   "made": "2pxq0a2puc7ev"
+  },
+  "data/adventures/parliament-of-books/endings.kyr": {
+   "text": "12clwt1uz8dcw",
+   "made": "3o23l8mi47r2m"
+  },
+  "data/adventures/parliament-of-books/gardens.kyr": {
+   "text": "319y0f4af2eqi",
+   "made": "frm0x01yfkh2"
+  },
+  "data/adventures/parliament-of-books/hithe.kyr": {
+   "text": "16qrhrwoopqin",
+   "made": "cf0awhle8cfs"
+  },
+  "data/adventures/parliament-of-books/imprimatur.kyr": {
+   "text": "3ddafuka3m8j6",
+   "made": "1bpio02jvbp7v"
+  },
+  "data/adventures/parliament-of-books/kindling.kyr": {
+   "text": "33ibwc1kkr9if",
+   "made": "1ggtd0a712p5p"
+  },
+  "data/adventures/parliament-of-books/kinds.kyr": {
+   "text": "n47rdn5sds5c",
+   "made": "1lz73tz8w9q37"
+  },
+  "data/adventures/parliament-of-books/lane.kyr": {
+   "text": "2af2ru96p0r6q",
+   "made": "20tg7sspjd4hx"
+  },
+  "data/adventures/parliament-of-books/lyceum.kyr": {
+   "text": "2g2maev9du8xh",
+   "made": "1rd83vnqi4l4f"
+  },
+  "data/adventures/parliament-of-books/manuals.kyr": {
+   "text": "3qyggnnm0u8ji",
+   "made": "3sm8y8py1dwnx"
+  },
+  "data/adventures/parliament-of-books/members.kyr": {
+   "text": "2ukyzw12cd30k",
+   "made": "1mo44n4xzdz7f"
+  },
+  "data/adventures/parliament-of-books/parliament.kyr": {
+   "text": "1qsowduv6iwl",
+   "made": "1ijdyzczr2egz"
+  },
+  "data/adventures/parliament-of-books/placed.kyr": {
+   "text": "1205nzxyyawrd",
+   "made": "1xxmwgg3namnr"
+  },
+  "data/adventures/parliament-of-books/post.kyr": {
+   "text": "vv3uy8o0jpsr",
+   "made": "2tuunxurq6mfw"
+  },
+  "data/adventures/parliament-of-books/presses.kyr": {
+   "text": "2hz0b8qy2a8z7",
+   "made": "2v17wyz5r0to5"
+  },
+  "data/adventures/parliament-of-books/sluice.kyr": {
+   "text": "fsjx6l3x1e98",
+   "made": "22dfb1k5iddx5"
+  },
+  "data/adventures/parliament-of-books/stacks.kyr": {
+   "text": "u1f8n3bilpfj",
+   "made": "v68ra8jh8oo0"
+  },
+  "data/adventures/parliament-of-books/stitchgate.kyr": {
+   "text": "3415nq3v3q994",
+   "made": "13mw54nhwxtv6"
+  },
+  "data/adventures/parliament-of-books/voices.kyr": {
+   "text": "1obbhi2ptsn66",
+   "made": "3htqudyvqfw7x"
+  },
+  "data/adventures/patient-star/clock.kyr": {
+   "text": "32ld43twb7n8c",
+   "made": "14ci6ya3djpdl"
+  },
+  "data/adventures/patient-star/company.kyr": {
+   "text": "2n1znopehsb57",
+   "made": "1lr0i8eii1vwr"
+  },
+  "data/adventures/patient-star/corbel.kyr": {
+   "text": "1yrrcqr42kdvt",
+   "made": "2tknn5tq69oz9"
+  },
+  "data/adventures/patient-star/count.kyr": {
+   "text": "3jyydz283np6v",
+   "made": "3cm3p5anwjtuj"
+  },
+  "data/adventures/patient-star/ennick.kyr": {
+   "text": "ejrcqmxd6xrp",
+   "made": "1igbj2uw8yocf"
+  },
+  "data/adventures/patient-star/hour.kyr": {
+   "text": "3733pggdkcbwm",
+   "made": "rm88s93d9wkw"
+  },
+  "data/adventures/patient-star/keeping.kyr": {
+   "text": "3ffz87d0nk78c",
+   "made": "2t52llblxvbsf"
+  },
+  "data/adventures/patient-star/kept_season.kyr": {
+   "text": "3lx6z60suv02a",
+   "made": "185otxff9y0dk"
+  },
+  "data/adventures/patient-star/lore.kyr": {
+   "text": "38odpcjrmh22t",
+   "made": "1l8ip3pt926tv"
+  },
+  "data/adventures/patient-star/masonry.kyr": {
+   "text": "3p4zkflcn3xd5",
+   "made": "3ofdilgudlqsm"
+  },
+  "data/adventures/patient-star/moments.kyr": {
+   "text": "2pc9n2rf5pyav",
+   "made": "2sfgg8ggdoh2x"
+  },
+  "data/adventures/patient-star/neworrel.kyr": {
+   "text": "mge0mkewgipy",
+   "made": "4uoafljzzdlm"
+  },
+  "data/adventures/patient-star/placed.kyr": {
+   "text": "3m71tkg5s2pqm",
+   "made": "1zi35tfckqy1d"
+  },
+  "data/adventures/patient-star/quell.kyr": {
+   "text": "b06x4401mmys",
+   "made": "2io2z4isjn0y2"
+  },
+  "data/adventures/patient-star/stairhead.kyr": {
+   "text": "2vmq34ebagc3b",
+   "made": "3gy2wereipxjg"
+  },
+  "data/adventures/patient-star/stilling.kyr": {
+   "text": "3ttz2jzzsjqwx",
+   "made": "491i3q9alzsc"
+  },
+  "data/adventures/patient-star/tamaun.kyr": {
+   "text": "1ehtgqgq5ycsy",
+   "made": "2os8rpc1aajdb"
+  },
+  "data/adventures/patient-star/undersun.kyr": {
+   "text": "3iwenzvwu2515",
+   "made": "1u6o54jhfgsi9"
+  },
+  "data/adventures/patient-star/weirs.kyr": {
+   "text": "2uj24c9vbi93n",
+   "made": "6urwlfvtbzkf"
+  },
+  "data/adventures/pitchpass/company.kyr": {
+   "text": "3t6y776m8bhfs",
+   "made": "kk6z4eibci75"
+  },
+  "data/adventures/pitchpass/folk.kyr": {
+   "text": "2g5nb81d9vixi",
+   "made": "3i7c6q41ypqpf"
+  },
+  "data/adventures/pitchpass/pass.kyr": {
+   "text": "3dss5zm1dhuw5",
+   "made": "23zl5gb4abdxk"
+  },
+  "data/adventures/pitchpass/placed.kyr": {
+   "text": "263hc5a9ls2a3",
+   "made": "3dsjov6ntcht"
+  },
+  "data/adventures/pitchpass/site.kyr": {
+   "text": "1tj157164eku",
+   "made": "3r3m8zataiopx"
+  },
+  "data/adventures/quiet-in-the-sky/after.kyr": {
+   "text": "2gubzway472qi",
+   "made": "tjxhd0sfp94y"
+  },
+  "data/adventures/quiet-in-the-sky/clock.kyr": {
+   "text": "1l8plagk71bez",
+   "made": "3vk5idl6a4spg"
+  },
+  "data/adventures/quiet-in-the-sky/coming-in.kyr": {
+   "text": "5vr4hrpqz04s",
+   "made": "zn8lfl8qhned"
+  },
+  "data/adventures/quiet-in-the-sky/company.kyr": {
+   "text": "13fq6xqmnwb55",
+   "made": "2l652hwo8ol08"
+  },
+  "data/adventures/quiet-in-the-sky/count.kyr": {
+   "text": "3e8kgf8w13yrc",
+   "made": "1bjvecoqvnqdt"
+  },
+  "data/adventures/quiet-in-the-sky/country.kyr": {
+   "text": "b0phe0osxu26",
+   "made": "170jjg5qly9qw"
+  },
+  "data/adventures/quiet-in-the-sky/days.kyr": {
+   "text": "z0v0ykuus2dk",
+   "made": "2j9crqefg3735"
+  },
+  "data/adventures/quiet-in-the-sky/endings.kyr": {
+   "text": "1um2fplpltxrj",
+   "made": "2ylhvmjjxmn6u"
+  },
+  "data/adventures/quiet-in-the-sky/fellowship.kyr": {
+   "text": "2sob79agmfyca",
+   "made": "1psnpwvurh77q"
+  },
+  "data/adventures/quiet-in-the-sky/field.kyr": {
+   "text": "1jx2j3c00l2z8",
+   "made": "1xkd1rxa3rnzq"
+  },
+  "data/adventures/quiet-in-the-sky/funeral.kyr": {
+   "text": "jkr2aqwbtw38",
+   "made": "2f5849dk2l4wx"
+  },
+  "data/adventures/quiet-in-the-sky/growth.kyr": {
+   "text": "knwjb9nisvdi",
+   "made": "15wg5svngwrdq"
+  },
+  "data/adventures/quiet-in-the-sky/halls.kyr": {
+   "text": "3vvt50o29xjv0",
+   "made": "iok0j8mj6dps"
+  },
+  "data/adventures/quiet-in-the-sky/halt.kyr": {
+   "text": "2q1nvhavr2us9",
+   "made": "207u8abs5sp6g"
+  },
+  "data/adventures/quiet-in-the-sky/kinds.kyr": {
+   "text": "1dyd3a2nselbp",
+   "made": "zc175wvvjmdy"
+  },
+  "data/adventures/quiet-in-the-sky/larum.kyr": {
+   "text": "2hp7kcs8my4os",
+   "made": "1ld3p0lqqmvtj"
+  },
+  "data/adventures/quiet-in-the-sky/law.kyr": {
+   "text": "9ic82k4rk77g",
+   "made": "18j6cxwbkf2gj"
+  },
+  "data/adventures/quiet-in-the-sky/lore.kyr": {
+   "text": "jt5d4gf4v8zi",
+   "made": "246w7mxqteiiz"
+  },
+  "data/adventures/quiet-in-the-sky/lovers.kyr": {
+   "text": "1nc4hk8106l81",
+   "made": "1vezumt90heat"
+  },
+  "data/adventures/quiet-in-the-sky/old-ice.kyr": {
+   "text": "67goxtyp9hjt",
+   "made": "hplwd7ducoke"
+  },
+  "data/adventures/quiet-in-the-sky/oven.kyr": {
+   "text": "1d6co2631ntpi",
+   "made": "16ra9gyhwv63d"
+  },
+  "data/adventures/quiet-in-the-sky/pass.kyr": {
+   "text": "11345ga2jh9a5",
+   "made": "2pn29ss7pzkzj"
+  },
+  "data/adventures/quiet-in-the-sky/placed.kyr": {
+   "text": "1zgq7cv4folva",
+   "made": "200eqdn9wtojk"
+  },
+  "data/adventures/quiet-in-the-sky/ring.kyr": {
+   "text": "2nd0db7uzi6xx",
+   "made": "32p4ixnynj1uz"
+  },
+  "data/adventures/quiet-in-the-sky/scrapes.kyr": {
+   "text": "2by3jq71igvkn",
+   "made": "2hu156z7yr9k"
+  },
+  "data/adventures/quiet-in-the-sky/song.kyr": {
+   "text": "1mmd0w2f9x9j",
+   "made": "23c95c66dovxk"
+  },
+  "data/adventures/quiet-in-the-sky/testing.kyr": {
+   "text": "mh6p3r5c13if",
+   "made": "qm4z4ryrpkfl"
+  },
+  "data/adventures/quiet-in-the-sky/whitlocks.kyr": {
+   "text": "8la2l1sqe17m",
+   "made": "33qeuqc7pnfnn"
+  },
+  "data/adventures/quittance/afterwords.kyr": {
+   "text": "39km8n961rx68",
+   "made": "ejnw48ylhi69"
+  },
+  "data/adventures/quittance/arch.kyr": {
+   "text": "1aixr4mpn40rt",
+   "made": "3v9ov4dgm5on0"
+  },
+  "data/adventures/quittance/city.kyr": {
+   "text": "1lht28ng6q6p",
+   "made": "1rgw95r4ik3rx"
+  },
+  "data/adventures/quittance/company.kyr": {
+   "text": "2j0zbu5t554pf",
+   "made": "1zerb7awitpvx"
+  },
+  "data/adventures/quittance/count.kyr": {
+   "text": "1qv4c8u5uyguf",
+   "made": "u79ykxacbaxh"
+  },
+  "data/adventures/quittance/depth.kyr": {
+   "text": "3k8qadz63bj0o",
+   "made": "17i20ml1q7qni"
+  },
+  "data/adventures/quittance/descent.kyr": {
+   "text": "406ttva49vu7",
+   "made": "26m3ja3ao1dxc"
+  },
+  "data/adventures/quittance/endings.kyr": {
+   "text": "10kash1feq1u5",
+   "made": "1iftstn8965ms"
+  },
+  "data/adventures/quittance/hearing.kyr": {
+   "text": "3nz7g09xs0soj",
+   "made": "khn104odqs5w"
+  },
+  "data/adventures/quittance/hearth.kyr": {
+   "text": "qkfievyw8g17",
+   "made": "38isukxx8uv09"
+  },
+  "data/adventures/quittance/kernel.kyr": {
+   "text": "275p6vx3ckchn",
+   "made": "3uva76cni0xh6"
+  },
+  "data/adventures/quittance/links.kyr": {
+   "text": "2oqnv4m4mlibj",
+   "made": "jea2usci2a5j"
+  },
+  "data/adventures/quittance/lore.kyr": {
+   "text": "ajboil0i5x8h",
+   "made": "1qzn8iq08qkkt"
+  },
+  "data/adventures/quittance/people.kyr": {
+   "text": "1l76oqvyaawuv",
+   "made": "hnulnfdq8i38"
+  },
+  "data/adventures/quittance/placed.kyr": {
+   "text": "9nvfuit6j5rz",
+   "made": "wf44lyy8epwk"
+  },
+  "data/adventures/quittance/q_annuitant.kyr": {
+   "text": "2h2eyd4voidqh",
+   "made": "1pvx1t3tw2ixc"
+  },
+  "data/adventures/quittance/q_bakery.kyr": {
+   "text": "34cgu2g6ooy40",
+   "made": "1ouy9j6gifyy0"
+  },
+  "data/adventures/quittance/q_barge.kyr": {
+   "text": "9z9ol0chvr7o",
+   "made": "2x7cr79z7wfsc"
+  },
+  "data/adventures/quittance/q_coldlamp.kyr": {
+   "text": "3v5rkj1nq3goq",
+   "made": "gr2kl8gt08k8"
+  },
+  "data/adventures/quittance/q_forger.kyr": {
+   "text": "2mb6py5yqy043",
+   "made": "1g6lmaxq45hqy"
+  },
+  "data/adventures/quittance/q_lamplighter.kyr": {
+   "text": "ff93o55w7skp",
+   "made": "2femimhdchv44"
+  },
+  "data/adventures/quittance/q_markstreet.kyr": {
+   "text": "3s8h5q7znyi3m",
+   "made": "3e04y6hqlyhf1"
+  },
+  "data/adventures/quittance/q_pennymutual.kyr": {
+   "text": "2yxuernukumq9",
+   "made": "1ywnbviwi383k"
+  },
+  "data/adventures/quittance/q_pip.kyr": {
+   "text": "269qdu3tn7vj1",
+   "made": "1q4pnepzsr3a8"
+  },
+  "data/adventures/quittance/q_queue.kyr": {
+   "text": "me5sqvwobres",
+   "made": "18wp60ueojeeh"
+  },
+  "data/adventures/quittance/q_surveyor.kyr": {
+   "text": "35gell29ich7q",
+   "made": "2xjbt0c8p4p6o"
+  },
+  "data/adventures/quittance/q_wake.kyr": {
+   "text": "1sz60jfg7y6p5",
+   "made": "v5mjf70smeh5"
+  },
+  "data/adventures/quittance/scenes.kyr": {
+   "text": "2nspkxv4j8a52",
+   "made": "pvi0nybx33ar"
+  },
+  "data/adventures/quittance/slate.kyr": {
+   "text": "29fwrky1srrwa",
+   "made": "gjp0d4ns2127"
+  },
+  "data/adventures/quittance/spine.kyr": {
+   "text": "190x2a9gv0mbw",
+   "made": "qm1y0jropc3x"
+  },
+  "data/adventures/quittance/spine_hearn.kyr": {
+   "text": "388xjy024gfqx",
+   "made": "19s5n2h7npqyz"
+  },
+  "data/adventures/quittance/spine_people.kyr": {
+   "text": "237u1ohritovm",
+   "made": "3738rukh6l47n"
+  },
+  "data/adventures/quittance/tithe.kyr": {
+   "text": "3uku1wr8luhn3",
+   "made": "1z77ohxz2zbwv"
+  },
+  "data/adventures/quittance/voices.kyr": {
+   "text": "ys9msiyfudva",
+   "made": "2s2gvjgawbfgq"
+  },
+  "data/adventures/raingourd/company.kyr": {
+   "text": "2da7xnxxy1eol",
+   "made": "3jdq0bey31i5y"
+  },
+  "data/adventures/raingourd/count.kyr": {
+   "text": "2g533vyijagp5",
+   "made": "1ixdkez203ywz"
+  },
+  "data/adventures/raingourd/gourd.kyr": {
+   "text": "3343o23h5lqun",
+   "made": "13orkq3craqnd"
+  },
+  "data/adventures/raingourd/placed.kyr": {
+   "text": "19tcplxgtsyg7",
+   "made": "1yjyyxtjmvypk"
+  },
+  "data/adventures/raingourd/site.kyr": {
+   "text": "2o0dxtehglejz",
+   "made": "17c3ejs5jfzjo"
+  },
+  "data/adventures/romance/abbey.kyr": {
+   "text": "350bd1197hr0d",
+   "made": "2fp8oardg5tea"
+  },
+  "data/adventures/romance/company.kyr": {
+   "text": "3uj4rgigmw1jv",
+   "made": "6xx5n0f5u2he"
+  },
+  "data/adventures/romance/count.kyr": {
+   "text": "tkisuierksj9",
+   "made": "3s8g2xh71kj6"
+  },
+  "data/adventures/romance/dragon.kyr": {
+   "text": "3u0nit8wmp8jc",
+   "made": "h048vqt1yiki"
+  },
+  "data/adventures/romance/endings.kyr": {
+   "text": "3ppnogkb5uk7x",
+   "made": "3873xrwime7yi"
+  },
+  "data/adventures/romance/placed.kyr": {
+   "text": "d9vq9yyfyx35",
+   "made": "1zchwhez36pvc"
+  },
+  "data/adventures/romance/valley.kyr": {
+   "text": "27mxq72861dyo",
+   "made": "2pwzdzen6sohu"
+  },
+  "data/adventures/sallowfield/arcs.kyr": {
+   "text": "195fvzuxk4k7w",
+   "made": "2j00omgpht2eq"
+  },
+  "data/adventures/sallowfield/battle.kyr": {
+   "text": "t6aj4ayh8pjy",
+   "made": "3uwg4qkwsct7f"
+  },
+  "data/adventures/sallowfield/clock.kyr": {
+   "text": "2a5fuxxbxah8n",
+   "made": "278ee0innuds7"
+  },
+  "data/adventures/sallowfield/company.kyr": {
+   "text": "1oj09o5rcvpwh",
+   "made": "1n7xhpd536ltk"
+  },
+  "data/adventures/sallowfield/count.kyr": {
+   "text": "193ek7xo20gom",
+   "made": "1ug99f7t5vy03"
+  },
+  "data/adventures/sallowfield/folk.kyr": {
+   "text": "3tzhj6adt7ajs",
+   "made": "aa84uys0359x"
+  },
+  "data/adventures/sallowfield/lore.kyr": {
+   "text": "3tbce0gid0kao",
+   "made": "16qa36hcbyff5"
+  },
+  "data/adventures/sallowfield/parley.kyr": {
+   "text": "1s7zd4lbbz8ns",
+   "made": "2evzotcsibybs"
+  },
+  "data/adventures/sallowfield/placed.kyr": {
+   "text": "1cyy4w3d04cad",
+   "made": "19u4nt8tupj6k"
+  },
+  "data/adventures/sallowfield/places.kyr": {
+   "text": "25uwob4dfsj1l",
+   "made": "1eqpi5sbdn624"
+  },
+  "data/adventures/sallowfield/scenes.kyr": {
+   "text": "1kh8y9bfsppmo",
+   "made": "27imymvaeqkdb"
+  },
+  "data/adventures/sallowfield/wake.kyr": {
+   "text": "28id1e32tbkk0",
+   "made": "2fxb03sged86t"
+  },
+  "data/adventures/sallowfield/works.kyr": {
+   "text": "55cno3t936xr",
+   "made": "qiujz463ncjp"
+  },
+  "data/adventures/skeel/after.kyr": {
+   "text": "8tzwsghoyg4p",
+   "made": "2smrflaszm4xc"
+  },
+  "data/adventures/skeel/company.kyr": {
+   "text": "1y42i4cs9nje5",
+   "made": "2s8t3vcri8xom"
+  },
+  "data/adventures/skeel/constance.kyr": {
+   "text": "26ebsms7sc8ru",
+   "made": "4j9a3n92pwag"
+  },
+  "data/adventures/skeel/count.kyr": {
+   "text": "2k6cbn7m8buv9",
+   "made": "8ovm779nqwl2"
+  },
+  "data/adventures/skeel/court.kyr": {
+   "text": "1xghtqlen1qqz",
+   "made": "1fhf2vlj2z54e"
+  },
+  "data/adventures/skeel/craigs.kyr": {
+   "text": "3bbizb923o9sh",
+   "made": "2bprthjow03rv"
+  },
+  "data/adventures/skeel/dog.kyr": {
+   "text": "dp2331ml2k6d",
+   "made": "2p3xqf53rbaax"
+  },
+  "data/adventures/skeel/endings.kyr": {
+   "text": "2y7n89778zged",
+   "made": "255abli744css"
+  },
+  "data/adventures/skeel/growth.kyr": {
+   "text": "281tuqtv05iwn",
+   "made": "1qrgkg6wb8iaj"
+  },
+  "data/adventures/skeel/holm.kyr": {
+   "text": "oml8yr7p7oyy",
+   "made": "1kxcsqe8zij81"
+  },
+  "data/adventures/skeel/inish.kyr": {
+   "text": "1mye7igjwy35p",
+   "made": "359yhht5b6umu"
+  },
+  "data/adventures/skeel/keeper.kyr": {
+   "text": "6s1lhn233ckf",
+   "made": "refused 2gqp16z1omq2k"
+  },
+  "data/adventures/skeel/kerensa.kyr": {
+   "text": "28phpmx3tu9k",
+   "made": "2jyryxgmbs2r5"
+  },
+  "data/adventures/skeel/lore.kyr": {
+   "text": "za81d2uh4mom",
+   "made": "1jd4js7l8tteh"
+  },
+  "data/adventures/skeel/placed.kyr": {
+   "text": "2c0jvv2wynnu8",
+   "made": "1s983y6z8tb4i"
+  },
+  "data/adventures/skeel/reach.kyr": {
+   "text": "fsbr9urpphu6",
+   "made": "1d1yz6fulpy6w"
+  },
+  "data/adventures/skeel/skeel.kyr": {
+   "text": "tqq8vwnt8saf",
+   "made": "3q1j5dgefvdcq"
+  },
+  "data/adventures/skeel/skerry.kyr": {
+   "text": "38t2wqw15yoi2",
+   "made": "3da6w7nn9pas9"
+  },
+  "data/adventures/skeel/tide.kyr": {
+   "text": "n574hk1nb9q9",
+   "made": "l3f5z5s141b7"
+  },
+  "data/adventures/skeel/tracks.kyr": {
+   "text": "27r6epow2pnie",
+   "made": "2kqd9muwca7uj"
+  },
+  "data/adventures/skeel/wreck.kyr": {
+   "text": "1j4znbsgvhdp6",
+   "made": "3r4qgd32wj354"
+  },
+  "data/adventures/skerrow/caller.kyr": {
+   "text": "3usah184e3h1a",
+   "made": "1c831utqsegl0"
+  },
+  "data/adventures/skerrow/company.kyr": {
+   "text": "1m7gqiytilwur",
+   "made": "3hjjx2jywmsen"
+  },
+  "data/adventures/skerrow/count.kyr": {
+   "text": "22c4tx5ty5f2",
+   "made": "1c3p9yyxzkf8h"
+  },
+  "data/adventures/skerrow/folk.kyr": {
+   "text": "3p2zabw0zbl3p",
+   "made": "330frrqv471mz"
+  },
+  "data/adventures/skerrow/lore.kyr": {
+   "text": "3gdwyuq5ovg4v",
+   "made": "1jsjfjscjs2ma"
+  },
+  "data/adventures/skerrow/morning.kyr": {
+   "text": "20fu0jsr5iy8a",
+   "made": "zrus6cjlhbab"
+  },
+  "data/adventures/skerrow/night.kyr": {
+   "text": "3dbue4ob7v6ee",
+   "made": "3cn5j4en183hy"
+  },
+  "data/adventures/skerrow/placed.kyr": {
+   "text": "1pfbvyjmluibx",
+   "made": "198o8a0ed5qs1"
+  },
+  "data/adventures/skerrow/places.kyr": {
+   "text": "2eohlewxebdv7",
+   "made": "2hfriev62mx0s"
+  },
+  "data/adventures/skerrow/scenes.kyr": {
+   "text": "3ai2181lk864o",
+   "made": "4llbdhkkuur"
+  },
+  "data/adventures/skerrow/sea.kyr": {
+   "text": "2k0iwo8gejl1n",
+   "made": "1u00dbnr8p3qe"
+  },
+  "data/adventures/skerrow/wake.kyr": {
+   "text": "1hvqlxm92rw72",
+   "made": "26vz4xrir7qom"
+  },
+  "data/adventures/tailrace/calf.kyr": {
+   "text": "rerdwo6y6nyi",
+   "made": "207jo0r4ym81o"
+  },
+  "data/adventures/tailrace/company.kyr": {
+   "text": "36ll7zai221qg",
+   "made": "37rnbrjy458oy"
+  },
+  "data/adventures/tailrace/count.kyr": {
+   "text": "26jquoahr3wd5",
+   "made": "2c09rpqjp73vq"
+  },
+  "data/adventures/tailrace/folk.kyr": {
+   "text": "19ihpsek3iw93",
+   "made": "25pyidmukziez"
+  },
+  "data/adventures/tailrace/placed.kyr": {
+   "text": "2qfr6rm9ehhqn",
+   "made": "3gtkev0865eqm"
+  },
+  "data/adventures/tailrace/site.kyr": {
+   "text": "x3rr4ocf0ql0",
+   "made": "qia3wcxh7nsg"
+  },
+  "data/adventures/tailrace/tide.kyr": {
+   "text": "1pfz7wruwkxhm",
+   "made": "i4m6jzlg6lms"
+  },
+  "data/adventures/tallow/company.kyr": {
+   "text": "1vdiz466nrmsp",
+   "made": "2k7718bggj1nc"
+  },
+  "data/adventures/tallow/count.kyr": {
+   "text": "1fz68hqqzvpl5",
+   "made": "koaoekw3t0c1"
+  },
+  "data/adventures/tallow/creatures.kyr": {
+   "text": "u9gljmv3q579",
+   "made": "w2yka3r7l0o8"
+  },
+  "data/adventures/tallow/finds.kyr": {
+   "text": "2nivb6256zcyl",
+   "made": "2dp5hzbg0posv"
+  },
+  "data/adventures/tallow/hill.kyr": {
+   "text": "2zmp3n4xldyky",
+   "made": "24hn342y51vq1"
+  },
+  "data/adventures/tallow/keeping.kyr": {
+   "text": "11k0gfcsb8vo6",
+   "made": "3t6mrmowsz5sj"
+  },
+  "data/adventures/tallow/long-aftermath.kyr": {
+   "text": "2eh0px60fyxtk",
+   "made": "1evwppgqecn3h"
+  },
+  "data/adventures/tallow/long-arena.kyr": {
+   "text": "1ox97i6c0tr7z",
+   "made": "3nsdp9qy0ywer"
+  },
+  "data/adventures/tallow/long-basin.kyr": {
+   "text": "2jztkn984qpq2",
+   "made": "3obqzi7ep6mj7"
+  },
+  "data/adventures/tallow/long-camp.kyr": {
+   "text": "1w4fso7l7igsc",
+   "made": "kz9phrdtlo0d"
+  },
+  "data/adventures/tallow/long-campaign.kyr": {
+   "text": "20cf6fs06qicx",
+   "made": "18sp5azz7hdae"
+  },
+  "data/adventures/tallow/long-cell.kyr": {
+   "text": "37stdfzg8tvl5",
+   "made": "1ifiy1pd9t86h"
+  },
+  "data/adventures/tallow/long-coins.kyr": {
+   "text": "2a4zs4qvdu1hv",
+   "made": "nh12nfoi3kol"
+  },
+  "data/adventures/tallow/long-count.kyr": {
+   "text": "1ijloov3uc53y",
+   "made": "3a6c9dl8mkb4r"
+  },
+  "data/adventures/tallow/long-displaced.kyr": {
+   "text": "jouezg541ct3",
+   "made": "1ckqh8ml9x2hj"
+  },
+  "data/adventures/tallow/long-link.kyr": {
+   "text": "a81nrk165fsp",
+   "made": "1z74pr8ryw84l"
+  },
+  "data/adventures/tallow/long-logistics.kyr": {
+   "text": "1ml9txokhfqvo",
+   "made": "3abjq4nk6tufm"
+  },
+  "data/adventures/tallow/long-maze.kyr": {
+   "text": "2cxzhq3wwr1zg",
+   "made": "2oh1eqbp6ptzl"
+  },
+  "data/adventures/tallow/long-meal.kyr": {
+   "text": "x3e3zugc7nl2",
+   "made": "nlgajlcc34yn"
+  },
+  "data/adventures/tallow/long-measures.kyr": {
+   "text": "3kg64nsa72qy",
+   "made": "1pabfqxs7gv1j"
+  },
+  "data/adventures/tallow/long-mirror.kyr": {
+   "text": "x4ft56ezscng",
+   "made": "c8ftwbtrt0z3"
+  },
+  "data/adventures/tallow/long-music.kyr": {
+   "text": "2t5x6xedbtmjb",
+   "made": "2jgfoca7qs3ot"
+  },
+  "data/adventures/tallow/long-pebbles.kyr": {
+   "text": "3muy4elxc2wmt",
+   "made": "1lrx5y0q4hrlt"
+  },
+  "data/adventures/tallow/long-pool.kyr": {
+   "text": "1i75h3u8nuzst",
+   "made": "31y83sf47ut9u"
+  },
+  "data/adventures/tallow/long-raven-song.kyr": {
+   "text": "2z3l8pvlp1qvu",
+   "made": "zzeqqlybmaft"
+  },
+  "data/adventures/tallow/long-reach.kyr": {
+   "text": "d1rerhg9hzg5",
+   "made": "2xx0lp91w983t"
+  },
+  "data/adventures/tallow/long-relief.kyr": {
+   "text": "3n0c580fi9q6p",
+   "made": "3j444zznl0o7f"
+  },
+  "data/adventures/tallow/long-road.kyr": {
+   "text": "2dgfthhcq3p4j",
+   "made": "12gc87772py8b"
+  },
+  "data/adventures/tallow/long-scout.kyr": {
+   "text": "8i9ffx4xhkg",
+   "made": "9xehux81d9h4"
+  },
+  "data/adventures/tallow/long-shutters.kyr": {
+   "text": "3ccbgkv4bd83j",
+   "made": "1mndmnfm7b2ae"
+  },
+  "data/adventures/tallow/long-smugglers.kyr": {
+   "text": "3l8sp0s3d8lvg",
+   "made": "2posugq6v3d7v"
+  },
+  "data/adventures/tallow/long-war.kyr": {
+   "text": "2vhcie4zye52m",
+   "made": "15rp2bzjx6zn2"
+  },
+  "data/adventures/tallow/lore.kyr": {
+   "text": "gkakd43q0kii",
+   "made": "1zejtq8xu45vg"
+  },
+  "data/adventures/tallow/people.kyr": {
+   "text": "13ggsoy11myqx",
+   "made": "3u1dtvn922uk2"
+  },
+  "data/adventures/tallow/placed.kyr": {
+   "text": "11n7r0x20mnen",
+   "made": "3b5efhejm6qhz"
+  },
+  "data/adventures/tallow/quests.kyr": {
+   "text": "14qzmhoe4c7vy",
+   "made": "x8zol1orq3sh"
+  },
+  "data/adventures/tallow/scenes.kyr": {
+   "text": "iv8u8a4mrid7",
+   "made": "2nw3924i8a0lj"
+  },
+  "data/adventures/tallow/wake.kyr": {
+   "text": "o2hne9ub7cp1",
+   "made": "1cpf8fpkh8i1q"
+  },
+  "data/adventures/tallow/works.kyr": {
+   "text": "3m3v2hgqfhdii",
+   "made": "2s24s1147l7i"
+  },
+  "data/adventures/the-dorothea/antlers.kyr": {
+   "text": "2knf2z5ig5r5z",
+   "made": "4rvlb6rkfoar"
+  },
+  "data/adventures/the-dorothea/ashkeld.kyr": {
+   "text": "xhw1g3crcy0b",
+   "made": "2jccvhm3h6an8"
+  },
+  "data/adventures/the-dorothea/combs.kyr": {
+   "text": "133djq826ij2d",
+   "made": "2rxn820atnk45"
+  },
+  "data/adventures/the-dorothea/company.kyr": {
+   "text": "10urfnbcqkmy0",
+   "made": "17gf1mnnomur1"
+  },
+  "data/adventures/the-dorothea/count.kyr": {
+   "text": "3hoqgnonyfqal",
+   "made": "14l4zioq3igbq"
+  },
+  "data/adventures/the-dorothea/crew.kyr": {
+   "text": "2zeytozhnd6h",
+   "made": "2upx0twihmnpt"
+  },
+  "data/adventures/the-dorothea/endings.kyr": {
+   "text": "30rv58qmibtiz",
+   "made": "19gbsycg4tub8"
+  },
+  "data/adventures/the-dorothea/entries.kyr": {
+   "text": "1vviuhf9pz25m",
+   "made": "lkwziqhbrwvp"
+  },
+  "data/adventures/the-dorothea/holm.kyr": {
+   "text": "3mlcghvs9xp7l",
+   "made": "3i8dddw14csbz"
+  },
+  "data/adventures/the-dorothea/house.kyr": {
+   "text": "284p7d0qegetn",
+   "made": "2mvo8dgdefnyy"
+  },
+  "data/adventures/the-dorothea/isle.kyr": {
+   "text": "wmfvh3hk4hli",
+   "made": "1hfjli6lwl4z1"
+  },
+  "data/adventures/the-dorothea/lamp.kyr": {
+   "text": "2mbnx1vnflqab",
+   "made": "xlxwqlfsj9zl"
+  },
+  "data/adventures/the-dorothea/mangrow.kyr": {
+   "text": "2ydzu1ozy3r6m",
+   "made": "1v59xt1du91u3"
+  },
+  "data/adventures/the-dorothea/ness.kyr": {
+   "text": "2rrpkdjspkdy7",
+   "made": "2mkbb0l6e7xwx"
+  },
+  "data/adventures/the-dorothea/night.kyr": {
+   "text": "2l82s8ij4eavf",
+   "made": "refused 296ge8v7i9iz9"
+  },
+  "data/adventures/the-dorothea/placed.kyr": {
+   "text": "1jj75mhcbt7cp",
+   "made": "2o85q55xusfdf"
+  },
+  "data/adventures/the-dorothea/port.kyr": {
+   "text": "3qgjg511dnwb0",
+   "made": "3af3qelqff694"
+  },
+  "data/adventures/the-dorothea/return.kyr": {
+   "text": "f2601n536eu",
+   "made": "k1o1omxjoj4b"
+  },
+  "data/adventures/the-dorothea/ring.kyr": {
+   "text": "1l3c1y54eownf",
+   "made": "2wpr4afpq9ev9"
+  },
+  "data/adventures/the-dorothea/scarth.kyr": {
+   "text": "22568oj4024vc",
+   "made": "2esppi6kmcac2"
+  },
+  "data/adventures/the-dorothea/ship.kyr": {
+   "text": "2mxjs32jw3oqy",
+   "made": "xm62qsemqjt9"
+  },
+  "data/adventures/the-dorothea/skerrow.kyr": {
+   "text": "evwh85mh5uy2",
+   "made": "refused 5a3usa3sc93d"
+  },
+  "data/adventures/the-dorothea/voices.kyr": {
+   "text": "23yyhgwcgg1ve",
+   "made": "3ows28xw2hm6s"
+  },
+  "data/adventures/the-dorothea/voyage.kyr": {
+   "text": "2nkyivt12pciq",
+   "made": "uto9gfhdlitv"
+  },
+  "data/adventures/the-dorothea/weather.kyr": {
+   "text": "1jb5ekpuqbieu",
+   "made": "24gx5somy33up"
+  },
+  "data/adventures/the-grand-tour/aftermath.kyr": {
+   "text": "1fqdhh5i38imo",
+   "made": "1nbht15u6aixx"
+  },
+  "data/adventures/the-grand-tour/air.kyr": {
+   "text": "18mzq7atae3vl",
+   "made": "15y21czaslxjq"
+  },
+  "data/adventures/the-grand-tour/ascent.kyr": {
+   "text": "37wiyt6fwu9wl",
+   "made": "2yw92eqrrbywv"
+  },
+  "data/adventures/the-grand-tour/callings.kyr": {
+   "text": "3chh5rg0z5y0",
+   "made": "3ct683cvdnzy0"
+  },
+  "data/adventures/the-grand-tour/city.kyr": {
+   "text": "mbtyrdo4tizp",
+   "made": "1i4sw7xi32gmv"
+  },
+  "data/adventures/the-grand-tour/clock.kyr": {
+   "text": "2ym14zmjl7nbm",
+   "made": "24un4uk2o4318"
+  },
+  "data/adventures/the-grand-tour/cloudgate.kyr": {
+   "text": "15j5dk96imciy",
+   "made": "14wlnwn969w6f"
+  },
+  "data/adventures/the-grand-tour/collegium.kyr": {
+   "text": "5svmosm6apn3",
+   "made": "awl40tmtttt2"
+  },
+  "data/adventures/the-grand-tour/company.kyr": {
+   "text": "2q6wv0clwqgsk",
+   "made": "1gr48oxkug1yi"
+  },
+  "data/adventures/the-grand-tour/count.kyr": {
+   "text": "3rzg80i0t8qht",
+   "made": "2kzwgtsx8x0c9"
+  },
+  "data/adventures/the-grand-tour/courant.kyr": {
+   "text": "2t56pxkh6ft88",
+   "made": "2m6t2p4g81vol"
+  },
+  "data/adventures/the-grand-tour/door.kyr": {
+   "text": "1dv15j6cb6vl5",
+   "made": "5t6pwto1af9s"
+  },
+  "data/adventures/the-grand-tour/earth.kyr": {
+   "text": "1egw2ekzvz0f8",
+   "made": "2tg6jy68xhd6k"
+  },
+  "data/adventures/the-grand-tour/endings.kyr": {
+   "text": "2qq4b6esm3zlp",
+   "made": "3nvg6dopjfnys"
+  },
+  "data/adventures/the-grand-tour/fall.kyr": {
+   "text": "2m7mpj4gei8o0",
+   "made": "19wpnvoafz1wc"
+  },
+  "data/adventures/the-grand-tour/fire.kyr": {
+   "text": "1g98exur2gkag",
+   "made": "d7vocunk0qmt"
+  },
+  "data/adventures/the-grand-tour/growth.kyr": {
+   "text": "2dqd1m3gdfmvu",
+   "made": "zf9adqccgzw1"
+  },
+  "data/adventures/the-grand-tour/handbook.kyr": {
+   "text": "3sj5pkmtmtzi7",
+   "made": "1l914sq1r6q62"
+  },
+  "data/adventures/the-grand-tour/harbour.kyr": {
+   "text": "1lixl3suvcs27",
+   "made": "2pbgim9bj9yjf"
+  },
+  "data/adventures/the-grand-tour/history.kyr": {
+   "text": "2apyhxqlrbp00",
+   "made": "gkm5dr97d1v6"
+  },
+  "data/adventures/the-grand-tour/hours.kyr": {
+   "text": "34a2strnnyht9",
+   "made": "1j5hyyn4ilcfu"
+  },
+  "data/adventures/the-grand-tour/lamp.kyr": {
+   "text": "1tuiosdm1gngj",
+   "made": "1qksx7xyj3axf"
+  },
+  "data/adventures/the-grand-tour/lanterns.kyr": {
+   "text": "2nxyla3ha7ert",
+   "made": "2397g6s1m2y14"
+  },
+  "data/adventures/the-grand-tour/lore.kyr": {
+   "text": "11eiayu43mwgl",
+   "made": "3iew6biokjzvg"
+  },
+  "data/adventures/the-grand-tour/murrey.kyr": {
+   "text": "3phcbqdrr07cq",
+   "made": "374s2hkjfgi76"
+  },
+  "data/adventures/the-grand-tour/placed.kyr": {
+   "text": "2hx323qrzalh2",
+   "made": "4jkq4vi1ftpf"
+  },
+  "data/adventures/the-grand-tour/rector.kyr": {
+   "text": "1lemvsyw41n08",
+   "made": "dm5u4rjws6e6"
+  },
+  "data/adventures/the-grand-tour/remainder.kyr": {
+   "text": "3ku6abewmtmyt",
+   "made": "refused 1pcrfbcn7ohx8"
+  },
+  "data/adventures/the-grand-tour/rivals.kyr": {
+   "text": "3cz3qa26r9mte",
+   "made": "3lrbognr43e1v"
+  },
+  "data/adventures/the-grand-tour/sexton.kyr": {
+   "text": "3da02j3cjefjv",
+   "made": "2jkczg575ll0p"
+  },
+  "data/adventures/the-grand-tour/state.kyr": {
+   "text": "1g5p71ib37d6l",
+   "made": "3prt8ar97aorw"
+  },
+  "data/adventures/the-grand-tour/undertow.kyr": {
+   "text": "2gyu5gzsg1c5j",
+   "made": "2n1fm8dny6e2r"
+  },
+  "data/adventures/the-grand-tour/whelm.kyr": {
+   "text": "1exeti93g6vr2",
+   "made": "6unhkrl5sfff"
+  },
+  "data/adventures/the-long-man/charter.kyr": {
+   "text": "3622nqnef9x4s",
+   "made": "refused 152wq7oajz4fz"
+  },
+  "data/adventures/the-long-man/company.kyr": {
+   "text": "1titshodcsz19",
+   "made": "2wmdcmb7jvbqj"
+  },
+  "data/adventures/the-long-man/count.kyr": {
+   "text": "raiifzx544jx",
+   "made": "1y6tiv7xzoyhb"
+  },
+  "data/adventures/the-long-man/dale.kyr": {
+   "text": "180yq0vnggu3m",
+   "made": "refused 2o199zllospi4"
+  },
+  "data/adventures/the-long-man/kin.kyr": {
+   "text": "1nfqustbtd9kh",
+   "made": "3enzl424hw1or"
+  },
+  "data/adventures/the-long-man/lore.kyr": {
+   "text": "163wn12nxm2hs",
+   "made": "1sf868qbgllfq"
+  },
+  "data/adventures/the-long-man/merrow.kyr": {
+   "text": "5i5ofn1p2033",
+   "made": "2d2ltlk3ykiah"
+  },
+  "data/adventures/the-long-man/placed.kyr": {
+   "text": "2x3rdykqp7yw5",
+   "made": "1lcpk4hebxlpc"
+  },
+  "data/adventures/the-long-man/trimmer.kyr": {
+   "text": "15cf5msfwy8eu",
+   "made": "297r4ty1imsot"
+  },
+  "data/adventures/the-long-man/voices.kyr": {
+   "text": "3l01djvwmoatj",
+   "made": "3uqngk83fo3d5"
+  },
+  "data/adventures/the-long-man/wall.kyr": {
+   "text": "34a2jlpkq9z6c",
+   "made": "3cod7b2tkw8fw"
+  },
+  "data/adventures/the-long-man/water.kyr": {
+   "text": "c76oeite8zcs",
+   "made": "3va1ir31d9tlx"
+  },
+  "data/adventures/the-lull/acts.kyr": {
+   "text": "2y1f0d8p86z1o",
+   "made": "dja4wye2gpd5"
+  },
+  "data/adventures/the-lull/after.kyr": {
+   "text": "25hde3si5gcuz",
+   "made": "gug9d4194im8"
+  },
+  "data/adventures/the-lull/ashbys.kyr": {
+   "text": "2jr51g9t37581",
+   "made": "sc8i1lbh3cmj"
+  },
+  "data/adventures/the-lull/bride.kyr": {
+   "text": "369zdjr6ewv3g",
+   "made": "3he6ua5lvehev"
+  },
+  "data/adventures/the-lull/builds.kyr": {
+   "text": "2bpqed1l8orv2",
+   "made": "1oi0ktl63npy8"
+  },
+  "data/adventures/the-lull/clock.kyr": {
+   "text": "37eo5txwra8cw",
+   "made": "jfmsrnktxvte"
+  },
+  "data/adventures/the-lull/company.kyr": {
+   "text": "3gjieqgq6ems9",
+   "made": "8t7v96oy8euu"
+  },
+  "data/adventures/the-lull/count.kyr": {
+   "text": "m0whhftl1cbd",
+   "made": "q1g6t343qyxq"
+  },
+  "data/adventures/the-lull/endings.kyr": {
+   "text": "369fwlnhxomqd",
+   "made": "26bd9do7dg7vs"
+  },
+  "data/adventures/the-lull/fellowship.kyr": {
+   "text": "xfzaczc84x78",
+   "made": "2s0dy6gpmms5k"
+  },
+  "data/adventures/the-lull/houses.kyr": {
+   "text": "trhp8esnr8gi",
+   "made": "243919wp6msx4"
+  },
+  "data/adventures/the-lull/law.kyr": {
+   "text": "17vo0mkgp6t3s",
+   "made": "9g2y1q74rmfd"
+  },
+  "data/adventures/the-lull/linger.kyr": {
+   "text": "ikhpcgtgjq88",
+   "made": "i6u5d3ibj3ko"
+  },
+  "data/adventures/the-lull/linnet.kyr": {
+   "text": "6v42c2yye2x5",
+   "made": "2tyzycuau56ki"
+  },
+  "data/adventures/the-lull/lore.kyr": {
+   "text": "3mq2kf8stoxxv",
+   "made": "1x0ruj2kzuimb"
+  },
+  "data/adventures/the-lull/market.kyr": {
+   "text": "z1vqd8mjvz0h",
+   "made": "np0offfj10ux"
+  },
+  "data/adventures/the-lull/placed.kyr": {
+   "text": "l91jjj7yv03v",
+   "made": "l1fvtsa1lddx"
+  },
+  "data/adventures/the-lull/sixnight.kyr": {
+   "text": "nwugmt2c1y7l",
+   "made": "3qi1hmyt2u2mq"
+  },
+  "data/adventures/the-lull/sixways.kyr": {
+   "text": "1o7oum35hxisi",
+   "made": "28k7tkm6tl81t"
+  },
+  "data/adventures/the-lull/wild.kyr": {
+   "text": "1njpvhpcy39o7",
+   "made": "36l6xxhp2bv8g"
+  },
+  "data/adventures/the-lull/working.kyr": {
+   "text": "28q4huj869yu6",
+   "made": "ptvvagx6quqe"
+  },
+  "data/adventures/thrume/between.kyr": {
+   "text": "2ascg8omze514",
+   "made": "j8mk9jsfhrv1"
+  },
+  "data/adventures/thrume/clocks.kyr": {
+   "text": "yw60kc32xvuv",
+   "made": "utn15lotcaz1"
+  },
+  "data/adventures/thrume/company.kyr": {
+   "text": "2a4z3b76ggd10",
+   "made": "1tpghviusj206"
+  },
+  "data/adventures/thrume/count.kyr": {
+   "text": "2bkr58ra8cmo4",
+   "made": "33g1hdcylqv0x"
+  },
+  "data/adventures/thrume/dream.kyr": {
+   "text": "jijnx9vttbmz",
+   "made": "qvbt9bo7l7i8"
+  },
+  "data/adventures/thrume/faces.kyr": {
+   "text": "2lfe6yedl0j4g",
+   "made": "lc2fo0ngqe5t"
+  },
+  "data/adventures/thrume/hush.kyr": {
+   "text": "3ecf9zeg31p1h",
+   "made": "1qc2w59l9w5cy"
+  },
+  "data/adventures/thrume/inward.kyr": {
+   "text": "1k2xudawb80e9",
+   "made": "393x8eishud1x"
+  },
+  "data/adventures/thrume/placed.kyr": {
+   "text": "1udamfx700ypo",
+   "made": "1zx2qppk5ayha"
+  },
+  "data/adventures/thrume/saltgrave.kyr": {
+   "text": "n8674he3c0ap",
+   "made": "lccwo63g6njx"
+  },
+  "data/adventures/thrume/shoulder.kyr": {
+   "text": "376u3x5igowom",
+   "made": "zj72qen2ikpz"
+  },
+  "data/adventures/thrume/tomb.kyr": {
+   "text": "2bdpvb6da5qpu",
+   "made": "2jr1lp0qzhsla"
+  },
+  "data/adventures/thrume/voices.kyr": {
+   "text": "1mnphhtos3oek",
+   "made": "1v91jeq18hspy"
+  },
+  "data/adventures/thrume/wages.kyr": {
+   "text": "31lmsfclu6but",
+   "made": "1pby4quyrrtgr"
+  },
+  "data/adventures/warmwall/company.kyr": {
+   "text": "2gv5inyl8eeb6",
+   "made": "1b679iwvbgrz8"
+  },
+  "data/adventures/warmwall/count.kyr": {
+   "text": "24ewkfilh067k",
+   "made": "3oamj8w14i0x2"
+  },
+  "data/adventures/warmwall/door.kyr": {
+   "text": "f4x8l11jdkih",
+   "made": "udyy4w08u4ax"
+  },
+  "data/adventures/warmwall/endings.kyr": {
+   "text": "31882qvqy2sef",
+   "made": "1pjygwnushlwy"
+  },
+  "data/adventures/warmwall/folk.kyr": {
+   "text": "2ifczikliukd4",
+   "made": "3bt77zyqwj77c"
+  },
+  "data/adventures/warmwall/placed.kyr": {
+   "text": "1nwkx3mrwzgz",
+   "made": "1666k28ghazr6"
+  },
+  "data/adventures/warmwall/site.kyr": {
+   "text": "2pf6fbyy8ulg6",
+   "made": "wec3acf6r104"
+  },
+  "data/adventures/warmwall/spring.kyr": {
+   "text": "vs3mc480kdwm",
+   "made": "3bwq0gz8wpvxg"
+  },
+  "data/adventures/warmwall/voices.kyr": {
+   "text": "3guysliuzqiwx",
+   "made": "39l7qur4c2p63"
+  },
+  "data/adventures/weatherdrove/company.kyr": {
+   "text": "2os3tf21k9jbz",
+   "made": "3rlewubqxcz3f"
+  },
+  "data/adventures/weatherdrove/count.kyr": {
+   "text": "1h058zhdorgdf",
+   "made": "3565evfpvw59d"
+  },
+  "data/adventures/weatherdrove/endings.kyr": {
+   "text": "74njje31d2xx",
+   "made": "v0z026mq9yp8"
+  },
+  "data/adventures/weatherdrove/folk.kyr": {
+   "text": "15lk4tq8eas8k",
+   "made": "fa6vq9ti4d5y"
+  },
+  "data/adventures/weatherdrove/placed.kyr": {
+   "text": "3bo9z91yqr9wq",
+   "made": "2z09z8jx8r6iq"
+  },
+  "data/adventures/weatherdrove/site.kyr": {
+   "text": "u4ydq0kdt7le",
+   "made": "3vblln8j3048f"
+  },
+  "data/adventures/weatherdrove/voices.kyr": {
+   "text": "3hu1xilenopvg",
+   "made": "23of78o0mi5e6"
+  },
+  "data/adventures/wetdrusilla/acts.kyr": {
+   "text": "3adl38kznds9z",
+   "made": "3iuo41tnssxr6"
+  },
+  "data/adventures/wetdrusilla/company.kyr": {
+   "text": "1d45pt6vvo7m5",
+   "made": "57u1bcgu6i3w"
+  },
+  "data/adventures/wetdrusilla/count.kyr": {
+   "text": "13t0wzsepa0fm",
+   "made": "24iuwbpqtjolt"
+  },
+  "data/adventures/wetdrusilla/people.kyr": {
+   "text": "nclpiddn4dk4",
+   "made": "a95bx157j50d"
+  },
+  "data/adventures/wetdrusilla/placed.kyr": {
+   "text": "3a543vts1wctd",
+   "made": "utu41bda25uh"
+  },
+  "data/adventures/wetdrusilla/raiders.kyr": {
+   "text": "19aulzax1ljun",
+   "made": "1v5g3sfaiq78e"
+  },
+  "data/adventures/wetdrusilla/ship.kyr": {
+   "text": "dveo1vaz8t4o",
+   "made": "1flwo5w60xlco"
+  },
+  "data/adventures/wetdrusilla/silver.kyr": {
+   "text": "n24tewgjz4s9",
+   "made": "1r5crsp0x11fp"
+  },
+  "data/adventures/wetdrusilla/singing.kyr": {
+   "text": "2mexdn7pv07fa",
+   "made": "3vfqy55358uow"
+  },
+  "data/adventures/wetdrusilla/site.kyr": {
+   "text": "1qdkxd8nxbtab",
+   "made": "2c6hgrm3tk5br"
+  },
+  "data/adventures/wetdrusilla/song.kyr": {
+   "text": "gofe6a4apbaz",
+   "made": "119qrr0zrokbt"
+  },
+  "data/adventures/what-tessary-owes/aftermath.kyr": {
+   "text": "2kiilmotzmt27",
+   "made": "3r3aql7c7r3m2"
+  },
+  "data/adventures/what-tessary-owes/callings.kyr": {
+   "text": "11pmcuhwewm5m",
+   "made": "33yuz6zyqxvho"
+  },
+  "data/adventures/what-tessary-owes/city.kyr": {
+   "text": "3m85t4r2688g0",
+   "made": "yw4u5mdf09aw"
+  },
+  "data/adventures/what-tessary-owes/clock.kyr": {
+   "text": "kl8hledwn1dr",
+   "made": "3tqbuhgtzp6j5"
+  },
+  "data/adventures/what-tessary-owes/company.kyr": {
+   "text": "ga1m3uh8bcqv",
+   "made": "1s5dpqegty48y"
+  },
+  "data/adventures/what-tessary-owes/count.kyr": {
+   "text": "gfpm4cbm7d0b",
+   "made": "28slf8ijzd5u6"
+  },
+  "data/adventures/what-tessary-owes/feast.kyr": {
+   "text": "lvjvkmk3zxkq",
+   "made": "ovea1m4nn4oq"
+  },
+  "data/adventures/what-tessary-owes/growth.kyr": {
+   "text": "1jiwxyqsd9nlq",
+   "made": "3gqv935sijl91"
+  },
+  "data/adventures/what-tessary-owes/history.kyr": {
+   "text": "2xqoxh76lmdkq",
+   "made": "2c7z2csc8jfxy"
+  },
+  "data/adventures/what-tessary-owes/holding.kyr": {
+   "text": "2gyfn3j3clmpu",
+   "made": "3arflmok1jttw"
+  },
+  "data/adventures/what-tessary-owes/lore.kyr": {
+   "text": "rw913kxbi453",
+   "made": "2yfmjwu0ct4pc"
+  },
+  "data/adventures/what-tessary-owes/lowtide.kyr": {
+   "text": "2qt6g007vvgz",
+   "made": "2ez74h9xs68c"
+  },
+  "data/adventures/what-tessary-owes/people.kyr": {
+   "text": "2bdsi8of95ksl",
+   "made": "refused 3n06b73uekmdd"
+  },
+  "data/adventures/what-tessary-owes/placed.kyr": {
+   "text": "3odjctmxzlskj",
+   "made": "vscxoeja8roe"
+  },
+  "data/adventures/what-tessary-owes/plot.kyr": {
+   "text": "dlqqy8mvc8ps",
+   "made": "2rp5jmv5uag5g"
+  },
+  "data/adventures/what-tessary-owes/strongrooms.kyr": {
+   "text": "10kd3pghl1lva",
+   "made": "2jiiuarpu1492"
+  },
+  "data/adventures/what-tessary-owes/voices.kyr": {
+   "text": "k3bxbw6drwcs",
+   "made": "2v48ma2uncd6z"
+  },
+  "data/adventures/what-tessary-owes/ways.kyr": {
+   "text": "32t5sqfxfk9dv",
+   "made": "2aw4b0yll39uq"
+  },
+  "data/adventures/what-tessary-owes/week.kyr": {
+   "text": "1tpybujk6mj44",
+   "made": "ryumv5vr7i5f"
+  },
+  "data/adventures/windfall/acts.kyr": {
+   "text": "3nagviuaxc6rb",
+   "made": "3hw5sf9kewvn7"
+  },
+  "data/adventures/windfall/company.kyr": {
+   "text": "9rjbm6oa7hrr",
+   "made": "2q1en2aamxrka"
+  },
+  "data/adventures/windfall/count.kyr": {
+   "text": "hv2yrcx3kykr",
+   "made": "gzzfek61x2oo"
+  },
+  "data/adventures/windfall/endings.kyr": {
+   "text": "1vlz8flrxfyb0",
+   "made": "1k20n34mtedvh"
+  },
+  "data/adventures/windfall/orchard.kyr": {
+   "text": "2nkg33rvh63re",
+   "made": "1cmm0tos7hodr"
+  },
+  "data/adventures/windfall/people.kyr": {
+   "text": "brtapw5nfjlu",
+   "made": "1u3vyeqpupvmm"
+  },
+  "data/adventures/windfall/placed.kyr": {
+   "text": "1iaby1ni9f81t",
+   "made": "acy341a1779m"
+  },
+  "data/adventures/windfall/site.kyr": {
+   "text": "17jzq75ptfbmj",
+   "made": "3s3sy62dd7ggz"
+  },
+  "data/adventures/winter-in-carth/carth.kyr": {
+   "text": "1vfn49snfjbpw",
+   "made": "prhfqh8h9x8t"
+  },
+  "data/adventures/winter-in-carth/clock.kyr": {
+   "text": "2rj3wssil9w3q",
+   "made": "3sem6t11luki4"
+  },
+  "data/adventures/winter-in-carth/company.kyr": {
+   "text": "2a1nqrn3h122m",
+   "made": "lwfqfapgv2s8"
+  },
+  "data/adventures/winter-in-carth/count.kyr": {
+   "text": "2h4g74d0rld7q",
+   "made": "l9mch0058s9e"
+  },
+  "data/adventures/winter-in-carth/country.kyr": {
+   "text": "9xbk269plpge",
+   "made": "27ffttgpton2w"
+  },
+  "data/adventures/winter-in-carth/endings.kyr": {
+   "text": "2nryked4keadn",
+   "made": "3jja0iw2kuf5f"
+  },
+  "data/adventures/winter-in-carth/eve.kyr": {
+   "text": "32v2ns0g4gkmm",
+   "made": "bu6ahw82dup4"
+  },
+  "data/adventures/winter-in-carth/fold.kyr": {
+   "text": "1dz43m699ylqk",
+   "made": "1iq5f2hkhzt4t"
+  },
+  "data/adventures/winter-in-carth/gaol.kyr": {
+   "text": "354jg5nwb58c4",
+   "made": "1wvne74lm7v40"
+  },
+  "data/adventures/winter-in-carth/gate.kyr": {
+   "text": "3cyrto5r6thu8",
+   "made": "36321i3j9cdzt"
+  },
+  "data/adventures/winter-in-carth/growth.kyr": {
+   "text": "23qa7qkuifh5o",
+   "made": "1acfx9t5b9sgs"
+  },
+  "data/adventures/winter-in-carth/placed.kyr": {
+   "text": "1klin5433ke51",
+   "made": "3j97cnwdvg3mw"
+  },
+  "data/adventures/winter-in-carth/road.kyr": {
+   "text": "3gsypotcwwcoj",
+   "made": "6p34ilxsmmji"
+  },
+  "data/adventures/winter-in-carth/row.kyr": {
+   "text": "htymzjclso7u",
+   "made": "bi5509ytuwky"
+  },
+  "data/adventures/winter-in-carth/seam.kyr": {
+   "text": "3jkno8xkrljyu",
+   "made": "3lli7x2pckf7j"
+  },
+  "data/adventures/winter-in-carth/stand.kyr": {
+   "text": "20by88jnywaqd",
+   "made": "280vntsw8ksmi"
+  },
+  "data/adventures/winter-in-carth/thackray.kyr": {
+   "text": "37e7yzgdzfcri",
+   "made": "2t5ecd510b1cb"
+  },
+  "data/adventures/winter-in-carth/tower.kyr": {
+   "text": "3ial3oavqbn5d",
+   "made": "206cx29gttn1r"
+  },
+  "data/adventures/winter-in-carth/trial.kyr": {
+   "text": "36jk29f8cpyvo",
+   "made": "sswwrsagqh0f"
+  },
+  "data/adventures/winter-in-carth/voices.kyr": {
+   "text": "3oatdf8ixdyar",
+   "made": "7ists75n1q9y"
+  },
+  "data/adventures/winter-in-carth/widow.kyr": {
+   "text": "2iilnmsu6idjs",
+   "made": "251n0atzlajam"
+  },
+  "data/adventures/wrayford/aftermath.kyr": {
+   "text": "39in9dh144jk",
+   "made": "k3ad433beyww"
+  },
+  "data/adventures/wrayford/bridge.kyr": {
+   "text": "3nj8k0pbdpx2x",
+   "made": "2mjues05f26qv"
+  },
+  "data/adventures/wrayford/captain.kyr": {
+   "text": "3t8xu7s9ce9xw",
+   "made": "3hfk3t29c0kkr"
+  },
+  "data/adventures/wrayford/city.kyr": {
+   "text": "fq36wa86ai14",
+   "made": "2vp7j7cx8m4fh"
+  },
+  "data/adventures/wrayford/clock.kyr": {
+   "text": "2kdx6w96erzws",
+   "made": "16p7s0bl9v0xv"
+  },
+  "data/adventures/wrayford/company.kyr": {
+   "text": "3e8ylk5jzrukc",
+   "made": "32ju7wnwe58rk"
+  },
+  "data/adventures/wrayford/count.kyr": {
+   "text": "1nns377njey27",
+   "made": "3j3hdpclk7dx6"
+  },
+  "data/adventures/wrayford/day.kyr": {
+   "text": "3n74uatek222m",
+   "made": "2pf7qwc07p64q"
+  },
+  "data/adventures/wrayford/endings.kyr": {
+   "text": "2rcsexg7dp6ab",
+   "made": "3khs494unnssf"
+  },
+  "data/adventures/wrayford/fire.kyr": {
+   "text": "2g7ghot544u9t",
+   "made": "3orgtnqjjrtir"
+  },
+  "data/adventures/wrayford/growth.kyr": {
+   "text": "192qiut5ag9n7",
+   "made": "p4y3ygxvdbtx"
+  },
+  "data/adventures/wrayford/hill.kyr": {
+   "text": "8409qa3w5mp2",
+   "made": "25edd0nqgv2rz"
+  },
+  "data/adventures/wrayford/liberty.kyr": {
+   "text": "3cwnne7gfue7z",
+   "made": "1oh9ve98e2je5"
+  },
+  "data/adventures/wrayford/lore.kyr": {
+   "text": "2ygjfo2tde6ud",
+   "made": "1nu842wwsrgbr"
+  },
+  "data/adventures/wrayford/market.kyr": {
+   "text": "2638r9ot2358f",
+   "made": "39j8mqffd8qik"
+  },
+  "data/adventures/wrayford/night.kyr": {
+   "text": "1bw4p4ap8nbt0",
+   "made": "3o6myzupjkl73"
+  },
+  "data/adventures/wrayford/northgate.kyr": {
+   "text": "djse5ti4szts",
+   "made": "2b84d6yv9ccx2"
+  },
+  "data/adventures/wrayford/pardoes.kyr": {
+   "text": "2cvj8ljrpvmdf",
+   "made": "3s58x6y144bli"
+  },
+  "data/adventures/wrayford/pitch.kyr": {
+   "text": "11d45yz30zypk",
+   "made": "1t1nloudfmosc"
+  },
+  "data/adventures/wrayford/placed.kyr": {
+   "text": "35ehetcun2c93",
+   "made": "3175gsuj93j8i"
+  },
+  "data/adventures/wrayford/river.kyr": {
+   "text": "393tbrseog9f3",
+   "made": "jd13p13p6djw"
+  },
+  "data/adventures/wrayford/voices.kyr": {
+   "text": "2tt9f1n718cop",
+   "made": "1v0e5qhphe48c"
+  },
+  "data/adventures/wrayford/wade.kyr": {
+   "text": "9mxae1boe6uj",
+   "made": "257b8gd2uflrb"
+  },
+  "data/adventures/wrongboat/box.kyr": {
+   "text": "17jpw2oxp688t",
+   "made": "goy41hwzr0gg"
+  },
+  "data/adventures/wrongboat/clock.kyr": {
+   "text": "4dxbqohf86m4",
+   "made": "3dircjg1skbcb"
+  },
+  "data/adventures/wrongboat/company.kyr": {
+   "text": "exr4tvmiv1sf",
+   "made": "3l1aay7br1yiw"
+  },
+  "data/adventures/wrongboat/count.kyr": {
+   "text": "14ewnebu41j2y",
+   "made": "1xsv9103d1oxi"
+  },
+  "data/adventures/wrongboat/folk.kyr": {
+   "text": "p55izx5sdkqj",
+   "made": "22f8jh0a3bhpu"
+  },
+  "data/adventures/wrongboat/hunt.kyr": {
+   "text": "19wxh5md3vvpi",
+   "made": "sayrdst8tvr1"
+  },
+  "data/adventures/wrongboat/placed.kyr": {
+   "text": "ssibimue8kc8",
+   "made": "a8xoa04jiqom"
+  },
+  "data/adventures/wrongboat/places.kyr": {
+   "text": "177b2nwr3ho4k",
+   "made": "v3a50pcgqenk"
+  },
+  "data/adventures/wrongboat/scenes.kyr": {
+   "text": "2ryrxi94u0wpd",
+   "made": "ktx9wntql98r"
+  },
+  "data/adventures/wrongboat/sides.kyr": {
+   "text": "2mtcns127o57q",
+   "made": "au4pnxubu69d"
+  },
+  "data/adventures/wrongboat/wake.kyr": {
+   "text": "3lcse06b4jajh",
+   "made": "13wg4sousa6y"
+  },
+  "data/assembly/vocabulary.kyr": {
+   "text": "370w75s9t4xkm",
+   "made": "4nlsvbw9wt32"
+  },
+  "data/goings-on/brynach-hall/situation.kyr": {
+   "text": "3b8g3dgj6ulmr",
+   "made": "exy7nq3kg9br"
+  },
+  "data/goings-on/circus/act4.kyr": {
+   "text": "1az7q1xxuw0s9",
+   "made": "jx22io66btdg"
+  },
+  "data/goings-on/circus/acts.kyr": {
+   "text": "1p41yv2qxmy5d",
+   "made": "xqm1n6oupjqu"
+  },
+  "data/goings-on/circus/art.kyr": {
+   "text": "swiirmnm3ekc",
+   "made": "2lqyz41q2yl8l"
+  },
+  "data/goings-on/circus/art2.kyr": {
+   "text": "3ukih1e88bqtx",
+   "made": "2gbqztkvmfwp3"
+  },
+  "data/goings-on/circus/circus.kyr": {
+   "text": "2edwh1vqo9a92",
+   "made": "24iw5ezmo6ei9"
+  },
+  "data/goings-on/circus/endings.kyr": {
+   "text": "367avl0j0mkg5",
+   "made": "3kjuqzukzpr1p"
+  },
+  "data/goings-on/circus/isle.kyr": {
+   "text": "33z4w84ftx8y9",
+   "made": "10fby9c95byci"
+  },
+  "data/goings-on/circus/isle_life.kyr": {
+   "text": "3izg6hugwuzas",
+   "made": "1h4btn21o8jsu"
+  },
+  "data/goings-on/circus/isle_wild.kyr": {
+   "text": "26u5kk85ul94j",
+   "made": "2mj63n499322e"
+  },
+  "data/goings-on/circus/ledger.kyr": {
+   "text": "19i5410sthl9n",
+   "made": "2szt1y20hvt2o"
+  },
+  "data/goings-on/circus/lives.kyr": {
+   "text": "35sec4z4yrxh",
+   "made": "2yx0vi2m2gglr"
+  },
+  "data/goings-on/circus/marl.kyr": {
+   "text": "2fo2imtmzvrm3",
+   "made": "3bnnn33f6ce3"
+  },
+  "data/goings-on/circus/menagerie.kyr": {
+   "text": "8b4b9wdsp5xk",
+   "made": "3iy5ecca6whx9"
+  },
+  "data/goings-on/circus/note.kyr": {
+   "text": "3rl43crmtjc74",
+   "made": "n0nhttck4bbz"
+  },
+  "data/goings-on/circus/pells.kyr": {
+   "text": "4sflxoeb01x5",
+   "made": "udzqnkx7gu9t"
+  },
+  "data/goings-on/circus/progress.kyr": {
+   "text": "37kk2u85lhgbp",
+   "made": "1dtv2u7af276k"
+  },
+  "data/goings-on/circus/rest.kyr": {
+   "text": "104ak8yuh8zgq",
+   "made": "3i21c1bmdpa2r"
+  },
+  "data/goings-on/circus/revels.kyr": {
+   "text": "1fwwj710ikvho",
+   "made": "gpowmmrikxba"
+  },
+  "data/goings-on/circus/sarn_keeping.kyr": {
+   "text": "1bs15c1pj6u1j",
+   "made": "336udogpl7va5"
+  },
+  "data/goings-on/circus/sarn_people.kyr": {
+   "text": "3p93oa1bmccu0",
+   "made": "10g65ek6c17wn"
+  },
+  "data/goings-on/circus/show.kyr": {
+   "text": "36usmubtwh86",
+   "made": "2w3h06ip15qgt"
+  },
+  "data/goings-on/circus/tent.kyr": {
+   "text": "9znts734fbbc",
+   "made": "2r6goxka79bq8"
+  },
+  "data/goings-on/circus/troupe.kyr": {
+   "text": "153ryj9q8cywm",
+   "made": "2xg4jqcr50t6b"
+  },
+  "data/goings-on/circus/voyage.kyr": {
+   "text": "bzgpr0ytj0nv",
+   "made": "3b6am3wx7q5er"
+  },
+  "data/goings-on/disputation/situation.kyr": {
+   "text": "1qydkcbo799ii",
+   "made": "3i6hy9qhl1dsc"
+  },
+  "data/goings-on/drover/oxen/situation.kyr": {
+   "text": "10kimd0quv7jd",
+   "made": "2fv0dzrm12wuy"
+  },
+  "data/goings-on/drover/situation.kyr": {
+   "text": "2lv5buqqn1sf0",
+   "made": "26gafty5qb23k"
+  },
+  "data/goings-on/factors/ring.kyr": {
+   "text": "11iu26q1zlijj",
+   "made": "7649xho60247"
+  },
+  "data/goings-on/factors/situation.kyr": {
+   "text": "1by0kd7r8q3gz",
+   "made": "301p3vm7blt7r"
+  },
+  "data/goings-on/fever/situation.kyr": {
+   "text": "l6kxce07b6d0",
+   "made": "2czxhv5wpisas"
+  },
+  "data/goings-on/iscoed-drove/situation.kyr": {
+   "text": "z4i8q7i1bff1",
+   "made": "2v0vy0w5kpqdd"
+  },
+  "data/goings-on/iscoed-evening/situation.kyr": {
+   "text": "3nckv6p97yet4",
+   "made": "1rwi7zuonstdm"
+  },
+  "data/goings-on/iscoed-gate/situation.kyr": {
+   "text": "1oucwor9o14nb",
+   "made": "31z2ukngutytv"
+  },
+  "data/goings-on/iscoed-pans/situation.kyr": {
+   "text": "2u5ew3gpcjj9b",
+   "made": "314unw0elkobh"
+  },
+  "data/goings-on/iscoed-shore/situation.kyr": {
+   "text": "1nfnu7hlrvugh",
+   "made": "2akqbsstwqrha"
+  },
+  "data/goings-on/oldcoin/situation.kyr": {
+   "text": "3uff9vpmtnxi9",
+   "made": "2k3dc5z7c73qk"
+  },
+  "data/goings-on/players/situation.kyr": {
+   "text": "23t8u67bflsdt",
+   "made": "1zand30evvcte"
+  },
+  "data/goings-on/quarrel/situation.kyr": {
+   "text": "uwgzjk589l8i",
+   "made": "w3kljiilasg4"
+  },
+  "data/goings-on/rierdan-scales/situation.kyr": {
+   "text": "17ynve5rh1p63",
+   "made": "1l5mj2tidjea3"
+  },
+  "data/goings-on/theemptyseat/expedition.kyr": {
+   "text": "9wnj6a48vij1",
+   "made": "2u9yrorpva63i"
+  },
+  "data/goings-on/theemptyseat/gathering.kyr": {
+   "text": "1mvw3o5vuj4a4",
+   "made": "3iia0vtfrwxde"
+  },
+  "data/goings-on/theemptyseat/news.kyr": {
+   "text": "12dhmkzax8zwr",
+   "made": "2dy3bjwlt2ujp"
+  },
+  "data/goings-on/theemptyseat/siege.kyr": {
+   "text": "35a4jvpadrv0i",
+   "made": "1b5r0esin1iws"
+  },
+  "data/goings-on/theemptyseat/site.kyr": {
+   "text": "32xp8ejrjxs7v",
+   "made": "2igem81hh5jd8"
+  },
+  "data/goings-on/theemptyseat/proof/city.kyr": {
+   "text": "1oqm6cnjhnve0",
+   "made": "hxsq3a2uugvv"
+  },
+  "data/imbar/dun-rierdan.kyr": {
+   "text": "r941ur9rgik0",
+   "made": "1ymdh4hdkk1lq"
+  },
+  "data/imbar/events.kyr": {
+   "text": "quwu9p2f7yhw",
+   "made": "18tenwm0c7ce6"
+  },
+  "data/imbar/house.kyr": {
+   "text": "jvrz8s0wakzn",
+   "made": "1rrw9mo3uwpyt"
+  },
+  "data/imbar/outer.kyr": {
+   "text": "2ze8b45g17eg5",
+   "made": "2ov9uumemyd0d"
+  },
+  "data/imbar/planes.kyr": {
+   "text": "3evtmxrv9b904",
+   "made": "6en2dra9mh0j"
+  },
+  "data/imbar/things.kyr": {
+   "text": "2cipbb04ccg58",
+   "made": "1ntt217ts32qp"
+  },
+  "data/kits/bounty/elders/patron.kyr": {
+   "text": "277t7t33zpwsy",
+   "made": "2wfdim9fopz1e"
+  },
+  "data/kits/bounty/widow/patron.kyr": {
+   "text": "2vjbhmy8mbdnd",
+   "made": "svgkoh35u3vy"
+  },
+  "data/kits/raider-hold/cave/hold.kyr": {
+   "text": "2k1z2wrdz3s4e",
+   "made": "3jyki8htsbhvb"
+  },
+  "data/kits/raider-hold/hobs/folk.kyr": {
+   "text": "dxjxconsb72s",
+   "made": "3jxwd1zn8i2c1"
+  },
+  "data/kits/raider-hold/outlaws/folk.kyr": {
+   "text": "34eud07ake2m",
+   "made": "23shkq9kui11h"
+  },
+  "data/kits/raider-hold/ringfort/hold.kyr": {
+   "text": "3w1xg1azql7e",
+   "made": "28kv72uayr9pz"
+  },
+  "data/kits/tinker/apprentice/apprentice.kyr": {
+   "text": "1xvz45z37fdlw",
+   "made": "22itv46jjwh29"
+  },
+  "data/kits/tinker/master/master.kyr": {
+   "text": "1xsdt9uboxdbn",
+   "made": "zq9o4bn38120"
+  },
+  "data/kits/tinker/resident/resident.kyr": {
+   "text": "2c48b9i3ug4mo",
+   "made": "1munebeuwkbu2"
+  },
+  "data/kits/tinker/travelling/tinker.kyr": {
+   "text": "wpvfyugvcyge",
+   "made": "u91t9v0xwl9x"
+  },
+  "data/kits/toll-road/customs/keepers.kyr": {
+   "text": "25szz96bx95ub",
+   "made": "2d918a1d79okf"
+  },
+  "data/kits/toll-road/deserters/keepers.kyr": {
+   "text": "octgfiqt8sty",
+   "made": "3im93n6fvmkje"
+  },
+  "data/kits/word/lead/lead.kyr": {
+   "text": "2nmds9abl18xa",
+   "made": "3dh33gfib1tn3"
+  },
+  "data/kits/word/naming/naming.kyr": {
+   "text": "25vzo8a1hpk5a",
+   "made": "1n4vdq2qwzbb9"
+  },
+  "data/kits/word/teller/teller.kyr": {
+   "text": "170idlalywkdh",
+   "made": "tpaai05gd5y2"
+  },
+  "data/openings/adit/opening.kyr": {
+   "text": "3sos0htties7b",
+   "made": "3pexwdtzb8oba"
+  },
+  "data/openings/hole/opening.kyr": {
+   "text": "1kacwtxa2bvpp",
+   "made": "xv5i5kev1ep5"
+  },
+  "data/openings/ravine/opening.kyr": {
+   "text": "2y2hzs2yvfriq",
+   "made": "h7kezpf74eb1"
+  },
+  "data/openings/undercroft/opening.kyr": {
+   "text": "13860zprcom70",
+   "made": "2hn4z26ojczew"
+  },
+  "data/origins/courier/origin.kyr": {
+   "text": "3sftis178brbs",
+   "made": "2d68by19ltwui"
+  },
+  "data/origins/debt/origin.kyr": {
+   "text": "3lph0zeu63pk6",
+   "made": "refused 3frvudhcg6yym"
+  },
+  "data/origins/drove/origin.kyr": {
+   "text": "9eh2zfzo8vhm",
+   "made": "1cypxq1276w9e"
+  },
+  "data/origins/herbs/origin.kyr": {
+   "text": "38chz19aispo5",
+   "made": "imi2kt1kwjev"
+  },
+  "data/origins/kin/origin.kyr": {
+   "text": "1qd2tzcejlpgk",
+   "made": "1jzfjr5ar6t8p"
+  },
+  "data/origins/lost/origin.kyr": {
+   "text": "t9m35gsfk1vs",
+   "made": "refused 3gccgnfhbqzy8"
+  },
+  "data/origins/map/origin.kyr": {
+   "text": "3km2rbnc4kdi9",
+   "made": "refused 1xlcfvvtz4zp5"
+  },
+  "data/origins/order/origin.kyr": {
+   "text": "3nuyfx77a4ep7",
+   "made": "refused 1b9902iv12bqd"
+  },
+  "data/origins/pans/origin.kyr": {
+   "text": "1o87upfakxeeo",
+   "made": "1yyeo9km68a45"
+  },
+  "data/origins/wanderer/origin.kyr": {
+   "text": "1xuupm0rqq3pd",
+   "made": "refused 3umrtjl9slioh"
+  },
+  "data/origins/weir/origin.kyr": {
+   "text": "1dlt3sxz0z0re",
+   "made": "1pfm5200kike6"
+  },
+  "data/rules/ambitions.kyr": {
+   "text": "2951ska1pt18c",
+   "made": "5vdgyovckrk8"
+  },
+  "data/rules/arcana.kyr": {
+   "text": "3lifgs2pmmmgl",
+   "made": "dmdkve98dse3"
+  },
+  "data/rules/belief.kyr": {
+   "text": "2qujbxwz3zdf5",
+   "made": "1aiwikr0pygts"
+  },
+  "data/rules/belongings.kyr": {
+   "text": "kgbio1i31gq4",
+   "made": "34meripf5hoqs"
+  },
+  "data/rules/canon.kyr": {
+   "text": "1g72jns0r6x3d",
+   "made": "ifr9op9hplia"
+  },
+  "data/rules/care.kyr": {
+   "text": "1an7wabv13u3n",
+   "made": "125spi6pnn8ie"
+  },
+  "data/rules/core.kyr": {
+   "text": "2zqbkx0vdxyyc",
+   "made": "2dwzoc2syjfkh"
+  },
+  "data/rules/devotion.kyr": {
+   "text": "2tbhxi4s4abec",
+   "made": "a2onyyc8l6kd"
+  },
+  "data/rules/discovery.kyr": {
+   "text": "2cs2ko4s7ihyq",
+   "made": "jvv0nb1dw9tf"
+  },
+  "data/rules/dominion.kyr": {
+   "text": "dpya0ko897c3",
+   "made": "1qld7xmxqkowh"
+  },
+  "data/rules/elements.kyr": {
+   "text": "pnmyupwr1kv8",
+   "made": "zpwrhup0faht"
+  },
+  "data/rules/fantasy-fight.kyr": {
+   "text": "hsu86ondb9gf",
+   "made": "3plq0xykeav5q"
+  },
+  "data/rules/fantasy.kyr": {
+   "text": "2dmeq0ys2sdk0",
+   "made": "3ts8yvunatk6i"
+  },
+  "data/rules/growing.kyr": {
+   "text": "t7e8mjlgs3yl",
+   "made": "1lxdpyq34kb78"
+  },
+  "data/rules/inhabitants.kyr": {
+   "text": "27le2m9dvpwgp",
+   "made": "1uudomlrifndw"
+  },
+  "data/rules/making.kyr": {
+   "text": "2g5gn5ru4tqh",
+   "made": "6kcu5o8db1gj"
+  },
+  "data/rules/minds.kyr": {
+   "text": "iuvga0g16mr",
+   "made": "137l73x7csopv"
+  },
+  "data/rules/needs.kyr": {
+   "text": "2sc7w5mf4pe8z",
+   "made": "1yxphc3ad72ao"
+  },
+  "data/rules/passages.kyr": {
+   "text": "1mmhsbbvkmuk0",
+   "made": "3sx9w6c3xrpk0"
+  },
+  "data/rules/people.kyr": {
+   "text": "1sobao557qyla",
+   "made": "2odkq164n0ch5"
+  },
+  "data/rules/probing.kyr": {
+   "text": "8ay0nsqubztw",
+   "made": "17fmck6fdt3y4"
+  },
+  "data/rules/services.kyr": {
+   "text": "1yw3swu94750r",
+   "made": "3c6oblc8cx2lg"
+  },
+  "data/rules/venturing.kyr": {
+   "text": "1rmeshe3ueq3a",
+   "made": "12oao3fteuuv"
+  },
+  "data/sites/silkholme/site.kyr": {
+   "text": "22v66vc2ka4ik",
+   "made": "1h2o3cs0hnbsz"
+  },
+  "data/situations/arcology/deeps.kyr": {
+   "text": "212zm2b4yzq3l",
+   "made": "3kpiqsx854981"
+  },
+  "data/situations/arcology/entry.kyr": {
+   "text": "22k3sdenw9igd",
+   "made": "2q6u0fkweijdi"
+  },
+  "data/situations/arcology/halls.kyr": {
+   "text": "2fzp7slwdfy1i",
+   "made": "2mnwrfgtzceo0"
+  },
+  "data/situations/arcology/house.kyr": {
+   "text": "3o0zy9drg1fl6",
+   "made": "21gms1h65sog2"
+  },
+  "data/situations/arcology/kept.kyr": {
+   "text": "2ghw8hiyvflyr",
+   "made": "2pt978rvd15jm"
+  },
+  "data/situations/arcology/rivals.kyr": {
+   "text": "1mar7myfiudnq",
+   "made": "2dnb2xcpghsy7"
+  },
+  "data/situations/arcology/senses.kyr": {
+   "text": "1a4d2ubzzflwb",
+   "made": "1qwrl3t2g3uwg"
+  },
+  "data/situations/arcology/tiers.kyr": {
+   "text": "36bzn2sdx6e83",
+   "made": "285f48cmk8f"
+  },
+  "data/situations/arcology/world.kyr": {
+   "text": "3502ptkl739tp",
+   "made": "2hhgdpn1ejef"
+  },
+  "data/situations/ash-count/situation.kyr": {
+   "text": "d16yhzyljc27",
+   "made": "1y1iyxvtd7fy1"
+  },
+  "data/situations/bound-howe/crew.kyr": {
+   "text": "1h5ws6yo1qliw",
+   "made": "ydl85dga0gnw"
+  },
+  "data/situations/bound-howe/crisis.kyr": {
+   "text": "jjqi6f75e4v4",
+   "made": "3ecvzm23a9dj7"
+  },
+  "data/situations/bound-howe/rival.kyr": {
+   "text": "qao37ve93vc4",
+   "made": "1tmeqpz4vr09k"
+  },
+  "data/situations/bound-howe/situation.kyr": {
+   "text": "162ekfmqgmb0k",
+   "made": "c1oi03qydpjv"
+  },
+  "data/situations/bound-howe/town.kyr": {
+   "text": "1a9jgqu8z3xvl",
+   "made": "2wlgd0ek7rlb2"
+  },
+  "data/situations/brood-hollow/situation.kyr": {
+   "text": "1x829w8f9vyms",
+   "made": "2gk5z8lmnejrl"
+  },
+  "data/situations/caught-below/situation.kyr": {
+   "text": "2byjj2vgpp2aq",
+   "made": "63lmqy0uf3ld"
+  },
+  "data/situations/den/extras.kyr": {
+   "text": "oxrneq1c3j9o",
+   "made": "40dnhamyzdn4"
+  },
+  "data/situations/den/situation.kyr": {
+   "text": "1fzyll7oo8yx0",
+   "made": "10y6df0n1t29g"
+  },
+  "data/situations/fellowship/situation.kyr": {
+   "text": "2e2cegesmd069",
+   "made": "viy0ngeyx048"
+  },
+  "data/situations/hole/situation.kyr": {
+   "text": "mgtjwj4mktvo",
+   "made": "16zy6kok4nfn8"
+  },
+  "data/situations/ravine/situation.kyr": {
+   "text": "g7mckdircyqk",
+   "made": "rgrzo83l3ubc"
+  },
+  "data/situations/short-handed/situation.kyr": {
+   "text": "3ohi581e2tcoj",
+   "made": "2pb1njzjedgn"
+  },
+  "data/situations/silent-bell/situation.kyr": {
+   "text": "2x9fqw3bjlzrp",
+   "made": "7h9hea45xyrb"
+  },
+  "data/situations/silent-lord/below.kyr": {
+   "text": "eo0gxvw5yqex",
+   "made": "7oqlhw2jgmbf"
+  },
+  "data/situations/silent-lord/court.kyr": {
+   "text": "181tsz3980gj2",
+   "made": "1hkln0d8ccz4n"
+  },
+  "data/situations/silent-lord/feast.kyr": {
+   "text": "4g19dbifc3lt",
+   "made": "367j85jwh1p4t"
+  },
+  "data/situations/silent-lord/keep.kyr": {
+   "text": "1fw7aph5z9xdy",
+   "made": "p1epgbupq5nx"
+  },
+  "data/situations/silent-lord/malice.kyr": {
+   "text": "2uoilq842w8bm",
+   "made": "1ch3d8vlw113s"
+  },
+  "data/situations/silent-lord/papers.kyr": {
+   "text": "2g7d0zkfew8jo",
+   "made": "3qijo88vgvuyu"
+  },
+  "data/situations/silent-lord/people.kyr": {
+   "text": "fstgm0mkhc5j",
+   "made": "3jko6eu3z10jt"
+  },
+  "data/situations/silent-lord/talk.kyr": {
+   "text": "11fbp9f9qowmq",
+   "made": "1nss92yle96qv"
+  },
+  "data/situations/silent-lord/town.kyr": {
+   "text": "2z68tf0g6ya3o",
+   "made": "fc9e9crbqoor"
+  },
+  "data/situations/undercroft/situation.kyr": {
+   "text": "1qapg0lnou31",
+   "made": "2furi4xoqlkm8"
+  },
+  "data/situations/unquiet-tower/situation.kyr": {
+   "text": "8pamhtuzh6kg",
+   "made": "2j1av4mkhc0rl"
+  },
+  "data/situations/walk/after.kyr": {
+   "text": "3svt26akuszys",
+   "made": "3vrfbs6xfx9ks"
+  },
+  "data/situations/walk/gathering.kyr": {
+   "text": "2g9kqz7ysx4by",
+   "made": "2242gd3zfnslk"
+  },
+  "data/situations/walk/people.kyr": {
+   "text": "36zzxb2l0tpqs",
+   "made": "1bshklxblcksq"
+  },
+  "data/situations/walk/powers.kyr": {
+   "text": "36baeql3qw4ml",
+   "made": "2og32w988q0f"
+  },
+  "data/situations/walk/towns.kyr": {
+   "text": "2md9ublq5ydmw",
+   "made": "1ojtybvqnljtb"
+  },
+  "data/situations/walk/walk.kyr": {
+   "text": "2q15gcieziyzo",
+   "made": "2dritpmpxfm9c"
+  },
+  "data/catalog/abilities.json#/abilities/cure_minor/effect": {
+   "text": "2ubqn9vx8zh3y",
+   "made": "2tmorabbt03ja"
+  },
+  "data/catalog/abilities.json#/abilities/flesh_to_stone/effect": {
+   "text": "3rh1htesyxwl7",
+   "made": "3s5rhzjavhr7v"
+  },
+  "data/catalog/abilities.json#/abilities/plane_shift/effect": {
+   "text": "t2t4mxseiehu",
+   "made": "1202ls5jq8o0m"
+  },
+  "data/catalog/abilities.json#/abilities/flee/effect": {
+   "text": "2eq8r80axkcsr",
+   "made": "2339dl7xx19d"
+  },
+  "data/catalog/abilities.json#/abilities/fire_ward/effect": {
+   "text": "1896p3ud4yk0p",
+   "made": "3li6t9r86ztn0"
+  },
+  "data/catalog/abilities.json#/abilities/cold_ward/effect": {
+   "text": "2c4vmw74bdryh",
+   "made": "2jmghnymxe7vw"
+  },
+  "data/catalog/abilities.json#/abilities/despair/effect": {
+   "text": "228bfpdvwddjm",
+   "made": "3hm14nz2e7cjs"
+  },
+  "data/catalog/abilities.json#/abilities/howl/effect": {
+   "text": "7zh7h3z8x3it",
+   "made": "1srz75qvp2sbc"
+  },
+  "data/catalog/abilities.json#/abilities/cure/effect": {
+   "text": "32dbvaolf5x5q",
+   "made": "29nqi68cw4ebd"
+  },
+  "data/catalog/abilities.json#/abilities/cure_moderate/effect": {
+   "text": "15c6ayvx2ktaw",
+   "made": "fcypfq4hd479"
+  },
+  "data/catalog/abilities.json#/abilities/cure_serious/effect": {
+   "text": "3txsh6xgcdi5",
+   "made": "26r6d02mnph35"
+  },
+  "data/catalog/abilities.json#/abilities/cure_critical/effect": {
+   "text": "12bor4x6dpwev",
+   "made": "1oaojlf8l5bif"
+  },
+  "data/catalog/abilities.json#/abilities/armor/effect": {
+   "text": "22pldmqobdvup",
+   "made": "39erbp2975rm9"
+  },
+  "data/catalog/abilities.json#/abilities/calm_emotions/effect": {
+   "text": "1kqf4ztp9uqwk",
+   "made": "1kqbuvtlnuekf"
+  },
+  "data/catalog/abilities.json#/abilities/resist_fire/effect": {
+   "text": "406ismzjsmvk",
+   "made": "p8rnk0e46prt"
+  },
+  "data/catalog/abilities.json#/abilities/command/effect": {
+   "text": "2t7iig6xx2076",
+   "made": "2k0oifx1d020z"
+  },
+  "data/catalog/abilities.json#/abilities/inertial_armor/effect": {
+   "text": "g6keyvqzx5eh",
+   "made": "25heago1mcan6"
+  },
+  "data/catalog/abilities.json#/abilities/defensive_precognition/effect": {
+   "text": "yyzcg0ofxfb2",
+   "made": "1t2bll1tgdxt8"
+  },
+  "data/catalog/abilities.json#/abilities/conjure_light/effect": {
+   "text": "2r0toxydtvp0n",
+   "made": "5l1j4w2xw8om"
+  },
+  "data/catalog/abilities.json#/abilities/knock/effect": {
+   "text": "opxerxia4mme",
+   "made": "2o86iumiwi8ja"
+  },
+  "data/catalog/abilities.json#/abilities/comprehend_languages/effect": {
+   "text": "gdx0in92m6yc",
+   "made": "2hw8bk961quz2"
+  },
+  "data/catalog/abilities.json#/abilities/pratfall/effect": {
+   "text": "3hstfnht5h9yh",
+   "made": "dkslfttsu75i"
+  },
+  "data/catalog/abilities.json#/abilities/feint/effect": {
+   "text": "24nx1klk308ex",
+   "made": "2imjh17lkr5k7"
+  },
+  "data/catalog/abilities.json#/abilities/echo/effect": {
+   "text": "34bc80w3wql0h",
+   "made": "2o37qps3sw78o"
+  },
+  "data/catalog/abilities.json#/abilities/reversal/effect": {
+   "text": "km96uenvpzvq",
+   "made": "1lkswrok6ficj"
+  },
+  "data/catalog/abilities.json#/abilities/guard/effect": {
+   "text": "wkhb93dsq582",
+   "made": "1r4qslhkxtm3d"
+  },
+  "data/catalog/abilities.json#/abilities/restoration/effect": {
+   "text": "3brmruxm1bqaw",
+   "made": "eyto4lkgqd8o"
+  },
+  "data/catalog/abilities.json#/abilities/hornet_swarm/effect": {
+   "text": "1fgrlhdzflgy0",
+   "made": "1u9go5fy779e0"
+  },
+  "data/catalog/abilities.json#/abilities/kindle/effect": {
+   "text": "3i5b12gk9smjj",
+   "made": "25ny38e9jun02"
+  },
+  "data/catalog/abilities.json#/abilities/rejuvenate/effect": {
+   "text": "2jvve301jrugy",
+   "made": "2o9xa6gh4lm3p"
+  },
+  "data/catalog/abilities.json#/abilities/greater_rejuvenate/effect": {
+   "text": "3munnirqq76bb",
+   "made": "3lwpea0f1r577"
+  },
+  "data/catalog/abilities.json#/abilities/mass_rejuvenate/effect": {
+   "text": "1b356nocrogsq",
+   "made": "ssz4dr644a1e"
+  },
+  "data/catalog/abilities.json#/abilities/holy/effect": {
+   "text": "20fn8suggki5e",
+   "made": "w1uvoqhxpdmb"
+  },
+  "data/catalog/abilities.json#/abilities/borrowed_face/effect": {
+   "text": "27wpmysdbbdaq",
+   "made": "1fbv7qevcxhq2"
+  },
+  "data/catalog/abilities.json#/abilities/brides_due/effect": {
+   "text": "1wi3p45ibkgej",
+   "made": "274bp9lzdi0ms"
+  },
+  "data/catalog/abilities.json#/abilities/the_kindling/effect": {
+   "text": "1fc0250qzn1go",
+   "made": "14ng5mc3oyhj5"
+  },
+  "data/catalog/backgrounds.json#/backgroundOverlay/groups/herbalist/use": {
+   "text": "2cr5my4bngrrv",
+   "made": "refused 27sikw014qfx7"
+  },
+  "data/catalog/backgrounds.json#/backgroundOverlay/groups/priest/use": {
+   "text": "2cr5my4bngrrv",
+   "made": "refused 26ehfj4t34y1n"
+  },
+  "data/catalog/backgrounds.json#/backgroundOverlay/groups/innkeeper/use": {
+   "text": "2cr5my4bngrrv",
+   "made": "refused 368uybam1rg5b"
+  },
+  "data/catalog/backgrounds.json#/backgroundOverlay/groups/boatman/use": {
+   "text": "2cr5my4bngrrv",
+   "made": "refused 3ibttxowgzlaq"
+  },
+  "data/catalog/items/consumables.json#/items/alchemist_fire/use": {
+   "text": "2vo027irooi3p",
+   "made": "1cb72ag9s2m7z"
+  },
+  "data/catalog/items/consumables.json#/items/ale/use": {
+   "text": "1oyqfxuqgxjpt",
+   "made": "24qwbbymbfugw"
+  },
+  "data/catalog/items/consumables.json#/items/antidote/use": {
+   "text": "1enec5afu85s2",
+   "made": "16cgfzriq3b8u"
+  },
+  "data/catalog/items/consumables.json#/items/bandages/use": {
+   "text": "18vfev1qt7wvg",
+   "made": "20yb84cipd8hq"
+  },
+  "data/catalog/items/consumables.json#/items/cloudberry/use": {
+   "text": "37fdyfnfdflb5",
+   "made": "32vw3cg1f4h5r"
+  },
+  "data/catalog/items/consumables.json#/items/comfrey/use": {
+   "text": "1gysk80d7sqn9",
+   "made": "1bnibr6sw78a8"
+  },
+  "data/catalog/items/consumables.json#/items/dandelion/use": {
+   "text": "2fbyd4ayhbnut",
+   "made": "1cylovvi88ype"
+  },
+  "data/catalog/items/consumables.json#/items/elixir_of_strength/use": {
+   "text": "wogrmbrufbew",
+   "made": "3vldqv5ivuuej"
+  },
+  "data/catalog/items/consumables.json#/items/feverwort/use": {
+   "text": "1lhwf8toy4naw",
+   "made": "3bo1844g4mi3p"
+  },
+  "data/catalog/items/consumables.json#/items/oil_firebomb/use": {
+   "text": "21rdkmecetsis",
+   "made": "32bmhdezodyp7"
+  },
+  "data/catalog/items/consumables.json#/items/fireproof_salve/use": {
+   "text": "18juwlsgfw3yu",
+   "made": "1mzxqniaa4y76"
+  },
+  "data/catalog/items/consumables.json#/items/first_aid_kit/use": {
+   "text": "1pf36eoy77yc3",
+   "made": "ebd79oy78acr"
+  },
+  "data/catalog/items/consumables.json#/items/goodberry_consumable/use": {
+   "text": "37fdyfnfdflb5",
+   "made": "31gjpczfx82zr"
+  },
+  "data/catalog/items/consumables.json#/items/healing_potion/use": {
+   "text": "3n23jsou695yf",
+   "made": "sc2odngaxk1a"
+  },
+  "data/catalog/items/consumables.json#/items/heather/use": {
+   "text": "3pd64oguz0etc",
+   "made": "37lwqsgy48jvo"
+  },
+  "data/catalog/items/consumables.json#/items/herb_poultice/use": {
+   "text": "3tl1bqeev0imv",
+   "made": "28v84jlogf816"
+  },
+  "data/catalog/items/consumables.json#/items/herbs/use": {
+   "text": "1lhwf8toy4naw",
+   "made": "uw3lsqd19sia"
+  },
+  "data/catalog/items/consumables.json#/items/betony/use": {
+   "text": "1pf36eoy77yc3",
+   "made": "3udlep3dd3ahy"
+  },
+  "data/catalog/items/consumables.json#/items/holy_water/use": {
+   "text": "enh6a8vksasu",
+   "made": "3d40s8a0bgy9q"
+  },
+  "data/catalog/items/consumables.json#/items/kingsfoil/use": {
+   "text": "f0e6yepbvif5",
+   "made": "3b8swmfx2tlnj"
+  },
+  "data/catalog/items/consumables.json#/items/major_healing_potion/use": {
+   "text": "r2a3rimjlr1v",
+   "made": "1sga949xpa6pk"
+  },
+  "data/catalog/items/consumables.json#/items/minor_healing_potion/use": {
+   "text": "1wb8403n9beuy",
+   "made": "fa64a502nqgw"
+  },
+  "data/catalog/items/consumables.json#/items/potion_of_barkskin/use": {
+   "text": "2xg9d8jfsphz6",
+   "made": "1axprcpvp69dm"
+  },
+  "data/catalog/items/consumables.json#/items/rashers/use": {
+   "text": "dg2772qbsctc",
+   "made": "1fjkok895ygqx"
+  },
+  "data/catalog/items/consumables.json#/items/vinegar/use": {
+   "text": "3ip9w1iq2s6sq",
+   "made": "4rkf2x11bcis"
+  },
+  "data/catalog/items/consumables.json#/items/willow_bark/use": {
+   "text": "1lhwf8toy4naw",
+   "made": "1feiutp6jot45"
+  },
+  "data/catalog/items/consumables.json#/items/wine/use": {
+   "text": "1atlpu8lbjil",
+   "made": "8wrr61oe51m1"
+  },
+  "data/catalog/items/consumables.json#/items/yarrow_poultice/use": {
+   "text": "3neaplhr3bf89",
+   "made": "2w52f5imosc9r"
+  },
+  "data/catalog/items/consumables.json#/items/foxglove/use": {
+   "text": "114hwepxaxe7w",
+   "made": "2p07btugfnnzd"
+  },
+  "data/catalog/items/consumables.json#/items/oil_flask/use": {
+   "text": "jasnld9t57g7",
+   "made": "2yje5pjzs4fvd"
+  },
+  "data/catalog/items/consumables.json#/items/elixir_of_agility/use": {
+   "text": "38vcnhno9rons",
+   "made": "129tabd8jn9pv"
+  },
+  "data/catalog/items/consumables.json#/items/elixir_of_mind/use": {
+   "text": "395k2b2vwfnrm",
+   "made": "1obmsqg93lga3"
+  },
+  "data/catalog/items/consumables.json#/items/elixir_of_wisdom/use": {
+   "text": "3i7mv3quk7672",
+   "made": "2arns2222yfsp"
+  },
+  "data/catalog/items/consumables.json#/items/potion_of_glibness/use": {
+   "text": "24v1c56kf8zjg",
+   "made": "1a3xtum9xh8ia"
+  },
+  "data/catalog/items/consumables.json#/items/draught_of_ironskin/use": {
+   "text": "eweh2hjtsz9s",
+   "made": "3cnu5u326l4jc"
+  },
+  "data/catalog/items/consumables.json#/items/physic_of_actaea/use": {
+   "text": "3n23jsou695yf",
+   "made": "2bnik17gpb8y7"
+  },
+  "data/catalog/items/consumables.json#/items/elixir_of_constitution/use": {
+   "text": "da3p4ehkw6dl",
+   "made": "10l505ckh1eoi"
+  },
+  "data/catalog/items/gear.json#/items/candle/use": {
+   "text": "3oo9yb3vllb8w",
+   "made": "uhlperep3klt"
+  },
+  "data/catalog/items/gear.json#/items/lamp_oil/use": {
+   "text": "2xrfb72t29vdq",
+   "made": "8der1rfhijfg"
+  },
+  "data/catalog/items/gear.json#/items/torch/use": {
+   "text": "3j8mxdux6fv6q",
+   "made": "39q6cvss3j81s"
+  },
+  "data/catalog/items/wonders.json#/items/deck_of_multiplicity/unsupported/use": {
+   "text": "33c9r5e4c51nt",
+   "made": "refused sdigm5sotlk2"
+  },
+  "data/catalog/items/wonders.json#/items/scroll_of_shapechange/unsupported/use": {
+   "text": "3lfe8i0wmy7q3",
+   "made": "refused 270k05bqso0ah"
+  },
+  "data/catalog/items/wonders.json#/items/wand_of_polymorph/unsupported/use": {
+   "text": "1gtngh1ie34n4",
+   "made": "refused 1jevd2mn61rjq"
+  },
+  "data/catalog/items/wonders.json#/items/wand_of_wonder/unsupported/use": {
+   "text": "11k3yc6s246wt",
+   "made": "refused 3vk5pvozswrbt"
+  },
+  "data/catalog/items/wonders.json#/items/scroll_of_apocalypse/use": {
+   "text": "3en6pkihfa2wt",
+   "made": "3byojfeflz33k"
+  },
+  "data/catalog/items/wonders.json#/items/scroll_of_cure_disease/use": {
+   "text": "23i2qkx1hwu4m",
+   "made": "1qrjljdx3dbq4"
+  },
+  "data/catalog/items/wonders.json#/items/scroll_of_comprehend_languages/use": {
+   "text": "gdx0in92m6yc",
+   "made": "to1wgpzlof9w"
+  },
+  "data/catalog/items/wonders.json#/items/scroll_of_domination/use": {
+   "text": "3fyg02cwq250w",
+   "made": "41hlf3jpkolc"
+  },
+  "data/catalog/items/wonders.json#/items/scroll_of_fireball/use": {
+   "text": "f5ewn8nkha5m",
+   "made": "dz5zuuu1mihv"
+  },
+  "data/catalog/items/wonders.json#/items/scroll_of_protection_from_evil/use": {
+   "text": "313d4otofjfnf",
+   "made": "3pghayf7l73qb"
+  },
+  "data/catalog/items/wonders.json#/items/wand_of_cure_minor_wounds/use": {
+   "text": "3896gycce8rd3",
+   "made": "e43q80lorpl3"
+  },
+  "data/catalog/items/wonders.json#/items/wand_of_magic_missile/use": {
+   "text": "3an8rhl231ah4",
+   "made": "1t9f9ifjtte0y"
+  },
+  "data/catalog/items/wonders.json#/items/wand_of_paralyzing_touch/use": {
+   "text": "2yhmh4n5mxqr6",
+   "made": "1yall4cor1vjm"
+  },
+  "data/catalog/religion.json#/deities/veyra/blessing/effect": {
+   "text": "3rtksy6fw02l8",
+   "made": "mulhf7jtpscz"
+  },
+  "data/catalog/vocabulary.json#/procedures/camp_recovery/effect": {
+   "text": "2zxqdw7lh2diz",
+   "made": "d1b8pxuuuz3h"
+  },
+  "data/catalog/vocabulary.json#/procedures/rough_rest/effect": {
+   "text": "117o4gjof6eto",
+   "made": "28d3t1h30j1t4"
+  }
+ }
+}

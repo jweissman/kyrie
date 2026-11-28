@@ -96,7 +96,7 @@ type AstNode = ohm.Node & { ast(): Ast };
 
 export class AbilityParser {
   private static readonly attributes = ['strength', 'dexterity', 'constitution', 'wisdom', 'intelligence', 'charisma'];
-  private static readonly grammar = Grammars.abilities;
+  private static readonly grammar = Grammars.effect;
   private static readonly semantics = AbilityParser.grammar.createSemantics().addOperation<Ast>('ast', {
     Program: AbilityParser.Program,
     Statement: AbilityParser.Statement,

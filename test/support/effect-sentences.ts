@@ -1,7 +1,7 @@
 import { CanonRuntime } from '../../src/canon/canon-runtime';
 import type { Amount, Effect, Save } from 'kyr-lang';
 
-// An effect printed as the sentence the effect language (packages/kyr-lang/src/Abilities.ohm) reads, or why it cannot
+// An effect printed as the sentence the effect language (packages/kyr-lang/src/KyrEffect.ohm) reads, or why it cannot
 // be: the field or form the grammar has no word for. The printer is the census's instrument (OR-1098), not the
 // product's: what it cannot print is what the language cannot yet say (OR-1105's round trip).
 export type Printed = { sentence: string } | { lacks: string };
