@@ -1,0 +1,24 @@
+// Mercy, the third Kyr (OR-2153; doc/design/direction-2026-11-28-two-kyrs.md): what an act is, in the world and to the
+// engine, on World Kyr as World is on Effect. Its first spike is the command language (OR-2157): every command any
+// client sends (the page's perform, the terminal's step, a runner's line) is a Mercy expression, read here and printed
+// back unchanged (MercyCommands). Its names are World's own (ident); what is read is a command, the rule `command`.
+//   take_item(origin__stick,region__member_party_1)    an act, grounded: an operator and its arguments
+//   travel:drove__pens    focus:talk:pans__ianto       a way of acting on what follows it (a journey, a turn to talk)
+//   adit__bait#look                                    one of a thing's facets (its look, its talk)
+//   drove__owain/0:Talk/0:Ask Owain how many came      a row within what opens, by its place and its label
+//   ability:cleave/region__s1_u_shamblers_person_2     an act at a target
+//   focus:page:1                                       a figure, where one is asked
+// Read character by character (lexical rules): a command keeps its spaces where it has them, in a row's label.
+Mercy <: Kyr {
+  command = commandStep commandWithin*
+  commandStep = commandAct | commandLens | commandFacet | commandName
+  // An operator and its arguments, each World's (argument: a name, a figure).
+  commandAct = ident "(" listOf<argument, ","> ")"
+  commandLens = ident ":" commandStep
+  commandFacet = ident "#" ident
+  // A name, or a figure where one is asked (focus:page:1, the page of a question).
+  commandName = ident | digit+
+  commandWithin = "/" digit+ ":" commandLabel -- row
+                | "/" commandStep -- at
+  commandLabel = (~("/" digit+ ":") any)+
+}
