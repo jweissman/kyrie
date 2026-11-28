@@ -1,0 +1,28 @@
+{
+  "short_handed": {
+    "__no_id": true,
+    "terrain": "marsh",
+    "name": "A short-handed passage",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "outcomes": [],
+    "labels": "=gen(short_handed_labels)",
+    "initial": "=concat(gen(short_handed_pay))"
+  },
+  "short_handed_labels": {
+    "__no_id": true,
+    "boat": "=lookup(passageVessel, #terrain)",
+    "deck": "=lookup(passageDeck, #terrain)",
+    "trouble": "=lookup(passageTrouble, #terrain)"
+  },
+  "short_handed_pay": {
+    "__no_id": true,
+    ">name": "pay",
+    "args": [
+      "boat"
+    ],
+    "value": "=lookup(passagePay, #terrain)"
+  }
+}

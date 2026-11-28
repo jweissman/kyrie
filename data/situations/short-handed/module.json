@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "about": "The Short-Handed Passage (OR-2151; doc/adventures/shapes-2026-11-28.md): a vessel that sails at its hour whether anyone is aboard or not, short of hands, its master taking on whoever will work the passage, and one trouble on the way that hands must meet. Staged at the quay (Stage … of short-handed at <place> { master bound to <person>. landing bound to <place>. }); its tables draw the vessel, its deck, the way aboard, the trouble and the pay by the country's terrain. Its authored example is Wet Drusilla (data/adventures/wetdrusilla: Pomfret, two hands short); the Dorothea out of Tolleth sails at its hour too, but takes passengers, not hands.",
+  "source": "situation.kyr",
+  "rules": ["core", "probing"],
+  "globals": ["party"],
+  "imports": ["party", "quay", "master", "landing"],
+  "at": "quay",
+  "roles": {
+    "party": { "type": "group" },
+    "quay": { "type": "place" },
+    "master": { "type": "group" },
+    "landing": { "type": "place" }
+  },
+  "generation": {
+    "type": "short_handed",
+    "context": { "terrain": "marsh" },
+    "tables": "tables.json",
+    "templates": "templates.json"
+  },
+  "exports": {
+    "paid_off": "paid_off",
+    "hard_passage": "hard_passage",
+    "left_behind": "left_behind",
+    "deck": "deck"
+  }
+}

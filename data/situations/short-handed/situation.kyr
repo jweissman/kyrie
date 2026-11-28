@@ -1,0 +1,76 @@
+Module short_handed "A short-handed passage" {
+  Description "A boat sails at its hour for a place across the way, whether anyone is aboard or not. Its master is short of hands, and takes on whoever will work the passage.".
+  Entity party: group "Your company".
+  Place quay "the quay" is room.
+  Place landing "the landing" is room.
+  Entity master: group "the master".
+
+  // What the tables draw by the country: the boat and its deck, the way aboard, and the trouble on the way.
+  Place deck "the deck" is room.
+  Entity boat: fact "the barge".
+  Entity trouble: fact "a sunk bar across the channel".
+  Entity short: fact "{boat} sails for {landing} at its hour, two hands short.".
+  Measure pay(entity). Measure sailedAt(entity). Measure begunAt(place).
+  Relation begun(place). Relation signed(group). Relation sailed(entity). Relation shipped(entity).
+  Relation troubled(entity). Relation met(entity). Relation arrived(entity). Relation paid(group).
+
+  Passage gangway "the way aboard" is path between quay and deck.
+  Passage ashore "the way ashore" is path between deck and landing.
+  Thing gangway_t "the way aboard" on gangway {
+    State down "The way aboard is open.".
+    State up blocking "The way aboard is drawn in.".
+  }
+  Thing ashore_t "the way ashore" on ashore {
+    State stowed blocking "The way ashore is stowed.".
+    State laid "The way ashore is laid to the landing.".
+  }
+
+  // ── The clock: she sails four hours after the company comes to the quay, and is eight hours on the way ──────────
+  Rule passage_begins when (at(party, quay) or at(party, deck)) and not begun(quay) { Assert begun(quay). Set begunAt(quay) to watch(clock). }
+  Query sailing() means begun(quay) and watch(clock) >= begunAt(quay) + 24.
+  Query halfway() means sailed(boat) and watch(clock) >= sailedAt(boat) + 24.
+  Query making() means sailed(boat) and watch(clock) >= sailedAt(boat) + 48.
+
+  Topic where_bound with master "Ask {master} where {boat} is bound" when not knows(actor, short) {
+    Says "'{landing},' says {master}. 'We go at the hour whoever is aboard. I am two hands short, and I pay at the far end.'".
+    On discuss { Assert knows(actor, short). }
+  }
+  Topic sign_on with master "Sign on with {master} as a hand" when knows(actor, short) and not signed(actor) and not sailed(boat) {
+    Says "{master} looks at your hands, then at your boots. 'You'll do. Be aboard at the hour.'".
+    On discuss { Assert signed(actor). }
+  }
+
+  Rule casts_off heard at deck when sailing() and not sailed(boat) and at(party, deck)
+    says "{boat} goes at the hour. The way aboard comes in behind the last of her hands, and {quay} goes small." {
+    Assert sailed(boat). Set sailedAt(boat) to watch(clock). Assert state(gangway_t, up). Assert shipped(boat).
+  }
+  Rule casts_off_without heard at quay when sailing() and not sailed(boat) and not at(party, deck) says "{boat} goes at the hour." {
+    Assert sailed(boat). Set sailedAt(boat) to watch(clock). Assert state(gangway_t, up).
+  }
+  Rule trouble_comes heard at deck when halfway() and shipped(boat) and not troubled(boat)
+    says "Halfway, {trouble}. {master} calls for every hand." {
+    Assert troubled(boat).
+  }
+  Action meet_trouble(actor: group, site: place) "Work {boat} through {trouble}" {
+    Requires able(actor) and at(actor, site) and at(actor, deck) and troubled(boat) and not met(boat)
+      and not arrived(boat).
+    Time 2 hours.
+    On success { Assert met(boat). }
+    Result "It is two hours of the hardest work you have done, and then it is behind you. {master} says nothing, and hands you the water first.".
+  }
+  Rule puts_in heard at deck when making() and not arrived(boat) says "{boat} puts in at {landing}." {
+    Assert arrived(boat). Assert state(ashore_t, laid).
+  }
+  // A hand who met the trouble is paid off as she puts in (before her ending, which closes the passage).
+  Rule paid_off_hands heard at deck when arrived(boat) and shipped(boat) and met(boat) and signed(party) and not paid(party)
+    says "{master} counts a hand's pay into your palm. 'Next time I'm short,' {master} says, 'I'll look for you.'" {
+    Assert paid(party). Increase quantity(party, gold) by pay(boat).
+  }
+  Objective a_hand when knows(party, short) and not sailed(boat) "Be aboard {boat} at the hour, if you mean to go.".
+  Milestone m_worked "worked a short-handed passage" worth 150 when arrived(boat) and met(boat) and shipped(boat).
+
+  Ending paid_off "Paid Off" when arrived(boat) and shipped(boat) and met(boat) "{boat} lies at {landing} with her cargo whole. {master} is already shouting for the next load.".
+  Ending hard_passage "A Hard Passage" when arrived(boat) and shipped(boat) and not met(boat) "{boat} limps in to {landing} with half her cargo gone over the side. {master} does not look at you.".
+  Ending left_behind "Left on the Quay" when sailed(boat) and not shipped(boat) "{boat} goes at the hour, and you are not aboard. She does not wait. Nobody on the quay is surprised.".
+  Goal arrived(boat) and shipped(boat).
+}

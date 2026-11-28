@@ -1,0 +1,111 @@
+{
+ "passageVessel": {
+  "about": "The Short-Handed Passage's draws by the country's terrain (#terrain): the vessel, her deck and the trouble on the way.",
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the barge Maud",
+    "the eel-boat Patience",
+    "the punt-barge Hope"
+   ],
+   "hills": [
+    "the wool-wain Constant",
+    "the drove-cart Abel"
+   ],
+   "mountain": [
+    "Marta's mule train",
+    "the salt train"
+   ],
+   "forest": [
+    "the raft Long Sally",
+    "the timber-raft Godspeed"
+   ],
+   "frost": [
+    "the ice-sledge Biddy",
+    "the sledge-train North Star"
+   ],
+   "desert": [
+    "the sand-ship Contrary Mary",
+    "the sand-ship Prosper"
+   ]
+  }
+ },
+ "passageDeck": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "the deck"
+   ],
+   "hills": [
+    "the wain's bed"
+   ],
+   "mountain": [
+    "the head of the train"
+   ],
+   "forest": [
+    "the raft"
+   ],
+   "frost": [
+    "the sledge"
+   ],
+   "desert": [
+    "the deck"
+   ]
+  }
+ },
+ "passageTrouble": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    "a sunk bar across the channel",
+    "fog on the open water"
+   ],
+   "hills": [
+    "a ford in spate",
+    "a wheel off on the hill"
+   ],
+   "mountain": [
+    "wind on the Shelf",
+    "a rockfall across the zigzags"
+   ],
+   "forest": [
+    "a snag across the channel",
+    "a weir with no gate"
+   ],
+   "frost": [
+    "a lead opening in the ice",
+    "a white-out"
+   ],
+   "desert": [
+    "raiders on sledges",
+    "the crust giving under the runners"
+   ]
+  }
+ },
+ "passagePay": {
+  "discriminator": "terrain",
+  "groups": {
+   "marsh": [
+    3,
+    4
+   ],
+   "hills": [
+    3
+   ],
+   "mountain": [
+    4,
+    5
+   ],
+   "forest": [
+    3
+   ],
+   "frost": [
+    5
+   ],
+   "desert": [
+    3,
+    4
+   ]
+  }
+ }
+}
