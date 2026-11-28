@@ -1,39 +1,42 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { Presses, type Press } from '../../src/presentation/press';
+import { CommitHold } from './commit-hold';
 import { PressGuard } from './press-guard';
 import { PressHold } from './press-hold';
 
 // The engine's Press on a control of the page (OR-1975): where it says hold, the control's handlers that read it at a
-// press and take it at a hold (PressHold), its fill drawn while it is held (data-holding, filling over --hold: menu.css),
+// press and take it at a hold (PressHold), its fill drawn while it is held (data-holding, filling over --hold: row.css)
+// and, taken, kept full while the page waits on the engine's answer (data-committed, the page held: CommitHold),
 // and the browser's own long-press (a context menu, a callout, a selection) kept from it; where it says a press takes
 // it, a press (PressGuard.once). The control is any element: a row, a card, a sign in the sky.
 export interface HeldEnds { read: () => void; take: () => void }
-// kept: a hold taken stays drawn taken (the owner, 28 November, evening, OR-2225: "Long-presses, if accepted, need to
-// shift the row visibly into a 'committed' state … it's jarring to see the UI apparently 'lose' the progress you've
-// made holding the thing"): its fill held whole and the control marked taken (data-held, data-taken) until the page
-// moves on, or a few seconds pass with nothing come of it, so that it is never left looking taken.
 export class HeldPress {
-  static readonly kept = 3000;
-  static use(press: Press | undefined, ends: HeldEnds, kept = false): Record<string, unknown> {
-    const [holding, hold] = useState(false), latest = useRef(ends), ms = Presses.held(press) ? press.ms : 0;
-    const [held, keep] = useState(false), timer = useRef(0);
+  static use(press: Press | undefined, ends: HeldEnds): Record<string, unknown> {
+    const [holding, hold] = useState(false), [committed, commit] = useState(false), latest = useRef(ends);
+    const ms = Presses.held(press) ? press.ms : 0, owner = useRef({});
     latest.current = ends;
     // One machine for the control while its press is the same (a step changed under it may hold it longer, or not).
     const machine = useRef<{ ms: number; m: PressHold }>(undefined);
     if (machine.current?.ms !== ms) {
       machine.current?.m.cancel();
-      machine.current = { ms, m: new PressHold(ms, { read: () => latest.current.read(), holding: hold, take: () => {
-        if (kept) { keep(true); window.clearTimeout(timer.current); timer.current = window.setTimeout(keep, HeldPress.kept, false); }
-        latest.current.take();
-      } }) };
+      machine.current = { ms, m: new PressHold(ms, { read: () => latest.current.read(), take: () => latest.current.take(),
+        holding: hold, commit: () => HeldPress.commit(owner.current, hold, commit) }) };
     }
-    useEffect(() => () => { machine.current?.m.cancel(); window.clearTimeout(timer.current); }, []);
+    // Gone from the page, it lets go of anything it held, and of the page if it was the one taken.
+    useEffect(() => () => { machine.current?.m.cancel(); CommitHold.free(owner.current); }, []);
     if (!Presses.held(press)) { return PressGuard.once(() => latest.current.take()); }
-    return HeldPress.props(machine.current.m, holding, ms, held);
+    return HeldPress.props(machine.current.m, { holding, committed }, ms);
   }
-  private static props(m: PressHold, holding: boolean, ms: number, held: boolean): Record<string, unknown> {
+  // Taken: the control drawn committed, its fill full, in the same drawing as its holding ends (no frame between
+  // them shows the fill let go), and the page held until the engine answers (CommitHold).
+  private static commit(owner: object, hold: (on: boolean) => void, commit: (on: boolean) => void) {
+    commit(true); hold(false);
+    CommitHold.hold(owner, () => commit(false));
+  }
+  private static props(m: PressHold, { holding, committed }: { holding: boolean; committed: boolean },
+    ms: number): Record<string, unknown> {
     return { 'data-press': 'hold', ...holding ? { 'data-holding': true } : {},
-      ...held ? { 'data-held': true, 'data-taken': true } : {},
+      ...committed ? { 'data-committed': true, 'data-taken': true, 'aria-busy': true } : {},
       style: { '--hold': `${ms}ms` } as CSSProperties,
       onPointerDown: (e: PointerEvent) => { if (e.button === 0) { m.down(e.clientX, e.clientY); } },
       onPointerMove: (e: PointerEvent) => m.move(e.clientX, e.clientY),

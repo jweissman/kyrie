@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import type { Backdrop as Kind } from '../../src/creation/opening-pages';
+import { CommitHold } from './commit-hold';
 import { Backdrop } from './embers';
 
 // The one page (the owner, 16 November night: "a page should always be -- a background, a header, narrative/description
@@ -43,7 +44,7 @@ export class PageFrame {
     const head = header && <div className="slot" {...PageFrame.slot('header')}>{header}</div>;
     const told = <>
       {narrative && <div className="slot" {...PageFrame.slot('narrative')}>{narrative}</div>}
-      {menu && <div className="slot" {...PageFrame.slot('menu')}>{menu}</div>}
+      {menu && <div className="slot" {...PageFrame.slot('menu')}>{menu}<PageFrame.Unanswered /></div>}
     </>;
     const inner = column ? <div className={column}>{told}</div> : told;
     const slots = <>{!apart && head}{theme ? PageFrame.leaf(inner) : inner}</>;
@@ -59,6 +60,14 @@ export class PageFrame {
       </article>
     );
   }
+  // Said under the menu when a page held for the engine's answer to a long press was let go with none (CommitHold):
+  // in the told voice, quiet, in its flow, and gone again.
+  static Unanswered() {
+    const late = useSyncExternalStore(CommitHold.listen, PageFrame.late, PageFrame.early);
+    return late ? <p className="held-said" role="status">{CommitHold.said}</p> : null;
+  }
+  private static late(): boolean { return CommitHold.late; }
+  private static early(): boolean { return false; }
   // The folio's one leaf: what scrolls, and the parchment in it (the Book's pages are the same two: BookStage).
   static leaf(inside: ReactNode) {
     return <div className="folio-leaf"><div className="folio-sheet">{inside}</div></div>;

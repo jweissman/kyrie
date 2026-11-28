@@ -5,7 +5,9 @@
 // do are its control's, and the engine's.
 // Kept apart from the page (no DOM, no React) so that a spec can hold it to its contract by a clock of its own.
 export interface HoldClock { set: (go: () => void, ms: number) => number; clear: (id: number) => void }
-export interface HoldEnds { read: () => void; take: () => void; holding: (on: boolean) => void }
+// commit: held to its time, the fill kept full and the control committed before it is taken: the hold's progress is
+// never let go before the answer (OR-2225), and holding is not said to have ended (the control's commit ends it).
+export interface HoldEnds { read: () => void; take: () => void; holding: (on: boolean) => void; commit: () => void }
 export class PressHold {
   // How far a finger may wander while held and still be holding (a scroll is further).
   static readonly slop = 12;
@@ -25,7 +27,7 @@ export class PressHold {
     if (this.timer !== undefined) { return; }
     this.from = [x, y];
     this.ends.holding(true);
-    this.timer = this.clock.set(() => { this.timer = undefined; this.ends.holding(false); this.ends.take(); }, this.ms);
+    this.timer = this.clock.set(() => { this.timer = undefined; this.ends.commit(); this.ends.take(); }, this.ms);
   }
   move(x: number, y: number) {
     if (this.timer !== undefined && Math.hypot(x - this.from[0], y - this.from[1]) > PressHold.slop) { this.cancel(); }

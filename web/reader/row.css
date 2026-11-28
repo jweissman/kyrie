@@ -127,9 +127,16 @@
   border-bottom: 2px solid var(--accent, #d9b46a); transition: transform 160ms var(--ease); }
 :root .choice-row.choice-row[data-press="hold"][data-holding]::after { transform: scaleX(1);
   transition: transform var(--hold, 650ms) linear; }
-/* Held to its end and taken, where the page keeps it so (HeldPress kept, OR-2225: "it's jarring to see the UI apparently
-   'lose' the progress you've made holding the thing"): the fill stays whole, the row taken, until the page moves on. */
-:root .choice-row.choice-row[data-press="hold"][data-held]::after { transform: scaleX(1); transition: none; }
 @media (prefers-reduced-motion: reduce) {
   :root .choice-row.choice-row[data-press="hold"][data-holding]::after { transition: transform var(--hold, 650ms) steps(4); }
 }
+/* Taken by its hold (OR-2225: "if accepted, need to shift the row visibly into a 'committed' state"): the fill stays
+   full, at once and with nothing run back, and the row stands taken; the rest of the page is held, drawn as play's
+   stage is while it is busy (above: faded, taking no press), until the engine's next screen lets it go (CommitHold),
+   or a timeout, which says so under the menu. */
+:root .choice-row.choice-row[data-press="hold"][data-committed]::after { transform: scaleX(1); transition: none; }
+:root[data-held] #page { cursor: progress; }
+:root[data-held] #page, :root[data-held] #page * { pointer-events: none; }
+:root[data-held] #page :is(.choice-row, [data-press], .act-glyph):not([data-committed]) {
+  opacity: .42; transition: opacity var(--row-out) var(--ease) 80ms; }
+:root .held-said { margin: 12px 0 0; font: italic 400 14px/1.45 var(--told); color: var(--text-meta); }

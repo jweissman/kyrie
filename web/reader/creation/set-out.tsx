@@ -22,7 +22,7 @@ export class SetOut {
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       timer.current = window.setTimeout(go, still ? 0 : SetOut.moment);
     };
-    const pressed = HeldPress.use(made?.press, { read: () => { if (armed) { make(); } else { arm(true); } }, take: make }, true);
+    const pressed = HeldPress.use(made?.press, { read: () => { if (armed) { make(); } else { arm(true); } }, take: make });
     return <ChoiceRow.Button className="composed-row set-out" data={{ option: 'set-out' }} label={Typography.curl(name)}
         aside={armed && !done ? 'Hold it, or press again' : ''} number={1} plain={done ? 'chosen' : 'neutral'}
         extra={done && <i className="made-light" aria-hidden="true" />}

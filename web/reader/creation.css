@@ -338,10 +338,12 @@
   background: linear-gradient(to top, rgba(236, 230, 217, .2), rgba(236, 230, 217, 0));
   border-bottom: 2px solid rgba(236, 230, 217, .85); }
 .creation-cards .card[data-press="hold"][data-holding]::after { transform: scaleY(1); transition: transform var(--hold, 650ms) linear; }
+.creation-cards .card[data-press="hold"][data-committed]::after { transform: scaleY(1); transition: none; }
 .obs-sign .obs-hold { fill: none; stroke: var(--accent, #d9b46a); stroke-width: 6; stroke-dasharray: 1; stroke-dashoffset: 1;
   opacity: 0; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center;
   transition: stroke-dashoffset 160ms var(--ease), opacity 160ms var(--ease); pointer-events: none; }
 .obs-sign[data-holding] .obs-hold { opacity: .9; stroke-dashoffset: 0; transition: stroke-dashoffset var(--hold, 650ms) linear; }
+.obs-sign[data-committed] .obs-hold { opacity: .9; stroke-dashoffset: 0; transition: none; }
 @media (max-aspect-ratio: 5/6) { .obs-sign .obs-hold { stroke-width: 12; } }
 /* The whole sky in the hand (OR-1976): turned by a drag round it, the wheel, a finger; grasped while it turns. */
 .observatory.whole { pointer-events: auto; touch-action: none; cursor: grab; }
@@ -426,7 +428,7 @@
   background: rgba(236, 230, 217, .85); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
   transition: transform 160ms var(--ease); }
 .figure-card[data-press="hold"][data-holding]::after { transform: scaleX(1); transition: transform var(--hold, 650ms) linear; }
-.figure-card[data-press="hold"][data-held]::after { transform: scaleX(1); transition: none; }
+.figure-card[data-press="hold"][data-committed]::after { transform: scaleX(1); transition: none; }
 .composed-rows[data-committed] .figure-card:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
 /* Setting out held long (SetOut, OR-2228), and the life made: the row's fill whole and held, a light crossing it once,
    the name over the page come forward and the review behind it quiet. Opacity and transform alone; once, no colour. */

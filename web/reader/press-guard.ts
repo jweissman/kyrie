@@ -1,3 +1,5 @@
+import { CommitHold } from './commit-hold';
+
 // A press is taken once, on the screen it was made on (IG-17, IG-18; the interaction research, doc/architecture/
 // mission-21/interaction/). Three guards every screen shares, the title, creation, the scene, talk and the fight:
 // - a key held down does its act once: the browser's repeats of Enter, Space or a digit are dropped (held, Enter had
@@ -12,6 +14,8 @@ export class PressGuard {
   private static began?: unknown;
   private static rested?: { x: number; y: number };
   private static hand = { x: -1, y: -1 };
+  // The screen a press was begun on, once it has changed under the hand: no screen.
+  private static readonly stale = Symbol('changed under the hand');
   // How long after a press is let go its click may still come.
   static readonly linger = 600;
   static attach(screen: () => unknown) {
@@ -33,8 +37,14 @@ export class PressGuard {
     PressGuard.began = undefined;
     if (stale) { e.preventDefault(); e.stopPropagation(); }
   }
-  // The screen changed (a new frame, someone or something turned to): the hand where it rests lights nothing.
+  // The screen changed (a new frame, someone or something turned to): the hand where it rests lights nothing, and a
+  // page held for the engine's answer to a long press is let go: this is the answer (CommitHold, OR-2225).
+  // A hand still down as it changes made its press on the screen before: its click, when it comes, is dropped (a long
+  // press held past its take and let go over the next step of the making had tapped that step's row: the screen
+  // is the making's, one for all its steps, so only the change says the press is stale).
   static changed() {
+    CommitHold.free();
+    if (PressGuard.began !== undefined) { PressGuard.began = PressGuard.stale; }
     PressGuard.rested = { ...PressGuard.hand };
     document.documentElement.dataset.still = '';
   }

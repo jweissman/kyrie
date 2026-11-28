@@ -39,7 +39,7 @@ export class ComposedRow {
   // keys come to it, read at a press and taken at a hold where the engine says so, else taken at a press.
   static useOwn(option: Option, { chosen, lit, taken, onConsider, onChoose, onRead, press }: Told) {
     const pressed = HeldPress.use(option.shut ? undefined : press, { read: () => (onRead ?? onConsider)(option.id),
-      take: () => onChoose(option.id) }, true);
+      take: () => onChoose(option.id) });
     const down = pressed.onPointerDown as ((e: PointerEvent<HTMLButtonElement>) => void) | undefined;
     return { 'data-nav': true, disabled: !!option.shut, 'aria-current': chosen || taken || undefined,
       ...taken ? { 'data-taken': true } : {},

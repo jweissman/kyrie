@@ -29,7 +29,7 @@ class Clock implements HoldClock {
 const make = () => {
   const said: string[] = [], clock = new Clock();
   const m = new PressHold(650, { read: () => said.push('read'), take: () => said.push('take'),
-    holding: on => said.push(on ? 'fill' : 'empty') }, clock);
+    holding: on => said.push(on ? 'fill' : 'empty'), commit: () => said.push('commit') }, clock);
   return { said, clock, m };
 };
 
@@ -39,12 +39,13 @@ describe('a held press', () => {
     m.down(10, 10); clock.pass(120); m.up(); m.clicked();
     expect(said).toEqual(['fill', 'empty', 'read']);
   });
-  it('takes when held to its time, once, the fill drawn while it is held', () => {
+  it('takes when held to its time, once, the fill drawn while it is held and kept full, committed, as it is taken', () => {
     const { said, clock, m } = make();
     m.down(10, 10); clock.pass(649);
     expect(said).toEqual(['fill']);
-    clock.pass(1); m.up(); m.clicked();
-    expect(said).toEqual(['fill', 'empty', 'take']);
+    // Never emptied before the answer (OR-2225): committed, then taken; let go after, nothing more.
+    clock.pass(1); m.up(); m.clicked(); clock.pass(5000);
+    expect(said).toEqual(['fill', 'commit', 'take']);
   });
   it('is let go of by a finger moving off it, a scroll, which reads and takes nothing', () => {
     const { said, clock, m } = make();
