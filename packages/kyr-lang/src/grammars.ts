@@ -1,16 +1,21 @@
 import * as ohm from 'ohm-js';
 import kyr from './Kyr.recipe.json';
-import abilities from './Abilities.recipe.json';
+import effect from './KyrEffect.recipe.json';
 import quick from './KyrQuick.recipe.json';
 
 // The Kyr grammars, loaded from the recipes ohm made of their sources (scripts/grammar-recipes.ts), not compiled from
-// the sources in every process: 7 ms where compiling Kyr.ohm and Abilities.ohm had been 0.22 s of every start. A
-// recipe kept apart from its source fails test/small/grammar-recipes.
+// the sources in every process: 7 ms where compiling Kyr.ohm and the effect grammar had been 0.22 s of every start. A
+// recipe kept apart from its source fails test/small/grammar-recipes. They stand base first (OR-2156), each on the one
+// below and naming none above: KyrCore (names, literals, Deem slots, typed parameters), KyrEffect (what an ability
+// does), Kyr (World: modules and their declarations), and KyrQuick, Kyr read faster.
 export class Grammars {
   // ohm makes a grammar from its recipe; its typings do not declare it.
   private static readonly make = (ohm as unknown as { makeRecipe(recipe: unknown): ohm.Grammar }).makeRecipe;
   static readonly kyr: ohm.Grammar = Grammars.make(kyr);
-  static readonly abilities: ohm.Grammar = Grammars.make(abilities);
+  // Effect Kyr: an ability's or an item's use's sentences (AbilityParser).
+  static readonly effect: ohm.Grammar = Grammars.make(effect);
+  // The base every level reads with, the one KyrEffect's recipe holds beneath it.
+  static readonly core: ohm.Grammar = Grammars.effect.superGrammar;
   // Kyr read faster, matching exactly where Kyr does (see KyrQuick.ohm): what the parser reads with; a text it does
   // not match is told why by Kyr as written.
   static readonly quick: ohm.Grammar = Grammars.make(quick);

@@ -346,7 +346,7 @@ The journal can record the appropriate provenance.
 Kyr's campaign language and ability language are related but distinct:
 
 - campaign predicates and changes govern facts, measures, places, knowledge and authored actions;
-- `Abilities.ohm` parses damage, healing, conditions, saves, resources, summoning, travel and learning into typed
+- `KyrEffect.ohm` parses damage, healing, conditions, saves, resources, summoning, travel and learning into typed
   creature effects;
 - catalog abilities are JSON records containing either that effect language or its generated typed form;
 - a local `Hazard … means "..."` reuses the ability effect language;

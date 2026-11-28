@@ -1,4 +1,8 @@
-Kyr {
+// World Kyr (the three Kyrs, base first: OR-2156): what is, and what happens when. A module of declarations: places,
+// ways, things, people and their talk, kinds, relations, measures, queries, verbs, acts, rules, occasions, promises,
+// situations and endings, with their conditions (Predicate) and changes (Change). It stands on KyrEffect, and through
+// it on KyrCore, whose names, literals, Deem slots and typed parameters it reads with; KyrQuick follows it.
+Kyr <: KyrEffect {
   Module = "Module" ident string "{" Declaration* "}"
   Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Situation | During | Milestone | Company | ItemDecl | HazardDecl
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
@@ -234,14 +238,12 @@ Kyr {
               | "temperament" ident -- temperament
               | "described" string -- described
               | "living" "in" NonemptyListOf<ident, ","> -- living
-  signed = "-"? digit+
   Relation = "Relation" ident "(" ListOf<RelationParameter, ","> ")" exclusive? "."
   RelationParameter = Parameter | ident
   Measure = "Measure" ident "(" ListOf<ident, ","> ")" MeasureMost? "."
   MeasureMost = "at" "most" integer
   Query = "Query" ident "(" ListOf<Parameter, ","> ")" "means" Predicate "."
   Verb = "Verb" ident "(" ListOf<Parameter, ","> ")" string "lowers" "to" Change "."
-  Parameter = ident ":" ident
   Entity = "Entity" ident ":" ident string MemberBinding? "."
   MemberBinding = "bound" "to" ident
   Initial = "Initially" Change "."
@@ -328,27 +330,6 @@ Kyr {
   // A query's number is given to it as a figure: speaking(actor, 3) (GOS-12).
   Call = ident "(" ListOf<argument, ","> ")"
   argument = term | digit+
-  term = variable | ident
-  variable = "?" ident
   comparator = ">=" | "<=" | "==" | "!=" | ">" | "<"
   exclusive = "exclusive"
-  expression = "(" expressionPart* ")"
-  expressionPart = expression | quoted | plain
-  quoted = "\"" (escaped | ~"\"" any)* "\"" -- double
-         | "'" (escaped | ~"'" any)* "'" -- single
-  escaped = "\\" any
-  plain = ~("(" | ")" | "\"" | "'") any
-  string = "\"" (escaped | ~("\"" | "\n" | "\r") any)* "\""
-  kwNot = "not" ~identPart
-  kwIf = "If" ~identPart
-  kwIn = "in" ~identPart
-  kwAnd = "and" ~identPart
-  kwOr = "or" ~identPart
-  kwTrue = "true" ~identPart
-  kwFalse = "false" ~identPart
-  identPart = letter | digit | "_" | "-"
-  ident = letter identPart*
-  integer = digit+
-  comment = "//" (~"\n" any)*
-  space += comment
 }

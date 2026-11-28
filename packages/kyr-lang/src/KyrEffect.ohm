@@ -1,4 +1,9 @@
-KyrAbilities <: Kyr {
+// Effect Kyr (the three Kyrs, base first: OR-2156): what an ability or an item's use does, a statement a sentence.
+// Its own forms (Defend, Apply, Remove, Drain, Revive, Flee, Summon, Travel, Cast), any verb a module or the setting
+// declares (Heal 1 health to ally: a VerbCall, its words resolved by the verbs installed), a condition, a save against
+// it and what saving does. It stands on KyrCore alone, its amounts Deem slots or whole numbers; Kyr (World) stands on
+// it, and names nothing of it yet (an item's `using` is still a string: OR-2231).
+KyrEffect <: KyrCore {
   Program = Statement+
   Statement = AbilityAction Save? Outcome* "."
   AbilityAction = Conditional | Defend | Apply | Remove | DrainLevel | Drain | Revive | Flee | Summon | Travel | Cast | VerbCall
