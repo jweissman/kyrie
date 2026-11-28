@@ -44,10 +44,12 @@ class Turn {
     return (await row.innerText()).replace(/\s+/g, ' ');
   }
   // The wall of rows the cold play met, counted as test/foreground-browser counts it: the visible acts drawn, the
-  // likenesses of who is here and a closed fold apart. At most four, the gold among them.
+  // likenesses of who is here and a closed fold apart, and Something else…, which turns the menu's page and does
+  // nothing (PlaceQuestion's place:more, under the four in the same list: OR-1490). At most four, the gold among them.
   static async drawn(page: Page): Promise<string[]> {
     return page.evaluate(() => [...document.querySelectorAll('[data-act]')]
-      .filter(e => (e as HTMLElement).offsetParent !== null && !e.closest('.portraits, details:not([open])'))
+      .filter(e => (e as HTMLElement).offsetParent !== null && !e.closest('.portraits, details:not([open])')
+        && !/^(place:more|focus:page:)/.test(e.getAttribute('data-act') ?? ''))
       .map(e => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 60)));
   }
 }
@@ -67,18 +69,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the act that matters, gold among th
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   for (const width of [1280, 390]) {
     const size = { width, height: width > 600 ? 800 : 844 };
-    it(`at ${width}: the pawl found in the gate-well, taking it gold in the four`, async () => {
+    // The windlass is the weir's walk gone on from the gate-well: one life for both (it had begun the weir twice).
+    it(`at ${width}: the pawl found in the gate-well, taking it gold in the four; then at the windlass with Gesk hired, winding the gate`, async () => {
       const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?world=iscoed' });
       await Turn.begin(page, 'weir', ilse);
       await Turn.play(page, turns.pawl!);
       expect(await Turn.gold(page)).toMatch(/pawl/i);
       expect((await Turn.drawn(page)).length).toBeLessThanOrEqual(4);
-      expect(errors).toEqual([]);
-    }, 300000);
-    it(`at ${width}: at the windlass with Gesk hired, winding the gate gold in the four`, async () => {
-      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?world=iscoed' });
-      await Turn.begin(page, 'weir', ilse);
-      await Turn.play(page, turns.wind!);
+      await Turn.play(page, turns.wind!.slice(turns.pawl!.length));
       expect(await Turn.gold(page)).toMatch(/wind the sea-gate shut/i);
       expect((await Turn.drawn(page)).length).toBeLessThanOrEqual(4);
       expect(errors).toEqual([]);
