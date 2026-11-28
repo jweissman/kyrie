@@ -10,7 +10,7 @@
 //   trend:    the live defects and the slice's P0/P1 at past revisions, so improvement is read off the record.
 //   next:     a candidate active queue: the slice's P0/P1 defects not queued, densest feature first.
 //   health:   the project health score, its evidence, moves and recorded trend.
-//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|health]
+//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|health [--no-record] [--shield=<file>]]
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -103,7 +103,14 @@ export class PlanningInstruments {
       // A person's reading unless the evidence is asked for (--sources), or the output is not a terminal (the nightly).
       const sources = args.includes('--sources') || !process.stdout.isTTY;
       const { Tui } = await import('./tui');
-      console.log((await HealthReport.run(!args.includes('--no-record'), sources, Tui.colour())).join('\n'));
+      console.log((await HealthReport.run(!args.includes('--no-record'), sources, Tui.colour())).join('
+'));
+      // The README's shield, from a snapshot of its own (the report's is the report's).
+      const shield = args.find(a => a.startsWith('--shield='))?.slice(9);
+      if (shield) {
+        const { HealthShield } = await import('./health/shield'), { HealthRead } = await import('./health/read');
+        HealthShield.write(shield, HealthRead.snapshot(new Date().toISOString().slice(0, 10)));
+      }
       return 0;
     }
     const rows = this.placed();

@@ -18,7 +18,14 @@ ratchet, and a point for each second past one that a new world takes to start (t
 0–100. The start is the experience gate's own measure, "a new life to its first frame" (scripts/quality/walk-timings.ts),
 never timed by the score: the nightly's quality job hands its reading over (`QUALITY_READINGS`), and elsewhere the
 CI baseline in scripts/quality/baseline.json, itself a night's reading, is read. No reading, no penalty, and the report
-says so. P0s are named as blockers above the score and excluded from the slice ratchet's score.
+says so.
+
+The README's health shield is a shields.io endpoint (`--shield=<file>`, scripts/health/shield.ts): the headline when
+verified, "unverified" when not (never the provisional number), with the start beside it, coloured by band (80 green,
+60 yellow, 40 orange, below red; grey unverified). The nightly's quality job writes it, and its `badge` job, the
+workflow's only writer and outside the funnel, force-pushes it as `health.json` to the `badges` branch, where the
+README reads it; a dispatched nightly pushes its own only with `shield: true`. The night's greenness never waits on
+the score. P0s are named as blockers above the score and excluded from the slice ratchet's score.
 Fewer than three independent rounds dated within
 21 UTC calendar days (today and the preceding 20) gives an unverified provisional score; with no rounds its
 provisional cold component is zero. A date-only record from 21 days ago is conservatively expired: its completion

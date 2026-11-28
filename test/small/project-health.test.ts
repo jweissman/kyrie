@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { HealthScoreModel, type HealthInput } from '../../scripts/health/score';
 import { HealthReport } from '../../scripts/health/report';
 import { HealthRead } from '../../scripts/health/read';
+import { HealthShield } from '../../scripts/health/shield';
 import type { ColdRound } from '../../scripts/health/cold-play';
 
 const round = (date: string, session: string, total: number): ColdRound => ({
@@ -116,6 +117,21 @@ describe('project health calculation', () => {
       if (was === undefined) { delete process.env.QUALITY_READINGS; } else { process.env.QUALITY_READINGS = was; }
       rmSync(root, { recursive: true });
     }
+  });
+  it('shields the headline only when it is verified, and says the start beside it', () => {
+    const snap = (data: HealthInput) => ({ date: data.date, sha: 'a'.repeat(40), sources: {},
+      historyReferences: { grace: '', yesterday: '' }, components: HealthScoreModel.compute(data) });
+    const data = input();
+    data.start = { ms: 5361, source: 'tonight' };
+    expect(HealthShield.of(snap(data))).toEqual({ schemaVersion: 1, label: 'health',
+      message: 'unverified · start 5.4 s: −4.4', color: 'lightgrey' });
+    data.rounds = [round('2026-11-27', 'a', 90), round('2026-11-26', 'b', 90), round('2026-11-25', 'c', 90)];
+    data.start = null;
+    const verified = snap(data);
+    expect(verified.components.verified).toBe(true);
+    expect(HealthShield.of(verified).message)
+      .toBe(`${HealthReport.number(verified.components.headline)} · start: no reading, no penalty`);
+    expect([verified.components.headline, HealthShield.of(verified).color]).toEqual([65, 'yellow']);
   });
   it('refuses to count one ratchet twice under different names', () => {
     const target = { id: 'a', name: 'First', path: 'example.json', field: 'count', why: 'zero' };
