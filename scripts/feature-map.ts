@@ -48,7 +48,11 @@ export class FeatureMap {
     const named = caps.find(c => (c.rows ?? []).includes((row as { id?: string }).id ?? ''));
     if (named) { return named; }
     const of = caps.filter(c => c.feature === row.feature), text = row.what.toLowerCase();
-    return of.find(c => (c.words ?? []).some(w => text.includes(w))) ?? of.find(c => c.default);
+    return of.find(c => (c.words ?? []).some(w => this.says(text, w))) ?? of.find(c => c.default);
+  }
+  // A word is matched where a word begins ("universit" for university), never inside another ("rain" in constraints).
+  static says(text: string, word: string): boolean {
+    return new RegExp(`(^|[^a-z])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(text);
   }
   // The architectural layers a feature's paths are in (AGENTS.md: Kyr the language; the runtime; the generic player;
   // the setting), read from where they are.
