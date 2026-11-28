@@ -1,0 +1,11 @@
+{ "id": "undercroft", "title": "Under the shrine", "source": "opening.kyr",
+  "rooms": [
+    { "id": "cellar", "name": "the undercroft under the shrine", "under": true, "unlit": true }
+  ],
+  "start": "cellar",
+  "binds": {
+    "shrine": { "region": "{s}_shrine", "type": "place" },
+    "keeper": { "region": "{s}_priest", "type": "group" },
+    "passage": { "region": "{deep.in}", "type": "place" },
+    "forecourt": { "region": "{deep.mouth}", "type": "place" }
+  } }

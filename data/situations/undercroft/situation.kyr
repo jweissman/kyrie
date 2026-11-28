@@ -1,0 +1,150 @@
+Module undercroft "Shut in under the shrine" {
+  Description "A storm has brought the roof of the shrine down across the trapdoor of its undercroft, and the company is shut in below in the dark. Five things are down there with it: a rat, a coin, words scratched on the wall, the trapdoor and the shrine's broken orrery. The way out is the old way through the far wall, into the barrow where the orrery's missing gear lies.".
+  Entity party: group "Your company".
+  Place cellar "the undercroft" is room.
+  Place above "the shrine" is room.
+  Place deep "the barrow" is room.
+  Place further "further in" is room.
+  Entity keeper: group "the keeper".
+  Entity fellow: group "your fellow".
+
+  // What it is, in the order a life meets it (the owner, 28 November: "you begin in the dark … the world takes shape";
+  // doc/design/direction-2026-11-28-openings.md): the dark, heard and felt; then by a light, five things in one low
+  // room, one for each promise: the rat (to fight), the coin (to take), the words on the wall (to read), the trapdoor
+  // (the way out) and the orrery (strange); the fellow beside you; the way through the far wall, into the barrow;
+  // and the chain: a fight there pays and gives the gear's mark, the mark makes the undertaking, and the gear set back
+  // in the orrery is a wonder that teaches the stars and shows what is coming back among them.
+  Situation shut_in "Shut in under the shrine" at cellar {
+    Incident dark "the dark the storm left you in: a light made" of party resolved when not benighted(party).
+    Incident rat "a rat in the dark, by the far wall" of rat resolved when not able(rat) or routed(rat) or yielded(party, rat).
+    Incident coin "an offering-coin fallen through the boards" of coin resolved when not at(coin, cellar).
+    Incident words "words scratched in the whitewash" of words resolved when state(words, read).
+    Incident orrery "the broken orrery, faintly lit" of orrery resolved when state(orrery, turning).
+    Core trapdoor "the trapdoor, pinned from above: the way out" of trapdoor resolved when been(party, deep) or state(trapdoor, open).
+    Turn "the far wall opens on the old way" when archFound(party).
+    Done when been(party, deep).
+  }
+
+  // What the tables draw by the country: what lives down here, what is left to eat, the instrument and its gear, and
+  // what the rings show coming back.
+  Entity storm: fact "the storm".
+  Entity mark: fact "the sun".
+  Entity star: fact "the Wandering Star".
+
+  // ── The dark: heard and felt, a light made by touch ───────────────────────────────────────────────────────────────
+  Observe dark_heard at cellar as sound when benighted(party) "Overhead {storm} drums on the boards, and close by in the black {fellow} breathes fast while {rat} scratches along the floor.".
+  Action feel_lamp(actor: group, site: place) "Feel along the wall for the lamp" {
+    Description "A hand on the cold wall, feeling for the niche where the shrine's lamp is kept.".
+    Requires able(actor) and at(actor, cellar) and at(actor, site) and unlit(cellar) and benighted(actor).
+    Time 2 minutes.
+    On success { Retract unlit(cellar). }
+    Result "Cold stone, a ledge, a lamp with oil still in it. The flint is on the ledge beside it. On the third strike the wick takes.".
+  }
+  // A light brought, the shrine's lamp on its ledge is lit from it, and the undercroft stays lit.
+  Rule lamp_lit when at(party, cellar) and not benighted(party) and unlit(cellar) says "The shrine's lamp stands on a ledge by the steps. You light it from yours." { Retract unlit(cellar). }
+  Observe cellar_lit at cellar when not benighted(party) "A low vault of whitewashed stone, stacked with what the shrine keeps out of sight: broken benches and oil jars.".
+
+  // ── The rat (to fight): fat on the offerings, it comes and goes by a hole in the far wall ───────────────────────────
+  Person rat "a rat" nowhere {
+    Arrives at cellar when not benighted(party).
+    Role "a rat as long as your forearm, fat on the shrine's offerings". Species rat. Numbers 1. Level 1. Temperament wary. Lair cellar.
+    Warns "By the far wall a rat sits up in the light and does not run. It is as long as your forearm.".
+    Comes "The rat comes at your ankles.".
+    Pleads "The rat breaks off and runs for the far wall.".
+  }
+  Initially Set encounterXp(rat) to 10.
+  // The arch found (archFound): what the aims read, so that none names the fact that shows the way, nor the way itself
+  // before it is found.
+  // Found by the rat's going, by the words read, or by searching: whichever way, the arch behind the benches.
+  Discovery way_found "The old way through the far wall" {
+    Found by searching cellar "Behind the stacked benches at the far end there is an old arch, bricked up long ago, its bricks fallen in at the foot. Cold air comes through.".
+  }
+  Relation archFound(group).
+  Rule arch_found when knows(party, way_found) and not archFound(party) { Assert archFound(party). }
+  Event rat_gone at cellar when (not able(rat) or routed(rat)) and not archFound(party) "Low on the far wall, where the rat came from, bricks have fallen out of an old arch. Cold air breathes out of the hole, and the smell of earth." teaches way_found.
+
+  // ── The coin (to take): an offering fallen through the boards from the dish above ───────────────────────────────
+  Kind offering_kind "an offering-coin" like steel_coin worth 2 described "A silver coin with the shrine's sun struck on it, fallen through the boards from the offering-dish above.".
+  Item coin "an offering-coin" is offering_kind at cellar.
+  Observe coin_lies near coin of coin when at(coin, cellar) and not benighted(party) "On the bottom step a silver coin lies where it fell through the boards from the offering-dish above.".
+
+  // ── The words (to read): whoever was shut in here before went out the way the rat goes ──────────────────────────────
+  Thing words "the words scratched on the wall" at cellar {
+    State unread "Words are scratched into the whitewash by the steps, small and careful, with a tally of days beside them.".
+    State read "Scratched into the whitewash by the steps: THE ROOF CAME DOWN IN THE GALE. THE RATS GO THROUGH THE OLD ARCH. SO DID I.".
+    Change read "Read the words scratched on the wall" from unread to read.
+  }
+  Rule words_tell when state(words, read) and not archFound(party) says "Behind the stacked benches at the far end, the arch they speak of is there: bricked up long ago, its bricks fallen in at the foot, cold air coming through." teaches way_found { }
+
+  // ── The trapdoor (the way out): pinned by the roof the storm brought down ────────────────────────────────────────
+  Thing trapdoor "the trapdoor" at cellar {
+    State closed_down "Stone steps go up to the trapdoor you came down by. The storm is loud behind it.".
+    State pinned "The trapdoor lifts a finger's width and no more: the roof is down across it above. Rain comes through the crack.".
+    State open "The trapdoor stands open at the top of the steps.".
+    Change heave "Put your shoulder to the trapdoor" from closed_down to pinned.
+  }
+  Passage hatch "the steps up through the trapdoor" is passage between cellar and above opening when state(trapdoor, open) "The trapdoor will not lift: the roof is down across it above.".
+  // From above, once the company has come round: the fallen beam levered off it.
+  Relation keeperMet(group).
+  Event keeper_sees at above when gotOut(party) and not keeperMet(party) "{keeper} straightens from the roof-beam the storm brought down across the trapdoor. 'You came round by the old way?' A long look. 'Nobody has been through there in my time.'" then {
+    Assert keeperMet(party). }
+  Thing beam "the fallen roof-beam" at above {
+    State down "A roof-beam the storm brought down lies across the floor, over the trapdoor to the undercroft.".
+    State shifted "The fallen roof-beam lies pushed aside, clear of the trapdoor.".
+    Change shift "Lever the fallen roof-beam off the trapdoor" from down to shifted when gotOut(party).
+  }
+  Rule beam_shifted when state(beam, shifted) and not state(trapdoor, open) { Assert state(trapdoor, open). }
+
+  // ── The orrery (strange): the shrine's, broken, its missing gear carried off by the rats ─────────────────────────────
+  Entity astronomy: capability "Astronomy".
+  Kind gear_kind "a brass gear" like bronze_bearing worth 0 weighing 1 described "A brass wheel the size of your palm, its teeth worn bright, one broken short. A sun is stamped at its hub.".
+  Thing orrery "the shrine's orrery" at cellar {
+    Marvel.
+    State covered "Against the far end stands a shape the height of a child under a sheet. A faint light shows through the cloth, and nothing down here gives it.".
+    State broken "Under the sheet stands the shrine's orrery: brass rings within rings, the height of a child, stopped. Where one wheel should drive the rest there is a gap. A faint light lies on the brass, and nothing down here gives it.".
+    State turning "The orrery turns of itself, ring within ring, its little moons crossing one another too slowly to follow.".
+    Change bare "Draw the sheet off the faint light" from covered to broken.
+    Change mend "Set the brass gear in the orrery's gap" from broken to turning needing gear_kind consuming gear_kind.
+    Change fit "Set the brass gear in the orrery's gap" from covered to turning needing gear_kind consuming gear_kind.
+    Wonder technological rare for aesthetic, scientific "Where the sheet hangs short, brass shows: rings within rings, the height of a child. A faint light lies on them, and nothing down here gives it.".
+  }
+  Observe star_shown at cellar of orrery as reading when state(orrery, turning) "On the outermost ring one light keeps no ring's time: {star}. By the count of the rings it is coming back, and soon." teaches star.
+  Rule orrery_teaches when state(orrery, turning) and not granted(party, astronomy) says "The gear seats with a click. One ring takes up another's motion, then the next, and the faint light gathers on the rings until the vault is full of slow stars: the sky as it stands tonight, above the storm. When it is done you can keep the count without the rings: the signs in their order, the month's sky." {
+    Assert granted(party, astronomy).
+  }
+  Milestone m_turning "set the shrine's orrery turning again" worth 150 when state(orrery, turning).
+
+  // ── The fellow: in the dark with you, and out with you ──────────────────────────────────────────────────────────
+  // Heard in the dark, seen by the light: whoever is shut in with you is not drawn until the light shows them.
+  Initially Assert willing(fellow, party).
+  Relation fellowSeen(group).
+  Rule fellow_lit when not benighted(party) and not fellowSeen(party) { Assert fellowSeen(party). Assert at(fellow, cellar). }
+  Observe companion_seen near fellow of fellow when not benighted(party) and not travelsWith(fellow, party) "{fellow} is pressed against the wall at the foot of the steps, white in the lamplight.".
+
+  // ── The barrow: the old way, a fight that pays, and the gear's mark ──────────────────────────────────────────────────
+  Passage oldway "the old way through the far wall" is passage between cellar and deep hidden until way_found taking 10 minutes.
+  Person brood "the old buck rat" at deep {
+    Role "the biggest of the rats that come and go by the old way, as big as a cat, keeping their nest". Species rat. Numbers 1. Level 1. Temperament territorial. Lair deep.
+    Warns "Where the old way comes out, a buck rat as big as a cat stands up over a nest of rags and bones and does not give ground.".
+    Comes "The old rat comes at you.".
+    Pleads "The old rat breaks off and is gone into the dark.".
+  }
+  Initially Set encounterXp(brood) to 20.
+  Entity gear_mark: fact "The gear's mark".
+  Event nest_turned at deep when (not able(brood) or routed(brood)) and not knows(party, gear_mark) "In the rats' nest, among rags and the shrine's stolen offerings, lie a few coins and a brass tooth broken from a gear, a sun stamped on it. The rats' runs go on from here, toward the way into the deep." teaches gear_mark then {
+    Increase quantity(party, gold) by 5. }
+  Item gear "the orrery's brass gear" is gear_kind at further hidden until gear_mark.
+  Observe gear_lies near gear of gear when at(gear, further) "In the rats' runs lies a brass wheel the size of your palm, a sun stamped at its hub.".
+
+  // ── What the company is after ────────────────────────────────────────────────────────────────────────────────────
+  Relation gotOut(group).
+  Rule got_out when been(party, deep) and not gotOut(party) { Assert gotOut(party). }
+  Objective shut_in_out when not benighted(party) and not travelsWith(fellow, party) and not archFound(party) and not gotOut(party) toward fellow, cellar "{fellow} is shut in down here with you. Keep together, and find the way out.".
+  Objective shut_in_way when travelsWith(fellow, party) and state(trapdoor, closed_down) and not archFound(party) and not gotOut(party) toward trapdoor "Get out of the undercroft: the steps go up to the trapdoor.".
+  Objective shut_in_rats when state(trapdoor, pinned) and not archFound(party) and not gotOut(party) "The trapdoor is pinned from above. The rats get in and out of here somehow: find the way they go.".
+  Objective shut_in_arch when archFound(party) and not gotOut(party) toward deep "Go out by the old way through the far wall, the way the rats go.".
+  Objective shut_in_nest when gotOut(party) and not knows(party, gear_mark) and not state(orrery, turning) toward brood "The rats nest where the old way comes out. Whatever they carried off from the shrine is in their nest.".
+  Objective shut_in_gear when knows(party, gear_mark) and not state(orrery, turning) and not carries(party, gear) toward further "The brass tooth is from the orrery's missing gear: find the rest of it, where the rats' runs go.".
+  Objective shut_in_home when carries(party, gear) and not state(orrery, turning) toward orrery "Bring the brass gear back to the orrery in the undercroft.".
+  Goal state(orrery, turning).
+}
