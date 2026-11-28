@@ -801,7 +801,7 @@
     "faithful": 718,
     "adapted": 432,
     "represented": 4,
-    "kyr": 643,
+    "kyr": 645,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -814,7 +814,7 @@
       "faithful": 6,
       "adapted": 9,
       "represented": 0,
-      "kyr": 5,
+      "kyr": 7,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -1313,6 +1313,20 @@
   {
    "id": "ancestry:fishfolk",
    "title": "Fishfolk",
+   "status": "kyr",
+   "book": "phb",
+   "section": "ancestries"
+  },
+  {
+   "id": "ancestry:kobold",
+   "title": "Kobold",
+   "status": "kyr",
+   "book": "phb",
+   "section": "ancestries"
+  },
+  {
+   "id": "ancestry:troll",
+   "title": "Troll",
    "status": "kyr",
    "book": "phb",
    "section": "ancestries"

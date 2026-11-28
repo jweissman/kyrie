@@ -107,20 +107,20 @@ Enduring: +2 hit points each level.
 *Faithful · not chosen by players* · `ancestry:goblin`
 
 - STR −2 · DEX +2 · CON −1 · INT +1 · WIS −1 · CHA −2
-- Build: Three feet or a little more, thin and quick.
+- Build: Three feet or a little more, thin and slight.
 - Ages: Grown at eight; old at sixty.
 - Callings: Thief, Ranger, Commoner
 - Born with: Humanoid Traits
 
 +1 against charms, +1 against fear.
 
-> A small, sharp-featured person of the river warrens.
+> A small, sharp-fanged person of the dark places, dangerous in numbers.
 
-> **How they look.** Grey-green or ochre skin, a sharp nose, wide ears that turn toward a sound, and small bright eyes.
+> **How they look.** Among the smallest of the humanoids: a flat face, a broad nose, pointed ears and a wide mouth with small, sharp fangs. The forehead slopes back. The eyes are dull and glazed, sometimes red or yellow. Their clothing is drab.
 
-> **Where they live.** Goblins are counted by the burrow, not the head: a warren on a river bank may hold two hundred, and every village downriver of one knows it.
+> **Where they live.** Goblins are counted by the warren, not the head. A warren in a cave or a ruined keep may hold two hundred, and twice that by the next season if it is left alone.
 
-> **How they live.** Goblins live in warrens along the river banks, many to a burrow, under whoever is loudest that season. They scavenge, trade and steal, and are paid to do the work nobody else will. Townsfolk keep them at the edge of things and blame them for what goes missing, often rightly.
+> **How they live.** Goblins are more than a nuisance to most, and always underfoot. Their strength is their numbers: they breed fast, and a goblin brood left unchecked can lay waste a settled country in weeks. Small and weak, they are the runts of the monster world, picked on by their own larger kin. They work for anyone at any time, beside hobgoblins, orcs, ogres and even trolls, and evil humans hire them as well. Goblins come cheap, being so many, and a small band led by a clever strategist is lethal. They do not believe in fair fights. They are not above ambushes, overwhelming odds or dirty tricks, nor whatever else they or their leaders can devise. They ride wargs. They make their homes wherever they can: dark caves, dungeons, ruined keeps, sewers. Their god bids them grow in number. They speak Goblin, and the cleverer know Common as well.
 
 ### Gnoll
 
@@ -138,13 +138,13 @@ Enduring: +2 hit points each level.
 
 +10 against death, resists 10% of necrotic.
 
-> A hyena-featured person, strong and enduring; some join raiding packs along the dry hills and woods.
+> A hyena-featured person of the plains' edge, strong and enduring, who hunts in packs.
 
 > **How they look.** A spotted coat, long muzzle, rounded ears and a stiff mane, marked differently in every person.
 
 > **Where they live.** A household is a few families; a band on the move may be thirty. Gnolls range the dry hills and the edges of the woods, and a band that dens near a town is soon known to the whole country.
 
-> **How they live.** Gnolls live in households and travelling bands. Some keep animals, work the roads or hire out their strength; others raid in packs under the strongest, taking herds, stores and travellers. A pack that finds old workings or a barrow near a town may make its den there until driven off.
+> **How they live.** Gnolls are a laughing people of the plains' edge. They live in clans ruled by their mothers, which hunt as one and eat what others leave. Other peoples fear them and need them: in Menagerie Ecumenon they are the butchers, the guards and the gravediggers. A gnoll's laugh means nothing about joy, and a stranger who hears it should count the pack. Some clans raid under the strongest, taking herds, stores and travellers. A pack that finds old workings or a barrow near a town may make its den there until driven off.
 
 ### Glimmerkin
 
@@ -182,13 +182,13 @@ Enduring: +2 hit points each level.
 
 2 harder to hit, +2 evasion.
 
-> A small, nimble person of the pastoral country.
+> A small, lucky person of the low plains.
 
 > **How they look.** Curly brown hair, ruddy cheeks, and broad bare feet that seldom need boots. They dress well when they can, and eat often.
 
 > **Where they live.** Halflings live in villages of forty or fifty households in the pastoral country, and as a few families among the dykers, the field-folk and the well-towns. A halfling village is never more than a day from the next.
 
-> **How they live.** Halflings live in the pastoral country, in villages of low houses dug half into the hillside, with gardens, orchards and long tables. Their mayors are elected and change often. They are hospitable, curious about other folk's business, and wary of anything that might spoil a harvest.
+> **How they live.** Halflings are the most comfortable people in the land, and they mean to stay that way. They farm the low plains in snug villages and keep six meals a day. Their memories are long for who brought what to whose wedding. They count adventure a kind of bad weather. Yet in every generation one of them goes off, and comes back with a story nobody believes. They are lucky beyond reason and quiet on their feet, hard to see when they would rather not be seen. They make excellent cooks, innkeepers and burglars, often all three.
 
 *Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 halfling, its lightfoot: +2 Dexterity, +1 Charisma (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
@@ -211,9 +211,9 @@ Enduring: +2 hit points each level.
 
 > **How they look.** Brown or tan skin, a large nose and quick hands, and hair that goes white early and stands up as it likes.
 
-> **Where they live.** There is no gnome country. A workshop is one family and its apprentices, a dozen souls, in a human town or beside a dwarf hold; a large town may have three.
+> **Where they live.** A burrow is one family and its apprentices, a dozen souls, in the rocky hills or beside a dwarf hold. Some keep a workshop in a human town instead; a large town may have three.
 
-> **How they live.** Gnomes live among others: in the corners of human towns, near the dwarf holds, wherever there is metal to work and a problem to solve. A gnome workshop is a family, and an apprentice is a child of the house. They love a clever trick, and tell the same jokes for a hundred years.
+> **How they live.** Gnomes are tinkers, and tellers of jokes that take a week to land. They live in burrows in rocky hills, around a forge that is banked every night and never let go out. They love gems, clockwork, small illusions and long pranks. Their curiosity outruns their caution, which is why so many gnome inventions are named after their inventors' widows. They are generous, but they keep score in favours. The kobolds hate them above all living things, and the feud is older than either people remembers.
 
 *Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 gnome, its rock gnome: +2 Intelligence, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
@@ -316,7 +316,7 @@ Jack of All Trades: +1 to searching.
 
 > **Where they live.** There are no catfolk towns. A band is two or three families, a dozen or twenty souls, ranging the forest edges and the caravan roads: in the woods they hunt beside elves, in the desert they travel with human caravans. Most towns see a band twice a year, at the fur markets.
 
-> **How they live.** Catfolk live in small roving bands that hunt the forest edges and the open country, and come into towns to trade furs and hire out as scouts. Each band follows whoever finds it the most food. They value a good story and a good kill alike, and are restless under a roof.
+> **How they live.** Catfolk are curious, proud and restless. They are hunters who sleep half the day, and they grow bored of whatever they have already won. Most rove in small bands that hunt the open country and the forest edges, and come into towns to trade furs and hire out as scouts. The rest keep the largest and loudest quarter of Menagerie Ecumenon, the great city of the plains. They gamble on everything and keep their oaths by the moon: a promise made at the full is kept, and one made at the dark is a game.
 
 > **How they are seen.** Townsfolk count the spoons when a band comes in, and hire its scouts anyway. A catfolk scout who keeps a promise is talked of for years, as if it were rare. It is not.
 
@@ -394,7 +394,7 @@ Keen Senses: +4 to searching.
 
 > **Where they live.** An eyrie is a few families on one crag, forty souls at most, and the next eyrie may be three days' flight off. Birdfolk keep to the mountains and the windward heights of the frost country, often above a dwarf hold or a herders' pasture they trade with.
 
-> **How they live.** Birdfolk live in eyries on the cliffs and high crags, in flocks of a few families. They range far for food and news, and know the lie of the land better than anyone. Ground-dwellers seem slow and heavy to them, and their towns airless.
+> **How they live.** Birdfolk are map-makers and messengers of the high places. They keep eyries on the cliffs and high crags, a few families to a flock. They see farther than anyone and stay nowhere long. Their ward in Menagerie Ecumenon is a rookery tower, and its trade is news, sold by the word and dearer if it is true. Ground-dwellers seem slow and heavy to them, and their towns airless.
 
 > **How they are seen.** Herders pay them for news of weather and wolves. Townsfolk find them strange to look at and stranger to house: a birdfolk guest will not sleep under a low roof.
 
@@ -424,9 +424,9 @@ Faerie Charm: what they cast lasts 1 turn longer.
 
 > **How they look.** Too fair, or too strange, to be taken for anyone else for long. Something about them is always the colour of the season.
 
-> **Where they live.** The fae have never been counted. Their courts keep the deepest of the old woods, and the ones met on the road are met one at a time.
+> **Where they live.** The fae have never been counted. Their courts keep the high places and the deepest of the old woods, and the ones met on the road are met one at a time.
 
-> **How they live.** The fae keep courts in the deep woods, where the seasons turn as they please. Their rule is old, strange and bound by promises. A fae who walks among mortals does so out of curiosity, exile or a bargain, and keeps the letter of every word given.
+> **How they live.** The fae keep their courts in the high places and the deepest woods, and they wake with the year. They sleep through the winter and come out at the thaw, hungry for games and bargains. They cannot lie, and they never tell the truth plainly. A bargain with the fae binds both sides absolutely, and they will read its letter. Iron burns them, and a true name gives power over them. They love music, riddles, mortal food and the children of others. They are not evil, but they are not kind. Every gift they give has its cost.
 
 ### Minotaur
 
@@ -450,7 +450,7 @@ Enduring: +2 hit points each level.
 
 > **Where they live.** A minotaur keeps one way, alone or with one other, and the next keeper may be a country away. They are fewer than any people a traveller is likely to meet.
 
-> **How they live.** Minotaurs live alone or in pairs, each keeping one difficult way: a maze, a ford or a mill-race. A keeper takes a toll and keeps the way open in return. They count debts carefully and do not forget them.
+> **How they live.** Minotaurs are keepers of difficult ways. They build mazes as other peoples build temples, and they guard whatever lies at the centre. A keeper lives alone or with one other, keeping a maze, a ford or a mill-race, and takes a toll for keeping the way open. Slow to anger and terrible in it, they keep their oaths past death. Their ward in Menagerie Ecumenon is a labyrinth no one else may map.
 
 *Adapted: Kyr's keepers of difficult ways, met in the long campaign's hall of angles. The SRD minotaur's +8 Strength, +4 Constitution, -4 Intelligence and -2 Charisma, halved to this scale; its charge is the warrior's. A people rather than a catalogued monster until a minotaur is painted (every monster is painted by its own picture). Not a player ancestry.*
 
@@ -528,9 +528,55 @@ Keen Senses: +4 to searching.
 
 > **Where they live.** A band is twenty to forty, along a warm coast, and is gone from it by the next season.
 
-> **How they live.** Fishfolk wander the warm coastal waters in bands, hunting fish and gathering crustaceans. They build nothing that will not move with them. A band follows the shoals and the season, and keeps its own counsel. Fishers count fishfolk rivals for the same shoals. Few have heard one speak.
+> **How they live.** Fishfolk are nomads of the warm coasts: taciturn and clannish, hunting the shoals and gone by the next season. A band builds nothing that will not move with it. The ones who stay in Menagerie Ecumenon keep its cisterns, and they know every drain under the city. Fishers count fishfolk rivals for the same shoals. Few have heard one speak.
 
 *Adapted: The SRD locathah's +2 Dexterity, +2 Intelligence and +2 Wisdom, halved to this scale; the bestiary's Locatah made a people. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
+### Kobold
+
+*Kyr · not chosen by players* · `ancestry:kobold`
+
+- STR −2 · DEX +1 · CON −1 · INT 0 · WIS 0 · CHA 0
+- Build: About eight hands tall, light and wiry.
+- Ages: Grown at six; old at a hundred and twenty.
+- Callings: Warrior, Thief, Ranger, Commoner
+- Born with: Humanoid Traits, Tinker
+
++1 against charms, +1 against fear.
+
+> A small, cowardly reptile person of the dark places, cruel and a maker of traps.
+
+> **How they look.** A scaly hide from brown to black, and a rat's tail that cannot grasp.
+
+> **Where they live.** A warren is fifty to a few hundred, in a place easily defended: a deep cave under the desert, a cavern or an overgrown wood. Its mines run farther than its numbers need.
+
+> **How they live.** Kobolds are cowardly, with a name for unimaginable cruelty. Most peoples count them foul beasts, owed little thought and no respect. Be wary of them all the same, for all their size: they hate every living thing, and they take an exceptional pleasure in hurting and tormenting gnomes and sprites. They revel in spite and trickery. They are excellent trapmakers, and spend much of their time fortifying their homes. Ambushes and long odds are popular among them too. Vindictive and embittered, they have few allies, and have trouble getting along even with one another. Their mines are of surprising scale and shockingly chaotic. A kobold mine suffers collapse after collapse, each patiently mined around.
+
+*Adapted: The SRD kobold's -4 Strength, +2 Dexterity and -2 Constitution, halved to this scale; its trapmaking is the inventive lineage. Not a player ancestry. Its homeland is the desert, its own the Sand kobolds (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+
+### Troll
+
+*Kyr · not chosen by players* · `ancestry:troll`
+
+- STR +6 · DEX +2 · CON +6 · INT −2 · WIS −1 · CHA −2
+- Build: Nine feet tall, long-armed and lean.
+- Ages: Grown at forty; the oldest are older than the bridges they keep.
+- Callings: Warrior, Commoner
+- Born with: Humanoid Traits, Enduring, Rises Again
+
++1 against charms, +1 against fear.
+
+Enduring: +2 hit points each level.
+
+> A tall, rubbery person of the cold woods, always hungry and hard to kill.
+
+> **How they look.** Tall and rubbery, grey-green and long in the arm, with a nose like a root.
+
+> **Where they live.** One troll to a crossing, or a pair, and seldom another within a day. They keep the cold woods and the rivers that freeze through them.
+
+> **How they live.** Trolls are hunger given a body. A troll lives alone or with one mate under a bridge, in a fen or in the cold woods. It claims a crossing as its own and takes its toll in meat. Trolls heal from almost any wound but fire and acid, and they know it. They are not clever, but they are patient and they keep grudges: a troll will wait at a ford all winter for the one who cheated it. They fear fire above everything and hate the smell of smoke. In frost they are at their strongest, for a frozen river is a troll's road. Old trolls grow stony and slow, and the hill folk say some of them become hills. Travellers pay the toll or go a long way round.
+
+*Adapted: The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
 ## Callings
 

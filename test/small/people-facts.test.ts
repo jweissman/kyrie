@@ -16,8 +16,9 @@ describe('the encyclopedia\'s peoples and callings', () => {
       expect(e.abilities).toBeDefined();
       expect(StatBlock.html(e, x => x)).toContain('<b>STR</b>');
       // These peoples can appear in the deeper world without being settled in the towns' regional mix; the ogre,
-      // merfolk and fishfolk are catalogued before they are placed (doc/design/direction-2026-11-28-peoples.md).
-      const unsettled = ['goblin', 'glimmerkin', 'gnoll', 'minotaur', 'ogre', 'merfolk', 'fishfolk'];
+      // merfolk, fishfolk, kobold and troll are catalogued before they are placed
+      // (doc/design/direction-2026-11-28-peoples.md).
+      const unsettled = ['goblin', 'glimmerkin', 'gnoll', 'minotaur', 'ogre', 'merfolk', 'fishfolk', 'kobold', 'troll'];
       expect([e.id, facts.has('Folk of') || facts.has('Lives among others in')
         || unsettled.includes(e.id.replace('ancestry:', ''))]).toEqual([e.id, true]);
       // Its description, and under their heads how it looks, where it lives and how it lives together (OR-1801); a
