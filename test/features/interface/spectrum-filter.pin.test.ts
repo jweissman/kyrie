@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'bun:test';
+import { ZxFilter, type ZxScreen } from '../../../web/reader/spectrum/zx-filter';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's painting filter (the
+// owner, 28 and 29 November, OR-2222: "rendered the paintings but in zx spectrum colors and resolution; hopefully a
+// cheap filter just at the browser level"): a known 256×192 image gives the attribute cells it should, each 8×8 cell
+// one ink and one paper of one brightness with every pixel one of the two; the 2×2 dither mixes a cell's two colours;
+// the pre-pass lets a cool region of a warm painting reach blue; and a screen is filtered in a few milliseconds.
+class Known {
+  static readonly w = ZxFilter.width;
+  // An image of one colour, with some cells painted otherwise.
+  static image(fill: [number, number, number], paint: (x: number, y: number) => [number, number, number] | undefined) {
+    const data = new Uint8ClampedArray(Known.w * ZxFilter.height * 4);
+    for (let y = 0; y < ZxFilter.height; y++) {
+      for (let x = 0; x < Known.w; x++) {
+        const [r, g, b] = paint(x, y) ?? fill, i = (y * Known.w + x) * 4;
+        data[i] = r; data[i + 1] = g; data[i + 2] = b; data[i + 3] = 255;
+      }
+    }
+    return data;
+  }
+  static cell(screen: ZxScreen, cx: number, cy: number) { return screen.cells[cy * 32 + cx]!; }
+  static pixels(screen: ZxScreen, cx: number, cy: number): number[][] {
+    return Array.from({ length: 8 }, (_, y) => Array.from({ length: 8 }, (_, x) =>
+      screen.pixels[(cy * 8 + y) * Known.w + cx * 8 + x]!));
+  }
+}
+
+describe('Interface › The Spectrum\'s painting filter', () => {
+  it('gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two', () => {
+    // Cell (0, 0) the Spectrum's red; cell (1, 0) BRIGHT white at its left half and BRIGHT blue at its right; cell
+    // (2, 0) a middle grey; the rest black.
+    const image = Known.image([0, 0, 0], (x, y) => y >= 8 ? undefined : x < 8 ? [215, 0, 0]
+      : x < 12 ? [255, 255, 255] : x < 16 ? [0, 0, 255] : x < 24 ? [128, 128, 128] : undefined);
+    const screen = ZxFilter.screen(image, { lift: false });
+    expect(screen.cells).toHaveLength(32 * 24);
+    expect(Known.cell(screen, 0, 0)).toEqual({ ink: 2, paper: 0, bright: false });
+    expect(Known.pixels(screen, 0, 0).flat().every(p => p === 2)).toBe(true);
+    expect(Known.cell(screen, 1, 0)).toEqual({ ink: 7, paper: 1, bright: true });
+    expect(Known.pixels(screen, 1, 0)[0]).toEqual([7, 7, 7, 7, 1, 1, 1, 1]);
+    // A cell of black alone keeps black as its paper.
+    expect(Known.cell(screen, 5, 5).paper).toBe(0);
+    expect(Known.pixels(screen, 5, 5).flat().every(p => p === 0)).toBe(true);
+    // Every pixel is its cell's ink or paper: the attribute clash.
+    for (let cy = 0; cy < 24; cy++) {
+      for (let cx = 0; cx < 32; cx++) {
+        const c = Known.cell(screen, cx, cy);
+        expect(Known.pixels(screen, cx, cy).flat().every(p => p === c.ink || p === c.paper)).toBe(true);
+      }
+    }
+    // And the RGBA drawn is the Spectrum's colours at the cell's brightness.
+    const rgba = ZxFilter.rgba(screen);
+    const at = (x: number, y: number) => [...rgba.slice((y * Known.w + x) * 4).slice(0, 4)];
+    expect(at(0, 0)).toEqual([215, 0, 0, 255]);
+    expect(at(8, 0)).toEqual([255, 255, 255, 255]);
+    expect(at(12, 0)).toEqual([0, 0, 255, 255]);
+  });
+  it('mixes a cell\'s two colours by the 2×2 dither, the nearer of them flat', () => {
+    const image = Known.image([128, 128, 128], () => undefined);
+    const dithered = ZxFilter.screen(image, { lift: false });
+    const flat = ZxFilter.screen(image, { lift: false, dither: false });
+    expect(Known.cell(dithered, 4, 4)).toEqual({ ink: 7, paper: 0, bright: false });
+    // 128 of 215 is 0.6 of the way from black to white: two of each four pixels white, on the diagonal.
+    expect(Known.pixels(dithered, 4, 4).slice(0, 2).map(r => r.slice(0, 4))).toEqual([[7, 0, 7, 0], [0, 7, 0, 7]]);
+    expect(Known.pixels(flat, 4, 4).flat().every(p => p === 7)).toBe(true);
+  });
+  it('lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white', () => {
+    // A warm brown over a dark slate, as the paintings' cast has it.
+    const image = Known.image([170, 110, 60], (_, y) => y >= 96 ? [60, 75, 100] : undefined);
+    const blue = (s: ZxScreen) => s.cells.slice(12 * 32).filter(c => [c.ink, c.paper].includes(1)).length;
+    expect(blue(ZxFilter.screen(image))).toBe(12 * 32);
+    expect(blue(ZxFilter.screen(image, { lift: false }))).toBe(0);
+  });
+  it('filters a screen in a few milliseconds once warm', () => {
+    const noise = Known.image([0, 0, 0], (x, y) => [(x * 37 + y * 11) % 256, (x * 13 + y * 29) % 256,
+      (x * 7 + y * 41) % 256]);
+    for (let i = 0; i < 5; i++) { ZxFilter.screen(noise); }
+    const times = Array.from({ length: 9 }, () => {
+      const t = performance.now();
+      ZxFilter.screen(noise);
+      return performance.now() - t;
+    });
+    expect(times.sort((a, b) => a - b)[4]!).toBeLessThan(40);
+  });
+});
