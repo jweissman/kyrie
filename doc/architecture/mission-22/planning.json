@@ -275,30 +275,50 @@
   },
   "blockers": [
    {
-    "id": "OR-1975",
-    "owner": "touch-1128 (builder)",
-    "accept": "on every consequential creation page a tap opens and reads, a long press commits (an engine hint, alike for touch, mouse and key), what was chosen reviewable before the life begins; specs and contact sheets at 1280 and 390"
-   },
-   {
-    "id": "OR-1973",
-    "owner": "touch-1128 (builder)",
-    "accept": "each ancestry card says what it gives in play first, its people beside it, from the source the rules read; held by a spec over every ancestry offered"
-   },
-   {
     "id": "OR-23",
     "owner": "lead (horizons stage 1, then 2)",
     "accept": "from Play to the opening's first act in 1.5 s; the start's composing and drawing deferred by the horizons plan (doc/architecture/mission-22-beta/horizons-plan.md)"
+   },
+   {
+    "id": "FH-07",
+    "owner": "burn-1128 (builder)",
+    "accept": "re-checked on main and closed on a pin, or split"
+   },
+   {
+    "id": "AP-07",
+    "owner": "burn-1128 (builder)",
+    "accept": "re-checked on main after the one-menu work; closed on a pin, or split"
+   },
+   {
+    "id": "CL-31",
+    "owner": "burn-1128 (builder)",
+    "accept": "re-checked on main; closed on a pin, or split"
+   },
+   {
+    "id": "FM-03",
+    "owner": "burn-1128 (builder)",
+    "accept": "re-checked on main; closed on a pin, or split"
+   },
+   {
+    "id": "OR-37",
+    "owner": "burn-1128 (builder)",
+    "accept": "a browser pin that the first painted frame is dark, then closed"
+   },
+   {
+    "id": "OR-71",
+    "owner": "burn-1128 (builder)",
+    "accept": "a census rule failing a disclosure in the telling, then closed"
    }
   ],
   "platform": [
    {
     "id": "TB-09",
-    "owner": "next builder slot (the frame and menu tree)",
+    "owner": "tree-1128 (builder)",
     "accept": "scripts/frame-marks.ts at zero on product paths; talk, fights, the pack, the company and the map menu as engine tree nodes; question and session state in PlayerRevision; page and terminal render the same tree (the sixth review, platform-separation.md)"
    },
    {
     "id": "OR-1436",
-    "owner": "perf3-1128 (builder)",
+    "owner": "reads-1128 (builder)",
     "accept": "rules woken only by their changed reads through one dependency vocabulary with OR-1700, the full evaluator as oracle; the journey leg and the turn measured against 5 and 30 ms on CI's baseline"
    },
    {
