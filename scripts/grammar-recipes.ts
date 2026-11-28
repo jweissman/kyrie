@@ -11,10 +11,12 @@ export class GrammarRecipes {
   static readonly dir = 'src/lang';
   // Each grammar as its recipe, built from the sources as the parser had built it.
   static built(): Record<string, string> {
-    const [core, abilities, quick] = ['Kyr', 'Abilities', 'KyrQuick'].map(n => readFileSync(`${this.dir}/${n}.ohm`, 'utf8'));
+    const [core, abilities, quick, mercy] = ['Kyr', 'Abilities', 'KyrQuick', 'Mercy']
+      .map(n => readFileSync(`${this.dir}/${n}.ohm`, 'utf8'));
     return { 'Kyr.recipe.json': this.recipe(ohm.grammar(core!)),
       'Abilities.recipe.json': this.recipe(ohm.grammars(`${core}\n${abilities}`).KyrAbilities!),
-      'KyrQuick.recipe.json': this.recipe(ohm.grammars(`${core}\n${quick}`).KyrQuick!) };
+      'KyrQuick.recipe.json': this.recipe(ohm.grammars(`${core}\n${quick}`).KyrQuick!),
+      'Mercy.recipe.json': this.recipe(ohm.grammars(`${core}\n${mercy}`).Mercy!) };
   }
   // ohm writes a grammar's recipe; its typings do not declare it.
   private static recipe(grammar: ohm.Grammar): string {
