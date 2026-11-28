@@ -86,7 +86,7 @@ export class Serve {
     if (r.op === 'start') {
       const [raceId = 'human', classId = 'warrior', name = 'Wren'] = (r.as ?? '').split('/');
       this.session = await DrawnWorld.start(r.world ?? 'kahitude', { origin: r.origin ?? 'debt',
-        party: [{ name, raceId, classId }] }, NodeBundleSource.shared);
+        party: [{ name, raceId, classId }], lazy: true }, NodeBundleSource.shared);
       this.told = undefined;
       return { view: this.view() };
     }
