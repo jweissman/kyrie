@@ -4218,6 +4218,24 @@
    "was": "requirement",
    "pri": "P2",
    "why": "the aim's step worked out through a way the company has not found: gold vanished"
+  },
+  "OR-2420": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "the owner's direction of 28 November: the second opening built, no contract broken"
+  },
+  "OR-2421": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "the owner's direction of 28 November: the third opening built, no contract broken"
+  },
+  "OR-2428": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the page's own words for where a light is had moved to the engine: an architecture ruling's remainder, no contract broken in play"
   }
  },
  "blockedBy": {
