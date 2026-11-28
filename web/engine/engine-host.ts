@@ -98,7 +98,7 @@ export class EngineHost {
       case 'creation': return request.step ? this.chosen(request.step, request.value ?? '') : this.made.state();
       // Set out now (rolled): the life drawn whole from the flow's defaults, as the start made ahead was (OR-120).
       case 'set-out': return this.begin({ ...request.rolled ? this.made.rolled() : this.made.starting(),
-        ...request.apart ? { apart: true } : {} });
+        ...request.apart ? { apart: true } : {}, ...request.opening ? { opening: request.opening } : {} });
       case 'preview': return Creation.preview(request.party, request.generated);
       case 'begin': return this.begin(request);
       case 'ready': this.starts.prepare(request); return null;
