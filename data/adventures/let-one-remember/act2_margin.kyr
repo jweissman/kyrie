@@ -30,8 +30,7 @@ Module corrow "The Road the Star Came Down" {
   Rule tally_no_webb when tallyWebb(margin) and (webbNamed(webb) or not able(webb)) { Retract tallyWebb(margin). Assert tallyStrays(margin). }
   Rule tally_strays when tallyStrays(margin) and strayTaken(keld) and not namedStrays(keld) { Retract tallyStrays(margin). Increase gathered(margin) by 3. Assert tallyStirred(margin). }
   Rule tally_no_strays when tallyStrays(margin) and (not strayTaken(keld) or namedStrays(keld)) { Retract tallyStrays(margin). Assert tallyStirred(margin). }
-  Rule tally_stirred when tallyStirred(margin) and unsaidStirred(corrow) { Retract tallyStirred(margin). Increase gathered(margin) by 1. }
-  Rule tally_unstirred when tallyStirred(margin) and not unsaidStirred(corrow) { Retract tallyStirred(margin). }
+  Rule tally_stirred when tallyStirred(margin) { Retract tallyStirred(margin). If unsaidStirred(corrow), Increase gathered(margin) by 1. }
   Rule open_hand_rite when watch(clock) >= 5616 and gathered(margin) >= 7 and not turned(ferran) and not unsaidCrossed(margin)
     and not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin)
     says "On the fortieth day the Open Hand go down the Peleth stair in grey, thirty of them, with Ferran Cosk at their head carrying a book. Three days later the Registry enters a line in a tone it has never used: 'Arrival, unlicensed, from below.' What came up the stair that night wore a hundred lost coats and a hundred lost hats and walked like nobody at all, and went north-north-east across the plateau without stopping, toward the road the star went up." {

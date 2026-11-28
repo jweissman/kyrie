@@ -28,8 +28,7 @@ Module thrume "Thrume" {
   // its time.
   Relation exhaling(place). Measure nextBreath(place).
   Initially Assert exhaling(fells). Initially Set nextBreath(fells) to 6.
-  Rule breath_in when exhaling(fells) and watch(clock) >= nextBreath(fells) { Retract exhaling(fells). Set nextBreath(fells) to watch(clock) + 6. }
-  Rule breath_out when not exhaling(fells) and watch(clock) >= nextBreath(fells) { Assert exhaling(fells). Set nextBreath(fells) to watch(clock) + 6. }
+  Rule breath_in when watch(clock) >= nextBreath(fells) { Set nextBreath(fells) to watch(clock) + 6. If exhaling(fells), Retract exhaling(fells). If not exhaling(fells), Assert exhaling(fells). }
 
   // The host of Harle crosses the Ebb at the start of the tenth day. What stands on the Shoulder road that morning is
   // what the company left there.

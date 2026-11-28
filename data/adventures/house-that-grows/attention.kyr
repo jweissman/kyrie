@@ -123,9 +123,10 @@ Module hhg "The House That Grows" {
     Result "You lie down on the bench by the fire, and close your eyes.".
   }
   Query sleepWatched(c: group, p: place) means watcher(?w) and at(?w, p) and keepsWatch(?w) and not company(?w).
-  Rule wakes_watched when abed(?c) and not dark() and at(?c, ?p) and sleepWatched(?c, ?p) { Retract abed(?c). }
-  Rule wakes_alone when abed(?c) and not dark() and at(?c, ?p) and not sleepWatched(?c, ?p) {
-    Retract abed(?c). Assert sleptUnwatched(?c, ?p). }
+  Rule wakes_watched when abed(?c) and not dark() and at(?c, ?p) {
+    Retract abed(?c).
+    If not sleepWatched(?c, ?p), Assert sleptUnwatched(?c, ?p).
+  }
   Rule waking_dreg when sleptUnwatched(?c, ?p) and houseRoom(?p) and dice(clock) > 33 and at(sleep_dreg, nowhere)
     says "You wake with something warm against your hand: a small hard thing, glassy, the colour of weak tea." {
     Retract at(sleep_dreg, nowhere). Assert at(sleep_dreg, ?p). Assert seventhDreg(sleep_dreg). Retract sleptUnwatched(?c, ?p).

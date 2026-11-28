@@ -6,7 +6,7 @@ import { KyrNames, type Corpus } from './names';
 //   once:   a Rule that asserts a flag its own condition denies, nothing else writing or reading it: `once` says it
 //   double: a latch written by hand beside one the language keeps already (a Rule written once, an Event)
 //   pair:   two Rules of one file, the same condition but for one test and its not, and the same words, anchor and
-//           lesson (only what they change differs): one rule with `If` in its changes (OR-1841)
+//           lesson (only what they change differs): one rule with `If` in its changes (OR-1841), as each is
 //   legacy: a directed traversal fact the lint calls legacy (route, gate, …: a Passage now)
 // Each is ready (the census can write it so) or left, with why.
 export type Kind = 'once' | 'double' | 'pair' | 'legacy';
@@ -112,8 +112,8 @@ export class KyrCensus {
           if (seen.has(id)) { continue; }
           seen.add(id);
           out.push({ kind: 'pair', file: c.file, line: this.line(c.text, a.d.at.from), id,
-            left: 'If is not yet written in a Rule\'s effects (OR-1841); and folded into the act that sets its '
-              + 'trigger, its words would be told with the act, a tick earlier' });
+            left: 'not one rule with If: written apart (a rule between may read what they change), or the condition '
+              + 'they share still holds after either fires, so one rule would not answer its split turning (OR-1842)' });
         }
       }
     }

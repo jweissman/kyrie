@@ -16,13 +16,10 @@ Module tallow "Tallow Deep" {
     Assert lcBasinFloodStarted(party). Assert lcBasinLeft(party). Give lc_basin_bandages to lc_basin_keeper.
     Set lcBasinFloodDue(party) to watch(clock) + 18. Set lcBasinPullDue(party) to watch(clock) + 2.
   }
-  Rule lc_basin_pull_right when lcBasinFloodStarted(party) and lcBasinLeft(party)
-    and not lcBasinFlooded(party) and not lcBasinOpened(party) and watch(clock) >= lcBasinPullDue(party) {
-    Retract lcBasinLeft(party). Set lcBasinPullDue(party) to watch(clock) + 2.
-  }
-  Rule lc_basin_pull_left when lcBasinFloodStarted(party) and not lcBasinLeft(party)
-    and not lcBasinFlooded(party) and not lcBasinOpened(party) and watch(clock) >= lcBasinPullDue(party) {
-    Assert lcBasinLeft(party). Set lcBasinPullDue(party) to watch(clock) + 2.
+  Rule lc_basin_pull_right when lcBasinFloodStarted(party) and not lcBasinFlooded(party) and not lcBasinOpened(party) and watch(clock) >= lcBasinPullDue(party) {
+    Set lcBasinPullDue(party) to watch(clock) + 2.
+    If lcBasinLeft(party), Retract lcBasinLeft(party).
+    If not lcBasinLeft(party), Assert lcBasinLeft(party).
   }
   Rule lc_basin_overflows when lcBasinFloodStarted(party) and not lcBasinOpened(party) and not lcBasinFlooded(party)
     and lcBasinTurns(party) < 2 and watch(clock) >= lcBasinFloodDue(party) {

@@ -51,8 +51,7 @@ Module silent_lord "The silent lord" {
     says "At the feast's height the keep makes up its mind, as a household does: without a vote, and all at once." { Assert reckoned(house). }
   Rule reckon_herald_dead_castellan when reckoned(house) and not decided(house) and dead(castellan) and unmasked(house) { Assert decided(house). Assert state(banner, mutinous). }
   Rule reckon_castellan_dead when reckoned(house) and not decided(house) and dead(castellan) { Assert decided(house). Assert state(banner, usurped). }
-  Rule reckon_regency when reckoned(house) and not decided(house) and unmasked(house) and proclaimed(house) and paid_off(house) { Assert decided(house). Assert state(banner, regency). }
-  Rule reckon_mutiny_a when reckoned(house) and not decided(house) and unmasked(house) and proclaimed(house) and not paid_off(house) { Assert decided(house). Assert state(banner, mutinous). }
+  Rule reckon_regency when reckoned(house) and not decided(house) and unmasked(house) and proclaimed(house) { Assert decided(house). If paid_off(house), Assert state(banner, regency). If not paid_off(house), Assert state(banner, mutinous). }
   Rule reckon_hushed when reckoned(house) and not decided(house) and unmasked(house) and paid_off(house) { Assert decided(house). Assert state(banner, hushed). }
   Rule reckon_mutiny_b when reckoned(house) and not decided(house) and unmasked(house) { Assert decided(house). Assert state(banner, mutinous). }
   Rule reckon_usurped when reckoned(house) and not decided(house) { Assert decided(house). Assert state(banner, usurped). }

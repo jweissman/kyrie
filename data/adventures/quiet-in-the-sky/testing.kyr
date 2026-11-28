@@ -20,8 +20,7 @@ Module larum "The Quiet in the Sky" {
   Relation trueDeathAtTesting(place).
   Query toroldStoodDown() means toroldMourned(torold) or toroldKnows(torold).
   Rule testing_stood_down when testingDay() and hour(clock) >= 7 and not testingDecided(field_country) and toroldStoodDown() { Assert testingDecided(field_country). Assert testingOff(field_country). }
-  Rule testing_blocked when testingDay() and hour(clock) >= 7 and not testingDecided(field_country) and not toroldStoodDown() and runnersStrike(cuddy) { Assert testingDecided(field_country). Assert testingBlocked(field_country). }
-  Rule testing_held when testingDay() and hour(clock) >= 7 and not testingDecided(field_country) and not toroldStoodDown() and not runnersStrike(cuddy) { Assert testingDecided(field_country). Assert testingHeld(field_country). Assert at(testing_press, lathe_ford). Retract peaceable(testing_press). }
+  Rule testing_blocked when testingDay() and hour(clock) >= 7 and not testingDecided(field_country) and not toroldStoodDown() { Assert testingDecided(field_country). If runnersStrike(cuddy), Assert testingBlocked(field_country). If not runnersStrike(cuddy) { Assert testingHeld(field_country). Assert at(testing_press, lathe_ford). Retract peaceable(testing_press). } }
   Chapter ch_testing "The Testing" when testingDay() and hour(clock) >= 7 and inYsgard(party) "The fourth morning. The sky over the Field is the colour it always is, and the sun is where it always is, low in the white, and the whole of Halt is awake before it and standing in the lanes looking west, at Evenhall, to see whether the doors will open.".
 
   Person testing_press "the men of Even on the ford" at limbo {
@@ -70,10 +69,8 @@ Module larum "The Quiet in the Sky" {
   Relation outcomeFear(place). Relation outcomeDaily(place). Relation outcomeHalf(place). Relation outcomeHalt(place). Relation outcomeQuiet(place).
   Relation halfByEven(place). Relation halfByMorrow(place). Relation outcomeDecided(place).
   Rule out_fear when testingDay() and hour(clock) >= 18 and not outcomeDecided(field_country) and testingHeld(field_country) and trueDeathAtTesting(field_country) { Assert outcomeDecided(field_country). Assert outcomeFear(field_country). }
-  Rule out_daily when testingDay() and hour(clock) >= 18 and not outcomeDecided(field_country) and testingHeld(field_country) and not trueDeathAtTesting(field_country) and not hildResolved(hild) { Assert outcomeDecided(field_country). Assert outcomeDaily(field_country). }
-  Rule out_half_even when testingDay() and hour(clock) >= 18 and not outcomeDecided(field_country) and testingHeld(field_country) and not trueDeathAtTesting(field_country) and hildResolved(hild) { Assert outcomeDecided(field_country). Assert outcomeHalf(field_country). Assert halfByEven(field_country). }
-  Rule out_halt when testingDay() and hour(clock) >= 18 and not outcomeDecided(field_country) and not testingHeld(field_country) and truthSpoken(field_country) and hildResolved(hild) { Assert outcomeDecided(field_country). Assert outcomeHalt(field_country). }
-  Rule out_half_morrow when testingDay() and hour(clock) >= 18 and not outcomeDecided(field_country) and not testingHeld(field_country) and truthSpoken(field_country) and not hildResolved(hild) { Assert outcomeDecided(field_country). Assert outcomeHalf(field_country). Assert halfByMorrow(field_country). }
+  Rule out_daily when testingDay() and hour(clock) >= 18 and not outcomeDecided(field_country) and testingHeld(field_country) and not trueDeathAtTesting(field_country) { Assert outcomeDecided(field_country). If hildResolved(hild) { Assert outcomeHalf(field_country). Assert halfByEven(field_country). } If not hildResolved(hild), Assert outcomeDaily(field_country). }
+  Rule out_halt when testingDay() and hour(clock) >= 18 and not outcomeDecided(field_country) and not testingHeld(field_country) and truthSpoken(field_country) { Assert outcomeDecided(field_country). If hildResolved(hild), Assert outcomeHalt(field_country). If not hildResolved(hild) { Assert outcomeHalf(field_country). Assert halfByMorrow(field_country). } }
   Rule out_quiet when testingDay() and hour(clock) >= 18 and not outcomeDecided(field_country) and not testingHeld(field_country) and not truthSpoken(field_country) { Assert outcomeDecided(field_country). Assert outcomeQuiet(field_country). }
 
   Rule hour_all_rise within field_country when testingHeld(field_country) and not trueDeathAtTesting(field_country) and outcomeDecided(field_country) and testingDay() and not spoke(rise_told)

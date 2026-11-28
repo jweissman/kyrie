@@ -103,10 +103,11 @@ Module wrayford "The Third Night" {
   Relation countingBurned(place). Relation ridersBeaten(place). Relation kitHanged(group). Relation maudieHanged(group).
   Rule riders_beaten when (routed(riders) or not able(riders) or not able(gault)) and not ridersBeaten(wray) { Assert ridersBeaten(wray). }
   Query rebellion() means countingBurned(wray) or ridersBeaten(wray) or riseNight(wray).
-  Rule verdict_rebellion when fourthDay() and hour(clock) >= 9 and not verdictGiven(wray) and rebellion() {
-    Assert verdictGiven(wray). Assert verdictRebellion(wray). }
-  Rule verdict_order when fourthDay() and hour(clock) >= 9 and not verdictGiven(wray) and not rebellion() {
-    Assert verdictGiven(wray). Assert verdictOrder(wray). }
+  Rule verdict_rebellion when fourthDay() and hour(clock) >= 9 and not verdictGiven(wray) {
+    Assert verdictGiven(wray).
+    If rebellion(), Assert verdictRebellion(wray).
+    If not rebellion(), Assert verdictOrder(wray).
+  }
   // An example: whoever she holds for the decree, she hangs; whoever she holds for the cart, she takes to the lord.
   Rule maudie_hanged when verdictGiven(wray) and maudieTaken(maudie) and not maudieHanged(maudie) and captainView(sefton) < 3 { Assert maudieHanged(maudie). }
   Rule kit_hanged when verdictGiven(wray) and kitTaken(kit) and (kitSold(kit) or companyOffersKit(wray) or verdictRebellion(wray) or fireTried(wray) and not kitStoodDown(kit) and not kitTurned(kit) and not boardSunk(wray) or kitBlamed(kit)) and not kitHanged(kit) { Assert kitHanged(kit). }

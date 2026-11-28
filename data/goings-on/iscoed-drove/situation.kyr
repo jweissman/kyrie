@@ -214,8 +214,7 @@ Module drove "The held drove" {
   // can protect nobody; paid off, he is at the counter still, and warns his friends the company is about.
   Entity mardle_shown: fact "Mardle the customs clerk was shown up at his own counter, and is gone from {town}.".
   Entity mardle_paid: fact "Mardle the customs clerk was paid his twelve crowns, and keeps the counter at {town}.".
-  Rule share_whole when sold(party) and not halved(party) and not paid(party) { Assert paid(party). Increase quantity(party, gold) by 4. }
-  Rule share_half when sold(party) and halved(party) and not paid(party) { Assert paid(party). Increase quantity(party, gold) by 2. }
+  Rule share_whole when sold(party) and not paid(party) { Assert paid(party). If halved(party), Increase quantity(party, gold) by 2. If not halved(party), Increase quantity(party, gold) by 4. }
   // Mardle sells the drove himself, on a clock of his own (the owner's structural critique, 18 November, ST-02: a
   // deadline had been the only actor): the sale cried, a buyer at the pens, half the drove under the hammer.
   // Each is done wherever the company is, and heard only in the town: the paper nailed up had been told to a mage in a

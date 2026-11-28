@@ -28,8 +28,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule sallow_comes when courtCome(wapshotts) and rivalSallow() and offstage(sallow) and not sallowAtRevels(sallow) {
     Assert sallowAtRevels(sallow). Retract offstage(sallow). Assert at(sallow, revels_hall). }
   Relation sallowAtRevels(group).
-  Rule lion_with_sallow when courtCome(wapshotts) and rivalSallow() and offstage(neb) and not lionLent(neb) { Retract offstage(neb). Assert at(neb, revels_hall). }
-  Rule lion_with_us when courtCome(wapshotts) and rivalSallow() and offstage(neb) and lionLent(neb) { Retract offstage(neb). Assert at(neb, revels_hall). Assert lionHere(neb). }
+  Rule lion_with_sallow when courtCome(wapshotts) and rivalSallow() and offstage(neb) { Retract offstage(neb). Assert at(neb, revels_hall). If lionLent(neb), Assert lionHere(neb). }
   Rule pruett_to_revels when courtCome(wapshotts) and reunited(pruett) and not at(pruett, revels_hall) and not revelsDone(wapshotts) { Assert at(pruett, revels_hall). }
   Rule nell_to_revels when courtCome(wapshotts) and nellTold(nell) and not at(nell, revels_hall) and not revelsDone(wapshotts) { Assert at(nell, revels_hall). }
   // The circus's own show does not play on the Revels night; the company goes into the Hall.

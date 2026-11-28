@@ -16,8 +16,7 @@ Module lowwater "Low Water" {
   // The Collegium pays its Fellows badly and its finds well.
   Initially Set quantity(halm, gold) to 120.
   Rule halm_to_inn when hour(clock) == 20 and at(halm, dig) { Retract at(halm, dig). Assert at(halm, taproom). }
-  Rule halm_to_dig when hour(clock) == 8 and at(halm, taproom) and not halmBelow(halm) and not digClosed(dig) { Retract at(halm, taproom). Assert at(halm, dig). }
-  Rule halm_to_hall when hour(clock) == 8 and at(halm, taproom) and digClosed(dig) and not halmBelow(halm) { Retract at(halm, taproom). Assert at(halm, listening_hall). }
+  Rule halm_to_dig when hour(clock) == 8 and at(halm, taproom) and not halmBelow(halm) { Retract at(halm, taproom). If digClosed(dig), Assert at(halm, listening_hall). If not digClosed(dig), Assert at(halm, dig). }
   Relation halmBelow(group).
   // The Collegium's glossary, which Halm keeps in his satchel and will sell.
   Thing satchel "Halm's satchel" at taproom {
