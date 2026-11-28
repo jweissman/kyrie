@@ -158,7 +158,8 @@ export class ReaderOpening {
     const leads = step === creation.at && !!creation.steps.find(x => x.id === step)?.leads;
     const on = (step === creation.at && step !== 'name' && !leads && !toggle) || (step === 'drawn' && creation.at === 'name')
       || step === 'onward';
-    const at = step === 'back' ? creation.back ?? creation.at : on ? creation.on : creation.at;
+    const at = step === 'back' ? creation.back ?? creation.at : step === 'to' ? value as CreationState['at']
+      : on ? creation.on : creation.at;
     // Gone on, the way back is to the step it came from, at once: Escape pressed before the engine's answer had come
     // went to the title, the step back not yet known (a press, not a hold, leaves no time for the answer: OR-169).
     const back = on && at !== creation.at ? { back: creation.at } : {};
@@ -170,10 +171,12 @@ export class ReaderOpening {
   drawn(name: string) { void this.chosen('drawn', name); }
   // A step back or on, and another hand of a step's options, as the engine keeps them.
   move(by: 'back' | 'onward') { void this.chosen(by, ''); }
+  // Straight back to a step, from the review before setting out (OR-1975).
+  to(step: CreationStepId) { void this.chosen('to', step); }
   roll() { void this.chosen('roll', ''); }
   // Each field the page changes, as the engine's making names the choice.
   // What leaves the life as it was made: a name (shown as written), and moving about the steps.
-  static readonly unmade: CreationChoice[] = ['name', 'drawn', 'back', 'onward', 'roll'];
+  static readonly unmade: CreationChoice[] = ['name', 'drawn', 'back', 'onward', 'roll', 'to'];
   static readonly choices: Record<string, CreationChoice> = { raceId: 'you', classId: 'calling', pronouns: 'presenting',
     name: 'name', specialization: 'specialty', backgroundId: 'trade', weapon: 'weapon' };
   // While the player reads the page, the start is made ready for the choices as they stand, a moment after the last

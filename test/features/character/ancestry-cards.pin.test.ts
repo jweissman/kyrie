@@ -6,6 +6,8 @@ import { CreationFlow } from '../../../src/creation/creation-flow';
 import type { Setting } from '../../../src/creation/protocol';
 import { CreationCards, type Book } from '../../../web/reader/creation/creation-cards';
 import { ComposedOptions } from '../../../web/reader/creation/composed-options';
+import { Canon } from '../../../src/canon/canon';
+import { CreationEntries } from '../../../src/creation/creation-entries';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The ancestry is chosen beside its cards (the owner,
 // 27 November: "If anything is a card, it's this, even if we use the card very sparingly, and the cards would be an
@@ -14,10 +16,14 @@ import { ComposedOptions } from '../../../web/reader/creation/composed-options';
 // OR-1801): the engine hints cards for the ancestry and nothing else; the cards are its rows, one to each, and a press
 // opens a card's page, chooses nothing; the page is the encyclopedia's entry, under its running head, with the menu's
 // own row for it at its foot and the way back to the cards.
+// Then (the owner's play, 28 November): a page says first what the people gives in play, every fact from the rules the
+// game plays by, and its people's life beside it (OR-1973: "we seem to have lost all the critical actual-information
+// and replaced it with demographics"); it turns to the next and the last while open (OR-1974); a press on a card opens
+// it, and the choice is taken by a hold, at its foot by the engine's words (OR-1975).
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'cards', names)] };
-const shut: Book = { reading: false, open: () => undefined, back: () => undefined };
+const shut: Book = { reading: false, open: () => undefined, back: () => undefined, page: () => undefined };
 const step = () => new CreationFlow(setting, Creation.catalog()).steps().find(x => x.id === 'you')!;
 const beside = (book: Book, lit: string) => { const s = step();
   return renderToStaticMarkup(createElement(CreationCards.Beside, { step: s, offer: ComposedOptions.of(s), lit, book,
@@ -31,6 +37,8 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
     expect([...cards.matchAll(/data-card="(\w+)"/g)].map(m => m[1])).toEqual(step().cards.map(c => c.id));
     expect(cards).not.toContain('data-option');
     expect(cards).toMatch(/data-card="elf" data-considered="true"/);
+    // Each card read at a press and taken at a hold, as the engine says (CreationStep.press).
+    expect([...cards.matchAll(/data-press="hold"/g)].length).toBe(step().cards.length);
   });
   it('opens to the encyclopedia\'s page, the menu\'s own row at its foot and the way back to the cards', () => {
     const page = beside({ ...shut, reading: true }, 'elf');
@@ -39,8 +47,29 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
     expect(page).toMatch(/<p class="book-lede">Elves of the frontier woods/);
     expect(page).toMatch(/<b class="run-in">How they look\. <\/b>Pale or nut-brown/);
     expect(page).toMatch(/<dt>Ages<\/dt><dd>Grown at a hundred/);
-    expect(page).toMatch(/<h3>Born with<\/h3>.*Keen Senses/);
-    expect([...page.matchAll(/data-option="(\w+)"/g)].map(m => m[1])).toEqual(['elf']);
+    expect(page).toMatch(/<h4>Born with<\/h4>.*Keen Senses/);
+    // At its foot the row that takes it, held, in the engine's words, not the menu's row taken at a press.
+    expect(page).toMatch(/data-action="take" data-take="elf"[^>]*data-press="hold"/);
+    expect(page).toContain('Be born of this people');
+    expect(page).not.toContain('data-option');
     expect(page).toContain('data-action="cards"');
+  });
+  it('says first, on every people\'s page, what it gives in play, read from the rules, and its people after', () => {
+    for (const card of step().cards) {
+      const page = beside({ ...shut, reading: true }, card.id), people = Canon.ancestries[card.id]!;
+      const gives = page.indexOf('data-region="gives"'), life = page.indexOf('aria-label="The people"');
+      expect([card.id, gives > 0 && gives < life, page.indexOf('<dt>Build</dt>') > life]).toEqual([card.id, true, true]);
+      // The six qualities as the rules add them, each gift by birth by its name, and the callings open to it.
+      const scores = CreationEntries.scores(people.attributes as Record<string, number>).map(([, v]) =>
+        v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '—');
+      expect([...page.matchAll(/<td>([^<]+)<\/td>/g)].map(m => m[1])).toEqual(scores);
+      for (const t of people.traits ?? []) { expect(page).toContain(`data-gift="${t}"><b>${Canon.traits[t]!.name}.</b>`); }
+      expect(page).toMatch(/<dt>Callings<\/dt><dd>[A-Z]/);
+    }
+  });
+  it('turns to the next and the last people while open, round again at the ends', () => {
+    const ids = step().cards.map(c => c.id), page = beside({ ...shut, reading: true }, ids[0]!);
+    const leaves = [...page.matchAll(/data-control="book-page" data-leaf="(\w+)"/g)].map(m => m[1]);
+    expect(leaves).toEqual([ids.at(-1), ids[1]]);
   });
 });

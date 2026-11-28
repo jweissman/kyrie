@@ -1,7 +1,8 @@
 import type { MouseEvent, PointerEvent, ReactNode } from 'react';
 import { Typography } from '../../../src/presentation/typography';
-import { PressGuard } from '../press-guard';
 import { ChoiceRow } from '../stage/choice-row';
+import { HeldPress } from '../held-press';
+import type { Press } from '../../../src/presentation/press';
 
 // One choice of creation drawn in the game's own grammar (the owner, 15 November: most of
 // creation's decisions "should use the normal highlighted action-menu grammar, not their own card interfaces"): a row
@@ -12,15 +13,20 @@ import { ChoiceRow } from '../stage/choice-row';
 // names; M22's second review, OR-42: a grid of cards had been a second control with its own focus and hold).
 // What is chosen is chosen at a press, a tap, or the keys' Enter (the owner, 23 November, OR-169: no long presses; it
 // had been held, 16 November), and Back undoes it; every press answered (PressGuard.once), however soon after the last.
+// Where the engine says a choice is consequential (CreationStep.press, OR-1975: the owner, 28 November, "a single touch
+// to inspect isn't conflated with long-press to commit"), a press reads it (onRead) and a hold takes it (HeldPress).
 export interface Option { id: string; name: string; aside?: string; glyph?: string; shut?: string }
 export class ComposedRow {
   // The mark of the one chosen before (come back to): the entry's gold on its mark alone, its ground the row's own (a
   // tone's name would tint the whole row: menu.css).
   static readonly before = 'var(--accent, #d9b46a)';
   // taken: committed, held taken while the engine answers (ReaderState.waiting): lit fully and marked so.
-  static View({ option, n, chosen, lit, taken, onConsider, onChoose, children }: { option: Option; n?: number;
-    chosen?: boolean; lit?: boolean; taken?: boolean; onConsider: (id: string) => void; onChoose: (id: string) => void;
-    children?: ReactNode }) {
+  static View({ option, n, chosen, lit, taken, onConsider, onChoose, onRead, press, children }: { option: Option;
+    n?: number; chosen?: boolean; lit?: boolean; taken?: boolean; onConsider: (id: string) => void;
+    onChoose: (id: string) => void; onRead?: (id: string) => void; press?: Press; children?: ReactNode }) {
+    const pressed = HeldPress.use(option.shut ? undefined : press, { read: () => (onRead ?? onConsider)(option.id),
+      take: () => onChoose(option.id) });
+    const down = pressed.onPointerDown as ((e: PointerEvent<HTMLButtonElement>) => void) | undefined;
     // The one row (ChoiceRow), as every menu's: the one already chosen marked in the entry's gold.
     const own = { 'data-nav': true, disabled: !!option.shut, 'aria-current': chosen || taken || undefined,
       ...taken ? { 'data-taken': true } : {},
@@ -28,8 +34,8 @@ export class ComposedRow {
         && onConsider(option.id), onFocus: () => onConsider(option.id),
       // A finger has no hover: a touch going down considers the row as the hand's coming to it does (its sentence said,
       // the sky drawn up to its sign), and lifted, it is chosen (the hold had done the considering: OR-169).
-      onPointerDown: ComposedRow.touched.bind(null, option.id, onConsider),
-      ...PressGuard.once(() => onChoose(option.id)) };
+      ...pressed,
+      onPointerDown: (e: PointerEvent<HTMLButtonElement>) => { ComposedRow.touched(option.id, onConsider, e); down?.(e); } };
     return <ChoiceRow.Button className={`composed-row${chosen || taken ? ' chosen' : ''}`} data={{ option: option.id }} own={own}
       plain={chosen || taken ? 'chosen' : 'neutral'}
       label={Typography.curl(option.name)} {...option.glyph ? { glyph: option.glyph } : {}}

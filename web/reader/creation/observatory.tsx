@@ -1,9 +1,14 @@
 import { useRef, type CSSProperties, type MouseEvent } from 'react';
 import type { Catalog } from '../../../src/creation/protocol';
+import type { PageHints } from '../../../src/creation/opening-pages';
+import type { Press } from '../../../src/presentation/press';
+import { HeldPress } from '../held-press';
 import { SkyCanvas } from './sky-canvas';
 import { SkyTexture } from './sky-texture';
+import { SkyTurn } from './sky-turn';
 
 type Sign = Catalog['signs'][number];
+type Sky = PageHints['sky'];
 
 // The sky you were born under, as an observatory sees it (the owner, 14 and 15 November, TO-04: a starfield whose
 // constellations answer focus). Imbar's twelve signs stand round one great ring of the sky, a month apart, each drawn
@@ -27,6 +32,12 @@ export class Observatory {
     return tall ? { box: `${Observatory.cx - 594} -1204 1188 2200`, align: 'xMidYMax slice' }
       : { box: '0 0 1600 1000', align: 'xMidYMid slice' };
   }
+  // A window on the top of the ring, the signs nearest overhead large in it and the rest turned below its edges, as
+  // a phone sets the instrument under the question (OR-1976).
+  static window(): { box: string; align: string } {
+    const { cx, cy, r, field } = Observatory;
+    return { box: `${cx - 1250} ${cy - r - field * .7} 2500 1100`, align: 'xMidYMin slice' };
+  }
   // The whole ring in view, at the left of the page beside the rows, below the question.
   static wheel(): { box: string; align: string } {
     const { cx, cy, r, field } = Observatory, m = field * .75, size = 2 * (r + m);
@@ -34,25 +45,37 @@ export class Observatory {
   }
   // How far the far field slides as the ring turns a degree (a sign is thirty: over a third of what is in sight).
   static readonly pan = 18;
-  // whole: the twelve at once round the still ring, each where it always stands, the one considered lit (the owner,
-  // 17 November, FM-02: all twelve signs at once, the zodiac and its rows in step; a fixed set's instrument).
+  // whole: the twelve at once round the ring, each where the engine says it stands (PageHints.sky), the one considered
+  // lit (the owner, 17 November, FM-02: all twelve signs at once, the zodiac and its rows in step; a fixed set's
+  // instrument). Turned by the hand (a drag round the ring, the wheel), as a sky is looked across before a sign is taken
+  // (OR-1976): the sign that comes overhead is read, as a row come to is (SkyTurn).
   // zoom: whole, the sign whose row the hand or the keys are on, drawn up large where the wheel stands (OR-78).
   // onOut: a touch on the open sky while a sign is drawn up lets the wheel go (OR-89).
-  static View({ signs, focus, chosen, flare, onFocus, onChoose, whole, zoom, onOut }: { signs: Sign[]; focus?: string;
-    chosen?: string; flare?: string; onFocus: (id: string) => void; onChoose: (id: string) => void; whole?: boolean;
-    zoom?: string; onOut?: () => void }) {
-    const turned = useRef(0), at = Math.max(0, signs.findIndex(s => s.id === focus)), step = 360 / Math.max(1, signs.length);
-    // The nearest way round to the sign: the ring never spins the long way past eleven months; whole, it stands still.
-    const want = whole ? 0 : -at * step, now = turned.current;
+  // onRead, onChoose and press: a sign pressed is read, and held is taken, as its row is (OR-1975); onTurn: the sign
+  // the hand's turn brings overhead (read, not drawn up: the wheel stays in the hand).
+  // inset: on a phone, the instrument set in the page under the question, a window on the top of the turning ring, which
+  // turns to the sign the rows are on as the hand turns it to another (Observatory.window).
+  static View({ signs, focus, chosen, flare, onFocus, onRead, onTurn, onChoose, press, whole, zoom, onOut, at, inset }: {
+    signs: Sign[]; focus?: string; chosen?: string; flare?: string; onFocus: (id: string) => void;
+    onRead?: (id: string) => void; onTurn?: (id: string) => void; inset?: boolean;
+    onChoose: (id: string) => void; press?: Press; whole?: boolean; zoom?: string; onOut?: () => void; at?: Sky }) {
+    const turned = useRef(0), i = Math.max(0, signs.findIndex(s => s.id === focus));
+    const place = (s: Sign, k: number) => Observatory.place(at, s, k, signs.length);
+    const hand = SkyTurn.use({ whole: !!whole, at, signs, read: onTurn ?? onFocus, ring: [Observatory.cx, Observatory.cy],
+      ...inset && focus ? { follow: focus } : {} });
+    // The nearest way round to the sign: the ring never spins the long way past eleven months. Whole, it stands where
+    // the hand has turned it, each sign placed so (the hand's turn eased by SkyTurn, never by the ring's long glide).
+    const want = whole ? 0 : -place(signs[i]!, i), now = turned.current;
     turned.current = whole ? 0 : now + ((((want - now) % 360) + 540) % 360) - 180;
-    const { cx, cy } = Observatory, pan = turned.current * Observatory.pan;
+    const { cx, cy } = Observatory, pan = (turned.current + hand.turn) * Observatory.pan;
     const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const view = whole ? Observatory.wheel() : Observatory.view();
+    const view = inset ? Observatory.window() : whole ? Observatory.wheel() : Observatory.view();
     const near = whole && zoom ? signs.findIndex(s => s.id === zoom) : -1;
-    const lens = near >= 0 ? Observatory.lens(signs[near]!, near * step) : 'none';
+    const lens = near >= 0 ? Observatory.lens(signs[near]!, place(signs[near]!, near) + hand.turn) : 'none';
     return (
-      <div className={`observatory${whole ? ' whole' : ''}${near >= 0 ? ' zoomed' : ''}`} aria-hidden="true"
-        data-zoom={near >= 0 ? zoom : ''} onClick={near >= 0 && onOut ? Observatory.open.bind(null, onOut) : undefined}>
+      <div className={`observatory${whole ? ' whole' : ''}${inset ? ' inset' : ''}${near >= 0 ? ' zoomed' : ''}${hand.dragging ? ' turning' : ''}`}
+        aria-hidden="true" data-zoom={near >= 0 ? zoom : ''} data-turn={Math.round(hand.turn)}
+        onClick={near >= 0 && onOut ? Observatory.open.bind(null, onOut) : undefined} {...hand.handlers}>
         <SkyCanvas.View pan={pan} still={still} />
         <svg viewBox={view.box} preserveAspectRatio={view.align} focusable="false">
           <Observatory.Defs />
@@ -60,8 +83,9 @@ export class Observatory {
           <g className="obs-turned" style={{ '--turn': `${turned.current}deg` } as CSSProperties}>
           <g className="obs-ring" style={{ transformOrigin: `${cx}px ${cy}px` }}>
             <circle className="obs-arc" cx={cx} cy={cy} r={Observatory.r} />
-            {signs.map((s, i) => <Observatory.Figure key={s.id} sign={s} angle={i * step} lit={s.id === focus}
-              chosen={s.id === chosen} flare={s.id === flare} onFocus={onFocus} onChoose={onChoose} upright={whole} />)}
+            {signs.map((s, k) => <Observatory.Figure key={s.id} sign={s} angle={place(s, k) + (whole ? hand.turn : 0)}
+              lit={s.id === focus} chosen={s.id === chosen} flare={s.id === flare} onFocus={onFocus}
+              onRead={onRead ?? onFocus} onChoose={onChoose} press={press} upright={whole} />)}
           </g>
           </g>
           </g>
@@ -69,6 +93,10 @@ export class Observatory {
         <i className="obs-meteor a" /><i className="obs-meteor b" />
       </div>
     );
+  }
+  // Where a sign stands round the ring, in degrees from overhead: the engine's (PageHints.sky), else a month apart.
+  static place(at: Sky, sign: Sign, k: number, n: number): number {
+    return at?.signs.find(s => s.id === sign.id)?.at ?? k * 360 / Math.max(1, n);
   }
   // A touch on the sky that is not on a sign.
   private static open(out: () => void, e: MouseEvent) {
@@ -108,18 +136,21 @@ export class Observatory {
   }
   // One constellation at its place on the ring, upright at the top of it, as a star atlas draws one (OR-17): the figure
   // it is named for engraved faintly about its stars, the lines that join them, then its stars by magnitude and colour.
-  // upright: stood upright where it stands on the ring (the still wheel), not turned with it.
-  static Figure({ sign, angle, lit, chosen, flare, onFocus, onChoose, upright }: { sign: Sign; angle: number;
-    lit: boolean; chosen: boolean; flare: boolean; onFocus: (id: string) => void; onChoose: (id: string) => void;
-    upright?: boolean }) {
+  // upright: stood upright where it stands on the ring (the whole wheel), not turned with it. Pressed, it is read;
+  // held, taken, a ring filling about it while it is held.
+  static Figure({ sign, angle, lit, chosen, flare, onFocus, onRead, onChoose, press, upright }: { sign: Sign;
+    angle: number; lit: boolean; chosen: boolean; flare: boolean; onFocus: (id: string) => void;
+    onRead: (id: string) => void; onChoose: (id: string) => void; press?: Press; upright?: boolean }) {
     const { cx, cy, r, field } = Observatory, star = (k: number) => sign.stars[k] ?? [0, 0, 1];
     const p = (k: number) => [(star(k)[0]! - .5) * field, (star(k)[1]! - .5) * field] as const;
     const cls = ['obs-sign', lit ? 'lit' : '', chosen ? 'chosen' : '', flare ? 'flare' : ''].filter(Boolean).join(' ');
+    const pressed = HeldPress.use(press, { read: () => onRead(sign.id), take: () => onChoose(sign.id) });
     return (
       <g className={cls} data-sign={sign.id}
         transform={`rotate(${angle} ${cx} ${cy}) translate(${cx} ${cy - r})${upright ? ` rotate(${-angle})` : ''}`}
-        onMouseEnter={() => onFocus(sign.id)} onClick={() => onChoose(sign.id)}>
+        onMouseEnter={() => onFocus(sign.id)} {...pressed}>
         <circle className="obs-hit" r={field * .62} />
+        <circle className="obs-hold" r={field * .5} pathLength={1} />
         {sign.figure && <path className="obs-figure" d={sign.figure}
           transform={`translate(${-field / 2} ${-field / 2}) scale(${field / 100})`} />}
         {sign.lines.map(([a, b], i) => <Observatory.Link key={i} from={p(a!)} to={p(b!)}

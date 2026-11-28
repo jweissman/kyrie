@@ -33,14 +33,36 @@ export class MonoDriver {
       (window as unknown as { kyrieMono: { inspect(): MonoInspection } }).kyrieMono.inspect());
   }
   // A control taken by the keys as a player at a keyboard takes it: focused, and Enter pressed once (nothing is held,
-  // OR-185; this had held the key down while the page's ring filled).
+  // OR-185; this had held the key down while the page's ring filled); or, where the engine says the choice is held
+  // (data-press, OR-1975: a consequential choice of creation), Enter held down past the hold's time and let up.
   static async enter(page: Page, selector: string) {
-    await page.locator(selector).first().focus();
-    await page.keyboard.press('Enter');
+    const at = page.locator(selector).first();
+    await at.focus();
+    if (await at.getAttribute('data-press') !== 'hold') { await page.keyboard.press('Enter'); return; }
+    await page.keyboard.down('Enter');
+    await page.waitForTimeout(MonoDriver.held);
+    await page.keyboard.up('Enter');
+  }
+  // Longer than any hold the engine asks (Presses.ms), as a player holds it.
+  static readonly held = 900;
+  // A control held by a finger past the hold's time (a touch's long press), where it is held; else tapped.
+  static async hold(page: Page, selector: string) {
+    const at = page.locator(selector).first();
+    await at.evaluate(e => e.scrollIntoView({ block: 'center' }));
+    const b = (await at.boundingBox())!, cdp = await page.context().newCDPSession(page);
+    const point = [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point });
+    await page.waitForTimeout(MonoDriver.held);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await cdp.detach();
   }
   private static none(): void { /* nothing to put away */ }
-  // A control pressed as a player would: clicked, once (a journey had been held, OR-111, until OR-185).
-  static async press(page: Page, selector: string) { await page.click(selector); }
+  // A control pressed as a player would: clicked, once (a journey had been held, OR-111, until OR-185); held past the
+  // hold's time where the engine says the choice is held (data-press, OR-1975).
+  static async press(page: Page, selector: string) {
+    const held = await page.locator(selector).first().getAttribute('data-press') === 'hold';
+    await page.click(selector, held ? { delay: MonoDriver.held } : {});
+  }
   async key(key: string) { this.presses++; await this.page.keyboard.press(key); await this.settle(); }
   async settle() {
     await this.page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): { pending: boolean } } })
@@ -60,11 +82,12 @@ export class MonoDriver {
     // A lens folded at rest behind its diamond (OR-1084) is taken up first, as a player takes it up (Rail).
     await Rail.earned(this.page, selector);
     if (await Rail.within(this.page, selector)) { await Rail.unfold(this.page, !!this.pointer); }
+    const held = await this.page.locator(selector).first().getAttribute('data-press') === 'hold';
     if (this.pointer) {
       await this.page.locator(selector).first().evaluate(e => e.scrollIntoView({ block: 'center' }));
       await this.still();
-      await this.page.tap(selector);
-    } else { await this.page.click(selector); }
+      if (held) { await MonoDriver.hold(this.page, selector); } else { await this.page.tap(selector); }
+    } else if (held) { await MonoDriver.enter(this.page, selector); } else { await this.page.click(selector); }
     await this.settle();
   }
   still() {

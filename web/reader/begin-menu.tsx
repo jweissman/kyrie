@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { ReaderApp } from './reader-app';
 import { ChoiceRow } from './stage/choice-row';
-import { PressGuard } from './press-guard';
+import { HeldPress } from './held-press';
+import type { Press } from '../../src/presentation/press';
 import { Typography } from '../../src/presentation/typography';
 import type { Beginning } from '../../src/creation/first-choice';
 import { OpeningPages, type EnginePage } from '../../src/creation/opening-pages';
@@ -10,8 +11,9 @@ import { OpeningPages, type EnginePage } from '../../src/creation/opening-pages'
 // Create a character, A new life at once, where a country is kept the World it begins in, and Back), or the game put
 // away by Quit (OpeningPages.closed: what is kept said under it, and Back to the title). The engine's page, its
 // question and its rows, drawn as the title's are (ChoiceRow: a mark at the left and the words, one line each, what it
-// is now beside a row that has one), taken at a press, never held (OR-169), and reached by the keys at once, the first
-// lit. What the row the hand or the keys are on means is said under them in a sentence, never as a second line of the
+// is now beside a row that has one), taken at a press (OR-169), unless the engine says it is held (PageRow.press,
+// OR-1975: a new life at once, over a game kept here, which it replaces): then a press reads it, its sentence said under
+// the rows, and a hold takes it. Reached by the keys at once, the first lit. What the row the hand or the keys are on means is said under them in a sentence, never as a second line of the
 // row (the owner, 15 November: no row with a subheader); a page with a line of its own says that instead. Escape goes
 // back to the title.
 export class BeginMenu {
@@ -23,12 +25,12 @@ export class BeginMenu {
   // Each row as the engine asks it, and what pressing it does: the page draws these and nothing else, and a spec
   // presses one by its id as the row would (test/begin-flow).
   static rows(app: ReaderApp): { id: string; label: string; say: string; aside?: string; said?: string; every: boolean;
-    go: () => void }[] {
+    go: () => void; press?: Press }[] {
     const opening = app.opening;
     const go = (id: string): (() => void) => id === 'back' || id === 'title' ? opening.title : opening.beginAs.bind(opening, id as Beginning);
     return BeginMenu.page(app).rows.map(row => ({ id: row.id, label: row.label, say: row.say ?? '',
       ...row.aside ? { aside: row.aside } : {}, ...row.said ? { said: row.said } : {}, every: !!row.every,
-      go: go(row.id) }));
+      go: go(row.id), ...row.press ? { press: row.press } : {} }));
   }
   static View({ app }: { app: ReaderApp }) {
     const step = BeginMenu.page(app), rows = BeginMenu.rows(app), [lit, consider] = useState(step.chosen);
@@ -41,13 +43,18 @@ export class BeginMenu {
     const cls = `title-menu begin-menu${step.id === 'closed' ? ' closed-menu' : ''}`;
     return <nav className={cls} aria-label={Typography.plain(step.ask)}>
       <p className="begin-ask">{Typography.curl(step.ask)}</p>
-      <ul>{rows.map(row => <li key={row.id}><ChoiceRow.Button className="way-in" data={{ action: row.id }}
-        label={row.label} plain={row.every ? 'every' : 'neutral'} {...row.aside ? { aside: row.aside } : {}}
-        own={{ ...PressGuard.once(row.go), 'data-nav': true, 'data-way': row.id,
-          ...row.said ? { 'aria-label': row.said } : {},
-          'data-considered': lit === row.id || undefined, 'aria-current': lit === row.id || undefined,
-          onMouseEnter: consider.bind(null, row.id), onFocus: consider.bind(null, row.id) }} /></li>)}</ul>
+      <ul>{rows.map(row => <li key={row.id}><BeginMenu.Row row={row} lit={lit === row.id} consider={consider} /></li>)}</ul>
       <p className="begin-line" aria-live="polite">{Typography.curl(line)}</p>
     </nav>;
+  }
+  static Row({ row, lit, consider }: { row: ReturnType<typeof BeginMenu.rows>[number]; lit: boolean;
+    consider: (id: string) => void }) {
+    const pressed = HeldPress.use(row.press, { read: () => consider(row.id), take: row.go });
+    return <ChoiceRow.Button className="way-in" data={{ action: row.id }}
+      label={row.label} plain={row.every ? 'every' : 'neutral'} {...row.aside ? { aside: row.aside } : {}}
+      own={{ ...pressed, 'data-nav': true, 'data-way': row.id,
+        ...row.said ? { 'aria-label': row.said } : {},
+        'data-considered': lit || undefined, 'aria-current': lit || undefined,
+        onMouseEnter: consider.bind(null, row.id), onFocus: consider.bind(null, row.id) }} />;
   }
 }

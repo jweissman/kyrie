@@ -87,8 +87,9 @@ export class SheetWalks {
     }
     await page.close();
   }
-  // Each page of the making, as it first stands, then chosen by a hold as a player chooses: the calling a mage's (the
-  // first spells' page then comes), the spells the page offers taken as they are, the rest the first card shown.
+  // Each page of the making, as it first stands, then chosen as a player chooses (held where the engine holds it,
+  // OR-1975): the calling a mage's (the first spells' page then comes), the spells the page offers taken as they are,
+  // the rest the first card shown; a people's page and a sign read on the way; the review before setting out.
   static async creation(run: SheetRun): Promise<void> {
     const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=a1', reduced: run.reduced });
     page.setDefaultTimeout(30000);
@@ -102,6 +103,7 @@ export class SheetWalks {
       if (seen.has(where)) { cam.broken = true; run.misses.push(SheetWalks.stuck(run, where)); break; }
       seen.add(where);
       if (presses > 0) { await cam.shot(where, `Creation: ${where}`); }
+      await SheetWalks.read(cam, page, where);
       await SheetWalks.choose(page, where).catch((e: unknown) => {
         cam.broken = true; run.misses.push({ ...SheetWalks.stuck(run, where), why: String(e).slice(0, 240) });
       });
@@ -112,6 +114,22 @@ export class SheetWalks {
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
     await page.close();
+  }
+  // What a press reads before a hold takes it (OR-1975): a people's card turned to its page and the page turned on
+  // (OR-1973, OR-1974), and a sign read in the sky (OR-1976); then let go, as a player goes back to the menu.
+  private static async read(cam: SheetCamera, page: Page, where: string): Promise<void> {
+    if (where === 'you' && await page.locator('[data-card]').count()) {
+      await page.click('[data-card] >> nth=1');
+      await page.waitForSelector('.creation-book');
+      await cam.shot('you-page', 'Creation: a people\'s card turned to its page');
+      await page.keyboard.press('ArrowRight');
+      await cam.shot('you-paged', 'Creation: the page turned to the next people');
+      await page.keyboard.press('Escape');
+    }
+    if (where === 'sign') {
+      await page.click('.composed-rows [data-option] >> nth=3');
+      await cam.shot('sign-read', 'Creation: a sign read at a press');
+    }
   }
   private static stuck(run: SheetRun, where: string): SheetMiss {
     return { size: SheetWalks.label(run), walk: 'make', step: where, why: 'the page did not go on when chosen' };

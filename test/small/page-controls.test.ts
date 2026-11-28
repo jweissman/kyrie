@@ -47,8 +47,9 @@ const allowed: Record<string, [string, Why][]> = {
     ['alone', 'before play'], ['start', 'before play'], ['campaigns', 'before play']],
   'web/reader/companion-card.tsx': [['change-companion', 'before play']],
   'web/reader/creation/composed-creation.tsx': [['creation-mark', 'before play']],
-  // An ancestry's card, which turns over to its page and chooses nothing (OR-1801).
-  'web/reader/creation/creation-cards.tsx': [['card', 'before play']],
+  // An ancestry's card, which turns over to its page (OR-1801), and taken by a hold where the engine holds the choice
+  // (OR-1975); and the page's two leaves, the pages either side, turned to while it is open (OR-1974): the book's own.
+  'web/reader/creation/creation-cards.tsx': [['card', 'before play'], ['book-page', 'book']],
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
@@ -61,6 +62,8 @@ const rows: Record<string, string[]> = {
   'web/reader/creation/composed-row.tsx': ['option'],
   // The ancestry's page's way back to the cards (OR-1801).
   'web/reader/creation/creation-cards.tsx': ['cards'],
+  // The row that takes what is read, in the engine's words for it (CreationStep.press, OR-1975): the engine's choice.
+  'web/reader/creation/take-row.tsx': ['take'],
   'web/reader/map-menu.tsx': ['go-on', 'enter', 'set-out', 'action', 'more-places', 'put-away-map'],
   'web/reader/notices.tsx': ['download'],
   // Options: the engine's page, every row by its own id (OpeningPages.options, OR-382).
@@ -128,10 +131,11 @@ describe('the page\'s own controls', () => {
   // a developer's, which no player's game draws; 39 with the company's own page kept within reach, the owner's ask
   // (OR-1685: "minimally we may always want the book available, even if tucked away"), the engine's Rail.keep.
   // 40 with the ancestry's card (the owner, 27 November: \"If anything is a card, it's this\"; OR-1801), an instrument
-  // that opens a page and chooses nothing.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 40 now', async () => {
+  // that opens a page and chooses nothing. 41 with the page's leaves (OR-1974, the owner, 28 November: "we should be
+  // able to page through the cards without closing them"), the book's own instrument, one kind for its two.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 41 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(40);
+    expect(Object.values(drawn).flat().length).toBe(41);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

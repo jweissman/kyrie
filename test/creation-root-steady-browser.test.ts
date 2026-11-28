@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { MonoDriver } from './support/mono-driver';
 
 // FM-01 (the owner's cold play, 17 November: during ancestry selection "the entire page appeared to fade out and then
 // flash back into view"). From one step of creation to the next the page is the same page: its root (#page) is the
@@ -67,9 +68,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation keeps its page from step t
     for (let k = 0; k < 12; k++) {
       const was = await Root.at(page);
       if (!was || was === 'go') { break; }
-      const first = page.locator('.composed-rows [data-option]:not([data-option="more"]):not(:disabled)').first();
+      const row = '.composed-rows [data-option]:not([data-option="more"]):not(:disabled)', first = page.locator(row).first();
       await Root.watch(page);
-      await (touch ? first.tap() : first.click());
+      // Held where the engine holds the choice (OR-1975), as a finger or the mouse holds it.
+      const held = await first.getAttribute('data-press') === 'hold';
+      if (touch) { await (held ? MonoDriver.hold(page, row) : first.tap()); }
+      else { await MonoDriver.press(page, row); }
       const on = await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p,
         was, { timeout: 4000 }).then(() => true, () => false);
       await page.waitForTimeout(700);

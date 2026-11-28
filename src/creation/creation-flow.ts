@@ -8,6 +8,8 @@ import type { PageHints } from './opening-pages';
 import { CreationPerks } from './creation-perks';
 import { CreationSpells, type SpellStepId } from './creation-spells';
 import { CreationEntries } from './creation-entries';
+import { CreationReview, type Reviewed } from './creation-review';
+import type { Press } from '../presentation/press';
 
 // One card of a step: what it is, in a few words and a sentence, the group it is shown under (a trade's kind), and why
 // it cannot be taken, where it cannot (a way an elf may not take).
@@ -27,8 +29,13 @@ export interface CreationCard {
 // text: its words as the encyclopedia has them, each under its head where it has one (a people's description, then
 // how they look and live), and book: the encyclopedia's section it is a page of (Ancestries), for a client that sets
 // it as that page (OR-1801).
+// gives: what it gives in play besides, as facts read from the rules (a people's callings, the ways shut to it), set
+// with play and the groups before the reference's other facts (OR-1973: a people's card had put its life and numbers
+// where what it gives had stood).
+// scores: the six qualities and what it adds to each, for a stat block's row (a people's).
 export interface CreationEntry {
   facts: [string, string][]; rules: string[]; play?: string; text?: { heading?: string; text: string }[]; book?: string;
+  gives?: [string, string][]; scores?: [string, number][];
   groups?: { heading: string; rows: { id: string; name: string; line: string; emblem?: string }[] }[]; after?: string;
 }
 // How a step is best drawn, a hint every client may take or leave (the owner, 17 November: the engine says the
@@ -46,8 +53,9 @@ export type CreationStepId = 'you' | 'sign' | 'calling' | 'specialty' | 'before'
 // back and onward move between the steps (the flow keeps where it stands); roll deals another hand of a step's options
 // (the names of a people). origin is where the life begins, named outside the making (a tester's ?origin=): no step
 // asks it (OB-16).
+// to: straight to a step by its id, as the review before setting out goes back to one (OR-1975).
 export type CreationChoice = CreationStepId | 'trade' | 'weapon' | 'place' | 'reroll' | 'spells' | 'drawn' | 'back'
-  | 'onward' | 'roll' | 'origin';
+  | 'onward' | 'roll' | 'origin' | 'to';
 // One step of making the protagonist: its question, its cards, which is chosen, and for the name the names drawn.
 // cards: every card, the four the step leads with first (the owner, 14 November: four promoted on every surface, the
 // rest reachable); a client shows the first four and offers the rest, numbered as they stand, unless all (every card
@@ -68,8 +76,11 @@ export interface CreationStep {
   // What the life would set out with at this step unchosen (drawn or defaulted, OR-1684): not shown as chosen, but what
   // a client that takes a step's own answer (the terminal's Enter) takes, as setting out at once does.
   drawn?: string;
-  // How a choice is made, said once, at the first step: what comes to a row reads it, and a press chooses it (OR-255).
+  // How a choice is made, said once, at the first step: a press reads a row, a hold takes it (OR-255, OR-1975).
   how?: string;
+  // How its cards are taken (Press, OR-1975): held, where the choice is consequential (CreationReview.press); unsaid, a
+  // press takes one.
+  press?: Press;
   // Where the step stands in the making, and how many steps there are with setting out the last (OR-1136, the third
   // review: the steps had looked alike, and nothing said how far through the player was): a hint every client draws
   // quietly (the page over its question, the terminal on the line before it).
@@ -112,6 +123,9 @@ export class CreationFlow {
   private readonly owned = new Set<CreationChoice>();
   // The hands of trades dealt since the kind of life last changed (see trades).
   private dealt = 0;
+  // Gone back to a step from the review before setting out ('to'): a choice made there comes back to setting out,
+  // unless what is asked next hangs on it (a new calling's way), which is asked on the way (OR-1975).
+  private revising = false;
   constructor(readonly setting: Setting, readonly catalog: Catalog, member = setting.party[0]!) {
     this.member = structuredClone(member);
     // Born under a sign until another is chosen: one of the sky's, drawn by the country and the name.
@@ -128,9 +142,13 @@ export class CreationFlow {
   }
   steps(): CreationStep[] {
     const all = this.unranked();
-    return all.map((step, i) => ({ ...step, cards: this.ranked(step), place: { at: i + 1, of: all.length + 1 },
-      hints: step.present === 'sky' ? { ...CreationFlow.hints, instrument: 'stars' } : CreationFlow.hints,
-      ...CreationFlow.leading.includes(step.id) ? { leads: true } : {} }));
+    return all.map((step, i) => {
+      const press = CreationReview.press(step.id);
+      return { ...step, cards: this.ranked(step), place: { at: i + 1, of: all.length + 1 },
+        hints: step.present === 'sky' ? { ...CreationFlow.hints, instrument: 'stars', sky: CreationReview.sky(step) }
+          : CreationFlow.hints,
+        ...press ? { press } : {}, ...CreationFlow.leading.includes(step.id) ? { leads: true } : {} };
+    });
   }
   // How one presents leads too: the names asked next are drawn for it, and the page going on before the engine's answer
   // had shown the hand drawn before (a woman's names) and then swapped in the new (OR-119: the names page flickering).
@@ -144,12 +162,20 @@ export class CreationFlow {
     const ids = this.steps().map(x => x.id);
     return this.at === 'go' || (this.at && ids.includes(this.at)) ? this.at : ids[0] ?? 'go';
   }
+  // What each step took, or would set out with unchosen, for the review before setting out (CreationReview).
+  review(): Reviewed[] { return CreationReview.review(this.steps(), this.member.name); }
   // The step a step on, or back (from setting out, the last step); back from the first, none.
   beside(by: 1 | -1): CreationStepId | 'go' | undefined {
     const ids: (CreationStepId | 'go')[] = [...this.steps().map(x => x.id), 'go'], i = ids.indexOf(this.current());
     return ids[Math.min(ids.length - 1, i + by)];
   }
   private move(by: 1 | -1) { this.at = this.beside(by) ?? this.at; }
+  // Where a card chosen at the step asked goes on to: the next step, or back to setting out where it was revised.
+  next(): CreationStepId | 'go' {
+    const here = this.current();
+    return this.revising && here !== 'go' && !CreationFlow.leading.includes(here) ? 'go' : this.beside(1) ?? 'go';
+  }
+  private onward() { const to = this.next(); if (to === 'go') { this.revising = false; } this.at = to; }
   // Where the life begins: the reason chosen by hand where one was; else, where the player chose what the life did
   // before, a circumstance of that kind of life (one who came over the hills with their trade), drawn among them by
   // the country and the life so that lives made differently begin differently; else the country's first.
@@ -186,10 +212,10 @@ export class CreationFlow {
     const turning = step.id === 'sign' && from >= 0 ? ids.length - ((ids.indexOf(card.id) - from + ids.length) % ids.length) : 0;
     return (here ? 1e6 : 0) + suits + turning;
   }
-  // Coming to a row (the pointer over it, the arrow keys on it, a finger going down) tells of it beside the question;
-  // pressing it chooses it and goes on. Said nowhere, the first cold play's reader pressed Catfolk to read of it, and
-  // it was chosen (OR-255, P2, P4).
-  static readonly how = 'Come to one to read of it. A press chooses it; Back undoes the choice.';
+  // Coming to a row (the pointer over it, the arrow keys on it) or pressing it tells of it beside the question; holding
+  // it takes it and goes on. Said nowhere, the first cold play's reader pressed Catfolk to read of it, and it was
+  // chosen (OR-255, P2, P4); a tap had then still taken a sign blind on a phone (OR-1975).
+  static readonly how = CreationReview.how;
   private unranked(): CreationStep[] {
     const c = this.catalog, m = this.member, people = c.ancestries.find(a => a.id === m.raceId);
     const open = c.backgrounds.filter(b => !b.calling || b.calling === m.classId);
@@ -198,7 +224,7 @@ export class CreationFlow {
         ...this.owned.has('you') ? { chosen: m.raceId } : {},
         cards: c.ancestries.map(a => ({ id: a.id,
         name: a.name, line: a.line, text: a.text, emblem: a.id, ...CreationFlow.said(a),
-        ...CreationFlow.has(CreationEntries.people(a)) })) },
+        ...CreationFlow.has(CreationEntries.people(a, c.callings)) })) },
       // How one presents, second, before anything named for who one is (the owner, 19 November: "you can be a male
       // abbess"): a trade's word, an abbot or an abbess, is said for the one choosing it.
       { id: 'presenting', ask: 'How do you present?', present: 'rows', all: true,
@@ -309,18 +335,22 @@ export class CreationFlow {
   // A card chosen at a step (or, at the name, the name written): what it settles, by the page's rules.
   choose(step: CreationChoice, value: string) {
     const here = this.current();
-    if (step === 'back' || step === 'onward') { this.move(step === 'back' ? -1 : 1); return; }
+    if (step === 'back' || step === 'onward') { this.revising = false; this.move(step === 'back' ? -1 : 1); return; }
+    if (step === 'to') {
+      if (this.steps().some(x => x.id === value)) { this.at = value as CreationStepId; this.revising = true; }
+      return;
+    }
     if (step === 'roll') { if (here === 'trade') { this.dealt++; } else { this.rolls++; } return; }
     // A card shut is not taken (a way the people may not take, a spell that would leave none of the art).
     if (step === here && this.steps().find(x => x.id === here)?.cards.find(c => c.id === value)?.shut) { return; }
     // At a step of many, a card is taken or let go and the flow stays; its last card goes on (see CreationSpells).
     if (step === here && CreationSpells.is(step)) {
-      if (value === CreationSpells.done) { this.move(1); return; }
+      if (value === CreationSpells.done) { this.onward(); return; }
       CreationSpells.settle(this.member, this.catalog, value);
       return;
     }
     // A card chosen at the step asked goes on to the next; a name being written, or a choice behind Details, does not.
-    if ((step === here && step !== 'name') || (step === 'drawn' && here === 'name')) { this.settled(step, value); this.move(1); return; }
+    if ((step === here && step !== 'name') || (step === 'drawn' && here === 'name')) { this.settled(step, value); this.onward(); return; }
     this.settled(step, value);
   }
   private settled(step: CreationChoice, value: string) {

@@ -7,15 +7,20 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
-// A finger on a row (the owner, 17 November, then 23 November, OR-185: no long presses): nothing is held, so no ring
-// is drawn round the finger and no fill crosses the row while it is down; the row is chosen as the finger lifts, as
-// any tap is. And a row's mark is one height in every state, at rest, under the hand and pressed.
+// A finger on a row (the owner, 17 November, then 23 November, OR-185: no long presses; then 28 November, OR-1975:
+// "they should be long touch, if only so that a single touch to inspect isn't conflated with long-press to commit"):
+// where the engine says a choice is held (a consequential step of creation, data-press), a fill crosses the row while
+// the finger is down and no ring is drawn round it; lifted early, the row is read (the people's page opened) and
+// nothing is taken; held past its time, it is taken and the page goes on. A row the engine does not hold (how one
+// presents) is taken as the finger lifts, as any tap is. And a row's mark is one height in every state, at rest, under
+// the hand and pressed.
 class Fill {
   // How the touched row stands while the finger is down.
   static readonly look = (sel: string) => {
     const row = document.querySelector<HTMLElement>(sel)!, s = getComputedStyle(row);
     return { ring: document.querySelectorAll('.ix-reticle').length, image: s.backgroundImage,
-      head: document.querySelector('[data-slot="header"]')?.textContent ?? '' };
+      holding: row.hasAttribute('data-holding'), page: document.querySelector('.creation')?.getAttribute('data-page'),
+      book: !!document.querySelector('.creation-book') };
   };
   static async down(page: Page, sel: string) {
     const b = (await page.locator(sel).first().boundingBox())!;
@@ -39,22 +44,38 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a finger on a row', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  it('draws no ring and no fill while it is down, and chooses the row as it lifts', async () => {
+  it('fills a held row while it is down; lifted early it reads, held it takes; a row not held is taken at a tap', async () => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await context.newPage(), errors: string[] = [];
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(`file://${join(site, 'mono.html')}?world=a1`);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    // A row of the first step, which a tap chooses and goes on from.
+    // A row of the first step (the ancestry, held): down a moment, it fills; lifted, its page is open and it stays.
     const sel = '[data-menu] .choice-row[data-option]';
     await page.waitForSelector(sel); await page.waitForTimeout(600);
-    const before = await page.evaluate(Fill.look, sel), cdp = await Fill.down(page, sel);
-    await page.waitForTimeout(400);
+    expect(await page.getAttribute(sel, 'data-press')).toBe('hold');
+    let cdp = await Fill.down(page, sel);
+    await page.waitForTimeout(250);
     const mid = await page.evaluate(Fill.look, sel);
-    expect([mid.ring, mid.image.includes('gradient'), mid.head]).toEqual([0, false, before.head]);
+    expect([mid.ring, mid.holding, mid.page]).toEqual([0, true, 'you']);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await page.waitForTimeout(600);
-    expect((await page.evaluate(Fill.look, sel)).head).not.toBe(before.head);
+    await page.waitForTimeout(700);
+    const read = await page.evaluate(Fill.look, sel);
+    expect([read.holding, read.page, read.book]).toEqual([false, 'you', true]);
+    // Held past its time, the row it opened is taken: the page goes on.
+    cdp = await Fill.down(page, sel);
+    await page.waitForTimeout(900);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'you', null,
+      { timeout: 4000 });
+    // How one presents is not held: a tap takes it.
+    expect(await page.getAttribute('.creation', 'data-page')).toBe('presenting');
+    expect(await page.getAttribute(sel, 'data-press')).toBe(null);
+    cdp = await Fill.down(page, sel);
+    await page.waitForTimeout(120);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'presenting',
+      null, { timeout: 4000 });
     expect(errors).toEqual([]);
     await context.close();
   }, 300000);

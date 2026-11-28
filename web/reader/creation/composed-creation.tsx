@@ -15,6 +15,8 @@ import { ComposedOptions, type Offer } from './composed-options';
 import { Observatory } from './observatory';
 import { Signature } from './signature';
 import { CreationCards } from './creation-cards';
+import { TakeRow } from './take-row';
+import { Presses, type Press } from '../../../src/presentation/press';
 
 // Creation as one composition in the game's own grammar (the owner, 15 November): every step
 // is the engine's (CreationFlow: its question, its options in its order, which is chosen), and every step is answered
@@ -76,14 +78,19 @@ export class ComposedCreation {
   }
   // A step, or with none left setting out (see Go). What is kept of a step (what is lit, a sign flared, a press gone
   // on) is let go when the step changes.
+  // A step whose choice is consequential (CreationStep.press, OR-1975) is read at a press and taken at a hold: a press
+  // on a row opens what it is (the people's page in the book, the sign drawn up in the sky, the entry beside the
+  // question, or under the rows on a phone), and the row that takes it stands at that entry's foot (TakeRow).
   static Step({ app, step, more, unfold, onward, frame }: { app: ReaderApp; step?: CreationStep; more: number;
     unfold: () => void; onward: () => void; frame: Frame }) {
     // What is lit first: the choice already made where it is among those offered, else the first (M22's review: a mage's
     // "before" step had lit nothing and described Brawn, the warrior's default, which a mage is not offered).
     const offer = step ? ComposedOptions.of(step) : ComposedCreation.none;
-    const first = (offer.options.some(o => o.id === step?.chosen) ? step?.chosen : offer.options[0]?.id) ?? '';
+    // Over the sky, the sign overhead as the page comes (PageHints.sky: the one chosen, else the one drawn).
+    const over = step?.hints?.sky?.zenith, known = (id?: string) => offer.options.some(o => o.id === id);
+    const first = (known(step?.chosen) ? step?.chosen : known(over) ? over : offer.options[0]?.id) ?? '';
     const [lit, consider] = useState(first), [flare, flared] = useState<string>(), leaving = useRef(false);
-    const [shown, show] = useState(step?.id);
+    const [shown, show] = useState(step?.id), [opened, open] = useState<string>(), narrow = ComposedCreation.useNarrow();
     useEffect(() => { ComposedCreation.focus(); }, [step?.id]);
     const choose = (id: string) => {
       if (!step) { return; }
@@ -98,29 +105,62 @@ export class ComposedCreation {
       if (step.present === 'sky' && !still) { flared(id); window.setTimeout(send, ComposedCreation.flare); } else { send(); }
     };
     const look = (id: string) => { if (ComposedRow.moved()) { consider(id); } };
-    const sky = step?.hints?.instrument === 'stars', [zoom, row, out] = ComposedCreation.useZoom(sky && !!step?.all, consider);
+    const sky = step?.hints?.instrument === 'stars';
+    const [zoom, row, out, draw] = ComposedCreation.useZoom(sky && !!step?.all, consider);
     const book = CreationCards.useBook(step?.id, consider);
-    if (shown !== step?.id) { show(step?.id); consider(first); flared(undefined); leaving.current = false; out(); }
+    // Read at a press: the people's page opened, the sign drawn up, the entry opened (under the rows, on a phone).
+    const read = (id: string) => {
+      if (step?.present === 'cards') { book.open(id); return; }
+      consider(id); open(id);
+      if (sky && !narrow) { draw(id); }
+      if (narrow) { ComposedCreation.reveal(); }
+    };
+    if (shown !== step?.id) { show(step?.id); consider(first); flared(undefined); open(undefined); leaving.current = false; out(); }
     if (!step) { return ComposedCreation.go(app, frame); }
-    // Over the sky the entry stands under the rows, the wheel having the room beside the question (OR-89).
-    const entry = <ComposedCreation.Entry card={step.cards.find(c => c.id === lit)} />;
+    const held = Presses.held(step.press) ? step.press : undefined, card = step.cards.find(c => c.id === lit);
+    const take = held && card && !card.shut ? <TakeRow.View press={held} id={card.id} name={card.name} take={choose} /> : undefined;
+    const entry = <ComposedCreation.Entry card={card} take={take} />;
+    // The sky the signs are read in (OR-1976): behind the page on a wide screen, set in it under the question on a phone.
+    const instrument = (inset: boolean) => <Observatory.View signs={app.state.catalog!.signs} focus={lit}
+      at={step.hints?.sky} chosen={step.chosen} flare={flare} onFocus={look} onRead={read} inset={inset}
+      onTurn={id => { consider(id); open(id); }} onChoose={choose} press={step.press} whole={!!step.all}
+      zoom={inset ? undefined : zoom} onOut={out} />;
+    // Where the entry stands: beside the question on a wide page; over the sky, and on a phone once a row is read,
+    // under the rows (on a phone there is no room beside the question).
+    const under = sky || (narrow && !!held && opened === lit && step.present !== 'cards');
     return <PageFrame.View kind="creation" {...frame} body="composed-step"
       column="composed-col"
-      background={sky && <><Observatory.View signs={app.state.catalog!.signs} focus={lit}
-        chosen={step.chosen} flare={flare} onFocus={look} onChoose={choose} whole={!!step.all} zoom={zoom} onOut={out} />
+      background={sky && !narrow && <>{sky && instrument(false)}
         {zoom && <ChoiceRow.Button className="sky-out" data={{ action: 'whole-sky' }} label="All twelve"
           plain="neutral" onClick={out} />}</>}
       header={<>{step.place && <p className="step-place" data-region="step-place">
         Step {step.place.at} of {step.place.of}</p>}
-        <h1 className="ask">{Typography.curl(step.ask)}</h1>{step.present === 'cards'
+        <h1 className="ask">{Typography.curl(step.ask)}</h1>
+        {sky && narrow && <div className="sky-window" data-region="sky">{instrument(true)}</div>}{step.present === 'cards'
           ? <CreationCards.Beside step={step} offer={offer} lit={lit} book={book} look={look} choose={choose} />
-          : !sky && entry}</>}
+          : !under && !narrow && entry}</>}
       narrative={<p className="consider" aria-live="polite">{Typography.curl(offer.say(lit))}</p>}
       menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} more={more} unfold={unfold} chosen={step.chosen} lit={lit}
         {...step.many ? { picked: step.picked ?? [], learn: step.cards.at(-1)?.id } : {}}
-        consider={row} choose={choose} list={step.present === 'list' || (sky && !!step.all)}
-        after={<><ComposedCreation.Own app={app} step={step} onward={onward} />{sky && entry}
+        consider={row} choose={choose} read={read} press={step.press} list={step.present === 'list' || (sky && !!step.all)}
+        after={<><ComposedCreation.Own app={app} step={step} onward={onward} />{under && entry}
           {step.how && <p className="composed-how" role="note">{Typography.curl(step.how)}</p>}</>} />} />;
+  }
+  // On a phone, the entry a press has opened brought into view under the rows, once it is drawn.
+  static reveal() {
+    requestAnimationFrame(() => document.querySelector('.composed-rows > [data-region="entry"]')
+      ?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  }
+  // Whether the page is upright or narrow, where the entry has no room beside the question (creation.css).
+  static useNarrow(): boolean {
+    const query = '(orientation: portrait), (max-width: 899px)';
+    const [narrow, set] = useState(() => typeof matchMedia === 'function' && matchMedia(query).matches);
+    useEffect(() => {
+      const q = matchMedia(query), changed = () => set(q.matches);
+      q.addEventListener('change', changed);
+      return () => q.removeEventListener('change', changed);
+    }, []);
+    return narrow;
   }
   static readonly flare = 340;
   // The sky drawn up to the sign whose row the hand or the keys are on, and let go back to the whole wheel when no row
@@ -129,7 +169,9 @@ export class ComposedCreation {
   // draw it up: the hand over the sky itself lights a sign where it stands. And back out at once, on asking (the owner,
   // 18 November, OR-89: "it's not obvious how to zoom back out to the cycle"): All twelve, beside the sign drawn up; a
   // touch on the open sky; or Escape, which goes back a step only once the wheel is whole.
-  static useZoom(sky: boolean, consider: (id: string) => void): [string | undefined, (id: string) => void, () => void] {
+  // draw: drawn up at once, as a press reading a sign does (OR-1975), not after the rest a hand's coming waits.
+  static useZoom(sky: boolean, consider: (id: string) => void): [string | undefined, (id: string) => void, () => void,
+    (id: string) => void] {
     const [zoom, zoomed] = useState<string>(), timer = useRef(0), keys = useRef(false), moved = useRef(false);
     const over = useRef(false), drawn = useRef<string | undefined>(undefined), rest = useRef(0);
     drawn.current = zoom;
@@ -176,15 +218,17 @@ export class ComposedCreation {
       window.clearTimeout(rest.current);
       rest.current = window.setTimeout(() => { zoomed(id); idle(); }, ComposedCreation.rest);
     };
-    return [zoom, (id: string) => { consider(id); if (sky && moved.current) { drawUp(id); } }, out];
+    const draw = (id: string) => { window.clearTimeout(rest.current); if (sky) { moved.current = true; zoomed(id); idle(); } };
+    return [zoom, (id: string) => { consider(id); if (sky && moved.current) { drawUp(id); } }, out, draw];
   }
   static readonly rest = 140;
   static readonly idle = 3000;
   // picked: at a step of many, those taken: each a press that takes or lets go, its last card (learn) going on.
-  static Options({ offer, more, unfold, chosen, lit, consider, choose, after, list, committed, picked, learn }: {
-    committed?: string; offer: Offer; more: number; unfold: () => void; chosen?: string; lit: string;
-    consider: (id: string) => void; choose: (id: string) => void; after?: ReactNode; list?: boolean; picked?: string[];
-    learn?: string }) {
+  // press: how the step's rows are taken (CreationStep.press), read: what a press does where a hold takes them.
+  static Options({ offer, more, unfold, chosen, lit, consider, choose, read, press, after, list, committed, picked,
+    learn }: { committed?: string; offer: Offer; more: number; unfold: () => void; chosen?: string; lit: string;
+    consider: (id: string) => void; choose: (id: string) => void; read?: (id: string) => void; press?: Press;
+    after?: ReactNode; list?: boolean; picked?: string[]; learn?: string }) {
     // Folded, More… is the fourth row (the owner, 17 November: never more than four in view).
     const all = offer.options, per = !offer.all && all.length > ComposedCreation.folded ? ComposedCreation.folded - 1
       : ComposedCreation.folded;
@@ -200,7 +244,7 @@ export class ComposedCreation {
       aside: `${page + 1} of ${pages}` }} onConsider={() => undefined} onChoose={unfold} />];
     const rows = shown.map((o, k) => <ComposedRow.View key={o.id} option={o} n={k < 9 ? k + 1 : undefined}
       chosen={chosen === o.id || !!picked?.includes(o.id)} lit={lit === o.id} taken={committed === o.id}
-      onConsider={consider}
+      onConsider={consider} {...read ? { onRead: read } : {}} {...press ? { press } : {}}
       onChoose={id => choose(id)} />);
     // A list is one of the four, its options set close together in it (creation's one dense menu: a people's names);
     // the row that learns a hand stands under it, the step's one way on.
@@ -230,33 +274,42 @@ export class ComposedCreation {
   // What the reference says of the option considered, beside the question (the owner, 17 November: "hovering over Elf
   // shows the details for elves in the left main render area"; PA-05): the engine's entry, its line in play, its facts
   // and its rules (its sentence is the one said over the four already), and what it brings, each by its emblem.
-  static Entry({ card }: { card?: CreationStep['cards'][number] }) {
-    if (!card?.entry) { return null; }
-    return <aside className="creation-entry" data-region="entry" aria-live="polite">
+  // take: the row that takes it, where a hold takes it (TakeRow), at the entry's foot; an entry with nothing of the
+  // reference's (a perk) is then its name and that row.
+  static Entry({ card, take }: { card?: CreationStep['cards'][number]; take?: ReactNode }) {
+    if (!card || (!card.entry && !take)) { return null; }
+    const entry = card.entry;
+    return <aside className="creation-entry" data-region="entry" data-entry={card.id} aria-live="polite">
       <h2>{Typography.curl(card.name)}</h2>
-      <dl>{card.entry.play && <div className="entry-play"><dt>In play</dt><dd>{Typography.curl(card.entry.play)}</dd></div>}
-        {card.entry.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>
-      {card.entry.rules.length > 0 && <ul>{card.entry.rules.map(r => <li key={r}>{Typography.curl(r)}</li>)}</ul>}
-      {card.entry.groups?.map(g => <section key={g.heading} className="entry-group" aria-label={g.heading}>
+      {entry && <><dl>{entry.play && <div className="entry-play"><dt>In play</dt><dd>{Typography.curl(entry.play)}</dd></div>}
+        {[...entry.gives ?? [], ...entry.facts].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>
+      {entry.rules.length > 0 && <ul>{entry.rules.map(r => <li key={r}>{Typography.curl(r)}</li>)}</ul>}
+      {entry.groups?.map(g => <section key={g.heading} className="entry-group" aria-label={g.heading}>
         <h3>{g.heading}</h3>
         <ul>{g.rows.map(x => <li key={x.id} data-entry-row={x.id}>{x.emblem && <Glyphs.View id={x.emblem}
           className="entry-glyph" />}<b>{Typography.curl(x.name)}</b> <span>{Typography.curl(x.line)}</span></li>)}</ul>
       </section>)}
-      {card.entry.after && <p className="entry-after">{Typography.curl(card.entry.after)}</p>}
+      {entry.after && <p className="entry-after">{Typography.curl(entry.after)}</p>}</>}
+      {take && <div className="entry-take">{take}</div>}
     </aside>;
   }
   // Setting out: the life chosen in a line, and the one row that sets out, at a press.
   static readonly none: Offer = { options: [], say: () => '' };
-  // Setting out, the page's last (a part of Step's page, not a page of its own: see View).
+  // Setting out, the page's last (a part of Step's page, not a page of its own: see View): the life in a few sentences,
+  // what each step took, each a row that goes back to its step to read it again or change it (the engine's review,
+  // OR-1975: "what was chosen reviewable before the life begins"), and the one row that sets out, at a press.
   static go(app: ReaderApp, frame: Frame) {
     const name = app.state.party[0]?.name ?? '', country = app.state.setting?.title ?? 'the country';
-    const go = () => app.opening.begin();
+    const go = () => app.opening.begin(), review = app.state.creation?.review ?? [];
     return <PageFrame.View kind="creation" {...frame} body="composed-step composed-go" column="composed-col"
       header={<h1 className="ask">{Typography.curl(name)}</h1>}
       narrative={<p className="life">{Typography.curl((app.state.creation?.life ?? []).join(' '))}</p>}
       menu={<div className="composed-rows" role="menu">
         <ComposedRow.View option={{ id: 'set-out', name: `Set out into ${country}` }}
           n={1} lit onConsider={() => undefined} onChoose={go} />
+        {review.length > 0 && <section className="composed-review" aria-label="What you have chosen" data-region="review">
+          {review.map(r => <ComposedRow.View key={r.step} option={{ id: `review-${r.step}`, name: r.name, aside: r.head }}
+            onConsider={() => undefined} onChoose={() => app.opening.to(r.step)} />)}</section>}
       </div>} />;
   }
   // The option already chosen, or the first, in focus as a step comes: the keys are on it at once.

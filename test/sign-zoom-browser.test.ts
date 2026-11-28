@@ -93,15 +93,20 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky drawn up to a sign', () => 
     await page.close();
   }, 200000);
 
+  // On a phone the sky is a window set under the question (OR-1976), never drawn up: a touch on a row reads its sign,
+  // the window turned to it and its entry opened under the rows, and takes nothing (OR-1975).
   it('on a phone, answers a touch on a row, and fits the screen', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 390, height: 844 }, { site, pointer: false, query: '?world=kite' });
     await toSign(page);
+    expect(await page.locator('.sky-window .observatory.inset').count()).toBe(1);
     const row = page.locator('.composed-rows [data-option]').nth(4), id = (await row.getAttribute('data-option'))!;
-    await row.dispatchEvent('pointerdown', { pointerType: 'touch', isPrimary: true });
-    await row.dispatchEvent('pointerup', { pointerType: 'touch', isPrimary: true });
-    await settled(page, id);
+    await row.dispatchEvent('pointerdown', { pointerType: 'touch', isPrimary: true, button: 0 });
+    await row.dispatchEvent('pointerup', { pointerType: 'touch', isPrimary: true, button: 0 });
+    await page.waitForFunction(i => document.querySelector('.obs-sign.lit')?.getAttribute('data-sign') === i
+      && document.querySelector('.composed-rows > [data-region="entry"]')?.getAttribute('data-entry') === i, id,
+    { timeout: 6000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-    await settled(page, '');
+    expect(await zoom(page)).toBe('');
     expect(await page.getAttribute('.creation', 'data-page')).toBe('sign');
     expect(errors).toEqual([]);
     await page.close();

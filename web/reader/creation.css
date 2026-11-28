@@ -302,3 +302,97 @@
   .creation-book .book-running > span { white-space: nowrap; }
   .composed:has(.creation-book) .consider { display: none; }
 }
+
+/* ---- Read at a press, taken at a hold (OR-1975). The row that takes what is read stands at the foot of its entry,
+   apart from what it says; on an upright screen the entry opened stands under the rows (there is no room beside the
+   question), quiet, as over the sky. A card held fills from its foot, in ink (a card is no row: no gold); a sign held,
+   a ring about it. ---- */
+.composed .creation-entry .entry-take { margin-top: 14px; }
+@media (orientation: portrait), (max-width: 899px) {
+  .composed .composed-rows > .creation-entry { display: block; margin-top: 10px; padding-top: 12px;
+    border-top: 1px solid rgba(236, 230, 217, .12); }
+}
+.creation-cards .card[data-press="hold"] { position: relative; overflow: hidden; }
+.creation-cards .card[data-press="hold"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+  pointer-events: none; transform: scaleY(0); transform-origin: 50% 100%; transition: transform 160ms var(--ease);
+  background: linear-gradient(to top, rgba(236, 230, 217, .2), rgba(236, 230, 217, 0));
+  border-bottom: 2px solid rgba(236, 230, 217, .85); }
+.creation-cards .card[data-press="hold"][data-holding]::after { transform: scaleY(1); transition: transform var(--hold, 650ms) linear; }
+.obs-sign .obs-hold { fill: none; stroke: var(--accent, #d9b46a); stroke-width: 6; stroke-dasharray: 1; stroke-dashoffset: 1;
+  opacity: 0; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center;
+  transition: stroke-dashoffset 160ms var(--ease), opacity 160ms var(--ease); pointer-events: none; }
+.obs-sign[data-holding] .obs-hold { opacity: .9; stroke-dashoffset: 0; transition: stroke-dashoffset var(--hold, 650ms) linear; }
+@media (max-aspect-ratio: 5/6) { .obs-sign .obs-hold { stroke-width: 12; } }
+/* The whole sky in the hand (OR-1976): turned by a drag round it, the wheel, a finger; grasped while it turns. */
+.observatory.whole { pointer-events: auto; touch-action: none; cursor: grab; }
+.observatory.whole.turning { cursor: grabbing; }
+.observatory.whole.turning .obs-sign { pointer-events: none; }
+
+/* ---- What is taken, before setting out (the engine's review, OR-1975): under the row that sets out, each step's
+   choice a quiet row, its step beside it, pressed to go back to it. One column, close. ---- */
+.composed .composed-review { display: grid; gap: 2px; margin-top: 18px; padding-top: 12px;
+  border-top: 1px solid rgba(236, 230, 217, .12); }
+:root .composed .composed-review .choice-row.choice-row { min-height: 0; padding-top: 6px; padding-bottom: 6px; }
+
+/* ---- The card's page (OR-1973, OR-1974): what it gives in play first, in a ruled box as an encyclopedia sets a
+   people's rules apart from its account; the six qualities a stat block's row; then the people. Its foot's two leaves,
+   the pages either side, by name; a page turned slides in from the side it was turned from. ---- */
+.creation-book .book-gives { margin: 6px 0 16px; padding: 10px 12px 8px; border: 1px solid var(--hair);
+  border-width: 1px 0; background: rgba(0, 0, 0, .035); }
+.creation-book .book-gives > h3 { margin: 0 0 6px; font: 600 11px/1.4 var(--do); letter-spacing: .16em;
+  text-transform: uppercase; color: var(--ink); }
+.creation-book .book-scores { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 8px; }
+.creation-book .book-scores th { font: 600 10.5px/1.4 var(--do); letter-spacing: .12em; color: var(--dim); text-align: center; }
+.creation-book .book-scores td { font: 500 17px/1.3 var(--told); color: var(--ink); text-align: center;
+  font-variant-numeric: tabular-nums; }
+.creation-book .book-gives .book-group h4 { margin: 8px 0 2px; font: 500 11.5px/1.6 var(--do); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--dim); }
+.creation-book .book-gives .book-group ul { margin: 0; padding: 0; list-style: none; font: 400 14.5px/1.45 var(--told); color: var(--ink); }
+.creation-book .book-gives .book-group li { margin: 0 0 3px; }
+.creation-book .book-gives .book-given { margin: 8px 0 0; padding: 6px 0 0; }
+.creation-book .book-body[data-went] { animation: leaf-on 220ms var(--ease) both; }
+.creation-book .book-body[data-went="back"] { animation-name: leaf-back; }
+@keyframes leaf-on { from { transform: translateX(18px); opacity: .3; } }
+@keyframes leaf-back { from { transform: translateX(-18px); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .creation-book .book-body[data-went] { animation: none; } }
+.creation-book .book-body { touch-action: pan-y; }
+.creation-book .book-pages { display: flex; justify-content: space-between; gap: 12px; }
+.creation-book .book-leaf { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 4px 8px; cursor: pointer; border-radius: 3px; font: 500 12px/1.2 var(--do);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.creation-book .book-leaf:is(:hover, :focus-visible) { background: rgba(42, 33, 25, .08); }
+.creation-book .book-leaf .leaf-glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.creation-book .book-leaf.after { flex-direction: row-reverse; }
+.creation-book .book-leaf.after .leaf-glyph { transform: scaleX(-1); }
+/* The sign's page on a wide screen holds its twelve rows, the sign's entry and the row that takes it above the rail's
+   marks: the sentence two lines, the twelve closer (OR-1975: the row that takes had run under Set out now). */
+@media (min-width: 761px) {
+  .composed[data-page="sign"] .consider { height: 3em; -webkit-line-clamp: 2; }
+  .composed[data-page="sign"] .composed-list { --choice-h: 40px; }
+}
+/* On a phone the sky is an instrument set in the page (OR-1976): a window under the question on the top of the turning
+   ring, the signs overhead large in it, turned by a finger drawn across it and turning to the sign the rows are on. */
+.composed .sky-window { position: relative; z-index: 1; height: clamp(150px, 22vh, 200px);
+  margin: 2px var(--safe-r) 12px var(--safe-l); border-radius: 10px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .14); }
+.composed .sky-window .observatory.inset { position: absolute; inset: 0; }
+@media (max-width: 760px) {
+  /* Under the sky's window the sign's sentence is a line or two, the rows close under it. */
+  .composed[data-page="sign"] .consider { height: auto; min-height: 3em; }
+  /* The page's foot on a phone: the row that takes it, then the two leaves either side of the way back, by their
+     arrows alone (their names are their pages' heads). */
+  .creation-book .book-foot { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .creation-book .book-foot > :first-child { grid-column: 1 / -1; }
+  .creation-book .book-pages { display: contents; }
+  .creation-book .book-leaf.before { grid-column: 1; grid-row: 2; }
+  .creation-book .book-leaf.after { grid-column: 3; grid-row: 2; }
+  .creation-book .book-foot > .book-out { grid-column: 2; grid-row: 2; }
+  .creation-book .book-leaf > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .creation-book .book-leaf { min-width: 40px; justify-content: center; }
+}
+/* The wide page's sky is under the step's page, which lets the hand through to it but for the question and the menu's
+   column: the sky turned by a drag where no words stand (OR-1976). */
+@media (min-width: 761px) {
+  .composed[data-page="sign"] .composed-step { pointer-events: none; }
+  .composed[data-page="sign"] .composed-step :is(.ask, .step-place, .composed-col) { pointer-events: auto; }
+}

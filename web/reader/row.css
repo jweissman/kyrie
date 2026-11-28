@@ -112,3 +112,20 @@
 /* A conversation's replies are said, not pressed as tiles (OR-149): no ground at rest. */
 :root .talk :is(.replies, .leave) .choice-row.choice-row:not(.sel, :focus-visible, [data-considered], :active) {
   background-color: transparent; }
+
+/* ---- A held press (the engine's Press, OR-1975: a press reads a consequential choice, a hold takes it): the browser's
+   own long press kept from it (no callout, no selection, no menu: HeldPress), and while it is held a fill crossing the
+   row from its mark, in the chosen's gold and faint behind the words, over the hold's time (--hold); let go, it runs
+   back at once. Nothing on the press path changes a box's size or place (IG-08). ---- */
+[data-press="hold"] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
+:root .choice-row.choice-row[data-press="hold"] { position: relative; isolation: isolate; }
+:root .choice-row.choice-row[data-press="hold"]::after { content: ''; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit; pointer-events: none; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(to right, color-mix(in oklab, var(--accent, #d9b46a) 30%, transparent),
+    color-mix(in oklab, var(--accent, #d9b46a) 16%, transparent));
+  border-bottom: 2px solid var(--accent, #d9b46a); transition: transform 160ms var(--ease); }
+:root .choice-row.choice-row[data-press="hold"][data-holding]::after { transform: scaleX(1);
+  transition: transform var(--hold, 650ms) linear; }
+@media (prefers-reduced-motion: reduce) {
+  :root .choice-row.choice-row[data-press="hold"][data-holding]::after { transition: transform var(--hold, 650ms) steps(4); }
+}

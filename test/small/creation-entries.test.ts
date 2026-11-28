@@ -60,7 +60,8 @@ describe('the entry beside a choice', () => {
     const catalog = Creation.catalog();
     for (const a of catalog.ancestries) {
       const flow = new CreationFlow({ ...setting, names: { ...names, [a.id]: names.human } }, catalog);
-      const said = card(flow.steps(), 'you', a.id).facts.find(([k]) => k === 'Callings')?.[1].split(', ') ?? [];
+      // What it gives in play, first (OR-1973): its callings among it, listed ("Warrior, Mage and Thief").
+      const said = card(flow.steps(), 'you', a.id).gives?.find(([k]) => k === 'Callings')?.[1].split(/, | and /) ?? [];
       const offered = a.callings.map(c => catalog.callings.find(x => x.id === c)!.name);
       expect([a.id, said.sort()]).toEqual([a.id, offered.sort()]);
       flow.choose('you', a.id);

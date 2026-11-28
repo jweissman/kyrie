@@ -5,6 +5,7 @@ import { PerkText } from '../presentation/perk-text';
 import { MechanicsText } from '../presentation/mechanics-text';
 import type { Catalog } from './protocol';
 import type { CreationEntry } from './creation-flow';
+import { CardLines } from './card-lines';
 
 type Calling = Catalog['callings'][number];
 type Row = NonNullable<CreationEntry['groups']>[number]['rows'][number];
@@ -30,14 +31,27 @@ export class CreationEntries {
     }
     return line.join(' · ');
   }
-  // A people: its qualities, its build, ages, country and tongue, the callings open to it and the ways shut; and its
-  // gifts by birth, each by name and what it does (the reference's own facts, the table of its names left to the name).
-  static people(a: Catalog['ancestries'][number]): CreationEntry | undefined {
+  // The six qualities, each with what is added to it (none, nothing), in the reference's order, as a stat block's row.
+  static scores(q: Record<string, number>): [string, number][] {
+    return ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma']
+      .map(k => [Words.upper(k.slice(0, 3)), q[k] ?? 0]);
+  }
+  // A people: what it gives in play first, each read from the rules the game plays by (OR-1973, the owner's play of 28
+  // November: "we seem to have lost all the critical actual-information and replaced it with demographics"): its
+  // qualities, its gifts by birth, each by name and what it does, the callings open to it and the ways shut to it; then
+  // the reference's facts of the people, its build, ages, country and tongue, beside its words (the table of its names
+  // left to the name).
+  // callings: the catalog's, which name the callings open to it and the ways shut to it.
+  static people(a: Catalog['ancestries'][number], callings: Calling[] = []): CreationEntry | undefined {
     return CreationEntries.once(`ancestry:${a.id}`, () => {
       const found = a.entry, traits = Canon.ancestries[a.id]?.traits ?? [];
       if (!found) { return undefined; }
-      return { play: CreationEntries.stats(a.qualities), rules: [],
-        facts: found.facts.filter(([k]) => k !== 'Names' && k !== 'Born with'),
+      const ways = callings.flatMap(c => c.specializations);
+      const shut = a.forbids.map(t => ways.find(w => w.id === t)?.name ?? t);
+      return { play: CreationEntries.stats(a.qualities), scores: CreationEntries.scores(a.qualities), rules: [],
+        gives: [['Callings', Words.listed(a.callings.map(c => callings.find(x => x.id === c)?.name ?? c))],
+          ...shut.length ? [['Shut to them', Words.listed(shut)] as [string, string]] : []],
+        facts: found.facts.filter(([k]) => !['Names', 'Born with', 'Callings'].includes(k)),
         ...found.text?.length ? { text: found.text } : {}, ...found.book ? { book: found.book } : {},
         ...traits.length ? { groups: [{ heading: 'Born with', rows: traits.map(t => CreationEntries.trait(t)) }] } : {} };
     });
@@ -95,7 +109,9 @@ export class CreationEntries {
   // A gift by birth by its name and what it does: its rule, where the rules say it shortly, else its words.
   private static trait(id: string): Row {
     const t = Canon.traits[id], name = t?.name ?? id;
-    const modifiers = MechanicsText.modifiers(t?.modifiers ?? {});
+    // A modifier in plain words ("foes need 1 more to hit you", not "1 harder to hit": CardLines.plain).
+    const modifiers = CardLines.plain(MechanicsText.modifiers(t?.modifiers ?? {})).map((x, i) => i ? x.replace(/\.$/, '')
+      .replace(/^./, c => c.toLowerCase()) : x.replace(/\.$/, ''));
     const perks = (t?.perks ?? []).filter(p => p.environment || p.weapon || p.triggers || p.bonuses)
       .map(p => PerkText.of(p));
     const skills = (t?.skills ?? []).map(skill => skill.replaceAll('_', ' '));

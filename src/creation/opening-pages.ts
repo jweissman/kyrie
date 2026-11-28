@@ -1,5 +1,6 @@
 import { FirstChoice, type Kept, type Where } from './first-choice';
 import { Identity } from '../presentation/identity';
+import { Presses, type Press } from '../presentation/press';
 
 // The pages before play as the engine's (the owner's ruling on OR-382, 24 November: "every screen in the app is just
 // the engine telling the presentation layer what to do within a fixed, simple layout with different hints"): the
@@ -15,13 +16,18 @@ export type Backdrop = 'embers' | 'curtain' | 'dark' | 'country';
 export type Instrument = 'stars';
 // theme: the backstage's one folio (Folio.theme, OR-1073), which the frame applies to a page read rather than lived:
 // the dark table, its head a quiet line on it, and one parchment leaf of one size; a page without it is the title's.
-export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: 'folio' }
+// sky: where the stars' instrument stands its signs, each round the ring in degrees from overhead, and the one overhead
+// as the page comes (CreationReview.sky, OR-1976): the page turns the ring from there and reads the sign overhead.
+export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: 'folio';
+  sky?: { signs: { id: string; at: number }[]; zenith?: string } }
 // A row: its id, its words, and as needed what it does said to a reader (said), what the row the keys are on means
 // (say), what it is now (aside), the group it stands under, the address it opens apart (href: the encyclopedia), its
 // emblem, and whether its mark holds every tone (the way into a new life, as the title has always drawn it).
 export interface PageRow {
   id: string; label: string; said?: string; say?: string; aside?: string; group?: string; href?: string;
   glyph?: string; every?: true;
+  // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
+  press?: Press;
   // A setting this row sets, and to what (Options): read by its field, never from the row's id.
   setting?: { key: keyof Settings; value: string };
 }
@@ -58,9 +64,12 @@ export class OpeningPages {
   static begin(where: Where = {}): EnginePage {
     const step = FirstChoice.step(where);
     return { id: 'begin', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers' },
-      rows: step.cards.map(c => ({ id: c.id, label: c.name, say: c.say ?? c.line ?? '',
+      rows: step.cards.map(c => ({ id: c.id, label: c.name,
+        say: `${c.say ?? c.line ?? ''}${c.id === 'set-out-now' && where.kept ? ' Hold it to set out.' : ''}`,
         ...c.aside ? { aside: c.aside, said: `${c.name}: ${c.aside}` } : {},
-        ...c.id === 'build' ? { every: true as const } : {} })) };
+        ...c.id === 'build' ? { every: true as const } : {},
+        // Setting out at once over a game kept here replaces it there and then: held, a press reading what it does.
+        ...c.id === 'set-out-now' && where.kept ? { press: Presses.hold('Set out, and let the kept game go') } : {} })) };
   }
   // Quit (OR-1072): a page cannot close the browser's tab it is in, so Quit puts the game away and says so, honestly,
   // in the dark: what is kept stays kept, the page may be closed, and one row back to the title.
