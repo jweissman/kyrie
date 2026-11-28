@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 74 capabilities; 263 pins (232 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 763 live rows, 253 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 74 capabilities; 263 pins (232 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 769 live rows, 259 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -263,7 +263,7 @@ page's colours and opportunities.)
   - ✓ reveals the keep, the Walk and the career only after asking or searching
   - ✓ turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
-- **Notes, journal and recap** · 2 pins · 0 defects · 3 asks
+- **Notes, journal and recap** · 2 pins · 1 defects · 3 asks
   - ✓ holds the Notes to what still holds, the aims few, and far news to one question a person
   - ○ the notes hold the open threads and the decisions taken, and say what happened since a return
   - direction US-13 P2: Semantic enrichment: history transitions, structural constructs, notes as evidence, dramatic…
@@ -274,7 +274,7 @@ page's colours and opportunities.)
 
 ### The company
 
-- **Companions and hirelings** · 3 pins · 2 defects · 7 asks
+- **Companions and hirelings** · 3 pins · 3 defects · 7 asks
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ lets the company work for its keep, and then sleep on the house
   - ✓ lets a bard sing for the supper, for coin, once an evening
@@ -490,7 +490,7 @@ page's colours and opportunities.)
   - requirement OR-1422 P3: The old orrery grants Astronomy to the company, where knowledge belongs to characters: the grant…
   - requirement OR-1231 P3: Kinds of the bestiary no generated placement can field: 36 of 135, the tame (placed with people,…
   - direction SR-02 P2: The SRD creature migration by proof slices (rules/proof-slices.md; srd-fidelity.md's creatures,…
-- **Peoples and ancestries** · 0 pins · 0 defects · 4 asks
+- **Peoples and ancestries** · 0 pins · 2 defects · 4 asks
   - direction FH-19 P2: Ancestry and background barely register; no per-member ancestry or background fact; perception by…
   - direction OR-316 P3: Ancestry told as a people: an entry's demographic, social, cultural and physical information, not…
   - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
@@ -569,7 +569,7 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 10 pins · 4 defects · 9 asks
+- **Character creation** · 10 pins · 6 defects · 9 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow

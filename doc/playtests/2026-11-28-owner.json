@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-28",
+  "player": "the owner",
+  "kind": "human",
+  "sha": "37fec5ea4",
+  "page": "https://jweissman.github.io/kyrie/",
+  "p1": ["OR-1972", "OR-1973", "OR-1975"],
+  "other": ["OR-1974", "OR-1976", "OR-1977"],
+  "words": [
+    "I tried to play a bit and was still very disappointed; I kept wandering about looking for a dungeon or anything meaningful to do.",
+    "The character page felt like it needed to be redone.",
+    "The card selector that flipped to encyclopedia pages: (a) we should be able to page through the cards without closing them; (b) we seem to have lost all the critical actual-information and replaced it with demographics.",
+    "Several pages, the instrument/birth sign selector in particular, need much better handling of touch interfaces; they should be long touch, if only so that a single touch to inspect isn't conflated with long-press to commit.",
+    "I just feel like I hit 17 every time."
+  ],
+  "note": "The P1s filed are those the owner named this morning; the owner's own count of serious problems per playthrough is about 17, so this record is a floor, not the whole."
+}
