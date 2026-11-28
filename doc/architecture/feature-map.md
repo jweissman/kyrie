@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 307 pins (276 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 864 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 307 pins (276 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 863 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -106,7 +106,7 @@ page's colours and opportunities.)
 
 ### Conflict
 
-- **Engagements and warnings** · 8 pins · 9 defects · 6 asks
+- **Engagements and warnings** · 8 pins · 8 defects · 6 asks
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -121,7 +121,7 @@ page's colours and opportunities.)
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
-- **Fights that cost** · 14 pins · 20 defects · 20 asks
+- **Fights that cost** · 16 pins · 20 defects · 20 asks
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
@@ -135,6 +135,8 @@ page's colours and opportunities.)
   - ✓ has a band of rats lose heart, and is over sooner for it
   - ✓ says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
   - ✓ stops pressing on at the turn, once, and goes on when pressed on again
+  - ✓ says a parley whose failure is a fight that could end a lone thief is one, asks, and leads the way back
+  - ✓ tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in nor at it
   - ✓ offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at once
   - direction CB-20 P2: Balance instruments: an arena, ability "pawn" tournaments, party gauntlets, combat from a few…
   - requirement CB-23 P2: OSR mechanics beyond breath and saves (regeneration, monster spells); spell resistance; hit dice…
