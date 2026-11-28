@@ -54,7 +54,7 @@ Module stilling "The stilling: what the Late Sun's direct light does to whatever
   Rule slowing when memberOf(?m, ?c) and company(?c) and slowedMember(?m) and speed(?m) != 50 { Set speed(?m) to 50. }
   Rule quickening when memberOf(?m, ?c) and company(?c) and not slowedMember(?m) and speed(?m) == 50 { Set speed(?m) to 0. }
   // In a fight, slowed is Orsino's slow: a blow fewer, late to move. Laid on whoever is slowed, an hour at a time.
-  Hazard stilled "the stilling" means "Apply slow to ally for 1 hour.".
+  Hazard stilled "the stilling" means { Apply slow to ally for 1 hour. }
   Relation slowLaid(group). Measure slowSince(group).
   Rule slow_laid when company(?c) and slowedCompany(?c) and not slowLaid(?c) {
     Assert strikes(stilled, ?c). Assert slowLaid(?c). Set slowSince(?c) to watch(clock). }

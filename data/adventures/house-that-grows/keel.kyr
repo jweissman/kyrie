@@ -95,7 +95,7 @@ Module hhg "The House That Grows" {
 
   // ---- The open edge ----
   Observe edge_scene at keel_edge as fixture when true "A ledge of the Keel's raw underside, hung with old roots of stone. Below, a long way below, the cloud of the Veil, and through a tear in it the Strewnfield, a country of round ponds shining like coins. Gritcrows hang in the wind at your height and do not land.".
-  Hazard keel_fall "A fall from the Keel's edge" means "Deal (2d6) physical damage to ally unless dexterity save against (11).".
+  Hazard keel_fall "A fall from the Keel's edge" means { Deal (2d6) physical damage to ally unless dexterity save against (11). }
   Thing edge_wind "the wind at the edge" on edge_gap is scenery {
     State gusting dangerous "Wind comes through the gap in gusts that would take a careless climber off the ledge.".
     State still "The wind at the gap has dropped.".

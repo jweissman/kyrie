@@ -137,7 +137,7 @@ Module hollins "Behind the Wainscot" {
 
   // Mrs Pyecroft sets her trap on the run into the back pantry at seven on the second morning. Wat goes in before light.
   Relation watDead(group). Relation pyeSuspects(group).
-  Hazard snap_trap "A spring-trap's jaws" means "Deal (2d8) physical damage to ally unless dexterity save against (13).".
+  Hazard snap_trap "A spring-trap's jaws" means { Deal (2d8) physical damage to ally unless dexterity save against (13). }
   Thing pye_trap "Mrs Pyecroft's trap" on pantry_run {
     State unset "Nothing on the run between the sacks but meal and droppings.".
     State set dangerous "On the run between the sacks lies a spring-trap, its toothed jaws open as wide as a doorway, with a crust of cheese on the plate.".

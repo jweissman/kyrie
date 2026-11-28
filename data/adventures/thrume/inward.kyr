@@ -149,7 +149,7 @@ Module thrume "Thrume" {
   Observe lungmouth_in at lung_mouth when not exhaling(fells) "The windpipe opens onto a cavern so vast you cannot see its far side. The wind is going into it, hard, tugging at your clothes.".
   Observe wind_scene at hall_of_wind when exhaling(fells) "The Hall of Wind: a floor of white stone ribbed like sand, and above, far above, a roof that rises and falls. The wind blows outward now, warm. In the far wall a gap between two ribs of stone stands open.".
   Observe wind_in at hall_of_wind when not exhaling(fells) "The roof of the Hall of Wind is coming down, slowly, and the wind is going in: everything loose on the floor is sliding toward the far wall, where the gap between two ribs is shrieking.".
-  Hazard wind_drag "The in-breath" means "Deal (2d6) physical damage to ally unless strength save against (13).".
+  Hazard wind_drag "The in-breath" means { Deal (2d6) physical damage to ally unless strength save against (13). }
   Rule wind_takes when at(party, hall_of_wind) and not exhaling(fells)
     says "The wind takes you off your feet and rolls you across the ribbed floor like a leaf." { Assert strikes(wind_drag, party). }
   Observe lee_scene at rib_lee when true "Behind a rib of white stone as tall as a church, the wind does not reach. Others have sheltered here: the ash of a fire, and scratched on the rib in a smith's hand, OUT IS OPEN.".

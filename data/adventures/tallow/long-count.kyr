@@ -18,8 +18,8 @@ Module tallow "Tallow Deep" {
   Discovery lc_ferryman_east "The Ferryman means to go east, to the city behind the panes, when the season turns.".
   Kind lc_wheel_kind "Merren's brass wheel" is gear described "A brass wheel the size of a coin, unpicked from a coat sleeve. The Rì's road crews wear it. The threads still hang from its edge.".
   Item lc_merren_wheel "Merren's brass wheel" is lc_wheel_kind nowhere.
-  Hazard lc_pane_cold "the pane's cold" means "Deal (1d6) cold damage to ally.".
-  Hazard lc_spar_blow "a blow she did not see coming" means "Deal (1d8) physical damage to ally.".
+  Hazard lc_pane_cold "the pane's cold" means { Deal (1d6) cold damage to ally. }
+  Hazard lc_spar_blow "a blow she did not see coming" means { Deal (1d8) physical damage to ally. }
 
   Entity lc_quirk_loaf: fact "eating bread from the wrong end".
   Entity lc_quirk_spoons: fact "counting spoons".

@@ -57,7 +57,7 @@ Module arcology "The Numbered House" {
     State flowing dangerous "The brook is running full and fast through the culvert, brown with silt, and it will take anyone that goes in.".
     Hurts with race_cold when flowing then flowing.
   }
-  Hazard race_cold "The cold fast water of the race" means "Deal (1d6) physical damage to ally unless constitution save against (12).".
+  Hazard race_cold "The cold fast water of the race" means { Deal (1d6) physical damage to ally unless constitution save against (12). }
   Rule race_floods when state(wheel_drain, open) and state(culvert_water, shallow) says "Far below, the drain roars, and the water that was in the Drowned Level comes out into the race, and into the brook." { Assert state(culvert_water, flowing). }
   Rule race_ebbs when state(wheel_drain, stopped) and state(culvert_water, flowing) { Assert state(culvert_water, shallow). }
 
@@ -84,7 +84,7 @@ Module arcology "The Numbered House" {
     State clean "The air behind the vault door moves, and smells only of dry seed.".
     Hurts with dead_air when foul then foul.
   }
-  Hazard dead_air "Air with nothing in it" means "Deal (1d8) physical damage to ally unless constitution save against (13).".
+  Hazard dead_air "Air with nothing in it" means { Deal (1d8) physical damage to ally unless constitution save against (13). }
   Rule vault_vents when state(vent_wheel, open) and state(vault_air, foul) says "The draught from the vent runs into the vault; there is a sigh, a long rush, as the air in it changes." { Assert state(vault_air, clean). }
   Observe vault_scene at vault when true "A dry vault of iron shelves, each with a hundred cells, and each cell with a screw-top jar of green glass in it, and each jar with a numeral and a leaf pressed behind its glass. A sealed room, kept cool and dry for something to come back to.".
   Item seed_a "a jar of seed" is seed_kind at vault.

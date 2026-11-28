@@ -151,19 +151,19 @@ Module season "The Patient Star" {
   Species archivore "an archivore" like wraith temperament ambush
     described "A flat shape like a page turning, seen edge-on as a line. A bite takes time from the rest of a life: a day for a graze, years for a deep wound.".
   Person archivores "archivores" at quarry_edge { Role "two flat shapes like pages turning". Species archivore. Numbers 2. }
-  Hazard archivore_bite "an archivore's bite" means "Deal (2d8) necrotic damage to ally unless wisdom save against (14).".
+  Hazard archivore_bite "an archivore's bite" means { Deal (2d8) necrotic damage to ally unless wisdom save against (14). }
   Measure yearsTaken(group).
 
   // K4: deep time. The Descent, and the Separation: the most dangerous place, and the most valuable.
   Observe descent_scene at descent_k when true "A night sky full of falling fire, every fall stopped, and the land under it burning.".
   Thing falling_fire "the falling fire" at descent_k { State falling "Fire hangs in the sky, coming down.". }
   Initially Assert kept(falling_fire).
-  Hazard landed "a falling thing, landing" means "Deal (4d6) fire damage to ally unless dexterity save against (15).".
+  Hazard landed "a falling thing, landing" means { Deal (4d6) fire damage to ally unless dexterity save against (15). }
   Rule fire_lands when touched(falling_fire) says "For the length of your touch it falls, and lands." { Retract touched(falling_fire). Assert strikes(landed, party). }
   Observe separation_scene at separation when true "A sky divided: half full of figures with light for wings, half full of figures of darkness and hooks, all stopped in the act of striking, across a distance the eye cannot measure. Below them, tall robed figures in white stand in a ring, holding the world apart like the pages of a book. In the centre of the ring a hand is setting a jewel into stone.".
   Thing blows "the war overhead" at separation { State struck "Every blow overhead is stopped an inch from landing.". }
   Initially Assert kept(blows).
-  Hazard unmaking "a blow of the Separation" means "Deal (10d10) force damage to ally.".
+  Hazard unmaking "a blow of the Separation" means { Deal (10d10) force damage to ally. }
   Rule blow_lands when touched(blows) says "You touch a blow that nearly unmade the world, and for a moment it goes on." { Retract touched(blows). Assert strikes(unmaking, party). }
   Discovery sigils_known "How the sigils on Ithmar are cut, and so how a binding is made: watched at the Separation, stroke by stroke, a hand setting a jewel into stone.".
   Relation watchedBinding(group).

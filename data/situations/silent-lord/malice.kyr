@@ -111,7 +111,7 @@ Module silent_lord "The silent lord" {
   }
 
   // --- the cup ------------------------------------------------------------------------------------------------------
-  Hazard bitter_cup "The wine in the cup" means "Deal (1d8) poison damage to ally unless constitution save against (13).".
+  Hazard bitter_cup "The wine in the cup" means { Deal (1d8) poison damage to ally unless constitution save against (13). }
   Rule cup_comes heard at hall when now(p_eve) and entered(house) and at(party, hall) and not cup_set(house) and not unmasked(house) and not befriended(marshal, party)
     and (knows(party, herald_false) or knows(party, lord_dead) or hands_told(house))
     says "At supper a cup is set at your elbow, without being asked for, filled to the brim and carried across the hall very carefully by a scullion who does not look at you. It smells of wine, and of something under the wine." {

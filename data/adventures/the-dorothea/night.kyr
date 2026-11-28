@@ -127,7 +127,7 @@ Module dorothea "The Dorothea" {
     Result "'It's lamp-oil,' says Captain Bascom, 'and the Orsett man counts it,' and then she looks at Jory Kestle at the end of the jetty with the lantern and says a word you will not repeat. She goes up the shrouds like a girl. In ten minutes the Dorothea is lit from deck to truck like a church at Easter, and Rune fires the gun, and the sound goes out over the black water, and in the wake of it a small voice a long way off, a boy shouting, cracked with cold, is answered. Bascom comes down, wet through. 'Three casks,' she says. 'I'll have it off somebody.'".
     Otherwise "'My oil,' says Bascom, 'is the only thing between me and the Orsett man's attorney.' She looks at the water. She does not look at you.".
   }
-  Hazard gale "The gale off Skerrow" means "Deal (2d6) physical damage to ally unless dexterity save against (14).".
+  Hazard gale "The gale off Skerrow" means { Deal (2d6) physical damage to ally unless dexterity save against (14). }
   Action row_out(actor: group, site: place) "Take the island's boat out into the weather with a lantern, and look for the boy" {
     Description "In a gale, in the dark, off a rock. It is the thing most likely to drown a second person.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, jetty) and stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).

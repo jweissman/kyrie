@@ -2,7 +2,7 @@
 // Its own forms (Defend, Apply, Remove, Drain, Revive, Flee, Summon, Travel, Cast), any verb a module or the setting
 // declares (Heal 1 health to ally: a VerbCall, its words resolved by the verbs installed), a condition, a save against
 // it and what saving does. It stands on KyrCore alone, its amounts Deem slots or whole numbers; Kyr (World) stands on
-// it, and names nothing of it yet (an item's `using` is still a string: OR-2231).
+// it, and reads its Program in place where an act's effect is written (a hazard's `means`, an item's `using`: OR-2231).
 KyrEffect <: KyrCore {
   Program = Statement+
   Statement = AbilityAction Save? Outcome* "."

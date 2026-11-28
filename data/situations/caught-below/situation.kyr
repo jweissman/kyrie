@@ -27,7 +27,7 @@ Module caught_below "Someone caught below" {
   Initially Assert hobbled(guest).
   Initially Set quantity(relative, gold) to 6.
 
-  Hazard heave_strain "The strain of heaving" means "Deal (1d4) physical damage to ally.".
+  Hazard heave_strain "The strain of heaving" means { Deal (1d4) physical damage to ally. }
   Thing rack "the fallen weight" at captive_room {
     State pinning "{rack} lies across the floor where it fell, wedged against the wall.".
     State propped "{rack} has been raised and wedged on a lump of stone; there is space beneath it now.".

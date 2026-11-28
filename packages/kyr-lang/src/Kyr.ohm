@@ -23,7 +23,14 @@ Kyr <: KyrEffect {
             | "nowhere" -- nowhere
   Concealed = "hidden" "until" ident
   ItemOwner = "owned" "by" ident
-  HazardDecl = "Hazard" ident string "means" string "."
+  HazardDecl = "Hazard" ident string "means" HazardEffect
+  HazardEffect = EffectWritten -- written
+               | string "." -- quoted
+  // What a hazard does, or an item's use: Effect Kyr in place, read by KyrEffect's own Program, one sentence or several,
+  // "{ Deal (1d6) fire damage to ally unless dexterity save against (12). }" (OR-2231); a string only where a generator
+  // or a catalog writes it (bronze), which `bin/kyrie lint` refuses in a .kyr.
+  EffectSlot = EffectWritten | string
+  EffectWritten = "{" Program "}"
   Passage = "Passage" ident string PassageKind? "between" ident "and" ident PassagePart* "."
   PassageKind = "is" ident
   PassagePart = "one" "way" -- oneway
@@ -231,7 +238,7 @@ Kyr <: KyrEffect {
            | "granting" ident -- granting
            | "teaching" ident -- teaching
            | "worn" "as" ident -- worn
-           | "using" string -- using
+           | "using" EffectSlot -- using
   LocalSpecies = "Species" ident string SpeciesBody
   SpeciesBody = "like" ident SpeciesPart* "."
   SpeciesPart = "tame" -- tame

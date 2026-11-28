@@ -46,13 +46,13 @@ Module season "The Patient Star" {
     Change salt_bell "Throw salt on the rime-bell" from drifting to shrunk consuming salt.
     Hurts with bell_drown when drifting then drifting.
   }
-  Hazard bell_drown "a rime-bell closing" means "Deal (2d6) physical damage to ally unless strength save against (13).".
+  Hazard bell_drown "a rime-bell closing" means { Deal (2d6) physical damage to ally unless strength save against (13). }
   // The Long Hail: a stone pushed aside resumes the fall it had, at the speed it had.
   Thing hail "the Long Hail" at thick_high {
     State hanging_hail "Hailstones hang in the light, some of them for three hundred years.".
   }
   Initially Assert kept(hail).
-  Hazard hailstone "a hailstone, resuming" means "Deal (1d10) physical damage to ally unless dexterity save against (12).".
+  Hazard hailstone "a hailstone, resuming" means { Deal (1d10) physical damage to ally unless dexterity save against (12). }
   Rule hail_resumes when touched(hail) says "The stone turns slowly under your stick, and then it is gone downward at the speed of a hailstone, and the one below it, and the one below that." {
     Retract touched(hail). Assert strikes(hailstone, party). }
 
@@ -74,7 +74,7 @@ Module season "The Patient Star" {
   }
   Observe stance_seen beside lintel_way when tried(lintel, looking) "Its weight is on the back foot, the weapon up over its right shoulder. Whatever it was guarding, the blow will come down on its left." teaches stance_read.
   Observe saro_syllable at lintel_room when travelsWith(saro, party) and not knows(party, first_syllable) "Saro says a sound before you can ask her: the first one. 'It is the door's,' she says." teaches first_syllable.
-  Hazard lintel_blow "the Lintel's blow" means "Deal (4d8) physical damage to ally unless dexterity save against (15).".
+  Hazard lintel_blow "the Lintel's blow" means { Deal (4d8) physical damage to ally unless dexterity save against (15). }
   Action rush_lintel(actor: group, site: place) "Rush past the Lintel" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, lintel_room) and state(lintel, guarding).
     Time 1 minute.
@@ -89,11 +89,11 @@ Module season "The Patient Star" {
     State forked "The green bolt hangs mid-branch.".
   }
   Initially Assert kept(lightning).
-  Hazard green_bolt "the green lightning" means "Deal (3d10) lightning damage to ally unless dexterity save against (14).".
+  Hazard green_bolt "the green lightning" means { Deal (3d10) lightning damage to ally unless dexterity save against (14). }
   Rule lightning_strikes when touched(lightning) says "For the length of your touch the bolt finishes its stroke, and you are in the middle of it." {
     Retract touched(lightning). Assert strikes(green_bolt, party). }
   Passage upright_sea "the upright sea, swum" is passage between weathers and sea_far taking 5 minutes.
-  Hazard drowning "forty metres of a sea set on end" means "Deal (2d8) physical damage to ally unless constitution save against (13).".
+  Hazard drowning "forty metres of a sea set on end" means { Deal (2d8) physical damage to ally unless constitution save against (13). }
   Rule sea_swum when tookWay(?c, upright_sea) and company(?c) and not swum(?c) {
     Assert strikes(drowning, ?c). Assert swum(?c). }
   Relation swum(group).
@@ -173,7 +173,7 @@ Module season "The Patient Star" {
   // C8: the Selvage, the edge of Imbar, five kilometres up, where the light leaves the sky.
   Passage chamber_seam "a stair up into black" is passage between interlocutor_room and seam taking 1 hour.
   Observe seam_scene at seam when true "The light leaves the sky. The stars are close and do not twinkle. The cold is like nothing on earth, because heat does not move here at all. The building goes on upward into black.".
-  Hazard seam_cold "the cold of the Selvage" means "Deal (1d8) cold damage to ally.".
+  Hazard seam_cold "the cold of the Selvage" means { Deal (1d8) cold damage to ally. }
   Rule seam_cold_bites when at(party, seam) and not seamBitten(party) { Assert strikes(seam_cold, party). Assert seamBitten(party). }
   Relation seamBitten(group).
   Rule seam_leaves when seamBitten(party) and not at(party, seam) { Retract seamBitten(party). }

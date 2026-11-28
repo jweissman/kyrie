@@ -43,7 +43,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Observe camp_scene at landing when tideMarked(wapshotts) "The camp is a ring of four casks, two tarpaulins and Aggie Nunn's fire on the quay. Billie's crates are stacked by the first cage, and the Colonel's trumpet hangs from a post.".
   Rule drink_day when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and hour(clock) == 7 and drankDay(wapshotts) < day(clock) {
     Set drankDay(wapshotts) to day(clock). Decrease waterCasks(wapshotts) by 1 or to nothing. }
-  Hazard thirst_day "A dry day" means "Deal (1d6) physical damage to ally unless constitution save against (13). Apply weakened to ally for 24 hours unless constitution save against (13).".
+  Hazard thirst_day "A dry day" means { Deal (1d6) physical damage to ally unless constitution save against (13). Apply weakened to ally for 24 hours unless constitution save against (13). }
   Rule thirst_bites when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and waterCasks(wapshotts) == 0 and hour(clock) == 10 and thirstDay(wapshotts) < day(clock)
     says "The last cask is dry. Mr Mudge turns it over, shakes it, and sets it down like a friend who has let him down." {
     Set thirstDay(wapshotts) to day(clock). Assert strikes(thirst_day, party). }
@@ -79,10 +79,10 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "A stilt-runner too slow, or too trusting. It is not a fair trade and nobody says so; it is three days' meat, hung in the shade.".
     Otherwise "You come back empty and scratched, with a rattle of small things in the brush laughing at you.".
   }
-  Hazard hunt_scrape "A morning in the brush" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard hunt_scrape "A morning in the brush" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
 
   // ── The fever ────────────────────────────────────────────────────────────────────────────────────────────────────
-  Hazard marsh_fever "The delta fever" means "Deal (1d4) poison damage to ally unless constitution save against (13). Apply weakened to ally for 24 hours unless constitution save against (13).".
+  Hazard marsh_fever "The delta fever" means { Deal (1d4) poison damage to ally unless constitution save against (13). Apply weakened to ally for 24 hours unless constitution save against (13). }
   Rule fever_comes when tideMarked(wapshotts) and hour(clock) == 5 and dice(clock) <= 4 and not fever(party)
     and (at(party, landing) or at(party, delta_edge) or at(party, egg_beds) or at(party, harrow_camp) or at(party, wreck_camp) or at(party, channels)) {
     Assert fever(party). Set feverDay(wapshotts) to day(clock). }
@@ -92,7 +92,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule fever_bites when fever(party) and day(clock) >= feverDay(wapshotts) + 2 and hour(clock) == 8 and feverBiteDay(wapshotts) + 2 <= day(clock) and feverBites(wapshotts) < 3 { Set feverBiteDay(wapshotts) to day(clock). Increase feverBites(wapshotts) by 1. Assert feverHit(party). Assert strikes(marsh_fever, party). }
   Rule fever_bites_told when feverHit(party) and fever(party) and hour(clock) == 8 and feverBiteDay(wapshotts) == day(clock) says "The shaking comes on in the early light, all at once, like a cart going over. The delta fever has its dues." { }
   Observe fever_shakes at landing when feverHit(party) and fever(party) "The shaking starts in the hands. By noon nobody is making jokes, and Aggie Nunn has put her stew down.".
-  Hazard hunger_day "An empty day" means "Deal (1d6) physical damage to ally unless constitution save against (12). Apply weakened to ally for 24 hours unless constitution save against (13).".
+  Hazard hunger_day "An empty day" means { Deal (1d6) physical damage to ally unless constitution save against (12). Apply weakened to ally for 24 hours unless constitution save against (13). }
   Rule hunger_bites when (berthS(wapshotts) or within(party, sarn)) and tideMarked(wapshotts) and quantity(party, rations) < 1 and hour(clock) == 9 and hungerDay(wapshotts) < day(clock) { Set hungerDay(wapshotts) to day(clock). Assert strikes(hunger_day, party). }
   Measure hungerDay(concern). Measure feverBiteDay(concern).
   Action dose_kingsfoil(actor: group, site: place) "Steep a sprig of kingsfoil and make the sick drink it" {
@@ -187,7 +187,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Milestone m_night "came through the night on the quay" worth 400 when huntDone(wapshotts) and not huntAbsent(wapshotts).
 
   // ── The reef: nine days open; a failed run keeps her aground; a month to the next spring tide ────────────────────
-  Hazard reef_scrape "The reef" means "Deal (1d8) physical damage to ally unless dexterity save against (14).".
+  Hazard reef_scrape "The reef" means { Deal (1d8) physical damage to ally unless dexterity save against (14). }
   Action run_reef(actor: group, site: place) "Take the Sundial out through the reef passage" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not crewePardoned(wapshotts) and not creweBlamed(wapshotts) and day(clock) <= reefDay(wapshotts) and not reefRun(wapshotts).
     Time 0.

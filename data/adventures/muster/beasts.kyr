@@ -27,7 +27,7 @@ Module muster "The Long Muster's Road" {
     State steady "The wind has gone to a steady lean, and you have the measure of it.".
     Hurts with ledge_gust when gusting then steady.
   }
-  Hazard ledge_gust "The Ledge's gusts" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard ledge_gust "The Ledge's gusts" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Action walk_goat_line(actor: group, site: place) "Walk where the ridge-goat walks, on the inside, and wait when it waits" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, ledge1) and at(goat_ledge, ledge1) and state(ledge_wind, gusting).
     Time 1.
@@ -86,7 +86,7 @@ Module muster "The Long Muster's Road" {
 
   // A party that walks the causeway unanswered is not let walk it: the pack comes in at the end of the heather.
   Relation wolfBitten(group).
-  Hazard wolf_rush "The pack closes on the road" means "Deal (2d8) physical damage to ally unless dexterity save against (14).".
+  Hazard wolf_rush "The pack closes on the road" means { Deal (2d8) physical damage to ally unless dexterity save against (14). }
   Rule wolves_rush when at(party, causeway3) and not wolvesTolerated(party) and not wolfBitten(party) and able(wolves) and not dead(wolves)
     says "The long note goes up behind you, and the heather moves. They have walked the ridge with you the whole way, and now they come in all at once." { Assert strikes(wolf_rush, party). Assert wolfBitten(party). }
   Rule wolves_rush_back when at(party, causeway1) and not wolvesTolerated(party) and not wolfBitten(party) and hour(clock) >= 18 and able(wolves) and not dead(wolves)

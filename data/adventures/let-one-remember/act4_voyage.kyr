@@ -78,7 +78,7 @@ Module corrow "The Road the Star Came Down" {
     says "At the top of the road the sky stops. Not the light: the sky. Ahead of Hightown, close enough to touch from the rim, is a wall of nothing in particular that goes up and down and to either side for ever, and in it, where the road meets it, a door." {
     Set leg(hightown) to 4.
   }
-  Hazard thin_air "air too thin to breathe" means "Deal (1d6) physical damage to ally unless constitution save against (13).".
+  Hazard thin_air "air too thin to breathe" means { Deal (1d6) physical damage to ally unless constitution save against (13). }
   Rule air_too_thin when underWay(hightown) and leg(hightown) < 3 and altitude(hightown) > 7200 and dice(clock) <= 10 { Assert strikes(thin_air, party). }
 
   // What can be seen from the rim, and what the needle says.

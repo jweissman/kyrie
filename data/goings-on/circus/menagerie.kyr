@@ -105,7 +105,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Greets "Sir Roderick looks at you with one eye, then the other, and then flies at your knees.".
   }
   Initially Assert away(roderick). Initially Assert offstage(roderick).
-  Hazard spurred "A cockerel's spurs" means "Deal (1) physical damage to ally.".
+  Hazard spurred "A cockerel's spurs" means { Deal (1) physical damage to ally. }
   Rule crate_opened_blind near crate when state(crate, empty) and not knows(party, roderick_known) and not roderickOut(roderick)
     says "The lid comes off and something small and green and screaming comes out of the crate at your face, all spurs, and you fall over backwards into the straw with your arms over your eyes, quite sure you have been turned to stone; and when you dare to look, it is a bantam cockerel with a green comb, standing on your chest, crowing." teaches roderick_known {
     Assert strikes(spurred, party). Assert roderickOut(roderick). }

@@ -1,0 +1,16 @@
+import { readFileSync } from 'node:fs';
+import type { Finding } from './kyr-lint';
+
+// An act's effect written as a string in a .kyr (OR-2231; the three Kyrs' second principle, "embed by production,
+// never by string"): a hazard's `means "…"` and a kind's `using "…"` are Effect Kyr, written in place in braces
+// (`means { Deal (1d6) fire damage to ally unless dexterity save against (12). }`), read by Effect's own Program as the
+// module is read. A string stays only in bronze: what a generator writes (src, the .kyrt templates) and the catalogs.
+export class EffectStringLint {
+  static readonly quoted = [/^\s*Hazard\s+[\w-]+\s+"(?:[^"\\]|\\.)*"\s+means\s+"/, /^\s*Kind\b.*\busing\s+"/];
+  static run(files: readonly string[], root: string): Finding[] {
+    return files.flatMap(file => readFileSync(file, 'utf8').split('\n').flatMap((line, i) =>
+      this.quoted.some(re => re.test(line)) ? [{ level: 'error' as const, check: 'effect-string',
+        where: `${file.slice(root.length + 1)}:${i + 1}`, message: 'an effect written as a string: write it in place, '
+          + '`means { … }` or `using { … }`, Effect Kyr read as the module is' }] : []));
+  }
+}

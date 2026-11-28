@@ -57,8 +57,8 @@ Module skeel "Fair Weather" {
   // ── The flood ─────────────────────────────────────────────────────────────────────────────────────────────────────
   // A company out on the sands when the sea comes is struck by the water every watch until it gets to high ground: the
   // Holm, the Craigs, Inish, the wreck's stern, or back up the Slip.
-  Hazard flood_water "The flood over the Strand" means "Deal (1d6) physical damage to ally unless constitution save against (12).".
-  Hazard gut_water "The Gut running through the Sill" means "Deal (2d6) physical damage to ally unless strength save against (14).".
+  Hazard flood_water "The flood over the Strand" means { Deal (1d6) physical damage to ally unless constitution save against (12). }
+  Hazard gut_water "The Gut running through the Sill" means { Deal (2d6) physical damage to ally unless strength save against (14). }
   Rule flood_warns when onSands(party) and turning() and not warnedTurn(party) says "Out across the sand, from the direction of the sea, there is a sound like a long breath let out. The tide has turned." { Assert warnedTurn(party). }
   Rule flood_reset when not onSands(party) and warnedTurn(party) { Retract warnedTurn(party). }
   Relation warnedTurn(group).
@@ -71,7 +71,7 @@ Module skeel "Fair Weather" {
   // to the thigh, and then hold it while the tide comes. Whoever has walked the way with him, or learned it from Malachy
   // Sennen, keeps to them; a stranger walking alone may not.
   Discovery withy_way_known "The way over the Strand is the line of laurel withies Cuddy Pascoe sets out; keep them on the right going out and the left coming in, never walk between two that are more than twenty paces apart, and where the sand shines dull instead of wet, go round.".
-  Hazard sinking_sand "The sinking sand" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard sinking_sand "The sinking sand" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   Relation sankHere(group). Relation guided(group).
   Rule quick_takes at flats when at(party, flats) and not knows(party, withy_way_known) and not guided(party) and not sankHere(party) and dice(clock) <= 60 says "Ten paces off the withies the sand goes soft as butter and takes you to the knee, and then to the thigh, and holds. It takes a long, frightening time, and all your strength, to get out of it, and you leave a boot-full of sand behind." { Assert strikes(sinking_sand, party). Assert sankHere(party). }
   Rule quick_spared at flats when at(party, flats) and not sankHere(party) { Assert sankHere(party). }

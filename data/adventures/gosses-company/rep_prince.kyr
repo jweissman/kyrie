@@ -263,7 +263,7 @@ Module pentrice "Gosse's Company" {
   Rule rp_mix_safe when e3Letter(rierdan) and at(party, hm_inn) and not e3MixRolled(rierdan) and not e3Mixed(rierdan) and hour(clock) >= 5 and hour(clock) < 9 and dice(clock) > 10 { Assert e3MixRolled(rierdan). }
   Observe e3_mix_told at hm_inn when e3Mixed(rierdan) and not e3Done(rierdan) "In the grey of the morning Jem Pudding picks up every parcel in the room, humming, and puts them in the Orlay basket. The Margrave's letter is among them. So is Hepzibah's laundry list. And a love-poem of Kit's, the one he did not mean anyone to read. By the time anyone counts, the basket is on a carrier's cart and the cart is on the road.".
   Observe e3_mix_safe_told at hm_inn when e3MixRolled(rierdan) and not e3Mixed(rierdan) and not e3Done(rierdan) "In the grey of the morning Jem Pudding goes round the room with the Orlay basket, humming, and gathers every parcel but the one you are sitting on.".
-  Hazard road_cutpurse "The Orlay road at night" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard road_cutpurse "The Orlay road at night" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   Rule rp_road_night at hm_road when e3Letter(rierdan) and at(party, hm_road) and (hour(clock) >= 21 or hour(clock) < 5) and dice(clock) <= 9 once
     says "Two men step out of the hedge with the sort of cudgels that are carried for effect, and mean it." { Assert strikes(road_cutpurse, party). }
   Rule rp_to_orlay when e3Letter(rierdan) and at(party, or_gate) once { Assert at(tiernan, or_gate). Assert at(spargo, or_gate). Assert at(quillan, or_gate). }

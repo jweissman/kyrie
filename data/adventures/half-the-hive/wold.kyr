@@ -3,7 +3,7 @@ Module hume "Half the Hive" {
 
   // Cutting wild comb: a living. Forty feet up a lime on old pegs, a slab a day, sold in Smoke End.
   Relation combCutToday(place). Measure combCutDay(place).
-  Hazard peg_fall "a fall from the honey linden" means "Deal (2d6) physical damage to ally unless dexterity save against (12).".
+  Hazard peg_fall "a fall from the honey linden" means { Deal (2d6) physical damage to ally unless dexterity save against (12). }
   Action cut_comb(actor: group, site: place) "Climb the pegs to the wild comb, and cut a slab" {
     Description "Forty feet up an old lime on other people's pegs, with wild bees about your head.".
     Requires at(actor, site) and able(actor) and company(actor) and at(actor, honey_oak) and daytime() and combCutDay(honey_oak) != day(clock).

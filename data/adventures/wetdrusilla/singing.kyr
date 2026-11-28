@@ -1,6 +1,6 @@
 Module wetdrusilla "Wet Drusilla" {
   Relation noteHeld(group).
-  Hazard dune_fall "A fall down the dune" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard dune_fall "A fall down the dune" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
 
   // ── The Singing ───────────────────────────────────────────────────────────────────────────────────────────────────
   // The second night, in the dune-bowl. Stopped ears keep the company safe and deaf. A low note held keeps the whole deck

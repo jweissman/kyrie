@@ -100,7 +100,7 @@ Module circus "Wapshott's Peregrine Circus" {
     says "The beds are warm under your hand, and the egg is warm in it. Out in the mangroves, a long way off, there is a single hard click." {
     Assert eggTaken(party).
   }
-  Hazard pack_night "The pack at the camp" means "Deal (3d6) physical damage to ally unless dexterity save against (14).".
+  Hazard pack_night "The pack at the camp" means { Deal (3d6) physical damage to ally unless dexterity save against (14). }
   Rule pack_comes when eggTaken(party) and not eggReturned(party) and not hookTolerates(party) and dark() and not nightPackCame(party) and (at(party, landing) or at(party, delta_edge) or at(party, cage_row) or at(party, forest_edge) or at(party, cycad_aisle)) {
     Assert nightPackCame(party). Assert strikes(pack_night, party).
   }

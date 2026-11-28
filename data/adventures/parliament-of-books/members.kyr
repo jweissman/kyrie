@@ -152,7 +152,7 @@ Module calamy "A Parliament of Books" {
     On success { Assert lexiconFreed(lexicon). Assert strikes(ninth_page, party). }
     Result "The chains are cold and humming and they part under your hands like threads, one, two, three, and fly away across the sky. The Lexicon drops gently to the floor and lies there, open. 'Thank you,' it says, and you believe it. 'The ninth page.' It turns, and you read, and something goes into you like a key into a lock, and turns.".
   }
-  Hazard ninth_page "the ninth page of the Lexicon" means "Teach finger_of_death to ally.".
+  Hazard ninth_page "the ninth page of the Lexicon" means { Teach finger_of_death to ally. }
   Rule lexicon_votes_all when lexiconFreed(lexicon) and isClause(?o) and not favours(lexicon, ?o) { Assert favours(lexicon, ?o). }
   Rule housebook_leaves_lexicon when lexiconFreed(lexicon) and not housebookOffended(housebook)
     says "From very far off, from the foot of a footnote, an old woman's voice: 'I'll not sit with that thing loose. Tell them.'" { Assert housebookOffended(housebook). }

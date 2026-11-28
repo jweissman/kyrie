@@ -124,7 +124,7 @@ Module sennet "The Grand Tour" {
   Rule perrin_crushed when whelmCrushed(sennet_bay) and at(perrin, air_bell) and not perrinDead(party) { Assert perrinDead(party). Retract at(perrin, air_bell). Assert at(perrin, offstage). }
   Rule merfolk_gone when cloudgateFell(sennet_bay) and whelmEmptied(sennet_bay) and at(admittance, guildhall) { Retract at(admittance, guildhall). Assert at(admittance, offstage). Retract at(mercy, air_bell). Assert at(hapenny, offstage). }
   // The company on Cloudgate rides it down; under the bay, it is thrown up the stairs.
-  Hazard landing "Cloudgate coming down" means "Deal (2d8) physical damage to ally unless dexterity save against (13).".
+  Hazard landing "Cloudgate coming down" means { Deal (2d8) physical damage to ally unless dexterity save against (13). }
   Rule keel_drowned when cloudgateFell(sennet_bay) and at(party, keel) { Assert at(party, landing_stage). }
   Rule rides_down when cloudgateFell(sennet_bay) and within(party, cloudgate) and not rode(party) and not holding(party, feather_kind) { Assert rode(party). Assert strikes(landing, party). }
   Rule thrown_up when cloudgateFell(sennet_bay) and inWhelm() and not rode(party) { Assert rode(party). Assert strikes(landing, party). Assert at(party, fish_stairs). }

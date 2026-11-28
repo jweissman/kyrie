@@ -90,7 +90,7 @@ Module dorothea "The Dorothea" {
     Assert felt2(party).
   }
   Rule felt_cool when felt2(party) and swelter(party) < 2 { Retract felt2(party). }
-  Hazard river_fever "The river fever" means "Deal (2d6) physical damage to ally unless constitution save against (13).".
+  Hazard river_fever "The river fever" means { Deal (2d6) physical damage to ally unless constitution save against (13). }
   Rule fever_takes when swelter(party) >= 4 and not fevered(party)
     says "It comes in all at once, as a tide comes in over flat sand: a cold in the spine in a place where the air is warm, and a ringing, and the green going too bright at the edges. Someone laughs at nothing and it is yourself." {
     Assert fevered(party). Assert strikes(river_fever, party).

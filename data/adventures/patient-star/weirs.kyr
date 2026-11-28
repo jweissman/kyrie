@@ -67,7 +67,7 @@ Module season "The Patient Star" {
 
   // The Landing: the crane-priests' temple, older than the fall; its calendar; the Throat.
   Observe mud_scene at mudflat when true "A flat of black mud, knee-deep and sucking. Far out, beyond the steps, the lake surface turns slowly in a wide circle around a point where the water sinks.".
-  Hazard throat "the Throat" means "Deal (3d6) physical damage to ally unless strength save against (14).".
+  Hazard throat "the Throat" means { Deal (3d6) physical damage to ally unless strength save against (14). }
   Rule throat_takes when tookWay(?c, wade) and company(?c) and not knows(?c, safe_line) and not throated(?c) says "Off the line, the mud goes soft, and the turning water has you by the legs." {
     Assert strikes(throat, ?c). Assert throated(?c). }
   Relation throated(group).

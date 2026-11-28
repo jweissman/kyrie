@@ -78,7 +78,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Assert lashed(party). }
     Result "The hatch slams over the storm. In the hold the cages bang like a bell-foundry, and Mr Mudge sings the whole time, and is quite wrong about the words.".
   }
-  Hazard storm_wave "A sea over the rail" means "Deal (1d8) physical damage to ally unless strength save against (12).".
+  Hazard storm_wave "A sea over the rail" means { Deal (1d8) physical damage to ally unless strength save against (12). }
   Rule storm_breaks when stormOn(wapshotts) and watch(clock) >= stormAt(wapshotts) + 6 {
     Retract stormOn(wapshotts). Assert stormDone(wapshotts). Retract lashed(party). }
   Rule storm_strikes at deck when stormOn(wapshotts) and watch(clock) >= stormAt(wapshotts) + 3 and at(party, deck) and not lashed(party) and not stormHit(party)

@@ -349,7 +349,7 @@ Kyr's campaign language and ability language are related but distinct:
 - `KyrEffect.ohm` parses damage, healing, conditions, saves, resources, summoning, travel and learning into typed
   creature effects;
 - catalog abilities are JSON records containing either that effect language or its generated typed form;
-- a local `Hazard … means "..."` reuses the ability effect language;
+- a local `Hazard … means { … }` reuses the ability effect language, written in place;
 - campaign actions enter creature mechanics through named `Resolve` calls such as `check`, `combat`, `expose` and
   `acquire`.
 

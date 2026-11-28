@@ -10,7 +10,7 @@ Module goingbank "The Going Bank" {
   Query bankGoing() means knows(party, cord_known) or knows(party, cairns_known) or knows(party, walker_known).
 
 
-  Hazard gb_fall "the guide-line, underfoot" means "Deal (1d6) physical damage to ally unless dexterity save against (11).".
+  Hazard gb_fall "the guide-line, underfoot" means { Deal (1d6) physical damage to ally unless dexterity save against (11). }
 
   Thing walkway "the walk across the gap" on span_east {
     State planks "Lashed poles carry the walk across the gap, a hand's breadth between them, with the guide-rope beside.".

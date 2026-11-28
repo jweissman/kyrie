@@ -75,7 +75,7 @@ Module tallow "Tallow Deep" {
     Says "Lowen Pook listens, and is a long time with the pot. 'He asked me,' she says at last, 'not to tell you. Cador. He said you would see it for yourself, or you would not.' She wipes the pot. 'I will not be the one. It's his father's grave he's been carrying brandy over, and he has paid the parish a tithe every year for it, which I did not understand till now.' She looks at the beam. 'Tell him yourself.'".
   }
   // Hunger bites: a company that has missed a meal is hurt at every half-day until it eats.
-  Hazard hunger_bite "Hunger" means "Deal (1d4) physical damage to ally unless constitution save against (12).".
+  Hazard hunger_bite "Hunger" means { Deal (1d4) physical damage to ally unless constitution save against (12). }
   Measure gnawAt(group).
   Rule gnaw_starts when hungry(party) and gnawAt(party) == 0 { Set gnawAt(party) to watch(clock) + 72. }
   Rule gnaws when hungry(party) and gnawAt(party) > 0 and watch(clock) >= gnawAt(party)

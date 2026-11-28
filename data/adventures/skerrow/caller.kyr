@@ -47,7 +47,7 @@ Module skerrow "The Light on Scarth Holm" {
   Observe call_five within holm as sound when calling() and callN(tide) >= 5 and watch(clock) < lastCall(tide) + 7 "The voices have stopped being separate. A whole street of them is in the cistern, all saying the one name, softly, over and over, and waiting.".
 
   // What it does in the room it has come to. A taking is half an hour after it arrives, and one in an hour at most.
-  Hazard taken_by_the_sea "Answering the sea" means "Kill ally.".
+  Hazard taken_by_the_sea "Answering the sea" means { Kill ally. }
   Rule caller_takes_cistern when hunting() and exposed() and at(party, cistern) and at(caller, cistern) and watch(clock) >= cArr(tide) + 3 and watch(clock) >= lastTake(tide) + 6
     says "The water does not move. The hands open, along the whole grey back, together. A voice you know says your name from close by, and somebody has gone down the ladder to it before you have turned." {
     Assert strikes(taken_by_the_sea, party). Set lastTake(tide) to watch(clock).

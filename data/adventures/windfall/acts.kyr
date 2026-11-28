@@ -12,7 +12,7 @@ Module windfall "Windfall" {
   }
 
   // ── The sluice ─────────────────────────────────────────────────────────────────────────────────────────────────────
-  Hazard quick_mud "The quick mud of the Gault" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard quick_mud "The quick mud of the Gault" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   Thing mud "the broken stones of the causeway" on causeway {
     State soft dangerous "Where the causeway's stones have broken, the Gault has come up between them, grey and glossy, like the skin on cold milk.".
     State marked "The broken place is marked with three hazel wands, left of the moss, where a boy has said the ground holds.".

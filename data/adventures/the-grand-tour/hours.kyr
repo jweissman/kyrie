@@ -54,7 +54,7 @@ Module sennet "The Grand Tour" {
     On success { Assert squareMeasured(actor). }
     Result "The Prefect's numerals are the unit's length in the Aeneans' own foot, to nine places, and you divide, carefully, by the notches along the square's edge, and the answer is a whole number, and the whole number is twelve. You check it twice. A measure like this exists for one reason: so that two people who have never met can build the same thing.".
   }
-  Hazard plate_cold "The cold of the black square" means "Deal (1d6) cold damage to ally unless constitution save against (12).".
+  Hazard plate_cold "The cold of the black square" means { Deal (1d6) cold damage to ally unless constitution save against (12). }
   Action measure_by_pacing(actor: group, site: place) "Pace out the notches and trust your hands" {
     Description "No rod, no table: only a patient eye and a steady hand, and a plate that is cold enough to bite.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareMeasured(actor).

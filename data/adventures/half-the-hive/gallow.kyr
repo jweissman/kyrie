@@ -44,7 +44,7 @@ Module hume "Half the Hive" {
     State whole "High up in the hollow, above the capped, where the dry top of the trunk catches the light, a few sheets of comb hang that are not grey but white, white as milk: the first comb the seventh Leaving's bees drew, before anything was born in it.".
     State cut "High in the hollow, where the white comb hung, a clean pale scar.".
   }
-  Hazard comb_fall "a fall in the hollow of the Gallowtree" means "Deal (2d4) physical damage to ally unless dexterity save against (11).".
+  Hazard comb_fall "a fall in the hollow of the Gallowtree" means { Deal (2d4) physical damage to ally unless dexterity save against (11). }
   Action cut_white(actor: group, site: place) "Climb the old comb of the hollow and cut a slab of the white" {
     Description "Up the grey comb, past the faces, to the white.".
     Requires at(actor, site) and able(actor) and company(actor) and at(actor, gallow_hollow) and state(white_comb, whole).

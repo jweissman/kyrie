@@ -68,7 +68,7 @@ Module hollins "Behind the Wainscot" {
     Result "You walk out into the light and speak up at her, plainly, about the letter, about the chart, about the Laceys, and she bends down, slowly, until one eye fills the window like a lamp behind wet glass, and stays there. 'Go on,' she says, in a whisper that stirs your hair. 'Go on. I am listening. I am trying very hard to be sure that I am listening.' And at the end she puts out one finger, as long as a boat, and touches the table beside you, very gently, and you feel the table take her weight. 'Real,' she says. 'You are real.'".
     Otherwise "She sees you. She makes a sound you will not forget, a long breath in, like someone at the edge of water, and turns her face away. 'No,' she says. 'Dorothea, no, I will not, take it away,' and Mrs Pyecroft's hand comes down out of nowhere with a napkin like a sail, and you have to run for the edge of the table and the rope.".
   }
-  Hazard swept "A giant's hand, sweeping" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard swept "A giant's hand, sweeping" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   Action step_out_cold(actor: group, site: place) "Step out into the light on the table, where she can see you, and speak to her" {
     Grave "Nothing has prepared her for you. Whatever she does, she will have seen you.".
     Requires able(actor) and company(actor) and at(actor, site) and ladySitting(site) and ladyUnaware() and primedNever() and daredDay(actor) != dayN(hollins).

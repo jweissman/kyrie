@@ -275,7 +275,7 @@ Module tallow "Tallow Deep" {
     and (not at(party, bank) or not able(party) or lcPrepared(party) or lcRaidArrived(party)) {
     Retract lcBankBlocking(party).
   }
-  Hazard lc_bank_rockfall "The bank's falling stones" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard lc_bank_rockfall "The bank's falling stones" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Action lc_rig_bank(actor: group, site: place) "Rig a basket of stones above the river path" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, bank)
       and lcStarted(actor) and not lcRaidArrived(actor) and watch(clock) + 6 < lcRaidAt(actor)

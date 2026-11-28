@@ -286,7 +286,7 @@ Module corrow "Let One Remember" {
   Observe wet_scene at wet_cradle when true "Inside the cloud. A Concord rest-cradle of iron, older than anything else on the Chain, hung inside the curve of a link. Everything is wet; everything drips. Where the sixty-first link and the sixty-second grind together, just above you, the grinding has words in it.".
   Observe swing_scene at the_swing when true "Above the cloud, in the swing. The Chain moves tens of metres with every gust, slowly, so that the whole world tilts and comes back. The air is thin. The Linkmoot here is silent, or asleep, or listening.".
   Observe cradles_scene at cable_cradles when true "The cable-cradles: great troughs cut into the granite underside of Hightown, and in them the first link of the Chain, held as a bow is held. Inside the curve of that link, riveted, a tally-chain. Above you the mountain's underside goes off in every direction, ribbed, like the inside of a bowl turned over.".
-  Hazard chain_ice "ice on the links" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard chain_ice "ice on the links" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   // The ice strikes whoever comes up into the cloud. (A long way kept dangerous by a thing on it turns the company back
   // on the way, so the ice is met on arrival instead.)
   Relation iced(group).

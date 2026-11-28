@@ -70,7 +70,7 @@ Module calamy "A Parliament of Books" {
     says "Quillon's grey book is shut, and stays shut. It will read you when you have more in you to read." { }
 
   // ── The Physick's gift, when her beds are green again. ──
-  Hazard orme_gift "a leaf from the restored bed" means "Teach cure_disease to ally.".
+  Hazard orme_gift "a leaf from the restored bed" means { Teach cure_disease to ally. }
   Relation ormeGave(group).
   Topic physick_gift with physick "Ask the Physick if there is anything in her garden for you" when ormeRestored(physick) and not ormeGave(physick) once {
     Says "The old woman of leaves considers you, and then reaches into the green bed where fifteen came back, and breaks off a leaf of script, and puts it on your tongue before you can stop her. It tastes of tangerine and church. 'Fifteen,' she says. 'The whole of it. You'll know the marsh ague when you see it now, and what to do.' She goes back to her digging. 'And the rest of what's in it, which is most fevers. Don't tell the apothecaries.'".

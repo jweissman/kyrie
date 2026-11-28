@@ -130,7 +130,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "You wait until he turns his head to look at a rook, and have it, and he turns back and sees the gap in his hoard and screams at you in four voices, one of them a bishop's.".
     Otherwise "Your hand is an inch from the ring when Old Tom drives his beak into the back of it like a cobbler's awl, and says, in Jabez's voice, 'Now then.'".
   }
-  Hazard raven_beak "A raven's beak" means "Deal (1d3) physical damage to ally.".
+  Hazard raven_beak "A raven's beak" means { Deal (1d3) physical damage to ally. }
   Action trade_spangles(actor: group, site: place) "Spread Hench's spare spangles on the parapet for Old Tom, and take the ring while he chooses" {
     Time 2.
     Requires able(actor) and company(actor) and at(actor, site) and at(seal_ring, site) and at(tom, site) and spangles(actor).

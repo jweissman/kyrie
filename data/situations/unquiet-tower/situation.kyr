@@ -72,7 +72,7 @@ Module unquiet_tower "The unquiet tower" {
   }
   Rule gate_up when state(winch, wound) and state(portcullis, down) { Assert state(portcullis, raised). }
 
-  Hazard black_water "Black water" means "Deal (1d6) physical damage to ally unless constitution save against (12).".
+  Hazard black_water "Black water" means { Deal (1d6) physical damage to ally unless constitution save against (12). }
   Thing flood "the black water in the drift" on drift {
     State deep dangerous "Black water fills the drift to within a hand of its roof. Whoever goes through goes under.".
     State lined "A line runs through the black water from end to end. Anyone can haul through on it now, holding their breath.".

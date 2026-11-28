@@ -109,7 +109,7 @@ Module lowwater "Low Water" {
   // The culvert beyond the gate: dry while the Deep is shut, and a death while it is open.
   Observe culvert_scene at intake_culvert when not familiar(intake_culvert) "A culvert of the fine grey stone, round as a pipe and tall as two men, going down at a steady slope into the dark. A thread of water runs along its floor. The walls are polished by three thousand years of water to the smoothness of the inside of a shell, and they hum, very faintly, all the time.".
   Observe culvert_scene_again at intake_culvert when familiar(intake_culvert) "The intake culvert, grey and humming, going down into the dark.".
-  Hazard culvert_flood "The Deep's water" means "Deal (3d6) physical damage to ally unless strength save against (14).".
+  Hazard culvert_flood "The Deep's water" means { Deal (3d6) physical damage to ally unless strength save against (14). }
   Rule culvert_floods when at(party, intake_culvert) and (state(deep_gate, raised) or state(deep_gate, half)) and not complete(reckoner) and not broken(reckoner)
     says "Behind you, far up the culvert, the bronze of the Deep Gate rises with a sound like a held breath taken. Then the water comes. It comes down the culvert as a wall and takes you off your feet and down, down, along the grey stone, in the dark, and throws you out at the bottom." {
     Assert strikes(culvert_flood, party). Retract at(party, intake_culvert). Assert at(party, vestibule). }

@@ -34,7 +34,7 @@ Module quittance "Quittance" {
   Passage ms_kitchen_door "the kitchen door of Number Nine" is door between nine_yard and ms_kitchen.
   Passage ms_hall "the passage through the house" is passage between ms_kitchen and ms_front.
 
-  Hazard ms_flame "the heat in the front doorway" means "Deal (1d6) fire damage to ally unless dexterity save against (12).".
+  Hazard ms_flame "the heat in the front doorway" means { Deal (1d6) fire damage to ally unless dexterity save against (12). }
 
   Thing ms_house "Number Nine" at mark_street {
     State ms_whole "Number Nine is a house like its neighbours, with a bird over the door where the others have a fish.".

@@ -72,12 +72,12 @@ Module season "The Patient Star" {
   Observe breach_scene at breach when true "The ring is broken by a gap forty metres wide, its edges baked white. Beside it a drainage culvert of cut stone runs under the path. Beyond, the clear fields are dark: the same clear rock, with no light in it.".
   Observe fill_scene at inner_fill when true "Inside the Collar the fill slopes down toward the shaft in long red terraces, cracked like old mud. The heat comes up off it, and the light.".
   Observe pit_scene at pit_floor when true "The Pit floor is melt-rock and ceramic slag, too hot to stand on long, too bright to look across. From a dark mouth in the middle a thread of light goes straight up into the cloud, and beside it, hanging from nowhere, a cord as thick as a wrist, glowing along its whole length.".
-  Hazard pit_heat "the Pit's heat" means "Deal (1d6) fire damage to ally.".
+  Hazard pit_heat "the Pit's heat" means { Deal (1d6) fire damage to ally. }
   Rule pit_burns when at(party, pit_floor) and not pitScorched(party) { Assert strikes(pit_heat, party). Assert pitScorched(party). }
   Relation pitScorched(group).
   Rule pit_cools when pitScorched(party) and not at(party, pit_floor) { Retract pitScorched(party). }
   // The fill is moving: a party on the inner slope may be carried down toward the light and heat.
-  Hazard fill_slide "a slide of fill" means "Deal (2d6) physical damage to ally unless dexterity save against (12).".
+  Hazard fill_slide "a slide of fill" means { Deal (2d6) physical damage to ally unless dexterity save against (12). }
   Rule fill_slides when at(party, inner_fill) and dice(inner_fill) <= 4 says "The terrace you are on lets go with a sound like a sigh and carries you down toward the light." {
     Assert strikes(fill_slide, party). Assert at(party, pit_floor). }
 

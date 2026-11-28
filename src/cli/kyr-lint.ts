@@ -16,6 +16,7 @@ import { LintSource } from './lint-source';
 import { OfficeLint } from './office-lint';
 import { CrossingLint } from './crossing-lint';
 import { FictionLint } from './fiction-lint';
+import { EffectStringLint } from './effect-string-lint';
 import { SiteKindLint } from './site-kind-lint';
 import { CompoundKindLint } from './compound-kind-lint';
 import { FateChainLint } from './fate-chain-lint';
@@ -147,7 +148,9 @@ export class KyrLint {
       .map(message => ({ level: 'error', check: 'names', where: 'data/adventures', message })),
     sites: SiteKindLint.findings(SiteKindLint.read(this.root)),
     // Compound kinds named where generation draws a creature (OR-158), against the baseline that only shrinks.
-    creatures: CompoundKindLint.run(this.root) };
+    creatures: CompoundKindLint.run(this.root),
+    // An act's effect written as a string in a .kyr, not in place (OR-2231).
+    effects: EffectStringLint.run(this.files(), this.root) };
     for (const path of paths.length ? paths : this.campaigns()) {
       try { results[path] = await this.campaign(path); }
       catch (e) {

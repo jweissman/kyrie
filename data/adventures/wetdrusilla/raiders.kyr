@@ -1,6 +1,6 @@
 Module wetdrusilla "Wet Drusilla" {
   Relation crustPending(group). Relation crustSafe(group). Relation crustBroken(group). Relation kinRaider(group). Relation raidersPaid(group). Relation raidersOutrun(group).
-  Hazard sink_lurch "The Mary breaks through the crust" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard sink_lurch "The Mary breaks through the crust" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
 
   // ── The sledge-folk ───────────────────────────────────────────────────────────────────────────────────────────────
   // Midday on the second day. They take water from ships. The Mary carries a good deal of it, and a woman who once gave

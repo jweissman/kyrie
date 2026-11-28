@@ -205,10 +205,19 @@ export class ModuleParser {
   }
   static ExitDoor(_through: Node, door: Node): string { return door.sourceString; }
   static ExitKnowledge(_known: Node, _by: Node, knowledge: Node): string { return knowledge.sourceString; }
+  // An effect written in place (`{ Deal (1d6) fire damage to ally. }`): read by KyrEffect's Program as the module is
+  // read, and kept as the sentence it is, as the string had held it (OR-2231); or a string, where a generator
+  // writes it.
+  static EffectWritten(_open: Node, program: Node, _close: Node): string { return program.sourceString; }
+  static EffectQuoted(text: Node, _dot: Node): string { return ModuleParser.ast(text) as string; }
   // A mechanism of this place: its effect is written in the Kyr effect language and belongs to this module only.
-  static HazardDecl(_h: Node, id: Node, name: Node, _means: Node, effect: Node, _dot: Node): Field {
+  static HazardDecl(_h: Node, id: Node, name: Node, _means: Node, effect: Node): Field {
     const text = ModuleParser.ast(effect) as string;
-    AbilityParser.syntax(id.sourceString, text);
+    // Refused where it is written in the module: the effect's own line and column are its sentence's.
+    try { AbilityParser.syntax(id.sourceString, text); } catch (error) {
+      const at = effect.source.getLineAndColumn();
+      throw new Error(`Line ${at.lineNum}, col ${at.colNum}: Hazard ${id.sourceString}: ${(error as Error).message}`);
+    }
     return { field: 'hazard', value: { id: id.sourceString, type: 'hazard', name: ModuleParser.ast(name), effect: text } };
   }
   static Company(_c: Node, id: Node, name: Node, _of: Node, size: Node, most: Node, _at: Node, place: Node,

@@ -15,7 +15,7 @@ Module ombra "The Book of Faces" {
   Relation wr_blooded(group).
   Relation wr_sworn(group). Relation wr_hireling(group). Relation wr_defender(group). Relation wr_breaker(group). Relation wr_plain(group).
   Relation wr_asked(group). Relation wr_bout(group, group). Relation wr_carried(group).
-  Hazard wr_bruise "A Second's fist, or the flat of a blade" means "Deal (1d3) physical damage to ally unless dexterity save against (11).".
+  Hazard wr_bruise "A Second's fist, or the flat of a blade" means { Deal (1d3) physical damage to ally unless dexterity save against (11). }
   // Three falls on the Stair in one climb is the Guild's count: whoever has taken them is carried down and sent to the bench.
   Measure wr_falls(group).
 

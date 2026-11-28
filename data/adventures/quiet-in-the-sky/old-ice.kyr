@@ -56,7 +56,7 @@ Module larum "The Quiet in the Sky" {
   }
   Relation fellFromIce(group).
   Rule fell_clears when fellFromIce(?c) and hour(clock) == 0 { Retract fellFromIce(?c). }
-  Hazard ice_fall "a fall down the face of the Old Ice" means "Deal (2d4) bludgeoning damage to ally unless dexterity save against (12).".
+  Hazard ice_fall "a fall down the face of the Old Ice" means { Deal (2d4) bludgeoning damage to ally unless dexterity save against (12). }
   Rule bear_dies when dead(bear) and not bearKilled(bear) { Assert bearKilled(bear). }
   Rule bear_stays_dead near bear when bearKilled(bear) and theHour() and not spoke(bear_dead_told)
     says "The Hour comes over the Old Ice, blue, and the bear does not get up. It lies on the shelf in its rags of harness, white on the white, with its small eyes open. From the back of the shelf, from the mouth in the ice, somebody old is crying out in a language you do not know, the same word over and over." { Assert spoke(bear_dead_told). }
