@@ -45,7 +45,7 @@ export class ZxRows {
       return <a className={cls} href={row.href} target="_blank" rel="noopener" data-row={row.id} data-n={n}
         onMouseEnter={onLight} onFocus={onLight}>{inside}</a>;
     }
-    return <button type="button" className={cls} data-row={row.id} data-n={n} onMouseEnter={onLight} onFocus={onLight}
+    return <button type="button" className={cls} data-control="zx-row" data-row={row.id} data-n={n} onMouseEnter={onLight} onFocus={onLight}
       {...row.shut ? { 'aria-disabled': true } : pressed} {...row.say ? { title: row.say } : {}}>{inside}</button>;
   }
 }

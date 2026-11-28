@@ -55,6 +55,9 @@ const allowed: Record<string, [string, Why][]> = {
   // The engine's stages of a long act (Stages, OR-2256: creation's), a stage done gone back to from the rail.
   'web/reader/stages-rail.tsx': [['stage', 'before play']],
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
+  // The Spectrum's (OR-2222): its one row, every engine row drawn by it, and its diamond, the lens's mark.
+  'web/reader/spectrum/zx-rows.tsx': [['zx-row', 'row']],
+  'web/reader/spectrum/zx-screen.tsx': [['diamond', 'lens']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
 // file by file: the menu's turns (a page, a focus, out of one, a kind of move opened), a talk's Trade, the map's
@@ -142,9 +145,10 @@ describe('the page\'s own controls', () => {
   // 42 with the calling's figure (OR-2251, the owner, 28 November, evening: "simple cards (no borders, just a subtitle
   // with what they are)"), the engine's card drawn without the row's mark. 43 with the stages' rail (OR-2256: "phases
   // need to be distinct from actions you're taking within those phases"), the engine's stages, apart from the menu.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 43 now', async () => {
+  // 45 with the Spectrum (OR-2222, 29 November): a second rendering of the same rows, its one row and its diamond.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 45 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(43);
+    expect(Object.values(drawn).flat().length).toBe(45);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));
