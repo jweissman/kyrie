@@ -1,0 +1,96 @@
+import type { Glance, Promoted } from '../presentation/glance-types';
+import type { Screen } from '../ui/screen-types';
+import type { Choice } from '../ui/choice-list';
+import { Attending } from '../ui/attention';
+import { Doable, type Row } from '../presentation/doable';
+import { Words } from '../presentation/words';
+import { MenuModel, type Menu } from './menu-model';
+
+// What one of the four is called, in the engine (OR-2223: a row's three depths; AR-05, the page's text inference): the
+// words the page had composed for each of the engine's four, from the act the glance leads with and the menu's choice
+// it is taken as, worked out here once a frame for every client (the row's title: RowDepths), so that the page draws
+// the engine's words and a client with less room the engine's intent of them. The page's GlanceStage reads these, and
+// the parity measure (scripts/client-parity.ts) through it.
+// at: the frame's glance and screen, and the menu as it is drawn (MenuTree.opened over the frame's own).
+export interface FourAt { glance?: Glance; screen?: Screen; menu: Menu }
+export class FourWords {
+  // The engine's four, each in the words it is led with: a look that holds one act is that act, in its words, not the
+  // thing's name (MT-18: "a wax tablet in a wooden case" for "Read the strokes on the wax tablet"); a talk led for a
+  // question is what Doable calls it.
+  static offered(at: FourAt): Promoted[] | undefined {
+    const { glance: g, screen } = at, four = this.engine(g);
+    return four && g && screen
+      ? four.map(a => ({ ...a, label: this.called(Doable.one(g, screen, a.choice, a.command), a) })) : undefined;
+  }
+  private static called(row: Row, a: Promoted): string { return row.called ?? (row.only ? row.label : a.label); }
+  private static engine(g: Glance | undefined): Promoted[] | undefined {
+    return g?.offer?.primary.map(o => g.acts.find(a => a.choice === o.choice) ?? { choice: o.choice,
+      ...o.command ? { command: o.command } : {}, label: o.label, aspects: o.aspects, marks: o.marks,
+      ...o.continues ? { continues: true as const } : {}, why: 'present', facets: ['here'], tier: 4 });
+  }
+  // Each of the four by its choice, in the words the page draws it in: its title.
+  static titles(at: FourAt): Map<string, string> {
+    return new Map((this.offered(at) ?? []).map(a => [a.choice, this.named(at, a)]));
+  }
+  // One of the four in its words, as the choice it is taken as (taken).
+  static named(at: FourAt, a: Promoted): string {
+    const c = this.taken(at, a);
+    return c ? this.title(at, a, c) : a.label;
+  }
+  static choice(at: FourAt, id: string): Choice | undefined { return MenuModel.lead(at.menu, id); }
+  // A row the menu holds no choice for, as the engine's one row makes it (Doable.choice), or none where it refuses it.
+  static made(at: FourAt, id: string, as: { label: string; command?: string; shut?: string }): Choice | undefined {
+    return at.glance && at.screen ? Doable.choice(at.glance, at.screen, id, as) : undefined;
+  }
+  // The choice one of the four is drawn as and done by (what the parity measure reads as the page's: MT-18).
+  static taken(at: FourAt, a: Promoted): Choice | undefined {
+    const c = this.choice(at, a.choice) ?? at.menu.choices.find(m => !!a.command && m.command === a.command)
+      ?? this.made(at, a.choice, a);
+    return c && this.acted(at, a, c);
+  }
+  static acted(at: FourAt, a: Promoted, c: Choice): Choice {
+    const { glance: g, screen } = at;
+    const journey = /^travel:/.test(a.command ?? a.choice);
+    const charted = g && screen && journey ? Doable.one(g, screen, a.choice, a.command) : undefined;
+    if (charted?.chart) { return { ...c, id: a.choice, label: charted.label, command: charted.does! }; }
+    // A look's acts are the thing's own page's (OR-1295: the frame's rows carry none), read from the scene.
+    const kids = c.children ?? Attending.all(at.menu.scene?.subjects.flatMap(s => s.choices) ?? [])
+      .find(k => k.id === c.id)?.children;
+    if (c.focus || !kids?.length || !g || !screen) { return c; }
+    const does = Doable.one(g, screen, c.id, a.command).does;
+    if (!does || c.command === does) { return c; }
+    return Attending.all(kids).find(k => k.command === does && !k.children?.length) ?? c;
+  }
+  // As the player would say it: "Make much of the grey dog", "Look at the fresh ruts".
+  static title(at: FourAt, a: Promoted, c: Choice): string {
+    // Someone not yet met, led for a question: talking to them, the question after it (see Doable.called, CL-45), in
+    // the engine's title for it where it has one (QuestionTitle: "Carlin: whether she would come along", OR-802; the
+    // page had drawn its own long words for it, the parity measure's "page words", OR-960).
+    const asked = a.unmet ? this.within(a, c) : undefined;
+    const { glance: g, screen } = at;
+    if (asked) {
+      return (g && screen && Doable.one(g, screen, a.choice, a.command).called)
+        || Doable.called(c.alone || c.label, asked);
+    }
+    // Someone met, led for a question or an act within their talk: the engine's words for it ("Ask Owain how many head
+    // came down", "Pole Ianto's fuel boat …"), not "Talk to your cousin" with the question as an aside (MT-18: the
+    // parity measure, made to read what the four draw, found the page's own words here, 20 November).
+    const led = a.for ?? a.inside?.[0]?.command;
+    if (g && screen && led && led !== c.command && /#talk$/.test(c.id)) {
+      const row = Doable.one(g, screen, a.choice, a.command);
+      return row.called ?? row.label;
+    }
+    if (c.alone) { return c.alone; }
+    const subject = a.subject && at.menu.scene?.subjects.find(x => x.id === a.subject);
+    if (subject && /#look$/.test(c.id)) { return `Look at ${subject.name.replace(/^(The|A|An|Some) /, m => m.toLowerCase())}`; }
+    // Something done to what bars a way, as the act ("Pick the corn-store padlock"), not the way it is on.
+    const tried = /^exit:[^/]+\/\d+:/.test(c.id) ? / — (.+)$/.exec(c.label)?.[1] : undefined;
+    return tried ? Words.upper(tried) : MenuModel.said(at.menu, c);
+  }
+  // The words of what a talk is led for within it (the question that teaches, the asking to come along).
+  static within(a: Promoted, c: Choice): string | undefined {
+    const within = a.for ?? a.inside?.[0]?.command ?? a.command;
+    return within && within !== c.command
+      ? Attending.all(c.children ?? []).find(k => k.command === within)?.label : undefined;
+  }
+}

@@ -1,0 +1,47 @@
+import type { Frame } from '../creation/protocol';
+import type { Choice } from '../ui/choice-list';
+import type { Leaf } from '../presentation/fold';
+import { FourWords } from './four-words';
+import type { Menu } from './menu-model';
+import type { PlaceAsked } from './place-question';
+import type { Question, TalkAsked } from './talk-question';
+import { RowDepth, type Depth } from './row-depth';
+
+// The three depths of every row a question asks (OR-2223, RowDepth), by the row's id: worked out here once a question
+// for every client, the page drawing a row's intent where it has no room for its title, the terminal printing it,
+// and both saying its title and its why on asking. The four's titles are the engine's words for them (FourWords), each
+// also by the act the glance leads with (its choice), as the page draws them; every other row's is its own label.
+export class RowDepths {
+  static placed(frame: Pick<Frame, 'screen' | 'leaf'>, place: PlaceAsked, menu: Menu): PlaceAsked {
+    const g = frame.leaf.glance, primary = place.page.at ? [] : g?.offer?.primary ?? [];
+    const titles = primary.length ? FourWords.titles({ ...g ? { glance: g } : {}, screen: frame.screen, menu })
+      : new Map<string, string>();
+    const depths: Record<string, Depth> = {};
+    place.rows.forEach((r, i) => {
+      const led = i < place.promoted ? primary[i]?.choice : undefined;
+      const depth = RowDepth.of((led && titles.get(led)) || r.label, place.marks[r.id]);
+      depths[r.id] = depth;
+      if (led && led !== r.id) { depths[led] = depth; }
+    });
+    return { ...place, depths };
+  }
+  // Each row's depths a question holds, by the row's id and by the command it does (a client that lists acts by their
+  // commands finds them so: the terminal).
+  static of(question: Question | undefined): Map<string, Depth> {
+    const out = new Map<string, Depth>();
+    for (const q of [question?.place, question?.talk]) {
+      for (const [id, d] of Object.entries(q?.depths ?? {})) { out.set(id, d); }
+      for (const r of q?.rows ?? []) {
+        const d = q?.depths?.[r.id];
+        if (d && r.command && !out.has(r.command)) { out.set(r.command, d); }
+      }
+    }
+    return out;
+  }
+  static talked(talk: TalkAsked): TalkAsked {
+    return { ...talk, depths: this.each(talk.rows, talk.marks) };
+  }
+  private static each(rows: Choice[], marks: Record<string, Leaf[]>): Record<string, Depth> {
+    return Object.fromEntries(rows.map(r => [r.id, RowDepth.of(r.label, marks[r.id])]));
+  }
+}

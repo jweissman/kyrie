@@ -10,10 +10,11 @@ import { Heard } from '../../test/support/heard';
 import { EngineHost } from '../../web/engine/engine-host';
 import type { Frame, Message } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
+import { RowDepths } from '../row-depths';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
-  | 'page' | 'page95' | 'heap';
+  | 'page' | 'page95' | 'heap' | 'wide';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
@@ -34,6 +35,8 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[] }
 //               told of every town (as test/journey-receipt sets out): the runner's leg above is not the page's
 //               (OR-1361, whose double observe the runner never paid; OR-1435)
 //   heap:       what a turn keeps, in KB (the heap after the last turn less the heap after the first, each collected)
+//   wide:       a count, not a time: the rows the walk's questions ask whose intent is wider than one of the four on a
+//               phone (scripts/row-depths.ts, OR-2223), each title once, read after each turn is timed
 export class WalkTimings {
   private static legs: number[] = [];
   static async played(): Promise<Record<Walked, Reading>> {
@@ -41,18 +44,22 @@ export class WalkTimings {
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
     const r = new Runner(journey.session);
     r.said();
-    const begun = performance.now() - t0, turns: Turn[] = [], held: number[] = [];
+    const begun = performance.now() - t0, turns: Turn[] = [], held: number[] = [], depths = new RowDepths();
     this.timing(journey.session.campaign);
     const step = this.stepping();
+    depths.take(journey.session.told?.question);
     try {
       for (const line of GoldenWalk.lines()) {
         turns.push(await this.turn(r, line));
+        depths.take(journey.session.told?.question);
         if (turns.length === 1) { held.push(this.heap()); }
       }
     } finally { step.restore(); }
     held.push(this.heap());
+    const wide = depths.read();
     return { ...this.started(begun, turns), ...this.turned(turns), ...this.decided(turns), ...this.legged(turns),
-      heap: this.kept(held, turns.length), ...await this.hosted() };
+      heap: this.kept(held, turns.length), ...await this.hosted(),
+      wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
   }
   private static async turn(r: Runner, line: string): Promise<Turn> {
     const t = performance.now(), mark = Costs.mark(), from = this.legs.length;

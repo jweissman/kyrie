@@ -4,13 +4,14 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // The page reads a field, never words (AR-05, MT-18's remainder): every place web/reader decides behaviour or styling
-// from a label, a note or prose (a regex over its words, a startsWith on it), or from the spelling of an id that
-// stands for a kind (`travel:`, `exit:`, `#talk`), is counted, so that the counts only fall. A rewording in the
-// engine had silently broken what the page read back from the words: "Noted: " and "Aim: " on its notes, "seen
-// through", "reaches level", a roll's sum, a panorama's bearings, "Ready for level" (all now typed: Exchange.noted,
+// from a label, a note or prose (a regex over its words, a startsWith on it), or from the spelling of an id that stands
+// for a kind (`travel:`, `exit:`, `#talk`), is counted, so that the counts only fall. A rewording in the engine had
+// silently broken what the page read back from the words: "Noted: " and "Aim: " on its notes, "seen through", "reaches
+// level", a roll's sum, a panorama's bearings, "Ready for level" (all now typed: Exchange.noted,
 // ExchangeLine.ended/levelled/roll/sight, Exchange.struck, MemberRow.toward). 46 word reads and 32 id spellings at the
-// census of 21 November, 20 and 32 after it. Lower these as each moves into a field the engine sets; what is left of
-// the words includes a few that only set type (a sentence's first, a stop added), which may stay.
+// census of 21 November, 20 and 32 after it; 17 and 18 once the four's words were the engine's (OR-2223: FourWords).
+// Lower these as each moves into a field the engine sets; what is left of the words includes a few that only set type
+// (a sentence's first, a stop added), which may stay.
 const field = '(label|text|note|notes|said|name|title|about|alone|aside|says|words|response|line|stage|progress|told'
   + '|seen|place)';
 const words = [new RegExp(`\\.(test|exec)\\(\\s*[^)]*\\b${field}\\b`),
@@ -36,8 +37,8 @@ class Census {
 describe('the page\'s reads of words', () => {
   it('are no more than they were', () => {
     const { words: w, ids: d } = Census.of();
-    expect(w.length).toBeLessThanOrEqual(20);
-    expect(d.length).toBeLessThanOrEqual(32);
+    expect(w.length).toBeLessThanOrEqual(17);
+    expect(d.length).toBeLessThanOrEqual(18);
     expect(w.length + d.length).toBeGreaterThan(0);
   });
   it('read no note, moment, roll, panorama or level from its words', () => {

@@ -5,8 +5,6 @@ import type { Glance, Lens, LensAct, Promoted } from '../../../src/presentation/
 import type { Choice } from '../../../src/ui/choice-list';
 import type { SceneSubject } from '../../../src/ui/scene';
 import type { ReaderApp } from '../reader-app';
-import { Attending } from '../../../src/ui/attention';
-import { Doable, type Row } from '../../../src/presentation/doable';
 import { Typography } from '../../../src/presentation/typography';
 import { MenuModel } from '../../../src/frame/menu-model';
 import { Aims } from '../aims';
@@ -35,6 +33,9 @@ import { Look } from '../look';
 import { Signs } from '../../../src/presentation/signs';
 import { PageFrame } from '../page-frame';
 import { PlaceQuestion } from '../../../src/frame/place-question';
+import { FourWords, type FourAt } from '../../../src/frame/four-words';
+import type { Depth } from '../../../src/frame/row-depth';
+import { RowDepths } from './row-depths';
 
 // A place at a glance (OWN-18, OWN-19), as the engine decides it (see Glance), under the place's head: what is told in
 // one column, and what can be done held in view beside it (under it on a screen held upright), never a scroll away.
@@ -207,12 +208,16 @@ export class GlanceStage {
   // A row of the place's question that is not one of the four (a page's rows, Something else…): plain, its mark the
   // fold of its leaves as the question holds them, numbered by its place on the page.
   static Asked({ app, draw, row, n }: { app: ReaderApp; draw: Draw; row: Choice; n: number }) {
-    const leaves = app.state.frame?.question?.place?.marks[row.id] ?? [];
+    const leaves = app.state.frame?.question?.place?.marks[row.id] ?? [], depth = GlanceStage.depth(app, row.id);
+    const words = RowDepths.words(depth, () => row.label), look = RowDepths.look(depth, words, Guidance.shown(app));
     return <li data-question={row.id === PlaceQuestion.more ? 'more' : 'row'}>
       <ChoiceRow.Act choice={row} draw={draw} {...row.id === PlaceQuestion.more ? {} : { shown: n }} className="led-act asked"
-        {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))}
-        label={Typography.curl(row.label)} {...row.note ? { aside: Typography.curl(row.note) } : {}} /></li>;
+        {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...look ? { look } : {}}
+        label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} /></li>;
   }
+  // A row's three depths as the engine's question at the place holds them (OR-2223: RowDepths), by its id or, of the
+  // four, by the act the glance leads with.
+  static depth(app: ReaderApp, id: string): Depth | undefined { return app.state.frame?.question?.place?.depths?.[id]; }
   // A page of the place's question past its four: its rows, and Something else….
   static Paged({ app, draw, rows }: { app: ReaderApp; draw: Draw; rows: Choice[] }) {
     return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now">
@@ -368,19 +373,11 @@ export class GlanceStage {
   // it is for), else as offered, to make four.
   // Each said in the engine's words (Doable: what a talk led for a question is called, "Talk to Kynes — ask what the
   // waterfront is saying"), not the glance's own label for it (MT-18: one wording, the parity measure's page words).
-  static offered(app: ReaderApp): Promoted[] | undefined {
-    const g = app.state.frame?.leaf.glance, screen = app.state.frame?.screen;
-    const four = GlanceStage.engine(g);
-    return four && g && screen
-      ? four.map(a => ({ ...a, label: GlanceStage.called(Doable.one(g, screen, a.choice, a.command), a) })) : undefined;
-  }
-  // A look that holds one act is that act, in its words, not the thing's name (MT-18: "a wax tablet in a wooden case"
-  // for "Read the strokes on the wax tablet"); a talk led for a question is what Doable calls it.
-  private static called(row: Row, a: Promoted): string { return row.called ?? (row.only ? row.label : a.label); }
-  private static engine(g: Glance | undefined): Promoted[] | undefined {
-    return g?.offer?.primary.map(o => g.acts.find(a => a.choice === o.choice) ?? { choice: o.choice,
-      ...o.command ? { command: o.command } : {}, label: o.label, aspects: o.aspects, marks: o.marks,
-      ...o.continues ? { continues: true as const } : {}, why: 'present', facets: ['here'], tier: 4 });
+  static offered(app: ReaderApp): Promoted[] | undefined { return FourWords.offered(GlanceStage.at(app)); }
+  // The frame's glance and screen and the menu as drawn, for the engine's words of the four (FourWords).
+  static at(app: ReaderApp): FourAt {
+    const f = app.state.frame;
+    return { ...f?.leaf.glance ? { glance: f.leaf.glance } : {}, ...f?.screen ? { screen: f.screen } : {}, menu: app.menu };
   }
   static foreground(app: ReaderApp, acts: Promoted[]): Promoted[] {
     // Whoever there is to talk to for something stands among them as well as on the picture (the owner, 12 November:
@@ -515,29 +512,12 @@ export class GlanceStage {
   // One led with across the country opens the map at where it goes, as the engine's row does (Row.chart), where the
   // page had opened the map on the aim, or on nothing (the lead's ruling, 20 November: the parity measure's pressed),
   // and in the engine's words, never the world map's own row's (the owner's playtest, 20 November, P0: three of it).
-  static acted(app: ReaderApp, a: Promoted, c: Choice): Choice {
-    const g = app.state.frame?.leaf.glance, screen = app.state.frame?.screen;
-    const journey = /^travel:/.test(a.command ?? a.choice);
-    const charted = g && screen && journey ? Doable.one(g, screen, a.choice, a.command) : undefined;
-    if (charted?.chart) { return { ...c, id: a.choice, label: charted.label, command: charted.does! }; }
-    // A look's acts are the thing's own page's (OR-1295: the frame's rows carry none), read from the scene.
-    const kids = c.children ?? Attending.all(app.menu.scene?.subjects.flatMap(s => s.choices) ?? [])
-      .find(k => k.id === c.id)?.children;
-    if (c.focus || !kids?.length || !g || !screen) { return c; }
-    const does = Doable.one(g, screen, c.id, a.command).does;
-    if (!does || c.command === does) { return c; }
-    return Attending.all(kids).find(k => k.command === does && !k.children?.length) ?? c;
-  }
+  static acted(app: ReaderApp, a: Promoted, c: Choice): Choice { return FourWords.acted(GlanceStage.at(app), a, c); }
   // The choice one of the four is drawn as and done by (what the parity measure reads as the page's: MT-18).
-  static taken(app: ReaderApp, a: Promoted): Choice | undefined {
-    const c = GlanceStage.choice(app, a.choice) ?? app.menu.choices.find(m => !!a.command && m.command === a.command)
-      ?? GlanceStage.made(app, a.choice, a);
-    return c && GlanceStage.acted(app, a, c);
-  }
+  static taken(app: ReaderApp, a: Promoted): Choice | undefined { return FourWords.taken(GlanceStage.at(app), a); }
   // A row the menu holds no choice for, as the engine's one row makes it (Doable.choice), or none where it refuses it.
   static made(app: ReaderApp, id: string, at: { label: string; command?: string; shut?: string }): Choice | undefined {
-    const g = app.state.frame?.leaf.glance, screen = app.state.frame?.screen;
-    return g && screen ? Doable.choice(g, screen, id, at) : undefined;
+    return FourWords.made(GlanceStage.at(app), id, at);
   }
   // How a fight would go, said as a line of its own: "beyond you", alone in the danger box, had read as a stray
   // fragment (round 9, Q 69).
@@ -558,14 +538,17 @@ export class GlanceStage {
       <ol {...PageFrame.slot('menu')} className="led" aria-label="What you could do now">{shown.map(({ a, c }, i) => {
         // What it is to the company, drawn by the page's one table of tones (see Emphasis), and said in words; the aim's
         // gold and words only on the one choice that carries it on, where the page shows the way (see Guidance).
-        const gilded = !!a.continues && Guidance.shown(app), label = GlanceStage.label(app, a, c);
+        const gilded = !!a.continues && Guidance.shown(app), depth = GlanceStage.depth(app, a.choice);
+        // Its intent on a phone, its title where there is room, as the engine's question holds them (OR-2223).
+        const label = RowDepths.words(depth, () => GlanceStage.label(app, a, c));
         const said = GlanceStage.note(a, c, label), aimed = !!said && GlanceStage.aimWords.test(said);
         // Beneath it only what it adds: never what kind of thing it is (its indicator says that), but whom it is done
         // with where its words do not say (the owner, 11 November: "Offer the heel of a loaf": to whom?).
         const note = (aimed && !gilded ? undefined : said) ?? GlanceStage.whom(app, a, label);
         // One indicator at the left carries what it is: one colour, by the precedence every client reads (see Pip);
         // the rest of it stays neutral (the owner, 11 November: colour concentrated, sparing, consistent).
-        const parts = GlanceStage.marked(app, a.choice, gilded), tone = parts.indicator?.tone;
+        const parts = { ...GlanceStage.marked(app, a.choice, gilded), look: RowDepths.look(depth, label, gilded) };
+        const tone = parts.indicator?.tone;
         return <li key={a.choice} data-promoted={i + 1} data-why={a.why} data-aspects={a.aspects?.join(' ') || undefined}
           data-continues={a.continues || undefined} data-condition={Pip.condition({ afar: !!a.afar })}
           data-next={app.state.frame?.leaf.glance?.after?.next?.choice === a.choice || undefined}>
@@ -607,31 +590,8 @@ export class GlanceStage {
   }
   // The words that say a choice is the aim's: said only of the one that carries it on, where the way is shown.
   static readonly aimWords = /^(your aim|toward your aim|where your aim is)$/;
-  // As the player would say it: "Make much of the grey dog", "Look at the fresh ruts".
-  static label(app: ReaderApp, a: Promoted, c: Choice): string {
-    // Someone not yet met, led for a question: talking to them, the question after it (see Doable.called, CL-45), in
-    // the engine's title for it where it has one (QuestionTitle: "Carlin: whether she would come along", OR-802; the
-    // page had drawn its own long words for it, the parity measure's "page words", OR-960).
-    const asked = a.unmet ? GlanceStage.within(a, c) : undefined;
-    const g = app.state.frame?.leaf.glance, screen = app.state.frame?.screen;
-    if (asked) {
-      return (g && screen && Doable.one(g, screen, a.choice, a.command).called) || Doable.called(c.alone || c.label, asked);
-    }
-    // Someone met, led for a question or an act within their talk: the engine's words for it ("Ask Owain how many head
-    // came down", "Pole Ianto's fuel boat …"), not "Talk to your cousin" with the question as an aside (MT-18: the
-    // parity measure, made to read what the four draw, found the page's own words here, 20 November).
-    const led = a.for ?? a.inside?.[0]?.command;
-    if (g && screen && led && led !== c.command && /#talk$/.test(c.id)) {
-      const row = Doable.one(g, screen, a.choice, a.command);
-      return row.called ?? row.label;
-    }
-    if (c.alone) { return c.alone; }
-    const subject = a.subject && app.menu.scene?.subjects.find(x => x.id === a.subject);
-    if (subject && /#look$/.test(c.id)) { return `Look at ${subject.name.replace(/^(The|A|An|Some) /, m => m.toLowerCase())}`; }
-    // Something done to what bars a way, as the act ("Pick the corn-store padlock"), not the way it is on.
-    const tried = /^exit:[^/]+\/\d+:/.test(c.id) ? / — (.+)$/.exec(c.label)?.[1] : undefined;
-    return tried ? Words.upper(tried) : MenuModel.said(app.menu, c);
-  }
+  // As the player would say it, in the engine's words for one of the four ("Make much of the grey dog").
+  static label(app: ReaderApp, a: Promoted, c: Choice): string { return FourWords.title(GlanceStage.at(app), a, c); }
   // Why, unless it is said already ("Talk to your brother" is not "your brother" again, nor a fight's reckoning that its
   // mark says whole); for what is found by turning to someone or something, what it is (the ruts, to follow).
   static note(a: Promoted, c: Choice, label: string): string | undefined {
@@ -643,11 +603,7 @@ export class GlanceStage {
     return note && !said.includes(note.toLowerCase()) ? note : undefined;
   }
   // The words of what a talk is led for within it (the question that teaches, the asking to come along).
-  static within(a: Promoted, c: Choice): string | undefined {
-    const within = a.for ?? a.inside?.[0]?.command ?? a.command;
-    return within && within !== c.command
-      ? Attending.all(c.children ?? []).find(k => k.command === within)?.label : undefined;
-  }
+  static within(a: Promoted, c: Choice): string | undefined { return FourWords.within(a, c); }
   // The quiet row: the nearest ways the glance rows (across the open country, the compass).
   static Row({ app, draw, glance: g }: { app: ReaderApp; draw: Draw; glance: Glance }) {
     // Every way from here, once, in the panel beside the picture, never over it (the owner, 4 November evening): which
@@ -736,7 +692,5 @@ export class GlanceStage {
     return id ? app.menu.choices.findIndex(c => c.id === id) : -1;
   }
   // A way out into the country, in a town or a site, is drawn as going out to it (see MenuModel.place).
-  static choice(app: ReaderApp, id: string): Choice | undefined {
-    return MenuModel.lead(app.menu, id);
-  }
+  static choice(app: ReaderApp, id: string): Choice | undefined { return FourWords.choice(GlanceStage.at(app), id); }
 }

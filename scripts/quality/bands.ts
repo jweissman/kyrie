@@ -13,7 +13,7 @@ export class QualityBands {
     leg95: 2, page: 2, page95: 2 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
-    'page', 'page95', 'heap'] as const;
+    'page', 'page95', 'heap', 'wide'] as const;
   // What each measure is, as the gate's table says it.
   static readonly labels = { slice: 'Supported slice P0/P1 defects',
     start: 'New life to first frame (headless ms)', first: 'New life to first act answered (headless ms)',
@@ -23,9 +23,12 @@ export class QualityBands {
     decision95: 'p95 decision, act and legal actions (headless ms)', leg: 'Median journey leg (headless ms)',
     leg95: 'p95 journey leg (headless ms)', page: 'Median journey leg, the page\'s host (headless ms)',
     page95: 'p95 journey leg, the page\'s host (headless ms)', heap: 'Heap kept a turn, warrior walk (KB)',
+    wide: 'Intents wider than one of the four on a phone, warrior walk',
     case: 'Corpus case, six steps of Ombra (headless ms)', case80: 'Corpus case, eighty watches waited (headless ms)',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' } as const;
-  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked, 'case', 'case80', 'ci']);
+  // Of the walk's readings, the one count: the four's intents wider than a phone's line (OR-2223), which may not rise.
+  static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'), 'case',
+    'case80', 'ci']);
   static holds(m: string, value: number | null, base: number | undefined): boolean {
     if (value === null || base === undefined) { return true; }
     return value <= this.band(m, base);

@@ -15,8 +15,10 @@ import type { Signed } from './terminal-signs';
 export type Journeyed = 'known' | 'town' | 'roads' | 'onward' | 'across';
 // A choice as the terminal lists it (see Terminal): its id, words, minutes, and what the page draws on it; told: what
 // a question does, in a word or two (see Terminal.topic).
+// intent, look: what it is called where that is shorter than its name, and its whole on asking (its title and why it
+// bears its colours: TerminalDepths, OR-2223).
 export interface Listing { id: string; name: string; time: number; aspects?: Aspect[]; signed?: Signed;
-  journey?: Journeyed; type?: ActType; told?: string[] }
+  journey?: Journeyed; type?: ActType; told?: string[]; intent?: string; look?: string[] }
 // What a scene's picker is made of: the few led with and every legal act, the lens looked through (or the talk), the
 // instruments that bear on the moment, and the row the focus was on.
 // with: whom the company is speaking with, by name.
@@ -83,9 +85,10 @@ export class TerminalMenus {
     const note = [...c.told ?? [], ...priced, ...signed.tags ?? [],
       ...Indicator.tells(signed.sensed) ? [Signs.sensed(signed.sensed!, signed.far)] : [],
       ...signed.idle ? [Signs.idle] : []];
-    const about: string[] = [];
+    const about = (c.look ?? []).map(l => Typography.plain(l));
     const icon = Signs.acts[c.journey ? 'journey' : c.type ?? 'other'];
-    return { id: c.id, label: Typography.plain(signed.shown ?? c.name), aspects: c.aspects ?? [], signed, icon,
+    return { id: c.id, label: Typography.plain(c.intent ?? signed.shown ?? c.name), aspects: c.aspects ?? [], signed,
+      icon,
       ...words.length ? { kinds: words.join(', ') } : {},
       ...note.length ? { note: note.join(' · ') } : {}, about,
       ...signed.asks ? { ask: Typography.plain(signed.asks) } : {} };

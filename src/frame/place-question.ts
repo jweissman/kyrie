@@ -5,6 +5,7 @@ import type { LensAct, Lensed } from '../presentation/glance-types';
 import type { Leaf } from '../presentation/fold';
 import { Attending } from '../ui/attention';
 import type { MenuNode } from './menu-tree';
+import type { Depth } from './row-depth';
 
 // The place's question (the owner's playtest of 27 November, OR-1490: "one page, one menu, strict four"): what can be
 // done where the company stands, worked out once here for every client, in one menu from one source. Its first page is
@@ -15,9 +16,11 @@ import type { MenuNode } from './menu-tree';
 // The company's own page (the character, save and Options: the backstage) is the first of them, its own row.
 // rows: this page's, in the order drawn, Something else… last; promoted: how many of them lead are the four (the
 // first page's); marks: each row's leaves (the four's as the glance leads them, every other as the scene's drawer
-// marks it, Something else… the fold of what is not in view).
+// marks it, Something else… the fold of what is not in view); depths: each row's intent, title and why, by its id and
+// each of the four by its act's choice too (RowDepths, OR-2223), set as the question is asked (MenuTree.question).
 export interface PlaceAsked {
   rows: Choice[]; promoted: number; page: { at: number; of: number; top?: number }; marks: Record<string, Leaf[]>;
+  depths?: Record<string, Depth>;
 }
 // A page of the question: its rows, the page Something else… (or Back) turns to, and its words.
 interface Page { rows: Choice[]; next: number; label: string }

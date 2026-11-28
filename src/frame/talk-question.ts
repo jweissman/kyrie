@@ -14,6 +14,7 @@ import type { Menu } from './menu-model';
 import type { Campaign } from '../campaign/campaign';
 import { PlayerFrame } from '../presentation/player-frame';
 import type { PlaceAsked } from './place-question';
+import type { Depth } from './row-depth';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
@@ -36,6 +37,8 @@ export interface TalkAsked {
   // Every row of the question as drawn, each with its command: Trade (focus:trade:on), the next page
   // (focus:page:<n>), Back from trading (focus:trade:off) and the leave (take_leave, or focus:place) among them.
   rows: Choice[]; marks: Record<string, Leaf[]>;
+  // Each row's intent, title and why, by its id (RowDepths, OR-2223), set as the question is asked (MenuTree.question).
+  depths?: Record<string, Depth>;
 }
 export class TalkQuestion {
   static readonly trade = 'talk:trade';

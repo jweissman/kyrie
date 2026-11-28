@@ -4224,6 +4224,18 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: a record to make again and read; a defect only if the page still tells everything at once"
+  },
+  "OR-2270": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "OR-2223's remainder: a second look the page owes a row on a touch screen; no contract claimed it yet"
+  },
+  "OR-2271": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2223's remainder: the census's intents still wide, held so they only fall"
   }
  },
  "blockedBy": {

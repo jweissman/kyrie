@@ -37,6 +37,7 @@ import { SceneModel } from '../ui/scene';
 import { Focusing } from '../session/focus';
 import type { Question } from '../frame/talk-question';
 import { QuestionAsked } from '../frame/question-asked';
+import { TerminalDepths } from './terminal-depths';
 import type { Choice } from '../ui/choice-list';
 import type { Aspect, Glance, Lens, Promoted, Successor } from '../presentation/glance-types';
 import type { ActType } from '../presentation/offer';
@@ -47,9 +48,12 @@ const quitPlay = 'The player left the encounter.';
 // A choice as the terminal lists it, and what the page draws on it in words.
 // journey: set out on over the map, not a way from here, and which of the map's kinds it is (see Journeyed).
 // opens: an opener's, the commands of its rows (see TerminalDoable): taken, it lists them.
+// intent, look: what it is printed as where that is shorter than its name, and what asking about it says (its title
+// and why it bears its colours: TerminalDepths, OR-2223).
 export interface Listed {
   id: string; name: string; time: number; targets?: string[]; aspects?: Aspect[]; signed?: Signed;
-  journey?: Journeyed; type?: ActType; told?: string[]; opens?: string[]; says?: string }
+  journey?: Journeyed; type?: ActType; told?: string[]; opens?: string[]; says?: string; intent?: string;
+  look?: string[] }
 // What a turn offers: every act, the few led with (or said to whoever is spoken with), and the lens they come through.
 // rest: where the few are a surface's own (a lens, a talk), the rest of its own, as the page's All or Something
 // else… has them.
@@ -81,7 +85,7 @@ interface Turn {
 // PlayerView decides what is legal, ScreenModel/Narrator what the player knows, and PlaySession performs every act.
 export class Terminal {
   static readonly commands = 'Commands: a number · things · people · places · time · here · all · look · map · character'
-    + ' · aims · follow <n> · journeys · save [path] · oracle · q';
+    + ' · aims · follow <n> · about <n> · journeys · save [path] · oracle · q';
   static readonly lenses = new Set(['things', 'people', 'places', 'time', 'here']);
   // A fight's turn, as TerminalFight takes it (typed, or picked in the human mode).
   static command(state: BattleState, legal: Command[], input: Asking, onward?: () => void): Promise<Command | null> {
@@ -239,7 +243,7 @@ export class Terminal {
   private static choices(rows: Listed[]) {
     const depth = TerminalColour.depth();
     rows.forEach((c, i) => console.log(TerminalColour.choice(i + 1,
-      `${Typography.plain(c.name)}${c.time ? ` · ${c.time} min` : ''}`, { ...c.signed, aspects: c.aspects ?? [] }, depth)));
+      `${Typography.plain(c.intent ?? c.name)}${c.time ? ` · ${c.time} min` : ''}`, { ...c.signed, aspects: c.aspects ?? [] }, depth)));
   }
   // A walk passes its own input and scene, to answer as a player would and read what was told (TerminalWalk); with
   // profile, each act says what it took: the world's turn and the telling of it. Ended, begun again (TerminalEnding).
@@ -258,14 +262,15 @@ export class Terminal {
     while (session.campaign.running) {
       if (!turn.current) { turn.current = this.scene(session, turn); turn.spaced = false; }
       const { screen, leaf } = turn.current;
-      const offered = this.foreground(session, leaf.glance, screen,
+      const offered = TerminalDepths.deepened(this.foreground(session, leaf.glance, screen,
         { ...turn.current.question ? { question: turn.current.question } : {}, lens: turn.lens, opened: turn.opened,
-          travel: leaf.travel });
+          travel: leaf.travel }), turn.current.question);
       this.next(leaf.glance?.next, screen, { all: offered.all, human });
       const answer = human ? await this.picked(input, offered, { turn, session })
         : await this.typed(input, offered, turn);
       if (answer === null) { return undefined; }
-      if (typeof answer === 'string' && await this.aside(session, answer, offered.all, { turn, input })) { continue; }
+      if (typeof answer === 'string' && (TerminalDepths.about(answer, offered.first)
+        || await this.aside(session, answer, offered.all, { turn, input }))) { continue; }
       const choice = typeof answer === 'string' ? this.chosen(offered, answer) : answer;
       if (!choice) {
         console.log('Choose a number, or type a choice as it is written (all lists every one; ? the commands).');
@@ -340,7 +345,8 @@ export class Terminal {
   private static chosen(offered: Offered, answer: string): Listed | undefined {
     const numbered = Number(answer) - 1;
     return numbered >= 0 && numbered < offered.first.length ? offered.first[numbered]
-      : [...offered.all, ...offered.first].find(c => c.id === answer || Terminal.same(c.name, answer));
+      : [...offered.all, ...offered.first].find(c => c.id === answer || Terminal.same(c.name, answer)
+        || (!!c.intent && Terminal.same(c.intent, answer)));
   }
   // What is not an act in the story: looking again, the map, the sheet, the aims, the whole list, a save.
   private static async aside(session: PlaySession, answer: string, all: Listed[],

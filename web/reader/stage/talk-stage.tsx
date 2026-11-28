@@ -21,6 +21,8 @@ import { Guidance } from '../guidance';
 import { Pip } from './pip';
 import { Fold, type Leaf } from '../../../src/presentation/fold';
 import { ChoiceRow } from './choice-row';
+import { RowDepths } from './row-depths';
+import type { Depth } from '../../../src/frame/row-depth';
 import { PageFrame } from '../page-frame';
 import type { Promoted } from '../../../src/presentation/glance-types';
 
@@ -76,10 +78,12 @@ export class TalkStage {
                     Ice's 10: three answers to Callow's question had stood among the rest, as topics). */}
                 {q.answers.length > 0 && <><p className="answering">Your answer</p>
                   <ol className="replies answers" aria-label="Your answer">{q.answers.map((c, i) => <TalkStage.Reply
-                    key={c.id} choice={c} draw={draw} number={i + 1} leaves={drawn(c)} gilded={gilded} />)}</ol></>}
+                    key={c.id} choice={c} draw={draw} number={i + 1} leaves={drawn(c)} gilded={gilded}
+                    depth={q.depths?.[c.id]} />)}</ol></>}
                 {/* Trade in the aim's gold where what the aim asks of them is had in trade (a sale, to the debtor home
                     with what would fetch coin: Mission 20). */}
                 <TalkStage.Topics draw={draw} name={name!} shown={q.shown} first={a + 1} spent={spent} opened={opened}
+                  depths={q.depths}
                   gilded={gilded} drawn={drawn} paying={frame.screen.paying} trade={trade && <TalkStage.ToTrade app={app}
                     row={trade} leaves={drawn(trade)} gilded={gilded} />} />
               </>}
@@ -306,28 +310,32 @@ export class TalkStage {
   // What it is to the company is the one indicator at its left, as a led act's is (see Pip).
   // What can be said, and Trade among it, a page at a time in the rows the leave and any answer leave (see View); the
   // row that turns the page (no act) is under the leave.
-  static Topics({ draw, name, shown, first, spent, opened, gilded, drawn, paying, trade }: { draw: Draw;
+  static Topics({ draw, name, shown, first, spent, opened, gilded, drawn, paying, trade, depths }: { draw: Draw;
     name: string; shown: (Choice | 'trade')[]; first: number;
     spent: (c: Choice) => boolean; opened: Set<string>; gilded: boolean; drawn: (c: Choice) => Leaf[];
-    paying?: string[]; trade: ReactNode }) {
+    paying?: string[]; trade: ReactNode; depths?: Record<string, Depth> }) {
     return <>
       <ol className="replies" aria-label={`What you might say to ${name}`}>
         {shown.map((c, i) => c === 'trade' ? <li key="trade" className="to-trade">{trade}</li>
           : <TalkStage.Reply key={c.id} choice={c} draw={draw} number={first + i} asked={spent(c)} fresh={opened.has(c.id)}
-            leaves={drawn(c)} gilded={gilded} pays={TalkFocus.pays(c, paying)} />)}</ol>
+            leaves={drawn(c)} gilded={gilded} pays={TalkFocus.pays(c, paying)} depth={depths?.[c.id]} />)}</ol>
     </>;
   }
-  static Reply({ choice: c, draw, number, asked, fresh, leaves, gilded = true, pays }: { choice: Choice; draw: Draw;
-    number?: number; asked?: boolean; fresh?: boolean; leaves?: Leaf[]; gilded?: boolean; pays?: boolean }) {
+  // depth: its three depths as the engine's question holds them (OR-2223): its intent drawn on a phone, its title and
+  // why on a second look.
+  static Reply({ choice: c, draw, number, asked, fresh, leaves, gilded = true, pays, depth }: { choice: Choice;
+    draw: Draw; number?: number; asked?: boolean; fresh?: boolean; leaves?: Leaf[]; gilded?: boolean; pays?: boolean;
+    depth?: Depth }) {
     const indicator = Fold.mark(leaves ?? [], gilded), bar = indicator?.tone, aimed = bar === 'gold';
+    const words = RowDepths.phone() && depth ? depth.intent : c.label, look = RowDepths.look(depth, words, gilded);
     return (
       <li className={[asked ? 'asked' : fresh ? 'fresh' : '', aimed ? 'aimed' : '', pays ? 'pays' : '',
         bar ? 'marked' : ''].filter(Boolean).join(' ') || undefined} data-aspects={TalkStage.aspects(leaves) || undefined}
         data-condition={Pip.condition({ spent: asked, fresh })}>
         {/* What is said beside its number, wrapping beside it: on a phone a long one had gone under its number. */}
         <ChoiceRow.Act choice={c} draw={draw} number={number}
-          {...bar ? { indicator } : {}}
-          label={<span className="said">{Typography.curl(c.label)}{c.note && <small> · {Typography.curl(c.note)}</small>}
+          {...bar ? { indicator } : {}} {...look ? { look } : {}}
+          label={<span className="said">{Typography.curl(words)}{c.note && <small> · {Typography.curl(c.note)}</small>}
             {asked && <small> · asked</small>}{pays && <span className="for-you sr-only">, for you</span>}</span>} />
         {c.children && draw.open.has(c.id) && <ol className="opened-list">{c.children.map(k => <TalkStage.Reply key={k.id}
           choice={k} draw={draw} />)}</ol>}

@@ -8,6 +8,7 @@ import { Attest, type Projected } from '../presentation/attest';
 import { MenuModel, type Menu, type Sheets } from './menu-model';
 import { TalkQuestion, type Question } from './talk-question';
 import { PlaceQuestion } from './place-question';
+import { RowDepths } from './row-depths';
 import { PlaceWays, type WayNode } from './place-ways';
 import { PlaceFacets } from '../presentation/place-facets';
 import { PlayerRevision } from '../presentation/player-revision';
@@ -78,9 +79,11 @@ export class MenuTree {
   static question(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode }, focus: Focus,
     conversation?: Conversation, campaign?: Campaign): Question {
     const asked = TalkQuestion.of(frame, focus, conversation, campaign);
-    if (asked.focus.kind !== 'place') { return asked; }
+    // Each row with its three depths (OR-2223: RowDepths), for every client alike.
+    if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk) } : asked; }
     const place = PlaceQuestion.of(frame, asked.focus.page ?? 0);
-    return place ? { ...asked, place } : asked;
+    return place && frame.menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(frame.menu, [])) }
+      : asked;
   }
   static of(frame: Omit<Frame, 'menu'>): MenuNode {
     const raw = SceneModel.build(frame.screen), found = Attending.place(raw);

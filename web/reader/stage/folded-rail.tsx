@@ -5,6 +5,7 @@ import { Surfaces } from '../../../src/presentation/surfaces';
 import type { Tone } from '../../../src/presentation/emphasis';
 import { Glyphs } from '../creation/glyphs';
 import { Guidance } from '../guidance';
+import { RowDepth } from '../../../src/frame/row-depth';
 
 // The lenses folded behind one faceted diamond (OR-1084, the owner, 26 November: "fade the lenses rail in the resting
 // scene, or at least let it be folded into a single icon"), always there (the owner, 27 November, late, OR-1880: "if
@@ -51,8 +52,11 @@ export class Folded {
     const held = Folded.held(app), glint = Folded.fill(held.tones), holds = Folded.holds(app);
     const said = !holds ? 'The lenses: none had yet'
       : `The lenses${held.words.length ? `: ${held.words.join('; ')}` : ''}`;
+    // Why it holds each colour it does, in the grounds' words (Rail.why, OR-2223), on a second look at it.
+    const why = RowDepth.look({ why: app.state.frame?.leaf.glance?.rail?.why ?? [] }, undefined, Guidance.shown(app));
     return <button type="button" className={`rail-mark lenses-mark${glint ? ' glinting' : ' dim'}`} data-action="lenses"
       aria-expanded={open} aria-controls="lenses-fold" aria-label={said} aria-disabled={!holds || undefined}
+      {...why.length ? { title: why.join('\n') } : {}}
       onClick={() => Folded.toggle(app)}>
       <i className="glint" aria-hidden="true" style={glint ? { '--glint': glint } as CSSProperties : undefined} />
       <svg className="rail-glyph facets" viewBox="0 0 48 48" aria-hidden="true" focusable="false">

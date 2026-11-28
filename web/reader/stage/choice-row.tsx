@@ -21,6 +21,9 @@ export interface RowParts {
   label: ReactNode; aside?: ReactNode; number?: number; extra?: ReactNode;
   // An emblem drawn in ink before its words (a spell's school: see Glyphs), never a tone.
   glyph?: string;
+  // What a second look at it says beyond its words (its title where its intent is drawn, why it bears its colour:
+  // RowDepths), on its words' title, in plain words.
+  look?: string;
 }
 export class ChoiceRow {
   static readonly cls = 'choice-row';
@@ -36,14 +39,14 @@ export class ChoiceRow {
   // The inside, the same everywhere; the older classes kept beside the new so that what reads them still finds them.
   // Every row has its indicator: its tone's, its plain kind's, or the neutral line (the owner, 24 November, OR-188: a
   // row with none, an arrow at its left instead, had been drawn beside the menu).
-  static Parts({ indicator, plain, label, aside, number, extra, glyph }: RowParts) {
+  static Parts({ indicator, plain, label, aside, number, extra, glyph, look }: RowParts) {
     const fill = indicator?.tone ? `var(--tone-${indicator.tone})` : ChoiceRow.plains[plain ?? 'neutral'];
     return <>
       <i className={`prism-bar row-mark${!indicator?.tone && (plain ?? 'neutral') === 'neutral' ? ' neutral' : ''}`}
         style={{ '--prism': fill } as CSSProperties} data-witness={indicator?.witnesses.map(w => w.id).join(' ') || undefined}
         {...indicator?.tone ? { role: 'img', 'aria-label': indicator.words } : { 'aria-hidden': true }} />
       {/* A companion is its icon alone, beside the words, wherever the row's indicator has one (TP-03). */}
-      <span className="n row-label">{glyph && <Glyphs.View id={glyph} className="row-glyph" />}{label}
+      <span className="n row-label" {...look ? { title: look } : {}}>{glyph && <Glyphs.View id={glyph} className="row-glyph" />}{label}
         {indicator?.companion && <Glyphs.View id="companion" className="led-icon" label="could join you" />}</span>
       {aside && <RowAside.View>{aside}</RowAside.View>}
       {extra}
