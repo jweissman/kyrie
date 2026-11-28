@@ -67,6 +67,15 @@ export class QuantityCaution {
     if (to && ids.includes(draw) && !whole) { return undefined; }
     return to && ids.includes(draw) && !tried.has(draw) ? draw : act;
   }
+  // The rooms whose way in offers to draw out what is heard there, where the page reckons the fight that would bring
+  // could end a life (ChoiceFight: "By the sound of it, …"): neither drawn out nor gone into, but gone round, as a way
+  // the page calls grave is (OR-2092: a lone mage of four hit points had drawn the forecourt's dead out of the robbers'
+  // camp, and died to them on the first expedition; a thief, brought to 2 of 7 by them, had been held at the mouth).
+  static dreaded(s: PlaySession, ids: readonly string[]): Set<string> {
+    const w = s.campaign.world, rooms = ids.flatMap(id => /^draw_out\(([^,)]+)\)$/.exec(id)?.[1] ?? []);
+    return new Set(rooms.filter(room => w.related('drawable').map(r => r.args[0]!).some(g => w.one('at', g) === room
+      && w.test({ kind: 'call', name: 'able', args: [g] }) && this.mortal(s, g))));
+  }
   // Whether everyone of the company standing is at three quarters or more (or at so much).
   static whole(s: PlaySession, part = 0.75): boolean {
     const c = s.campaign;

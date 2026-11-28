@@ -124,6 +124,10 @@ export class QuantityExpeditions {
         if (!await h.step().catch(() => false)) { break; }
       }
       for (const e of s.campaign.history.slice(at)) { trip.presses[this.kind(e.action)]++; }
+      // And, come to the stair, made ready there as every later expedition is: the ledge searched, the one waiting
+      // there asked and taken on (OR-2092: a lone mage of four hit points, gone straight on down, had fallen to the
+      // first band she met; Lambert's fee is six coin, within a new life's purse).
+      if (this.here(s) === QuantityStaging.stair) { await QuantityStaging.stage(s, this as unknown as Stager); }
     } else {
       options += this.offered(s, seen, 'region__s1_green');
       await this.prepare(s);
@@ -200,7 +204,11 @@ export class QuantityExpeditions {
       if (next.startsWith('risk(')) { trip.approach.risked++; }
       const answer = this.answer(next);
       if (answer && !trip.answers.includes(answer)) { trip.answers.push(answer); }
+      const fled = this.fled.n, into = next.startsWith('go(') ? /,([^,)]+)\)$/.exec(next)?.[1] ?? here : here;
       await this.act(s, next);
+      // A room a fight was run from is kept out of on this trip, as one a band that could kill came to is (OR-2092:
+      // s0's mage and Lambert, run from the gnolls in the robbers' camp, had walked straight back in, and both fell).
+      if (this.fled.n > fled) { shunned.add(into); }
     }
     trip.approach.turned = 'steps';
   }
@@ -232,7 +240,10 @@ export class QuantityExpeditions {
     const loot = away === 'leave' ? undefined : this.loot(Journey.of(s).choices(), at.tried, act => this.kindOf(s, act), act => this.guarded(s, act));
     if (loot) { this.found.add(this.itemOf(loot)); return loot; }
     // A way the page says is grave (it could be lost, what lies in wait there) is gone round, not into.
-    const grave = new Set(Journey.of(s).choices().filter(x => x.grave).map(x => x.command));
+    // So is a way into a room whose dwellers the page reckons, by the sound of them, could end a life if drawn out.
+    const dread = QuantityCaution.dreaded(s, ids);
+    const grave = new Set(Journey.of(s).choices().filter(x => x.grave || (x.command.startsWith('go(')
+      && dread.has(/,([^,)]+)\)$/.exec(x.command)?.[1] ?? ''))).map(x => x.command));
     at.avoided.push(...ids.filter(id => grave.has(id) && id.startsWith('go(') && !at.avoided.includes(id)));
     const ways = ids.filter(id => id.startsWith('go(') && !grave.has(id))
       .map(id => ({ id, to: /,([^,)]+)\)$/.exec(id)?.[1] ?? '' }))

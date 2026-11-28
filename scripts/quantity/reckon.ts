@@ -225,6 +225,16 @@ export class Reckon {
     return n < 0 ? { value: null, note: r.takes ? 'no level below' : 'not read' } : this.take(r, n);
   }
   static fifth(r: Readings): Reading { return QuantityLadder.fifth(r.ladder); }
+  // Of the core's callings beside the warrior, those whose one who plays fell on the five expeditions on s0; each said
+  // by the coin home from each return, and where it turned back.
+  static callings(r: Readings): Reading {
+    const lives = Object.entries(r.callings ?? {});
+    if (!lives.length) { return { value: null, note: 'not read' }; }
+    return { value: lives.filter(([, trips]) => trips.length < 5 || trips.some(t => t.fell)).length,
+      each: Object.fromEntries(lives.map(([k, trips]) => [k, Number(trips.length < 5 || trips.some(t => t.fell))])),
+      note: lives.map(([k, trips]) => `${k} ${trips.map(t => `${t.coin}${t.fell ? ' fell' : ''}`).join(', ')}`)
+        .join('; ') };
+  }
   private static take(r: Readings, n: number): Reading {
     const level = r.takes?.[n];
     return level ? { value: level.take, note: (r.takes ?? []).map(l => `${l.id.replace(/^region__s1_ud_/, '')} ${l.take}`)

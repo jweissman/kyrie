@@ -8,7 +8,7 @@
 // dungeon, and what authored content no world reaches. Each composes the instruments that already read it
 // (doc/architecture/quantity.md).
 //   bun scripts/quantity/quantity.ts [--update | --rebase]
-//     [--only walks,delve,expeditions,leads,origins,countries,stranded,paintings]
+//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings]
 //     [--seeds iscoed,a1,thorn] [--lives 100]
 // --lives: how many of the named worlds the paintings group begins a life in (QuantityPainted.lives by default).
 // Bands are written by hand in baseline.json, each with its reason in measures.ts. --update writes a ratchet where it
@@ -22,12 +22,14 @@ import { QuantityMeasures, type Measure, type Reading, type Readings } from './m
 import { QuantityWalks } from './walks';
 import { QuantityDelver } from './delver';
 import { QuantityExpeditions } from './expeditions';
+import { QuantityCallings } from './callings';
 import { QuantityLeads } from './leads';
 import { QuantityPainted } from './painted';
 import { QuantityOrigins } from './origins';
 import { Reckon } from './reckon';
 
-type Group = 'walks' | 'delve' | 'expeditions' | 'leads' | 'origins' | 'countries' | 'stranded' | 'paintings';
+type Group = 'walks' | 'delve' | 'expeditions' | 'callings' | 'leads' | 'origins' | 'countries' | 'stranded'
+  | 'paintings';
 export interface Baseline {
   bands: Record<string, { floor?: number; ceiling?: number }>; ratchets: Record<string, number>;
 }
@@ -58,6 +60,7 @@ export class Quantity {
       r.lives = lives.lives;
       console.error('expeditions');
     }
+    if (groups.includes('callings')) { r.callings = await QuantityCallings.run(); console.error('callings'); }
     if (groups.includes('leads')) { r.leads = await QuantityLeads.run(); console.error('leads'); }
     if (groups.includes('origins')) { r.origins = await QuantityOrigins.run(); console.error('origins'); }
     if (groups.includes('countries')) {
@@ -124,7 +127,7 @@ export class Quantity {
     }
   }
   static async run(args: string[]): Promise<number> {
-    const groups = (this.option(args, 'only')?.split(',') ?? ['walks', 'delve', 'expeditions', 'leads', 'origins',
+    const groups = (this.option(args, 'only')?.split(',') ?? ['walks', 'delve', 'expeditions', 'callings', 'leads', 'origins',
       'countries', 'stranded', 'paintings']) as Group[];
     const seeds = this.option(args, 'seeds')?.split(',') ?? this.seeds, lives = this.option(args, 'lives');
     const readings = await this.gather(seeds, groups, lives ? Number(lives) : undefined), base = this.baseline(), rebase = args.includes('--rebase');

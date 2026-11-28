@@ -12,6 +12,8 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   delved?: Delved[]; expeditions?: Trip[]; ladder?: Ladder; leads?: Led[]; origins?: Found[];
   // The five expeditions of each reference life (QuantityExpeditions.lives), the first's also as expeditions.
   lives?: Record<string, Trip[]>;
+  // The five expeditions on s0 made as each of the core's callings beside the warrior (QuantityExpeditions.callings).
+  callings?: Record<string, Trip[]>;
   takes?: { id: string; take: number }[]; painted?: Painted[] }
 // A number as read: one for the measure, and where it is read per seed or walk, each (a band holds each).
 export interface Reading { value: number | null; each?: Record<string, number>; note: string }
@@ -25,7 +27,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'reach' | 'variety' | 'recurrence' | 'errand' | 'nowhere' | 'minutes' | 'hexes' | 'ready' | 'levels' | 'outfit' | 'handed'
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
-  | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound';
+  | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -186,6 +188,13 @@ export class QuantityMeasures {
       why: 'the fifth expedition is worth making: at least a first-rung ware (26), by what the world does when the '
         + 'company is away and below where it has been (OR-1622); its share of the best take said beside it',
       read: 'fifth' },
+    // The five careful expeditions as each of the core's callings (OR-2092; the owner, 28 November: four callings, no
+    // perks, "make sure the game is interesting and plays on this basis").
+    { id: 'callings', label: '1. The core\'s callings felled on five careful expeditions, s0 (of the mage, thief and monk)',
+      kind: 'band', ceiling: 0, why: 'a careful player of every calling survives a first expedition and can make five '
+        + '(OR-2092: the mage had fallen on the first, alone at the forecourt, and the thief turned home hurt on all '
+        + 'five, coin unchanged); the coin home from each said beside it, the warrior\'s the expeditions above',
+      read: 'callings' },
     // Painting misses in a new life's first steps (the owner, 27 November: scripts/quantity/painted.ts).
     { id: 'unpainted', label: '11. Frames of a new life\'s first five steps with no painting, one against the sky, or a '
       + 'talk with no portrait (%)', kind: 'band', ceiling: 2, why: 'the painting is the place (the resting scene) and a '
