@@ -96,10 +96,12 @@ describe('the road home, on the mage\'s route', () => {
   // (SpellSelection.ranked). Her one pick of divination was Second Sight until Comprehend Languages came into the
   // catalog (b40e30950, OR-1099), the other spell of the school, which wins that draw; every other spell she knows is
   // as it was. Her step 33 prepares Siphon Life in place of her divination, which is Comprehend Languages now.
+  // With initiative rolled once a fight (the combat study, 29 November), the old buck rat falls to Gesk's first blow
+  // at step 44, a blow before the recording's: its last blow (step 45) is a look round the nest in its place.
   const prepared = 'prepare_spell(region__member_party_1,siphon_life,comprehend_languages,circle_1)';
   beforeAll(async () => {
     ({ at, c } = await Route.played('elf/mage/Ilse/scholar', 'mage-lines.txt', 51,
-      { instead: { 33: JSON.stringify({ act: prepared }) } }));
+      { instead: { 33: JSON.stringify({ act: prepared }), 45: JSON.stringify({ look: true }) } }));
   }, 180000);
   it('says why the journey home stopped short', () => {
     expect([at[49]!.at, at[49]!.scene.lines]).toEqual(['region__s5_s2_way',
