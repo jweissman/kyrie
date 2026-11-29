@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'bun:test';
+import { FactLineage, ModuleParser, ModuleWriter, World, type Change } from '../../src/lang/index';
+
+// A world's lists read off their lines (FactLineage) read as the whole lists do: the facts by an argument, in the
+// order the lists hold them; what an exclusive assert displaces; what differs between two worlds; and the change
+// lines between them. The oracle is the same writes made with no list given a line (afresh), every view read from
+// the whole list as before; the writes are many, over many worlds, so that lines are copied, grow past their most and
+// are rooted again, and worlds of one root and of different roots are compared.
+const things = Array.from({ length: 24 }, (_, i) => `t${i}`), places = ['p0', 'p1', 'p2', 'p3', 'p4'];
+const m = ModuleParser.parse(`Module w "W" { Kind thing. Kind place.
+  Relation at(thing, place) exclusive. Relation tag(thing, thing). Relation lit(thing). Measure count(thing).
+  ${things.map(t => `Entity ${t}: thing "${t}".`).join(' ')} ${places.map(p => `Entity ${p}: place "${p}".`).join(' ')} }`);
+const call = (name: string, ...args: string[]) => ModuleWriter.call(name, ...args);
+class Draws {
+  private n = 7;
+  next(k: number): number { this.n = (this.n * 1103515245 + 12345) % 2147483648; return this.n % k; }
+  pick<T>(xs: readonly T[]): T { return xs[this.next(xs.length)]!; }
+}
+const change = (d: Draws): Change => {
+  const t = d.pick(things), kind = d.next(7);
+  if (kind < 3) { return { kind: 'assert', call: call('at', t, d.pick(places)) }; }
+  if (kind === 3) { return { kind: d.next(2) ? 'assert' : 'retract', call: call('tag', t, d.pick(things)) }; }
+  if (kind === 4) { return { kind: d.next(2) ? 'assert' : 'retract', call: call('lit', t) }; }
+  if (kind === 5) { return { kind: 'retract', call: call('at', t, d.pick(places)) }; }
+  return { kind: d.next(3) ? 'increase' : 'set', call: call('count', t), value: ModuleWriter.number(d.next(3)) };
+};
+const walk = (afresh: boolean): World[] => {
+  FactLineage.afresh = afresh;
+  try {
+    const d = new Draws(), worlds = [new World(m)];
+    for (let i = 0; i < 160; i++) {
+      const from = worlds[i > 8 && d.next(5) === 0 ? i - d.next(8) : i]!;
+      worlds.push(from.apply(Array.from({ length: 1 + d.next(i % 17 === 0 ? 120 : 6) }, () => change(d))));
+    }
+    return worlds;
+  } finally { FactLineage.afresh = false; }
+};
+const read = (w: World) => ({
+  at: things.map(t => w.related('at', t).map(World.format)), in: places.map(p => w.relatedTo('at', p).map(World.format)),
+  tag: things.map(t => w.related('tag', t).map(World.format)), by: things.map(t => w.relatedTo('tag', t).length),
+  lit: w.related('lit').map(World.format), count: things.map(t => w.measuresOf(t).map(x => `${x.value}`)),
+});
+const names = ['at', 'tag', 'lit', 'count'];
+const differ = (a: World, b: World) => b.differing(a, names).map(World.format).sort();
+
+describe('a world read off its lists\' lines', () => {
+  const lined = walk(false), whole = walk(true);
+  it('holds and reads every list as the whole list does', () => {
+    for (const [i, w] of lined.entries()) { expect(read(w)).toEqual(read(whole[i]!)); }
+  });
+  it('tells what differs between two worlds, and their change lines, as going through every fact does', () => {
+    for (let i = 1; i < lined.length; i++) {
+      for (const j of [i - 1, Math.max(0, i - 5), Math.floor(i / 2)]) {
+        expect(differ(lined[j]!, lined[i]!)).toEqual(differ(whole[j]!, whole[i]!));
+        expect(lined[i]!.changes(lined[j]!)).toEqual(whole[i]!.changes(whole[j]!));
+      }
+    }
+  });
+  it('gives a list copied to be written a line, and roots it again once much is written', () => {
+    const w = new World(m).apply([{ kind: 'assert', call: call('at', 't0', 'p0') }]);
+    const next = w.apply([{ kind: 'assert', call: call('at', 't1', 'p1') }]);
+    const held = next.held('at')[0]!, line = FactLineage.of(held)!;
+    // Of the line begun where there were none: rooted at nothing, both written since.
+    expect(line.root).toBe(FactLineage.empty);
+    expect([...line.added.keys()]).toEqual([World.key(call('at', 't0', 'p0')), World.key(call('at', 't1', 'p1'))]);
+    // A list's line holds what differs from its root, no more: from a world with everyone somewhere, every one of
+    // them moved is a fact taken from the root and one added, until the line is past its most and rooted again.
+    const placed = new World(m, { relations: things.map(t => call('at', t, 'p0')), measures: [] });
+    let far = placed;
+    for (const t of things) { far = far.apply([{ kind: 'assert', call: call('at', t, 'p1') }]); }
+    const root = placed.held('at')[0];
+    expect(FactLineage.of(far.held('at')[0])!.root).toBe(root!);
+    far = far.apply([{ kind: 'assert', call: call('at', 't0', 'p2') }]);
+    expect(FactLineage.of(far.held('at')[0])!.root).not.toBe(root!);
+    expect(far.relatedTo('at', 'p1').length).toBe(23);
+  });
+});
