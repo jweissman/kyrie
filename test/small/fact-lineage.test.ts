@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { FactLineage, KeptReading, ModuleParser, ModuleWriter, World, type Change } from '../../src/lang/index';
+import { FactLineage, KeptReading, ModuleParser, ModuleWriter, Stamps, World, type Change } from '../../src/lang/index';
 
 // A world's lists read off their lines (FactLineage) read as the whole lists do: the facts by an argument, in the
 // order the lists hold them; what an exclusive assert displaces; what differs between two worlds; and the change
@@ -25,7 +25,9 @@ const change = (d: Draws): Change => {
   return { kind: d.next(3) ? 'increase' : 'set', call: call('count', t), value: ModuleWriter.number(d.next(3)) };
 };
 const walk = (afresh: boolean): World[] => {
-  FactLineage.afresh = afresh;
+  // Its stamps kept to an earlier one only while two names are written since, so that two worlds are often of one
+  // earlier stamps, or one the other's, or of neither (see Stamps.written).
+  FactLineage.afresh = afresh; Stamps.few = 2;
   try {
     const d = new Draws(), worlds = [new World(m)];
     for (let i = 0; i < 160; i++) {
@@ -33,7 +35,7 @@ const walk = (afresh: boolean): World[] => {
       worlds.push(from.apply(Array.from({ length: 1 + d.next(i % 17 === 0 ? 120 : 6) }, () => change(d))));
     }
     return worlds;
-  } finally { FactLineage.afresh = false; }
+  } finally { FactLineage.afresh = false; Stamps.few = 64; }
 };
 const read = (w: World) => ({
   at: things.map(t => w.related('at', t).map(World.format)), in: places.map(p => w.relatedTo('at', p).map(World.format)),
@@ -55,6 +57,23 @@ describe('a world read off its lists\' lines', () => {
         expect(lined[i]!.changes(lined[j]!)).toEqual(whole[i]!.changes(whole[j]!));
       }
     }
+  });
+  it('tells the names two worlds have written differently, as comparing every name does', () => {
+    // Off the names written since an earlier world's stamps (Stamps.written), for worlds one of the other's line, of
+    // one earlier world, and of neither (branched long before).
+    for (let i = 1; i < lined.length; i++) {
+      for (const j of [i - 1, Math.max(0, i - 5), Math.floor(i / 2), 0]) {
+        const [a, b] = [lined[i]!, lined[j]!], differ = names.filter(n => a.stamp(n) !== b.stamp(n));
+        expect(new Set(a.stamping.written(b.stamping, true))).toEqual(new Set(differ));
+        expect(new Set(a.stamping.written(b.stamping))).toEqual(new Set(differ.filter(n => a.stamp(n))));
+      }
+    }
+  });
+  it('tells two worlds each written since one earlier one apart by what each wrote', () => {
+    const w = new World(m), a = w.apply([{ kind: 'assert', call: call('at', 't0', 'p0') }]);
+    const b = w.apply([{ kind: 'assert', call: call('lit', 't1') }]);
+    expect(new Set(a.stamping.written(b.stamping, true))).toEqual(new Set(['at', 'lit']));
+    expect(a.stamping.written(b.stamping)).toEqual(['at']);
   });
   it('keeps a reading only while what it picked is as it was', () => {
     // Readings that pick a few facts of where everyone is (who is at a place among them, in the order the list holds
