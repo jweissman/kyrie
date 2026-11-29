@@ -1,0 +1,26 @@
+# zones: a wild country of a generated world, its landmarks and its trails (src/world/region-zones.ts)
+// A Kyr template (see src/world/kyr-template.ts); the names and what is seen there, drawn in the writer from the wild
+// countries' tables, go in as Kyr strings ({!name}, {!scene}...). `zone` the wild country {z} at {x}, {y}; each of its
+// landmarks {l}: `landmark` the place at {x}, {y}{!seen} and its look, `life` what lives there by day, and `view`
+// somewhere high enough to see from ({v}): climbed, it tells the lie of the land ({z}_mapped), and once the company has
+// gone from it, it is somewhere to climb again. `trail` each trail {i} between landmarks {a} and {b}, taking {!time};
+// `entry` each way {i} in from {from} to the landmark {to}.
+--- zone
+  Place {z} {!name} is wilderness within region at {x}, {y}.
+--- landmark
+  Place {l} {!name} is room within {z} at {x}, {y} outdoors{!seen}.
+  Observe {l}_scene at {l} as fixture when true {!scene}.
+--- life
+  Observe {l}_life at {l} as ambience when not dark() {!life}.
+--- view
+  Thing {v} {!name} at {l} is scenery {
+    State below {!unseen}.
+    State above {!down}.
+    Change climb {!change} from below to above.
+  }
+  Observe {v}_learned at {l} as sign when state({v}, above) {!seen} teaches {z}_mapped.
+  Rule {v}_down when state({v}, above) and not at(party, {l}) { Assert state({v}, below). }
+--- trail
+  Passage {z}_trail{i} {!name} is track between {a} and {b} taking {!time}.
+--- entry
+  Passage {z}_way{i} {!name} is path between {from} and {to} taking {!time}.

@@ -8,6 +8,7 @@ import type { Region } from './region-writer';
 import { Features, type Feature } from './features';
 import tables from '../../data/generation/scenes/wilds.json';
 import text from '../../data/generation/wild/astray.kyrt' with { type: 'text' };
+import zonesText from '../../data/generation/wild/zones.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { RegionKey } from './region-key';
 import { Vantage } from './vantage';
@@ -41,6 +42,11 @@ export class RegionZones {
   private static section(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.declared(this.template.sections.filter(t => t.group === group).flatMap(t => t.lines), values,
       `astray ${group}`);
+  }
+  // The wild country itself, its landmarks and its trails: the author's, in data/generation/wild/zones.kyrt.
+  static readonly zones = KyrTemplates.parse(zonesText);
+  private static wild(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.zones, group, values, 'zones');
   }
   static readonly table = tables as unknown as Record<Wild, Table>;
   static lines(region: Region): string[] {
@@ -136,12 +142,13 @@ export class RegionZones {
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   private static zone(zone: Wilds, region: Region): string[] {
     const q = JSON.stringify, [x, y] = RegionGeography.spot(region, zone.centres[0]!), name = zone.naming.name;
-    const marks = this.landmarks(region, zone), lines = [`  Place ${zone.id} ${q(name)} is wilderness within region at ${x}, ${y}.`];
+    const marks = this.landmarks(region, zone), z = zone.id;
+    const lines = this.wild('zone', { z, name: q(name), x: `${x}`, y: `${y}` });
     for (const l of marks) {
       const [lx, ly] = RegionGeography.spot(region, l.cell);
-      lines.push(`  Place ${l.id} ${q(l.name)} is room within ${zone.id} at ${lx}, ${ly} outdoors${this.unnamed(region, zone, l)}.`,
-        `  Observe ${l.id}_scene at ${l.id} as fixture when true ${q(l.scene)}.`,
-        ...l.ambience ? [`  Observe ${l.id}_life at ${l.id} as ambience when not dark() ${q(l.ambience)}.`] : [],
+      lines.push(...this.wild('landmark', { z, l: l.id, name: q(l.name), x: `${lx}`, y: `${ly}`,
+        seen: this.unnamed(region, zone, l), scene: q(l.scene) }),
+      ...l.ambience ? this.wild('life', { l: l.id, life: q(l.ambience) }) : [],
         ...l.view ? this.view(zone, l) : [], ...(l.things ?? []).flatMap(t => Features.lines(`${l.id}_${t.id}`, l.id, t)));
     }
     lines.push(...this.trails(zone, region, marks), ...this.entries(zone, region, marks),
@@ -163,18 +170,17 @@ export class RegionZones {
   // once the company has gone from it, it is somewhere to climb again, to see what the haze hid (see RegionSights).
   private static view(zone: Wilds, l: Landmark): string[] {
     const q = JSON.stringify, t = this.table[zone.wild].view, name = zone.naming.name, id = `${l.id}_view`;
-    return [`  Thing ${id} ${q(l.name)} at ${l.id} is scenery {`,
-      `    State below ${q(t.unseen)}.`, `    State above "The way down is the way you came up.".`,
-      `    Change climb ${q(this.fill(t.change, { zone: name }))} from below to above.`, '  }',
-      `  Observe ${id}_learned at ${l.id} as sign when state(${id}, above) ${q(this.fill(t.seen, { zone: name }))} teaches ${zone.id}_mapped.`,
-      `  Rule ${id}_down when state(${id}, above) and not at(party, ${l.id}) { Assert state(${id}, below). }`];
+    return this.wild('view', { z: zone.id, l: l.id, v: id, name: q(l.name), unseen: q(t.unseen),
+      down: q('The way down is the way you came up.'), change: q(this.fill(t.change, { zone: name })),
+      seen: q(this.fill(t.seen, { zone: name })) });
   }
   // The trails: each landmark joined to the nearest of those already joined, beginning at the edge, so that every
   // trail runs between neighbours and the whole country can be walked by way of them.
   private static trails(zone: Wilds, region: Region, marks: Landmark[]): string[] {
     const q = JSON.stringify, t = this.table[zone.wild], land = RegionGeography.atlas(region).land;
     const draw = new Draw(`${RegionKey.of(region)}:${zone.id}:trails`);
-    return this.tree(land, marks).map(([a, b], i) => `  Passage ${zone.id}_trail${i + 1} ${q(draw.pick(t.trails))} is track between ${a.id} and ${b.id} taking ${RegionRoads.time(this.minutes(land, a.cell, b.cell))}.`);
+    return this.tree(land, marks).flatMap(([a, b], i) => this.wild('trail', { z: zone.id, i: `${i + 1}`,
+      name: q(draw.pick(t.trails)), a: a.id, b: b.id, time: RegionRoads.time(this.minutes(land, a.cell, b.cell)) }));
   }
   private static tree(land: Land, marks: Landmark[]): [Landmark, Landmark][] {
     const joined = marks.slice(0, 1), rest = marks.slice(1), pairs: [Landmark, Landmark][] = [];
@@ -231,13 +237,14 @@ export class RegionZones {
   // from the settlement the edge is known by, so that "the foot of Barzelrehes by Muzgkom" is reached from Muzgkom.
   private static entries(zone: Wilds, region: Region, marks: Landmark[]): string[] {
     const q = JSON.stringify, land = RegionGeography.atlas(region).land, t = this.table[zone.wild];
-    return this.ways(zone, region, marks).map(({ s, to }, i) => {
+    return this.ways(zone, region, marks).flatMap(({ s, to }, i) => {
       // From where the way starts: a track off a road from the hex the road's room stands on, not the road's hex
       // nearest the wild, which had made the wild a short cut between a town and its own road (the owner, 11 November:
       // a journey had woven in and out of a wood between every stretch of road).
       const minutes = Math.max(30, Math.round(Terrain.distance(land, to.cell, s.at ?? s.cell) * 40 / 10) * 10);
       const way = s.through ? `a track off the road into ${zone.naming.name}` : this.fill(t.into, { zone: zone.naming.name });
-      return `  Passage ${zone.id}_way${i + 1} ${q(way)} is path between ${s.from} and ${to.id} taking ${RegionRoads.time(minutes)}.`;
+      return this.wild('entry', { z: zone.id, i: `${i + 1}`, name: q(way), from: s.from, to: to.id,
+        time: RegionRoads.time(minutes) });
     });
   }
   // The ways in, each from where it starts to the landmark nearest it, and one to the edge from the settlement it is
@@ -268,8 +275,8 @@ export class RegionZones {
   // way. Lost, running water leads to the crossing, and casting about finds the edge again, in time.
   private static astray(zone: Wilds, region: Region, marks: Landmark[]): string[] {
     const z = zone.id, t = this.table[zone.wild], name = zone.naming.name;
-    const joined = new Set(this.trails(zone, region, marks).map(l => /between (\S+) and (\S+) taking/.exec(l)!.slice(1).sort().join('|')));
     const land = RegionGeography.atlas(region).land;
+    const joined = new Set(this.tree(land, marks).map(([a, b]) => [a.id, b.id].sort().join('|')));
     // Straight across is about three-quarters of the way round by the trails, and is risked.
     const across = marks.flatMap(a => marks.filter(b => b !== a && !joined.has([a.id, b.id].sort().join('|')))
       .map(b => `  Initially Assert ${z}_across(${a.id}, ${b.id}). Initially Set ${z}_span(${a.id}, ${b.id}) to ${Math.max(3, Terrain.distance(land, a.cell, b.cell) * 3)}.`));
