@@ -157,6 +157,27 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     says "{?o}" {
     Assert assails(?g, ?c).
   }
+  // Going in unseen (OR-2095): one who moves quietly takes the company through a room where a band stands that falls
+  // on whoever comes (a savage one), and out of it by another way, with no fight: a Stealth check against the room's
+  // watch, ten and the Perception of the keenest one standing there (the SRD's passive Perception: Checks.watch).
+  // Seen, the company is in the room, and the band falls on it there as on anyone. The band stays where it is, and is
+  // there on the way back. Said by the places alone, as what is drawn out is, never by what has not been seen; and one
+  // act for a room and the place beyond it, whoever stands there and by whichever ways (two had been two acts of the
+  // same words, and the engine refused to draw the page: the reference loop).
+  Action steal_by(actor: group, origin: place, thruroom: place, farside: place) "Steal through {thruroom} to {farside}" {
+    Description "One who moves quietly takes the company through, keeping to the dark, and on by the far way. Seen, there is a fight.".
+    Requires able(actor) and company(actor) and at(actor, origin) and capable(actor, stealth) and mobile(actor)
+      and connects(?in, origin, thruroom) and passable(?in, actor) and equippedInto(actor, ?in, thruroom)
+      and at(?b, thruroom) and able(?b) and temperament(?b, temper_savage) and not tolerates(?b, actor)
+      and not routed(?b) and connects(?out, thruroom, farside) and distinct(farside, origin) and passable(?out, actor)
+      and equippedInto(actor, ?out, farside).
+    Time 5 minutes.
+    Resolve check(actor, stealth, thruroom) once.
+    On success { Assert at(actor, farside). }
+    On failure { Assert at(actor, thruroom). }
+    Result "One at a time, keeping to the dark, you go through {thruroom} and out by the far way. Nothing turns to look.".
+    Otherwise "Halfway through {thruroom}, a foot finds loose stone, and what stands there turns toward the sound.".
+  }
   // One that lies in wait gives itself away to a company next door, on a way it can see, before it springs: told once,
   // in its kind's words or its own (the novice covenant: GTR-25's "an ambusher's first page is its blow"). Going on in
   // is the company's choice, and it springs as before on one without keen eyes.

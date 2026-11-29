@@ -7,8 +7,14 @@ import type { Attribute, Creature } from '../creature';
 import type { CombatEvent } from '../model';
 import { Traits } from '../ports/traits';
 import { Conditions } from '../ports/conditions';
+import { ModuleWriter, type Call } from '../lang/index';
 
 export type Check = Extract<CombatEvent, { type: 'check' }>;
+// What a difficulty of the world's own is read from (see Checks.measured).
+export interface Measuring {
+  world: { number(call: Call): number; one(name: string, arg: string): string | undefined };
+  catalog: ItemCatalog; creatures: readonly Creature[]; actors: readonly { id: string; members: readonly string[] }[];
+}
 export type Odds = 'sure' | 'likely' | 'even' | 'unlikely' | 'beyond';
 
 // A check: something the company tries that could go either way (talking goblins out of a gallery, telling a lie
@@ -39,6 +45,19 @@ export class Checks {
     return n >= 1 ? n : undefined;
   }
   static skill(id: string): string { return id.replace(/^.*__/, ''); }
+  // The watch kept where one would go by unseen (Resolve check(actor, stealth, thruroom): OR-2095): ten and the
+  // Perception of the keenest one standing there, the SRD's passive Perception; none where none stands.
+  static watch(catalog: ItemCatalog, members: readonly Creature[]): number {
+    const able = members.filter(c => c.state.hp > 0);
+    return able.length ? Math.max(...able.map(c => 10 + this.total(catalog, c, 'perception'))) : 0;
+  }
+  // How hard a difficulty of the world's own is (see difficulty): its toBeat, as its rules set it; else, for a place,
+  // the watch kept there by everyone in it.
+  static measured(id: string, at: Measuring): number {
+    const there = at.actors.filter(a => at.world.one('at', a.id) === id).flatMap(a => a.members);
+    return at.world.number(ModuleWriter.call('toBeat', id)) || this.watch(at.catalog,
+      at.creatures.filter(c => there.includes(c.id)));
+  }
   // What a tool adds: the right one to hand does the work better, and no more (the owner, 7 November).
   static readonly toolBonus = 2;
   // What a member adds to the roll: the quality's modifier, as they have it with what they wear; their proficiency
