@@ -7,6 +7,7 @@ import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { Signs } from '../../../src/presentation/signs';
 import { Grave } from '../../../src/presentation/grave';
+import { Presses } from '../../../src/presentation/press';
 import { RowAside } from './row-aside';
 import { HeldPress } from '../held-press';
 import { RowWords } from './row-words';
@@ -49,7 +50,7 @@ export class Act {
     const taken = s.pending?.taken === c.id || undefined;
     // The act just done, offered again: held to be done again (Frame.repeat, OR-2226: "this must be long-pressed
     // again"), a press of it alone reading nothing; held, it is chosen as a repeat meant, and drawn committed.
-    const repeat = c.command && s.frame?.repeat?.command === c.command ? s.frame.repeat : undefined;
+    const repeat = Presses.again(s.frame?.repeat, c.command);
     const held = HeldPress.use(repeat?.press, { read: Act.none, take: () => draw.app.choose(c, true) });
     // Words a player can read, or the row is not drawn (RowWords; the owner, 20 November, P0): a row's own, else its
     // choice's whole words; a glyph (a likeness, the fight's reticle on its card) the words of the act it is the face

@@ -11,6 +11,7 @@ import { Depth } from '../../../src/ui/depth';
 import { Guidance } from '../guidance';
 import { Shell } from '../shell';
 import { Grave } from '../../../src/presentation/grave';
+import { Presses } from '../../../src/presentation/press';
 import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
@@ -27,7 +28,11 @@ export class ZxPlay {
     const words = ZxRows.words(c.id, ZxPages.plain(c.label), at.depths);
     const tone = ZxRows.tone(Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)));
     const said = Grave.armed(c, app.state.frame?.question);
-    return { id: c.id, label: words.label, go: () => app.choose(c), ...tone ? { tone } : {},
+    // The act just done, offered again: held to be done again, as the engine asks (Frame.repeat, OR-2226), its words
+    // under the row's in place of an aside, as the painted page says them; a press of it alone reads it.
+    const repeat = Presses.again(app.state.frame?.repeat, c.command);
+    return { id: c.id, label: words.label, go: repeat ? () => app.choose(c, true) : () => app.choose(c),
+      ...tone ? { tone } : {}, ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
       ...said ? { say: ZxPages.plain(said) }
         : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
