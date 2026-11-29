@@ -95,7 +95,7 @@ describe('World › The reference loop', () => {
     // Trader 2: the woods asked about, and someone at the fire taken on.
     await to('green'); await to('taproom');
     await talk(dealer); await maybe('about the old woods');
-    expect(s.scene.lines.join(' ')).toMatch(/Have you been into the old woods\?/);
+    expect(s.scene.lines.join(' ')).toMatch(/Go up by the field path and keep to the old ride/);
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
     expect(c.readout.partyIds.length).toBe(2);
     // The woods: woundwort on the ride, the stones in sight from it and the deer-path up to them, and the way down

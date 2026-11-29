@@ -59,7 +59,7 @@
   Relation {t}_manor_amends(group).
   Rule {t}_manor_cook_heard when state({t}_manor_bar, barred) and at(party, {t}_manor_kitchen) once says "Orla Pennick looks up as you come in, and does not smile. 'The steward says you are put out of the house. The steward does not come in my kitchen.' She holds out her hand. 'If you have it still, give it here. It goes back on its shelf, and nobody says another word.'" { }
   Topic {t}_manor_cook_amends with {t}_manor_cook "Give {{t}_manor_cook} the music box to put back" when carries(actor, {t}_manor_box) and objected({t}_manor_steward, {t}_manor_box) once {
-    Says "{{t}_manor_cook} takes the box, wipes it on her apron, and goes out through the house with it. When she comes back: 'It's on its shelf, and the steward has counted it.' She looks at you. 'Don't.'".
+    Says "{{t}_manor_cook} takes the box out through the house, and comes back. The front door is open. 'It's on its shelf,' she says. 'Don't.'".
     On discuss { Spend {t}_manor_box from actor. Assert at({t}_manor_box, {t}_manor_library). Retract objected({t}_manor_steward, {t}_manor_box).
       Retract state({t}_manor_bar, barred). Assert state({t}_manor_bar, open). Retract state({t}_manor_bar2, barred). Assert state({t}_manor_bar2, open).
       Assert {t}_manor_amends(party). }

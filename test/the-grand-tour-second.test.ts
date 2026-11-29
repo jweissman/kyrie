@@ -11,7 +11,7 @@ describe('The Grand Tour, second pass', () => {
   it('the Sexton: up the tower at the wrong hour it fights; at the turn, while the bell rings, it lies still', async () => {
     const wrong = await Sennet.start(undefined, 'sennet', Sennet.one('warrior', 'laborer', 'human', 'Brann'));
     await wrong.play(...whelm(), '>sennet__drowned_church');
-    expect(wrong.page).toContain('Something is lying in wait in the belfry');
+    expect(wrong.page).toContain('the ground is scuffed where a body has lain a long while');
     await wrong.play('>sennet__belfry');
     expect(wrong.holds('dead', 'sexton') || !wrong.holds('able', 'party')).toBe(true);
     const right = await Sennet.start(undefined, 'sennet', Sennet.one('warrior', 'laborer', 'human', 'Brann'));

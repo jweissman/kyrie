@@ -37,7 +37,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(said(s)).toContain('GRAIN going from the old corn-store, a sack a night. Rats, says Caw.');
     // Caw is turned to for the question the notice sent the company to ask, his talk led with it (OR-199).
     s = await Store.walk(r, s, /chandlery/, /^Caw: the rats in the corn-store$/);
-    expect(said(s)).toContain('never a hole gnawed in one of them');
+    expect(said(s)).toContain('and never a hole gnawed');
     const given = Store.fork(j);
     s = await Store.walk(r, s, /^To the market/, /^To the old corn-store/, /^Down to the corn-store cellar/,
       /light a candle/);
