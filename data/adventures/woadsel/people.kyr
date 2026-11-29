@@ -1,0 +1,164 @@
+Module woadsel "The Blue Hour at Woadsel" {
+  Person hester "Hester Brandreth" at ladder {
+    Role "who speaks for the Ladder and keeps its books". Pronouns she. Peaceable. Manner proud.
+    Greets "A large woman in a leather apron stands at the head of the Ladder with her arms folded, facing west. 'If you have come to buy blue,' she says, 'there is none. If you have come to look at none, you are late. Everyone has looked.'".
+    Greets again "'Well?' says Hester Brandreth, and does not turn round.".
+  }
+  Topic hester_grey with hester "Ask Hester what the grey has done" when true once {
+    Says "'Twelve days. The hour comes up the colour of a pigeon and the cloth comes out the colour of a pigeon. A grey ell sells for a third of a gloaming one.' She counts on thick fingers. 'The barges come on the fourth morning. Lucan Fustian has a contract on his table that takes every yard we have, as grey, at that third. If there is no blue for the barge-masters to look at, I shall sign it.'".
+    On discuss { Assert knows(actor, f_barges). }
+  }
+  Topic hester_pay with hester "Ask Hester whether Woadsel would pay to know where the hour has gone" when knows(party, f_barges) and not wdHesterPaid(party) once {
+    Says "'Pay?' Hester takes a purse off her apron and weighs it, and puts a part of it in your hand. 'Twenty. The rest when there is a blue to show for it, and I will not be argued out of the word *when*.'".
+    On discuss { Assert wdHesterPaid(actor). Increase quantity(actor, gold) by 20. }
+  }
+  Topic hester_judgment with hester "Ask Hester what she thinks the grey is a judgment for" when knows(party, f_barges) once {
+    Says "She is quiet so long that you think she has not heard. 'Three summers ago the bank wanted its money. Fustian's house paid to boil grey in the lower vats, and the river ran ash for a week. The hour came grey that Friday, once. I said: it is noticing.' She unfolds her arms. 'I have been saying it every night since. It is a good deal easier than saying that it is nothing.'".
+    On discuss { Assert knows(actor, f_hester_sold). }
+  }
+  Topic hester_heard with hester "Tell Hester that a woman on the Ridge has the hour, and that she is going blind" when knows(party, f_blind) and not wdHesterHeard(party) once {
+    Says "'A woman.' Hester says it three ways. 'Blind.' She sits down on a drying-pole, which is not something she does. 'Then it has not been noticing at all.' She looks at her hands. 'I think I should like that to be worse than it is.'".
+    On discuss { Assert wdHesterHeard(actor). }
+  }
+  Topic hester_climb with hester "Ask Hester to bring the whole town up to the Ridge for the hour, with the cloth" when knows(party, f_faces) and wdHesterHeard(party) and not wdHesterYes(party) once {
+    Says "'Three hundred, over the Seam, on a plank bound in Aubrey Madder's rag.' She considers it as a bolt of cloth, for flaws. 'The old ones will not. The old ones will have to be carried.' She stands up. 'We have never taken the Ladder anywhere in two hundred years. Be here when I give the word, and see that the glasses open. I will have everyone at the Seam at the third hour after noon.'".
+    On discuss { Assert wdHesterYes(actor). }
+  }
+
+  Person ludo "Ludo Greaves" at vats {
+    Role "vatman of the Tinctory, blind from birth". Pronouns he. Peaceable. Manner jovial.
+    Greets "A very old man stands with both arms in a vat to the elbow, humming. 'Not blue,' he says, to the room, as you come in. 'Whoever you are. Don't ask for blue.'".
+    Greets again "'You again,' says Ludo, pleased, and does not take his arms out.".
+  }
+  Topic ludo_smell with ludo "Ask Ludo what the grey vat smells like" when true once {
+    Says "He lifts a rag out of the cold vat and holds it where your face is, exactly. 'Smell. That is not a blue vat, that is a vat that is *waiting*. A good blue smells like a stable at the first thaw.' He wrings the rag. 'This one has been waiting twelve days and it has begun to sulk.'".
+  }
+  Topic ludo_blue with ludo "Ask Ludo what blue is" when true once {
+    Says "'I have never seen it. Seventy years the best nose on the Stair.' He shrugs. 'Blue is cool on the inside of the wrist. A held breath. The bit of a bell after it has stopped.' He grins. 'They tell me I am wrong, and then they tell me I am right.'".
+  }
+  Topic ludo_taken with ludo "Tell Ludo that someone on the Ridge has the hour, and takes it in at a slit" when knows(party, f_mirrors) and not wdLudoAsked(party) once {
+    Says "'Then she is not taking it from us,' says Ludo. He has taken his arms out of the vat. 'She is taking it *in*. Those are not the same sin.' He wipes his hands, slowly. 'What does she do with it when she has got it?'".
+    On discuss { Assert wdLudoAsked(actor). }
+  }
+  Topic ludo_faces with ludo "Tell Ludo that every picture she has painted is of an empty ladder" when knows(party, f_empty) and wdLudoAsked(party) once {
+    Says "Ludo is silent, which on the Stair is a thing people have been waiting for for years. 'She is not short of blue,' he says at last. 'Anybody can be short of blue. She has never had it with anyone in the room. I had a vat and a hundred people breathing round it, seventy years, and it was the breathing I'd have missed.' He turns his face toward you. 'Put the town in front of the light, my dear. Don't take the light to the town.'".
+    On discuss { Assert knows(actor, f_faces). }
+  }
+
+  Person aubrey "Aubrey Madder" at red_yard {
+    Role "master red-dyer, handsome and bitter". Pronouns he. Peaceable. Manner acerbic.
+    Greets "A man in a vermilion-stained shirt is lying along a beam in his own yard with his boots crossed. 'Blue has had a century,' says Aubrey Madder. 'Red can have a winter. If you are selling sympathy, I have a very small account.'".
+    Greets again "'Still here,' says Aubrey, looking at the sky.".
+  }
+  Topic aub_winter with aubrey "Ask Aubrey how the grey is treating him" when true once {
+    Says "'Wonderfully. Under grey, red looks like blood in snow. I have had three orders this week from people who have only just discovered they like me.' He laughs, a little too long. 'Do not look at me like that. It is not my fault the sky has taste.'".
+  }
+  Topic aub_rags with aubrey "Ask Aubrey about the red rags on the plank at the Seam" when knows(party, f_rags) and not wdAubreyOut(party) once only {
+    Says "'Red rags,' says Aubrey. 'The commonest thing in my life. They fall off me. I shed them like a cat.' He does not meet your eye. 'There is a great deal of red on that mountain, if you look, and most of it is mine.'".
+  }
+  Topic aub_cough with aubrey "Ask Aubrey whether she still has the cough" when knows(party, f_cough) and not wdAubreyOut(party) once {
+    Says "He sits up on the beam. For a moment you think you will have to hit him. Then he sits down on the step like a man who has been carrying something for eight weeks. 'She will not come down. I have asked. She came in the spring and bought a bolt of my best vermilion, and said it was the last red she expected to see well.' His hands are open. 'The reds go first. Then the green. Blue is last, and she said by then she meant to have the hour. I did not think she meant to *have* it.' He looks up. 'Flour, lamp oil, Sundays. She pays me in paintings I am not clever enough to like.'".
+    On discuss { Assert wdAubreyOut(actor). }
+  }
+  Topic aub_cinnabar with aubrey "Ask Aubrey for a pinch of cinnabar, for the glazier" when knows(party, f_halfglass) and wdAubreyOut(party) and not holding(party, cinnabar_kind) and not wdPaneOrdered(party) once {
+    Says "'Quicksilver. For a mirror.' He is already at a cupboard. 'It is poison. Do not lick it, and tell Ursel not to.' A twist of red paper goes into your hand. 'If it is for her, it can have the good stuff.'".
+    On discuss { Give cinnabar_kind to actor. }
+  }
+  Topic aub_carry with aubrey "Ask Aubrey whether he would carry Ludo up to the Ridge" when knows(party, f_faces) and wdAubreyOut(party) and not wdAubreyYes(party) once {
+    Says "'Ludo on a hurdle, up three hundred steps and over the plank.' Aubrey stands, and brushes red off his knees. 'He will be unbearable. He will tell me the colour of every step.' He nods. 'I will bring the hurdle. I will bring the town, if she will have it. I think she will have it. She never once said *no* to a person.'".
+    On discuss { Assert wdAubreyYes(actor). }
+  }
+
+  Person ursel "Ursel Lisle" at shop {
+    Role "glazier, who grinds lenses for the barge-masters". Pronouns she. Peaceable. Manner cheerful.
+    Sells rope for 1 coin from 3.
+    Greets "A woman with a loupe on a cord round her neck looks up from a treadle and does not stop it. 'Do you know,' says Ursel Lisle, 'I have been waiting twelve days for someone to come in and ask me something I know. Sit. Mind the dust. It is mostly diamond.'".
+    Greets again "'Ah,' says Ursel, glad.".
+  }
+  Topic ursel_flash with ursel "Ask Ursel what she sees from her roof" when true once {
+    Says "'The Ridge. Every clear dusk, a wink. Then another. Nine, in a line, like somebody counting.' She taps the spy-glass. 'I thought it was lightning, and then I thought, lightning does not have a *hinge*.' She leans in. 'Nobody on the Ladder looks up. They are all looking at the ice.'".
+    On discuss { Assert knows(actor, f_flash). }
+  }
+  Topic ursel_glass with ursel "Ask Ursel whether one glass could share an hour between two places" when knows(party, f_mirrors) and not knows(party, f_halfglass) once {
+    Says "'Share?' She stops the treadle, which is a thing she has not done in a year. 'A half-silvered pane. It passes half, throws half. Hold a pane of it in the line, and the vale gets one half and the hut the other.' She gestures at her dust. 'It wants quicksilver, and I have none. Red-dyers keep cinnabar for their vermilion. Ask Madder, who keeps everything he is ashamed of.'".
+    On discuss { Assert knows(actor, f_halfglass). }
+  }
+  Topic ursel_order with ursel "Give Ursel the cinnabar, and ask for a half-silvered pane" when holding(party, cinnabar_kind) and not wdPaneOrdered(party) once {
+    Says "'Oh, *look*.' Ursel holds the twist up to the hatch. 'Come back after six hours. It cannot be hurried and it will not be forgiven.' The treadle begins.".
+    On discuss { Spend cinnabar_kind from actor. Assert wdPaneOrdered(actor). Set paneAt(ursel) to watch(clock). }
+  }
+  Topic ursel_collect with ursel "Ask whether the pane is ready" when wdPaneOrdered(party) and watch(clock) >= paneAt(ursel) + 36 and not holding(party, pane_kind) once {
+    Says "She puts a disc in your hand wrapped in wool. Through it your own thumb is a ghost. 'Fit it into the ninth glass and tilt the rest a hair,' says Ursel. 'And tell me *exactly* what it does.'".
+    On discuss { Give pane_kind to actor. }
+  }
+
+  Person fustian "Lucan Fustian" at stair {
+    Role "buyer for a house that wants grey". Pronouns he. Peaceable. Manner jovial.
+    Greets "A man in a good grey coat sits at a table of samples under an awning, with a barrel for a footstool. 'I am the only man in Woadsel who is having a lovely week,' says Lucan Fustian, and spreads a hand over the swatches. 'Grey takes any dye and hides every flaw. It is, in my view, a flattering colour.'".
+    Greets again "'Do sit,' says Fustian. 'I never press.'".
+  }
+  Topic fust_buy with fustian "Ask Fustian what he buys" when true once {
+    Says "'Everything. All of it. Every ell in the town, as grey, at a third. Grey is what armies want and what ministries want and what widows want after a year.' He is honest, which is the worst of him. 'The barges arrive on the fourth morning. Mistress Brandreth will sign. She does not like me, which is why she will sign without arguing.'".
+  }
+  Topic fust_where with fustian "Tell Fustian where the light has gone" when knows(party, f_mirrors) and not knows(party, f_west) once {
+    Says "He takes it quietly. 'A *woman*.' He takes off his gloves. 'I do not wish her harm. I wish nobody to have it. It is a perfectly consistent position.' He lays a purse on the table. 'Forty crowns, to turn her mirrors out to the empty west, where the hour falls on a marmot. Nobody sees it. Nobody is hurt. Nothing at all is lost that is not already lost.'".
+    On discuss { Assert knows(actor, f_west). }
+  }
+  Topic fust_take with fustian "Take Fustian's forty crowns" when knows(party, f_west) and not wdBribed(party) once {
+    Says "He counts it onto the table in fours. 'You will think better of me when I am a story.' He does not smile. 'I have not asked you for anything but to turn some mirrors. Whatever you do on a mountain is your own affair.'".
+    On discuss { Assert wdBribed(actor). Increase quantity(actor, gold) by 40. }
+  }
+
+  Person isaure "Isaure Teasel" at hut {
+    Role "painter, once of the Rector's house at Sennet". Pronouns she. Peaceable. Manner stoic.
+    Greets "A thin woman with cropped white hair sits at the table with her hands open on it. She turns her face a little to one side of you, as people do who are looking at the edge of something. 'Boots,' she says. 'Two, three. Not Aubrey's. Sit down. There is tea, and it is not for conversation, it is for your hands.'".
+    Greets again "'Still there,' says Isaure.".
+  }
+  Topic isa_what with isaure "Ask what the glasses are for" when true once {
+    Says "'For seeing.' She pours. 'You have counted them. Nine. Ursel Lisle counts them too, from her roof. I can hear her counting.' She is not ashamed, and it is somehow hard to bear. 'Yes. They are mine. I carried every post up on my back, in the spring, when I could still see the mountain.'".
+    On discuss { Assert knows(actor, f_isa_owns). }
+  }
+  Topic isa_eyes with isaure "Ask what is wrong with her eyes" when knows(party, f_isa_owns) once {
+    Says "'They go from the edges in. Red went in the spring. I painted the Rector's sea for thirty years and then one morning the lifeboat was the colour of the water.' She turns her cup. 'Green by midsummer. Blue is the last. And it only holds in this light. Out of it I see milk.' She holds her hands in the blade of light on the table. 'This is an hour a day. I have sixty minutes and no more arithmetic.'".
+    On discuss { Assert knows(actor, f_blind). }
+  }
+  Topic isa_town with isaure "Tell her what the grey has done to Woadsel" when knows(party, f_blind) once {
+    Says "'I know. On a good wind I can hear them. They stop talking at the hour, all of them at once, and then nothing happens, and they start again.' Her mouth is a line. 'Do not think I have not lain here and listened to that. Do you know what I would do to someone who did that to me?' She drinks her tea. 'It is a very interesting thing to learn, at fifty-eight.'".
+  }
+  Topic isa_paint with isaure "Ask why there is nobody on any of the ladders" when knows(party, f_empty) and not wdSoftened(party) once {
+    Says "She is still for a while. 'I cannot see faces by day any more. And at the hour I have the Ice, and the slit, and a ladder a mile away through a spy-glass. I have not once looked at a person in blue.' Her voice is flat. 'Nine days to notice I have painted the loneliest thing in the world.' She puts her fingers over her mouth, and takes them away. 'That is a thing you ought not to have asked me.'".
+    On discuss { Assert wdSoftened(actor). }
+  }
+  Topic isa_back_early with isaure "Ask why she will not turn the glasses back to Woadsel" when not wdSoftened(party) and not wdBackYes(party) {
+    Says "'No,' says Isaure. 'Ask me something else. I would not like to say it twice.'".
+  }
+  Topic isa_back with isaure "Ask her to turn the glasses back to Woadsel, and tell her what you have heard" when wdSoftened(party) and not wdBackYes(party) once {
+    Says "'Yes,' says Isaure. 'I think I have known for three days and been waiting for someone to ask in a way I could not be angry at.' She puts her hands flat. 'You turn them. I would rather not hear them move.' A breath. 'And come back and tell me what colour it was.'".
+    On discuss { Assert wdBackYes(actor). }
+  }
+  Topic isa_faces with isaure "Say the town could climb the Ridge with its cloth, and stand in the hour" when knows(party, f_faces) and wdSoftened(party) and not wdFaceYes(party) once {
+    Says "It takes a long time to arrive. 'Three hundred,' says Isaure. 'With the cloth. Standing in the blue. Faces turned *up*, all of them, as if I had hung them.' She is laughing a little, not at you. 'I should need to see their faces. I should need the glasses open as wide as they go. Open them.' She turns her face to you. 'And you must stand where I can hear you. I have only a few hours of use left in these hands.'".
+    On discuss { Assert wdFaceYes(actor). }
+  }
+  Topic isa_split with isaure "Show her the half-silvered pane, and say that it would share the hour" when holding(party, pane_kind) and not wdSplitYes(party) once {
+    Says "She holds it to the blade of light, and for a while there are two of everything on her face. 'Half.' A long pause. 'Half is a very large thing to give away, from where I sit.' She sets it down on the table, gently. 'I would rather have half of this than the whole of nothing. Set it in the ninth glass, and give them the other.'".
+    On discuss { Assert wdSplitYes(actor). }
+  }
+  Topic isa_gift with isaure "Ask whether she would part with one of the panels" when wdSoftened(party) and not wdGifted(party) once {
+    Says "'Take the seventh. It is the last one that is any good.' She does not look at where it hangs. 'It is a ladder. You will have to put someone on it.'".
+    On discuss { Assert wdGifted(actor). Give panel_kind to actor. }
+  }
+
+  Observe panels_seen at hut when true "Nine small panels are pinned in a row along the back wall, one for each dusk. The same ladder, nine times: the poles, the terraces, a long slope of lemon cloth. The first is exact. By the seventh the poles have blurred to stripes of colour, and the ninth is a single blue. Nobody stands on the ladder in any of them." teaches f_empty.
+  Observe cough_seen at hut when at(isaure, hut) "She coughs into the crook of her arm, a deep dry sound, and goes on speaking as if it had been someone else." teaches f_cough.
+  Observe rags_taught at seam_edge when true "The knots in the red on the plank have been retied recently. A dyer's hand, and a fond one." teaches f_rags.
+
+  Milestone ms_ridge "reached the Glass Ridge" worth 40 when been(party, ridge).
+  Milestone ms_heard "heard what Isaure Teasel is losing" worth 60 when knows(party, f_blind).
+  Milestone ms_empty "saw what the painter has never painted" worth 40 when knows(party, f_empty).
+  Milestone ms_faces "understood what she lacks" worth 80 when knows(party, f_faces).
+  Milestone ms_aubrey "got Aubrey Madder to say it" worth 40 when wdAubreyOut(party).
+  Milestone ms_pane "made the pane that shares the hour" worth 50 when holding(party, pane_kind) or wdSplitYes(party).
+
+  Objective find_light when not knows(party, f_mirrors) toward ridge by ladder "Find where Woadsel's blue hour has gone: the Ridge across the vale, where something winks at dusk".
+}

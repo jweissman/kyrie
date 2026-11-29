@@ -1,0 +1,66 @@
+Module woadsel "The Blue Hour at Woadsel" {
+  Description "Woadsel, a town of dyers terraced up a mountainside, whose cloth takes its colour from one hour of light a day, and the Glass Ridge across the vale where that light has gone.".
+
+  Place country "the Woadsel vale" is region within imbar.
+  Place woad "Woadsel" is settlement within country at 0, 0.
+  Place ice_land "the Candle Ice" is wilderness within country at 1, 0.
+  Place tinctory "the Tinctory" is building within woad.
+  Place glass_shop "Ursel Lisle's glass-shop" is building within woad.
+  Place hut_site "Isaure's hut" is building within ice_land.
+
+  Place road "the road into Woadsel" is room within woad at 0, 0 outdoors.
+  Place stair "the Dyers' Stair" is room within woad at 1, 0 outdoors.
+  Place vats "the vat-hall" is room within tinctory at 2, 0.
+  Place shop "the glass-shop" is room within glass_shop at 1, 1.
+  Place red_yard "Madder's red yard" is room within woad at 1, 1 outdoors.
+  Place ladder "the Drying Ladder" is room within woad at 2, 1 outdoors.
+  Place scree "the scree" is room within ice_land at 0, 0 outdoors.
+  Place ice_stair "the Ice Stair" is room within ice_land at 1, 0 outdoors.
+  Place seam_edge "the near lip of the Seam" is room within ice_land at 2, 0 outdoors.
+  Place ridge "the Glass Ridge" is room within ice_land at 3, 0 outdoors.
+  Place hut "Isaure's hut" is room within hut_site at 4, 0.
+
+  Passage gate "the town gate" is gate between road and stair taking 5 minutes.
+  Passage vat_door "the Tinctory door" is door between stair and vats.
+  Passage shop_door "the glass-shop door" is door between stair and shop.
+  Passage red_way "the lane to the red yard" is path between stair and red_yard taking 5 minutes.
+  Passage ladder_steps "the steps up to the Ladder" is steps between stair and ladder taking 10 minutes.
+  Passage red_ladder "the cut behind the dye-sheds" is path between red_yard and ladder taking 10 minutes.
+  Passage ridge_path "the ridge path out of the top of the town" is path between ladder and scree taking 40 minutes.
+  Passage stair_way "the foot of the ice" is path between scree and ice_stair taking 30 minutes needing rope or climbing.
+  Passage seam_path "the traverse to the Seam" is path between ice_stair and seam_edge taking 15 minutes.
+  Passage plank "the plank over the Seam" is bridge between seam_edge and ridge taking 10 minutes.
+  Passage hut_door "the hut door" is door between ridge and hut.
+
+  Thing sky "the sky over Woadsel" at ladder is scenery {
+    State kept "A cold clear sky over the vale. The sun is somewhere behind the Candle Ice, and the light is on its way.".
+  }
+  Initially Assert state(sky, kept).
+
+  Observe road_scene at road when true "The road comes up the last switchback and stops at a gate. Above it the town goes up the mountain in terraces, each one steaming, every roof hung with cloth the green of old lemons.".
+  Observe road_cloth at road as sign when day(clock) == 1 "Nobody on the road is dyeing, selling or driving a cart. A woman at the gate looks west across the vale at the long white lens of the Candle Ice, and does not take her eyes off it.".
+  Observe stair_scene at stair when true "The Dyers' Stair climbs between vat-houses where the steam stands in the doorways and the gutters run in four colours. Underfoot the cobbles are stained to the shade of each trade. Every pole and rail above you carries cloth the colour of lemon peel, waiting.".
+  Observe stair_hush at stair as ambience when hour(clock) < 15 "The vats are lit, and nobody is lifting anything out. A girl stirs a blue vat with an oar out of habit, and stops.".
+  Observe stair_pennants at stair as sign when befell(ash_count_begun) "Behind Fustian's sample-table hang three pennants cut from his grey, each with twelve stripes. They are the Ash's, and he is not shy about it.".
+  Observe red_scene at red_yard when true "A yard walled in madder-red, the stones stained to the colour of a cut. Skeins hang from every beam, scarlet, vermilion, rust, and they are the only cloth in Woadsel that looks pleased with itself.".
+  Observe vats_scene at vats when true "A long hall of stone vats sunk to the rim, fed by a stream that runs through the floor. The blue vats are covered. The smell is of wet straw and something sweet gone off.".
+  Observe shop_scene at shop when true "A shop of lenses: bench, treadle, hanging discs of glass like pale moons, a roof-hatch open to the sky. Every sill has a tray of glass dust, and under the dust a brass spy-glass, rolled in a cloth.".
+  Observe ladder_scene at ladder when true "The Ladder is the top terrace of Woadsel: a hundred poles set in rows up the slope, each hung from top to foot with cloth, lemon-green, all of it facing west, across the vale, at the Candle Ice. It is a very long way from where a person stands to the end of the cloth.".
+  Observe scree_scene at scree when true "The path leaves the last pole and goes up through broken rock the colour of a bruise. Below, the Ladder is a comb of tiny stripes. Ahead, the ice.".
+  Observe scree_prints at scree noticed by woodcraft when true "Nailed boot-prints, one pair, going up deep with a pack and coming down shallow. Eight weeks of them, over each other like pages. They are made on Sundays, and sometimes a Wednesday.".
+  Observe stair_ice_scene at ice_stair when true "A stair cut in the ice by hands: three hundred steps, every one dished by a boot and sanded with ash. A rope rail hangs along it from rings, and each ring is rimed.".
+  Observe seam_scene at seam_edge when true "The ice here is split from top to bottom by a crack a door wide and no one has measured how deep. The wind comes up out of it humming a note.".
+  Observe seam_rags at seam_edge as sign when not knows(party, f_rags) "The plank that crosses the Seam is bound at both ends with strips of red cloth. The knots are a dyer's: the kind that pull tight when you load them.".
+  Observe seam_rags_known at seam_edge as sign when knows(party, f_rags) "The red on the plank has been torn from the same bolt, several times, from the look of it.".
+  Observe ridge_scene at ridge when true "A bare spine of rock above the glacier, wind-scoured, with the Candle Ice lying to the west like a great pale lens set on its edge, and the whole vale spread below to the east. A hut hunches against the lee of the ridge.".
+  Observe hut_scene at hut when true "One room, very warm. A stove, a cot, a table scarred by brush-handles. The north wall has no window, only a slit the width of a hand running floor to roof, stuffed now with a cloth.".
+
+  Thing candle_ice "the Candle Ice" at ridge is scenery {
+    Wonder natural unique for aesthetic, scientific "A single column of ice in the heart of the Candle Ice has no air in it at all. Held against the sun it is invisible. Held against the sun going down it takes everything but one colour out of the light and keeps it, and sends it down the vale like water out of a spout.".
+    State hid "The Candle Ice lies on the west, high and blank, a long pale lens.".
+    State seen "You have looked into its heart: a column of ice without a bubble in it, quite clear, aimed at the vale.".
+    Tries looking.
+    Change peer "Look into the heart of the Candle Ice" from hid to seen.
+  }
+  Observe ice_seen at ridge as sign when state(candle_ice, seen) "From here, the column's far end is a blue pinprick, as if the ice had a pilot light.".
+}

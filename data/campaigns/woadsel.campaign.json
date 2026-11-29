@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "The Blue Hour at Woadsel",
+  "pitch": {
+    "heading": "The Blue Hour at Woadsel",
+    "text": "For twelve days the hour of blue light that gives Woadsel's cloth its colour has come up grey. The barges come on the fourth morning, and a buyer who wants grey is waiting with a pen. Something is winking on the Glass Ridge at dusk."
+  },
+  "modules": [
+    {
+      "id": "woadsel",
+      "bundle": "../adventures/woadsel/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ],
+  "calendar": {
+    "year": 1312,
+    "month": 9,
+    "day": 12
+  },
+  "night": {
+    "falls": 18,
+    "lifts": 6
+  }
+}

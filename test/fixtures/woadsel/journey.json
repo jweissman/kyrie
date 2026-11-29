@@ -1,0 +1,79 @@
+{
+  "up": [
+    ">woadsel__ridge"
+  ],
+  "hutTalk": [
+    ">woadsel__hut",
+    "^Ask what the glasses are for",
+    "^Ask what is wrong with her eyes",
+    "^Ask why there is nobody on any of the ladders"
+  ],
+  "grey": [
+    "=day 4 10:00"
+  ],
+  "west": [
+    ">woadsel__ridge",
+    ">woadsel__stair",
+    "^Ask Fustian what he buys",
+    "^Tell Fustian where the light has gone",
+    "^Take Fustian's forty crowns",
+    ">woadsel__ridge",
+    "^Turn the glasses out to the empty west",
+    "=17:00"
+  ],
+  "overruled": [
+    ">woadsel__ridge",
+    "^Turn the glasses down the vale",
+    "=17:00"
+  ],
+  "givenBack": [
+    ">woadsel__hut",
+    "^Ask what the glasses are for",
+    "^Ask what is wrong with her eyes",
+    "^Ask why there is nobody on any of the ladders",
+    "^Ask her to turn the glasses back to Woadsel",
+    ">woadsel__ridge",
+    "^Turn the glasses down the vale",
+    "=17:00"
+  ],
+  "split": [
+    ">woadsel__hut",
+    "^Ask what the glasses are for",
+    "^Ask what is wrong with her eyes",
+    ">woadsel__red_yard",
+    "^Ask Aubrey whether she still has the cough",
+    ">woadsel__shop",
+    "^Ask Ursel whether one glass could share",
+    ">woadsel__red_yard",
+    "^Ask Aubrey for a pinch",
+    ">woadsel__shop",
+    "^Give Ursel the cinnabar",
+    "=+37",
+    "^Ask whether the pane is ready",
+    ">woadsel__hut",
+    "^Show her the half-silvered pane",
+    ">woadsel__ridge",
+    "^Set Ursel's pane",
+    "=day 2 17:00"
+  ],
+  "wide": [
+    ">woadsel__hut",
+    "^Ask what the glasses are for",
+    "^Ask what is wrong with her eyes",
+    "^Ask why there is nobody on any of the ladders",
+    ">woadsel__vats",
+    "^Tell Ludo that someone",
+    "^Tell Ludo that every picture",
+    ">woadsel__ladder",
+    "^Tell Hester that a woman",
+    "^Ask Hester to bring the whole town",
+    ">woadsel__red_yard",
+    "^Ask Aubrey whether she still has the cough",
+    "^Ask Aubrey whether he would carry Ludo",
+    ">woadsel__hut",
+    "^Say the town could climb",
+    ">woadsel__ridge",
+    "^Open the nine glasses wide",
+    "=17:00"
+  ]
+}
