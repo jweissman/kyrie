@@ -1,12 +1,12 @@
 {
  "about": "The rules solved and groundings asked again over the golden walk, counted: bun scripts/performance/reads-census.ts",
- "at": "2026-11-29T01:30:08.884Z",
- "sha": "324971265",
+ "at": "2026-11-29T01:58:52.267Z",
+ "sha": "d7a83a8ec",
  "reading": {
   "turns": 59,
-  "rules": 5575,
+  "rules": 4675,
   "held": 600,
-  "retested": 16640,
+  "retested": 7910,
   "groundings": 3417,
   "nothing": 2899
  }
