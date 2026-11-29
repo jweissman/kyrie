@@ -39,7 +39,7 @@
     },
     "jeweled": {
       "axis": "adornment", "word": "jeweled", "kinds": ["weapon"], "value": { "plus": 298 },
-      "says": "its hilt encrusted with precious gems",
+      "says": "set with precious gems at the hilt",
       "plates": { "dagger": "valuables/jeweled_dagger" },
       "source": { "kyr": true, "orsino": "junk:jeweled_dagger", "fidelity": "adapted", "notes": "Orsino's jeweled dagger, a treasure of 300 gold, as the dagger it is with its gems: worth 298 more than the dagger's two, so that the jeweled dagger is worth what it was. It is a dagger and fights as one." }
     },
@@ -56,7 +56,7 @@
     },
     "silver": {
       "axis": "material", "word": "silver", "kinds": ["weapon"], "material": "silver", "plus": -1, "value": { "plus": 2 },
-      "says": "its edge laid with alchemical silver",
+      "says": "edged with alchemical silver",
       "source": { "kyr": true, "srd35": "special-material:alchemical-silver", "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's alchemical silver: a blade of it passes a guard only silver passes, and its blows take a point less (the SRD's −1 on damage, kept at this scale). Its price, the SRD's 20 gp more for a light weapon, at the coin's scale." }
     }
   }
