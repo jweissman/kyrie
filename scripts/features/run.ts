@@ -1,0 +1,93 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { FeatureCoverage } from './coverage';
+import { FeatureFiles, type FeatureFile, type Scenario } from './file';
+
+// The feature files run (doc/architecture/registers.md): each met scenario's spec by its test name, once a spec,
+// every scenario of that spec in one alternation (bun test <spec> -t …), judged from bun's junit report: pass, fail
+// (failed, or matched no test: renamed or retired), and each wanted scenario pending, never run. Each run is kept in
+// node_modules/.cache/kyrie-features/runs.json, for the instruments to say what failed when it was last run here.
+export type Result = 'pass' | 'fail' | 'pending';
+export interface Ran { file: string; capability: string; scenario: Scenario; result: Result; why?: string }
+interface Case { name: string; failed: boolean; skipped: boolean }
+
+export class FeatureRunner {
+  static readonly timeout = 600_000;
+  static run(root: string, files: FeatureFile[], record = true): Ran[] {
+    const out: Ran[] = [], bySpec = new Map<string, { file: FeatureFile; s: Scenario }[]>();
+    for (const file of files) {
+      for (const s of file.scenarios) {
+        if (!FeatureFiles.met(s)) { out.push({ file: file.path, capability: file.capability, scenario: s, result: 'pending' }); continue; }
+        bySpec.set(s.spec!, [...bySpec.get(s.spec!) ?? [], { file, s }]);
+      }
+    }
+    for (const [spec, of] of bySpec) {
+      const { cases, why } = this.spec(root, spec, of.map(x => x.s));
+      for (const { file, s } of of) {
+        const mine = cases.filter(c => !c.skipped && this.is(c.name, s));
+        const result: Result = mine.length && !mine.some(c => c.failed) ? 'pass' : 'fail';
+        const said = result === 'pass' ? undefined : mine.length ? 'failed' : why ?? 'matched no test';
+        out.push({ file: file.path, capability: file.capability, scenario: s, result, ...said ? { why: said } : {} });
+      }
+    }
+    if (record) { this.record(root, out); }
+    return out;
+  }
+  static is(full: string, s: Scenario): boolean {
+    const named = FeatureFiles.named(s);
+    return full === named || full.endsWith(` ${named}`);
+  }
+  // One spec run for the scenarios that name it, and its cases as the junit report says them.
+  static spec(root: string, spec: string, scenarios: Scenario[]): { cases: Case[]; why?: string } {
+    const report = join(root, 'node_modules/.cache/kyrie-features', `junit-${process.pid}.xml`);
+    mkdirSync(dirname(report), { recursive: true });
+    rmSync(report, { force: true });
+    if (!existsSync(join(root, spec))) { return { cases: [], why: `no spec ${spec}` }; }
+    const pattern = [...new Set(scenarios.map(s => FeatureFiles.pattern(s)))].join('|');
+    const ran = spawnSync('bun', ['test', `./${spec}`, '-t', pattern, '--reporter=junit', `--reporter-outfile=${report}`],
+      { cwd: root, encoding: 'utf8', timeout: this.timeout, maxBuffer: 1 << 26 });
+    if (!existsSync(report)) {
+      return { cases: [], why: `the spec did not run: ${(ran.stderr ?? '').trim().split('\n').slice(-2).join(' ')}` };
+    }
+    const cases = this.cases(readFileSync(report, 'utf8'));
+    rmSync(report, { force: true });
+    return { cases };
+  }
+  // A junit report's test cases, each by its full name: its describes (the classname, innermost first, joined by
+  // " > ") outermost first, then its name.
+  static cases(xml: string): Case[] {
+    const out: Case[] = [];
+    for (const m of xml.matchAll(/<testcase\b([^>]*?)(\/>|>([\s\S]*?)<\/testcase>)/g)) {
+      const chain = this.attr(m[1]!, 'classname').split(' > ').filter(Boolean).reverse();
+      out.push({ name: [...chain, this.attr(m[1]!, 'name')].join(' '), failed: /<(failure|error)\b/.test(m[3] ?? ''),
+        skipped: /<skipped\b/.test(m[3] ?? '') });
+    }
+    return out;
+  }
+  static attr(tag: string, k: string): string {
+    return this.unxml(new RegExp(`\\b${k}="([^"]*)"`).exec(tag)?.[1] ?? '');
+  }
+  static unxml(t: string): string {
+    return t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, '\'')
+      .replace(/&#(\d+);/g, (_, n: string) => String.fromCharCode(Number(n))).replace(/&amp;/g, '&');
+  }
+  static record(root: string, ran: Ran[]): void {
+    const path = join(root, FeatureCoverage.runs);
+    mkdirSync(dirname(path), { recursive: true });
+    const kept = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) as { results: Record<string, unknown> }
+      : { results: {} };
+    const at = new Date().toISOString();
+    for (const r of ran.filter(x => x.result !== 'pending')) {
+      kept.results[FeatureCoverage.key(r.scenario)] = { result: r.result, at, ...r.why ? { why: r.why } : {} };
+    }
+    writeFileSync(path, `${JSON.stringify(kept, null, 1)}\n`);
+  }
+  // The run said: each scenario with its mark, then the counts.
+  static said(ran: Ran[]): string[] {
+    const [pass, fail, pending] = (['pass', 'fail', 'pending'] as const).map(k => ran.filter(x => x.result === k).length);
+    return [...ran.map(r => `${r.result === 'pass' ? '✓' : r.result === 'fail' ? '✗' : '○'} ${r.capability}: `
+      + `${r.scenario.title}${r.why ? ` (${r.why})` : ''}`),
+    `${ran.length - pending!} met scenarios run: ${pass} pass, ${fail} fail; ${pending} wanted, pending`];
+  }
+}

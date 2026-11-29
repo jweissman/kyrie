@@ -11,12 +11,14 @@ for c in "$@"; do
   if git cherry-pick "$c" > /dev/null 2>&1; then continue; fi
   files=$(git diff --name-only --diff-filter=U)
   [ -z "$files" ] && { git cherry-pick --skip > /dev/null 2>&1; echo "skip (empty) $c"; continue; }
-  reg=$(echo "$files" | grep -E "open-register.md|features.json|register-kinds.json|test/timings.json")
-  other=$(echo "$files" | grep -vE "open-register.md|features.json|register-kinds.json|test/timings.json|feature-map.md|feature-map.json|bundles.generated.json|mission-22/planning.json")
+  reg=$(echo "$files" | grep -E "open-register.md|bugs.md|\.feature$|registers-migration.json|features.json|register-kinds.json|test/timings.json")
+  other=$(echo "$files" | grep -vE "open-register.md|bugs.md|\.feature$|registers-migration.json|feature-census.json|features.json|register-kinds.json|test/timings.json|feature-map.md|feature-map.json|bundles.generated.json|mission-22/planning.json")
   [ -n "$other" ] && { echo "STOP at $c: $other"; exit 2; }
   [ -z "$reg" ] || python3 "$L/resolve-register.py" $reg || { echo "STOP register at $c"; exit 2; }
   echo "$files" | grep -q planning.json && python3 "$L/planning-merge.py"
   echo "$files" | grep -qx doc/architecture/feature-map.json && python3 "$L/feature-map-merge.py"
+  echo "$files" | grep -qx doc/architecture/feature-census.json && git checkout --theirs doc/architecture/feature-census.json \
+    && bun scripts/features.ts census --write > /dev/null 2>&1
   for f in doc/architecture/feature-map.md web/bundles.generated.json; do
     echo "$files" | grep -qx "$f" && git checkout --theirs "$f"
   done

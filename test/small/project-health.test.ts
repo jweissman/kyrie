@@ -192,7 +192,7 @@ describe('project health, an aspect asked nothing', () => {
     const old = { date: none.date, sha: 'a'.repeat(40), sources: {}, historyReferences: { grace: '', yesterday: '' },
       components: HealthScoreModel.compute(none) };
     const sources = Object.fromEntries(['scripts/health/cold-play.ts', 'doc/architecture/feature-map.json',
-      'doc/architecture/features.json', 'doc/architecture/open-register.md', 'doc/architecture/register-kinds.json',
+      'doc/architecture/feature-census.json', 'doc/architecture/open-register.md', 'doc/architecture/register-kinds.json',
       'doc/architecture/mission-22/planning.json'].map(path => [path, 'b'.repeat(40)]));
     const text = HealthReport.render({ ...old, sources }, []).join('\n');
     expect(text).toContain('Feature health: no reading, nothing asked of any aspect');

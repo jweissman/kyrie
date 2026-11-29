@@ -14,6 +14,7 @@
 //   bun scripts/feature-map.ts --json     all of it composed, as data (for a page drawn from it)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Glob } from 'bun';
+import { FeatureCoverage, type Covered } from './features/coverage';
 import { PlanningInstruments } from './planning-instruments';
 import { RegisterKinds } from './register-kinds';
 import { RegisterTickets } from './register-tickets';
@@ -43,8 +44,12 @@ export class FeatureMap {
     return (JSON.parse(readFileSync('doc/architecture/feature-map.json', 'utf8')) as { aspects: Aspect[] }).aspects;
   }
   static capabilities(): Capability[] { return this.tree().flatMap(a => a.sections.flatMap(s => s.capabilities)); }
-  // The capability a row of the register is on: of its feature's, the first whose words it says, else the default.
-  static placed(row: { what: string; feature: string }, caps: Capability[]): Capability | undefined {
+  // The capability a row is on: the one its file says (the buglist's column, a feature file's name), else of its
+  // feature's, the first whose words it says, else the default.
+  static placed(row: { what: string; feature: string; capability?: string }, caps: Capability[]):
+  Capability | undefined {
+    const said = row.capability ? caps.find(c => c.id === row.capability) : undefined;
+    if (said) { return said; }
     const named = caps.find(c => (c.rows ?? []).includes((row as { id?: string }).id ?? ''));
     if (named) { return named; }
     const of = caps.filter(c => c.feature === row.feature), text = row.what.toLowerCase();
@@ -137,7 +142,10 @@ export class FeatureMap {
   static data() {
     const atlas = this.read(), pins = this.pins(atlas), rows = PlanningInstruments.placed(), caps = this.capabilities();
     const behaviours = this.behaviours(pins), byId = new Map(atlas.features.map(f => [f.id, f]));
-    const ctx = { rows, behaviours, byId, at: new Map(rows.map(r => [r.id, this.placed(r, caps)?.id])) };
+    const at = new Map(rows.map(r => [r.id, this.placed(r, caps)?.id])), bugs = new Map<string, number>();
+    for (const r of rows.filter(x => x.kind === 'defect')) { bugs.set(at.get(r.id) ?? '', (bugs.get(at.get(r.id) ?? '') ?? 0) + 1); }
+    const covered = new Map(FeatureCoverage.covered(RegisterTickets.root, bugs).map(c => [c.id, c]));
+    const ctx = { rows, behaviours, byId, covered, at };
     const tree = this.tree().map(a => ({ n: a.n, name: a.name, about: a.about, sections: a.sections.map(s => ({
       name: s.name, about: s.about, capabilities: s.capabilities.map(c => this.composed(c, ctx)) })) }));
     const all = tree.flatMap(a => a.sections.flatMap(s => s.capabilities.map(c => ({ ...c, aspect: a.n,
@@ -150,25 +158,25 @@ export class FeatureMap {
         experience: pins.filter(p => p.family).length, rows: rows.length,
         defects: rows.filter(r => r.kind === 'defect').length },
       negative: {
-        unbuilt: all.filter(c => !c.behaviours.length && !c.asks.length && !c.defects.live && !c.filed.length)
-          .map(c => ({ id: c.id, title: c.title,
-          section: c.section })),
-        unasked: all.filter(c => c.behaviours.length && !c.asks.length && !c.filed.length)
-          .map(c => ({ id: c.id, title: c.title, section: c.section,
-          acceptance: c.behaviours.flatMap(b => b.pins.map(p => `${this.mark(p.state)} ${p.name}`)) })),
-        unpinned: all.filter(c => !c.behaviours.length && c.asks.length)
-          .map(c => ({ id: c.id, title: c.title, section: c.section,
-          asks: c.asks })),
+        unrepresented: all.filter(c => !c.coverage.represented).map(c => this.said(c)),
+        unbuilt: all.filter(c => !c.coverage.met && !c.coverage.wanted && !c.defects.live).map(c => this.said(c)),
+        unproved: all.filter(c => !c.coverage.met && (c.coverage.wanted || c.defects.live)).map(c => this.said(c)),
+        broken: all.flatMap(c => c.coverage.failing.map(f => ({ id: c.id, capability: c.title, scenario: f.title,
+          why: f.why }))),
         blockers: this.blockers(rows, ctx.at, caps),
         unplaced: behaviours.filter(b => !caps.some(c => (c.pins ?? []).includes(b.describe))).map(b => b.describe),
         open: pins.filter(p => p.state !== 'met').map(p => ({ ...p })) } };
   }
   // One capability composed: the pins it holds, and the live rows placed on it, by kind.
   static composed(c: Capability, ctx: { rows: Placed[]; behaviours: Behaviour[]; byId: Map<string, Feature>;
-    at: Map<string, string | undefined> }) {
+    at: Map<string, string | undefined>; covered: Map<string, Covered> }) {
     const live = ctx.rows.filter(r => ctx.at.get(r.id) === c.id), defects = live.filter(r => r.kind === 'defect');
     const held = ctx.behaviours.filter(b => (c.pins ?? []).includes(b.describe)), f = ctx.byId.get(c.feature);
+    const k = ctx.covered.get(c.id);
+    const coverage = { file: k?.file ?? '', met: k?.met ?? 0, wanted: k?.wanted ?? 0, failing: k?.failing ?? [],
+      represented: !!k?.represented };
     return { id: c.id, title: c.title, feature: c.feature, layers: f ? this.layers(f) : [], filed: c.rows ?? [],
+      coverage,
       behaviours: held.map(b => ({ describe: b.describe, family: b.family,
         pins: b.pins.map(p => ({ name: p.name, state: p.state })) })),
       defects: { live: defects.length, high: defects.filter(r => PlanningInstruments.high(r)).map(r => this.row(r)) },
@@ -189,6 +197,10 @@ export class FeatureMap {
         spans: [...new Set(blocked.map(r => title.get(at.get(r.id) ?? '') ?? ''))] };
     }).filter(b => b.blocked.length).sort((a, b) => b.blocked.length - a.blocked.length);
   }
+  static said(c: { id: string; title: string; section: string; coverage: { wanted: number };
+    defects: { live: number } }) {
+    return { id: c.id, title: c.title, section: c.section, wanted: c.coverage.wanted, bugs: c.defects.live };
+  }
   static row(r: Placed) {
     return { id: r.id, pri: r.pri, kind: r.kind, slice: r.slice, what: this.short(r.what, 160) };
   }
@@ -201,9 +213,11 @@ export class FeatureMap {
     const d = this.data(), c = d.counts, out = ['# Feature map', '',
       'Generated by `bun scripts/feature-map.ts --write` from doc/architecture/feature-map.json (the tree: aspects,',
       'sections, capabilities), doc/architecture/features.json (each row\'s feature, the pins\' places, the experience',
-      'families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design\'s own: the',
-      'page\'s colours and opportunities.)', '',
-      `${d.aspects.length} aspects, ${c.capabilities} capabilities; ${c.pins} pins (${c.met} met, ${c.missing} missing, `
+      'families), test/features, the experience pins, the feature files (doc/features: each capability\'s scenarios, met',
+      'and wanted) and the buglist. Do not edit. (The Atlas is the design\'s own: the page\'s colours and opportunities.)', '',
+      `${d.aspects.length} aspects, ${c.capabilities} capabilities, ${c.capabilities - d.negative.unrepresented.length} `
+      + 'with a representative (a met scenario whose proof holds: doc/architecture/registers.md); '
+      + `${c.pins} pins (${c.met} met, ${c.missing} missing, `
       + `${c.unwritten} unwritten; ${c.experience} experience pins in ${d.families.length} families); ${c.rows} live `
       + `rows, ${c.defects} of them defects. ✓ met · ✗ missing · ○ unwritten.`, ''];
     for (const a of d.aspects) {
@@ -211,8 +225,8 @@ export class FeatureMap {
       for (const s of a.sections) {
         out.push(`### ${s.name}`, '');
         for (const k of s.capabilities) {
-          out.push(`- **${k.title}** · ${k.behaviours.flatMap(b => b.pins).length} pins · ${k.defects.live} defects`
-            + ` · ${k.asks.length} asks`, ...k.behaviours.flatMap(b => b.pins.map(p => `  - ${this.mark(p.state)} ${p.name}`)),
+          out.push(`- **${k.title}** · ${k.coverage.represented ? 'represented' : 'no representative'} · `
+            + `${k.coverage.met} met · ${k.coverage.wanted} wanted · ${k.defects.live} defects`, ...k.behaviours.flatMap(b => b.pins.map(p => `  - ${this.mark(p.state)} ${p.name}`)),
           ...k.asks.map(r => `  - ${r.kind} ${r.id} ${r.pri}: ${this.short(r.what, 100)}`));
         }
         out.push('');
@@ -224,20 +238,24 @@ export class FeatureMap {
       'Rows that, done, would retire many at once (register-kinds.json\'s blockedBy), by how many they block.', '',
       ...n.blockers.flatMap(b => [`- **${b.id}** ${b.pri}: ${b.what} · blocks ${b.blocked.length} (${b.high} P0/P1)`
         + ` over ${b.spans.length} capabilities`, `  - ${b.blocked.map(r => `${r.id} (${r.capability})`).join(', ')}`]), '',
+      `### Capabilities without a representative (${n.unrepresented.length})`, '',
+      'The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:',
+      '`bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).', '',
+      ...n.unrepresented.map(k => `- ${k.title} (${k.section}) · ${k.wanted} wanted · ${k.bugs} defects`), '',
       `### Capabilities neither built nor asked for (${n.unbuilt.length})`, '', ...n.unbuilt.map(k => `- ${k.title} (${k.section})`), '',
-      `### Capabilities pinned that no request asks for (${n.unasked.length})`, '',
-      'Each a request to file under its title, its acceptance the pins that prove or want it.', '',
-      ...n.unasked.flatMap(k => [`- **${k.title}** (${k.section})`, ...k.acceptance.map(a => `  - ${a}`)]), '',
-      `### Capabilities asked for that no pin proves (${n.unpinned.length})`, '',
-      ...n.unpinned.map(k => `- **${k.title}** (${k.section}): ${k.asks.map(r => r.id).join(', ')}`), '',
+      `### Capabilities asked for that no scenario proves (${n.unproved.length})`, '',
+      ...n.unproved.map(k => `- **${k.title}** (${k.section}): ${k.wanted} wanted, ${k.bugs} defects`), '',
+      `### Proofs that do not hold (${n.broken.length})`, '',
+      ...n.broken.map(b => `- ${b.capability}: "${b.scenario}": ${b.why}`), '',
       `### Pins not yet met (${n.open.length})`, '',
       ...n.open.map(p => `- ${this.mark(p.state)} ${p.name} (${p.describe})`), ''].join('\n');
   }
   // The capabilities as a grouped list, by aspect and section, with their counts only.
   static list(): string {
     return this.data().aspects.flatMap(a => [`${a.n}. ${a.name}`, ...a.sections.flatMap(s => [`  ${s.name}`,
-      ...s.capabilities.map(k => `    ${k.title.slice(0, 44).padEnd(45)} pins ${String(k.behaviours.flatMap(b => b.pins)
-        .length).padStart(3)} · defects ${String(k.defects.live).padStart(3)} · asks ${k.asks.length}`)])]).join('\n');
+      ...s.capabilities.map(k => `    ${k.title.slice(0, 44).padEnd(45)} ${k.coverage.represented ? '✓' : '·'} met `
+        + `${String(k.coverage.met).padStart(3)} · wanted ${String(k.coverage.wanted).padStart(3)} · defects `
+        + `${String(k.defects.live).padStart(3)}`)])]).join('\n');
   }
   static run(args: string[]): number {
     if (args.includes('--list')) { console.log(this.list()); return 0; }

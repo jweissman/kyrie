@@ -121,8 +121,12 @@ export class ClosureLint {
     return new RegExp(`\\b${w}\\b`).test(text) && new RegExp(`\\b${h}\\b`).test(text);
   }
   static key(f: Finding): string { return `${f.id} ${f.kind}: ${f.detail}`; }
-  // The closed rows of the register and its archive.
-  static closed(): Row[] { return RegisterTickets.rows(RegisterTickets.text()).filter(r => r.state === 'closed'); }
+  // The closed rows of the register, its archive and the buglist; not a bankrupt row (doc/architecture/registers.md),
+  // which closes the story list and claims no fix.
+  static closed(): Row[] {
+    return RegisterTickets.rows(RegisterTickets.text()).filter(r => r.state === 'closed' && !this.bankrupt(r.status));
+  }
+  static bankrupt(status: string): boolean { return /^\W*bankrupt\b/i.test(status); }
   static all(rows: Row[] = this.closed()): Finding[] { return rows.flatMap(r => this.findings(r)); }
   static main(argv: string[]): number {
     const rows = this.closed(), found = this.all(rows), counted = found.filter(f => this.counted.includes(f.kind));

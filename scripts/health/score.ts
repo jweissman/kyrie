@@ -222,13 +222,12 @@ export class HealthScoreModel {
   }
   private static capability(a: AspectScore, c: Capability, points: number, t: TreeScore): Move {
     const unmet = c.unmet ?? [], open = c.open ?? [], more = open.length > 3 ? ', …' : '';
-    const rows = open.length ? `${open.length} open row${open.length > 1 ? 's' : ''} on it (${open.slice(0, 3).join(', ')}${more})`
-      : 'no open rows on it';
-    const text = c.named ? `Meet "${c.title}": ${unmet.length} of its ${c.named} pins not met`
-      : `Prove "${c.title}" with a feature pin`;
+    const rows = open.length ? open.slice(0, 3).join(', ') + more : 'nothing wanted or broken on it';
+    const text = c.named ? `Mend "${c.title}"'s proof: ${unmet.length} of its ${c.named} met scenarios do not hold`
+      : `Find or write a representative for "${c.title}"`;
     const basis = c.named ? `${unmet.slice(0, 2).join('; ')}${unmet.length > 2 ? '; …' : ''} · ${rows}`
-      : `no pin names it · ${rows}`;
-    return this.move({ text, why: `${a.id} ${a.name}: ${a.met} of ${a.eligible} capabilities proved`, basis }, points,
-      Math.max(1, unmet.length + open.length), t);
+      : `no met scenario in its feature file · ${rows}`;
+    return this.move({ text, why: `${a.id} ${a.name}: ${a.met} of ${a.eligible} capabilities represented`, basis },
+      points, Math.max(1, unmet.length || 1), t);
   }
 }

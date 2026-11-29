@@ -4,6 +4,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Glob } from 'bun';
 import { FeatureMap } from '../feature-map';
+import { Features } from '../features';
+import { FeatureCoverage, type AspectCoverage, type Covered } from '../features/coverage';
 import { PlanningInstruments } from '../planning-instruments';
 import { RegisterKinds } from '../register-kinds';
 import { RegisterTickets, type Row } from '../register-tickets';
@@ -22,6 +24,8 @@ export interface Snapshot {
   sources: Record<string, string>;
   historyReferences: { grace: string; yesterday: string };
   components: HealthScore;
+  // The map's coverage by aspect, from the feature files (none in a snapshot recorded before 29 November).
+  features?: AspectCoverage[];
 }
 
 export class HealthRead {
@@ -54,15 +58,18 @@ export class HealthRead {
     if (!sha) { throw new Error(`No register history before ${date}; fetch enough Git history to cover the grace period`); }
     const sources: Record<string, string> = {};
     const files = [...RegisterTickets.files, RegisterKinds.file];
+    // A file not yet there at the revision (the buglist, before 29 November) reads as empty and is not a source.
     const contents = files.map(file => {
-      const data = execFileSync('git', ['show', `${sha}:${file}`], {
-        cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
-      });
+      let data: string;
+      try {
+        data = execFileSync('git', ['show', `${sha}:${file}`], { cwd: root, encoding: 'utf8',
+          maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+      } catch { return ''; }
       sources[`${sha}:${file}`] = this.blob(data);
       return data;
     });
-    const rows = RegisterTickets.rows(contents.slice(0, 2).join('\n\n'));
-    const kinds = JSON.parse(contents[2]!) as ReturnType<typeof RegisterKinds.read>;
+    const rows = RegisterTickets.rows(contents.slice(0, -1).join('\n\n'));
+    const kinds = JSON.parse(contents.at(-1) || '{"rows":{},"blockedBy":{}}') as ReturnType<typeof RegisterKinds.read>;
     return { sha, sources, rows, kinds, ids: new Set(rows.map(row => row.id)) };
   }
   static field(value: unknown, path: string): unknown {
@@ -89,26 +96,13 @@ export class HealthRead {
         ...t.engine ? { engine: true } : {} };
     });
   }
-  static aspects(reference: Reference): AspectInput[] {
-    const tree = FeatureMap.tree(), caps = FeatureMap.capabilities(), atlas = FeatureMap.read();
-    const pins = FeatureMap.pins(atlas);
-    return tree.map(aspect => ({ id: aspect.n, name: aspect.name, capabilities:
-      aspect.sections.flatMap(section => section.capabilities.map(cap => {
-        const filed = new Set(cap.rows ?? []);
-        const due = reference.rows.some(row => row.state !== 'reference' && row.state !== 'duplicate'
-          && (filed.has(row.id) || RegisterKinds.kind(row.id, reference.kinds) !== 'defect')
-          && FeatureMap.placed(row, caps)?.id === cap.id);
-        const names = cap.pins ?? [];
-        const unmet = names.filter(name => {
-          const matches = pins.filter(pin => pin.describe === name);
-          return !matches.length || matches.some(pin => pin.state !== 'met');
-        });
-        const met = names.length > 0 && !unmet.length;
-        // What doing it would take: its pins not met, and the live rows on it.
-        const open = reference.rows.filter(row => RegisterTickets.live.includes(row.state)
-          && FeatureMap.placed(row, caps)?.id === cap.id).map(row => row.id);
-        return { id: cap.id, title: cap.title, due, met, named: names.length, unmet, open };
-      })) }));
+  // Each aspect's capabilities, every one due (the first principle of housekeeping, doc/architecture/registers.md:
+  // every capability on the map has a representative), each met where it has one: a met scenario of its feature file
+  // whose proof holds. What meeting it would take: its proofs that do not hold, and its wanted scenarios and bugs.
+  static aspects(covered: Covered[] = Features.covered()): AspectInput[] {
+    return FeatureMap.tree().map(aspect => ({ id: aspect.n, name: aspect.name, capabilities:
+      covered.filter(c => c.aspect === aspect.n).map(c => ({ id: c.id, title: c.title, due: true, met: c.represented,
+        named: c.met, unmet: c.failing.map(f => f.why), open: [`${c.wanted} wanted`, `${c.bugs} bugs`] })) }));
   }
   // The position of the aspect a row's capability is in (FeatureMap.placed), which says the tree it pays in.
   static aspectOf(row: { what: string; feature: string }, tree = FeatureMap.tree()): { aspect?: number } {
@@ -125,6 +119,7 @@ export class HealthRead {
       .map(f => `${ColdPlay.directory}/${f}`) : [];
     return [...new Set([this.targets, ...targets.map(t => t.path), ...RegisterTickets.files,
       'doc/architecture/feature-map.json', 'doc/architecture/features.json', RegisterKinds.file,
+      Features.census, 'scripts/features.ts', 'scripts/features/coverage.ts', 'scripts/features/file.ts',
       'doc/architecture/mission-22/planning.json', 'scripts/feature-map.ts', 'scripts/planning-instruments.ts',
       'scripts/planning-views.ts', 'scripts/register-kinds.ts', 'scripts/register-tickets.ts',
       'scripts/health/acceptance.ts', 'scripts/health/cold-play.ts', 'scripts/health/read.ts',
@@ -140,7 +135,8 @@ export class HealthRead {
     const grace = this.before(cutoff), yesterday = this.before(date);
     const targets = JSON.parse(readFileSync(join(this.root, this.targets), 'utf8')) as Target[];
     const rows = PlanningInstruments.placed().filter(r => r.kind === 'defect' && r.slice), tree = FeatureMap.tree();
-    const input: HealthInput = { date, rounds: ColdPlay.read(this.root), aspects: this.aspects(grace),
+    const covered = Features.covered();
+    const input: HealthInput = { date, rounds: ColdPlay.read(this.root), aspects: this.aspects(covered),
       p0: rows.filter(r => r.pri === 'P0').map(r => r.id),
       p1: rows.filter(r => r.pri === 'P1').map(r => ({ id: r.id, status: r.status,
         existedYesterday: yesterday.ids.has(r.id), ...this.aspectOf(r, tree) })), ratchets: this.ratchets(targets),
@@ -149,6 +145,7 @@ export class HealthRead {
     const sources = Object.fromEntries(this.paths(targets)
       .map(path => [path, this.blob(readFileSync(join(this.root, path)))]));
     return { date, sha: this.git(['rev-parse', 'HEAD']), sources: { ...sources, ...grace.sources, ...yesterday.sources },
-      historyReferences: { grace: grace.sha, yesterday: yesterday.sha }, components: HealthScoreModel.compute(input) };
+      historyReferences: { grace: grace.sha, yesterday: yesterday.sha }, components: HealthScoreModel.compute(input),
+      features: FeatureCoverage.aspects(covered) };
   }
 }

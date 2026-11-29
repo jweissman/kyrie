@@ -6,7 +6,9 @@ import { RegisterTickets } from '../../scripts/register-tickets';
 // future directions apart; every reclassification shown with what it was and why; a kind never moves a priority, and
 // a blocked defect is still a defect). The file names only rows there are; a row's priority is still the one it had
 // when reclassified; what blocks a row is a row still to be done.
-const kinds = RegisterKinds.read(), rows = RegisterTickets.rows(RegisterTickets.text());
+// The rows are the two registers' and the record's (RegisterTickets.every: the buglist, the feature files' scenarios
+// with ids, the record).
+const kinds = RegisterKinds.read(), rows = RegisterTickets.every();
 const pri = new Map(rows.map(r => [r.id, r.pri]));
 const live = new Set(rows.filter(r => RegisterTickets.live.includes(r.state)).map(r => r.id));
 describe('the register by kind', () => {

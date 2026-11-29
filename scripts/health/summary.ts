@@ -51,7 +51,7 @@ export class HealthSummary {
     ...t.cold === null ? [] : [this.line('  cold play', t.cold, c, rounds.length ? `${rounds.length} rounds: `
       + `${rounds.join(' · ')} (mean ${this.n(s.cold.mean)}; only above ${HealthTrees.floor} counts)` : 'none')],
     ...t.aspects.map(a => this.line(`  ${a.id} ${a.name}`, a.value, c, a.value === null ? 'nothing asked'
-      : `${a.met}/${a.eligible} capabilities proved`)),
+      : `${a.met}/${a.eligible} capabilities represented`)),
     ...t.engine ? [this.line('  the engine', t.engine.feature, c, `${engine.join(' and ')} · its ratchets `
       + `−${this.n(t.engine.cost)}`)] : [],
     this.line('  acceptance', t.acceptance.value, c, t.acceptance.instruments.map(i => `${i.id} `

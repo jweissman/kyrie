@@ -13,7 +13,7 @@ for i in $(seq 1 60); do
     case $f in
       web/bundles.generated.json|doc/handbook/*|test/fixtures/traces/*|test/fixtures/laboratory/*)
         git checkout --theirs "$f" && git add "$f" ;;
-      doc/architecture/open-register.md|doc/architecture/features.json|doc/architecture/*/current-sprint.md)
+      doc/architecture/open-register.md|doc/architecture/bugs.md|doc/architecture/features.json|doc/architecture/*/current-sprint.md)
         python3 "$here/resolve-rows.py" "$f" && git add "$f" ;;
       *) echo "STOP: $f"; exit 2 ;;
     esac

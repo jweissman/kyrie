@@ -9,6 +9,10 @@ for i in $(seq 1 80); do
   if [ -n "$files" ]; then
     for f in $files; do case $f in
       doc/architecture/open-register.md|doc/architecture/features.json|doc/architecture/register-kinds.json|test/timings.json) ;;
+      # The two registers (doc/architecture/registers.md): the buglist by row, a feature file's scenarios and the
+      # migration's ids unioned (resolve-register.py); the census taken and written again below, only ever falling.
+      doc/architecture/bugs.md|doc/features/*.feature|doc/architecture/registers-migration.json) ;;
+      doc/architecture/feature-census.json) git checkout --theirs "$f" && features=1 ;;
       doc/architecture/feature-map.md) git checkout --theirs "$f" ;;
       doc/architecture/feature-map.json) python3 "$L/feature-map-merge.py" || { git rebase --abort; exit 2; } ;;
       doc/architecture/mission-22/planning.json) python3 "$L/planning-merge.py" || { git rebase --abort; exit 2; } ;;
@@ -20,12 +24,13 @@ for i in $(seq 1 80); do
       doc/architecture/capability-audit.md) git checkout --theirs "$f" && handbook=1 ;;
       *) echo "STOP: $f"; git rebase --abort; exit 2 ;;
     esac; done
-    reg=$(echo "$files" | grep -E "open-register.md|features.json|register-kinds.json|test/timings.json")
+    reg=$(echo "$files" | grep -E "open-register.md|bugs.md|\.feature$|registers-migration.json|features.json|register-kinds.json|test/timings.json")
     [ -z "$reg" ] || python3 "$L/resolve-register.py" $reg || { git rebase --abort; exit 2; }
     bun scripts/feature-map.ts --write > /dev/null 2>&1
     [ -z "${regen:-}" ] || bun -e "import { AssetCatalog } from './src/cli/asset-catalog'; await AssetCatalog.write(process.cwd());"
-    git add doc/architecture web/bundles.generated.json doc/handbook test/timings.json test/small/spec-horizons.test.ts \
-      2> /dev/null; regen=
+    [ -z "${features:-}" ] || bun scripts/features.ts census --write > /dev/null 2>&1
+    git add doc/architecture doc/features web/bundles.generated.json doc/handbook test/timings.json \
+      test/small/spec-horizons.test.ts 2> /dev/null; regen=; features=
   fi
   GIT_EDITOR=true git rebase --continue > /dev/null 2>&1 || true
 done
@@ -43,6 +48,11 @@ fi
 if [ -n "${handbook:-}" ]; then
   bin/kyrie handbook > /dev/null 2>&1 && git add -A doc && { git diff --cached --quiet || git commit -q -m "The handbooks and capability audit written again after the rebase"; }
 fi
-d=$(grep -o "^| [A-Z0-9]*-[0-9]* |" doc/architecture/open-register.md | sort | uniq -d)
+# Rows filed in the record since the two registers (doc/architecture/registers.md) moved to them: the buglist, a
+# feature file, or the bankrupt batch (scripts/features/migrate.ts, re-runnable), committed on their own.
+bun scripts/features.ts migrate --apply > /dev/null 2>&1 && bun scripts/feature-map.ts --write > /dev/null 2>&1
+git add doc/architecture doc/features 2> /dev/null
+git diff --cached --quiet || git commit -q -m "The rows filed in the record since moved to the two registers (bun scripts/features.ts migrate --apply)"
+d=$(cat doc/architecture/open-register.md doc/architecture/bugs.md 2> /dev/null | grep -o "^| [A-Z0-9]*-[0-9]* |" | sort | uniq -d)
 [ -z "$d" ] || { echo "DUPLICATE ROWS: $d"; exit 3; }
 echo "rebased onto $(git rev-parse --short origin/main)"

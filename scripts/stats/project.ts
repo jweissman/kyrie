@@ -1,5 +1,6 @@
 import { execSync } from 'node:child_process';
-import { FeatureMap } from '../feature-map';
+import { Features } from '../features';
+import { FeatureCoverage } from '../features/coverage';
 import { PlanningInstruments } from '../planning-instruments';
 import { PlanningViews } from '../planning-views';
 import { RegisterKinds } from '../register-kinds';
@@ -16,7 +17,7 @@ export interface CountGroup { title: string; counts: Count[]; about?: string }
 export class ProjectStats {
   static readonly states = ['open', 'partly', 'unverified', 'other', 'deferred', 'closed', 'duplicate', 'reference'];
   static groups(): CountGroup[] {
-    const rows = RegisterTickets.rows(RegisterTickets.text()), live = rows.filter(r => this.live(r));
+    const rows = RegisterTickets.every(), live = rows.filter(r => this.live(r));
     return [
       Recorded.safely('the register by state', () => this.byState(rows), this.none('The register, by state')),
       Recorded.safely('the live rows by kind', () => this.byKind(live), this.none('Live rows, by kind')),
@@ -25,6 +26,7 @@ export class ProjectStats {
       Recorded.safely('the gate and the queue', () => this.gate(), this.none('The slice\'s gate and the active queue')),
       Recorded.safely('the past week', () => this.week(rows), this.none('The past week')),
       Recorded.safely('the feature map', () => this.features(), this.none('The feature map\'s aspects')),
+      Recorded.safely('the two registers', () => this.registers(live), this.none('The two registers')),
       Recorded.safely('the specs', () => this.specs(), this.none('Specs, by tier')),
       Recorded.safely('the corpus', () => this.corpus(), this.none('The corpus'))];
   }
@@ -35,8 +37,9 @@ export class ProjectStats {
   }
   static byKind(live: Row[]): CountGroup {
     const kinds = RegisterKinds.read();
-    return { title: `Live rows, ${live.length} by kind (register-kinds.json)`, counts: (['defect', 'requirement',
-      'direction'] as const).map(k => ({ label: k, value: live.filter(r => RegisterKinds.kind(r.id, kinds) === k).length })) };
+    return { title: `Live rows, ${live.length} by kind (a feature file's tag, else register-kinds.json)`, counts:
+      (['defect', 'requirement', 'direction'] as const).map(k => ({ label: k,
+        value: live.filter(r => (r.kind ?? RegisterKinds.kind(r.id, kinds)) === k).length })) };
   }
   static byPriority(live: Row[]): CountGroup {
     const counts = PlanningInstruments.pris.map(p => ({ label: p, value: live.filter(r => r.pri === p).length }));
@@ -54,7 +57,8 @@ export class ProjectStats {
     return out;
   }
   static byMilestone(live: Row[]): CountGroup {
-    const when = this.milestones(), by = PlanningInstruments.count(live, r => when.get(r.id) ?? 'none said');
+    const when = this.milestones(), by = PlanningInstruments.count(live, r => (r.wanted ? r.when?.split(/[,;(\s]/)[0]
+      : when.get(r.id)) || 'none said');
     const top = by.slice(0, 7), rest = by.slice(7).reduce((n, [, v]) => n + v, 0);
     return { title: 'Live rows, by milestone (the register\'s last column)', counts: [...top.map(([label, value]) =>
       ({ label, value })), ...rest ? [{ label: `${by.length - 7} others`, value: rest }] : []] };
@@ -83,17 +87,22 @@ export class ProjectStats {
       { label: 'closed', value: closed.length, note: `and ${filed.filter(r => !this.live(r)).length} filed and closed` }] };
   }
   static live(r: Row | undefined): boolean { return !!r && RegisterTickets.live.includes(r.state); }
-  // Each aspect's capabilities: met (every pin it names met), asked (a live row asks for it), unasked (pinned, no
-  // request), of all it has.
+  // Each aspect's capabilities, from the feature files (doc/architecture/registers.md): how many, and of them those
+  // with a representative; its met, wanted and failing scenarios, and its bugs.
   static features(): CountGroup {
-    const d = FeatureMap.data(), unasked = new Set(d.negative.unasked.map(u => u.id));
-    return { title: 'The feature map\'s aspects: capabilities met, asked for, pinned unasked', counts: d.aspects.map(a => {
-      const caps = a.sections.flatMap(s => s.capabilities);
-      const met = caps.filter(c => this.met(c.behaviours.flatMap(b => b.pins))).length;
-      const asked = caps.filter(c => c.asks.length || c.defects.live).length;
-      return { label: `${a.n} ${a.name}`, value: caps.length, note: `${met} met · ${asked} asked · `
-        + `${caps.filter(c => unasked.has(c.id)).length} unasked` };
-    }) };
+    const by = FeatureCoverage.aspects(Features.covered()), all = by.reduce((n, a) => n + a.capabilities, 0);
+    return { title: `The feature map's aspects: ${by.reduce((n, a) => n + a.represented, 0)} of ${all} capabilities `
+      + 'with a representative', counts: by.map(a => ({ label: `${a.n} ${a.name}`, value: a.capabilities,
+      note: FeatureCoverage.said(a) })) };
+  }
+  // The two registers: the buglist's live defects by priority, the feature files' wanted scenarios by kind.
+  static registers(live: Row[]): CountGroup {
+    const bugs = live.filter(r => !r.wanted), wanted = live.filter(r => r.wanted);
+    return { title: 'The two registers (doc/architecture/registers.md)', counts: [
+      { label: 'the buglist', value: bugs.length, note: PlanningInstruments.pris.map(p =>
+        `${p} ${bugs.filter(r => r.pri === p).length}`).join(' · ') },
+      { label: 'wanted scenarios', value: wanted.length, note: (['requirement', 'direction'] as const).map(k =>
+        `${wanted.filter(r => r.kind === k).length} ${k}s`).join(' · ') }] };
   }
   // The adventures: the folders the campaigns play (as bin/kyrie stats counts them, CorpusWorks.folders).
   static folders(): number {
@@ -114,7 +123,6 @@ export class ProjectStats {
     }
     return n;
   }
-  static met(pins: { state: string }[]): boolean { return pins.length > 0 && pins.every(p => p.state === 'met'); }
   static specs(): CountGroup {
     const specs = StatsCounts.specs();
     return { title: `Specs, ${specs.length} by tier`, counts: StatsCounts.tiers.map(name => ({ label: name,
