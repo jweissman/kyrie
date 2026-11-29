@@ -158,7 +158,8 @@
       "name": "Fist",
       "damage": "1d2",
       "type": "bludgeoning",
-      "natural": true
+      "natural": true,
+      "triggers": false
     },
     "ids": {
       "slain": "slain",
