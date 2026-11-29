@@ -19,8 +19,11 @@ export class MigrationManifest {
   static add(text: string, moves: Moved[], date: string, base = ''): string {
     const m = this.read(text);
     if (!moves.length) { return text.trim() ? text : this.said(m); }
+    // A run counts the ids it moves for the first time; one moved again (its record's copy the newer:
+    // MigrationReconcile) is where it went before, or where it goes now.
+    const fresh = moves.filter(x => !(x.id in m.moved));
     const [defects, wanted, bankrupt] = (['bugs', 'feature', 'bankrupt'] as const)
-      .map(to => moves.filter(x => x.to === to).length) as [number, number, number];
+      .map(to => fresh.filter(x => x.to === to).length) as [number, number, number];
     m.runs.push({ date, base, defects, wanted, bankrupt });
     for (const x of moves) {
       m.moved[x.id] = x.to === 'bugs' ? 'bugs' : x.to === 'bankrupt' ? 'bankrupt' : this.path(x);

@@ -10,6 +10,7 @@ import { RegisterTickets, type Row } from '../register-tickets';
 import { BugList } from './buglist';
 import { FeatureFiles } from './file';
 import { MigrationManifest } from './manifest';
+import { MigrationReconcile } from './reconcile';
 import { FeatureSeed } from './seed';
 import { RegisterText, type Block, type Cells } from './text';
 
@@ -85,6 +86,7 @@ export class FeatureMigration {
   }
   // Everything applied: the feature files, the buglist, the bankrupt batch, the record lifted, the manifest.
   static apply(moves: Moved[], today: string): { files: number; scenarios: number } {
+    MigrationReconcile.drop(this.root, MigrationReconcile.twice(this.root));
     const written = this.features(moves.filter(m => m.to === 'feature'));
     const bugs = moves.filter(m => m.to === 'bugs');
     if (bugs.length) { this.write(RegisterTickets.bugs, BugList.add(this.read(RegisterTickets.bugs), bugs)); }

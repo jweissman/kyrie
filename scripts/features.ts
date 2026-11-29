@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { FeatureCoverage, type Covered } from './features/coverage';
 import { FeatureFiles } from './features/file';
 import { FeatureMigration } from './features/migrate';
+import { MigrationReconcile } from './features/reconcile';
 import { FeatureRunner } from './features/run';
 import { RegisterTickets } from './register-tickets';
 
@@ -68,6 +69,8 @@ export class Features {
     const [bugs, wanted, out] = (['bugs', 'feature', 'bankrupt'] as const).map(to => moves.filter(m => m.to === to).length);
     console.log(`${moves.length} live rows in the record: ${bugs} to the buglist, ${wanted} to feature files, `
       + `${out} bankrupt`);
+    const twice = MigrationReconcile.twice(this.root);
+    if (twice.length) { console.log(`in the record and a register both, the record's copy kept: ${twice.join(', ')}`); }
     if (!apply) { return 0; }
     const { files, scenarios } = FeatureMigration.apply(moves, today);
     console.log(`applied: ${files} feature files made, ${scenarios} scenarios added`);
