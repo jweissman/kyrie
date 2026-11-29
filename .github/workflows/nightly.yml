@@ -196,6 +196,14 @@ jobs:
           mkdir -p .health-cache
           bun scripts/planning-instruments.ts health
           cp doc/architecture/health-history.jsonl .health-cache/history.jsonl
+      # M22-beta's exit conditions (BRIEF.md §11; scripts/health/exit.ts), read from tonight's readings beside the
+      # health meter's: the page written and given to the run's summary, a window as the meter is.
+      - name: M22-beta's exit conditions
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          bun scripts/planning-instruments.ts exit --write
+          cat doc/architecture/mission-22-beta/exit.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/cache/save@v4
         if: ${{ always() && steps.health.outcome == 'success' }}
         continue-on-error: true

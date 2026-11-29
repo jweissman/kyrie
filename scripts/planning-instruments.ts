@@ -11,7 +11,10 @@
 //   next:     a candidate active queue: the slice's P0/P1 defects not queued, densest feature first.
 //   health:   the project health score: the overall numbers, performance and the largest drivers (--full: the trees
 //             in full, the ratchets, gains and trend; --sources: the evidence), recorded unless --no-record.
-//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|health [--no-record] [--full | --sources]]
+//   exit:     M22-beta's exit conditions (BRIEF.md §11), each from the instruments that measure it, at its four
+//             levels (scripts/health/exit.ts; --write: doc/architecture/mission-22-beta/exit.md).
+//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|exit [--write]
+//     |health [--no-record] [--full | --sources]]
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -103,6 +106,7 @@ export class PlanningInstruments {
   static async run(args: string[]): Promise<number> {
     const view = args.find(a => !a.startsWith('--')) ?? 'defects';
     if (view === 'trend') { console.log(this.trend().join('\n')); return 0; }
+    if (view === 'exit') { return (await import('./health/exit')).MissionExit.run(args.includes('--write')); }
     if (view === 'health') {
       const { HealthReport } = await import('./health/report');
       // A person's reading unless the evidence is asked for (--sources), or the output is not a terminal (the nightly).
@@ -115,7 +119,7 @@ export class PlanningInstruments {
     const rows = this.placed();
     const out = view === 'defects' ? this.defects(rows) : view === 'atlas' ? this.atlas(rows)
       : view === 'roadmap' ? this.roadmap(rows) : view === 'next' ? this.next(rows) : undefined;
-    if (!out) { console.error(`no view ${view}: defects, atlas, roadmap, trend, next, health`); return 1; }
+    if (!out) { console.error(`no view ${view}: defects, atlas, roadmap, trend, next, exit, health`); return 1; }
     if (view === 'next') {
       const { HealthRead } = await import('./health/read'), { HealthReport } = await import('./health/report');
       const today = new Date().toISOString().slice(0, 10);
