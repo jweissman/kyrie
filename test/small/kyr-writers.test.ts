@@ -21,6 +21,22 @@ describe('the engine\'s writers of Kyr as text', () => {
     expect(found('`Relation ${name}(group).`; "Topic q with keeper \\"…\\""')).toBe(2);
     expect(found('"Rule out the rest", "the Place is open", `Item`')).toBe(0);
   });
+  // 29 November, the census made honest (OR-2560): read as the compiler reads the file, a declaration named in a
+  // comment is none, and the Kyr written beside a value for inspection (a value maker's `kyr`) is none; a name made in
+  // code before what follows it, and a fact a module begins with, are each one.
+  it('reads the file as the compiler does: not a comment, nor the Kyr beside a value', () => {
+    const found = (s: string) => KyrWriters.found(s);
+    expect(found('// `Topic q with p … once`, that other topics answer\nconst a = 1;')).toBe(0);
+    expect(found('ModuleSource.observe(o, `  Observe ${id} at ${p} when true ${q(t)}.`, made);')).toBe(0);
+    expect(found('const kyr = `  Passage ${id} ${q(name)} is road between ${a} and ${b}.`;')).toBe(0);
+    expect(found('ModuleSource.topic(t, [`  Topic ${id} with ${k} ${q(title)} when ${w} {`, \'  }\'], made);')).toBe(0);
+    expect(found('lines.push(`  Place ${id} ${q(name)} is room within ${t} at 1, 1.`, `  Initially Assert x(${id}).`);'))
+      .toBe(2);
+    expect(found('class C { static m(o: O, kyr: string) { return o; } static n() { return this.m(o, `  Observe a at b '
+      + 'when true "…".`); } }')).toBe(0);
+    expect(found('class C { static m(o: O, text: string) { return o; } static n() { return this.m(o, `  Observe a at b '
+      + 'when true "…".`); } }')).toBe(1);
+  });
   it('gains no writer, and no writer writes more', () => {
     expect(Object.entries(now.files).filter(([f, n]) => n > (kept.files[f] ?? 0))).toEqual([]);
     expect(now.templates).toBeLessThanOrEqual(kept.templates);

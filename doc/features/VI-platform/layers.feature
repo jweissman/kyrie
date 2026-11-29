@@ -549,7 +549,17 @@ Feature: Architecture and layers
       faith 2 and what its innkeeper tells of the country round 2 (town/settlement.kyrt's holy, seen, told and asked;
       the same proofs), 31 → 27 in 19 files. 29 Nov, lang-43-1129: a trader's house, its keeper and what they sell, of
       the chandler, the general stores and the country's shops 3 (town/settlement.kyrt's trader, each section declared
-      alone; the same proofs), 27 → 24 in 16 files. Left: region-borders.ts 5 (the borders' rumour and notice), deep-loosed.ts
-      4, region-weather.ts 2 (already declared as values: the census counts the Kyr written beside them for
-      inspection), then the ones
+      alone; the same proofs), 27 → 24 in 16 files. 29 Nov, lang-44-1129: the census made honest, its baseline raised
+      once, 24 → 79 in 24 files (66 in 22 with lang-34's borders and lang-37's loosed doors, on main): it reads each
+      file as the TypeScript compiler does, so a declaration named in a comment is none (put-questions.ts and
+      campaign-tick.ts wrote none), nor the Kyr written beside a value for inspection, a value maker's `kyr`
+      (tract-values.ts, region-weather.ts, the settlement writer's Observe and the borders' topics: never parsed in
+      play); and it counts a name made in code before what follows it (`Place ${id} ${q(name)} is room`: the
+      reference town's places and people, the gates' places, a stand of growth, a den, the deep's carried goods,
+      cache and gift, which OR-2155's closing had not seen) and a fact a module begins with (`Initially Assert
+      ${z}_across(`). Left (on main): reference-settlement.ts 18, settlement-writer.ts 5, region-gates.ts,
+      region-growth.ts, region-works.ts and region-writer.ts 4 each, deep-carried.ts, region-quarters.ts,
+      region-stock.ts and stock-openings.ts 3 each, region-market.ts, region-zones.ts and town-natures.ts 2 each, and
+      ones (deep-cache, deep-order, memorial, origins, region-shops, region-threads, renewal, town-matters,
+      town-standing)
     When: M22-beta, Instruments
