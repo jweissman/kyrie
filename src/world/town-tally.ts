@@ -2,6 +2,7 @@ import text from '../../data/generation/town/notice.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { Draw } from './land/draw';
 import type { DeepLayout, DeepLevel, DeepRoom } from './deep/deep-layout';
+import { TownReturn } from './town-return';
 
 // The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups;
 // doc/design/direction-2026-11-29-anchors.md;
@@ -12,7 +13,7 @@ import type { DeepLayout, DeepLevel, DeepRoom } from './deep/deep-layout';
 // rooms and bands, each job a level on from the last and paying as the economy feels it. When the drawn jobs are
 // done, the standing bounty stays: the board is never empty.
 export type TallyKind = 'lamp' | 'mark' | 'slay' | 'lost';
-export interface TallyBand { id: string; name: string; room: string; level: number; rank: number }
+export interface TallyBand { id: string; name: string; room: string; level: number; rank: number; species?: string }
 export interface TallyJob { id: string; kind: TallyKind | 'warden'; level: number; tier: number; pay: number;
   room: string; band?: TallyBand; lost?: string }
 export interface TallyTown {
@@ -24,6 +25,9 @@ export interface TallyTown {
   ledge: string; layout: DeepLayout; bands: TallyBand[];
   // Tally-hands' names for the lost, drawn apart from the country's people: one for each job of the kind.
   lost: string[];
+  // The second expedition's people (TownReturn): the overdue delver's name, the Company's hand's (she), the town's
+  // people and the hand's calling.
+  overdue?: { lost: string; hand: string; folk: string; calling: string; undead?: (species: string) => boolean };
 }
 export class TownTally {
   static readonly template = KyrTemplates.parse(text);
@@ -50,7 +54,10 @@ export class TownTally {
       if (!m || /_device\d*$/.test(m[1]!) || / Device /.test(line) || / Peaceable\./.test(line)) { continue; }
       const at = level.get(m[3]!) ?? (/_below_hoard$/.test(m[3]!) ? layout.levels.length - 1 : undefined);
       const rank = Number(/ Level (\d+)\./.exec(line)?.[1] ?? 1) * 10 + Number(/ Numbers (\d+)\./.exec(line)?.[1] ?? 1);
-      if (at !== undefined) { out.push({ id: m[1]!, name: m[2]!, room: m[3]!, level: at, rank }); }
+      const species = / Species ([\w/]+)\./.exec(line)?.[1];
+      if (at !== undefined) {
+        out.push({ id: m[1]!, name: m[2]!, room: m[3]!, level: at, rank, ...species ? { species } : {} });
+      }
     }
     return out;
   }
@@ -120,10 +127,12 @@ export class TownTally {
           : `'Nobody of ours has chalked anything below ${l.name},' says ${at.keeperName}.` })),
       ...this.put(shared, 'company', { priestname: at.priestName }),
       ...this.put(shared, 'duty', { room: duty.id, roomname: duty.name, levelname: second.name }),
-      ...this.put(shared, 'bounty', {}), ...at.wooded ? this.put(shared, 'aim', {}) : [],
+      ...this.put(shared, 'bounty', {}),
       ...at.bands.flatMap(b => this.put(shared, 'band', { b: b.id,
         fee: String(this.fees[Math.min(b.level, this.fees.length - 1)]) })),
-      ...jobs.flatMap((j, i) => this.posted(shared, j, jobs[i - 1], this.said(at, j, { co, levels, rooms })))];
+      ...jobs.flatMap((j, i) => this.posted(shared, j, jobs[i - 1], this.said(at, j, { co, levels, rooms }))),
+      ...at.overdue ? TownReturn.lines({ ...at, co, overdue: at.overdue.lost, hand: at.overdue.hand,
+        folk: at.overdue.folk, calling: at.overdue.calling, undead: at.overdue.undead }) : []];
   }
   // A job's lines: what it is and who pays it, when it is chalked (the first at once, each other once the one before is
   // paid), and what its kind asks done.
@@ -132,7 +141,8 @@ export class TownTally {
     // A job's station: heroic where it fights or goes deep, menial where it is a servant's errand (OR-3949).
     const station = j.kind === 'lamp' ? 'menial' : j.kind === 'lost' ? undefined : 'heroic';
     return [...this.put(shared, 'job', said), ...station ? this.put(shared, station, { j: j.id }) : [],
-      ...shared.wooded ? this.put(shared, 'lead', { j: j.id, room: j.room }) : [],
+      ...shared.wooded ? [...this.put(shared, 'lead', { j: j.id, room: j.room }), ...this.put(shared, 'aim', { j: j.id })]
+        : [],
       ...prev ? this.put(shared, 'next', { j: j.id, prev: prev.id }) : this.put(shared, 'first', { j: j.id }),
       ...this.put(shared, j.kind === 'warden' ? 'slay' : j.kind, { j: j.id, room: j.room, band: j.band?.id ?? '',
         lostname: j.lost ?? '' })];

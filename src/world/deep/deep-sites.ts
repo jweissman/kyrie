@@ -31,6 +31,10 @@ import { RegionKey } from '../region-key';
 // and found as the makers' other works are (Histories, RegionSites); the rumours of it are its own.
 export class DeepSites {
   // A kind of creature's defenses, as the catalog has them, or none for a kind it does not know (WoodsCounsel).
+  // Whether a kind of creature is of the dead, as the catalog has it (the second expedition's blessing: TownReturn).
+  static undead(species: string): boolean {
+    try { return (Canon.creature(species) as { type?: string }).type === 'undead'; } catch { return false; }
+  }
   static defenses(species: string): Defense[] {
     try { return (Canon.creature(species) as { defenses?: Defense[] }).defenses ?? []; } catch { return []; }
   }

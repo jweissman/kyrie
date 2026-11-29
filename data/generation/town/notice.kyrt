@@ -136,7 +136,7 @@
   Topic {j}_unfit with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and {t}_ranked(actor, {j}) and not {t}_fits(actor, {j}) and not {t}_co_shirked(actor) {
     Says "{unfit}".
   }
-  Objective {j}_aim when {t}_taken({j}) and not {t}_done({j}) toward {room} "{aim}".
+    Objective {j}_aim when {t}_taken({j}) and not {t}_done({j}) toward {room} "{aim}".
   Objective {j}_owed when {t}_taken({j}) and {t}_done({j}) and not {t}_paid({j}) toward {keeper} "{owed}".
   Topic {j}_claim with {keeper} "{told}" when {t}_taken({j}) and {t}_done({j}) and not {t}_paid({j}) once {
     Says "{paid}".
@@ -145,7 +145,10 @@
 --- aim
   // Once the company has had work of the board, a job newly chalked that it may take is an aim toward the keeper: what
   // to do next, between one job paid and the next taken.
-  Objective {t}_work_aim when {t}_heard(party) and {t}_posted(?j) and not {t}_taken(?j) and {t}_may(party, ?j) and not {t}_co_shirked(party) toward {keeper} "Ask {{keeper}} what work is chalked on the board.".
+  // One for each job, by its name, so that asking for that job is the aim's step and its row in the keeper's talk is
+  // gold (a job unnamed, "posted(?j)", had read as already taken while any job was, and the gold had gone to the
+  // bounty's claim: the owner, 29 November, night).
+  Objective {j}_work_aim when {t}_heard(party) and {t}_posted({j}) and not {t}_taken({j}) and {t}_may(party, {j}) and not {t}_co_shirked(party) toward {keeper} "Ask {{keeper}} what work is chalked on the board.".
 --- lead
   // What the job is leads where it is: told it, the company knows where to go, and the talk leads with the asking.
   // Written where the board is the town's only work (the reference game's); where the troubles' notice is nailed up,
@@ -189,4 +192,107 @@
     Found by searching {room} "Your hand closes on a stick in the dust.".
   }
   Item {j}_stick "{lostname}'s tally-stick" is {j}_stick_kind at {room} hidden until {j}_found.
-  Rule {j}_held when holding(party, {j}_stick_kind) and {t}_taken({j}) and not {t}_done({j}) { Assert {t}_done({j}). }
+  // Held by the company (carries: this very stick, so that the aim reads it hidden in the dust, to be searched for).
+  Rule {j}_held when carries(party, {j}_stick) and {t}_taken({j}) and not {t}_done({j}) { Assert {t}_done({j}). }
+// ---- The second expedition: the first return from the deep met, and the second set (the groups return… below).
+// A Kyr template (see src/world/kyr-template.ts), written for every town with a tally-board and a deep of two levels or
+// more by src/world/town-return.ts (the owner's focus strike, 29 November, late night: "make the second expedition
+// categorically different from the first"). The first descent is counted as the world keeps it (a trip is the company
+// gone down into a level and come up again to the town), and the keeper of the board, who hears whatever comes out of
+// the deep first, meets the company on its first return by name and by what it did below: a band it put down, or the
+// room it reached. Then the second expedition's matter: one of the Company's own, {lostname}, went down past the first
+// level with a party and is not up, and the Company stands the company one of two things to go after him, its hand
+// {handname} or the shrine-keeper's blessing against the dead, never both. The way down already walked is chalked on the
+// board from then on, so that the company goes down to it in one act, leg by leg, as long and as dangerous as the walk.
+// {t} the town's id; {keeper}, {keepername} and {house}, who keeps the board and where; {priest}, {priestname}; {co};
+// {fromroom} the first level's room the way down goes on from, {fromname}; {stair} the way down to the second level,
+// {foot} the room it comes down into, {footname}; {farname} the second level's far room; {lost} and {lostname} the
+// overdue delver; {hand} and {handname} the Company's hand, {handcalling} her calling, {folk} the town's people.
+--- returnbase
+  // A trip: down into a level of the deep, and up again into the town (the green or the board's house).
+  Measure {t}_trips(group). Relation {t}_below(group).
+  Rule {t}_went_down when at(party, ?p) and deepLevelOf(?p, ?l) and not {t}_below(party) { Assert {t}_below(party). }
+  Rule {t}_came_up when {t}_below(party) and (at(party, {t}_green) or at(party, {house})) { Retract {t}_below(party). Increase {t}_trips(party) by 1. }
+  // The first return met (hail), the matter set (stake), the one thing the Company stands (kit), and the rescue (saved).
+  Relation {t}_hail(group). Relation {t}_stake(group). Relation {t}_kit(group). Relation {t}_kit_hand(group).
+  Relation {t}_blessed(group). Relation {t}_found(group). Relation {t}_saved(group). Relation {t}_dead(group). Relation {t}_fetched(group). Relation {t}_let_by(group). Relation {t}_stood(group).
+  Measure {t}_stake_by(group). Measure {t}_saved_at(group). Measure {t}_bless_trip(group).
+  // The board, a thing in the house: the way down the company walked chalked on it, room by room, once it has come back
+  // up from {fromname}. Chalked, it makes that room sure (data/rules/passages.kyr's secured): gone down to from the
+  // town in one act, by the same legs and the same time (Descents).
+  Thing {t}_board "the tally-board" at {house} {
+    State bare "The tally-board hangs by the door, chalked with the Company's work.".
+    State charted "The tally-board hangs by the door. Your way down to {fromname} is chalked on it, room by room.".
+  }
+  Initially Assert securedBy({t}_board, {fromroom}). Initially Assert secureWhen({t}_board, charted).
+  // Who went down and is not up: {lostname}, at the foot of {stair}, his leg broken.
+  Person {lost} "{lostname}" at {foot} { Role "delver". Ancestry {folk}. Calling warrior. Level 2. Peaceable. Pronouns he. Uses go. Plans 14 steps. }
+  Initially Assert hobbled({lost}). Initially Assert acceptsEscort({lost}, party). Initially Set hire({lost}) to 0.
+  Pursuit {lost}_close for {lost} "staying close to you" priority 30 when following({lost}, party) seeks together({lost}, party).
+  // The Company's hand, at the fire: hired, she asks more than a first return pays.
+  Person {hand} "{handname}" at {house} { Role "tally-hand of {co}". Ancestry {folk}. Calling {handcalling}. Peaceable. Pronouns she. }
+  Initially Set hire({hand}) to 20.
+--- returnhail
+  // Met, the way walked is chalked on the board (after the meeting, in the same pass), said by the board itself: the
+  // meeting is the turn's one speech.
+  Rule {t}_charted when {t}_hail(party) and been(party, {fromroom}) and at(party, {house}) and not state({t}_board, charted) { Assert state({t}_board, charted). }
+  // The matter, once the company has been met: where {lostname} is, and what the Company stands.
+  Rule {t}_stake_set when {t}_hail(party) and not {t}_stake(party) { Assert {t}_stake(party). Set {t}_stake_by(party) to watch(clock) + 432. Increase standingWith({keeper}, party) by 1. }
+  Topic {t}_stands with {keeper} "Ask {{keeper}} what the Company will stand you" when {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
+    Says "'One of two,' says {{keeper}}. '{handname} to go down with you, or {priestname}'s blessing against the dead.'".
+    On discuss { Assert {t}_stood(actor). }
+  }
+  // Asked once the keeper has said what the Company stands, so that the two are what the answer opens.
+  Topic {t}_take_hand with {keeper} "Ask {{keeper}} to send {{hand}} down with you" when {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
+    Says "'{handname} goes with you, on the Company,' says {{keeper}}.".
+    On discuss { Assert {t}_kit(actor). Assert {t}_kit_hand(actor). Set hire({hand}) to 0. Assert willing({hand}, actor). }
+  }
+  Topic {t}_bless with {priest} "Ask {{priest}} to bless you against the dead" when {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
+    Says "{{priest}} marks your brow with ash from the lamp. 'The dead will know it until you are up again.'".
+    On discuss { Assert {t}_kit(actor). Assert {t}_blessed(actor). Set {t}_bless_trip(actor) to {t}_trips(actor). }
+  }
+  // The one not taken, closed, and said so where it is asked.
+  Topic {t}_bless_spent with {priest} "Ask {{priest}} to bless you against the dead" when {t}_kit_hand(actor) once {
+    Says "'The Company spent its offering on {handname},' says {{priest}}.".
+  }
+  Topic {t}_hand_spent with {hand} "Ask {{hand}} to come down with you" when {t}_blessed(actor) and not willing({hand}, actor) once {
+    Says "'The Company spent its offering at the shrine,' says {{hand}}. 'Twenty coin, then.'".
+    On discuss { Assert willing({hand}, actor). }
+  }
+  // Blessed, the dead let the company by until it is up again.
+  Rule {t}_spared when {t}_blessed(party) and {t}_dead(?g) and not tolerates(?g, party) { Assert tolerates(?g, party). }
+  Rule {t}_unblessed when {t}_blessed(party) and {t}_trips(party) > {t}_bless_trip(party) { Retract {t}_blessed(party). }
+  Rule {t}_unspared when not {t}_blessed(party) and {t}_kit(party) and not {t}_kit_hand(party) and {t}_dead(?g) and tolerates(?g, party) { Retract tolerates(?g, party). }
+  // Found, at the foot of the stair; and his time.
+  Objective {t}_stake_aim when {t}_stake(party) and not {t}_found(party) and not {t}_saved(party) and not {t}_fetched(party) and not following({lost}, party) toward {foot} "Find {lostname}, at the foot of {stair}.".
+  Objective {t}_stake_lift when {t}_found(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) toward {lost} "Get {lostname} up, and bring him out.".
+  Objective {t}_stake_home when following({lost}, party) and not {t}_saved(party) toward {house} "Bring {lostname} up to {keepername}'s.".
+  Rule {t}_found_him when together(party, {lost}) and able({lost}) and not {t}_found(party) says "'Here,' says {lostname}, from a niche in the wall. 'My leg is broken. The others went on to {farname}.'" { Assert {t}_found(party). }
+  // Left past his time, another party of the Company brings him up: the matter is theirs, and so is his thanks.
+  Rule {t}_too_late when {t}_stake(party) and watch(clock) >= {t}_stake_by(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) { Assert {t}_fetched(party). Retract acceptsEscort({lost}, party). Assert at({lost}, {house}). }
+  Topic {t}_fetched_ask with {keeper} "Ask {{keeper}} after {{lost}}" when {t}_fetched(actor) once {
+    Says "'Another party of ours brought {lostname} up,' says {{keeper}}.".
+  }
+  // Brought up: the Company pays, records the deed, and {lostname} owes the company his life.
+  Rule {t}_saved_home when following({lost}, party) and at(party, {house}) and not {t}_saved(party) says "'{lostname}!' says {{keeper}}, and counts twenty coin out of the Company's box." {
+    Assert {t}_saved(party). Retract following({lost}, party). Retract acceptsEscort({lost}, party).
+    Increase quantity(party, gold) by 20. Increase deedsFor(party, {t}_co) by 2. Increase standingWith({keeper}, party) by 2.
+    Set standingWith({lost}, party) to 6. Set {t}_saved_at(party) to watch(clock). }
+  Rule {t}_mended when {t}_saved(party) and hobbled({lost}) and watch(clock) >= {t}_saved_at(party) + 144 { Retract hobbled({lost}). Assert willing({lost}, party). }
+  Topic {t}_owed with {lost} "Ask {{lost}} about {farname}" when {t}_saved(actor) once {
+    Says "'The others went on to {farname}, and did not come back,' says {lostname}. 'When my leg mends, I go down with you, for nothing.'".
+  }
+// The first return met, by name and by deed: the strongest band of the first level the company put down, else where it
+// reached. Each guarded by the one before it, in order, so that one is said.
+--- returndeed
+  Rule {t}_hail_{b} heard at {house} when at(party, {house}) and {t}_trips(party) >= 1 and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname} in {roomname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" { Assert {t}_hail(party). }
+--- returnreached
+  Rule {t}_hail_reached heard at {house} when at(party, {house}) and {t}_trips(party) >= 1 and {t}_deepest(party) >= 1 and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, back up from {firstname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" { Assert {t}_hail(party). }
+--- returndead
+  Initially Assert {t}_dead({b}).
+  Rule {t}_spares_{b} when {t}_blessed(party) and at(party, {room}) and at({b}, {room}) and able({b}) and not {t}_let_by({b}) says "{bandup} turn from the ash on your brow, and let you by." { Assert {t}_let_by({b}). }
+--- returnfoot
+  // Whoever is at the foot of the stair lets him be; and the dead there let the blessed by as he is found, said as one.
+  Initially Assert tolerates({b}, {lost}).
+--- returnfootdead
+  Rule {t}_found_by_{b} when {t}_blessed(party) and together(party, {lost}) and at({b}, {foot}) and able({b}) and not {t}_found(party) says "{bandup} turn from the ash on your brow. 'Here,' says {lostname}, from a niche in the wall. 'My leg is broken.'" { Assert {t}_found(party). Assert {t}_let_by({b}). }

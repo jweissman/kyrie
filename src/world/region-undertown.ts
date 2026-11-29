@@ -200,11 +200,16 @@ export class RegionUndertown {
     at: { site: Site; deep: string[]; purpose: DeepPurpose; wooded: boolean }): string[] {
     const t = s.id, key = `${RegionKey.of(region)}:${t}:tally`, { layout } = DeepSites.laid(region, at.site, at);
     const lost = this.named(`${key}:lost`, StoryPeople.country(region));
+    const party = this.named(`${key}:overdue`, [...StoryPeople.country(region), lost.handhe, lost.handshe]);
+    // (Human, as the names drawn for them are.)
+    const folk = 'human';
     return TownTally.lines({ t, town: s.name, key, site: at.site.name, wooded: at.wooded, keeper: `${t}_innkeeper`,
       keeperName: s.innkeeper, house: at.wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper'),
       priest: `${t}_priest`, priestName: s.priest, merchant: `${t}_merchant`, merchantName: s.merchant,
       ledge: at.site.id, layout, bands: TownTally.bands(ModuleSource.text(at.deep), layout),
-      lost: new Draw(`${key}:lostas`).chance(0.5) ? [lost.handshe, lost.handhe] : [lost.handhe, lost.handshe] });
+      lost: new Draw(`${key}:lostas`).chance(0.5) ? [lost.handshe, lost.handhe] : [lost.handhe, lost.handshe],
+      overdue: { lost: party.handhe, hand: party.handshe, folk, calling: RegionRecruits.fighting(folk),
+        undead: DeepSites.undead.bind(DeepSites) } });
   }
   // The way down from the vault under the town, past its keeper (the undertown's own: see catacombs).
   // Its Kyr is the author's (data/generation/town/vault.kyrt; OR-2560).

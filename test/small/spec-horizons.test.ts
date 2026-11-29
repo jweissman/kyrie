@@ -44,7 +44,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // (axe-1129).
 // 251 → 252: the tally-board and its Company (anchors-1129), on the bonds, services and belongings.
 // 252 → 253: the page and the terminal draw one question (maturity-1129, TB-09), on the kernel.
-const kept = { horizon: 253, rules: 89 };
+// 253 → 254: the second expedition set by the first return (expedition2-1129), on the same and the people.
+const kept = { horizon: 254, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

@@ -35,7 +35,9 @@ describe('the reference game\'s settlement', () => {
     // (Its road's travellers are the road's, s1_s4_way_t: not the town's.)
     const own = people.filter(p => !new RegExp(`^${t}_(wood_|ud|s\\d+_way)`).test(p));
     // And Morwen Ashlock at the fire, who deals Fog (the arcana's first table: OR-2582).
-    expect(own.sort()).toEqual([`${t}_innkeeper`, `${t}_merchant`, `${t}_morwen`, `${t}_priest`, `${t}_traveller`]);
+    // And the Company's hand at the fire, and the delver overdue below (the second expedition: TownReturn).
+    expect(own.sort()).toEqual([`${t}_cohand`, `${t}_innkeeper`, `${t}_merchant`, `${t}_morwen`, `${t}_overdue`,
+      `${t}_priest`, `${t}_traveller`]);
     const places = [...text.matchAll(new RegExp(`^\\s*Place (${t}_\\w+) .* is room within ${t} `, 'gm'))].map(m => m[1]!);
     expect(places.sort()).toEqual([`${t}_green`, `${t}_room`, `${t}_shop`, `${t}_shrine`, `${t}_taproom`, `${t}_ud`].sort());
     // No chandlery, general store, Hall or hill, notice of troubles, nor a letter sent up.
