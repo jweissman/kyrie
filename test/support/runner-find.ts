@@ -35,8 +35,10 @@ export class RunnerFind {
       // Or under their Trade (the engine's question, OR-1451: what is had of them for coin).
       const trading = all(turned).some(x => x.does === 'focus:trade:on')
         ? await r.ask(JSON.stringify({ act: 'focus:trade:on' })) : undefined;
-      const sold = trading && !('error' in trading) ? all(trading).find(x => label.test(x.label)) : undefined;
-      if (trading && !('error' in trading) && sold) { return { said: trading, o: sold }; }
+      // A long counter a page at a time (TradeQuestion, OR-2551).
+      const sold = trading && !('error' in trading) ? await TalkWay.paged(r, trading, x => label.test(x.label))
+        : undefined;
+      if (sold) { return sold; }
     }
     // A journey folded out of the rest, through the journeys' lens (CL-33), or what is done with a thing carried,
     // through the pack (CL-67), as the turn still stands.

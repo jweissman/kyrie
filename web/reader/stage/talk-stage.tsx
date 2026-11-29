@@ -12,10 +12,10 @@ import { Act, type Draw } from './act';
 import { Stage } from './stage';
 import { Moments } from './moments';
 import { Told } from './told';
-import type { Ware } from '../../../src/frame/wares';
 import { TalkFocus } from '../../../src/ui/talk-focus';
 import { MenuTree } from '../../../src/frame/menu-tree';
 import { TalkQuestion, type TalkAsked } from '../../../src/frame/talk-question';
+import { TradeQuestion } from '../../../src/frame/trade-question';
 import { AimNear } from '../aim-near';
 import { Guidance } from '../guidance';
 import { Pip } from './pip';
@@ -61,7 +61,7 @@ export class TalkStage {
     const drawn = (c: Choice) => q.marks[c.id] ?? [], row = (id: string) => q.rows.find(r => r.id === id);
     // Asking them to go on, where their turn left more to say (SpeechOwed), is the first row, before any answer.
     const o = q.owed ? 1 : 0, opened = new Set(q.opened), a = o + q.answers.length, trade = row(TalkQuestion.trade);
-    const more = row(TalkQuestion.more);
+    const more = row(q.trading ? TradeQuestion.more : TalkQuestion.more);
     const back = row(TalkQuestion.back);
     // Four acts in view (the owner's ruling 2): taking your leave always, and in the three rows before it any answer
     // owed, then what can be said and Trade, a page at a time; each row's key is its place, 1 to 4.
@@ -103,7 +103,7 @@ export class TalkStage {
               {/* The page turned last, below the acts, which run 1 to 4 without a gap (M22's review: 1, 2, 3, the
                   pager, 4). */}
               {/* Marked by the fold of what it turns to (AT-07 §5 step 3): Trade's services, and the topics not in view. */}
-              {!q.trading && more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
+              {more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
                 onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
                 label={more.label} aside={more.note} /></li>}
               {/* What a considered row says, in its reserved line at the foot (OR-2557). */}
@@ -267,49 +267,36 @@ export class TalkStage {
     );
   }
   // What is had of someone for coin or work, apart from what is said (the owner, 16 November: the trade page in the menu's
-  // own rows, never a table, a list that unfolds or an act that is two; 17 November: a long counter is the one narrow
-  // exception to the four, a list that scrolls in the menu's place, not pages): what they will buy of what the company
-  // carries, what is on their counter (a thing for each of the company that could take it is a row for each), their
-  // services; the purse said once above, and what they buy in a line; Back, by the leave, returns to the conversation.
+  // own rows, never a table, a list that unfolds or an act that is two): the engine's trade question (TradeQuestion,
+  // OR-2551), a page of it at a time, every row in its order and each price its row's own (Choice.priced): what they
+  // will buy of what the company carries, what they would and cannot pay for (shut), what is on their counter (a
+  // thing for each of the company that could take it a row for each), their services; the purse said once above, and
+  // what they buy in a line; More… and Back, by the leave, are drawn at the foot.
   static Trading({ app, q, draw }: { app: ReaderApp; q: TalkAsked; draw: Draw }) {
-    const coin = app.state.frame!.screen.purse.coin, { sales, services: rest, wares, buys, short } = q;
-    const who = app.state.frame!.screen.trade.find(c => c.id === q.talk.subject.id)?.name ?? '';
-    // Each row drawn with its key, its place on the page (1 to 4).
-    const rows: ((n: number) => ReactNode)[] = [
-      ...sales.map(c => (n: number) => <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} />),
-      // What they would buy and cannot pay for now: shut, and why (see TradeModel.short).
-      ...short.map(x => () => <li key={`short:${x.name}`}><ChoiceRow.Button shut data={{ action: 'unbought' }} onClick={TalkStage.nothing}
-        label={Typography.curl(`Sell ${x.name.charAt(0).toLowerCase()}${x.name.slice(1)}`)}
-        aside={Typography.curl(`${Words.short(who)} has not the coin for it today (${x.pays})`)} /></li>),
-      ...wares.flatMap(w => TalkStage.wareRows(w, coin, draw)),
-      ...rest.map(c => (n: number) => <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} />)];
+    const coin = app.state.frame!.screen.purse.coin, { buys } = q;
+    const rows = q.rows.filter(c => c.id !== TalkQuestion.back && c.id !== TradeQuestion.more);
     return <section className="trading" aria-label="Trade">
       <p className="label">{`You have ${coin} ${app.state.frame!.screen.purse.currency ?? 'coin'}`}</p>
       {buys.length > 0 && <p className="buys">Buys {buys.slice(0, 4).map(b => `${b.name.toLowerCase()} (${b.price})`)
         .join(', ')}{buys.length > 4 ? ', and more' : ''}.</p>}
-      <ol className={`replies trade-list${rows.length > 4 ? ' scrolls' : ''}`} data-list>
-        {rows.map((row, i) => row(i + 1))}</ol>
+      <ol className="replies trade-list" data-list>
+        {rows.map((c, i) => TalkStage.traded(c, i + 1, draw))}</ol>
     </section>;
   }
   private static nothing(): void { /* a shut row does nothing */ }
-  // One thing for sale, as rows: a row where it can be bought, one for each of the company that could take it where it is
-  // bought for one of them, a shut one where it cannot be (and why).
-  private static wareRows(w: Ware, coin: number, draw: Draw): ((n: number) => ReactNode)[] {
-    const name = Typography.curl(Words.upper(w.name));
-    const price = `${w.price} coin · ${w.stock > 0 ? `${w.stock} left` : 'none left'}`;
-    if (!w.buy) {
-      return [() => <li key={w.name}><ChoiceRow.Button shut data={{ action: 'unbought' }} onClick={TalkStage.nothing} label={name}
-        aside={price} /></li>];
+  // One row of the trade: a ware with its price and how many are left (quiet beyond the purse), a shut row with why,
+  // a sale or a service as what is said is drawn.
+  private static traded(c: Choice, n: number, draw: Draw): ReactNode {
+    const p = c.priced, label = Typography.curl(c.label);
+    const ware = p?.left !== undefined ? `${p.coin} coin · ${p.left > 0 ? `${p.left} left` : 'none left'}` : undefined;
+    if (c.disabled && !c.command && !p?.dear) {
+      return <li key={c.id}><ChoiceRow.Button shut data={{ action: 'unbought' }} onClick={TalkStage.nothing}
+        label={label} aside={ware ?? Typography.curl(`${c.disabled}${p ? ` (${p.coin})` : ''}`)} /></li>;
     }
-    const bought = w.buy.children?.length ? w.buy.children : [w.buy];
-    return bought.map(k => (n: number) => {
-      const versus = / · ((?:better|worse|as good) (?:than|as) your .+)$/.exec(k.label)?.[1];
-      // Beyond the purse, it is quieter and says nothing more: what the company has is said once, above.
-      const dear = /^It costs \d+ coin, and you have \d+\.$/.test(k.disabled ?? '');
-      const who = w.buy!.children?.length ? ` ${Typography.curl(k.label)}` : '';
-      return <li key={k.id}><ChoiceRow.Act choice={k} draw={draw} quiet={dear} number={n}
-        label={<>{name}{who}</>} aside={versus ? `${price} · ${versus}` : price} /></li>;
-    });
+    if (!ware) { return <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} />; }
+    // Beyond the purse, it is quieter and says nothing more: what the company has is said once, above.
+    return <li key={c.id}><ChoiceRow.Act choice={c} draw={draw} quiet={!!p?.dear} number={n} label={label}
+      aside={p?.versus ? `${ware} · ${p.versus}` : ware} /></li>;
   }
   // A question already put stays to be put again, quieter, and says so; one the last answer opened is marked new.
   // What pays the company is marked green, as the likeness that has something for it is (see Owed), and said so to a

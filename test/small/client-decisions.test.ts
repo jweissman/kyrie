@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { ClientDecisions, type Counts } from '../../scripts/client-decisions';
+
+// What a client decides that the engine's question should say (AGENTS.md: one projection; the engine owns the
+// question): every place a file of web/ pages, prices or composes for itself what the engine's rows should carry is a
+// separation finding, and each is burnt down by moving the decision into the engine's question (OR-2551, the trade's
+// pages and prices: none left). Each kind's count in each file may only fall, and a fall is written back (`bun
+// scripts/client-decisions.ts --write`) so that the count holds the gain; a kind at nothing stays there.
+describe('what a client decides for itself', () => {
+  const kept = (JSON.parse(readFileSync(ClientDecisions.file, 'utf8')) as { kinds: Counts }).kinds;
+  const now = ClientDecisions.count();
+  const each = (c: Counts) => Object.entries(c).flatMap(([k, files]) => Object.entries(files).map(([f, n]) =>
+    ({ at: `${k} ${f}`, n })));
+  it('gains none', () => {
+    const was = new Map(each(kept).map(x => [x.at, x.n]));
+    expect(each(now).filter(x => x.n > (was.get(x.at) ?? 0)).map(x => `${x.at}: ${x.n} (was ${was.get(x.at) ?? 0})`))
+      .toEqual([]);
+  });
+  it('keeps no count above what is decided, where decisions fell', () => {
+    const is = new Map(each(now).map(x => [x.at, x.n]));
+    expect(each(kept).filter(x => (is.get(x.at) ?? 0) < x.n).map(x => x.at)).toEqual([]);
+  });
+  it('holds every kind it counts', () => {
+    expect(Object.keys(kept).sort()).toEqual(Object.keys(ClientDecisions.kinds).sort());
+  });
+  it('no web/ file pages a trade, matches its wares or reads a price from words (OR-2551)', () => {
+    expect(ClientDecisions.total(now, 'trade')).toBe(0);
+  });
+});

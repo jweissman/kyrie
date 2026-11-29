@@ -8,6 +8,7 @@ import { Fold, type Leaf } from '../presentation/fold';
 import { Attest } from '../presentation/attest';
 import type { Focus, Conversation } from '../session/focus';
 import { Wares, type Ware } from './wares';
+import { TradeQuestion } from './trade-question';
 import { Paging } from './paging';
 import type { TalkLine } from './talk-lines';
 import type { Menu } from './menu-model';
@@ -38,7 +39,9 @@ export interface TalkAsked {
   // would buy and cannot pay for, and what they buy.
   sales: Choice[]; services: Choice[]; wares: Ware[]; short: NonNullable<Counter['short']>; buys: Counter['buys'];
   // Every row of the question as drawn, each with its command: Trade (focus:trade:on), the next page
-  // (focus:page:<n>), Back from trading (focus:trade:off) and the leave (take_leave, or focus:place) among them.
+  // (focus:page:<n>), Back from trading (focus:trade:off) and the leave (take_leave, or focus:place) among them;
+  // trading, a page of the trade (TradeQuestion, OR-2551), each row's price its own, More… and Back. page: the
+  // talk's page, or trading, the trade's.
   rows: Choice[]; marks: Record<string, Leaf[]>;
   // Each row's intent, title and why, by its id (RowDepths, OR-2223), set as the question is asked (MenuTree.question).
   depths?: Record<string, Depth>;
@@ -46,7 +49,7 @@ export interface TalkAsked {
 export class TalkQuestion {
   static readonly trade = 'talk:trade';
   static readonly more = 'talk:more';
-  static readonly back = 'talk:back';
+  static readonly back = TradeQuestion.back;
   // The menu a client draws while the focus is a talk: the question's rows, the scene kept whole so that what is said
   // is said to them by name (MenuModel.said).
   static menu(frame: Pick<Frame, 'screen' | 'question'>): Menu | undefined {
@@ -95,13 +98,16 @@ export class TalkQuestion {
       opened: [...focused.opened],
       answers: focused.answers, shown: paged.shown, page: { at: paged.at, of: paged.pages }, trades, sales, services,
       wares, short: counter?.short ?? [], buys: counter?.buys ?? [] };
-    const rows = (focus.trading ? this.trading(out) : this.talking(out, focused.salient, focused.more)).map(row => {
+    const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
+      purse: screen.purse.coin }) : undefined;
+    const rows = (traded?.rows ?? this.talking(out, focused.salient, focused.more)).map(row => {
       const name = campaign && PlayerFrame.keptRows(campaign).find(r => r.choice.id === row.id)?.choice.name;
       return name ? { ...row, label: name } : row;
     });
-    const hidden = [...focused.salient, ...trades ? ['trade' as const] : [], ...focused.more]
+    const hidden = traded?.hidden ?? [...focused.salient, ...trades ? ['trade' as const] : [], ...focused.more]
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? focused.services : [x]);
-    return { ...out, rows, marks: this.marks(rows, replies, { services: focused.services, hidden }) };
+    return { ...out, ...traded ? { page: traded.page } : {}, rows,
+      marks: this.marks(rows, replies, { services: focused.services, hidden }) };
   }
   // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page.
   private static talking(q: Omit<TalkAsked, 'rows' | 'marks'>, salient: Choice[], more: Choice[]): Choice[] {
@@ -110,13 +116,6 @@ export class TalkQuestion {
       note: `${q.page.at + 1} of ${q.page.of}` }] : [];
     return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
       command: 'focus:trade:on' } : c), q.talk.leave, ...next];
-  }
-  // Trading: what they would buy of the company's, each thing on their counter that can be bought (a row for each of
-  // the company where it is bought for one of them), the rest of what is had of them (the one haggle over all their
-  // wares among it, OR-1852), and Back to what is said, in the order the page's trade draws them.
-  private static trading(q: Omit<TalkAsked, 'rows' | 'marks'>): Choice[] {
-    const bought = q.wares.flatMap(w => !w.buy ? [] : w.buy.children?.length ? w.buy.children : [w.buy]);
-    return [...q.sales, ...bought, ...q.services, { id: this.back, label: 'Back', tone: 'person', command: 'focus:trade:off' }];
   }
   // What each thing to say bears, as the talk drawer marks it: itself, or what it opens; asked again, or put already
   // in this talk, nothing (see MenuTree.replies).
@@ -134,7 +133,7 @@ export class TalkQuestion {
   private static marks(rows: Choice[], replies: Record<string, Leaf[]>, of: { services: Choice[]; hidden: Choice[] }):
     Record<string, Leaf[]> {
     return Object.fromEntries(rows.map(r => [r.id, r.id === this.trade ? this.fold(replies, of.services)
-      : r.id === this.more ? this.fold(replies, of.hidden) : replies[r.id] ?? []]));
+      : r.id === this.more || r.id === TradeQuestion.more ? this.fold(replies, of.hidden) : replies[r.id] ?? []]));
   }
   private static fold(replies: Record<string, Leaf[]>, cs: Choice[]): Leaf[] {
     return cs.flatMap(c => replies[c.id] ?? []);

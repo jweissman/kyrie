@@ -83,7 +83,9 @@ export class Focusing {
     if (focus.kind !== 'talk' || !was || event.elapsed - at.before >= this.night || !this.theirs(op, focus.with)
       || !this.there(campaign, focus.with)) { return { focus: this.place }; }
     const asked = [...was.asked, at.asked ?? at.command];
-    return { focus: { ...focus, page: 0 }, conversation: { ...was, at: event.elapsed, asked,
+    // Trading, the trade's page stays where it was (a thing bought on its third page, the third page again).
+    const page = focus.trading ? focus.page : 0;
+    return { focus: { ...focus, page }, conversation: { ...was, at: event.elapsed, asked,
       ...at.heard ? { heard: at.heard } : {}, untold: { opening: false, exchange: true } } };
   }
   // The focus after a command of its own: turned to someone (no time), back to the place, a page of the talk, the

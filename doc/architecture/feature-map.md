@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 753 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 752 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -341,7 +341,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 1 met · 13 wanted · 2 defects
+- **Markets and prices** · represented · 3 met · 13 wanted · 2 defects
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
   - direction OR-678 P1: Progression and economy (the owner's playtest, 25 November): little treasure, nothing to spend it…
@@ -1046,7 +1046,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 61 met · 9 wanted · 4 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 62 met · 9 wanted · 3 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1093,9 +1093,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws a piece from a seed and a mood: the same each time, another for another mood
   - ✓ takes the moment's mood from the engine: the pages before play, a fight and its release, and the place
   - ✓ is a setting of Options in the Spectrum's dress alone, off the first time
-  - ✓ is a template of its own, its rows the engine's trade question's in its order, a page at a time
-  - ✓ puts the purse in the status line, each ware's price at its right and a sale's takings
-  - ✓ says what the trader buys, cannot pay for, and has with no way to buy it, as lines, not rows
+  - ✓ is a template of its own, its rows the engine's trade question's page in its order, the engine's pages
+  - ✓ puts the purse in the status line, each ware's price at its right and a sale's takings, from the row's price
+  - ✓ says what the trader buys in a line, and draws what cannot be had today as the question's shut rows
   - ✓ wraps a row's longest aside inside its words' column, never beside it
   - ✓ takes the weather and the light from the world's own state, in the frame's hint
   - ✓ says the light by the clock and the dark, and what is drawn and heard of it
@@ -1109,7 +1109,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2414 P3: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=,…
   - requirement OR-2419 P3: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold JIT)…
   - requirement OR-2535 P3: The game is silent: the owner's arcadia tracks (28, untagged, likely their own) are unassigned to…
-  - direction OR-2558 P3: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws…
+  - direction OR-2800 P3: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws…
   - direction OR-2721 P3: The painted page's fight stacks both sides' cards, draws the latest blow large and keeps the whole…
   - requirement OR-2695 P3: The Spectrum's sound not yet heard by a human after its softening and its places: its tables' next…
   - requirement OR-2696 P3: The music's place read by words and terrain alone: the inn, the shrine and the singing hall known…
@@ -1358,12 +1358,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ## Negative space
 
-### Common blockers (15)
+### Common blockers (14)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 20 (9 P0/P1) over 13 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene), OR-2416 (The Spectrum: the player descaled, a rendering option), OR-2551 (The Spectrum: the player descaled, a rendering option)
+- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 19 (9 P0/P1) over 13 capabilities
+  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene), OR-2416 (The Spectrum: the player descaled, a rendering option)
 - **OR-743** :  · blocks 10 (2 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CO-19 (Narration), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** :  · blocks 7 (5 P0/P1) over 7 capabilities
@@ -1390,8 +1390,6 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1720 (Dungeons and sites)
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
-- **OR-2551** P2: Trade's question carries no prices and no pages: a trade's row carries no price, how many are left, or what it fetches (the painted page and the Spectrum… · blocks 1 (0 P0/P1) over 1 capabilities
-  - OR-2558 (The Spectrum: the player descaled, a rendering option)
 
 ### Capabilities without a representative (198)
 

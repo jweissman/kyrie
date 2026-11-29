@@ -1,0 +1,54 @@
+#!/usr/bin/env bun
+// What a client decides that the engine's question should say (AGENTS.md: one projection; the engine owns the
+// question; the page invents no controls): each place a client (the painted page, the Spectrum, every file of web/)
+// composes, pages or remembers for itself what its rows, their prices or their pages are is a separation finding
+// (doc/architecture/bugs.md, the Spectrum's first run: OR-2410 to OR-2418, OR-2551, OR-1455). Counted by kind and by
+// file; each count may only fall, and a kind burnt down to nothing stays at nothing. Held by
+// test/small/client-decisions against doc/architecture/mission-22-beta/client-decisions.json.
+//   bun scripts/client-decisions.ts [--write]
+import { readFileSync, writeFileSync } from 'node:fs';
+import { Glob } from 'bun';
+
+export type Counts = Record<string, Record<string, number>>;
+export class ClientDecisions {
+  static readonly file = 'doc/architecture/mission-22-beta/client-decisions.json';
+  static readonly scope = ['web/**/*.{ts,tsx}'];
+  // Each kind of decision, by what a client writes to make it.
+  static readonly kinds: Record<string, { why: string; at: RegExp }> = {
+    // OR-2551: a trade's wares matched to its rows, its prices read from its words, its pages counted by the client.
+    trade: { why: 'a trade paged, matched to its wares or priced from its words by a client (TradeQuestion, OR-2551)',
+      at: /\bWares\.of\(|\bZxGrids\.list\(|\bZxTrade\.(wares|coin)\(|\/[^/\n]*\\d\+[^/\n]*coin[^/\n]*\//g },
+  };
+  static count(root = '.'): Counts {
+    const out: Counts = {};
+    const files = this.scope.flatMap(g => [...new Glob(g).scanSync(root)]).filter(f => !/\.test\.tsx?$/.test(f));
+    for (const f of [...new Set(files)].sort()) {
+      const lines = readFileSync(`${root}/${f}`, 'utf8').split('\n').filter(l => !l.trim().startsWith('//'));
+      for (const [kind, { at }] of Object.entries(this.kinds)) {
+        const n = lines.reduce((a, l) => a + [...l.matchAll(at)].length, 0);
+        if (n) { (out[kind] ??= {})[f] = n; }
+      }
+    }
+    return out;
+  }
+  static total(counts: Counts, kind: string): number {
+    return Object.values(counts[kind] ?? {}).reduce((a, n) => a + n, 0);
+  }
+  static main(args: string[]): number {
+    const counts = this.count();
+    for (const kind of Object.keys(this.kinds)) {
+      console.log(`${kind}: ${this.total(counts, kind)}`);
+      for (const [f, n] of Object.entries(counts[kind] ?? {})) { console.log(`${String(n).padStart(5)}  ${f}`); }
+    }
+    if (args.includes('--write')) {
+      const kinds = Object.fromEntries(Object.keys(this.kinds).map(k => [k, counts[k] ?? {}]));
+      writeFileSync(this.file, `${JSON.stringify({ about: 'What a client decides that the engine\'s question should '
+        + 'say, by kind and by file (scripts/client-decisions.ts); each may only fall (test/small/client-decisions).',
+      kinds }, null, 1)}\n`);
+      console.log(`written: ${this.file}`);
+    }
+    return 0;
+  }
+}
+
+if (import.meta.main) { process.exit(ClientDecisions.main(process.argv.slice(2))); }

@@ -79,20 +79,20 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's frame
     Test: lets a template of its own be registered, drawn in the one frame with a body of its own
 
-  Scenario: is a template of its own, its rows the engine's trade question's in its order, a page at a time
+  Scenario: is a template of its own, its rows the engine's trade question's page in its order, the engine's pages
     Spec: test/features/interface/spectrum-trade.pin.test.ts
     In: Interface › Trade in the Spectrum
-    Test: is a template of its own, its rows the engine's trade question's in its order, a page at a time
+    Test: is a template of its own, its rows the engine's trade question's page in its order, the engine's pages
 
-  Scenario: puts the purse in the status line, each ware's price at its right and a sale's takings
+  Scenario: puts the purse in the status line, each ware's price at its right and a sale's takings, from the row's price
     Spec: test/features/interface/spectrum-trade.pin.test.ts
     In: Interface › Trade in the Spectrum
-    Test: puts the purse in the status line, each ware's price at its right and a sale's takings
+    Test: puts the purse in the status line, each ware's price at its right and a sale's takings, from the row's price
 
-  Scenario: says what the trader buys, cannot pay for, and has with no way to buy it, as lines, not rows
+  Scenario: says what the trader buys in a line, and draws what cannot be had today as the question's shut rows
     Spec: test/features/interface/spectrum-trade.pin.test.ts
     In: Interface › Trade in the Spectrum
-    Test: says what the trader buys, cannot pay for, and has with no way to buy it, as lines, not rows
+    Test: says what the trader buys in a line, and draws what cannot be had today as the question's shut rows
 
   Scenario: wraps a row's longest aside inside its words' column, never beside it
     Spec: test/features/interface/spectrum-trade.pin.test.ts
@@ -270,15 +270,21 @@ Feature: The Spectrum: the player descaled, a rendering option
     When: M22-beta, Game
 
   @OR-2558 @P3 @direction
+  Scenario: Both clients draw a trade's long counter as the same pages of the engine's
+    Spec: test/small/trade-question.test.ts
+    In: trade's question
+    Test: pages a long counter, More… and Back its own rows, every row reached once, Back last on every page
+    Status: closed (29 Nov, arch-1129): the trade paged by the engine (TradeQuestion, OR-2551), the painted page and the
+      Spectrum drawing the same pages, its More… and Back the engine's rows; the painted page's scrolling counter, the
+      one exception to the four, gone (§5). Its remainder, the painted page's trade, fight and character in pages of
+      their own against the Spectrum's one frame with a status line (§4), is OR-2800
+
+  @OR-2800 @P3 @direction
   Scenario: The painted page draws trade, a fight and the character in pages of their own
     Wanted: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws them in
       one frame with a status line (the purse, the company's hurt), foes as gauges over the telling, and the character
-      as a statbox (spectrum-lessons §4); and it scrolls a trade's long list (the one exception to the four), which
-      with the trade paged by the engine (OR-2551) both clients would draw as the same pages, and the exception would
-      go (§5) | the Spectrum's lessons, 29 November
-    Status: open (29 Nov) · progress (29 Nov, monoclean-1129): the purse keeps its place in the place's head; the
-      trade is not paged on the painted page, which would be a control of the page's own (AGENTS.md: the page invents
-      no controls), until the engine pages the trade's question (OR-2551), when both clients draw the same pages
+      as a statbox (spectrum-lessons §4) | split from OR-2558 (arch-1129, 29 Nov), the Spectrum's lessons
+    Status: open (29 Nov)
     How: a proposal for the Game stream
     When: M22-beta, Game
 

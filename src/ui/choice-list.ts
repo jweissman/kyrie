@@ -38,7 +38,8 @@ export interface Choice {
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
-  emblem?: string;
+  // And its price as its words say it; in a trade, how many are left, how it compares, dear, a sale's (TradeQuestion).
+  emblem?: string; priced?: { coin: number; left?: number; versus?: string; dear?: true; fetches?: true };
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
 export interface Section {
@@ -314,7 +315,7 @@ export class ChoiceList {
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
       ...(a.deed ? { deed: true } : {}), ...(a.alone ? { alone: a.alone } : {}), ...(a.folds ? { folds: true } : {}),
-      ...SpellSchools.field(a.targets) };
+      ...SpellSchools.field(a.targets), ...priced ? { priced: { coin: Number.parseInt(priced[1]!, 10) } } : {} };
   }
   // Nothing is held (the owner, 23 November, OR-185: "No long presses"; a night's rest, a camp and a journey had been,
   // 16 and 18 November): every act is done at one press, and what one spends is said on its row before it is chosen,

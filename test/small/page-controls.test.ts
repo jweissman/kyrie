@@ -87,7 +87,7 @@ const rows: Record<string, string[]> = {
   'web/reader/stage/lens-focused.tsx': ['defocus', 'lens-page', 'focus'],
   'web/reader/stage/next-pull.tsx': ['next'],
   'web/reader/stage/prologue-stage.tsx': ['answer', 'action'],
-  'web/reader/stage/talk-stage.tsx': ['trade-back', 'more-talk', 'trade', 'unbought', 'unbought'],
+  'web/reader/stage/talk-stage.tsx': ['trade-back', 'more-talk', 'trade', 'unbought'],
   // The title's rows, the engine's by their ids (OpeningPages.title, OR-382): the ways in, Options and Quit (OR-1072).
   'web/reader/title-page.tsx': ['action'],
 };

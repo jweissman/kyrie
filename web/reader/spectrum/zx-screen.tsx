@@ -47,7 +47,8 @@ export class ZxScreen {
     return <ZxScreen.Keyed key={parts.id} parts={parts} />;
   }
   private static Keyed({ parts }: { parts: ZxParts }) {
-    const grid = ZxGrids.use(), per = parts.kind === 'trade' ? ZxGrids.list(grid) - 1 : ZxGrids.per(grid);
+    // A trade is paged by the engine (TradeQuestion, OR-2551): its page drawn whole.
+    const grid = ZxGrids.use(), per = parts.kind === 'trade' ? Math.max(1, parts.rows.length) : ZxGrids.per(grid);
     const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say] = useState<string>();
     const [page, turn] = useState(() => Math.max(0, Math.floor((parts.lit ?? 0) / per)));
     const paged = ZxScreen.paged(parts.rows, { per, page });

@@ -9,6 +9,16 @@ Feature: Markets and prices
     In: haggling over a price
     Test: is offered once for the trader, and every ware is then priced by what the argument left it
 
+  Scenario: A trader's long counter paged by the engine, each row's price its own, More… and Back its rows
+    Spec: test/small/trade-question.test.ts
+    In: trade's question
+    Test: orders sales, what cannot be paid for, the wares and the services, each price its row's own
+
+  Scenario: The trade's page kept through a thing bought
+    Spec: test/small/trade-question.test.ts
+    In: trade's question
+    Test: keeps the trade's page through a thing bought, and goes back to the first on Back
+
   @BO-12 @P1 @requirement
   Scenario: A verb gained by a lesson in the first hour
     Wanted: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over first

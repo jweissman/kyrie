@@ -28,17 +28,31 @@ export class TalkWay {
       const found = TalkWay.rows(at).find(match);
       if (found) { return { said: at, o: found }; }
     }
-    // (Trade may stand on another page of the talk: it is opened by its command wherever it stands.)
+    // (Trade may stand on another page of the talk: it is opened by its command wherever it stands; a long counter is
+    // paged by the engine, TradeQuestion, its More… turning its pages.)
     {
       const trading = await r.ask(JSON.stringify({ act: 'focus:trade:on' }));
-      const found = 'error' in trading ? undefined : TalkWay.rows(trading).find(match);
-      if (found && !('error' in trading)) { return { said: trading, o: found }; }
+      const found = 'error' in trading ? undefined : await TalkWay.paged(r, trading, match);
+      if (found) { return found; }
     }
     if (stay) { return { said: s }; }
     const placed = await r.ask(JSON.stringify({ act: 'focus:place' }));
     if ('error' in placed) { return { said: s }; }
     const there = TalkWay.rows(placed).find(match);
     return there || depth ? { said: placed, o: there } : TalkWay.turned(r, placed, match, depth);
+  }
+  // A row on a page of what is shown, or of the pages its More… turns to (a trade's, a talk's), as found.
+  static async paged(r: Runner, s: Said, match: (o: Offered) => boolean):
+    Promise<{ said: Said; o: Offered } | undefined> {
+    for (let at: Said = s, n = 0; n < 12; n++) {
+      const found = TalkWay.rows(at).find(match);
+      if (found) { return { said: at, o: found }; }
+      const next = TalkWay.rows(at).find(o => o.does?.startsWith('focus:page:'));
+      const page = next && await r.ask(JSON.stringify({ act: next.does }));
+      if (!page || 'error' in page) { return undefined; }
+      at = page;
+    }
+    return undefined;
   }
   // Not at the place: in the talk of someone here, as the page's player turns to
   // them to find what they have (a trader's wares are within their talk).
