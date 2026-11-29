@@ -18,10 +18,13 @@ export class EngineAside {
   // The focus command done (and the game kept), and the frame last told told again; undefined where none has been.
   // Asked to go on at the place, what is said next is the frame's telling (SpeechOwed); in a talk, it is among the
   // conversation's lines.
+  // Gone on from the opening into the place, what came of the answer on the road was told on its last page, and is
+  // not told again under the place (OR-2412: the page had cleared it itself).
   async again(session: PlaySession, command: string, keep: () => void): Promise<Frame | undefined> {
-    const said = (await session.perform(command)).response; keep();
-    const shown = this.shown, was = shown && said && session.focus.kind === 'place' ? EngineAside.spoken(shown, said)
-      : shown;
+    const opening = session.focus.kind === 'opening', said = (await session.perform(command)).response; keep();
+    const left = opening && session.focus.kind !== 'opening' && this.shown
+      ? { ...this.shown, leaf: { ...this.shown.leaf, exchange: undefined } } : this.shown;
+    const was = left && said && session.focus.kind === 'place' ? EngineAside.spoken(left, said) : left;
     if (!was) { return undefined; }
     return this.shown = { ...was, question: QuestionAsked.settle(session, was), transcript: session.transcript };
   }

@@ -8,6 +8,7 @@ import { Attest, type Projected } from '../presentation/attest';
 import { MenuModel, type Menu, type Sheets } from './menu-model';
 import { TalkQuestion, type Question } from './talk-question';
 import { PlaceQuestion } from './place-question';
+import { OpeningQuestion } from './opening-question';
 import { RowDepths } from './row-depths';
 import { SheetTree, type Books } from './sheet-tree';
 import { ArmedRow } from './armed-row';
@@ -105,6 +106,7 @@ export class MenuTree {
   }
   private static ofFocus(frame: Told, menu: MenuNode | undefined,
     { focus, conversation, campaign }: { focus: Focus; conversation?: Conversation; campaign?: Campaign }): Question {
+    if (focus.kind === 'opening') { return { focus, opening: OpeningQuestion.of(focus) }; }
     const asked = TalkQuestion.of(frame, focus, conversation, campaign);
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
     // owes (OR-2103) asked after the four.

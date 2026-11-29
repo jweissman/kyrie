@@ -21,6 +21,7 @@ import { Digest } from './digest';
 import { RepeatGuard } from './repeat-guard';
 import { SessionFocus, type Focused, type Told } from './session-focus';
 import { Focusing, type Focus, type Conversation } from './focus';
+import type { Told as Opened } from '../presentation/prologue';
 import type { Owed } from '../presentation/speech-turns';
 import type { TalkLine } from '../frame/talk-lines';
 
@@ -141,6 +142,8 @@ export class PlaySession {
   // the transcript (the command under way holds the session, and the move done lets it go). At rest a grave act is
   // armed by its focus command (focus:arm), a step as every focus command is.
   arm(command: string | undefined): void { this.attending.arm(command); }
+  // A new game's opening told apart before the first place (OR-2412): the host's, no step of the transcript.
+  open(told: Opened): void { this.attending.open(told); }
   get transcript(): Transcript {
     return { version: 1, ...(this.party ? { party: structuredClone(this.party) } : {}), scenario: this.scenario,
       seed: this.seed, ...(this.drawn ? { drawn: structuredClone(this.drawn) } : {}),

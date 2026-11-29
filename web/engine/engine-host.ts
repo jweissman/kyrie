@@ -454,7 +454,8 @@ export class EngineHost {
     if (prologue && !this.log.length) {
       this.log.push(Prologue.entry(prologue.told, screen));
     }
-    if (prologue) { leaf.prologue = prologue.told; }
+    // Told apart, its pages are the session's to turn (OR-2412: the opening's focus, its first page up).
+    if (prologue) { leaf.prologue = prologue.told; this.session!.open(prologue.told); }
     else if (opening) { leaf.heading = { kind: 'opening', title: chapter }; }
     else if (country && this.country && country !== this.country) { leaf.heading = { kind: 'country', title: country }; }
     if (this.told || this.crossed) { this.crossed = true; }
