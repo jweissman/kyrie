@@ -43,7 +43,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 249 → 251: inert acts' yard on the kernel (test-cheapening, its corpus case moved to CI) and sight in the dark
 // (axe-1129).
 // 251 → 252: the page and the terminal draw one question (maturity-1129, TB-09), on the kernel.
-const kept = { horizon: 252, rules: 89 };
+// 252 → 253: a schema's need of a query asked of its actor (maturity2-1129, OR-1700), on the inhabitants' horizon.
+const kept = { horizon: 253, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

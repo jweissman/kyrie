@@ -28,6 +28,7 @@ export * from './item-names';
 export * from './kept-parses';
 export * from './kept-predicates';
 export * from './keyed-reads';
+export * from './dependency';
 export * from './kept-reading';
 export * from './milestones';
 export * from './module';

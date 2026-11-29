@@ -6,7 +6,8 @@ import { CampaignTick } from '../../src/campaign/campaign-tick';
 import { KeptGroundings } from '../../src/campaign/kept-groundings';
 import { RuleHolds } from '../../src/campaign/rule-holds';
 import { RuleWakes } from '../../src/campaign/rule-wakes';
-import { KeyedReads, type Operator, type World, type WorldRule } from 'kyr-lang';
+import { Dependencies, KeyedReads, type Operator, type World, type WorldRule } from 'kyr-lang';
+import { QueryNeeds } from '../../src/campaign/query-needs';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 
@@ -27,6 +28,9 @@ export class ReadsCensus {
   static readonly ruleWakes = new Map<string, Map<string, number>>();
   static readonly schemaWakes = new Map<string, Map<string, number>>();
   static retested = 0;
+  // The groundings passed over before they were grounded, for what a query asked of the actor proposes (QueryNeeds),
+  // by schema and by what it depends on.
+  static readonly passed = new Map<string, number>();
   private static solving = false;
   private static readonly was: Record<string, Fn> = {};
   static install(): void {
@@ -37,8 +41,19 @@ export class ReadsCensus {
     tick.found = this.solve.bind(this, 'found'); holds.stays = this.solve.bind(this, 'stays');
     holds.still = this.retest.bind(this); tick.instances = this.instances.bind(this) as unknown as Fn;
     kept.take = ReadsCensus.take as unknown as Fn;
+    const needs = QueryNeeds as unknown as Record<string, Fn>;
+    was.met = needs.met!.bind(QueryNeeds); needs.met = this.met.bind(this);
   }
   private static solve(which: string, ...a: unknown[]): unknown { this.solving = true; return this.was[which]!(...a); }
+  private static met(...a: unknown[]): unknown {
+    const met = this.was.met!(...a) as boolean, [world, schema, actor] = a as [World, Operator, string];
+    if (!met) {
+      const on = QueryNeeds.dependencies(world.module, schema, actor).map(d => Dependencies.said(d)).join(', ');
+      const key = `${schema.id}: ${on}`;
+      this.passed.set(key, (this.passed.get(key) ?? 0) + 1);
+    }
+    return met;
+  }
   private static retest(...a: unknown[]): unknown { this.retested++; return this.was.still!(...a); }
   private static instances(rule: WorldRule, world: World): unknown {
     const was = this.solving, t = performance.now(), woke = this.woke(rule, world);
@@ -94,6 +109,7 @@ export class ReadsCensus {
     // The start's own asking (the prime) is not the walk's.
     this.retested = 0;
     for (const m of [this.rules, this.schemas, this.ruleWakes, this.schemaWakes]) { m.clear(); }
+    this.passed.clear();
     let turns = 0;
     for (const line of GoldenWalk.lines()) { await AsMeant.ask(r, line); turns++; }
     return turns;
@@ -117,6 +133,8 @@ export class ReadsCensus {
       + `${Math.round(this.sum(this.schemas, t => t.ms))} ms (wrapped)`);
     this.table('Rule', this.rules, this.ruleWakes, top);
     this.table('Schema', this.schemas, this.schemaWakes, top);
+    console.log('Passed over before grounding, for what a query asked of the actor proposes:');
+    for (const [k, n] of [...this.passed].sort((a, b) => b[1] - a[1]).slice(0, top)) { console.log(`  ${k}: ${n}`); }
     console.log(`READS-CENSUS ${JSON.stringify(c)}`);
   }
   // The counts kept beside the script (LastReading), for the stats page.

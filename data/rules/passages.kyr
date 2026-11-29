@@ -102,10 +102,14 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Query onHiddenWay(x: entity, a: group) means on(x, ?w) and not visibleTo(?w, a).
   Query noticed(x: entity, a: group) means (not revealedBy(x, ?f) or (revealedBy(x, ?f) and knows(a, ?f)))
     and not onHiddenWay(x, a) and not unseen(x, a).
-  Query reaches(a: group, t: entity) means noticed(t, a) and ((at(a, ?p) and at(t, ?p))
+  // What the company reaches is asked from where it stands outward, and only then whether it has noticed it: a query
+  // proposes as it is written (Candidates), and asked noticed-first it had proposed every thing the world reveals by a
+  // fact and every thing inside anything anywhere, each then tested where the company stands (OR-1700: some 3.6 ms
+  // after every move, for attack and the ways with things).
+  Query reaches(a: group, t: entity) means ((at(a, ?p) and at(t, ?p))
     or (at(a, ?q) and on(t, ?w) and connects(?w, ?q, ?r))
     or (at(a, ?q) and guards(t, ?w) and connects(?w, ?q, ?r) and at(t, ?r))
-    or (at(a, ?h) and inside(t, ?c) and at(?c, ?h) and not shut(?c)) or carries(a, t)).
+    or (at(a, ?h) and at(?c, ?h) and inside(t, ?c) and not shut(?c)) or carries(a, t)) and noticed(t, a).
   Query passable(w: passage, a: group) means visibleTo(w, a) and not barredFor(w, a) and not watchedAgainst(w, a)
     and not hazardous(w) and not unopened(w)
     and equippedFor(a, w).

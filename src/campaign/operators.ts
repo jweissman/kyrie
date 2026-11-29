@@ -5,6 +5,7 @@ import type { CampaignActor } from './definition';
 import { PresenceGate } from './presence-gate';
 import { KeptGroundings } from './kept-groundings';
 import { SchemaAsks } from './schema-asks';
+import { QueryNeeds, type Proposing } from './query-needs';
 
 type Actors = readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[];
 type Binding = Record<string, string>;
@@ -110,7 +111,38 @@ export class Operators {
       if (Operators.checking) { this.unneeded(world, schema, actor); }
       return [];
     }
+    // Not where a query it asks of the actor proposes nothing that fits (see QueryNeeds): no one the company reaches.
+    if (actor !== undefined && !QueryNeeds.met(world, schema, actor, this.proposing(schema))) {
+      if (Operators.checking) { this.unmet(world, schema, actor); }
+      return [];
+    }
     return this.grounded(world, schema, actor);
+  }
+  private proposing(schema: Operator): Proposing {
+    return { propose: Operators.proposed.bind(Operators), fits: this.fits.bind(this, schema),
+      proposes: this.proposer.bind(this, schema) };
+  }
+  // Whether a query is what proposes a parameter's values as the schema is grounded for its actor (see bindings): the
+  // atoms joined in the order bindings joins them, the actor bound. go's passable(way, actor) is asked of a way the
+  // company's place already gave, attack's reaches(actor, opponent) proposes whom it is asked of.
+  private readonly proposers = new Map<string, Set<Call>>();
+  private proposer(schema: Operator, query: Call): boolean {
+    let found = this.proposers.get(schema.id);
+    if (!found) {
+      found = new Set();
+      const names = new Set(schema.parameters!.map(p => p.name)), bound = new Set(['actor']);
+      const pending = [...this.required(schema)];
+      for (;;) {
+        const open = pending.filter(a => a.args.some(x => names.has(x) && !bound.has(x)));
+        if (!open.length) { break; }
+        const atom = open.reduce((best, a) => this.score(a, names, bound) > this.score(best, names, bound) ? a : best);
+        pending.splice(pending.indexOf(atom), 1);
+        if (this.queries.has(atom.name)) { found.add(atom); }
+        for (const x of atom.args) { if (names.has(x)) { bound.add(x); } }
+      }
+      this.proposers.set(schema.id, found);
+    }
+    return found.has(query);
   }
   private grounded(world: World, schema: Operator, actor?: string): Operator[] {
     return this.bindings(world, schema, actor !== undefined ? { actor } : {})
@@ -211,7 +243,7 @@ export class Operators {
   // read holds there (WorldMemo's across): the company's reach worked out again only where it, or someone about it,
   // has moved.
   private static readonly proposals = new WorldMemo<Binding[]>(true);
-  private static proposed(world: World, query: Call): Binding[] {
+  static proposed(world: World, query: Call): Binding[] {
     const open = [...new Set(query.args.filter(a => a.startsWith('?')))];
     const plain = { ...query, args: query.args.map(a => a.startsWith('?') ? `?$${open.indexOf(a)}` : a) };
     const found = this.proposals.of(world, `${plain.name}(${plain.args.join(',')})`,

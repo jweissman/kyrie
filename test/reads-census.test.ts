@@ -19,7 +19,13 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // the table's hand, rules 4,675 -> 4,796, held 601; groundings 3,448 -> 3,495 and 2,930 -> 2,977.
 // perf2 (29 November): a grounding kept for a supposed world held by what it read, as the world played in's is, in
 // either slot (KeptGroundings.held): groundings 3,495 -> 3,356 and 2,977 -> 2,866, the rules unchanged.
-const kept = { rules: 4796, held: 601, groundings: 3356, nothing: 2866 };
+// maturity2-1129 (OR-1700, the external review's step 2): reaches asked from where the company stands outward, a
+// container's contents through the containers here (at(?c, here), then inside), not every thing inside anything: its
+// proposals 1.7 -> 0.24 ms, attack's groundings 164 -> 47 ms over the walk; one grounding of nothing more
+// (change_thing_spending, woken by a thing come or gone here, which the contents' reading now reads), 3,356 -> 3,357
+// and 2,866 -> 2,867; the rules 4,796 -> 4,795, the same 601 holding. Of the groundings asked, 37 of attack's and 192
+// of the ways with things' are passed over before grounding, their proposal space empty (QueryNeeds).
+const kept = { rules: 4795, held: 601, groundings: 3357, nothing: 2867 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

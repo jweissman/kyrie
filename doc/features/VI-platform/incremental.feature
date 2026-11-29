@@ -14,6 +14,11 @@ Feature: Incremental computation
     In: a commit that changes nothing
     Test: replaces only the record that changed, and moves the revision
 
+  Scenario: passes attack over where reaches proposes no one to fight, and grounds it where it does
+    Spec: test/small/query-needs.test.ts
+    In: a schema's need of a query asked of its actor
+    Test: passes attack over where reaches proposes no one to fight, and grounds it where it does
+
   Scenario: holds nothing idle by itself
     Spec: test/small/idle-held.test.ts
     In: a part comparing a variable

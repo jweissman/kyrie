@@ -318,11 +318,6 @@
   ],
   "platform": [
    {
-    "id": "OR-1700",
-    "owner": "maturity-1129 (builder)",
-    "accept": "reaches(actor, opponent)'s proposal space compiled into one Dependency, asked before attack is grounded, regrounded only when it or the schema's other reads change; the full grounder as oracle: incremental equals full at every golden-walk turn, empty attack groundings fall materially, the decision median falls, and no route, row, order, mark or consequence changes (the external review of 29 November, step 2)"
-   },
-   {
     "id": "OR-1436",
     "owner": "reads-1128 (builder)",
     "accept": "rules woken only by their changed reads through one dependency vocabulary with OR-1700, the full evaluator as oracle; the journey leg and the turn measured against 5 and 30 ms on CI's baseline"
