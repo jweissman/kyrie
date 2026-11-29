@@ -61,8 +61,8 @@
   .composed .composed-col { width: 100%; }
 }
 
-/* The observatory (see Observatory): the sky full behind the page, its ring turning to the sign considered over most
-   of a second (the rows answer at once), the sign lit and the rest dim; chosen, it flares a moment. */
+/* The observatory (see Observatory): the sky full behind the page, drifting to the sign considered (the rows answer at
+   once), the sign lit and the rest dim; chosen, it holds lit a moment. */
 .observatory { position: absolute; inset: 0; z-index: 0; overflow: hidden;
   background: radial-gradient(ellipse 120% 100% at 62% 38%, #1b2134 0, #0d1019 55%, #07080c 100%); }
 .obs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -89,13 +89,15 @@
 .observatory.whole .obs-sign.lit .obs-halo { opacity: 1; }
 .observatory.whole .obs-sign.lit .obs-figure { stroke: rgba(226, 206, 166, .5); }
 .observatory.whole .obs-sign.lit .obs-name { fill: rgba(242, 222, 170, .95); }
-/* Drawn up to one sign (Observatory.lens): the sky's units eased over a second and a little more; the sign considered is
-   then drawn at its own magnitudes, finer for its size, the others fallen back. */
-/* Quick and eased out (the owner's play, 18 November, OR-96: the zoom between constellations too long and jagged; it had
-   taken 1200 ms, every frame the whole sky drawn again). */
+/* Drawn up to one sign (Observatory.lens): the sign considered is then drawn at its own magnitudes, finer for its size,
+   the others fallen back. The sky floats there, never whipped: one slow drift, eased in and out with no overshoot, for
+   every move between its signs (SkyDrift sets --sky-drift and --sky-ease: the owner's play, 29 November, "it should
+   pleasantly float you between constellations, not whip you between viewports"; OR-2511). It had been 480 ms eased out
+   (OR-96, 18 November: 1200 ms had been jagged, every frame the whole sky drawn again; the lens is one transform on the
+   compositor now). */
 .obs-lens { transform-box: view-box; transform-origin: 0 0; will-change: transform;
-  transition: transform 480ms cubic-bezier(.2, .7, .2, 1); }
-.observatory.zoomed .obs-sign:not(.lit) { opacity: .1; transition: opacity 300ms var(--ease); }
+  transition: transform var(--sky-drift, 1600ms) var(--sky-ease, ease-in-out); }
+.observatory.zoomed .obs-sign:not(.lit) { opacity: .1; transition: opacity var(--sky-drift, 1600ms) var(--sky-ease, ease-in-out); }
 .observatory.zoomed .obs-sign.lit line { stroke-width: 3; }
 .observatory.zoomed .obs-sign.lit .obs-core { transform: scale(1.5); }
 .observatory.zoomed .obs-sign.lit .obs-name { font-size: 30px; }
@@ -105,11 +107,11 @@
 .obs-near circle { fill: rgba(236, 230, 217, .55); }
 .obs-arc { fill: none; stroke: rgba(236, 230, 217, .05); stroke-width: 1; }
 /* The sky is panned, not swung: each layer turns the way the ring does by a share of it, the farther the less, so that the
-   stars slide past one another as a camera moves through them (the owner, 15 November), over a second and a half, easing in
-   and out; and the far field drifts of itself, imperceptibly, as a sky does. */
+   stars slide past one another as a camera moves through them (the owner, 15 November), in the sky's one drift; and the
+   far field drifts of itself, imperceptibly, as a sky does. */
 .obs-mid, .obs-ring, .obs-band { transform: rotate(calc(var(--turn) * var(--k, 1))); transform-box: view-box;
-  transition: transform 1500ms cubic-bezier(.45, 0, .2, 1); }
-.obs-far { transition: transform 1500ms cubic-bezier(.45, 0, .2, 1); }
+  transition: transform var(--sky-drift, 1600ms) var(--sky-ease, ease-in-out); }
+.obs-far { transition: transform var(--sky-drift, 1600ms) var(--sky-ease, ease-in-out); }
 .obs-far { --k: .1; } .obs-band { --k: .25; } .obs-mid { --k: .5; } .obs-ring { --k: 1; }
 .obs-drift { transform-box: view-box; animation: obs-drift 420s ease-in-out infinite alternate; }
 @keyframes obs-drift { from { transform: translateX(-70px); } to { transform: translateX(70px); } }
@@ -150,6 +152,10 @@
   .obs-ring, .obs-far, .obs-mid, .obs-band { transition: opacity 300ms; } .obs-drift { animation: none; }
   .obs-sign line, .obs-sign .obs-star, .obs-figure, .obs-sign .obs-core, .obs-sign .obs-halo { transition: none; }
   .obs-lens, .observatory.zoomed .obs-sign { transition: none; }
+  /* Nothing slides: the view goes out and comes back where it was going (SkyDrift.useShown), a cross-fade through the
+     sky's dark (OR-2511). */
+  .observatory > :is(.obs-canvas, svg) { transition: opacity var(--sky-fade, 220ms) linear; }
+  .observatory.dipping > :is(.obs-canvas, svg) { opacity: 0; }
 }
 /* One page template with the resting scene (the owner, 15 November: some pages reflowed and juddered as the choice changed,
    and none looked like the scene): the question stands where a place's name does, top left, in the same face; the telling
