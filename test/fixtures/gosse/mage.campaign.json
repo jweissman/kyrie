@@ -51,8 +51,7 @@
   {
    "name": "Isolde",
    "raceId": "elf",
-   "classId": "mage",
-   "rolled": { "strength": 11, "dexterity": 14, "constitution": 10, "intelligence": 14, "wisdom": 12, "charisma": 13 }
+   "classId": "mage"
   }
  ]
 }

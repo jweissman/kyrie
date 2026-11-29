@@ -50,9 +50,8 @@ describe("Gosse's Company: the company speaks", () => {
       ['thief', 'office_hall', 'heardLock', /the Master's is the cheap one/],
       ['warrior', 'bear_pen', 'heardDogs', /Watch Bowle's left hand/],
       ['ranger', 'weir_stones', 'heardWeir', /keeps the crossing the way a farmer keeps a gate/],
-      // The mage is an elf with a keen eye: Keen Senses' +4 and a Wisdom of 12 (the fixture's placed rolls, the
-      // qualities she drew but her Wisdom's 10) find the unseen, the elf's Wisdom the SRD's, not Orsino's +2
-      // (OR-2107).
+      // The mage reads the unseen by her calling's lore, whatever her Wisdom (OR-2210): an elf as she rolled, not a
+      // keen eye placed for her (Keen Senses' +4 and a Wisdom of 12 had been the fixture's, OR-2107).
       ['mage', 'under_stage', 'heardStep', /carry a whisper up to the last row/],
     ];
     for (const [who, where, flag, text] of cases) {
