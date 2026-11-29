@@ -10,6 +10,7 @@ import { PlaySession, type SessionCheckpoint } from '../../src/session/play-sess
 import { Runner, type Said } from '../../src/cli/runner';
 import { Terminal } from '../../src/cli/terminal';
 import { TerminalScene } from '../../src/cli/terminal-scene';
+import { TerminalMarks } from '../../src/cli/terminal-marks';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import type { Told } from '../../src/presentation/narrator';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -128,8 +129,7 @@ export class ThreeClients {
   }
   private terminalRows(at: ReturnType<ThreeClients['terminalAsked']>): Record<string, string[]> {
     const offered = Terminal.foreground(this.terminal, at.glance, at.screen, { question: at.question });
-    return Object.fromEntries([...offered.first, ...offered.rest ?? []].map(l => [l.id,
-      [...new Set((l.aspects ?? []).map(a => String(a)))].sort()]));
+    return Object.fromEntries([...offered.first, ...offered.rest ?? []].map(l => [l.id, TerminalMarks.aspects(l)]));
   }
   private runnerRows(): Record<string, string[]> {
     const o = this.said?.offer;

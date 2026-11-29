@@ -1,7 +1,6 @@
 import { TerminalColour, type Shows } from './terminal-colour';
 import { TerminalWidth } from './terminal-width';
 import { TerminalPicker, type Row } from './terminal-picker';
-import { Emphasis } from '../presentation/emphasis';
 
 // Where a picker is drawn: how wide and how tall it may be, and what the terminal shows.
 export interface Room { width: number; height: number; shows: Shows }
@@ -52,12 +51,10 @@ export class TerminalPickerView {
   private static row(p: TerminalPicker, row: Row, at: { focused: boolean; width: number; shows: Shows }): string {
     const { focused, width, shows } = at, d = shows.depth;
     // No ring for a held act any more (IG-07): its kind's icon (⧗) says it.
-    const signed = { ...row.signed ?? {}, aspects: row.aspects ?? [], hold: undefined };
-    const ind = TerminalColour.indicated(signed), tone = ind.tone;
-    const mark = focused ? TerminalColour.ink('ivory', shows.unicode ? '▸' : '>', d) : ' ';
-    const faint = !tone && signed.sensed && !ind.icons.length;
-    const bar = d === 'none' ? TerminalColour.pip(ind, shows, signed.sensed) : tone ? TerminalColour.paint(tone, '▎', d)
-      : faint && Emphasis.tones[signed.sensed!] ? TerminalColour.dim(TerminalColour.paint(Emphasis.tones[signed.sensed!]!, '▎', d), d) : ' ';
+    const tone = row.mark?.tone, mark = focused ? TerminalColour.ink('ivory', shows.unicode ? '▸' : '>', d) : ' ';
+    const thin = tone && TerminalColour.paint(tone, '▎', d);
+    const bar = d === 'none' ? TerminalColour.pip(row.mark, shows) : !thin ? ' '
+      : row.mark?.faint ? TerminalColour.dim(thin, d) : thin;
     // Text only, the owner (15 November): no icon beside an act, nor icons after it; a group's +/− alone. Its
     // meaning is the thin mark's tone, and its words on `?`.
     const icon = row.header ? TerminalColour.ink('dim', p.opened.has(row.group ?? '') ? '−' : '+', d) : '';
@@ -65,7 +62,7 @@ export class TerminalPickerView {
     const quiet = row.info || row.header || row.id === TerminalPicker.more || row.shut || row.signed?.idle;
     const lit = quiet ? TerminalColour.ink('dim', words, d) : focused
       ? TerminalColour.bold(TerminalColour.ink('ivory', words, d), d)
-      : shows.prism ? TerminalColour.prism(words, row.aspects ?? [], d) : words;
+      : words;
     return `${mark}${bar}${icon ? `${icon} ` : ' '}${lit}`;
   }
   // The row in hand, said in one area of fixed height: its words whole where the list cut them, what it costs or

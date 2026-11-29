@@ -13,8 +13,9 @@ import { TerminalColour } from './terminal-colour';
 import { TerminalEnding } from './terminal-ending';
 import { TerminalSigns, type Signed } from './terminal-signs';
 import { Stopwatch } from '../stopwatch';
-import { Emphasis } from '../presentation/emphasis';
 import { TerminalDoable } from './terminal-doable';
+import { TerminalMarks } from './terminal-marks';
+import type { Leaf } from '../presentation/fold';
 import { Typography } from '../presentation/typography';
 import { writeFile } from 'node:fs/promises';
 import { Campaign } from '../campaign/campaign';
@@ -37,8 +38,7 @@ import { Focusing } from '../session/focus';
 import type { Question } from '../frame/talk-question';
 import { QuestionAsked } from '../frame/question-asked';
 import { TerminalDepths } from './terminal-depths';
-import type { Choice } from '../ui/choice-list';
-import type { Aspect, Glance, Lens, Promoted, Successor } from '../presentation/glance-types';
+import type { Glance, Lens, Successor } from '../presentation/glance-types';
 import type { ActType } from '../presentation/offer';
 import { Oracle, type OracleAct } from '../presentation/oracle';
 import { BuildStamp } from '../session/build-stamp';
@@ -50,7 +50,7 @@ const quitPlay = 'The player left the encounter.';
 // intent, look: what it is printed as where that is shorter than its name, and what asking about it says (its title
 // and why it bears its colours: TerminalDepths, OR-2223).
 export interface Listed {
-  id: string; name: string; time: number; targets?: string[]; aspects?: Aspect[]; signed?: Signed;
+  id: string; name: string; time: number; targets?: string[]; leaves?: Leaf[]; gilded?: boolean; signed?: Signed;
   journey?: Journeyed; type?: ActType; told?: string[]; opens?: string[]; says?: string; intent?: string;
   look?: string[] }
 // What a turn offers: every act, the few led with (or said to whoever is spoken with), and the lens they come through.
@@ -58,7 +58,7 @@ export interface Listed {
 // else… has them.
 // next: at the place, Something else… (PlaceQuestion.next): its command, typed as next.
 export interface Offered { all: Listed[]; first: Listed[]; talk?: boolean; more?: number; rest?: Listed[];
-  next?: { command: string; label: string; at: number; of: number };
+  next?: { command: string; label: string; at: number; of: number; leaves: Leaf[] };
   lens?: { name: Lens; more: number }; opened?: string; says?: string }
 // How a play is shown: its scene (a walk keeps its own), with profile, and saved as asked.
 interface Played { scene?: TerminalScene; profile?: boolean; saveAs?: boolean }
@@ -158,24 +158,22 @@ export class Terminal {
         all.push({ id: a.command, name: a.label, time: 0, encounter: false, category: 'other', targets: [] });
       }
     }
-    const signs = new TerminalSigns(screen, glance);
-    // What each of the rest is to the company, and what kind of act each is, by what it is listed by (TerminalDoable).
-    const key = TerminalDoable.keyed(glance, screen), { aspects: rest, types } = TerminalDoable.kinds(glance, screen);
-    for (const c of all) {
-      const aspects = rest.get(c.id);
-      Object.assign(c, { signed: signs.on(c.id), type: types.get(c.id) ?? 'other', ...aspects?.length ? { aspects } : {} });
-    }
+    const signs = new TerminalSigns(screen, glance, question?.ways);
+    // What kind of act each is, by what it is listed by (TerminalDoable), and what it is to the company: the leaves the
+    // engine's question holds for its row (TerminalMarks), none reckoned here.
+    const key = TerminalDoable.keyed(glance, screen), { types } = TerminalDoable.kinds(glance, screen);
+    const marks = new TerminalMarks(question, glance, key);
+    for (const c of all) { Object.assign(c, { signed: signs.on(c.id), type: types.get(c.id) ?? 'other', ...marks.of(c.id) }); }
     const byId = new Map<string, Listed>([...all, ...TerminalDoable.listed(glance, screen, types)].map(c => [c.id, c]));
     // What the page leads with inside a talk (the question the aim waits on, Promoted.inside) is offered as itself:
     // "Talk to Odo" had led the terminal's foreground, and "Ask Odo about the road your father took" was only under
     // `all`, eight times in one cold review (12 November); the page shows it as the talk's own line.
     const ids = TerminalDoable.led(glance, screen);
-    const acts = TerminalDoable.acts(glance, screen);
     // An opener taken: its rows, the four first.
     // One with a focus reads it out, and every row of it is among the first: a riddle and all its answers (CL-34).
     const o = at.opened, opened = o?.opens && TerminalDoable.unfolded(o.opens.flatMap(k => byId.get(k) ?? []), o.says);
-    if (o && opened) { return { all, ...opened, first: opened.first.map(c => this.drawn(acts, c)), opened: o.name }; }
-    const talked = question?.talk && this.talk(question, byId);
+    if (o && opened) { return { all, ...opened, first: opened.first.map(c => marks.first(c)), opened: o.name }; }
+    const talked = question?.talk && this.talk(question, byId, marks);
     if (talked) { return { all, ...talked }; }
     // At the place, its page of the question (OR-1494): the four and Something else…, or a page after them, as the
     // page draws it; every other act under all.
@@ -184,7 +182,7 @@ export class Terminal {
     const chosen = lensed ? lensed.promoted.map(a => key(a)) : [...new Set(ids)];
     const first = chosen.flatMap(id => byId.get(id) ?? []).slice(0, 4);
     const more = lensed ? lensed.promoted.length + lensed.rest.length - first.length : 0;
-    const shown = (first.length || lensed ? first : all.slice(0, 4)).map(c => this.drawn(acts, c));
+    const shown = (first.length || lensed ? first : all.slice(0, 4)).map(c => marks.first(c));
     const after = lensed ? lensed.rest.flatMap(a => byId.get(key(a)) ?? []) : [];
     // At the place, its page of the question (OR-1494), as the page draws it (TerminalPlace).
     const placed = !lensed && question?.place && TerminalPlace.offered(question.place, byId, { all, shown });
@@ -209,23 +207,14 @@ export class Terminal {
     const journeys = all.filter(c => c.id.startsWith('travel:')).length;
     return `(more: ${[...lenses, ...journeys ? [`map ${journeys}`] : [], `all ${n}`].join(' · ')})`;
   }
-  // What the page draws on a choice, by the page's own reading (Emphasis): what it is within what the glance leads
-  // with, and gold only on the followed aim's next step (Promoted.continues). A headless player had seen no gold and no
-  // pip, and could neither follow an aim nor tell what a mark promised (M21's playability investigation).
-  private static drawn<T extends { id: string }>(acts: Promoted[], c: T): T & { aspects?: Aspect[] } {
-    const act = acts.find(a => (a.command ?? a.choice) === c.id);
-    const next = !!act?.continues || acts.some(a => a.continues && a.for === c.id);
-    const aspects = Emphasis.drawn(Emphasis.within(acts, { command: c.id } as Choice, act?.aspects ?? []), next);
-    return aspects.length ? { ...c, aspects } : c;
-  }
   // While someone is spoken with, what can be put to them: the engine's question (OR-1451), each row as the turn lists
   // its act, marked as the question marks it, the question's own rows (Trade, the next page, Back) by their commands.
   // "Talk to the wagoner" had been drawn blue, and opened onto nothing to ask him (M21's playability investigation).
-  private static talk(question: Question, byId: Map<string, Listed>): Omit<Offered, 'all'> | undefined {
+  private static talk(question: Question, byId: Map<string, Listed>, marks: TerminalMarks):
+    Omit<Offered, 'all'> | undefined {
     const talk = question.talk!;
     const first = talk.rows.flatMap(r => !r.command ? [] : [{ ...byId.get(r.command) ?? { id: r.command, name: r.label,
-      time: 0 }, aspects: [...new Set((talk.marks[r.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))],
-    ...r.teaches ? { told: ['teaches'] } : {} } as Listed]);
+      time: 0 }, ...marks.of(r.command), ...r.teaches ? { told: ['teaches'] } : {} } as Listed]);
     return first.length ? { first, talk: true, rest: [] } : undefined;
   }
   // A choice typed as it is printed, or without its notes: what comes before the first " · " (its minutes, its odds),
@@ -242,7 +231,8 @@ export class Terminal {
   private static choices(rows: Listed[]) {
     const depth = TerminalColour.depth();
     rows.forEach((c, i) => console.log(TerminalColour.choice(i + 1,
-      `${Typography.plain(c.intent ?? c.name)}${c.time ? ` · ${c.time} min` : ''}`, { ...c.signed, aspects: c.aspects ?? [] }, depth)));
+      `${Typography.plain(c.intent ?? c.name)}${c.time ? ` · ${c.time} min` : ''}`,
+      { ...c.signed ? { signed: c.signed } : {}, mark: TerminalMarks.mark(c) }, depth)));
   }
   // A walk passes its own input and scene, to answer as a player would and read what was told (TerminalWalk); with
   // profile, each act says what it took: the world's turn and the telling of it. Ended, begun again (TerminalEnding).
@@ -293,7 +283,7 @@ export class Terminal {
     if (offered.lens) { console.log(`(${offered.lens.name}${offered.lens.more ? ` · ${offered.lens.more} more: all` : ''})`); }
     this.choices(offered.first);
     if (offered.more) { console.log(this.more(glance, offered.all, offered.more)); }
-    if (offered.next) { console.log(TerminalPlace.said(offered.next)); }
+    if (offered.next) { console.log(TerminalPlace.said(offered.next, TerminalColour.depth())); }
     // The commands when asked, and a word of where they are once: a line said the same after every act, and a
     // heading over the choices, are static context (the owner, 14 November: TM-02).
     if (!turn.helped) { console.log('(? for commands)'); turn.helped = true; }

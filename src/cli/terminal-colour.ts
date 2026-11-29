@@ -1,18 +1,18 @@
 import { Emphasis } from '../presentation/emphasis';
 import { Signs } from '../presentation/signs';
-import { Indicator, type Icon, type Indicated } from '../presentation/indicator';
-import type { Aspect } from '../presentation/glance-types';
+import type { Icon } from '../presentation/indicator';
+import type { Attested } from '../presentation/attest';
 import type { Signed } from './terminal-signs';
 
 export type Depth = 'true' | '256' | 'none';
-// What a terminal can show: its colour, whether it has unicode (else each sign's plain character), and the true-colour
-// gradient across a label (flag only: KYRIE_PRISM=1).
-export interface Shows { depth: Depth; unicode: boolean; prism: boolean }
+// What a terminal can show: its colour, and whether it has unicode (else each sign's plain character).
+export interface Shows { depth: Depth; unicode: boolean }
 
-// The atlas in a terminal, as the page draws it, from the page's one table of tones (Emphasis) and its one indicator
-// grammar (Indicator): an act's colour is one pip at its left edge, and what it is besides at most two icons after its
-// words. They are drawn in true colour where the terminal shows it, and in the 256-colour cube where it shows that.
-// Where it shows none (a pipe, NO_COLOR), each aspect is said by its word instead, so colour is never the only cue.
+// The atlas in a terminal, as the page draws it: an act's mark is the engine's (Fold.mark over the leaves its question
+// holds for the row, TerminalMarks), its colour one pip at its left edge, in the page's one table of tones (Emphasis),
+// and what it is besides at most two icons after its words. They are drawn in true colour where the terminal shows
+// it, and in the 256-colour cube where it shows that. Where it shows none (a pipe, NO_COLOR), what it is chosen or so
+// is said by its words instead (Attested.said), so colour is never the only cue.
 // Nothing else is coloured: a person, a way or a heading has no tone of its own (the owner, 14 November: TM-03).
 export class TerminalColour {
   static depth(env: Record<string, string | undefined> = process.env, tty = !!process.stdout.isTTY): Depth {
@@ -26,7 +26,7 @@ export class TerminalColour {
     return env.KYRIE_ASCII === undefined && (!locale || /utf-?8/i.test(locale));
   }
   static shows(env: Record<string, string | undefined> = process.env, tty = !!process.stdout.isTTY): Shows {
-    return { depth: this.depth(env, tty), unicode: this.unicode(env), prism: env.KYRIE_PRISM === '1' };
+    return { depth: this.depth(env, tty), unicode: this.unicode(env) };
   }
   static paint(tone: string, text: string, depth: Depth): string {
     const rgb = Emphasis.rgb[tone];
@@ -54,51 +54,33 @@ export class TerminalColour {
     return 16 + 36 * this.level(r) + 6 * this.level(g) + this.level(b);
   }
   private static level(v: number): number { return v < 48 ? 0 : v < 115 ? 1 : Math.min(5, Math.floor((v - 35) / 40)); }
-  // An act's indicator, as the shared grammar has it.
-  static indicated(signed: Signed & { aspects?: readonly Aspect[] }): Indicated {
-    return Indicator.of({ aspects: signed.aspects ?? [], gilded: true,
-      ...signed.sensed ? { sensed: { aspect: signed.sensed, far: signed.far ?? 1 } } : {} });
+  // The one cell at an act's left edge, from its mark as the engine's question folds it (Fold.mark): its colour's pip;
+  // without colour, its colour's sign; perceived along a way and not here, faint; otherwise nothing. A companion is
+  // said in words, never a pip (TP-03): its mark has no colour.
+  static pip(mark: Attested | undefined, shows: Pick<Shows, 'depth' | 'unicode'>): string {
+    const { depth, unicode } = shows;
+    if (depth === 'none') { return mark?.aspect ? this.sign(Signs.aspect(mark.aspect), unicode) : ' '; }
+    if (!mark?.tone) { return ' '; }
+    const pip = this.paint(mark.tone, '▌', depth);
+    return mark.faint ? this.dim(pip, depth) : pip;
   }
-  // The one cell at an act's left edge: its colour's pip; without colour, its colour's sign; perceived along a way and
-  // not here, faint; otherwise nothing.
-  // A companion perceived along a way is said in words, never a faint rose (TP-03).
-  static pip(ind: Indicated, shows: Pick<Shows, 'depth' | 'unicode'>, perceived?: Aspect): string {
-    const { depth, unicode } = shows, sensed = perceived === 'companionship' ? undefined : perceived;
-    if (depth === 'none') {
-      const a = ind.aspect ?? sensed;
-      return a ? this.sign(Indicator.icon(a), unicode) : ' ';
-    }
-    if (ind.tone) { return this.paint(ind.tone, '▌', depth); }
-    const tone = sensed && Emphasis.tones[sensed];
-    return tone ? this.dim(this.paint(tone, '▌', depth), depth) : ' ';
-  }
-  static sign(icon: Icon, unicode: boolean): string { return unicode ? icon.sign : icon.plain; }
+  static sign(icon: Pick<Icon, 'sign' | 'plain'>, unicode: boolean): string { return unicode ? icon.sign : icon.plain; }
   // A choice drawn for a line-by-line terminal: its pip (or its words, without colour) before its number and words,
-  // and after them its icons (Indicator) and what the page draws beside them in words (Signs): its minutes, what it
-  // risks, what is perceived that way. A way with nothing new is dim, or said so.
-  static choice(n: number, label: string, signed: Signed & { aspects?: readonly Aspect[] }, depth: Depth): string {
-    const words = Indicator.said(signed.aspects ?? []);
-    // What is perceived along a way said in words wherever it is, not only on a way of no colour of its own.
+  // and after them its icons and what the page draws beside them in words (Signs): its minutes, what it risks, what is
+  // perceived that way, as the frame's way says it. A way with nothing new is dim, or said so. Its mark is the engine's
+  // (TerminalMarks): nothing here reckons what an act is from its aspects (TB-09, OR-2061).
+  static choice(n: number, label: string, { signed = {}, mark }: { signed?: Signed; mark?: Attested }, depth: Depth):
+    string {
     const after = [...signed.bearing ? [signed.bearing] : [], ...signed.tags ?? [],
-      ...Indicator.tells(signed.sensed) ? [Signs.sensed(signed.sensed!, signed.far)] : [],
+      ...signed.perceived?.said ? [signed.perceived.said] : [],
       ...signed.idle && depth === 'none' ? [Signs.idle] : []].map(t => ` · ${t}`).join('');
     if (depth === 'none') {
+      // What is only perceived along the way is said by the way's own words (after), not again.
+      const words = mark && !mark.faint ? mark.said : [];
       return `${n}. ${label}${after}${words.length ? `  [${words.join(', ')}]` : ''}`;
     }
-    const ind = this.indicated(signed), icons = ind.icons.map(i => ` ${i.sign}`).join('');
+    const icons = (mark?.icons ?? []).map(i => ` ${i.sign}`).join('');
     const line = `${n}. ${label}${icons}${after}`;
-    return `${this.pip(ind, { depth, unicode: true }, signed.sensed)}   ${signed.idle ? this.dim(line, depth) : line}`;
-  }
-  // The experiment the brief allows behind a flag alone: a label coloured through the act's first two tones, in true
-  // colour (KYRIE_PRISM=1). Never the default: one colour is the grammar.
-  static prism(text: string, aspects: readonly Aspect[], depth: Depth): string {
-    const tones = Emphasis.ranked(aspects).slice(0, 2).map(a => Emphasis.rgb[Emphasis.tones[a]!]);
-    if (depth !== 'true' || tones.length < 2) { return text; }
-    const chars = [...text], a = tones[0]!, b = tones[1]!;
-    return `${chars.map((ch, i) => this.blend(a, b, chars.length > 1 ? i / (chars.length - 1) : 0) + ch).join('')}\x1b[0m`;
-  }
-  private static blend(a: readonly number[], b: readonly number[], t: number): string {
-    const c = a.map((v, k) => Math.round(v + (b[k]! - v) * t));
-    return `\x1b[38;2;${c[0]};${c[1]};${c[2]}m`;
+    return `${this.pip(mark, { depth, unicode: true })}   ${signed.idle ? this.dim(line, depth) : line}`;
   }
 }

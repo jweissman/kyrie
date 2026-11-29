@@ -2374,7 +2374,10 @@
        "id": "terminal",
        "title": "Playing in the terminal",
        "feature": "terminal",
-       "default": true
+       "default": true,
+       "pins": [
+        "the page and the terminal draw one question"
+       ]
       }
      ]
     },

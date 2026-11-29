@@ -1,11 +1,14 @@
 import { ChoiceList, type Choice } from '../ui/choice-list';
 import { Signs } from '../presentation/signs';
 import { Grave } from '../presentation/grave';
-import type { Aspect, Glance } from '../presentation/glance-types';
+import type { Glance } from '../presentation/glance-types';
 import type { Screen } from '../ui/screen-types';
+import type { Leaf } from '../presentation/fold';
+import type { WayNode } from '../frame/place-ways';
 
 // What the page draws beside a choice's words, read where the page reads it: its marks (ChoiceList, as Marks puts
-// them on), whether it is done by holding, what is perceived off along the way it is (Glance.sensed: drawn faint),
+// them on), whether it is done by holding, what is perceived off along the way it is (the frame's way, PlaceWays: its
+// words where they are said unasked, and its leaves, drawn faint where the way has no mark of its own),
 // and whether the place it goes has nothing new (Glance.idle: drawn dim). A terminal row had carried its tones alone,
 // and a way with no coming back or a search that is held had read like any other (the owner, 14 November: the
 // terminal a fallback for every text-adjacent treatment, from one shared game definition).
@@ -13,16 +16,23 @@ import type { Screen } from '../ui/screen-types';
 // asks: what it says when chosen once, a grave act asking before it is done (Grave, the page's own rule).
 // shown, note: the choice's words and its note as the page draws them (ChoiceList: a price said beside the act, not run
 // into its words).
-// far: how many places off along the way what is sensed lies.
 // bearing: a way's bearing in a site said in a word (Signs.bearing: "unexplored", "back").
-export interface Signed { tags?: string[]; sensed?: Aspect; far?: number; idle?: true;
+export interface Signed { tags?: string[]; perceived?: { said?: string; leaves: Leaf[] }; idle?: true;
   asks?: string; shown?: string; note?: string; bearing?: string }
 export class TerminalSigns {
   private readonly choices: Map<string, Choice>;
   private readonly idle: Set<string>;
   // The choices that stand at the top of a list, whose words say the whole act ("A while" is a wait's, under Wait).
   private readonly whole: Set<string>;
-  constructor(private readonly screen: Screen, private readonly glance: Glance | undefined) {
+  // Each way from here by the commands that go by it (the frame's, MenuNode.ways).
+  private readonly ways = new Map<string, WayNode>();
+  constructor(private readonly screen: Screen, private readonly glance: Glance | undefined,
+    ways: readonly WayNode[] = []) {
+    for (const w of ways) {
+      for (const id of [...w.goes.map(c => c.command), w.c.command, w.c.id]) {
+        if (id && !this.ways.has(id)) { this.ways.set(id, w); }
+      }
+    }
     const top = ChoiceList.explore(screen).flatMap(s => s.choices);
     this.choices = new Map(top.flatMap(c => TerminalSigns.leaves(c)).map(c => [c.command!, c]));
     this.whole = new Set(top.flatMap(c => c.command && !c.children?.length ? [c.command] : []));
@@ -33,12 +43,13 @@ export class TerminalSigns {
     return b ? { bearing: b.said } : {};
   }
   on(id: string): Signed {
-    const c = this.choices.get(id), to = TerminalSigns.to(this.screen, id);
-    const off = this.glance?.sensed?.find(x => x.to === to), sensed = off?.aspect;
+    const c = this.choices.get(id), to = TerminalSigns.to(this.screen, id), way = this.ways.get(id);
+    const perceived = way?.sensed ? { leaves: way.marks.perceived, ...way.sensed.said ? { said: way.sensed.said } : {} }
+      : undefined;
     const tags = (c?.marks ?? []).map(m => Signs.marks[m.kind]);
     const said = c && Grave.asks(c), asks = said && Grave.asked(said, !!c.grave);
     return { ...tags.length ? { tags } : {},
-      ...sensed ? { sensed, far: off.far } : {}, ...this.idle.has(to) ? { idle: true as const } : {},
+      ...perceived ? { perceived } : {}, ...(way ? way.idle : this.idle.has(to)) ? { idle: true as const } : {},
       ...asks ? { asks } : {},
       ...c && (c.alone || this.whole.has(id)) ? { shown: c.alone || c.label } : {},
       ...c?.note ? { note: c.note } : {}, ...this.bearing(id) };

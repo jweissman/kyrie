@@ -2,8 +2,9 @@ import { describe, expect, it, test } from 'bun:test';
 import { Atlas } from '../support/atlas';
 import { Indicator } from '../../src/presentation/indicator';
 import { Signs } from '../../src/presentation/signs';
-import { TerminalSigns } from '../../src/cli/terminal-signs';
 import { TerminalColour } from '../../src/cli/terminal-colour';
+import { TerminalMarks } from '../../src/cli/terminal-marks';
+import { Terminal } from '../../src/cli/terminal';
 
 // How the atlas tells an opportunity by where it lies and who looks (the owner, 15 November: atlas perception,
 // characterized; the whole matrix and its findings in doc/architecture/mission-21/atlas-perception.md). A few cells as
@@ -26,12 +27,15 @@ describe('the atlas, perceived', () => {
     expect(t.glance.sensed ?? []).toEqual([]);
   });
   // A way drawn silver had lost the companion perceived along it in both clients: the pip was the way's own, and the
-  // words were said only on a way of no colour. Now its icon, said by how far off.
-  it('keeps what is perceived along a way that has a colour of its own, as an icon said by how far', async () => {
+  // words were said only on a way of no colour. Now said by how far off, as the frame's way says it (PlaceWays), on
+  // the terminal's row whatever its own mark.
+  it('keeps what is perceived along a way that has a colour of its own, said by how far', async () => {
     const t = await Atlas.start('companion', 'yard', { gregarious: true });
-    const lane = new TerminalSigns(t.screen, t.glance).on('go(t__g_l,t__lane)');
-    const ind = TerminalColour.indicated({ aspects: ['exploration'], ...lane });
-    expect([ind.tone, ind.icons.map(i => i.said)]).toEqual([undefined, ['worth a look', Signs.sensed('companionship', 2)]]);
+    const lane = Terminal.foreground(t.session, t.glance, t.screen, { question: Atlas.question(t) }).all
+      .find(c => c.id === 'go(t__g_l,t__lane)')!;
+    expect(lane.signed?.perceived?.said).toBe(Signs.sensed('companionship', 2));
+    expect(TerminalColour.choice(1, 'To the lane', { signed: lane.signed!, mark: TerminalMarks.mark(lane) }, 'none'))
+      .toContain(' · perhaps a companion, farther on');
     expect(Signs.sensed('companionship', 2)).toBe('perhaps a companion, farther on');
     expect(Indicator.faint({ sensed: { aspect: 'payoff', far: 1 } })).toBe(true);
   });

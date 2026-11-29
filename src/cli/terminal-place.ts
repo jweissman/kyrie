@@ -3,6 +3,8 @@ import type { PlaySession } from '../session/play-session';
 import type { Question } from '../frame/talk-question';
 import type { Listed, Offered } from './terminal';
 import { SpeechOwed } from '../presentation/speech-owed';
+import { TerminalMarks } from './terminal-marks';
+import { TerminalColour, type Depth } from './terminal-colour';
 
 // The place's page as the terminal draws it (OR-1494: one projection): the page's rows, from the same question the
 // page and the runner read (PlaceQuestion), each as the turn lists its act and marked as the question marks it; what
@@ -12,7 +14,8 @@ export class TerminalPlace {
     Offered | undefined {
     // The first page's four are the glance's, the turn's own already (test/small/one-projection): Something else…
     // beside them.
-    const next = PlaceQuestion.next(place);
+    // Something else… marked as the page marks it: the fold of what the pages hold out of view.
+    const turn = PlaceQuestion.next(place), next = turn && { ...turn, leaves: place.marks[PlaceQuestion.more] ?? [] };
     // Asking the one who last spoke to go on, after the four, as the page draws it (SpeechOwed).
     const asking = place.rows.find(r => r.id === SpeechOwed.id), owed = asking?.command
       ? [{ id: asking.command, name: asking.label, time: 0 } as Listed] : [];
@@ -20,14 +23,19 @@ export class TerminalPlace {
       return (next || owed.length) && at.shown.length ? { all: at.all, first: [...at.shown, ...owed],
         more: at.all.length - at.shown.length, ...next ? { next } : {} } : undefined;
     }
+    // Each marked by the leaves the question holds for it, as the page folds them.
     const first = PlaceQuestion.paged(place).map(r => ({ ...byId.get(r.command) ?? { id: r.command, name: r.label,
-      time: 0 }, aspects: r.aspects }) as Listed);
+      time: 0 }, leaves: place.marks[r.id] ?? [], gilded: true }) as Listed);
     if (!first.length) { return undefined; }
     const on = new Set(first.map(c => c.id));
     return { all: at.all, first, rest: at.shown.filter(c => !on.has(c.id)), more: at.all.length - first.length,
       ...next ? { next } : {} };
   }
-  static said(next: NonNullable<Offered['next']>): string { return `(${next.label} ${next.at + 1} of ${next.of}: next)`; }
+  static said(next: NonNullable<Offered['next']>, depth: Depth = 'none'): string {
+    const line = `(${next.label} ${next.at + 1} of ${next.of}: next)`, mark = TerminalMarks.mark(next);
+    if (depth === 'none') { return mark?.said.length && !mark.faint ? `${line}  [${mark.said.join(', ')}]` : line; }
+    return mark?.tone ? `${TerminalColour.pip(mark, { depth, unicode: true })}   ${line}` : line;
+  }
   // The place's next page, as the page's Something else… turns it: no time.
   static async next(session: PlaySession, answer: string, turn: { current?: { question?: Question } }):
     Promise<boolean> {

@@ -1,14 +1,14 @@
-import { Indicator } from '../presentation/indicator';
 import { Signs } from '../presentation/signs';
 import { Typography } from '../presentation/typography';
 import { TerminalColour } from './terminal-colour';
 import type { Instrument } from '../presentation/instruments';
-import type { Aspect, Lens, Rail, RailLens } from '../presentation/glance-types';
+import type { Lens, Rail, RailLens } from '../presentation/glance-types';
 import { Surfaces } from '../presentation/surfaces';
 import { Earned, type Surface } from 'kyr-lang';
 import type { ActType } from '../presentation/offer';
 import type { Menu, Row } from './terminal-picker';
 import type { Signed } from './terminal-signs';
+import { TerminalMarks, type Marked } from './terminal-marks';
 
 // Which of the map's journeys an act is, by where the screen keeps it: a place known the way to, another place of the
 // town, a town the known roads go to, the next stretch of country led with, a crossing of the open country.
@@ -17,7 +17,7 @@ export type Journeyed = 'known' | 'town' | 'roads' | 'onward' | 'across';
 // a question does, in a word or two (see Terminal.topic).
 // intent, look: what it is called where that is shorter than its name, and its whole on asking (its title and why it
 // bears its colours: TerminalDepths, OR-2223).
-export interface Listing { id: string; name: string; time: number; aspects?: Aspect[]; signed?: Signed;
+export interface Listing extends Marked { id: string; name: string; time: number; signed?: Signed;
   journey?: Journeyed; type?: ActType; told?: string[]; intent?: string; look?: string[] }
 // What a scene's picker is made of: the few led with and every legal act, the lens looked through (or the talk), the
 // instruments that bear on the moment, and the row the focus was on.
@@ -78,18 +78,16 @@ export class TerminalMenus {
   // One act as a row: its words, its indicator, and under it what it costs and risks; its whole on asking: what it is
   // to the company (each aspect's word, its colour's first), what it risks, and how it is done.
   static row(c: Listing): Row {
-    const signed = c.signed ?? {}, words = Indicator.words(c.aspects ?? []);
+    const signed = c.signed ?? {}, mark = TerminalMarks.mark(c), words = mark?.words;
     // Its price once, as the page says it: in its note, not run into its words too ("Buy a ten-foot pole for Disa ·
     // 1 coin", then "1 coin · 3 min" under it).
     const priced = signed.note ? [Typography.plain(signed.note)] : c.time ? [`${c.time} min`] : [];
     const note = [...c.told ?? [], ...priced, ...signed.tags ?? [],
-      ...Indicator.tells(signed.sensed) ? [Signs.sensed(signed.sensed!, signed.far)] : [],
-      ...signed.idle ? [Signs.idle] : []];
+      ...signed.perceived?.said ? [signed.perceived.said] : [], ...signed.idle ? [Signs.idle] : []];
     const about = (c.look ?? []).map(l => Typography.plain(l));
     const icon = Signs.acts[c.journey ? 'journey' : c.type ?? 'other'];
-    return { id: c.id, label: Typography.plain(c.intent ?? signed.shown ?? c.name), aspects: c.aspects ?? [], signed,
-      icon,
-      ...words.length ? { kinds: words.join(', ') } : {},
+    return { id: c.id, label: Typography.plain(c.intent ?? signed.shown ?? c.name), ...mark ? { mark } : {}, signed,
+      icon, ...words ? { kinds: words } : {},
       ...note.length ? { note: note.join(' · ') } : {}, about,
       ...signed.asks ? { ask: Typography.plain(signed.asks) } : {} };
   }
@@ -99,12 +97,12 @@ export class TerminalMenus {
     return { id: `instrument:${i.id}`, label: `${i.label}: ${Typography.plain(i.said)}`, icon: sign ?? '◌',
       info: true, about: [Typography.plain(i.gloss)] };
   }
-  // The aims held, as the Notes list them: one followed by choosing it, the one followed let go by choosing it again.
+  // The aims held, as the Notes list them, quiet (a note is never an opportunity's colour: the owner, 25 November):
+  // one followed by choosing it, the one followed let go by choosing it again, and said so.
   static aims(aims: { text: string; followed?: boolean }[]): Menu {
     return { title: 'Aims', back: 'here', quiet: true, rows: aims.map((a, i) => ({ icon: Signs.aspect('undertaking').sign,
-      id: a.followed ? 'unfollow' : `follow ${i + 1}`,
-      label: Typography.plain(a.text), ...a.followed ? { aspects: ['undertaking' as const],
-        note: 'Followed. Choose it to let it go.' } : { note: 'Choose it to follow it.' } })) };
+      id: a.followed ? 'unfollow' : `follow ${i + 1}`, label: Typography.plain(a.text),
+      note: a.followed ? 'Followed. Choose it to let it go.' : 'Choose it to follow it.' })) };
   }
   // The company's state in a fight, in one quiet line each: who, their hurts, what holds them.
   static fighters(state: { combatants: { name: string; hp: number; maxHp: number; team: string;

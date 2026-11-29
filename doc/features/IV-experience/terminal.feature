@@ -62,19 +62,17 @@ Feature: Playing in the terminal
     When: M22
 
   @OR-2061 @P2 @requirement
-  Scenario: The terminal still draws its own emphasis (the sixth review's step 1, its remainder after…
-    Wanted: The terminal still draws its own emphasis (the sixth review's step 1, its remainder after tree-1128's
-      first increments): Terminal.drawn reckons each first row's aspects from the glance's acts (Emphasis.within,
-      Emphasis.drawn), and TerminalColour and TerminalMenus apply the indicator grammar to aspects for themselves
-      (Indicator.of, words, tells; Emphasis.ranked), 7 of scripts/frame-marks.ts's 8 left, where the page draws an
-      Attested folded from the frame's leaves (Pip, ChoiceRow). Wanted: every terminal row carries the frame's leaves
-      (the place's question's marks, the talk's, the ways' and Doable's for the rest) and is painted from Fold.mark's
-      Attested, its chief aspect, its unasked words and its ranked tones the engine's; what is perceived along a way
-      said as the frame's way node says it (PlaceWays: sensed.said); TP-03's companion icon and atlas-perception's
-      matrix restated over leaves; frame-marks at zero in src/cli | the sixth review (platform-separation.md, 28 Nov),
-      step 1; tree-1128
-    Status: open (28 Nov)
-    When: M22-beta, Instruments
+  Scenario: The page and the terminal draw one question
+    Spec: test/features/interface/terminal-draws-the-question.pin.test.ts
+    In: the page and the terminal draw one question
+    Test: on every page of the place, the aim followed and not, each row the same command and the same mark
+    Status: closed (29 Nov, maturity-1129): every terminal row carries the leaves the engine's question holds for it
+      (TerminalMarks, src/cli/terminal-marks.ts: the place's pages, the four by the act each is led for, the talk's
+      rows, MenuMarks.led, rows and within; Something else… by the fold of what is out of view) and is painted from
+      Fold.mark's Attested, which now says its chief aspect and its unasked words (Attested.aspect, said); what is
+      perceived along a way is the frame's way's (PlaceWays: sensed.said, marks.perceived). Terminal.drawn,
+      TerminalColour.indicated and prism, TerminalDoable.acts and the aspects of TerminalDoable.kinds are deleted;
+      scripts/frame-marks.ts 7 → 0. Also: in a talk, each thing to say the same command and the same mark
 
   @OR-747 @P2 @requirement
   Scenario: Beginning again as someone else after an ending, in the runner and the terminal (split from…

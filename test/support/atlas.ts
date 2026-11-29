@@ -1,8 +1,14 @@
 import { Tiny } from './tiny';
 import { ModuleWriter } from 'kyr-lang';
-import { Indicator } from '../../src/presentation/indicator';
 import { Emphasis } from '../../src/presentation/emphasis';
-import { TerminalSigns } from '../../src/cli/terminal-signs';
+import { Signs } from '../../src/presentation/signs';
+import { Terminal } from '../../src/cli/terminal';
+import { TerminalDoable } from '../../src/cli/terminal-doable';
+import { TerminalMarks } from '../../src/cli/terminal-marks';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { QuestionAsked } from '../../src/frame/question-asked';
+import type { Question } from '../../src/frame/talk-question';
+import type { Frame } from '../../src/creation/protocol';
 import type { Aspect } from '../../src/presentation/glance-types';
 
 // How the atlas tells one opportunity, by where it lies and who is looking (the owner, 15 November: atlas perception,
@@ -10,7 +16,7 @@ import type { Aspect } from '../../src/presentation/glance-types';
 // the company stands, the lane a step off, the yard two, and the shed beyond the yard's padlocked door. One kind of
 // opportunity is put at one of them, as the shared rules write it (nothing is invented for the table), and the place is
 // read as both clients read it: the page from the glance's acts, likenesses, sensed and idle ways; the terminal from
-// its rows' indicators (TerminalSigns, Indicator.of).
+// its rows' marks (TerminalMarks, the engine's question's leaves).
 export type Kind = 'companion' | 'danger' | 'payoff' | 'knowledge' | 'sign' | 'skilled-sign';
 export type Where = 'green' | 'lane' | 'yard' | 'shed';
 // absent: nothing; vague: something perceived off along a way, or a way gold for an aim, never what or who; dim: the
@@ -81,21 +87,27 @@ export class Atlas {
     }
     return (g.idle ?? []).includes(`t__${at}`) ? 'dim' : 'absent';
   }
-  // The terminal's: its rows, each by the indicator the shared grammar gives it.
+  // The question asked of the scene, as every client reads it (MenuTree, QuestionAsked).
+  static question(t: Tiny): Question {
+    return QuestionAsked.settle(t.session, MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame));
+  }
+  // The terminal's: its rows as it lists them, each by the mark the engine's question holds for it (TerminalMarks),
+  // and what is perceived along a way as the frame's way says it.
   static terminal(t: Tiny, facet: Aspect, at: Where): Reading {
-    const g = t.glance, signs = new TerminalSigns(t.screen, g);
+    const g = t.glance, key = TerminalDoable.keyed(g, t.screen);
+    const listed = new Map(Terminal.foreground(t.session, g, t.screen, { question: Atlas.question(t) }).all
+      .map(c => [c.id, c]));
     const rows = [...g.offer?.primary ?? [], ...g.offer?.rest ?? []].map(o => {
-      const id = o.command ?? o.choice, s = signs.on(id);
-      const ind = Indicator.of({ aspects: Emphasis.drawn(o.aspects, !!o.continues), ...s.sensed
-        ? { sensed: { aspect: s.sensed, far: s.far ?? 1 } } : {} });
+      const c = listed.get(key(o)), mark = c && TerminalMarks.mark(c);
       // A way, or an act done at a way (looking at its padlock), is not the thing itself.
       const way = o.type === 'go' || o.type === 'journey' || o.choice.startsWith('exit:');
-      return { id, way, ind, sensed: s.sensed, idle: s.idle };
+      const sensed = (c?.signed?.perceived?.leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects));
+      return { way, mark, sensed, idle: c?.signed?.idle };
     });
-    const said = (r: typeof rows[number]) => r.ind.aspect === facet || r.ind.icons.some(i => i.sign
-      === Indicator.icon(facet).sign);
+    const said = (r: typeof rows[number]) => r.mark?.aspect === facet || !!r.mark?.icons.some(i => i.sign
+      === Signs.aspect(facet).sign);
     if (rows.some(r => !r.way && said(r))) { return 'clear'; }
-    if (rows.some(r => r.way && (r.sensed === facet || (facet === 'undertaking' && r.ind.aspect === 'undertaking')))) {
+    if (rows.some(r => r.way && (r.sensed.includes(facet) || (facet === 'undertaking' && r.mark?.aspect === 'undertaking')))) {
       return 'vague';
     }
     return rows.some(r => r.idle) && (g.idle ?? []).includes(`t__${at}`) ? 'dim' : 'absent';

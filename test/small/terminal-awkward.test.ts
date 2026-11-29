@@ -227,8 +227,7 @@ describe('the terminal\'s human mode, in the awkward world, its rest and its dra
     t.follow('ford');
     const menu = (await Keyed.play(t.session, [])).last.menu;
     const draw = (depth: 'true' | '256' | 'none', width = 80) => TerminalPickerView.lines(new TerminalPicker(
-      { ...menu, title: 'Why have you come to Hythe?' }), { width, height: 24, shows: { depth, unicode: true,
-      prism: false } });
+      { ...menu, title: 'Why have you come to Hythe?' }), { width, height: 24, shows: { depth, unicode: true } });
     const [rich, cube, none] = [draw('true'), draw('256'), draw('none')];
     expect(rich[0]).toContain('\x1b[1m');
     expect(rich.join('\n')).toContain(`\x1b[38;2;242;189;76m▎`);

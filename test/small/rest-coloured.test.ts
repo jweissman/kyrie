@@ -4,6 +4,8 @@ import { Attest } from '../../src/presentation/attest';
 import { Doable } from '../../src/presentation/doable';
 import { Fold } from '../../src/presentation/fold';
 import { TerminalDoable } from '../../src/cli/terminal-doable';
+import { TerminalMarks } from '../../src/cli/terminal-marks';
+import { Terminal } from '../../src/cli/terminal';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
@@ -46,14 +48,16 @@ describe('a row past the four', () => {
     const looks = rest.filter(o => /tablet_.#look$/.test(o.choice));
     expect(looks.length).toBeGreaterThan(2);
     expect(looks.every(o => Doable.borne(t.glance, t.screen, o.choice).includes('exploration'))).toBe(true);
-    const { aspects } = TerminalDoable.kinds(t.glance, t.screen), key = TerminalDoable.keyed(t.glance, t.screen);
+    // The terminal's rows marked by the leaves the page's question holds (TerminalMarks), by what each is listed by.
+    const key = TerminalDoable.keyed(t.glance, t.screen), listed = new Map(Terminal.foreground(t.session, t.glance,
+      t.screen, { question: page.state.frame!.question! }).all.map(c => [c.id, c]));
     for (const o of rest) {
       expect(Attest.witness(t.glance, o.choice)?.aspects).toEqual(expect.arrayContaining(o.aspects));
       const leaves = Fold.of(t.glance, GlanceStage.choice(page.app, o.choice), o.choice, false);
-      const said = [...aspects.get(key(o)) ?? []].sort();
-      const drawn = [...new Set(leaves.flatMap(l => l.witnesses.flatMap(w => w.aspects)))].sort();
+      const said = TerminalMarks.aspects(listed.get(key(o)) ?? {});
+      const drawn = [...new Set(leaves.flatMap(l => l.witnesses.flatMap(w => w.aspects)))].map(String).sort();
       expect([o.choice, drawn]).toEqual([o.choice, said]);
-      expect(Doable.borne(t.glance, t.screen, o.choice).sort()).toEqual([...aspects.get(key(o)) ?? []].sort());
+      expect(Doable.borne(t.glance, t.screen, o.choice).map(String).sort()).toEqual(said);
     }
   });
 });

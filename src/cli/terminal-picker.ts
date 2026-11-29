@@ -1,14 +1,14 @@
-import type { Aspect } from '../presentation/glance-types';
+import type { Attested } from '../presentation/attest';
 import type { Signed } from './terminal-signs';
 
-// One row of a picker: what choosing it answers (a choice's id), its words, and what it is (its aspects and signs, for
-// the one indicator). note: said quietly under it while it is focused (its minutes, what it risks); about: said in
-// whole on asking (?). group: the heading it stands under (creation's). shut: why it cannot be chosen. ask: what a
-// grave act asks before it is done, chosen once and then again (GRAMMAR.md). info: not a choice (an instrument), read
-// on asking. header: a folded group's own row, which opens it (see Menu.fold). icon: one character before its words,
-// what kind of thing it is (an act's kind, a card's emblem).
+// One row of a picker: what choosing it answers (a choice's id), its words, and what it is (its mark, the engine's fold
+// of its leaves, and its signs, for the one indicator). note: said quietly under it while it is focused (its minutes,
+// what it risks); about: said in whole on asking (?). group: the heading it stands under (creation's). shut: why it
+// cannot be chosen. ask: what a grave act asks before it is done, chosen once and then again (GRAMMAR.md). info: not a
+// choice (an instrument), read on asking. header: a folded group's own row, which opens it (see Menu.fold). icon: one
+// character before its words, what kind of thing it is (an act's kind, a card's emblem).
 export interface Row {
-  id: string; label: string; aspects?: Aspect[]; signed?: Signed; note?: string; about?: string[]; group?: string;
+  id: string; label: string; mark?: Attested; signed?: Signed; note?: string; about?: string[]; group?: string;
   shut?: string; ask?: string; info?: true; header?: true; icon?: string;
   // What kind of thing it is to the company, in words (to learn, a companion): said on asking, and where there is no
   // colour; the page keeps such words for a screen reader (BP-08).

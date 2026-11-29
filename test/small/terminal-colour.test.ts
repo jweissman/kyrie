@@ -5,6 +5,7 @@ import { TerminalWalk } from '../../src/cli/terminal-walk';
 import { WalkStyle } from '../../src/cli/walk-style';
 import { TerminalColour } from '../../src/cli/terminal-colour';
 import { noColor } from '../support/no-color';
+import { Attested_ } from '../support/attested';
 import { Emphasis } from '../../src/presentation/emphasis';
 import { Indicator } from '../../src/presentation/indicator';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -50,10 +51,11 @@ describe('the terminal\'s colour', () => {
     expect(TerminalColour.depth({ COLORTERM: 'truecolor' }, true)).toBe('true');
     expect([TerminalColour.depth({ NO_COLOR: '', COLORTERM: 'truecolor' }, true), TerminalColour.depth({}, false)])
       .toEqual(['none', 'none']);
-    expect(TerminalColour.choice(1, 'Ask', { aspects: ['knowledge'] }, 'true')).toContain('\x1b[38;2;121;174;247m▌');
+    // Each drawn by its mark, the fold of its leaves (as the engine's question holds them: TerminalMarks).
+    expect(TerminalColour.choice(1, 'Ask', { mark: Attested_.of(['knowledge']) }, 'true')).toContain('\x1b[38;2;121;174;247m▌');
     expect(TerminalColour.choice(1, 'Ask', {}, 'true')).not.toContain('\x1b[');
-    expect(TerminalColour.choice(1, 'Ask', { aspects: ['knowledge'] }, 'none')).toBe('1. Ask');
-    expect(TerminalColour.choice(1, 'Ask', { aspects: ['exploration', 'danger'] }, 'none')).toBe('1. Ask  [danger]');
+    expect(TerminalColour.choice(1, 'Ask', { mark: Attested_.of(['knowledge']) }, 'none')).toBe('1. Ask');
+    expect(TerminalColour.choice(1, 'Ask', { mark: Attested_.of(['exploration', 'danger']) }, 'none')).toBe('1. Ask  [danger]');
   });
   it('has no gold while nothing is followed, and gold on the one next step once the aim is', async () => {
     const t = await start(yard);
