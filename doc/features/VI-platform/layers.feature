@@ -518,6 +518,11 @@ Feature: Architecture and layers
       byte the same; text and values the same module and game on a1, kite, s0), 120 → 110 in 32 files. 29 Nov,
       lang-22-1129: why the company came and the traveller at each inn, 9 (data/generation/scenes/travellers.kyrt; 966
       cases byte for byte the same), 110 → 101 in 31 files. 29 Nov, lang-23-1129: a work taken again, 8
-      (data/generation/works/renewal.kyrt; 36 countries' text byte for byte the same), 101 → 93 in 30 files. Left, the
-      largest: scenario-word.ts 12, region-sites.ts 8, region-tracts.ts 7, region-traffic.ts 7
+      (data/generation/works/renewal.kyrt; 36 countries' text byte for byte the same), 101 → 93 in 30 files. 29 Nov,
+      lang-24-1129: the roads' travellers 7, the open country 7, the places off the roads 8 and word of a placed
+      scenario 12 (data/generation/scenes/traffic.kyrt, tracts.kyrt, sites.kyrt, word.kyrt; their words still made
+      in code and put in as Kyr strings, so no prose is newly in a ratchet's view; 36 countries' text and every file
+      seven assembled worlds write byte for byte the same; text and values the same module and game on a1, kite, s0),
+      93 → 59 in 26 files. Left, the largest: mathematical-traces.ts 5, region-books.ts 5, features.ts 4,
+      region-borders.ts 4, region-fellows.ts 4, region-roads.ts 4, region-sights.ts 4, region-woods.ts 4
     When: M22-beta, Instruments
