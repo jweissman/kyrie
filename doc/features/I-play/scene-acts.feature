@@ -19,3 +19,23 @@ Feature: Acts offered in a scene
       tried here is written by Exposure (OR-1103); what is left is the kernel's kindled/kindledUntil, benighted
       reading it, and the lamp or Continual Flame that writes it
     When: M22-beta, Instruments
+
+  Scenario: is asked at the place, the place and who is about it, the roll of who is here left to their likenesses
+    Spec: test/small/scene-told.test.ts
+    In: what the scene tells
+    Test: is asked at the place, the place and who is about it, the roll of who is here left to their likenesses
+
+  Scenario: is asked only at the place: in a talk, none
+    Spec: test/small/scene-told.test.ts
+    In: what the scene tells
+    Test: is asked only at the place: in a talk, none
+
+  Scenario: leaves out what the opening told, and the first goal its last page said
+    Spec: test/small/scene-told.test.ts
+    In: what the scene tells
+    Test: leaves out what the opening told, and the first goal its last page said
+
+  Scenario: tells what came of an act done where the company stands after the place, the place then only looked about
+    Spec: test/small/scene-told.test.ts
+    In: what the scene tells
+    Test: tells what came of an act done where the company stands after the place, the place then only looked about
