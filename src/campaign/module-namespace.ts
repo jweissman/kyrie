@@ -31,7 +31,9 @@ export class ModuleNamespace {
     'terrainkind', 'temperament', 'law', 'manner', 'pronoun', 'sizekind', 'craft', 'surface',
     'verb', 'circle', 'quality', 'difficulty', 'recipe', 'callingkind', 'ancestrykind',
     // A wonder's whence, rarity and worth (OR-440): the shared rules' own, one meaning wherever a wonder is declared.
-    'wonderorigin', 'wonderrarity', 'wonderworth'];
+    'wonderorigin', 'wonderrarity', 'wonderworth',
+    // A company's standing (station.kyr): one station_commoner, whichever installation asks lowly(party).
+    'station'];
   private entities: Record<string, string>;
   private functions: Record<string, string>;
   private kinds: Record<string, string>;

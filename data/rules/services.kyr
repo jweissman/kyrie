@@ -43,12 +43,13 @@ Module world_services "Lodging, goods and camping" {
   // Both are the host's, for the bed they let: a bed given for nothing beside it (the order's errand's bed in the back,
   // at a shrine that lets a pallet) is no second bargain, and had made each one twice, under the same words (cold play
   // 1 and 4, 25 November: test/small/two-beds).
+  // Neither is for a house (station.kyr's genteel: an aristocrat's or a prince's company), which it is beneath.
   // The watch from which one who has sung can sing again: the next evening.
   Measure singsAgain(group).
   Action work_keep(actor: group, host: group, service: service, site: place) "Work for {host} for your keep" {
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
-      and serviceOf(service, lodging) and fee(service) > 0.
+      and serviceOf(service, lodging) and fee(service) > 0 and not genteel(actor).
     Time 18.
     On success { Assert onTheHouse(host, actor). }
     Result "You fetch water, carry kegs up from the cellar and scrub the long table, and {host} says the bed and supper are yours tonight.".
@@ -56,7 +57,7 @@ Module world_services "Lodging, goods and camping" {
   Action sing_supper(actor: group, host: group, service: service, site: place) "Sing for your supper at {host}'s" {
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and offers(host, service) and serviceOf(service, lodging) and fee(service) > 0
-      and capable(actor, performance) and watch(clock) >= singsAgain(actor).
+      and capable(actor, performance) and watch(clock) >= singsAgain(actor) and not genteel(actor).
     Time 6.
     Resolve check(actor, performance, dc_fair).
     On success { Set singsAgain(actor) to watch(clock) + 72. Increase quantity(actor, gold) by 5. }

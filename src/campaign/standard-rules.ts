@@ -6,7 +6,7 @@ import { RulePackages } from './rule-packages';
 // The shared rules a manifest is played by: the standard set every world uses ("world"), the rest a module may name,
 // and the files a manifest's rules resolve to, each installed with what it reads (RulePackages, BX-02).
 export class StandardRules {
-  static readonly world = ['core', 'passages', 'people', 'needs', 'services', 'discovery', 'care', 'belongings',
+  static readonly world = ['core', 'passages', 'people', 'needs', 'station', 'services', 'discovery', 'care', 'belongings',
     'dominion', 'probing', 'inhabitants', 'growing', 'making', 'belief', 'ambitions', 'canon', 'fantasy',
     'minds'];
   static readonly names = [...StandardRules.world, 'elements', 'devotion', 'venturing', 'arcana', 'bonds'];
