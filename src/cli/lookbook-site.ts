@@ -28,13 +28,18 @@ export class LookbookSite {
           const draw = s.draw[d], at = [s.id, d, v ?? '-'].join('/');
           const variant = { ...v ? { variant: v } : {}, told: LookbookSite.quiet };
           const html = draw ? LookbookSite.drawn(rows, r => draw(r, variant)) : `<p>${s.apart?.[d] ?? ''}</p>`;
-          out.push(`<section data-specimen="${at}">`, html.replace(/></g, '>\n<'), '</section>');
+          out.push(`<section data-specimen="${at}">`, LookbookSite.even(html).replace(/></g, '>\n<'), '</section>');
         }
       }
     }
     return `${out.join('\n')}\n`;
   }
   private static quiet(): void { /* drawn once */ }
+  // A drawn number to three places: the sky's lines are worked out by sines and cosines, whose last digits differ from
+  // one machine to the next (CI's runner and this one, at the sixteenth place), which no reader of the record sees.
+  static even(html: string): string {
+    return html.replace(/-?\d+\.\d{4,}/g, n => String(Number(Number(n).toFixed(3))));
+  }
   // Drawn as a page already open draws it: once, then again from the same rows anew, and kept as drawn the second
   // time, so that what a page says only the first time (the title's studio mark, the Spectrum's console booting, the
   // hour said as news: Stage.fresh, which remembers the last hour said in the process) is never the record's, whatever
