@@ -64,11 +64,19 @@ export class KyrTemplates {
   static declared(lines: string[], values: Record<string, string>, generator: string): string[] {
     return ModuleSource.filled(lines, values, this.fill(lines, values), { generator, construct: 'template' });
   }
-  // A group's sections in the order written, those whose condition the values meet, filled: a whole module's text, for
-  // a file written as it is (the career's three: OR-2560).
+  // A group's lines in the order written, of the sections whose condition the values meet.
+  static met(template: KyrTemplate, group: string, values: Record<string, string>): string[] {
+    return template.sections.filter(s => s.group === group && (!s.when || values[s.when])
+      && (!s.unless || !values[s.unless])).flatMap(s => s.lines);
+  }
+  // Those lines filled: a whole module's text, for a file written as it is (the career's three: OR-2560).
   static written(template: KyrTemplate, group: string, values: Record<string, string>): string {
-    return [...this.fill(template.sections.filter(s => s.group === group && (!s.when || values[s.when])
-      && (!s.unless || !values[s.unless])).flatMap(s => s.lines), values), ''].join('\n');
+    return [...this.fill(this.met(template, group, values), values), ''].join('\n');
+  }
+  // Those lines declared, as a generator writes them into a country (a thing to look at: Features).
+  static declaredWhere(template: KyrTemplate, group: string, values: Record<string, string>, generator: string):
+    string[] {
+    return this.declared(this.met(template, group, values), values, `${generator} ${group}`);
   }
   // A group's sections of a template, all of them, declared so (a generator's Kyr moved into data: OR-2155).
   static group(template: KyrTemplate, group: string, values: Record<string, string>, generator: string): string[] {

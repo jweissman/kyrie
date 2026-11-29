@@ -1,0 +1,30 @@
+# features: something at a place of a generated world to look at closely, as a generation table gives it (src/world/features.ts)
+// A Kyr template (see src/world/kyr-template.ts); the table's words go in as Kyr strings ({!name}, {!seen},
+// {!closer}...). `thing` the thing {id} at {at}: seen there, and looked at closely, what it shows; where it has a
+// custom ({marked}: {!custom}, and how it is after, {!done}), the custom kept once; where something is found there by
+// looking ({find}: {!found}, of the catalog's kind {kind}, told while it lies there by {!lying}), the find, a mark the
+// company keeps, not something learned to be told of in the journal; and where it means something to one with the
+// knowledge for it ({known}: {!known}, by {by}), what it means, known from then on.
+--- thing unless marked
+  Thing {id} {!name} at {at} {
+    Tries looking.
+    State still {!seen}.
+  }
+--- thing if marked
+  Thing {id} {!name} at {at} {
+    Tries looking.
+    State still {!seen}.
+    State marked {!done}.
+    Change mark {!custom} from still to marked.
+  }
+--- thing if find
+  Entity {id}_looked: fact "".
+--- thing unless find
+  Observe {id}_closer near {id} when tried({id}, looking) {!closer}.
+--- thing if find
+  Observe {id}_closer near {id} when tried({id}, looking) {!closer} teaches {id}_looked.
+  Item {id}_find {!found} is {kind} at {at} hidden until {id}_looked.
+  Observe {id}_lying near {id} when knows(party, {id}_looked) and at({id}_find, {at}) {!lying}.
+--- thing if known
+  Discovery {id}_read {!known}.
+  Observe {id}_reading near {id} when tried({id}, looking) and capable(party, {by}) and not knows(party, {id}_read) {!known} teaches {id}_read.

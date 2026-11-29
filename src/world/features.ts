@@ -1,3 +1,6 @@
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/scenes/features.kyrt' with { type: 'text' };
+
 // Something at a place of a generated world to look at closely, as a generation table gives it (a founding's own
 // place, a landmark of wild country): seen there; looked at closely, what it shows; to one with the knowledge for it
 // (the lore of old scripts, woodcraft, the rites of a stone), what it means, known from then on; sometimes something
@@ -16,19 +19,17 @@ export interface Feature {
 }
 
 export class Features {
-  // The thing at a place, in Kyr.
+  static readonly template = KyrTemplates.parse(text);
+  // The thing at a place, in Kyr (the author's, in data/generation/scenes/features.kyrt).
   static lines(id: string, at: string, f: Feature): string[] {
-    const q = JSON.stringify, looked = `${id}_looked`;
-    return [`  Thing ${id} ${q(f.name)} at ${at} {`, '    Tries looking.', `    State still ${q(f.seen)}.`,
-      ...f.do ? [`    State marked ${q(f.do.done)}.`, `    Change mark ${q(f.do.name)} from still to marked.`] : [], '  }',
-      // What was found is a mark the company keeps, not something it learned to be told of in the journal.
-      ...f.find ? [`  Entity ${looked}: fact "".`] : [],
-      `  Observe ${id}_closer near ${id} when tried(${id}, looking) ${q(f.closer)}${f.find ? ` teaches ${looked}` : ''}.`,
-      ...f.find ? [`  Item ${id}_find ${q(f.find.name)} is ${f.find.kind} at ${at} hidden until ${looked}.`,
-        `  Observe ${id}_lying near ${id} when knows(party, ${looked}) and at(${id}_find, ${at}) ${q(f.find.seen)}.`] : [],
-      ...f.known ? [`  Discovery ${id}_read ${q(f.known)}.`, `  Observe ${id}_reading near ${id} when tried(${id}, looking)`
-        + ` and capable(party, ${f.by ?? 'lore'}) and not knows(party, ${id}_read) ${q(f.known)} teaches ${id}_read.`] : []];
+    const q = JSON.stringify, on = this.on;
+    return KyrTemplates.declaredWhere(this.template, 'thing', { id, at, name: q(f.name), seen: q(f.seen),
+      closer: q(f.closer), marked: on(f.do), custom: q(f.do?.name ?? ''), done: q(f.do?.done ?? ''), find: on(f.find),
+      found: q(f.find?.name ?? ''), kind: f.find?.kind ?? '', lying: q(f.find?.seen ?? ''), known: f.known ? q(f.known) : '',
+      by: f.by ?? 'lore' }, 'features');
   }
+  // A condition a section is written on: met or not.
+  private static on(b: unknown): string { return b ? 'yes' : ''; }
   // A feature in the words of where it is ({zone}, {river}, {name}).
   static filled(f: Feature, fill: (text: string) => string): Feature {
     return { ...f, name: fill(f.name), seen: fill(f.seen), closer: fill(f.closer),
