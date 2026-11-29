@@ -197,7 +197,11 @@ export class GlanceLines {
     const named = !kind || lower.includes(last!.replace(/s$/, '')) || lower.includes(Words.plural(last!));
     const what = named ? '' : `: ${row.many ? Words.plural(kind) : `${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind}`}`;
     const called = `${name.charAt(0).toUpperCase()}${name.slice(1)} ${row.many ? 'are' : 'is'} here`;
-    const looks = row.entry?.looks && Sentences.split(row.entry.looks)[0];
+    // Its looks by their first clause (the owner, 29 November: "a screen shouldn't give you that much at once"; "each
+    // a long-legged rough-coated hound, grey-brindled, deep in the chest, with a long jaw" had been four clauses of
+    // one arrival); the rest is its card's.
+    const first = row.entry?.looks && Sentences.split(row.entry.looks)[0];
+    const looks = first && `${/^[^,;:]+/.exec(first)![0].replace(/[.!?]$/, '')}.`;
     if (!looks) { return `${called}${what}.`; }
     const like = `${looks.charAt(0).toLowerCase()}${looks.slice(1)}`;
     if (row.many) { return named ? `${called}, each ${like}` : `${called}${what}. Each is ${like}`; }

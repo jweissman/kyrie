@@ -535,7 +535,7 @@ export class Narrator {
     const told = SpeechOwed.told(LineMoments.typed(Spoken.by(lines, campaign, operator)),
       id ? { id, name: this.nameOf(campaign, id) } : undefined, at.fight);
     // Each engine update marked as one (ExchangeLine.update), for the flow to leave to the log.
-    return { ...told, lines: told.lines.map(l => ScreenEconomy.update(l.text) ? { ...l, update: true as const } : l) };
+    return { ...told, lines: told.lines.map(l => ScreenEconomy.updated(l) ? { ...l, update: true as const } : l) };
   }
   private static nameOf(campaign: Campaign, id: string): string {
     return this.short(campaign.module.entities.find(e => e.id === id)?.name ?? id);

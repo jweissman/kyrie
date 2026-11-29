@@ -18,4 +18,11 @@ describe('the clause load', () => {
     const heavy = ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0);
     expect(heavy).toBeLessThanOrEqual(held);
   });
+  // And by the page (the owner, 29 November: "penalize pages not just with long sentences but too many clauses"): an
+  // authored string past a screen's ten clauses (ScreenCensus.bounds) is a screen crowded by itself. Lower `held` as
+  // they are cut; `bun -e` ClauseCensus.pages(10) lists them.
+  it('crowds no more screens by one page than it did', () => {
+    const held = 158;
+    expect(ClauseCensus.pages(10).length).toBeLessThanOrEqual(held);
+  });
 });

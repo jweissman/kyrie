@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { ClauseLoad } from '../src/presentation/clause-load';
+import { ScreenEconomy } from '../src/presentation/screen-economy';
 
 interface Counted { file: string; sentences: number; heavy: string[] }
 export class ClauseCensus {
@@ -36,6 +37,15 @@ export class ClauseCensus {
       const load = ClauseLoad.said(this.strings(file));
       return { file, sentences: load.sentences, heavy: load.heavy };
     }).filter(c => c.sentences);
+  }
+  // The authored pages (each string the first hour is told: an observation, a scene, a voice's line) past a screen's
+  // clauses (the owner, 29 November: "penalize pages not just with long sentences but too many clauses";
+  // ScreenCensus.bounds), by file.
+  static pages(bound: number): { file: string; page: string; clauses: number }[] {
+    const files = [...new Glob('data/**/*.{kyr,kyrt}').scanSync('.'),
+      ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')].filter(f => this.firstHour.test(f));
+    return files.flatMap(file => this.strings(file)
+      .map(page => ({ file, page, clauses: ScreenEconomy.clausesOf([page]) }))).filter(p => p.clauses > bound);
   }
   static main(args: string[]): number {
     const top = Number(args.find(a => a.startsWith('--top='))?.slice(6) ?? 20);
