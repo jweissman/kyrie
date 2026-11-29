@@ -1,0 +1,40 @@
+# reference: what a life's reason opens in the reference game's country (src/world/reference-origins.ts places it)
+// Each group is a piece of the origin's module, put into its template as it is ({!then}, {!out}, {!incident}); the
+// names in braces here ({priest}, {keeper}, {inn}, {home}…) are the origin template's own, filled with it. Its prose
+// is in the first hour's view (test/small/clause-load, empty-words), as the origins' own is.
+// The dead man's box holds his note of what lies with the old king (OR-1505: a find decomposed into understanding).
+--- cache
+  Entity story: fact "What lies with the old king".
+  Rule cache_story when carries(party, cache) and not knows(party, story) says "On the back of his paper the dead man wrote what he was after: the first king's crown, on his bier below." teaches story { }
+// The sister's pin, her mark and what she went down for.
+--- pin
+  Entity story: fact "What lies with the old king".
+  Rule pin_story when carries(party, pin) and not knows(party, story) says "Under her mark on the pin she scratched two words more: the crown. She went down for the first king's crown." teaches story { }
+// The brothers' copies shown, the shrine-keeper reads in them what the makers feared below (OR-1505): the jar of day.
+// The way told with the letter is the way to the stones, up the old ride and the slope under the beeches: told only of
+// the door between them, the errand had gilded nothing out of the town (the owner's play of 28 November, OR-1972).
+--- order
+  Entity bane: fact "What the makers feared below".
+  Rule copies_read when copied(party) and not knows(party, bane) says "The shrine-keeper reads your copy again at the door. ‘The makers kept day in a jar,’ she says. ‘Against what sleeps below.’" teaches bane { }
+  Entity stones: fact "Where the old stones are".
+  Rule way_told when delivered(party) and not knows(party, stones) says "{priest} draws the way on the letter with a burnt stick: the field path up from {homename}, then the old ride. Where the oaks give way to beeches, a slope goes up to the fallen stones." teaches stones { }
+// The debt is paid from what lies with the old dead under the stones. A life of the town knows the house the woods'
+// trade comes in at, and the way to it (OR-2036's walk of every origin); between, the woods' own aims lead, to the
+// shrine-keeper, who knows what is under the stones (RegionWoods).
+--- debt
+  Entity door: fact "The way down".
+  Entity house: fact "{keeper} buys what comes out of the old woods, at {inn}". Entity indoor: passage "The way in".
+  Initially Assert established(house). Initially Assert knows(party, house).
+  Initially Assert leadsTo(house, inn). Initially Assert leadsVia(house, indoor).
+  Objective owing_work when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and not knows(party, told) toward keeper "You owe {creditor} {owed(loan)} coin by market day. What pays that comes out of the old woods: ask {keeper} at {inn} about them.".
+  Place near "the old place" is room.
+  Objective owing_out when owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, gold) < owed(loan) and not worthSelling(party) and knows(party, told) and knows(party, door) toward near "You owe {creditor} {owed(loan)} coin by market day. Under the fallen stones a stair goes down to the old dead: what lies with them would pay it.".
+// Come over the hills: where work is heard of is known from the first, and the way to it from the landing (OR-1689).
+--- wanderer
+  Entity keeper: group "Whoever keeps the house". Entity stones: fact "Where the old stones are".
+  Entity heard: fact "Work is heard of at {inn}". Entity indoor: passage "The way in".
+  Initially Assert established(heard). Initially Assert knows(party, heard).
+  Initially Assert leadsTo(heard, inn). Initially Assert leadsVia(heard, indoor).
+  Objective work when not been(party, inn) toward inn "Go to {inn} and ask after work: there is work in {home} for one who will do what others will not.".
+  Rule work_told when at(party, inn) and not knows(party, stones) once says "‘Work?’ says {keeper}. ‘Nobody in {home} pays for work. What pays is what comes out of the old woods, and what lies under them. Ask me about the woods, if you’ve the boots for it.’" { }
+  Objective work_woods when been(party, inn) and not knows(party, stones) toward inn "Ask {keeper} about the old woods: what pays in {home} comes out of them.".
