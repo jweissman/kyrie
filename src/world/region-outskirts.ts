@@ -3,6 +3,7 @@ import deep from '../../data/generation/town/outskirts-deep.kyrt' with { type: '
 import conflict from '../../data/generation/town/conflict.kyrt' with { type: 'text' };
 import troubles from '../../data/generation/town/troubles.kyrt' with { type: 'text' };
 import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
+import table from '../../data/generation/town/table.kyrt' with { type: 'text' };
 import { KyrTemplates, type KyrSection } from './kyr-template';
 import { Terrain } from './land/terrain';
 import { RegionBonds } from './region-bonds';
@@ -21,6 +22,8 @@ export class RegionOutskirts {
   static readonly template = KyrTemplates.parse(text);
   static readonly deepened = KyrTemplates.parse(deep);
   static readonly neighbourly = KyrTemplates.parse(neighbours);
+  // The window table at the inn, where the arcana's one card game is dealt (table.kyrt).
+  static readonly table = KyrTemplates.parse(table);
   static readonly troubled = KyrTemplates.parse(troubles);
   static readonly contested = KyrTemplates.parse(conflict);
   static lines(region: Region, s: Settlement, company = 3): string[] {
@@ -55,6 +58,7 @@ export class RegionOutskirts {
     const sections = [...KyrTemplates.choose(this.template, `${key}:outskirts`, all),
       ...KyrTemplates.choose(this.deepened, `${key}:outskirts-deep`, all),
       ...peopled ? [...KyrTemplates.choose(this.neighbourly, `${key}:neighbours`, all),
+        ...KyrTemplates.choose(this.table, `${key}:table`, all),
         ...KyrTemplates.choose(this.troubled, `${key}:troubles`, all),
         ...KyrTemplates.choose(this.contested, `${key}:conflict`, filled)] : []];
     return { sections, filled, peopled };
