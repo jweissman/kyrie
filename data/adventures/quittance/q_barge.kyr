@@ -440,7 +440,7 @@ Module quittance "Quittance" {
   // the hatch on the passage. The hatch has four ways open: Dree's leave, a forged writ, the Teague combination, and force.
   // The first crossing of the opened shaft is bad air: it hurts, drives the company back to the cradle, and airs the shaft;
   // after that the way is twenty minutes of ladder (a plain cost; the Descent may read the state of bg_hatch).
-  Hazard bg_foul "the foul air of the diving shaft" means "Deal (1d4) physical damage to ally unless constitution save against (11).".
+  Hazard bg_foul "the foul air of the diving shaft" means { Deal (1d4) physical damage to ally unless constitution save against (11). }
   Thing bg_hatch "the bell's hatch" on bell_shaft_way {
     State shut blocking "The bell's hatch is dogged shut at the bottom of the cradle's well, a round plate of black iron with the Lamprey's fish riveted on it and a number-plate below, six dials that do not belong to any clock.".
     State open dangerous "The hatch stands open on a round dark shaft, and the air that comes up it smells like a cellar that has been shut a hundred years and has just remembered you.".

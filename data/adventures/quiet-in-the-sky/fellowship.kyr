@@ -33,7 +33,7 @@ Module larum "The Quiet in the Sky" {
   // A company with no ranger has a poorer road: a soldier knows what a sentry is owed, if not what this one is owed.
   // Standing to, giving the countersign of the wrong army and asking to relieve the post is a gamble, and a bear that
   // is not relieved takes it out of whoever asked.
-  Hazard bear_cuff "a blow from the war-bear" means "Deal (2d6) physical damage to ally unless dexterity save against (12).".
+  Hazard bear_cuff "a blow from the war-bear" means { Deal (2d6) physical damage to ally unless dexterity save against (12). }
   Relation saluteFailed(group).
   Action salute_bear(actor: group, site: place, w: member) "Have {w} stand to, give the sentry's countersign, and ask to relieve the post" {
     Description "Not the bear's army, and not the bear's tongue. A soldier's voice, and a soldier's back.".

@@ -12,8 +12,8 @@ Module pentrice "Gosse's Company" {
   Relation gloveFound(group). Relation playDone(place). Relation lothalTrust(group). Relation lothalDoubt(group).
   Relation nightOver(place). Relation tarnByGhost(place). Relation tarnByFall(place). Relation tarnByArrest(place).
   Measure nightDay(place). Measure ghostHour(place). Measure ghostScore(place).
-  Hazard ghost_chill "The Duke's hand" means "Deal (2d6) necrotic damage to ally unless constitution save against (14).".
-  Hazard crossbow_bolt "A bolt from the flies" means "Deal (3d6) physical damage to ally unless dexterity save against (15).".
+  Hazard ghost_chill "The Duke's hand" means { Deal (2d6) necrotic damage to ally unless constitution save against (14). }
+  Hazard crossbow_bolt "A bolt from the flies" means { Deal (3d6) physical damage to ally unless dexterity save against (15). }
   Chapter ch_mousetrap "The Mousetrap" when mousetrapAsked(rierdan) and not nightOver(rierdan) "The Prince has seen his great-uncle on the roof of the Lamps, and the Marshal of the Watch has been kind to him since. The King's Players are to give a play on the second evening.".
 
   // The Prince on the terrace: he puts the question to the one who answers.

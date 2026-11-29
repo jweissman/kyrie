@@ -56,7 +56,7 @@ Module overexall "Over Exall" {
   Observe bell_answer at bell_chamber as sign when calm() "It is answering. It is not dead." teaches answer_heard.
 
   // ── The ladder ────────────────────────────────────────────────────────────────────────────────────────────────────
-  Hazard gust "A gust on the Lodger's lip" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard gust "A gust on the Lodger's lip" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   Thing wind "the wind on the rope ladder" on lip_ladder from ledge {
     State gusting dangerous "The rope ladder goes up the lip into the wind, and slaps the stone like a flag. A gust is working at it from above.".
     State lashed "The ladder's foot is lashed to the weathercock's stump, and hangs quiet. The wind goes over it.".

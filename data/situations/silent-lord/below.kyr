@@ -1,6 +1,6 @@
 Module silent_lord "The silent lord" {
   // ---- The way under the wall: a culvert with bad air, a crawl, and a vault older than the keep.
-  Hazard bad_air "Foul air" means "Deal (1d6) physical damage to ally unless constitution save against (11).".
+  Hazard bad_air "Foul air" means { Deal (1d6) physical damage to ally unless constitution save against (11). }
   Thing foul_air "the air in the culvert" on culvert {
     State foul dangerous "The air in the culvert is thick and sweetish. A flame held up in it burns blue and leans back toward the outfall.".
     State clear "The air in the culvert moves, cold and clean, from the grating toward the ditch.".

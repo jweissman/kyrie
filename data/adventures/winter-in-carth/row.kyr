@@ -112,7 +112,7 @@ Module gaunt "A Winter in Carth" {
   Kind gaunt_skates "a pair of skate-bones, cut from a cow's shins, with leather thongs" is treasure worth 0 weighing 0.
   Item skates "Tib Ackroyd's skate-bones" is gaunt_skates at limbo.
   Relation skatesFound(group).
-  Hazard ditch_water "the black water under the ditch ice" means "Deal (1d2) physical damage to ally unless constitution save against (10).".
+  Hazard ditch_water "the black water under the ditch ice" means { Deal (1d2) physical damage to ally unless constitution save against (10). }
   Action find_skates(actor: group, site: place) "Break the black ice by the culvert grating and reach in for the boy's skate-bones" {
     Description "The water under it is black, and the ice round the hole will not hold a man.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, row_ditch) and not nightfall() and not skatesFound(actor) and not tibBears(actor).

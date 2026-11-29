@@ -19,7 +19,7 @@ export class ModuleReads {
     if (known) {
       context.install(known.catalog);
       const copy = structuredClone(known);
-      this.abilities(context, copy); return copy;
+      this.abilities(context, copy, text); return copy;
     }
     const split = context.reading(() => this.chunked(parser, context, text, declared)), matched = performance.now();
     const reading = split.value ? split as ReadAmong<Module>
@@ -27,17 +27,24 @@ export class ModuleReads {
     const bytes = ParseCache.costs ? new TextEncoder().encode(text).byteLength : text.length;
     ParseCache.costs?.note('parse match', matched - began, { bytes });
     ParseCache.costs?.note('parse lower', lowered - matched, { bytes });
-    this.abilities(context, reading.value);
+    this.abilities(context, reading.value, text);
     ParseCache.set(context, key, reading, { ms: lowered - began, bytes, size: text.length });
     return reading.value;
   }
   static syntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []): Module {
     return this.parse(parser, VocabularyContext.none, text, declared);
   }
-  private static abilities(context: VocabularyContext, module: Module): void {
+  // Each hazard's effect read with the verbs the module is read among (one table: OR-2231), and refused where its
+  // hazard is written in the module, not at its sentence's first character.
+  private static abilities(context: VocabularyContext, module: Module, text: string): void {
     for (const entity of module.entities) {
-      if (entity.type === 'hazard' && entity.effect) {
-        parseAbility(entity.id, entity.name ?? entity.id, entity.effect, context.verbs);
+      if (entity.type !== 'hazard' || !entity.effect) { continue; }
+      try { parseAbility(entity.id, entity.name ?? entity.id, entity.effect, context.verbs); } catch (error) {
+        const at = new RegExp(`\\bHazard\\s+${entity.id}\\b`).exec(text)?.index;
+        if (at === undefined) { throw error; }
+        const before = text.slice(0, at).split('\n');
+        throw new Error(`Line ${before.length}, col ${before.at(-1)!.length + 1}: Hazard ${entity.id}: `
+          + `${(error as Error).message}`);
       }
     }
   }
@@ -51,7 +58,7 @@ export class ModuleReads {
   }
   static wholeSyntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []): Module {
     const module = this.whole(parser, VocabularyContext.none, text, declared);
-    this.abilities(VocabularyContext.none, module); return module;
+    this.abilities(VocabularyContext.none, module, text); return module;
   }
   static chunked(parser: typeof ModuleParser, context: VocabularyContext, text: string,
     declared: readonly Declared[]): Module | undefined {
@@ -63,7 +70,7 @@ export class ModuleReads {
   static chunkedSyntax(parser: typeof ModuleParser, text: string, declared: readonly Declared[] = []):
     Module | undefined {
     const module = this.chunked(parser, VocabularyContext.none, text, declared);
-    if (module) { this.abilities(VocabularyContext.none, module); }
+    if (module) { this.abilities(VocabularyContext.none, module, text); }
     return module;
   }
 }

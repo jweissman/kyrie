@@ -15,7 +15,7 @@ Module skeel "Fair Weather" {
     State fixed "Above head height in the back of the niche, cut into the rock, two letters, J.B., worn nearly smooth; beneath them an iron ring rusted to a brown stain. And beside the ring, driven into a crack in the rock, an iron hook, new, bright still where the hammer struck it.".
   }
   Initially Assert state(ring_hook, fixed).
-  Hazard edge_wind "The wind on the cliff edge" means "Deal (1d8) physical damage to ally unless dexterity save against (13).".
+  Hazard edge_wind "The wind on the cliff edge" means { Deal (1d8) physical damage to ally unless dexterity save against (13). }
   Thing edge_gusts "the wind along the edge" on edge_scramble is scenery {
     State gusting dangerous "The way out to the Pulpit along the cliff edge is a sheep-track a foot wide over two hundred feet of air, and the wind comes up the face in gusts that lift your coat.".
     State lulled "The wind along the edge has dropped for a moment.".
@@ -110,7 +110,7 @@ Module skeel "Fair Weather" {
     Result "You go over the edge on a rope with a basket, and for three hours you are a part of the cliff: swing, foot on the ledge, hand under the warm indignant bird, the egg, the basket, swing. The gannets stab at your knuckles. At the end Ebrel gives you a dozen eggs and two coin and says you climb like a Penhallow, which is the highest thing she knows how to say.".
     Otherwise "Halfway down a gannet goes for your eyes and you let go of the rock with both hands, and swing out over two hundred feet of nothing, and come back against the cliff hard, and hang there. Ebrel's crew haul you up like a sack. 'Next time,' Ebrel says, kindly enough, 'keep one hand on the mountain.'".
   }
-  Hazard gannet_beak "A gannet's beak, and the cliff" means "Deal (1d6) physical damage to ally unless dexterity save against (11).".
+  Hazard gannet_beak "A gannet's beak, and the cliff" means { Deal (1d6) physical damage to ally unless dexterity save against (11). }
   Kind gannet_eggs_kind "a dozen gannet eggs" is gear worth 2 weighing 2
     described "Twelve big eggs the colour of skimmed milk, chalky, with a smell of fish about them. Roasted in the ashes they taste of the sea, and of hunger, and are very good.".
   Item gannet_eggs "a dozen gannet eggs" is gannet_eggs_kind at limbo.

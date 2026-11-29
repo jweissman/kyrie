@@ -32,7 +32,7 @@ Module pellam "The Liberty of the Ice" {
   // Every bargain shaken on the ice and not landed goes out with it.
   Rule bargains_melt when thawed(lisk) and shook(?g, ?b) and not landed(?b) and not melted(?b) and not handBroken(?b) and not handKept(?b) { Assert melted(?b). }
   // Whoever is still on the ice when it goes is struck, and comes ashore how they can.
-  Hazard ice_breaking "The ice going out from under you" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard ice_breaking "The ice going out from under you" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Rule caught_on_ice when thawed(lisk) and onIce() and not swept(party) says "The ice opens under you with a sound like a door, and you are in the Lisk, in the dark, in the cold that stops the heart, and then on a plate of ice, and then on another, and then on your knees on the stones at the foot of Hay Stairs with a waterman's boat-hook in your collar, alive." {
     Assert swept(party). Assert strikes(ice_breaking, party). Assert at(party, hay_stairs). }
   Relation swept(group).

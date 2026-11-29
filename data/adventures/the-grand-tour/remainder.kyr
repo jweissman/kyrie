@@ -89,7 +89,7 @@ Module sennet "The Grand Tour" {
   Rule chest_bites at rem_hold when state(winter_chest, opened) and not chestBit(party) says "The cold goes through you like a thought. You smell snow that fell nine hundred years ago, and hear a bell, and a dog barking at a door, and then the lid is down and somebody has put a knee on it, and your hands are blue to the wrist." {
     Assert strikes(chest_cold, party). Assert chestBit(party).
   }
-  Hazard chest_cold "The cold of a boxed winter" means "Deal (2d6) cold damage to ally unless constitution save against (14).".
+  Hazard chest_cold "The cold of a boxed winter" means { Deal (2d6) cold damage to ally unless constitution save against (14). }
   Relation chestBit(group).
   Person tern "a grey tern in a wicker cage" at rem_hold {
     Role "a bird that speaks a dead language". Species raven. Level 1. Peaceable.
@@ -247,7 +247,7 @@ Module sennet "The Grand Tour" {
     says "The Divider lays one ruled hand on the nearest thing, and the thing is less. A cage, a hand, a child's name, a rope: it takes a half of it and, with unhurried courtesy, a half of what is left. Somebody on the deck cries out in a voice that has lost a syllable." {
     Assert strikes(division, party). Set dividedAt(divider) to watch(clock).
   }
-  Hazard division "The count dividing" means "Deal (2d6) physical damage to ally unless wisdom save against (14).".
+  Hazard division "The count dividing" means { Deal (2d6) physical damage to ally unless wisdom save against (14). }
   Action ring_the_twelfth(actor: group, site: place) "Ask Captain Sabe for the bell-cord, and ring the twelfth" {
     Description "The Remainder has struck eleven for as long as there has been a Watch. A complete count is a thing that a divider does not know how to take.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, rem_deck) and at(divider, site) and counted(actor) and not turned(actor) and not thin(remainder).

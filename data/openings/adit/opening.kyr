@@ -25,7 +25,7 @@ Module adit "Under the fall" {
   Observe fall_lit at fall when not benighted(party) "In the light the fall is a slope of broken shale and split timber, packed to the roof. The adit runs on ahead into the hill, low and wet.".
   Observe voice at fall as sound when able(dai) and not travelsWith(dai, party) and not willing(dai, party) "From further in comes a boy's voice, cracked with fright: 'Who's there? Is it still coming down?'".
   Passage adit_way "the adit" is passage between fall and gallery opening when not benighted(party) "It is black as a pocket. You cannot see where to put your feet.".
-  Hazard dark_knock "A knock in the dark" means "Deal (1d4) physical damage to ally unless dexterity save against (11).".
+  Hazard dark_knock "A knock in the dark" means { Deal (1d4) physical damage to ally unless dexterity save against (11). }
   Action grope(actor: group, walker: member) "Feel along the wall in the dark; {walker} goes first" {
     Description "No light: a hand on the wet wall, a foot feeling for the floor.".
     Requires able(actor) and at(actor, fall) and benighted(actor) and memberOf(walker, actor) and awake(walker).
@@ -35,7 +35,7 @@ Module adit "Under the fall" {
   }
 
   // Food: the bread you carried, dropped where the roof came in; found by a light, eaten when wanted (eat_item).
-  Kind bait_kind "bread and cheese" like ale worth 0 described "The heel of yesterday's loaf and a piece of hard white cheese, wrapped in a cloth." using "Heal (1d4) health to ally.".
+  Kind bait_kind "bread and cheese" like ale worth 0 described "The heel of yesterday's loaf and a piece of hard white cheese, wrapped in a cloth." using { Heal (1d4) health to ally. }.
   Initially Assert food(bait_kind).
   Item bait "your bread and cheese" is bait_kind at fall.
   Observe bait_lies near bait of bait when at(bait, fall) "Your bait-bag lies where you dropped it, by a prop that held, the bread and cheese still in it.".
@@ -104,7 +104,7 @@ Module adit "Under the fall" {
     State raised "The fallen prop is wedged up on a lump of shale. There is room to get by under it.".
   }
   Passage drift_end "the end of the old drift" is passage between drift and mouth opening when state(prop, raised) "A pit-prop lies across the end of the drift, its end wedged in the floor. It has to be lifted first.".
-  Hazard prop_strain "The weight of the prop" means "Deal (1d4) physical damage to ally unless strength save against (12).".
+  Hazard prop_strain "The weight of the prop" means { Deal (1d4) physical damage to ally unless strength save against (12). }
   Action lift_together(actor: group, site: place) "Lift the fallen prop with Dai" {
     Requires able(actor) and clear(actor) and at(actor, site) and at(prop, site) and state(prop, down) and travelsWith(dai, actor).
     Time 2 minutes.
@@ -126,7 +126,7 @@ Module adit "Under the fall" {
     Result "A shoulder under the prop, a long breath, and it comes up a hand's breadth: enough to kick a lump of shale under it.".
   }
   // In the dark the prop is found by feel, and heaved blind: it costs more.
-  Hazard blind_strain "The prop's weight, in the dark" means "Deal (1d6) physical damage to ally unless strength save against (13).".
+  Hazard blind_strain "The prop's weight, in the dark" means { Deal (1d6) physical damage to ally unless strength save against (13). }
   Action heave_blind(actor: group, lifter: member) "Feel along the fallen prop in the dark and heave; {lifter} takes the weight" {
     Requires able(actor) and clear(actor) and at(actor, drift) and benighted(actor) and state(prop, down) and memberOf(lifter, actor)
       and awake(lifter).

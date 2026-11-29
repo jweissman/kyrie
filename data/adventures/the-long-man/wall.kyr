@@ -86,7 +86,7 @@ Module longman "The Long Man" {
   Rule mower_falls when dead(mower) and at(mower, ?p) and at(mask, core) { Assert at(mask, ?p). }
   // By day it stands still in its niche, and its face is a mask that a bar can lever off. That lays it, as Venn wants
   // and Ysolt prays for; and then nobody keeps the wall.
-  Hazard unmasking "The mask levered off" means "Kill ally.".
+  Hazard unmasking "The mask levered off" means { Kill ally. }
   Action unmask_mower(actor: group, site: place) "Get the bar under the Mower's face and lever it off" {
     Description "By day it does not move. Whatever it is, its face is a mask, and a mask comes off.".
     Requires able(actor) and company(actor) and at(actor, site) and at(mower, site) and at(mower, rest) and able(mower)
@@ -160,7 +160,7 @@ Module longman "The Long Man" {
     says "In the dark, under the noise of the rain, there is another noise, very deep, like a wall falling a long way off. Then the sound of water." {
     Assert broke(long_man). Assert drowned(low_field). Assert drowned(green).
   }
-  Hazard flood_waters "The flood" means "Deal (4d6) physical damage to ally unless dexterity save against (14).".
+  Hazard flood_waters "The flood" means { Deal (4d6) physical damage to ally unless dexterity save against (14). }
   Rule flood_takes when broke(long_man) and (at(party, green) or at(party, low_field) or at(party, landing) or at(party, millhouse) or at(party, nave) or at(party, taproom) or at(party, hollow_door) or at(party, springs))
     and not swept(party) { Assert strikes(flood_waters, party). Assert swept(party). }
   Relation swept(group).

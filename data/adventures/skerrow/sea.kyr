@@ -27,14 +27,14 @@ Module skerrow "The Light on Scarth Holm" {
   Rule fog_thickens when state(fog, thin) and (hour(clock) >= 14 or hour(clock) < 13) { Assert state(fog, thick). }
   Rule fog_thins when state(fog, thick) and hour(clock) >= 13 and hour(clock) < 14 { Assert state(fog, thin). }
   Relation lined(group). Relation bearingTried(group). Relation lostTold(group).
-  Hazard mud_lost "The sands in fog" means "Deal (3d6) physical damage to ally unless constitution save against (14).".
+  Hazard mud_lost "The sands in fog" means { Deal (3d6) physical damage to ally unless constitution save against (14). }
   Rule sands_fog at sands_mid when at(party, sands_mid) and state(fog, thick) and not lined(party) and not lostTold(party)
     says "The posts stop. You walk the way the posts were, and the mud takes you to the knee, and the tower is behind you now, or beside you. The bell, when it comes, comes from everywhere." {
     Assert strikes(mud_lost, party). Assert lostTold(party).
   }
   Rule line_washes when lined(party) and state(tide, high) { Retract lined(party). Retract bearingTried(party). }
   Rule lost_clears when lostTold(party) and not at(party, sands_mid) { Retract lostTold(party). }
-  Hazard cold_wade "The sea coming in over the causeway" means "Deal (2d6) cold damage to ally unless strength save against (13).".
+  Hazard cold_wade "The sea coming in over the causeway" means { Deal (2d6) cold damage to ally unless strength save against (13). }
   Rule sea_comes at sands_mid when at(party, sands_mid) and state(tide, high)
     says "The sea comes over the mud from both sides at once, and then it is at your knees and pulling. You wade for the light, because it is the only direction." {
     Assert strikes(cold_wade, party). Assert at(party, landing).

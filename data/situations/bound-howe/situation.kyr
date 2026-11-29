@@ -82,14 +82,14 @@ Module bound_howe "The Bound Howe" {
   Passage first_stair "the first folk's stair" is stair between ancient and behind hidden until plan_whole.
 
   // ---- Hazards.
-  Hazard ridge_cold "The weather on the ridge" means "Deal (1d8) cold damage to ally unless constitution save against (15).".
-  Hazard grey_chill "The grey grass" means "Deal (2d6) cold damage to ally unless constitution save against (16). Apply weakened to ally for 6 hours unless constitution save against (16).".
-  Hazard spoil_slide "A slide of spoil" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
-  Hazard tread_pit "The middle tread" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
-  Hazard shriek "The wrong flute" means "Deal (1d8) physical damage to ally unless constitution save against (13).".
-  Hazard foul_air "The foul air" means "Deal (1d6) poison damage to ally unless constitution save against (13).".
-  Hazard black_water "Black water" means "Deal (1d6) physical damage to ally unless constitution save against (12).".
-  Hazard mouth_pull "The voice from the well" means "Deal (1d6) physical damage to ally unless wisdom save against (13).".
+  Hazard ridge_cold "The weather on the ridge" means { Deal (1d8) cold damage to ally unless constitution save against (15). }
+  Hazard grey_chill "The grey grass" means { Deal (2d6) cold damage to ally unless constitution save against (16). Apply weakened to ally for 6 hours unless constitution save against (16). }
+  Hazard spoil_slide "A slide of spoil" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
+  Hazard tread_pit "The middle tread" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
+  Hazard shriek "The wrong flute" means { Deal (1d8) physical damage to ally unless constitution save against (13). }
+  Hazard foul_air "The foul air" means { Deal (1d6) poison damage to ally unless constitution save against (13). }
+  Hazard black_water "Black water" means { Deal (1d6) physical damage to ally unless constitution save against (12). }
+  Hazard mouth_pull "The voice from the well" means { Deal (1d6) physical damage to ally unless wisdom save against (13). }
 
   // ---- Things that are carried, and the plan that is put together from three finds.
   Kind howe_salt_kind "a twist of salt" is gear worth 1 weighing 1 described "Coarse grey salt in a twist of cloth. Shepherds lay it down for the sheep; the Barrow-Kin's dead, it is said, will not cross it.".

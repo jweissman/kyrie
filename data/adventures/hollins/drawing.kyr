@@ -28,7 +28,7 @@ Module hollins "Behind the Wainscot" {
     State blazing blocking "The fire is roaring in the grate, a wall of flame and heat that comes across the fender like a hand. Nobody goes near it.".
     State banked "The fire is banked under its ash for the night, red at the heart, and the grate ticks as it cools.".
   }
-  Hazard scorched "Heat off the fire" means "Deal (2d6) physical damage to ally unless dexterity save against (12).".
+  Hazard scorched "Heat off the fire" means { Deal (2d6) physical damage to ally unless dexterity save against (12). }
   Rule fire_scorches at hearth when at(party, hearth) and state(fire, blazing) says "The heat comes at you like a wall. Your clothes smoke." { Assert strikes(scorched, party). }
   Rule fire_burns when hearthBurned(hollins) and hour(clock) >= 9 and hour(clock) < 22 and not ladyDead(lady) and not state(fire, blazing) { Assert state(fire, blazing). }
   Rule fire_banks when hearthBurned(hollins) and (hour(clock) >= 22 or hour(clock) < 9) and state(fire, blazing) { Assert state(fire, banked). }

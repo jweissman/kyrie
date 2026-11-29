@@ -19,7 +19,7 @@ Module thrume "Thrume" {
   Observe plain_scene at grey_plain when true "A plain of grey, flat to the end of the world. It is made of things: you are walking on dreams that nobody remembers, packed down like ash. Sometimes, under your foot, one of them is briefly a face, or a room, or a song, and then it is grey again.".
   Observe archive_scene at archive when true "Shelves, in the grey, going away in rows to the horizon. On them, everything ever forgotten, set out neatly, waiting: a key, a name, a kiss, the way home from somewhere. Among them, with a little shock, you find things of your own. You had forgotten them. You cannot now remember what they were.".
   Observe shore_scene at unremembering when true "The grey ends at a shore, and beyond it the grey is liquid, and lapping, and it has no far side. Standing here, you find it hard to remember why you came.".
-  Hazard forgetting "The Shore of Unremembering" means "Deal (1d6) necrotic damage to ally unless wisdom save against (13).".
+  Hazard forgetting "The Shore of Unremembering" means { Deal (1d6) necrotic damage to ally unless wisdom save against (13). }
   Rule shore_takes when at(party, unremembering) and not knows(party, song_known)
     says "Something goes out of you like breath. You are not sure what it was." { Assert strikes(forgetting, party). }
   Observe mouth_scene at mouth_edge when not sungClean(fells) "The grey goes down here, all of it, in a slope that steepens and steepens into a darkness that is not dark but empty. It is the Mouth. It has no teeth, no tongue, no throat; it is only the place where things stop being remembered. It is eating, always, slowly, and the plain is sliding into it, a grain at a time.".

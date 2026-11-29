@@ -42,7 +42,7 @@ Module dorothea "The Dorothea" {
   Initially Set quantity(deane, gold) to 12.
 
   Relation ladderSound(group). Relation cressetFree(group). Relation birdsCounted(group). Relation hobWilling(group).
-  Hazard rung_fall "The rung that gives" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard rung_fall "The rung that gives" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
 
   // ── The ladder: three ways up, one of them a danger ─────────────────────────────────────────────────────────────
   Topic hob_hoist with hob "Ask Hob Sedge to take you up in the egg-basket" when true once {

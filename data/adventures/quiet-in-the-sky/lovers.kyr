@@ -123,7 +123,7 @@ Module larum "The Quiet in the Sky" {
     Result "She is very good, and very fast, and two hundred years bored, and for a while you only stay out of her way. Then she overreaches, laughing, and you get inside the pike and bring your own butt round, and it catches her across the mouth, hard, and she sits down in the snow with her lip split open. The yard cheers. Mab spits blood and grins up at you with red teeth. 'That's one,' she says. 'It'll mend at the Hour. Again?'".
     Otherwise "She puts you on your back in the snow three times in as many breaths, and the yard laughs, and the fourth time, flailing, the end of your staff catches her across the mouth, more by luck than anything, and splits her lip. She sits back on her heels and spits blood and laughs. 'Got one in,' she says. 'Lucky. It'll mend at the Hour.'".
   }
-  Hazard pike_butt "a blunted pike-butt in the ribs" means "Deal (1d4) bludgeoning damage to ally.".
+  Hazard pike_butt "a blunted pike-butt in the ribs" means { Deal (1d4) bludgeoning damage to ally. }
   Rule mab_scar near mab when mabCut(mab) and theHour() and not mabScarred(mab)
     says "The Hour comes over the Field: the light goes blue all at once, as if a glass had been put over the sun, and for a moment everyone near you stops what they are doing and closes their eyes, out of nine hundred years' habit. Mab Treloar opens hers and puts her fingers to her mouth, and takes them away, and looks at them. There is blood on them. Her lip is still split, exactly as you split it. She touches it again. All round her the dead are looking at her mouth, and then, one by one, at you." teaches living_kills { Assert mabScarred(mab). }
   // Not there at the Hour, the company finds it out from her.

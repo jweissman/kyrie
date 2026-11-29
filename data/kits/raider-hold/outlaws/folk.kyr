@@ -52,7 +52,7 @@ Module outlaw_folk "Outlaws" {
   Rule road_freed when ended(band) and tolls(band, road) { Retract tolls(band, road). }
   Place gone "away over the hills" is room.
   // By day on the road: the band steps out and demands road-money; whoever runs is shot at, whoever waits is robbed.
-  Hazard arrows "A volley of arrows" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard arrows "A volley of arrows" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   // Rules fire in order each watch: patience runs out a watch after it is tried, never in the watch of the hold-up.
   // A demand dies with the men who made it.
   Rule loses_patience when demanding(band) and together(band, party) and impatient(band) and able(band)

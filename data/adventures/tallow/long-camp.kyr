@@ -6,8 +6,8 @@ Module tallow "Tallow Deep" {
   Relation lcSwordAwakened(item). Measure lcSwordReady(item).
   Item lc_sisters_sword "the sisters' sword" is longsword at lc_gnoll_shelter owned by lc_gnoll_guide.
   Initially Assert handed(lc_sisters_sword, lc_gnoll_guide).
-  Hazard lc_sword_glimmer "the sisters' sword" means "Deal (1d4) radiant damage to ally.".
-  Hazard lc_sword_radiance "the sisters' sword" means "Deal (2d6) radiant damage to ally.".
+  Hazard lc_sword_glimmer "the sisters' sword" means { Deal (1d4) radiant damage to ally. }
+  Hazard lc_sword_radiance "the sisters' sword" means { Deal (2d6) radiant damage to ally. }
 
   Observe lc_gnoll_shelter_scene at lc_gnoll_shelter when true
     "A low shelter of shields stands behind a bank of broken spears. Someone has swept the floor and put a pot on a stone.".

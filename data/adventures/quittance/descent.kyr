@@ -25,7 +25,7 @@ Module quittance "Quittance" {
   Objective ds_obj_terms when fireHeard(party) and not fireTerms(party) and not fireWrathful(party) and not fireSlain(party) toward hearth_below "The Fire has been spoken to. What it counts as payment, and what it would take instead of the Burning, remains to be learned.".
 
   // ══ THE FIRST WAY DOWN: the Exchange cellar stair ═══════════════════════════════════════════════════════
-  Hazard ds_splinter "the bar of the cellar door, coming apart" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard ds_splinter "the bar of the cellar door, coming apart" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   Thing ds_cellar_gate "the cellar door" on cellar_stair {
     State ds_locked blocking "At the head of the cellar stair a black iron door is shut, with a bird for a keyhole. It is warm to the hand, and a very little air leans on it from below.".
     State ds_unlocked "The cellar door stands open on a warm dark, and the stair goes down.".
@@ -46,7 +46,7 @@ Module quittance "Quittance" {
   // and the auditors' cuffs keep it off; a ward-focus of copper halves it.
   Measure ds_heat(group). Measure ds_stamp(group). Measure ds_hurt(group). Measure ds_skins(group).
   Measure ds_warm(place). Measure ds_cool(place).
-  Hazard ds_scalding "the heat of the Glass City" means "Deal (1d6) fire damage to ally unless constitution save against (12).".
+  Hazard ds_scalding "the heat of the Glass City" means { Deal (1d6) fire damage to ally unless constitution save against (12). }
   Query ds_proofed() means ds_leave(party) or holding(party, salamander_lantern).
   Query ds_warded() means holding(party, warding_focus) or holding(party, ds_cuffs).
   Initially Assert ds_gallery(glass_street). Initially Assert ds_gallery(slag_a). Initially Assert ds_gallery(slag_b).

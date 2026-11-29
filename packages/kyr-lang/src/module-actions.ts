@@ -56,7 +56,8 @@ export class ModuleActions {
     return {
       PersonCreature: PersonParser.PersonCreature, PersonCount: PersonParser.PersonCount,
       PersonTrait: PersonParser.PersonTrait, PersonCarries: PersonParser.PersonCarries,
-      HazardDecl: M.HazardDecl, PersonUses: PersonParser.PersonUses, PersonWants: PersonParser.PersonWants,
+      HazardDecl: M.HazardDecl, EffectWritten: M.EffectWritten, HazardEffect_quoted: M.EffectQuoted,
+      PersonUses: PersonParser.PersonUses, PersonWants: PersonParser.PersonWants,
       Topic: M.Topic, TopicEffects: M.TopicEffects, Lessen: StatementParser.Lessen,
       ToNothing: StatementParser.ToNothing, Information_parts: M.Information,
       InformationSource: M.InformationSource,

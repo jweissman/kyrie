@@ -13,7 +13,7 @@ Module pentrice "Gosse's Company" {
   Relation bodyTaken(place). Relation bodyStaged(place). Relation pardoned(place).
   Relation clemFurious(place). Relation clemSatisfied(place). Relation lucanLoved(group). Relation lucanFled(place).
   Measure exposeDay(place). Measure ysoltTrust(group).
-  Hazard sexton_blow "A sexton's mattock" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard sexton_blow "A sexton's mattock" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Chapter ch_unburied "The Unburied" when bodyLies(pentrice) and not actIIIDone(rierdan) "The Field of Exposure has one who on it, under the sky, with a sexton at each corner. The birds have not come down yet.".
 
   Rule edict_issued when bodyLies(pentrice) and not edictOn(rierdan) {

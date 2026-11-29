@@ -218,7 +218,7 @@ Module gaunt "A Winter in Carth" {
     On success { Assert sharedBed(carth_vigil). Assert dowsieSafe(dowsie). Retract dowsieBurning(dowsie). Assert strikes(carth_cold, actor). }
     Result "Annis Scaife says 'What—' and then, 'Aye. All right. Aye.' You get into the box-bed in the dark with your boots off, against the wall, with the child between you and her mother, and Will on the other side of his wife like a wall, and a dog across all your feet, and every blanket and coat and sack in the house over the lot of you. The child is so hot it is like holding a loaf. Her breathing goes on against your neck all night, and some time before morning it changes, and eases; and you are colder than you have ever been, on the outside of all that warmth, and you do not move.".
   }
-  Hazard carth_cold "a night on the cold side of the bed" means "Deal (1d3) physical damage to ally unless constitution save against (11).".
+  Hazard carth_cold "a night on the cold side of the bed" means { Deal (1d3) physical damage to ally unless constitution save against (11). }
   Action nurse_child(actor: group, site: place) "Sit up with Dowsie through the fever" {
     Description "Cold cloths and warm hands, and water a sip at a time, and somebody who knows what the breathing means.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, house_place) and capable(actor, mending) and dowsieBurning(dowsie) and not nursed(dowsie).

@@ -46,8 +46,8 @@ Module season "The Patient Star" {
   Measure breath(group).
   Rule breathes when at(party, ?p) and airOf(?p, air_good) and breath(party) < 12 { Set breath(party) to 12. }
   Rule holds_breath when at(party, ?p) and airOf(?p, air_none) and breath(party) >= 1 { Decrease breath(party) by 1. }
-  Hazard airless "no air" means "Deal (2d6) physical damage to ally.".
-  Hazard bad_air "the air of another world" means "Deal (1d10) poison damage to ally unless constitution save against (13).".
+  Hazard airless "no air" means { Deal (2d6) physical damage to ally. }
+  Hazard bad_air "the air of another world" means { Deal (1d10) poison damage to ally unless constitution save against (13). }
   Rule suffocates when at(party, ?p) and airOf(?p, air_none) and breath(party) < 1 { Assert strikes(airless, party). }
   Rule poisoned when at(party, ?p) and airOf(?p, air_poison) { Assert strikes(bad_air, party). }
   Observe air_note near party when at(party, ?p) and airOf(?p, air_none) "There is no air here. You are breathing what you brought.".

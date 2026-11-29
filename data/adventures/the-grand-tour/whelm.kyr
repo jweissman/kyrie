@@ -7,7 +7,7 @@ Module sennet "The Grand Tour" {
   Relation wet(place).
   Initially Assert wet(drowned_stair). Initially Assert wet(drowned_street). Initially Assert wet(drowned_church). Initially Assert wet(belfry).
   Initially Assert wet(guildhall). Initially Assert wet(undercroft). Initially Assert wet(engine_room). Initially Assert wet(shaft_foot).
-  Hazard drowning "Water in the lungs" means "Deal (2d6) physical damage to ally unless constitution save against (12).".
+  Hazard drowning "Water in the lungs" means { Deal (2d6) physical damage to ally unless constitution save against (12). }
   Rule drowns when at(party, ?p) and wet(?p) and not capable(party, breath)
     says "Your breath is gone. The green goes black at the edges; you kick, and kick, and the stairs are somewhere above you in the dark, and then a hand that is not yours has you by the collar and is hauling, and you come up out of the bay onto the Fish Stairs on your face, coughing up half of it." {
     Assert strikes(drowning, party). Assert at(party, fish_stairs). }

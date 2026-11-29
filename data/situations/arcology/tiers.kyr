@@ -33,7 +33,7 @@ Module arcology "The Numbered House" {
     Change veil "Tie wet cloth over your mouths and go through" from open to veiled needing arcology_veil_kind or waterskin or bandages.
     Hurts with sleep_dust when open then open.
   }
-  Hazard sleep_dust "The gold dust of the bell-lilies" means "Apply asleep to ally for 1 hour unless constitution save against (12).".
+  Hazard sleep_dust "The gold dust of the bell-lilies" means { Apply asleep to ally for 1 hour unless constitution save against (12). }
   // Heard where the lilies are, not wherever the company is when night falls (a journey across the country had
   // stopped at nightfall on the lilies closing: the integration of the adventure branch, map-set-out).
   Rule lilies_close heard at garden when dark() and state(blossoms, open) says "As the light goes, the bell-lilies close, one after another, like a held breath let out in the dark." { Assert state(blossoms, folded). }
@@ -110,7 +110,7 @@ Module arcology "The Numbered House" {
     Assert state(deck, canted). Set cantedAt(deck) to watch(clock). Retract at(party, bridge_mid). Assert at(party, bridge_near).
     Assert strikes(slide, party).
   }
-  Hazard slide "The deck throws you down the span" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard slide "The deck throws you down the span" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
   Rule deck_rights heard at bridge_near when state(deck, canted) and cantedAt(deck) + 6 <= watch(clock) says "Somewhere in the gulf, a catch drops, and the deck comes back to level with a long groan of chains." { Assert state(deck, level). }
   Observe bridge_canted at bridge_near when state(deck, canted) "The deck lies tilted, slanting down to the left, and the chains are quivering. Whatever happened out there, the Bridge will not hold anyone until it rights itself.".
 

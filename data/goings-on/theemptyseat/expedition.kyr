@@ -192,7 +192,7 @@ Module theemptyseat "The Empty Seat" {
       Decrease quantity(resident, rations) by 1. Increase quantity(actor, rations) by 1. }
     Result "{iv_return}".
   }
-  Hazard unproved_socket "the unproved third socket" means "Deal (1d6) physical damage to ally.".
+  Hazard unproved_socket "the unproved third socket" means { Deal (1d6) physical damage to ally. }
   Action force_socket(actor: group, site: place) "Force the unproved third socket; its unsupported weight may fall" {
     Requires able(actor) and at(actor, site) and at(actor, dry_gallery) and not engineCommitted(party)
       and not triedSocket(actor).

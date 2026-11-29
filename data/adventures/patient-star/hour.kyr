@@ -41,7 +41,7 @@ Module season "The Patient Star" {
     State blasting dangerous "A blast of steam roars up the Steam Stair and out of its head in a white column.".
     Hurts with scald when blasting then quiet.
   }
-  Hazard scald "a blast of steam" means "Deal (2d6) fire damage to ally unless dexterity save against (13).".
+  Hazard scald "a blast of steam" means { Deal (2d6) fire damage to ally unless dexterity save against (13). }
   Measure steamTick(entity).
   Rule steam_ticks when state(steam, ?s) { Increase steamTick(steam) by 1. }
   Rule steam_hisses when steamTick(steam) == 4 and state(steam, quiet) { Assert state(steam, hissing). }

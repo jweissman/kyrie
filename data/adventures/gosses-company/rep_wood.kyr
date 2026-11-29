@@ -137,8 +137,8 @@ Module pentrice "Gosse's Company" {
   // The wood's rules, and ways through them: iron, names, music, refusal of thanks. The hunt strikes the unprotected.
   Item wd_iron "a handful of iron nails from the stage-carpenter's box" is iron_spikes at wd_lawn.
   Item wd_torch "a pitch torch from the property hamper" is torch at wd_lawn.
-  Hazard hunt_blow "The Hunt in the wood" means "Deal (1d6) physical damage to ally unless dexterity save against (13).".
-  Hazard bog_drown "The bog" means "Deal (1d6) physical damage to ally unless constitution save against (12).".
+  Hazard hunt_blow "The Hunt in the wood" means { Deal (1d6) physical damage to ally unless dexterity save against (13). }
+  Hazard bog_drown "The bog" means { Deal (1d6) physical damage to ally unless constitution save against (12). }
   // At the edge the horn comes first: the company has two watches (twenty minutes) between the horn and the hooves, and may turn its coats, play on the lawn, hold iron, or go back.
   Rule rp_hunt_warn at wd_edge when e4Hunt(rierdan) and not e4Dawn(rierdan) and at(party, wd_edge) and not e4EdgeSeen(rierdan) and not e4LordTolerates(rierdan)
     says "The horn is in the beech-wood, nearer than it was, and the wind has turned to bring it. In the ride behind you the leaves have begun to move the wrong way, towards the lawn. Whatever is coming is coming round the oaks, and it will be here soon." {

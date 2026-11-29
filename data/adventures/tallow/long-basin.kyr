@@ -10,7 +10,7 @@ Module tallow "Tallow Deep" {
   Relation lcBasinLeft(group). Relation lcBasinGift(group).
   Relation lcSennGateWorking(group). Measure lcSennGateDue(group).
   Measure lcBasinFloodDue(group). Measure lcBasinPullDue(group). Measure lcBasinTurns(group).
-  Hazard lc_basin_slip "The turning wheel" means "Deal (1d4) physical damage to ally unless dexterity save against (12).".
+  Hazard lc_basin_slip "The turning wheel" means { Deal (1d4) physical damage to ally unless dexterity save against (12). }
 
   Rule lc_basin_water_rises when lcMirrorReleased(party) and not lcBasinFloodStarted(party) {
     Assert lcBasinFloodStarted(party). Assert lcBasinLeft(party). Give lc_basin_bandages to lc_basin_keeper.

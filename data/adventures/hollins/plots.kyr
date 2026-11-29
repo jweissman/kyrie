@@ -25,7 +25,7 @@ Module hollins "Behind the Wainscot" {
     On discuss { Assert knows(actor, smoking_planned). }
   }
   Rule smoke_lit when smokeTonight() and hour(clock) >= 22 and pyeHasSulphur(pye) and not candlesGone(pye) and pyeWilling() and not smokingOver(hollins) { Assert smoked(hollins). Assert smokingOver(hollins). Set smokedAt(hollins) to watch(clock). }
-  Hazard sulphur_smoke "Sulphur smoke, sinking" means "Deal (3d6) physical damage to ally unless constitution save against (14).".
+  Hazard sulphur_smoke "Sulphur smoke, sinking" means { Deal (3d6) physical damage to ally unless constitution save against (14). }
   Rule smoke_chokes when smoked(hollins) and (within(party, ground_floor) or within(party, cellars)) and watch(clock) > smokedAt(hollins) and watch(clock) <= smokedAt(hollins) + 12 and not choked(party)
     says "The smoke finds you too. It comes along the floor yellow and slow, and where it touches it burns, eyes, throat, lungs; you are on your knees before you know it, and the way up is a long way off." { Assert choked(party). Assert strikes(sulphur_smoke, party). }
   Relation choked(group). Measure smokedAt(place).

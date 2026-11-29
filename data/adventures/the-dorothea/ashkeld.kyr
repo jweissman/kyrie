@@ -32,7 +32,7 @@ Module dorothea "The Dorothea" {
     Greets again "Ansel Hallow does not open his eyes. 'You are standing in my light again,' he says, and the milk-white water moves round his ankles though nothing has moved it. 'Seventeen. Do not ask. I will tell you when it is eighteen.'".
   }
   Relation anselTip(group). Relation belled(group). Relation crateGiven(group).
-  Hazard vent_gas "The breath of the vents" means "Deal (2d6) physical damage to ally unless constitution save against (13).".
+  Hazard vent_gas "The breath of the vents" means { Deal (2d6) physical damage to ally unless constitution save against (13). }
 
   Topic merrow_house with merrow "Ask Merrow Gantry what the House owes Ashkeld" when true once {
     Says "'Two seasons of stone,' says Merrow, nailing. 'Crated, stencilled, waiting for the Dorothea, who has not called. A clerk in Tolleth writes to me every quarter-day: the shipment will be fetched. It will be fetched.' She puts the hammer down. 'I will give it to whoever carries it to him. At a price. I do not eat on a clerk's promises.'".

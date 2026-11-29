@@ -122,7 +122,7 @@ Module dorothea "The Dorothea" {
     Result "You go over the brass in a series of bad ideas that happen to work. At the far rail you discover that you are all still the right number.".
     Otherwise "You are across. You are not across all in one piece: a wheel has taken you and passed you on, the way a mill-race passes a stick.".
   }
-  Hazard lb_teeth "The turning teeth" means "Deal (3d6) bludgeoning damage to ally unless dexterity save against (15).".
+  Hazard lb_teeth "The turning teeth" means { Deal (3d6) bludgeoning damage to ally unless dexterity save against (15). }
   Rule ledge_stilled_crossed when state(engine, stilled) and not crossed(party) { Assert crossed(party). }
   Rule brake_thrown_cost when state(engine, stilled) and not brakeThrown(party)
     says "Above you, through a hundred feet of rock, the Pharos goes out. You do not see it. There is simply a place in the dark above the stair where the glow was, and a silence in the oil pipe." {

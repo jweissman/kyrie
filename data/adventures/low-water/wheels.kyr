@@ -53,7 +53,7 @@ Module lowwater "Low Water" {
   Observe unborn_done at w_unborn when complete(reckoner) or broken(reckoner) "The seventh wheel has stopped. The little gates are shut, every one, and there is no sound in the room at all. You had not known how loud the bright notes were until they were gone.".
   Passage unborn_ledge "the ledge round to the wheel's face" is passage between w_unborn and w_unborn_face taking 1 minute
     opening when tide(reckoner) == 0 or complete(reckoner) or broken(reckoner) "The ledge round to the face of the wheel is under a running sheet of water. In a moment the gates will come round again.".
-  Hazard gate_sheet "The seventh wheel's water" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard gate_sheet "The seventh wheel's water" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Measure atFace(group). Relation faceMarked(group).
   Rule face_arrived when at(party, w_unborn_face) and not faceMarked(party) { Set atFace(party) to watch(clock). Assert faceMarked(party). }
   Rule face_left when faceMarked(party) and not at(party, w_unborn_face) { Retract faceMarked(party). }

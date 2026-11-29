@@ -66,7 +66,7 @@ Module larum "The Quiet in the Sky" {
     Otherwise "You go in at the edge of the press, and it closes round you like water, and a blade you never see opens your arm, and another, and you are thrown back out onto the bank by the sheer weight of men, bleeding, and they laugh and turn away.".
   }
   Relation struckAtPress(group).
-  Hazard press_blades "the edge of Even's press" means "Deal (2d6) slashing damage to ally unless dexterity save against (13).".
+  Hazard press_blades "the edge of Even's press" means { Deal (2d6) slashing damage to ally unless dexterity save against (13). }
 
   // ── The Hour of the Testing day ───────────────────────────────────────────────────────────────────────────────────
   Relation outcomeFear(place). Relation outcomeDaily(place). Relation outcomeHalf(place). Relation outcomeHalt(place). Relation outcomeQuiet(place).

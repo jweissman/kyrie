@@ -19,7 +19,7 @@ Module tallow "Tallow Deep" {
     Role "a crofter with a head for sums". Ancestry human. Peaceable. Pronouns she.
     Greets "Nella holds a hen under one arm and a folded bill in her other hand. 'One of these is making a fuss for a reason,' she says.".
   }
-  Hazard lc_nella_nail "a nail in the sack's frame" means "Deal (2) physical damage to ally.".
+  Hazard lc_nella_nail "a nail in the sack's frame" means { Deal (2) physical damage to ally. }
   Observe lc_nella_croft_scene at lc_nella_croft when true
     "A low stone house sits behind a thorn hedge. A line of washing runs from the chimney to a pear tree.".
 

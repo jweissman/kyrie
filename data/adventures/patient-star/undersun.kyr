@@ -76,7 +76,7 @@ Module season "The Patient Star" {
     State standing "The clear rippled sheet stands across the chamber: air, compressed and stopped mid-blast.".
   }
   Initially Assert kept(shock_front).
-  Hazard slap "the shock-front's slap" means "Deal (2d6) physical damage to ally unless dexterity save against (14).".
+  Hazard slap "the shock-front's slap" means { Deal (2d6) physical damage to ally unless dexterity save against (14). }
   Rule front_released when touched(shock_front) says "The air goes. It throws you ten metres back through the arch." {
     Retract touched(shock_front). Assert strikes(slap, party). Assert at(party, crown_entry). }
   Thing stopped_fire "the stopped fire" on fire_gaps {
@@ -85,7 +85,7 @@ Module season "The Patient Star" {
     Change map_gaps "Map the gaps in the fire from the doorway" from unmapped to mapped.
     Hurts with burn when unmapped then unmapped.
   }
-  Hazard burn "the stopped fire" means "Deal (2d8) fire damage to ally.".
+  Hazard burn "the stopped fire" means { Deal (2d8) fire damage to ally. }
   Observe heart_scene at fire_heart when true "At the heart of the fire, in a hollow of stopped flame, lies a fist-sized lump of something that gives off light of its own.".
   Kind splinter_kind "the Splinter" is treasure worth 0 weighing 1
     described "A fist-sized piece of the seed, broken off when it fell. Warm to the hand; it gives off direct light, enough to hold a person at arm's length within a day.".
@@ -113,7 +113,7 @@ Module season "The Patient Star" {
     State rigid "The smoke stands in grey curtains, rigid as cloth on a frame.".
   }
   Initially Assert kept(smoke).
-  Hazard choke "the smoke, given time" means "Deal (1d8) physical damage to ally unless constitution save against (12).".
+  Hazard choke "the smoke, given time" means { Deal (1d8) physical damage to ally unless constitution save against (12). }
   Rule smoke_flows when touched(smoke) says "The curtain goes soft under your hand and pours over you, choking and hot, until you pull your hand back." {
     Retract touched(smoke). Assert strikes(choke, party). }
   Thing ash "a flake of ash" at burning_wood {
@@ -183,7 +183,7 @@ Module season "The Patient Star" {
   Observe chalk_read at riot_hall when travelsWith(saro, party) "'Quiet,' says Saro, reading the chalk. She says it in a whisper.".
   // Said before the riot is told, because a three-minute act passes the rules once, in order (ledger, 9).
   Rule speaking_door when state(riot_door, open_g) once { Assert spokeAloud(party). Increase wordsLaid(party) by 10. }
-  Hazard riot "five seconds of the riot" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard riot "five seconds of the riot" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Rule riot_given_time when at(party, riot_hall) and (spokeAloud(party) or rioted(riot_hall)) and not riotStruck(party) says "Two hundred people take up their riot for five seconds: sickles, poles, screaming. Then they stop where they are." {
     Assert strikes(riot, party). Assert riotStruck(party). }
   Relation riotStruck(group).
@@ -197,7 +197,7 @@ Module season "The Patient Star" {
     Change speak_syllable "Speak the door's syllable aloud" from shut_g to open_g after learning reach_syllables.
     Change lay_syllable "Lay the door's syllable into it with the trowel" from shut_g to open_g needing trowel_kind.
   }
-  Hazard floor_drop "the floor course unlaid" means "Deal (3d6) physical damage to ally unless dexterity save against (14).".
+  Hazard floor_drop "the floor course unlaid" means { Deal (3d6) physical damage to ally unless dexterity save against (14). }
   Action guess_syllable(actor: group, site: place) "Speak a syllable at the Grammar door, guessing" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, riot_hall) and state(riot_door, shut_g)
       and not knows(actor, reach_syllables).
@@ -241,7 +241,7 @@ Module season "The Patient Star" {
   Person gleaners_low "gleaners at the foot of the shaft" at shaft_bottom {
     Role "a swarm of gleaners, laying what has fallen". Species gleaner. Numbers 6.
   }
-  Hazard long_fall "the long fall" means "Deal (6d6) physical damage to ally.".
+  Hazard long_fall "the long fall" means { Deal (6d6) physical damage to ally. }
 
   // The Listeners' Reach: recent history, mapped by Teodar's count.
   Passage lr_breach "a stopped storm" is passage between lreach_head and breach_moment taking 3 minutes hidden until listeners_count.

@@ -33,8 +33,8 @@ Module ombra "The Book of Faces" {
   // Days one and two: the Drain runs knee-deep and the Siphon has an air-gap you can crawl. From the Deepening the rain
   // fills the Siphon to the roof, so that it is crossed under water (and hurts) unless the Aenean pump is working.
   // The sixth morning's Flood drowns the foot of the steps, and the Drain with it, for good.
-  Hazard ci_undertow "the Drain's water, running" means "Deal (2d6) physical damage to ally unless strength save against (12).".
-  Hazard ci_drowning "the Siphon, under water" means "Deal (1d8) physical damage to ally unless constitution save against (12).".
+  Hazard ci_undertow "the Drain's water, running" means { Deal (2d6) physical damage to ally unless strength save against (12). }
+  Hazard ci_drowning "the Siphon, under water" means { Deal (1d8) physical damage to ally unless constitution save against (12). }
   Thing ci_water "the water in the Siphon" on ci_siphon_way is scenery {
     State ci_low "The Siphon is a low black arch with a hand's breadth of air under it and water to the wrists: it can be crawled.".
     State ci_high dangerous "The Siphon is full to the roof: whoever goes through goes through under water, by feel, holding what breath they have.".
@@ -86,7 +86,7 @@ Module ombra "The Book of Faces" {
   // Lamp-oil from the cistern's leak has run down the Drain's old overflow for years and lies on the gallery's low
   // water in a skin, and its fumes lie on the skin. A lit light carried into it goes off like a bell. Dark is safe; so
   // is no leak; so is a flame set to it from the weir, at a distance, which costs the Drip its oil.
-  Hazard ci_flash "the fumes of the oil gallery, taking" means "Deal (2d6) fire damage to ally unless dexterity save against (12).".
+  Hazard ci_flash "the fumes of the oil gallery, taking" means { Deal (2d6) fire damage to ally unless dexterity save against (12). }
   Thing ci_fumes "the fumes in the oil gallery" at ci_slick is scenery {
     State ci_heavy "The air in the gallery is thick with lamp-oil, sweet and cold, standing in layers.".
     State ci_clear "The air in the gallery is only damp. The smell has gone off it, and the skin on the water has broken into islands.".
@@ -100,7 +100,7 @@ Module ombra "The Book of Faces" {
     and not knows(party, ci_oil_line) and not ci_slipped(party)
     says "You go along the gallery's wall by feel, and the floor under the oil is a floor of old brick with a lip every few paces, and one of the lips finds your heel. You go down on your back in the oil, and lie there for a moment with your heart going, in the dark, smelling like a chapel." {
     Assert ci_slipped(party). Assert strikes(ci_fall, party). }
-  Hazard ci_fall "a fall on the oil" means "Deal (1d4) physical damage to ally unless dexterity save against (11).".
+  Hazard ci_fall "a fall on the oil" means { Deal (1d4) physical damage to ally unless dexterity save against (11). }
   Observe ci_slick_scene at ci_slick when true "A long gallery with a floor of brick under a hand's depth of water, and on the water, everywhere, a skin of oil that does not break when you walk through it. The walls shine with it. At the far end the gallery bends away left; at the near end is the weir. Along the right-hand wall, at the height of a boy's hand, a line of knots in a bit of old fishing-cord has been pegged along the brick for the whole length, and the cord is worn dark and smooth by touching.".
   Observe ci_slick_after at ci_slick when state(ci_fumes, ci_burnt) "The ceiling is black. Pegged along the right-hand wall are the burnt ends of a cord, where the lamp-boys' knotted line was, and the pegs are still in the brick.".
   Action ci_burn_off(actor: group, site: place) "Touch a flame to the gallery's fumes from the weir, and stand back" {
@@ -166,7 +166,7 @@ Module ombra "The Book of Faces" {
   Observe ci_eelrun_scene at ci_eelrun when true "The Drain widens into a long cold room with a pool in it, a ledge on either side a hand wide, and the pool black and dead level, as if poured. On the far side a low arch lets the pool go on into the dark: the Siphon. High on the right a second way goes up by a hand-cut ledge to a dark shaft in the roof. Something in the pool is looking at you, from under the water, with all the time in the world.".
   Observe ci_chimney_scene at ci_chimney when true "A square shaft, going up out of sight and down into the dark, with iron staples let into one wall at a spacing that suited somebody with longer arms than yours. The Brewers built it to draw the Drain's air; it draws it still, and the draught that goes up past you smells of nothing at all. Far over your head, very small and very square, there is something that is not dark: a gleam of light, a slot of grey, a grating at the Drip's street-level a very long way off. A child's voice, once, would carry down it.".
   Observe ci_aenean_scene at ci_aenean when true "The Drain ends here, and something older begins. The brick gives way to black stone fitted without mortar, plain and square and cut with a precision that hurts the eye (the Aeneans' lettering over the door is cut into it afterward, as a notice is nailed to a door someone else hung), and in the floor of the stair-head, before a door of the same black stone, there is a single paving-slab that is not quite the colour of the others. Water runs down the walls in lines.".
-  Hazard ci_stone "the Aenean counterweight, falling" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard ci_stone "the Aenean counterweight, falling" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Discovery ci_plate_known "The paving-slab before the Aenean door is a pressure-plate: stood on, it lets a counterweight fall from the lintel.".
   Thing ci_plate "the slab before the Aenean door" on ci_door_way {
     State ci_primed dangerous "In the floor at the Aenean door one slab is a shade paler than the rest, and the joints around it are clean.".
@@ -253,7 +253,7 @@ Module ombra "The Book of Faces" {
     On success { Assert knows(actor, lie_urn). }
     Result "You stand on the bowl's rim and rap on the plate with the butt of your pole, or your knuckle, or the heel of your hand, and it rings. It rings like a bell that has nothing to say, a long clean note that goes up through the Hall above and comes back down the shaft of the slot: the note of a bronze jar with nothing in it. A jar of three hundred thousand lots would have said nothing. In the bowl under the slot, where the Aeneans caught what the Urn let fall, there is not a mark in the dust.".
   }
-  Hazard ci_hatch_blow "the hatch coming down" means "Deal (1d6) physical damage to ally unless strength save against (11).".
+  Hazard ci_hatch_blow "the hatch coming down" means { Deal (1d6) physical damage to ally unless strength save against (11). }
   Thing ci_hatch "the cellar hatch" on cellar_hatch {
     State ci_bolted blocking "The trapdoor over the ladder is bolted on the far side: you can see the line of the bolt through the seam, and a thread of light, which is the Urn Hall.".
     State ci_open "The cellar hatch stands open on the Urn Hall, and the ladder goes up into light.".

@@ -17,6 +17,7 @@ import { OfficeLint } from './office-lint';
 import { CrossingLint } from './crossing-lint';
 import { FictionLint } from './fiction-lint';
 import { ClaimLint } from './claim-lint';
+import { EffectStringLint } from './effect-string-lint';
 import { SiteKindLint } from './site-kind-lint';
 import { CompoundKindLint } from './compound-kind-lint';
 import { RestatedWeaponLint } from './restated-weapon-lint';
@@ -156,7 +157,9 @@ export class KyrLint {
     // The prose rules on dialogue (OR-2502), each fault advised at its line; the ratchet is test/small/speech-prose.
     speech: SpeechLint.findings(),
     // A weapon of the catalog that restates a base's stats, where it is the base with overlays (OR-2620).
-    weapons: RestatedWeaponLint.run(this.root) };
+    weapons: RestatedWeaponLint.run(this.root),
+    // An act's effect written as a string in a .kyr, not in place (OR-2231).
+    effects: EffectStringLint.run(this.files(), this.root) };
     for (const path of paths.length ? paths : this.campaigns()) {
       try { results[path] = await this.campaign(path); }
       catch (e) {

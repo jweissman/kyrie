@@ -143,7 +143,7 @@ Module pentrice "Gosse's Company" {
     Result "Tam throws the hook on the third try. You go up the downpipe like a cat and across the leads on your belly, and the skylight is a pane out of a frame that Tam has had a week to oil. You let yourself down on the rope into the counting-room, which is lit by one candle and smells of Mauger. Tam, on the roof, coughs, twice, to say it is clear.".
     Otherwise "The rope is too short, or you are. You come down the last ten feet by an arrangement of gutters and let go.".
   }
-  Hazard roof_fall "The Tower of Coin's gutters" means "Deal (2d6) physical damage to ally unless dexterity save against (13).".
+  Hazard roof_fall "The Tower of Coin's gutters" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Relation inCounting(group).
   Action walk_in_as_clerk(actor: group, site: place) "Walk in at the counting-room door in the clerk's coat, as if you worked there" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, exchange) and openingNight(rierdan) and planPudding(actor) and disguiseHad(actor) and not inCounting(actor).

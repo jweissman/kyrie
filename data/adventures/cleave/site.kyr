@@ -53,7 +53,7 @@ Module cleave "The Cradle Across the Cleave" {
     State buffeted dangerous "The slack bucks and sways under the gusts.".
     Hurts with fall_hazard when buffeted then buffeted.
   }
-  Hazard fall_hazard "A gust on the silk" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Hazard fall_hazard "A gust on the silk" means { Deal (1d6) physical damage to ally unless dexterity save against (12). }
 
   Rule gusts_rise when state(wind, calm) and hour(clock) >= 11 and hour(clock) < 17 and dice(clock) <= 55 { Assert state(wind, gusting). }
   Rule gusts_rise_night when state(wind, calm) and dice(clock) <= 4 { Assert state(wind, gusting). }

@@ -96,9 +96,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Observe spoor_runner at forest_edge as sign when true "Tracks the size of a thrush's, three-toed, going everywhere at once, and a place where a nest of leaves has been taken to pieces by hands.".
 
   // ── Hazards of the island ─────────────────────────────────────────────────────────────────────────────────────
-  Hazard hot_ground "The hot crust" means "Deal (2d6) fire damage to ally unless dexterity save against (13).".
-  Hazard sulphur_gas "The sulphur gas" means "Deal (1d6) poison damage to ally unless constitution save against (13). Apply poisoned to ally for 3 turns unless constitution save against (13).".
-  Hazard herd_stride "A herd crossing" means "Deal (2d6) physical damage to ally unless dexterity save against (14).".
-  Hazard tyrant_rush "The tyrant's rush" means "Deal (5d6) physical damage to ally unless dexterity save against (16).".
-  Hazard bog_pitch "The pitch" means "Deal (1d6) physical damage to ally unless strength save against (13).".
+  Hazard hot_ground "The hot crust" means { Deal (2d6) fire damage to ally unless dexterity save against (13). }
+  Hazard sulphur_gas "The sulphur gas" means { Deal (1d6) poison damage to ally unless constitution save against (13). Apply poisoned to ally for 3 turns unless constitution save against (13). }
+  Hazard herd_stride "A herd crossing" means { Deal (2d6) physical damage to ally unless dexterity save against (14). }
+  Hazard tyrant_rush "The tyrant's rush" means { Deal (5d6) physical damage to ally unless dexterity save against (16). }
+  Hazard bog_pitch "The pitch" means { Deal (1d6) physical damage to ally unless strength save against (13). }
 }

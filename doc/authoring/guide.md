@@ -365,10 +365,12 @@ and does not open the strongroom, and from the yard the bar cannot be reached:
 ```
 
 A mechanism of your site is a **Hazard**, written in the same effect language as abilities. It belongs to your
-module alone; no other world sees it. A thing hurts whoever crosses it while it is in a dangerous state.
+module alone; no other world sees it. A thing hurts whoever crosses it while it is in a dangerous state. Its effect is
+written in place, in braces, and read as the module is: a sentence that is not effect Kyr is refused at the hazard;
+written as a string, `bin/kyrie lint` refuses it (OR-2231).
 
 ```kyr
-  Hazard bone_slide "A slide down the bone chute" means "Deal (1d4) physical damage to ally unless dexterity save against (10).".
+  Hazard bone_slide "A slide down the bone chute" means { Deal (1d4) physical damage to ally unless dexterity save against (10). }
   Thing chute_bones "loose bones" on bone_chute {
     State loose dangerous "Loose bones slither down the chute.".
     State settled "The bones have settled at the bottom of the chute.".
@@ -1152,7 +1154,7 @@ remedies are written in. It is read as the module loads: an effect it does not r
 consumable, is refused then. The shared rules offer it to whoever it would help and use it up (test/small/kind-used):
 
 ```text
-  Kind day_tonic "a day tonic" is consumable worth 3 using "Heal (2d4) health to ally.".
+  Kind day_tonic "a day tonic" is consumable worth 3 using { Heal (2d4) health to ally. }.
 ```
 
 A thing only one adventure or one generator uses is declared there, as such a kind, never in the catalog

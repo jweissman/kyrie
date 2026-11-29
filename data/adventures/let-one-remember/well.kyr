@@ -219,7 +219,7 @@ Module corrow "Let One Remember" {
   Relation warnedChimed(group).
 
   // The chimeflies (A Dangerous Encounter). A lit lamp on the Glass Floor draws them.
-  Hazard glass_breath "breathing a swarm of chimeflies" means "Deal (1d6) physical damage to ally unless constitution save against (12).".
+  Hazard glass_breath "breathing a swarm of chimeflies" means { Deal (1d6) physical damage to ally unless constitution save against (12). }
   Thing swarm "the chimeflies" at diggings is scenery {
     State drifting "Now and then something glitters, rising past the trench edge on the warm air.".
     State gathering dangerous "Thin sounds like a wet finger drawn round the rim of a cup, a chord of them, coming up the trench toward any light. Slivers of milky glass settle on whatever is warm.".
@@ -298,7 +298,7 @@ Module corrow "Let One Remember" {
   Observe sump_scene_one at sump_one when true "The passage ends in black water to the roof. Somebody has cut, at the waterline, one word: aun. The air is bad here, and worse with every breath.".
   Observe sump_scene_two at sump_two when true "Black water to the roof, and the word aun cut at the waterline. The air is bad here, and worse with every breath.".
   Observe sump_scene_three at sump_three when true "The last decoy: black water, the word aun, and air that has nothing left in it.".
-  Hazard no_air "breathing air with no life left in it" means "Deal (2d4) physical damage to ally unless constitution save against (14).".
+  Hazard no_air "breathing air with no life left in it" means { Deal (2d4) physical damage to ally unless constitution save against (14). }
   Relation airless(place).
   Initially Assert airless(sump_one). Initially Assert airless(sump_two). Initially Assert airless(sump_three).
   Rule air_gives_out when at(party, ?p) and airless(?p) { Assert strikes(no_air, party). }

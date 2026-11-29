@@ -132,7 +132,7 @@ Module arcology "The Numbered House" {
     Change wedge "Wedge the discs still with the bar" from sounding to stilled needing crowbar.
     Hurts with tread_fall when sounding then sounding.
   }
-  Hazard tread_fall "The treads give way underfoot" means "Deal (1d6) physical damage to ally unless dexterity save against (11).".
+  Hazard tread_fall "The treads give way underfoot" means { Deal (1d6) physical damage to ally unless dexterity save against (11). }
   Thing plate_low "the great disc in the first tread" at lodge {
     State ready "The largest of the three discs is set in the face of the first tread, marked with three bars. Struck, it would sound low.".
     State rung "The great disc is still ringing, low and long.".
