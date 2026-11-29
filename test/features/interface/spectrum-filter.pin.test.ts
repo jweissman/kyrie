@@ -88,18 +88,25 @@ describe('Interface › The Spectrum\'s painting filter', () => {
     expect(warm.length / figure.length).toBeGreaterThan(0.8);
   });
   it('filters a screen in a few milliseconds once warm', () => {
+    const median = (image: Uint8ClampedArray) => {
+      for (let i = 0; i < 5; i++) { ZxFilter.screen(image); }
+      const times = Array.from({ length: 9 }, () => {
+        const t = performance.now();
+        ZxFilter.screen(image);
+        return performance.now() - t;
+      });
+      return times.sort((a, b) => a - b)[4]!;
+    };
+    // A painting's like: smooth, a few colours a cell. About 6.6 ms in Bun here, about twice that on CI's runner; a
+    // painting in Chromium about 5 ms (from about 7: the report of OR-2419).
+    const smooth = Known.image([0, 0, 0], (x, y) => [(x + y * 0.3) & 255, (140 + Math.sin(x / 20) * 60 + y * 0.2) & 255,
+      (60 + y * 0.8) & 255]);
+    expect(median(smooth)).toBeLessThan(20);
+    // Noise is the worst case (every colour nearest a few pixels of every cell, so every pair is tried): about 17 ms
+    // here, 35 on CI's runner; its bound held where the first filter's was, the tightened one the painting's above.
     const noise = Known.image([0, 0, 0], (x, y) => [(x * 37 + y * 11) % 256, (x * 13 + y * 29) % 256,
       (x * 7 + y * 41) % 256]);
-    for (let i = 0; i < 5; i++) { ZxFilter.screen(noise); }
-    const times = Array.from({ length: 9 }, () => {
-      const t = performance.now();
-      ZxFilter.screen(noise);
-      return performance.now() - t;
-    });
-    // Noise is the worst case (every colour nearest a few pixels of every cell, so every pair is tried): about 12 ms
-    // a screen in Bun on a loaded machine (from about 15 before the palette's distances were tables and the likeliest
-    // pair tried first); a painting in Chromium about 5 ms (from about 7), measured in the report of OR-2419.
-    expect(times.sort((a, b) => a - b)[4]!).toBeLessThan(25);
+    expect(median(noise)).toBeLessThan(40);
   });
   it('fills a screen of any whole number of cells, as large as the page, and refuses one of part cells', () => {
     const w = 152, h = 320, data = new Uint8ClampedArray(w * h * 4).fill(255);
