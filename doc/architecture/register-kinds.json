@@ -4338,6 +4338,18 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the owner's arcana, cards learnt and carried and a game everywhere; a direction kept whole"
+  },
+  "OR-2532": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner asks what of Orsino's Deem generation to bring over; a capability wanted, not a violated contract"
+  },
+  "OR-2533": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: Verdigris's lesson for the arcana, a balance instrument wanted"
   }
  },
  "blockedBy": {
