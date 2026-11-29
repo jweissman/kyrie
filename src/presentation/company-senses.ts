@@ -1,5 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type World } from 'kyr-lang';
+import { ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type Operator, type Predicate,
+  type World } from 'kyr-lang';
 import type { PassageModel } from '../ui/passage-model';
 import { AimWords } from './aim-words';
 import type { CardTable } from '../ui/screen-types';
@@ -12,7 +13,8 @@ import type { CardTable } from '../ui/screen-types';
 // - whom the company knows by name, and how it names them;
 // - which of the company, awake, brings what a sight wants noticing;
 // - which things perceived are growing things;
-// - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it).
+// - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it);
+// - who, standing somewhere, would be a danger were the company there (a danger perceived off along a way).
 export class CompanySenses {
   // The hand at a card table the company sits at, as it sees it (the arcana's rules keep it: data/rules/arcana.kyr):
   // the tricks each side has taken, the dealer's leader face up, the company's own, and the cards it carries.
@@ -99,5 +101,58 @@ export class CompanySenses {
       this.cached.set(campaign.module, defs);
     }
     return defs;
+  }
+  // Who standing at a place would be a danger were the company there (the Atlas's danger perceived off along a way: a
+  // ranger's reach, data/rules/atlas.mercy): those an act that begins a fight (one whose resolution is a combat with
+  // one of its parameters: the shared rules' attack) could be done against, its author's condition holding with the
+  // company as its actor and that place as its site, the company's being there and in reach aside. Read from what the
+  // world would do, never from a name, a role or a kind, as Companions reads who could join; kept for each world as
+  // it stands, by place, and asked only of the places the company's ways reach.
+  private static readonly perils = new WeakMap<object, Map<string, string[]>>();
+  static dangers(campaign: Campaign, place: string): string[] {
+    const w = campaign.world, actor = campaign.playerActor;
+    if (!actor) { return []; }
+    const kept = this.perils.get(w) ?? this.perils.set(w, new Map()).get(w)!, known = kept.get(place);
+    if (known) { return known; }
+    const fights = this.fights(campaign), ours = new Set(w.relates('travelsWith')
+      ? w.related('travelsWith').filter(r => r.args[1] === actor).map(r => r.args[0]!) : []);
+    const who = (this.inhabiting(campaign).get(place) ?? []).filter(g => g !== actor && !ours.has(g)
+      && fights.some(f => w.test(f.requires, { actor, [f.opponent]: g, site: place })));
+    kept.set(place, who);
+    return who;
+  }
+  // Where each of the world's inhabitants stands, by place: for each world as it stands.
+  private static readonly inhabited = new WeakMap<object, Map<string, string[]>>();
+  private static inhabiting(campaign: Campaign): Map<string, string[]> {
+    const w = campaign.world, kept = this.inhabited.get(w);
+    if (kept) { return kept; }
+    const at = this.standing(campaign, Object.keys(campaign.readout.inhabitants));
+    this.inhabited.set(w, at);
+    return at;
+  }
+  // The acts that begin a fight, each with the parameter fought and its condition, the company's being there aside:
+  // read once for each module.
+  private static readonly fought = new WeakMap<object, { opponent: string; requires: Predicate }[]>();
+  private static fights(campaign: Campaign): { opponent: string; requires: Predicate }[] {
+    const module = campaign.module, kept = this.fought.get(module);
+    if (kept) { return kept; }
+    const made = [...campaign.schemaList, ...module.actions].flatMap((op: Operator) => {
+      const opponent = op.resolve?.name === 'combat' ? op.resolve.args[0] : undefined, parameters = op.parameters ?? [];
+      return opponent && parameters.some(p => p.name === opponent) && parameters.some(p => p.name === 'actor')
+        ? [{ opponent, requires: this.there(op.requires, opponent) }] : [];
+    });
+    this.fought.set(module, made);
+    return made;
+  }
+  // A condition with the company's being there and in reach as held (at(actor, site), reaches(actor, opponent)).
+  private static there(p: Predicate, opponent: string): Predicate {
+    if (p.kind === 'call') {
+      const here = (p.name === 'at' && p.args[0] === 'actor' && p.args[1] === 'site')
+        || (p.name === 'reaches' && p.args[0] === 'actor' && p.args[1] === opponent);
+      return here ? { kind: 'boolean', value: true } : p;
+    }
+    if (p.kind === 'not') { return { kind: 'not', value: this.there(p.value, opponent) }; }
+    return p.kind === 'and' || p.kind === 'or'
+      ? { ...p, left: this.there(p.left, opponent), right: this.there(p.right, opponent) } : p;
   }
 }

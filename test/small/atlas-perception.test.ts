@@ -49,11 +49,18 @@ describe('the atlas, perceived', () => {
 
   // What cannot yet be said. Each names the generic capability it wants; none is special-cased.
   // A perception's reach is the setting's Atlas's, authored per aspect and capability (its Reach instances,
-  // data/rules/atlas.mercy), but only a companion is sensed along a way (Perception.sensed): nothing there finds a
-  // danger, and the Atlas gives a ranger no reach for one. Wanted: each aspect sensed along a way, a ranger's reach.
-  test.failing('a ranger perceives danger a step off (wanted: each aspect sensed along a way)', async () => {
+  // data/rules/atlas.mercy), and each aspect the engine can find along a way is sensed by it (Perception.found): a
+  // company with woodcraft (a ranger) perceives a danger a place off, where a warrior perceives nothing, and nothing
+  // past its reach, nor through a shut door.
+  it('perceives a danger a step off by a ranger\'s woodcraft, and no farther, nor by a warrior', async () => {
+    const read = async (at: 'lane' | 'yard', calling: string) => {
+      const t = await Atlas.start('danger', at, { calling });
+      return [Atlas.page(t, 'danger', at), Atlas.terminal(t, 'danger', at)];
+    };
+    expect([await read('lane', 'ranger'), await read('yard', 'ranger'), await read('lane', 'warrior')])
+      .toEqual([['vague', 'vague'], ['absent', 'absent'], ['absent', 'absent']]);
     const t = await Atlas.start('danger', 'lane', { calling: 'ranger' });
-    expect(Atlas.page(t, 'danger', 'lane')).toBe('vague');
+    expect(t.glance.sensed).toEqual([{ to: 't__lane', aspect: 'danger', far: 1 }]);
   });
   // A sign the company's skill lets it see (capable(party, woodcraft)) is perceived and told, and the atlas says
   // nothing of it: only a subject's sign is a reason. Wanted: a place's own sign as an opportunity's facet.

@@ -4,6 +4,7 @@ import type { Screen } from '../ui/screen-types';
 import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
 import { CompanySenses } from './company-senses';
+import { Signs } from './signs';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import type { Aspect, Ground, Mark, Signal, Source, Why } from './glance-types';
 
@@ -153,7 +154,12 @@ export class GroundRules {
   // Someone perceived off along a way who might join (Glance.sensed): who the company knows of, as above; else the
   // company's one declared reach (the Atlas's Reach: a possible companion a place off, for anyone), which tells that
   // someone may be found that way and no more, drawn faint.
-  static sensed(at: GroundsAt, who: string | undefined, far: number): Made {
+  // A danger perceived so (a company with woodcraft reads the ground a place ahead) is no more than perhaps.
+  static sensed(at: GroundsAt, who: string | undefined, far: number, aspect = 'companionship'): Made {
+    if (aspect !== 'companionship') {
+      const said = Signs.sensed(aspect, far);
+      return { source: 'perception', signal: 'uncertain', said: far > 1 ? said : `perhaps ${said}` };
+    }
     return (who && this.companion(at, who)) || { source: 'perception', signal: 'uncertain',
       said: `perhaps someone ${far > 1 ? 'farther on' : 'that way'} who might go with you` };
   }

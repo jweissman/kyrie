@@ -93,7 +93,7 @@ export class Grounds {
   // Someone perceived off along a way who might join (GroundRules.sensed): faint, said as no more than perhaps.
   private static sensed(k: Kept, sensed: NonNullable<Glance['sensed']>): NonNullable<Glance['sensed']> {
     for (const s of sensed) {
-      k.grounds[`sensed:${s.to}`] = [{ aspect: s.aspect, ...GroundRules.sensed(k.at, s.who, s.far) }];
+      k.grounds[`sensed:${s.to}`] = [{ aspect: s.aspect, ...GroundRules.sensed(k.at, s.who, s.far, s.aspect) }];
     }
     return sensed;
   }

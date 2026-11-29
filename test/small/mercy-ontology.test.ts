@@ -67,7 +67,9 @@ describe('an ontology in Mercy', () => {
       // A companion's sign is the emblem the setting draws beside such an act (data/paintings/emblems.json).
       companionship: [Signs.emblem('companion')!, '&'] });
     expect(atlas.instances.Reach!.map(r => [r.fields.aspect, r.fields.places, r.fields.by ?? null]))
-      .toEqual([['companionship', 1, null], ['companionship', 3, 'gregarious']]);
+      .toEqual([['companionship', 1, null], ['companionship', 3, 'gregarious'],
+        // And a reach the tables never had: a danger a place off, by woodcraft (lang-41-1129, Perception.found).
+        ['danger', 1, 'woodcraft']]);
     const code = ['signs.ts', 'perception.ts'].map(f => readFileSync(join(import.meta.dir, '../../src/presentation', f),
       'utf8').split('\n').filter(l => !l.trim().startsWith('//')).join('\n')).join('\n');
     expect([/[✦⚠◇¤ℹ✧]/.test(code), /gregarious|companionship: \{/.test(code)]).toEqual([false, false]);

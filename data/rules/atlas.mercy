@@ -34,6 +34,8 @@ Aspect wonder "uncanny" tone violet sign "✧" plain "~".
 Aspect companionship "a companion" sign "&" plain "&" emblem "companion".
 Aspect exploration "worth a look" sign "◇" plain "+".
 // A possible companion one place off, for anyone; a Gregarious company (a perk or a bard's gift, not yet in the game)
-// three.
+// three; and a danger one place off, for a company with woodcraft (a ranger's, or a woodsman's), which reads the
+// ground ahead.
 Reach companion aspect companionship places 1.
 Reach gregarious aspect companionship places 3 by "gregarious".
+Reach tracker aspect danger places 1 by "woodcraft".

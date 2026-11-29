@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 494 pins (463 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 770 live rows, 305 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 96 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 494 pins (463 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 770 live rows, 305 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -698,7 +698,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### Perception, evidence and knowledge
 
 - **What is true apart from what anyone knows of it** · no representative · 0 met · 0 wanted · 0 defects
-- **Senses with their reach, keenness and limits** · no representative · 0 met · 0 wanted · 0 defects
+- **Senses with their reach, keenness and limits** · represented · 1 met · 0 wanted · 0 defects
 - **Seeing that gives evidence, not the answer** · no representative · 0 met · 0 wanted · 0 defects
 - **Mistaken belief, suspicion, testimony and knowledge told apart** · no representative · 0 met · 0 wanted · 0 defects
 - **Knowing how a thing is known: seen, taught, remembered, told, inferred, read** · no representative · 0 met · 0 wanted · 0 defects
@@ -1432,7 +1432,7 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities without a representative (195)
+### Capabilities without a representative (194)
 
 The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:
 `bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).
@@ -1516,7 +1516,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Healing and change that keep their history (Bodies, health and death) · 0 wanted · 0 defects
 - Other bodies and changed forms acting in the world as they are able (Bodies, health and death) · 0 wanted · 0 defects
 - What is true apart from what anyone knows of it (Perception, evidence and knowledge) · 0 wanted · 0 defects
-- Senses with their reach, keenness and limits (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Seeing that gives evidence, not the answer (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Mistaken belief, suspicion, testimony and knowledge told apart (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Knowing how a thing is known: seen, taught, remembered, told, inferred, read (Perception, evidence and knowledge) · 0 wanted · 0 defects
@@ -1633,7 +1632,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (187)
+### Capabilities neither built nor asked for (186)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
@@ -1707,7 +1706,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Healing and change that keep their history (Bodies, health and death)
 - Other bodies and changed forms acting in the world as they are able (Bodies, health and death)
 - What is true apart from what anyone knows of it (Perception, evidence and knowledge)
-- Senses with their reach, keenness and limits (Perception, evidence and knowledge)
 - Seeing that gives evidence, not the answer (Perception, evidence and knowledge)
 - Mistaken belief, suspicion, testimony and knowledge told apart (Perception, evidence and knowledge)
 - Knowing how a thing is known: seen, taught, remembered, told, inferred, read (Perception, evidence and knowledge)
