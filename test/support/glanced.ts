@@ -14,6 +14,7 @@ import { SceneModel } from '../../src/ui/scene';
 import { Attending } from '../../src/ui/attention';
 import { ChoiceList } from '../../src/ui/choice-list';
 import { Journey } from '../../src/session/journey';
+import { CharacterSheet } from '../../src/frame/character-sheet';
 import { MenuModel } from '../../src/frame/menu-model';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
@@ -90,7 +91,7 @@ export class Glanced {
     const screen = this.screen, scene = SceneModel.build(screen);
     const all = [...scene.subjects, ...scene.still ?? []].flatMap(s => s.choices);
     const pack = ChoiceList.pack(screen).flatMap(s => s.choices);
-    const members = screen.party.flatMap(m => MenuModel.character(screen, m.id).flatMap(s => s.choices));
+    const members = screen.party.flatMap(m => CharacterSheet.character(screen, m.id).flatMap(s => s.choices));
     return new Set(Attending.all([...all, ...scene.near, ...scene.far, ...scene.you, ...pack, ...members])
       .flatMap(c => c.command ? [c.command] : []));
   }

@@ -9,6 +9,7 @@ import { MenuModel, type Menu, type Sheets } from './menu-model';
 import { TalkQuestion, type Question } from './talk-question';
 import { PlaceQuestion } from './place-question';
 import { RowDepths } from './row-depths';
+import { SheetTree, type Books } from './sheet-tree';
 import { PlaceWays, type WayNode } from './place-ways';
 import { PlaceFacets } from '../presentation/place-facets';
 import { PlayerRevision } from '../presentation/player-revision';
@@ -31,6 +32,8 @@ export interface MenuNode {
   // read them as they are.
   ways: WayNode[];
   marks: MenuMarks;
+  // The pack and each of the company's own page (SheetTree.books, OR-2062), kept with the screen they are of.
+  books?: Books;
 }
 // place: what the place leads with, each act by its leaves (PlaceMark, the rail's mark over the scene); local: the
 // same, less the journeys across the country (the map's way back to the scene); map: the aim's next step where it is a
@@ -76,7 +79,13 @@ export class MenuTree {
   // PlayerFrame rebuild for this question.
   // At the place, its own question, the four and the rest a page at a time (PlaceQuestion, OR-1490), where the frame
   // has its menu.
-  static question(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode }, focus: Focus,
+  // In a fight, its hand (SheetTree.fight, OR-2062), whatever the focus.
+  static question(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: Frame['combat'] }, focus: Focus,
+    conversation?: Conversation, campaign?: Campaign): Question {
+    const question = this.ofFocus(frame, focus, conversation, campaign);
+    return frame.combat ? { ...question, fight: SheetTree.fight(frame.combat) } : question;
+  }
+  private static ofFocus(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode }, focus: Focus,
     conversation?: Conversation, campaign?: Campaign): Question {
     const asked = TalkQuestion.of(frame, focus, conversation, campaign);
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
@@ -95,7 +104,7 @@ export class MenuTree {
       scene: full.scene!, destinations: full.destinations ?? [], around: full.around ?? [], under: {}, ways: [],
       ...full.overland ? { overland: [...full.overland] } : {}, ...full.leads ? { leads: full.leads } : {},
       ...full.leading ? { leading: [...full.leading] } : {}, ...full.said ? { said: [...full.said] } : {},
-      ...full.sheets ? { sheets: full.sheets } : {} };
+      ...full.sheets ? { sheets: full.sheets } : {}, books: SheetTree.books(frame.screen) };
     // Its ways over the menu as every client draws it (MenuTree.opened: nothing under anything at rest).
     node.ways = PlaceWays.of(frame, this.opened(node, []));
     // Its marks from the rows as the scene holds them, an opener's the fold of its own rows (MenuTree.marks).

@@ -181,18 +181,24 @@ Feature: Rows, lenses and the frame
     When: M22-beta, Instruments
 
   @OR-2062 @P2 @requirement
-  Scenario: A fight's menu, the pack's and the character's are still built by the page (MenuModel.build
-    Wanted: A fight's menu, the pack's and the character's are still built by the page (MenuModel.build:
-      ChoiceList.combat, ChoiceList.pack, MenuModel.carried, each fold unfolded by the page's own open list), the
-      frame carrying the resting scene's menu alone (MenuTree.of), so that the engine's question is not complete where
-      a fight or a sheet is asked (the sixth review's step 1: talk, fights, the pack and the company assembling their
-      own presentation). Wanted: the fight's hand and the character's page as nodes of the frame's tree, each with its
-      rows, opened rows, marks and the command each leaf submits, the page choosing only which supplied node is open;
-      the terminal's fight (TerminalFight) and the runner's (RunnerFight) reading the same nodes | the sixth review
-      (platform-separation.md, 28 Nov), step 1; tree-1128
-    Status: open (28 Nov)
-    How: the Spectrum (29 Nov, OR-2222) walks the fight's sections and the character's itself, a level at a time
-      (ZxTree), as the painted page's FightMoves and Folds do: a third copy of the same steps.
+  Scenario: The fight's hand, the pack and the character's page are nodes of the engine's frame
+    Spec: test/small/sheet-tree.test.ts
+    In: the sheets as nodes of the frame
+    Test: is the frame's: the fight's hand asked with the question, the pack and the character with the menu
+    Status: closed (29 Nov, arch-1129): the fight's hand is asked with the question (Question.fight), the pack and each
+      of the company's own page are the frame's menu's (MenuNode.books, kept with its screen), each a node of every row
+      and the folds it is inside (src/frame/sheet-tree.ts, SheetTree; the character's sections moved out of the page's
+      menu into src/frame/character-sheet.ts); MenuModel.build only picks the node the page's view asks and opens its
+      folds (SheetTree.opened), the painted page (FightMoves, CharacterPage, PackGrid), the Spectrum (ZxSides, ZxTree)
+      and the compositions (Offer.combat) drawing it; no web/ file composes a hand or a sheet (test/small/client-decisions,
+      kind sheets, 1 to 0). Its remainder, the terminal's and the runner's fights reading the same node, is OR-2801
+
+  @OR-2801 @P2 @requirement
+  Scenario: The terminal's fight and the runner's read the battle, not the frame's hand
+    Wanted: The terminal's fight (TerminalFight) and the runner's (RunnerFight) list a turn's moves from the battle
+      itself (CombatChoices over the legal commands), not from the frame's hand (Question.fight, SheetTree), so a third
+      client's fight is not the page's: one hand, read by every client | split from OR-2062 (arch-1129, 29 Nov)
+    Status: open (29 Nov)
     When: M22-beta, Instruments
 
   @OR-2530 @P2 @requirement

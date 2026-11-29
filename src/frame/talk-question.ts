@@ -17,13 +17,16 @@ import { PlayerFrame } from '../presentation/player-frame';
 import { SpeechOwed } from '../presentation/speech-owed';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
+import type { SheetNode } from './sheet-tree';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
 // it). Examination, the map, the place's parts and sheets join it in their own steps.
 // At the place, its rows: the four, then the rest a page at a time (PlaceQuestion, OR-1490), where the frame's menu
 // is had to ask it of.
-export interface Question { focus: Focus; talk?: TalkAsked; place?: PlaceAsked }
+// In a fight, its hand (SheetTree, OR-2062): its kinds of move and whom each is aimed at, every row and what it is
+// inside, a client choosing only which are open.
+export interface Question { focus: Focus; talk?: TalkAsked; place?: PlaceAsked; fight?: SheetNode }
 // A conversation's question: whom, what has passed (its lines), and what can be said now, in the order it is drawn
 // (an answer owed, a page of what can be said with Trade among it, taking leave; or, trading, what they buy of the
 // company's, their wares and services, and Back); each row with its command, and the leaves each row's mark is the

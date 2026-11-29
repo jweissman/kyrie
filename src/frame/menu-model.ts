@@ -1,4 +1,5 @@
-import { ChoiceList, type Choice, type Section } from '../ui/choice-list';
+import type { Choice, Section } from '../ui/choice-list';
+import { SheetTree } from './sheet-tree';
 import { TalkFocus } from '../ui/talk-focus';
 import { ChoiceTree } from '../ui/choice-tree';
 import { SceneModel, type Scene } from '../ui/scene';
@@ -51,42 +52,11 @@ export class MenuModel {
         { attention, asked: at.asked, heard: at.heard, trading: at.trading }, frame) : undefined;
       return attended ?? MenuTree.opened(frame.menu, opened);
     }
-    const sections = frame.combat ? ChoiceList.combat(frame.combat)
-      : view === 'pack' ? ChoiceList.pack(frame.screen) : this.carried(frame.screen, member);
-    // What can be prepared in place of each spell is drawn under it, open (see CharacterPage.Prepared).
-    return { sections, choices: sections.flatMap(s => s.id === 'prepare' ? s.choices.flatMap(g => g.children ?? [])
-      : s.choices.flatMap(c => this.unfold(c, opened))) };
-  }
-  // The character: who in the company is shown (when there is more than one), the development they have to spend,
-  // each way of spending it said with what it is, and whatever else can be done with them.
-  static readonly development = /^(raise_quality|learn_skill)\(/;
-  // A choice that spends a development, or opens only ways of spending one (Advance › Take up a skill).
-  private static develops(c: Choice): boolean {
-    return this.development.test(c.command ?? '') || (!!c.children?.length && c.children.every(k => this.develops(k)));
-  }
-  // The character's page whole (OR-1492: the backstage is your character): their sheet's sections, then what they
-  // carry, each thing with what can be done with it, and the company's tending.
-  static carried(screen: Frame['screen'], member?: string): Section[] {
-    const m = screen.party.find(x => x.id === member) ?? screen.party[0];
-    return [...this.character(screen, member), ...ChoiceList.pack(screen)
-      .filter(s => s.id === `pack:${m?.id ?? ''}` || s.id === 'tend')];
-  }
-  static character(screen: Frame['screen'], member?: string): Section[] {
-    const m = screen.party.find(x => x.id === member) ?? screen.party[0];
-    if (!m) { return []; }
-    const all = ChoiceList.party({ ...screen, party: [m] })[0]?.choices[0]?.children ?? [];
-    const prepare = all.find(c => c.label === 'Prepare spells'), others = all.filter(c => c !== prepare);
-    const development = (m.development?.options ?? []).filter(o => o.command).map(o => ({ id: `dev:${o.command!}`,
-      label: o.kind === 'quality' ? `Raise ${o.name}` : `Take up ${o.name}`, tone: 'member' as const, command: o.command }));
-    return [
-      ...screen.party.length > 1 ? [{ id: 'members', title: 'The company', tone: 'member' as const, glyph: '☺',
-        choices: screen.party.map(x => ({ id: x.id, label: x.name, tone: 'member' as const, note: `${x.line} · level ${x.level}` })) }] : [],
-      ...development.length ? [{ id: 'development', title: 'Development', tone: 'member' as const, glyph: '+',
-        choices: development }] : [],
-      ...prepare?.children?.length ? [{ id: 'prepare', title: 'Prepared today', tone: 'spell' as const, glyph: '✦',
-        choices: prepare.children }] : [],
-      { id: 'acts', title: 'What can be done', tone: 'member' as const, glyph: '·',
-        choices: others.filter(c => !this.develops(c)) }];
+    // A fight's hand, the pack or one of the company's page: the frame's own node, its folds as they are open
+    // (SheetTree, OR-2062).
+    const books = frame.menu?.books, who = member && books?.company[member] ? member : frame.screen.party[0]?.id;
+    return SheetTree.opened(frame.combat ? frame.question?.fight : view === 'pack' ? books?.pack
+      : books?.company[who ?? ''], opened);
   }
   // The place, and after its ways out, the places the company knows the way to and could set out for. A level's
   // development is spent in the character, where what each way of spending it changes is said: here it is only said

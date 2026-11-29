@@ -1,6 +1,7 @@
 {
  "about": "What a client decides that the engine's question should say, by kind and by file (scripts/client-decisions.ts); each may only fall (test/small/client-decisions).",
  "kinds": {
-  "trade": {}
+  "trade": {},
+  "sheets": {}
  }
 }

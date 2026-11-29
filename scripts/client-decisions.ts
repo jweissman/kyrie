@@ -18,6 +18,10 @@ export class ClientDecisions {
     // OR-2551: a trade's wares matched to its rows, its prices read from its words, its pages counted by the client.
     trade: { why: 'a trade paged, matched to its wares or priced from its words by a client (TradeQuestion, OR-2551)',
       at: /\bWares\.of\(|\bZxGrids\.list\(|\bZxTrade\.(wares|coin)\(|\/[^/\n]*\\d\+[^/\n]*coin[^/\n]*\//g },
+    // OR-2062: a fight's hand, the pack or the character's page worked out by a client from the screen, not read from
+    // the frame's nodes (SheetTree).
+    sheets: { why: 'a fight\'s hand, the pack or a character\'s page composed by a client (SheetTree, OR-2062)',
+      at: /\bChoiceList\.(combat|pack|party)\(|\bCharacterSheet\.\w+\(|\bMenuModel\.(carried|character)\(/g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};

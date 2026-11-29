@@ -1,5 +1,5 @@
 import { Attending, type Attention } from '../../src/ui/attention';
-import { ChoiceList, type Choice } from '../../src/ui/choice-list';
+import type { Choice } from '../../src/ui/choice-list';
 import { SceneModel, type Scene, type SceneSubject } from '../../src/ui/scene';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -53,7 +53,7 @@ export class Offers {
     return groups.filter(g => g.choices.length || ['person', 'companion', 'animal'].includes(g.kind));
   }
   private static combat(frame: Frame): Offer {
-    const c = frame.combat!, sections = ChoiceList.combat(c);
+    const c = frame.combat!, sections = frame.question?.fight?.sections ?? [];
     const auto: Choice = { id: 'auto', label: `Let ${c.actorName} choose`, tone: 'ability',
       about: `${c.actorName} fights this turn as the company's tactics judge best (the reader's T).` };
     const groups: Group[] = sections.map(s => ({ kind: 'fight', title: s.title, choices: s.choices }));
