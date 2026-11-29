@@ -1446,7 +1446,7 @@ The calling each of the company follows (its class): who someone is, not only wh
 
 *Kyr · kind; relation(member, ancestrykind)* · `rule:world_core.ancestrykind`
 
-The people each of the company is of (their ancestry), for whoever would notice: an elf met by the elf factor had been met as anyone (Mission 20's second round).
+The people each of the company is of (their ancestry), for whoever would notice: an elf met by the elf factor had been met as anyone (Mission 20's second round). Every people of the catalog, played or only met (and the species who can take up a calling), so that where each came from can be said of them all (data/imbar/origins.kyr).
 
 #### manner, manner
 

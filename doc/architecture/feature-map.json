@@ -908,6 +908,9 @@
        "id": "peoples",
        "title": "Peoples and ancestries",
        "feature": "creation",
+       "pins": [
+        "World › Where the peoples come from"
+       ],
        "words": [
         "ancestry",
         "people",
@@ -939,7 +942,8 @@
        "title": "Lore, history and the codex",
        "feature": "discovery",
        "pins": [
-        "Prose › Codex of world lore"
+        "Prose › Codex of world lore",
+        "Interface › The equipment, kind by kind"
        ],
        "words": [
         "lore",

@@ -5653,7 +5653,7 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "329.53.9s6kp2.ayffyg.0.jbmfc5"
+      "digest": "428.53.1lj1r2m.2ns7pd.0.jbmfc5"
      }
     ],
     "complete": true
@@ -9988,11 +9988,11 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "329.53.9s6kp2.ayffyg.0.jbmfc5"
+      "digest": "428.53.1lj1r2m.2ns7pd.0.jbmfc5"
      },
      {
       "command": "talk_to(t__wenna)",
-      "digest": "332.53.1b98cds.1b6ifqf.0.jbmfc5"
+      "digest": "431.53.nyzgs8.12vv7hc.0.jbmfc5"
      }
     ],
     "complete": true
@@ -14348,15 +14348,15 @@
     "steps": [
      {
       "command": "follow:t__barrow_seen",
-      "digest": "329.53.9s6kp2.ayffyg.0.jbmfc5"
+      "digest": "428.53.1lj1r2m.2ns7pd.0.jbmfc5"
      },
      {
       "command": "talk_to(t__wenna)",
-      "digest": "332.53.1b98cds.1b6ifqf.0.jbmfc5"
+      "digest": "431.53.nyzgs8.12vv7hc.0.jbmfc5"
      },
      {
       "command": "t__road",
-      "digest": "332.53.1b98cds.1b6ifqf.0.jbmfc5"
+      "digest": "431.53.nyzgs8.12vv7hc.0.jbmfc5"
      }
     ],
     "complete": true

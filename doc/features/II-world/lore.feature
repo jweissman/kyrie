@@ -22,3 +22,8 @@ Feature: Lore, history and the codex
     How: 0 of 1 pins met; open: a proper noun met in play is found in the in-game reference with what the company
       knows of it
     When: M22-beta, feature map
+
+  Scenario: The encyclopedia's top level is the library's nine groups, by the owner's emblems
+    Spec: test/encyclopedia.test.ts
+    In: the Encyclopedia of Imbar
+    Test: has its chapters, each with entries

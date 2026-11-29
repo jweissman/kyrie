@@ -4,6 +4,7 @@ import { describe, expect, it } from 'bun:test';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { CatalogContext } from '../src/item-catalog';
 import { Handbooks } from '../src/handbook/handbooks';
+import { EncyclopediaOrigins } from '../src/handbook/encyclopedia-origins';
 import { Encyclopedia, type Land } from '../src/handbook/encyclopedia';
 import { EncyclopediaHtml } from '../src/handbook/encyclopedia-html';
 import { HandbookPublisher } from '../src/handbook/publish';
@@ -18,13 +19,26 @@ describe('the Encyclopedia of Imbar', () => {
     .countries;
   const lands = countries.filter(c => c.heard);
   const book = new Encyclopedia(handbooks, lands, Encyclopedia.canon(process.cwd(), vocabulary),
-    HandbookPublisher.tongues());
+    { tongues: HandbookPublisher.tongues(), origins: EncyclopediaOrigins.read(process.cwd(), vocabulary) });
   const html = new EncyclopediaHtml(book);
   it('has its chapters, each with entries', () => {
-    // The four it opens on first (OR-2514), then the rest.
-    expect(book.chapters.map(c => c.id)).toEqual(['wonders', 'peoples', 'callings', 'perks', 'lives', 'magic', 'arms',
-      'creatures', 'plants', 'conditions', 'history', 'gods', 'tongues', 'planes', 'lands']);
+    // In the library's nine groups, by the owner's emblems (EncyclopediaGroups): the peoples and the world's ages with
+    // the planes, the conditions with magic, the arms and gear with the lives.
+    expect(book.chapters.map(c => c.id)).toEqual(['planes', 'peoples', 'lands', 'history', 'tongues', 'wonders', 'gods',
+      'magic', 'conditions', 'perks', 'callings', 'lives', 'arms', 'creatures', 'plants']);
     for (const c of book.chapters) { expect(html.chapter(c)).toContain('class="item'); }
+  });
+  // The bestiary's nine orders, by the owner's emblems (BestiaryOrders): every creature in one; the species who can
+  // take up a calling (the yuan-ti, the satyrs, the dryads) with the peoples, under the planes; no order of giants.
+  it('orders its creatures in the bestiary\'s nine orders, its peoples among the peoples', () => {
+    const species = book.chapters.find(c => c.id === 'creatures')!.sections.find(s => s.id === 'species')!;
+    expect(species.sections!.map(s => s.id)).toEqual(['aberration', 'beast', 'celestial', 'construct', 'demon',
+      'dragon', 'elemental', 'fey', 'spirit'].map(o => `species-${o}`));
+    expect(species.sections!.every(s => s.emblem?.startsWith('paintings/bestiary/'))).toBe(true);
+    const peoples = book.chapters.find(c => c.id === 'peoples')!.sections.flatMap(s => s.entries ?? []).map(e => e.id);
+    expect(['species:yuanti', 'species:satyr', 'species:dryad'].filter(id => !peoples.includes(id))).toEqual([]);
+    const where = book.where();
+    expect([where.get('species:titan')?.chapter, where.get('species:yuanti')?.chapter]).toEqual(['creatures', 'peoples']);
   });
   // Its history and its gods, from the data every country draws its past and its faith from (Mission 19's progress:
   // the Encyclopedia had lacked history and institutions).

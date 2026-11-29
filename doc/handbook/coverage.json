@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 675,
+    "kyr": 686,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -905,7 +905,7 @@
       "faithful": 240,
       "adapted": 84,
       "represented": 0,
-      "kyr": 126,
+      "kyr": 137,
       "unsupported": 7,
       "unreachable": 0,
       "data-only": 0
@@ -6540,13 +6540,6 @@
    "section": "formations"
   },
   {
-   "id": "item:arcane_conduit",
-   "title": "Arcane Conduit",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
    "id": "item:battleaxe",
    "title": "battleaxe",
    "status": "faithful",
@@ -6564,13 +6557,6 @@
    "id": "item:bident",
    "title": "bident",
    "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:bolt_blade",
-   "title": "Bolt Blade",
-   "status": "faithful",
    "book": "phb",
    "section": "equipment/weapons"
   },
@@ -6617,13 +6603,6 @@
    "section": "equipment/weapons"
   },
   {
-   "id": "item:darkwood_staff",
-   "title": "Darkwood Staff",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
    "id": "item:dart",
    "title": "dart",
    "status": "faithful",
@@ -6634,153 +6613,6 @@
    "id": "item:falchion",
    "title": "falchion",
    "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_battleaxe",
-   "title": "fine battleaxe",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_broadsword",
-   "title": "fine broadsword",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_claymore",
-   "title": "fine claymore",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_club",
-   "title": "fine club",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_cutlass",
-   "title": "fine cutlass",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_dagger",
-   "title": "fine dagger",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_dart",
-   "title": "fine dart",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_falchion",
-   "title": "fine falchion",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_greatsword",
-   "title": "fine greatsword",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_halberd",
-   "title": "fine halberd",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_handaxe",
-   "title": "fine handaxe",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_javelin",
-   "title": "fine javelin",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_longbow",
-   "title": "fine longbow",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_longsword",
-   "title": "fine longsword",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_morningstar",
-   "title": "fine morningstar",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_scimitar",
-   "title": "fine scimitar",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_shortbow",
-   "title": "fine shortbow",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_shortsword",
-   "title": "fine shortsword",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_sling",
-   "title": "fine sling",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_spear",
-   "title": "fine spear",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:fine_staff",
-   "title": "fine staff",
-   "status": "kyr",
    "book": "phb",
    "section": "equipment/weapons"
   },
@@ -6862,23 +6694,9 @@
    "section": "equipment/weapons"
   },
   {
-   "id": "item:ironglass_dagger",
-   "title": "ironglass dagger",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
    "id": "item:javelin",
    "title": "javelin",
    "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:jeweled_dagger",
-   "title": "jeweled dagger",
-   "status": "kyr",
    "book": "phb",
    "section": "equipment/weapons"
   },
@@ -6960,13 +6778,6 @@
    "section": "equipment/weapons"
   },
   {
-   "id": "item:longsword_of_flames",
-   "title": "Longsword of Flames",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
    "id": "item:morningstar",
    "title": "morningstar",
    "status": "faithful",
@@ -6983,13 +6794,6 @@
   {
    "id": "item:nunchaku",
    "title": "nunchaku",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:phoenix_talon",
-   "title": "Phoenix Talon",
    "status": "faithful",
    "book": "phb",
    "section": "equipment/weapons"
@@ -7086,41 +6890,6 @@
    "section": "equipment/weapons"
   },
   {
-   "id": "item:staff_of_power",
-   "title": "Staff of Power",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:staff_of_the_necromancer",
-   "title": "Staff of the Necromancer",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:sword_of_ages",
-   "title": "Sword of Ages",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:sword_of_goblinkind",
-   "title": "Sword of Goblinkind",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:tirions_fury",
-   "title": "Tirion's Fury",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
    "id": "item:trident",
    "title": "trident",
    "status": "faithful",
@@ -7138,13 +6907,6 @@
    "id": "item:wakizashi",
    "title": "wakizashi",
    "status": "faithful",
-   "book": "phb",
-   "section": "equipment/weapons"
-  },
-  {
-   "id": "item:wardens_blade",
-   "title": "Warden's blade",
-   "status": "kyr",
    "book": "phb",
    "section": "equipment/weapons"
   },
@@ -7277,118 +7039,6 @@
   {
    "id": "item:bronze",
    "title": "Bronze Armor",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:angelmail",
-   "title": "Angelmail",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:bone_armor",
-   "title": "Bone Armor",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:galvorn_mail",
-   "title": "Galvorn Mail",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:robe_of_elvenkind",
-   "title": "Robe of Elvenkind",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:robe_of_the_archmagi",
-   "title": "Robe of the Archmagi",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_banded",
-   "title": "fine banded mail",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_chainmail",
-   "title": "fine chain mail",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_hide_armor",
-   "title": "fine hide armor",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_leather",
-   "title": "fine leather armor",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_plate",
-   "title": "fine plate mail",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_ring",
-   "title": "fine ring mail",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_scale",
-   "title": "fine scale mail",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_splint",
-   "title": "fine splint mail",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_studded",
-   "title": "fine studded leather armor",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_lamellar",
-   "title": "fine lamellar armor",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/armour"
-  },
-  {
-   "id": "item:fine_bronze",
-   "title": "fine bronze armor",
    "status": "kyr",
    "book": "phb",
    "section": "equipment/armour"
@@ -8174,363 +7824,6 @@
    "id": "item:elixir_of_constitution",
    "title": "Elixir of Constitution",
    "status": "kyr",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:aegis_of_eternity",
-   "title": "Aegis of Eternity",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:aeon_stone",
-   "title": "Aeon Stone",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:amulet_of_focus",
-   "title": "Amulet of Focus",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:amulet_of_health",
-   "title": "Amulet of Health",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:amulet_of_protection",
-   "title": "Amulet of Protection",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:amulet_of_vitality",
-   "title": "Amulet of Vitality",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ashwood_charm",
-   "title": "Ashwood ward charm",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:belt_of_giant_strength",
-   "title": "Belt of Giant Strength",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:boots_of_swiftness",
-   "title": "Boots of Swiftness",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:censer_of_consecration",
-   "title": "Censer of Consecration",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:cloak_of_invisibility",
-   "title": "Cloak of Invisibility",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:cloak_of_protection",
-   "title": "Cloak of Protection",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:crown_of_insight",
-   "title": "Crown of Insight",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:dragonhelm",
-   "title": "Dragonhelm",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:dun_rierdan_waystone",
-   "title": "Dun Rìerdan Waystone",
-   "status": "unsupported",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:gloves_of_dexterity",
-   "title": "Gloves of Dexterity",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:helm_of_intellect",
-   "title": "Helm of Intellect",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:helm_of_the_stars",
-   "title": "Helm of the Stars",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:mantle_of_charisma",
-   "title": "Mantle of Charisma",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:moonlight",
-   "title": "Jar of moonlight",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:noonlight",
-   "title": "Jar of noonlight",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:old_glossary",
-   "title": "Glossary of the old script",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_major_protection",
-   "title": "Ring of Major Protection",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_minor_protection",
-   "title": "Ring of Minor Protection",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_minor_strength",
-   "title": "Ring of Minor Strength",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_perfect_turning",
-   "title": "Ring of Perfect Turning",
-   "status": "unsupported",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_protection",
-   "title": "Ring of Protection",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_regeneration",
-   "title": "Ring of Regeneration",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_spell_turning",
-   "title": "Ring of Spell Turning",
-   "status": "unsupported",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_strength",
-   "title": "Ring of Strength",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_the_firmament",
-   "title": "Ring of the Firmament",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_thorns",
-   "title": "Ring of Thorns",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:ring_of_true_sight",
-   "title": "Ring of True Sight",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:silvered_bracers",
-   "title": "Silvered Bracers",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:singing_stone",
-   "title": "Singing Stone",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:warding_focus",
-   "title": "Foundry ward focus",
-   "status": "adapted",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:cold_ward_focus",
-   "title": "Sealskin ward focus",
-   "status": "adapted",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:wardstone",
-   "title": "Wardstone",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:deck_of_multiplicity",
-   "title": "Deck of Multiplicity",
-   "status": "unsupported",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:scroll_of_shapechange",
-   "title": "Scroll of Shapechange",
-   "status": "unsupported",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:wand_of_polymorph",
-   "title": "Wand of Polymorph",
-   "status": "unsupported",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:wand_of_wonder",
-   "title": "Wand of Wonder",
-   "status": "unsupported",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:scroll_of_apocalypse",
-   "title": "Scroll of Apocalypse",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:scroll_of_cure_disease",
-   "title": "Scroll of Cure Disease",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:scroll_of_comprehend_languages",
-   "title": "Scroll of Comprehend Languages",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:scroll_of_domination",
-   "title": "Scroll of Domination",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:scroll_of_fireball",
-   "title": "Scroll of Fireball",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:scroll_of_protection_from_evil",
-   "title": "Scroll of Protection from Evil",
-   "status": "kyr",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:wand_of_cure_minor_wounds",
-   "title": "Wand of Cure Minor Wounds",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:wand_of_magic_missile",
-   "title": "Wand of Magic Missile",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:wand_of_paralyzing_touch",
-   "title": "Wand of Paralyzing Touch",
-   "status": "faithful",
    "book": "phb",
    "section": "equipment/gear"
   },
@@ -9410,18 +8703,81 @@
    "section": "equipment/gear"
   },
   {
-   "id": "item:healingdraught",
-   "title": "Minor Potion of Healing",
-   "status": "faithful",
-   "book": "phb",
-   "section": "equipment/gear"
-  },
-  {
-   "id": "item:fire_flask",
-   "title": "Oil firebomb",
+   "id": "variation:small",
+   "title": "Small",
    "status": "kyr",
    "book": "phb",
-   "section": "equipment/gear"
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:great",
+   "title": "Great",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:huge",
+   "title": "Huge",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:fine",
+   "title": "Fine",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:plus1",
+   "title": "+1",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:plus2",
+   "title": "+2",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:plus3",
+   "title": "+3",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:jeweled",
+   "title": "Jeweled",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:ironglass",
+   "title": "Ironglass",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:cold_iron",
+   "title": "Cold-iron",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
+  },
+  {
+   "id": "variation:silver",
+   "title": "Silver",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/item-variations"
   },
   {
    "id": "item:agate",
@@ -9737,6 +9093,727 @@
    "status": "adapted",
    "book": "phb",
    "section": "equipment/stones"
+  },
+  {
+   "id": "item:aegis_of_eternity",
+   "title": "Aegis of Eternity",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:aeon_stone",
+   "title": "Aeon Stone",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:amulet_of_focus",
+   "title": "Amulet of Focus",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:amulet_of_health",
+   "title": "Amulet of Health",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:amulet_of_protection",
+   "title": "Amulet of Protection",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:amulet_of_vitality",
+   "title": "Amulet of Vitality",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:angelmail",
+   "title": "Angelmail",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:arcane_conduit",
+   "title": "Arcane Conduit",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ashwood_charm",
+   "title": "Ashwood ward charm",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:belt_of_giant_strength",
+   "title": "Belt of Giant Strength",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:bolt_blade",
+   "title": "Bolt Blade",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:bone_armor",
+   "title": "Bone Armor",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:boots_of_swiftness",
+   "title": "Boots of Swiftness",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:censer_of_consecration",
+   "title": "Censer of Consecration",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:cloak_of_invisibility",
+   "title": "Cloak of Invisibility",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:cloak_of_protection",
+   "title": "Cloak of Protection",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:crown_of_insight",
+   "title": "Crown of Insight",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:darkwood_staff",
+   "title": "Darkwood Staff",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:dragonhelm",
+   "title": "Dragonhelm",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:dun_rierdan_waystone",
+   "title": "Dun Rìerdan Waystone",
+   "status": "unsupported",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:galvorn_mail",
+   "title": "Galvorn Mail",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:gloves_of_dexterity",
+   "title": "Gloves of Dexterity",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:helm_of_intellect",
+   "title": "Helm of Intellect",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:helm_of_the_stars",
+   "title": "Helm of the Stars",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:longsword_of_flames",
+   "title": "Longsword of Flames",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:mantle_of_charisma",
+   "title": "Mantle of Charisma",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:moonlight",
+   "title": "Jar of moonlight",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:noonlight",
+   "title": "Jar of noonlight",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:old_glossary",
+   "title": "Glossary of the old script",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:phoenix_talon",
+   "title": "Phoenix Talon",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_major_protection",
+   "title": "Ring of Major Protection",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_minor_protection",
+   "title": "Ring of Minor Protection",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_minor_strength",
+   "title": "Ring of Minor Strength",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_perfect_turning",
+   "title": "Ring of Perfect Turning",
+   "status": "unsupported",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_protection",
+   "title": "Ring of Protection",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_regeneration",
+   "title": "Ring of Regeneration",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_spell_turning",
+   "title": "Ring of Spell Turning",
+   "status": "unsupported",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_strength",
+   "title": "Ring of Strength",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_the_firmament",
+   "title": "Ring of the Firmament",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_thorns",
+   "title": "Ring of Thorns",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ring_of_true_sight",
+   "title": "Ring of True Sight",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:robe_of_elvenkind",
+   "title": "Robe of Elvenkind",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:robe_of_the_archmagi",
+   "title": "Robe of the Archmagi",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:silvered_bracers",
+   "title": "Silvered Bracers",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:singing_stone",
+   "title": "Singing Stone",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:staff_of_power",
+   "title": "Staff of Power",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:staff_of_the_necromancer",
+   "title": "Staff of the Necromancer",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:sword_of_ages",
+   "title": "Sword of Ages",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:sword_of_goblinkind",
+   "title": "Sword of Goblinkind",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:tirions_fury",
+   "title": "Tirion's Fury",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:wardens_blade",
+   "title": "Warden's blade",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:warding_focus",
+   "title": "Foundry ward focus",
+   "status": "adapted",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:cold_ward_focus",
+   "title": "Sealskin ward focus",
+   "status": "adapted",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:wardstone",
+   "title": "Wardstone",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:deck_of_multiplicity",
+   "title": "Deck of Multiplicity",
+   "status": "unsupported",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:scroll_of_shapechange",
+   "title": "Scroll of Shapechange",
+   "status": "unsupported",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:wand_of_polymorph",
+   "title": "Wand of Polymorph",
+   "status": "unsupported",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:wand_of_wonder",
+   "title": "Wand of Wonder",
+   "status": "unsupported",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:scroll_of_apocalypse",
+   "title": "Scroll of Apocalypse",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:scroll_of_cure_disease",
+   "title": "Scroll of Cure Disease",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:scroll_of_comprehend_languages",
+   "title": "Scroll of Comprehend Languages",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:scroll_of_domination",
+   "title": "Scroll of Domination",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:scroll_of_fireball",
+   "title": "Scroll of Fireball",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:scroll_of_protection_from_evil",
+   "title": "Scroll of Protection from Evil",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:wand_of_cure_minor_wounds",
+   "title": "Wand of Cure Minor Wounds",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:wand_of_magic_missile",
+   "title": "Wand of Magic Missile",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:wand_of_paralyzing_touch",
+   "title": "Wand of Paralyzing Touch",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_battleaxe",
+   "title": "fine battleaxe",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_broadsword",
+   "title": "fine broadsword",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_claymore",
+   "title": "fine claymore",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_club",
+   "title": "fine club",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_cutlass",
+   "title": "fine cutlass",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_dagger",
+   "title": "fine dagger",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_dart",
+   "title": "fine dart",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_falchion",
+   "title": "fine falchion",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_greatsword",
+   "title": "fine greatsword",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_halberd",
+   "title": "fine halberd",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_handaxe",
+   "title": "fine handaxe",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_javelin",
+   "title": "fine javelin",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_longbow",
+   "title": "fine longbow",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_longsword",
+   "title": "fine longsword",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_morningstar",
+   "title": "fine morningstar",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_scimitar",
+   "title": "fine scimitar",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_shortbow",
+   "title": "fine shortbow",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_shortsword",
+   "title": "fine shortsword",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_sling",
+   "title": "fine sling",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_spear",
+   "title": "fine spear",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_staff",
+   "title": "fine staff",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_banded",
+   "title": "fine banded mail",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_chainmail",
+   "title": "fine chain mail",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_hide_armor",
+   "title": "fine hide armor",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_leather",
+   "title": "fine leather armor",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_plate",
+   "title": "fine plate mail",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_ring",
+   "title": "fine ring mail",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_scale",
+   "title": "fine scale mail",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_splint",
+   "title": "fine splint mail",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_studded",
+   "title": "fine studded leather armor",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_lamellar",
+   "title": "fine lamellar armor",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fine_bronze",
+   "title": "fine bronze armor",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:healingdraught",
+   "title": "Minor Potion of Healing",
+   "status": "faithful",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:fire_flask",
+   "title": "Oil firebomb",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:ironglass_dagger",
+   "title": "ironglass dagger",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
+  },
+  {
+   "id": "item:jeweled_dagger",
+   "title": "jeweled dagger",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/equipment-particular"
   },
   {
    "id": "ability:acid_splash",
@@ -21787,7 +21864,7 @@
   },
   {
    "id": "species:yuanti",
-   "title": "Yuanti",
+   "title": "Yuan-ti",
    "status": "kyr",
    "book": "mm",
    "section": "species/species-humanoid"

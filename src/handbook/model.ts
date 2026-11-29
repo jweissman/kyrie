@@ -43,8 +43,9 @@ export interface Entry {
 }
 // A table may stand for entries too many and too alike to read one by one: ids and statuses then run with its rows.
 export interface Table { head: string[]; rows: string[][]; ids?: string[]; statuses?: Status[] }
+// A section may stand under an emblem (an order of the bestiary's: its engraving, under the site's paintings).
 export interface Section {
-  id: string; title: string; intro?: string[]; table?: Table; entries?: Entry[]; sections?: Section[];
+  id: string; title: string; intro?: string[]; table?: Table; entries?: Entry[]; sections?: Section[]; emblem?: string;
 }
 export interface Book { id: 'phb' | 'dmg' | 'mm'; title: string; intro: string[]; sections: Section[] }
 // Something a book found wrong while it was being made: a definition it could not read, a rule it cannot explain.

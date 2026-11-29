@@ -2892,41 +2892,17 @@ Each thing is carried by one companion. A weapon or armour works only for a call
 
 | Weapon | Damage | Type | Kind | Weight | Notes | Status |
 |---|---|---|---|---|---|---|
-| Arcane Conduit | 2d8 | bludgeoning | staff | light |  | Faithful |
 | battleaxe | 1d8 | slashing | axe | heavy |  | Faithful |
 | bec de corbin | 1d8+1 | piercing | polearm | heavy |  | Faithful |
 | bident | 1d6+1 | piercing | trident | medium | sets against a charge | Kyr |
-| Bolt Blade | 1d8 | slashing | blade | medium |  | Faithful |
 | broadsword | 2d4 | slashing | blade | medium |  | Faithful |
 | claymore | 2d4 | slashing | blade | heavy |  | Faithful |
 | club | 1d4 | bludgeoning | club | light |  | Faithful |
 | composite bow | 1d6 | piercing | bow | medium | missile | Faithful |
 | cutlass | 1d6 | slashing | blade | light |  | Faithful |
 | dagger | 1d4 | piercing | blade | light |  | Faithful |
-| Darkwood Staff | 1d6 | bludgeoning | staff | light |  | Faithful |
 | dart | 1d3 | piercing | dart | light | missile | Faithful |
 | falchion | 2d4 | slashing | blade | medium |  | Faithful |
-| fine battleaxe | 1d8 | slashing | axe | heavy |  | Kyr |
-| fine broadsword | 2d4 | slashing | blade | medium |  | Kyr |
-| fine claymore | 2d4 | slashing | blade | heavy |  | Kyr |
-| fine club | 1d4 | bludgeoning | club | light |  | Kyr |
-| fine cutlass | 1d6 | slashing | blade | light |  | Kyr |
-| fine dagger | 1d4 | piercing | blade | light |  | Kyr |
-| fine dart | 1d3 | piercing | dart | light | missile | Kyr |
-| fine falchion | 2d4 | slashing | blade | medium |  | Kyr |
-| fine greatsword | 1d10 | slashing | blade | heavy |  | Kyr |
-| fine halberd | 1d10 | slashing | polearm | heavy |  | Kyr |
-| fine handaxe | 1d6 | slashing | axe | light |  | Kyr |
-| fine javelin | 1d6 | piercing | polearm | light | sets against a charge | Kyr |
-| fine longbow | 1d6 | piercing | bow | medium | missile | Kyr |
-| fine longsword | 1d8 | slashing | blade | medium |  | Kyr |
-| fine morningstar | 2d4 | piercing | morningstar | medium |  | Kyr |
-| fine scimitar | 1d8 | slashing | blade | medium |  | Kyr |
-| fine shortbow | 1d4 | piercing | bow | light | missile | Kyr |
-| fine shortsword | 1d6 | slashing | blade | light |  | Kyr |
-| fine sling | 1d4 | bludgeoning | sling | light | missile | Kyr |
-| fine spear | 1d6 | piercing | spear | light | sets against a charge | Kyr |
-| fine staff | 1d6 | bludgeoning | staff | light |  | Kyr |
 | glaive | 1d10+1 | slashing | polearm | heavy | sets against a charge | Faithful |
 | greatclub | 1d8+2 | bludgeoning | club | heavy |  | Faithful |
 | greatsword | 1d10 | slashing | blade | heavy |  | Faithful |
@@ -2938,9 +2914,7 @@ Each thing is carried by one companion. A weapon or armour works only for a call
 | heavy mace | 1d6+1 | bludgeoning | mace | heavy |  | Faithful |
 | heavy pick | 1d6+1 | piercing | pick | heavy |  | Faithful |
 | heavy warhammer | 1d6+1 | bludgeoning | warhammer | heavy |  | Faithful |
-| ironglass dagger | 1d4 | piercing | blade | light |  | Kyr |
 | javelin | 1d6 | piercing | polearm | light | sets against a charge | Faithful |
-| jeweled dagger | 1d4 | piercing | blade | light |  | Kyr |
 | katana | 1d8+1 | slashing | blade | medium |  | Faithful |
 | kusarigama | 1d6+2 | slashing | polearm | medium |  | Faithful |
 | lance | 2d4+1 | piercing | polearm | heavy | sets against a charge | Faithful |
@@ -2952,11 +2926,9 @@ Each thing is carried by one companion. A weapon or armour works only for a call
 | light warhammer | 1d4+1 | bludgeoning | warhammer | light |  | Faithful |
 | longbow | 1d6 | piercing | bow | medium | missile | Faithful |
 | longsword | 1d8 | slashing | blade | medium |  | Faithful |
-| Longsword of Flames | 1d8 | piercing |  |  |  | Faithful |
 | morningstar | 2d4 | piercing | morningstar | medium |  | Faithful |
 | naginata | 1d10+1 | slashing | polearm | heavy | sets against a charge | Faithful |
 | nunchaku | 1d6+2 | bludgeoning | club | light |  | Faithful |
-| Phoenix Talon | 2d8 | piercing | blade | light |  | Faithful |
 | pike | 1d10+1 | piercing | polearm | heavy | sets against a charge | Faithful |
 | pilum | 1d6+1 | piercing | javelin | medium | missile | Kyr |
 | pole arm | 1d6+1 | piercing | polearm | medium | sets against a charge | Faithful |
@@ -2970,15 +2942,9 @@ Each thing is carried by one companion. A weapon or armour works only for a call
 | sling | 1d4 | bludgeoning | sling | light | missile | Faithful |
 | spear | 1d6 | piercing | spear | light | sets against a charge | Faithful |
 | staff | 1d6 | bludgeoning | staff | light |  | Faithful |
-| Staff of Power | 2d10 | bludgeoning | staff | light |  | Faithful |
-| Staff of the Necromancer | 2d6 | bludgeoning | staff | light |  | Faithful |
-| Sword of Ages | 1d10 | slashing | blade | medium |  | Faithful |
-| Sword of Goblinkind | 1d8 | slashing | blade | medium |  | Faithful |
-| Tirion's Fury | 2d6 | slashing | blade | medium |  | Faithful |
 | trident | 1d6+1 | piercing | trident | medium | sets against a charge | Faithful |
 | voulge | 1d10+1 | slashing | polearm | heavy | sets against a charge | Faithful |
 | wakizashi | 1d6+1 | slashing | blade | light |  | Faithful |
-| Warden's blade | 1d6 | slashing | blade | light |  | Kyr |
 | whip | 1d4+2 | slashing | whip | light |  | Faithful |
 
 ### Armour
@@ -3003,22 +2969,6 @@ Each thing is carried by one companion. A weapon or armour works only for a call
 | Lamellar Armor | 4 | medium | metal | Kyr |
 | Crystal Armor | 5 | medium | inherent | Kyr |
 | Bronze Armor | 3 | medium | metal | Kyr |
-| Angelmail | 4 | medium | metal | Faithful |
-| Bone Armor | 5 | heavy | metal | Faithful |
-| Galvorn Mail | 5 | light | metal | Faithful |
-| Robe of Elvenkind | 1 | light | cloth | Faithful |
-| Robe of the Archmagi | 3 | light | cloth | Faithful |
-| fine banded mail | 7 | heavy | metal | Kyr |
-| fine chain mail | 6 | heavy | metal | Kyr |
-| fine hide armor | 2 | light | leather | Kyr |
-| fine leather armor | 3 | light | leather | Kyr |
-| fine plate mail | 8 | heavy | metal | Kyr |
-| fine ring mail | 4 | medium | metal | Kyr |
-| fine scale mail | 5 | medium | metal | Kyr |
-| fine splint mail | 7 | heavy | metal | Kyr |
-| fine studded leather armor | 4 | medium | leather | Kyr |
-| fine lamellar armor | 5 | medium | metal | Kyr |
-| fine bronze armor | 4 | medium | metal | Kyr |
 
 ### Gear, tools, consumables and treasure
 
@@ -4302,593 +4252,6 @@ Used: One ally gains constitution for 6 turns.
 
 > A potent brew that temporarily enhances the drinker's vitality and resilience.
 
-#### Aegis of Eternity
-
-*Faithful · equipment* · `item:aegis_of_eternity`
-
-- Worth: 10000
-- Worn: shield
-
-6 harder to hit.
-
-resists 30% of all.
-
-> An indestructible shield that grants unparalleled protection.
-
-#### Aeon Stone
-
-*Faithful · equipment* · `item:aeon_stone`
-
-- Worth: 15000
-- Worn: charm
-
-> A mystical stone that grants the bearer control over time itself.
-
-#### Amulet of Focus
-
-*Faithful · equipment* · `item:amulet_of_focus`
-
-- Worth: 600
-- Worn: neck
-
-Intelligence +3.
-
-Wisdom +3.
-
-spells 2 harder to resist.
-
-> A powerful amulet that enhances the wearer's magical abilities.
-
-#### Amulet of Health
-
-*Faithful · equipment* · `item:amulet_of_health`
-
-- Worth: 120
-- Worn: neck
-
-Constitution +2.
-
-> A mystical amulet that bolsters the wearer's vitality.
-
-#### Amulet of Protection
-
-*Faithful · equipment* · `item:amulet_of_protection`
-
-- Worth: 1200
-- Worn: neck
-
-2 harder to hit.
-
-resists 10% of all.
-
-> A protective amulet that increases the wearer's defenses.
-
-#### Amulet of Vitality
-
-*Faithful · equipment* · `item:amulet_of_vitality`
-
-- Worth: 50
-- Worn: neck
-
-Constitution +1.
-
-> A minor health charm
-
-#### Ashwood ward charm
-
-*Kyr · equipment* · `item:ashwood_charm`
-
-- Worn: charm
-
-takes 1 less damage per hit.
-
-+3 to every save.
-
-> A mortuary charm of ashwood and bronze wire, left on an offering tray. Whoever wears it turns aside harm and resists what would overcome them.
-
-#### Belt of Giant Strength
-
-*Faithful · equipment* · `item:belt_of_giant_strength`
-
-- Worth: 2500
-- Worn: waist
-
-Strength +6.
-
-> A sturdy belt that enhances the wearer's physical strength.
-
-#### Boots of Swiftness
-
-*Faithful · equipment* · `item:boots_of_swiftness`
-
-- Worth: 200
-- Worn: feet
-
-Dexterity +2.
-
-> Lightweight boots that increase the wearer's agility.
-
-#### Censer of Consecration
-
-*Faithful · equipment* · `item:censer_of_consecration`
-
-- Worth: 750
-- Worn: charm
-
-Wisdom +3.
-
-spells 3 harder to resist.
-
-> A holy censer that empowers divine magic.
-
-#### Cloak of Invisibility
-
-*Faithful · equipment* · `item:cloak_of_invisibility`
-
-- Worth: 25000
-- Worn: cloak
-
-> A magical cloak that renders the wearer invisible.
-
-#### Cloak of Protection
-
-*Faithful · equipment* · `item:cloak_of_protection`
-
-- Worth: 100
-- Worn: cloak
-
-1 harder to hit.
-
-+1 to every save.
-
-> A magical cloak that provides a small boost to the wearer's defenses.
-
-#### Crown of Insight
-
-*Faithful · equipment* · `item:crown_of_insight`
-
-- Worth: 1000
-- Worn: head
-
-Wisdom +4.
-
-> An ornate crown that enhances the wearer's wisdom.
-
-#### Dragonhelm
-
-*Faithful · equipment* · `item:dragonhelm`
-
-- Worth: 3000
-- Worn: head
-
-3 harder to hit.
-
-resists 50% of fire.
-
-> A helm forged from dragon scales, providing exceptional protection.
-
-#### Dun Rìerdan Waystone
-
-*Not playable · equipment* · `item:dun_rierdan_waystone`
-
-- Worth: 500
-- Worn: neck
-
-Constitution +2.
-
-resists 5% of all.
-
-> An ancient waystone that enhances the traveler's endurance and resilience. When in proximity it may point the way to Dun Rì, the city of seven towers.
-
-*Not playable — revealLocation: It points to Dun Rì, the City of Seven Towers (the canon's dun_ri), which every world builds in the country its shape seats it in (data/imbar/shape.json) and names (seatOf(dun_ri, …)): carried, it says which way the city lies from the company (Seats.line), but it does not yet reveal the city on the map or lead its bearer there by the wayfinder.*
-
-*Adapted: Orsino's revealLocation: dun_ri. Dun Rìerdan is the City of Seven Towers, a metropolis of Imbar (the owner, 6 November); the waystone keeps that identity and function, not a generic finding-stone.*
-
-#### Gloves of Dexterity
-
-*Faithful · equipment* · `item:gloves_of_dexterity`
-
-- Worth: 50
-- Worn: hands
-
-Dexterity +1.
-
-> Fine gloves that enhance the wearer's dexterity.
-
-#### Helm of Intellect
-
-*Faithful · equipment* · `item:helm_of_intellect`
-
-- Worth: 150
-- Worn: head
-
-Intelligence +2.
-
-> A finely crafted helm that sharpens the wearer's mind.
-
-#### Helm of the Stars
-
-*Faithful · equipment* · `item:helm_of_the_stars`
-
-- Worth: 400
-- Worn: head
-
-Strength +1.
-
-Dexterity +1.
-
-Constitution +1.
-
-Intelligence +1.
-
-Wisdom +1.
-
-Charisma +1.
-
-> A mystical helm that enhances all senses of the wearer.
-
-#### Mantle of Charisma
-
-*Faithful · equipment* · `item:mantle_of_charisma`
-
-- Worth: 200
-- Worn: cloak
-
-Charisma +4.
-
-> An elegant mantle that enhances the wearer's charisma.
-
-#### Jar of moonlight
-
-*Kyr · equipment* · `item:moonlight`
-
-- Worth: 20
-- Worn: light
-
-Brings Light to whoever carries it equipped.
-
-> A jar of cold, steady silver light. It shows shapes, not colours, and never goes out.
-
-#### Jar of noonlight
-
-*Kyr · equipment* · `item:noonlight`
-
-- Worth: 40
-- Worn: light
-
-Brings Sunlight to whoever carries it equipped.
-
-> A stoppered jar of thick old glass, full of the light of a summer noon. It does not flicker, and things that hate the day hate it.
-
-#### Glossary of the old script
-
-*Kyr · equipment* · `item:old_glossary`
-
-- Worth: 60
-- Worn: book
-
-Used for lore: whoever carries it can do what needs it, and does a little better at its checks (+2), trained or not.
-
-> A fat book in wooden boards, in which brothers of a dead order wrote the old script's letters beside their own, and copied out whole inscriptions with what they meant. Carried and studied, it lets its reader make out the old script.
-
-#### Ring of Major Protection
-
-*Faithful · equipment* · `item:ring_of_major_protection`
-
-- Worth: 1000
-- Worn: ring
-
-3 harder to hit.
-
-> A powerful ring that provides significant protection to the wearer.
-
-#### Ring of Minor Protection
-
-*Faithful · equipment* · `item:ring_of_minor_protection`
-
-- Worth: 50
-- Worn: ring
-
-1 harder to hit.
-
-> A simple enchanted ring providing slight protection
-
-#### Ring of Minor Strength
-
-*Faithful · equipment* · `item:ring_of_minor_strength`
-
-- Worth: 50
-- Worn: ring
-
-Strength +1.
-
-> A simple enchanted ring providing slight strength boost
-
-#### Ring of Perfect Turning
-
-*Not playable · equipment* · `item:ring_of_perfect_turning`
-
-- Worth: 2000
-- Worn: ring
-
-resists 50% of all.
-
-> Grants high resistance to all damage types, and good chance to reflect spells back to caster.
-
-*Not playable — reflectSpellChance: Kyr does not execute this Orsino effect yet.*
-
-#### Ring of Protection
-
-*Faithful · equipment* · `item:ring_of_protection`
-
-- Worth: 300
-- Worn: ring
-
-2 harder to hit.
-
-> A magical ring that grants the wearer enhanced protection.
-
-#### Ring of Regeneration
-
-*Faithful · equipment* · `item:ring_of_regeneration`
-
-- Worth: 800
-- Worn: ring
-
-heal 1d2 - 1 (0–1) each turn.
-
-> A mystical ring that slowly heals the wearer over time.
-
-#### Ring of Spell Turning
-
-*Not playable · equipment* · `item:ring_of_spell_turning`
-
-- Worth: 1200
-- Worn: ring
-
-+4 against magic.
-
-resists 20% of all.
-
-> Improve all resistances and inflict damage back to caster on spell saves.
-
-*Not playable — reflectSpellChance: Kyr does not execute this Orsino effect yet.*
-
-*Not playable — onSaveVersusMagic: Kyr does not execute this Orsino effect yet.*
-
-#### Ring of Strength
-
-*Faithful · equipment* · `item:ring_of_strength`
-
-- Worth: 150
-- Worn: ring
-
-Strength +2.
-
-> A magical ring that enhances the wearer's physical strength.
-
-#### Ring of the Firmament
-
-*Faithful · equipment* · `item:ring_of_the_firmament`
-
-- Worth: 500
-- Worn: ring
-
-resists 50% of fire.
-
-resists 50% of cold.
-
-resists 50% of lightning.
-
-> A celestial ring that grants the wearer resistance to elemental damage.
-
-#### Ring of Thorns
-
-*Faithful · equipment* · `item:ring_of_thorns`
-
-- Worth: 400
-- Worn: ring
-
-> A magical ring that grants the wearer the ability to counterattack.
-
-#### Ring of True Sight
-
-*Faithful · equipment* · `item:ring_of_true_sight`
-
-- Worth: 1500
-- Worn: ring
-
-> A magical ring that allows the wearer to see through illusions and invisibility.
-
-#### Silvered Bracers
-
-*Faithful · equipment* · `item:silvered_bracers`
-
-- Worth: 80
-- Worn: arms
-
-1 harder to hit.
-
-> A pair of bracers made of silver, offering minor protection against attacks.
-
-#### Singing Stone
-
-*Faithful · equipment* · `item:singing_stone`
-
-- Worth: 200
-- Worn: neck
-
-spells 1 harder to resist.
-
-spells do 1 more harm.
-
-> A mystical stone that emits a soothing melody when held.
-
-#### Foundry ward focus
-
-*Adapted · equipment* · `item:warding_focus`
-
-- Worn: focus
-
-Lets its bearer use Fire ward.
-
-> A copper warding focus. A companion who knows how can raise a ward against fire with it.
-
-*Adapted: Kyr implement that grants the fire ward technique.*
-
-#### Sealskin ward focus
-
-*Adapted · equipment* · `item:cold_ward_focus`
-
-- Worn: focus
-
-Lets its bearer use Cold ward.
-
-> A pebble from the sea-bed sewn into a ring of sealskin. A companion who knows how can raise a ward against cold with it.
-
-*Adapted: Kyr implement that grants the cold ward technique: the ward a company can carry against the Plane of Water's cold (GT-01).*
-
-#### Wardstone
-
-*Faithful · equipment* · `item:wardstone`
-
-- Worth: 600
-- Worn: neck
-
-> A mystical stone that provides a protective barrier to the bearer.
-
-#### Deck of Multiplicity
-
-*Not playable · consumable* · `item:deck_of_multiplicity`
-
-- Worth: 5000
-
-> A magical deck of cards with many uses.
-
-*Not playable — use: A summon aimed at enemy is not supported.*
-
-#### Scroll of Shapechange
-
-*Not playable · consumable* · `item:scroll_of_shapechange`
-
-- Worth: 1500
-
-> A powerful scroll that allows the caster to transform into a fearsome dragon.
-
-*Not playable — use: It casts shapechange, which Kyr cannot run.*
-
-#### Wand of Polymorph
-
-*Not playable · consumable* · `item:wand_of_polymorph`
-
-- Worth: 250
-
-> A slender wand that can transform a target into a different creature.
-
-*Not playable — use: It casts Polymorph Other, which Kyr cannot run.*
-
-#### Wand of Wonder
-
-*Not playable · consumable* · `item:wand_of_wonder`
-
-- Worth: 500
-
-> A whimsical wand that produces random magical effects when used.
-
-*Not playable — use: Kyr cannot use a random effect from an item.*
-
-#### Scroll of Apocalypse
-
-*Faithful · consumable* · `item:scroll_of_apocalypse`
-
-- Worth: 2000
-
-Used: Apocalypse, at no cost.
-
-> An ancient scroll that unleashes catastrophic energy upon all enemies in the area.
-
-#### Scroll of Cure Disease
-
-*Faithful · consumable* · `item:scroll_of_cure_disease`
-
-- Worth: 150
-
-Used: End diseased on one ally.
-
-> A magical scroll that can cure a target of any disease afflicting them.
-
-#### Scroll of Comprehend Languages
-
-*Kyr · consumable* · `item:scroll_of_comprehend_languages`
-
-- Worth: 25
-
-Used: One ally is lettered for 1 hour.
-
-> A scroll of one spell: read over a companion, old letters and strange tongues read plainly to them for an hour.
-
-#### Scroll of Domination
-
-*Faithful · consumable* · `item:scroll_of_domination`
-
-- Worth: 100
-
-Used: Dominate Person, at no cost.
-
-> A magical scroll that allows the caster to control the mind of a target creature.
-
-#### Scroll of Fireball
-
-*Faithful · consumable* · `item:scroll_of_fireball`
-
-- Worth: 200
-
-Used: Fireball, at no cost.
-
-> A magical scroll that allows the caster to unleash a fiery explosion at a target location.
-
-#### Scroll of Protection from Evil
-
-*Kyr · consumable* · `item:scroll_of_protection_from_evil`
-
-- Worth: 25
-
-Used: Protection from Evil, at no cost.
-
-> A prayer written in a careful hand, to ward one creature against hostile magic and blows.
-
-*Adapted: A first-level divine scroll at caster level 1 (25 gp). It casts Kyr's Protection from Evil, whose documented adaptation wards against every foe and lasts ten rounds per casting level.*
-
-#### Wand of Cure Minor Wounds
-
-*Faithful · consumable* · `item:wand_of_cure_minor_wounds`
-
-- Worth: 100
-
-Used: Cure Minor Wounds, at no cost.
-
-> A slender wand that can channel healing energy to mend minor wounds.
-
-#### Wand of Magic Missile
-
-*Faithful · consumable* · `item:wand_of_magic_missile`
-
-- Worth: 250
-
-Used: Magic Missile, at no cost.
-
-> A slender wand that can fire magical darts of force energy at a target.
-
-#### Wand of Paralyzing Touch
-
-*Faithful · consumable* · `item:wand_of_paralyzing_touch`
-
-- Worth: 150
-
-Used: Paralyzing Touch, at no cost.
-
-> A slender wand that can deliver a paralyzing touch to a target.
-
 #### Ancient crown
 
 *Faithful · treasure* · `item:ancient_crown`
@@ -6096,29 +5459,125 @@ Used: Heal one ally for 1d4 (1–4).
 
 > A small plant with delicate blue flowers and thin stems. Gathered where it grows.
 
-#### Minor Potion of Healing
+### Makes, sizes and charms
 
-*Faithful · consumable* · `item:healingdraught`
+A thing is its kind with any of these laid over it, one of each sort at most: a fine great dagger is a dagger, made big and made well.
 
-<img src="../../web/reader/paintings/consumables/minor_healing_potion.webp" alt="" width="128">
+#### Small
 
-- Worth: 15
+*Kyr · size; on weapon* · `variation:small`
 
-Used: Heal one ally for 2d4 + 2 (4–10).
+Its blows are 1 size lighter.
 
-> A vial of glittering red liquid that restores health when consumed.
+> This one is made for a small hand, a goblin's or a halfling's.
 
-#### Oil firebomb
+#### Great
 
-*Kyr · consumable* · `item:fire_flask`
+*Kyr · size; on weapon* · `variation:great`
 
-<img src="../../web/reader/paintings/consumables/oil_firebomb.webp" alt="" width="128">
+Its blows are 1 size heavier.
 
-- Worth: 2
+Worth 2 times its kind.
 
-Used: 1d6 (1–6) fire damage to one enemy (a Dexterity save against 11 avoids it; may leave whoever it hurts burning: a Constitution save against 15 avoids it).
+> This one is made for a big hand, an ogre's, and heavy in anyone else's.
 
-> A stoppered flask of lamp oil with a rag in its neck. Lit and thrown, it bursts in fire over what it strikes, if it is not dodged: a soldier's or a carter's makeshift, cheap where lamp oil is sold, for a thing steel barely harms: not an alchemist's fire, which clings and cannot be dodged.
+#### Huge
+
+*Kyr · size; on weapon* · `variation:huge`
+
+Its blows are 2 sizes heavier.
+
+Worth 4 times its kind.
+
+> This one is made for a giant's hand, too big for any other.
+
+#### Fine
+
+*Kyr · make; on weapon and armour* · `variation:fine`
+
++1 to hit with it.
+
++1 armour worn.
+
+Worth 4 times its kind.
+
+> This one is a smith's best make of it, of better stuff and closer to the hand.
+
+#### +1
+
+*Kyr · enchantment; on weapon and armour* · `variation:plus1`
+
++1 to hit with it.
+
++1 to its harm, or to the armour it gives.
+
+Magic: it passes a guard only magic passes.
+
+Worth 200 more than its kind.
+
+> This one is worked with a charm that guides it.
+
+#### +2
+
+*Kyr · enchantment; on weapon and armour* · `variation:plus2`
+
++2 to hit with it.
+
++2 to its harm, or to the armour it gives.
+
+Magic: it passes a guard only magic passes.
+
+Worth 800 more than its kind.
+
+> This one is worked with a strong charm that guides it.
+
+#### +3
+
+*Kyr · enchantment; on weapon and armour* · `variation:plus3`
+
++3 to hit with it.
+
++3 to its harm, or to the armour it gives.
+
+Magic: it passes a guard only magic passes.
+
+Worth 1800 more than its kind.
+
+> This one is worked with a great charm that guides it.
+
+#### Jeweled
+
+*Kyr · adornment; on weapon* · `variation:jeweled`
+
+Worth 298 more than its kind.
+
+> This one is its hilt encrusted with precious gems.
+
+#### Ironglass
+
+*Kyr · material; on weapon* · `variation:ironglass`
+
+Worth 148 more than its kind.
+
+> This one is forged from rare ironglass, known for its sharpness and durability.
+
+#### Cold-iron
+
+*Kyr · material; on weapon* · `variation:cold_iron`
+
+Worth 2 times its kind.
+
+> This one is forged cold, of iron the fey cannot abide.
+
+#### Silver
+
+*Kyr · material; on weapon* · `variation:silver`
+
++-1 to its harm, or to the armour it gives.
+
+Worth 2 more than its kind.
+
+> This one is its edge laid with alchemical silver.
 
 ### Stones
 
@@ -6708,6 +6167,116 @@ A stone found is cut or rough, of a size, and clear or clouded: a huge flawless 
 > An uncommon gemstone, cut and polished: blue zircon.
 
 *Adapted: Orsino lists its gems by tier without a price; each tier is given a worth here.*
+
+### Particular things
+
+Things the catalog holds by a name of their own: the wonders, and kinds with a variation laid over them.
+
+| Thing | Kind | Status |
+|---|---|---|
+| Aegis of Eternity | equipment | Faithful |
+| Aeon Stone | equipment | Faithful |
+| Amulet of Focus | equipment | Faithful |
+| Amulet of Health | equipment | Faithful |
+| Amulet of Protection | equipment | Faithful |
+| Amulet of Vitality | equipment | Faithful |
+| Angelmail | armor | Faithful |
+| Arcane Conduit | weapon | Faithful |
+| Ashwood ward charm | equipment | Kyr |
+| Belt of Giant Strength | equipment | Faithful |
+| Bolt Blade | weapon | Faithful |
+| Bone Armor | armor | Faithful |
+| Boots of Swiftness | equipment | Faithful |
+| Censer of Consecration | equipment | Faithful |
+| Cloak of Invisibility | equipment | Faithful |
+| Cloak of Protection | equipment | Faithful |
+| Crown of Insight | equipment | Faithful |
+| Darkwood Staff | weapon | Faithful |
+| Dragonhelm | equipment | Faithful |
+| Dun Rìerdan Waystone | equipment | Not playable |
+| Galvorn Mail | armor | Faithful |
+| Gloves of Dexterity | equipment | Faithful |
+| Helm of Intellect | equipment | Faithful |
+| Helm of the Stars | equipment | Faithful |
+| Longsword of Flames | weapon | Faithful |
+| Mantle of Charisma | equipment | Faithful |
+| Jar of moonlight | equipment | Kyr |
+| Jar of noonlight | equipment | Kyr |
+| Glossary of the old script | equipment | Kyr |
+| Phoenix Talon | weapon | Faithful |
+| Ring of Major Protection | equipment | Faithful |
+| Ring of Minor Protection | equipment | Faithful |
+| Ring of Minor Strength | equipment | Faithful |
+| Ring of Perfect Turning | equipment | Not playable |
+| Ring of Protection | equipment | Faithful |
+| Ring of Regeneration | equipment | Faithful |
+| Ring of Spell Turning | equipment | Not playable |
+| Ring of Strength | equipment | Faithful |
+| Ring of the Firmament | equipment | Faithful |
+| Ring of Thorns | equipment | Faithful |
+| Ring of True Sight | equipment | Faithful |
+| Robe of Elvenkind | armor | Faithful |
+| Robe of the Archmagi | armor | Faithful |
+| Silvered Bracers | equipment | Faithful |
+| Singing Stone | equipment | Faithful |
+| Staff of Power | weapon | Faithful |
+| Staff of the Necromancer | weapon | Faithful |
+| Sword of Ages | weapon | Faithful |
+| Sword of Goblinkind | weapon | Faithful |
+| Tirion's Fury | weapon | Faithful |
+| Warden's blade | weapon | Kyr |
+| Foundry ward focus | equipment | Adapted |
+| Sealskin ward focus | equipment | Adapted |
+| Wardstone | equipment | Faithful |
+| Deck of Multiplicity | consumable | Not playable |
+| Scroll of Shapechange | consumable | Not playable |
+| Wand of Polymorph | consumable | Not playable |
+| Wand of Wonder | consumable | Not playable |
+| Scroll of Apocalypse | consumable | Faithful |
+| Scroll of Cure Disease | consumable | Faithful |
+| Scroll of Comprehend Languages | consumable | Kyr |
+| Scroll of Domination | consumable | Faithful |
+| Scroll of Fireball | consumable | Faithful |
+| Scroll of Protection from Evil | consumable | Kyr |
+| Wand of Cure Minor Wounds | consumable | Faithful |
+| Wand of Magic Missile | consumable | Faithful |
+| Wand of Paralyzing Touch | consumable | Faithful |
+| fine battleaxe | weapon | Kyr |
+| fine broadsword | weapon | Kyr |
+| fine claymore | weapon | Kyr |
+| fine club | weapon | Kyr |
+| fine cutlass | weapon | Kyr |
+| fine dagger | weapon | Kyr |
+| fine dart | weapon | Kyr |
+| fine falchion | weapon | Kyr |
+| fine greatsword | weapon | Kyr |
+| fine halberd | weapon | Kyr |
+| fine handaxe | weapon | Kyr |
+| fine javelin | weapon | Kyr |
+| fine longbow | weapon | Kyr |
+| fine longsword | weapon | Kyr |
+| fine morningstar | weapon | Kyr |
+| fine scimitar | weapon | Kyr |
+| fine shortbow | weapon | Kyr |
+| fine shortsword | weapon | Kyr |
+| fine sling | weapon | Kyr |
+| fine spear | weapon | Kyr |
+| fine staff | weapon | Kyr |
+| fine banded mail | armor | Kyr |
+| fine chain mail | armor | Kyr |
+| fine hide armor | armor | Kyr |
+| fine leather armor | armor | Kyr |
+| fine plate mail | armor | Kyr |
+| fine ring mail | armor | Kyr |
+| fine scale mail | armor | Kyr |
+| fine splint mail | armor | Kyr |
+| fine studded leather armor | armor | Kyr |
+| fine lamellar armor | armor | Kyr |
+| fine bronze armor | armor | Kyr |
+| Minor Potion of Healing | consumable | Faithful |
+| Oil firebomb | consumable | Kyr |
+| ironglass dagger | weapon | Kyr |
+| jeweled dagger | weapon | Kyr |
 
 ## Combat
 

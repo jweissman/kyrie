@@ -5,6 +5,10 @@ import type { Handbooks } from './handbooks';
 import type { Book, Entry, Section, Status } from './model';
 import { EncyclopediaLore } from './encyclopedia-lore';
 import { Canon } from '../canon/canon';
+import { EncyclopediaOrigins } from './encyclopedia-origins';
+import { EncyclopediaGroups } from './encyclopedia-groups';
+import { BestiaryOrders } from './bestiary-orders';
+import { CompanyChapters } from './phb-company';
 
 export interface Chapter { id: string; title: string; lede: string[]; sections: Section[] }
 // A land an adventure lies in, as its own folk and its neighbours speak of it (countries.json): never what is found
@@ -16,6 +20,11 @@ export interface Tongue { id: string; name: string; family: string; description:
 // A plane of the canon (data/imbar), as one who came to its threshold would see it.
 export interface Plane { id: string; name: string; kind: string; seen?: string }
 export interface Land { id: string; name: string; heard: string; terrain?: string; skyline?: string }
+// Where a people came from, as the world holds it (data/imbar/origins.kyr): the plane it came out of, or the time it
+// fell from (the catfolk's), and its own legend of its coming, framed as told (the owner, 29 November: "everyone comes
+// from somewhere").
+export interface Origin { people: string; plane?: string; when?: string; legend?: string; loathes?: string[];
+  disregards?: string[]; name?: string; ref?: string }
 
 // The Encyclopedia of Imbar (Mission 19, Priority Eight): the reader's sourcebook, opened from the title, made from
 // the same entries as the authors' handbooks so that what it says a spell or a creature does is what the game does
@@ -29,15 +38,19 @@ export class Encyclopedia {
   static readonly making =
     /\b(Orsino|Kyr|catalog|definitions?|module|engine|status|this book|Handbook|Guide|Manual)\b/i;
   readonly chapters: Chapter[];
-  constructor(handbooks: Handbooks, lands: Land[], planes: Plane[] = [], tongues: Tongue[] = []) {
+  // told: the world's tongues, and where its peoples come from (EncyclopediaOrigins).
+  constructor(handbooks: Handbooks, lands: Land[], planes: Plane[] = [],
+    { tongues = [], origins = [] }: { tongues?: Tongue[]; origins?: Origin[] } = {}) {
     const phb = handbooks.books.find(b => b.id === 'phb')!, mm = handbooks.books.find(b => b.id === 'mm')!;
+    const peoples = Encyclopedia.peoples(phb, mm), told = EncyclopediaOrigins.named(origins, peoples);
     this.chapters = [
       // The four the encyclopedia opens on (the owner, 29 November: "Four big cards: wonders, ancestries, classes,
       // perks"; OR-2514), then the rest.
-      { id: 'wonders', title: 'Wonders', sections: EncyclopediaLore.wonders(handbooks.items), lede: [
+      { id: 'wonders', title: 'Wonders', sections: [...EncyclopediaLore.wonders(handbooks.items),
+        ...Encyclopedia.take(phb, ['stones'])], lede: [
         'The things of power that are found in Imbar: rings and amulets, staves and blades, and the wands and scrolls '
         + 'that are spent in the using. What each does, worn or wielded, and what it is worth to a dealer in rare things.'] },
-      { id: 'peoples', title: 'Ancestries', sections: Encyclopedia.take(phb, ['ancestries']), lede: [
+      { id: 'peoples', title: 'Peoples', sections: peoples.map(x => EncyclopediaOrigins.peoples(x, told, planes)), lede: [
         'Who lives in Imbar, and what each people is like to be born among: what they are good at, what they are slow '
         + 'to, and which lives they most often take up.'] },
       { id: 'callings', title: 'Callings', sections: Encyclopedia.take(phb, ['callings']), lede: [
@@ -52,11 +65,13 @@ export class Encyclopedia {
       { id: 'magic', title: 'Magic and prayer', sections: Encyclopedia.take(phb, ['magic', 'techniques']), lede: [
         'The spells learnt by study and the prayers granted by the gods, level by level, and the techniques of those '
         + 'who fight without them. Each says what it does when it is used.'] },
-      { id: 'arms', title: 'Arms, gear and treasure', sections: [...Encyclopedia.take(phb, ['equipment']),
+      { id: 'arms', title: 'Arms and gear', sections: [...Encyclopedia.take(phb, ['equipment'])
+        .map(x => Encyclopedia.without(Encyclopedia.without(x, 'stones'), CompanyChapters.particulars)),
         ...EncyclopediaLore.making(handbooks.vocabulary.fork(), handbooks.items)], lede: [
         'What can be carried, bought and sold: weapons and armour, the gear an expedition lives by, and the things '
         + 'worth bringing back.'] },
-      { id: 'creatures', title: 'Creatures', sections: mm.sections.filter(x => x.id !== 'plants'), lede: [
+      { id: 'creatures', title: 'Creatures', sections: mm.sections.filter(x => x.id !== 'plants')
+        .map(x => x.id === 'species' ? BestiaryOrders.order(x) : x), lede: [
         'The beasts, monsters and strange folk of Imbar: what each is, how it fights, and what it is born with.'] },
       { id: 'plants', title: 'Plants', sections: mm.sections.filter(x => x.id === 'plants'), lede: [
         'What grows wild in Imbar, and where to look for it: by the water, on the heath, in the woods and the gardens.'] },
@@ -70,14 +85,28 @@ export class Encyclopedia {
       { id: 'tongues', title: 'Tongues', sections: [Encyclopedia.tongues(tongues)], lede: [
         'The languages of Imbar, who speaks each, and a few of their words: the names of its towns and hills are in '
         + 'them, worn down by the folk who live there.'] },
-      { id: 'planes', title: 'Imbar and the planes', sections: [Encyclopedia.planes(planes)], lede: [
+      { id: 'planes', title: 'Imbar and the planes',
+        sections: [EncyclopediaOrigins.planes(Encyclopedia.planes(planes), told)], lede: [
         'Imbar is the world under the sky; beyond it lie the planes, inner and outer, each with a threshold where doors '
         + 'from elsewhere open. What is seen there is all that most travellers ever tell of them.'] },
       { id: 'lands', title: 'Lands of rumour', sections: [Encyclopedia.lands(lands)], lede: [
         'Countries spoken of in the inns of Imbar, as the people who live near them tell it. What is true of them is '
         + 'for whoever goes.'] },
-    ].map(c => ({ ...c, sections: c.sections.flatMap(s => Encyclopedia.kept(s) ?? []) }))
-      .filter(c => c.sections.length);
+    ].map(c => ({ ...c, sections: c.sections.flatMap(s => Encyclopedia.kept(s) ?? []) })).filter(c => c.sections.length)
+      .sort(Encyclopedia.ranked);
+  }
+  // In the library's nine groups, by the owner's emblems (EncyclopediaGroups), each group's chapters in its order.
+  private static ranked(this: void, a: Chapter, b: Chapter): number {
+    return EncyclopediaGroups.rank(a.id) - EncyclopediaGroups.rank(b.id);
+  }
+  // The peoples: the ancestries, and the species who can take up a calling (BestiaryOrders.people).
+  private static peoples(phb: Book, mm: Book): Section[] {
+    return [...Encyclopedia.take(phb, ['ancestries']),
+      ...mm.sections.filter(x => x.id === 'species').map(x => BestiaryOrders.people(x))];
+  }
+  // A section without one of its own (the arms without the stones, which are the wonders' treasure).
+  private static without(s: Section, id: string): Section {
+    return { ...s, sections: (s.sections ?? []).filter(x => x.id !== id).map(x => Encyclopedia.without(x, id)) };
   }
   private static take(book: Book, ids: string[]): Section[] {
     return ids.flatMap(id => this.find(book.sections, id) ?? []);
@@ -118,7 +147,8 @@ export class Encyclopedia {
     const sections = (s.sections ?? []).flatMap(x => this.kept(x) ?? []);
     const intro = (s.intro ?? []).filter(p => !this.making.test(p));
     if (!entries.length && !table && !sections.length) { return undefined; }
-    return { id: s.id, title: s.title, ...intro.length ? { intro } : {}, ...entries.length ? { entries } : {},
+    return { id: s.id, title: s.title, ...s.emblem ? { emblem: s.emblem } : {}, ...intro.length ? { intro } : {},
+      ...entries.length ? { entries } : {},
       ...table ? { table } : {}, ...sections.length ? { sections } : {} };
   }
   // An entry without the making of it: its notes (why it was adapted) are the handbooks'. A creature's is brief (the

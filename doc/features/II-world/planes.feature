@@ -49,3 +49,17 @@ Feature: The planes
       and the spec holds every one of the twelve outer planes under a law (mutation: the Abyss's law taken out fails
       it). Not done: the integration case through a generated world and the House of Doors
     When: M21, rules
+
+  @OR-3402 @P2 @requirement
+  Scenario: Each plane an entry worth reading: its land, its order, its weather, its people and its law
+    Wanted: The planes are a threshold and a law (data/imbar/planes.kyr, outer.kyr): the encyclopedia's planes have a
+      median of 16 words (scripts/encyclopedia-census.ts), Imbar 11. Orsino's planes carry what each is
+      (planeModifiers: terrain, order, alignment, domain, weather, its people, and a global effect such as a spell's
+      duration lengthened), three of ten executable and none read. Migrate them by proof slices into Kyr facts the
+      world holds (a plane's terrain, weather and people; its effect where play can meet it), and let the
+      encyclopedia read them: what the plane is like, how it is reached, what it does to whoever stands in it, which
+      peoples came out of it (now said), and which legends point there
+    Status: open (29 Nov)
+    How: an Orsino migration (data/sources/orsino/registry.json, family plane): a Kyr fact per field the world can
+      hold, a law per effect play can meet; the census's planes median above 60 words
+    When: M22-beta, World

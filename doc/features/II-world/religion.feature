@@ -53,3 +53,14 @@ Feature: Religion and devotion
     Status: open (29 Nov)
     How: acceptance: make_offering's coin found whole in the shrine's keeping, in a fragment on the devotion's horizon
     When: M22-beta, World
+
+  @OR-3403 @P2 @requirement
+  Scenario: Each god an entry worth reading: what it is for, asks, forbids and gives
+    Wanted: The gods are names with domains (data/catalog/religion.json: an epithet, a gender, its domains): the
+      encyclopedia's gods have a median of 4 words (scripts/encyclopedia-census.ts), every one under 25. Each god
+      should say what it is for, what it asks of the faithful and forbids them, where it is kept and its holy days, and
+      what it gives (Orsino's deityBlessings: a quality and a bonus, 15 deities, none played), its epithet shown. The
+      blessing lands by a proof slice (a shrine honoured gives it, as devotion.kyr's shrines are honoured)
+    Status: open (29 Nov)
+    How: an Orsino migration (family deity, deityDraft) and Kyr's own words per god; the census's gods median above 60
+    When: M22-beta, World

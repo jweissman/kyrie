@@ -2624,7 +2624,7 @@ Hide: You are hidden for 3 turns. Hidden: 4 harder to hit, +10 evasion; and on a
 
 Call Animal Companion: Call the beast your people keep company with, to fight for you until the fight ends. Again after 8 turns.
 
-> A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep, Hide and Call Animal Companion.
+> A dryad is the spirit of one tree, in the shape of a woman with bark for skin and leaves for hair. She is seldom more than a bowshot from her tree. She will talk with anyone who comes to it with clean hands, and charms whatever threatens it. When charming fails she calls the wood's animals to her. Woodcutters leave her tree standing, and leave her a share of their bread.
 
 *Left out — trait:enchanting: Faerie Charm is not a nature Kyr plays.*
 
@@ -2734,7 +2734,7 @@ Sleep: Everyone but you where it bursts, friend or foe is asleep for 10 turns (4
 
 Hide: You are hidden for 3 turns. Hidden: 4 harder to hit, +10 evasion; and on attacking, it ends. Again after 3 turns.
 
-> A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep and Hide.
+> Satyrs are goat-legged folk, horned and bearded, quick on their hooves and quicker to laugh. They live in small bands in the old woods and the hill pastures, keeping goats, vines and very few promises. A band will trade, play and drink with travellers, and sing the tiresome ones to sleep. Farmers count a satyr at a wedding lucky, and one at a naming bad luck.
 
 *Left out — trait:enchanting: Faerie Charm is not a nature Kyr plays.*
 
@@ -2881,7 +2881,7 @@ Formidable: +3 to hit, +3 damage, +2 to will saves, resists 10% of bludgeoning, 
 
 ### Humanoids
 
-#### Yuanti
+#### Yuan-ti
 
 *Kyr · humanoid* · `species:yuanti`
 
@@ -2899,7 +2899,7 @@ Charm Person: One enemy is charmed for 3 turns (only humanoid creatures; a Wisdo
 
 Dodge: You are dodging for 3 turns. Dodging: 2 harder to hit, +5 evasion. Again after 3 turns.
 
-> Yuanti are serpentine outsiders with a genius intellect and a penchant for manipulation. They are known for their magical abilities and their ability to charm and deceive other creatures. The yuan-ti are descended from humans whose bloodlines have been mingled with those of snakes. Their evilness, cunning, and ruthlessness are legendary.
+> The yuan-ti are serpent folk. Some have a man's shape with a snake's eyes and a scaled throat; some are more snake than man. They keep to the hot country and its old temples, where they rule smaller peoples by charm and by fear. They are clever, patient and cruel, and their magic is the deceiving kind. Few who deal with them know it until later.
 
 ### Spirits
 

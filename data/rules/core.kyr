@@ -153,11 +153,22 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Entity calling_monk: callingkind "monk". Entity calling_mystic: callingkind "mystic".
   Entity calling_commoner: callingkind "commoner".
   // The people each of the company is of (their ancestry), for whoever would notice: an elf met by the elf factor had
-  // been met as anyone (Mission 20's second round).
+  // been met as anyone (Mission 20's second round). Every people of the catalog, played or only met (and the species who can take up a calling), so that where each
+  // came from can be said of them all (data/imbar/origins.kyr).
   Kind ancestrykind. Relation hasAncestry(member, ancestrykind).
   Entity ancestry_human: ancestrykind "human". Entity ancestry_elf: ancestrykind "elf".
   Entity ancestry_dwarf: ancestrykind "dwarf". Entity ancestry_catfolk: ancestrykind "catfolk".
   Entity ancestry_birdfolk: ancestrykind "birdfolk". Entity ancestry_lizardfolk: ancestrykind "lizardfolk".
+  Entity ancestry_halfling: ancestrykind "halfling". Entity ancestry_gnome: ancestrykind "gnome".
+  Entity ancestry_half_elf: ancestrykind "half-elf". Entity ancestry_half_orc: ancestrykind "half-orc".
+  Entity ancestry_glimmerkin: ancestrykind "glimmerkin". Entity ancestry_fae: ancestrykind "fae".
+  Entity ancestry_sylph: ancestrykind "sylph". Entity ancestry_undine: ancestrykind "undine".
+  Entity ancestry_merfolk: ancestrykind "merfolk". Entity ancestry_fishfolk: ancestrykind "fishfolk".
+  Entity ancestry_goblin: ancestrykind "goblin". Entity ancestry_gnoll: ancestrykind "gnoll".
+  Entity ancestry_kobold: ancestrykind "kobold". Entity ancestry_ogre: ancestrykind "ogre".
+  Entity ancestry_troll: ancestrykind "troll". Entity ancestry_minotaur: ancestrykind "minotaur".
+  Entity ancestry_yuanti: ancestrykind "yuan-ti". Entity ancestry_satyr: ancestrykind "satyr".
+  Entity ancestry_dryad: ancestrykind "dryad".
   // How someone carries themselves, which shows in what they say (Orsino's personalities); and the words they are
   // spoken of in. Someone with no manner given has one all the same (see VoiceContext).
   Kind manner. Relation manner(group, manner).

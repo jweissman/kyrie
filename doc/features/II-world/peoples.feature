@@ -81,3 +81,36 @@ Feature: Peoples and ancestries
       its use; the pins: the same talk with and without the tongue differing in what it opens, the ward named in
       Vyrmál, an interpreter and a lesson each opening it
     When: M23, world
+
+  Scenario: Every people comes from somewhere, as the world holds it
+    Spec: test/features/world/peoples-come-from-somewhere.pin.test.ts
+    In: World › Where the peoples come from
+    Test: gives every people of the catalog (and every species that can take up a calling) a plane or a time it came from, and its legend framed as told
+
+  Scenario: A company with one of a people recognises where its legend points
+    Spec: test/features/world/peoples-come-from-somewhere.pin.test.ts
+    In: World › Where the peoples come from
+    Test: lets a company with a dwarf among it recognise the threshold of Earth from the old songs
+
+  @OR-3400 @P2 @requirement
+  Scenario: A people's legend can be followed up in play
+    Wanted: A people's legend of its coming (data/imbar/origins.kyr: comings_<people>, a fact framed as told) can be
+      learnt in play and followed up: a source that reveals it (a genealogy of the Bards' Hall, a library's book, a
+      people's elder), set where an adventure builds it, one source to a legend as discovery has it; known, the legend
+      leads toward where it points (legendPoints: the plane's threshold), so that "the dwarves came up out of the rock"
+      is a thread a dwarf's company can pull. Today the world holds the legends (established) and recognises the place
+      when a company of that people stands there; nothing tells a legend to a company before then
+    Status: open (29 Nov)
+    How: an author's source per legend where a library or the Bards' Hall is built (Entity … source, reveals, at); a
+      pin over a tiny world with the canon and the source: read, the company knows the legend and the threshold is told
+    When: M22-beta, World
+
+  @OR-3401 @P3 @requirement
+  Scenario: The peoples' feelings for one another are read in play
+    Wanted: What the world holds of the peoples' feelings for one another (origins.kyr: loathes(fishfolk, catfolk),
+      disregards(catfolk, fishfolk); fellFrom(catfolk, the Tethys continuity)) is read by the rules a meeting runs: a
+      fishfolk band met with a catfolk in the company is hostile, a catfolk speaks of a fishfolk as of an animal. The
+      bestiary builder (bestiary-1129) writes the hostility and the fragments of its why; the encyclopedia says the
+      hatred as a fact, unexplained
+    Status: open (29 Nov)
+    When: M22-beta, World

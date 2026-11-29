@@ -1,0 +1,159 @@
+Module canon "Imbar and the planes" {
+  // ── Where the peoples come from ───────────────────────────────────────────────────────────────────────────────────
+  // Everyone comes from somewhere (the owner, 29 November: the peoples belong to the planes). Few of the peoples of
+  // Imbar were born under its sky: most mundane folk came out of the inner planes, the elves, the fae, the satyrs and
+  // the dryads out of Arcadia, most of the animalfolk out of Arcadia or an elemental plane they are close kin to, and most of the cruel
+  // folk out of Cthelll. Two peoples were born in Imbar itself, and the catfolk came from a when, not a where.
+  //   cameFrom(people, plane)    the plane a people came out of, true of the world whether anyone knows it or not;
+  //   fellFrom(people, when)     a people that came from another time (the catfolk, from the Tethys continuity);
+  //   comings: a fact, a people's own legend of its coming, framed as told (what the world holds is that it is told);
+  //   legendOf(comings, people)  whose legend it is;
+  //   legendPoints(comings, p)   where following the legend up would lead: the plane's threshold, where it has one.
+  // Each legend is established (it is so that it is told); what tells it to a company in play (a source: a genealogy
+  // of the Bards' Hall, a library's book, a people's elder) is an author's, set where it is built, one source to a
+  // legend, as discovery has it.
+  Relation cameFrom(ancestrykind, place). Relation fellFrom(ancestrykind, entity).
+  Relation legendOf(fact, ancestrykind). Relation legendPoints(fact, place). Relation recognised(group, fact).
+  Entity tethys_continuity: identity "the Tethys continuity".
+  // Come to where its people's legend points, one of the company knows the place from the old songs (recognised: the
+  // songs are near enough the truth to be known again; what is learnt of it is the discovery rules', not this).
+  Rule comings_recognised when company(?c) and memberOf(?m, ?c) and awake(?m) and hasAncestry(?m, ?a)
+      and cameFrom(?a, ?home) and legendOf(?f, ?a) and legendPoints(?f, ?p) and at(?c, ?p) and not recognised(?c, ?f)
+    says "{?m} knows this place from the old songs of their people." { Assert recognised(?c, ?f). }
+
+  // The mundane peoples, out of the inner planes.
+  Initially Assert cameFrom(ancestry_human, inner_water).
+  Entity comings_human: fact "Fisher-folk on every coast tell it the same way: the first people walked up out of the sea at a low tide, and the sea has been trying to have them back since. The College calls it a fishwife's tale. The courts of the Plane of Water keep a word for a people who left them, and it means the dry ones.".
+  Initially Assert legendOf(comings_human, ancestry_human). Initially Assert legendPoints(comings_human, inner_water_threshold).
+  Initially Assert established(comings_human).
+
+  Initially Assert cameFrom(ancestry_dwarf, inner_earth).
+  Entity comings_dwarf: fact "The dwarves say that nobody made them. They came up out of the living rock of the Plane of Earth of their own accord, as water comes up in a spring, and dug until they broke into Imbar. Their oldest songs name the hall they woke in, at the threshold of Earth. The rock of its floor is warm to the hand.".
+  Initially Assert legendOf(comings_dwarf, ancestry_dwarf). Initially Assert legendPoints(comings_dwarf, inner_earth_threshold).
+  Initially Assert established(comings_dwarf).
+
+  Initially Assert cameFrom(ancestry_gnome, inner_earth).
+  Entity comings_gnome: fact "Gnomes tell that they were the dwarves' neighbours in the Plane of Earth, and found the way out first. The dwarves followed the sound of their digging. Dwarves do not tell it so.".
+  Initially Assert legendOf(comings_gnome, ancestry_gnome). Initially Assert legendPoints(comings_gnome, inner_earth_threshold).
+  Initially Assert established(comings_gnome).
+
+  Initially Assert cameFrom(ancestry_halfling, inner_positive).
+  Entity comings_halfling: fact "Halflings tell that their grandmothers' grandmothers lived in a light with no sun in it, where nobody was ever hungry. They left because nothing there ever happened. Their name for the place is the Long Afternoon.".
+  Initially Assert legendOf(comings_halfling, ancestry_halfling). Initially Assert legendPoints(comings_halfling, inner_positive_threshold).
+  Initially Assert established(comings_halfling).
+
+  Initially Assert cameFrom(ancestry_glimmerkin, inner_positive).
+  Entity comings_glimmerkin: fact "The glimmerkin tell that they are sparks of the Positive Plane. One came through a crack in the sky, liked the dark, and called the others.".
+  Initially Assert legendOf(comings_glimmerkin, ancestry_glimmerkin). Initially Assert legendPoints(comings_glimmerkin, inner_positive_threshold).
+  Initially Assert established(comings_glimmerkin).
+
+  // The elves and the fae, out of Arcadia.
+  Initially Assert cameFrom(ancestry_elf, outer_arcadia).
+  Entity comings_elf: fact "Elves are not of Imbar. They came out of Arcadia, the country of a spring that does not end, and they still count their years by its seasons, which do not turn. Men say they were sent away. Elves say they wandered, and have not finished.".
+  Initially Assert legendOf(comings_elf, ancestry_elf). Initially Assert legendPoints(comings_elf, outer_arcadia_threshold).
+  Initially Assert established(comings_elf).
+
+  Initially Assert cameFrom(ancestry_half_elf, imbar).
+  Entity comings_half_elf: fact "Half-elves are told to be the first people born of Imbar itself: their mothers' people came from the sea, their fathers' from Arcadia, and they from neither.".
+  Initially Assert legendOf(comings_half_elf, ancestry_half_elf).
+  Initially Assert established(comings_half_elf).
+
+  Initially Assert cameFrom(ancestry_fae, outer_arcadia).
+  Entity comings_fae: fact "The fae never wholly left Arcadia. Half of each of them is still there, the tale goes, which is why they flicker at the edges.".
+  Initially Assert legendOf(comings_fae, ancestry_fae). Initially Assert legendPoints(comings_fae, outer_arcadia_threshold).
+  Initially Assert established(comings_fae).
+
+  // The animalfolk, out of Arcadia or the plane they are close kin to.
+  Initially Assert cameFrom(ancestry_birdfolk, inner_air).
+  Entity comings_birdfolk: fact "Birdfolk say they were blown into Imbar off the Plane of Air in a storm that lasted a year. The ones who could not fly were left behind.".
+  Initially Assert legendOf(comings_birdfolk, ancestry_birdfolk). Initially Assert legendPoints(comings_birdfolk, inner_air_threshold).
+  Initially Assert established(comings_birdfolk).
+
+  Initially Assert cameFrom(ancestry_lizardfolk, inner_fire).
+  Entity comings_lizardfolk: fact "Lizardfolk say they hatched in the hot mud where the Plane of Fire runs into the Water. They walked out when it cooled. They have been cold ever since, they say, and it shows in their tempers.".
+  Initially Assert legendOf(comings_lizardfolk, ancestry_lizardfolk). Initially Assert legendPoints(comings_lizardfolk, inner_fire_threshold).
+  Initially Assert established(comings_lizardfolk).
+
+  Initially Assert cameFrom(ancestry_sylph, inner_air).
+  Entity comings_sylph: fact "Sylphs are the Plane of Air's children, given a shape. They say they came to Imbar to see what standing still was like.".
+  Initially Assert legendOf(comings_sylph, ancestry_sylph). Initially Assert legendPoints(comings_sylph, inner_air_threshold).
+  Initially Assert established(comings_sylph).
+
+  Initially Assert cameFrom(ancestry_undine, inner_water).
+  Entity comings_undine: fact "Undines say they are what the sea remembered of the people who walked out of it. They came after them to bring them home.".
+  Initially Assert legendOf(comings_undine, ancestry_undine). Initially Assert legendPoints(comings_undine, inner_water_threshold).
+  Initially Assert established(comings_undine).
+
+  Initially Assert cameFrom(ancestry_merfolk, inner_water).
+  Entity comings_merfolk: fact "The merfolk's grandmothers left the Court of Waters in the Plane of Water. Merfolk say they were exiled for a song. They will not say which song.".
+  Initially Assert legendOf(comings_merfolk, ancestry_merfolk). Initially Assert legendPoints(comings_merfolk, court_of_waters).
+  Initially Assert established(comings_merfolk).
+
+  Initially Assert cameFrom(ancestry_fishfolk, inner_water).
+  Entity comings_fishfolk: fact "The fishfolk came up from the deep green of the Plane of Water with the merfolk. They were their servants there, the merfolk say. The fishfolk say otherwise.".
+  Initially Assert legendOf(comings_fishfolk, ancestry_fishfolk). Initially Assert legendPoints(comings_fishfolk, inner_water_threshold).
+  Initially Assert established(comings_fishfolk).
+
+  // The catfolk, from another time.
+  Initially Assert fellFrom(ancestry_catfolk, tethys_continuity).
+  Entity comings_catfolk: fact "Catfolk come from no plane in Imbar's sky. Their eldest say they come from a when, not a where: a continuity they call Tethys, where their mothers did sums that bent the hours. They did their reckoning in an engine there, and they remember its name, Felix-9000. A sum went wrong, and they fell out of their own time into this one, and the engine was lost in the fall. Their sums still come out pointing at its return, and they hope for it. Meanwhile a catfolk child can work out the tides in her head, and cannot be made to care about supper.".
+  Initially Assert legendOf(comings_catfolk, ancestry_catfolk).
+  // The fishfolk hate the catfolk, viciously, and the catfolk treat the fishfolk as they treat animals: a fact of the
+  // world, unexplained (the owner, 29 November). Why is the world's, never a character's until it is found out, a
+  // fragment at a time (the bestiary's, in play).
+  Relation loathes(ancestrykind, ancestrykind). Relation disregards(ancestrykind, ancestrykind).
+  Initially Assert loathes(ancestry_fishfolk, ancestry_catfolk). Initially Assert disregards(ancestry_catfolk, ancestry_fishfolk).
+  Initially Assert established(comings_catfolk).
+
+  // The satyrs and the dryads, out of Arcadia with the elves.
+  Initially Assert cameFrom(ancestry_satyr, outer_arcadia).
+  Entity comings_satyr: fact "Satyrs say they followed the elves out of Arcadia for the music, and stayed in Imbar for the wine. The elves say they were not asked.".
+  Initially Assert legendOf(comings_satyr, ancestry_satyr). Initially Assert legendPoints(comings_satyr, outer_arcadia_threshold).
+  Initially Assert established(comings_satyr).
+
+  Initially Assert cameFrom(ancestry_dryad, outer_arcadia).
+  Entity comings_dryad: fact "Each dryad, the tale goes, was a seed of Arcadia's spring that fell through a door into Imbar. She is the tree it grew into, and cannot go far from it.".
+  Initially Assert legendOf(comings_dryad, ancestry_dryad). Initially Assert legendPoints(comings_dryad, outer_arcadia_threshold).
+  Initially Assert established(comings_dryad).
+
+  // The cruel folk, out of Cthelll; and the minotaurs, out of Mechanus.
+  Initially Assert cameFrom(ancestry_yuanti, outer_cthell).
+  Entity comings_yuanti: fact "The yuan-ti say they were the first folk of Cthelll's black water, and that its fog is their grandfathers' breath. They came into Imbar to be worshipped, and they are patient about it.".
+  Initially Assert legendOf(comings_yuanti, ancestry_yuanti). Initially Assert legendPoints(comings_yuanti, outer_cthell_threshold).
+  Initially Assert established(comings_yuanti).
+
+  Initially Assert cameFrom(ancestry_goblin, outer_cthell).
+  Entity comings_goblin: fact "Goblins came up out of the black water of Cthelll, the old women say, in the fog that never lifts there. They brought the fog's habits with them.".
+  Initially Assert legendOf(comings_goblin, ancestry_goblin). Initially Assert legendPoints(comings_goblin, outer_cthell_threshold).
+  Initially Assert established(comings_goblin).
+
+  Initially Assert cameFrom(ancestry_gnoll, outer_cthell).
+  Entity comings_gnoll: fact "Gnolls say a god of Cthelll laughed, and they are what came out of its mouth.".
+  Initially Assert legendOf(comings_gnoll, ancestry_gnoll). Initially Assert legendPoints(comings_gnoll, outer_cthell_threshold).
+  Initially Assert established(comings_gnoll).
+
+  Initially Assert cameFrom(ancestry_kobold, outer_cthell).
+  Entity comings_kobold: fact "Kobolds say they were dragons in Cthelll once, and were made small for a crime. They are still working out how to undo it.".
+  Initially Assert legendOf(comings_kobold, ancestry_kobold). Initially Assert legendPoints(comings_kobold, outer_cthell_threshold).
+  Initially Assert established(comings_kobold).
+
+  Initially Assert cameFrom(ancestry_ogre, outer_cthell).
+  Entity comings_ogre: fact "Ogres were the reeds of Cthelll's marshes, the tale goes, and the fog put them on legs to carry it into Imbar.".
+  Initially Assert legendOf(comings_ogre, ancestry_ogre). Initially Assert legendPoints(comings_ogre, outer_cthell_threshold).
+  Initially Assert established(comings_ogre).
+
+  Initially Assert cameFrom(ancestry_troll, outer_cthell).
+  Entity comings_troll: fact "Trolls are told to be what Cthelll sends when it wants something kept. They do not leave a bridge once they have it.".
+  Initially Assert legendOf(comings_troll, ancestry_troll). Initially Assert legendPoints(comings_troll, outer_cthell_threshold).
+  Initially Assert established(comings_troll).
+
+  Initially Assert cameFrom(ancestry_half_orc, imbar).
+  Entity comings_half_orc: fact "Half-orcs, like half-elves, were born in Imbar and nowhere else. They say it makes them the only folk with a right to the place.".
+  Initially Assert legendOf(comings_half_orc, ancestry_half_orc).
+  Initially Assert established(comings_half_orc).
+
+  Initially Assert cameFrom(ancestry_minotaur, outer_mechanus).
+  Entity comings_minotaur: fact "Minotaurs say they were built, not born, in the turning halls of Mechanus. A labyrinth is the only place they can sleep.".
+  Initially Assert legendOf(comings_minotaur, ancestry_minotaur). Initially Assert legendPoints(comings_minotaur, outer_mechanus_threshold).
+  Initially Assert established(comings_minotaur).
+}

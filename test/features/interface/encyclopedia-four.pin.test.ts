@@ -68,12 +68,14 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
     expect(html).toContain('data-theme="folio"');
     const zx = ZxPages.book(app('four', 'spectrum'));
     expect(zx.rows.map(r => r.id)).toEqual(page.rows.map(r => r.id));
-    // Each card's chapter is in the encyclopedia, and its own landing opens on the same four.
+    // Each card's chapter is in the encyclopedia, whose own landing opens on the library's nine groups by the owner's
+    // emblems (EncyclopediaGroups), each card's chapter among them.
     const book = new Encyclopedia(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon), []);
     const site = new EncyclopediaHtml(book), landing = site.landing();
-    const big = [...(/<nav class="four" aria-label="Where to begin">([^]*?)<\/nav>/.exec(landing)![1]!)
-      .matchAll(/<a class="card big" href="(\w+)\.html"/g)].map(m => m[1]);
-    expect(big).toEqual(['wonders', 'peoples', 'callings', 'perks']);
+    const groups = [...landing.matchAll(/<section class="group" id="group-(\w+)"/g)].map(m => m[1]);
+    expect(groups).toEqual(['planes', 'wonders', 'gods', 'magic', 'perks', 'callings', 'lives', 'animals', 'plants']);
+    const chapters = [...landing.matchAll(/<a class="card" href="(\w+)\.html"/g)].map(m => m[1]);
+    expect(['wonders', 'peoples', 'callings', 'perks'].filter(c => !chapters.includes(c))).toEqual([]);
     expect(site.chapter(book.chapters.find(c => c.id === 'perks')!)).toContain('id="trait-far-seeing"');
     expect(site.chapter(book.chapters.find(c => c.id === 'wonders')!)).toContain('id="item-amulet-of-focus"');
   });

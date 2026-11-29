@@ -6,6 +6,7 @@
 //   bun scripts/encyclopedia-census.ts
 import { Handbooks } from '../src/handbook/handbooks';
 import { Encyclopedia, type Chapter } from '../src/handbook/encyclopedia';
+import { EncyclopediaOrigins } from '../src/handbook/encyclopedia-origins';
 import { HandbookPublisher } from '../src/handbook/publish';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { CatalogContext } from '../src/item-catalog';
@@ -33,7 +34,8 @@ class EncyclopediaCensus {
     const handbooks = new Handbooks(root, CanonVocabulary.context(), CatalogContext.canon);
     const countries = Handbooks.read(root, 'data/adventures/countries.json') as { countries: { heard?: boolean }[] };
     return new Encyclopedia(handbooks, countries.countries.filter(c => c.heard) as never,
-      Encyclopedia.canon(root, handbooks.vocabulary), HandbookPublisher.tongues());
+      Encyclopedia.canon(root, handbooks.vocabulary), { tongues: HandbookPublisher.tongues(),
+      origins: EncyclopediaOrigins.read(root, handbooks.vocabulary) });
   }
   static chapters(book: Encyclopedia): string[] {
     return ['| Chapter | Entries | Median words | Under 25 words | Thinnest |', '|---|---:|---:|---:|---|',

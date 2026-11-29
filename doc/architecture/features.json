@@ -147,6 +147,8 @@
    "character/calling-figure-mark": "creation",
    "character/calling-pages": "creation",
    "interface/encyclopedia-four": "opening",
+   "interface/equipment-kinds": "docs",
+   "world/peoples-come-from-somewhere": "world",
    "interface/sky-drift": "creation",
    "interface/place-mark-places": "page-ui",
    "interface/mono-lessons": "page-ui",
@@ -800,6 +802,7 @@
  "rows": {
   "OR-2890": "company",
   "OR-2891": "company",
+  "OR-3407": "trade",
   "OR-2760": "discovery",
   "OR-2761": "fight",
   "OR-1500": "adventures",

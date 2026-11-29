@@ -48,3 +48,8 @@ Feature: Creatures with lore
       (handoff-beta.md) and never filed | mission-22/handoff-beta.md; srd-proving-cases.md
     Status: open (25 Nov)
     When: rules
+
+  Scenario: The creatures stand in the bestiary's nine orders, the peoples among them with the peoples
+    Spec: test/encyclopedia.test.ts
+    In: the Encyclopedia of Imbar
+    Test: orders its creatures in the bestiary's nine orders, its peoples among the peoples

@@ -48,3 +48,13 @@ Feature: Wonders and traps
     Spec: test/marvels.test.ts
     In: wonders and traps
     Test: says what hurt whoever risks a trap: what it did, and the wound
+
+  @OR-3404 @P3 @requirement
+  Scenario: The world's wonders as places, each with its gift
+    Wanted: The encyclopedia's Wonders are things of power; Orsino's 80 wonders (family wonder: an obelisk of runes, a
+      well of stars) are places, each with a gift (wonderEffects: a quality raised, a blessing), none migrated, and the
+      owner's emblem for Wonders is the stacked discs. Migrate them by proof slices as places a deep or a land can hold
+      (passages.kyr's wonder, wonderFrom and wonderRarity already name a place's wonder), each an entry with its
+      history among the old makers
+    Status: open (29 Nov)
+    When: M22-beta, World

@@ -87,7 +87,8 @@ describe('Character › A calling\'s figure, the design system\'s', () => {
       expect([id, drawn(head?.[1] ?? '')]).toEqual([id, [['icon', 32, 32]]]);
       expect(head![1]).toContain(`href="../paintings/figures/callings.png" x="0" y="${-64 * making.figures.cells.indexOf(id)}"`);
     }
-    const card = /<a class="card big" href="callings.html"[^]*?<\/a>/.exec(html.landing())![0];
+    // On the landing, in the Callings group's row of figures (the library's nine groups: EncyclopediaGroups).
+    const card = /<section class="group" id="group-callings"[^]*?<\/section>/.exec(html.landing())![0];
     expect(drawn(card)).toEqual(making.callings.map(() => ['icon', 32, 32]));
   });
 });

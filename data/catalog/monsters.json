@@ -711,7 +711,7 @@
       "name": "Dryad",
       "type": "fey",
       "kind": "monster",
-      "description": "A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep, Hide and Call Animal Companion.",
+      "description": "A dryad is the spirit of one tree, in the shape of a woman with bark for skin and leaves for hair. She is seldom more than a bowshot from her tree. She will talk with anyone who comes to it with clean hands, and charms whatever threatens it. When charming fails she calls the wood's animals to her. Woodcutters leave her tree standing, and leave her a share of their bread.",
       "looks": "A woman whose skin is bark and whose hair is leaves, half stepping out of an oak.",
       "portrait": "monsters/dryad",
       "statistics": {
@@ -1653,7 +1653,7 @@
       "name": "Satyr",
       "type": "fey",
       "kind": "monster",
-      "description": "A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep and Hide.",
+      "description": "Satyrs are goat-legged folk, horned and bearded, quick on their hooves and quicker to laugh. They live in small bands in the old woods and the hill pastures, keeping goats, vines and very few promises. A band will trade, play and drink with travellers, and sing the tiresome ones to sleep. Farmers count a satyr at a wedding lucky, and one at a naming bad luck.",
       "looks": "A man with goat's legs, horns and a beard, playing pipes.",
       "portrait": "monsters/satyr",
       "statistics": {
@@ -2581,10 +2581,10 @@
       }
     },
     "yuanti": {
-      "name": "Yuanti",
+      "name": "Yuan-ti",
       "type": "humanoid",
       "kind": "monster",
-      "description": "Yuanti are serpentine outsiders with a genius intellect and a penchant for manipulation. They are known for their magical abilities and their ability to charm and deceive other creatures. The yuan-ti are descended from humans whose bloodlines have been mingled with those of snakes. Their evilness, cunning, and ruthlessness are legendary.",
+      "description": "The yuan-ti are serpent folk. Some have a man's shape with a snake's eyes and a scaled throat; some are more snake than man. They keep to the hot country and its old temples, where they rule smaller peoples by charm and by fear. They are clever, patient and cruel, and their magic is the deceiving kind. Few who deal with them know it until later.",
       "looks": "This being has the body of a lithe human with sharp features and unblinking eyes. Its skin is covered with gleaming scales, and a serpent's head, complete with long fangs and forked tongue, rises from its shoulders. Its eyes are sharp and calculating, and it exudes an aura of menace and intelligence.",
       "portrait": "monsters/yuanti",
       "statistics": {

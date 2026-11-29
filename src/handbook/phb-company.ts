@@ -12,6 +12,9 @@ import type { ItemKind } from '../rules/catalog-schema';
 import type { CanonItemReader } from './catalog';
 import sky from '../../data/imbar/sky.json';
 import { CallingPage } from './calling-page';
+import { CatalogContext } from '../item-catalog';
+import { CanonRuntime } from '../canon/canon-runtime';
+import { ItemOverlays } from '../canon/item-overlays';
 import { ReferenceSettlement } from '../world/reference-settlement';
 
 // The Player's Handbook, first part: who can be in a company and what they bring. Every line is read from the
@@ -171,8 +174,18 @@ export class CompanyChapters {
       facts: [...from.length ? [['Brought by', from.join(', ')] as [string, string]] : [],
         ...tools.length ? [['Tools of the trade', tools.join(', ')] as [string, string]] : []] };
   }
+  // A kind of thing, not one thing (the owner, 29 November: the equipment page had listed authored unique items beside
+  // the general kinds, "the query isn't quite aligned with the ontology"): not a wonder (a named thing of power: the
+  // Wonders' chapter), not an old name for a kind with a variation laid over it (jeweled_dagger: dagger/jeweled), and
+  // not a fine make of a kind (fine_dagger: dagger/fine, which the masters sell by that name). The variations are told
+  // once, apart (CompanyChapters.variations).
+  static ofKind(this: void, id: string, catalog: CanonItemReader): boolean {
+    return !CatalogContext.wonder(id) && !Object.hasOwn(CanonRuntime.itemAliases(), id)
+      && !(id.startsWith('fine_') && !!catalog.definition(id.slice('fine_'.length)));
+  }
   static equipment(catalog: CanonItemReader): Section {
-    const items = catalog.ids.map(id => [id, catalog.definition(id)!] as const);
+    const all = catalog.ids.map(id => [id, catalog.definition(id)!] as const);
+    const items = all.filter(([id]) => CompanyChapters.ofKind(id, catalog)), one = all.filter(x => !items.includes(x));
     const weapons = items.filter(([, i]) => i.weapon && !i.weapon.natural)
       .sort(([, a], [, b]) => a.name.localeCompare(b.name));
     const armor = items.filter(([, i]) => i.armor);
@@ -189,7 +202,7 @@ export class CompanyChapters {
           HandbookStatus.label(HandbookStatus.of(i))]),
         ids: armor.map(([id]) => `item:${id}`), statuses: armor.map(([, i]) => HandbookStatus.of(i)) } },
       { id: 'gear', title: 'Gear, tools, consumables and treasure', entries: other.map(([id, i]) => CompanyChapters.item(id, i)) },
-      CompanyChapters.stones(stones)] };
+      CompanyChapters.variations(), CompanyChapters.stones(stones), CompanyChapters.particular(one)] };
   }
   // A thing carried as its entry: what it is worth and where it is worn, what it does, its plate and its words; a
   // weapon's harm and an armour's class where it is one (a wonder: OR-2514).
@@ -215,6 +228,32 @@ export class CompanyChapters {
     entries: stones.map(([id, i]): Entry => ({ id: `item:${id}`, title: i.name, status: HandbookStatus.of(i),
       kind: 'stone', facts: [['Rank', i.rank!.replace('_', ' ')], ['Worth', `${i.value}`]],
       ...CompanyChapters.plate(i), text: [i.description], notes: HandbookStatus.notes(i) })) };
+  }
+  // The particular things the catalog holds beside its kinds, each where its kind is told: the wonders (their own
+  // chapter in the encyclopedia), and the fine makes and old names of varied kinds (a kind with a variation on it). Set
+  // out here for the authors' audit, with how far each is played; the encyclopedia leaves them out of the equipment.
+  static readonly particulars = 'equipment-particular';
+  private static particular(one: readonly (readonly [string, ItemKind])[]): Section {
+    return { id: CompanyChapters.particulars, title: 'Particular things', intro: ['Things the catalog holds by a name of '
+      + 'their own: the wonders, and kinds with a variation laid over them.'], table: { head: ['Thing', 'Kind', 'Status'],
+      rows: one.map(([, i]) => [i.name, i.category, HandbookStatus.label(HandbookStatus.of(i))]),
+      ids: one.map(([id]) => `item:${id}`), statuses: one.map(([, i]) => HandbookStatus.of(i)) } };
+  }
+  // What makes one thing other than the rest of its kind (data/catalog/item-variations.json), each once: its word, the
+  // axis it varies along, what it is laid on, what is seen of it and what it does. A fine dagger is a dagger with the
+  // fine make laid over it, never a kind of its own.
+  static variations(): Section {
+    return { id: 'item-variations', title: 'Makes, sizes and charms', intro: ['A thing is its kind with any of these '
+      + 'laid over it, one of each sort at most: a fine great dagger is a dagger, made big and made well.'],
+    entries: Object.entries(ItemOverlays.overlays).map(([id, o]): Entry => ({ id: `variation:${id}`,
+      title: HandbookText.capital(o.word), status: 'kyr', kind: `${o.axis}; on ${o.kinds.map(k => k === 'armor' ? 'armour'
+        : k).join(' and ')}`, text: [`This one is ${o.says}.`],
+      rules: [...o.steps ? [`Its blows are ${Math.abs(o.steps)} size${Math.abs(o.steps) > 1 ? 's' : ''} ${o.steps > 0
+        ? 'heavier' : 'lighter'}.`] : [], ...o.toHit ? [`+${o.toHit} to hit with it.`] : [],
+      ...o.plus ? [`+${o.plus} to its harm, or to the armour it gives.`] : [], ...o.armor ? [`+${o.armor} armour worn.`] : [],
+      ...o.magic ? ['Magic: it passes a guard only magic passes.'] : [],
+      ...o.value?.times && o.value.times !== 1 ? [`Worth ${o.value.times} times its kind.`] : [],
+      ...o.value?.plus ? [`Worth ${o.value.plus} more than its kind.`] : []] })) };
   }
   // A thing's plate, where one is cut.
   private static plate(i: ItemKind): Pick<Entry, 'painting'> {

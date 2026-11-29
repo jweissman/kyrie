@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 514 pins (483 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 805 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 521 pins (490 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 811 live rows, 289 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -425,9 +425,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2625 P2: A world reads as many tongues, not simply Common (the owner, 29 November, night): of 3,158 sites…
   - direction OR-3164 P3: Regional character shaping what is normal, in its people: a place's climate, terrain, scarcity or…
 - **Weather, sky and season** · represented · 1 met · 0 wanted · 1 defects
-- **The planes** · represented · 1 met · 2 wanted · 0 defects
+- **The planes** · represented · 1 met · 3 wanted · 0 defects
   - requirement GT-01 P1: Every plane differs in play: an inner plane's law has an ambient effect by its element, per round…
   - requirement GT-03 P1: The tour as specs: a catalog census (every plane has a law, every inner law an element, every…
+  - requirement OR-3402 P2: The planes are a threshold and a law (data/imbar/planes.kyr, outer.kyr): the encyclopedia's planes…
 
 ### Settlements
 
@@ -455,9 +456,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Institutions
 
-- **Religion and devotion** · represented · 7 met · 2 wanted · 0 defects
+- **Religion and devotion** · represented · 7 met · 3 wanted · 0 defects
   - direction WB-04 P3: The ten-year present history: countries affecting one another (rivalry, migration, trade, war,…
   - requirement OR-2523 P2: The coin of an offering at an altar (devotion's make_offering) goes to the shrine it is left at,…
+  - requirement OR-3403 P2: The gods are names with domains (data/catalog/religion.json: an epithet, a gender, its domains):…
 - **Learning: colleges, libraries, scholars** · no representative · 0 met · 1 wanted · 0 defects
   - direction OR-366 P3: Learning: colleges, libraries and scholars as institutions a company can use (study, a book to…
 - **Guilds and crafts** · represented · 6 met · 0 wanted · 0 defects
@@ -547,7 +549,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction WB-06 P3: The report's premise laboratories and its six-work portfolio (a city, a romance, a wilderness…
   - requirement OR-2161 P3: The kits' seeding adventures are not yet stagings of their kits: The Eel Bell and A Voice for…
   - requirement OR-2165 P3: The Dun Rì line is said in each adventure's rumour, not once by the succession arc: "Word from Dun…
-- **Wonders and traps** · represented · 9 met · 0 wanted · 0 defects
+- **Wonders and traps** · represented · 9 met · 1 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
   - ✓ is refused where whence, rarity or worth is no wonder's, or where it affords nothing
@@ -557,18 +559,23 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ puts a wonder within a work past its inner way
   - ✓ lets a trap be understood by looking closely, then sprung from a pole's length off, harming no one
   - ✓ says what hurt whoever risks a trap: what it did, and the wound
+  - requirement OR-3404 P3: The encyclopedia's Wonders are things of power; Orsino's 80 wonders (family wonder: an obelisk of…
 - **Wonders declared, discovered and afforded** · no representative · 0 met · 1 wanted · 0 defects
   - direction OR-455 P3: Wonders contributed by every substantial adventure and by the generated settings (gamma G6): one…
 
 ### Creatures and peoples
 
-- **Creatures with lore** · represented · 1 met · 5 wanted · 3 defects
+- **Creatures with lore** · represented · 2 met · 5 wanted · 3 defects
   - ○ a creature met has an entry with its habits, its weakness and its place in the world
   - requirement OR-1421 P2: The skill catalogue is thin (22 skills), and most are used in only one of combat, exploration and…
   - requirement OR-1231 P3: Kinds of the bestiary no generated placement can field: 36 of 135, the tame (placed with people,…
   - requirement OR-1422 P3: The old orrery grants Astronomy to the company, where knowledge belongs to characters: the grant…
   - direction OR-526 P3: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at alpha's…
-- **Peoples and ancestries** · represented · 1 met · 7 wanted · 1 defects
+- **Peoples and ancestries** · represented · 3 met · 9 wanted · 1 defects
+  - ✓ gives every people of the catalog (and every species that can take up a calling) a plane or a time it came from, and its legend framed as told
+  - ✓ holds the owner's rulings: the dwarves out of the rock, the elves out of Arcadia, the cruel out of Cthelll
+  - ✓ holds the fishfolk's hatred of the catfolk as a fact, unexplained, and the catfolk's legend room for Felix-9000
+  - ✓ lets a company with a dwarf among it recognise the threshold of Earth from the old songs
   - direction FH-19 P2: Ancestry and background barely register; no per-member ancestry or background fact; perception by…
   - requirement OR-124 P2: The ancestry glyphs and encyclopedia entries do not give enough meaningful information to choose…
   - requirement OR-2063 P3: Creation's signature chooses the protagonist's likeness on the page…
@@ -576,12 +583,17 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2449 P3: A mystic has no portrait: data/paintings/pcs.json paints every other playable calling of each…
   - direction OR-316 P3: Ancestry told as a people: an entry's demographic, social, cultural and physical information, not…
   - requirement OR-2635 P2: Language communities: Draconic spoken where it lives, and mattering (the owner, 29 November,…
+  - requirement OR-3400 P2: A people's legend of its coming (data/imbar/origins.kyr: comings_<people>, a fact framed as told)…
+  - requirement OR-3401 P3: What the world holds of the peoples' feelings for one another (origins.kyr: loathes(fishfolk,…
 - **A terrain's peoples, beasts, gems and materials** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-453 P2: The biome census (gamma G4): the owner's terrain correspondences (adapted people, gem, demonym,…
 
 ### Lore and history
 
-- **Lore, history and the codex** · represented · 1 met · 2 wanted · 1 defects
+- **Lore, history and the codex** · represented · 2 met · 2 wanted · 1 defects
+  - ✓ holds no instance: no wonder, no old name of a varied kind, no fine make
+  - ✓ holds every weapon kind of the arms, and nothing else among its weapons
+  - ✓ tells each variation once, by its word
   - ○ a proper noun met in play is found in the in-game reference with what the company knows of it
   - requirement OR-354 P2: Lore, history and the codex: the capability as its pins hold it (a proper noun met in play is…
 
@@ -659,7 +671,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Things and their properties
 
-- **Things that keep their identity through movement, ownership, repair and change** · no representative · 0 met · 0 wanted · 0 defects
+- **Things that keep their identity through movement, ownership, repair and change** · no representative · 0 met · 0 wanted · 1 defects
 - **Things measured: mass, size, volume and condition, where they matter** · no representative · 0 met · 0 wanted · 0 defects
 - **A body's measures in play: reach, clearance, leverage, carrying, what fits** · represented · 1 met · 0 wanted · 0 defects
 - **Things holding things, with limits of room, weight and reach** · no representative · 0 met · 0 wanted · 0 defects
@@ -1601,7 +1613,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Differences between peoples that teach and trade, not only colour (Art, music and everyday pleasures) · 0 wanted · 0 defects
 - Ordinary life with worth of its own, apart from danger and loot (Art, music and everyday pleasures) · 1 wanted · 0 defects
 - Reputation and standing (Consequence) · 2 wanted · 0 defects
-- Things that keep their identity through movement, ownership, repair and change (Things and their properties) · 0 wanted · 0 defects
+- Things that keep their identity through movement, ownership, repair and change (Things and their properties) · 0 wanted · 1 defects
 - Things measured: mass, size, volume and condition, where they matter (Things and their properties) · 0 wanted · 0 defects
 - Things holding things, with limits of room, weight and reach (Things and their properties) · 0 wanted · 0 defects
 - Materials that differ: strength, give, wear, heat and burning (Things and their properties) · 0 wanted · 0 defects
@@ -1730,7 +1742,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (157)
+### Capabilities neither built nor asked for (156)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
@@ -1768,7 +1780,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Art that keeps the memory of people, places and events (Art, music and everyday pleasures)
 - A tune, a practice or a rite that returns changed in meaning (Art, music and everyday pleasures)
 - Differences between peoples that teach and trade, not only colour (Art, music and everyday pleasures)
-- Things that keep their identity through movement, ownership, repair and change (Things and their properties)
 - Things measured: mass, size, volume and condition, where they matter (Things and their properties)
 - Things holding things, with limits of room, weight and reach (Things and their properties)
 - Materials that differ: strength, give, wear, heat and burning (Things and their properties)
@@ -1890,7 +1901,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (14)
+### Capabilities asked for that no scenario proves (15)
 
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
@@ -1899,6 +1910,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Preparation, light, supplies, wounds and retreat in how exploring goes** (Exploration and adventure sites): 0 wanted, 2 defects
 - **Ordinary life with worth of its own, apart from danger and loot** (Art, music and everyday pleasures): 1 wanted, 0 defects
 - **Reputation and standing** (Consequence): 2 wanted, 0 defects
+- **Things that keep their identity through movement, ownership, repair and change** (Things and their properties): 0 wanted, 1 defects
 - **Things that decay, rust, dry, freeze, burn and break** (Things and their properties): 1 wanted, 0 defects
 - **Near things simulated closely, far things advanced in aggregate** (Land, weather and the turning year): 1 wanted, 0 defects
 - **Strangers, friends, enemies, authorities and dependants met differently** (People's motives, memory and bonds): 1 wanted, 0 defects

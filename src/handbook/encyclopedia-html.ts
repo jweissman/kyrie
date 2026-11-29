@@ -9,6 +9,7 @@ import { SpellSchools } from '../presentation/spell-schools';
 import { StatBlock } from './stat-block';
 import { CallingPage } from './calling-page';
 import { FigureMark } from '../presentation/figure-mark';
+import { EncyclopediaGroups, type Group } from './encyclopedia-groups';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
@@ -41,34 +42,35 @@ export class EncyclopediaHtml {
       + `<div class="leaf"><div class="folio">${body}</div></div>`
       + `<script>${EncyclopediaHtml.script}</script></body></html>\n`;
   }
-  // The four chapters the book opens on, by their cards (the owner, 29 November: "a nice entrypoint into it which
-  // gives you clear entrypoints. Four big cards: wonders, ancestries, classes, perks"; OR-2514).
-  static readonly four = ['wonders', 'peoples', 'callings', 'perks'];
-  // The title page: what the book is, its four big cards, a search over everything in it, and the rest of its
-  // chapters, ruled under them. The callings' card shows their figures (FigureMark, at its icon size).
+  // The title page: what the book is, the library's nine groups by their emblems (EncyclopediaGroups: the owner, 29
+  // November, "icons for the major groupings in the library … to keep the top-level manageable"), each its chapters
+  // under it, and a search over everything in it. The callings' group shows their figures (FigureMark, its icon size).
   landing(): string {
     const index = [...this.where].map(([id, w]) => [w.title, w.kind ?? '', `${w.chapter}.html#${HandbookHtml.anchor(id)}`]);
-    const four = EncyclopediaHtml.four.flatMap(id => this.book.chapters.filter(c => c.id === id))
-      .map(c => this.card(c, true));
-    const cards = this.book.chapters.filter(c => !EncyclopediaHtml.four.includes(c.id)).map(c => this.card(c, false))
-      .join('');
+    const groups = EncyclopediaGroups.all.map(g => this.group(g)).filter(Boolean).join('');
     const body = '<main class="landing"><p class="over">A reference for travellers</p>'
-      + `<h1>${EncyclopediaHtml.title}</h1><nav class="four" aria-label="Where to begin">${four.join('')}</nav>`
+      + `<h1>${EncyclopediaHtml.title}</h1>`
       + '<p class="lede">Imbar is old, and full of people who were there before you: '
       + 'farmers and clerks, priests and thieves, the folk of the hills and the things under them. This book tells what '
       + 'is known of its peoples and callings, its magic, its creatures and the countries spoken of at its inns. What '
       + 'your own protagonist knows is in their notes; this is what anyone might read.</p>'
       + '<input type="search" id="find-all" placeholder="Look something up" aria-label="Look something up">'
-      + `<ol id="found" hidden></ol><p class="over rest">The rest of the book</p><div class="cards">${cards}</div>`
+      + `<ol id="found" hidden></ol><nav class="groups" aria-label="The library">${groups}</nav>`
       + `<script type="application/json" id="index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script></main>`;
     return this.page(EncyclopediaHtml.title, body);
   }
-  // A chapter's card: its title, its lede and how many entries it has; big, one of the four.
-  private card(c: Chapter, big: boolean): string {
-    return `<a class="card${big ? ' big' : ''}" href="${c.id}.html" data-chapter="${c.id}"><h2>${
-      EncyclopediaHtml.esc(c.title)}</h2>${big && c.id === 'callings' ? this.figures(c) : ''}${
-      c.lede.map(p => `<p>${EncyclopediaHtml.esc(p)}</p>`).join('')}<span class="n">${
-      EncyclopediaHtml.count(c.sections)} entries</span></a>`;
+  // A group of the library: its emblem engraved on the paper, its name and what it holds, then its chapters, each by
+  // its title and how many entries it has; none, where none of its chapters has anything the game plays.
+  private group(g: Group): string {
+    const chapters = g.chapters.flatMap(id => this.book.chapters.filter(c => c.id === id));
+    if (!chapters.length) { return ''; }
+    const figures = chapters.some(c => c.id === 'callings') ? this.figures(chapters.find(c => c.id === 'callings')!) : '';
+    return `<section class="group" id="group-${g.id}" data-group="${g.id}"><img class="group-emblem" src="../${
+      EncyclopediaHtml.esc(g.emblem)}" alt="" width="96" height="96" loading="lazy"><div class="group-words"><h2><a href="${
+      chapters[0]!.id}.html">${EncyclopediaHtml.esc(g.title)}</a></h2><p>${EncyclopediaHtml.esc(g.line)}</p>${figures}`
+      + `<ul class="group-chapters">${chapters.map(c => `<li><a class="card" href="${c.id}.html" data-chapter="${c.id}">${
+        EncyclopediaHtml.esc(c.title)}</a><span class="n">${EncyclopediaHtml.count(c.sections)}</span></li>`).join('')}</ul>`
+      + '</div></section>';
   }
   // The callings' figures in a row, each the design system's at its icon size, in the paper's ink.
   private figures(c: Chapter): string {
@@ -89,7 +91,11 @@ export class EncyclopediaHtml {
   }
   private section(s: Section, depth: number): string {
     const h = `h${Math.min(depth, 4)}`;
-    return `<section id="${HandbookHtml.anchor(s.id)}" class="sec"><${h}>${EncyclopediaHtml.esc(s.title)}</${h}>`
+    // An order's emblem engraved beside its name (the bestiary's: BestiaryOrders).
+    const emblem = s.emblem ? `<img class="sec-emblem" src="../${EncyclopediaHtml.esc(s.emblem)}" alt="" width="56" height="56"
+      loading="lazy">` : '';
+    return `<section id="${HandbookHtml.anchor(s.id)}" class="sec"><${h}${s.emblem ? ' class="emblemed"' : ''}>${emblem}${
+      EncyclopediaHtml.esc(s.title)}</${h}>`
       + (s.intro ?? []).map(p => `<p class="intro">${EncyclopediaHtml.esc(p)}</p>`).join('')
       + (s.table ? this.table(s.table) : '') + (s.entries?.length ? `<div class="entries${
         s.entries.some(e => e.levels) ? ' pages' : ''}">${
@@ -164,24 +170,25 @@ input[type=search]::placeholder { color: var(--dim); } input[type=search]:focus-
 #found { list-style: none; padding: 0; max-width: 640px; margin: 0; }
 #found li { padding: 6px 0; border-bottom: 1px solid var(--hair); }
 #found .k { color: var(--dim); font: 13.5px var(--do); margin-left: 10px; }
-/* The chapters as a book's contents: ruled, not boxed. */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 40px; margin-top: 28px;
+/* The library's nine groups as a book's contents: each its emblem engraved on the paper (multiplied into it, as a
+   plate is), its name and what it holds, its chapters ruled under it; two to a line where there is room, one on a
+   phone. Ink on the paper, never a hue. */
+.groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 40px; margin-top: 26px;
   border-top: 1px solid var(--rule); }
-.card { display: block; padding: 18px 0 16px; border-bottom: 1px solid var(--hair); color: var(--ink); }
-.folio .card:hover { text-decoration: none; } .card:hover h2 { text-decoration: underline 1px var(--ink); text-underline-offset: 4px; }
-.card h2 { font: 300 24px/1.2 var(--do); margin: 0 0 6px; color: var(--ink); border: 0; padding: 0; }
-.card p { margin: 0 0 8px; color: var(--dim); font-size: 16px; }
-.card .n { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
-/* The four the book opens on: big cards, two to a line, one on a phone; ruled in ink on the paper, never a hue. */
-.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 30px 0 8px; }
-.card.big { display: flex; flex-direction: column; gap: 4px; min-height: 168px; padding: 22px 24px 18px;
-  border: 1px solid var(--rule); border-radius: 2px; background: rgba(42, 33, 25, .035); }
-.card.big h2 { font-size: 30px; } .card.big p { flex: 1 1 auto; }
-.card.big:hover { background: rgba(42, 33, 25, .07); }
-.card.big .figures { display: flex; gap: 10px; margin: 4px 0 8px; color: var(--ink); }
-.rest { margin: 34px 0 0; }
-@media (max-width: 640px) { .four { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .card.big { min-height: 0; padding: 14px 18px 12px; } .card.big p { display: none; } }
+.group { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 18px 0 16px;
+  border-bottom: 1px solid var(--hair); }
+.group-emblem { width: 96px; height: 96px; }
+.emblemed { display: flex; align-items: center; gap: 12px; } .sec-emblem { width: 56px; height: 56px; flex: none; }
+.group h2 { font: 300 24px/1.2 var(--do); margin: 0 0 4px; padding: 0; border: 0; }
+.group h2 a:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 4px; }
+.group p { margin: 0 0 8px; color: var(--dim); font-size: 16px; }
+.group .figures { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 8px; color: var(--ink); }
+.group-chapters { list-style: none; margin: 0; padding: 0; font: 400 15.5px/1.5 var(--do); }
+.group-chapters li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-top: 1px dotted var(--hair); }
+.group-chapters .card { color: var(--ink); } .group-chapters .card:hover { text-decoration: underline 1px var(--ink); }
+.group-chapters .n { color: var(--dim); font: 500 11.5px/2 var(--do); letter-spacing: .12em; }
+@media (max-width: 640px) { .groups { grid-template-columns: minmax(0, 1fr); }
+  .group { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; } .group-emblem { width: 64px; height: 64px; } }
 .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
 .toc { position: sticky; top: 0; align-self: start; max-height: 76vh; overflow: auto; padding: 4px 0;
   font: 400 14.5px/1.55 var(--do); } .toc ol { list-style: none; padding-left: 0; margin: 0; } .toc ol ol { padding-left: 14px; }
