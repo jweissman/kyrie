@@ -13,8 +13,8 @@ export class DeepKnown {
   static readonly template = KyrTemplates.parse(text);
   static readonly said = {
     name: 'the way you know',
-    known: 'You know this level now, from end to end. While nothing changes on it, you can cross it without stopping.',
-    shut: 'Something has changed along the way you know since you came through. You will have to go room by room.',
+    known: 'You know this level now. Until it changes, you can cross it without stopping.',
+    shut: 'The way you know has changed since you came through. You must go room by room.',
   };
   static lines(layout: DeepLayout): string[] {
     return layout.levels.flatMap(level => {

@@ -83,7 +83,7 @@ interface Observed { snapshot?: PlayerSnapshot }
 export class PlayerView {
   private static readonly ownHidden = ['at', 'distinct', 'within', 'knows', 'assumesFalse', 'mayExamine', 'operates', 'able', 'unladen', 'capable'];
   static readonly darkness = { id: 'darkness',
-    text: 'It is pitch dark. Without a light you can see nothing here, and do nothing that needs seeing.' };
+    text: 'It is pitch dark. Without a light you can see nothing.' };
   static supported(campaign: Campaign): boolean { return campaign.persistent && !!campaign.playerActor; }
   private static actor(campaign: Campaign): string {
     if (!this.supported(campaign)) { throw new Error('No player view for this campaign'); }

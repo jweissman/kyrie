@@ -88,7 +88,7 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     await act(talk(dealer));
     expect(said()).toMatch(/Do you know what you've got there\?|Do you know what you’ve got there\?/);
     await act('^Name the plant');
-    expect(said()).toMatch(/Yarrow, for the next one of you that bleeds/);
+    expect(said()).toMatch(/gives you yarrow\. .For the next one of you that bleeds/);
     journey.session.campaign.forced = undefined;
     // The shrine: what is under the stones is told only to one who can say what is cut on them.
     await maybe('^Ask .* about the old woods');

@@ -54,26 +54,26 @@
     { "kind": "crawl", "from": ["halls", "ossuary"], "to": ["grave", "treasury"], "minutes": 8, "names": ["the robbers' tunnel"] }
   ],
   "roles": {
-    "mouth": { "lit": true, "open": true, "names": ["the forecourt"], "wooded": ["Standing stones make a court in the dark under the old woods. It curves in to a low door under a lintel of one stone. Whoever set them meant them to face the sunrise. The woods have grown over the mound since, and down here they face nothing."], "buried": ["A court of standing stones in the dark under {town}, curving in to a low door under a lintel of one stone. Whoever set them meant them to face the sunrise; the town was built over them, and down here they face nothing."], "scenes": ["A forecourt of standing stones faces the sunrise, curving in to the mound's high end. Between the two tallest is the door, a low black square under a lintel of one stone."] },
-    "passage": { "names": ["the long passage"], "scenes": ["A passage of upright slabs runs into the mound, roofed with stones laid across, so low you go bent. The slabs are cut with spirals and with lines that might be roads."] },
-    "chamber": { "names": ["the cross-chamber"], "scenes": ["The passage opens into a chamber shaped like a cross. Its roof rises in courses, each stone set a little further in, until one stone closes it. Basins of stone stand in the arms, with ash in them."] },
-    "recess": { "names": ["a side recess", "the north recess", "the south recess"], "scenes": ["A recess off the chamber holds a stone basin. The burned bones of the first-laid are heaped in it, a bead or two among them.", "In this recess the slabs are carved closer than anywhere else. Every one bears the same sign, a ring with a dot at its centre."], "finds": [{ "cue": "a bead or two among them", "found": "Among the burned bones in the basin, a string of amber beads, the cord gone to nothing and the beads still in their order.", "valuable": "amber_beads" }] },
-    "vent": { "lit": true, "names": ["the light-box"], "wooded": ["A slot in the stones over the door, a shaft of slabs going up into the roots of the beeches. Once it let the sun down the passage on one morning of the year. Now only a draught comes down it, smelling of leaf-mould. It is wide enough for a body to squeeze through."], "buried": ["A slot in the stones over the door, a shaft of slabs going up into the dark under {town}. Once it let the sun down the passage on one morning of the year; now only a draught comes down it, smelling of the town. It is wide enough for a body to squeeze through."], "scenes": ["Over the door is a slot, a box of slabs open to the sky at one end. On one morning of the year the sun comes through it down the whole passage. It is wide enough for a body to squeeze through."] },
+    "mouth": { "lit": true, "open": true, "names": ["the forecourt"], "wooded": ["Standing stones make a court in the dark under the old woods. It curves in to a low door under a lintel of one stone."], "buried": ["A court of standing stones in the dark under {town} curves in to a low door under a lintel of one stone."], "scenes": ["A forecourt of standing stones faces the sunrise, curving in to the mound's high end. Between the two tallest is the door, a low black square under a lintel of one stone."] },
+    "passage": { "names": ["the long passage"], "scenes": ["A passage of upright slabs runs into the mound, roofed so low you go bent. The slabs are cut with spirals and lines like roads."] },
+    "chamber": { "names": ["the cross-chamber"], "scenes": ["The passage opens into a cross-shaped chamber, its roof stepped in to a single capstone. Stone basins of ash stand in the arms."] },
+    "recess": { "names": ["a side recess", "the north recess", "the south recess"], "scenes": ["A recess off the chamber holds a stone basin. The burned bones of the first-laid are heaped in it, a bead or two among them.", "The slabs of this recess are carved closest, each with the same sign: a ring with a dot at its centre."], "finds": [{ "cue": "a bead or two among them", "found": "Among the burned bones in the basin, a string of amber beads, the cord gone to nothing and the beads still in their order.", "valuable": "amber_beads" }] },
+    "vent": { "lit": true, "names": ["the light-box"], "wooded": ["Over the door a shaft of slabs goes up into the beech roots. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of leaf-mould. A body could squeeze through."], "buried": ["Over the door a shaft of slabs goes up into the dark under {town}. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of the town. A body could squeeze through."], "scenes": ["Over the door is a box of slabs open to the sky. One morning a year the sun shines through it down the whole passage. A body could squeeze through."] },
     "robbers": { "names": ["the robbers' camp"], "scenes": ["Robbers have camped under the overhang of the forecourt: a hearth of three stones, a bundle of picks, a sack with the bottom cut out."] },
-    "back_stone": { "names": ["the back-stone"], "scenes": ["The chamber's far arm ends in a single tall stone, smooth and uncarved. Where it does not quite meet the wall, a draught comes up from below. A portal stone hangs in a slot in the rock beside it."] },
-    "stair_foot": { "names": ["the foot of the stair"], "scenes": ["The stair comes down into a low hall cut in the chalk under the mound. Its white walls are grey with old lamp-smoke. Niches run away along both walls in rows."] },
-    "bone_hall": { "names": ["the hall of the bones"], "scenes": ["A long hall of niches, each with its dead laid on their side, knees drawn up, a pot by the head. The floor is swept clean, though nobody living has been down here in an age."] },
-    "mourners": { "names": ["the mourners' hall"], "scenes": ["A hall with a hearth and benches cut in the chalk, where the living sat with the dead the night before a burial. Bone flutes hang on pegs along the wall, a whole row of them, long silent."] },
-    "ossuary": { "names": ["the ossuary"], "scenes": ["Bones stacked in walls: skulls in rows between courses of long bones, built up to the roof like masonry. In one place the wall has fallen, and someone has dug through behind it."] },
-    "gallery": { "names": ["the long gallery"], "scenes": ["A gallery runs on under the halls. Its walls are painted with people walking one way, toward its end, carrying pots, children, flutes and lights."] },
-    "embalmers": { "names": ["the embalmers' room"], "scenes": ["A room of stone tables and stone basins, where the dead were made ready. Jars stand in niches, sealed with clay and marked, and the air still smells faintly of resin."] },
-    "well": { "names": ["the well of offerings"], "scenes": ["A shaft drops away in the floor, ringed with a low kerb worn smooth by hands. Far down, something white catches your light: what was thrown in."] },
-    "kings_door": { "names": ["the king's door"], "scenes": ["The gallery ends at a door of two posts and a lintel, each a single stone, carved closer than anything else here. Between them is a black opening as tall as a man."] },
-    "antechamber": { "names": ["the antechamber"], "scenes": ["Beyond the door the chalk gives way to old dark rock. A small chamber, empty but for a stone bench and the marks of the many who have knelt before it."] },
-    "treasury": { "names": ["the king's treasury"], "scenes": ["A low room of stone shelves, most of them bare now. On the floor, a rotted sack, a pick, and a man's bones lie where the robbers' tunnel comes through the wall."] },
-    "guard_room": { "names": ["the guard-chamber"], "scenes": ["A long low chamber cut before the king's grave. Stone benches run down both walls, where the king's guard were laid in their arms, and most of the benches are empty."] },
-    "heart": { "names": ["the king's hall"], "scenes": ["The grave of the first king is a hall: a ring of standing stones under the rock. In the middle of the ring is a stone bier, and on it a cloak gone to dust in the shape of a body."] },
-    "deep_grave": { "names": ["the deep grave"], "scenes": ["Behind the ring a smooth-sided pit goes down into the rock. A smell of turned earth comes up out of it. Whatever lies at the bottom of it is not the king, or is not only the king."] }
+    "back_stone": { "names": ["the back-stone"], "scenes": ["The chamber's far arm ends in a tall uncarved stone. A draught comes up from below where it meets the wall. A portal stone hangs in a slot beside it."] },
+    "stair_foot": { "names": ["the foot of the stair"], "scenes": ["The stair comes down into a low chalk hall under the mound, its walls grey with lamp-smoke and lined with niches."] },
+    "bone_hall": { "names": ["the hall of the bones"], "scenes": ["A long hall of niches, each with its dead laid on their side, knees drawn up, a pot by the head. The floor is swept clean."] },
+    "mourners": { "names": ["the mourners' hall"], "scenes": ["A hall with a hearth and chalk benches, where the living sat with the dead before a burial. A row of bone flutes hangs on pegs along the wall."] },
+    "ossuary": { "names": ["the ossuary"], "scenes": ["Bones are stacked into walls to the roof, skulls in rows between courses of long bones. In one place the wall has fallen, and the gap behind it is dug out."] },
+    "gallery": { "names": ["the long gallery"], "scenes": ["A gallery runs on under the halls. Painted on its walls, people walk toward its end with pots, children and lights."] },
+    "embalmers": { "names": ["the embalmers' room"], "scenes": ["The dead were made ready here, on stone tables over stone basins. Clay-sealed jars stand in the niches. The air smells of resin."] },
+    "well": { "names": ["the well of offerings"], "scenes": ["A shaft drops through the floor inside a kerb worn smooth by hands. Far down, a white heap catches your light."] },
+    "kings_door": { "names": ["the king's door"], "scenes": ["The gallery ends at a door of two carved posts and a lintel, each one stone. Between them is a black opening as tall as a man."] },
+    "antechamber": { "names": ["the antechamber"], "scenes": ["Beyond the door the chalk gives way to dark rock. The small chamber is empty but for a stone bench, the floor before it worn by knees."] },
+    "treasury": { "names": ["the king's treasury"], "scenes": ["A low room of stone shelves, most of them bare. A rotted sack, a pick and a man's bones lie where the robbers' tunnel comes through the wall."] },
+    "guard_room": { "names": ["the guard-chamber"], "scenes": ["A long low chamber before the king's grave. The king's guard were laid in their arms on the benches down both walls. Most of the benches are empty."] },
+    "heart": { "names": ["the king's hall"], "scenes": ["The first king's grave is a ring of standing stones under the rock. On a stone bier in the ring lies a cloak gone to dust in the shape of a body."] },
+    "deep_grave": { "names": ["the deep grave"], "scenes": ["Behind the ring a smooth-sided pit goes down into the rock. It smells of turned earth."] }
   },
   "dwellerHabitats": ["barrow", "cave", "ruin"],
   "incomers": [{ "ancestry": "gnoll", "calling": "warrior", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to dig at the dead", "temperament": "territorial" }],
@@ -105,8 +105,8 @@
           "tells": "'Not the king's door,' says {band}. 'There are words cut round it I would not read twice. We went under it. Behind the fallen bones in the ossuary there's a tunnel up into his treasury. Go quiet, and leave me my share.'",
           "way": ["halls", "ossuary"],
           "found": "Behind the fallen bones in the ossuary, a tunnel propped with grave-boards goes down under the king's door. It is the robbers' way to his treasury.",
-          "slips": "Taken for one of the gang, you hear the gang's business. Nobody breaks the king's door. A tunnel behind the fallen bones in the ossuary comes up in his treasury.",
-          "quit": "The recess is empty. The captain's fire has been kicked out and the bedroll taken; only a cut strap and the smell of smoke are left. The warning was taken.",
+          "slips": "Taken for one of the gang, you hear its business: nobody breaks the king's door, and a tunnel behind the fallen bones in the ossuary comes up in his treasury.",
+          "quit": "The recess is empty. The captain's fire is kicked out and the bedroll gone. Only a cut strap and the smell of smoke are left.",
           "sign": "No smoke comes down the passage now. The robbers' fire is out.",
           "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after."
         } }
@@ -131,15 +131,15 @@
     "refuge": "deep_grave",
     "fears": "sunlight",
     "words": {
-      "Warns": "The king sits up on his bier, slowly, the way a man sits up who has been called, and turns his face toward you. There is no face, only the crown. Round his bier the shields of his household lie in a ring, and every one of them is split to the boss, and the floor between them is darker than the dark. He is in no hurry. He has never needed to be.",
-      "Flinches": "The light of day comes into the king's hall with you, and the king puts up an arm against it as the living do, and goes back from it, step by step, into the deep grave behind the ring."
+      "Warns": "The king sits up on his bier, slowly, like a man who has been called, and turns his face toward you. There is no face, only the crown. Round the bier the shields of his household lie in a ring, each split to the boss. He is in no hurry.",
+      "Flinches": "The king puts up an arm against the daylight you bring, and goes back from it, step by step, into the deep grave behind the ring."
     },
     "robbed": "The crown comes up off the king's head, and his dry hands close on the air where it was. Then he is off the bier and coming for you."
   },
   "bane": {
     "item": "noonlight",
     "role": "embalmers",
-    "seen": "In one niche, behind the sealed jars, stands a jar of thick old glass stoppered with clay, and it is full of light: not lamplight, but daylight.",
+    "seen": "Behind the sealed jars in one niche stands a jar of thick old glass, stoppered with clay and full of daylight.",
     "cut": "HE CANNOT ABIDE THE DAY. THE EMBALMERS KEPT THE DAY IN A JAR.",
     "fact": "What sleeps in the king's grave cannot abide the light of day. The embalmers of the Barrow-Kin kept day in a jar against it.",
     "aim": "Find the jar of day the embalmers kept, on the way down to the king."
@@ -149,26 +149,26 @@
     "kind": "barrow_crown",
     "worth": 300,
     "weight": 3,
-    "text": "The Barrow-Kin buried their first king with the crown they made him out of the first gold of their land, and laid his people round him to keep him. Whoever brings the crown out from under the mound has the bounds' own crown.",
+    "text": "The Barrow-Kin buried their first king in a crown of their land's first gold, with his people laid round him. Whoever brings it out from under the mound has the bounds' own crown.",
     "goal": "Bring the crown of the first king up out of {name}, from the king's bier.",
-    "raised": "In the daylight the crown of the first king, out from under {name} at last, is only a crown, a ring of soft gold, very old, and the day is the same day it was."
+    "raised": "In daylight the first king's crown, out from under {name} at last, is only a ring of soft old gold."
   },
   "rumours": [
     "'The king-barrow at {name}? The old folk's first king is under it, they say. He has his crown on, and his people lie round him. Robbers go in every few years. Some come out.'",
     "'A man went into {name} after the king's gold. He came out with a pocket of amber, and his hair gone white. I buy grave-goods, and I do not ask whose they were.'"
   ],
   "land": {
-    "blight": "No bird sits on the mound. The grass on it grows long and pale and nothing grazes it, though the sheep crop the field round it to the stones.",
+    "blight": "No bird sits on the mound. Its grass grows long and pale, ungrazed, though sheep crop the field round it.",
     "signs": {
-      "rites": "The dead in this mound do not lie still. In the mornings the grass over the chambers is pressed flat in the shape of a large body, though no beast grazes the mound.",
-      "woodcraft": "Hares lie out on every field round here but this one, and the owls hunt the mound and nothing else. Whatever comes up out of it by night, the voles keep well away from."
+      "rites": "The dead in this mound do not lie still. Mornings, the grass over the chambers is pressed flat in the shape of a large body.",
+      "woodcraft": "Hares lie out on every field round here but this one. The owls hunt only the mound, and the voles keep away from it."
     },
     "healed": "A blackbird is singing on the mound, and the sheep have come up onto it to graze.",
     "wooded": {
       "blight": "Nothing lives on the ledge. Beech roots come down through the rock over the door and stop a hand short of it, dead and grey.",
       "signs": {
         "rites": "The dead behind this door do not lie still. The dust before it is pressed flat in the shape of a large body, and no tracks come to it.",
-        "woodcraft": "Bats hang all down the stair, but none over the door. The rats' runs come down the steps and turn back short of the ledge. They know what comes out of the door by night."
+        "woodcraft": "Bats hang all down the stair, but none over the door. The rats' runs turn back short of the ledge."
       },
       "healed": "A bat hangs over the door now, and the beech roots have grown down onto the lintel."
     }
@@ -176,11 +176,11 @@
   "hook": {
     "topic": "the king-barrow",
     "trade": { "topic": "what is buried in the king-barrow", "says": "weighs a bead of amber on a fingertip. 'Bring me what the old folk buried and I will pay what it is worth.'", "shown": "What you sold {merchant} out of {name} is in the glass case by the door now, on black cloth. Its price is one nobody in the town will pay." },
-    "below": "'Past the first door?' says {keeper}. 'Into the halls of the old dead?' The cloth goes down on the counter. 'My mother would not walk over that ground after dark. You'll eat on the house tonight, and I'll not ask what you saw.'", "home": "'Out from under {name}?' {keeper} puts down the jug and looks a long while at the crown, and does not touch it. 'My grandmother said the king would keep it till the mound fell in. Tonight you eat and sleep on the house, and I will be telling this in the taproom for a year.'"
+    "below": "'Past the first door?' says {keeper}. 'Into the halls of the old dead?' The cloth goes down on the counter. 'You eat on the house tonight, and I'll not ask what you saw.'", "home": "'Out from under {name}?' {keeper} looks a long while at the crown, and does not touch it. 'Tonight you eat and sleep on the house.'"
   },
   "camp": {
-    "later": "The same party camped here too, further in: the ring of stones again, a smaller fire, and less left beside it than outside, a blanket and an empty water-skin, as if they were travelling lighter by now.",
-    "scene": "A party camped here not long ago, in the lee of a slab: a ring of stones round dead ashes, a bedroll stiff with damp. A pack lies with its straps cut, and nobody came back for it.",
+    "later": "The same party camped here too, further in: a smaller fire, a blanket and an empty water-skin.",
+    "scene": "A party camped here not long ago, in the lee of a slab. Dead ashes lie in a ring of stones, by a bedroll stiff with damp and a pack with its straps cut.",
     "journal": [
       "A notebook, swollen with damp. 'The portal stone is down and its weight is jammed in the slot. A bar under the weight would free it, Ebbe says. The light comes in through a box over the door at sunrise; we got in that way.'",
       "A notebook, the last pages written small. 'The king's door is sealed with a stone and there are words round it nobody can read. The robbers have dug round it through the ossuary, and they did not come back. In the embalmers' room there is a jar that is warm to the touch.'",

@@ -17,7 +17,7 @@
   Entity bane: fact "What the makers feared below".
   Rule copies_read when copied(party) and not knows(party, bane) says "The shrine-keeper reads your copy again at the door. ‘The makers kept daylight in a jar,’ she says. ‘Against what sleeps below.’" teaches bane { }
   Entity stones: fact "Where the old stones are".
-  Rule way_told when delivered(party) and not knows(party, stones) says "{priest} draws the way on the letter with a burnt stick: the field path up from {homename}, then the old ride. Where the oaks give way to beeches, a slope goes up to the fallen stones." teaches stones { }
+  Rule way_told when delivered(party) and not knows(party, stones) says "{priest} draws the way on the letter with a burnt stick: the field path up from {homename}, the old ride, then the slope up to the fallen stones where the beeches start." teaches stones { }
 // The debt is paid from what lies with the barrow's dead under the stones. A life of the town knows the house the woods'
 // trade comes in at, and the way to it (OR-2036's walk of every origin); between, the woods' own aims lead, to the
 // shrine-keeper, who knows what is under the stones (RegionWoods).

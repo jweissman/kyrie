@@ -9,14 +9,14 @@ Module origin "A dead man's map" {
   Entity drovers_map: source "the dead man's map". Initially Assert reveals(drovers_map, named).
   Initially Assert at(drovers_map, approach). Initially Assert learnedFrom(party, drovers_map, named).
   Observe arrival at approach as fixture when true "{scene}".
-  Observe map at approach as feature when watch(clock) < 1 "The map is inside your shirt, where it has been since the night you won it. It is a square of greased hide with the hills drawn on it in soot. On it are {work} out in {where}, and a cross at its door. The drover you won it from laughed when he lost it. In the morning he was dead in the straw, and nobody in the inn would say of what.".
+  Observe map at approach as feature when watch(clock) < 1 "Inside your shirt is the map you won off a drover: greased hide, the hills drawn in soot, and a cross at the door of {work} out in {where}. He laughed when he lost it. In the morning he lay dead in the straw, and nobody at the inn would say of what.".
   // What the cross marks: under the door-stone, for one who looks, a dead man's hoard.
   Discovery cache_found "Under the stone at the door, where the map put its cross, the earth has been dug and filled again. A hand's depth down is a box wrapped in oilcloth." { Found by searching delving. }
   Item cache "the dead man's box" is jeweled_box at delving hidden until cache_found.
   Objective marked when not carries(party, cache) toward delving "The dead man's map marks {delving}, out in {where}, with a cross at its door. Search there.".
   // Found, it is seen through, and said: the cross on the map had given a box the catalog calls empty, with no word of
   // it and nothing for the finding (round 7, K 139-142).
-  Rule cache_opened when carries(party, cache) once says "Under the oilcloth the box is small and heavy, its lid crusted with stones that catch the light. It is empty but for a fold of paper with the drover's mark on it, and a name under it crossed through. Whoever buried it meant to come back for it. The stones on the lid are real enough to sell." { }
+  Rule cache_opened when carries(party, cache) once says "The box under the oilcloth is small and heavy, its lid crusted with stones. Inside is only a fold of paper: the drover's mark, and a name crossed through. The stones on the lid are real enough to sell." { }
 {then}  Milestone m_cache "found what the dead man's map marked" worth 100 when carries(party, cache).
   Goal carries(party, cache).
 }

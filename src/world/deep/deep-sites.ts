@@ -158,7 +158,7 @@ export class DeepSites {
       ...restful.flatMap(r => this.kyr('restful', { room: r.id }))];
     for (const c of content.filter(x => x.dwellers && !x.dwellers.elite && ['savage', 'territorial'].includes(x.dwellers.group.temperament))) {
       const id = c.dwellers!.id, level = layout.levels[c.room.level]!.id;
-      lines.push(...this.kyr('wanders', { id, level, says: this.q(`Something is coming along`
+      lines.push(...this.kyr('wanders', { id, level, says: this.q(`Coming along`
         + ` ${purpose.walks?.[0] ?? 'the passage'} toward you: ${c.dwellers!.group.label}.`) }));
     }
     return lines;

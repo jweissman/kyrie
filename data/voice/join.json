@@ -11,7 +11,7 @@
     { "id": "join.friend.1", "when": { "bond": "friend" }, "text": "'Then I'm coming,' [say|says] {actor}. 'Someone has to keep you out of trouble.'" },
     { "id": "join.friend.2", "when": { "bond": "friend" }, "text": "{Actor} laughs. 'I wondered how long you'd take to ask.'" },
     { "id": "join.hire.1", "when": { "bond": "hire" }, "text": "{Actor} counts the coin twice, puts it away, and shoulders {their} pack. 'Where are we going, then?'" },
-    { "id": "join.hire.2", "when": { "bond": "hire" }, "text": "{Actor} weighs the coin in one hand, then nods. 'For that, I'll go as far as you like. Within reason.'" },
+    { "id": "join.hire.2", "when": { "bond": "hire" }, "text": "{Actor} weighs the coin, and nods. 'For that, I'll go as far as you like.'" },
     { "id": "join.hire.proud", "when": { "bond": "hire", "manner": "proud" }, "text": "{Actor} takes the coin as if it were a little less than {they} [are|is] worth. 'You'll not regret it.'" },
     { "id": "join.hire.acerbic", "when": { "bond": "hire", "manner": "acerbic" }, "text": "'It's your money,' [say|says] {actor}, pocketing it. 'Try not to get me killed for it.'" },
     { "id": "join.fellow.1", "when": { "bond": "fellow" }, "text": "'I was going that way,' [say|says] {actor}. 'Better two on the road than one.'" },
