@@ -77,19 +77,17 @@ Module pellam "The Liberty of the Ice" {
   }
   Initially Assert state(swan_plank, across). Initially Assert state(hay_plank, across).
   Relation stairsPaid(group). Relation watermenSour(group). Relation stairsArgued(group).
-  Action shake_stairs(actor: group, site: place) "Shake on a penny a stair with the watermen" {
+  Action shake_stairs "Shake on a penny a stair with the watermen" at swan_lane {
     Grave "A hand shaken on the ice binds: the Court of the Ice will hold you to it, whatever was said.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, swan_lane)
-      and not shook(actor, stair_bargain) and not stairsPaid(actor) and not watermenSour(actor) and state(swan_plank, across).
+    Requires not shook(actor, stair_bargain) and not stairsPaid(actor) and not watermenSour(actor) and state(swan_plank, across).
     Time 1 minute.
     On success { Assert shook(actor, stair_bargain). Assert state(swan_plank, lifted). Assert state(hay_plank, lifted).
       Set owedStairs(actor) to 12. }
     Result "You put out your hand, and the waterman spits on his and shakes it, very hard, and lifts the plank. 'Twelve stairs,' he says. 'Twelve pennies. Pay at the bottom or pay at the Court, it's all one to us.' He grins. 'Mind the ninth. It's slippy.'".
   }
-  Action shake_hay(actor: group, site: place) "Shake on a penny a stair with the waterman at Hay Stairs" {
+  Action shake_hay "Shake on a penny a stair with the waterman at Hay Stairs" at hay_stairs {
     Grave "A hand shaken on the ice binds: the Court of the Ice will hold you to it, whatever was said.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hay_stairs)
-      and not shook(actor, stair_bargain) and not stairsPaid(actor) and not watermenSour(actor) and state(hay_plank, across).
+    Requires not shook(actor, stair_bargain) and not stairsPaid(actor) and not watermenSour(actor) and state(hay_plank, across).
     Time 1 minute.
     On success { Assert shook(actor, stair_bargain). Assert state(swan_plank, lifted). Assert state(hay_plank, lifted).
       Set owedStairs(actor) to 9. }
@@ -103,8 +101,8 @@ Module pellam "The Liberty of the Ice" {
       Assert handKept(stair_bargain). Assert state(swan_plank, lifted). Assert state(hay_plank, lifted). }
     Result "A penny a stair into the tin cup, one at a time, counted aloud by both watermen with great enjoyment. 'There,' says one. 'Now you're a freeman of the stairs. Up and down as you like, both banks, till the thaw.' It is, you suspect, the most money anyone has given them in a month.".
   }
-  Action push_stairs(actor: group, site: place) "Step over the plank and go down without paying" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, swan_lane) and state(swan_plank, across)
+  Action push_stairs "Step over the plank and go down without paying" at swan_lane {
+    Requires state(swan_plank, across)
       and not shook(actor, stair_bargain) and not watermenSour(actor).
     Time 1 minute.
     Resolve check(actor, brawn, dc_fair).
@@ -115,8 +113,8 @@ Module pellam "The Liberty of the Ice" {
   Rule stairs_owed at court when owedStairs(party) > 0 and hour(clock) >= 16 and firstDay() and at(party, court) and at(broom, court) and not stairsCase(party) says "The Court's waterman-clerk calls: 'Tredgold's men against a stranger, for a penny a stair, a hand shaken.' Everybody turns round to look at you. Justice Broom points her trumpet. 'Did you shake?' You did. 'Then pay,' she says, 'or tell me something I've not heard.'" {
     Assert stairsCase(party). }
   Relation stairsCase(group).
-  Action argue_stairs(actor: group, site: place) "Tell the Reeve that Swan Stairs is one stair, of twelve steps, and a penny a stair is a penny" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, court) and at(broom, court) and stairsCase(actor)
+  Action argue_stairs "Tell the Reeve that Swan Stairs is one stair, of twelve steps, and a penny a stair is a penny" at court {
+    Requires at(broom, court) and stairsCase(actor)
       and owedStairs(actor) > 1 and not stairsArgued(actor).
     Time 2 minutes.
     Resolve check(actor, persuasion, dc_fair).

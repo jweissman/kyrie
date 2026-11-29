@@ -9,14 +9,14 @@ Module calamy "A Parliament of Books" {
     Pleads "The Scholiasts scatter back into the thicket, muttering that they were only correcting you.".
   }
   Relation slippedGlosses(group).
-  Action slip_glosses(actor: group, site: place) "Go round the glosses the way a hunter goes round a wasps' nest" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gloss_wood) and capable(actor, woodcraft) and not slippedGlosses(actor).
+  Action slip_glosses "Go round the glosses the way a hunter goes round a wasps' nest" at gloss_wood {
+    Requires capable(actor, woodcraft) and not slippedGlosses(actor).
     Time 2.
     On success { Assert slippedGlosses(actor). Assert tolerates(scholiasts, actor). }
     Result "You watch the thicket for a while the way you would watch a wood: where the notes are thickest, where they move, which way they all face. Then you go round, slowly, downwind of the ink, and the Scholiasts mutter and do not come.".
   }
-  Action cite_glosses(actor: group, site: place) "Answer the Scholiasts' SIC with a citation, chapter and verse" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gloss_wood) and craft(actor, craft_learning) and not slippedGlosses(actor).
+  Action cite_glosses "Answer the Scholiasts' SIC with a citation, chapter and verse" at gloss_wood {
+    Requires craft(actor, craft_learning) and not slippedGlosses(actor).
     Time 1.
     On success { Assert slippedGlosses(actor). Assert tolerates(scholiasts, actor). }
     Result "SIC, mutter the Scholiasts, crowding out of the thicket. You answer them as one answers a gloss: with the authority, the edition, the page and the line, and a counter-gloss of your own on their reading of it. The swarm stops. It confers in a rustle of tiny handwriting. Then it parts for you, muttering vid. and cf. and, grudgingly, recte.".

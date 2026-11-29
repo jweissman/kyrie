@@ -23,9 +23,8 @@ Module tallow "Tallow Deep" {
     Says "Rill stops. 'Tavi? I saw your face on the field.' Tavi lifts the sleeve of her coat. 'I left the old one behind when I came away. Rill, they told me you had not come out.' They stand close without quite touching. 'Do you remember Mother's sword?' Tavi says. 'How it shone when the shadows came near?'".
     On discuss { Assert lcKinMet(actor). }
   }
-  Action lc_ask_tavi(actor: group, site: place) "Ask Tavi not to buy food for the road guard" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tally_room)
-      and at(lc_factor, site) and able(lc_factor) and travelsWith(lc_gnoll_guide, actor)
+  Action lc_ask_tavi "Ask Tavi not to buy food for the road guard" at tally_room {
+    Requires at(lc_factor, site) and able(lc_factor) and travelsWith(lc_gnoll_guide, actor)
       and joinedAs(?rill, lc_gnoll_guide) and awake(?rill) and lcKinMet(actor)
       and lcFactorWaiting(actor) and not lcFactorBought(actor) and not lcFactorRefused(actor)
       and not lcTruce(actor) and watch(clock) < lcFactorDecisionDue(actor).
@@ -60,9 +59,8 @@ Module tallow "Tallow Deep" {
     Says "'Two coins to try,' Cador says. 'I draw a stone and replace it. Half are marked high, half low. Call two correctly before you miss two, and I keep my food out of his hands. Miss twice and I sell it to him, unless you pay my usual price. My buyer will not wait past the hour.'".
     On discuss { Assert knows(actor, lc_cador_game_rules). }
   }
-  Action lc_cador_play(actor: group, site: place) "Pay two coin to play Cador's stones" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tally_room)
-      and at(joss, site) and able(joss) and at(lc_factor, site) and able(lc_factor)
+  Action lc_cador_play "Pay two coin to play Cador's stones" at tally_room {
+    Requires at(joss, site) and able(joss) and at(lc_factor, site) and able(lc_factor)
       and lcFactorWaiting(actor) and not lcFactorBought(actor) and not lcCadorExclusive(actor)
       and not lcTruce(actor) and not lcCadorGameTried(actor) and knows(actor, lc_cador_game_rules)
       and watch(clock) < lcFactorDecisionDue(actor) and quantity(actor, gold) >= 2.
@@ -73,18 +71,16 @@ Module tallow "Tallow Deep" {
     }
     Result "Cador takes the coins and shakes the stones in a covered bowl.".
   }
-  Action lc_cador_low(actor: group, site: place) "Call the next stone low" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tally_room)
-      and at(joss, site) and able(joss) and at(lc_factor, site) and able(lc_factor)
+  Action lc_cador_low "Call the next stone low" at tally_room {
+    Requires at(joss, site) and able(joss) and at(lc_factor, site) and able(lc_factor)
       and lcFactorWaiting(actor) and lcCadorGame(actor) and not lcCadorGuess(actor)
       and not lcTruce(actor) and watch(clock) < lcFactorDecisionDue(actor).
     Time 10 minutes.
     On success { Retract lcCadorHigh(actor). Assert lcCadorGuess(actor). }
     Result "You call low. Cador draws a stone.".
   }
-  Action lc_cador_high(actor: group, site: place) "Call the next stone high" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tally_room)
-      and at(joss, site) and able(joss) and at(lc_factor, site) and able(lc_factor)
+  Action lc_cador_high "Call the next stone high" at tally_room {
+    Requires at(joss, site) and able(joss) and at(lc_factor, site) and able(lc_factor)
       and lcFactorWaiting(actor) and lcCadorGame(actor) and not lcCadorGuess(actor)
       and not lcTruce(actor) and watch(clock) < lcFactorDecisionDue(actor).
     Time 10 minutes.
@@ -119,9 +115,8 @@ Module tallow "Tallow Deep" {
   }
   Observe lc_cador_game_score at tally_room when lcCadorGame(party)
     "Cador's stones: {lcCadorRight(party)} correct calls and {lcCadorWrong(party)} missed.".
-  Action lc_cador_exclusive(actor: group, site: place) "Pay Cador four coin to refuse the Ferryman's order" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tally_room)
-      and at(joss, site) and able(joss) and knows(actor, lc_cador_bargain) and not lcFactorBought(actor)
+  Action lc_cador_exclusive "Pay Cador four coin to refuse the Ferryman's order" at tally_room {
+    Requires at(joss, site) and able(joss) and knows(actor, lc_cador_bargain) and not lcFactorBought(actor)
       and not lcCadorExclusive(actor) and not lcTruce(actor) and quantity(actor, gold) >= 4
       and (not lcFactorWaiting(actor) or watch(clock) < lcFactorDecisionDue(actor)).
     Time 10 minutes.

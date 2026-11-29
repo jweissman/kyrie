@@ -50,8 +50,8 @@ Module factors "The factor who buys old bronze" {
     Result "The big one looks at your hands for a ledger, and finds a plausible one. 'Count quietly,' he says.".
     Otherwise "'Funny,' says the big one. 'She counts it herself.' He does not hurry. He has all day to be unconvinced, and the others have put down what they were carrying.".
   }
-  Action search_cellar(actor: group, site: place) "Look through the cellar for the lot's waybill" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cellar) and not holding(actor, ring_waybill) and not cellLooked(actor) and (tolerates(cell, actor) or routed(cell) or dead(cell)).
+  Action search_cellar "Look through the cellar for the lot's waybill" at cellar {
+    Requires not holding(actor, ring_waybill) and not cellLooked(actor) and (tolerates(cell, actor) or routed(cell) or dead(cell)).
     Time 6.
     On success { Give waybill to actor. Assert cellLooked(actor). Assert seenSearch(cell). }
     Result "On the trestle, under the scale, is the waybill: twelve teeth of green bronze, a hundredweight of weir-metal, fifty pounds of 'old fittings', every line carried over to 'the book, up'. The last column is a consignee, and it is not a name but an initial, R., and a place: the bonded store at Tolleth.".

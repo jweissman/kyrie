@@ -122,22 +122,22 @@ Module muster "The Long Muster's Road" {
   }
   Rule giant_at_ease when tolerates(giant, party) and state(giant, astride) { Assert state(giant, at_ease). Retract warned(giant, party). }
   Relation giantPaid(group).
-  Action pay_iron(actor: group, site: place) "Give the giant a crowbar for his toll" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, roadhouse) and at(giant, roadhouse) and able(giant)
+  Action pay_iron "Give the giant a crowbar for his toll" at roadhouse {
+    Requires at(giant, roadhouse) and able(giant)
       and holding(actor, crowbar) and not tolerates(giant, actor).
     Time 0.
     On success { Spend crowbar from actor. Assert tolerates(giant, actor). Retract warned(giant, actor). Assert giantPaid(actor). }
     Result "The giant turns the bar over, bends it in the middle, bends it back, and puts it on the hearth with the rest. 'Iron,' he says. 'Good.' He sits down on the far side of the fire.".
   }
-  Action pay_spikes(actor: group, site: place) "Give the giant a bag of iron spikes for his toll" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, roadhouse) and at(giant, roadhouse) and able(giant)
+  Action pay_spikes "Give the giant a bag of iron spikes for his toll" at roadhouse {
+    Requires at(giant, roadhouse) and able(giant)
       and holding(actor, iron_spikes) and not tolerates(giant, actor).
     Time 0.
     On success { Spend iron_spikes from actor. Assert tolerates(giant, actor). Retract warned(giant, actor). Assert giantPaid(actor). }
     Result "The giant counts the spikes in his palm, lips moving, up to forty, and then loses count and gives up and lets you by.".
   }
-  Action tell_giant(actor: group, site: place) "Tell the giant a story for his toll" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, roadhouse) and at(giant, roadhouse) and able(giant) and not tolerates(giant, actor) and not storyFailed(actor).
+  Action tell_giant "Tell the giant a story for his toll" at roadhouse {
+    Requires at(giant, roadhouse) and able(giant) and not tolerates(giant, actor) and not storyFailed(actor).
     Time 0.
     Resolve check(actor, performance, dc_hard).
     On success { Assert tolerates(giant, actor). Retract warned(giant, actor). Assert giantPaid(actor). }

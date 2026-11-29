@@ -76,14 +76,14 @@ Module sallowfield "Three Nights at Sallowfield" {
     On success { Assert abandoned(p). }
     Result "The word goes along the line to {p}, and the line comes back with its dead and its wounded and its tools, and without its pride. Behind them the post is a place where the enemy will be.".
   }
-  Action burn_the_bridge_behind(actor: group, site: place) "Fire the bridge behind the men on it, with the pitch" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bridge) and holding(actor, lamp_oil) and overrun1(bridge) and not bridgeCut(party) and not bridgeBurned(party) and w2planned(party) and watch(clock) < assaultAt(wyre) + 12.
+  Action burn_the_bridge_behind "Fire the bridge behind the men on it, with the pitch" at bridge {
+    Requires holding(actor, lamp_oil) and overrun1(bridge) and not bridgeCut(party) and not bridgeBurned(party) and w2planned(party) and watch(clock) < assaultAt(wyre) + 12.
     Time 0.
     On success { Spend lamp_oil from actor. Assert bridgeBurned(party). Decrease thrust2(nave) by 5 or to nothing. }
     Result "The pitch goes on the planking and the lamp after it. The men on the near arch see it go up, and the men on the far side see it too, and nobody comes over the packhorse bridge for the rest of the night. Some of the men on it are not going to come back from it either.".
   }
-  Action light_the_causeway(actor: group, site: place) "Light the lantern on the reed causeway, and walk it into the marsh" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, reed_marsh) and w2planned(party) and not lured(party) and watch(clock) < assaultAt(wyre) + 12.
+  Action light_the_causeway "Light the lantern on the reed causeway, and walk it into the marsh" at reed_marsh {
+    Requires w2planned(party) and not lured(party) and watch(clock) < assaultAt(wyre) + 12.
     Time 0.
     On success { Assert lured(party). Decrease thrust2(ford_stones) by 5 or to nothing. Decrease thrust2(mill_yard) by 4 or to nothing. }
     Result "A lantern on a pole, going away along a track that is not a track. A horseman at the edge of the meadow sees it and shouts. Then a dozen of them are following it, and the first of the horses goes in to the girth.".
@@ -233,8 +233,8 @@ Module sallowfield "Three Nights at Sallowfield" {
   Observe wyre_right_nave within vale when dawned(party) and planned(party) and thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and overrun(nave) "Wyre guessed the chapel, and it went.".
   Observe wyre_wrong_nave within vale when dawned(party) and planned(party) and thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and not overrun(nave) "Wyre put his weight on the chapel and it stood.".
 
-  Action draw_on_the_raiders(actor: group, site: place) "Draw on the four with the sacks" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lower_farm) and at(raiders, site) and able(raiders) and not companyBroken(party) and not raidersBeaten(party) and not farmBurned(party).
+  Action draw_on_the_raiders "Draw on the four with the sacks" at lower_farm {
+    Requires at(raiders, site) and able(raiders) and not companyBroken(party) and not raidersBeaten(party) and not farmBurned(party).
     Time 0.
     Resolve check(actor, brawn, dc_hard).
     On success { Slay raiders. Assert raidersBeaten(party). Assert greenhalghSaved(party). }

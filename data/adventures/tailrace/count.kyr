@@ -28,8 +28,8 @@ Module tailrace "The Calf in the Tail-Race" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The grey slate gives the deserters a reason to clear the sill. They will not take a name already entered.".
   }
-  Action trl_local_way(actor: group, site: place) "Offer Mabet’s herring at the wheel-sill" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(trl_counting_party, road)
+  Action trl_local_way "Offer Mabet’s herring at the wheel-sill" at road {
+    Requires at(trl_counting_party, road)
       and not trlDangerSettled(actor) and holding(actor, tr_herring).
     Time 5 minutes.
     On success { Spend tr_herring from actor. Assert trlDangerSettled(actor). Retract at(trl_counting_party, road). }

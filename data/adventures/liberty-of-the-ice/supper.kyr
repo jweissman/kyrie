@@ -24,8 +24,8 @@ Module pellam "The Liberty of the Ice" {
     says "'I must be frank with you,' says Master Harker, which he has never been with anyone. 'Quarle's business has tied up my coin. But I am rich in hands. I have twenty indentures in the bondhouse, landed at the Landing, good in any court; the Squire might take them against the flock, and Hawsfold have shepherds for a year.'" {
     Assert indenturesOffered(party). }
   // He shows a buyer his stock, after supper: he is proud of it.
-  Action see_stock(actor: group, site: place) "Ask Master Harker to show you his hired, as a man who may buy" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, harker_parlour) and at(harker, harker_parlour) and squireBelieved(harker) and indenturesOffered(actor)
+  Action see_stock "Ask Master Harker to show you his hired, as a man who may buy" at harker_parlour {
+    Requires at(harker, harker_parlour) and squireBelieved(harker) and indenturesOffered(actor)
       and not stockShown(actor) and hour(clock) >= 19 and hour(clock) < 22.
     Time 3.
     On success { Assert stockShown(actor). Assert showingStock(harker). Assert at(actor, bond_floor). Assert at(harker, bond_floor). Assert state(bond_lock, open). }
@@ -78,8 +78,8 @@ Module pellam "The Liberty of the Ice" {
   Initially Assert state(bar_watch, clear).
   Rule bar_watch_on when at(bar_man, north_bar) and state(bar_watch, clear) { Assert state(bar_watch, watched). }
   Rule bar_watch_off when not at(bar_man, north_bar) and state(bar_watch, watched) { Assert state(bar_watch, clear). }
-  Action slip_bar(actor: group, site: place) "Go out by the North Bar on the far side of a hay-sledge, where Harker's man is not looking" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, north_bar) and at(bar_man, north_bar) and flockShook(actor) and not barSlipped(actor) and not barTried(actor) and not dark().
+  Action slip_bar "Go out by the North Bar on the far side of a hay-sledge, where Harker's man is not looking" at north_bar {
+    Requires at(bar_man, north_bar) and flockShook(actor) and not barSlipped(actor) and not barTried(actor) and not dark().
     Time 3.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert barSlipped(actor). Assert at(actor, north_road). }
@@ -87,8 +87,8 @@ Module pellam "The Liberty of the Ice" {
     Result "A hay-sledge goes out through the North Bar with a farmer walking at its horse's head, and you walk on the far side of it, close, matching its pace, and at the Bar Harker's man is looking at the farmer, and then you are on the North Road in the snow, and nobody calls after you.".
     Otherwise "You walk out beside a hay-sledge, and at the Bar the horse shies, and Harker's man looks round, and sees you, and grins. 'Squire,' he says. Not today.".
   }
-  Action lie_bar(actor: group, site: place) "Tell Harker's man the Squire is only going up to the first farm, to send word to Hawsfold about the shearing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, north_bar) and at(bar_man, north_bar) and flockShook(actor) and not barSlipped(actor) and not barLied(actor).
+  Action lie_bar "Tell Harker's man the Squire is only going up to the first farm, to send word to Hawsfold about the shearing" at north_bar {
+    Requires at(bar_man, north_bar) and flockShook(actor) and not barSlipped(actor) and not barLied(actor).
     Time 2 minutes.
     Resolve check(actor, deception, dc_hard).
     On success { Assert barSlipped(actor). Assert at(actor, north_road). }

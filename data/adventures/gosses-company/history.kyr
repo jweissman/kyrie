@@ -61,9 +61,9 @@ Module pentrice "Gosse's Company" {
   Observe stage_stone at under_stage when true "At the back of the cellarage, set into the earth floor and older than every timber over it, a curved block of white stone shows, with letters cut along its edge, worn shallow: the top step of a much older theatre, whose seats go on down into the dark under the yard.".
   Discovery stone_read "Cut on the Aenean step under the Wheel's stage: WHO SPEAKS HERE IN THE MASK IS NOT ANSWERED FOR. The liberty of the Soke is a rule of the old stage, older than the City and its Book.".
   Relation triedStone(group).
-  Action read_stone(actor: group, site: place) "Puzzle out the letters on the old stone step" {
+  Action read_stone "Puzzle out the letters on the old stone step" at under_stage {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, under_stage) and not knows(actor, stone_read) and not triedStone(actor).
+    Requires not knows(actor, stone_read) and not triedStone(actor).
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, stone_read). }
     On failure { Assert triedStone(actor). }

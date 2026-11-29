@@ -27,8 +27,8 @@ Module lowwater "Low Water" {
   }
 
   // The Finding, given item by item.
-  Action begin_finding(actor: group, site: place) "Rise and give your Finding to the Council" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moot_hall) and hearingOpen(ammerlin) and not begun(actor).
+  Action begin_finding "Rise and give your Finding to the Council" at moot_hall {
+    Requires hearingOpen(ammerlin) and not begun(actor).
     Time 1.
     On success { Assert begun(actor). }
     Result "You rise. The hall goes quiet in the way of a hall that has been waiting to go quiet. Registrar Fenn says, 'The Independent Assessor, for the Office of Measures, on the matter of the Mere,' and sits.".

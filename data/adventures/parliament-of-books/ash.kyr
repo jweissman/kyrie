@@ -58,9 +58,9 @@ Module calamy "A Parliament of Books" {
     On success { Assert ashReleased(cinders). Retract at(cinders, cinderfield). Retract at(pickets, char_edge). Retract at(pickets, foxing_edge). }
     Result "You open the register and begin, aloud, as she read them at the brazier: the title, the date, the hour. A Book of Hours of the Pellow family. A ready-reckoner. Moore's Calamy Almanack. Moore's Calamy Almanack. Moore's Calamy Almanack. At each name something in the ranks stops whispering. Somewhere past the hundredth you understand that nobody has said these names since the fire; that a burned book is a book nobody will ever read again, and that a name read aloud is a reading. The ranks thin. Shapes lie down in the ash and are only ash, and some do not lie down but go up, very straight, as if carrying something, the way the year-book went. When you read the last name the field is empty and grey and quiet, and the red glow at the end of it has gone small.".
   }
-  Action rhule_names(actor: group, site: place) "Ask Hester Rhule to say the names of the burned, as she said them at the brazier" {
+  Action rhule_names "Ask Hester Rhule to say the names of the burned, as she said them at the brazier" at cinderfield {
     Grave "She will say every one; it will take the rest of the day.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cinderfield) and travelsWith(rhule, actor) and not ashReleased(cinders).
+    Requires travelsWith(rhule, actor) and not ashReleased(cinders).
     Time 18.
     On success { Assert ashReleased(cinders). Assert rhuleNamed(rhule). Retract at(cinders, cinderfield). Retract at(pickets, char_edge). Retract at(pickets, foxing_edge). Increase doubt(rhule) by 2. }
     Result "Hester Rhule stands in front of the ranks with her hands empty and says them, without the register, every one: she has never forgotten a title she burned. The title, the date, the hour, in the clear voice she uses at the brazier, as at a funeral; and the ranks go down, and some go up. Near the end her voice goes, and comes back. The last name she says is not in any register. It is a book of hours, of Needle Street, and the date is the night she was fourteen.".
@@ -101,9 +101,9 @@ Module calamy "A Parliament of Books" {
     Says "The grey hand stops. 'She kept it?' For the first time the voice is not quite reasonable. 'She reads them. Every night. I know; I feel it: hers is the only light I have.' It writes, slowly, and crosses it out. 'Then she understands. Bring her. She is the only reader I have ever had.'".
   }
   // Ended by being read whole: every cut, with its reason, aloud, until the list is a history.
-  Action read_index(actor: group, site: place) "Read the Index aloud, whole, every cut and every reason, until it is a history and not a list" {
+  Action read_index "Read the Index aloud, whole, every cut and every reason, until it is a history and not a list" at hearth {
     Grave "It is long; it will take the night.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hearth) and not indexEnded(index) and knows(actor, index_known)
+    Requires not indexEnded(index) and knows(actor, index_known)
       and (tolerates(penknife, actor) or dead(penknife) or routed(penknife))
       and (craft(actor, craft_learning) or travelsWith(rhule, actor) or carries(actor, burning_register) or knows(actor, index_entry)).
     Time 24.
@@ -111,9 +111,9 @@ Module calamy "A Parliament of Books" {
     Result "You read it from the first entry, 1131, Orme, cut for impiety, to the last, which is still wet: every title, every chapter, every reason, aloud, and you do not skip the reasons. It is a long night. Somewhere in the middle the Index stops writing. Somewhere past three in the morning, by a clock that is not here, you notice that it has stopped being a list of things to be done and become a list of things that were done, by a frightened man, for forty years, some of them right. When you read the last line the furnace door swings shut by itself. The book on the lectern is only a book: a history of the Imprimatur of Calamy, rather dull, with an index. A dry voice comes down from very far off, from the Reading Room: 'Entered.'".
   }
   // Ended by force: past the knife, into its own fire.
-  Action burn_index(actor: group, site: place) "Throw the Index into its own furnace" {
+  Action burn_index "Throw the Index into its own furnace" at hearth {
     Grave "It cannot be undone, and nobody will ever read what was in it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hearth) and not indexEnded(index) and (dead(penknife) or routed(penknife)).
+    Requires not indexEnded(index) and (dead(penknife) or routed(penknife)).
     Time 1.
     On success { Assert indexEnded(index). Assert indexBurned(index). }
     Result "It is heavy, and the iron of its binding is warm. It does not plead. As it goes into the red it says, quite calmly, 'Without its leave,' and then the furnace door slams, and the glow goes out, and there is nothing in the hollow but ash. You will never know what else was on the list.".
@@ -173,26 +173,26 @@ Module calamy "A Parliament of Books" {
     says "Before the first reading can be put, the light in the chamber goes grey. Up the gangway from the Fore-edge, in step, come the burned: rank after rank of grey shapes the size of books, whispering, and they stop at the edge of the Roll and stand there; and between them, carried on its charred lectern by nothing, comes a black book bound in iron. 'Robert Pardoe,' it says, 'for the burned of Calamy, who were never asked. Three hundred years of them. I claim a seat.' The floor is silent. The Housebook has drawn her door shut. Then the Roll says, heavily: 'The chair cannot find that the burned were ever discharged from the Colophon. The claim is in order.' A seat of ash rises out of the Roll at the end of the row." {
     Assert petitioned(index). Assert voter(index). Assert at(index, chamber). Assert sits(index). Increase seated(chamber) by 1. }
   Observe ash_gangway at chamber when petitioned(index) and sits(index) "The burned stand in the gangway in their ranks, whispering, and on the seat of ash the Index lies open, writing.".
-  Action hold_taper(actor: group, site: place) "Carry the Lamp's flame down the gangway, among the burned" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and sits(index) and carries(actor, lamp_taper) and not ashAnswered(index).
+  Action hold_taper "Carry the Lamp's flame down the gangway, among the burned" at chamber {
+    Requires sits(index) and carries(actor, lamp_taper) and not ashAnswered(index).
     Time 1.
     On success { Assert ashAnswered(index). }
     Result "You walk down the gangway with the taper held up, and the burned lean away from it the way paper leans from a candle, rank by rank, back and back, down the gangway and out of the chamber, until the Index is sitting on its seat of ash alone. 'A seat,' says the Roll, 'is held by a member and those it speaks for.' The Index says nothing. Its seat crumbles under it, and its lectern carries it back down the gangway after its ranks.".
   }
-  Action name_burned_chamber(actor: group, site: place) "Read the burned their names, there in the gangway, from Hester Rhule's register" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and sits(index) and carries(actor, burning_register) and not mutated(burning_register) and not ashAnswered(index).
+  Action name_burned_chamber "Read the burned their names, there in the gangway, from Hester Rhule's register" at chamber {
+    Requires sits(index) and carries(actor, burning_register) and not mutated(burning_register) and not ashAnswered(index).
     Time 12.
     On success { Assert ashAnswered(index). Assert ashReleased(cinders). Retract at(cinders, cinderfield). Retract at(pickets, char_edge). Retract at(pickets, foxing_edge). }
     Result "You stand at the head of the gangway and read: the title, the date, the hour. At each name something in the ranks stops whispering, and lies down, or goes up. The members watch. The Primer, quietly, says the names after you. By the time you reach the end of the register the gangway is empty, and the Index is on its seat of ash with no one behind it, and the seat crumbles.".
   }
-  Action rhule_names_chamber(actor: group, site: place) "Ask Hester Rhule to answer the Index, there in the chamber" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and sits(index) and travelsWith(rhule, actor) and not ashAnswered(index).
+  Action rhule_names_chamber "Ask Hester Rhule to answer the Index, there in the chamber" at chamber {
+    Requires sits(index) and travelsWith(rhule, actor) and not ashAnswered(index).
     Time 12.
     On success { Assert ashAnswered(index). Assert ashReleased(cinders). Assert rhuleNamed(rhule). Retract at(cinders, cinderfield). Retract at(pickets, char_edge). Retract at(pickets, foxing_edge). Increase doubt(rhule) by 2. }
     Result "Hester Rhule walks down the gangway to the seat of ash and stands in front of the Index. 'You do not speak for them,' she says. 'You never asked them either.' And she turns her back on it and says the names to the ranks, every one, as she said them at the brazier, without a book. They go. When she has finished the Index is alone, and its seat goes to ash under it.".
   }
-  Action drive_ash(actor: group, site: place) "Drive the burned out of the gangway, as a soldier clears a street" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and sits(index) and craft(actor, craft_arms) and not ashAnswered(index).
+  Action drive_ash "Drive the burned out of the gangway, as a soldier clears a street" at chamber {
+    Requires sits(index) and craft(actor, craft_arms) and not ashAnswered(index).
     Time 2.
     On success { Assert ashAnswered(index). }
     Result "You go down the gangway as you would go down a street that has made up its mind, shoulder first, not fast, not stopping, and the burned give way in front of you, because they were drilled and not taught, and nobody ever drilled them for someone who would not stop. The ranks break and go back down to the Fore-edge. The Index sits on its seat of ash alone, and the seat will not hold it.".

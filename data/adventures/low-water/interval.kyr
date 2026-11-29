@@ -42,9 +42,8 @@ Module lowwater "Low Water" {
   Event cup_orr near orr when keeps(orr, ?c) and itemKind(?c, still_cup) "Cantor Orr holds the cup to her ear for a long time. Then she sets it down on the clavichord, very carefully, where she can see it while she plays. 'It's in tune,' she says. 'Of course it is.'" then { Assert orrHasCup(orr). }
   Relation orrHasCup(group).
   Relation stayed(group).
-  Action stay_interval(actor: group, site: place) "Stay in the Bowl in the water" {
+  Action stay_interval "Stay in the Bowl in the water" at far_bowl {
     Description "Do not go back through the round door.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, far_bowl).
     Time 6.
     On success { Assert stayed(actor). }
     Result "You sit down on the step of the water-Ward, where the boats are afloat, and wait to see who comes.".

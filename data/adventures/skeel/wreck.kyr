@@ -26,9 +26,9 @@ Module skeel "Fair Weather" {
   // Salvage: a stranger can work on the wreck at low water for a day's share, as anybody in Skeel does.
   Measure workedDay(group). Initially Set workedDay(party) to 0.
   Relation salvaged(group).
-  Action work_wreck(actor: group, site: place) "Work on the wreck for a stranger's share" {
+  Action work_wreck "Work on the wreck for a stranger's share" at scarth {
     Description "Passing casks up out of the hold, and bales, and whatever else is still in her. Four coin, paid at the Wreck-House.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, scarth) and lowWater() and salvaging()
+    Requires lowWater() and salvaging()
       and not turning() and workedDay(actor) != dayN(reach).
     Time 6.
     Resolve check(actor, brawn, dc_easy).

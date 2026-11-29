@@ -85,9 +85,9 @@ Module dorothea "The Dorothea" {
     On success { Assert booked(actor). Assert workedPassage(actor). }
     Result "You carry casks for an hour and a half, and the quay learns your name. Bascom says nothing, which from her is warmth. Her mate, a long man called Rune who has been watching from the rail, says you've a good back, for a landsman, and goes below.".
   }
-  Action slip_aboard(actor: group, site: place) "Slip aboard unseen among the casks" {
+  Action slip_aboard "Slip aboard unseen among the casks" at quay {
     Description "The tide is near. The gangway is not watched all the time.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, quay) and not booked(actor) and capable(actor, stealth).
+    Requires not booked(actor) and capable(actor, stealth).
     Time 2.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert booked(actor). Assert stowedAway(actor). }

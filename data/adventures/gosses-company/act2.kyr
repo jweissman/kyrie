@@ -80,8 +80,8 @@ Module pentrice "Gosse's Company" {
   Kind handbell_kind "Brother Ambros's hand-bell" is gear described "A small bronze bell with a worn leather grip, the note of which goes into the chest.".
 
   // 3. The roof: what the new rail hides.
-  Action search_rail(actor: group, site: place) "Look at the new rail, the old wall and the place the Duke stood" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_roof) and not gloveFound(actor).
+  Action search_rail "Look at the new rail, the old wall and the place the Duke stood" at lamp_roof {
+    Requires not gloveFound(actor).
     Time 10.
     Resolve check(actor, insight, dc_fair).
     On success { Assert gloveFound(actor). Give glove_kind to actor. Assert knows(actor, glove_known). }
@@ -138,8 +138,8 @@ Module pentrice "Gosse's Company" {
     On success { Assert tarnByGhost(rierdan). Assert tarnExposed(rierdan). Assert ghostBound(rierdan). Assert at(duke_ghost, site). }
     Result "You ring it at the Marshal, in front of everyone, and say it: Aldous Orvane, from the Lamp roof, at midnight, by a man's hand. The Duke goes past you, not through you, and across the floor to the Marshal. Nobody sees what he does. The Marshal sits still, and then not at all.".
   }
-  Action ring_midnight(actor: group, site: place) "Ring the great bell three times, at midnight, to send him up" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bell_nave) and nightOn(rierdan) and bellLeave(actor) and hour(clock) >= 0 and hour(clock) < 2.
+  Action ring_midnight "Ring the great bell three times, at midnight, to send him up" at bell_nave {
+    Requires nightOn(rierdan) and bellLeave(actor) and hour(clock) >= 0 and hour(clock) < 2.
     Time 0.
     On success { Assert ghostBound(rierdan). Assert ghostSatisfied(rierdan). Assert at(duke_ghost, lamp_roof). }
     Result "You put your weight on the rope. The bell goes out over the whole city, once, twice, three times. Somewhere on a roof an old man puts on his cap. The cold goes up the Tower of Lamps like smoke, and the iron baskets flare, all at once, and burn down to embers.".
@@ -188,14 +188,14 @@ Module pentrice "Gosse's Company" {
   Rule guard_lapses when flyGuard(rierdan) and nightOn(rierdan) and not at(party, rot_flies) { Retract flyGuard(rierdan). }
   Rule tarn_strikes_unseen when nightOn(rierdan) and playDone(rierdan) and (modePoint(rierdan) or modeVague(rierdan)) and not tarnByArrest(rierdan) and not lotharWounded(rierdan) and not decoyBox(rierdan) and not tarnFallen(rierdan) and not ghostBound(rierdan) and (hour(clock) >= 22 or hour(clock) < 5) and not at(party, rot_wings) and not at(party, rot_flies) {
     Assert lotharWounded(rierdan). Assert tarnByFall(rierdan). }
-  Action guard_flies(actor: group, site: place) "Take up Pudding's place in the fly-loft with a sandbag and a cold stare" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rot_flies) and nightOn(rierdan) and not flyGuard(rierdan).
+  Action guard_flies "Take up Pudding's place in the fly-loft with a sandbag and a cold stare" at rot_flies {
+    Requires nightOn(rierdan) and not flyGuard(rierdan).
     Time 0.
     On success { Assert flyGuard(rierdan). }
     Result "You settle behind the cloud with the sandbag across your knees. Anyone coming up that ladder will find you in the way.".
   }
-  Action decoy_the_prince(actor: group, site: place) "Put Kit in the Prince's cloak in the royal chair, and the Prince in the pit" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rot_box) and nightOn(rierdan) and not decoyBox(rierdan) and (kitProved(actor) or kitTaken(actor) or following(kit, actor) or at(kit, rot_wings)).
+  Action decoy_the_prince "Put Kit in the Prince's cloak in the royal chair, and the Prince in the pit" at rot_box {
+    Requires nightOn(rierdan) and not decoyBox(rierdan) and (kitProved(actor) or kitTaken(actor) or following(kit, actor) or at(kit, rot_wings)).
     Time 0.
     On success { Assert decoyBox(rierdan). }
     Result "Kit goes into the Prince's black cloak with a great deal of dignity and a hat pulled down. In the half-light of the box he is exactly a Prince of nineteen who has not slept. Lothar looks at him and says: 'Is that how I stand?' and is moved to the pit, to the left, behind a pillar, where a bolt cannot get him.".

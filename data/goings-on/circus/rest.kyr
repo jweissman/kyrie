@@ -142,25 +142,25 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "Hench looks at you over his pins. 'For a raven,' he says. 'Naturally. Everything I sew in this circus is for an animal.' He tips a saucerful into a twist of paper: silver, gold, and one green, which he looks at a moment. 'The green is from the Margravine's ball gown. Give it to him last. He should have one good thing.'".
     On discuss { Assert spangles(actor). }
   }
-  Action call_tom(actor: group, site: place) "Cup your hands and call Old Tom down in Jabez's voice: 'Tom! Supper!'" {
+  Action call_tom "Cup your hands and call Old Tom down in Jabez's voice: 'Tom! Supper!'" at rest_gate {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rest_gate) and knows(actor, tom_call) and knows(actor, seal_seen) and at(seal_ring, gate_tower) and echoLearned(actor).
+    Requires knows(actor, tom_call) and knows(actor, seal_seen) and at(seal_ring, gate_tower) and echoLearned(actor).
     Resolve check(actor, performance, dc_easy).
     On success { Give seal_ring to actor. }
     Result "You cup your hands and call, high and thin, the way Jabez calls, and it is Jabez's voice that comes out, near enough to fool a raven of eighty-one. Old Tom comes down off the gatehouse in a long black slant and lands on your shoulder, and puts into your ear, as a present, the thing he likes best in the world, which is a heavy gold ring. Then he waits for supper. You owe him supper.".
     Otherwise "You call, and it is your voice, not Jabez's, and on the gatehouse top Old Tom says, in your voice, exactly, 'Tom! Supper!' and laughs at you.".
   }
-  Action climb_tower(actor: group, site: place) "Climb the broken gatehouse stair to the raven's hoard" {
+  Action climb_tower "Climb the broken gatehouse stair to the raven's hoard" at rest_gate {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rest_gate) and not at(actor, gate_tower) and not capable(actor, climbing).
+    Requires not at(actor, gate_tower) and not capable(actor, climbing).
     Resolve check(actor, climbing, dc_hard).
     On success { Assert at(actor, gate_tower). }
     Result "You go up what is left of the gatehouse stair by its broken edges, with the wind in your ears and three hundred years of rook-droppings under your hands, and come out at the top among the sky.".
     Otherwise "Halfway up the broken stair a step goes from under your foot and you come down in a slither of stone and rook-nest, bruised, with Old Tom laughing above you.".
   }
-  Action climb_down_tower(actor: group, site: place) "Climb back down the broken gatehouse stair" {
+  Action climb_down_tower "Climb back down the broken gatehouse stair" at gate_tower {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_tower) and not capable(actor, climbing).
+    Requires not capable(actor, climbing).
     On success { Assert at(actor, rest_gate). }
     Result "You come down the broken stair the slow way, facing the wall, a hand and a foot at a time, with Old Tom leaning over the parapet above you making remarks in three voices.".
   }
@@ -182,9 +182,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic billie_salamanders with billie "Ask Billie what she makes of the salamanders" when knows(actor, salamander_ways) once {
     Says "Billie has been to look. 'They belong in that glass-house,' she says. 'It's the only place in the country hot enough for them, and it's falling down. Mend the glass and they'll be there in a hundred years.' She is quiet. 'Take one on the road and you'll want a brazier going under it day and night, in an iron cage, and somebody awake to feed it coal. Let it go cold in a straw tent and you'll have no tent.' She looks at you. 'I'd mend the glass. But I'm not the one wanting a show.'".
   }
-  Action glaze_warm(actor: group, site: place) "Pay a glazier from {town_b} to mend the Warm-House, eight coin" {
+  Action glaze_warm "Pay a glazier from {town_b} to mend the Warm-House, eight coin" at warm_house {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, warm_house) and knows(actor, salamander_ways) and quantity(actor, gold) >= 8 and not warmGlazed(wapshotts).
+    Requires knows(actor, salamander_ways) and quantity(actor, gold) >= 8 and not warmGlazed(wapshotts).
     On success { Decrease quantity(actor, gold) by 8. Assert warmGlazed(wapshotts). Increase regard(billie) by 1. Increase regard(jabez) by 2. }
     Result "The glazier comes up from {town_b} with a boy and a handcart of glass, and stands looking at the iron ribs for a long while with his mouth open, and then works till dark. By evening the Warm-House holds its heat again; the steam lies thick on the basin, and on the stones the salamanders have gone from dull red to a bright and comfortable orange, like a grate that has just been made up.".
   }
@@ -192,9 +192,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "Lusk looks at you for a while. 'Fire,' he says. 'In a tent.' Then: 'Old grate from the cookhouse. Bars from the cage-wagon offcuts. Tray of sand.' He goes off to do it. When he comes back with it he says: 'Somebody feeds it coal. Every night. Or.' He does not finish.".
     On discuss { Assert brazierCage(actor). }
   }
-  Action take_salamander(actor: group, site: place) "Coax the biggest salamander onto a hot stone and carry it in Lusk's iron brazier-cage" {
+  Action take_salamander "Coax the biggest salamander onto a hot stone and carry it in Lusk's iron brazier-cage" at warm_house {
     Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, warm_house) and brazierCage(actor) and not salamanderTaken(wapshotts) and menagerieOpen(wapshotts).
+    Requires brazierCage(actor) and not salamanderTaken(wapshotts) and menagerieOpen(wapshotts).
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert salamanderTaken(wapshotts). Increase draw(wapshotts) by 2. Increase exhibits(wapshotts) by 1. }
     Result "You lift a flat stone off the basin's edge with tongs, hot enough to hiss in the steam, and set it in the brazier-cage, and wait; and the biggest salamander considers it, and you, and walks onto it as if it were a throne, and settles, and glows a contented orange through the bars.".

@@ -47,15 +47,15 @@ Module dorothea "The Dorothea" {
   Topic ansel_count with ansel "Ask Ansel Hallow what he is counting on his knee" when true once {
     Says "'Breaths,' says Ansel. 'In, then out, then in. My father cut notches on the lintel, and his father before him; there are eleven hundred on the door of the bath-house, and I have the twelve hundredth on my knee.' He turns the charcoal over. 'It takes in later every year. The interval was a pot to the boil in my father's time. It is a pot and a little more. I do not say what it is a count of. I say that the women stopped bringing their washing to the top pool in the spring, and that nobody told them to.' He opens the other eye. 'Somebody ought to tell the House. The House does not ask.'".
   }
-  Action fetch_the_bell(actor: group, site: place) "Go to the rim at noon and fetch Merrow Gantry's mule-bell from the lip" {
+  Action fetch_the_bell "Go to the rim at noon and fetch Merrow Gantry's mule-bell from the lip" at ashkeld_rim {
     Description "Ansel's breath. The vents take in for the space of a pot coming to the boil.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ashkeld_rim) and anselTip(actor) and not belled(actor).
+    Requires anselTip(actor) and not belled(actor).
     Time 2.
     On success { Assert belled(actor). }
     Result "You stand on the lip counting, and at the count Ansel gave you the hiss falls, and the air goes cool and clean and tastes of nothing, and you go down the three yards of crust with a rope round your middle and take the bell off its rotten strap. The vent behind you takes its breath in; the next one, out, is full of yellow. You are on the lip before it reaches you.".
   }
-  Action fetch_the_bell_blind(actor: group, site: place) "Go down to the lip for the bell with a wet cloth and no counting" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ashkeld_rim) and not anselTip(actor) and not belled(actor).
+  Action fetch_the_bell_blind "Go down to the lip for the bell with a wet cloth and no counting" at ashkeld_rim {
+    Requires not anselTip(actor) and not belled(actor).
     Time 2.
     Resolve check(actor, woodcraft, dc_hard).
     On success { Assert belled(actor). }
@@ -67,14 +67,14 @@ Module dorothea "The Dorothea" {
     Says "She takes the bell and turns it over and rings it once, and a woman in the sulphur-house looks up and puts her hand to her mouth. 'That was the old mule's,' says Merrow. 'Take the Tolleth crate. The one on the left with the faded ring.' She stops. 'Tell the clerk what it cost.'".
     On discuss { Give dorothea_sulphur_crate to actor. Assert crateGiven(actor). }
   }
-  Action pay_for_crate(actor: group, site: place) "Pay Merrow Gantry twelve coin for the Tolleth crate" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ashkeld_works) and at(merrow, site) and not crateGiven(actor) and quantity(actor, gold) >= 12.
+  Action pay_for_crate "Pay Merrow Gantry twelve coin for the Tolleth crate" at ashkeld_works {
+    Requires at(merrow, site) and not crateGiven(actor) and quantity(actor, gold) >= 12.
     Time 1.
     On success { Decrease quantity(actor, gold) by 12. Increase quantity(merrow, gold) by 12. Give dorothea_sulphur_crate to actor. Assert crateGiven(actor). }
     Result "She counts it, grunts, and shoves the crate across the dust with her boot. 'Twelve,' she says. 'And the clerk will give you twenty-five, and say it was nothing.'".
   }
-  Action argue_for_crate(actor: group, site: place) "Argue Merrow Gantry out of the crate on the clerk's good name" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ashkeld_works) and at(merrow, site) and not crateGiven(actor).
+  Action argue_for_crate "Argue Merrow Gantry out of the crate on the clerk's good name" at ashkeld_works {
+    Requires at(merrow, site) and not crateGiven(actor).
     Time 2.
     Resolve check(actor, persuasion, dc_hard).
     On success { Give dorothea_sulphur_crate to actor. Assert crateGiven(actor). }

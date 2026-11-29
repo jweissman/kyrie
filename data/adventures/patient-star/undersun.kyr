@@ -198,8 +198,8 @@ Module season "The Patient Star" {
     Change lay_syllable "Lay the door's syllable into it with the trowel" from shut_g to open_g needing trowel_kind.
   }
   Hazard floor_drop "the floor course unlaid" means { Deal (3d6) physical damage to ally unless dexterity save against (14). }
-  Action guess_syllable(actor: group, site: place) "Speak a syllable at the Grammar door, guessing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, riot_hall) and state(riot_door, shut_g)
+  Action guess_syllable "Speak a syllable at the Grammar door, guessing" at riot_hall {
+    Requires state(riot_door, shut_g)
       and not knows(actor, reach_syllables).
     Time 1 minute.
     On success { Assert strikes(floor_drop, actor). Assert spokeAloud(actor). Assert at(actor, reach_head). }
@@ -273,8 +273,8 @@ Module season "The Patient Star" {
     Change strike_drum "Strike the held drum in the moot song's count" from shut_d to open_d after learning moot_count.
     Change lay_drum "Lay the door's beat into it with the trowel" from shut_d to open_d needing trowel_kind.
   }
-  Action guess_beat(actor: group, site: place) "Strike the held drum in a beat you guess" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, fair_moment) and state(drum_door, shut_d)
+  Action guess_beat "Strike the held drum in a beat you guess" at fair_moment {
+    Requires state(drum_door, shut_d)
       and not knows(actor, moot_count).
     Time 1 minute.
     On success { Assert strikes(floor_drop, actor). }
@@ -299,8 +299,8 @@ Module season "The Patient Star" {
   Discovery trowel_paid "A memory cut, and a trowel given for it.".
   Measure memories(group).
   Initially Set memories(party) to 12.
-  Action pay_memory(actor: group, site: place) "Let the Masons cut one of your memories, for a trowel" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tip_dome) and knows(actor, trowel_traded)
+  Action pay_memory "Let the Masons cut one of your memories, for a trowel" at tip_dome {
+    Requires knows(actor, trowel_traded)
       and memories(actor) >= 1 and not paidMemory(actor).
     Time 2 minutes.
     On success { Decrease memories(actor) by 1. Assert paidMemory(actor). }

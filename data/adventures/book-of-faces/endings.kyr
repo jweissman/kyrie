@@ -10,15 +10,15 @@ Module ombra "The Book of Faces" {
   Item white_domino "the Warrant's white domino" is white_domino_kind at offstage.
   Kind countersigned_warrant_kind "the Stranger's Warrant, countersigned" is gear worth 0 weighing 0 granting persuasion described "The grey slip you were given on the first morning, with a second oval stamped over the first in the Chaplain's violet and a line in a small round hand: THE CONCORD THANKS THE BARE, AND DOES NOT ASK THEM TO STAY. Anywhere the Concord's name is known, it is a passport; and anywhere it is not, a very well-bred piece of paper.".
   Item countersigned_warrant "the Stranger's Warrant, countersigned" is countersigned_warrant_kind at offstage.
-  Action accept_face(actor: group, who: member, site: place) "Accept the face the Concord offers, and let {who} wear it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingHeld(actor) and warrantHeld(actor) and not faceTaken(actor) and not faceDeclined(actor) and awake(who) and memberOf(who, actor).
+  Action accept_face(actor: group, who: member, site: place) "Accept the face the Concord offers, and let {who} wear it" at urn_hall {
+    Requires drawingHeld(actor) and warrantHeld(actor) and not faceTaken(actor) and not faceDeclined(actor) and awake(who) and memberOf(who, actor).
     Time 5.
     Resolve endow(who, wisdom, by_one).
     On success { Assert faceTaken(actor). Assert holdsFace(actor, face_white). Give white_domino to actor. }
     Result "Sergeant Vail finds you at the foot of the dais. She has the grey slip in her glove. 'A face,' she says. 'Your own. A trade, a place in the next Urn, a name nobody may say, and nobody will.' There is a question in how she is standing. You take it. She puts into your hands a white half-mask the plain size of a person; it fits, and the whole room, which has not been able to look at you for nine days, looks at you as at one of itself. You will be, in Ombra, from now on, a person. You find you did not know until this minute how much you wanted it, or what it would cost.".
   }
-  Action decline_face(actor: group, who: member, site: place) "Decline the face, and go home Bare" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingHeld(actor) and warrantHeld(actor) and not faceTaken(actor) and not faceDeclined(actor) and awake(who) and memberOf(who, actor).
+  Action decline_face(actor: group, who: member, site: place) "Decline the face, and go home Bare" at urn_hall {
+    Requires drawingHeld(actor) and warrantHeld(actor) and not faceTaken(actor) and not faceDeclined(actor) and awake(who) and memberOf(who, actor).
     Time 5.
     Resolve endow(who, charisma, by_one).
     On success { Assert faceDeclined(actor). Give countersigned_warrant to actor. Increase quantity(actor, gold) by 100. }

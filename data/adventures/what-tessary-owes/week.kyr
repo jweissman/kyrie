@@ -42,9 +42,9 @@ Module tessary "What Tessary Owes" {
     Retract at(quire, throat_head). Assert at(quire, exchequer_room). }
   Observe quire_at_throat near quire when at(quire, throat_head) and not quireHope(quire) "At the head of the Swatch Stair, in the dark, a man is standing with his coat buttoned to the neck, looking down at the full basin. It is the Treasurer. He has taken his spectacles off and holds them folded in one hand, as if he did not expect to need them again.".
   Relation triedQuire(group).
-  Action stay_quire(actor: group, site: place) "Ask the Treasurer who will send the money to the mothers on the first of the month" {
+  Action stay_quire "Ask the Treasurer who will send the money to the mothers on the first of the month" at throat_head {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, throat_head) and at(quire, throat_head)
+    Requires at(quire, throat_head)
       and not quireHope(quire) and not quireDrowned(ossel) and not triedQuire(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert quireHope(quire). }

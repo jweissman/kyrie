@@ -139,9 +139,9 @@ Module players "The players on the green" {
   }
   // In the evening, if the players have a crowd and someone to go round with the hat, the green pays.
   Query evening() means hour(clock) >= 17 and hour(clock) < 21.
-  Action hat_round(actor: group, site: place) "Get the players to play in the open this evening, and take the hat round yourself" {
+  Action hat_round "Get the players to play in the open this evening, and take the hat round yourself" at green {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and at(gosse, green) and stuck(gosse)
+    Requires at(gosse, green) and stuck(gosse)
       and not gone(gosse) and evening() and not hatRound(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert hatRound(actor). Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse). Assert state(wagon, free). Assert knows(actor, seen_show).
@@ -150,9 +150,9 @@ Module players "The players on the green" {
     Result "Gosse plays the prologue to six people and a dog and finishes it to forty; Pudding plays the shepherd and his own sheep; and when the hat goes round, you take it, and you look each of them in the eye, and you name the ones who have not paid in a voice the whole of {green} can hear. The hat comes back heavy. It is enough for {keeper}, and a coin over for the bear.".
     Otherwise "They play well. The crowd laughs in the right places. But when you take the hat round, people find they have left their purses at home, and the hat comes back with three coins in it and a button.".
   }
-  Action bear_round(actor: group, site: place) "Lead Patience round the crowd on her chain, with the hat on her head" {
+  Action bear_round "Lead Patience round the crowd on her chain, with the hat on her head" at green {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and at(gosse, green) and stuck(gosse)
+    Requires at(gosse, green) and stuck(gosse)
       and not gone(gosse) and evening() and not hatRound(actor).
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert hatRound(actor). Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse). Assert state(wagon, free). Assert knows(actor, seen_show).
@@ -161,9 +161,9 @@ Module players "The players on the green" {
     Result "Pudding hums, and Patience gets up on her hind legs with a sigh like a bellows and dances, slow, turning, with the hat on her head. You lead her round. Nobody refuses a bear. Children put coins in with both hands; {priest} puts one in and pretends not to have. When Patience sits down again the hat is so heavy it falls off her head.".
     Otherwise "Patience will not go round. She sits down where she is and looks at you with great patience and declines to dance for anyone but Pudding, and the crowd laughs at you, kindly, and pays very little.".
   }
-  Action tumble_round(actor: group, site: place) "Go on yourself between the scenes, and do what you do" {
+  Action tumble_round "Go on yourself between the scenes, and do what you do" at green {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and at(gosse, green) and stuck(gosse)
+    Requires at(gosse, green) and stuck(gosse)
       and not gone(gosse) and evening() and not hatRound(actor) and craft(actor, craft_stage).
     On success { Assert hatRound(actor). Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse). Assert state(wagon, free). Assert knows(actor, seen_show).
       Assert showPlayed(gosse). }

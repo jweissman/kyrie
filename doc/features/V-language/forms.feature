@@ -362,6 +362,11 @@ Feature: Authoring forms and their lint
     In: an ontology in Mercy
     Test: declares the Atlas Emphasis draws by, as its tables had been
 
+  Scenario: An act at a place says its guard once
+    Spec: test/small/act-place.test.ts
+    In: an act at a place
+    Test: is the act its guard written out makes
+
   @OR-2629 @P2 @requirement
   Scenario: The ability language cannot say a blow
     Wanted: The ability language cannot say a blow: a weapon's attack, or one with the body's own weapon at a bonus

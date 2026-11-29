@@ -4,8 +4,8 @@ Module eelbell "The Eel Bell" {
 
   Observe el_coin_hint at gate_foot when not elCoinFound(party)
     "Below the old tide-line on the Warden's tower, one stone has a new edge of green bronze. The gate has not closed in forty years.".
-  Action el_find_coin(actor: group, site: place) "Probe the old tide-mark under the tower wall" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_foot) and not elCoinFound(actor).
+  Action el_find_coin "Probe the old tide-mark under the tower wall" at gate_foot {
+    Requires not elCoinFound(actor).
     Time 10 minutes.
     On success { Assert elCoinFound(actor). Give count_coin to actor. }
     Result "A worn bronze disc comes free. A woman with a sickle is faint on its face. The old Wardens kept one under the tower after the Candlemas flood, for each boat that came home to Quillet.".
@@ -30,14 +30,14 @@ Module eelbell "The Eel Bell" {
     Warns "Four grey-clad men stand by the sacks with short spears. One has taken Wickens's spade.".
   }
   Initially Assert serves(el_levy, el_factor).
-  Action el_refuse(actor: group, site: place) "Refuse Captain Brice's charcoal levy" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, clearing) and at(el_factor, clearing) and not elSmokeTurn(actor).
+  Action el_refuse "Refuse Captain Brice's charcoal levy" at clearing {
+    Requires at(el_factor, clearing) and not elSmokeTurn(actor).
     Time 1 minute.
     On success { Assert elRefused(actor). Assert assails(el_factor, actor). Assert assails(el_levy, actor). }
     Result "Brice closes her slate. The weigh-men lift their spears, and Wickens backs against the smouldering clamp.".
   }
-  Action el_turn_smoke(actor: group, site: place) "Turn Wickens's vents and lose the tally in the smoke" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, clearing) and at(wickens, clearing) and at(el_factor, clearing) and helpedWickens(actor) and not elSmokeTurn(actor).
+  Action el_turn_smoke "Turn Wickens's vents and lose the tally in the smoke" at clearing {
+    Requires at(wickens, clearing) and at(el_factor, clearing) and helpedWickens(actor) and not elSmokeTurn(actor).
     Time 5 minutes.
     On success { Assert elSmokeTurn(actor). Retract at(el_factor, clearing). Retract at(el_levy, clearing). }
     Result "You turn the wind-boards east, then north. The clamp sends a low blue smoke through the clearing. Wickens walks the sacks into the grey; Brice follows the wrong plume down the ridge.".

@@ -14,9 +14,9 @@ Module pentrice "Gosse's Company" {
   Observe siege_clay at wheel when tday(pentrice) == 2 and showtime() and hour(clock) >= 20 "In the lords' room over the stage, Ormsby Clay is following the Siege in a printed copy with his finger, nodding at each line ending as at an old friend. Dame Gammage has fallen asleep with her mouth open. Canon Mallory is moved, quietly, by the weeping daughters. Nym Carrow is drawing a gallows in the margin of his programme." teaches siege_tastes.
   Discovery siege_tastes "At the Siege of Arle the Bench showed itself: Clay followed the verse line by line with pleasure; Gammage slept; Mallory was moved by the weeping daughters; Carrow drew a gallows.".
   Observe siege_tower at tiring_house when tday(pentrice) == 2 and hour(clock) >= 18 and hour(clock) < 21 and not siegeFell(fallow) and not siegeHeld(fallow) "Behind the stage the Lord Mayor's Servants' siege-tower stands waiting for its entrance, eighteen feet of painted canvas on a frame on four wheels; and you see that one of the back wheels is cracked through, and held on its axle by a wooden wedge that is working loose.".
-  Action wedge_tower(actor: group, site: place) "Drive the loose wedge home on the siege-tower's cracked wheel, and lash it" {
+  Action wedge_tower "Drive the loose wedge home on the siege-tower's cracked wheel, and lash it" at tiring_house {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tiring_house) and tday(pentrice) == 2 and hour(clock) >= 18 and hour(clock) < 21
+    Requires tday(pentrice) == 2 and hour(clock) >= 18 and hour(clock) < 21
       and not siegeFell(fallow) and not siegeHeld(fallow) and not triedWedge(actor).
     Resolve check(actor, mending, dc_fair).
     On success { Assert siegeHeld(fallow). Assert fallowGrateful(fallow). }
@@ -25,10 +25,10 @@ Module pentrice "Gosse's Company" {
     Otherwise "You hit the wedge, and it splits, and the stage-keeper shouts for the tower before you can find another.".
   }
   Relation triedWedge(group).
-  Action pull_wedge(actor: group, site: place) "Knock the loose wedge out of the siege-tower's cracked wheel" {
+  Action pull_wedge "Knock the loose wedge out of the siege-tower's cracked wheel" at tiring_house {
     Time 1 minute.
     Grave "The tower will go over in the middle of the Siege, in front of the Bench, and somebody may be under it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tiring_house) and tday(pentrice) == 2 and hour(clock) >= 18 and hour(clock) < 21
+    Requires tday(pentrice) == 2 and hour(clock) >= 18 and hour(clock) < 21
       and not siegeFell(fallow) and not siegeHeld(fallow).
     On success { Assert siegeFell(fallow). }
     Result "One tap with the heel of a property sword and the wedge drops out into the sawdust. Nobody sees, you think. Twenty minutes later, in the second act, the siege-tower rolls on with the gilded knight in it, and the cracked wheel folds up under it like a man fainting, and the whole tower goes over sideways across the stage of the Wheel with a noise like a barn falling down.".
@@ -51,16 +51,16 @@ Module pentrice "Gosse's Company" {
 
   // A tallyman on the grey bench on the third night: the Fifth Angel, aged nine, says a word that is not in the book.
   Observe angel_slip at wheel when tday(pentrice) == 3 and showtime() and hour(clock) >= 20 and tallyman(party) and not tallyCounted(party) and not tallyLet(party) "On the stage the Fifth Angel, aged about nine, catches his wing on the rope, and says, quite clearly, to the whole Wheel: 'Bum.' Beside you on the grey bench Abel Tunstall's knife is already moving on his stick. He looks sideways at yours.".
-  Action count_angel(actor: group, site: place) "Cut a notch for the Fifth Angel's word" {
+  Action count_angel "Cut a notch for the Fifth Angel's word" at wheel {
     Time 0.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheel) and tallyman(actor) and tday(pentrice) == 3 and showtime() and hour(clock) >= 20
+    Requires tallyman(actor) and tday(pentrice) == 3 and showtime() and hour(clock) >= 20
       and not tallyCounted(actor) and not tallyLet(actor).
     On success { Assert tallyCounted(actor). }
     Result "You cut one notch. Tunstall nods once, as at a sum correctly done. The Children of the Close will be fined a crown, which the Canon will pay out of his own pocket, and the Fifth Angel will be told about it all the way home.".
   }
-  Action let_angel(actor: group, site: place) "Let your knife lie still" {
+  Action let_angel "Let your knife lie still" at wheel {
     Time 0.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheel) and tallyman(actor) and tday(pentrice) == 3 and showtime() and hour(clock) >= 20
+    Requires tallyman(actor) and tday(pentrice) == 3 and showtime() and hour(clock) >= 20
       and not tallyCounted(actor) and not tallyLet(actor).
     On success { Assert tallyLet(actor). Increase regard(mallory) by 1. }
     Result "You leave your stick on your knee. Tunstall looks at it, and at you, and writes something very small in his ledger. Up in the lords' room the Canon, who has seen the whole thing, catches your eye and looks away, pink.".

@@ -44,9 +44,9 @@ Module hessel "The Banns at Hessel" {
   // For half an hour after, the old woman and the chairman are in the Abbey Yard, being stared at.
   Relation lingering(group).
   Rule linger_over when lingering(cherrett) and watch(clock) > chairWatch(cherrett) + 3 { Retract lingering(cherrett). Retract kitAway(kit). }
-  Action catch_chair(actor: group, site: place) "Get in front of the bath-chair and catch it by the handle" {
+  Action catch_chair "Get in front of the bath-chair and catch it by the handle" at abbey_yard {
     Description "It is very heavy and moving very fast.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbey_yard) and chairLoose(cherrett).
+    Requires chairLoose(cherrett).
     Time 1 minute.
     Resolve check(actor, brawn, dc_fair).
     On success { Retract chairLoose(cherrett). Assert chairCaught(cherrett). Increase goodwill(chairmen) by 1. }
@@ -54,9 +54,9 @@ Module hessel "The Banns at Hessel" {
     Result "You plant your feet on the ridges and take the chair's handle full in the chest, and for a moment it is a question which of you is going to go on down the hill. Then it stops. The old woman in it lets go of her bonnet. 'Well,' she says, looking at you. 'Well, well.' The whole Abbey Yard is staring. A man in the Pump Room colonnade begins, for some reason, to clap.".
     Otherwise "You get a hand to the handle and the chair takes you off your feet and goes on with you under it, and hits the bottom step of the colonnade, and turns over. The old woman comes out of it like a sack off a cart. People run. When they have her up she is sitting on the step with her bonnet over one eye and her ankle swelling, saying words a canal gang would know. They are going to carry her up the hill to her lodgings in the Circus, in her own chair.".
   }
-  Action steer_chair(actor: group, site: place) "Seize the side of the chair and drag it round into the church railings" {
+  Action steer_chair "Seize the side of the chair and drag it round into the church railings" at abbey_yard {
     Description "It will stop. It will not stop gently.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbey_yard) and chairLoose(cherrett).
+    Requires chairLoose(cherrett).
     Time 1 minute.
     On success { Retract chairLoose(cherrett). Assert chairSteered(cherrett). Assert strikes(chair_blow, party). }
     Result "You catch the side of the chair as it comes level and haul it round, and it leaves the colonnade and goes instead into the railings of Saint Ebba's with a noise like a dropped dresser, and stops, half in and half out of them, with a wheel going round in the air. Your arm is wrenched half out of its socket. The old woman in it straightens her bonnet. 'That,' she says, 'is the second time in my life a stranger has thrown me at a church.'".
@@ -148,8 +148,8 @@ Module hessel "The Banns at Hessel" {
   Rule she_goes_told at cherrett_lodging when gone(cherrett) and not spread(cherrett_death) and (at(party, cherrett_parlour) or at(party, cherrett_bedroom) or at(party, circus)) says "The blinds of Mrs Cherrett's lodgings are down. In the parlour Mopsa Gedge is sitting very straight on one of the chairs nobody sits on, with her hands in her lap. 'She didn't wake,' says Mopsa. 'I went in with her chocolate at eight and she hadn't woken.' She looks at the stuffed pike. 'She'd have hated that. She'd have wanted to be awake for it.'" { Assert spread(cherrett_death). }
   Entity cherrett_death: fact "Mrs Cherrett's death".
   Relation prayedFor(group).
-  Action pray_cherrett(actor: group, site: place) "Say the prayers for the dead over Mrs Cherrett" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cherrett_bedroom) and gone(cherrett) and capable(actor, rites) and not prayedFor(cherrett).
+  Action pray_cherrett "Say the prayers for the dead over Mrs Cherrett" at cherrett_bedroom {
+    Requires gone(cherrett) and capable(actor, rites) and not prayedFor(cherrett).
     Time 2.
     On success { Assert prayedFor(cherrett). }
     Result "You say them by the great curtained bed, the old words, plainly, and Mopsa stands at the foot of it with her hands folded and says the responses she has not said since her father's funeral, and Ismay, who does not know them, holds her grandmother's hand. When it is done Mopsa says, 'She'd have talked all through that,' and then has to go out of the room.".
@@ -178,9 +178,9 @@ Module hessel "The Banns at Hessel" {
   Observe drops_looked near drops_bottle when tried(drops_bottle, looking) and not knows(party, drops_label) "You hold the bottle to the light. It smells of cloves and of something under the cloves, sweetish and heavy, that you would know again." teaches drops_label.
   Discovery drops_doubled "Dr Hartopp has doubled Mrs Cherrett's drops, from twenty to forty at night, since she put him in her will a month ago. Laudanum, the most of it.".
   // A learned eye, or a nurse's, can read the bottle itself: the date on the label, the level, the nights.
-  Action measure_drops(actor: group, site: place) "Reckon the drops in the bottle against the date on its label" {
+  Action measure_drops "Reckon the drops in the bottle against the date on its label" at cherrett_bedroom {
     Description "A scholar's arithmetic, or a nurse's eye for a dose.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cherrett_bedroom) and knows(actor, drops_label)
+    Requires knows(actor, drops_label)
       and (capable(actor, lore) or capable(actor, mending)) and not knows(actor, drops_doubled) and state(drops_bottle, full).
     Time 2 minutes.
     On success { Assert knows(actor, drops_doubled). }
@@ -230,8 +230,8 @@ Module hessel "The Banns at Hessel" {
   Observe ismay_at_window at cherrett_parlour when at(ismay, cherrett_parlour) and at(kit, circus) and morning() and not seenOnce(ismay_watches) "Ismay is standing at the window with her ledger open in her hands. Down on the Circus lawn the chairmen are waiting with Mrs Cherrett's chair, sitting on its poles, and one of them, the young one, is reading a book. Ismay does not turn a page all the time you are in the room." teaches ismay_watches.
   Discovery ismay_loves_kit "Ismay Cherrett loves Kit Danby, the chairman who carries her grandmother, and has for a year, and has told nobody but Mopsa.".
   Relation ismayBrave(group). Relation ismayStoodBy(group).
-  Action read_ismay(actor: group, site: place) "Watch Ismay while the chairmen wait below, and read her face" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cherrett_parlour) and at(ismay, cherrett_parlour) and at(kit, circus)
+  Action read_ismay "Watch Ismay while the chairmen wait below, and read her face" at cherrett_parlour {
+    Requires at(ismay, cherrett_parlour) and at(kit, circus)
       and not knows(actor, ismay_loves_kit) and not triedReadIsmay(actor).
     Time 1.
     Resolve check(actor, insight, dc_fair).
@@ -279,9 +279,9 @@ Module hessel "The Banns at Hessel" {
     On discuss { Assert ismayKnowsDrops(ismay). }
   }
   Relation ismayKnowsDrops(group).
-  Action ismay_asks(actor: group, site: place) "Stand by Ismay while she asks her grandmother to stop the drops" {
+  Action ismay_asks "Stand by Ismay while she asks her grandmother to stop the drops" at cherrett_parlour {
     Description "You will be in the room.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cherrett_parlour) and at(ismay, cherrett_parlour) and at(cherrett, cherrett_parlour)
+    Requires at(ismay, cherrett_parlour) and at(cherrett, cherrett_parlour)
       and ismayKnowsDrops(ismay) and ismayBrave(ismay) and dosed(cherrett) and not gone(cherrett).
     Time 2.
     On success { Assert stoppedBy(cherrett, ismay). Increase softened(cherrett) by 1. }

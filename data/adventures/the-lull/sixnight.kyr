@@ -79,9 +79,9 @@ Module lull "The Lull" {
     says "On the stair, gently, wet-wool hands take you by the arms, and turn you round, and bring you back to your loom." { Assert at(party, loom_floor). }
   Rule loom_freed when atLoom(party) and lullOpen() { Retract atLoom(party). }
   Item shift_bolt "a bolt of the Long Shift's cloth" is long_shift_cloth at limbo.
-  Action work_loom(actor: group, site: place) "Work the loom, as they want, until the Lull's morning" {
+  Action work_loom "Work the loom, as they want, until the Lull's morning" at loom_floor {
     Description "Six days, less what has gone. There is nothing else.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, loom_floor) and atLoom(actor) and inSixnight().
+    Requires atLoom(actor) and inSixnight().
     Time untilLull(clock).
     On success { Retract atLoom(actor). Assert at(actor, mill_yard). Retract at(shift_bolt, limbo). Give shift_bolt to actor. Assert weary(actor). Assert sleptLull(actor). Assert knows(actor, wove_shift). }
     Result "You work. There is no other word for it, and no other thing. The shuttle goes, the beater comes down, the cloth comes, and the grey light does not change, and you do not get hungry or thirsty or sleep, and you do not stop, because there is nothing to stop for, and the Hands beside you do not stop. Somewhere in it you look up for a window, and there is none, and you go on. Then the bell above you rings once, and you are standing in the Mill yard in the morning with starlings going over and a bolt of grey cloth in your arms that you wove, and your hands ache to the shoulder, and it is Lullday.".

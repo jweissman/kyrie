@@ -42,9 +42,9 @@ Module dorothea "The Dorothea" {
   Observe lb_head_scene at lb_head when true "A stair-head cut out of the living rock, no wider than the trap, warm: warmer than a cellar has any right to be. Whale oil and brass and, under it, a very slow tick, one to a breath, like a clock that is not hurrying. A lead pipe comes down through the ceiling and goes on down with the stair.".
   Observe lb_stair_scene at lb_stair when true "The stair goes down in a left-hand spiral cut from black stone, each step worn into a shallow dish on the inner edge and not on the outer: the whole of it has been walked down by people who did not much mind where they put their feet, and up by people who did. On the wall, scratched at the height of a hand, names. They go all the way down. The last one is a girl's.".
   Observe stair_coins at lb_stair when true "In a niche on the third turn, a drift of small copper has built up the way snow drifts: coins of nine reigns, a button, a milk-tooth, a ribbon. Everyone who has gone down has left one. The drift has a hollow in its crown where the last coin went in, and the hollow is still bright.".
-  Action leave_a_coin(actor: group, site: place) "Leave a coin in the drift on the third turn" {
+  Action leave_a_coin "Leave a coin in the drift on the third turn" at lb_stair {
     Description "Everyone who has gone down has left one. Nobody can say why.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_stair) and quantity(actor, gold) >= 1 and not coinLeft(actor).
+    Requires quantity(actor, gold) >= 1 and not coinLeft(actor).
     Time 1.
     On success { Decrease quantity(actor, gold) by 1. Assert coinLeft(actor). }
     Result "The coin goes into the hollow in the crown of the drift with a small clear ring, and the drift takes it. It is not nothing. It is the kind of thing that is worth exactly one coin.".
@@ -75,9 +75,9 @@ Module dorothea "The Dorothea" {
     Assert stirred(party).
   }
   Relation stirred(group).
-  Action count_the_gate(actor: group, site: place) "Ask Marren Kestle's counting of the numerals out loud" {
+  Action count_the_gate "Ask Marren Kestle's counting of the numerals out loud" at lb_gate {
     Description "Aenean numerals in a row, and Marren's habit of counting under her breath on the stair behind you.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_gate) and sealCut(party) and not gateRead(actor) and state(keepers_gate, locked).
+    Requires sealCut(party) and not gateRead(actor) and state(keepers_gate, locked).
     Time 2.
     Resolve check(actor, insight, dc_fair).
     On success { Assert gateRead(actor). Assert state(keepers_gate, open). }
@@ -98,23 +98,23 @@ Module dorothea "The Dorothea" {
   Rule voice_teeth at lb_ledge when at(party, lb_ledge) and memberOf(?m, party) and brings(?m, lore) and awake(?m) once
     says "{?m} watches the wheels for a full minute with the stillness of someone doing a sum. 'They are not random,' {?m} says. 'Every tooth has a number and the numbers are in step. If you cross on the evens as they come up, and wait out the odds, there is a path of about thirty paces. I could do it. I'd rather not have to say how.'" {
   }
-  Action cipher_the_wheels(actor: group, site: place) "Read the wheel-floor's numbers, and give the company the path across" {
+  Action cipher_the_wheels "Read the wheel-floor's numbers, and give the company the path across" at lb_ledge {
     Description "Only someone who has been taught to see a number in a toothed wheel can do it unaided.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_ledge) and not crossed(party) and state(engine, running) and memberOf(?m, party) and brings(?m, lore).
+    Requires not crossed(party) and state(engine, running) and memberOf(?m, party) and brings(?m, lore).
     Time 4.
     On success { Assert crossed(party). }
     Result "{?m} walks you over in the order the teeth allow, a pace at a time, with a hand flat on each of your backs, saying the numbers aloud. It takes eleven minutes, and nobody is touched by a wheel. On the far side {?m} sits down on the landing and says that was the most tiresome thing that has ever been done with a pencil.".
   }
-  Action walk_the_lines(actor: group, site: place) "Cross on the lines the rubbing of the Prefect's Table shows" {
+  Action walk_the_lines "Cross on the lines the rubbing of the Prefect's Table shows" at lb_ledge {
     Description "The second column of the Prefect's Table is not a list of keepers. It is a tread.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_ledge) and not crossed(party) and state(engine, running) and holding(actor, pharos_rubbing).
+    Requires not crossed(party) and state(engine, running) and holding(actor, pharos_rubbing).
     Time 4.
     On success { Assert crossed(party). }
     Result "You hold the rubbing up to the lamp-glow, and the ghost column that nobody on Skerrow could read is a tread: strokes where a foot may go, in the order the teeth come round. You walk it with the paper held out in front of you like a map in a gale. At the end the wheels are behind you, and you find that you have been counting.".
   }
-  Action run_the_wheels(actor: group, site: place) "Run the wheel-floor, and trust the dark" {
+  Action run_the_wheels "Run the wheel-floor, and trust the dark" at lb_ledge {
     Description "Thirty paces across brass that moves. A hard climb at the best, and a bad end at the worst.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_ledge) and not crossed(party) and state(engine, running).
+    Requires not crossed(party) and state(engine, running).
     Time 2.
     Resolve check(actor, climbing, dc_hard).
     On success { Assert crossed(party). }
@@ -194,9 +194,9 @@ Module dorothea "The Dorothea" {
   Rule voice_office at lb_gallery when at(party, lb_gallery) and memberOf(?m, party) and brings(?m, rites) and awake(?m) once
     says "{?m} reads the chalk columns end to end, lips moving, and stops where the two hands meet in a smear. 'Somebody at the Collegium wrote OWED against every year's oil,' {?m} says. 'Somebody on the island wrote KEPT over it. Two hundred years of rubbing out each other's totals.' {?m} puts a thumb in the smear and takes it away grey. 'We have an office for the dead that argues the same point, and we settle it the island's way. I know what to say to this. I'm not sure it will like being said to.'" {
   }
-  Action read_the_office(actor: group, site: place) "Read the office for the dead over the tally, aloud, from the lip of the well" {
+  Action read_the_office "Read the office for the dead over the tally, aloud, from the lip of the well" at lb_well {
     Description "The Governor keeps the count of the living and the lost. A cleric has a form of words for closing a count.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_well) and at(governor, lb_well) and not tolerates(governor, actor) and memberOf(?m, party) and brings(?m, rites) and not governorRests(actor).
+    Requires at(governor, lb_well) and not tolerates(governor, actor) and memberOf(?m, party) and brings(?m, rites) and not governorRests(actor).
     Time 4.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert tolerates(governor, actor). Assert governorRests(actor). }
@@ -220,21 +220,21 @@ Module dorothea "The Dorothea" {
   Rule voice_hip at lb_well when at(party, lb_well) and memberOf(?m, party) and brings(?m, brawn) and awake(?m) and at(governor, lb_well) once
     says "{?m} looks at the Governor's hip for as long as it takes to be afraid of it, and then at the plate above the left knee. 'Overlap's worn on that side,' {?m} says, low. 'Two hundred years of the same stroke with the same knife. You'd get a blade into that gap, but you'd be in reach to do it.' A breath. 'I'd rather talk to it.'" {
   }
-  Action say_the_word(actor: group, site: place) "Say the keepers' word from the lip of the well, three times, the third lower" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_well) and at(governor, lb_well) and knows(actor, lb_stopword) and not tolerates(governor, actor) and not governorRests(actor).
+  Action say_the_word "Say the keepers' word from the lip of the well, three times, the third lower" at lb_well {
+    Requires at(governor, lb_well) and knows(actor, lb_stopword) and not tolerates(governor, actor) and not governorRests(actor).
     Time 1.
     On success { Assert tolerates(governor, actor). Assert governorRests(actor). }
     Result "Nine characters, as one, three times, the third time lower. At the first the Governor's finger stops. At the second it lowers the knife. At the third it kneels, and sets its hand flat on the coping, and the green lens in its face goes slowly dark. 'Counted,' it says.".
   }
-  Action feed_the_pilot(actor: group, site: place) "Pour a keg of the Pharos's oil into the pilot's cup" {
+  Action feed_the_pilot "Pour a keg of the Pharos's oil into the pilot's cup" at lb_well {
     Description "The oil comes down the pipe from the island's store, by hand, every autumn. Nobody has taken it the rest of the way.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_well) and holding(actor, dorothea_oil_keg) and not pilotLit(party).
+    Requires holding(actor, dorothea_oil_keg) and not pilotLit(party).
     Time 2.
     On success { Spend dorothea_oil_keg from actor. Assert pilotLit(party). Assert tolerates(governor, actor). Assert governorRests(actor). }
     Result "The cup was a thumb's depth from dry. You pour, slowly, and the flame, which had been the size of a fingernail, stands up. The lens above you picks up its turn; the tick in the hall behind you steadies; the Governor, which came to its feet at the first sign of the keg, stops with the trimming-knife half raised and looks at the flame with the whole of its round green face. 'Fed,' it says. It is the first word it has said that sounds like anything but a count.".
   }
-  Action take_gauge(actor: group, site: place) "Take the engine-keeper's gauge from the cage" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lb_well) and governorRests(actor) and not lbDone(actor).
+  Action take_gauge "Take the engine-keeper's gauge from the cage" at lb_well {
+    Requires governorRests(actor) and not lbDone(actor).
     Time 2.
     On success { Give lb_gauge to actor. Assert lbDone(actor). }
     Result "The gauge hangs on a hook by the pilot: a dial gone black with age, with a needle the length of a finger, and across its face the Aenean numerals in the first column, and in the second the strokes of the tread. It is lighter than it looks. The Governor watches you take it, and does not count.".

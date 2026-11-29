@@ -81,10 +81,9 @@ Module tallow "Tallow Deep" {
     Role "the free westerners under the Rì's wheel banner". Ancestry human. Calling warrior. Level 4. Numbers 6. Peaceable. Manner stoic.
     Greets "A captain with a brass wheel on her sleeve looks at the one in your hand. 'Merren's,' she says. 'Then we have come to the right lane.'".
   }
-  Action lc_rally(actor: group, site: place) "Raise Merren's wheel at the Calx Gate and send the count west" {
+  Action lc_rally "Raise Merren's wheel at the Calx Gate and send the count west" at gate_house {
     Description "The Rì will come if the West has shown it can hold. Needs Merren's ledger, read to its last page, and her wheel, or her reflection's word.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_house)
-      and lcWarBegun(actor) and not lcWarEnded(actor) and not lcRallied(actor) and not lcSwornAsh(actor)
+    Requires lcWarBegun(actor) and not lcWarEnded(actor) and not lcRallied(actor) and not lcSwornAsh(actor)
       and knows(actor, lc_true_count) and lcLedgerRead(actor) and (lcWheelGiven(actor) or lcReflectionTurned(actor))
       and lcWestScore(actor) >= 3.
     Time 1 hour.

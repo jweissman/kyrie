@@ -54,15 +54,15 @@ Module circus "Wapshott's Peregrine Circus" {
     says "Aggie Nunn lifts the lid of the biscuit barrel, looks in, and puts the lid back. 'Meat,' she says, to the air. 'Somebody's going to want to find me meat.'" { Set rationTallyDay(wapshotts) to day(clock). }
   Measure rationTallyDay(concern).
   Observe casks_low at landing when tideMarked(wapshotts) and waterCasks(wapshotts) < 3 "Two casks, or one. Mr Mudge has stopped joking about it.".
-  Action fill_casks(actor: group, site: place) "Fill the casks at the spring" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kingsfoil_hollow) and tideMarked(wapshotts) and knows(actor, spring_known) and waterCasks(wapshotts) < 4.
+  Action fill_casks "Fill the casks at the spring" at kingsfoil_hollow {
+    Requires tideMarked(wapshotts) and knows(actor, spring_known) and waterCasks(wapshotts) < 4.
     Time 2 hours.
     On success { Increase waterCasks(wapshotts) by 3. }
     Result "The spring comes up cold out of the rock. It is two hours back to the quay with the casks on your shoulders.".
   }
   Entity spring_known: fact "A spring rises in the sheltered hollow; the fern-runners go there at noon to drink.".
-  Action follow_runners(actor: group, site: place) "Follow the fern-runners when they go off together at noon" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, forest_edge) and hour(clock) >= 11 and hour(clock) < 14 and not springKnown(party).
+  Action follow_runners "Follow the fern-runners when they go off together at noon" at forest_edge {
+    Requires hour(clock) >= 11 and hour(clock) < 14 and not springKnown(party).
     Time 3 hours.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert springKnown(party). Assert knows(actor, spring_known). Assert knows(actor, hollow_way_known). }
@@ -188,8 +188,8 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── The reef: nine days open; a failed run keeps her aground; a month to the next spring tide ────────────────────
   Hazard reef_scrape "The reef" means { Deal (1d8) physical damage to ally unless dexterity save against (14). }
-  Action run_reef(actor: group, site: place) "Take the Sundial out through the reef passage" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not crewePardoned(wapshotts) and not creweBlamed(wapshotts) and day(clock) <= reefDay(wapshotts) and not reefRun(wapshotts).
+  Action run_reef "Take the Sundial out through the reef passage" at deck {
+    Requires voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and not crewePardoned(wapshotts) and not creweBlamed(wapshotts) and day(clock) <= reefDay(wapshotts) and not reefRun(wapshotts).
     Time 0.
     Resolve check(actor, wayfinding, dc_hard).
     On success { Retract berthS(wapshotts). Assert atSea(wapshotts). Retract outward(wapshotts). Assert homeward(wapshotts). Set sailDay(wapshotts) to day(clock). Assert reefRun(wapshotts). Increase quantity(party, rations) by 12. }
@@ -197,9 +197,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "The Sundial goes out through a gap forty feet wide with the surf standing up white on either hand. The keel does not touch. You find you have not breathed since the quay.".
     Otherwise "She takes the reef under the forefoot with a noise like a cart on cobbles, and sits there. The ebb goes out from under her. The gate shut behind the keel. Crewe takes off his hat and puts it on again.".
   }
-  Action run_reef_with_crewe(actor: group, site: place) "Ask Crewe to take the Sundial out through the reef, and keep your hands off" {
+  Action run_reef_with_crewe "Ask Crewe to take the Sundial out through the reef, and keep your hands off" at deck {
     Speaker crewe.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and crewePardoned(wapshotts) and day(clock) <= reefDay(wapshotts) and not reefRun(wapshotts).
+    Requires voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and crewePardoned(wapshotts) and day(clock) <= reefDay(wapshotts) and not reefRun(wapshotts).
     Time 0.
     Resolve check(actor, wayfinding, dc_fair).
     On success { Retract berthS(wapshotts). Assert atSea(wapshotts). Retract outward(wapshotts). Assert homeward(wapshotts). Set sailDay(wapshotts) to day(clock). Assert reefRun(wapshotts). Increase quantity(party, rations) by 12. }
@@ -207,8 +207,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "Crewe takes her out like a man leading a horse through a fire. He talks all the way, to the Captain, who is not there.".
     Otherwise "He misses by a hand's breadth. The reef takes some paint and a good deal of his confidence, and holds her.".
   }
-  Action run_reef_unsure(actor: group, site: place) "Take the Sundial out through the reef with Crewe wringing his hat beside you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and creweBlamed(wapshotts) and day(clock) <= reefDay(wapshotts) and not reefRun(wapshotts).
+  Action run_reef_unsure "Take the Sundial out through the reef with Crewe wringing his hat beside you" at deck {
+    Requires voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and creweBlamed(wapshotts) and day(clock) <= reefDay(wapshotts) and not reefRun(wapshotts).
     Time 0.
     Resolve check(actor, wayfinding, dc_formidable).
     On success { Retract berthS(wapshotts). Assert atSea(wapshotts). Retract outward(wapshotts). Assert homeward(wapshotts). Set sailDay(wapshotts) to day(clock). Assert reefRun(wapshotts). Increase quantity(party, rations) by 12. }
@@ -216,8 +216,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "He tells you the marks and then cannot find them. You find them. It is not his fault, and he will say so for the rest of the voyage.".
     Otherwise "Crewe says 'Port', and then 'Starboard', and then nothing. She goes on the reef broadside.".
   }
-  Action run_reef_late(actor: group, site: place) "Take the Sundial out through the shut reef on the ebb, and pray" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and day(clock) > reefDay(wapshotts) and day(clock) < reefDay(wapshotts) + 30 and not reefRun(wapshotts).
+  Action run_reef_late "Take the Sundial out through the shut reef on the ebb, and pray" at deck {
+    Requires voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and day(clock) > reefDay(wapshotts) and day(clock) < reefDay(wapshotts) + 30 and not reefRun(wapshotts).
     Time 0.
     Resolve check(actor, wayfinding, dc_formidable).
     On success { Retract berthS(wapshotts). Assert atSea(wapshotts). Retract outward(wapshotts). Assert homeward(wapshotts). Set sailDay(wapshotts) to day(clock). Assert reefRun(wapshotts). Increase quantity(party, rations) by 6. }
@@ -225,8 +225,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "The passage is a single green slot in a white wall. She goes through on the top of a wave with a hand's breadth either side. Nobody speaks until the island is a smudge.".
     Otherwise "The wave puts her down on the reef, lifts her off, and puts her down again. Mr Mudge is praying in four languages.".
   }
-  Action run_reef_spring(actor: group, site: place) "Take the Sundial out through the reef on the spring tide" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and day(clock) >= reefDay(wapshotts) + 30 and not reefRun(wapshotts).
+  Action run_reef_spring "Take the Sundial out through the reef on the spring tide" at deck {
+    Requires voyaged(wapshotts) and berthS(wapshotts) and colonelDecided() and (huntDone(wapshotts) or day(clock) >= landDay(wapshotts) + 3) and day(clock) >= reefDay(wapshotts) + 30 and not reefRun(wapshotts).
     Time 0.
     Resolve check(actor, wayfinding, dc_fair).
     On success { Retract berthS(wapshotts). Assert atSea(wapshotts). Retract outward(wapshotts). Assert homeward(wapshotts). Set sailDay(wapshotts) to day(clock). Assert reefRun(wapshotts). Increase quantity(party, rations) by 2. }

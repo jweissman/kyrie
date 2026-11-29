@@ -12,8 +12,8 @@ Module pentrice "Gosse's Company" {
   Topic fallow_wick with fallow "Ask Corin Fallow about the Wick" when royalCall(pentrice) and not lightLit(rierdan) and not lightOut(rierdan) once {
     Says "Corin Fallow, who is wearing a hat, raises it. 'The Wick,' he says. 'Thrale's house. Marcus Thrale played Macbeth on that stage on a Friday, and on the Saturday he was found in the flies with his hand on the light-cord. They say he is still trimming it.' He puts the hat back. 'Nobody has gone in since. It's bad for business to be seen frightened of a stage.' He is frightened of the stage. Ask him what he thinks you should do, and he will say: 'I'd leave it.'".
   }
-  Action trim_the_light(actor: group, site: place) "Trim the ghost-light's wick yourself, and say Thrale's name" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and not lightLit(rierdan) and not lightOut(rierdan).
+  Action trim_the_light "Trim the ghost-light's wick yourself, and say Thrale's name" at lant_stage {
+    Requires not lightLit(rierdan) and not lightOut(rierdan).
     Time 2.
     Resolve check(actor, performance, dc_fair).
     On success { Assert lightLit(rierdan). }
@@ -21,8 +21,8 @@ Module pentrice "Gosse's Company" {
     Result "You trim it. You say, to the empty house, 'Marcus Thrale,' and the flame stands up straight and goes a clear white. Something that has been waiting for nine years sits down in the back row. For the rest of your stay the Wick's boards will not creak, and Pudding will swear that the prompt-book turns its own pages.".
     Otherwise "You trim it a little crooked, and the flame lies down and sulks. It will burn another nine years, at that rate.".
   }
-  Action put_out_the_light(actor: group, site: place) "Put out the ghost-light, and let the dead man go to bed" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and not lightLit(rierdan) and not lightOut(rierdan).
+  Action put_out_the_light "Put out the ghost-light, and let the dead man go to bed" at lant_stage {
+    Requires not lightLit(rierdan) and not lightOut(rierdan).
     Time 1.
     On success { Assert lightOut(rierdan). }
     Result "You put the cage's door aside and pinch the flame. The whole house goes dark in a single breath. From the flies, distinctly, a man's voice says 'Thank you,' in the weary tone of a stagehand told he may go home, and the Wick is only a theatre.".
@@ -33,22 +33,22 @@ Module pentrice "Gosse's Company" {
   Topic gadsby_pirate with printer "Ask Master Gadsby about the four-page Alderman's Ghost" when royalCall(pentrice) and not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan) once {
     Says "Gabriel Gadsby cuts a corner off the nearest sheet and shows you where he has misspelled Gosse's name. 'Four pages of a play,' he says. 'Taken down by a boy in the pit. Eight hundred sold, and not a penny to the author, and I am the nearest thing to a literary man this city has.' He wipes the type. 'You can break my press. People do. You can buy my copies; they're good paper. Or you can give me the right text and let me print it clean and sell it under the Wick's name, and share.' He holds up a finger. 'I should like to be paid.'".
   }
-  Action smash_the_press(actor: group, site: place) "Take Tam's sledge to Master Gadsby's press" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, print_row) and not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan).
+  Action smash_the_press "Take Tam's sledge to Master Gadsby's press" at print_row {
+    Requires not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan).
     Time 3.
     On success { Assert printerSmashed(rierdan). }
     Result "It takes six minutes and Tam's sledge. Gadsby watches with his arms folded, and at the end says, mildly, 'That was my grandfather's.' He sweeps the type into a sack. There will be a new press in Hog Lane by Thursday.".
   }
-  Action hire_the_printer(actor: group, site: place) "Give Gadsby a clean text, and half the profit, and a name on the title-page" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, print_row) and not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan) and masqueChosen(actor).
+  Action hire_the_printer "Give Gadsby a clean text, and half the profit, and a name on the title-page" at print_row {
+    Requires not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan) and masqueChosen(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert printerHired(rierdan). Increase quantity(actor, gold) by 12. }
     Result "Gadsby reads Hepzibah's fair copy through twice. 'This,' he says, 'is why I became a printer.' The title-page says THE KING'S PLAYERS in the largest type he has. Twelve crowns come back by the end of the week, and a bill for the paper.".
     Otherwise "'Half,' says Gadsby, 'is what I give my own mother. You may have a third.' He is right, and neither of you knows it.".
   }
-  Action buy_the_quartos(actor: group, site: place) "Buy up Gadsby's pirate copies, all eight hundred" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, print_row) and quantity(actor, gold) >= 12 and not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan).
+  Action buy_the_quartos "Buy up Gadsby's pirate copies, all eight hundred" at print_row {
+    Requires quantity(actor, gold) >= 12 and not printerSmashed(rierdan) and not printerHired(rierdan) and not printerBought(rierdan).
     Time 1.
     On success { Decrease quantity(actor, gold) by 12. Assert printerBought(rierdan). }
     Result "Twelve crowns and Gadsby carries them out on his back, in four trips, and stacks them in the Wick's wardrobe. Jem Pudding uses the first for kindling and has to be told what they are.".
@@ -72,8 +72,8 @@ Module pentrice "Gosse's Company" {
   Topic peverell_mummers with tallis "Ask Sergeant Peverell about the troupe he is not arresting" when royalCall(pentrice) and not mummersLicensed(rierdan) and not mummersTold(party) once {
     Says "Sergeant Peverell looks at his boots. 'There's a troupe of five in the Gate Street,' he says. 'Doing the Siege of Thrall on a barrel. No licence. I've got to take them in by the Chamberlain's rule and I'd as soon take in my own mother.' He lowers his voice. 'They have a boy who does the horse. The sergeant before me took his father in. I haven't the heart. If a company with a patent were to take them on as a street branch, so to speak, I'd have no cause.'".
   }
-  Action license_the_mummers(actor: group, site: place) "Take the mummers on as the King's Players' street branch, on Gosse's name" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, river_gate) and (provisional(rierdan) or titleByAccident(rierdan) or bookCorrected(actor)) and not mummersLicensed(rierdan).
+  Action license_the_mummers "Take the mummers on as the King's Players' street branch, on Gosse's name" at river_gate {
+    Requires (provisional(rierdan) or titleByAccident(rierdan) or bookCorrected(actor)) and not mummersLicensed(rierdan).
     Time 2.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert mummersLicensed(rierdan). Assert mummersTold(actor). }

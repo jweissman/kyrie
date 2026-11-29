@@ -13,8 +13,8 @@ Module sennet "The Grand Tour" {
     On discuss { Assert knows(actor, undertow_known). }
   }
   Discovery undertow_known "The tide-engine in the Aenean Undercroft drives a shaft up through the headland to the Nexus; started, it opens the Door of Doors from below, without the Rose. It runs on the whole tide of the Whelm: for a day the lamps go out and the air-bells empty.".
-  Action read_plaque(actor: group, site: place) "Read the plaque on the tide-engine" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, engine_room) and not knows(actor, undertow_known)
+  Action read_plaque "Read the plaque on the tide-engine" at engine_room {
+    Requires not knows(actor, undertow_known)
       and (capable(actor, lore) or craft(actor, craft_learning) or carries(actor, perrin_notebook)).
     Time 2.
     On success { Assert knows(actor, undertow_known). }
@@ -31,16 +31,16 @@ Module sennet "The Grand Tour" {
   Rule leave_given when leaveTerms(party) and (perrinMoved(party) or perrinUp(party) or perrinDead(party)) and not engineLeave(party) { Assert engineLeave(party). }
   Observe engine_waiting at engine_room when engineLeave(party) and not engineRunning(sennet_bay) "The merfolk are here, all of them, the whole Whelm, holding the paddles of the great wheel in silence, waiting for you.".
   // With every hand of the Whelm on it: anyone can, given leave.
-  Action start_engine_together(actor: group, site: place) "Put your hands on the great wheel beside the merfolk, and turn the tide-engine over" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, engine_room) and engineLeave(actor) and not engineRunning(sennet_bay) and not openedBelow(sennet_bay).
+  Action start_engine_together "Put your hands on the great wheel beside the merfolk, and turn the tide-engine over" at engine_room {
+    Requires engineLeave(actor) and not engineRunning(sennet_bay) and not openedBelow(sennet_bay).
     Grave "While the engine runs, a day and a night, the Whelm's lamps are out and its air-bells empty.".
     Time 3.
     On success { Assert engineRunning(sennet_bay). Set engineSince(sennet_bay) to watch(clock). }
     Result "No Admittance says a word in bubbles, and the whole Whelm leans on the wheel, and so do you, and nothing happens, and nothing happens, and then the sea moves. You feel it: the whole weight of the bay, swinging, the way the tide swings at the turn, and the wheel goes over with it, slowly, enormously, and the paddles come up out of the pit streaming, and somewhere far above in the rock a chain begins to run. All down the Undercroft the white lamps go out, row by row, as if somebody were walking along them with a snuffer. In the dark, under your hands, the wheel turns.".
   }
   // Alone, with skill, and without leave if need be: the Whelm will know who did it.
-  Action start_engine_alone(actor: group, site: place) "Find the engine's catch, and let the tide take the wheel" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, engine_room) and knows(actor, undertow_known) and not engineRunning(sennet_bay) and not openedBelow(sennet_bay) and not engineFailed(actor)
+  Action start_engine_alone "Find the engine's catch, and let the tide take the wheel" at engine_room {
+    Requires knows(actor, undertow_known) and not engineRunning(sennet_bay) and not openedBelow(sennet_bay) and not engineFailed(actor)
       and (capable(actor, lockwork) or capable(actor, mending) or craft(actor, craft_mechanisms)).
     Grave "While the engine runs, a day and a night, the Whelm's lamps are out and its air-bells empty.".
     Time 3.
@@ -61,8 +61,8 @@ Module sennet "The Grand Tour" {
   Observe whelm_dark at drowned_street when engineRunning(sennet_bay) "The lamps of the Whelm are out. Chandlers' Row is black, and full of the sound of the merfolk calling to each other in the dark.".
   Rule engine_stops when engineRunning(sennet_bay) and watch(clock) >= engineSince(sennet_bay) + 144 { Retract engineRunning(sennet_bay). }
   // The cage, at the foot of the shaft, goes up while the wheel turns, into the Nexus.
-  Action ride_cage(actor: group, site: place) "Step into the Aenean cage, and ride it up the shaft" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, shaft_foot) and engineRunning(sennet_bay).
+  Action ride_cage "Step into the Aenean cage, and ride it up the shaft" at shaft_foot {
+    Requires engineRunning(sennet_bay).
     Time 3.
     On success { Assert at(actor, nexus). Assert openedBelow(sennet_bay). Assert doorOpen(sennet_bay). Set openedAt(sennet_bay) to watch(clock). }
     Result "The cage goes up. It goes up through black rock for a long time, out of the water and into air, cold, then dry, rattling, with the chain running somewhere beside you and the tide working the whole of it from below like a heart; and stops; and the roof of the cage opens like a hatch, and you climb out of the floor of a round room at the top of a tower, beside a door standing by itself with nothing behind it. As you watch, the Door of Doors swings open on its own, pushed from below by the whole weight of the sea, and on the other side of it there is everywhere.".

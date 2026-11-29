@@ -74,9 +74,9 @@ Module gaunt "A Winter in Carth" {
   }
   // His chest: a cold night given away and not tended kills him by the Fast. Tended, by someone with the skill, or by
   // the Lady's physician, he mends enough to stand on Ash Day.
-  Action tend_hern(actor: group, site: place) "Tend Hern's chest" {
+  Action tend_hern "Tend Hern's chest" at gaol_cell {
     Description "Steam, and a mustard plaster, and making him lie still, which is the hard part.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gaol_cell) and at(hern, gaol_cell) and capable(actor, mending) and hernFailing(hern) and not hernTended(hern).
+    Requires at(hern, gaol_cell) and capable(actor, mending) and hernFailing(hern) and not hernTended(hern).
     Time 6.
     On success { Assert hernTended(hern). }
     Result "You make him lie down, which takes most of the hour, and steam his chest with a kettle and a towel, and put a plaster on him that makes him swear in the language of the Row, which is extensive. By the end of it the rattle in his breath has gone back down to somewhere you can bear to listen to. 'I'll live till Wednesday,' he says, accusingly, 'thanks to you.'".
@@ -144,9 +144,9 @@ Module gaunt "A Winter in Carth" {
   Rule hal_taken at gaol_lane when halHere(hal) and at(serjeants, gaol_lane) and able(serjeants) and not tolerates(serjeants, party) and not halTaken(hal) and not barsOut(hern)
     says "Hal Metcalfe comes down Gaol Lane at eleven with a ladder on his shoulder, masked, whistling, and the serjeants step out and take him by both arms, ladder and all, quite gently, and walk him away up the Bearer's Steps. 'Pru,' he says, over his shoulder. 'Pru?'" {
     Assert halTaken(hal). Retract halHere(hal). Assert at(hal, limbo). }
-  Action file_bars(actor: group, site: place) "Help Hal Metcalfe up the ladder and get the bars out of the gaol window" {
+  Action file_bars "Help Hal Metcalfe up the ladder and get the bars out of the gaol window" at gaol_lane {
     Description "Two bars, set in lead; a file and a strong arm, or a lockworker's patience.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gaol_lane) and halHere(hal) and at(hal, gaol_lane) and hernAtBars() and not barsOut(hern)
+    Requires halHere(hal) and at(hal, gaol_lane) and hernAtBars() and not barsOut(hern)
       and (capable(actor, lockwork) or capable(actor, brawn)) and not threatened(actor).
     Time 3.
     On success { Assert barsOut(hern). }

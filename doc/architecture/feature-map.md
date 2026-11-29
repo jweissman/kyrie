@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 764 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 754 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -116,7 +116,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 9 met · 7 wanted · 10 defects
+- **Engagements and warnings** · represented · 9 met · 7 wanted · 11 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -132,8 +132,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 18 met · 16 wanted · 19 defects
-  - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
+- **Fights that cost** · represented · 17 met · 15 wanted · 19 defects
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
@@ -166,7 +165,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1952 P3: Two bands to draw out of one room, neither of them the deep's newcomers, would still be two acts…
   - direction OR-2159 P3: Who chooses an act: every act records its author (who chose it) and its actor (whose body performs…
   - direction OR-2623 P2: Sizes beyond the peoples: no creature of the bestiary has a size (a giant's reach, a rat's…
-  - direction OR-2631 P3: The high ground taken by the other side, and for melee alone: the tactics never take it (the…
 - **Spellcasting** · represented · 4 met · 13 wanted · 6 defects
   - ○ a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
   - ✓ burns the embalmers' linen by a torch held to it
@@ -218,9 +216,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction TR-22 P2: A thing told in passing on a journey (a pedlar far off, a coach at a ford) leaves no mark on the…
   - requirement OR-2415 P3: The Spectrum leaves the world map raised over the land (Stage.overworld, Stage.mapped) to the…
   - direction OR-510 P3: The map as the character's own parchment: ink paths, small drawn marks for kinds of place, unknown…
-- **Passage arranged between cities** · represented · 1 met · 2 wanted · 0 defects
+- **Passage arranged between cities** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-452 P2: Relational pins (gamma G3): a required relationship between places declared and assembled,…
-  - requirement OR-2634 P2: Obstacle ways, so that a leap, a swim and a crossing mean something (lizardfolk-1129's slice 4,…
 
 ### Undertakings
 
@@ -278,11 +275,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 7 met · 8 wanted · 3 defects
+- **Companions and hirelings** · represented · 5 met · 8 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
-  - ✓ a companion fights with the weapon she carries, never her fists
-  - ✓ her weapon's sale is asked about first, in the runner as on the page
   - ✓ lets the company work for its keep, and then sleep on the house
   - ✓ lets a bard sing for the supper, for coin, once an evening
   - requirement OR-1200 P1: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel…
@@ -554,14 +549,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1231 P3: Kinds of the bestiary no generated placement can field: 36 of 135, the tame (placed with people,…
   - requirement OR-1422 P3: The old orrery grants Astronomy to the company, where knowledge belongs to characters: the grant…
   - direction OR-526 P3: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at alpha's…
-- **Peoples and ancestries** · represented · 1 met · 7 wanted · 1 defects
+- **Peoples and ancestries** · represented · 1 met · 6 wanted · 1 defects
   - direction FH-19 P2: Ancestry and background barely register; no per-member ancestry or background fact; perception by…
   - requirement OR-124 P2: The ancestry glyphs and encyclopedia entries do not give enough meaningful information to choose…
   - requirement OR-2063 P3: Creation's signature chooses the protagonist's likeness on the page…
   - direction OR-2447 P3: None of the world's people is a mystic: a calling drawn for one whose calling is not given never…
   - requirement OR-2449 P3: A mystic has no portrait: data/paintings/pcs.json paints every other playable calling of each…
   - direction OR-316 P3: Ancestry told as a people: an entry's demographic, social, cultural and physical information, not…
-  - requirement OR-2635 P2: Language communities: Draconic spoken where it lives, and mattering (the owner, 29 November,…
 - **A terrain's peoples, beasts, gems and materials** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-453 P2: The biome census (gamma G4): the owner's terrain correspondences (adapted people, gem, demonym,…
 
@@ -851,7 +845,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Beginning
 
-- **The title and Play** · represented · 33 met · 14 wanted · 4 defects
+- **The title and Play** · represented · 30 met · 14 wanted · 4 defects
   - ✓ hangs the curtain with no light at all: the embers on a flat dark
   - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
   - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
@@ -896,7 +890,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction TO-05 P2: A vocabulary of exceptional responsive interactions with particular things (a lock's mechanism, an…
   - direction OR-2254 P3: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a…
   - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
-- **Character creation** · represented · 39 met · 14 wanted · 7 defects
+- **Character creation** · represented · 36 met · 13 wanted · 8 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -946,7 +940,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2448 P3: The character page's power points gauge (drawn where a member has points: a mystic's) and the…
   - direction OR-511 P3: Creation's choices given weight: the painting shifting with the choice, portraits as framed cameos…
   - direction OR-2586 P3: The book does not grow: one slot to a tier, every tier open from the first, and only cards are…
-  - requirement OR-2841 P3: The terminal shows a step's cards four at a time with the rest under more…
 - **Openings** · represented · 18 met · 2 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
@@ -1002,7 +995,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 22 met · 33 wanted · 30 defects
+- **Rows, lenses and the frame** · represented · 17 met · 32 wanted · 28 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1025,7 +1018,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1452 P1: A thing examined is the page's (attention, focused, acted): the thing looked at and the lens path…
   - requirement OR-1453 P1: The map's selection and paging are the clients' (outdoors, charted, mapPage; the runner's map: and…
   - requirement OR-1454 P1: The place at rest's parts and lenses, and the sheets, are the page's (exploring, kept, talking,…
-  - requirement OR-2840 P2: The terminal asks a grave act again before it is done by its picker's own memory…
+  - requirement OR-2802 P1: Which grave act has been chosen once, and asks again before it is done, is the page's…
   - requirement OR-2803 P1: One Question on the frame: the resting scene's menu (Frame.menu, MenuTree) retired for the…
   - requirement OR-149 P1: Conversation as talking to someone, not operating records (the owner's playtest): one scrolling…
   - requirement OR-1470 P2: The focus-parity walk holds the talk on one page with no wares (the wagoner): the talk's paging,…
@@ -1049,8 +1042,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2428 P3: The page still says one thing of the dark in its own words: to a company the engine says has no…
   - requirement OR-1884 P2: The compass as an instrument of its own: today it is the places lens's mark (its rows the ways out…
   - requirement OR-1881 P3: An illiterate character has no book, not even of themselves (the owner, 27 November, late):…
-  - requirement OR-2540 P2: Fourteen pages and parts are drawn outside the one frame (the lookbook's census,…
-- **Free-form input** · no representative · 0 met · 2 wanted · 0 defects
+- **Free-form input** · no representative · 0 met · 2 wanted · 1 defects
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
 - **Accessibility and readability** · represented · 1 met · 5 wanted · 3 defects
@@ -1059,7 +1051,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 64 met · 8 wanted · 6 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 64 met · 8 wanted · 2 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1148,7 +1140,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Pictures
 
-- **Paintings and portraits** · represented · 13 met · 12 wanted · 11 defects
+- **Paintings and portraits** · represented · 12 met · 12 wanted · 11 defects
   - ✓ is the same for the same name, whatever the order of the paintings, and spread among them
   - ✓ keeps everyone's portrait when one is painted later, but whoever it is drawn for
   - ✓ sets out in the face creation showed
@@ -1166,7 +1158,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-467 P3: A place's painting chosen by its kind is not held to its family (Scenery.of picks from the…
   - direction OR-471 P3: A valley in rain: the valley's family (scene-valley, -spring, -summer, -autumn, -night) has no…
   - direction OR-523 P3: The page's small copies of the paintings (web/reader/paintings, some 1 250 files) are generated…
-  - direction OR-2541 P3: The lookbook's terrains (OR-543's third part): each terrain's representative hex as the board…
+  - direction OR-543 P3: A lookbook (the owner, 25 November): `bin/kyrie lookbook` writes a design manual beside the…
   - requirement OR-2626 P2: A lizardfolk has no face: the player characters' corpus (data/paintings/pcs.json) paints humans,…
   - requirement OR-2700 P3: Elf men have one portrait of the cleric, the ranger and the commoner, where every other calling of…
   - requirement OR-2701 P3: The peoples painted one to a sheet are painted as one sitter, mostly a woman: the fishfolk,…
@@ -1192,7 +1184,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 5 met · 28 wanted · 18 defects
+- **Authoring forms and their lint** · represented · 5 met · 27 wanted · 18 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1220,7 +1212,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-522 P3: data/ has nineteen top-level folders, read by literal paths; for beta an inventory of each…
   - direction OR-2461 P2: Mercy as an ontology and a macro language beside its commands…
   - requirement OR-2629 P2: The ability language cannot say a blow: a weapon's attack, or one with the body's own weapon at a…
-  - requirement OR-2633 P2: A tongue read beyond words in a fight: an inscription is read by one who knows its tongue…
 - **Generation and tables** · represented · 1 met · 21 wanted · 2 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
@@ -1287,7 +1278,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The engine
 
-- **Incremental computation** · represented · 5 met · 14 wanted · 12 defects
+- **Incremental computation** · represented · 5 met · 12 wanted · 12 defects
   - ✓ keeps each record and the revision
   - ✓ replaces only the record that changed, and moves the revision
   - ✓ is not solved again while the clock moves, and fires once the part that failed holds
@@ -1305,8 +1296,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2284 P3: A world's acts repeat their structure: of an s0 start's 108,520 objects in its actions, 25,537 are…
   - direction OR-408 P3: World assembly in medallion layers (the owner, 24 November): bronze, the raw sources (Kyr text,…
   - requirement OR-2180 P2: What was told and how the page dresses it are each client's, so that the narrator's leaf and the…
-  - requirement OR-2790 P1: A still turn's presentation worked out again whole though little of it changed, its parts turning…
-  - requirement OR-2791 P2: A schema's groundings asked again for a supposed world kept for two worlds only…
 - **Architecture and layers** · represented · 2 met · 32 wanted · 14 defects
   - requirement AX-04 P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the…
   - direction AX-07 P1: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs): global…
@@ -1366,16 +1355,17 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **The oracle: what is seen, for a developer** · represented · 2 met · 0 wanted · 0 defects
   - ✓ is the engine's report: the seed, the commit, the place and the last act's command and timings
   - ✓ is offered by the page only in a dev build, on this machine, or under ?oracle
-- **Documentation and the register** · represented · 2 met · 0 wanted · 1 defects
+- **Documentation and the register** · represented · 1 met · 1 wanted · 1 defects
+  - requirement OR-2102 P3: The feature map is a markdown file: the owner asks to see it as a web page, beside the lookbook…
 
 ## Negative space
 
-### Common blockers (15)
+### Common blockers (14)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 16 (9 P0/P1) over 10 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2412 (Openings), OR-2413 (Acts offered in a scene)
+- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 18 (9 P0/P1) over 12 capabilities
+  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene)
 - **OR-743** :  · blocks 10 (2 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CO-19 (Narration), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** :  · blocks 7 (5 P0/P1) over 7 capabilities
@@ -1402,8 +1392,6 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1720 (Dungeons and sites)
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
-- **OR-2411** P2: Creation's paging and its edge are the page's: a step's cards are shown four at a time, three and More… where there are more (ComposedCreation.Options), and… · blocks 1 (0 P0/P1) over 1 capabilities
-  - OR-2542 (The Spectrum: the player descaled, a rendering option)
 
 ### Capabilities without a representative (195)
 
@@ -1596,7 +1584,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Stories that keep their participants, stakes, pressures and continuations analysable (Situations, occasions and stories) · 0 wanted · 0 defects
 - Authored words and events kept specific and tied to the rules (Situations, occasions and stories) · 0 wanted · 0 defects
 - A story done becoming the stuff of later stories, callings, institutions or Deeds (Situations, occasions and stories) · 0 wanted · 0 defects
-- Free-form input (The page) · 2 wanted · 0 defects
+- Free-form input (The page) · 2 wanted · 1 defects
 - Generation that makes material and causal relations, not only random words (Generation and coherent worlds) · 0 wanted · 0 defects
 - Places whose resources, dwellers, building and troubles come from one history (Generation and coherent worlds) · 0 wanted · 0 defects
 - People with motives and bonds that matter to what was generated (Generation and coherent worlds) · 0 wanted · 0 defects
@@ -1805,7 +1793,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Learning: colleges, libraries, scholars** (Institutions): 1 wanted, 0 defects
 - **Wonders declared, discovered and afforded** (Places to explore): 1 wanted, 0 defects
 - **Reputation and standing** (Consequence): 2 wanted, 0 defects
-- **Free-form input** (The page): 2 wanted, 0 defects
+- **Free-form input** (The page): 2 wanted, 1 defects
 
 ### Proofs that do not hold (2)
 

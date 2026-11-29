@@ -6,32 +6,28 @@ Module tallow "Tallow Deep" {
 
   Observe lc_shutters_seen at lc_mirror_array when not knows(party, lc_shutters_known)
     "Three shutters sit behind a pane of broken sunlight. A row of gears joins their handles.".
-  Action lc_examine_shutters(actor: group, site: place) "Examine the linked shutters" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and not knows(actor, lc_shutters_known).
+  Action lc_examine_shutters "Examine the linked shutters" at lc_mirror_array {
+    Requires not knows(actor, lc_shutters_known).
     Time 10 minutes.
     On success { Assert knows(actor, lc_shutters_known). }
     Result "Each shutter has three notches: zero, one and two. Turning a handle advances its shutter and the next one, from two back to zero. The right handle turns the left shutter as well. A line scratched below them says that all three must be at zero. Through the gaps, figures fall on a field and stand up again.".
   }
   Observe lc_shutters_positions at lc_mirror_array when knows(party, lc_shutters_known) and not lcShuttersAligned(party)
     "The left shutter is at {lcShutterLeft(party)}, the middle at {lcShutterMiddle(party)}, and the right at {lcShutterRight(party)}.".
-  Action lc_turn_left_shutter(actor: group, site: place) "Turn the left shutter handle" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and knows(actor, lc_shutters_known) and not lcShuttersAligned(actor).
+  Action lc_turn_left_shutter "Turn the left shutter handle" at lc_mirror_array {
+    Requires knows(actor, lc_shutters_known) and not lcShuttersAligned(actor).
     Time 10 minutes.
     On success { Increase lcShutterLeft(actor) by 1. Increase lcShutterMiddle(actor) by 1. }
     Result "The left and middle shutters move together.".
   }
-  Action lc_turn_middle_shutter(actor: group, site: place) "Turn the middle shutter handle" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and knows(actor, lc_shutters_known) and not lcShuttersAligned(actor).
+  Action lc_turn_middle_shutter "Turn the middle shutter handle" at lc_mirror_array {
+    Requires knows(actor, lc_shutters_known) and not lcShuttersAligned(actor).
     Time 10 minutes.
     On success { Increase lcShutterMiddle(actor) by 1. Increase lcShutterRight(actor) by 1. }
     Result "The middle and right shutters move together.".
   }
-  Action lc_turn_right_shutter(actor: group, site: place) "Turn the right shutter handle" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and knows(actor, lc_shutters_known) and not lcShuttersAligned(actor).
+  Action lc_turn_right_shutter "Turn the right shutter handle" at lc_mirror_array {
+    Requires knows(actor, lc_shutters_known) and not lcShuttersAligned(actor).
     Time 10 minutes.
     On success { Increase lcShutterRight(actor) by 1. Increase lcShutterLeft(actor) by 1. }
     Result "The right and left shutters move together.".

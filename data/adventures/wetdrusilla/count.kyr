@@ -34,8 +34,8 @@ Module wetdrusilla "Wet Drusilla" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate gives the collectors a reason to leave the ship’s water alone.".
   }
-  Action wdr_local_way(actor: group, site: place) "Pay the cask-haulers with Alfie’s bucket" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(wdr_counting_party, road) and at(wdr_counting_leader, road)
+  Action wdr_local_way "Pay the cask-haulers with Alfie’s bucket" at road {
+    Requires at(wdr_counting_party, road) and at(wdr_counting_leader, road)
       and not wdrDangerSettled(actor) and holding(actor, ds_bucket).
     Time 5 minutes.
     On success { Spend ds_bucket from actor. Assert wdrDangerSettled(actor). Retract at(wdr_counting_party, road). Retract at(wdr_counting_leader, road). }

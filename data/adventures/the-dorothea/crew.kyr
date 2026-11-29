@@ -68,9 +68,9 @@ Module dorothea "The Dorothea" {
   }
   Relation quiet(entity).
   Observe jago_deck at deck when at(jago, deck) and not sold(hull) "Jago Pendry and Tobias Rune stand together at the after hatch, talking low. Two casks are on the hatch-cover between them, and neither is looking at the casks.".
-  Action watch_the_hatch(actor: group, site: place) "Watch what passes at the after hatch" {
+  Action watch_the_hatch "Watch what passes at the after hatch" at deck {
     Description "Not hiding. Only being where somebody can be seen to be.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and at(jago, deck) and not looked(actor).
+    Requires at(jago, deck) and not looked(actor).
     Time 2.
     Resolve check(actor, insight, dc_easy).
     On success { Assert looked(actor). Assert knows(actor, rune_sells). }
@@ -96,9 +96,9 @@ Module dorothea "The Dorothea" {
     On discuss { Assert shamed(actor). Assert indebted(rune, actor). }
   }
   Relation indebted(group, group).
-  Action unload_casks(actor: group, site: place) "Make Rune and Jago Pendry put the casks back" {
+  Action unload_casks "Make Rune and Jago Pendry put the casks back" at deck {
     Description "Pendry is a smuggler and a gentleman. He has no wish to fight on another man's deck.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and at(jago, deck) and shamed(actor) and not sold(hull).
+    Requires at(jago, deck) and shamed(actor) and not sold(hull).
     Time 3.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert sold(hull). Retract at(jago, deck). }
@@ -121,25 +121,25 @@ Module dorothea "The Dorothea" {
     says "The last of them sits down on the hatch-cover with a hand to his head and says, with great fairness, that he has had enough. Jago Pendry steps over the rail without his coat, which Rune picks up, and the cutter's boat takes them off into the dark. The casks are where they were." {
     Assert handsBeaten(party). Assert sold(hull). Retract at(jago, deck). Retract at(kestrel_hands, deck). Assert at(kestrel_hands, nowhere).
   }
-  Action pay_the_hands(actor: group, site: place) "Pay the Kestrel's hands eight coin to go back over the rail" {
+  Action pay_the_hands "Pay the Kestrel's hands eight coin to go back over the rail" at deck {
     Description "It is cheaper than a head. It is also eight coin that will be spent on drink by the next watch.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and at(kestrel_hands, site) and quantity(actor, gold) >= 8 and not handsPaid(actor).
+    Requires at(kestrel_hands, site) and quantity(actor, gold) >= 8 and not handsPaid(actor).
     Time 1.
     On success { Decrease quantity(actor, gold) by 8. Assert handsPaid(actor). Retract at(kestrel_hands, deck). Assert at(kestrel_hands, nowhere). Retract at(jago, deck). Assert sold(hull). Decrease cargo(hull) by 4 or to nothing. }
     Result "The tallest looks at the coin, and at the company, and does a sum his face is not used to doing. 'Eight,' he says. 'For the trouble.' He pockets it with the dignity of a man being paid a fee. They go back over the rail one at a time, and the cutter takes her boat in, and four casks are not in the hold in the morning.".
   }
-  Action rune_speaks(actor: group, site: place) "Have Rune speak to the Kestrel's hands, who drank with him in Orsett" {
+  Action rune_speaks "Have Rune speak to the Kestrel's hands, who drank with him in Orsett" at deck {
     Description "He has sold them four casks and a good deal of rum. They like him.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and at(kestrel_hands, site) and indebted(rune, actor) and not handsSent(actor).
+    Requires at(kestrel_hands, site) and indebted(rune, actor) and not handsSent(actor).
     Time 1.
     On success { Assert handsSent(actor). Retract at(kestrel_hands, deck). Assert at(kestrel_hands, nowhere). Retract at(jago, deck). Assert sold(hull). }
     Result "'Davy,' says Rune. 'Pike. Hobb.' He is not loud. 'She has a keel and a debt and one cask less than I have wronged her for. Go home.' There is a short and terrible silence in which three hard men look at a mate they have known for ten years, and at the company he has chosen, and then at each other. 'Aye,' says the one called Davy, with something not quite like shame, and they go.".
   }
 
   // ── The Dorothea's leaf: the House form on the cabin shelf ──────────────────────────────────────────────────────
-  Action read_cabin_ledgers(actor: group, site: place) "Read the ledgers on Bascom's cabin shelf" {
+  Action read_cabin_ledgers "Read the ledgers on Bascom's cabin shelf" at cabin {
     Description "She is at the wheel. It is her private shelf, and it is also the House's paper.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cabin) and not at(bascom, cabin) and not leafDorothea(actor).
+    Requires not at(bascom, cabin) and not leafDorothea(actor).
     Time 2.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert leafDorothea(actor). Increase leaves(actor) by 1. Assert knows(actor, leaf_dorothea_d). }

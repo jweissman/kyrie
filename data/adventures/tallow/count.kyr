@@ -115,9 +115,9 @@ Module tallow "Tallow Deep" {
   }
 
   // ── The Rì's oath: the brass wheel on the Calx chain ──
-  Action tc_hang_wheel(actor: group, site: place) "Hang a brass wheel on the Calx Gate's chain for the Rì" {
+  Action tc_hang_wheel "Hang a brass wheel on the Calx Gate's chain for the Rì" at calx_portal {
     Description "Swear to the Rì's keeping. The West will know your name, and so will the Ash.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, calx_portal) and befell(ash_count_begun)
+    Requires befell(ash_count_begun)
       and not befell(company_sworn_ri) and not befell(company_sworn_ash) and not tcEnded(actor) and quantity(actor, gold) >= 2.
     Time 20 minutes.
     On success { Decrease quantity(actor, gold) by 2. Assert befell(company_sworn_ri). }

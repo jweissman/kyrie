@@ -29,15 +29,15 @@ Module muster "The Long Muster's Road" {
   }
   Rule sentries_stand_down when tolerates(sentries, party) and state(sentries, challenging) { Assert state(sentries, stood_down). Retract warned(sentries, party). }
   Observe sentry_gloss at gate when holding(party, old_glossary) "With the scribe's glossary open in your hand the song resolves into words: QUIS VENIT, who comes; DA TESSERAM, give the watchword; ET SI NON, and if not.".
-  Action answer_challenge(actor: group, site: place) "Answer the sentries' challenge in the old script, out of the glossary" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate) and at(sentries, gate) and able(sentries)
+  Action answer_challenge "Answer the sentries' challenge in the old script, out of the glossary" at gate {
+    Requires at(sentries, gate) and able(sentries)
       and holding(actor, old_glossary) and not tolerates(sentries, actor) and not gateRebuffed(actor).
     Time 0.
     On success { Assert tolerates(sentries, actor). Retract warned(sentries, actor). Assert admitted(actor). }
     Result "You read the answer off the glossary's page, falling over every second syllable: VENIMUS A SEPTENTRIONE, we come from the north; NON HOSTES, not enemies; NUNTIUM FERIMUS, we bring word. The captain on the wall listens with his head down, and then lifts it. 'He speaks like a clerk from the schools,' he says. 'Admit them.'".
   }
-  Action plead_without_glossary(actor: group, site: place) "Make signs and shout the little Aenean you have, and hold up your empty hands" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate) and at(sentries, gate) and able(sentries)
+  Action plead_without_glossary "Make signs and shout the little Aenean you have, and hold up your empty hands" at gate {
+    Requires at(sentries, gate) and able(sentries)
       and not holding(actor, old_glossary) and not tolerates(sentries, actor) and not gateRebuffed(actor).
     Time 0.
     Resolve check(actor, lore, dc_formidable).
@@ -46,16 +46,16 @@ Module muster "The Long Muster's Road" {
     Result "Somewhere between the roadside inscriptions and the milestones you have a hundred words. You shout them in the wrong order, and one of the guards laughs, and says something to the others, and a spear goes up. 'Ad Praetorium,' he says, with great slowness, as to a child. To the Praetorium.".
     Otherwise "The captain listens to the whole of it with the particular patience of the very well-bred. 'Not Aenean,' he says to the others. 'Not even Hale.' The spears stay level until morning.".
   }
-  Action deliver_pouch(actor: group, site: place) "Hold up a courier's pouch with the Cohort's own seal" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate) and at(sentries, gate) and able(sentries)
+  Action deliver_pouch "Hold up a courier's pouch with the Cohort's own seal" at gate {
+    Requires at(sentries, gate) and able(sentries)
       and holding(actor, courier_pouch) and not tolerates(sentries, actor) and not gateRebuffed(actor).
     Time 0.
     On success { Spend courier_pouch from actor. Assert tolerates(sentries, actor). Retract warned(sentries, actor). Assert admitted(actor). }
     Result "The voice on the wall stops. A spear comes up. 'That is ours,' says one of them. 'That is the seal.' The captain comes down the wall-stair and takes it out of your hand with two fingers, and looks at the wheel, and at the date, and at you. 'Where?' he says. 'The Eagle,' you say. 'The stack.' He gives it to a boy, who runs. 'Then you walked the Viaduct,' says the captain. 'Come in. The Prefect will want you.'".
   }
 
-  Action claim_relief(actor: group, site: place) "Say that you are the relief the General promised, come at last" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate) and at(sentries, gate) and able(sentries) and not tolerates(sentries, actor) and not gateRebuffed(actor).
+  Action claim_relief "Say that you are the relief the General promised, come at last" at gate {
+    Requires at(sentries, gate) and able(sentries) and not tolerates(sentries, actor) and not gateRebuffed(actor).
     Time 0.
     Resolve check(actor, deception, dc_formidable).
     On success { Assert tolerates(sentries, actor). Retract warned(sentries, actor). Assert admitted(actor). Assert claimedRelief(actor). }
@@ -231,8 +231,8 @@ Module muster "The Long Muster's Road" {
   Topic brand_ask with brand "Ask the Aquilifer about the standard" when true {
     Says "'Bronze,' says Brand. 'Cast the year the Muster marched. It was nearly lost in the Schism, when the Eagles said it should go north and the Hearth said it should stay. There was a man killed.' He polishes the wing. 'It is warm in the morning. Do not tell me it is the sun.'".
   }
-  Action press_brand(actor: group, site: place) "Press the Aquilifer on why he polishes one wing every night" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, shrine) and at(brand, shrine) and admitted(actor) and not brandTold(actor) and not brandShut(actor) and not goldReturned(actor).
+  Action press_brand "Press the Aquilifer on why he polishes one wing every night" at shrine {
+    Requires at(brand, shrine) and admitted(actor) and not brandTold(actor) and not brandShut(actor) and not goldReturned(actor).
     Time 1.
     Resolve check(actor, insight, dc_hard).
     On success { Assert brandTold(actor). Assert knows(actor, brass_known). }

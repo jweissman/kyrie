@@ -33,9 +33,9 @@ Module quittance "Quittance" {
   // its want of water. A ranger reads the ground and finds that the well is not dry: someone closed the cock, in the
   // autumn, with a key. Opened, it gives water, and the abatement has no premise.
   Observe qv_gasket_damp at gasket_yard when not qv_cistern(party) and not burned(gasket_yard) "Under the dry well, where the cobbles meet the slab, there is a ring of ground a shade darker than the rest. Dolly Orrimer's pump-handle goes up and down above it with a dry gasp.".
-  Action qv_ranger_cistern(actor: group, site: place, r: member) "Read the ground round the dry well, and dig for what closed it" {
+  Action qv_ranger_cistern(actor: group, site: place, r: member) "Read the ground round the dry well, and dig for what closed it" at gasket_yard {
     Description "A well that does not give is either empty or shut. Its want of water is the whole of the notice on its head.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gasket_yard) and at(dolly, site) and memberOf(r, actor) and hasCalling(r, calling_ranger)
+    Requires at(dolly, site) and memberOf(r, actor) and hasCalling(r, calling_ranger)
       and knows(actor, d_gasket_next) and not gasketSaved(actor) and not burned(gasket_yard) and not qv_cistern(actor).
     Time 40 minutes.
     On success { Assert qv_cistern(actor). Assert gasketSaved(actor). Retract at(burners, gasket_yard). Increase regard(wardsfolk) by 1. }
@@ -52,18 +52,18 @@ Module quittance "Quittance" {
     says "{?w} says it first, because somebody must. 'There are four of them and a pole-ladder, and they are coming at dusk. Take the oil off them at the Night Market and there is no fire.' {?c} is looking at the women round the well, who have stopped pretending not to listen. 'And the next time a man in a clean coat tells them a thing is a hazard, they will remember that the last people to come into the Yard came with their hands,' says {?c}. 'Tell them. Let them carry their own beds.' Neither looks at you. Both are waiting for you to say which of them is right." {
     Assert qv_quarrelled(party).
   }
-  Action qv_side_warrior(actor: group, site: place, w: member, c: member) "Tell {c} that {w} is right: go to the Night Market and take the oil" {
+  Action qv_side_warrior(actor: group, site: place, w: member, c: member) "Tell {c} that {w} is right: go to the Night Market and take the oil" at gasket_yard {
     Description "The Yard stands. The Wards will have seen what an adjuster does when pressed, and what they have seen they will not forget.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gasket_yard) and qv_quarrelled(actor) and not qv_sidedWarrior(actor) and not qv_sidedCleric(actor)
+    Requires qv_quarrelled(actor) and not qv_sidedWarrior(actor) and not qv_sidedCleric(actor)
       and not gasketSaved(actor) and not burned(gasket_yard)
       and memberOf(w, actor) and hasCalling(w, calling_warrior) and memberOf(c, actor) and hasCalling(c, calling_cleric).
     Time 3.
     On success { Assert qv_sidedWarrior(actor). Assert gasketSaved(actor). Retract at(burners, gasket_yard). Decrease regard(wardsfolk) by 1 or to nothing. }
     Result "{c} says nothing, and goes on saying nothing all the way to the Night Market. {w} does it without a speech: a hired man at a stall, a barrel with the Gas Company's stencil on it, a cart-pin drawn and pocketed, six cans tipped into the gutter in a long bright fan. Nobody is hurt. A woman at the next stall, who has sold eel-pies in that place for twenty years, watches the whole of it with her pie held out to a customer, and does not charge the customer. 'Yard's safe, then,' she says, as you pass. It is not said as thanks. By evening the story is in Salt Lane, and in Salt Lane it has grown a second man, and a knife.".
   }
-  Action qv_side_cleric(actor: group, site: place, w: member, c: member) "Tell {w} that {c} is right: wake the Yard, and let it carry its own beds" {
+  Action qv_side_cleric(actor: group, site: place, w: member, c: member) "Tell {w} that {c} is right: wake the Yard, and let it carry its own beds" at gasket_yard {
     Description "The Yard burns, and burns empty; and it will know who told it, and in what voice.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gasket_yard) and qv_quarrelled(actor) and not qv_sidedWarrior(actor) and not qv_sidedCleric(actor)
+    Requires qv_quarrelled(actor) and not qv_sidedWarrior(actor) and not qv_sidedCleric(actor)
       and not gasketSaved(actor) and not gasketWarned(actor) and not burned(gasket_yard)
       and memberOf(w, actor) and hasCalling(w, calling_warrior) and memberOf(c, actor) and hasCalling(c, calling_cleric).
     Time 3.

@@ -154,8 +154,8 @@ Module pentrice "Gosse's Company" {
   Rule rp_bog_strikes at wd_bog when at(party, wd_bog) and e4BogSeen(rierdan) and watch(clock) >= e4BogAt(rierdan) + 2 and not holding(party, torch) and not e4LordTolerates(rierdan) and dice(clock) <= 14
     says "A hand you cannot see takes your elbow and walks you on, pleasantly, towards the water." {
     Assert strikes(bog_drown, party). }
-  Action turn_coats(actor: group, site: place) "Turn your coats inside out, the old way, and keep to the middle of the ride" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wd_edge) and e4Hunt(rierdan) and not e4LordTolerates(rierdan) and not f_coats(rierdan).
+  Action turn_coats "Turn your coats inside out, the old way, and keep to the middle of the ride" at wd_edge {
+    Requires e4Hunt(rierdan) and not e4LordTolerates(rierdan) and not f_coats(rierdan).
     Time 1.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert e4LordTolerates(rierdan). }
@@ -163,9 +163,9 @@ Module pentrice "Gosse's Company" {
     Result "You do it as your grandmother did, with your teeth set. The wood, with great reluctance, loses interest. The ride is a ride again, and goes where it appears to.".
     Otherwise "It is a lining, and not a good one. The wood is not fooled.".
   }
-  Action play_hautboy(actor: group, site: place) "Ask Tam to play the hautboy on the lawn, loud enough to carry into the wood" {
+  Action play_hautboy "Ask Tam to play the hautboy on the lawn, loud enough to carry into the wood" at wd_lawn {
     Speaker tam.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wd_lawn) and at(tam, site) and e4Hunt(rierdan) and not e4LordTolerates(rierdan) and not f_haut(rierdan).
+    Requires at(tam, site) and e4Hunt(rierdan) and not e4LordTolerates(rierdan) and not f_haut(rierdan).
     Time 0.
     Resolve check(actor, performance, dc_fair).
     On success { Assert e4LordTolerates(rierdan). }
@@ -212,9 +212,9 @@ Module pentrice "Gosse's Company" {
   }
 
   // The weaver and the Lady: the Lord's bargain.
-  Action bargain_lord(actor: group, site: place) "Offer the Lord of the Green the thing he is quarrelling about: the Lady's changeling boy, for the weaver" {
+  Action bargain_lord "Offer the Lord of the Green the thing he is quarrelling about: the Lady's changeling boy, for the weaver" at wd_glade {
     Speaker greenlord.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wd_glade) and at(greenlord, site) and e4LordTolerates(rierdan) and not e4LoomFree(rierdan) and not e4BargainFailed(rierdan).
+    Requires at(greenlord, site) and e4LordTolerates(rierdan) and not e4LoomFree(rierdan) and not e4BargainFailed(rierdan).
     Time 0.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert e4LoomFree(rierdan). Retract at(loom, wd_ring). Assert at(loom, wd_lawn). Retract e4QueenLoves(rierdan). }
@@ -222,9 +222,9 @@ Module pentrice "Gosse's Company" {
     Result "'You will tell the Lady,' says the Lord of the Green, 'that the boy she kept is to come home to my hall. And that the old wood is full.' His smile is dreadful. 'She will listen. She has been listening for seven years for someone to say it.' The weaver comes out of the ring with his own head, looking puzzled and well rested. 'What a dream,' says Barnaby Loom. 'I was a Wall.'".
     Otherwise "'No,' says the Lord, agreeably, and does not say it again.".
   }
-  Action ask_the_ash(actor: group, site: place) "Ask the Ash whether she remembers the Lord of the Green's name" {
+  Action ask_the_ash "Ask the Ash whether she remembers the Lord of the Green's name" at wd_ash {
     Speaker ash.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wd_ash) and at(ash, site) and not e4NameKnown(rierdan) and not e4AshAsked(actor).
+    Requires at(ash, site) and not e4NameKnown(rierdan) and not e4AshAsked(actor).
     Time 6.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert e4NameKnown(rierdan). Assert e4AshAsked(actor). }
@@ -232,16 +232,16 @@ Module pentrice "Gosse's Company" {
     Result "The ash is silent for a while, long enough for the shadow to move. 'He was born in a ditch,' she says, 'in a hard winter, and his mother called him Tod.' A branch creaks, which may be laughter. 'Say it in his hearing and see how big he is.'".
     Otherwise "'I remember everything,' says the ash. 'I do not remember you.'".
   }
-  Action name_the_lord(actor: group, site: place) "Call the Lord of the Green by the name he was born with, and ask for the weaver" {
+  Action name_the_lord "Call the Lord of the Green by the name he was born with, and ask for the weaver" at wd_glade {
     Speaker greenlord.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wd_glade) and at(greenlord, site) and e4NameKnown(rierdan) and e4LordTolerates(rierdan) and not e4LoomFree(rierdan).
+    Requires at(greenlord, site) and e4NameKnown(rierdan) and e4LordTolerates(rierdan) and not e4LoomFree(rierdan).
     Time 0.
     On success { Assert e4LoomFree(rierdan). Assert e4Humbled(rierdan). Retract at(loom, wd_ring). Assert at(loom, wd_lawn). Retract e4QueenLoves(rierdan). }
     Result "'Tod,' you say. The glade goes quiet. The Lord of the Green becomes, for the length of a breath, rather small. 'Take him,' he says. 'Take him and go, and never say it where the Lady can hear.' The weaver comes out of the ring with his own head, and says that he had a curious dream about a Wall.".
   }
-  Action pay_name(actor: group, site: place) "Give the Lord of the Green your true name, in return for the weaver" {
+  Action pay_name "Give the Lord of the Green your true name, in return for the weaver" at wd_glade {
     Speaker greenlord.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wd_glade) and at(greenlord, site) and e4BargainFailed(rierdan) and not e4NameKnown(rierdan) and not e4LoomFree(rierdan) and not e4Namepaid(actor).
+    Requires at(greenlord, site) and e4BargainFailed(rierdan) and not e4NameKnown(rierdan) and not e4LoomFree(rierdan) and not e4Namepaid(actor).
     Time 0.
     On success { Assert e4Namepaid(actor). Assert e4Price(rierdan). Assert e4LoomFree(rierdan). Retract at(loom, wd_ring). Assert at(loom, wd_lawn). Retract e4QueenLoves(rierdan). }
     Result "You give it. It goes out of your mouth like a coin into a well. 'Thank you,' says the Lord, kindly, and takes it somewhere you cannot see. You find you have to think, for a moment, which of two people you are.".

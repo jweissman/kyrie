@@ -56,9 +56,9 @@ Module hollins "Behind the Wainscot" {
   // who has the Regiment's word and its orders can give a soldier's order the Captain knows the form of, long before. It
   // costs: the Regiment no longer keeps the Wainscot's night patrol, and the children's drum is not heard in the Skirting.
   Relation orderedEasy(group).
-  Action order_stand_easy(actor: group, site: place, m: member) "Give the Regiment the order to stand easy, in the form the Colonel would have used" {
+  Action order_stand_easy(actor: group, site: place, m: member) "Give the Regiment the order to stand easy, in the form the Colonel would have used" at fort {
     Description "{m} knows how an order is given. It is not the Colonel's. It is the next best thing.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, fort) and at(ordinance, fort) and knows(actor, regiment_orders)
+    Requires at(ordinance, fort) and knows(actor, regiment_orders)
       and memberOf(m, actor) and hasCalling(m, calling_warrior) and awake(m) and not standDown(regiment) and not regimentStopped(regiment)
       and not regimentMarched(regiment) and not pyeStabbed(pye) and not orderedEasy(party).
     Time 3.

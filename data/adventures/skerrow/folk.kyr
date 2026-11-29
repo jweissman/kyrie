@@ -155,8 +155,8 @@ Module skerrow "The Light on Scarth Holm" {
     Says "'Friend,' says Seddon. 'He owed me a pound.' He turns the cup. 'He was the one man on this coast who laughed at the bell.' He does not look at Hettie, who is looking at him.".
     On discuss { Assert orrinTamAsked(party). Increase love(tide) by 1. }
   }
-  Action bring_hettie_up(actor: group, site: place) "Take Hettie up the iron stair to the lamp room" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen) and at(hettie, kitchen) and hettieSecret(party) and not hettieTaken(party) and not hettieHeld(party) and not hettieUpTried(party).
+  Action bring_hettie_up "Take Hettie up the iron stair to the lamp room" at kitchen {
+    Requires at(hettie, kitchen) and hettieSecret(party) and not hettieTaken(party) and not hettieHeld(party) and not hettieUpTried(party).
     Time 2.
     Resolve check(actor, persuasion, dc_fair).
     On success { Retract at(hettie, kitchen). Assert at(hettie, lamp_room). Increase love(tide) by 1. }
@@ -182,8 +182,8 @@ Module skerrow "The Light on Scarth Holm" {
     On success { Assert orrinDeclared(party). Increase love(tide) by 2. }
     Result "Seddon looks at the lamp. 'Hettie,' he says. He has not said it, you realise, in eleven years. 'I held the light that night. I heard him. I did not answer, and I did not ring, and he went in.' He stops. 'I should have rung.' Hettie has taken a step. 'You rang,' she says. 'Edmund. You rang. I heard it from the road.'".
   }
-  Action read_orrin(actor: group, site: place) "Watch Seddon's hands while Mrs Marram talks of Tam" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen) and at(orrin, kitchen) and at(hettie, kitchen) and hettieSecret(party) and not orrinSpoke(party) and not readTried(party).
+  Action read_orrin "Watch Seddon's hands while Mrs Marram talks of Tam" at kitchen {
+    Requires at(orrin, kitchen) and at(hettie, kitchen) and hettieSecret(party) and not orrinSpoke(party) and not readTried(party).
     Time 1.
     Resolve check(actor, insight, dc_fair).
     On success { Assert orrinSpoke(party). Increase love(tide) by 1. }

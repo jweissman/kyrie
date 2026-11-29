@@ -54,9 +54,9 @@ Module larum "The Quiet in the Sky" {
   Entity blocked_told: fact "the Testing blocked".
 
   // A living hand in the press, as Hild asked: one man of Even who will not get up.
-  Action strike_in_press(actor: group, site: place) "Go in among the press and strike down one man of Even, as only a living hand can" {
+  Action strike_in_press "Go in among the press and strike down one man of Even, as only a living hand can" at lathe_ford {
     Description "In that crowd nobody will see whose hand it was. He will not get up at the Hour; and every soul on the Field will see that he does not.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lathe_ford) and testingHeld(field_country) and testingUnder() and knows(actor, living_kills) and not trueDeathAtTesting(field_country) and not struckAtPress(actor).
+    Requires testingHeld(field_country) and testingUnder() and knows(actor, living_kills) and not trueDeathAtTesting(field_country) and not struckAtPress(actor).
     Grave "A man ended who would have got up every evening until the stars go out.".
     Time 1.
     Resolve check(actor, stealth, dc_fair).

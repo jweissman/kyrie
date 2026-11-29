@@ -30,21 +30,21 @@ Module pellam "The Liberty of the Ice" {
   // two hours; held up and swung, it drives them off for the night.
   Measure brandUntil(group).
   Query brandLit(a: group) means brandUntil(a) > watch(clock).
-  Action brand_ox(actor: group, site: place) "Wrap a billet of the ox's firewood in tow, and light it at the ox fire for a brand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ox_roast) and not iceGone() and not brandLit(actor) and quantity(actor, gold) >= 1.
+  Action brand_ox "Wrap a billet of the ox's firewood in tow, and light it at the ox fire for a brand" at ox_roast {
+    Requires not iceGone() and not brandLit(actor) and quantity(actor, gold) >= 1.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 1. Set brandUntil(actor) to watch(clock) + 12. }
     Result "The Butcher at the spit sells you a billet of ash and a fist of tarry tow for a penny, and does not ask what for, because a man who sells hot meat in a frost has seen everything. The tow catches with a sound like a sheet shaken out on a line, and burns orange and stinking and very bright.".
   }
-  Action brand_wharf(actor: group, site: place) "Light a brand at old Fowke's brazier, with a stave off the bales" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hay_wharf) and dark() and not brandLit(actor)
+  Action brand_wharf "Light a brand at old Fowke's brazier, with a stave off the bales" at hay_wharf {
+    Requires dark() and not brandLit(actor)
       and (asleep(fowke) or not at(fowke, hay_wharf) or sodden(fowke)).
     Time 2 minutes.
     On success { Set brandUntil(actor) to watch(clock) + 12. }
     Result "A stave out of the bale-lashings, a twist of greasy fleece round the end of it, and the brazier's coals: it goes up with a smell of a singed sheep and a light that throws your shadow the length of the wharf. Fowke does not stir.".
   }
-  Action brand_bondhouse(actor: group, site: place) "Wind a stave in a greasy fleece off the stack, and light it at the bondhouse brazier" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bond_floor) and not brandLit(actor).
+  Action brand_bondhouse "Wind a stave in a greasy fleece off the stack, and light it at the bondhouse brazier" at bond_floor {
+    Requires not brandLit(actor).
     Time 2 minutes.
     On success { Set brandUntil(actor) to watch(clock) + 12. }
     Result "Harker's fleeces are full of their own grease; one of them round the end of a stave out of the straw-rack burns like a church candle, low and yellow and smoking. Tansy Hobb watches you light it and says nothing, and then says, 'For the wolves, is it,' as if everyone knew there were wolves.".
@@ -61,8 +61,8 @@ Module pellam "The Liberty of the Ice" {
   Kind offal_kind "a bucket of offal" is gear worth 0 weighing 2 described "A wooden bucket of the ox's lights and liver and guts, steaming in the cold, and then not steaming, and then frozen into one red stone.".
   Item offal "a bucket of offal" is offal_kind at limbo.
   Relation offalBought(group).
-  Action buy_offal(actor: group, site: place) "Buy a bucket of the ox's offal from the Butchers at the spit" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ox_roast) and not iceGone() and not offalBought(actor) and at(offal, limbo) and quantity(actor, gold) >= 1.
+  Action buy_offal "Buy a bucket of the ox's offal from the Butchers at the spit" at ox_roast {
+    Requires not iceGone() and not offalBought(actor) and at(offal, limbo) and quantity(actor, gold) >= 1.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 1. Assert offalBought(actor). Assert at(offal, ox_roast). }
     Result "The Butcher fills a pail from the barrel at the back of the hearth: lights, liver, the long grey ropes of the guts. 'For your dogs?' he says. 'Big dogs.' He takes your penny.".
@@ -145,28 +145,28 @@ Module pellam "The Liberty of the Ice" {
   Relation kembleDrunk(group). Relation kembleTalked(group).
   Kind bond_key_kind "a heavy iron key" is gear worth 0 weighing 0 described "A heavy iron key on a brass ring, with HAY WHARF stamped on the bow.".
   Item bond_key "Kemble's bondhouse key" is bond_key_kind at limbo.
-  Action gin_kemble(actor: group, site: place) "Stand Silas Kemble hot gin at the Lamb, one after another, and listen" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamb) and at(kemble, lamb) and quantity(actor, gold) >= 3 and not kembleDrunk(actor) and not iceGone().
+  Action gin_kemble "Stand Silas Kemble hot gin at the Lamb, one after another, and listen" at lamb {
+    Requires at(kemble, lamb) and quantity(actor, gold) >= 3 and not kembleDrunk(actor) and not iceGone().
     Time 6.
     On success { Decrease quantity(actor, gold) by 3. Assert kembleDrunk(actor). Assert knows(actor, hired_sold). Assert kembleTalked(actor). }
     Result "Hot gin with Bel's honey in it, and then another, and Kemble's red nose goes redder and his voice goes up, thin and confiding, a clerk's voice, all figures. 'Eight a head,' he says, at the fourth, to his glass. 'Eight a head, landed, and it costs him a farthing a day to keep them in that barn. Gallowmoor. Gallowmoor's the hills, I suppose, in a manner of speaking. Very deep hills.' He laughs at that, a long time, and then puts his head on his arms on the table, and the key on his waistcoat chain swings and taps against the bench.".
   }
-  Action lift_kemble_key(actor: group, site: place) "Unhook the bondhouse key from Kemble's waistcoat chain while he sleeps on the table" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamb) and at(kemble, lamb) and kembleDrunk(actor) and at(bond_key, limbo) and not iceGone().
+  Action lift_kemble_key "Unhook the bondhouse key from Kemble's waistcoat chain while he sleeps on the table" at lamb {
+    Requires at(kemble, lamb) and kembleDrunk(actor) and at(bond_key, limbo) and not iceGone().
     Time 1 minute.
     On success { Assert at(bond_key, lamb). }
     Result "The chain is a cheap one and the hook comes undone with a thumbnail. Kemble says 'Seven, eight,' into his sleeve, and does not wake. Bel, behind her plank, watches you do it, and goes on wiping a cup.".
   }
-  Action unlock_bond(actor: group, site: place) "Unlock the bondhouse door with Kemble's key" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hay_wharf) and carries(actor, bond_key) and state(bond_lock, locked).
+  Action unlock_bond "Unlock the bondhouse door with Kemble's key" at hay_wharf {
+    Requires carries(actor, bond_key) and state(bond_lock, locked).
     Time 1 minute.
     On success { Assert state(bond_lock, open). }
     Result "The key goes in stiff with frost and turns with a sound like a dropped pan.".
   }
   // Old Fowke will drink anything, and drinks it faster in company.
   Relation sodden(group).
-  Action sodden_fowke(actor: group, site: place) "Sit down by old Fowke's brazier with a bottle of Bel's gin, and keep him company" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hay_wharf) and at(fowke, hay_wharf) and not asleep(fowke) and not sodden(fowke) and quantity(actor, gold) >= 2.
+  Action sodden_fowke "Sit down by old Fowke's brazier with a bottle of Bel's gin, and keep him company" at hay_wharf {
+    Requires at(fowke, hay_wharf) and not asleep(fowke) and not sodden(fowke) and quantity(actor, gold) >= 2.
     Time 6.
     On success { Decrease quantity(actor, gold) by 2. Assert sodden(fowke). Assert asleep(fowke). }
     Result "He looks at the bottle for some time, as if it were a bad dog he had met before. Then he moves up on his keg. He tells you about the last Frost, when he was a young man and walked across the river to Bankside on the ice for a bet and came back married; about his wife, who is dead; about Harker, who pays on the nail; about the noises the bondhouse makes in the night, which are only the fleeces settling. By the bottom of the bottle he is asleep with his chin on his chest, and the brazier ticks.".

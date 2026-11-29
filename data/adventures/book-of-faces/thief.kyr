@@ -113,8 +113,8 @@ Module ombra "The Book of Faces" {
     Says "'Carry.' He looks, for the first time, quite pleased. 'There is a parcel. It goes to the end of the Row quay, where a boy with one boot will take it. You do not open it and you do not ask. If the Watch stops you, it is an eel. I should hold it a little away from you.' He puts it on the crate between you. 'Four off the fee. And my good opinion, which is not for sale, so you may as well have it for nothing.'".
     On discuss { Give th_parcel to actor. }
   }
-  Action th_deliver_parcel(actor: group, site: place) "Leave the parcel at the end of the Row quay for the boy with one boot" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, row_quay) and carries(actor, th_parcel).
+  Action th_deliver_parcel "Leave the parcel at the end of the Row quay for the boy with one boot" at row_quay {
+    Requires carries(actor, th_parcel).
     Time 15 minutes.
     On success { Spend th_parcel from actor. Assert th_parcel_done(actor). Decrease th_fee(actor) by 4 or to nothing. }
     Result "The boy with one boot is there, in the rain, at the end of the quay, as if he had been put there by the quay. He takes the parcel in both hands, does not say a word, and weighs it with his arms; then he is gone along the edge of the water faster than a boy with one boot should be. It stopped ticking when he took it. You will never know what it was.".
@@ -178,8 +178,8 @@ Module ombra "The Book of Faces" {
   Discovery th_roof_way "The slates over the Fitter's parlour are loose at the north end and the skylight's bolt is a thin hook on the inside, which a blade slid between frame and sash will lift.".
   Query th_cased(a: group) means knows(a, th_routine) and knows(a, th_bells).
   Relation th_alerted(group). Relation th_watched(group).
-  Action th_watch_house(actor: group, site: place) "Watch Madame Pavane's house from the lane, through a night, for the way it keeps itself" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, maskers_lane) and privateHours() and hour(clock) >= 20 and hour(clock) < 23 and not masked(actor) and not th_cased(actor) and not th_watched(actor).
+  Action th_watch_house "Watch Madame Pavane's house from the lane, through a night, for the way it keeps itself" at maskers_lane {
+    Requires privateHours() and hour(clock) >= 20 and hour(clock) < 23 and not masked(actor) and not th_cased(actor) and not th_watched(actor).
     Time 6.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert th_watched(actor). Assert knows(actor, th_routine). Assert knows(actor, th_bells). Assert knows(actor, th_roof_way). }
@@ -235,8 +235,8 @@ Module ombra "The Book of Faces" {
   Rule th_skylight_crewed when (th_crew_dov(party) or th_crew_slee(party)) and state(th_skylight, bolted) and (hour(clock) >= 23 or hour(clock) < 5) { Retract state(th_skylight, bolted). Assert state(th_skylight, unbolted). Assert th_on_slates(party). }
   Rule th_rebolt when state(th_skylight, unbolted) and hour(clock) >= 7 and hour(clock) < 12 and not at(party, pavane_parlour) { Retract state(th_skylight, unbolted). Assert state(th_skylight, bolted). Retract th_on_slates(party). }
   Rule th_guest_ends when th_via_guest(party) and hour(clock) >= 7 and hour(clock) < 12 { Retract th_via_guest(party). }
-  Action th_cross_slates(actor: group, site: place) "Cross the wet slates to the Fitter's skylight, by the north end" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, maskers_roof) and privateHours() and not masked(actor) and knows(actor, th_roof_way) and not th_on_slates(actor) and not th_crew_dov(actor) and not th_crew_slee(actor).
+  Action th_cross_slates "Cross the wet slates to the Fitter's skylight, by the north end" at maskers_roof {
+    Requires privateHours() and not masked(actor) and knows(actor, th_roof_way) and not th_on_slates(actor) and not th_crew_dov(actor) and not th_crew_slee(actor).
     Time 20 minutes.
     Resolve check(actor, climbing, dc_fair).
     On success { Assert th_on_slates(actor). }
@@ -244,8 +244,8 @@ Module ombra "The Book of Faces" {
     Result "The slates are slick and the gutters are loud, and at the north end of the pitch, where the tile is out, you go on your belly like a lizard, and the whole of the Lane is under you, all its shutters, all its faces, going on being nobody. You do not look down. You reach the skylight with your cheek against the wet glass and the stove-glow in it, and you lie there, listening, and nothing in the house has heard.".
     Otherwise "A tile goes. You hear it go the way you hear a word you cannot take back: down the pitch, over the gutter, in a long singing fall to the lane. It lands in the lamp from the Fitter's sill in a spray of white. Somewhere, a shutter. A man shouts, in the manner of the Lane, at nobody. You are lying quite flat on a roof, and every light in the lane has come on.".
   }
-  Action th_lift_bolt(actor: group, site: place) "Slide a blade between sash and frame and lift the bolt-hook" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, maskers_roof) and th_on_slates(actor) and state(th_skylight, bolted).
+  Action th_lift_bolt "Slide a blade between sash and frame and lift the bolt-hook" at maskers_roof {
+    Requires th_on_slates(actor) and state(th_skylight, bolted).
     Time 10 minutes.
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state(th_skylight, bolted). Assert state(th_skylight, unbolted). }
@@ -253,15 +253,15 @@ Module ombra "The Book of Faces" {
     Result "It is not a lock; it is an idea of a lock, a hook in an eye, and the blade lifts it with the sound of a sigh. The skylight comes up a hand's breadth on its own weight. The room under it is warm.".
     Otherwise "The blade skids, and rings on the hook, once. It is a very small sound in a very large rain. You lie with the knife in your hand and count; at fifty, a window in the house below opens, and a head looks out, at the sky, and shuts it.".
   }
-  Action th_drop_in(actor: group, site: place) "Let yourself down through the skylight into the Fitter's parlour" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, maskers_roof) and state(th_skylight, unbolted) and not masked(actor).
+  Action th_drop_in "Let yourself down through the skylight into the Fitter's parlour" at maskers_roof {
+    Requires state(th_skylight, unbolted) and not masked(actor).
     Time 3 minutes.
     On success { Assert at(actor, pavane_parlour). Assert th_intruder(actor). }
     Result "You hang by your hands from the frame and drop. The table takes your hip. The stove is a coal in the dark, and the unfinished mask on its stand has no face to look at you with. The cellar door is in the corner, with its good lock.".
   }
   // The front: the customer who stays. Faces leave a trail: the mask worn to the booking is remembered.
-  Action th_stay_behind(actor: group, mask: face, site: place) "Stay behind in the fitting-room's cupboard of blocks when the Fitter shuts for the day" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, fitting_room) and wears(actor, mask) and masked(actor) and publicHours() and hour(clock) >= 17 and knows(actor, th_routine) and not th_hidden(actor) and quantity(actor, gold) >= 6.
+  Action th_stay_behind(actor: group, mask: face, site: place) "Stay behind in the fitting-room's cupboard of blocks when the Fitter shuts for the day" at fitting_room {
+    Requires wears(actor, mask) and masked(actor) and publicHours() and hour(clock) >= 17 and knows(actor, th_routine) and not th_hidden(actor) and quantity(actor, gold) >= 6.
     Time 20 minutes.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert th_hidden(actor). Assert th_intruder(actor). Decrease quantity(actor, gold) by 6. Increase faceHeat(mask) by 2. }
@@ -287,14 +287,14 @@ Module ombra "The Book of Faces" {
     Otherwise "Her eyes are open. She has not moved, and her hand is on the chain, over yours. She looks at you for what seems like a long time, with no anger at all. 'Go home,' says Madame Pavane. 'You may let yourself out. I do not think I shall be at home to you again, and I should rather not be told why.' Her voice is perfectly even. The cup beside her has been drunk, and it was not drugged, and neither of you says that this is the worst of it.".
   }
   // Inside, the lock, and the bells.
-  Action th_open_cellar_key(actor: group, site: place) "Unlock the cellar door with the key" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pavane_parlour) and th_have_key(actor) and state(mk_cellar_lock, locked) and not mk_guiding(pavane).
+  Action th_open_cellar_key "Unlock the cellar door with the key" at pavane_parlour {
+    Requires th_have_key(actor) and state(mk_cellar_lock, locked) and not mk_guiding(pavane).
     Time 2 minutes.
     On success { Retract state(mk_cellar_lock, locked). Assert state(mk_cellar_lock, open). Assert mk_picked_open(actor). }
     Result "It turns without a sound, the oil of thirty-nine years of Dov's care in it, and the door swings in on a stair going down into a dim and level lamplight.".
   }
-  Action th_pick_cellar(actor: group, site: place) "Pick the cellar door's lock" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pavane_parlour) and not th_have_key(actor) and state(mk_cellar_lock, locked) and not mk_guiding(pavane) and not th_alerted(actor).
+  Action th_pick_cellar "Pick the cellar door's lock" at pavane_parlour {
+    Requires not th_have_key(actor) and state(mk_cellar_lock, locked) and not mk_guiding(pavane) and not th_alerted(actor).
     Time 15 minutes.
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state(mk_cellar_lock, locked). Assert state(mk_cellar_lock, open). Assert mk_picked_open(actor). }
@@ -302,8 +302,8 @@ Module ombra "The Book of Faces" {
     Result "A Fitter's lock is a Fitter's trade: dull, handsome, and good. It takes you a quarter of an hour, with the stove ticking at your back and the unfinished mask watching over your shoulder, and then the last pin gives and the bolt goes back, and a cold air comes up out of the dark smelling of plaster, and oil, and a great many faces.".
     Otherwise "The pin sets, and slips, and the pick rings in the lock. In the house, somewhere above you, a board moves. A voice that is perfectly awake and perfectly calm says, 'I should be much obliged if you would go away.' You go. You do not go quickly enough to be unseen.".
   }
-  Action th_pick_cellar_hard(actor: group, site: place) "Pick the cellar door's lock, which has been changed since you were watched" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pavane_parlour) and not th_have_key(actor) and state(mk_cellar_lock, locked) and not mk_guiding(pavane) and th_alerted(actor).
+  Action th_pick_cellar_hard "Pick the cellar door's lock, which has been changed since you were watched" at pavane_parlour {
+    Requires not th_have_key(actor) and state(mk_cellar_lock, locked) and not mk_guiding(pavane) and th_alerted(actor).
     Time 20 minutes.
     Resolve check(actor, lockwork, dc_hard).
     On success { Retract state(mk_cellar_lock, locked). Assert state(mk_cellar_lock, open). Assert mk_picked_open(actor). }
@@ -312,8 +312,8 @@ Module ombra "The Book of Faces" {
     Otherwise "The new pin sets against you, and the pick breaks in the lock with a sound like a very small neck. Upstairs a voice, perfectly calm: 'Ah.'".
   }
   Observe th_bells_seen at pavane_parlour when state(mk_cellar_lock, open) and not th_bells_off(party) and not mk_guiding(pavane) "Across the head of the cellar stair, a hand above the third step, runs a line of cord, and on the cord, at intervals, little tin bells the size of thimbles. They are quite still. A cord goes up from the line to the dark of the ceiling and away toward the bedroom, which is the other side of the wall.".
-  Action th_step_wall(actor: group, site: place) "Go down the stair along the wall, on the left, where the bell-line does not reach" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pavane_parlour) and state(mk_cellar_lock, open) and not th_bells_off(actor) and not mk_guiding(pavane) and th_intruder(actor).
+  Action th_step_wall "Go down the stair along the wall, on the left, where the bell-line does not reach" at pavane_parlour {
+    Requires state(mk_cellar_lock, open) and not th_bells_off(actor) and not mk_guiding(pavane) and th_intruder(actor).
     Time 5 minutes.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert th_bells_off(actor). }
@@ -321,8 +321,8 @@ Module ombra "The Book of Faces" {
     Result "You go down with your shoulder to the wall and your breath held, and the cord passes a hand above your hair, and the little bells hang in it like drops on a web, and not one of them moves. At the bottom you let the breath out, and it comes out as a sound.".
     Otherwise "Your sleeve touches the cord. It is the lightest touch of your life, and every bell on it speaks at once, a silver, rippling, enormous ring, and upstairs a bed creaks. You go down the rest of the stair like a thrown thing. You have perhaps a minute.".
   }
-  Action th_cut_bells(actor: group, site: place) "Cut the bell-cord where it goes up into the ceiling, and take the bells down in your hand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pavane_parlour) and state(mk_cellar_lock, open) and not th_bells_off(actor) and not mk_guiding(pavane) and th_intruder(actor).
+  Action th_cut_bells "Cut the bell-cord where it goes up into the ceiling, and take the bells down in your hand" at pavane_parlour {
+    Requires state(mk_cellar_lock, open) and not th_bells_off(actor) and not mk_guiding(pavane) and th_intruder(actor).
     Time 10 minutes.
     Resolve check(actor, trapwork, dc_fair).
     On success { Assert th_bells_off(actor). }
@@ -355,38 +355,38 @@ Module ombra "The Book of Faces" {
   Observe th_bench at cast_cellar when not carries(party, mk_fitters_picks) "On the Fitter's bench by the lamp, in a saucer, a ring of steel picks lies beside a stub of chalk and a spoon.".
   Observe th_gap_proof at cast_cellar when th_took_proof(party) "On the Menders' shelf there is a gap, a hand's width and then a row of plaster blanks, grey and rough, standing in the faces' places like teeth in a mouth that has been struck.".
   Observe th_gap_keys at cast_cellar when th_took_keys(party) "On the Offices' rack four hooks hang bare, and the fifteen casts that are left look at nothing, like people who have been told to wait.".
-  Action th_take_proof(actor: group, site: place) "Take the Menders' row and the Registrar's cast down from the shelves: what is hidden" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and not th_took_proof(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
+  Action th_take_proof "Take the Menders' row and the Registrar's cast down from the shelves: what is hidden" at cast_cellar {
+    Requires not th_took_proof(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
     Time 20 minutes.
     On success { Give th_proof to actor. Assert th_took_proof(actor). Assert th_took_any(actor). Increase th_loot(actor) by 1. Set th_taken_day(actor) to day(clock). Assert knows(actor, lie_wall). Assert knows(actor, marrick_was_treasurer). }
     Result "You lift the faces off the shelf one at a time, the nineteen of the Menders' row, and swaddle each in a rag from your pocket, and the plaster is cool and absolutely quiet. The last is under black wool, a girl's: Y. MARRICK, T for the Sluice year, and R. Together they weigh like a man. You have in the sack what the city has not been told in thirty-one years, and it is not heavy at all; it is only plaster.".
   }
-  Action th_take_keys(actor: group, site: place) "Take the four Offices' casts from the rack: what is valuable" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and not th_took_keys(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
+  Action th_take_keys "Take the four Offices' casts from the rack: what is valuable" at cast_cellar {
+    Requires not th_took_keys(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
     Time 20 minutes.
     On success { Give th_keys to actor. Assert th_took_keys(actor). Assert th_took_any(actor). Increase th_loot(actor) by 1. Set th_taken_day(actor) to day(clock). }
     Result "The four on the rack come off their hooks in their straw, KEY and POUND and SERENE and WHITE, each with a brass tag, each with the shut, listening face of somebody who will be told in the morning what has happened to them. You do not look at the faces. They look as faces look on a rack: pleased to have been asked.".
   }
-  Action th_take_owed(actor: group, site: place) "Take Absalom Peck's cast from the shelf of the Named, turned to the wall: what is owed" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and not th_took_owed(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
+  Action th_take_owed "Take Absalom Peck's cast from the shelf of the Named, turned to the wall: what is owed" at cast_cellar {
+    Requires not th_took_owed(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
     Time 10 minutes.
     On success { Give th_owed_cast to actor. Assert th_took_owed(actor). Assert th_took_any(actor). Increase th_loot(actor) by 1. Set th_taken_day(actor) to day(clock). }
     Result "You turn it round, which nobody has done in thirty-one years. A boy of sixteen with a broad forehead, ready to laugh, a face no Naming has been able to reach, and in the heavy chalk under it, SERENE, and NAMED. It does not look like a man who is dying. It looks like a man who has not yet been told.".
   }
-  Action th_take_own(actor: group, site: place) "Take your own cast back, which was cast at your own asking" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and castTaken(actor) and not th_took_own(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
+  Action th_take_own "Take your own cast back, which was cast at your own asking" at cast_cellar {
+    Requires castTaken(actor) and not th_took_own(actor) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
     Time 5 minutes.
     On success { Retract castTaken(actor). Assert th_took_own(actor). Assert th_took_any(actor). Set th_taken_day(actor) to day(clock). }
     Result "It is on the shelf of your trade, which you have not got, so under STRANGERS, in the Fitter's hand, and it is a very ordinary face. You carry it to the stair-foot and set it on the lowest step and stamp on it, once, quite lightly, the way you break a thin ice. There is no cast of you in Ombra. It is the only thing you have taken from the Wall that you had any right to.".
   }
-  Action th_take_picks(actor: group, site: place) "Take the Fitter's spare picks from the saucer on her bench" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and not carries(actor, mk_fitters_picks) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
+  Action th_take_picks "Take the Fitter's spare picks from the saucer on her bench" at cast_cellar {
+    Requires not carries(actor, mk_fitters_picks) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
     Time 2 minutes.
     On success { Give mk_fitters_picks to actor. }
     Result "A ring of steel picks, worn bright at the shank by one hand. They are not worth the trouble of the stair; they are the one thing in the room that is for stealing.".
   }
-  Action th_pour_blanks(actor: group, site: place) "Pour plaster blanks to stand in the faces' places, as Dov showed you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and th_crew_dov(actor) and th_took_any(actor) and not th_blanks(actor) and not mk_guiding(pavane).
+  Action th_pour_blanks "Pour plaster blanks to stand in the faces' places, as Dov showed you" at cast_cellar {
+    Requires th_crew_dov(actor) and th_took_any(actor) and not th_blanks(actor) and not mk_guiding(pavane).
     Time 60 minutes.
     On success { Assert th_blanks(actor). }
     Result "You mix the quick-plaster in the Fitter's own bowl, and pour it into the little moulds, and set the blanks on the shelves where the faces were, and chalk the plates in an imitation of her hand. They are rough and grey, and they will look like what they are to a woman who has looked at forty thousand faces. It might be a week before she looks. It might be three days.".
@@ -466,28 +466,28 @@ Module ombra "The Book of Faces" {
     On success { Spend th_keys from actor. Increase quantity(actor, gold) by 40. Assert th_keys_lacke(actor). Assert th_cast_lacke(actor). Decrease heat(actor) by 1 or to nothing. }
     Result "He lifts the first of them out of the straw, KEY, with his own face on it, sixteen and asleep, and looks at it for some time with a curious composure. 'I was a rather good-looking boy,' he says. 'One forgets.' He puts it back. 'Forty. And you will forgive me if I observe that this makes you the second most dangerous person in Ombra, and I the first.' He smiles. 'I should not be seen to have been of service, if I were you.'".
   }
-  Action th_break_proof(actor: group, site: place) "Break the Menders' row and the Registrar's cast, and tip them into the Cuff" {
+  Action th_break_proof "Break the Menders' row and the Registrar's cast, and tip them into the Cuff" at row_quay {
     Grave "Broken, the proof of what the Wall shows cannot be put back, and cannot be shown to anyone ever again.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, row_quay) and carries(actor, th_proof).
+    Requires carries(actor, th_proof).
     Time 30 minutes.
     On success { Spend th_proof from actor. Assert th_proof_broken(actor). Assert th_cast_broken(actor). }
     Result "You break them on the edge of the quay one by one with the heel of a hammer, nineteen Menders and a girl in black wool, and the plaster goes into the Cuff in a long white slick that the current takes down toward the low islands. Nobody will ever know what was on the shelf. In an hour it will look like any other flood.".
   }
-  Action th_break_keys(actor: group, site: place) "Break the four Offices' casts, and tip them into the Cuff" {
+  Action th_break_keys "Break the four Offices' casts, and tip them into the Cuff" at row_quay {
     Grave "Broken, the faces the Offices are cut to are gone, and with them the means to fit any other mask.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, row_quay) and carries(actor, th_keys).
+    Requires carries(actor, th_keys).
     Time 20 minutes.
     On success { Spend th_keys from actor. Assert th_keys_broken(actor). Assert th_cast_broken(actor). }
     Result "KEY goes first, since it is on top. Then POUND, which is stolid; SERENE, which does not seem to mind; and WHITE, which you hold a moment longer than the others, and then do not. The Cuff is a milky brown by the end of it. Four people in Ombra will have a very quiet night, and will not know why.".
   }
-  Action th_back_proof(actor: group, site: place) "Put the Menders' row and the Registrar's cast back on their shelves" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and carries(actor, th_proof) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
+  Action th_back_proof "Put the Menders' row and the Registrar's cast back on their shelves" at cast_cellar {
+    Requires carries(actor, th_proof) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
     Time 20 minutes.
     On success { Spend th_proof from actor. Retract th_took_proof(actor). Assert th_cast_back(actor). Retract th_took_any(actor). }
     Result "You put them back in their places, a face at a time, in the order they came. The last is the girl in black wool. You do not tie the cloth. It is not the sort of thing one pins, as it was; it is something one lays.".
   }
-  Action th_back_keys(actor: group, site: place) "Put the four Offices' casts back on their rack" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and carries(actor, th_keys) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
+  Action th_back_keys "Put the four Offices' casts back on their rack" at cast_cellar {
+    Requires carries(actor, th_keys) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).
     Time 10 minutes.
     On success { Spend th_keys from actor. Retract th_took_keys(actor). Assert th_cast_back(actor). Retract th_took_any(actor). }
     Result "KEY, POUND, SERENE, WHITE, back on their hooks with their brass tags. They look exactly as they did. Only the straw is flattened on one side, where a hand held them.".
@@ -509,38 +509,38 @@ Module ombra "The Book of Faces" {
   Rule th_hand_gone when handReady(party, hand_cast) and not handPlayed(party, hand_cast) and not th_loot_held(party) and not th_cast_vane(party) and not th_cast_lacke(party) { Retract handReady(party, hand_cast). }
   Rule th_arc_begun when (th_cased(party) or th_crew_slee(party) or th_crew_dov(party) or th_crew_alone(party)) and not arcBegun(party, hand_cast) { Assert arcBegun(party, hand_cast). }
   Relation th_cast_room(group). Relation th_cast_fire(group). Relation th_lacke_used(group). Relation th_vane_read(group).
-  Action th_draw_room_proof(actor: group, site: place) "Set the Menders' row and the Registrar's cast down before the room" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and carries(actor, th_proof).
+  Action th_draw_room_proof "Set the Menders' row and the Registrar's cast down before the room" at urn_hall {
+    Requires drawingNight() and carries(actor, th_proof).
     Time 5 minutes.
     On success { Spend th_proof from actor. Assert th_cast_room(actor). Assert handPlayed(actor, hand_cast). }
     Result "You put the sack on the Urn Hall's floor in the light of the braziers, and lift the faces out one at a time, and stand them on the stones in a row. Somebody in the crowd says, 'That is Mender Wickes of Lamp Street,' and somebody else, 'And that is the Treasurer, I danced with her at a wedding,' and then the hall begins to understand that it is looking at its own shelf. There is no sound at all; and then there is one.".
   }
-  Action th_draw_room_keys(actor: group, site: place) "Set the four Offices' casts down before the room" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and carries(actor, th_keys).
+  Action th_draw_room_keys "Set the four Offices' casts down before the room" at urn_hall {
+    Requires drawingNight() and carries(actor, th_keys).
     Time 5 minutes.
     On success { Spend th_keys from actor. Assert th_cast_room(actor). Assert handPlayed(actor, hand_cast). }
     Result "KEY, POUND, SERENE, WHITE, in their straw, set down in the light of the braziers on the Urn Hall floor, four people asleep. Somebody in the crowd has the sense not to say a name. Everybody is looking at four faces that they have each of them stood next to, in the street, at the baker's, in the ferry, for a year. The faces are not looking at anyone. That is the horror of them; they are only young.".
   }
-  Action th_draw_fire_proof(actor: group, site: place) "Put the Menders' row and the Registrar's cast into the Urn Hall's brazier" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and carries(actor, th_proof).
+  Action th_draw_fire_proof "Put the Menders' row and the Registrar's cast into the Urn Hall's brazier" at urn_hall {
+    Requires drawingNight() and carries(actor, th_proof).
     Time 5 minutes.
     On success { Spend th_proof from actor. Assert th_cast_fire(actor). Assert handPlayed(actor, hand_cast). }
     Result "Plaster does not burn; it calcines. It goes in the brazier one face at a time and sits in the coals for a long moment, quite unchanged, and then the water in it goes out with a hiss and it falls to a white dust, the Menders and the Registrar together, with a sound like a clearing of the throat. Somebody in the crowd, who has no idea what they are seeing, takes off their mask to wipe their eyes.".
   }
-  Action th_draw_fire_keys(actor: group, site: place) "Put the four Offices' casts into the Urn Hall's brazier" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and carries(actor, th_keys).
+  Action th_draw_fire_keys "Put the four Offices' casts into the Urn Hall's brazier" at urn_hall {
+    Requires drawingNight() and carries(actor, th_keys).
     Time 5 minutes.
     On success { Spend th_keys from actor. Assert th_cast_fire(actor). Assert handPlayed(actor, hand_cast). }
     Result "They go in one at a time, KEY, POUND, SERENE, WHITE, and sit in the coals, and the water in them goes out with a long dry hiss, and they fall to dust. Nobody in the hall knows what was burnt. Four people in it, among the masks, put their hands to their faces at the same moment, and do not know why.".
   }
-  Action th_draw_vane(actor: group, site: place) "Stand beside the Candid while she opens the sack" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and th_cast_vane(actor) and not th_vane_read(actor).
+  Action th_draw_vane "Stand beside the Candid while she opens the sack" at urn_hall {
+    Requires drawingNight() and th_cast_vane(actor) and not th_vane_read(actor).
     Time 5 minutes.
     On success { Assert th_vane_read(actor). Assert handPlayed(actor, hand_cast). }
     Result "She is at the foot of the Urn with the sack and a lamp, in a plain brown coat, and she does not make a speech. She opens it, and lays the faces out on the Urn Hall steps in the order of their years, and says, to nobody and everybody: 'These are the faces you have been governed by.' She does not say a name. She does not need to. A woman in the front row has put her hand over her mouth.".
   }
-  Action th_draw_lacke(actor: group, site: place) "Stand by while the Warden's clerks hand round the Offices' faces" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and th_cast_lacke(actor) and not th_lacke_used(actor).
+  Action th_draw_lacke "Stand by while the Warden's clerks hand round the Offices' faces" at urn_hall {
+    Requires drawingNight() and th_cast_lacke(actor) and not th_lacke_used(actor).
     Time 5 minutes.
     On success { Assert th_lacke_used(actor). Assert handPlayed(actor, hand_cast). }
     Result "You are standing at the edge of the light when the lots are read, and you hear, and so do a good many others, the name of the Treasurer, and the Warden of Locks' own, and the Assessor's, in the voice of the Registrar's palm-card, and you notice what nobody else does, that each of the four people drawn is a face a Fitter in Maskers' Lane would have cut a mask to this morning. Ser Lacke, across the hall, in the Key, does not look at you. He is smiling at the ceiling.".

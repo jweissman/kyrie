@@ -148,9 +148,9 @@ Module corrow "Let One Remember" {
     Assert gathering(grounders). Set tellAt(hightown) to watch(clock) + 12. Assert at(grounders, rim_walk). Assert at(aron, rim_walk).
   }
   Observe rim_gathering at rim_walk when gathering(grounders) "The rim is full of people. Three hundred Grounders stand along the nets with the lake below them, and more are coming up the terrace steps. Aron Fennimore is on a water-cistern's lid with a paper in his hand, waiting for the bells to stop. Nobody has looked down yet. Everybody is about to.".
-  Action steady_grounders(actor: group, site: place) "Stand up beside Aron Fennimore and give the Grounders the engineers' words: let one remember at a time" {
+  Action steady_grounders "Stand up beside Aron Fennimore and give the Grounders the engineers' words: let one remember at a time" at rim_walk {
     Description "Three hundred at once will drop the mountain on the shore. One a day will bring it down.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rim_walk) and gathering(grounders)
+    Requires gathering(grounders)
       and knows(actor, method_known).
     Time 2.
     On success { Retract gathering(grounders). Assert steadied(grounders). Assert roster(aron). Set nextRoster(hightown) to watch(clock) + 144. Assert at(grounders, grounders_hall). Assert at(aron, grounders_hall). }
@@ -191,8 +191,8 @@ Module corrow "Let One Remember" {
     State shut blocking "The granite door carved with the Unasked is shut. Its lock is a slot for a tally-chain bar.".
     State open "The granite door carved with the Unasked stands open.".
   }
-  Action read_unasked_lock(actor: group, site: place) "Ask Teshen to read the sealed door's lock in the dark while the charge-holders sleep" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, archive_outer) and travelsWith(teshen, actor)
+  Action read_unasked_lock "Ask Teshen to read the sealed door's lock in the dark while the charge-holders sleep" at archive_outer {
+    Requires travelsWith(teshen, actor)
       and dark() and state(unasked_lock, shut).
     Time 2.
     On success { Assert state(unasked_lock, open). }
@@ -201,9 +201,9 @@ Module corrow "Let One Remember" {
   Discovery mountain_name "The mountain's name, cut over the lectern in the sealed room: a single long Calvessan word, the name of the tor at the Teskarn's foot that was lifted in 51 AB and is still in the Lap.".
   Observe name_seen at sealed_room when not knows(party, mountain_name) "You read the name before you can stop yourself. It is long and liquid and it means nothing to you. To anyone born on this mountain it would mean everything at once." teaches mountain_name.
   Observe method_sealed at sealed_room when not knows(party, method_known) "On the lectern, the last plate of the Concord's record is laid on top, faded but legible to a hand: the engineers' note on how to bring the mountain down if ever they must. 'Let one remember at a time.'" teaches method_known.
-  Action speak_name(actor: group, site: place) "Say the mountain's name aloud on the rim, where everyone can hear" {
+  Action speak_name "Say the mountain's name aloud on the rim, where everyone can hear" at rim_walk {
     Description "A name is the strongest relation there is.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rim_walk) and knows(actor, mountain_name)
+    Requires knows(actor, mountain_name)
       and not crashed(hightown) and not lost(hightown).
     Time 0.
     On success { Increase heard(hightown) by 600. }

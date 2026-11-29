@@ -4,8 +4,8 @@ Module hollins "Behind the Wainscot" {
 
   Observe hl_coin_hint at waiting_stone when not hlCoinFound(party)
     "At the Waiting Stone, moss has been rubbed from a narrow seam under the giant's bent hand. Three tiny bootprints end at it.".
-  Action hl_find_coin(actor: group, site: place) "Feel under the Waiting Stone's bent hand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, waiting_stone) and not hlCoinFound(actor).
+  Action hl_find_coin "Feel under the Waiting Stone's bent hand" at waiting_stone {
+    Requires not hlCoinFound(actor).
     Time 10 minutes.
     On success { Assert hlCoinFound(actor). Give count_coin to actor. }
     Result "A green disc comes away, worn at the rim. A man with a stylus is barely visible. Bootscrape's first carter left it here for the giant who never rose, a token for the long wait before the letterbox opened.".
@@ -30,14 +30,14 @@ Module hollins "Behind the Wainscot" {
     Warns "Four grey-clad men wait by the settle. Their terriers have stopped sniffing the bread and begun to watch the Slot.".
   }
   Initially Assert serves(hl_hunters, hl_scout).
-  Action hl_refuse(actor: group, site: place) "Refuse Mottle's demand for the Wainscot's names" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mat_tap) and at(hl_scout, mat_tap) and not hlJoryDiversion(actor).
+  Action hl_refuse "Refuse Mottle's demand for the Wainscot's names" at mat_tap {
+    Requires at(hl_scout, mat_tap) and not hlJoryDiversion(actor).
     Time 1 minute.
     On success { Assert hlProvoked(actor). Assert assails(hl_scout, actor). Assert assails(hl_hunters, actor). }
     Result "Mottle folds Mrs Pyecroft's rat ledger shut. The grey ratters stand up, and the terriers come off their leads.".
   }
-  Action hl_jory_diverts(actor: group, site: place) "Ask Jory Mudge to send the scouts to the empty traps" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mat_tap) and at(jory, mat_tap) and at(hl_scout, mat_tap) and knows(actor, wainscot_told) and not hlJoryDiversion(actor).
+  Action hl_jory_diverts "Ask Jory Mudge to send the scouts to the empty traps" at mat_tap {
+    Requires at(jory, mat_tap) and at(hl_scout, mat_tap) and knows(actor, wainscot_told) and not hlJoryDiversion(actor).
     Time 5 minutes.
     On success { Assert hlJoryDiversion(actor). Retract at(hl_scout, mat_tap). Retract at(hl_hunters, mat_tap). }
     Result "Jory tells Mottle the rats have gone to the empty traps on the moor. He gives the scouts a true route to nowhere, then sends your company through the kitchen yard.".

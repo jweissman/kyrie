@@ -10,8 +10,8 @@ Module muster "The Long Muster's Road" {
     { Assert strikes(hunger_pangs, party). Assert hungerToday(party). }
   Rule hunger_resets when hungerToday(party) and hour(clock) >= 14 { Retract hungerToday(party). }
 
-  Action rig_parapet(actor: group, site: place) "Drive a piton into the parapet and rig a line over the gap with a coil of rope" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, via_n) and holding(actor, piton) and holding(actor, rope) and not lineFixed(actor) and not lateSeason().
+  Action rig_parapet "Drive a piton into the parapet and rig a line over the gap with a coil of rope" at via_n {
+    Requires holding(actor, piton) and holding(actor, rope) and not lineFixed(actor) and not lateSeason().
     Time 6.
     Resolve check(actor, climbing, dc_fair).
     On success { Spend piton from actor. Spend rope from actor. Assert lineFixed(actor). }

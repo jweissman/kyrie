@@ -117,15 +117,15 @@ Module quittance "Quittance" {
   }
 
   // ── Sitting with it ─────────────────────────────────────────────────────────────────────────────────────
-  Action pt_sit(actor: group, site: place) "Sit up with the coal through the night, until it takes" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pip_stair) and (state(pt_tin, lit) or state(pt_tin, low)) and not pt_sat(actor) and not pt_carried(actor) and (hour(clock) >= 18 or hour(clock) < 3).
+  Action pt_sit "Sit up with the coal through the night, until it takes" at pip_stair {
+    Requires (state(pt_tin, lit) or state(pt_tin, low)) and not pt_sat(actor) and not pt_carried(actor) and (hour(clock) >= 18 or hour(clock) < 3).
     Time 48.
     Grave "It will take the whole night, and you will not be anywhere else in it.".
     On success { Assert state(pt_tin, steady). Assert pt_sat(actor). Assert pt_saved(actor). Set pt_dies_at(pt_pip) to 9999. }
     Result "You sit on the boards with your backs to the wall and the tin between your feet. Hester Tamsett sleeps in her chair. Pip does not. Toward the second hour the coal is the colour of a plum, and you talk to it, as you were told, not much; toward the fourth, you hold your hands round it; at some time after the sixth you find that the room is warm, and the window has gone grey. The coal is a clear steady red. Pip is asleep against your arm with the lid in her fist.".
   }
-  Action pt_rite(actor: group, site: place) "Say over the tin the old words for keeping a fire in" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pip_stair) and (state(pt_tin, lit) or state(pt_tin, low)) and not pt_rite_done(actor) and not pt_rite_failed(actor) and knows(actor, d_lent_coal) and capable(actor, rites).
+  Action pt_rite "Say over the tin the old words for keeping a fire in" at pip_stair {
+    Requires (state(pt_tin, lit) or state(pt_tin, low)) and not pt_rite_done(actor) and not pt_rite_failed(actor) and knows(actor, d_lent_coal) and capable(actor, rites).
     Time 20 minutes.
     Resolve check(actor, rites, dc_fair).
     On success { Assert pt_rite_done(actor). Increase pt_dies_at(pt_pip) by 144. Assert state(pt_tin, lit). }
@@ -138,15 +138,15 @@ Module quittance "Quittance" {
   }
 
   // ── Carrying it away ────────────────────────────────────────────────────────────────────────────────────
-  Action pt_take_tin(actor: group, site: place) "Take up the tin with Pip's leave, to carry it where a fire will keep it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pip_stair) and pt_consent(actor) and (state(pt_tin, lit) or state(pt_tin, low)) and not pt_carried(actor).
+  Action pt_take_tin "Take up the tin with Pip's leave, to carry it where a fire will keep it" at pip_stair {
+    Requires pt_consent(actor) and (state(pt_tin, lit) or state(pt_tin, low)) and not pt_carried(actor).
     Time 3 minutes.
     Grave "Pip's stair will have no fire on it.".
     On success { Assert state(pt_tin, away). Assert pt_carried(actor). Set pt_carry_until(actor) to watch(clock) + 36. Assert pt_stair_bare(actor). }
     Result "Pip puts the lid on, and holds it down with both hands, and then lets go. You lift the tin as you would lift a full cup. It is warm through the metal, and it ticks. 'Don't let it bump,' says Pip, from the doorpost.".
   }
-  Action pt_lift_tin(actor: group, site: place) "While Pip is at the pump, lift the tin from the landing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pip_stair) and not pt_consent(actor) and not pt_carried(actor) and not pt_wronged(actor) and (state(pt_tin, lit) or state(pt_tin, low)) and capable(actor, stealth).
+  Action pt_lift_tin "While Pip is at the pump, lift the tin from the landing" at pip_stair {
+    Requires not pt_consent(actor) and not pt_carried(actor) and not pt_wronged(actor) and (state(pt_tin, lit) or state(pt_tin, low)) and capable(actor, stealth).
     Time 5 minutes.
     Resolve check(actor, stealth, dc_fair).
     On failure { Assert pt_wronged(actor). }
@@ -171,15 +171,15 @@ Module quittance "Quittance" {
     On success { Retract pt_carried(actor). Assert pt_saved(actor). Assert pt_kept_hearn(actor). Assert coalSource(hearn_hearth). }
     Result "The old man takes the lid off the tin and looks in, and for the length of three breaths his face is entirely his own. 'Oh,' says Auberon Hearn, 'from the Wards. It has that smell. They never stopped, you know, the poor.' He lays it, with his shaking fingers, in the bed of the little hearth beside the coal that is already there, and the two of them lean together like old friends in a doorway. 'Tell the child,' he says, 'that it is not alone.' Then he looks round, vaguely, and says, 'Honora?'".
   }
-  Action pt_set_glass(actor: group, site: place) "Set Pip's tin among the green glass lamps in the Lamp-house shopfront" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_front) and pt_carried(actor).
+  Action pt_set_glass "Set Pip's tin among the green glass lamps in the Lamp-house shopfront" at lamp_front {
+    Requires pt_carried(actor).
     Time 8 minutes.
     Grave "The glass does not let a thing go out. It does not say it lets it be.".
     On success { Retract pt_carried(actor). Assert pt_saved(actor). Assert pt_kept_glass(actor). }
     Result "You set the coal in a spare globe of green glass at the end of a shelf, and shut the stopper, as the card beside it says. It does not go out. It will never now go out. It sits in its globe with its seam of white, perfectly steady, and a faint hum, in step with all the others on the shelf. After a while you realise it is the only thing in the room that is not humming in time.".
   }
-  Action pt_lay_furnace(actor: group, site: place) "Feed Pip's coal into a retort-house furnace that has not been out in thirty years" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, retort_house) and pt_carried(actor).
+  Action pt_lay_furnace "Feed Pip's coal into a retort-house furnace that has not been out in thirty years" at retort_house {
+    Requires pt_carried(actor).
     Time 8 minutes.
     On success { Retract pt_carried(actor). Assert pt_saved(actor). Assert pt_kept_gas(actor). Assert coalSource(retort_house). Increase regard(gasco) by 1. Decrease regard(wardsfolk) by 1 or to nothing. Assert pm_slighted_wards(actor). }
     Result "A stoker shows you the warmest oven, and does not ask. The cat on it gets up, looks into the tin, and goes out of the room with its tail very straight. The coal takes at once. It is a good fire, deep and fed, that nobody has ever let go out; and a stoker with a shovel says, with respect, 'That's old, that is,' and writes in the shift-book that a coal was received. It is on the Company's books now. Pip will not be able to walk here.".

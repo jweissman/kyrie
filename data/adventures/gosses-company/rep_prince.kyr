@@ -116,14 +116,14 @@ Module pentrice "Gosse's Company" {
   Observe x3_told near tiernan when x3(rierdan) and at(tiernan, hm_chapel) and not x3c(rierdan) "The Margrave kneels at the rail with his back to the room. Behind him the Prince has drawn his sword. He has not moved. He is breathing hard, as if from a long stair.".
 
   // The counters.
-  Action stand_by_prince(actor: group, site: place) "Stand beside the Prince on the rampart and say nothing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hm_rampart) and at(tiernan, hm_rampart) and x1(rierdan) and not x1c(rierdan).
+  Action stand_by_prince "Stand beside the Prince on the rampart and say nothing" at hm_rampart {
+    Requires at(tiernan, hm_rampart) and x1(rierdan) and not x1c(rierdan).
     Time 2.
     On success { Assert x1c(rierdan). Assert tiernanTrust(actor). Assert e3Ghost(actor). }
     Result "You stand a pace behind his elbow. At last he says, without turning, 'You are the first person who has stayed. Everyone else announces they are going to stay, and then does.' The cold place stirs, and takes the shape of an old man with an apple in his hand. It looks past you. It says one sentence to the Prince, who has gone white, and you do not hear it. The cold place goes quiet. When he turns his face is wet and he is grinning. 'I'll need you for the chapel,' he says. 'I mean to behave badly.'".
   }
-  Action disarm_captain(actor: group, site: place) "Step between the Prince and the captain, and take the captain's foil" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hm_yard) and x2(rierdan) and not x2c(rierdan) and not f_capt(rierdan).
+  Action disarm_captain "Step between the Prince and the captain, and take the captain's foil" at hm_yard {
+    Requires x2(rierdan) and not x2c(rierdan) and not f_capt(rierdan).
     Time 1.
     Resolve check(actor, tumbling, dc_fair).
     On success { Assert x2c(rierdan). }
@@ -134,9 +134,9 @@ Module pentrice "Gosse's Company" {
   Rule rp_rolf_home when x3c(rierdan) and at(rolf, hm_chapel) { Retract at(rolf, hm_chapel). Assert at(rolf, hm_hall). }
   Rule rp_confess when x3(rierdan) and e3Trap(rierdan) and not x3c(rierdan) { Assert x3c(rierdan). Assert e3Confessed(rierdan). }
   Observe e3_confess_told at hm_chapel when e3Confessed(rierdan) "The Margrave does not pray. He kneels with his hands open and his mouth working, and says to the stone Margrave on the tomb, aloud, clearly: 'I cannot. Brother, I cannot.' Behind him the Prince's sword comes down by itself, an inch at a time, and the Prince sits on the floor of the chapel with his hand over his face.".
-  Action stop_chapel(actor: group, site: place) "Take the Prince by the sleeve before he does it" {
+  Action stop_chapel "Take the Prince by the sleeve before he does it" at hm_chapel {
     Speaker tiernan.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hm_chapel) and x3(rierdan) and not x3c(rierdan) and not e3Trap(rierdan).
+    Requires x3(rierdan) and not x3c(rierdan) and not e3Trap(rierdan).
     Time 0.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert x3c(rierdan). Assert e3Spared(rierdan). }
@@ -152,9 +152,9 @@ Module pentrice "Gosse's Company" {
   Observe tiernan_dark near tiernan when e3On(rierdan) and not x1(rierdan) and not e3Done(rierdan) "When you come in the Prince is sitting at his desk in the dark with the skull in his two hands, still. Then he sees you, and the room is full of his laugh again, as if somebody had lit a lamp.".
 
   // The players' trap: Swale speaks a murder in an orchard, and the Margrave is watched while he hears it.
-  Action set_trap(actor: group, site: place) "Have Swale work a speech about a king killed in an orchard into the Prince's play, and watch the Margrave hear it" {
+  Action set_trap "Have Swale work a speech about a king killed in an orchard into the Prince's play, and watch the Margrave hear it" at hm_hall {
     Speaker swale.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hm_hall) and at(swale, site) and e3Orchard(rierdan) and not e3Trap(rierdan) and not e3Fumbled(rierdan) and not x3(rierdan).
+    Requires at(swale, site) and e3Orchard(rierdan) and not e3Trap(rierdan) and not e3Fumbled(rierdan) and not x3(rierdan).
     Time 1.
     Resolve check(actor, performance, dc_fair).
     On success { Assert e3Trap(rierdan). }
@@ -163,8 +163,8 @@ Module pentrice "Gosse's Company" {
     Otherwise "Swale begins well and then, from habit, adds an ornament. The Margrave smiles at it: a verse is a verse. The Prince, in the corner, closes his eyes.".
   }
   Observe spies_scene near quillan when x1c(rierdan) and not e3Done(rierdan) and not e3Spies(rierdan) "Sir Cullen Quillan is at the Prince's desk turning over the Prince's papers. He puts them down gently when you look, and goes on being agreeable.".
-  Action watch_friends(actor: group, site: place) "Watch the Prince's two friends: where they go when he is not looking" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hm_hall) and e3On(rierdan) and not e3Watched(actor) and not e3Spies(rierdan).
+  Action watch_friends "Watch the Prince's two friends: where they go when he is not looking" at hm_hall {
+    Requires e3On(rierdan) and not e3Watched(actor) and not e3Spies(rierdan).
     Time 2.
     Resolve check(actor, insight, dc_fair).
     On success { Assert e3Watched(actor). Assert e3Spies(rierdan). }
@@ -218,8 +218,8 @@ Module pentrice "Gosse's Company" {
     Otherwise "The wax cracks across the signet. You hold it over the candle until it runs, and press it shut with the flat of a knife, and the Margrave's seal now has a seam in it that a child could see. You did not learn what it said, and the cook who lent the candle is owed three crowns for forgetting that he did.".
   }
   Kind second_sheet "a sheet of the Prince's good paper" is document described "A clean sheet of the Prince's cream paper, with his crest in the corner and a chewed quill-mark.".
-  Action take_sheet(actor: group, site: place) "Take a clean sheet of the Prince's paper from his desk" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hm_study) and e3Letter(rierdan) and not holding(actor, second_sheet) and not e3Forged(rierdan) and not e3SheetTaken(rierdan).
+  Action take_sheet "Take a clean sheet of the Prince's paper from his desk" at hm_study {
+    Requires e3Letter(rierdan) and not holding(actor, second_sheet) and not e3Forged(rierdan) and not e3SheetTaken(rierdan).
     Time 0.
     On success { Give second_sheet to actor. Assert e3SheetTaken(rierdan). }
     Result "The Prince watches you take it. After a moment he pushes the ink an inch toward you.".
@@ -269,9 +269,9 @@ Module pentrice "Gosse's Company" {
   Rule rp_to_orlay when e3Letter(rierdan) and at(party, or_gate) once { Assert at(tiernan, or_gate). Assert at(spargo, or_gate). Assert at(quillan, or_gate). }
 
   // At Orlay: what the Margravine does with what she is handed. Five shapes of arrival.
-  Action confront_margrave(actor: group, site: place) "Lay the Margrave's own letter, sealed, on the table before him in front of the court" {
+  Action confront_margrave "Lay the Margrave's own letter, sealed, on the table before him in front of the court" at hm_hall {
     Speaker rolf.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hm_hall) and at(rolf, hm_hall) and e3Read(rierdan) and e3Kept(rierdan) and holding(actor, rolf_letter) and not e3Done(rierdan) and not f_conf(rierdan).
+    Requires at(rolf, hm_hall) and e3Read(rierdan) and e3Kept(rierdan) and holding(actor, rolf_letter) and not e3Done(rierdan) and not f_conf(rierdan).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert e3Exposed(rierdan). Assert e3Done(rierdan). Spend rolf_letter from actor. }
@@ -281,9 +281,9 @@ Module pentrice "Gosse's Company" {
   }
   Observe e3_exposed_told near rolf when e3Exposed(rierdan) "The Margrave has not come out of his rooms. The Chancellor says the court is in mourning for something it cannot name, and has paid the company in full, in advance, to be gone by dawn.".
   Observe e3_dismissed_told at hm_hall when e3Dismissed(rierdan) "The hall is cold and the Prince is not in it. The Chancellor will not meet your eye as he counts out the fee.".
-  Action present_forged_letter(actor: group, site: place) "Hand the Margravine of Orlay the letter that Swale wrote" {
+  Action present_forged_letter "Hand the Margravine of Orlay the letter that Swale wrote" at or_hall {
     Speaker berengar.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, or_hall) and at(berengar, or_hall) and e3Forged(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan).
+    Requires at(berengar, or_hall) and e3Forged(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan).
     Time 0.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert e3Delivered(rierdan). Spend rolf_letter from actor. }
@@ -291,16 +291,16 @@ Module pentrice "Gosse's Company" {
     Result "The Margravine reads it twice. You stand straight and look like people who have been sent with a letter.".
     Otherwise "She reads it, and then holds the signature against a letter of the Margrave's she keeps in her sleeve. The two hands do not agree about the loop of an R.".
   }
-  Action present_letter(actor: group, site: place) "Hand the Margravine of Orlay the letter you were given" {
+  Action present_letter "Hand the Margravine of Orlay the letter you were given" at or_hall {
     Speaker berengar.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, or_hall) and at(berengar, or_hall) and e3Letter(rierdan) and holding(actor, rolf_letter) and not e3Forged(rierdan) and not e3Mixed(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan) and not e3Burned(rierdan).
+    Requires at(berengar, or_hall) and e3Letter(rierdan) and holding(actor, rolf_letter) and not e3Forged(rierdan) and not e3Mixed(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan) and not e3Burned(rierdan).
     Time 0.
     On success { Assert e3Delivered(rierdan). Spend rolf_letter from actor. }
     Result "The Margravine reads it twice, with her lips moving. She looks up. Her face does not alter. 'Leave it with me,' she says.".
   }
-  Action present_the_basket(actor: group, site: place) "Present what the carrier brings: the basket of parcels" {
+  Action present_the_basket "Present what the carrier brings: the basket of parcels" at or_hall {
     Speaker berengar.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, or_hall) and at(berengar, or_hall) and e3Mixed(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan).
+    Requires at(berengar, or_hall) and e3Mixed(rierdan) and not e3Delivered(rierdan) and not e3Misdelivered(rierdan).
     Time 0.
     On success { Assert e3Misdelivered(rierdan). Assert e3Done(rierdan). }
     Result "The Margravine opens the first parcel and reads the laundry list, and the second and reads Kit's love-poem aloud, with feeling, and the third. 'My neighbour,' she says, 'has written me the most remarkable letter of my life. I do not understand a word of it, but I think I am being courted.' She sends a ham.".
@@ -314,9 +314,9 @@ Module pentrice "Gosse's Company" {
   Observe e3_forged_told at or_hall when e3Seized(rierdan) "The Margravine reads it, and looks at the two young men in the doorway, who are smiling at her, and says: 'Seize them.' She looks at you. 'The Margrave my neighbour has never been so definite.'".
   Observe e3_blown_told at or_hall when e3ForgeBlown(rierdan) "The Margravine folds the letter in four, and then in eight. 'That is a clever hand,' she says, 'but I have had thirty years of his R. I do not like to be written to by a boy.' She makes a small sign, and the guards close the door.".
   Observe e3_genuine_told at or_hall when e3Bellerophon(rierdan) and not e3ForgeBlown(rierdan) "The Margravine reads it twice, with her lips moving. Her face does not alter. 'My neighbour is clear,' she says. 'I don't like it. I'd like it less if I disobeyed him.' She makes a small sign, and the guards close the door.".
-  Action explain_no_letter(actor: group, site: place) "Tell the Margravine you come without the Margrave's letter, and why the Prince is with you" {
+  Action explain_no_letter "Tell the Margravine you come without the Margrave's letter, and why the Prince is with you" at or_hall {
     Speaker berengar.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, or_hall) and at(berengar, or_hall) and e3Burned(rierdan) and not e3Done(rierdan).
+    Requires at(berengar, or_hall) and e3Burned(rierdan) and not e3Done(rierdan).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert e3Explained(rierdan). Assert e3Escape(rierdan). Assert e3Done(rierdan). }
@@ -335,8 +335,8 @@ Module pentrice "Gosse's Company" {
   Rule rp_bell_lock when e3Bellerophon(rierdan) and not e3Locked(rierdan) { Assert e3Locked(rierdan). Set e3LockedAt(rierdan) to watch(clock). Assert at(party, or_larder). }
   Rule rp_unlock_trust when e3Locked(rierdan) and not e3Unlocked(rierdan) and tiernanTrust(party) and watch(clock) >= e3LockedAt(rierdan) + 432 { Assert e3Unlocked(rierdan). }
   Rule rp_unlock_cook when e3Locked(rierdan) and not e3Unlocked(rierdan) and watch(clock) >= e3LockedAt(rierdan) + 1008 { Assert e3Unlocked(rierdan). }
-  Action pick_larder_lock(actor: group, site: place) "Work the bar loose from inside, with a spoon and a great deal of patience" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, or_larder) and e3Locked(rierdan) and not e3Unlocked(rierdan) and not f_lock(rierdan).
+  Action pick_larder_lock "Work the bar loose from inside, with a spoon and a great deal of patience" at or_larder {
+    Requires e3Locked(rierdan) and not e3Unlocked(rierdan) and not f_lock(rierdan).
     Time 6.
     Resolve check(actor, trapwork, dc_hard).
     On success { Assert e3Unlocked(rierdan). Assert e3Picked(rierdan). }

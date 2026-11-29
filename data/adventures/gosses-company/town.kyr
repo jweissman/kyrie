@@ -149,9 +149,9 @@ Module pentrice "Gosse's Company" {
     On discuss { Set sulphurDay(tolly) to tday(pentrice) + 1. }
   }
   Relation fishwivesWait(place).
-  Action climb_chimney(actor: group, site: place) "Climb the fishmongers' chimney with Ma Tolly's skep and take the swarm" {
+  Action climb_chimney "Climb the fishmongers' chimney with Ma Tolly's skep and take the swarm" at gullet {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gullet) and state(chimney, swarmed) and not dark() and not triedChimney(actor).
+    Requires state(chimney, swarmed) and not dark() and not triedChimney(actor).
     Resolve check(actor, climbing, dc_fair).
     On success { Assert state(chimney, saved). Increase quantity(actor, honey) by 3. }
     On failure { Assert triedChimney(actor). }
@@ -159,9 +159,9 @@ Module pentrice "Gosse's Company" {
     Otherwise "Halfway up the gutter comes away from the wall, and you come down with it into a fish barrow, and the fishwives cheer.".
   }
   Relation triedChimney(group).
-  Action smoke_chimney(actor: group, site: place) "Smoke the swarm down the chimney kindly, with damp straw, into Ma Tolly's skep" {
+  Action smoke_chimney "Smoke the swarm down the chimney kindly, with damp straw, into Ma Tolly's skep" at gullet {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gullet) and state(chimney, swarmed) and not triedSmoke(actor).
+    Requires state(chimney, swarmed) and not triedSmoke(actor).
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert state(chimney, saved). Increase quantity(actor, honey) by 3. }
     On failure { Assert triedSmoke(actor). }
@@ -169,9 +169,9 @@ Module pentrice "Gosse's Company" {
     Otherwise "The straw is too dry and goes up in a sheet, and the swarm goes up with it, higher, and the fishwives say they told you so.".
   }
   Relation triedSmoke(group).
-  Action talk_fishwives(actor: group, site: place) "Talk the fishwives into waiting until dusk, when a swarm will come down by itself to a skep" {
+  Action talk_fishwives "Talk the fishwives into waiting until dusk, when a swarm will come down by itself to a skep" at gullet {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gullet) and state(chimney, swarmed) and not fishwivesWait(pentrice) and not triedWives(actor).
+    Requires state(chimney, swarmed) and not fishwivesWait(pentrice) and not triedWives(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert fishwivesWait(pentrice). }
     On failure { Assert triedWives(actor). }
@@ -319,9 +319,9 @@ Module pentrice "Gosse's Company" {
     State garden "Two iron wheels on two screws. The garden sluice is up, and the Fountain's is down, and rusted there.".
     State fountain "Two iron wheels on two screws. The Fountain's sluice is up and roaring, and the garden's is down.".
   }
-  Action turn_sluices(actor: group, site: place) "Heave the wheels round: the garden's sluice down, the Fountain's up" {
+  Action turn_sluices "Heave the wheels round: the garden's sluice down, the Fountain's up" at conduit_room {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, conduit_room) and state(sluices, garden) and not triedHeave(actor).
+    Requires state(sluices, garden) and not triedHeave(actor).
     Resolve check(actor, brawn, dc_fair).
     On success { Assert state(sluices, fountain). Assert fountainRuns(pentrice). }
     On failure { Assert triedHeave(actor). }
@@ -329,9 +329,9 @@ Module pentrice "Gosse's Company" {
     Otherwise "The Fountain's wheel is rusted solid on its screw, and you hang your whole weight on it, and it does not move a hair.".
   }
   Relation triedHeave(group).
-  Action free_sluice(actor: group, site: place) "Work the Fountain's rusted screw free, a thread at a time, with oil and a mallet" {
+  Action free_sluice "Work the Fountain's rusted screw free, a thread at a time, with oil and a mallet" at conduit_room {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, conduit_room) and state(sluices, garden) and not triedFree(actor).
+    Requires state(sluices, garden) and not triedFree(actor).
     Resolve check(actor, mending, dc_fair).
     On success { Assert state(sluices, fountain). Assert fountainRuns(pentrice). }
     On failure { Assert triedFree(actor). }
@@ -448,8 +448,8 @@ Module pentrice "Gosse's Company" {
   Rule strike_told when watermenStrike(pentrice) and not spread(strike_known) and inCity()
     says "At four o'clock on the last day of the Trial the watermen of the Water Stairs draw up their boats and chain them, every one, and sit down on the steps with their oars across their knees. On the far bank the Wheel's pennant is going up, and between it and the City is a quarter of a mile of brown water." { Assert spread(strike_known). }
   Discovery strike_known "The watermen are on strike for Gosse's night: no boats to the Soke.".
-  Action lead_crowd(actor: group, site: place) "Get up on the bollard at the top of the Stairs and lead the crowd over the old weir" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, water_stairs) and watermenStrike(pentrice) and knows(actor, weir_known)
+  Action lead_crowd "Get up on the bollard at the top of the Stairs and lead the crowd over the old weir" at water_stairs {
+    Requires watermenStrike(pentrice) and knows(actor, weir_known)
       and tday(pentrice) == 4 and hour(clock) >= 16 and hour(clock) < 19 and not crowdLed(pentrice).
     Time 3.
     On success { Assert crowdLed(pentrice). Retract at(actor, water_stairs). Assert at(actor, soke_lane). }
@@ -468,9 +468,9 @@ Module pentrice "Gosse's Company" {
     Says "Hepzibah answers the book, not you. 'Grimsditch. Bailiff. For Quilley the tailor, thirty crowns, for the costumes, which are the only thing we own worth thirty crowns.' She turns a page. 'He'll come for them on the second morning of the Trial; he told Mistress Bascombe so. He always comes in the morning.' Then she does look up. 'The City's bailiffs can't distrain in the Soke. If the hampers were over the river at the Wheel tonight, he could come and look at the loft all he liked.'".
     On discuss { Assert bailiffWarned(grimsditch). }
   }
-  Action carry_costumes(actor: group, site: place) "Carry the costume hampers over the river to the Wheel's tiring-house" {
+  Action carry_costumes "Carry the costume hampers over the river to the Wheel's tiring-house" at moon_loft {
     Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and inCompany(actor) and bailiffWarned(grimsditch) and not costumesInSoke(pentrice) and not costumesTaken(pentrice)
+    Requires inCompany(actor) and bailiffWarned(grimsditch) and not costumesInSoke(pentrice) and not costumesTaken(pentrice)
       and week() and not watermenStrike(pentrice) and not triedCarry(actor).
     Resolve check(actor, brawn, dc_easy).
     On success { Assert costumesInSoke(pentrice). }
@@ -497,9 +497,9 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert knows(actor, grimsditch_longs). }
   }
   Discovery grimsditch_longs "Grimsditch the bailiff stood in the rain for all of Gosse's Lear at Galt, and once wanted to be a player himself." { Known by grimsditch. }
-  Action charm_grimsditch(actor: group, site: place) "Ask Gosse to give Grimsditch the King's speech from the throne, in the yard, in the King's own cloak" {
+  Action charm_grimsditch "Ask Gosse to give Grimsditch the King's speech from the throne, in the yard, in the King's own cloak" at moon_yard {
     Speaker gosse. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_yard) and at(grimsditch, site) and knows(actor, grimsditch_longs) and not bailiffDone(grimsditch)
+    Requires at(grimsditch, site) and knows(actor, grimsditch_longs) and not bailiffDone(grimsditch)
       and not costumesTaken(pentrice) and not costumesInSoke(pentrice).
     On success { Assert bailiffDone(grimsditch). }
     Result "Gosse understands at once. He has the wooden throne carried down into the yard, and the king's cloak put on Grimsditch's shoulders, and the paste crown on his head, and then he kneels on the cobbles, Absalom Gosse, sixty-three, and gives the bailiff the King's speech to his daughters as if Grimsditch were the King and he the Fool. The yard goes silent. The ostlers stop. When it is done Grimsditch sits on the throne for a long time with the crown on. Then he takes it off and gives it back with both hands, and writes on his paper, very slowly: FOUND NO GOODS BUT THE KING'S OWN. He goes away up the Westgate humming.".
@@ -510,9 +510,9 @@ Module pentrice "Gosse's Company" {
     On success { Decrease quantity(actor, gold) by 30. Increase quantity(grimsditch, gold) by 30. Assert bailiffDone(grimsditch). }
     Result "Grimsditch counts it, writes PAID on the writ, and tears it across with a flourish.".
   }
-  Action bar_stable(actor: group, site: place) "Put your back against the loft-stair door and hold it against the bailiff" {
+  Action bar_stable "Put your back against the loft-stair door and hold it against the bailiff" at moon_yard {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_yard) and at(grimsditch, moon_yard) and not bailiffDone(grimsditch)
+    Requires at(grimsditch, moon_yard) and not bailiffDone(grimsditch)
       and not costumesTaken(pentrice) and not triedBar(actor).
     Resolve check(actor, brawn, dc_fair).
     On success { Assert bailiffDone(grimsditch). Increase slight(clay) by 1. }
@@ -546,9 +546,9 @@ Module pentrice "Gosse's Company" {
   Discovery shad_seen "Inchbald the printer's boy, Shad, lies on a beam over the loft during rehearsals, taking the play down in shorthand for a pirate quarto.".
   Rule shad_seen_told when shadAtWork(shad) and tday(pentrice) >= 2 and at(party, moon_loft) and at(kit, moon_loft) and not knows(party, shad_seen)
     says "'There's a boy on the beam,' says Kit, pointing straight up, quite loud. Everyone looks up. A thin boy with a wax tablet looks down at them, frozen, like a cat on a shelf." teaches shad_seen { }
-  Action catch_shad(actor: group, site: place) "Go up into the rafters after the boy on the beam" {
+  Action catch_shad "Go up into the rafters after the boy on the beam" at moon_loft {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and at(shad, moon_loft) and knows(actor, shad_seen) and not shadStopped(shad)
+    Requires at(shad, moon_loft) and knows(actor, shad_seen) and not shadStopped(shad)
       and not triedShad(actor) and not shadDown(shad).
     Resolve check(actor, climbing, dc_fair).
     On success { Assert shadStopped(shad). Retract at(shad, moon_loft). Assert at(shad, press_room). }
@@ -602,9 +602,9 @@ Module pentrice "Gosse's Company" {
   Rule seized_told when state(book, copy_seized) and not spread(seized_known) and inCity()
     says "Abel Tunstall comes up the Moon's loft stair at three in the afternoon with two clerks and an Office warrant, very civil, and takes the fair copy of The Alderman's Ghost off Hepzibah's trestle as unlicensed matter found within the walls, on information. 'It will be kept at the Office,' he says, 'pending.' Pending what, he does not say." { Assert spread(seized_known). }
   Discovery seized_known "The Office has seized the fair copy of The Alderman's Ghost from the Moon as unlicensed matter, on Corin Fallow's information.".
-  Action carry_book(actor: group, site: place) "Carry the fair copy over the river to the Wheel, out of the City's reach" {
+  Action carry_book "Carry the fair copy over the river to the Wheel, out of the City's reach" at moon_loft {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and inCompany(actor) and state(book, copy_fair) and not bookInSoke(pentrice) and week()
+    Requires inCompany(actor) and state(book, copy_fair) and not bookInSoke(pentrice) and week()
       and not watermenStrike(pentrice).
     On success { Assert bookInSoke(pentrice). }
     Result "Hepzibah wraps the fair copy in its oilcloth again and gives it to you without a word, and you take it over the river in a waterman's boat with your arm round it, and up Soke Lane, and give it to the Wheel's keeper to lock in the tiring-house press, under the Liberty's law. 'The book will rehearse in the Soke from now on,' says Hepzibah, when you come back. 'It's a long way to go for a book.'".
@@ -615,9 +615,9 @@ Module pentrice "Gosse's Company" {
     Says "The Master takes the fair copy out of the drawer of her desk, where it has been lying under her hand all afternoon. 'Seized on information,' she says. 'Corin Fallow's. Who has never once in his life informed on anybody, and has chosen my play.' She gives it to you. 'Take it over the river,' she says. 'Tonight. And do not bring it back inside the walls until it is played.'".
     On discuss { Assert state(book, copy_fair). Assert bookInSoke(pentrice). }
   }
-  Action steal_book(actor: group, site: place) "Take the fair copy back out of the drawer of the Master's desk" {
+  Action steal_book "Take the fair copy back out of the drawer of the Master's desk" at master_room {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, master_room) and state(book, copy_seized) and not at(clemency, master_room) and not triedSteal(actor).
+    Requires state(book, copy_seized) and not at(clemency, master_room) and not triedSteal(actor).
     Resolve check(actor, stealth, dc_hard).
     On success { Assert state(book, copy_fair). Assert bookInSoke(pentrice). }
     On failure { Assert triedSteal(actor). }

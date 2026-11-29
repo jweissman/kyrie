@@ -4,8 +4,8 @@ Module cleave "The Cradle Across the Cleave" {
 
   Observe cl_coin_hint at stub when not clCoinFound(party)
     "At the Stub, one old anchor-stone has a thumb-wide seam packed with sheep's wool. The spiders have not spun here since their Mother died.".
-  Action cl_find_coin(actor: group, site: place) "Lift the old anchor-stone at the Stub" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, stub) and not clCoinFound(actor).
+  Action cl_find_coin "Lift the old anchor-stone at the Stub" at stub {
+    Requires not clCoinFound(actor).
     Time 10 minutes.
     On success { Assert clCoinFound(actor). Give count_coin to actor. }
     Result "A green bronze disc lies in the hollow. Eleven strokes circle a blank face. The old bridge was free, and the people who kept it left a coin under each anchor so a crossing would be remembered without a toll.".
@@ -30,14 +30,14 @@ Module cleave "The Cradle Across the Cleave" {
     Warns "Four grey-clad levymen close round the basket. One has a hook for the cable; the others carry clubs.".
   }
   Initially Assert serves(cl_collectors, cl_counter).
-  Action cl_refuse(actor: group, site: place) "Refuse Pell Durn's count at the haulers' shed" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, shed) and at(cl_counter, shed) and not clDiversion(actor).
+  Action cl_refuse "Refuse Pell Durn's count at the haulers' shed" at shed {
+    Requires at(cl_counter, shed) and not clDiversion(actor).
     Time 1 minute.
     On success { Assert clProvoked(actor). Assert assails(cl_counter, actor). Assert assails(cl_collectors, actor). }
     Result "Pell closes the brake. The tally-men leave their hooks on the basket and draw clubs.".
   }
-  Action cl_ned_diverts(actor: group, site: place) "Send Ned's basket under the Ash board" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, shed) and at(ned, shed) and at(cl_counter, shed) and nedAsked(actor) and not clDiversion(actor).
+  Action cl_ned_diverts "Send Ned's basket under the Ash board" at shed {
+    Requires at(ned, shed) and at(cl_counter, shed) and nedAsked(actor) and not clDiversion(actor).
     Time 5 minutes.
     On success { Assert clDiversion(actor). Retract at(cl_counter, shed). Retract at(cl_collectors, shed). }
     Result "Ned turns the brake twice, then lets the empty basket swing below the lip. Pell follows it with his eyes. The cable sings once; by the time the basket comes back, the Ash's men have gone to count the road.".

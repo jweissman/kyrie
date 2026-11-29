@@ -34,8 +34,8 @@ Module skeel "Fair Weather" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate is enough. The assessors leave the survivors off their roll.".
   }
-  Action skl_local_way(actor: group, site: place) "Throw Jago’s pie to the Cawse hounds" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, coast_road) and at(skl_counting_party, coast_road) and at(skl_counting_leader, coast_road)
+  Action skl_local_way "Throw Jago’s pie to the Cawse hounds" at coast_road {
+    Requires at(skl_counting_party, coast_road) and at(skl_counting_leader, coast_road)
       and not sklDangerSettled(actor) and holding(actor, pilchard_pie).
     Time 5 minutes.
     On success { Spend pilchard_pie from actor. Assert sklDangerSettled(actor). Retract at(skl_counting_party, coast_road). Retract at(skl_counting_leader, coast_road). }

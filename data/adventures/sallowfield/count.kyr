@@ -7,8 +7,8 @@ Module sallowfield "Three Nights at Sallowfield" {
   Relation sfWyreRefused(group). Relation sfWyreAsked(group). Relation sfSold(group). Relation sfStoleTried(group).
   Relation sfAleGiven(group). Relation sfReeveShut(group). Relation sfAnvilWedge(group). Relation sfFought(group).
 
-  Action sf_find_coin(actor: group, site: place) "Feel along the oldest beam of the bell-frame" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bell_loft) and not sfCoinFound(actor).
+  Action sf_find_coin "Feel along the oldest beam of the bell-frame" at bell_loft {
+    Requires not sfCoinFound(actor).
     Time 10 minutes.
     Resolve check(actor, perception, dc_fair).
     On success { Assert sfCoinFound(actor). Give count_coin to actor. }
@@ -38,8 +38,8 @@ Module sallowfield "Three Nights at Sallowfield" {
   Observe sf_pots_word within vale when sfPotsDelivered(party) and not battleOn() and not morning(party)
     "Smoke stands up straight from Wyre's camp in the afternoon, black and greasy, then stops. Crowther says it is somebody trying a pot to see if it will burn. It will.".
 
-  Action sf_wet_pots(actor: group, site: place) "Carry water to the purser's cart after dark and drown the pots" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, parley_stone) and at(sf_purser, parley_stone) and not sfPotsSpoiled(actor) and not sfPotsDelivered(actor) and not sfStoleTried(actor).
+  Action sf_wet_pots "Carry water to the purser's cart after dark and drown the pots" at parley_stone {
+    Requires at(sf_purser, parley_stone) and not sfPotsSpoiled(actor) and not sfPotsDelivered(actor) and not sfStoleTried(actor).
     Time 30 minutes.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert sfPotsSpoiled(actor). Assert sfStoleTried(actor). }
@@ -47,8 +47,8 @@ Module sallowfield "Three Nights at Sallowfield" {
     Result "Six trips from the river with your hat and a borrowed bucket. The wax gives under a thumbnail and the straw drinks the rest. In the morning the pots will be full of grey mud, and Thewlis will write it down.".
     Otherwise "The second bucket rings against a wheel. A pike comes round the tail of the cart, and another, and the purser's voice says, quite mildly, 'Oh, dear.'".
   }
-  Action sf_fall_on_cart(actor: group, site: place) "Fall on the purser's cart before it reaches the camp" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, parley_stone) and at(sf_purser, parley_stone) and not sfFought(actor) and not befell(company_sworn_ash).
+  Action sf_fall_on_cart "Fall on the purser's cart before it reaches the camp" at parley_stone {
+    Requires at(sf_purser, parley_stone) and not sfFought(actor) and not befell(company_sworn_ash).
     Time 1 minute.
     On success { Assert sfFought(actor). Assert assails(sf_escort, actor). Assert assails(sf_purser, actor). }
     Result "The three pikemen turn together, as if someone had pulled one string. Thewlis puts his little book inside his coat, buttons it, and draws.".

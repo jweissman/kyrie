@@ -118,9 +118,9 @@ Module drove "The held drove" {
   }
   // Mardle shows the line himself (clerk_count_t), so what can fail is seeing what is wrong with it, not reading it
   // (cold play 3, CL-27: the book turned to be read, then a look at it failed).
-  Action read_book(actor: group, site: place) "Look closely at the ink on Bran's line" {
+  Action read_book "Look closely at the ink on Bran's line" at customs {
     Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, customs) and knows(actor, clerk_count)
+    Requires knows(actor, clerk_count)
       and not knows(actor, altered) and not knows(actor, found_drowned) and not freed(actor) and not sent(actor) and not counted(actor).
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, altered). Assert counted(actor). }
@@ -139,15 +139,15 @@ Module drove "The held drove" {
       Assert knows(actor, mardle_paid).
     }
   }
-  Action show_drowned(actor: group, site: place) "Tell Mardle where the four bullocks are" {
+  Action show_drowned "Tell Mardle where the four bullocks are" at customs {
     Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, customs) and knows(actor, found_drowned) and not freed(party) and not sent(party).
+    Requires knows(actor, found_drowned) and not freed(party) and not sent(party).
     Result "Mardle's mouth thins. 'Beasts in a ditch prove nothing to the Rì's book.' But the customs-man at the door has heard, and goes out to look, and comes back, and says something low. Mardle shuts the book. 'Let him out,' he says. 'And tell the reeve nothing she need be troubled with.'".
     On success { Assert freed(actor). Assert knows(actor, road_west). }
   }
-  Action show_altered(actor: group, site: place) "Tell Mardle you saw what is under the forty" {
+  Action show_altered "Tell Mardle you saw what is under the forty" at customs {
     Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, customs) and knows(actor, altered) and not freed(party) and not sent(party).
+    Requires knows(actor, altered) and not freed(party) and not sent(party).
     Result "For a moment Mardle does nothing at all. Then he takes a key from his belt and unlocks the grille himself, and does not look at you while he does it. 'A clerk's slip,' he says to the counter. By evening the whole of the waterfront has heard which clerk, and whose slip.".
     On success {
       Assert freed(actor). Assert turned(clerk). Assert knows(actor, road_west). Assert knows(actor, mardle_shown).
@@ -163,15 +163,15 @@ Module drove "The held drove" {
   // One act, said as what was found allows: with the ink, Mardle is turned out as surely as by it at his counter alone.
   // Named by his office, as the aim names him (CL-45): the drowned four are found before Mardle is met, and the act had
   // called out a man the company had never heard of (cold play 9, GR-20). With the ink he has been met at his counter.
-  Action before_reeve(actor: group, site: place) "Call the customs clerk out to the reeve, and say what you found before her" {
+  Action before_reeve "Call the customs clerk out to the reeve, and say what you found before her" at green {
     Time 20 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and not freed(actor) and not sent(actor) and knows(actor, found_drowned) and not knows(actor, altered).
+    Requires not freed(actor) and not sent(actor) and knows(actor, found_drowned) and not knows(actor, altered).
     Result "The reeve sends the customs-man in for Mardle, and he comes out onto the step with the tally-book under his arm. You tell it in front of all three of them: the four bullocks in the Black Rhyne, a Brynach brand on each. Mardle says that beasts in a ditch prove nothing to the Rì's book, and the customs-man beside him says nothing at all, and will not look at you. The reeve hears it out. 'The book is his,' she says at last, 'and I will not take it off him for a ditch. But no drover is held here for beasts the sea took.' She sends the customs-man to open the grille. Mardle watches you from the step until Bran is out.".
     On success { Assert freed(actor). Assert knows(actor, road_west). Assert knows(actor, reeve_ruled). }
   }
-  Action before_reeve_ink(actor: group, site: place) "Call Mardle out to the reeve, and say what you found before her" {
+  Action before_reeve_ink "Call Mardle out to the reeve, and say what you found before her" at green {
     Time 20 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and not freed(actor) and not sent(actor) and knows(actor, altered).
+    Requires not freed(actor) and not sent(actor) and knows(actor, altered).
     Result "The reeve sends the customs-man in for Mardle, and he comes out onto the step with the tally-book under his arm. You say it in front of all three of them: the forty in his book written over a thirty-six, in fresher ink. Mardle opens his mouth, and the reeve holds up a hand. 'Third drove this year,' she says. The customs-man beside him looks at his boots, and then at Mardle. 'I counted them at the march-stone with him,' he says. 'Thirty-six. He told me I had it wrong.' Mardle sits down on his own step. 'He docks me a crown a beast,' he says, to nobody. 'I have three children.' 'Then you should have counted for them,' says the reeve, and holds out her hand for the key.".
     On success {
       Assert freed(actor). Assert knows(actor, road_west). Assert knows(actor, reeve_ruled).
@@ -196,9 +196,9 @@ Module drove "The held drove" {
   // What was done answered where it was done (Sprint 2, S2-5; cold play 4: Bran's "sell, drink, go home" went
   // nowhere, the drove dropped out of the story, and nothing at the landing knew the drover was out): the drove taken
   // to the sales with him, his share for the four found; the landing heard of it; the road west said as his own.
-  Action drive_to_sales(actor: group, site: place) "Help Bran take the drove to the sales" {
+  Action drive_to_sales "Help Bran take the drove to the sales" at pens {
     Time 1 hours.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pens) and at(bran, pens) and freed(actor)
+    Requires at(bran, pens) and freed(actor)
       and not fined(actor) and not sold(actor).
     // His thanks for what was done: on the ink, none of the four was found (ST-10).
     Result "Thirty-six bullocks through the lanes to the sale-yard, Owain at the back with a stick. They go at a good price. Bran pays you out of it in the yard: four coin. 'For the four you found,' he says." when not halved(actor) and knows(actor, found_drowned).
@@ -281,9 +281,9 @@ Module drove "The held drove" {
   // The aims say what has been told and no more (cold play 4, CL-45): the clerk's charge as the charge Bran is held on,
   // not as what happened; the clerk by his office until he is met; both ways the proof can be said.
   Objective held_aim when not sent(party) and knows(party, held) and not freed(party) and not knows(party, boy_count) and not knows(party, found_drowned) and not knows(party, altered) toward owain by pens "Ask Owain how many head came down: Bran is held for four short of the customs clerk's count.".
-  Action water_drove(actor: group, site: place) "Water the drove from the pens' trough" {
+  Action water_drove "Water the drove from the pens' trough" at pens {
     Time 1 hours.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pens) and not watered(actor) and not freed(actor) and not sent(actor).
+    Requires not watered(actor) and not freed(actor) and not sent(actor).
     Result "Bucket after bucket from the trough, until your arms go and the bawling stops. The bullocks stand steaming and quiet at the rails, and the boy says something that might be thanks.".
     On success { Assert watered(actor). }
   }

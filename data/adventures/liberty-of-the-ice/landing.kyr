@@ -55,14 +55,14 @@ Module pellam "The Liberty of the Ice" {
     says "The clerk calls Magister Edrin Callow, on the charge of unswearing, and his hand to produce him. Everyone turns to look at you. There is no Callow. Justice Broom puts down her trumpet. 'A hand,' she says, 'given for a man who says no hand binds, and broken. I'll not pretend I didn't see it coming.'" {
     Assert callowCaseOpened(lisk). Assert handBroken(callow_bargain). Assert brokeHand(party). }
   Relation callowCaseOpened(place). Relation knowingArgued(place).
-  Action argue_knowing(actor: group, site: place) "Stand beside Callow and give the Reeve the argument you made together: a hand binds only what the one who shook it knew" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and callowCase() and saidKnowing(actor) and together(callow, actor) and not callowDead(callow) and not knowingArgued(lisk).
+  Action argue_knowing "Stand beside Callow and give the Reeve the argument you made together: a hand binds only what the one who shook it knew" at freezeland {
+    Requires callowCase() and saidKnowing(actor) and together(callow, actor) and not callowDead(callow) and not knowingArgued(lisk).
     Time 1.
     On success { Assert knowingArgued(lisk). Assert knowingDoctrine(lisk). }
     Result "Callow begins, and then stops, and turns to you, and bows. 'My hand,' he says, 'put it better.' So you say it, to the Reeve and the whole silent Fair: that a word is free on the ice, and a hand is bound; but a hand is only bound to what was really there when it was given, what the one who shook it knew he was shaking on; and a hand got by a lie about the very thing shaken on was never given to that thing at all. Justice Broom listens with her eyes open. When you have finished she says, slowly, 'That is not unswearing. That is the law of the ice, said properly, for the first time in two hundred years.' She bangs her trumpet. 'Discharged.'".
   }
-  Action argue_knowing_alone(actor: group, site: place) "Speak for Callow yourself: a hand shaken on a lie about the thing itself was never given to it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and callowCase() and callowCaseOpened(lisk) and not callowDead(callow) and not saidKnowing(actor)
+  Action argue_knowing_alone "Speak for Callow yourself: a hand shaken on a lie about the thing itself was never given to it" at freezeland {
+    Requires callowCase() and callowCaseOpened(lisk) and not callowDead(callow) and not saidKnowing(actor)
       and (knows(actor, hired_sold) or knows(actor, gant_altered)) and not knowingArgued(lisk) and not knowingTried(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
@@ -87,8 +87,8 @@ Module pellam "The Liberty of the Ice" {
   Rule gant_case_clink at freezeland when gantCase() and gantSafe(gant) and not gantCaseOpened(lisk)
     says "The clerk calls Sir Lionel Gant. A boy from Bankside brings up a note to the Reeve, who reads it out: 'Sir Lionel Gant presents his compliments to the Court of the Ice from the Clink, where he owes nobody anything.' The Fair cheers. Harker does not." { Assert gantCaseOpened(lisk). }
   Relation gantCaseOpened(place). Relation harkerForger(group).
-  Action show_counterpart(actor: group, site: place) "Show the Reeve Sir Lionel's counterpart: the bond was three coin, and Harker's copy has been made thirty" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and gantCase() and gantCaseOpened(lisk) and gantAtLanding(gant) and carries(actor, counterpart) and knows(actor, gant_altered) and not gantVoided(gant).
+  Action show_counterpart "Show the Reeve Sir Lionel's counterpart: the bond was three coin, and Harker's copy has been made thirty" at freezeland {
+    Requires gantCase() and gantCaseOpened(lisk) and gantAtLanding(gant) and carries(actor, counterpart) and knows(actor, gant_altered) and not gantVoided(gant).
     Time 1.
     On success { Assert gantVoided(gant). Assert gantFree(gant). Assert harkerForger(harker). }
     Result "Justice Broom takes the two papers in her small hard hands and holds them side by side against the light, a long time, the counterpart and the copy Harker's writ was drawn from, and the whole Fair waits. 'Three,' she says. 'In words. And here a three and a stop, made into thirty, in good ink, in Fleece Row.' She does not look at Harker. She gives the counterpart back to Sir Lionel. 'Three coin,' she says. 'Pay it to the Court.' Sir Lionel has three coin, just. Behind him half the Fair is looking at Master Harker, who is looking at the glove.".
@@ -137,24 +137,24 @@ Module pellam "The Liberty of the Ice" {
   Rule hired_case_opens at freezeland when hiredCase() and not hiredFled(lisk) and not hiredSquire(lisk) and not hiredCaseOpened(lisk)
     says "The clerk calls Master Harker's hired, twenty hands, a year's service on a farm in the hills. They stand in a line before the Reeve in their blankets, with their tokens in their hats: crooks, pails, whips, mops. Tansy Hobb is at the end, with her milk-pail on its string. Harker stands beside them with his palm open, kindly, and one by one they come to shake again before the Reeve." {
     Assert hiredCaseOpened(lisk). }
-  Action release_hired(actor: group, site: place) "Give the hired their hands back, before the Reeve, and let them go" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and hiredCase() and hiredSquire(lisk) and carries(actor, indentures) and not hiredReleased(lisk).
+  Action release_hired "Give the hired their hands back, before the Reeve, and let them go" at freezeland {
+    Requires hiredCase() and hiredSquire(lisk) and carries(actor, indentures) and not hiredReleased(lisk).
     Time 1.
     On success { Assert hiredReleased(lisk). Assert tansyFree(tansy). Assert handKept(indenture_bargain). }
     Result "You untie Kemble's black tape and give each of them their indenture back, in front of the Reeve, Tansy Hobb's last, and say the words Broom tells you to say, which are very short: 'Your hand's your own.' Tansy Hobb looks at the paper and then at you, and then she tears it in half, and the big lad with the whip tears his, and then all of them, and the Fair, which has understood rather late what it is watching, begins to cheer, and does not stop. Master Harker, at the front of the ring, has gone the grey of the Reach.".
   }
   Query layable(a: group) means hiredCase() and hiredCaseOpened(lisk) and not hiredSquire(lisk) and not hiredFled(lisk)
     and knowingDoctrine(lisk) and (carries(a, ledger) or carries(a, bondbook)) and not unsworn(lisk).
-  Action lay_books(actor: group, site: place) "Lay Harker's books before the Reeve: the farm in the hills is the lead mine at Gallowmoor" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and layable(actor) and witnessFree(gosling).
+  Action lay_books "Lay Harker's books before the Reeve: the farm in the hills is the lead mine at Gallowmoor" at freezeland {
+    Requires layable(actor) and witnessFree(gosling).
     Time 1.
     On success { Assert unsworn(lisk). Assert hiredReleased(lisk). Assert tansyFree(tansy). }
     Result "You give the Reeve the book, open, and she reads it with her trumpet in her lap: farm in the hills, and in pencil, Gallowmoor, eight coin, and dead, and dead. She reads for a long time. Then she holds it out to the city's witness. Alderman Gosling reads it, and his face changes, and he says, loud enough for the ring, 'The city witnesses it.' Justice Broom stands up on her barrel. 'By the law of the ice as it was argued here today,' she says, 'a hand is bound to what the one who shook it knew he shook on. These shook on a farm in the hills. There is no farm. There was never any hand.' She turns to the hired. 'Go home,' she says. 'Your hands are your own.' And to the clerk: 'Write it in the book. That's law now, on this river, as long as there's ice to put it on.'".
   }
   // Harker's son-in-law at her elbow will not witness it; the Reeve rules on what she has already been told: by a
   // liar on her own bench, by Mr. Icicle in every booth on the ice, or by a three made thirty in front of her.
-  Action lay_books_reeve(actor: group, site: place) "Lay Harker's books before the Reeve, though the city's witness is Harker's son-in-law" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and layable(actor) and not witnessFree(gosling)
+  Action lay_books_reeve "Lay Harker's books before the Reeve, though the city's witness is Harker's son-in-law" at freezeland {
+    Requires layable(actor) and not witnessFree(gosling)
       and (gazettePrinted(lisk) or broomTold(broom) or harkerForger(harker)).
     Time 1.
     On success { Assert unsworn(lisk). Assert hiredReleased(lisk). Assert tansyFree(tansy). }

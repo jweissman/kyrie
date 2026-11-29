@@ -11,8 +11,8 @@ Module hexworth "A Voice for Hexworth" {
   // ── A coin, under the drowned ──────────────────────────────────────────────────────────────────────────────
   Observe hx_coin_hint at nave when not hxCoinFound(party)
     "Under the lowest of the drowned tablets the floor has been patched, a hand's width, with a different mortar.".
-  Action hx_coin_dig(actor: group, site: place) "Pick out the patch of new mortar under the lowest tablet" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nave) and not hxCoinFound(actor).
+  Action hx_coin_dig "Pick out the patch of new mortar under the lowest tablet" at nave {
+    Requires not hxCoinFound(actor).
     Time 15 minutes.
     On success { Assert hxCoinFound(actor). Give count_coin to actor. }
     Result "Behind the patch is a hollow the size of an egg, and in it a green bronze disc on a bed of sheep's wool. Eleven strokes round the rim, and a gap. On its face a woman with a sickle, worn almost away. Father Culver, watching over your shoulder, says that someone wanted it kept dry, and was not a mason.".

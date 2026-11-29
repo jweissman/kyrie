@@ -24,10 +24,10 @@ Module lull "The Lull" {
   // first night. Ruth Coll's poppy and the phial are bought; a cleric has a third thing, which is not. It eases and does
   // not end; she asks for the end again at the Watching, and the company must live with having been asked.
   Relation easedByOffice(group). Relation hesterAsksAgain(group).
-  Action ease_hester_office(actor: group, site: place, c: member) "Have {c} say the Office for the Easing over Hester Lindsell" {
+  Action ease_hester_office(actor: group, site: place, c: member) "Have {c} say the Office for the Easing over Hester Lindsell" at hester_room {
     Speaker hester.
     Description "Nothing is bought and nothing is carried in. {c} sits with her, and says the words for a bed like hers.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hester_room) and at(hester, hester_room) and lullOpen() and not hesterDead(hester) and not hesterEased(hester)
+    Requires at(hester, hester_room) and lullOpen() and not hesterDead(hester) and not hesterEased(hester)
       and hesterTrust(hester) >= 1 and memberOf(c, actor) and hasCalling(c, calling_cleric).
     Time 6.
     On success { Assert hesterEased(hester). Assert easedByOffice(hester). Assert hesterAsksAgain(hester). }
@@ -37,10 +37,10 @@ Module lull "The Lull" {
   // not for the rest, nothing is taken from her and nothing is given, and Tobias, who would have done it at ten,
   // finds a stranger in his chair and cannot. It costs the whole evening, and it does not last.
   Relation hesterSat(group).
-  Action sit_up_with_hester(actor: group, site: place) "Sit up with Hester Lindsell through the evening, and tell her where you have been" {
+  Action sit_up_with_hester "Sit up with Hester Lindsell through the evening, and tell her where you have been" at hester_room {
     Speaker hester.
     Description "You are not a priest, and you have nothing to give her. You can sit in the chair.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hester_room) and at(hester, hester_room) and lullOpen() and dayOne() and not hesterDead(hester) and not hesterEased(hester) and not hesterSat(hester)
+    Requires at(hester, hester_room) and lullOpen() and dayOne() and not hesterDead(hester) and not hesterEased(hester) and not hesterSat(hester)
       and hesterTrust(hester) >= 1 and not capable(actor, rites).
     Time 300 minutes.
     On success { Assert hesterSat(hester). Assert hesterAsksAgain(hester). }

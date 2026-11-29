@@ -37,8 +37,8 @@ Module hollins "Behind the Wainscot" {
     On discuss { Assert knows(actor, copy_offered). }
   }
   Discovery copy_offered "The Readers keep a fair copy of the Child's diary, from the winter she hid the Laceys, and will let it be read on their shelf.".
-  Action read_copy(actor: group, site: place) "Read the Readers' fair copy of the Child's diary" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, readers_shelf) and knows(actor, copy_offered) and not readCopy(party).
+  Action read_copy "Read the Readers' fair copy of the Child's diary" at readers_shelf {
+    Requires knows(actor, copy_offered) and not readCopy(party).
     Time 3.
     On success { Assert readCopy(party). Assert knows(actor, diary_laceys). Assert knows(actor, diary_clock). }
     Result "It is a child's book, copied fair in a careful grown-up hand that keeps the child's spelling. Most of it is about ponies and an aunt. Then, in the winter: I have found some little people in the coal-hole. They are called the Laceys, a father, a mother, Honor who is nine, and two small ones. They were starving. I have put them in my dolls house which is EXACTLY their size, Mama would say that is a coincidence but I think it was meant. Then weeks of them: what they eat (a crumb is a loaf), the song she taught them, Honor who is her best friend, Ned the father who mended the dolls house clock. Then: Mama has found the bed. Mama says there are no little people and I am a liar or ill, and Doctor Hume says ill. They are sending me to Aunt Sabine. I have told Honor to hide in the walls till I come home. And the last page, in bigger letters, pressed hard: I have stopped the hall clock with my finger so that it will still be today when I come home.".
@@ -91,9 +91,9 @@ Module hollins "Behind the Wainscot" {
     State answered "Under her question, in the big black hand: THE LACEYS' PEOPLE, AND ALL WHO CAME AFTER. WE ARE STILL HERE. And under that, in hers, nothing yet.".
   }
   Relation surveyed(group). Relation chartWritten(group).
-  Action survey_wainscot(actor: group, site: place) "Pace out the Wainscot as a surveyor would, every lane and turn" {
+  Action survey_wainscot "Pace out the Wainscot as a surveyor would, every lane and turn" at skirting {
     Description "Lengths, turns and landmarks, written down: the Skirting, Lath Lane, the Nail, the wall-ways to the grate and the Library.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, skirting) and not surveyed(party).
+    Requires not surveyed(party).
     Time 6.
     Resolve check(actor, wayfinding, dc_fair).
     On success { Assert surveyed(party). Assert knows(actor, wainscot_paced). }
@@ -109,16 +109,16 @@ Module hollins "Behind the Wainscot" {
     Says "Gideon Lamb looks at you over his mended spectacles. 'For Mistress Haddow's broom,' he says. 'For writing on Her chart.' He takes them off. 'The Readers read. It is what we are. We have never once in a hundred and sixty years written in one of Her books.' He puts the spectacles on again. 'Second bucket on the left, by Mandragora. Don't tell me which night.'".
     On discuss { Assert inkGot(party). }
   }
-  Action correct_chart(actor: group, site: place) "Draw the Wainscot into the Lady's chart, in her hand, while she sleeps" {
+  Action correct_chart "Draw the Wainscot into the Lady's chart, in her hand, while she sleeps" at chart_table {
     Description "A night's work with a broom and a bucket of ink, walking the chart: every lane and room behind her walls, and in the margin, WE LIVE HERE.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chart_table) and state(lady_chart, blank) and surveyed(party) and inkGot(party) and night() and not ladyDead(lady) and travelsWith(sorrel, actor).
+    Requires state(lady_chart, blank) and surveyed(party) and inkGot(party) and night() and not ladyDead(lady) and travelsWith(sorrel, actor).
     Time 6.
     On success { Assert state(lady_chart, corrected). Assert chartWritten(party). Assert at(actor, library_floor). }
     Result "Sorrel does the writing. You carry the bucket and call out the figures from the sheet, and she walks the chart with the broom, fast and sure, laying down lines as wide as her hand beside the Lady's lines, and the names in letters a yard high: THE SKIRTING. LATH LANE. THE NAIL. THE HEARTH. THE SMALL HOUSE. Her hand never shakes until the end, in the margin, where she writes WE LIVE HERE, and then has to stop and sit down on the compass rose and put her head between her knees. When the ink is dry you go down the rope in the dark.".
   }
-  Action correct_chart_alone(actor: group, site: place) "Draw the Wainscot into the Lady's chart yourself, as near her hand as you can" {
+  Action correct_chart_alone "Draw the Wainscot into the Lady's chart yourself, as near her hand as you can" at chart_table {
     Description "A night's work with a broom and a bucket of ink, walking the chart; and it must look like a hand she will read without her glass.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chart_table) and state(lady_chart, blank) and surveyed(party) and inkGot(party) and night() and not ladyDead(lady) and not travelsWith(sorrel, actor) and not chartBotched(party).
+    Requires state(lady_chart, blank) and surveyed(party) and inkGot(party) and night() and not ladyDead(lady) and not travelsWith(sorrel, actor) and not chartBotched(party).
     Time 6.
     Resolve check(actor, lore, dc_hard).
     On success { Assert state(lady_chart, corrected). Assert chartWritten(party). Assert at(actor, library_floor). }
@@ -135,14 +135,14 @@ Module hollins "Behind the Wainscot" {
   }
   Event chart_found_told when chartSeen(lady) and seenOn(lady_chart) == dayN(hollins) and at(lady, chart_table) and (at(party, chart_table) or at(party, sill)) "The Lady comes to the table and sits, and reaches for her glass, and stops with it half lifted. She sits very still. Then she bends close over the chart, closer than you have seen her bend over anything, until her breath is a gale across the paper, and moves the glass slowly along the Skirting, the Nail, the Hearth, and stops at the margin. WE LIVE HERE. A long while. Mrs Pyecroft says, from somewhere, 'Miss Whitbread?' and the Lady says, quite calmly, 'Go and see if the post has come, Dorothea,' and when Pyecroft has gone, she dips the pen.".
   Rule lady_asks_chart when chartSeen(lady) and state(lady_chart, corrected) and hour(clock) >= 11 { Assert state(lady_chart, questioned). }
-  Action answer_chart(actor: group, site: place) "Answer her question on the chart, in her hand, while she sleeps" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chart_table) and state(lady_chart, questioned) and inkGot(party) and night() and not ladyDead(lady) and travelsWith(sorrel, actor).
+  Action answer_chart "Answer her question on the chart, in her hand, while she sleeps" at chart_table {
+    Requires state(lady_chart, questioned) and inkGot(party) and night() and not ladyDead(lady) and travelsWith(sorrel, actor).
     Time 3.
     On success { Assert state(lady_chart, answered). }
     Result "Sorrel stands a long time over WHO ARE YOU?, with the broom dripping. Then she writes, without stopping, as if she had always known what she would write: THE LACEYS' PEOPLE, AND ALL WHO CAME AFTER. WE ARE STILL HERE.".
   }
-  Action answer_chart_alone(actor: group, site: place) "Answer her question on the chart yourself, as near her hand as you can" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chart_table) and state(lady_chart, questioned) and inkGot(party) and night() and not ladyDead(lady) and not travelsWith(sorrel, actor) and not answerBotched(party).
+  Action answer_chart_alone "Answer her question on the chart yourself, as near her hand as you can" at chart_table {
+    Requires state(lady_chart, questioned) and inkGot(party) and night() and not ladyDead(lady) and not travelsWith(sorrel, actor) and not answerBotched(party).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert state(lady_chart, answered). }
@@ -169,9 +169,9 @@ Module hollins "Behind the Wainscot" {
     Says "'The glass is warm,' says Granny Pennock, and lays her palm on it, flat, like a child on a window. 'It was cold all my life, and my gran's. We grew cress, because cress'll grow in anything, and radishes, and that's what the Wainscot's eaten, cress and radishes and her honey.' She points down the trough at the lettuces, pale and wide as umbrellas. 'Lettuce. Real lettuce. My gran had seeds from outside she'd never got to come. I planted them Friday for a joke.' She laughs. 'Whatever else she does, she's warmed the glass.'".
   }
   Relation pickedToday(group).
-  Action pick_sill(actor: group, site: place) "Work a morning in the window-boxes for Granny Pennock" {
+  Action pick_sill "Work a morning in the window-boxes for Granny Pennock" at sill {
     Description "Weeding, picking and carrying, in the first sun the sill has had in three hundred years.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, sill) and at(pennock, sill) and hour(clock) >= 7 and hour(clock) < 12 and not pickedToday(party).
+    Requires at(pennock, sill) and hour(clock) >= 7 and hour(clock) < 12 and not pickedToday(party).
     Time 18.
     On success { Assert pickedToday(party). Increase quantity(actor, gold) by 2. Increase quantity(actor, rations) by 1. }
     Result "Three hours on your knees in the cress with the Pennocks, sun on your back through the glass, the whole moor below and the smoke going up from Bootscrape. Nobody talks much. Granny Pennock sings under her breath, something with no tune at all. At noon she pays you two coin and a bundle of radishes and a lettuce leaf like a tablecloth. 'Come back,' she says. 'There's always weeds.'".

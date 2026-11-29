@@ -19,9 +19,9 @@ Module hollins "Behind the Wainscot" {
   // ── Her death ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Rule lady_dies when day10() and hour(clock) >= 23 and not ladyDead(lady) { Assert ladyDead(lady). }
   Relation satWith(group).
-  Action sit_with_lady(actor: group, site: place) "Sit with her on the counterpane, by her hand, until the end" {
+  Action sit_with_lady "Sit with her on the counterpane, by her hand, until the end" at counterpane {
     Description "She will not see the morning.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counterpane) and day10() and hour(clock) >= 18 and not ladyDead(lady) and ladyKnows(lady) and not satWith(party).
+    Requires day10() and hour(clock) >= 18 and not ladyDead(lady) and ladyKnows(lady) and not satWith(party).
     Time 6.
     On success { Assert satWith(party). }
     Result "You sit on the counterpane by her hand, which is as big as a boat and as light on the linen as a leaf. She talks for a while, not much, in a voice you have to lean close to: about a coast in the north where the cliffs are white and the sea comes in green; about Honor Lacey, who could whistle through her teeth; about her mother. Then she asks you to stand where she can see you, in the candle, and you do; and she looks at you a long time, exactly, the way she looked at every coast in Imbar. 'There,' she says. 'Drawn.' And she closes her eyes.".

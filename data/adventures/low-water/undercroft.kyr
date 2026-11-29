@@ -92,26 +92,26 @@ Module lowwater "Low Water" {
   Observe column_hymn at column_room when hour(clock) == 19 and sungTonight(bowl) "From far up the column, down the still water, comes the Hymn: the Sounding's bells and choir, small and clear and perfect, as if they were singing in the next room.".
   Rule column_up_known when at(party, column_room) and hour(clock) == 19 and sungTonight(bowl) and not knows(party, column_up) says "The water in the column carries it down to you note for note: what is sung in the Sounding comes here." teaches column_up { }
   Measure firstTone(entity).
-  Action strike_deep(actor: group, site: place) "Strike the longest bar, the deep voice" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, column_room) and not broken(reckoner).
+  Action strike_deep "Strike the longest bar, the deep voice" at column_room {
+    Requires not broken(reckoner).
     Time 1 minute.
     On success { Set struck(column_room) to 1. }
     Result "The longest bar gives a deep note that goes into the water and up the column.".
   }
-  Action strike_middle(actor: group, site: place) "Strike the second bar, the middle voice" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, column_room) and not broken(reckoner).
+  Action strike_middle "Strike the second bar, the middle voice" at column_room {
+    Requires not broken(reckoner).
     Time 1 minute.
     On success { Set struck(column_room) to 2. }
     Result "The second bar gives a middle note, plain and round, that goes up the column.".
   }
-  Action strike_high(actor: group, site: place) "Strike the third bar, the high voice" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, column_room) and not broken(reckoner).
+  Action strike_high "Strike the third bar, the high voice" at column_room {
+    Requires not broken(reckoner).
     Time 1 minute.
     On success { Set struck(column_room) to 3. }
     Result "The third bar gives a high note, thin and clear, that goes up the column.".
   }
-  Action strike_bright(actor: group, site: place) "Strike the shortest bar, the bright voice" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, column_room) and not broken(reckoner).
+  Action strike_bright "Strike the shortest bar, the bright voice" at column_room {
+    Requires not broken(reckoner).
     Time 1 minute.
     On success { Set struck(column_room) to 4. }
     Result "The shortest bar gives a bright note, almost too high to hear, that goes up the column like a spark.".
@@ -199,9 +199,9 @@ Module lowwater "Low Water" {
   Observe governor_broken at governor_room when broken(reckoner) "The governor's cage lies twisted in its channel. The spindle is snapped. Water stands round it, still.".
   Discovery governor_known "The governor in the Undercroft keeps the Reckoner counting: break its spindle, and the Reckoner would stop, and never count again.".
   Rule governor_seen when at(party, governor_room) and not broken(reckoner) and not knows(party, governor_known) says "You watch the arms swing out, and in, and see the whole machine wait for them each time." teaches governor_known { }
-  Action break_governor(actor: group, site: place) "Break the governor's spindle" {
+  Action break_governor "Break the governor's spindle" at governor_room {
     Description "Stop the Reckoner, for good. Whatever it was counting, it will never finish.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, governor_room) and not broken(reckoner) and not complete(reckoner)
+    Requires not broken(reckoner) and not complete(reckoner)
       and (capable(actor, brawn) or carries(actor, ?bar) and itemKind(?bar, crowbar)).
     Time 1.
     On success { Assert broken(reckoner). Assert brokenBy(reckoner, actor). Assert state(deep_gate, lowered). }

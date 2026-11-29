@@ -19,14 +19,14 @@ Module pitchpass "The Pitch of the Glass" {
   Rule crate_to_shelf when at(party, ledge) and not state(crate, shattered) and at(crate, ?p) and distinct(?p, ledge) { Retract at(crate, ?p). Assert at(crate, ledge). }
   Rule crate_to_saddle when at(party, saddle) and not state(crate, shattered) and at(crate, ?p) and distinct(?p, saddle) { Retract at(crate, ?p). Assert at(crate, saddle). }
 
-  Action cross_chord(actor: group, site: place) "Lead the train through the Cut under the chord" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cut_mouth) and not crossed(actor) and state(stops, tuned) and windUp() and state(crate, sound).
+  Action cross_chord "Lead the train through the Cut under the chord" at cut_mouth {
+    Requires not crossed(actor) and state(stops, tuned) and windUp() and state(crate, sound).
     Time 5.
     On success { Retract at(actor, cut_mouth). Assert at(actor, ledge). Assert crossed(actor). Assert knows(actor, cut_walked). Assert chordHeard(actor). }
     Result "The wind is full in the Cut and the Cut is playing, one chord from four throats, as wide as a nave. The crate rings in it and does not shake; the ash poles lie still. Alidade walks into the sound with his ears forward. Behind you Nesta has stopped singing and is only listening, and Marta, at the tail, has taken off her hat.".
   }
-  Action cross_safe(actor: group, site: place) "Lead the train through the Cut" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cut_mouth) and not crossed(actor) and state(crate, sound) and not dark()
+  Action cross_safe "Lead the train through the Cut" at cut_mouth {
+    Requires not crossed(actor) and state(crate, sound) and not dark()
       and (not windUp() or state(stops, plugged) or wrapped(actor)) and (not state(stops, tuned) or not windUp()) and (not state(stops, plugged) or not fogUp()).
     Time 5.
     On success { Retract at(actor, cut_mouth). Assert at(actor, ledge). Assert crossed(actor). Assert knows(actor, cut_walked). }
@@ -34,8 +34,8 @@ Module pitchpass "The Pitch of the Glass" {
     Result "The wind is full in the Cut, and the pipes play, and through the fleeces the crate goes on humming, a long way down. You count the mules in. You count them out. Nesta walks beside the dray with both hands flat on the fleece, and it is not clear which of them she is steadying." when windUp() and wrapped(actor) and not state(stops, plugged).
     Result "Nothing sounds. The pipes are plugged, and the wind goes over the Cut's lip without a word. It is a quiet so complete that Marta looks up twice at the sky." when windUp() and state(stops, plugged).
   }
-  Action cross_rash(actor: group, site: place) "Lead the train through the Cut in the wind" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cut_mouth) and not crossed(actor) and state(crate, sound) and windUp() and state(stops, plain) and not wrapped(actor).
+  Action cross_rash "Lead the train through the Cut in the wind" at cut_mouth {
+    Requires not crossed(actor) and state(crate, sound) and windUp() and state(stops, plain) and not wrapped(actor).
     Time 5.
     On success { Retract at(actor, cut_mouth). Assert at(actor, ledge). Assert crossed(actor). Assert knows(actor, cut_walked). Assert state(crate, cracked). }
     Result "Halfway through, the pipes find the crate. The hum climbs; the ash poles begin to buzz against the glass, a wasp in a jar. Nesta says 'Stop,' once, quite calmly, and nobody can. Then there is a sound like a nut being cracked, small and clean, from somewhere inside the fleeces. The mules go on. They have heard worse.".
@@ -44,15 +44,15 @@ Module pitchpass "The Pitch of the Glass" {
 
   Observe ledge_lip at ledge as sign when lathePaid(party) and state(crate, sound) "The lashing runs along the lip of the Shelf here, over a drop of two hundred feet. This is the place Lathe meant.".
   Observe lip_known at ledge as sign when knows(party, lathe_known) and not lathePaid(party) and state(crate, sound) "The lashing runs along the lip of the Shelf here, over a drop of two hundred feet. This is the place Lathe would have meant.".
-  Action cut_lashing(actor: group, site: place) "Cut the crate's lashing at the lip" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ledge) and lathePaid(actor) and state(crate, sound).
+  Action cut_lashing "Cut the crate's lashing at the lip" at ledge {
+    Requires lathePaid(actor) and state(crate, sound).
     Time 1.
     On success { Assert state(crate, shattered). }
     Result "You draw the knife across the lashing. The crate goes off the Shelf without any hurry, turning once, and falls a long time. The sound that comes up is a chime that rings for a long moment and then a long thin shiver, like sleet. Nesta does not scream. Her face does something that you will keep.".
   }
 
-  Action unveil(actor: group, site: place) "Take the fleeces off the crate and lift the mirror to the sun" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, saddle) and at(crate, saddle) and not dark() and not unveiled(actor) and not state(crate, shattered).
+  Action unveil "Take the fleeces off the crate and lift the mirror to the sun" at saddle {
+    Requires at(crate, saddle) and not dark() and not unveiled(actor) and not state(crate, shattered).
     Time 3.
     On success { Assert unveiled(actor). }
     Result "Marta and you take the fleeces off one by one. Under the last is the mirror, five feet of it, with the dawn standing in it. Nesta lifts it by its ring, and turns it a hand's breadth. A disc of light goes out over the saddle and across the valley, thirty miles, to a tower none of you can see, and somewhere behind you, in the Cut, the pipes are playing a chord." when state(stops, tuned) and state(crate, sound).

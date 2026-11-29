@@ -8,8 +8,8 @@ Module romance "The Rose of Orlane" {
 
   Observe rl_coin_hint at tower when dead(avarrax) and not rlCoinFound(party)
     "With the dragon still, the pilgrim coin on the floor can be looked at. Most of it is gold. One disc is green.".
-  Action rl_find_coin(actor: group, site: place) "Pick the green disc out of the pilgrim coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tower) and dead(avarrax) and not rlCoinFound(actor).
+  Action rl_find_coin "Pick the green disc out of the pilgrim coin" at tower {
+    Requires dead(avarrax) and not rlCoinFound(actor).
     Time 10 minutes.
     On success { Assert rlCoinFound(actor). Give count_coin to actor. }
     Result "Bronze, not gold, with eleven strokes on one face. Some pilgrim carried it up the hill as an offering, six hundred years after it was struck, and the dragon kept it with the rest because it was round.".
@@ -30,8 +30,8 @@ Module romance "The Rose of Orlane" {
     Arrives at bridge when befell(ash_count_begun) and not rlBridgeKept(party).
   }
   Initially Assert serves(rl_prisers, rl_sergeant).
-  Action rl_fight(actor: group, site: place) "Stop Galt's men stripping the bridge" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bridge) and at(rl_sergeant, bridge) and not rlFought(actor).
+  Action rl_fight "Stop Galt's men stripping the bridge" at bridge {
+    Requires at(rl_sergeant, bridge) and not rlFought(actor).
     Time 1 minute.
     On success { Assert rlFought(actor). Assert assails(rl_sergeant, actor). Assert assails(rl_prisers, actor). }
     Result "Galt hears you out, then hands her crowbar to the nearest levy and picks up the battleaxe she had leaned against the parapet.".
@@ -44,14 +44,14 @@ Module romance "The Rose of Orlane" {
     says "The bell's note is still going up the valley when Orlane starts down the rose road behind you: the smith, the miller's girls, the three who were prisoners, everyone who heard it. They go to stand on the bridge between the cart and the parapet and do not move. Galt counts them, then her four, then has the cart turned round." {
     Assert rlBridgeKept(party). Retract at(rl_sergeant, bridge). Retract at(rl_prisers, bridge).
   }
-  Action rl_buy_bridge(actor: group, site: place) "Offer Galt the briar crown for the rest of the swords" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bridge) and at(rl_sergeant, bridge) and holding(actor, crown_kind) and not rlBridgeKept(actor).
+  Action rl_buy_bridge "Offer Galt the briar crown for the rest of the swords" at bridge {
+    Requires at(rl_sergeant, bridge) and holding(actor, crown_kind) and not rlBridgeKept(actor).
     Time 5 minutes.
     On success { Spend crown_kind from actor. Assert rlBridgeKept(actor). Retract at(rl_sergeant, bridge). Retract at(rl_prisers, bridge). }
     Result "Galt turns the crown so each seed pearl catches the light. 'Gold off a dragon,' she says. 'That will read better on the board than forty swords.' The cart goes back over the hill with a crown on top of the iron.".
   }
-  Action rl_sworn_pass(actor: group, site: place) "Show the company’s place on the Ash board" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bridge) and at(rl_sergeant, bridge) and befell(company_sworn_ash) and not rlFought(actor).
+  Action rl_sworn_pass "Show the company’s place on the Ash board" at bridge {
+    Requires at(rl_sergeant, bridge) and befell(company_sworn_ash) and not rlFought(actor).
     Time 1 minute.
     On success { Assert rlFought(actor). }
     Result "Galt reads the column and nods you over the bridge. Behind you a sword comes out of the parapet with a sound like a tooth.".

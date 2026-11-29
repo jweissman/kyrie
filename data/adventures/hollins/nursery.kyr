@@ -136,8 +136,8 @@ Module hollins "Behind the Wainscot" {
     On success { Set spring(fennick) to 24. }
     Result "The key in his back turns stiffly, twenty turns, and the ticking steadies. 'Thank you,' says Fennick, as he always does, as if it were a kindness and not a necessity, which perhaps it is.".
   }
-  Action wind_regiment(actor: group, site: place) "Go down the ranks with Fennick and wind the Regiment for another day" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, fort) and travelsWith(fennick, actor) and not standDown(regiment) and wound(regiment) < 30 and wound(regiment) > 0.
+  Action wind_regiment "Go down the ranks with Fennick and wind the Regiment for another day" at fort {
+    Requires travelsWith(fennick, actor) and not standDown(regiment) and wound(regiment) < 30 and wound(regiment) > 0.
     Time 3.
     On success { Set wound(regiment) to 30. }
     Result "Fennick goes down the ranks with the key, and you go with him and hold each one steady while he winds, and they come up to the mark one by one, heads lifting, eyes brightening, ticking. The Captain watches without a word. When it is done Fennick stands at the end of the rank and says, quietly, 'Another day, then,' and you cannot tell whether he means it as a mercy or a sentence.".

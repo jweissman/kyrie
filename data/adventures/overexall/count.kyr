@@ -8,8 +8,8 @@ Module overexall "Over Exall" {
 
   Observe ox_coin_hint at bell_chamber when not oxCoinFound(party)
     "The fleece on the clapper is lumpy on one side, as if something flat were bound in with it.".
-  Action ox_find_coin(actor: group, site: place) "Unwind the fleece from the bell's clapper" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bell_chamber) and not oxCoinFound(actor).
+  Action ox_find_coin "Unwind the fleece from the bell's clapper" at bell_chamber {
+    Requires not oxCoinFound(actor).
     Time 10 minutes.
     On success { Assert oxCoinFound(actor). Give count_coin to actor. }
     Result "A green bronze disc drops out of the wool into your palm. Some ringer long ago bound it to the clapper's tongue to stop its knock. Eleven strokes on one face; the other is smooth where it struck the bell.".
@@ -29,8 +29,8 @@ Module overexall "Over Exall" {
   Observe ox_carts at road when at(ox_sleat, field)
     "Four empty carts stand at the top of the Edge road with their shafts down. Their beds are lined with wet sacking, the length of a man.".
 
-  Action ox_fight(actor: group, site: place) "Cut the cable on Sleat's winch-sled" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, field) and at(ox_sleat, field) and not oxFought(actor).
+  Action ox_fight "Cut the cable on Sleat's winch-sled" at field {
+    Requires at(ox_sleat, field) and not oxFought(actor).
     Time 1 minute.
     On success { Assert oxFought(actor). Assert assails(ox_sleat, actor). Assert assails(ox_winch, actor). }
     Result "The cable parts with a crack like a whip and lashes away over the turf. Sleat closes his notebook. His crew come off the sled with their hooks.".
@@ -55,8 +55,8 @@ Module overexall "Over Exall" {
   Observe ox_sold_seen at cross when oxSold(party)
     "The belly is gone from over the Cross, and the grey light comes straight down. Ruts from heavy carts run out of the square toward the Edge road.".
 
-  Action ox_paid(actor: group, site: place) "Take Sleat's silver to see the Lodger struck" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, field) and at(ox_sleat, field) and befell(company_sworn_ash) and not oxPaid(actor).
+  Action ox_paid "Take Sleat's silver to see the Lodger struck" at field {
+    Requires at(ox_sleat, field) and befell(company_sworn_ash) and not oxPaid(actor).
     Time 5 minutes.
     On success { Assert oxPaid(actor). Increase quantity(actor, gold) by 3. }
     Result "Sleat counts it into your hand without looking up from his drawing. 'Keep her from cutting that iron out,' he says. 'A whale that rises is no use to anyone.'".

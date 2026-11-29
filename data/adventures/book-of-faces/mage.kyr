@@ -86,16 +86,16 @@ Module ombra "The Book of Faces" {
   Discovery mg_measure_custom "A measure that is wrong by the same amount every time is not false but fitted: a custom is an error that everyone has agreed to keep.".
   Discovery mg_cost "A mask that fits is a face somebody has given up: the Key costs its wearer his name, the drowned mask the one who would have claimed it. The price of a fit is whoever the face was cut from.".
   // Form, at the casts of the living (Pavane's cellar) or the dead (the plaster Masters of the Collegium's hall).
-  Action mg_read_casts(actor: group, site: place) "Read the casts on the Wall of Faces for what they keep" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cast_cellar) and knows(actor, mg_theory) and not knows(actor, mg_form) and not benighted(actor).
+  Action mg_read_casts "Read the casts on the Wall of Faces for what they keep" at cast_cellar {
+    Requires knows(actor, mg_theory) and not knows(actor, mg_form) and not benighted(actor).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, mg_form). Assert knows(actor, mg_form_deep). }
     Result "Hundreds of faces on shelves: all sixteen, all with their eyes shut and their mouths a little closed, as a face is when someone has asked it, very nicely, to hold still. You stop looking at the shape, and look at the lines about the mouth. In every one, faint as the memory of a hand on a banister, there is the habit of the person: the corner that went down when they were afraid, the lip that was bitten. The plaster has kept not the shape of a face but what the face was doing to hold itself. Pavane's masks fit because they are cut from the holding.".
     Otherwise "You walk the shelves with the lamp until your eyes are full of plaster. Every face is perfect, and every face is a stranger's, and you carry nothing up the stair but the sense that you were told something by someone speaking in another room.".
   }
-  Action mg_read_masters(actor: group, site: place) "Read the plaster Masters of the Collegium for what they keep" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, collegium_hall) and knows(actor, mg_theory) and not knows(actor, mg_form).
+  Action mg_read_masters "Read the plaster Masters of the Collegium for what they keep" at collegium_hall {
+    Requires knows(actor, mg_theory) and not knows(actor, mg_form).
     Time 3.
     Resolve check(actor, insight, dc_hard).
     On success { Assert knows(actor, mg_form). }
@@ -103,16 +103,16 @@ Module ombra "The Book of Faces" {
     Otherwise "You stand before the Masters until you can feel their expressions, and cannot say what it is that you feel. There is a student, behind you, who has been waiting to be asked to leave for some time.".
   }
   // Measure, at the Standard Pound: either what a pound is, or what a short one teaches.
-  Action mg_measure_true(actor: group, site: place) "Stand before the Standard Pound and ask what makes a pound a pound" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, standard_room) and not at(assessor, standard_room) and knows(actor, mg_theory) and not knows(actor, mg_measure).
+  Action mg_measure_true "Stand before the Standard Pound and ask what makes a pound a pound" at standard_room {
+    Requires not at(assessor, standard_room) and knows(actor, mg_theory) and not knows(actor, mg_measure).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, mg_measure). }
     Result "You stand before it in its case a good while, as the Hall's visitors do: a drum of bronze the colour of strong tea. Nothing about it is exact. It has a thumbprint in its patina and a chip on its ring; its weight is, you will find, what the Hall's own Second says it is, and the Second is what the Standard says. They hold each other up. A pound is not the metal. It is the promise that the Hall will keep to it and the Drip will keep to the Hall, and a thing that is held to by both sides fits, whatever its shape.".
     Otherwise "You look at it for an hour and it is a pound. You were hoping for something less like a pound.".
   }
-  Action mg_measure_short(actor: group, site: place) "Set the market's short pound against the Standard, and study the ounce" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, standard_room) and not at(assessor, standard_room) and knows(actor, mg_theory) and holding(actor, ct_pound_kind) and not knows(actor, mg_measure).
+  Action mg_measure_short "Set the market's short pound against the Standard, and study the ounce" at standard_room {
+    Requires not at(assessor, standard_room) and knows(actor, mg_theory) and holding(actor, ct_pound_kind) and not knows(actor, mg_measure).
     Time 3.
     On success { Assert knows(actor, mg_measure). Assert knows(actor, mg_measure_custom). }
     Result "The short pound rises in the pan, an ounce, no more, and what you cannot stop looking at is that it rises by an ounce *every time*. The Drip's bakers, the Row's brokers, the loaf in a woman's hand: everyone in the Sleeve has fitted to it, and been fitted, as a coat is to a stoop. It is not that it is false. It is that it is false by a fixed amount, and so reliable; and a measure that is wrong the same way every time is a measure two people can agree on. A fit is an agreement; and a custom is an error that has been agreed to be kept.".
@@ -146,23 +146,23 @@ Module ombra "The Book of Faces" {
   Discovery mg_lead_form "The research follows Form: a likeness is a face's holding, taken and shown; the Urn can be made to show what it holds.".
   Discovery mg_lead_measure "The research follows Measure: a likeness is a promise kept to a measure; a mask can be made to fit, and an Office to fail to.".
   Discovery mg_lead_cost "The research follows Cost: a likeness is a face given; its price can be paid by one, or shared among many.".
-  Action mg_lead_form(actor: group, site: place) "Follow Form: a likeness is a holding, taken and shown" {
+  Action mg_lead_form "Follow Form: a likeness is a holding, taken and shown" at collegium_study {
     Grave "A research has one lead. The other two understandings become footnotes, and the footnotes will not be cast.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, collegium_study) and mg_sources_known(actor) and not mg_led(actor).
+    Requires mg_sources_known(actor) and not mg_led(actor).
     Time 6.
     On success { Assert mg_led(actor). Assert mg_led_form(actor). Assert knows(actor, mg_lead_form). }
     Result "You write it up by the study lamp: a likeness is not a shape but a holding, and the spell, if there is a spell, is an act of seeing what holds a face. A fine, cold, exact clarity comes over the page. It is the kind of understanding that has no use for anything it can see, and is at its best on lies.".
   }
-  Action mg_lead_measure(actor: group, site: place) "Follow Measure: a likeness is a promise kept to a measure" {
+  Action mg_lead_measure "Follow Measure: a likeness is a promise kept to a measure" at collegium_study {
     Grave "A research has one lead. The other two understandings become footnotes, and the footnotes will not be cast.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, collegium_study) and mg_sources_known(actor) and not mg_led(actor).
+    Requires mg_sources_known(actor) and not mg_led(actor).
     Time 6.
     On success { Assert mg_led(actor). Assert mg_led_measure(actor). Assert knows(actor, mg_lead_measure). }
     Result "You write it up by the study lamp: a likeness is a promise, and the spell, if there is a spell, is the keeping of one: a face made to fit by being held to a measure by both sides, or made not to, by one side letting go. The page has a quiet, fair, civic quality. It is the kind of understanding that rules the Row and cannot, for the life of it, be moved to feel anything.".
   }
-  Action mg_lead_cost(actor: group, site: place) "Follow Cost: a likeness is a face given" {
+  Action mg_lead_cost "Follow Cost: a likeness is a face given" at collegium_study {
     Grave "A research has one lead. The other two understandings become footnotes, and the footnotes will not be cast.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, collegium_study) and mg_sources_known(actor) and not mg_led(actor).
+    Requires mg_sources_known(actor) and not mg_led(actor).
     Time 6.
     On success { Assert mg_led(actor). Assert mg_led_cost(actor). Assert knows(actor, mg_lead_cost). }
     Result "You write it up by the study lamp, and stop twice. A likeness is not a thing taken but a thing given up; and the spell, if there is a spell, is the paying of a price: your own face, or somebody's, or shared out among a great many so that none of it is heavy. You are aware of having written a sentence that you would not like to have to say aloud to the man under the mask.".
@@ -224,23 +224,23 @@ Module ombra "The Book of Faces" {
   // On the ninth night, in the Urn Hall, the company casts the Likeness it followed. drawing.kyr reads handPlayed and
   // these three relations.
   Relation mg_urn_shown(group). Relation mg_fit_false(group). Relation mg_burden_shared(group). Relation mg_unremembered(group).
-  Action mg_cast_form(actor: group, site: place) "Cast the Likeness of Form on the Urn" {
+  Action mg_cast_form "Cast the Likeness of Form on the Urn" at urn_hall {
     Grave "A likeness cast at the Urn cannot be called back. The room will see what you have seen.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and handReady(actor, hand_likeness) and mg_led_form(actor) and not handPlayed(actor, hand_likeness).
+    Requires drawingNight() and handReady(actor, hand_likeness) and mg_led_form(actor) and not handPlayed(actor, hand_likeness).
     Time 2.
     On success { Assert handPlayed(actor, hand_likeness). Assert mg_urn_shown(actor). Assert arcDone(actor, hand_likeness). }
     Result "You lay the spell on the Urn as you would lay a hand on a brow, and see what holds it. The bronze jar, which the city has believed in for thirty-one years, is not holding anything. There is no shape in it: no tessera, no lot, no luck, no chance; only the metal, and the weight of the metal, and above it, very faintly, the shape of a hand that has been in and out of its slot a great many times. You let the room see it. Nobody speaks. In the Urn Hall, at the ninth hour, a hundred masks turn toward a jar.".
   }
-  Action mg_cast_measure(actor: group, site: place) "Cast the Likeness of Measure on the Offices" {
+  Action mg_cast_measure "Cast the Likeness of Measure on the Offices" at urn_hall {
     Grave "A likeness cast at the Urn cannot be called back. The Offices will not sit as they did.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and handReady(actor, hand_likeness) and mg_led_measure(actor) and not handPlayed(actor, hand_likeness).
+    Requires drawingNight() and handReady(actor, hand_likeness) and mg_led_measure(actor) and not handPlayed(actor, hand_likeness).
     Time 2.
     On success { Assert handPlayed(actor, hand_likeness). Assert mg_fit_false(actor). Assert arcDone(actor, hand_likeness). }
     Result "You do not cast it at the Urn. You cast it at the nineteen Offices' masks laid out in their case: a fine, civic, even spell, a promise withdrawn. The Key, the Pound, the Serene: each, in turn, sits on its cushion and ceases, for a moment, to be held to its measure by the face it was cut for. Whoever claims an Office tonight will find that the mask does not fit them as it should, and that the city can see it. Nobody will say why. The mask will merely fall off.".
   }
-  Action mg_cast_cost(actor: group, site: place) "Cast the Likeness of Cost, and share the lie out" {
+  Action mg_cast_cost "Cast the Likeness of Cost, and share the lie out" at urn_hall {
     Grave "The price is paid in faces: yours, and then everyone's who stands in the Hall. You will not be remembered by what you wore.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and handReady(actor, hand_likeness) and mg_led_cost(actor) and not handPlayed(actor, hand_likeness).
+    Requires drawingNight() and handReady(actor, hand_likeness) and mg_led_cost(actor) and not handPlayed(actor, hand_likeness).
     Time 2.
     On success { Assert handPlayed(actor, hand_likeness). Assert mg_burden_shared(actor). Assert mg_unremembered(actor). Assert arcDone(actor, hand_likeness). Retract masked(actor). }
     Result "You give it away. Not the lie, which is not yours, but the weight of it, spread among everyone in the Hall at the same moment, an ounce each, like a short pound: a little of the thirty-one years laid on every mask in the room, so that nobody has to carry the whole. And your own face, which you spend as the first payment, goes out of the memory of every person you have spoken to in Ombra, by degrees, like a coin spent where nobody counts. For a moment you are a person nobody has ever met. It is, you find, extremely restful.".

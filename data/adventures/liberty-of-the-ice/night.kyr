@@ -25,15 +25,15 @@ Module pellam "The Liberty of the Ice" {
 
   // The hired, told, come out with the company: from the floor onto the ice by the river door, or onto the wharf by
   // the front.
-  Action lead_out_river(actor: group, site: place) "Bring the hired out through the river door onto the ice" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bond_floor) and tansyTold(tansy) and state(river_bar, unbarred)
+  Action lead_out_river "Bring the hired out through the river door onto the ice" at bond_floor {
+    Requires tansyTold(tansy) and state(river_bar, unbarred)
       and at(hired, bond_floor) and flightHour() and not hiredOut(lisk).
     Time 2.
     On success { Assert hiredOut(lisk). Assert at(actor, hay_foot). Assert at(hired, hay_foot). Assert at(tansy, hay_foot). Retract inBondhouse(actor). }
     Result "One at a time, through the low door in the river-wall, crouching, onto the ice under the wharf, in the dark: Tansy Hobb first with her pail clutched to her, and the big lad with the whip last. Nobody speaks. Above you on the wharf, old Fowke's brazier glows. The ice under the piles is black and ridged and nobody has walked on it since it froze.".
   }
-  Action lead_out_front(actor: group, site: place) "Bring the hired out of the bondhouse by the front door, past old Fowke asleep" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bond_floor) and tansyTold(tansy) and state(bond_lock, open)
+  Action lead_out_front "Bring the hired out of the bondhouse by the front door, past old Fowke asleep" at bond_floor {
+    Requires tansyTold(tansy) and state(bond_lock, open)
       and at(hired, bond_floor) and flightHour() and (asleep(fowke) or not at(fowke, hay_wharf)) and not hiredOut(lisk).
     Time 2.
     On success { Assert hiredOut(lisk). Assert at(actor, hay_foot). Assert at(hired, hay_foot). Assert at(tansy, hay_foot). }
@@ -41,8 +41,8 @@ Module pellam "The Liberty of the Ice" {
   }
   // Out under the wharf, the wharf men on Hay Wharf above hear twenty people on the ice, unless they come out quietly.
   Relation quietOut(place). Relation heardOut(place).
-  Action hush_hired(actor: group, site: place) "Keep the hired still and silent under the wharf until the wharf men above have gone by" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hay_foot) and hiredOut(lisk) and not hiredFled(lisk) and not quietOut(lisk) and not heardOut(lisk) and at(searchers, hay_wharf).
+  Action hush_hired "Keep the hired still and silent under the wharf until the wharf men above have gone by" at hay_foot {
+    Requires hiredOut(lisk) and not hiredFled(lisk) and not quietOut(lisk) and not heardOut(lisk) and at(searchers, hay_wharf).
     Time 2 minutes.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert quietOut(lisk). }
@@ -68,8 +68,8 @@ Module pellam "The Liberty of the Ice" {
   Rule caught_hired_back when inBondhouse(party) and hiredOut(lisk) and not hiredFled(lisk) {
     Retract hiredOut(lisk). Assert at(hired, bond_floor). Assert at(tansy, bond_floor). Assert at(searchers, hay_wharf). Retract quietOut(lisk). Retract heardOut(lisk). Set outWatches(lisk) to 0. }
   // On the sledges: from the foot of Hay Stairs, straight down the Reach, faster than anyone on foot.
-  Action sledges_go(actor: group, site: place) "Put the hired on Tredgold's sledges and go, down the Reach and away south" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hay_foot) and hiredOut(lisk) and sledgesReady(lisk) and at(tredgold, hay_foot)
+  Action sledges_go "Put the hired on Tredgold's sledges and go, down the Reach and away south" at hay_foot {
+    Requires hiredOut(lisk) and sledgesReady(lisk) and at(tredgold, hay_foot)
       and not hiredFled(lisk) and not channelCut(lisk).
     Time 6.
     On success { Assert hiredFled(lisk). Assert at(actor, sledge_road). Assert at(hired, limbo). Assert at(tansy, limbo). Assert tansyFree(tansy). Assert dickonGone(dickon).
@@ -81,8 +81,8 @@ Module pellam "The Liberty of the Ice" {
   Rule caught_on_reach when hiredOut(lisk) and not hiredFled(lisk) and at(party, black_reach) and at(searchers, black_reach) and able(searchers) and not routed(searchers) and tolerates(searchers, party)
     says "The three lanterns swing round together. 'There!' The dog is off its rope. 'Harker's hired, on the Reach, and someone with them!' The searchers come over the grey ice at you with their cudgels." {
     Retract tolerates(searchers, party). Assert assails(searchers, party). }
-  Action walk_south(actor: group, site: place) "Send the hired on down the sledge road south, on foot, toward the downs" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, sledge_road) and hiredOut(lisk) and not hiredFled(lisk) and not channelCut(lisk)
+  Action walk_south "Send the hired on down the sledge road south, on foot, toward the downs" at sledge_road {
+    Requires hiredOut(lisk) and not hiredFled(lisk) and not channelCut(lisk)
       and (not at(wolves, sledge_road) or not able(wolves) or tolerates(wolves, actor)).
     Time 2.
     On success { Assert hiredFled(lisk). Assert at(hired, limbo). Assert at(tansy, limbo). Assert tansyFree(tansy). Assert dickonGone(dickon).

@@ -204,9 +204,56 @@ the base's.
      first use a module makes.
    - **What is left.** 21 voices of other shapes (OR-2602). The largest repeated shape in the corpus is an act's
      preamble (`Requires able(actor) and company(actor) and at(actor, site) and at(actor, <place>)`, written 1,275
-     times). It is a question for the Action form, not a macro (OR-2601).
+     times). It is a question for the Action form, not a macro (OR-2601): see "The act's place" below.
 
 Both are wired into play: every client draws by the first, and the voices are read through the second.
+
+## The act's place (OR-2601): a question for the Action form
+
+**The shape.** Of the corpus's 3,274 acts, 2,625 begin `Requires able(actor) and company(actor) and at(actor, site)`,
+and 1,333 went on `and at(actor, <place>)`: an act the company does, standing at one place of the module. 1,286 of
+those have exactly the parameters `(actor: group, site: place)`. The four conditions say one thing, "the company,
+able, where it stands, and that is here", in about ninety characters, and the act's own condition comes after them.
+
+**Why not a macro.** A macro writes a declaration; this is a part of one, the guard of an act, and every act of a
+module is checked and offered by the form it is (World's Action). The phrase is the form's commonest case, so the
+form should say it, as Topic says `with nest` and Observe says `at hiding`.
+
+**The change, the smallest that says it once.** One optional clause in the Action's head, after its name:
+
+```kyr
+Action lift_trap "Lift the weir's trap" at weir {
+  Time 1 hours.
+  Requires not lifted(actor) and not dark().
+  …
+}
+```
+
+- `at <place>` means exactly the four conditions, put before the act's own: `able(actor) and company(actor) and
+  at(actor, site) and at(actor, weir) and <its Requires>`, nested as the parser nests a written conjunction (`and` is
+  right-associative), so that the act parsed is the act it was. An act with no Requires of its own requires the four.
+- With no parameters written, an act with a place has `(actor: group, site: place)`, the form's own.
+- With parameters written, they stand as written (their order is the act's, and a command names its arguments in
+  it). They must give `actor: group` and `site: place`; an act with a place that does not is refused at its line.
+- The parser lowers it: nothing after the parser knows the clause (the compiler, the planner, the facets inferred
+  from what an act does, the lints that read an act's Requires), and no module changes.
+
+**What it does not take.** An act whose Requires has an `or` at its top (the four would then have guarded only its
+first branch) is left as written, and so is an act whose preamble is in another order or binds `site` to another
+place. The 1,292 acts that begin with three of the four and then ask who else is at the site (`at(moll, site)`) keep
+their form: a second clause for them is a second concept, to be asked for by a census of its own if ever.
+
+**Built (lang-31-1129).** ActionPlace in Kyr.ohm, lowered by ActPlace (packages/kyr-lang/src/act-place.ts). The
+corpus converted by a codemod: 1,333 acts in 345 files, 64 keeping their parameters as written, 8 left with no
+Requires of their own; none had an `or` at the top of its Requires, or the four in another order.
+
+**The proof.** Each of the corpus's 866 modules, read before and after in its folder among the canon's kinds, the same
+apart from where its names were written and referenced (positions, and Sites.references, keyed by the reference); the
+one module refused before and after (the Grand Tour's remainder, for an item of a kind the catalog lacks) refused
+the same, a line earlier. `bin/kyrie lint` says the same, word for word. The corpus digest
+(test/kyr-corpus-digest) 0 differ on the unchanged texts, then written again for the converted ones.
+test/small/act-place holds the fragment (the clause lowered to the four, with and without a Requires of its own, the
+parameters kept as written, the refusals at the line) and the corpus (no act writes the four out).
 
 ## Rows
 

@@ -53,30 +53,30 @@ Module pentrice "Gosse's Company" {
     says "With the costumes in the bailiff's cart, Gosse's Company plays in its shirts, as Gosse promised: the Widow in a tablecloth, the Ghost in a bedsheet with a chain made of curtain-rings, Pomfret in his own coat turned inside out. The yard thinks it is part of the joke, and by the second scene it is." { Assert spread(shirts_known). }
   Discovery shirts_known "Gosse's Company played its night at the Wheel in its shirts.".
 
-  Action post_wing(actor: group, site: place) "Take your place in the right-hand wing, by the prompt-copy of the scenes" {
+  Action post_wing "Take your place in the right-hand wing, by the prompt-copy of the scenes" at wheel {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheel) and inCompany(actor) and crossed(pentrice) and not playEnded(pentrice)
+    Requires inCompany(actor) and crossed(pentrice) and not playEnded(pentrice)
       and not stand(actor, post_wing).
     On success { Assert stand(actor, post_wing). }
     Result "You go up the two steps behind the right-hand door and stand in the wing, where you can see the whole stage edge-on and a slice of the yard beyond it, and Gosse's good side.".
   }
-  Action post_under(actor: group, site: place) "Go down under the stage, to the trap, the pump and the lever" {
+  Action post_under "Go down under the stage, to the trap, the pump and the lever" at wheel {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheel) and inCompany(actor) and crossed(pentrice) and not playEnded(pentrice)
+    Requires inCompany(actor) and crossed(pentrice) and not playEnded(pentrice)
       and not stand(actor, post_under).
     On success { Assert stand(actor, post_under). }
     Result "Down the ladder into the dark under the stage, where the light comes through the boards in stripes and you can hear every footstep overhead as if it were on your own head. The trap is above you, and the pump, and the tank, and the lever.".
   }
-  Action post_bench(actor: group, site: place) "Take your place on the grey bench with the tallymen" {
+  Action post_bench "Take your place on the grey bench with the tallymen" at wheel {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheel) and tallyman(actor) and crossed(pentrice) and not playEnded(pentrice)
+    Requires tallyman(actor) and crossed(pentrice) and not playEnded(pentrice)
       and not stand(actor, post_bench).
     On success { Assert stand(actor, post_bench). }
     Result "You sit down on the grey bench in front of the stage with your stick across your knees, four places from the Master, who does not look at you. The stage is at the level of your eyes. You can see the players' feet.".
   }
-  Action post_yard(actor: group, site: place) "Find a place in the yard among the groundlings" {
+  Action post_yard "Find a place in the yard among the groundlings" at wheel {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheel) and crossed(pentrice) and not playEnded(pentrice) and not stand(actor, post_yard).
+    Requires crossed(pentrice) and not playEnded(pentrice) and not stand(actor, post_yard).
     On success { Assert stand(actor, post_yard). }
     Result "You push into the yard among the fishwives and the prentices, right up against the stage's edge, where an orange-seller treads on your foot and apologises and treads on it again.".
   }
@@ -89,9 +89,9 @@ Module pentrice "Gosse's Company" {
   }
   Initially Assert state(stage_trap, stuck).
   Rule trap_freed when state(stage_trap, free) and not trapFree(pentrice) { Assert trapFree(pentrice). }
-  Action force_trap(actor: group, site: place) "Hang your weight on the trap's lever until it gives" {
+  Action force_trap "Hang your weight on the trap's lever until it gives" at under_stage {
     Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, under_stage) and state(stage_trap, stuck) and not triedTrap(actor).
+    Requires state(stage_trap, stuck) and not triedTrap(actor).
     Resolve check(actor, brawn, dc_fair).
     On success { Assert state(stage_trap, free). }
     On failure { Assert triedTrap(actor). }
@@ -109,9 +109,9 @@ Module pentrice "Gosse's Company" {
   Topic tam_fountain with tam "Ask Tam about the fountain in the third act" when bookCome(pentrice) once {
     Says "'There's a pump under the Wheel's stage,' says Tam, 'and a lead tank, and a pipe up through the boards, for fountains and such. Put in for a masque in the third Bishop's time.' He planes. 'The tank's split and the leather's gone. And the trap's jammed with two hundred years of grit. Somebody who can mend could have both going in an afternoon.' He looks at you. 'Not me. I'm all thumbs below stairs. I'm afraid of the dark.'".
   }
-  Action rig_lantern(actor: group, site: place) "Climb into the heavens over the Wheel's stage and rig a lantern and a mirror to light the Ghost's rising" {
+  Action rig_lantern "Climb into the heavens over the Wheel's stage and rig a lantern and a mirror to light the Ghost's rising" at wheel {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheel) and not playingTonight(pentrice) and not lanternRigged(pentrice) and not triedRig(actor)
+    Requires not playingTonight(pentrice) and not lanternRigged(pentrice) and not triedRig(actor)
       and bookCome(pentrice).
     Resolve check(actor, climbing, dc_fair).
     On success { Assert lanternRigged(pentrice). }

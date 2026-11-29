@@ -103,9 +103,9 @@ Module ombra "The Book of Faces" {
   Hazard ci_fall "a fall on the oil" means { Deal (1d4) physical damage to ally unless dexterity save against (11). }
   Observe ci_slick_scene at ci_slick when true "A long gallery with a floor of brick under a hand's depth of water, and on the water, everywhere, a skin of oil that does not break when you walk through it. The walls shine with it. At the far end the gallery bends away left; at the near end is the weir. Along the right-hand wall, at the height of a boy's hand, a line of knots in a bit of old fishing-cord has been pegged along the brick for the whole length, and the cord is worn dark and smooth by touching.".
   Observe ci_slick_after at ci_slick when state(ci_fumes, ci_burnt) "The ceiling is black. Pegged along the right-hand wall are the burnt ends of a cord, where the lamp-boys' knotted line was, and the pegs are still in the brick.".
-  Action ci_burn_off(actor: group, site: place) "Touch a flame to the gallery's fumes from the weir, and stand back" {
+  Action ci_burn_off "Touch a flame to the gallery's fumes from the weir, and stand back" at ci_weir {
     Description "It costs the Drip the oil that has been running down the Drain. It does not cost you anything else.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ci_weir) and state(ci_fumes, ci_heavy) and capable(actor, flame).
+    Requires state(ci_fumes, ci_heavy) and capable(actor, flame).
     Grave "The oil on the gallery's water belongs to the Drip, which has little enough of it. It will not come back.".
     Time 2 minutes.
     On success { Assert state(ci_fumes, ci_burnt). Assert ci_oil_burnt(actor). }
@@ -129,9 +129,9 @@ Module ombra "The Book of Faces" {
 
   // The Drip's oil is free to draw to anybody who has a flask and a reason; the trimmers will not notice a flask.
   Item ci_oil_stock "a flask of lamp oil" is lamp_oil at offstage.
-  Action ci_draw_oil(actor: group, site: place) "Fill a flask at the oil-cistern's tap" {
+  Action ci_draw_oil "Fill a flask at the oil-cistern's tap" at cistern_hall {
     Description "It is the Drip's oil, and a flask of it will not be missed.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cistern_hall) and not holding(actor, lamp_oil) and not benighted(actor).
+    Requires not holding(actor, lamp_oil) and not benighted(actor).
     Time 2 minutes.
     On success { Give ci_oil_stock to actor. }
     Result "The tap is a brass cock on the cistern's flank, green with the damp, and the oil comes out of it slow and golden and smelling of a thousand evening streets. You fill the flask to the neck and stop it.".
@@ -153,9 +153,9 @@ Module ombra "The Book of Faces" {
   Rule ci_eel_gone when (dead(ci_eel) or routed(ci_eel)) and not ci_eel_fed(party) { Assert ci_eel_fed(party). }
   Kind ci_heads_kind "a bucket of fish-heads" is gear worth 0 weighing 1 described "A bucket of eel-pond heads, gone high, kept by the lamp-boys for the Warden's toll. It is the best thing in the cisterns to be carrying and the worst to be carrying near anyone.".
   Item ci_heads "a bucket of fish-heads" is ci_heads_kind at lamp_boys_den hidden until ci_eel_toll.
-  Action ci_feed_eel(actor: group, site: place) "Throw the Warden her toll" {
+  Action ci_feed_eel "Throw the Warden her toll" at ci_eelrun {
     Description "Fish-heads from the lamp-boys' shelf, or a ration, thrown to the far side of the run.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ci_eelrun) and at(ci_eel, site) and able(ci_eel) and not tolerates(ci_eel, actor)
+    Requires at(ci_eel, site) and able(ci_eel) and not tolerates(ci_eel, actor)
       and (holding(actor, ci_heads_kind) or quantity(actor, rations) >= 1).
     Time 1 minute.
     On success { Assert tolerates(ci_eel, actor). Assert ci_eel_fed(party). }
@@ -247,8 +247,8 @@ Module ombra "The Book of Faces" {
   }
   Observe ci_cellar_scene at urn_cellar when true "A cellar of black stone, square, dry, and very quiet, with the shaft in one wall and in the other a ladder of iron staples going up into a round trapdoor. Over your head, in the middle of the ceiling, a bronze plate the size of a cartwheel is let into the stone, green with the damp, with a slot in its middle like a mouth. Under it, on the floor, a shallow bronze bowl on three feet, and nothing in it but a fur of dust, undisturbed, as even as a mould.".
   Observe ci_cellar_dust at urn_cellar as feature when not knows(party, lie_urn) "The dust in the bowl has not been touched in a very long time. It has no marks in it at all, no tessera-edge, no print of a hand.".
-  Action ci_rap_plate(actor: group, site: place) "Rap on the bronze plate in the ceiling, and listen" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_cellar) and not knows(actor, lie_urn) and not benighted(actor).
+  Action ci_rap_plate "Rap on the bronze plate in the ceiling, and listen" at urn_cellar {
+    Requires not knows(actor, lie_urn) and not benighted(actor).
     Time 2 minutes.
     On success { Assert knows(actor, lie_urn). }
     Result "You stand on the bowl's rim and rap on the plate with the butt of your pole, or your knuckle, or the heel of your hand, and it rings. It rings like a bell that has nothing to say, a long clean note that goes up through the Hall above and comes back down the shaft of the slot: the note of a bronze jar with nothing in it. A jar of three hundred thousand lots would have said nothing. In the bowl under the slot, where the Aeneans caught what the Urn let fall, there is not a mark in the dust.".
@@ -333,9 +333,9 @@ Module ombra "The Book of Faces" {
   // By tracking (woodcraft, a check; failed, it sends them to ground for the half-day), by food and patience (a ration, an
   // hour, no check), by sitting out their fear in the dark (no light, no coin, no craft; only at night), by paying
   // (they take it and go), or by telling the Watch, which is the cruellest and the quickest.
-  Action ci_read_den(actor: group, site: place) "Read the den's floor and walls for where the boys have gone" {
+  Action ci_read_den "Read the den's floor and walls for where the boys have gone" at lamp_boys_den {
     Description "Wet bare feet; soot at a hand's height; the draught under the sacking. A tracker reads an alley as a woodsman reads a wood.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_boys_den) and not knows(actor, ci_boys_found) and not ci_spooked(actor) and not benighted(actor).
+    Requires not knows(actor, ci_boys_found) and not ci_spooked(actor) and not benighted(actor).
     Resolve check(actor, woodcraft, dc_fair).
     Time 6.
     On success { Assert knows(actor, ci_boys_found). }
@@ -345,23 +345,23 @@ Module ombra "The Book of Faces" {
   }
   Measure ci_spook_end(group).
   Rule ci_unspook when ci_spooked(party) and watch(clock) >= ci_spook_end(party) { Retract ci_spooked(party). }
-  Action ci_leave_food(actor: group, site: place) "Leave a ration at the sacking's edge, and sit well back for an hour" {
+  Action ci_leave_food "Leave a ration at the sacking's edge, and sit well back for an hour" at lamp_boys_den {
     Description "Nobody has been kind to a lamp-boy by accident in the history of the Drip.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_boys_den) and not knows(actor, ci_boys_found) and not ci_spooked(actor) and quantity(actor, rations) >= 1.
+    Requires not knows(actor, ci_boys_found) and not ci_spooked(actor) and quantity(actor, rations) >= 1.
     Time 6.
     On success { Decrease quantity(actor, rations) by 1. Assert knows(actor, ci_boys_found). Increase ci_trust(pip) by 1. }
     Result "You lay it where the sacking meets the floor, and move to the far wall, and sit with your hands where they can be seen, and do not look. It is a long hour. Water drips somewhere. At the end of it the ration has gone and a hand has come out for it three times, a different size each time, and the sacking has been drawn back the width of a face; and the face, which is smaller than you expected, says nothing, and neither do you.".
   }
-  Action ci_wait_dark(actor: group, site: place) "Put out your light, sit in the dark, and wait for the Ninth Bell to have rung" {
+  Action ci_wait_dark "Put out your light, sit in the dark, and wait for the Ninth Bell to have rung" at lamp_boys_den {
     Description "Nobody comes out to a stranger. They come out, a little, once a stranger has stopped being there.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_boys_den) and not knows(actor, ci_boys_found) and privateHours().
+    Requires not knows(actor, ci_boys_found) and privateHours().
     Time 6.
     On success { Assert knows(actor, ci_boys_found). }
     Result "You put your light out and sit down on the cold brick with your back to the wall, and make yourself as little as you can. After a time you cannot count, you become aware of breathing that is not yours; after another, of the faint smell of tallow and wet wool that is children; and then, at the edge of hearing, a whisper in three voices, one very small, arguing about whether you have gone. The sacking moves. You have the sense, not of being looked at, but of being tried, like a plank over water.".
   }
-  Action ci_hold_out_coin(actor: group, site: place) "Hold out three coin into the dark, and call that it is for the boy with the candle" {
+  Action ci_hold_out_coin "Hold out three coin into the dark, and call that it is for the boy with the candle" at lamp_boys_den {
     Description "He will take it. He is nine, and it is three coin.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_boys_den) and not knows(actor, ci_boys_found) and quantity(actor, gold) >= 3.
+    Requires not knows(actor, ci_boys_found) and quantity(actor, gold) >= 3.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 3. Assert ci_bribed(actor). Assert knows(actor, ci_boys_found). Assert knows(actor, ci_pip_named). Assert knows(actor, pip_saw).
       Assert at(pip, loft_roof). Assert at(ci_nell, loft_roof). Assert at(ci_tobit, loft_roof). Retract at(pip, lamp_boys_den). Retract at(ci_nell, lamp_boys_den). Retract at(ci_tobit, lamp_boys_den). }

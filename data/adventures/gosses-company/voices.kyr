@@ -44,17 +44,17 @@ Module pentrice "Gosse's Company" {
   Observe tunstall_at_plate near tunstall when at(tunstall, nave) and not knows(party, plate_seen_son) "A narrow grey man in a narrow grey coat is on one knee at the west door with a rag, working at a small brass plate in short strokes, as one rubs a child's cheek. He does not look up. He has not hurried, you think, in forty years.".
   Discovery plate_seen_son "At six in the morning, before the Office opens, Abel Tunstall kneels at the lamplighter's plate in the minster and polishes it with a rag, as he has every week since he was nine.".
   Relation requiemAlone(group). Relation requiemAloud(group). Relation tunstallMourned(place).
-  Action requiem_alone(actor: group, site: place) "Say the office for Abel Tunstall the lamplighter at the plate, alone" {
+  Action requiem_alone "Say the office for Abel Tunstall the lamplighter at the plate, alone" at nave {
     Description "An hour on the stone floor. The Eighth Ordinance was written for this. A priest knows it by its smell.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nave) and knows(actor, plate_read) and capable(actor, rites)
+    Requires knows(actor, plate_read) and capable(actor, rites)
       and not requiemAlone(actor) and not requiemAloud(actor) and not at(tunstall, nave).
     Time 60 minutes.
     On success { Assert requiemAlone(actor). Assert knows(actor, ordinance_dead). Assert knows(actor, lamplighter_known). }
     Result "The one of you who keeps the offices kneels where Tunstall kneels and says it all, the office for a man who fell from a ladder, to a plate and an empty nave, in the plain voice of someone who has done it before. At the end of the couplet they sit back on their heels and say, to nobody: 'It is cut under the Eighth. Words in the person of the dead are the dead's. That is what this couplet is.' You will find the Ordinance is where they say it is.".
   }
-  Action requiem_aloud(actor: group, site: place) "Say the office for Abel Tunstall the lamplighter, aloud, with his son kneeling beside the plate" {
+  Action requiem_aloud "Say the office for Abel Tunstall the lamplighter, aloud, with his son kneeling beside the plate" at nave {
     Description "Tunstall is here at six in the morning. He will not be asked, and he will not leave. He has never in his life had it said.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nave) and at(tunstall, nave) and knows(actor, plate_read) and capable(actor, rites)
+    Requires at(tunstall, nave) and knows(actor, plate_read) and capable(actor, rites)
       and not requiemAlone(actor) and not requiemAloud(actor).
     Time 60 minutes.
     On success { Assert requiemAloud(actor). Assert tunstallMourned(pentrice). Assert knows(actor, ordinance_dead). Assert knows(actor, lamplighter_known). Increase clemTrust(clemency) by 1. Give abel_seal to actor. }
@@ -65,9 +65,9 @@ Module pentrice "Gosse's Company" {
   // in the wrong mouth. He will tell what he knows, but no seal, no warmth in the Master, and a man who has been
   // made to hear it cannot afterwards be bought.
   Relation requiemSung(group). Relation tunstallShaken(place).
-  Action requiem_sung(actor: group, site: place) "Sing the couplet on the plate to Tunstall, softly, as a song and not an office" {
+  Action requiem_sung "Sing the couplet on the plate to Tunstall, softly, as a song and not an office" at nave {
     Description "Tunstall is at the plate. It is his father's song. You know the tune; you are not a priest.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nave) and at(tunstall, nave) and knows(actor, plate_read)
+    Requires at(tunstall, nave) and knows(actor, plate_read)
       and capable(actor, performance) and not capable(actor, rites)
       and not requiemAlone(actor) and not requiemAloud(actor) and not requiemSung(actor).
     Time 20 minutes.

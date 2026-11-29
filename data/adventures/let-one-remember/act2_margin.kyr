@@ -168,8 +168,8 @@ Module corrow "The Road the Star Came Down" {
   }
   Discovery iniry_named "In the Letting record of the Short Grey, among the lost: 'Iniry, of the old charge, Calde; went into the fog on the fortieth day with Brother Cosk, saying she would bring him back. Neither came.'".
   Observe iniry_in_record near party when carries(party, short_grey) and knows(party, short_grey_syllable) and not knows(party, iniry_named) "Further on in the record, among the lost: 'Iniry, of the old charge, Calde; went into the fog on the fortieth day with Brother Cosk, saying she would bring him back. Neither came.'" teaches iniry_named.
-  Action call_iniry(actor: group, site: place) "Say Iniry Calde's name aloud on the shore, as the record wrote it, and mean it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, grey_shore) and knows(actor, iniry_named) and state(iniry, forgotten).
+  Action call_iniry "Say Iniry Calde's name aloud on the shore, as the record wrote it, and mean it" at grey_shore {
+    Requires knows(actor, iniry_named) and state(iniry, forgotten).
     Time 1.
     On success { Assert state(iniry, returned). Assert at(iniry, hospice_hall). }
     Result "You say it to the grey: Iniry, of the old charge, Calde. For a while nothing. Then she is beside you on the shore with fog on her robe, and she walks past you into the lake without a word, and the lake lets her. When you come up she is in the hospice hall, drinking the prioress's tea and telling her everything she is doing wrong.".

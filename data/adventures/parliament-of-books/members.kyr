@@ -145,9 +145,9 @@ Module calamy "A Parliament of Books" {
   Topic lexicon_offer with lexicon "Ask the Lexicon what it would give for its chains" when heardStance(lexicon) once {
     Says "'Everything,' says the Lexicon pleasantly. 'Strike the three chains, and I will vote with you on every article you put, whatever it is, for as long as the Parliament sits. And I will teach you what is on my ninth page, which is a thing a great many people have died wanting to know.' The pages turn slowly. 'You will want to know the price. There is none, to you. The price is that I will be free, in the Commonplace and in that cage in your Lyceum, and I will do what I was written to do. Which is to be read.' A pause. 'Think about who reads a book like me. Then decide.'".
   }
-  Action strike_chains(actor: group, site: place) "Strike the three chains that hold the Lexicon" {
+  Action strike_chains "Strike the three chains that hold the Lexicon" at vask_top {
     Grave "Struck, the chains do not mend; the Lexicon is free, here and in its cage in Calamy, to be read by whoever will.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, vask_top) and heardStance(lexicon) and not lexiconFreed(lexicon) and not lexiconBound(lexicon).
+    Requires heardStance(lexicon) and not lexiconFreed(lexicon) and not lexiconBound(lexicon).
     Time 1.
     On success { Assert lexiconFreed(lexicon). Assert strikes(ninth_page, party). }
     Result "The chains are cold and humming and they part under your hands like threads, one, two, three, and fly away across the sky. The Lexicon drops gently to the floor and lies there, open. 'Thank you,' it says, and you believe it. 'The ninth page.' It turns, and you read, and something goes into you like a key into a lock, and turns.".
@@ -200,8 +200,8 @@ Module calamy "A Parliament of Books" {
     On discuss { Assert knows(actor, vask_letters). }
   }
   Relation lettersNamed(group).
-  Action name_letters(actor: group, site: place) "Name the Black Letters aloud: O, for Oddny; V, for Vask" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, vask_foot) and at(black_letters, site) and knows(actor, vask_letters) and not lettersNamed(black_letters).
+  Action name_letters "Name the Black Letters aloud: O, for Oddny; V, for Vask" at vask_foot {
+    Requires at(black_letters, site) and knows(actor, vask_letters) and not lettersNamed(black_letters).
     Time 2 minutes.
     On success { Assert lettersNamed(black_letters). Assert tolerates(black_letters, actor). Assert peaceable(black_letters). }
     Result "You say them, clearly, as you would read them off a page: O. For Oddny. V. For Vask. The two black capitals stop. They seem to listen, the way letters do when you say them aloud. Then they lie down across the foot of the stair, spikes and serifs and all, and are only letters cut in stone.".

@@ -34,8 +34,8 @@ Module wrongboat "The Wrong Boat" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate draws the scouts away from the parcel and back to the road.".
   }
-  Action wbt_local_way(actor: group, site: place) "Take Bess Lowther’s open towpath" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(wbt_counting_party, road) and at(wbt_counting_leader, road)
+  Action wbt_local_way "Take Bess Lowther’s open towpath" at road {
+    Requires at(wbt_counting_party, road) and at(wbt_counting_leader, road)
       and not wbtDangerSettled(actor) and bessAlly(actor).
     Time 5 minutes.
     On success { Assert wbtDangerSettled(actor). Retract at(wbt_counting_party, road). Retract at(wbt_counting_leader, road). }

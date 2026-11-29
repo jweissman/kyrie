@@ -187,8 +187,8 @@ Module calamy "A Parliament of Books" {
     Assert ordinanceOpen(guildhall). Assert at(mott, guild_chamber). Assert at(doble, guild_chamber). Set ordinanceAt(guildhall) to watch(clock) + 3. }
   Measure ordinanceAt(place). Measure ayesO(place). Measure naysO(place).
   Observe guild_sitting at guild_chamber when ordinanceOpen(guildhall) "The chamber is full. The Lord Mayor sits in the high chair with the city's mace in front of him; the four aldermen in theirs; Warden Mott on one side in his leather apron with half the Company of Binders behind him, and Ambrose Doble on the other with half of Newmarket. People are standing on the window ledges.".
-  Action speak_against(actor: group, site: place) "Speak to the aldermen against the Ordinance" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, guild_chamber) and ordinanceOpen(guildhall) and not spokeAtGuild(actor).
+  Action speak_against "Speak to the aldermen against the Ordinance" at guild_chamber {
+    Requires ordinanceOpen(guildhall) and not spokeAtGuild(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert spokeAtGuild(actor). Assert movedDunnock(dunnock). }
@@ -197,8 +197,8 @@ Module calamy "A Parliament of Books" {
     Otherwise "You speak, and the Binders shout you down from the back of the chamber, and the Lord Mayor raps for order, and by the time it is quiet nobody remembers what you said.".
   }
   Relation movedDunnock(group).
-  Action propose_licence(actor: group, site: place) "Propose that the printers may Sew their books themselves, under the Company's licence, as Kit Ferrier does" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, guild_chamber) and ordinanceOpen(guildhall) and kitOffersSewing(kit) and not ordinanceAmended(guildhall).
+  Action propose_licence "Propose that the printers may Sew their books themselves, under the Company's licence, as Kit Ferrier does" at guild_chamber {
+    Requires ordinanceOpen(guildhall) and kitOffersSewing(kit) and not ordinanceAmended(guildhall).
     Time 1.
     On success { Assert ordinanceAmended(guildhall). }
     Result "You put it: every book Sewn, as the Company asks; but Sewn by whoever can Sew it, under the Company's licence and the Company's mark, as Kit Ferrier is ready to Sew Doble's Pleas. There is a silence. Then Mott and Doble look at each other across the chamber, for the first time, and Mott says, 'Ferrier would teach them right,' and Doble says, 'At a fair price for the licence,' and Mott says, 'We'll see what's fair,' and the Lord Mayor, who wants his dinner, calls the amended question.".

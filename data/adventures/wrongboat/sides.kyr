@@ -73,16 +73,16 @@ Module wrongboat "The Wrong Boat" {
   }
   Relation teaTaken(group). Relation sluiceTried(group).
   // With Una's goodwill the ferry is also somewhere to be unseen.
-  Action hide_in_ferry(actor: group, site: place) "Lie down under the ferry's tarpaulin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ferry_stage) and unaSung(actor) and not hiding(actor).
+  Action hide_in_ferry "Lie down under the ferry's tarpaulin" at ferry_stage {
+    Requires unaSung(actor) and not hiding(actor).
     Time 0.
     On success { Assert hiding(actor). }
     Result "Una says nothing, and throws the tarpaulin over you herself, and sits on it. Nothing short of a warrant will move her.".
   }
   // The failable climax of the river: Bess or the lads at the stage and the ferry on the far bank. A rope over the
   // water on the chain, hand over hand; or a rush at the ferry when it is brought across.
-  Action cross_by_chain(actor: group, site: place) "Go hand over hand along the ferry chain, over the water" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ferry_stage) and not ferryPaid(actor) and stageHot() and not chained(actor).
+  Action cross_by_chain "Go hand over hand along the ferry chain, over the water" at ferry_stage {
+    Requires not ferryPaid(actor) and stageHot() and not chained(actor).
     Time 1.
     Resolve check(actor, climbing, dc_hard).
     On success { Assert chained(actor). Assert ferryPaid(actor). }
@@ -138,9 +138,9 @@ Module wrongboat "The Wrong Boat" {
     On discuss { Assert hobyAgainstHob(actor). Assert knows(actor, verse_choice). }
   }
   Relation hobyAgainstHob(group). Relation verseSung(group).
-  Action sing_private_verse(actor: group, site: place) "Give Hoby Tom's private verse for the fair to sing" {
+  Action sing_private_verse "Give Hoby Tom's private verse for the fair to sing" at puppet_booth {
     Speaker hoby.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, puppet_booth) and at(hoby, site) and able(hoby) and hobyAgainstHob(actor) and knows(actor, verse_choice) and knows(actor, private_verse_read) and not verseSung(actor).
+    Requires at(hoby, site) and able(hoby) and hobyAgainstHob(actor) and knows(actor, verse_choice) and knows(actor, private_verse_read) and not verseSung(actor).
     Grave "Bess's private wedding verse will belong to the crowd. It cannot be gathered back.".
     Time 3.
     On success { Assert verseSung(actor). }
@@ -150,8 +150,8 @@ Module wrongboat "The Wrong Boat" {
     Says "He puts down the crocodile. 'I'll put you on,' he says. 'I'll give you the baby.' He is pleased with himself, and you have, for the length of a fair-day, the best hiding place in Pelham.".
     On discuss { Assert hiding(actor). }
   }
-  Action hide_in_booth(actor: group, site: place) "Duck behind the puppet-cloth and take a head" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, puppet_booth) and not hiding(actor) and quantity(actor, rations) >= 1.
+  Action hide_in_booth "Duck behind the puppet-cloth and take a head" at puppet_booth {
+    Requires not hiding(actor) and quantity(actor, rations) >= 1.
     Time 1.
     On success { Assert hiding(actor). Decrease quantity(actor, rations) by 1. }
     Result "You take the crocodile. It is lighter than you expected, and shaped to the arm. Outside, a roar of children. Nobody looks at the man behind the cloth.".
@@ -198,14 +198,14 @@ Module wrongboat "The Wrong Boat" {
   Topic noll_bess with noll "Ask Noll if anyone has been this way" when since(40) {
     Says "'A woman with a scale in her hand went over the causeway a while back,' says Noll. 'In the mist. She asked me the time and went on. I rang her out of it myself.' He ponders. 'She's behind you now, not before. The mist is a great liar.'".
   }
-  Action lay_false_trail(actor: group, site: place) "Wrap a ration-cake in a dishcloth and leave it in the eel-skiff" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, eel_stage) and quantity(actor, rations) >= 1 and not decoyLaid(actor) and not decoyFound(actor).
+  Action lay_false_trail "Wrap a ration-cake in a dishcloth and leave it in the eel-skiff" at eel_stage {
+    Requires quantity(actor, rations) >= 1 and not decoyLaid(actor) and not decoyFound(actor).
     Time 0.
     On success { Decrease quantity(actor, rations) by 1. Assert decoyLaid(actor). }
     Result "A cake in a cloth, in a skiff, tied up as if by someone in a hurry who did not wish to be seen leaving it. It looks, you think, like a lie that has had its hair done.".
   }
-  Action hide_in_bellcot(actor: group, site: place) "Hunker in the bell-cot's loft behind the rope" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bell_cot) and not hiding(actor) and quantity(actor, rations) >= 1.
+  Action hide_in_bellcot "Hunker in the bell-cot's loft behind the rope" at bell_cot {
+    Requires not hiding(actor) and quantity(actor, rations) >= 1.
     Time 1.
     On success { Assert hiding(actor). Decrease quantity(actor, rations) by 1. }
     Result "The loft smells of tallow and cold iron. The rope passes inches from your ear. Noll has not looked up.".
@@ -241,8 +241,8 @@ Module wrongboat "The Wrong Boat" {
   Initially Assert state(sluice, held).
   // The wheel is stiff, it is the miller's, and the water does not choose. A roll, two watches, and two men in the
   // river whom the company then has to live with.
-  Action open_sluice(actor: group, site: place) "Spin the wheel and open the relief" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, sluice_hut) and not sluiceOpen(actor) and not sluiceTried(actor).
+  Action open_sluice "Spin the wheel and open the relief" at sluice_hut {
+    Requires not sluiceOpen(actor) and not sluiceTried(actor).
     Time 2.
     Resolve check(actor, brawn, dc_fair).
     On success { Assert sluiceOpen(actor). Assert sluiceTried(actor). Assert state(sluice, open). }

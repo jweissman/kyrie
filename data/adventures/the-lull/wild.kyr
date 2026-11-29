@@ -63,14 +63,14 @@ Module lull "The Lull" {
     On discuss { Assert bountyTaken(party). }
   }
   // Honey at the sett: a truce.
-  Action leave_comb(actor: group, site: place) "Set Hob Linsey's honeycomb down in the mouth of the sett, and back off" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, brock_sett) and carries(actor, comb) and able(brock) and not brockTruce(brock).
+  Action leave_comb "Set Hob Linsey's honeycomb down in the mouth of the sett, and back off" at brock_sett {
+    Requires carries(actor, comb) and able(brock) and not brockTruce(brock).
     On success { Spend comb_kind from actor. Assert at(comb, limbo). Assert brockTruce(brock). Assert tolerates(brock, actor). Retract warned(brock, actor). Retract assails(brock, actor). }
     Result "You put the comb down in the leaves at the mouth of the big hole and step back, and back again. The Old Brock comes up out of the bank and stands over the comb, and looks at you, and you look at it. Then it eats, the whole comb, leaf and all, with its eyes half shut, and when it has finished it licks its claws one by one and lies down in the mouth of the sett with its chin on its paws, and lets you be.".
   }
   // Smoked out with flame, he goes over the Hangers and does not come back.
-  Action smoke_sett(actor: group, site: place) "Fill the sett with smoke from a brand, and drive him out of the valley" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, brock_sett) and capable(actor, flame) and able(brock) and not brockGone(brock) and not brockTruce(brock).
+  Action smoke_sett "Fill the sett with smoke from a brand, and drive him out of the valley" at brock_sett {
+    Requires capable(actor, flame) and able(brock) and not brockGone(brock) and not brockTruce(brock).
     Time 6.
     On success { Assert brockGone(brock). Assert at(brock, limbo). }
     Result "You pile leaves and green beech in the mouths of the holes and set the brand to them, and the smoke goes in, and in, and out of holes you had not seen, all along the bank. A long time later, far up the slope, something big breaks out of the ground coughing and goes away over the top of the Hangers, crashing, into the next valley, and does not come back. The sett smokes for an hour. You find you are not proud of it.".

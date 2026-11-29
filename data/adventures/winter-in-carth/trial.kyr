@@ -22,8 +22,8 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert knows(actor, quist_offer). Assert knows(actor, second_verse). }
   }
   Discovery quist_offer "Doctor Quist will write a contrary Determination on Hern's proposition, for five shillings, to be read at the Consistory beside Doctor Ploughwright's.".
-  Action buy_quist(actor: group, site: place) "Buy Doctor Quist's contrary Determination, five shillings" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, schools) and at(quist, schools) and knows(actor, quist_offer) and not quistBought(quist) and quantity(actor, gold) >= 5.
+  Action buy_quist "Buy Doctor Quist's contrary Determination, five shillings" at schools {
+    Requires at(quist, schools) and knows(actor, quist_offer) and not quistBought(quist) and quantity(actor, gold) >= 5.
     Time 3.
     On success { Decrease quantity(actor, gold) by 5. Assert quistBought(quist). }
     Result "Doctor Quist writes it standing up, at the pulpit, very fast, with her tongue out, and reads it aloud as she writes, to the students on the benches, who cheer the good bits. It is two pages. It says that the proposition is a matter of fact, that the Faculty has not looked, and that Saint Oswy, by the oldest account, put the sinner down at the door. She seals it with a seal that is mostly ink. 'There,' she says. 'Ploughwright will have to dispute it on Fastens' Eve, and he hates disputing; he might lose.' She gives you back a shilling. 'For the pleasure.'".
@@ -72,31 +72,31 @@ Module gaunt "A Winter in Carth" {
   Rule sowerby_stands at chapter_house when trialOpen(consistory) and sowerbyChanged(sowerby) and hour(clock) >= 12 once
     says "Behind the rope, barefoot still, Master Pentecost Sowerby, draper, puts up his hand like a boy at a dame-school, and when nobody stops him, says: 'I walked this morning. My own. A false ell, seven years ago. It was mine.' He looks round at the city. 'It was the first time it was mine,' he says, 'and I was sorry. I was. Nobody bought it.' He sits down on the floor, because there is nowhere else. Nobody tells him to be quiet." { Increase hawiseReasons(hawise) by 1. }
   // What a shriven witness may do while the Consistory sits.
-  Action testify_carth(actor: group, site: place) "Stand as a witness, and tell the Consistory what you saw at Carth" {
+  Action testify_carth "Stand as a witness, and tell the Consistory what you saw at Carth" at chapter_house {
     Description "A shriven witness is heard.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter_house) and sitting() and trialOpen(consistory) and not verdictGiven(consistory) and shriven()
+    Requires sitting() and trialOpen(consistory) and not verdictGiven(consistory) and shriven()
       and stayingAtCarth(actor) and not testifiedCarth(actor).
     Time 2.
     On success { Assert testifiedCarth(actor). Increase hawiseReasons(hawise) by 1. }
     Result "You stand up behind the rope and give your name and show your clean tally, and the Lady Penitentiary says, 'Speak,' and you tell the Consistory of Gaunt about Carth: the house with no fire in it; the dark; the hand in the ash; the child's cough, and what was done for her, and by whom; the old man in the byre on his hurdle, and the old woman who goes through to him at night. The Chapter House is very quiet. Beside the stone chair the Wood-reeve has gone grey. When you have done, the Lady Penitentiary says, 'Thank you,' in a voice you have not heard her use, and writes nothing.".
   }
-  Action testify_road(actor: group, site: place) "Stand as a witness, and tell the Consistory what Hern said on the road" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter_house) and sitting() and trialOpen(consistory) and not verdictGiven(consistory) and shriven()
+  Action testify_road "Stand as a witness, and tell the Consistory what Hern said on the road" at chapter_house {
+    Requires sitting() and trialOpen(consistory) and not verdictGiven(consistory) and shriven()
       and askedSorry(actor) and not testifiedRoad(actor).
     Time 2.
     On success { Assert testifiedRoad(actor). Increase hawiseReasons(hawise) by 1. }
     Result "You tell them: the fell road, the old man barefoot in the snow asking whether one man can be sorry for another; the kneeling proxy at the stone, and the board, and what is owed the dead; the Drove Fork. The canons write. Hern listens with his head on one side, as if hearing a story about someone he once knew, and when you get to what you yourself answered he grins at you across the floor, and the Lady Penitentiary sees him do it.".
   }
-  Action offer_to_bear(actor: group, site: place) "Stand, and offer to bear Ninian Hern's sentence yourself" {
+  Action offer_to_bear "Stand, and offer to bear Ninian Hern's sentence yourself" at chapter_house {
     Grave "If the Lady Penitentiary accepts it, it is you who will be put out of Gaunt at dusk, in what you stand in, struck from its Register for good.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter_house) and sitting() and trialOpen(consistory) and not verdictGiven(consistory) and shriven()
+    Requires sitting() and trialOpen(consistory) and not verdictGiven(consistory) and shriven()
       and knows(actor, sentence_borne) and hernAnswered(consistory) and not hernRecants(hern) and not companyOffered(actor) and not hernDead(hern).
     Time 2 minutes.
     On success { Assert companyOffered(actor). Set proxyAt(consistory) to watch(clock). }
     Result "You stand up behind the rope with your clean tally in your hand and say it: that putting-out is a penance, by the canons, and any penance may be borne by another; and that you will bear his. Nobody moves. Then everybody does. The canons turn to each other on the bench; the city behind the rope makes a long sound like a wave going back down a beach; Hern, on his square of stone, says 'No—' and starts to cough and cannot finish. In the stone chair the Lady Penitentiary looks at you without any expression at all, which in a Lady Penitentiary is an expression. 'The canons,' she says at last, 'allow it.' She looks at Hern. 'The canons have never been asked.'".
   }
-  Action shout(actor: group, site: place) "Shout for him from behind the rope" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter_house) and sitting() and trialOpen(consistory) and not verdictGiven(consistory) and not shriven() and not shouted(actor).
+  Action shout "Shout for him from behind the rope" at chapter_house {
+    Requires sitting() and trialOpen(consistory) and not verdictGiven(consistory) and not shriven() and not shouted(actor).
     Time 1 minute.
     On success { Assert shouted(actor). Increase pains(actor) by 1. }
     Result "You shout it, whatever it is, over the rope, and the city round you takes it up for a moment, a ragged roar, and the serjeants come along the rope and look at you, and a clerk writes something down, and the Lady Penitentiary says, without looking up, 'Contempt. One pain,' and the trial goes on. Hern, on his square of stone, has turned round to see who it was, and is beaming.".
@@ -165,9 +165,9 @@ Module gaunt "A Winter in Carth" {
   Rule hern_free when verdictBearer(consistory) and not hernFreed(hern) { Assert hernFreed(hern). Retract hernGaoled(hern). Assert at(hern, close_green). }
   Relation hernOut(group). Relation thackrayOut(group). Relation hernFreed(group). Relation wentWithHern(group).
   Observe gate_dusk_hern at gate_of_ash when at(hern, gate_of_ash) and gateOfAshOpen() "At the Gate of Ash the chain hangs broken and the gate stands open on the Levels, white and blue in the dusk, and the whole Row is in the lane, silent. Two serjeants stand with Hern between them, in his new grey coat, barefoot. He looks out at the Levels the way a man looks at a road he is glad to be on at last.".
-  Action go_out_with_hern(actor: group, site: place) "Go out of the Gate of Ash with him" {
+  Action go_out_with_hern "Go out of the Gate of Ash with him" at gate_of_ash {
     Description "You are not put out. You can come back in at the Fell Gate. He cannot.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_of_ash) and at(hern, gate_of_ash) and gateOfAshOpen() and not hernOut(hern).
+    Requires at(hern, gate_of_ash) and gateOfAshOpen() and not hernOut(hern).
     Time 2.
     On success { Assert wentWithHern(actor). Assert hernOut(hern). Retract at(actor, site). Assert at(actor, levels_road). Assert at(hern, levels_road). Assert willing(hern, actor). Set hire(hern) to 0. }
     Result "You walk out of the Gate of Ash beside him, and the serjeants let you, because nobody ever told them not to. Behind you the gate is shut, and you hear the chain, and the seal pressed. Hern stands in the snow of the Levels and looks back at Gaunt, its three walls, its one tower and a half, the lamps coming on in the Close. Then he looks at you. 'Well,' he says. 'I've been put out. I'm in a story.' He coughs, and spits, and laughs. 'They never say, in the stories, where the man goes after.' He looks south, toward the fell, where Carth is. 'There's a farm up there keeping a vigil I wouldn't,' he says. He sets off, barefoot, flat-footed, in the snow. 'Fourteen nights,' he says. 'I've done worse. Are you coming?'".

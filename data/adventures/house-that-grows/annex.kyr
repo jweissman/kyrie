@@ -60,9 +60,9 @@ Module hhg "The House That Grows" {
   Observe stools_drowse at barley as ambience when drowsing(watchers) "The watchers on the stools have their chins on their chests. One of the widows is snoring softly.".
   Observe stools_turned at barley as ambience when averted(watchers) "The watchers have turned their stools round, and sit with their backs to the glass.".
   // The visiting custom: a mark, and they turn their backs while the small door opens.
-  Action pay_visit(actor: group, site: place) "Pay the watchers a mark to turn their backs while the small door opens" {
+  Action pay_visit "Pay the watchers a mark to turn their backs while the small door opens" at barley {
     Description "It is Cobble Ring's due. They turn back the moment you are through.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, barley) and at(watchers, barley)
+    Requires at(watchers, barley)
       and keepsWatch(watchers) and quantity(actor, gold) >= 1.
     On success { Decrease quantity(actor, gold) by 1. Increase quantity(watchers, gold) by 1.
       Assert averted(watchers). Assert averted(pammu). Set avertedUntil(watchers) to watch(clock). Increase avertedUntil(watchers) by 3.
@@ -70,8 +70,8 @@ Module hhg "The House That Grows" {
     Result "A widow takes the mark and bites it, out of habit. The watchers turn their stools round and sit with their backs to the glass, and Old Pammu rings his bell once, to tell the town.".
   }
   // From inside, a knock on the glass asks them to turn round for whoever is coming out.
-  Action knock_out(actor: group, site: place) "Knock on the glass for the watchers to turn their backs" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bedroom) and at(watchers, barley)
+  Action knock_out "Knock on the glass for the watchers to turn their backs" at bedroom {
+    Requires at(watchers, barley)
       and keepsWatch(watchers).
     On success { Assert averted(watchers). Assert averted(pammu). Set avertedUntil(watchers) to watch(clock). Increase avertedUntil(watchers) by 3.
       Set avertedUntil(pammu) to watch(clock). Increase avertedUntil(pammu) by 3. }

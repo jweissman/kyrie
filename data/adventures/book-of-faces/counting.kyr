@@ -269,15 +269,15 @@ Module ombra "The Book of Faces" {
   }
 
   // Weighing what has been bought, at the Honest Beam, which is free to any mask.
-  Action ct_weigh_loaf(actor: group, site: place) "Weigh the Drip's loaf on the Honest Beam" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, weights_floor) and ctDay(actor) and holding(actor, ct_loaf_kind) and not knows(actor, ct_loaf_short).
+  Action ct_weigh_loaf "Weigh the Drip's loaf on the Honest Beam" at weights_floor {
+    Requires ctDay(actor) and holding(actor, ct_loaf_kind) and not knows(actor, ct_loaf_short).
     Time 1.
     On success { Assert knows(actor, ct_loaf_short). }
     Result "The Honest Beam takes the loaf in its pan without comment, and a small bronze drum in the other, and rises on the loaf's side, gently, by the thickness of a thumb. The Assessor does not look at it. She looks very hard at the cheese on her own rail, in the manner of a person who has a cheese to look at and nothing else in the world.".
   }
   // The standard against its copy, in the Standard Room (lore: the beam is read in the Weights' own tongue).
-  Action ct_weigh_pound(actor: group, site: place) "Set the market's pound against the Standard Pound" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, standard_room) and not at(assessor, standard_room) and holding(actor, ct_pound_kind) and not knows(actor, ct_pound_short).
+  Action ct_weigh_pound "Set the market's pound against the Standard Pound" at standard_room {
+    Requires not at(assessor, standard_room) and holding(actor, ct_pound_kind) and not knows(actor, ct_pound_short).
     Time 2.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, ct_pound_short). }
@@ -295,8 +295,8 @@ Module ombra "The Book of Faces" {
 
   // Getting hold of the two pounds. The Second Pound is the Hall's reserve copy, kept in a case in the Standard Room; the
   // market's, in its net on its hook by the beam.
-  Action ct_take_second(actor: group, site: place) "Open the Hall's reserve case and take the Second Pound" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, standard_room) and privateHours() and not ct_second_taken(actor) and not ct_pound_true(actor) and capable(actor, lockwork).
+  Action ct_take_second "Open the Hall's reserve case and take the Second Pound" at standard_room {
+    Requires privateHours() and not ct_second_taken(actor) and not ct_pound_true(actor) and capable(actor, lockwork).
     Time 2.
     Resolve check(actor, stealth, dc_fair).
     On success { Give ct_second_pound to actor. Assert ct_second_taken(actor). Set ct_second_day(actor) to day(clock). }
@@ -305,8 +305,8 @@ Module ombra "The Book of Faces" {
     Otherwise "The lock is worse than it looks, and the case answers it with a clap of glass. From the kitchen a voice says, 'Who is it?' and a floury hand is on the doorframe. You are out of the Hall before she has found her shoes. Nobody on the Row will say they saw anything, which is the Row's way of telling the Watch.".
   }
   Observe ct_case_empty at standard_room when ct_second_taken(party) and not ct_second_back(party) "In the reserve case, a dent in the velvet where a copy sat for forty years.".
-  Action ct_return_second(actor: group, site: place) "Set the Second Pound back in its case" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, standard_room) and holding(actor, ct_true_pound_kind).
+  Action ct_return_second "Set the Second Pound back in its case" at standard_room {
+    Requires holding(actor, ct_true_pound_kind).
     Time 1.
     On success { Spend ct_true_pound_kind from actor. Assert ct_second_back(actor). }
     Result "You lay it in its dent. It sits as if it had never been touched, which is a thing the Hall's copies are good at.".
@@ -353,8 +353,8 @@ Module ombra "The Book of Faces" {
     Result "'Assay!' Cob is thrilled. 'In forty years nobody's assayed it, and I always said they'd want to, one day.' He unhooks it with a reverence that makes your own lie a small embarrassing thing in the pocket, and lays it in your hands. 'Back by the Ninth Bell, mind. I do the dusk loaves by it.' He is wonderfully trusting. He tells three bakers you are from the Hall.".
     Otherwise "'Assay,' says Cob. He considers it. 'The Hall sends a clerk with a paper, in the usual way.' He is kind about it, and will not be moved, and that evening you hear in the Drip that a Bare has been round the beam-keeper asking after the pound.".
   }
-  Action ct_lift_pound(actor: group, site: place) "Lift the market's pound from its hook in the dark" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bread_market) and privateHours() and not ct_pound_out(actor) and not ct_pound_true(actor) and not ct_cob_owned(actor).
+  Action ct_lift_pound "Lift the market's pound from its hook in the dark" at bread_market {
+    Requires privateHours() and not ct_pound_out(actor) and not ct_pound_true(actor) and not ct_cob_owned(actor).
     Time 1.
     Resolve check(actor, stealth, dc_fair).
     On success { Give ct_market_pound to actor. Assert ct_pound_out(actor). }
@@ -363,8 +363,8 @@ Module ombra "The Book of Faces" {
     Otherwise "A lamp-trimmer's boy is sitting on the next stall with a lantern and his boots in a puddle, and looks at you, and at the hook, and says nothing, with great clarity. By morning the Watch has been told, in the manner of the Drip, by every adult who did not see it.".
   }
   // Putting the true one up: in the dark, by the company's own hand.
-  Action ct_hang_true(actor: group, site: place) "Hang the Hall's Second Pound on the market's hook, and take the short one down" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bread_market) and privateHours() and holding(actor, ct_true_pound_kind) and not ct_pound_true(actor).
+  Action ct_hang_true "Hang the Hall's Second Pound on the market's hook, and take the short one down" at bread_market {
+    Requires privateHours() and holding(actor, ct_true_pound_kind) and not ct_pound_true(actor).
     Time 2.
     Resolve check(actor, stealth, dc_fair).
     On success { Spend ct_true_pound_kind from actor. Assert ct_pound_true(actor). Assert ct_pound_swapped(actor). Assert ct_loaf_dear(bread_market). Assert roundDone(actor, r_pound). Retract ct_pound_out(actor).
@@ -453,14 +453,14 @@ Module ombra "The Book of Faces" {
   }
   // What the Row does with a bare shake: a favour called in, once, on the sixth day.
   Rule ct_marl_grudge when day(clock) >= 6 and hour(clock) >= 9 and (ct_marl_squeezed(party) or ct_marl_bluffed(party)) and not ct_pound_exposed(party) and not ct_cob_owned(party) once says "A note goes round the Row, with no hand and no name, that a Bare has taken coin of the Exchange for what it did not need to be paid for. The Watch is in no hurry about it. It is not, either, in no hurry." { Increase heat(party) by 1. }
-  Action ct_give_fund(actor: group, mask: face, site: place) "Lay the Magpie's twenty-five on the Rain-Wives' board, for the bakers' farthing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rain_hall_floor) and ct_marl_paid(actor) and not ct_fund_given(actor) and quantity(actor, gold) >= 25 and wears(actor, mask).
+  Action ct_give_fund(actor: group, mask: face, site: place) "Lay the Magpie's twenty-five on the Rain-Wives' board, for the bakers' farthing" at rain_hall_floor {
+    Requires ct_marl_paid(actor) and not ct_fund_given(actor) and quantity(actor, gold) >= 25 and wears(actor, mask).
     Time 2.
     On success { Decrease quantity(actor, gold) by 25. Assert ct_fund_given(actor). Retract ct_loaf_dear(bread_market). Increase goodwill(mask) by 2. }
     Result "They count it twice, in the manner of women who have never been given anything that was not owed. 'For what?' says one of them. You say: a farthing a loaf, for a year, from an ounce. She nods, slowly, and writes it on the slate by the door in chalk, in a column headed SOMEBODY, which no one is to rub out.".
   }
-  Action ct_give_fund_bare(actor: group, site: place) "Lay the Magpie's twenty-five on the Rain-Wives' board, bare-faced" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rain_hall_floor) and ct_marl_paid(actor) and not ct_fund_given(actor) and quantity(actor, gold) >= 25 and not masked(actor).
+  Action ct_give_fund_bare "Lay the Magpie's twenty-five on the Rain-Wives' board, bare-faced" at rain_hall_floor {
+    Requires ct_marl_paid(actor) and not ct_fund_given(actor) and quantity(actor, gold) >= 25 and not masked(actor).
     Time 2.
     On success { Decrease quantity(actor, gold) by 25. Assert ct_fund_given(actor). Retract ct_loaf_dear(bread_market). Assert ct_rain_thanks(actor). }
     Result "They count it twice. Nobody says a word to you, being Faced; but one of them, as you go, puts a hand flat on the slate by the door, over a column headed SOMEBODY, as a woman puts a hand on a child's head. You will be remembered here by what you did and not by anything you wore.".
@@ -625,8 +625,8 @@ Module ombra "The Book of Faces" {
     Change unlock "Unlock the strongroom with Ashlin's key" from locked to open needing ct_strong_key.
   }
   Rule ct_caught_in_strongroom when at(party, locks_strongroom) and at(lacke, locks_office) and publicHours() once says "The small door opens behind you. 'The Office,' says the Key, in the keyhole voice, 'does not receive in its strongroom.' The brass face regards you without any expression at all, and a bell is rung, in the office, by someone who has been waiting a long time to ring it." { Increase heat(party) by 2. }
-  Action ct_read_ledger(actor: group, site: place) "Read the Lock-tax book against its receipts" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, locks_strongroom) and not ct_lacke_burned(lacke) and not knows(actor, ct_ledger_false) and not benighted(actor).
+  Action ct_read_ledger "Read the Lock-tax book against its receipts" at locks_strongroom {
+    Requires not ct_lacke_burned(lacke) and not knows(actor, ct_ledger_false) and not benighted(actor).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, ct_ledger_false). Assert knows(actor, lacke_taxed). }

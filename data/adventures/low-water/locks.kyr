@@ -71,17 +71,17 @@ Module lowwater "Low Water" {
   Thing crane "the stop-log crane" at ninth_lock {
     State idle "An oak crane on the lock wall stands over a stack of stop-logs, square black beams as long as a cart.".
   }
-  Action drop_logs(actor: group, site: place) "Drop the stop-logs into the Deep Gate's mouth, with Piet and the crane" {
+  Action drop_logs "Drop the stop-logs into the Deep Gate's mouth, with Piet and the crane" at ninth_lock {
     Description "Jam the Deep Gate with oak, so it cannot draw. What the Gate's makers would think of it is another matter.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ninth_lock) and pietWilling(piet) and at(piet, ninth_lock)
+    Requires pietWilling(piet) and at(piet, ninth_lock)
       and (state(deep_gate, raised) or state(deep_gate, half)).
     Time 6.
     On success { Assert state(deep_gate, logged). Set loggedAt(bowl) to watch(clock). }
     Result "It takes an hour. The first log goes down into the eddy and is snatched against the bronze so hard the crane jumps. The second goes on top of it, and the third, and the fourth, and the water piles up behind them and goes over in a sheet, and the long breath of the Deep stops. In the silence you can hear the whole Stair above you. Then the bronze under the logs gives a single heave, and is still.".
   }
-  Action drop_logs_alone(actor: group, site: place) "Drop the stop-logs into the Deep Gate's mouth with the crane" {
+  Action drop_logs_alone "Drop the stop-logs into the Deep Gate's mouth with the crane" at ninth_lock {
     Description "Without the keeper. It is heavy work, and he will see it done.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ninth_lock) and capable(actor, brawn) and not pietWilling(piet)
+    Requires capable(actor, brawn) and not pietWilling(piet)
       and (state(deep_gate, raised) or state(deep_gate, half)).
     Time 9.
     On success { Assert state(deep_gate, logged). Set loggedAt(bowl) to watch(clock). Assert loggedAgainst(piet). }
@@ -89,8 +89,8 @@ Module lowwater "Low Water" {
   }
   Relation loggedAgainst(group).
   Measure loggedAt(place).
-  Action lift_logs(actor: group, site: place) "Lift the stop-logs out of the Deep Gate's mouth" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ninth_lock) and state(deep_gate, logged)
+  Action lift_logs "Lift the stop-logs out of the Deep Gate's mouth" at ninth_lock {
+    Requires state(deep_gate, logged)
       and (pietWilling(piet) or capable(actor, brawn)).
     Time 6.
     On success { Assert state(deep_gate, raised). }

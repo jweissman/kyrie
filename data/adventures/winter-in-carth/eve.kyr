@@ -88,8 +88,8 @@ Module gaunt "A Winter in Carth" {
   }
   Rule ring_taken when carries(party, ring) and not spread(ring_taken) says "You pick the ring up off the step by the copper. It is still warm from her hand." { Assert spread(ring_taken). }
   Entity ring_taken: fact "the ring taken up".
-  Action show_ring(actor: group, site: place) "Show the porter of the Close Gate the Lady Penitentiary's ring" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, close_gate_street) and carries(actor, ring) and not shriven() and tallied(actor).
+  Action show_ring "Show the porter of the Close Gate the Lady Penitentiary's ring" at close_gate_street {
+    Requires carries(actor, ring) and not shriven() and tallied(actor).
     Time 1 minute.
     On success { Set pains(actor) to 0. Retract forgedTally(actor). }
     Result "The porter looks at the ring through the grille for a long moment. Then he takes your tally, and with his knife he shaves every notch off it, slowly, one by one, until it is a smooth white stick, and gives it back. 'Remitted,' he says. He does not ask how.".

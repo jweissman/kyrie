@@ -6,8 +6,8 @@ Module pellam "The Liberty of the Ice" {
 
   Observe ice_coin_hint at starling_cellar when not iceCoinFound(party)
     "A loose brick behind the old cellar shelf has a narrow notch cut into its back.".
-  Action ice_find_coin(actor: group, site: place) "Lift the loose brick behind the Starling cellar shelf" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, starling_cellar) and not iceCoinFound(actor).
+  Action ice_find_coin "Lift the loose brick behind the Starling cellar shelf" at starling_cellar {
+    Requires not iceCoinFound(actor).
     Time 10 minutes.
     On success { Assert iceCoinFound(actor). Give count_coin to actor. }
     Result "A bronze disc lies in the gap, a man with a stylus on its face. The cellar keeper says it was set there when the Starling first served the bridge crews; the old brick still tastes of salt.".
@@ -39,8 +39,8 @@ Module pellam "The Liberty of the Ice" {
   Rule ice_pellow_guards_arrive when at(ice_pellow, exchange_floor) and not icePellowGone(party) {
     Assert at(ice_pellow_guards, exchange_floor).
   }
-  Action ice_find_letter(actor: group, site: place) "Search Pellow's counting-house for the second wool ledger" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_house) and at(ice_pellow, exchange_floor) and not icePellowGone(actor).
+  Action ice_find_letter "Search Pellow's counting-house for the second wool ledger" at counting_house {
+    Requires at(ice_pellow, exchange_floor) and not icePellowGone(actor).
     Time 10 minutes.
     On success { Assert knows(actor, ice_pellow_letter). }
     Result "A thin ledger is wedged behind the scales. Its columns separate the wool from the names of the shearers. The Ash's seal is pressed beside the payments.".
@@ -49,14 +49,14 @@ Module pellam "The Liberty of the Ice" {
     Says "Harker reads the figures twice. 'The public scale is not for this,' he says. He takes the ledger to the Exchange floor and asks Pellow to answer for it.".
     On discuss { Assert icePellowGone(actor). Retract at(ice_pellow, exchange_floor). Retract at(ice_pellow_guards, exchange_floor). Assert befell(councillor_broken). }
   }
-  Action ice_call_the_court(actor: group, site: place) "Read Pellow's wool ledger before the Court of the Ice" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, court_booth) and at(ice_pellow, exchange_floor) and knows(actor, ice_pellow_letter) and not icePellowGone(actor).
+  Action ice_call_the_court "Read Pellow's wool ledger before the Court of the Ice" at court_booth {
+    Requires at(ice_pellow, exchange_floor) and knows(actor, ice_pellow_letter) and not icePellowGone(actor).
     Time 10 minutes.
     On success { Assert icePellowGone(actor). Retract at(ice_pellow, exchange_floor). Retract at(ice_pellow_guards, exchange_floor). Assert befell(councillor_broken). }
     Result "The Court hears every name beside the payment. Pellow leaves by the bank stairs before the glove comes down.".
   }
-  Action ice_challenge_pellow(actor: group, site: place) "Challenge Pellow and his tally-guards" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, exchange_floor) and able(ice_pellow) and not icePellowGone(actor).
+  Action ice_challenge_pellow "Challenge Pellow and his tally-guards" at exchange_floor {
+    Requires able(ice_pellow) and not icePellowGone(actor).
     Time 1 minute.
     On success { Assert assails(ice_pellow, actor). Assert assails(ice_pellow_guards, actor). }
     Result "Pellow closes the ledger. The guards turn the keys in the Exchange doors.".
@@ -64,8 +64,8 @@ Module pellam "The Liberty of the Ice" {
   Rule ice_pellow_broken when at(ice_pellow, exchange_floor) and assails(ice_pellow_guards, party) and (not able(ice_pellow_guards) or routed(ice_pellow_guards)) {
     Assert icePellowGone(party). Retract at(ice_pellow, exchange_floor). Retract at(ice_pellow_guards, exchange_floor). Assert befell(councillor_broken).
   }
-  Action ice_serve_pellow(actor: group, site: place) "Promise Pellow the Ash's wool tally" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, exchange_floor) and at(ice_pellow, exchange_floor) and befell(company_sworn_ash) and not icePellowGone(actor).
+  Action ice_serve_pellow "Promise Pellow the Ash's wool tally" at exchange_floor {
+    Requires at(ice_pellow, exchange_floor) and befell(company_sworn_ash) and not icePellowGone(actor).
     Time 10 minutes.
     On success { Assert icePellowGone(actor). Retract at(ice_pellow, exchange_floor). Retract at(ice_pellow_guards, exchange_floor). Assert befell(councillor_served). Increase quantity(actor, gold) by 8. }
     Result "Pellow pays eight marks from the Ash's account. His clerk opens the counting-house to the wool wagons.".
@@ -77,8 +77,8 @@ Module pellam "The Liberty of the Ice" {
     Says "Harker takes the brass weights down from the public scale. 'The Rì can use these. No fee.'".
     On discuss { Assert knows(actor, ice_ri_word). }
   }
-  Action ice_ri_scale(actor: group, site: place) "Weigh the Rì's wool on the public scale" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_house) and knows(actor, ice_ri_word).
+  Action ice_ri_scale "Weigh the Rì's wool on the public scale" at counting_house {
+    Requires knows(actor, ice_ri_word).
     Time 5 minutes.
     On success { Assert iceRiAid(actor). Increase quantity(actor, gold) by 2. }
     Result "Harker gives you two marks from the scale's fee box.".
@@ -87,8 +87,8 @@ Module pellam "The Liberty of the Ice" {
     Says "Harker covers the public scale with a cloth. 'I weigh wool, not people,' he says. 'Your board can go elsewhere.'".
     On discuss { Assert knows(actor, ice_ash_word). }
   }
-  Action ice_ash_scale(actor: group, site: place) "Ask Harker to weigh wool under the Ash's tally" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_house) and knows(actor, ice_ash_word) and quantity(actor, gold) >= 2.
+  Action ice_ash_scale "Ask Harker to weigh wool under the Ash's tally" at counting_house {
+    Requires knows(actor, ice_ash_word) and quantity(actor, gold) >= 2.
     Time 5 minutes.
     On success { Assert iceAshRefused(actor). Decrease quantity(actor, gold) by 2. }
     Result "Harker takes two marks for a private weighing. The public scale stays covered.".

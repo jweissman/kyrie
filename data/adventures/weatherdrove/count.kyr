@@ -5,8 +5,8 @@ Module weatherdrove "The Weather Drove" {
 
   Observe wd_coin_hint at pen when not wdCoinFound(party)
     "The empty pen's green hollow has a hard rim beneath the grass. One corner of bronze catches the light.".
-  Action wd_find_coin(actor: group, site: place) "Cut the turf at the rim of the empty pen" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pen) and not wdCoinFound(actor).
+  Action wd_find_coin "Cut the turf at the rim of the empty pen" at pen {
+    Requires not wdCoinFound(actor).
     Time 10 minutes.
     On success { Assert wdCoinFound(actor). Give count_coin to actor. }
     Result "The disc is green and cold. A woman with a sickle is on its face. The salt wives used to leave it at the pen when the drove brought its cloud home; the cloud stopped coming, but the coin stayed.".
@@ -33,14 +33,14 @@ Module weatherdrove "The Weather Drove" {
   Rule wd_ysolde_confronts when at(wd_tallymen, heaps) and at(ysolde, pan_house) {
     Retract at(ysolde, pan_house). Assert at(ysolde, heaps).
   }
-  Action wd_stand_salt(actor: group, site: place) "Tell the Tallymen to release the salt-pan hands" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, heaps) and able(wd_tallymen) and not befell(tallymen_broken).
+  Action wd_stand_salt "Tell the Tallymen to release the salt-pan hands" at heaps {
+    Requires able(wd_tallymen) and not befell(tallymen_broken).
     Time 1 minute.
     On success { Assert assails(wd_tallymen, actor). Assert assails(wd_coffle, actor). }
     Result "The clerk shuts his book. The guards take the chain in both hands and come at you.".
   }
-  Action wd_search_roster(actor: group, site: place) "Search the pan-house for the first salt-hands' roster" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pan_house) and not knows(actor, wd_roster_known).
+  Action wd_search_roster "Search the pan-house for the first salt-hands' roster" at pan_house {
+    Requires not knows(actor, wd_roster_known).
     Time 15 minutes.
     On success { Assert knows(actor, wd_roster_known). Assert wdEvidence(actor). }
     Result "Behind the brine casks, a roster has been wrapped in sailcloth. It names the first salt-hands who built the pans, then the owners who erased their descendants from the water shares.".
@@ -49,8 +49,8 @@ Module weatherdrove "The Weather Drove" {
     Says "Ysolde reads the names, then reads them to the pan-hands. The clerk has no deed to the people who cut the pans. The chains come off. He takes his book east.".
     On discuss { Assert befell(tallymen_broken). Retract at(wd_tallymen, heaps). Retract at(wd_coffle, heaps). }
   }
-  Action wd_buy_tallymen(actor: group, site: place) "Buy the salt-hands' names back from the Tallymen" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, heaps) and able(wd_tallymen) and quantity(actor, gold) >= 15 and not befell(tallymen_broken).
+  Action wd_buy_tallymen "Buy the salt-hands' names back from the Tallymen" at heaps {
+    Requires able(wd_tallymen) and quantity(actor, gold) >= 15 and not befell(tallymen_broken).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 15. Assert befell(tallymen_broken). Retract at(wd_tallymen, heaps). Retract at(wd_coffle, heaps). }
     Result "The clerk takes the money. He does not count it twice. The guards lead the freed hands back to Wickering.".
@@ -59,8 +59,8 @@ Module weatherdrove "The Weather Drove" {
     says "The chain lies in the salt. The Tallymen's clerk backs toward the road, alone, while the pan-hands take their names back." {
     Assert befell(tallymen_broken).
   }
-  Action wd_serve_tallymen(actor: group, site: place) "Give the Tallymen the salt road and its counted hands" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, heaps) and able(wd_tallymen) and befell(company_sworn_ash) and not befell(tallymen_served).
+  Action wd_serve_tallymen "Give the Tallymen the salt road and its counted hands" at heaps {
+    Requires able(wd_tallymen) and befell(company_sworn_ash) and not befell(tallymen_served).
     Time 5 minutes.
     On success { Assert befell(tallymen_served). Retract at(wd_tallymen, heaps). Retract at(wd_coffle, heaps). Increase quantity(actor, gold) by 10. }
     Result "The clerk gives you ten gold and the salt road's tally. The guard drives the coffle east before the water marks move again.".

@@ -5,8 +5,8 @@ Module calamy "A Parliament of Books" {
 
   Observe pb_coin_hint at gutter_lane when not pbCoinFound(party)
     "At the dead end of Gutter Lane, one paving brick is a printer's type, face-down. Its green edge shows.".
-  Action pb_find_coin(actor: group, site: place) "Lift the printer's type at the end of Gutter Lane" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gutter_lane) and not pbCoinFound(actor).
+  Action pb_find_coin "Lift the printer's type at the end of Gutter Lane" at gutter_lane {
+    Requires not pbCoinFound(actor).
     Time 10 minutes.
     On success { Assert pbCoinFound(actor). Give count_coin to actor. }
     Result "The coin has a woman with an open book on one face. The first binders used it to pay the widow who kept their type dry through the flood at Stitchgate.".
@@ -33,14 +33,14 @@ Module calamy "A Parliament of Books" {
   Rule pb_mott_confronts when at(pb_fell, chamber) and at(mott, hall_floor) {
     Retract at(mott, hall_floor). Assert at(mott, chamber).
   }
-  Action pb_refuse_table(actor: group, site: place) "Refuse Doctor Fell's table of the books" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and able(pb_fell) and not befell(heretic_broken).
+  Action pb_refuse_table "Refuse Doctor Fell's table of the books" at chamber {
+    Requires able(pb_fell) and not befell(heretic_broken).
     Time 1 minute.
     On success { Assert assails(pb_fell, actor). Assert assails(pb_readers, actor). }
     Result "Fell closes the book. The readers take their places between you and the door.".
   }
-  Action pb_search_binders(actor: group, site: place) "Search the Binders' Hall for the suppressed first table" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_floor) and not knows(actor, pb_table_known).
+  Action pb_search_binders "Search the Binders' Hall for the suppressed first table" at hall_floor {
+    Requires not knows(actor, pb_table_known).
     Time 15 minutes.
     On success { Assert knows(actor, pb_table_known). Assert pbEvidence(actor). }
     Result "Between the boards of a book on bookbinding lies a suppressed table. Its first copyist left the twelfth column empty, with a note: no name was given, and none was owed.".
@@ -49,8 +49,8 @@ Module calamy "A Parliament of Books" {
     Says "Mott lays the old table beside Fell's. The first copyists left the column empty by rule, not by error. He reads that ruling to the Parliament. Fell gathers his pages and leaves under the eyes of the binders.".
     On discuss { Assert befell(heretic_broken). Retract at(pb_fell, chamber). Retract at(pb_readers, chamber). }
   }
-  Action pb_buy_fell(actor: group, site: place) "Pay Fell to leave the Parliament's books unordered" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and able(pb_fell) and quantity(actor, gold) >= 15 and not befell(heretic_broken).
+  Action pb_buy_fell "Pay Fell to leave the Parliament's books unordered" at chamber {
+    Requires able(pb_fell) and quantity(actor, gold) >= 15 and not befell(heretic_broken).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 15. Assert befell(heretic_broken). Retract at(pb_fell, chamber). Retract at(pb_readers, chamber). }
     Result "Fell takes the fee. 'A disorderly library is still a library,' he says, and walks out with no books.".
@@ -59,8 +59,8 @@ Module calamy "A Parliament of Books" {
     says "The readers fall back from the doors. Fell's table comes apart in the press of books, and he leaves the chamber without it." {
     Assert befell(heretic_broken).
   }
-  Action pb_serve_fell(actor: group, site: place) "Give Fell the Parliament's fair copy of his table" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and able(pb_fell) and befell(company_sworn_ash) and not befell(heretic_served).
+  Action pb_serve_fell "Give Fell the Parliament's fair copy of his table" at chamber {
+    Requires able(pb_fell) and befell(company_sworn_ash) and not befell(heretic_served).
     Time 5 minutes.
     On success { Assert befell(heretic_served). Retract at(pb_fell, chamber). Retract at(pb_readers, chamber). Increase quantity(actor, gold) by 10. }
     Result "Fell gives you ten gold. The Parliament's books go east, copied fair, with every title in its assigned column.".

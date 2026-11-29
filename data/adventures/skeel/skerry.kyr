@@ -50,9 +50,9 @@ Module skeel "Fair Weather" {
   Relation reunited(group).
   Observe nye_dog at bothy when dogWithNye(admiral) and at(admiral, bothy) and knows(party, nye_known) "Admiral lies across the foot of the box bed with the boy's feet under him, and will not be moved.".
   // Searching the bothy by force: Ewan will fight for the boy.
-  Action force_bothy(actor: group, site: place) "Push past Ewan Marrock into the bothy" {
+  Action force_bothy "Push past Ewan Marrock into the bothy" at skerry_landing {
     Grave "He has told you he will fight, and he will.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, skerry_landing) and at(ewan, skerry_landing) and not ewanTrusts() and not knows(actor, nye_known).
+    Requires at(ewan, skerry_landing) and not ewanTrusts() and not knows(actor, nye_known).
     Time 1 minute.
     On success { Retract peaceable(ewan). Assert assails(ewan, actor). Assert ewanFought(actor). }
     Result "Ewan Marrock takes the club out of his belt.".
@@ -119,8 +119,8 @@ Module skeel "Fair Weather" {
     Says "'Go south.' He says it as if it surprised him. 'There's a packet, the girl's coming on, Ferrar's, for her brother. Goes back on the fourth tide. I'll ask them for a passage, and work it.' He looks round at the Skerry, the bothy, the seals. 'Six. She'll not know me.' Then: 'Will you take the boat, after? Somebody should. The seals know it.'".
     On discuss { Assert ewanGoesSouth(ewan). }
   }
-  Action listen_seals(actor: group, site: place) "Sit on the rock and listen to the seals sing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, haulout) and evening() and not heardSeals(actor).
+  Action listen_seals "Sit on the rock and listen to the seals sing" at haulout {
+    Requires evening() and not heardSeals(actor).
     Time 6.
     On success { Assert heardSeals(actor). }
     Result "You sit on the cold rock with your arms round your knees while the light goes out of the sky, and the seals sing. It is not like anything. It rises and falls and breaks off and is taken up further along the slab, one voice and then many, and dies away, and begins again; and out on the dark water, very far off, something answers it. You understand why Skeel says what it says about the seal-women. You understand why Ewan Marrock sits out here every night and has never once told anyone whether he believes it.".

@@ -49,8 +49,8 @@ Module pentrice "Gosse's Company" {
   Rule command_begins when commandOn(rierdan) and not holdingCommand(rierdan) and not commandDone(rierdan) and day(clock) >= commandDay(rierdan) and hour(clock) >= 19 {
     Assert holdingCommand(rierdan). Assert holdingAct(rierdan). Assert at(party, lant_stage). Assert at(fallow, lant_stage). Assert at(casimir, lant_stage). }
   Relation holdingCommand(place).
-  Action next_scene(actor: group, site: place) "Give Hepzibah the nod for the next scene" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and holdingCommand(rierdan) and not commandDone(rierdan) and sceneV(rierdan) < 7.
+  Action next_scene "Give Hepzibah the nod for the next scene" at lant_stage {
+    Requires holdingCommand(rierdan) and not commandDone(rierdan) and sceneV(rierdan) < 7.
     Time 10.
     On success { Increase sceneV(rierdan) by 1. }
     Result "Hepzibah rings the prompt-bell and the stage-hands change the flats. The house waits in the dark.".
@@ -59,9 +59,9 @@ Module pentrice "Gosse's Company" {
 
   // Scene 1: the entrance. Fallow in a hat. Always.
   Observe s1 at lant_stage when sceneV(rierdan) == 1 and holdingCommand(rierdan) "The King is brought in. At the same moment, through the other door, comes Corin Fallow, who has not been asked, in a hat with a plume that goes up four feet and sways. Every head in the house follows the plume. The King has stopped looking at the stage.".
-  Action stop_fallow(actor: group, site: place) "Take Corin Fallow by the arm and walk him to a seat in the second row" {
+  Action stop_fallow "Take Corin Fallow by the arm and walk him to a seat in the second row" at lant_stage {
     Speaker fallow.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) == 1 and not s1Done(rierdan).
+    Requires sceneV(rierdan) == 1 and not s1Done(rierdan).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert s1Done(rierdan). Assert fallowSeen(actor). }
@@ -71,8 +71,8 @@ Module pentrice "Gosse's Company" {
   }
   // Scene 2: the real masquers, if they were ever posed against.
   Observe s2 at lant_stage when sceneV(rierdan) == 2 and posing(party) "Through the back of the house come eight people in half-made costumes and a man in a mask. 'We are the Marchants' masquers!' cries the man. 'We are three days late and we have been paid!' The King, who has never seen the end of a play, leans forward with hope.".
-  Action quiet_masquers(actor: group, site: place) "Seat the Marchants' masquers in the pit, and promise them the afterpiece" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) == 2 and not s2Done(rierdan).
+  Action quiet_masquers "Seat the Marchants' masquers in the pit, and promise them the afterpiece" at lant_stage {
+    Requires sceneV(rierdan) == 2 and not s2Done(rierdan).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert s2Done(rierdan). Assert maskersSeen(actor). }
@@ -83,8 +83,8 @@ Module pentrice "Gosse's Company" {
   Rule s2_skip when sceneV(rierdan) == 3 and not s2Done(rierdan) { Assert s2Done(rierdan). If posing(party), Increase chaos(rierdan) by 1. }
   // Scene 3: the light. If the Duke was never put to rest, he takes the box.
   Observe s3 at lant_stage when sceneV(rierdan) == 3 and not ghostSatisfied(rierdan) and not tarnByGhost(rierdan) "The ghost-light is lit at the centre of the stage. The flame leans toward the royal box. A cold air goes down the aisle, and in the third chair, between Lord Rask and the Chamberlain, an old man in a nightcap has taken a seat and is looking at the stage with polite attention. Nobody has noticed but the King.".
-  Action seat_the_duke(actor: group, site: place) "Ring the Duke's bell, say his name, and give him a better seat" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) == 3 and not s3Done(rierdan) and (holding(actor, handbell_kind) or knows(actor, duke_name_known)).
+  Action seat_the_duke "Ring the Duke's bell, say his name, and give him a better seat" at lant_stage {
+    Requires sceneV(rierdan) == 3 and not s3Done(rierdan) and (holding(actor, handbell_kind) or knows(actor, duke_name_known)).
     Time 0.
     Resolve check(actor, performance, dc_fair).
     On success { Assert s3Done(rierdan). Assert duneSeen(actor). }
@@ -95,8 +95,8 @@ Module pentrice "Gosse's Company" {
   Rule s3_skip when sceneV(rierdan) == 4 and not s3Done(rierdan) { Assert s3Done(rierdan). If not ghostSatisfied(rierdan) and not tarnByGhost(rierdan), Increase chaos(rierdan) by 1. }
   // Scene 4: the note, if it is not burned.
   Observe s4 at lant_stage when sceneV(rierdan) == 4 and not noteGone(rierdan) "Master Mauger has stood up in the second tier with a paper held high in one hand. 'A note of hand,' he is saying, in the kindly voice of a man at a font, 'in the name of Mr Absalom Gosse, for eighty crowns, which I regret to say I find has not been honoured, and which I should perhaps mention in the presence of the Chamberlain.'".
-  Action shout_pomfret_down(actor: group, site: place) "Play the Alderman at the top of your voice until he sits" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) == 4 and not noteGone(rierdan) and not s4Done(rierdan).
+  Action shout_pomfret_down "Play the Alderman at the top of your voice until he sits" at lant_stage {
+    Requires sceneV(rierdan) == 4 and not noteGone(rierdan) and not s4Done(rierdan).
     Time 1.
     Resolve check(actor, performance, dc_hard).
     On success { Assert s4Done(rierdan). Assert pomfretStood(actor). }
@@ -107,8 +107,8 @@ Module pentrice "Gosse's Company" {
   Rule s4_skip when sceneV(rierdan) == 5 and not s4Done(rierdan) { Assert s4Done(rierdan). If not noteGone(rierdan), Increase chaos(rierdan) by 2. }
   // Scene 5: the twins, and Kit.
   Observe s5 at lant_stage when sceneV(rierdan) == 5 and (twinsMet(party) or kitTaken(party)) "Oriel, who was not to go on, is on. Cyprian, in the Watch's grey, who was not to be in the house, is in the wings with his mouth open. Kit, in the part of Oriel, is on the other side. The audience sees two Oriels and a lieutenant who is the first. The Chancellor, in the second tier, has put on his spectacles.".
-  Action sort_the_twins(actor: group, site: place) "Send the twins on from opposite wings, in the right order, in front of the Chancellor" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) == 5 and not s5Done(rierdan).
+  Action sort_the_twins "Send the twins on from opposite wings, in the right order, in front of the Chancellor" at lant_stage {
+    Requires sceneV(rierdan) == 5 and not s5Done(rierdan).
     Time 1.
     Resolve check(actor, insight, dc_fair).
     On success { Assert s5Done(rierdan). Assert twinsSorted(actor). }
@@ -120,14 +120,14 @@ Module pentrice "Gosse's Company" {
   // Scene 6: the grave. What the evening is for, if she is in the vault.
   Observe s6_grave at lant_stage when sceneV(rierdan) == 6 and ysoltSealed(rierdan) "The scene of The Unburied is in Clemency's draft for the fifth act. Gosse is to speak the Chorus alone. There is a place in the third row where a girl in grey was to sit. The seat is empty and nobody has put anything on it. Gosse sees it. He stops. The house waits for the company to decide whether to go on.".
   Observe s6_saved at lant_stage when sceneV(rierdan) == 6 and ysoltFree(rierdan) "The scene of The Unburied is in Clemency's draft for the fifth act. Gosse is to speak the Chorus alone. In the third row a girl in grey is sitting next to a captain of the Household with his sword in his lap. They are not looking at the stage. They are looking at each other. In the wings, Clemency is white to the lips and cannot be spoken to.".
-  Action play_the_chorus(actor: group, site: place) "Give Gosse the Chorus, and let him say it as it is written" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) == 6 and not s6Done(rierdan).
+  Action play_the_chorus "Give Gosse the Chorus, and let him say it as it is written" at lant_stage {
+    Requires sceneV(rierdan) == 6 and not s6Done(rierdan).
     Time 5.
     On success { Assert s6Done(rierdan). Assert chorusPlayed(rierdan). }
     Result "Gosse says it. He does not play it. He says every line of it to the third row in his great voice, as simply as one who giving directions, and the house is as still as the Field. At the end he bows to the empty seat, or the full one, as the case may be. Nobody applauds for a good while. Then everybody does.".
   }
-  Action cut_the_chorus(actor: group, site: place) "Cut the scene, and go on to the bear" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) == 6 and not s6Done(rierdan).
+  Action cut_the_chorus "Cut the scene, and go on to the bear" at lant_stage {
+    Requires sceneV(rierdan) == 6 and not s6Done(rierdan).
     Time 1.
     On success { Assert s6Done(rierdan). Assert chorusCut(rierdan). Increase chaos(rierdan) by 1. }
     Result "'It's a long scene,' says Hepzibah, in a low voice, 'and the King is tired.' You cut it. It is the right thing for the evening. You will remember it.".
@@ -135,14 +135,14 @@ Module pentrice "Gosse's Company" {
   // Scene 7: Patience takes the bow. Always. The romances come to their points in the wings.
   Observe s7 at lant_stage when sceneV(rierdan) == 7 and holdingCommand(rierdan) "The scenes are played. The house is in the state of a house that has seen more than it paid for. Out of the wings, unannounced, comes the old bear, Patience, with her collar on and no teeth, and walks to the centre of the stage and sits down. The King stands. He is the first on his feet. After a moment the whole house is on its feet. The King says: 'That is the best actor of the evening.'".
   Relation chorusPlayed(place). Relation chorusCut(place). Relation bowCompany(place). Relation bowBear(place).
-  Action bear_alone(actor: group, site: place) "Send Patience out to the call alone, and keep the company in the wings" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) >= 7 and not commandDone(rierdan).
+  Action bear_alone "Send Patience out to the call alone, and keep the company in the wings" at lant_stage {
+    Requires sceneV(rierdan) >= 7 and not commandDone(rierdan).
     Time 5.
     On success { Assert commandDone(rierdan). Assert bowBear(rierdan). Retract holdingCommand(rierdan). Retract holdingAct(rierdan). }
     Result "You do not take them down. You open the prompt-side door and Patience walks out into the light by herself, with her collar on, and sits. The King is on his feet. The company watches from the wings, Gosse with his hand over his mouth, Hepzibah with the book against her chest, and nobody is looking at them at all. It is the first call in thirty years the company has not been in.".
   }
-  Action take_the_bow(actor: group, site: place) "Take the company down for the call, in front of the bear" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and sceneV(rierdan) >= 7 and not commandDone(rierdan).
+  Action take_the_bow "Take the company down for the call, in front of the bear" at lant_stage {
+    Requires sceneV(rierdan) >= 7 and not commandDone(rierdan).
     Time 5.
     On success { Assert commandDone(rierdan). Assert bowCompany(rierdan). Retract holdingCommand(rierdan). Retract holdingAct(rierdan). }
     Result "You go down in a line with your hands joined, Gosse at the centre, Hepzibah at the end with the prompt-book under her arm, which is not done. The bear bows. The King throws his handkerchief. The Wick has not sounded like this for nine years.".

@@ -128,8 +128,8 @@ Module sennet "The Grand Tour" {
   Relation rectorCame(group). Relation rectorBarred(group).
   Rule rector_arrives_seen at nexus when rectorCame(quance) and at(quance, nexus) and at(party, nexus) once
     says "Feet on the tower stair, running, and the tower door bangs back: the Rector of the House of Doors, with her gown of four colours flying and her chain of keys in her fist, stops in the doorway of the Nexus and sees the Door of Doors standing open on everywhere, and you beside it. She does not say anything at all. She looks past you, at it, the way a woman looks at a sea she has walked a long way to see." { }
-  Action bar_rector(actor: group, site: place) "Stand in the doorway of the Door of Doors, and bar the Rector's way" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and at(quance, site) and doorOpen(sennet_bay) and rectorFree() and not rectorBarred(quance).
+  Action bar_rector "Stand in the doorway of the Door of Doors, and bar the Rector's way" at nexus {
+    Requires at(quance, site) and doorOpen(sennet_bay) and rectorFree() and not rectorBarred(quance).
     Time 1 minute.
     On success { Assert rectorBarred(quance). }
     Result "You step into the doorway, with everywhere at your back, and she stops a yard from you. For a moment you think she will try; she is taller than you, and has her keys in her fist, and you have seen what is in her face. Then she laughs, a little, and sits down on the floor of the Nexus in her gown of four colours, with her back against the wall, and looks at the Door over your shoulder. 'I shall sit here, then,' says Isadora Quance, 'and look at it. Nobody can stop me looking.'".

@@ -4,8 +4,8 @@ Module ombra "The Book of Faces" {
 
   Observe bf_coin_hint at hospice_dorm when not bfCoinFound(party)
     "Under cot nine, a floorboard has lifted at one end. A knot from Mother Tibb's death-string has caught in the crack.".
-  Action bf_find_coin(actor: group, site: place) "Lift the loose board beneath cot nine" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hospice_dorm) and not bfCoinFound(actor).
+  Action bf_find_coin "Lift the loose board beneath cot nine" at hospice_dorm {
+    Requires not bfCoinFound(actor).
     Time 10 minutes.
     On success { Assert bfCoinFound(actor). Give count_coin to actor. }
     Result "A green bronze disc rests beneath the board. A woman with a sickle is worn down to one curved stroke. The first keeper used it to mark a Bare who died before there was room in the ledger for a name.".
@@ -30,14 +30,14 @@ Module ombra "The Book of Faces" {
     Warns "Four grey-clad book-bearers stand by the dormitory door. Two have clubs under their coats; two hold the ledgers shut.".
   }
   Initially Assert serves(bf_bookmen, bf_assessor).
-  Action bf_refuse(actor: group, site: place) "Refuse Sorn's census of the Hospice" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hospice_hall) and at(bf_assessor, hospice_hall) and not bfTibbShelter(actor).
+  Action bf_refuse "Refuse Sorn's census of the Hospice" at hospice_hall {
+    Requires at(bf_assessor, hospice_hall) and not bfTibbShelter(actor).
     Time 1 minute.
     On success { Assert bfProvoked(actor). Assert assails(bf_assessor, actor). Assert assails(bf_bookmen, actor). }
     Result "Sorn closes his ledger. The book-bearers block the dormitory door, and Mother Tibb puts her hand over the Hospice's own names.".
   }
-  Action bf_tibb_shelters(actor: group, site: place) "Ask Mother Tibb to enter your company under the ninth bed" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hospice_hall) and at(tibb, hospice_hall) and at(bf_assessor, hospice_hall) and gt_asked(actor) and not bfTibbShelter(actor).
+  Action bf_tibb_shelters "Ask Mother Tibb to enter your company under the ninth bed" at hospice_hall {
+    Requires at(tibb, hospice_hall) and at(bf_assessor, hospice_hall) and gt_asked(actor) and not bfTibbShelter(actor).
     Time 5 minutes.
     On success { Assert bfTibbShelter(actor). Retract at(bf_assessor, hospice_hall). Retract at(bf_bookmen, hospice_hall). }
     Result "Mother Tibb turns the ledger around and writes NINE where Sorn wrote your names. 'There are nine beds,' she says. 'If you have more than that, you have made a mistake.' The book-bearers follow the clerk out to count the square again.".

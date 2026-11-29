@@ -20,9 +20,9 @@ Module larum "The Quiet in the Sky" {
     On discuss { Assert toroldKnows(torold). }
   }
   // Said to all Halt at the ring by the company itself: the dead are slow to believe a breather.
-  Action declare_truth(actor: group, site: place) "Tell all Halt, at the ring of spears, what killed Halvard Eld" {
+  Action declare_truth "Tell all Halt, at the ring of spears, what killed Halvard Eld" at the_ring {
     Description "That nothing has come back to the Field but what came up the Pass. A breather saying it is not to be believed for the asking.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_ring) and knows(actor, living_kills) and proofHeld() and not truthSpoken(field_country) and beforeTesting() and not declaredToday(actor).
+    Requires knows(actor, living_kills) and proofHeld() and not truthSpoken(field_country) and beforeTesting() and not declaredToday(actor).
     Grave "Once Halt knows that only the living kill here, it cannot be made not to know.".
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert truthSpoken(field_country). Assert toroldKnows(torold). Assert hildKnows(hild). }

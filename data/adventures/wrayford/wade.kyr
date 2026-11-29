@@ -80,17 +80,17 @@ Module wrayford "The Third Night" {
   Observe bargeman_seen at wades_step when at(bargeman, wades_step) and able(bargeman) and not tolerates(bargeman, party) "Something moves in the black hole of the Step: not the current. A long shape, longer than you are, turning slowly under the surface with the patience of a thing that has never once been in a hurry.".
   Observe bargeman_fed at wades_step when tolerates(bargeman, party) and able(bargeman) "The long shape lies on the bottom of the Step like a sunk log, its gills working, and lets you by.".
   Discovery bargeman_loaf "When Wat Pardoe carried the calf over the ford in the year of the big snow, he threw his loaf into the deep water at Wade's Step first, for the Bargeman, the way the old drovers did, and went over while it was eating.".
-  Action feed_bargeman(actor: group, site: place) "Throw bread into the deep water at Wade's Step, the way the old drovers did" {
+  Action feed_bargeman "Throw bread into the deep water at Wade's Step, the way the old drovers did" at wades_step {
     Description "It takes whatever falls in.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wades_step) and at(bargeman, wades_step) and able(bargeman)
+    Requires at(bargeman, wades_step) and able(bargeman)
       and not tolerates(bargeman, actor) and quantity(actor, rations) >= 1.
     Time 2 minutes.
     On success { Decrease quantity(actor, rations) by 1. Assert tolerates(bargeman, actor). }
     Result "The loaf floats a moment, turning, pale on the black water. Then the water under it bulges, and opens, and there is a mouth there wider than a cart-wheel, and the loaf is gone, and the river closes over the place as if it had never been. You go on along the stones with your heart going, and nothing touches you.".
   }
-  Action fight_bargeman(actor: group, site: place) "Go at the Bargeman with whatever you have, there in the water" {
+  Action fight_bargeman "Go at the Bargeman with whatever you have, there in the water" at wades_step {
     Description "Up to your thighs in the river, at night, against a thing as long as a boat.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wades_step) and at(bargeman, wades_step) and able(bargeman)
+    Requires at(bargeman, wades_step) and able(bargeman)
       and not tolerates(bargeman, actor) and not assails(bargeman, actor).
     Time 1 minute.
     On success { Retract peaceable(bargeman). Assert hostile(bargeman, actor). Assert assails(bargeman, actor). }
@@ -114,9 +114,9 @@ Module wrayford "The Third Night" {
     On discuss { Assert maudieBread(actor). Increase quantity(actor, rations) by 4. Assert knows(actor, bargeman_loaf). }
   }
   // Up to the riders on the leads at dusk, in the gate-ward's basket: the widow's bread, to the men who hanged her husband.
-  Action send_bread_up(actor: group, site: place) "Send Maudie Pardoe's bread up to the riders on the leads, in the gate-ward's basket" {
+  Action send_bread_up "Send Maudie Pardoe's bread up to the riders on the leads, in the gate-ward's basket" at gate_road {
     Description "They have been up there four days on the lord's biscuit.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_road) and maudieBread(actor) and stillHanging()
+    Requires maudieBread(actor) and stillHanging()
       and quantity(actor, rations) >= 2 and hour(clock) >= 17 and hour(clock) < 22 and not breadSent(actor) and at(riders, gate_leads).
     Time 3 minutes.
     On success { Decrease quantity(actor, rations) by 2. Assert breadSent(actor). Assert riderPeaceBought(riders). Assert riderPeace(riders). }
@@ -124,15 +124,15 @@ Module wrayford "The Third Night" {
   }
   Rule bread_peace_ends when hour(clock) == 6 and riderPeaceBought(riders) { Retract riderPeaceBought(riders). Retract riderPeace(riders). }
   // To Jennet: refused, or held.
-  Action give_jennet_bread(actor: group, site: place) "Give Jennet Hobday a loaf of Maudie Pardoe's bread" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hobday_room) and at(jennet, hobday_room) and maudieBread(actor)
+  Action give_jennet_bread "Give Jennet Hobday a loaf of Maudie Pardoe's bread" at hobday_room {
+    Requires at(jennet, hobday_room) and maudieBread(actor)
       and quantity(actor, rations) >= 1 and not jennetBread(jennet) and not breadRefused(jennet) and jennetTrust(jennet) < 2.
     Time 2 minutes.
     On success { Assert breadRefused(jennet). }
     Result "She looks at it, and at you, and you watch her understand whose it is. 'Pardoe bread,' she says. 'Take it out of this room.' She does not raise her voice. You take it out of the room.".
   }
-  Action give_jennet_bread_held(actor: group, site: place) "Give Jennet Hobday a loaf of Maudie Pardoe's bread, and say who sent it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hobday_room) and at(jennet, hobday_room) and maudieBread(actor)
+  Action give_jennet_bread_held "Give Jennet Hobday a loaf of Maudie Pardoe's bread, and say who sent it" at hobday_room {
+    Requires at(jennet, hobday_room) and maudieBread(actor)
       and quantity(actor, rations) >= 1 and not jennetBread(jennet) and jennetTrust(jennet) >= 2.
     Time 2 minutes.
     On success { Decrease quantity(actor, rations) by 1. Assert jennetBread(jennet). Increase jennetTrust(jennet) by 1. }
@@ -170,8 +170,8 @@ Module wrayford "The Third Night" {
     and at(maudie, pardoe_kitchen) and not mothersWalk(wray) { Assert maudieAtRail(maudie). Assert at(maudie, gate_road). }
   Rule maudie_from_rail when maudieAtRail(maudie) and at(maudie, gate_road) and (hour(clock) >= 10 or not secondDay()) and not maudieGone(maudie) { Assert at(maudie, pardoe_kitchen). }
   Observe maudie_rail at gate_road when at(maudie, gate_road) and maudieAtRail(maudie) and not maudieGone(maudie) "Maudie Pardoe stands under the rail in her apron with a loaf in her two hands, not looking up. Three yards from her, Alderman Gidley weeps beautifully into his handkerchief, and does not see her. The crowd sees both of them. She is looking, the whole time, at the gate-ward's door, and the lock on it, and the decree, the way a carter looks at a gate he means to take a load through.".
-  Action stand_with_maudie(actor: group, site: place) "Stand with Maudie Pardoe under the rail" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_road) and at(maudie, gate_road) and maudieAtRail(maudie)
+  Action stand_with_maudie "Stand with Maudie Pardoe under the rail" at gate_road {
+    Requires at(maudie, gate_road) and maudieAtRail(maudie)
       and not stoodWithMaudie(actor).
     Time 3.
     On success { Assert stoodWithMaudie(actor). Increase temper(wray) by 1. }
@@ -193,16 +193,16 @@ Module wrayford "The Third Night" {
   // Acre, the next can be carried the same way in one long choice, and the carrier can go back for the next.
   Relation carriedOver(group).
   Rule first_carried when deadBody(?b) and at(?b, wades_acre) and not borne(?b) and knows(party, ford_way) and not carriedOver(party) { Assert carriedOver(party). }
-  Action carry_known_way(actor: group, bearer: member, body: entity, site: place) "Have {bearer} carry {body} over the ford to the Acre, the way you know" {
+  Action carry_known_way(actor: group, bearer: member, body: entity, site: place) "Have {bearer} carry {body} over the ford to the Acre, the way you know" at under_arches {
     Description "The stones, the pier's foot, the far bank, Tanners' Lane, the church, the Acre: the better part of an hour, in the dark, with the weight.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, under_arches) and memberOf(bearer, actor) and bearing(bearer, body)
+    Requires memberOf(bearer, actor) and bearing(bearer, body)
       and carriedOver(actor) and knows(actor, ford_way) and lowWater().
     Time 4.
     On success { Assert at(actor, wades_acre). Retract bearing(bearer, body). Assert at(body, wades_acre). }
     Result "You go the way you went before, and it is worse, because you know it now: the cold to the thighs, the pier's foot under your hand, the black quiet of the Step going by on your left, the tan-pits' stink, the lane, the church door, the Acre. {bearer} sets {body} down by the others.".
   }
-  Action go_back_over(actor: group, site: place) "Go back over the ford for the next" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wades_acre) and carriedOver(actor) and knows(actor, ford_way)
+  Action go_back_over "Go back over the ford for the next" at wades_acre {
+    Requires carriedOver(actor) and knows(actor, ford_way)
       and lowWater() and not bearingAny(actor) and (at(wat_dead, under_arches) or at(dunstan_dead, under_arches) or at(joss_dead, under_arches)).
     Time 3.
     On success { Assert at(actor, under_arches). }

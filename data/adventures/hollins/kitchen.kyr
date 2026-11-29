@@ -122,8 +122,8 @@ Module hollins "Behind the Wainscot" {
   }
   Relation ratted(group). Relation ratsPaid(group). Relation tailsCut(group).
   Rule rats_cleared when (dead(rats) or routed(rats)) and not ratted(party) { Assert ratted(party). }
-  Action cut_tails(actor: group, site: place) "Cut the tails off the dead rats" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pantry_back) and ratted(party) and not tailsCut(party).
+  Action cut_tails "Cut the tails off the dead rats" at pantry_back {
+    Requires ratted(party) and not tailsCut(party).
     On success { Assert tailsCut(party). Give real_tails to actor. }
     Result "It is not pleasant work, and you do it properly, a dozen tails on a string, the way Mrs Pyecroft will want them.".
   }

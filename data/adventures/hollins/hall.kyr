@@ -157,8 +157,8 @@ Module hollins "Behind the Wainscot" {
   }
   Relation arguedVerity(group).
   // A jammed clock can be freed by someone who knows works.
-  Action free_clock(actor: group, site: place) "Work the pin out of the strike train" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, clock_hood) and state(long_clock, jammed).
+  Action free_clock "Work the pin out of the strike train" at clock_hood {
+    Requires state(long_clock, jammed).
     Resolve check(actor, mending, dc_fair).
     Time 3.
     On success { Assert state(long_clock, going). }
@@ -174,8 +174,8 @@ Module hollins "Behind the Wainscot" {
     { Assert priorHurt(tobit). }
   Observe case_hurt at clock_case as sign when priorHurt(tobit) "Somebody has put a spring-trap inside the plinth, in the dark at the foot of the weights, and it has gone off; there is blood on the boards, and the benches have been pushed back, and nobody is sitting on them.".
   Relation trapsCleared(place).
-  Action clear_clock_trap(actor: group, site: place) "Spring Mrs Pyecroft's trap inside the clock with a candle-end on a stick" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, clock_case) and clockTrapped(pye) and not priorHurt(tobit) and not trapsCleared(clock_case).
+  Action clear_clock_trap "Spring Mrs Pyecroft's trap inside the clock with a candle-end on a stick" at clock_case {
+    Requires clockTrapped(pye) and not priorHurt(tobit) and not trapsCleared(clock_case).
     On success { Assert trapsCleared(clock_case). }
     Result "You find it by feel, in the dark under the weights where the Prior sets his candles: iron jaws, open, with a crust of cheese on the plate. You touch the plate with a candle-end on a stick, and the jaws come together with a crack like a shot that brings the Winders up off their benches, and take the candle-end in half.".
   }

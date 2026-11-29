@@ -41,8 +41,8 @@ Module wrayford "The Third Night" {
   Rule ambush_stands_down when dayN(wray) >= 3 and ambushLaid(wray) and not fireTried(wray) and not fireFought(wray) { Retract gaultAway(gault). Assert at(ambush, limbo). Assert fireTried(wray). }
   Rule fire_carters_home when (fireTried(wray) or boardSunk(wray)) and cartersOut(carters) and not cartersTaken(carters) { Retract cartersOut(carters). Retract kitOut(kit). }
   // Standing in the door at the last moment, with a brother who trusts you.
-  Action stand_in_door(actor: group, site: place) "Stand in the counting-house door, and tell Kit no" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_room) and at(kit, counting_room) and cartersOut(carters)
+  Action stand_in_door "Stand in the counting-house door, and tell Kit no" at counting_room {
+    Requires at(kit, counting_room) and cartersOut(carters)
       and kitTrusts(actor) and not fireFought(wray) and not kitStoodDown(kit).
     Time 1 minute.
     On success { Assert kitStoodDown(kit). Retract cartersOut(carters). Retract kitOut(kit). Assert at(kit, wheels_taproom). Assert at(carters, wheels_taproom). }

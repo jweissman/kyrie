@@ -4,8 +4,8 @@ Module calamy "A Parliament of Books" {
   // ── The ways in and home. ──
   Passage stacks_way "the far end of the back stacks" is passage between crake_stacks and remainder_market taking 30 minutes
     opening when carries(party, place_ribbon) "An aisle of shelving runs off into the dimness, bay after bay; but however far anyone follows it without leave, they come back to where they began.".
-  Action come_home(actor: group, site: place) "Ask the Catalogue to let you go home by the Founders' door" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, reading_room) and entered(actor) and not polling(chamber).
+  Action come_home "Ask the Catalogue to let you go home by the Founders' door" at reading_room {
+    Requires entered(actor) and not polling(chamber).
     Time 6.
     On success { Assert at(actor, chained_room). }
     Result "'Going home,' says the Catalogue. 'Noted.' The beams go dim and the floor of paper tilts, gently, like a page being turned, and you are sitting on the cold floor of the Chained Room in Calamy with the Catalogue open in front of you at your own entry, and the bucket by your knee dripping.".
@@ -40,8 +40,8 @@ Module calamy "A Parliament of Books" {
   Observe rhule_binder_note at rhule_room when rhuleBinder(rhule) "The Deputy Censor's room is bare. The cot is stripped. On the plain table lies a brass lamp-stamp and a key on a cord, and a note in a square clear hand: TO THE CENSOR-GENERAL. I HAVE GONE BACK TO MY FATHER'S TRADE. H. RHULE.".
 
   // The protagonist's own voice at the fire.
-  Action tell_city(actor: group, site: place) "Climb the ladder against the pile and tell Calamy what the Kindling was" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ashpit) and kindlingBegun(ashpit) and not kindlingDone(ashpit) and knows(actor, kindling_is_rite) and not spokeAtFire(actor).
+  Action tell_city "Climb the ladder against the pile and tell Calamy what the Kindling was" at ashpit {
+    Requires kindlingBegun(ashpit) and not kindlingDone(ashpit) and knows(actor, kindling_is_rite) and not spokeAtFire(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert spokeAtFire(actor). Assert heardAtFire(actor). }
@@ -49,8 +49,8 @@ Module calamy "A Parliament of Books" {
     Result "You climb the ladder until you are above the crowd, and you tell them: Ambery, the books that asked to sleep, the Colophon, one book a year of its own leave, nine hundred years; and that the almanacks in their hands have not asked to burn, and have said so in their kitchens all year. The Ashpit goes quiet in waves, from the front back. Somewhere a child says, loudly, 'Burn it if it asks you to,' and somebody else says, 'It's the rhyme. It's the skipping rhyme,' and the quiet spreads to the walls.".
     Otherwise "You climb the ladder and try to tell them, and the Ashpit is too big and too loud and too sure of what it came for, and only the front rows hear you, and the front rows look at each other and shrug.".
   }
-  Action tell_city_sure(actor: group, site: place) "Climb the ladder and tell Calamy what the Kindling was, as one who has held a crowd before" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ashpit) and kindlingBegun(ashpit) and not kindlingDone(ashpit) and knows(actor, kindling_is_rite) and not spokeAtFire(actor)
+  Action tell_city_sure "Climb the ladder and tell Calamy what the Kindling was, as one who has held a crowd before" at ashpit {
+    Requires kindlingBegun(ashpit) and not kindlingDone(ashpit) and knows(actor, kindling_is_rite) and not spokeAtFire(actor)
       and (craft(actor, craft_stage) or craft(actor, craft_faith) or craft(actor, craft_court)).
     Time 1.
     On success { Assert spokeAtFire(actor). Assert heardAtFire(actor). }
@@ -58,8 +58,8 @@ Module calamy "A Parliament of Books" {
   }
   Relation heardAtFire(group).
   // The year-book: the Effusions, of their own leave.
-  Action give_yearbook(actor: group, site: place) "Give the Effusions to the fire, by their own leave, to carry the city's word" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ashpit) and kindlingBegun(ashpit) and carries(actor, effusions_stack) and yearBook(effusions) and not mutated(effusions_stack) and not yearBookBurned(effusions) and kindlingLit(ashpit).
+  Action give_yearbook "Give the Effusions to the fire, by their own leave, to carry the city's word" at ashpit {
+    Requires kindlingBegun(ashpit) and carries(actor, effusions_stack) and yearBook(effusions) and not mutated(effusions_stack) and not yearBookBurned(effusions) and kindlingLit(ashpit).
     Time 1.
     On success { Assert yearBookBurned(effusions). Assert burnedEffusions(effusions). }
     Result "You hold the bundle out over the edge of the fire. 'Ready,' says the small voice of fifty thin books. 'We've learned it. The whole thing. Every clause.' And then, very fast: 'Tell him heart and tart was the best thing in us.' You let go. They go up white and quick, all at once, and for one moment the smoke above the Ashpit is full of small bright pages going up very straight, as if carrying something; and then the fire is only a fire, and the Lamp's verger, who has been waiting with a taper, lights it from the place where they burned.".

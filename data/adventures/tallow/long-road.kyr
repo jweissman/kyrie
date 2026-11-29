@@ -125,8 +125,8 @@ Module tallow "Tallow Deep" {
     "The Ferryman's men are working at the fall with their spades.".
   Observe lc_road_guard at gate_house as sound when lcFoeInRoad(party) and at(lc_vanguard, calx_way) and able(lc_vanguard)
     "Boots on the old road, west of the gate. There is more than one pair.".
-  Action lc_close_gate(actor: group, site: place) "Lower the Calx Gate behind you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_house) and state(calx_gate, raised)
+  Action lc_close_gate "Lower the Calx Gate behind you" at gate_house {
+    Requires state(calx_gate, raised)
       and not lcGateClosing(actor) and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)).
     Time 1 hour.
     On success { Assert lcGateClosing(actor). Set lcGateCloseDue(actor) to watch(clock) + 6. }

@@ -119,9 +119,9 @@ Module thrume "Thrume" {
   Topic quietly_col with quietly "Ask Mother Quietly about Col Dunmore" when knows(actor, col_gone) and state(quietly, smiling) once {
     Says "'Such a sad boy,' says Mother Quietly. 'His father in the mine. He slept so beautifully.' Her head tilts; her eyes stay where they were. 'He has gone up to the springs, to be cured. They all go up, the deep sleepers. Would you like to rest a little? You look so tired.'".
   }
-  Action rest_on_salt(actor: group, site: place) "Lie down on a pallet and breathe the red smoke" {
+  Action rest_on_salt "Lie down on a pallet and breathe the red smoke" at smoke_room {
     Description "Mother Quietly says it is the best sleep in the world. The dreamers' faces say she may be right.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, smoke_room) and not dreamt(actor).
+    Requires not dreamt(actor).
     Time 6.
     On success { Assert dreamt(actor). }
     Result "You sleep, and you are standing in a palace of white stone with the sky so close above it you could touch the clouds. Under the floor something vast is beating, very slowly, and the whole palace rises and falls with it like a chest. Far away, at the end of a long hall, someone grey with no mouth turns to look at you, and you wake on the pallet with your heart going like a bird's.".

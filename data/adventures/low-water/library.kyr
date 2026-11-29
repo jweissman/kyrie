@@ -95,8 +95,8 @@ Module lowwater "Low Water" {
     On success { Assert reflectedStilled(bowl). Decrease approach(bowl) by 1. }
     Result "The bell gives its high note and, under it as it dies, the deep one. The Reflected do not lie down this time. They come apart: as if a hand had been passed through still water, each figure goes to rings, and the rings go out, and the water at the landing is only water, and colder, and further off than it was.".
   }
-  Action ring_at_column(actor: group, site: place) "Ring the Ear's bell into the listening column" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, column_room) and carries(actor, ear_bell) and not doorHeld(reckoner) and not complete(reckoner) and not broken(reckoner).
+  Action ring_at_column "Ring the Ear's bell into the listening column" at column_room {
+    Requires carries(actor, ear_bell) and not doorHeld(reckoner) and not complete(reckoner) and not broken(reckoner).
     Time 1 minute.
     On success { Assert doorHeld(reckoner). }
     Result "The bell's two notes go into the still water and up, high and then deep, the Fourth in one stroke. Far down the long stair something settles against the round door, the way a bar settles in its brackets. Under the column, the voice that has no mark goes quiet.".

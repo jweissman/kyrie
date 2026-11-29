@@ -67,9 +67,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule pike_stranded when pitDrained(wapshotts) and not dead(pike) and not pikeStranded(pike) { Assert pikeStranded(pike). Assert peaceable(pike). Assert tolerates(pike, party). }
   Relation pikeStranded(group). Relation pikeSaved(group).
   Observe pike_mud near pike when pikeStranded(pike) and not pikeSaved(pike) "In the last of the water, in a hollow of the clay, the great pike lies on its side, gasping, its gold eye rolling up at the sky. It is enormous. It is also, very obviously, dying.".
-  Action open_sluice(actor: group, site: place) "Put your weight to the rusted wheel of the old sluice" {
+  Action open_sluice "Put your weight to the rusted wheel of the old sluice" at marl_lip {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, marl_lip) and knows(actor, sluice_known) and not sluiceOpened(wapshotts) and not triedSluice(actor).
+    Requires knows(actor, sluice_known) and not sluiceOpened(wapshotts) and not triedSluice(actor).
     Resolve check(actor, brawn, dc_hard).
     On success { Assert sluiceOpened(wapshotts). Set sluiceAt(wapshotts) to watch(clock). }
     On failure { Assert triedSluice(actor). }
@@ -87,9 +87,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Assert pikeSaved(pike). Assert offstage(pike). Increase regard(billie) by 2. }
     Result "Billie comes down the ladder with a length of canvas side-wall and two of Lusk's lads, and between the four of you, up to the knees in clay, you get the pike into it, all of it, thrashing, and carry it up the terraces like a coffin with a temper and down to the river below the sluice; and let it go. It lies in the shallows a long moment, gold eye looking at you. Then it is a long shadow going away downstream, unhurried. Billie wipes her face with her sleeve, which spreads the clay about. 'Well,' she says. 'Somebody had to.'".
   }
-  Action wade_by_night(actor: group, site: place) "Wade out across the black water in the dark, while the pike is far side" {
+  Action wade_by_night "Wade out across the black water in the dark, while the pike is far side" at pit_water {
     Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pit_water) and dark() and not pitDrained(wapshotts) and not knows(actor, worm_stone) and not dead(pike).
+    Requires dark() and not pitDrained(wapshotts) and not knows(actor, worm_stone) and not dead(pike).
     Resolve check(actor, stealth, dc_hard).
     On success { Assert knows(actor, worm_stone). }
     Result "You go out into the black water up to the chest, feeling with your feet on the tilted clay, without a sound, while far off on the other side something turns, and turns, and does not come. In the middle your foot strikes stone, squared, upright; your hands find letters cut in it; you read them like a blind man. Then something else, beside the stone, under the water: a great curve, ribbed, colder than stone. You get out of the pit without remembering how.".
@@ -112,9 +112,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "{priest_c} lays the claw on the altar cloth beside the Leg, and stands back. Together they make a shape the mind does not want to finish. {priest_c} says nothing for some time. Then: 'I shall say the prayers over two now,' {priest_c} says. 'Still for whom, I don't know. It seems a better place for them than a cabinet.' {priest_c} lays the cloth over both.".
     On discuss { Assert clawToShrine(priest_c). Assert clawGiven(party). Spend marl_claw_kind from actor. }
   }
-  Action rebury_claw(actor: group, site: place) "Put the claw back in the marl beside the stone, where the King's diggers left it" {
+  Action rebury_claw "Put the claw back in the marl beside the stone, where the King's diggers left it" at pit_water {
     Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pit_water) and holding(actor, marl_claw_kind) and not clawReburied(actor).
+    Requires holding(actor, marl_claw_kind) and not clawReburied(actor).
     On success { Assert clawReburied(actor). Assert clawGiven(party). Spend marl_claw_kind from actor. Increase regard(jabez) by 1. }
     Result "You put it back where you found it, point down, in the cold clay beside the stone, and press the marl round it with your hands. It is a strange feeling, burying a thing that was never alive in your time, as if you were tucking it in. Up on the lip of the pit, when you climb out, the wind has got up, and for a moment you could swear the ground under your boots was warm.".
   }

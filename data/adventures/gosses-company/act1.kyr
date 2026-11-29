@@ -55,8 +55,8 @@ Module pentrice "Gosse's Company" {
   }
   Relation kitDoubted(group).
   Rule kit_released when auditioned(rierdan) and kitDoubted(party) and at(kit, marchant_hall) { Assert at(kit, sparrow_loft). }
-  Action prove_kit(actor: group, site: place) "Prove Kit is a boy, with Kit's help and some dignity" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, marchant_hall) and kitTaken(party) and not kitProved(party) and not kitDoubted(party).
+  Action prove_kit "Prove Kit is a boy, with Kit's help and some dignity" at marchant_hall {
+    Requires kitTaken(party) and not kitProved(party) and not kitDoubted(party).
     Time 30.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert kitProved(actor). Increase favour(rierdan) by 1. }
@@ -85,16 +85,16 @@ Module pentrice "Gosse's Company" {
     Says "She looks you up and down with all the shrewdness the stage has given her. 'I want to play,' she says. 'Not in a box, not at a window, not at the end of a corridor with a husband at the other end. I want to play a part that is a person.' She takes off the cap. 'I am Oriel Marchant. I should like it very much if you helped me.'".
     On discuss { Assert orielHelped(actor). Assert knows(actor, oriel_unmasked). }
   }
-  Action unmask_oriel(actor: group, site: place) "Look hard at the page, and then at Kit, and then at the page" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rot_wings) and at(oriel, rot_wings) and kitTaken(party) and not knows(actor, oriel_unmasked).
+  Action unmask_oriel "Look hard at the page, and then at Kit, and then at the page" at rot_wings {
+    Requires at(oriel, rot_wings) and kitTaken(party) and not knows(actor, oriel_unmasked).
     Time 0.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, oriel_unmasked). Assert orielHelped(actor). }
     Result "You do the sum a child could. The page's chin, the Chancellor's boy-girl, and the resemblance. 'Lady Oriel,' you say. The page stands still. Then, with an air of weary relief, takes off the cap.".
     Otherwise "The page looks back at you with the guileless eyes of a Rotunda page, and the question goes by.".
   }
-  Action reunite_twins(actor: group, site: place) "Bring Oriel and Cyprian into the same room" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, marchant_hall) and knows(actor, oriel_unmasked) and at(cyprian, marchant_hall) and not twinsMet(actor) and (travelsWith(oriel, actor) or at(oriel, marchant_hall)).
+  Action reunite_twins "Bring Oriel and Cyprian into the same room" at marchant_hall {
+    Requires knows(actor, oriel_unmasked) and at(cyprian, marchant_hall) and not twinsMet(actor) and (travelsWith(oriel, actor) or at(oriel, marchant_hall)).
     Time 1.
     On success { Assert twinsMet(actor). Increase favour(rierdan) by 1. }
     Result "They stop on either side of a pillar and look at each other for a long second, like a pair of mirrors. Then, at the same moment, in the same voice, they say 'You utter fool', and are in each other's arms, and the steward sits down hard on the stair. Lord Marchant says nothing at all, but he holds out a handkerchief to both of them, from the same pocket.".
@@ -127,8 +127,8 @@ Module pentrice "Gosse's Company" {
     Assert realMasquers(rierdan). }
 
   // The audition: the Audience Chamber, and the King.
-  Action audition_ghost(actor: group, site: place) "Play the King The Alderman's Ghost, the best scene, on the rug" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, audience) and masqueGhost(actor) and not gosseHam(actor) and not auditioned(rierdan).
+  Action audition_ghost "Play the King The Alderman's Ghost, the best scene, on the rug" at audience {
+    Requires masqueGhost(actor) and not gosseHam(actor) and not auditioned(rierdan).
     Time 30.
     Resolve check(actor, performance, dc_hard).
     On success { Assert auditioned(rierdan). Increase favour(rierdan) by 3. Assert provisional(rierdan). Set auditionScore(rierdan) to 3. }
@@ -136,8 +136,8 @@ Module pentrice "Gosse's Company" {
     Result "The King sits upright through the whole of it. At the line where the Alderman insists he is not dead he laughs, once, with surprise, and the Chamberlain writes it down. At the end the old man is on his feet, and he says in his thin clear voice: 'I should like that again, with a better ending.' It is not clear whether this is praise. It is the best the Household has had in three years.".
     Otherwise "The scene goes up on the rug with perfect craft, and the King sleeps through the best of it. At the end he opens his eyes and says: 'Was it a comedy? I thought I heard a ghost.'".
   }
-  Action audition_ghost_ham(actor: group, site: place) "Play the King The Alderman's Ghost, with Gosse in crimson, as he has asked" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, audience) and masqueGhost(actor) and gosseHam(actor) and not auditioned(rierdan).
+  Action audition_ghost_ham "Play the King The Alderman's Ghost, with Gosse in crimson, as he has asked" at audience {
+    Requires masqueGhost(actor) and gosseHam(actor) and not auditioned(rierdan).
     Time 30.
     Resolve check(actor, performance, dc_formidable).
     On success { Assert auditioned(rierdan). Increase favour(rierdan) by 2. Assert provisional(rierdan). Set auditionScore(rierdan) to 2. }
@@ -145,8 +145,8 @@ Module pentrice "Gosse's Company" {
     Result "Gosse plays the Alderman as a king, and the King, who knows kings, sits still. It is the wrong size for the part, and enormous, and at the line where the Alderman insists he is not dead the old man says, aloud, 'I should hope not,' and the Chamberlain, who does not know whether to write that down, writes it down.".
     Otherwise "Gosse plays the Alderman in crimson, for the back of a hall that is not there. The King says, kindly, that he had understood the Alderman to be a smaller man.".
   }
-  Action audition_miser_honest(actor: group, site: place) "Play the King The Miser's Wedding, with Gosse as he is" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, audience) and masqueMiser(actor) and gosseHonest2(actor) and not auditioned(rierdan).
+  Action audition_miser_honest "Play the King The Miser's Wedding, with Gosse as he is" at audience {
+    Requires masqueMiser(actor) and gosseHonest2(actor) and not auditioned(rierdan).
     Time 30.
     Resolve check(actor, performance, dc_hard).
     On success { Assert auditioned(rierdan). Increase favour(rierdan) by 3. Assert provisional(rierdan). Set auditionScore(rierdan) to 3. }
@@ -154,8 +154,8 @@ Module pentrice "Gosse's Company" {
     Result "Gosse plays the Miser as an old man would, tired and clever, counting his money with care. The King leans forward on his stick. He does not say the lines before Swale this time. He lets them come.".
     Otherwise "An old man plays an old miser quietly to an old King, and nobody in the room knows what to do with their hands.".
   }
-  Action audition_miser(actor: group, site: place) "Play the King The Miser's Wedding, as his grandfather had it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, audience) and masqueMiser(actor) and not gosseHonest2(actor) and not auditioned(rierdan).
+  Action audition_miser "Play the King The Miser's Wedding, as his grandfather had it" at audience {
+    Requires masqueMiser(actor) and not gosseHonest2(actor) and not auditioned(rierdan).
     Time 30.
     Resolve check(actor, performance, dc_fair).
     On success { Assert auditioned(rierdan). Increase favour(rierdan) by 2. Assert provisional(rierdan). Set auditionScore(rierdan) to 2. }
@@ -163,8 +163,8 @@ Module pentrice "Gosse's Company" {
     Result "The King knows the play. He says the Miser's lines a beat before Swale does, and then stops, mortified, and says, 'Go on.' It is the most nearly human thing the court has seen him do in a year.".
     Otherwise "The King recites every line before Swale can, and then remarks to the Chamberlain, audibly, that the company is old-fashioned.".
   }
-  Action audition_farce(actor: group, site: place) "Play the King The Marchants' Men, with the two companies and the two Oriels" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, audience) and masqueFarce(actor) and realMasquers(rierdan) and (kitTaken(actor) or kitProved(actor)) and (twinsMet(actor) or orielSworn(actor)) and not auditioned(rierdan).
+  Action audition_farce "Play the King The Marchants' Men, with the two companies and the two Oriels" at audience {
+    Requires masqueFarce(actor) and realMasquers(rierdan) and (kitTaken(actor) or kitProved(actor)) and (twinsMet(actor) or orielSworn(actor)) and not auditioned(rierdan).
     Time 30.
     Resolve check(actor, performance, dc_hard).
     On success { Assert auditioned(rierdan). Increase favour(rierdan) by 4. Assert provisional(rierdan). Set auditionScore(rierdan) to 4. }
@@ -202,8 +202,8 @@ Module pentrice "Gosse's Company" {
   Observe audition_score near casimir when auditionScore(rierdan) >= 3 "The King has had the ghost scene played a second time in his head and is trying not to laugh at it again.".
   Observe marchant_note at sparrow_loft when posing(party) and not kitTaken(party) and not kitProved(party) "A note in the Marchants' crest has been pushed under the loft door: HIS LORDSHIP THE CHANCELLOR WILL RECEIVE THE MASQUERS ON LAMP HILL, AND DESIRES TO SEE THE BOY WHO PLAYS THE GIRLS. Hepzibah has underlined the last six words twice, in the hard pencil.".
   Observe farce_hint at audience when masqueFarce(party) and not auditioned(rierdan) and not ((kitTaken(party) or kitProved(party)) and (twinsMet(party) or orielSworn(party))) "The Audience Chamber is the Audience Chamber, with a King in it who has been told a farce and sees one person on a rug. Hepzibah, at your elbow, murmurs that a farce wants its Kit and its Oriel: the Chancellor's hall on Lamp Hill, and the Rotunda's wings. Or you can change the bill.".
-  Action change_the_bill(actor: group, site: place) "Tell Hepzibah to change the bill, since the farce has no cast" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, audience) and masqueFarce(actor) and not auditioned(rierdan) and not ((kitTaken(actor) or kitProved(actor)) and (twinsMet(actor) or orielSworn(actor))).
+  Action change_the_bill "Tell Hepzibah to change the bill, since the farce has no cast" at audience {
+    Requires masqueFarce(actor) and not auditioned(rierdan) and not ((kitTaken(actor) or kitProved(actor)) and (twinsMet(actor) or orielSworn(actor))).
     Time 2.
     On success { Retract masqueFarce(actor). Assert masqueMiser(actor). }
     Result "'The Miser,' says Hepzibah, with the sigh of a woman who has told them. 'The old one. He will know every word.'".

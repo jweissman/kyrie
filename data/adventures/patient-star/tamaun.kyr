@@ -59,8 +59,8 @@ Module season "Hold One Season" {
   // Whoever marks the water and comes back to it learns it is falling.
   Measure markedAt(group).
   Relation marked(group).
-  Action mark_water(actor: group, site: place) "Scratch a mark at the waterline under the Neck" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, before_neck) and not marked(actor) and not benighted(actor).
+  Action mark_water "Scratch a mark at the waterline under the Neck" at before_neck {
+    Requires not marked(actor) and not benighted(actor).
     Time 2 minutes.
     On success { Assert marked(actor). Set markedAt(actor) to airGap(neck_water). }
     Result "You scratch a line in the crust at the very edge of the water with the point of your knife.".
@@ -270,9 +270,9 @@ Module season "Hold One Season" {
     Says "'She wanted the jars,' says Garret. 'Three crowns a jar in Sorne, and there's forty in that vault. I said the light was moving, I'd seen it on the floor. She said go on then, if you're frightened.' He laughs, not much. 'So I went on.'".
   }
   // Pulled out by hand: whoever does it stands in the beam to do it.
-  Action drag_out(actor: group, site: place) "Go into the beam and drag Garret out of it" {
+  Action drag_out "Go into the beam and drag Garret out of it" at vault {
     Description "Into the light, an arm round him, and back out to the Ring. It takes a few minutes in the beam.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, vault) and at(garret, vault)
+    Requires at(garret, vault)
       and state(shutter, open) and asleep(garret) and not hobbled(actor).
     Time 5 minutes.
     On success { Retract at(garret, vault). Assert at(garret, ring). Retract at(actor, vault). Assert at(actor, ring).

@@ -226,9 +226,9 @@ Module tessary "What Tessary Owes" {
   Discovery inventory_copied "You have copied pages of the Valuer's inventory: the Muster's names in roll order, those called and those to come.".
   Relation saultInformed(group). Relation caughtCopying(group).
   // By night the Valuer stands on the Watersteps watching the water, with the ledger open on the step beside them.
-  Action copy_inventory(actor: group, site: place) "Copy the pages of the Valuer's ledger, open on the step behind them" {
+  Action copy_inventory "Copy the pages of the Valuer's ledger, open on the step behind them" at tideline_steps {
     Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tideline_steps) and at(tally, tideline_steps)
+    Requires at(tally, tideline_steps)
       and dark() and not travelsWith(tally, actor) and not knows(actor, inventory_copied) and not caughtCopying(actor).
     Resolve check(actor, stealth, dc_fair).
     On success { Assert knows(actor, inventory_copied). Assert knows(actor, roll_order). Assert knows(actor, durrance_next). }

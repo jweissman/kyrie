@@ -17,9 +17,8 @@ Module sennet "The Grand Tour" {
   Rule slack_tick when company(party) and inSlack(party) { Increase slackWatches(party) by 1. }
   // The interest is charged for real: the climb takes as many watches as were spent below, to a ceiling of a day.
   Rule slack_interest_accrues when company(party) and inSlack(party) and interestOwed(party) < 144 { Increase interestOwed(party) by 1. }
-  Action climb_out(actor: group, site: place) "Climb the black stair back to the Nexus" {
+  Action climb_out "Climb the black stair back to the Nexus" at shaft_head {
     Description "A long stair, and the light at the top growing gold. The Count will have its interest.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, shaft_head).
     Time interestOwed(actor).
     On success { Retract at(actor, shaft_head). Assert at(actor, nexus). Assert tariffed(actor). Set interestOwed(actor) to 0. }
     Result "You climb. It is a very long stair and it takes the whole of the afternoon, and when you come out into the Nexus there are lamps lit that were not lit when you went down, and Mr Threlkeld is sitting on the stair of the tower with his hat in his lap, looking at the black square as if it had been rude to him.".
@@ -103,9 +102,9 @@ Module sennet "The Grand Tour" {
 
   // ── The Quartermaster ──────────────────────────────────────────────────────────────────────────────────────────
   Kind keeper_face "a keeper's face" like keeper_mask described "A smooth face of grey fired clay, without eyes or mouth, with a single notch where a brow would be.".
-  Action fit_face(actor: group, site: place, carrier: member) "Fit {carrier}'s grey face to the Quartermaster" {
+  Action fit_face(actor: group, site: place, carrier: member) "Fit {carrier}'s grey face to the Quartermaster" at hours_quay {
     Description "A keeper wakes when it is given its face, and stops when it loses it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hours_quay) and at(quartermaster, site) and memberOf(carrier, actor) and awake(carrier) and (holding(actor, keeper_mask) or holding(actor, keeper_face)) and not faceGiven(actor).
+    Requires at(quartermaster, site) and memberOf(carrier, actor) and awake(carrier) and (holding(actor, keeper_mask) or holding(actor, keeper_face)) and not faceGiven(actor).
     Time 3.
     On success { Assert faceGiven(actor). Assert at(quartermaster, rem_deck). Increase trust(actor) by 3. }
     Result "The Quartermaster does not move as you lift the grey face to it. Then it takes the face in both hands as one takes a sleeping child, and sets it where a face goes, and there is a sound like a very small bell, and the figure straightens by an inch, and turns its head, and sees the ship it has been standing at the foot of since before there was a Watch. Orrel Sabe, who has come down the gangway without being noticed, says: 'Ah.' He says it again. 'I had forgotten that sound.' The Quartermaster goes up the gangway and takes the deck.".
@@ -114,23 +113,23 @@ Module sennet "The Grand Tour" {
   // ── The surety ──────────────────────────────────────────────────────────────────────────────────────────────────
   // Whoever stands surety is binding the House above, or a House, to keep. There are three kinds a company may have, and
   // a fourth that is not to stand surety at all.
-  Action surety_collegium(actor: group, site: place) "Stand surety for the Remainder in the name of the Collegium of Lesser Instruments" {
+  Action surety_collegium "Stand surety for the Remainder in the name of the Collegium of Lesser Instruments" at rem_count {
     Description "The Collegium collects working things, and has a letter that says it keeps them. It will be delighted, and it will not be gentle.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rem_count) and knows(actor, surety_asked) and holding(actor, collegium_letter) and not surety(actor) and not boarded(actor).
+    Requires knows(actor, surety_asked) and holding(actor, collegium_letter) and not surety(actor) and not boarded(actor).
     Time 3.
     On success { Assert surety(actor). Assert harboured(remainder). Assert befell(remainder_harboured). }
     Result "You read Halm's letter aloud to the Reckoner of the Remainder, and she listens with her chin on her hands, and at the end says: 'It says a friend of working things. It does not say he can feed twenty-two people for a winter.' 'No,' you say. 'But it says he will try.' Tamsin Quaye laughs, once, and picks up a bead, and puts it down in a different place. The pin on the chart moves.".
   }
-  Action surety_writ(actor: group, site: place) "Stand surety for the Remainder in the Prefect's formula: custodia, not dominium" {
+  Action surety_writ "Stand surety for the Remainder in the Prefect's formula: custodia, not dominium" at rem_count {
     Description "A keeping and not an ownership: the House above will keep what the Watch keeps, and not claim it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rem_count) and knows(actor, surety_asked) and holding(actor, prefects_writ) and not surety(actor) and not boarded(actor).
+    Requires knows(actor, surety_asked) and holding(actor, prefects_writ) and not surety(actor) and not boarded(actor).
     Time 3.
     On success { Assert surety(actor). Assert harboured(remainder). Assert befell(remainder_harboured). }
     Result "You unfold the monk's copy on the table of the count-room and read the Latin aloud, and then your own plain English, line for line, as Mother Ysolt wrote it. 'To keep and not to own,' you say. 'Whoever is given it is a keeper, and may not sell. The House that stands behind it may be replaced if it neglects the keeping.' Tamsin Quaye has gone very still. 'That is a law,' she says. 'Somebody made that for exactly this.' She looks at Orrel Sabe, who has not said anything. 'Captain,' she says. 'It is not a harbour. It is a custody.'".
   }
-  Action surety_none(actor: group, site: place) "Tell Tamsin Quaye you cannot stand surety for what you cannot count" {
+  Action surety_none "Tell Tamsin Quaye you cannot stand surety for what you cannot count" at rem_count {
     Description "It is a hard thing to say to a young woman who has waited her whole life for someone to come down the stair.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rem_count) and knows(actor, surety_asked) and not surety(actor).
+    Requires knows(actor, surety_asked) and not surety(actor).
     Time 2.
     On success { Assert surety(actor). Assert keptInSlack(remainder). Assert befell(remainder_kept). }
     Result "'I understand,' says Tamsin Quaye, in the voice of someone who has understood nothing. She puts down the rod. 'Captain Sabe was right. He generally is. It is a terrible habit.' She looks at the pin on the chart for a long time. 'I will tell him he may count the day a success,' she says. 'Go up your stair. I would take it as a kindness if you did not say what we looked like.'".
@@ -145,9 +144,9 @@ Module sennet "The Grand Tour" {
   // Quay; a company that is ashore when she casts off is on the threshold of Mechanus until she comes again, which she
   // does every forty-eight. Her Captain will take a company who asks, once he is sure what it has come down for.
   Measure leftAt(entity).
-  Action put_to_mechanus(actor: group, site: place) "Ask Captain Sabe to put out for Mechanus" {
+  Action put_to_mechanus "Ask Captain Sabe to put out for Mechanus" at rem_deck {
     Description "Twelve watches at the berth, by the ship's reckoning, and not a minute longer. The ship will come again in forty-eight. Whoever is ashore when she goes waits for her.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rem_deck) and at(sabe, rem_deck) and at(remainder, hours_quay) and counted(actor) and not boarded(actor).
+    Requires at(sabe, rem_deck) and at(remainder, hours_quay) and counted(actor) and not boarded(actor).
     Time 6.
     On success { Retract at(remainder, hours_quay). Assert at(remainder, outer_mechanus_threshold). Assert state(remainder, out). Set mechAt(remainder) to watch(clock). }
     Result "'It is a long time since anyone asked me that,' says Orrel Sabe. He puts the stylus down. 'The Watch has been telling the story of the other berth for eleven generations. None of us has set a foot on it. We keep the ship at the oar.' He gets to his feet, which takes him time. 'Hands to the lines,' he says, in a voice that has not been used for orders, and twenty-two people come out of the watch-room, one at a time, blinking. The Remainder leaves the Quay of Hours the way a ship leaves a slip with its keel greased, without a sound. The ruled sky slides. Ahead, where the level surface meets the ruled sky, a vertical line of light appears, and widens, and is a place.".
@@ -216,9 +215,9 @@ Module sennet "The Grand Tour" {
     On discuss { Give tally_stick to actor. Assert tallyCut(tamsin). }
   }
   Place nowhere_slack "nowhere" is room within descent at 9, 9.
-  Action fit_lens(actor: group, site: place) "Fit the green lens of the Pharos into the ring at the masthead" {
+  Action fit_lens "Fit the green lens of the Pharos into the ring at the masthead" at rem_deck {
     Description "A lens lent to an island, and kept. A ring that has been polished for as long as anyone has had a hand to polish it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rem_deck) and holding(actor, pharos_lens) and not steadied(remainder).
+    Requires holding(actor, pharos_lens) and not steadied(remainder).
     Time 6.
     On success { Spend pharos_lens from actor. Assert steadied(remainder). Assert befell(remainder_steadied). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). }
     Result "You go up the mast. It is a long way, and the deck below goes small, and the Watch has come out on the deck and is looking up. The ring takes the lens as a hand takes a hand: there is no sound, only a settling. A moment after, the green glass catches a light that has no source, and the whole of the ruled sky turns, very slowly, and finds a point in it to be arranged about. On the count-room's chart, a hundred feet below, a pin stops. Orrel Sabe lays down his slate. He does not count. For the first time in his life he stands on his own deck, in the light, and has nothing to do.".
@@ -248,18 +247,18 @@ Module sennet "The Grand Tour" {
     Assert strikes(division, party). Set dividedAt(divider) to watch(clock).
   }
   Hazard division "The count dividing" means { Deal (2d6) physical damage to ally unless wisdom save against (14). }
-  Action ring_the_twelfth(actor: group, site: place) "Ask Captain Sabe for the bell-cord, and ring the twelfth" {
+  Action ring_the_twelfth "Ask Captain Sabe for the bell-cord, and ring the twelfth" at rem_deck {
     Description "The Remainder has struck eleven for as long as there has been a Watch. A complete count is a thing that a divider does not know how to take.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rem_deck) and at(divider, site) and counted(actor) and not turned(actor) and not thin(remainder).
+    Requires at(divider, site) and counted(actor) and not turned(actor) and not thin(remainder).
     Time 2.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert turned(actor). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). Assert thin(remainder). }
     Result "Orrel Sabe looks at the cord for some time. 'It was not rung in my mother's time,' he says. 'Or her mother's.' Then he puts it into your hand, and the rest of the Watch makes a sound like a held breath leaving. You pull it: eleven, as it has always been, and then, with the whole of your weight, a twelfth. The Divider stands where it is. The lines on it slow. It looks at the bell, at the cord, at you, as a clerk looks at a sum that has come out even, and it folds, from the top down, like a ledger being closed. The sound of the twelfth goes on in the ruled sky a long time. 'We have used something,' says Sabe, quietly. 'I do not know what.'".
     Otherwise "'No,' says Sabe, very gently, and takes the cord out of your hand. 'Not by one who has not yet learned what it is for.'".
   }
-  Action speak_the_sentence(actor: group, site: place) "Say the tern's sentence to the Divider" {
+  Action speak_the_sentence "Say the tern's sentence to the Divider" at rem_deck {
     Description "A remainder is a thing that does not divide. A sentence in a dead tongue, said as it has been said for a hundred thousand years, is a thing that does not.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rem_deck) and at(divider, site) and knows(actor, tern_sentence) and not turned(actor).
+    Requires at(divider, site) and knows(actor, tern_sentence) and not turned(actor).
     Time 2.
     On success { Assert turned(actor). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). Retract at(tern, rem_hold). Assert at(tern, nowhere_slack). }
     Result "You say it. You say it as you wrote it down, by sound, with the tern's rise at the end like a question, again and again, in a voice that is not yours. The Divider listens with its head on one side. Its lines begin to slow; at the last it opens its hands. You say the question. It takes the sentence out of the air as a priest takes a wafer, and goes down the gangway with it carefully, as if carrying water. Below, in the hold, a grey tern in a wicker cage opens its beak and nothing comes out of it at all.".

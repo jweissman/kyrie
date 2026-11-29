@@ -25,8 +25,8 @@ Module sennet "The Grand Tour" {
 
   // Ha'penny's present: a mirror, for a pearl (harbour.kyr). Prue gives change in glass fish.
   Kind glass_fish_kind "a glass fish" is gear worth 0 weighing 0 described "A little fish of blue glass with a bubble in its belly, made by Prue Quickly for a merfolk child who had never seen a fish that would not swim away.".
-  Action hapenny_shops(actor: group, site: place) "Let Ha'penny choose her present" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, glasshouse) and at(prue, site) and following(hapenny, party) and not hapennyShopped(hapenny).
+  Action hapenny_shops "Let Ha'penny choose her present" at glasshouse {
+    Requires at(prue, site) and following(hapenny, party) and not hapennyShopped(hapenny).
     Time 2.
     On success { Assert hapennyShopped(hapenny). }
     Result "Ha'penny goes along Prue's shelves in her fish-basket like a duchess at a sale, touching nothing, looking at everything, while Prue Quickly watches her with her arms folded and something happening to her face. In the end Ha'penny chooses a hand-mirror in a copper frame, the plainest, and holds out her pearl for it on her flat palm. Prue looks at the pearl, which would buy the shop, and closes Ha'penny's fingers back over it. 'Keep that,' she says. 'Mirrors are a ha'penny today. For people called Ha'penny.' And she gives her a little blue glass fish as well, for change, and Ha'penny holds it up to the furnace light and sees the bubble in it and makes a sound like a kettle.".

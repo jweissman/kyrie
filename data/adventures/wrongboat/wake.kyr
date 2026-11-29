@@ -30,9 +30,9 @@ Module wrongboat "The Wrong Boat" {
 
   // Fiasco at the fair: the one thing nobody can see coming is a horse.
   Relation tradedDally(group).
-  Action trade_to_dally(actor: group, site: place) "Trade the music box to Mr Dally for his horse, Parnassus" {
+  Action trade_to_dally "Trade the music box to Mr Dally for his horse, Parnassus" at horse_lines {
     Speaker dally.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, horse_lines) and travelsWith(dally, actor) and holding(actor, music_box) and dallyBolted(actor) and not tradedDally(actor) and not bessAlly(actor).
+    Requires travelsWith(dally, actor) and holding(actor, music_box) and dallyBolted(actor) and not tradedDally(actor) and not bessAlly(actor).
     Time 0.
     On success { Spend music_box from actor. Assert tradedDally(actor). }
     Result "'For Hester,' says Mr Dally, taking it like a diploma. 'For when she asks why I was late, and why I came, and where I got a music box.' He gives you the reins of a long-faced bay with a look of grave surprise. 'He is a fine horse,' he says. 'He does not like going forwards.'".

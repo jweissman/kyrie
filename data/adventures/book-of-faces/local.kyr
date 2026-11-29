@@ -521,8 +521,8 @@ Module ombra "The Book of Faces" {
     Result "'It is only a face,' says {sweet}; and then, as if he had heard it, and your silence after, 'it is the only one I have.' He goes to Gudge's tub himself, and the old man, who has not had a stake taken back in forty years, says something about the pond's exactness, and Sweet says something about his debts, and in the end the stake is struck out, in chalk, by a man who did not expect to, and the Magpie goes home on its own head.".
     Otherwise "'You are a good sort,' says {sweet}, 'and I am going to win, which is why you are not to worry.' He shakes your hand, with both of his, and goes down the pond to the lane-boards, and does not look back.".
   }
-  Action lc_jam_grating(actor: group, site: place) "Jam the grating of lane one, where Gudge's champion will finish" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, eel_pond) and lcRacePending() and not lcRaceFixed(party) and not lcGudgeAngry(party).
+  Action lc_jam_grating "Jam the grating of lane one, where Gudge's champion will finish" at eel_pond {
+    Requires lcRacePending() and not lcRaceFixed(party) and not lcGudgeAngry(party).
     Resolve check(actor, trapwork, dc_fair).
     Time 3.
     On success { Assert lcRaceFixed(actor). }
@@ -530,8 +530,8 @@ Module ombra "The Book of Faces" {
     On failure { Assert lcGudgeAngry(actor). }
     Otherwise "The bar moves, and the whole grating comes up with it, and {lc_gudge}, on his tub, who has not looked round all day, says without turning his head: 'Put it back.' You put it back. 'I do not want to see you at this pond again,' says the old man, with great calm, to the water.".
   }
-  Action lc_swap_eels(actor: group, site: place) "Quietly put Gudge's champion in a slower lane, and a river eel in its place" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, eel_pond) and lcRacePending() and not lcRaceFixed(party) and not lcGudgeAngry(party).
+  Action lc_swap_eels "Quietly put Gudge's champion in a slower lane, and a river eel in its place" at eel_pond {
+    Requires lcRacePending() and not lcRaceFixed(party) and not lcGudgeAngry(party).
     Resolve check(actor, stealth, dc_hard).
     Time 4.
     On success { Assert lcRaceFixed(actor). }

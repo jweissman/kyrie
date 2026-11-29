@@ -5,8 +5,8 @@ Module romance "The Rose of Orlane" {
     Comes "Avarrax unfolds from the treasure, and the broken tower becomes too small for its wings.". Lair tower.
   }
   Relation dragonChallenged(group).
-  Action challenge_dragon(actor: group, site: place) "Challenge Avarrax for the bell and the prisoners" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tower) and at(avarrax, tower) and able(avarrax) and not dead(avarrax) and not dragonChallenged(actor). Time 0.
+  Action challenge_dragon "Challenge Avarrax for the bell and the prisoners" at tower {
+    Requires at(avarrax, tower) and able(avarrax) and not dead(avarrax) and not dragonChallenged(actor). Time 0.
     On success { Assert dragonChallenged(actor). Retract peaceable(avarrax). }
     Result "'For a bell?' Avarrax asks. 'For strangers?' The dragon laughs, and every coin on the floor jumps. Then the fire comes.".
   }

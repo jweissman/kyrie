@@ -166,8 +166,8 @@ Module season "The Patient Star" {
     Change dig_out "Dig the counterweight out of its seat" from jammed to shut needing digging.
   }
   Measure misses(entity).
-  Action ring_guess(actor: group, site: place) "Ring the rods in an order you guess" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, coverers_works) and state(sounding_lock, shut)
+  Action ring_guess "Ring the rods in an order you guess" at coverers_works {
+    Requires state(sounding_lock, shut)
       and not knows(actor, hour_names).
     Time 2 minutes.
     On success { Increase misses(sounding_lock) by 1. }

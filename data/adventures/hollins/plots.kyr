@@ -33,17 +33,17 @@ Module hollins "Behind the Wainscot" {
   Rule smoke_evacuates when smokeTonight() and evacPlanned(hollins) and not evacuated(hollins) and pyeHasSulphur(pye) and pyeWilling() and not candlesGone(pye) { Assert evacuated(hollins). }
   Event smoke_told within house when smoked(hollins) and not evacuated(hollins) "At ten o'clock Mrs Pyecroft goes down the Hall in her nightcap with a taper, and lights three fat yellow candles on three saucers, in the Hall, in the drawing room, in the kitchen, and goes out, and shuts the doors, which close like the end of the world. The smoke goes down. It goes down the way water goes down: along the flagstones, under the skirting, into the cracks, the grate, the pantry, the Nail. For a while there is coughing in the walls of the house, everywhere, all at once. Then there is less.".
   Event smoke_told_out within house when smoked(hollins) and evacuated(hollins) "At ten o'clock Mrs Pyecroft goes down the Hall in her nightcap with a taper and lights her yellow candles and shuts the doors, and the smoke goes down into the walls like water; and finds them empty. The Wainscot is out: up the Stair to the Nursery in a long line, or down the rope ladder from the Slot to Bootscrape, where every loft and barn has its doors open and its lamps lit, and Jory Mudge is ladling broth in the street.".
-  Action raise_wainscot(actor: group, site: place) "Raise the Wainscot: up the Stair, and out by the Slot, before the smoke" {
+  Action raise_wainscot "Raise the Wainscot: up the Stair, and out by the Slot, before the smoke" at skirting {
     Description "Go along the Skirting door to door with the word, and get six hundred people moving in the dark.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, skirting) and knows(actor, smoking_planned) and dayN(hollins) == smokeNight(hollins) and hour(clock) >= 18 and not evacuated(hollins) and not smokingOver(hollins).
+    Requires knows(actor, smoking_planned) and dayN(hollins) == smokeNight(hollins) and hour(clock) >= 18 and not evacuated(hollins) and not smokingOver(hollins).
     Time 6.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert evacuated(hollins). }
     Result "You go down the Skirting banging on doors, and at first nobody believes you, and then Mab Tenter does, and then everybody does at once. By ten the Skirting is a river of people going one way, carrying children and bedding and pots, up the Risers' ladders in the dark or up into the Slot and down the rope to the village, and the Post is entering them as they go, out of habit, until Faith Penny throws the pen down and carries a child herself.".
     Otherwise "You go down the Skirting banging on doors and shouting, and they look at you out of their doorways, at the stranger, the ratcatcher some say, and close their doors. A few go. Most do not.".
   }
-  Action douse_candles(actor: group, site: place) "Pinch out the sulphur candle on the Hall floor" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_flags) and smokeTonight() and hour(clock) >= 22 and pyeHasSulphur(pye) and not smokingOver(hollins).
+  Action douse_candles "Pinch out the sulphur candle on the Hall floor" at hall_flags {
+    Requires smokeTonight() and hour(clock) >= 22 and pyeHasSulphur(pye) and not smokingOver(hollins).
     Time 1.
     On success { Assert candlesGone(pye). }
     Result "You find it by its light: a yellow candle on a saucer, as big as you, guttering, with a coil of evil smoke going up off it and falling back and spreading along the floor. You hold your breath and push it over and smother the flame in your coat, and do the same in the drawing room, and the kitchen, choking, your eyes streaming.".
@@ -94,8 +94,8 @@ Module hollins "Behind the Wainscot" {
     Says "Nan does not look at you. 'The Jarl came to the Skirting,' she says. 'Asked for strong arms to steady a rope up the tea-table leg on the sixth day. For her sugar.' She turns her pencil over. 'Some said yes. For Mam.' A long breath. 'I said no. I don't know why. I hate her. I said no.'".
     On discuss { Assert knows(actor, poison_plan). }
   }
-  Action steal_pot(actor: group, site: place) "Take the poison pot from behind the Jarl's throne" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pantry) and poisonPotFull(pantry) and not potEmptied(party) and not stealTried(party).
+  Action steal_pot "Take the poison pot from behind the Jarl's throne" at pantry {
+    Requires poisonPotFull(pantry) and not potEmptied(party) and not stealTried(party).
     Resolve check(actor, stealth, dc_fair).
     On success { Assert potEmptied(party). Retract poisonPotFull(pantry). }
     On failure { Assert stealTried(party). Retract tolerates(pinmen, actor). Assert hostile(pinmen, actor). Assert assails(pinmen, actor). Assert at(pinmen, pantry). }
@@ -135,8 +135,8 @@ Module hollins "Behind the Wainscot" {
     Otherwise "'Then fight me for it,' says Brack, and puts the pot down, and draws a knife made from a needle.".
   }
   Rule brack_beaten when (dead(brack) or routed(brack)) and not brackStopped(brack) { Assert brackStopped(brack). Retract poisonPotFull(pantry). Assert at(brack, nowhere). }
-  Action spill_sugar(actor: group, site: place) "Heave the sugar bowl over the edge of the table" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tea_table) and poisonInSugar(hasp) and not sugarSpilled(party) and not poisoned(lady).
+  Action spill_sugar "Heave the sugar bowl over the edge of the table" at tea_table {
+    Requires poisonInSugar(hasp) and not sugarSpilled(party) and not poisoned(lady).
     Resolve check(actor, brawn, dc_fair).
     Time 1.
     On success { Assert sugarSpilled(party). }
@@ -174,8 +174,8 @@ Module hollins "Behind the Wainscot" {
   Rule moot_opened when matterOpen(?m) and mootOpenedAt(?m) == 0 { Set mootOpenedAt(?m) to watch(clock) + 3. }
   Query mootHeard(m: entity) means matterOpen(m) and mootOpenedAt(m) > 0 and watch(clock) >= mootOpenedAt(m).
   // The Hearth.
-  Action speak_hearth(actor: group, site: place) "Speak for taking the colliers into the Small House and up into the Nursery" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, small_house_parlour) and matterOpen(m_hearth) and vouched() and not kitNanMet(kit) and not mootDecided(m_hearth).
+  Action speak_hearth "Speak for taking the colliers into the Small House and up into the Nursery" at small_house_parlour {
+    Requires matterOpen(m_hearth) and vouched() and not kitNanMet(kit) and not mootDecided(m_hearth).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert refugeesHoused(hollins). Assert mootDecided(m_hearth). }
     On failure { Assert mootDecided(m_hearth). }
@@ -192,8 +192,8 @@ Module hollins "Behind the Wainscot" {
   Rule moot_jarl at small_house_parlour when matterOpen(m_lady) and at(hasp, small_house_parlour) and haspPlots(hasp) and not jarlSpoke(hasp)
     says "Hasp Tallowby stands up at the back with his pin. 'Make ourselves known,' he says. 'To her. My boy made himself known to her trap.' The parlour goes cold. 'She's old and she's blind and she's dying. Let her die quicker. Then the house is ours, as it always was.' Nobody answers him. Dame Honor looks at her hands." { Assert jarlSpoke(hasp). }
   Relation jarlSpoke(group).
-  Action answer_jarl(actor: group, site: place) "Answer the Jarl before the Moot" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, small_house_parlour) and matterOpen(m_lady) and jarlSpoke(hasp) and vouched() and not haspStands(hasp) and not answeredJarl(party).
+  Action answer_jarl "Answer the Jarl before the Moot" at small_house_parlour {
+    Requires matterOpen(m_lady) and jarlSpoke(hasp) and vouched() and not haspStands(hasp) and not answeredJarl(party).
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert haspStands(hasp). Assert answeredJarl(party). }
     On failure { Assert answeredJarl(party). }
@@ -201,14 +201,14 @@ Module hollins "Behind the Wainscot" {
     Otherwise "You answer him, and he hears you out, and says, 'You're not from here,' and sits down; and you can see that it has made no difference at all.".
   }
   Relation answeredJarl(group).
-  Action speak_ladder(actor: group, site: place) "Tell the Moot that Bootscrape will take them in, if they must go down the ladder" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, small_house_parlour) and matterOpen(m_lady) and vouched() and knows(actor, bootscrape_shelter) and not evacPlanned(hollins).
+  Action speak_ladder "Tell the Moot that Bootscrape will take them in, if they must go down the ladder" at small_house_parlour {
+    Requires matterOpen(m_lady) and vouched() and knows(actor, bootscrape_shelter) and not evacPlanned(hollins).
     Time 1.
     On success { Assert evacPlanned(hollins). }
     Result "You give them Jory Mudge's words. The lofts and the barns and the Mat's cellar. The parlour stirs: nobody in the Wainscot has ever been offered anything by the outside, except bread for pins. Faith Penny says, 'The Post will keep a list of who goes,' and Ma Riser says, 'The ladders'll take them down free,' and Dame Honor, having rapped the thimble twice for no reason, says: 'Then if it comes to it, we go. The Court will give the word.'".
   }
-  Action speak_known(actor: group, site: place) "Urge the Moot to make itself known to her" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, small_house_parlour) and matterOpen(m_lady) and vouched() and (knows(actor, diary_laceys) or primed(lady) >= 1) and not mootApproach(hollins).
+  Action speak_known "Urge the Moot to make itself known to her" at small_house_parlour {
+    Requires matterOpen(m_lady) and vouched() and (knows(actor, diary_laceys) or primed(lady) >= 1) and not mootApproach(hollins).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert mootApproach(hollins). Assert mootDecided(m_lady). }
     On failure { Assert mootDecided(m_lady). }
@@ -218,8 +218,8 @@ Module hollins "Behind the Wainscot" {
   Rule moot_lady_lapses at small_house_parlour when mootHeard(m_lady) and not mootDecided(m_lady) 
     says "In the end Dame Honor raps the thimble. 'We hide,' she says, 'as we have always hidden. It has kept us alive.'" { Assert mootDecided(m_lady). }
   // The cat.
-  Action volunteer_bell(actor: group, site: place) "Say that you will bell the cat" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, small_house_parlour) and matterOpen(m_cat) and not belled(bishop) and not bellVolunteer(party).
+  Action volunteer_bell "Say that you will bell the cat" at small_house_parlour {
+    Requires matterOpen(m_cat) and not belled(bishop) and not bellVolunteer(party).
     Time 0.
     On success { Assert bellVolunteer(party). Assert mootDecided(m_cat). }
     Result "Every head in the parlour turns. There is a long silence, of the kind that happens in a room where everyone has been let off something. Then Mab Tenter, at the back, begins to clap, slowly, and then the colliers, and then everyone; and Mr Ambry, deeply moved, writes your name in the margin of the ninth volume of the Forms, under CAT, BELLING OF. 'There is a sleigh bell in the toy box,' says Dame Honor. 'It was hers. It will do.'".

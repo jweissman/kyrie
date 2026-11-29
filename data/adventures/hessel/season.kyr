@@ -50,17 +50,17 @@ Module hessel "The Banns at Hessel" {
   // who heard the peal on Sunday can hum the twelfth bar into the stopped band. Done to Mr Twiss alone it earns him
   // back his dignity and a debt; done aloud it ends the Rule and the Ball goes on, and he loses the one law he has kept.
   Relation barHummed(group). Relation ruleBroken(group). Relation barPrivate(group).
-  Action hum_bar_privately(actor: group, site: place, m: member) "Hum the missing twelfth bar to Mr Twiss, under your breath, as the band stops" {
+  Action hum_bar_privately(actor: group, site: place, m: member) "Hum the missing twelfth bar to Mr Twiss, under your breath, as the band stops" at ballroom {
     Description "{m} heard it in the peal. It is the bar that ends the King's minuet.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ballroom) and at(twiss, ballroom) and afterEleven() and knows(actor, fourth_change)
+    Requires at(twiss, ballroom) and afterEleven() and knows(actor, fourth_change)
       and memberOf(m, actor) and hasCalling(m, calling_bard) and awake(m) and not barHummed(party).
     Time 2 minutes.
     On success { Assert barHummed(party). Assert barPrivate(party). Increase twissFavour(twiss) by 2. }
     Result "{m} hums it, close, to Mr Twiss's collar: eleven bars he knows, and a twelfth that he has always heard as a mistake in the bells. He goes still. 'Again,' he says, very low, and {m} does. His eyes are shut, and his foot, in its dove-grey shoe, is beating the bar. 'I was seven,' he says. 'My father hummed it, wrong, to put me to sleep.' He opens his eyes. 'I shall remember that you did not do it aloud.'".
   }
-  Action hum_bar_aloud(actor: group, site: place, m: member) "Hum the missing twelfth bar aloud, to the stopped band, and let the Rooms hear the minuet end" {
+  Action hum_bar_aloud(actor: group, site: place, m: member) "Hum the missing twelfth bar aloud, to the stopped band, and let the Rooms hear the minuet end" at ballroom {
     Description "It finishes the tune. It also finishes the reason for the Rule.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ballroom) and at(twiss, ballroom) and afterEleven() and knows(actor, fourth_change)
+    Requires at(twiss, ballroom) and afterEleven() and knows(actor, fourth_change)
       and memberOf(m, actor) and hasCalling(m, calling_bard) and awake(m) and not barHummed(party).
     Time 2 minutes.
     On success { Assert barHummed(party). Assert ruleBroken(party). Increase twissFavour(twiss) by 3. Assert cherrettDanced(cherrett). }
@@ -78,9 +78,9 @@ Module hessel "The Banns at Hessel" {
   Topic ede_regiment with ede "Ask Colonel Ede about his regiment" when not edeGone(ede) once {
     Says "'The Fusiliers,' says the Colonel. 'We held a bridge once, at a place I will not pronounce, for a night and a day, against nine times our number, and I have forgotten the name of everyone who held it with me.' He studies the ceiling. 'Isn't it extraordinary? I can tell you the number of buttons on every man's coat.'".
   }
-  Action sit_with_ede(actor: group, site: place) "Sit up with Colonel Ede through the night watches" {
+  Action sit_with_ede "Sit up with Colonel Ede through the night watches" at hospital {
     Description "Nobody has sat up with him. The ward sister has twenty beds and one night.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hospital) and not edeGone(ede) and (hour(clock) >= 21 or hour(clock) < 5) and not satWithEde(party).
+    Requires not edeGone(ede) and (hour(clock) >= 21 or hour(clock) < 5) and not satWithEde(party).
     Time 6.
     On success { Assert satWithEde(party). }
     Result "You sit by the end bed through the small hours with a candle shaded, and he talks for a while, and then is quiet, and then talks again about nothing: a dog, a dance, a girl whose name he does not remember, only that she hummed. Towards four he says 'Is it my watch?' and you say it is not, and he says 'Good,' and sleeps; and you are still there at six when the sister brings the vinegar.".

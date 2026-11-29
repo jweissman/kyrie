@@ -32,9 +32,9 @@ Module wrayford "The Third Night" {
     Says "'When they're down.' He considers. 'Or,' and his face does something sour, 'or when that woman over the water asks me. Dorcas Mudd.' He takes his pipe out and looks into the bowl. 'She's not asked me for anything in forty years. She'll not start now.'".
     On discuss { Assert corbinTerms(actor). }
   }
-  Action tell_corbin_lie(actor: group, site: place) "Tell Corbin that Dorcas Mudd asked after him" {
+  Action tell_corbin_lie "Tell Corbin that Dorcas Mudd asked after him" at wades_acre {
     Description "She did not.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wades_acre) and at(corbin, wades_acre)
+    Requires at(corbin, wades_acre)
       and dorcasTerms(actor) and corbinTerms(actor) and not corbinLied(actor) and not reconciled(wray) and not triedCorbinLie(actor).
     Time 2 minutes.
     Resolve check(actor, deception, dc_fair).
@@ -53,9 +53,9 @@ Module wrayford "The Third Night" {
   Rule corbin_reason when (corbinDigs(party) or takenDown(wray) and stillDownOrBuried()) and not corbinWillDig(wray) and not corbinResigned(corbin) { Assert corbinWillDig(wray). }
   Query stillDownOrBuried() means not stillHanging().
   Rule corbin_digs when corbinWillDig(wray) and state(graves, marked) and hour(clock) >= 5 and hour(clock) < 21 says "In Wade's Acre old Corbin has taken his coat off and is cutting turf by the church door, and the sound of the spade carries over the water." { Assert state(graves, dug). }
-  Action dig_graves(actor: group, site: place) "Dig the three graves yourself" {
+  Action dig_graves "Dig the three graves yourself" at wades_acre {
     Description "Three graves, square and deep, in heavy ground: half a day for a digger.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wades_acre) and state(graves, marked) and capable(actor, digging)
+    Requires state(graves, marked) and capable(actor, digging)
       and not dark().
     Time 18.
     On success { Assert state(graves, dug). Assert dugOwn(actor). }
@@ -65,9 +65,9 @@ Module wrayford "The Third Night" {
   Kind spade_kind "the sexton's spade" like crowbar worth 1 weighing 4
     described "A long-handled spade with a narrow blade worn bright and a T-handle black with forty years of one man's hands.".
   Item sexton_spade "the sexton's spade" is spade_kind at nave owned by corbin.
-  Action dig_graves_spade(actor: group, digger: member, site: place) "Dig the three graves with the sexton's spade" {
+  Action dig_graves_spade(actor: group, digger: member, site: place) "Dig the three graves with the sexton's spade" at wades_acre {
     Description "Without a digger's knack it takes all night, and you will not do it well.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wades_acre) and state(graves, marked)
+    Requires state(graves, marked)
       and memberOf(digger, actor) and ownedItem(sexton_spade, digger) and not capable(actor, digging).
     Time 30.
     On success { Assert state(graves, dug). Assert dugOwn(actor). }
@@ -97,16 +97,16 @@ Module wrayford "The Third Night" {
   Kind claim_kind "the Abbess's letter" is gear worth 0 weighing 0
     described "A folded sheet sealed in green wax with the Liberty's seal: THE LIBERTY OF SAINT WADE CLAIMS ITS DEAD, WAT PARDOE, DUNSTAN FENNER AND JOSS WILDER, TO BE BURIED IN WADE'S ACRE AS IT HAS ALWAYS BURIED WRAYFORD, AND THEY ARE TO CROSS AS THE LIBERTY'S TITHE. I. CRANE, ABBESS.".
   Item claim_letter "the Abbess's letter" is claim_kind at limbo.
-  Action ask_claim(actor: group, recipient: member, site: place) "Ask the Abbess to put her claim to the dead in writing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbess_court) and at(abbess, abbess_court)
+  Action ask_claim(actor: group, recipient: member, site: place) "Ask the Abbess to put her claim to the dead in writing" at abbess_court {
+    Requires at(abbess, abbess_court)
       and knows(actor, abbess_terms) and abbessRegard(abbess) >= 1 and not abbessClaims(abbess) and memberOf(recipient, actor).
     Time 1.
     Resolve acquire(claim_letter, claim_kind, recipient).
     On success { Assert abbessClaims(abbess). }
     Result "She writes it herself, without a draft, in a hand like a row of pikes, and seals it in green, and gives it to you. 'If the city stands aside,' she says, 'they are mine. Show that to the collector. Show it to the reeve. Show it to the captain, if it comes to that. And then go away and let me get on.'".
   }
-  Action argue_claim(actor: group, site: place) "Argue to the Abbess that charity cannot wait on jurisdiction" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbess_court) and at(abbess, abbess_court)
+  Action argue_claim "Argue to the Abbess that charity cannot wait on jurisdiction" at abbess_court {
+    Requires at(abbess, abbess_court)
       and knows(actor, abbess_terms) and abbessRegard(abbess) < 1 and not triedAbbess(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
@@ -117,8 +117,8 @@ Module wrayford "The Third Night" {
   }
   Relation triedAbbess(group).
   // A cleric's office for the dead: the thing she cannot do herself, since to say it on the bridge is to cross it.
-  Action offer_rites(actor: group, site: place) "Offer to say the office of the dead for the three, on the bridge, as a priest of no parish" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbess_court) and at(abbess, abbess_court)
+  Action offer_rites "Offer to say the office of the dead for the three, on the bridge, as a priest of no parish" at abbess_court {
+    Requires at(abbess, abbess_court)
       and capable(actor, rites) and not ritesOffered(actor).
     Time 1.
     On success { Assert ritesOffered(actor). Increase abbessRegard(abbess) by 1. }
@@ -169,26 +169,26 @@ Module wrayford "The Third Night" {
   Observe hide_brands near hide when tried(hide, looking) and (capable(party, woodcraft) or capable(party, lore)) and not knows(party, hide_brand) "Unrolled, the hide has two marks on the flank: a fresh nick in the ear, the Shambles' tally-mark for a beast sold, and under it, older, a drover's brand burned into the hair: H.O., and a little curlew. Ham Ostler's. The beast was never sold. It died in the pens and somebody skinned it." teaches hide_brand.
   Observe hide_brands_plain near hide when tried(hide, looking) and not capable(party, woodcraft) and not capable(party, lore) "Unrolled, the hide has a nick in the ear, and under the hair on the flank some older mark you cannot make out.".
   Discovery hide_brand "The disputed hide carries Ham Ostler's drover's brand, the curlew: the beast was his, never sold, and died in the Shambles pens before market. It is neither the butcher's nor the tanner's.".
-  Action judge_kemp(actor: group, site: place) "Give the hide to the butcher" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbess_court) and courtHours().
+  Action judge_kemp "Give the hide to the butcher" at abbess_court {
+    Requires courtHours().
     Time 2 minutes.
     On success { Assert hideJudged(wray). Assert hideFor(kemp). Assert state(hide, awarded). }
     Result "Kemp takes it under his arm with a grin. Crouch says something about the city that the Abbess pretends not to hear. 'So,' she says. 'The Liberty yields a hide to the Shambles.' She writes it down. She does not look pleased.".
   }
-  Action judge_crouch(actor: group, site: place) "Give the hide to the tanner, by the Liberty's privilege" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbess_court) and courtHours().
+  Action judge_crouch "Give the hide to the tanner, by the Liberty's privilege" at abbess_court {
+    Requires courtHours().
     Time 2 minutes.
     On success { Assert hideJudged(wray). Assert hideFor(crouch). Assert state(hide, awarded). Increase abbessRegard(abbess) by 1. }
     Result "Crouch takes it as if it were a sword of state. 'The Liberty's privilege upheld,' says the Abbess, and writes it down with some satisfaction. Kemp goes out without a word, and the door bangs.".
   }
-  Action judge_split(actor: group, site: place) "Cut the hide in two, and give each of them half" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbess_court) and courtHours().
+  Action judge_split "Cut the hide in two, and give each of them half" at abbess_court {
+    Requires courtHours().
     Time 2 minutes.
     On success { Assert hideJudged(wray). Assert hideSplit(wray). Assert state(hide, awarded). }
     Result "There is a knife on the table for the purpose, it seems. You cut the hide down the backbone and give each of them a half. Both look at their halves, which are now worth nothing to anybody, with the same expression. The Abbess laughs out loud, once, like a door slamming. 'Solomon,' she says, 'and nobody's baby. Very good. Get out, both of you.'".
   }
-  Action judge_ham(actor: group, site: place) "Give the hide to neither: it is Ham Ostler's, by his brand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbess_court) and courtHours() and knows(actor, hide_brand).
+  Action judge_ham "Give the hide to neither: it is Ham Ostler's, by his brand" at abbess_court {
+    Requires courtHours() and knows(actor, hide_brand).
     Time 2 minutes.
     On success { Assert hideJudged(wray). Assert hideFor(ham). Assert state(hide, awarded). Increase abbessRegard(abbess) by 1. Assert hamGrateful(actor). }
     Result "You show her the curlew. The Abbess takes her spectacles off and looks at it for a long time, and then at the butcher, who is looking at the floor, and at the tanner, who is looking at the butcher. 'A beast that died in the pens before market,' she says, 'and was skinned, and sent over the bridge in the offal cart, and argued over by two men who both knew whose it was.' She puts her spectacles back on. 'The hide is Ham Ostler's, and the Liberty is obliged to whoever noticed.' She writes. 'That is the first sensible thing anyone has said to me this week.'".
@@ -216,8 +216,8 @@ Module wrayford "The Third Night" {
     On discuss { Assert knows(actor, margery_fate). }
   }
   Discovery margery_fate "The bear, Margery, dances only for Robin Tull. If she will not dance, Sim Clout will sell her to the baiting at Harbury at Michaelmas.".
-  Action persuade_robin(actor: group, site: place) "Talk Robin Tull into going home to his mother" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bear_garden) and at(robin, bear_garden)
+  Action persuade_robin "Talk Robin Tull into going home to his mother" at bear_garden {
+    Requires at(robin, bear_garden)
       and knows(actor, robin_gone) and not robinHome(robin) and not robinStays(robin) and not triedRobin(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
@@ -227,24 +227,24 @@ Module wrayford "The Third Night" {
     Otherwise "'No,' he says, and goes on combing, and the bear looks at you over his head.".
   }
   Relation triedRobin(group).
-  Action buy_margery(actor: group, site: place) "Buy Margery from Sim Clout for ten coin, and give her to the Liberty" {
+  Action buy_margery "Buy Margery from Sim Clout for ten coin, and give her to the Liberty" at bear_garden {
     Description "The Abbess has a walled garden. Nobody has told her yet.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bear_garden) and at(clout, bear_garden)
+    Requires at(clout, bear_garden)
       and knows(actor, margery_fate) and not margeryBought(actor) and quantity(actor, gold) >= 10.
     Time 1.
     On success { Decrease quantity(actor, gold) by 10. Assert margeryBought(actor). Assert robinHome(robin). Increase abbessRegard(abbess) by 1.
       Retract at(robin, bear_garden). Assert at(robin, tull_shop). Retract at(margery, bear_garden). Assert at(margery, abbess_court). }
     Result "Clout counts the coins twice and unhooks the chain. You walk Margery down Overbridge Street on it with Robin at her other side, and all the Liberty comes to its doors to watch, and the Abbess comes to her gate, and looks at the bear, and at you, and says, 'I see,' and has the gate opened. Robin goes home to his mother after that without being asked, because he can come and visit on Sundays.".
   }
-  Action settle_margery(actor: group, site: place) "Show Robin how a drover settles a beast with a low whistle, so anyone can work her" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bear_garden) and at(robin, bear_garden)
+  Action settle_margery "Show Robin how a drover settles a beast with a low whistle, so anyone can work her" at bear_garden {
+    Requires at(robin, bear_garden)
       and capable(actor, woodcraft) and knows(actor, margery_fate) and not margerySettled(actor) and not robinHome(robin).
     Time 2.
     On success { Assert margerySettled(actor). Assert robinHome(robin). Retract at(robin, bear_garden). Assert at(robin, tull_shop). }
     Result "It is the whistle a drover uses for a nervous cow, low and two notes, and the old bear lifts her head at it. You have Robin teach it to Sim Clout, who is bad at it, and then Clout does it, badly, and Margery gets up on her hind legs and turns round once, as if humouring him. Robin watches with his mouth open. 'She'll do it for him now,' he says. 'She'll do it for anyone.' He sounds, for a moment, bereft. Then he goes home.".
   }
-  Action face_clout(actor: group, site: place) "Tell Sim Clout that if he lays that strap on the boy again, you will have his ears" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bear_garden) and at(clout, bear_garden)
+  Action face_clout "Tell Sim Clout that if he lays that strap on the boy again, you will have his ears" at bear_garden {
+    Requires at(clout, bear_garden)
       and knows(actor, robin_gone) and not clouted(actor) and not robinHome(robin).
     Time 1.
     Resolve check(actor, intimidation, dc_fair).

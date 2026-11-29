@@ -6,8 +6,8 @@ Module leaving "The Leaving Supper" {
 
   Observe lea_coin_hint at weir when not leaCoinFound(party)
     "The lowest plank of the eel-smokehouse has a nail driven through its head, not its point.".
-  Action lea_find_coin(actor: group, site: place) "Pull the reversed nail from the eel-smokehouse plank" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, weir) and not leaCoinFound(actor).
+  Action lea_find_coin "Pull the reversed nail from the eel-smokehouse plank" at weir {
+    Requires not leaCoinFound(actor).
     Time 10 minutes.
     On success { Assert leaCoinFound(actor). Give count_coin to actor. }
     Result "A bronze disc is wedged behind the plank, a woman with a sickle on its face. Josiah says his grandfather found it when the first weir was cut; it has been listening to eels ever since.".
@@ -39,8 +39,8 @@ Module leaving "The Leaving Supper" {
   Rule lea_drey_guards_arrive when at(lea_drey, camp) and not leaDreyGone(party) {
     Assert at(lea_drey_guards, camp).
   }
-  Action lea_find_colour(actor: group, site: place) "Search under the Bell and Barrow's old table for the real colours" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen) and at(lea_drey, camp) and not leaDreyGone(actor).
+  Action lea_find_colour "Search under the Bell and Barrow's old table for the real colours" at kitchen {
+    Requires at(lea_drey, camp) and not leaDreyGone(actor).
     Time 10 minutes.
     On success { Assert knows(actor, lea_old_colour). }
     Result "Under the table is a tin tube. Its cloth has the Gannick Company's mark, stitched through with the old Skellet thread.".
@@ -53,8 +53,8 @@ Module leaving "The Leaving Supper" {
     Says "Drey looks toward the table. 'A company needs a reason,' he says. 'A name on a board is not one.' He takes his men back to the road.".
     On discuss { Assert leaDreyGone(actor). Retract at(lea_drey, camp). Retract at(lea_drey_guards, camp). Assert befell(turncoat_broken). }
   }
-  Action lea_challenge_drey(actor: group, site: place) "Challenge Drey and his standard-men" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp) and able(lea_drey) and not leaDreyGone(actor).
+  Action lea_challenge_drey "Challenge Drey and his standard-men" at camp {
+    Requires able(lea_drey) and not leaDreyGone(actor).
     Time 1 minute.
     On success { Assert assails(lea_drey, actor). Assert assails(lea_drey_guards, actor). }
     Result "Drey gives the standard a sharp jerk. His men level their spears.".
@@ -62,8 +62,8 @@ Module leaving "The Leaving Supper" {
   Rule lea_drey_broken when at(lea_drey, camp) and assails(lea_drey_guards, party) and (not able(lea_drey_guards) or routed(lea_drey_guards)) {
     Assert leaDreyGone(party). Retract at(lea_drey, camp). Retract at(lea_drey_guards, camp). Assert befell(turncoat_broken).
   }
-  Action lea_serve_drey(actor: group, site: place) "Swear the Haddle company under Drey's grey standard" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp) and at(lea_drey, camp) and befell(company_sworn_ash) and not leaDreyGone(actor).
+  Action lea_serve_drey "Swear the Haddle company under Drey's grey standard" at camp {
+    Requires at(lea_drey, camp) and befell(company_sworn_ash) and not leaDreyGone(actor).
     Time 10 minutes.
     On success { Assert leaDreyGone(actor). Retract at(lea_drey, camp). Retract at(lea_drey_guards, camp). Assert befell(turncoat_served). Increase quantity(actor, gold) by 8. }
     Result "Drey pays eight marks from the Ash's purse. He takes the supper bell with him.".
@@ -73,8 +73,8 @@ Module leaving "The Leaving Supper" {
     Says "Gannick puts an extra bowl beside the fire. 'The Rì's runners eat here before they ride,' she says.".
     On discuss { Assert knows(actor, lea_ri_word). }
   }
-  Action lea_ri_table(actor: group, site: place) "Set a place at the table for the Rì's runners" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, square) and knows(actor, lea_ri_word).
+  Action lea_ri_table "Set a place at the table for the Rì's runners" at square {
+    Requires knows(actor, lea_ri_word).
     Time 5 minutes.
     On success { Assert leaRiAid(actor). Give 2 lv_eel to actor. }
     Result "The Captain sends two smoked eels with the runners. They leave before the next drum roll.".
@@ -83,8 +83,8 @@ Module leaving "The Leaving Supper" {
     Says "Gannick lifts the supper bell from the grey board. 'No Ash board at my table,' she says. She keeps the bell.".
     On discuss { Assert knows(actor, lea_ash_word). }
   }
-  Action lea_ash_supper(actor: group, site: place) "Ask Gannick to serve supper under the Ash's tally" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen) and knows(actor, lea_ash_word) and quantity(actor, gold) >= 2.
+  Action lea_ash_supper "Ask Gannick to serve supper under the Ash's tally" at kitchen {
+    Requires knows(actor, lea_ash_word) and quantity(actor, gold) >= 2.
     Time 5 minutes.
     On success { Assert leaAshRefused(actor). Decrease quantity(actor, gold) by 2. }
     Result "Gannick takes two marks for the firewood. You eat outside the Company's square.".

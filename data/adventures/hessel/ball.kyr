@@ -18,9 +18,9 @@ Module hessel "The Banns at Hessel" {
   Rule ball_cherrett when ballNight() and hour(clock) < 23 and cherrettCanGo() and not atBall(cherrett) and not ballLeft(cherrett) { Assert atBall(cherrett). Assert at(cherrett, ballroom). }
   Rule ball_cherrett_late when afterEleven() and cherrettCanGo() and not atBall(cherrett) and not ballLeft(cherrett) and cherrettPushed(cherrett) { Assert atBall(cherrett). Assert at(cherrett, ballroom). }
   Relation ballLeft(group).
-  Action push_cherrett(actor: group, site: place) "Push Mrs Cherrett's chair across the Circus to the Ball yourself" {
+  Action push_cherrett "Push Mrs Cherrett's chair across the Circus to the Ball yourself" at cherrett_parlour {
     Description "The poles are down; no chairman will push it. It is only across the lawn.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cherrett_parlour) and at(cherrett, cherrett_parlour) and ballNight() and hour(clock) < 23
+    Requires at(cherrett, cherrett_parlour) and ballNight() and hour(clock) < 23
       and householdAdmitted(cherrett) and strike(chairmen) and not stoodWith(actor) and not cherrettPushed(cherrett) and cherrettUp().
     Time 1.
     On success { Assert cherrettPushed(cherrett). Retract at(actor, site). Assert at(actor, ballroom). }
@@ -61,15 +61,15 @@ Module hessel "The Banns at Hessel" {
   Observe ball_celia at ballroom when ballNight() and at(celia, ballroom) and not at(gervase, ballroom) "At nine a girl comes in at the ballroom doors on Rob Cherrett's arm, in a borrowed white gown, with no fur cap, blinking at the chandeliers as if she had never seen so much light, which she has not. The room goes quiet as she crosses it. 'Who is she?' says somebody, and somebody else says, 'The Carth girl. The one in the dark,' and the whispering goes round the floor like a wind round a field.".
   // The dances.
   Relation dancedWith(group, group). Relation hartoppClaims(group). Relation hartoppCutOut(group). Relation twissWarned(group).
-  Action dance_ismay(actor: group, site: place) "Ask Ismay to stand up with you for the second dance" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ballroom) and at(ismay, ballroom) and secondDance() and not dancedWith(actor, ismay) and admitted(actor).
+  Action dance_ismay "Ask Ismay to stand up with you for the second dance" at ballroom {
+    Requires at(ismay, ballroom) and secondDance() and not dancedWith(actor, ismay) and admitted(actor).
     Time 1 minute.
     On success { Assert dancedWith(actor, ismay). Assert hartoppCutOut(hartopp). }
     Result "Ismay looks at you, and at Dr Hartopp coming across the floor toward her with his hand already out, and says 'Yes,' very quickly, and stands up. You go down the set together. She dances the way she does accounts: exactly, and better than anyone, and without once looking as if she is enjoying it, until the end, when she laughs.".
   }
-  Action dance_mopsa(actor: group, site: place) "Ask Mopsa to stand up with you for the second dance, against the Rule" {
+  Action dance_mopsa "Ask Mopsa to stand up with you for the second dance, against the Rule" at ballroom {
     Description "No companion, governess or paid attendant to stand up in the dances. Signed, Septimus Twiss.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ballroom) and at(mopsa, ballroom) and secondDance() and not dancedWith(actor, mopsa) and admitted(actor).
+    Requires at(mopsa, ballroom) and secondDance() and not dancedWith(actor, mopsa) and admitted(actor).
     Time 1 minute.
     On success { Assert dancedWith(actor, mopsa). Increase courtship(mopsa) by 1. }
     Result "Mopsa looks at your hand, and at the Rules on their gold frame by the door, and at Mr Twiss, and then she puts her book down on her chair and stands up. You go down the set. The set notices. The room notices. Mopsa dances very well, as if she had learned it once a long time ago and kept it in a drawer.".
@@ -101,8 +101,8 @@ Module hessel "The Banns at Hessel" {
   Relation cherrettDanced(group). Relation lastDanceAsked(group).
   Observe after_eleven at ballroom when afterEleven() and cherrettDanced(cherrett) "The ballroom after the last minuet: half the candles out, the Season going home in a slow happy crush at the doors, and the band, without being asked, playing it again, quietly, to nobody.".
   Observe eleven at ballroom when afterEleven() and not cherrettDanced(cherrett) "Eleven. Mr Twiss lifts his hand, and the band stops in the middle of a bar, as it has every night at eleven for twenty years, though the King himself should ask. The Season begins, slowly, to look for its shawls.".
-  Action ask_last_dance(actor: group, site: place) "Ask Mr Twiss for one dance more, for Mrs Cherrett" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ballroom) and at(twiss, ballroom) and at(cherrett, ballroom) and afterEleven()
+  Action ask_last_dance "Ask Mr Twiss for one dance more, for Mrs Cherrett" at ballroom {
+    Requires at(twiss, ballroom) and at(cherrett, ballroom) and afterEleven()
       and not gone(cherrett) and not cherrettDanced(cherrett) and not lastDanceAsked(actor).
     Time 2 minutes.
     On success { Assert lastDanceAsked(actor). }

@@ -118,9 +118,9 @@ Module thrume "Thrume" {
   Pursuit hunt_with for bloods "hunting the intruders with Skarn" priority 20 when roused(hold) and able(bloods) seeks assails(bloods, party).
 
   // Guest-right.
-  Action ask_guest_right(actor: group, site: place) "Strike the guest-pole and ask for hall-right" {
+  Action ask_guest_right "Strike the guest-pole and ask for hall-right" at gate_yard {
     Description "The old law of the hills: whoever asks hall-right at the pole is under the thane's roof until they leave it, and may not lift a hand there.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_yard) and not guest(actor) and not roused(hold).
+    Requires not guest(actor) and not roused(hold).
     Time 1.
     On success { Assert guest(actor). Assert tolerates(morrach, actor). Assert tolerates(skarn, actor). Assert tolerates(bloods, actor). }
     Result "The hammer is almost too heavy to lift. The pole rings like a bell. The hall doors open, and a giant looks down at you for a long moment, and stands aside. 'Hall, and hearth, and high seat,' he says, slowly, as to children. 'Not the pens. Not the cellars. Not the young ones' house.'".

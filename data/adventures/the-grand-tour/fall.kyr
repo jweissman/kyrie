@@ -17,8 +17,8 @@ Module sennet "The Grand Tour" {
   Query perrinHere() means following(perrin, party) or (perrinUp(party) and at(perrin, ?p) and at(party, ?p)).
 
   // ── Before Cloudgate, at the Lanterns ─────────────────────────────────────────────────────────────────────────────
-  Action accuse_lanterns(actor: group, site: place) "Say out loud, before all Cloudgate, that the Rector pushed Perrin Halyard off the Balustrade" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, promenade) and at(quance, site) and lanternNight() and knows(actor, quance_pushed) and rectorFree() and not accused(actor).
+  Action accuse_lanterns "Say out loud, before all Cloudgate, that the Rector pushed Perrin Halyard off the Balustrade" at promenade {
+    Requires at(quance, site) and lanternNight() and knows(actor, quance_pushed) and rectorFree() and not accused(actor).
     Grave "Said before all Cloudgate, it is said, and the Rector will know you know.".
     Time 1 minute.
     On success { Assert accused(actor). Assert heardOf(quance, quance_pushed). Increase talk(actor) by 2. }

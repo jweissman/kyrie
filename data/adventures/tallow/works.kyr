@@ -65,23 +65,23 @@ Module tallow "Tallow Deep" {
   Rule toll_lapses when tolerates(bend_watch, party) and tollPaidAt(bend_watch) > 0 and watch(clock) >= tollPaidAt(bend_watch) + 144 and not paid_by_joss(party) and not at(party, adit) {
     Retract tolerates(bend_watch, party). Set tollPaidAt(bend_watch) to 0. Assert lapsed(party).
   }
-  Action pay_toll(actor: group, site: place) "Pay the Tallymen six coin for the lantern's loan" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, adit) and at(bend_watch, adit) and able(bend_watch)
+  Action pay_toll "Pay the Tallymen six coin for the lantern's loan" at adit {
+    Requires at(bend_watch, adit) and able(bend_watch)
       and not tolerates(bend_watch, actor) and not lapsed(actor) and quantity(actor, gold) >= 6.
     Time 1.
     On success { Decrease quantity(actor, gold) by 6. Assert tolerates(bend_watch, actor). Set tollPaidAt(bend_watch) to watch(clock). }
     Result "The tall one counts the coins into a cap, nods, and steps back into the dark with the other two. 'The lantern's yours till you come out,' he says, 'and we'll not ask what for.'".
   }
-  Action pay_toll_again(actor: group, site: place) "Pay the Tallymen six coin again; the lantern's loan was yesterday's" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, adit) and at(bend_watch, adit) and able(bend_watch)
+  Action pay_toll_again "Pay the Tallymen six coin again; the lantern's loan was yesterday's" at adit {
+    Requires at(bend_watch, adit) and able(bend_watch)
       and not tolerates(bend_watch, actor) and lapsed(actor) and quantity(actor, gold) >= 6.
     Time 1.
     On success { Decrease quantity(actor, gold) by 6. Assert tolerates(bend_watch, actor). Set tollPaidAt(bend_watch) to watch(clock). Retract lapsed(actor). }
     Result "The tall one holds out the cap before you have your purse open. 'A day, the lantern,' he says. 'You were told.' He counts it, and the three of them step back into the dark.".
   }
   Relation lied(group).
-  Action lie_to_watch(actor: group, site: place) "Tell the Tallymen you are the assayer's surveyors" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, adit) and at(bend_watch, adit) and able(bend_watch)
+  Action lie_to_watch "Tell the Tallymen you are the assayer's surveyors" at adit {
+    Requires at(bend_watch, adit) and able(bend_watch)
       and not tolerates(bend_watch, actor) and not lied(actor).
     Time 1.
     Resolve check(actor, deception, dc_hard).
@@ -90,8 +90,8 @@ Module tallow "Tallow Deep" {
     Result "The tall one looks at the cleanest of you, and at Mistress Orpe's name on the lie, and lets the lantern swing. 'Mind the timbers,' he says.".
     Otherwise "The tall one hears all of it out. 'Orpe's never sent anyone,' he says, almost kindly. 'Six, or the way you came.'".
   }
-  Action tell_boy(actor: group, site: place) "Give Nib twopence for what he did not say" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, adit_mouth) and at(nib, adit_mouth) and quantity(actor, gold) >= 2.
+  Action tell_boy "Give Nib twopence for what he did not say" at adit_mouth {
+    Requires at(nib, adit_mouth) and quantity(actor, gold) >= 2.
     Time 1.
     On success { Decrease quantity(actor, gold) by 2. Assert knows(actor, stope_known). }
     Result "Nib takes the coins and looks at the sky. 'The bat chimney,' he says, to the sky. 'It goes up from the Rising. There's a hole in the side, going down, and it's all knees. Never said.'".
@@ -168,8 +168,8 @@ Module tallow "Tallow Deep" {
   Observe bore_damp2 at gear_hall as sound when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 "The ticking is lost under a rising roar from the Bore wall: the river is coming back.".
   Observe gallery_damp at quiet_gallery as sign when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 "The floor takes no sound, but it shivers underfoot, as a bridge does under a cart a long way off.".
   Observe dial_damp at dial_room when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 "The stars in the glass floor shiver, every one, and settle. Somewhere above, the river is on its way back down.".
-  Action wind_cap_ring(actor: group, site: place) "Turn the Cap's bronze ring to hold the river back another four hours" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_cap) and state(sluice, wound) and ringTurns(sluice) < 3 and quantity(actor, rations) >= 1.
+  Action wind_cap_ring "Turn the Cap's bronze ring to hold the river back another four hours" at the_cap {
+    Requires state(sluice, wound) and ringTurns(sluice) < 3 and quantity(actor, rations) >= 1.
     Time 6.
     On success { Set shutAt(sluice) to watch(clock). Increase ringTurns(sluice) by 1. Decrease quantity(actor, rations) by 1. }
     Result "The ring is a hand-wheel, once you take the weight on it; the Legion put it where a keeper of the weight could reach it without leaving the stair. It takes all of you an hour, and a day's food in sweat. Far above, the gate answers, grudging. You have bought four hours, and the ring is a little stiffer for it.".

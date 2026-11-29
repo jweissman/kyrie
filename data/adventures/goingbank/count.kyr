@@ -5,8 +5,8 @@ Module goingbank "The Going Bank" {
 
   Observe gb_coin_hint at loft when not gbCoinFound(party)
     "The newest knot-board has a loose peg at the bottom. Green bronze shines in the hole behind it.".
-  Action gb_find_coin(actor: group, site: place) "Pull the loose peg from the newest knot-board" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, loft) and not gbCoinFound(actor).
+  Action gb_find_coin "Pull the loose peg from the newest knot-board" at loft {
+    Requires not gbCoinFound(actor).
     Time 10 minutes.
     On success { Assert gbCoinFound(actor). Give count_coin to actor. }
     Result "A coin falls from the peg-hole. Its face shows a man holding a plaited rope. The first plaiters put it there after the bank moved a pace east and they had to weave the bridge longer.".
@@ -33,14 +33,14 @@ Module goingbank "The Going Bank" {
   Rule gb_osbel_confronts when at(gb_redhand, plait_west) and at(osbel, green) {
     Retract at(osbel, green). Assert at(osbel, plait_west).
   }
-  Action gb_hold_join(actor: group, site: place) "Hold the west stub against Redhand's riders" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plait_west) and able(gb_redhand) and not befell(redhand_broken).
+  Action gb_hold_join "Hold the west stub against Redhand's riders" at plait_west {
+    Requires able(gb_redhand) and not befell(redhand_broken).
     Time 1 minute.
     On success { Assert assails(gb_redhand, actor). Assert assails(gb_riders, actor). }
     Result "Redhand cuts the guide-rope. His riders come across the stub while the Plait still holds.".
   }
-  Action gb_search_cord(actor: group, site: place) "Search the plaiters' loft for Sabra's oldest gap-cord" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, loft) and not knows(actor, gb_cord_known).
+  Action gb_search_cord "Search the plaiters' loft for Sabra's oldest gap-cord" at loft {
+    Requires not knows(actor, gb_cord_known).
     Time 15 minutes.
     On success { Assert knows(actor, gb_cord_known). Assert gbEvidence(actor). }
     Result "Behind the oldest knot-board is Sabra's first cord. Its knots show that the Gape moved before the riders arrived; the east bank has been going for generations.".
@@ -49,8 +49,8 @@ Module goingbank "The Going Bank" {
     Says "Osbel takes the cord to the green, then looks across at the riders. 'This is our trouble,' he says. 'Not a road for your war.' Both villages turn to face Redhand. The riders leave the grass bridge standing.".
     On discuss { Assert befell(redhand_broken). Retract at(gb_redhand, plait_west). Retract at(gb_riders, plait_west). }
   }
-  Action gb_buy_redhand(actor: group, site: place) "Pay Redhand to leave the Plait standing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plait_west) and able(gb_redhand) and quantity(actor, gold) >= 15 and not befell(redhand_broken).
+  Action gb_buy_redhand "Pay Redhand to leave the Plait standing" at plait_west {
+    Requires able(gb_redhand) and quantity(actor, gold) >= 15 and not befell(redhand_broken).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 15. Assert befell(redhand_broken). Retract at(gb_redhand, plait_west). Retract at(gb_riders, plait_west). }
     Result "Redhand takes the money. He tells his riders to leave the rope alone and walks east without looking at the gap.".
@@ -59,8 +59,8 @@ Module goingbank "The Going Bank" {
     says "The riders leave their bows in the grass. Redhand crosses the Plait alone and does not cut it behind him." {
     Assert befell(redhand_broken).
   }
-  Action gb_serve_redhand(actor: group, site: place) "Give Redhand the Plait and the way into Ketter" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plait_west) and able(gb_redhand) and befell(company_sworn_ash) and not befell(redhand_served).
+  Action gb_serve_redhand "Give Redhand the Plait and the way into Ketter" at plait_west {
+    Requires able(gb_redhand) and befell(company_sworn_ash) and not befell(redhand_served).
     Time 5 minutes.
     On success { Assert befell(redhand_served). Retract at(gb_redhand, plait_west). Retract at(gb_riders, plait_west). Increase quantity(actor, gold) by 10. }
     Result "Redhand gives you ten gold. His riders cross the Plait and cut its west rope behind them.".

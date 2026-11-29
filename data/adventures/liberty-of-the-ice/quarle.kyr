@@ -33,8 +33,8 @@ Module pellam "The Liberty of the Ice" {
   Observe exchange_scene at exchange_floor when not visitedBefore(exchange_floor) "The Wool Exchange: a hall of pillars and a floor marked out in chalk, and on the floor forty factors in fur collars buying and selling, very loudly, fleece that is still on sheep they have never seen, for delivery at a shearing that has not come, at a price that will be decided by a thaw nobody can name. Slates on the wall chalk the price of Swale grey, Fell white and the Perpetual Frost Company, which is rising.".
   Observe exchange_again at exchange_floor when visitedBefore(exchange_floor) "The Wool Exchange: fur collars, chalk, the slates. The Perpetual Frost Company is still rising.".
   Observe exchange_crashed at exchange_floor when frostCrashed(lisk) "On the slates of the Exchange the Perpetual Frost Company has been rubbed out and chalked in again lower four times, and then rubbed out. Factors stand about in groups not looking at each other.".
-  Action expose_frost(actor: group, site: place) "Explain to the Exchange, before Mr. Quarle, why a tub on the ice is not a river" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, exchange_floor) and at(quarle, exchange_floor) and knows(actor, quarle_needs) and not frostCrashed(lisk) and not exposeTried(actor).
+  Action expose_frost "Explain to the Exchange, before Mr. Quarle, why a tub on the ice is not a river" at exchange_floor {
+    Requires at(quarle, exchange_floor) and knows(actor, quarle_needs) and not frostCrashed(lisk) and not exposeTried(actor).
     Time 2.
     Resolve check(actor, lore, dc_fair).
     On success { Assert frostCrashed(lisk). Assert exposeTried(actor). Assert harkerShort(harker). }

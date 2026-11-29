@@ -63,14 +63,14 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // Ways past the tyrant: leave the plain at evening; the ridge; the three-horn ring; the plate-back ring; the
   // lantern-necks' legs; meat; a fight (genuinely dangerous: level six, five dice a bite).
-  Action shelter_plates(actor: group, site: place) "Settle among the sleeping plate-backs and keep your voices down" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plain_south) and hour(clock) >= 17 and at(plate_backs, plain_south).
+  Action shelter_plates "Settle among the sleeping plate-backs and keep your voices down" at plain_south {
+    Requires hour(clock) >= 17 and at(plate_backs, plain_south).
     Time 0.
     On success { Assert tolerates(tyrant, actor). }
     Result "The plate-backs have gone down in a ring at dusk, plates out, tails to the middle, the young inside. You sit among their armour with six tons of bone on either side. Something comes along the plain's edge in the dusk, stops, considers the ring, and goes on. It does not like to bite what it has to open.".
   }
-  Action shelter_lanterns(actor: group, site: place) "Walk in among the legs of the sleeping lantern-necks" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plain_south) and hour(clock) >= 17 and at(lantern_necks, plain_south).
+  Action shelter_lanterns "Walk in among the legs of the sleeping lantern-necks" at plain_south {
+    Requires hour(clock) >= 17 and at(lantern_necks, plain_south).
     Time 0.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert tolerates(tyrant, actor). }
@@ -85,14 +85,14 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // Ways past the hook-claws.
-  Action fire_hooks(actor: group, site: place) "Hold a torch up in the mouth of the hollow" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hook_den) and at(hook_claws, hook_den) and able(hook_claws) and capable(actor, flame) and not tolerates(hook_claws, actor).
+  Action fire_hooks "Hold a torch up in the mouth of the hollow" at hook_den {
+    Requires at(hook_claws, hook_den) and able(hook_claws) and capable(actor, flame) and not tolerates(hook_claws, actor).
     Time 0.
     On success { Retract at(hook_claws, hook_den). Assert at(hook_claws, kingsfoil_hollow). Assert tolerates(hook_claws, actor). }
     Result "They do not like it. One by one the barred heads lower, and the pack goes out of the hollow by the dry stream-bed like water running out of a basin, clicking, its tails out straight. The bare earth where it lay is yours, and you know, quite clearly, that you have made an enemy of the hollow.".
   }
-  Action sit_with_hooks(actor: group, site: place) "Ask Mumchance to sit down alone in the middle of the hollow" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hook_den) and mumchanceAboard(wapshotts) and (mumYes(wapshotts) or mumMatters(wapshotts)) and at(hook_claws, hook_den) and not tolerates(hook_claws, actor).
+  Action sit_with_hooks "Ask Mumchance to sit down alone in the middle of the hollow" at hook_den {
+    Requires mumchanceAboard(wapshotts) and (mumYes(wapshotts) or mumMatters(wapshotts)) and at(hook_claws, hook_den) and not tolerates(hook_claws, actor).
     Time 0.
     On success { Assert tolerates(hook_claws, actor). }
     Result "Mumchance walks into the hollow with his hands open and sits down in the middle of the bare earth. The pack looks at him for a long time. One, then another, lowers its head to the earth. At the end of an hour the youngest has gone to sleep against his boot, and the rest have forgotten there was anyone to guard against.".
@@ -106,30 +106,30 @@ Module circus "Wapshott's Peregrine Circus" {
   Observe hatchling_clings at hook_den when colonelNamed(wapshotts) and not namedLetGo(wapshotts) and youngAshore(party) and not hookTolerates(party) "One hatchling has attached itself to the Colonel's boot, and every time the Colonel moves, it moves with the boot. The pack watches this with a patience that is almost courteous.".
 
   // Ways past the three-horn herd.
-  Action lay_bamboo(actor: group, site: place) "Lay a bundle of bamboo shoots before the cow and back away" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plain_mid) and at(three_horns, plain_mid) and holding(actor, bamboo_gathered) and not tolerates(three_horns, actor).
+  Action lay_bamboo "Lay a bundle of bamboo shoots before the cow and back away" at plain_mid {
+    Requires at(three_horns, plain_mid) and holding(actor, bamboo_gathered) and not tolerates(three_horns, actor).
     Time 0.
     On success { Spend bamboo_gathered from actor. Assert tolerates(three_horns, actor). }
     Result "The cow looks at the shoots, and at you, and at the calf. She takes a step, and a mouthful, and another. The herd's frill goes down, one plate at a time, like a house closing its shutters. You are, for the length of a meal, a traveller who brings bamboo.".
   }
-  Action walk_the_herd(actor: group, site: place) "Cross the herd-trail at the herd's own pace, never looking at the calf" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plain_mid) and at(three_horns, plain_mid) and not tolerates(three_horns, actor).
+  Action walk_the_herd "Cross the herd-trail at the herd's own pace, never looking at the calf" at plain_mid {
+    Requires at(three_horns, plain_mid) and not tolerates(three_horns, actor).
     Time 0.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert tolerates(three_horns, actor). }
     Result "You walk as they graze: three steps, a stop, three steps, a stop. You do not look at the calf. The cow's head follows you across the clay like a weathervane, and lets you go.".
     Otherwise "The cow has an exact idea of how far away you are, and it is not as far as you thought.".
   }
-  Action sit_with_herd(actor: group, site: place) "Ask Mumchance to sit by the calf" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plain_mid) and at(three_horns, plain_mid) and mumchanceAboard(wapshotts) and (mumNo(wapshotts) or mumMatters(wapshotts)) and not tolerates(three_horns, actor).
+  Action sit_with_herd "Ask Mumchance to sit by the calf" at plain_mid {
+    Requires at(three_horns, plain_mid) and mumchanceAboard(wapshotts) and (mumNo(wapshotts) or mumMatters(wapshotts)) and not tolerates(three_horns, actor).
     Time 0.
     On success { Assert tolerates(three_horns, actor). }
     Result "He sits down on the clay by the calf's flank with his white-gloved hands in his lap. The cow looks at him, and her breath goes in and out, three times, and she lowers her head and goes on tearing at the ferns. Mumchance does not move for an hour.".
   }
 
   // Ways past Captain Harrow: parley, purchase, the cage, the nets, the Society's writ, or a fight with four men.
-  Action rot_nets(actor: group, site: place) "Cut through the net-lines and the drying-poles while the men are at their mugs" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, harrow_camp) and not netsRotted(party) and not harrowBeaten(party).
+  Action rot_nets "Cut through the net-lines and the drying-poles while the men are at their mugs" at harrow_camp {
+    Requires not netsRotted(party) and not harrowBeaten(party).
     Time 0.
     Resolve check(actor, trapwork, dc_hard).
     On success { Assert netsRotted(party). Assert harrowBeaten(party). Retract at(harrow_men, harrow_camp). }
@@ -160,8 +160,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Milestone m_colony "saw the colony launch" worth 150 when knows(party, colony_known).
   Milestone m_founded "read the founding roll of the Preserve" worth 150 when knows(party, founded_known).
 
-  Action slip_channels(actor: group, site: place) "Wade the channels in the wake of the skimmers when they go back in" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, harrow_camp) and knows(actor, channels_warn) and hour(clock) >= 15 and at(delta_croc, channels) and not tolerates(delta_croc, actor).
+  Action slip_channels "Wade the channels in the wake of the skimmers when they go back in" at harrow_camp {
+    Requires knows(actor, channels_warn) and hour(clock) >= 15 and at(delta_croc, channels) and not tolerates(delta_croc, actor).
     Time 0.
     On success { Assert tolerates(delta_croc, actor). }
     Result "The skimmers go back into the water in a body, one after another, at the hour the old crocodile goes up the bank to sleep. You go in behind them. Nothing in the black water looks at you.".

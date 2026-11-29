@@ -186,9 +186,9 @@ Module tessary "What Tessary Owes" {
   Rule riot_gathers when night(ossel) == 12 and hour(clock) == 20 and not fiskTurned(fisk) and not riotGathering(ossel) and not voted(ossel) and at(fisk, ?p) {
     Assert riotGathering(ossel). Retract at(fisk, ?p). Assert at(fisk, scriveners_row). }
   Observe riot_scene at scriveners_row when riotGathering(ossel) and not riotHappened(ossel) and not riotCalmed(ossel) "The Row is full of soldiers. Two hundred of them, more, in red coats, with torches, and more coming up from the Withies. Fisk is on a scrivener's desk shouting about the Board. The crowd is not quite a mob yet. It is waiting for something to make it one.".
-  Action calm_riot(actor: group, site: place) "Get up on a desk beside Fisk and talk the Muster down" {
+  Action calm_riot "Get up on a desk beside Fisk and talk the Muster down" at scriveners_row {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, scriveners_row) and riotGathering(ossel)
+    Requires riotGathering(ossel)
       and not riotHappened(ossel) and not riotCalmed(ossel) and not triedCalming(actor).
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert riotCalmed(ossel). }
@@ -197,9 +197,9 @@ Module tessary "What Tessary Owes" {
     Otherwise "You get up on the desk and they shout you off it.".
   }
   Relation triedCalming(group).
-  Action durrance_stands_down(actor: group, site: place) "Ask Durrance to stand the Muster down" {
+  Action durrance_stands_down "Ask Durrance to stand the Muster down" at scriveners_row {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, scriveners_row) and riotGathering(ossel)
+    Requires riotGathering(ossel)
       and not riotHappened(ossel) and not riotCalmed(ossel) and travelsWith(durrance, actor) and not serves(durrance, sault).
     On success { Assert riotCalmed(ossel). }
     Result "Durrance does not get up on anything. She walks into the middle of the Row and says, not very loudly, 'Third Company. Fall in.' And they do, the ones who were Third, from all over the crowd, and the ones who were not stop to watch. She looks at them for a long time. 'Go home,' she says. 'The Board sits tomorrow. Let them do their own dirty work.' And they go.".

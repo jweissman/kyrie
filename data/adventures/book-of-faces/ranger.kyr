@@ -20,9 +20,9 @@ Module ombra "The Book of Faces" {
   Discovery rg_sign_soot "Under the Chapel's porch, at a small child's hand-height on the dry stone, there is a soot-smudge of a lamp-boy's palm, and a snipped wick-end. He went out by the Candle bridge, at dawn, bare-faced and running.".
   Discovery rg_sign_grating "At the cistern steps' grating, the bars are polished at a boy's reach, and a line of crumbs is laid along the lip of it, every day, in a row: someone feeds the pigeons, patiently, and does not come up.".
   Discovery rg_sign_runs "In the oil-cistern the rats' runs on the pillars' ledge all lead to one place: a low crawl on the east side, where something is fed, regularly, by someone who does not mean to be seen.".
-  Action rg_read_porch(actor: group, site: place) "Read the Chapel steps and the porch's undersides for what the rain has not washed" {
+  Action rg_read_porch "Read the Chapel steps and the porch's undersides for what the rain has not washed" at chapel_steps {
     Description "A track in this city lasts the length of a shower. A habit lasts as long as the boy.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapel_steps) and not knows(actor, rg_sign_soot) and not rg_blind_porch(actor).
+    Requires not knows(actor, rg_sign_soot) and not rg_blind_porch(actor).
     Resolve check(actor, woodcraft, dc_fair).
     Time 6.
     On success { Assert knows(actor, rg_sign_soot). Assert arcBegun(actor, hand_heron). }
@@ -32,9 +32,9 @@ Module ombra "The Book of Faces" {
   }
   Relation rg_blind_porch(group). Measure rg_porch_end(group).
   Rule rg_porch_clears when rg_blind_porch(party) and watch(clock) >= rg_porch_end(party) { Retract rg_blind_porch(party). }
-  Action rg_read_grating(actor: group, site: place) "Read the grating at the cistern steps, where the pigeons gather" {
+  Action rg_read_grating "Read the grating at the cistern steps, where the pigeons gather" at cistern_steps {
     Description "A pigeon is a good witness: it goes where it is fed, and tells nobody.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cistern_steps) and not knows(actor, rg_sign_grating) and not rg_blind_grating(actor).
+    Requires not knows(actor, rg_sign_grating) and not rg_blind_grating(actor).
     Resolve check(actor, woodcraft, dc_fair).
     Time 6.
     On success { Assert knows(actor, rg_sign_grating). Assert arcBegun(actor, hand_heron). }
@@ -44,9 +44,9 @@ Module ombra "The Book of Faces" {
   }
   Relation rg_blind_grating(group). Measure rg_grating_end(group).
   Rule rg_grating_clears when rg_blind_grating(party) and watch(clock) >= rg_grating_end(party) { Retract rg_blind_grating(party). }
-  Action rg_read_runs(actor: group, site: place) "Read the rats' runs on the oil-cistern's ledge" {
+  Action rg_read_runs "Read the rats' runs on the oil-cistern's ledge" at cistern_hall {
     Description "Rats go where the food is, and the food is where the boys are.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cistern_hall) and not knows(actor, rg_sign_runs) and not benighted(actor) and not rg_blind_runs(actor).
+    Requires not knows(actor, rg_sign_runs) and not benighted(actor) and not rg_blind_runs(actor).
     Resolve check(actor, woodcraft, dc_fair).
     Time 6.
     On success { Assert knows(actor, rg_sign_runs). Assert arcBegun(actor, hand_heron). }
@@ -58,9 +58,9 @@ Module ombra "The Book of Faces" {
   Rule rg_runs_clears when rg_blind_runs(party) and watch(clock) >= rg_runs_end(party) { Retract rg_blind_runs(party). }
   // The last reading is a method and not a skill: the company that has read all three walks into the den downwind and
   // still, and the sacking opens. There is no check, and so no way to frighten them.
-  Action rg_come_in_still(actor: group, site: place) "Go in to the den downwind and still, as the three signs say" {
+  Action rg_come_in_still "Go in to the den downwind and still, as the three signs say" at lamp_boys_den {
     Description "You have read the Chapel's porch, the grating and the rats' lane: you know what he does with his hands, and how long he waits. It is the only approach that cannot go wrong.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_boys_den) and knows(actor, rg_sign_soot) and knows(actor, rg_sign_grating) and knows(actor, rg_sign_runs) and not knows(actor, ci_boys_found).
+    Requires knows(actor, rg_sign_soot) and knows(actor, rg_sign_grating) and knows(actor, rg_sign_runs) and not knows(actor, ci_boys_found).
     Time 6.
     On success { Assert knows(actor, ci_boys_found). Increase ci_trust(pip) by 1. }
     Result "You come in as the signs say: with the draught in your face, your hands where they can be seen, your pace the pace of the dripping. You do not look at the sacking. You sit down with your back to a pillar, at the distance a child's courtesy requires, and take out nothing at all. After a while the sacking moves a hand's breadth, and a face looks out at you that has been looking, you think, for some time. 'You read us,' says the smallest, not as an accusation. 'You read it off the *wall*.'".
@@ -146,16 +146,16 @@ Module ombra "The Book of Faces" {
     says "The old bird stands in the pool like a sheet drawn off a face, and it comes to you, quite quietly, what a crowd would take her for." { Assert handReady(party, hand_heron). }
   Rule rg_ready_pip when ci_asked(party) and ci_candle(party) and ci_told_warden(party) and ci_trust(pip) >= 3 and not handReady(party, hand_heron)
     says "It comes to you that what a nine-year-old has told you, in the dark of the den, is a sentence that could be said in a hall, aloud, to everyone, by him, if he were asked." { Assert handReady(party, hand_heron). }
-  Action rg_carry_heron(actor: group, site: place) "Ask the old heron to come, in Withy's basket, to the city, on the ninth day" {
+  Action rg_carry_heron "Ask the old heron to come, in Withy's basket, to the city, on the ninth day" at heron_pool {
     Description "She will not be hurried; she will sit in a basket on your knee, with her eye on the Drip, and she will be a long way from her water for a night.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, heron_pool) and at(heron, site) and state(heron, hr_standing) and not rg_feather_taken(actor) and not rg_heron_carried(actor) and drawingDay() and hr_decided(actor).
+    Requires at(heron, site) and state(heron, hr_standing) and not rg_feather_taken(actor) and not rg_heron_carried(actor) and drawingDay() and hr_decided(actor).
     Time 6.
     On success { Assert rg_heron_carried(actor). Assert following(heron, actor). }
     Result "Mistress Withy brings the basket, a long one, of plaited reed, with a lid like a hat, and puts it in the shallows. The old heron looks at it, and at you, and at the reeds. Then she steps over its rim, with a dignity such as is not often spared a basket, and folds in, a long white fold of neck and leg, with her eye turned up at you through the weave. 'Bring her back,' says Withy. 'At the Ninth Bell on the tenth, if the book's still open, and the day after if it isn't.'".
   }
-  Action rg_release_heron(actor: group, site: place) "Loose the old heron from her basket in the Urn Hall's light-well" {
+  Action rg_release_heron "Loose the old heron from her basket in the Urn Hall's light-well" at urn_hall {
     Description "A shaft of grey light comes down the Hall's well from the Chapel's roof. A white bird going up it, in the lamplight, in front of the whole city, will be taken for something.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and rg_heron_carried(actor) and following(heron, actor) and not rg_heron_flown(actor).
+    Requires drawingNight() and rg_heron_carried(actor) and following(heron, actor) and not rg_heron_flown(actor).
     Time 2 minutes.
     On success { Assert rg_heron_flown(actor). Assert handPlayed(actor, hand_heron). Assert arcDone(actor, hand_heron). Retract following(heron, actor). Set handWay(hand_heron) to 1. }
     Result "You take the lid off the basket in the light of the Hall's well, in front of the nineteen Offices and the whole of the Ninth Bell's crowd, and the old heron stands up. She looks at them. She looks, for rather a long time, at the Urn. Then she opens her wings, which are a great deal larger than anyone had been told, and goes up the shaft, slowly, white as a sheet drawn off a face, into the dark of the Chapel roof, and out. Nobody speaks. Somebody, in the gallery, says *her*; and it goes round the Hall like a breath, as a name goes round a room that is not allowed to say it, and nobody is Named.".
@@ -169,9 +169,9 @@ Module ombra "The Book of Faces" {
     On success { Assert rg_pip_asked(actor). Assert following(pip, actor). }
     Result "He thinks about it, with the whole of his face, for a long time. Nell does not say a word, which costs her. 'Will they say my name?' he asks. 'No.' 'Will I be Faced?' 'Not by me.' A pause. 'And I'll not have to say hers.' 'No.' Pip looks at his candle. 'Then I'll say it,' he says. 'That the man with the keys said it. That it was said, and I heard. I'll say it to everyone.' His hand finds your coat. 'You'll stand by me?'".
   }
-  Action rg_pip_speaks(actor: group, site: place) "Stand beside Pip while he says what he heard" {
+  Action rg_pip_speaks "Stand beside Pip while he says what he heard" at urn_hall {
     Speaker pip.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and following(pip, actor) and rg_pip_asked(actor) and not rg_pip_spoke(actor).
+    Requires drawingNight() and following(pip, actor) and rg_pip_asked(actor) and not rg_pip_spoke(actor).
     Time 6.
     On success { Assert rg_pip_spoke(actor). Assert handPlayed(actor, hand_heron). Assert arcDone(actor, hand_heron). Retract following(pip, actor). Assert at(pip, urn_hall). Set handWay(hand_heron) to 2. }
     Result "There is a stir in the Hall as the boy steps up, because nobody has told it that anyone would. He is very small in the lamp-light, in his cut-down Owl, with a whole candle in his fist. He does not take the mask off. He says, to the gallery, in a clear high voice that does not shake until the end, that he was under the lamp-table, and he saw her bare, and it was not a terrible thing; and that a man in a green coat with the Warden's keys came, that night, and said her name aloud, twice, in the Chapel, and that is all. He sits down on the step with the candle. Behind you the Warden's seat has gone very quiet. The Hall, which cannot say what it has heard, has heard it.".

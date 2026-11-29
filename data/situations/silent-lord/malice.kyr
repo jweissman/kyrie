@@ -121,21 +121,21 @@ Module silent_lord "The silent lord" {
   Observe cup_smell at hall as sign noticed by rites when cup_set(house) and not cup_done(house) "Almonds, and under them a cold green bitterness, as the physic-garden smells in spring. The chaplain's herb, in a dose that was not meant for a headache: monkshood, in the wine." teaches cup_poisoned.
   Observe cup_cook at hall as sign when cup_set(house) and not cup_done(house) and not cross(cook) "The cook has put her head out of the screens passage, and is looking at the cup, and at you, and shaking it, very slightly, from side to side.".
   Discovery cup_poisoned "The cup set before you at supper is monkshood in wine, and someone in the keep wished you to drink it.".
-  Action drink_cup(actor: group, site: place) "Drink the wine from the cup you were given" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall) and cup_set(house) and not cup_done(house).
+  Action drink_cup "Drink the wine from the cup you were given" at hall {
+    Requires cup_set(house) and not cup_done(house).
     Time 2 minutes.
     On success { Assert strikes(bitter_cup, actor). Assert cup_done(house). }
     Result "It is a good wine, and the second mouthful is wrong. Your tongue goes numb and a cold wire runs up the inside of your arm.".
   }
-  Action pour_cup(actor: group, site: place) "Pour the cup out where nobody will drink it, and say nothing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall) and cup_set(house) and not cup_done(house).
+  Action pour_cup "Pour the cup out where nobody will drink it, and say nothing" at hall {
+    Requires cup_set(house) and not cup_done(house).
     Time 1 minute.
     On success { Assert cup_done(house). }
     Result "You tip it into the rushes with your elbow against your side, and set the empty cup down. Across the hall a scullion watches it empty, and looks at the ceiling, and does not seem to feel better.".
   }
-  Action trace_cup(actor: group, site: place) "Follow the scullion back to the screens passage, and ask who poured the cup" {
+  Action trace_cup "Follow the scullion back to the screens passage, and ask who poured the cup" at hall {
     Description "A frightened boy knows who gave him his orders; he may say it to somebody who does not look dangerous.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall) and cup_set(house) and not cup_traced(house) and not unmasked(house).
+    Requires cup_set(house) and not cup_traced(house) and not unmasked(house).
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert cup_traced(house). Assert cup_done(house). Assert knows(actor, cup_poisoned). }
@@ -157,9 +157,9 @@ Module silent_lord "The silent lord" {
     says "{?m} spends a long minute looking at the wicket, and not at the porter. 'The bar is lifted from inside with a wire,' {?m} says, very low. 'That plate, there. A hand through the grating and a bent nail. Whoever hung it was thinking of a drunk lord coming home, not a thief.' A sniff. 'And the night sentries change at the dead watch and leave the brazier to go to the gatehouse. It is the loosest-run house I have ever seen, for a house so afraid.'" teaches wire_seen {
   }
   Discovery wire_seen "The gate's wicket is barred by a wire that a hand through the grating can lift; the household keeps its door, and not its habit.".
-  Action lift_the_wire(actor: group, site: place, m: member) "Have {m} lift the wicket's bar with a bent nail, in the dark" {
+  Action lift_the_wire(actor: group, site: place, m: member) "Have {m} lift the wicket's bar with a bent nail, in the dark" at outside {
     Description "Not a bribe, not a bell, not a word to the porter: a thing done to a lock by someone who has done it before.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, outside) and (hour(clock) >= 21 or hour(clock) < 6) and not night_open(house) and not hunted(house)
+    Requires (hour(clock) >= 21 or hour(clock) < 6) and not night_open(house) and not hunted(house)
       and memberOf(m, actor) and hasCalling(m, calling_thief) and awake(m) and knows(actor, wire_seen).
     Time 3 minutes.
     Resolve check(actor, stealth, dc_easy).
@@ -172,9 +172,9 @@ Module silent_lord "The silent lord" {
     says "{?m} stands a while at the altar-rail with a hand on the stone. 'They are not lying,' {?m} says. 'Not as the herald means it. Look: the castellan swore on her sword to hold the keep for the lord and his heirs, and the men swore to the lord living, and neither oath has an end that does not begin with a burial.' A breath. 'To say he is dead is to say they are free of him. That is what they are afraid of. They would rather be bound than be asked who for.' {?m} turns. 'There is an office for it. It lets a household set down an oath without breaking it.'" teaches oath_known {
   }
   Discovery oath_known "The household's silence is an oath kept: bound to the lord living, they cannot say him dead, and the office of release would let them set the oath down unbroken.".
-  Action loose_the_oath(actor: group, site: place, m: member) "Have {m} say the office of release with the chaplain, for the household's oath to the lord" {
+  Action loose_the_oath(actor: group, site: place, m: member) "Have {m} say the office of release with the chaplain, for the household's oath to the lord" at chapel {
     Description "It takes an hour, and a household that is ready to hear it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapel) and at(chaplain, chapel) and befriended(chaplain, actor)
+    Requires at(chaplain, chapel) and befriended(chaplain, actor)
       and memberOf(m, actor) and hasCalling(m, calling_cleric) and awake(m) and knows(actor, oath_known) and not oath_loosed(house) and not reckoned(house).
     Time 6.
     On success { Assert oath_loosed(house). Assert castellan_ready(house). }

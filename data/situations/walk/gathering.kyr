@@ -65,16 +65,16 @@ Module walk "The Walk of the Milestones" {
   Observe riders_sign_b at green_b as sign noticed by woodcraft when flashpoint(f_b) and day(clock) >= 7 and day(clock) < 11 "In the dust beyond the last house: hoofmarks, heavy-shod, eight horses or nine, in from the north at night. They did not come into the town; they went round it by the common, and two of them waited at the old milestone, and one dismounted and stood a long time looking at the camp's ground. A troop, and not a market-party." teaches riders_known.
   Observe riders_horse_b at green_b as sign when flashpoint(f_b) and day(clock) >= 9 and hour(clock) >= 12 and at(riders, green_b) "A string of dark horses stands on the common, hobbled, with dark leather over the saddle-bows, and a sergeant sitting his own as though it were a chair. Nobody here is looking at them, with the intensity of people who are not looking at them." teaches riders_known.
   Observe drove_b at green_b as sign noticed by woodcraft when flashpoint(f_b) and day(clock) >= 7 and day(clock) < 11 "A drove-way runs off the back of the town and round the hill, wide enough for sheep and a cart, and dry. It comes out on the high ground above the town a quarter-mile from the Station, where there is a spring and a wind-break of old oaks. A camp there could be seen from the Station and could not be got at in the dark.".
-  Action drove_way_b(actor: group, site: place) "Lead the Walkers by the drove-way to the high ground, and camp them there" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp_b) and flashpoint(f_b) and capable(actor, woodcraft) and knows(actor, riders_known) and day(clock) == 9 and not round_led(walk) and not raid_done(walk).
+  Action drove_way_b "Lead the Walkers by the drove-way to the high ground, and camp them there" at camp_b {
+    Requires flashpoint(f_b) and capable(actor, woodcraft) and knows(actor, riders_known) and day(clock) == 9 and not round_led(walk) and not raid_done(walk).
     Time 120 minutes.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert round_led(walk). Assert raid_off(walk). }
     Result "It takes two hours and the Mile-Keeper's agreement, which is the harder of the two. By the time the sun is behind the hill the host is on the high ground with its fires lit behind the oaks, and the camp below is an empty square of trodden grass with a wheel with a wing on the gatepost. In the night, from above, you watch eleven torches go into the empty camp, and stay there, and come out again, slowly.".
     Otherwise "The drove-way is longer than it looked and the walkers are tired. Half of them are on it, and the rest are in the camp, and you have succeeded in making a division where there was none.".
   }
-  Action bar_gate_hint_b(actor: group, site: place) "Show the walkers how to drop the camp gate's bar, and hold it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp_b) and flashpoint(f_b) and knows(actor, riders_known) and state(gate_bar_b, open) and day(clock) >= 9.
+  Action bar_gate_hint_b "Show the walkers how to drop the camp gate's bar, and hold it" at camp_b {
+    Requires flashpoint(f_b) and knows(actor, riders_known) and state(gate_bar_b, open) and day(clock) >= 9.
     Time 15 minutes.
     On success { Assert state(gate_bar_b, dropped). }
     Result "A pole of ash, two men, a notch in each post: the bar goes down and the gate is a wall. Nobody says what it is for, and everyone knows.".
@@ -98,16 +98,16 @@ Module walk "The Walk of the Milestones" {
   Observe riders_sign_c at green_c as sign noticed by woodcraft when flashpoint(f_c) and day(clock) >= 7 and day(clock) < 11 "In the dust beyond the last house: hoofmarks, heavy-shod, eight horses or nine, in from the north at night. They did not come into the town; they went round it by the common, and two of them waited at the old milestone, and one dismounted and stood a long time looking at the camp's ground. A troop, and not a market-party." teaches riders_known.
   Observe riders_horse_c at green_c as sign when flashpoint(f_c) and day(clock) >= 9 and hour(clock) >= 12 and at(riders, green_c) "A string of dark horses stands on the common, hobbled, with dark leather over the saddle-bows, and a sergeant sitting his own as though it were a chair. Nobody here is looking at them, with the intensity of people who are not looking at them." teaches riders_known.
   Observe drove_c at green_c as sign noticed by woodcraft when flashpoint(f_c) and day(clock) >= 7 and day(clock) < 11 "A drove-way runs off the back of the town and round the hill, wide enough for sheep and a cart, and dry. It comes out on the high ground above the town a quarter-mile from the Station, where there is a spring and a wind-break of old oaks. A camp there could be seen from the Station and could not be got at in the dark.".
-  Action drove_way_c(actor: group, site: place) "Lead the Walkers by the drove-way to the high ground, and camp them there" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp_c) and flashpoint(f_c) and capable(actor, woodcraft) and knows(actor, riders_known) and day(clock) == 9 and not round_led(walk) and not raid_done(walk).
+  Action drove_way_c "Lead the Walkers by the drove-way to the high ground, and camp them there" at camp_c {
+    Requires flashpoint(f_c) and capable(actor, woodcraft) and knows(actor, riders_known) and day(clock) == 9 and not round_led(walk) and not raid_done(walk).
     Time 120 minutes.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert round_led(walk). Assert raid_off(walk). }
     Result "It takes two hours and the Mile-Keeper's agreement, which is the harder of the two. By the time the sun is behind the hill the host is on the high ground with its fires lit behind the oaks, and the camp below is an empty square of trodden grass with a wheel with a wing on the gatepost. In the night, from above, you watch eleven torches go into the empty camp, and stay there, and come out again, slowly.".
     Otherwise "The drove-way is longer than it looked and the walkers are tired. Half of them are on it, and the rest are in the camp, and you have succeeded in making a division where there was none.".
   }
-  Action bar_gate_hint_c(actor: group, site: place) "Show the walkers how to drop the camp gate's bar, and hold it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp_c) and flashpoint(f_c) and knows(actor, riders_known) and state(gate_bar_c, open) and day(clock) >= 9.
+  Action bar_gate_hint_c "Show the walkers how to drop the camp gate's bar, and hold it" at camp_c {
+    Requires flashpoint(f_c) and knows(actor, riders_known) and state(gate_bar_c, open) and day(clock) >= 9.
     Time 15 minutes.
     On success { Assert state(gate_bar_c, dropped). }
     Result "A pole of ash, two men, a notch in each post: the bar goes down and the gate is a wall. Nobody says what it is for, and everyone knows.".
@@ -131,16 +131,16 @@ Module walk "The Walk of the Milestones" {
   Observe riders_sign_d at green_d as sign noticed by woodcraft when flashpoint(f_d) and day(clock) >= 7 and day(clock) < 11 "In the dust beyond the last house: hoofmarks, heavy-shod, eight horses or nine, in from the north at night. They did not come into the town; they went round it by the common, and two of them waited at the old milestone, and one dismounted and stood a long time looking at the camp's ground. A troop, and not a market-party." teaches riders_known.
   Observe riders_horse_d at green_d as sign when flashpoint(f_d) and day(clock) >= 9 and hour(clock) >= 12 and at(riders, green_d) "A string of dark horses stands on the common, hobbled, with dark leather over the saddle-bows, and a sergeant sitting his own as though it were a chair. Nobody here is looking at them, with the intensity of people who are not looking at them." teaches riders_known.
   Observe drove_d at green_d as sign noticed by woodcraft when flashpoint(f_d) and day(clock) >= 7 and day(clock) < 11 "A drove-way runs off the back of the town and round the hill, wide enough for sheep and a cart, and dry. It comes out on the high ground above the town a quarter-mile from the Station, where there is a spring and a wind-break of old oaks. A camp there could be seen from the Station and could not be got at in the dark.".
-  Action drove_way_d(actor: group, site: place) "Lead the Walkers by the drove-way to the high ground, and camp them there" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp_d) and flashpoint(f_d) and capable(actor, woodcraft) and knows(actor, riders_known) and day(clock) == 9 and not round_led(walk) and not raid_done(walk).
+  Action drove_way_d "Lead the Walkers by the drove-way to the high ground, and camp them there" at camp_d {
+    Requires flashpoint(f_d) and capable(actor, woodcraft) and knows(actor, riders_known) and day(clock) == 9 and not round_led(walk) and not raid_done(walk).
     Time 120 minutes.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert round_led(walk). Assert raid_off(walk). }
     Result "It takes two hours and the Mile-Keeper's agreement, which is the harder of the two. By the time the sun is behind the hill the host is on the high ground with its fires lit behind the oaks, and the camp below is an empty square of trodden grass with a wheel with a wing on the gatepost. In the night, from above, you watch eleven torches go into the empty camp, and stay there, and come out again, slowly.".
     Otherwise "The drove-way is longer than it looked and the walkers are tired. Half of them are on it, and the rest are in the camp, and you have succeeded in making a division where there was none.".
   }
-  Action bar_gate_hint_d(actor: group, site: place) "Show the walkers how to drop the camp gate's bar, and hold it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp_d) and flashpoint(f_d) and knows(actor, riders_known) and state(gate_bar_d, open) and day(clock) >= 9.
+  Action bar_gate_hint_d "Show the walkers how to drop the camp gate's bar, and hold it" at camp_d {
+    Requires flashpoint(f_d) and knows(actor, riders_known) and state(gate_bar_d, open) and day(clock) >= 9.
     Time 15 minutes.
     On success { Assert state(gate_bar_d, dropped). }
     Result "A pole of ash, two men, a notch in each post: the bar goes down and the gate is a wall. Nobody says what it is for, and everyone knows.".

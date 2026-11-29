@@ -91,8 +91,8 @@ Module corrow "Let One Remember" {
   }
 
   // The Hawse's tally, under the slag, for anyone who can read link-script.
-  Action read_collar(actor: group, site: place) "Ask Teshen to read the tally under the Hawse's slag" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, collar) and travelsWith(teshen, actor)
+  Action read_collar "Ask Teshen to read the tally under the Hawse's slag" at collar {
+    Requires travelsWith(teshen, actor)
       and not knows(actor, collar_tally).
     Time 2.
     On success { Assert knows(actor, collar_tally). }

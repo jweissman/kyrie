@@ -63,9 +63,9 @@ Module pans "The cold pans" {
     Says "'The eel-men of Gatesend, that run the cut at night,' says Ianto. 'Ifan Rhys said a boat on it by day was a boat that saw things.' He looks down the river. 'But they say the sea-gate's shut again. Then the sea's off the cut, and she'll go down clean at the ebb, with nobody's boats on it to see.'".
   }
   // Poled down, the whole load comes to the pans; carried, two sacks and a day's walk.
-  Action pole_boat(actor: group, site: place) "Pole Ianto's fuel boat down the cut to {town}" {
+  Action pole_boat "Pole Ianto's fuel boat down the cut to {town}" at staithe {
     Speaker ianto. Time 1 hour.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, staithe) and knows(actor, boatman)
+    Requires knows(actor, boatman)
       and not fuelled(actor) and not spoiled(actor) and not carted(actor) and not afloat(actor)
       and not knows(actor, cut_clear).
     Resolve check(actor, brawn, dc_fair).
@@ -76,9 +76,9 @@ Module pans "The cold pans" {
   }
   // With the sea-gate shut the sea is off the cut, and the boat comes down it without grounding (the sheet's handoff
   // in from the gate: shut, the cut is passable; open, it grounds).
-  Action pole_shut(actor: group, site: place) "Pole Ianto's fuel boat down the cut to {town}" {
+  Action pole_shut "Pole Ianto's fuel boat down the cut to {town}" at staithe {
     Speaker ianto. Time 1 hour.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, staithe) and knows(actor, boatman)
+    Requires knows(actor, boatman)
       and not fuelled(actor) and not spoiled(actor) and not carted(actor) and not afloat(actor)
       and knows(actor, cut_clear).
     Result "With the sea-gate at Gatesend shut, the sea is off the cut, and at the ebb the water runs out of it clean and brown over the silt. The boat is heavy, but she does not ground once below the staithe, and she goes down with the ebb toward {town}. A man mending a trap on the bank at Gatesend will watch you all the way past.".
@@ -87,15 +87,15 @@ Module pans "The cold pans" {
   // Come down to the town with her, by the company's own journey: the boat at the quay, and the salter to be told.
   Rule boat_in when afloat(party) and within(party, town) says "Ianto's fuel boat noses into {town}'s quay, low in the water, and men come running from the salt-house." {
     Retract afloat(party). Assert carted(party). }
-  Action give_sacks(actor: group, site: place) "Give {trader} the charcoal" {
+  Action give_sacks "Give {trader} the charcoal" at shop {
     Speaker trader. Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, shop) and holding(actor, fuel_sack_kind) and not fuelled(party) and not spoiled(party).
+    Requires holding(actor, fuel_sack_kind) and not fuelled(party) and not spoiled(party).
     Result "{trader} has the sacks open before they are off your back, and the fires in the boiling-house going within the hour. 'Two days,' {trader} says, 'and the boat after, Ianto or no Ianto.' Eight coin on the boards. 'There's three a shift for you here, whenever you want it.'".
     On success { Spend fuel_sack_kind from actor. Assert fuelled(actor). Increase quantity(actor, gold) by 8. Assert knows(actor, work). Assert knows(actor, salt_whole). }
   }
-  Action boat_come(actor: group, site: place) "Tell {trader} the fuel boat is at the quay" {
+  Action boat_come "Tell {trader} the fuel boat is at the quay" at shop {
     Speaker trader. Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, shop) and carted(actor) and not fuelled(party) and not spoiled(party).
+    Requires carted(actor) and not fuelled(party) and not spoiled(party).
     Result "{trader} goes out onto the quay and stands looking at the heaped boat for a long moment. 'The whole load,' {trader} says. 'A month.' Fifteen coin on the boards, slowly. 'There's three a shift for you here, whenever you want it. And I'll remember it.'".
     On success { Assert fuelled(actor). Assert paid(actor). Increase quantity(actor, gold) by 15. Assert knows(actor, work). Assert knows(actor, salt_whole). }
   }
@@ -110,9 +110,9 @@ Module pans "The cold pans" {
     On discuss { Assert knows(actor, ffion_need). }
   }
   Rule rakers_off when not fuelled(party) and not spoiled(party) and watch(clock) >= 216 once says "Ffion Wyn has laid off her rakers. They stand on the quay in a knot, owed since the feast, watching the river for a boat." { }
-  Action share_load(actor: group, site: place) "Tell {trader} the fuel boat is at the quay, and that a third of it is Ffion's" {
+  Action share_load "Tell {trader} the fuel boat is at the quay, and that a third of it is Ffion's" at shop {
     Speaker trader. Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, shop) and carted(actor) and knows(actor, ffion_need) and not fuelled(party) and not spoiled(party).
+    Requires carted(actor) and knows(actor, ffion_need) and not fuelled(party) and not spoiled(party).
     Result "{trader} goes out onto the quay and looks at the heaped boat, and then along it at Ffion's cold chimney, and for a long moment says nothing. 'A third,' {trader} says. 'You're free with my fuel.' Ten coin on the boards, not fifteen, and no word of work after. By evening two chimneys are smoking over the salt-houses.".
     On success { Assert fuelled(actor). Assert paid(actor). Assert shared(actor). Increase quantity(actor, gold) by 10. Assert knows(actor, salt_shared). }
   }
@@ -127,9 +127,9 @@ Module pans "The cold pans" {
   Observe pans_whole at green when fuelled(party) and not shared(party) and knows(party, ffion_need) "Over the salt-houses {trader}'s chimneys are smoking. The pans beside them are cold, and nobody stands at Ffion's door.".
   // An ordinary livelihood: a shift at the pans, paid, once the fires are lit by one the salter will hire (not one who
   // gave a third of his fuel away).
-  Action shift(actor: group, site: place) "Work a shift at the pans for {trader}" {
+  Action shift "Work a shift at the pans for {trader}" at boiling {
     Time 8 hours.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, boiling) and fuelled(actor) and knows(actor, work) and not dark().
+    Requires fuelled(actor) and knows(actor, work) and not dark().
     Result "You rake salt until your shoulders burn and feed the hearths until your face does, and at the end of it {trader} counts three coin into your hand without a word.".
     On success { Increase quantity(actor, gold) by 3. Assert hired(actor). }
   }

@@ -45,33 +45,29 @@ Module tallow "Tallow Deep" {
     "The spill-wheel pulls to the right. Two turns with the current will open it; against the current it snaps back.".
   Observe lc_basin_progress at lc_basin when lcBasinTurns(party) == 1
     and not lcBasinOpened(party) and not lcBasinFlooded(party) "The wheel has turned once; one more turn will open the spill.".
-  Action lc_basin_turn_left(actor: group, site: place) "Turn the spill-wheel left" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_basin)
-      and lcBasinFloodStarted(actor) and not lcBasinOpened(actor) and not lcBasinFlooded(actor)
+  Action lc_basin_turn_left "Turn the spill-wheel left" at lc_basin {
+    Requires lcBasinFloodStarted(actor) and not lcBasinOpened(actor) and not lcBasinFlooded(actor)
       and watch(clock) < lcBasinFloodDue(actor) and lcBasinLeft(actor).
     Time 10 minutes.
     On success { Increase lcBasinTurns(actor) by 1. }
     Result "The wheel moves with the water.".
   }
-  Action lc_basin_turn_right(actor: group, site: place) "Turn the spill-wheel right" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_basin)
-      and lcBasinFloodStarted(actor) and not lcBasinOpened(actor) and not lcBasinFlooded(actor)
+  Action lc_basin_turn_right "Turn the spill-wheel right" at lc_basin {
+    Requires lcBasinFloodStarted(actor) and not lcBasinOpened(actor) and not lcBasinFlooded(actor)
       and watch(clock) < lcBasinFloodDue(actor) and not lcBasinLeft(actor).
     Time 10 minutes.
     On success { Increase lcBasinTurns(actor) by 1. }
     Result "The wheel moves with the water.".
   }
-  Action lc_basin_wrong_left(actor: group, site: place) "Turn the spill-wheel left" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_basin)
-      and lcBasinFloodStarted(actor) and not lcBasinOpened(actor) and not lcBasinFlooded(actor)
+  Action lc_basin_wrong_left "Turn the spill-wheel left" at lc_basin {
+    Requires lcBasinFloodStarted(actor) and not lcBasinOpened(actor) and not lcBasinFlooded(actor)
       and not lcBasinLeft(actor).
     Time 10 minutes.
     On success { Set lcBasinTurns(actor) to 0. Assert strikes(lc_basin_slip, actor). }
     Result "The wheel kicks back against your hands.".
   }
-  Action lc_basin_wrong_right(actor: group, site: place) "Turn the spill-wheel right" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_basin)
-      and lcBasinFloodStarted(actor) and not lcBasinOpened(actor) and not lcBasinFlooded(actor)
+  Action lc_basin_wrong_right "Turn the spill-wheel right" at lc_basin {
+    Requires lcBasinFloodStarted(actor) and not lcBasinOpened(actor) and not lcBasinFlooded(actor)
       and lcBasinLeft(actor).
     Time 10 minutes.
     On success { Set lcBasinTurns(actor) to 0. Assert strikes(lc_basin_slip, actor). }
@@ -94,9 +90,8 @@ Module tallow "Tallow Deep" {
     Says "'I studied the mere at Ammerlin,' Senn says. 'A pane showed this house, and I stepped through to see whether it was real. I could find no way back through that pane. If you mean to leave, I would like to come. There are people at home who should hear what this water does.'".
     On discuss { Assert willing(lc_basin_keeper, actor). }
   }
-  Action lc_senn_gate(actor: group, site: place) "Ask Senn to help lower the Calx Gate" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_house)
-      and travelsWith(lc_basin_keeper, actor) and joinedAs(?senn, lc_basin_keeper) and awake(?senn)
+  Action lc_senn_gate "Ask Senn to help lower the Calx Gate" at gate_house {
+    Requires travelsWith(lc_basin_keeper, actor) and joinedAs(?senn, lc_basin_keeper) and awake(?senn)
       and state(calx_gate, raised) and not lcSennGateWorking(actor)
       and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)).
     Time 30 minutes.

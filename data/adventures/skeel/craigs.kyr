@@ -85,8 +85,8 @@ Module skeel "Fair Weather" {
   Observe piran_fallen at ledges when piranFell(piran) and at(piran, ledges) "Piran Penhallow lies on the ledge against the rock with one leg out in front of him at an angle no leg should make. He fell from the face above, in the dark, and the ledge caught him. He is grey and sweating and very quiet. The gannets have drawn back from him.".
   Rule piran_found when piranFell(piran) and at(piran, ledges) and hour(clock) >= 6 and hour(clock) < 21 and not piranCarried(piran) and dayN(reach) >= 3 { Assert piranCarried(piran). Retract at(piran, ledges). Assert at(piran, clifftop). }
   Relation piranCarried(group).
-  Action carry_piran(actor: group, site: place) "Get Piran up the fixed rope to the camp" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ledges) and at(piran, ledges) and piranFell(piran) and not piranCarried(piran).
+  Action carry_piran "Get Piran up the fixed rope to the camp" at ledges {
+    Requires at(piran, ledges) and piranFell(piran) and not piranCarried(piran).
     Time 6.
     Resolve check(actor, brawn, dc_fair).
     On success { Assert piranCarried(piran). Retract at(piran, ledges). Assert at(piran, clifftop). Assert carriedPiran(actor). }
@@ -99,9 +99,9 @@ Module skeel "Fair Weather" {
   // ── Work on the ropes ─────────────────────────────────────────────────────────────────────────────────────────────
   Measure ropeDay(group). Initially Set ropeDay(party) to 0.
   Relation climbedFor(group).
-  Action work_ropes(actor: group, site: place) "Work a shift on the ropes with Ebrel's crew, for eggs" {
+  Action work_ropes "Work a shift on the ropes with Ebrel's crew, for eggs" at clifftop {
     Description "Over the edge on a rope, a basket at your hip, three hundred feet of air under you and a gannet at every handhold.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, clifftop) and at(ebrel, clifftop) and daylight()
+    Requires at(ebrel, clifftop) and daylight()
       and ropeDay(actor) != dayN(reach).
     Time 18.
     Resolve check(actor, climbing, dc_fair).
@@ -121,8 +121,8 @@ Module skeel "Fair Weather" {
   Query supper() means secondDay() and hour(clock) >= 19 and hour(clock) < 23.
   Observe supper_scene at clifftop when supper() "The Gannet Supper: a fire built up high on the cliff top, and the eggs roasted in the ashes by the basketful, and a pot of something with mutton in it, and a cask from somewhere, and twenty climbers and their families sitting round in the firelight with their faces red on one side and dark on the other. Below in the dark, the birds; out across the Reach, the Lantern on the Holm.".
   Relation supped(group). Relation sang(group).
-  Action gannet_supper(actor: group, site: place) "Sit down at the Gannet Supper" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, clifftop) and supper() and not supped(actor).
+  Action gannet_supper "Sit down at the Gannet Supper" at clifftop {
+    Requires supper() and not supped(actor).
     Time 6.
     On success { Assert supped(actor). Assert fed(actor). }
     Result "They make room for you without asking, and put an egg in your hand too hot to hold, and somebody pours you something. For an hour nobody talks about the wreck, or the Court, or the winter. Ebrel Penhallow tells the story of the climber who went down for an egg and came up with a mermaid's comb, and everybody has heard it, and everybody laughs at the same place. A child falls asleep against your arm.".

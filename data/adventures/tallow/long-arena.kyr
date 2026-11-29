@@ -18,8 +18,8 @@ Module tallow "Tallow Deep" {
   Discovery lc_stones_rules "The keeper's tile game pays three coin for a total of five or six; more than six loses.".
   Relation lcStonesPlaying(group). Relation lcStonesDrawing(group). Measure lcStonesTotal(group). Measure lcStonesAgain(group).
 
-  Action lc_find_ring(actor: group, site: place) "Follow the marks behind the Quiet Gallery" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, quiet_gallery) and not knows(actor, lc_ring_known).
+  Action lc_find_ring "Follow the marks behind the Quiet Gallery" at quiet_gallery {
+    Requires not knows(actor, lc_ring_known).
     Time 30 minutes.
     On success { Assert knows(actor, lc_ring_known). }
     Result "The marks are cuts in the wall, not scratches: pairs of feet, laid one ahead of the other. You follow them to a narrow opening. Beyond it a ring has been cut in the floor beside black water.".
@@ -61,16 +61,14 @@ Module tallow "Tallow Deep" {
     Greets "Two fighters stand on the far side of the ring with their helmets under their arms. One rubs the other's shoulder where a strap has chafed it.".
   }
   Initially Set quantity(lc_ring_keeper, gold) to 13.
-  Action lc_arena_challenge(actor: group, site: place) "Challenge the ring's fighters without a wager" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_field_known) and not lcArenaStarted(actor).
+  Action lc_arena_challenge "Challenge the ring's fighters without a wager" at lc_ring {
+    Requires at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_field_known) and not lcArenaStarted(actor).
     Time 0.
     On success { Assert lcArenaStarted(actor). Retract peaceable(lc_fencers). Assert assails(lc_fencers, actor). }
     Result "The fighters pull on their helmets. The keeper takes her hands off the rim of the pool.".
   }
-  Action lc_arena_wager(actor: group, site: place) "Wager two coin against the ring's fighters" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_ring_keeper, site) and able(lc_ring_keeper) and at(lc_fencers, site) and able(lc_fencers)
+  Action lc_arena_wager "Wager two coin against the ring's fighters" at lc_ring {
+    Requires at(lc_ring_keeper, site) and able(lc_ring_keeper) and at(lc_fencers, site) and able(lc_fencers)
       and knows(actor, lc_field_known) and not lcArenaStarted(actor) and quantity(actor, gold) >= 2
       and quantity(lc_ring_keeper, gold) >= 3.
     Time 0.
@@ -82,9 +80,8 @@ Module tallow "Tallow Deep" {
   }
   Rule lc_arena_result when not lcArenaWon(party)
     and (not able(lc_fencers) or routed(lc_fencers)) { Assert lcArenaWon(party). }
-  Action lc_collect_wager(actor: group, site: place) "Collect five coin from the ring keeper" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_ring_keeper, site) and able(lc_ring_keeper) and lcArenaWon(actor) and lcArenaBet(actor)
+  Action lc_collect_wager "Collect five coin from the ring keeper" at lc_ring {
+    Requires at(lc_ring_keeper, site) and able(lc_ring_keeper) and lcArenaWon(actor) and lcArenaBet(actor)
       and not lcArenaPaid(actor) and quantity(lc_ring_keeper, gold) >= 5
       and (not lcStonesPlaying(actor) or quantity(lc_ring_keeper, gold) >= 8).
     Time 10 minutes.
@@ -104,8 +101,8 @@ Module tallow "Tallow Deep" {
     }
     Result "You tell her what you saw. She asks you to repeat the part about their faces, then pays you from her purse. 'I shall have to watch them again,' she says. 'I had hoped you would make it simple.'".
   }
-  Action lc_stones_start(actor: group, site: place) "Pay one coin to play the keeper's tile game" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring) and at(lc_ring_keeper, site)
+  Action lc_stones_start "Pay one coin to play the keeper's tile game" at lc_ring {
+    Requires at(lc_ring_keeper, site)
       and able(lc_ring_keeper) and knows(actor, lc_stones_rules) and not lcStonesPlaying(actor)
       and watch(clock) >= lcStonesAgain(actor) and quantity(actor, gold) >= 1 and quantity(lc_ring_keeper, gold) >= 2.
     Time 10 minutes.
@@ -115,8 +112,8 @@ Module tallow "Tallow Deep" {
     }
     Result "The keeper takes your coin and shakes the tiles in a little cloth bag.".
   }
-  Action lc_stones_draw(actor: group, site: place) "Draw another numbered tile" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring) and at(lc_ring_keeper, site)
+  Action lc_stones_draw "Draw another numbered tile" at lc_ring {
+    Requires at(lc_ring_keeper, site)
       and able(lc_ring_keeper) and lcStonesPlaying(actor) and not lcStonesDrawing(actor) and lcStonesTotal(actor) <= 6.
     Time 10 minutes.
     On success { Assert lcStonesDrawing(actor). }
@@ -131,8 +128,8 @@ Module tallow "Tallow Deep" {
   Rule lc_stones_three when lcStonesDrawing(party) and dice(clock) > 50 {
     Increase lcStonesTotal(party) by 3. Retract lcStonesDrawing(party).
   }
-  Action lc_stones_win(actor: group, site: place) "Stop and collect three coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring) and at(lc_ring_keeper, site)
+  Action lc_stones_win "Stop and collect three coin" at lc_ring {
+    Requires at(lc_ring_keeper, site)
       and able(lc_ring_keeper) and lcStonesPlaying(actor) and lcStonesTotal(actor) >= 5 and lcStonesTotal(actor) <= 6
       and quantity(lc_ring_keeper, gold) >= 3.
     Time 10 minutes.
@@ -142,8 +139,8 @@ Module tallow "Tallow Deep" {
     }
     Result "The keeper counts three coins onto the rim of the pool. 'You have made me very nearly poor,' she says, and puts the bag away for a while.".
   }
-  Action lc_stones_lose(actor: group, site: place) "End the tile game without a prize" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring) and at(lc_ring_keeper, site)
+  Action lc_stones_lose "End the tile game without a prize" at lc_ring {
+    Requires at(lc_ring_keeper, site)
       and able(lc_ring_keeper) and lcStonesPlaying(actor) and lcStonesTotal(actor) > 0
       and (lcStonesTotal(actor) < 5 or lcStonesTotal(actor) > 6).
     Time 10 minutes.

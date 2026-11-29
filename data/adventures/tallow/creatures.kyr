@@ -15,8 +15,8 @@ Module tallow "Tallow Deep" {
     Flinches "The owlbear backs into the scrub with her head low, and a sound comes out of her like a kettle.".
     Lair scrub.
   }
-  Action bait_owlbear(actor: group, site: place) "Leave a ration of meat in the heather and back away" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, scrub) and at(owlbear, scrub) and able(owlbear)
+  Action bait_owlbear "Leave a ration of meat in the heather and back away" at scrub {
+    Requires at(owlbear, scrub) and able(owlbear)
       and not tolerates(owlbear, actor) and quantity(actor, rations) >= 2.
     Time 0.
     On success { Decrease quantity(actor, rations) by 2. Assert tolerates(owlbear, actor). }
@@ -49,14 +49,14 @@ Module tallow "Tallow Deep" {
     Warns "The mud-bank is moving: grey backs, wet whiskers, a hundred small black eyes turning in the lantern-light.".
     Lair settling.
   }
-  Action lay_ratsbane_stores(actor: group, site: place) "Lay ratsbane along the shelves" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, stores) and holding(actor, ratsbane) and not baited(rats) and not dead(rats).
+  Action lay_ratsbane_stores "Lay ratsbane along the shelves" at stores {
+    Requires holding(actor, ratsbane) and not baited(rats) and not dead(rats).
     Time 0.
     On success { Spend ratsbane from actor. Assert baited(rats). Set baitedAt(rats) to watch(clock). }
     Result "You lay the poison down in rag twists on the sill and in the gnawed corners, and back away. The rats watch you do it. They do not yet know what you have done.".
   }
-  Action lay_ratsbane_settling(actor: group, site: place) "Lay ratsbane along the mud-bank" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, settling) and holding(actor, ratsbane) and not baited(settling_rats) and not dead(settling_rats).
+  Action lay_ratsbane_settling "Lay ratsbane along the mud-bank" at settling {
+    Requires holding(actor, ratsbane) and not baited(settling_rats) and not dead(settling_rats).
     Time 0.
     On success { Spend ratsbane from actor. Assert baited(settling_rats). Set baitedAt(settling_rats) to watch(clock). }
     Result "You lay the poison in the silt where the runs go down to the water. The rats do not stir.".
@@ -73,8 +73,8 @@ Module tallow "Tallow Deep" {
     Comes "The nearer spider lets go of the vault and falls on its line.".
     Lair spider_gallery. Refuge spider_vault.
   }
-  Action burn_webs(actor: group, site: place) "Put a flame to the webs" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, spider_gallery) and at(spiders, spider_gallery) and able(spiders)
+  Action burn_webs "Put a flame to the webs" at spider_gallery {
+    Requires at(spiders, spider_gallery) and able(spiders)
       and capable(actor, flame).
     Time 0.
     On success { Retract at(spiders, spider_gallery). Assert at(spiders, spider_vault). 
@@ -104,8 +104,8 @@ Module tallow "Tallow Deep" {
   Item guano_a "a sack of guano" is guano_sack at bat_chimney.
   Item guano_b "a sack of guano" is guano_sack at bat_chimney.
   Item guano_c "a sack of guano" is guano_sack at bat_chimney.
-  Action feed_slump(actor: group, site: place) "Heap guano on the shore for the slump" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cistern_hall) and at(slump, cistern_hall) and able(slump)
+  Action feed_slump "Heap guano on the shore for the slump" at cistern_hall {
+    Requires at(slump, cistern_hall) and able(slump)
       and holding(actor, guano_sack) and not tolerates(slump, actor).
     Time 0.
     On success { Spend guano_sack from actor. Assert tolerates(slump, actor). }
@@ -121,8 +121,8 @@ Module tallow "Tallow Deep" {
     Comes "The nearest ghoul comes down off the stack on all fours.".
     Lair ossuary.
   }
-  Action lay_dead(actor: group, site: place) "Say the Company's burial words over the stacked dead" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ossuary) and at(ghouls, ossuary) and able(ghouls) and not ritedFailed(actor)
+  Action lay_dead "Say the Company's burial words over the stacked dead" at ossuary {
+    Requires at(ghouls, ossuary) and able(ghouls) and not ritedFailed(actor)
       and not knows(actor, vault_laid).
     Time 0.
     Resolve check(actor, rites, dc_hard).
@@ -132,8 +132,8 @@ Module tallow "Tallow Deep" {
     Otherwise "The words go out into the vault and come back changed. The nearest ghoul tips its head and smiles, and the smile is wrong in a way you recognise as grief.".
   }
   // Told by the one who held the lamp how the Foreman laid them, the words are said in his order, and the rite is easier.
-  Action lay_dead_told(actor: group, site: place) "Say the burial words in the order Barrick says Carr laid the dead" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ossuary) and at(ghouls, ossuary) and able(ghouls) and not ritedFailed(actor)
+  Action lay_dead_told "Say the burial words in the order Barrick says Carr laid the dead" at ossuary {
+    Requires at(ghouls, ossuary) and able(ghouls) and not ritedFailed(actor)
       and knows(actor, vault_laid).
     Time 0.
     Resolve check(actor, rites, dc_fair).
@@ -178,14 +178,14 @@ Module tallow "Tallow Deep" {
     State set "The escapement has been set to the beat the Aeneans cut into the Tally-Wall: one swing in six breaths. The custodians have gone back to their winding.".
   }
   Initially Assert state(escapement, running).
-  Action set_by_wall(actor: group, site: place) "Set the escapement to the beat cut in the Tally-Wall" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gear_hall) and knows(actor, period_known) and state(escapement, running).
+  Action set_by_wall "Set the escapement to the beat cut in the Tally-Wall" at gear_hall {
+    Requires knows(actor, period_known) and state(escapement, running).
     Time 0.
     On success { Assert state(escapement, set). Assert tolerates(custodians, actor). }
     Result "Under the Company's chalk the engineers' figure was one swing in six breaths. You set the wheels to it, one at a time, with the tip of a knife. The wire swings once, steadily. The figures stop. The nearer one inclines its head to you, exactly as far as a clerk does, and goes back to winding.".
   }
-  Action set_by_chart(actor: group, site: place) "Set the escapement to the beat in the chart's border" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gear_hall) and holding(actor, celestial_chart) and state(escapement, running).
+  Action set_by_chart "Set the escapement to the beat in the chart's border" at gear_hall {
+    Requires holding(actor, celestial_chart) and state(escapement, running).
     Time 0.
     On success { Assert state(escapement, set). Assert tolerates(custodians, actor). }
     Result "The chart's border is a beat, marked in tiny strokes of the same grey ink. You read it off and set the wheels to match. The wire swings once, steadily. The figures stop, incline their heads, and go back to winding.".

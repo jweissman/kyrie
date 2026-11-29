@@ -42,15 +42,15 @@ Module hessel "The Banns at Hessel" {
   Relation otteryToldDrops(group). Relation halved(group).
   // He goes up the hill and tells her. What he tells her, and what she does, turns on what the company told him on the
   // road: one who said comfort is kinder has made him less sure, and he halves the dose instead of stopping it.
-  Action ottery_to_cherrett(actor: group, site: place) "Take Dr Ottery up to the Circus to see Mrs Cherrett" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cherrett_parlour) and at(cherrett, cherrett_parlour) and (at(ottery, cherrett_parlour) or following(ottery, actor))
+  Action ottery_to_cherrett "Take Dr Ottery up to the Circus to see Mrs Cherrett" at cherrett_parlour {
+    Requires at(cherrett, cherrett_parlour) and (at(ottery, cherrett_parlour) or following(ottery, actor))
       and otteryToldDrops(ottery) and dosed(cherrett) and not gone(cherrett) and not saidComfort(actor).
     Time 3.
     On success { Assert stoppedBy(cherrett, ottery). }
     Result "Ottery stands in front of Mrs Cherrett's chair with his hat on, because he has forgotten it, and tells her: forty drops, doubled a month since, laudanum, enough to stop a heart like hers inside a week. Mrs Cherrett listens without interrupting, which nobody has ever seen. 'You told me I was dying,' she says. 'In the Pump Room. Everybody laughed.' 'So you are.' 'Not of Hartopp, though.' 'Not if you can help it.' She looks at him. 'I'd like to die awake,' she says. 'I'd like to see how it comes out. Throw that bottle in the fire, Jonas Ottery, and come to dinner.'".
   }
-  Action ottery_halves(actor: group, site: place) "Take Dr Ottery up to the Circus to see Mrs Cherrett" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cherrett_parlour) and at(cherrett, cherrett_parlour) and (at(ottery, cherrett_parlour) or following(ottery, actor))
+  Action ottery_halves "Take Dr Ottery up to the Circus to see Mrs Cherrett" at cherrett_parlour {
+    Requires at(cherrett, cherrett_parlour) and (at(ottery, cherrett_parlour) or following(ottery, actor))
       and otteryToldDrops(ottery) and dosed(cherrett) and doubled(cherrett) and not gone(cherrett) and saidComfort(actor).
     Time 3.
     On success { Retract doubled(cherrett). Assert halved(cherrett). }
@@ -59,9 +59,9 @@ Module hessel "The Banns at Hessel" {
 
   // The ward without its physician: a company with a nurse's hands can keep it for a morning, which the Old Town remembers.
   Relation wardKept(group).
-  Action keep_ward(actor: group, site: place) "Keep the Hospital ward for a morning while its physician is away" {
+  Action keep_ward "Keep the Hospital ward for a morning while its physician is away" at hospital {
     Description "Dressings, physic, water, a hand held.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hospital) and not at(ottery, hospital) and capable(actor, mending)
+    Requires not at(ottery, hospital) and capable(actor, mending)
       and not wardKept(actor) and daytime().
     Time 18.
     On success { Assert wardKept(actor). Increase goodwill(chairmen) by 1. }
@@ -73,8 +73,8 @@ Module hessel "The Banns at Hessel" {
   // across the down saves one, for a company that can find it.
   Rule ottery_to_beacon when secondDay() and hour(clock) >= 6 and hour(clock) < 8 and otteryHome(ottery) and not otteryOnRoad(ottery) and not otteryDecided(ottery) and not at(ottery, beacon) and not following(ottery, party) and not travelsWith(ottery, party) { Assert at(ottery, beacon). }
   Observe ottery_waiting at beacon when at(ottery, beacon) and secondDay() and hour(clock) < 8 and not otteryOnRoad(ottery) "Dr Ottery is standing on the Beacon in his slept-in coat with his bag at his feet, looking down at Hessel in the early sun as if he were adding it up and getting the wrong answer.".
-  Action set_out(actor: group, site: place) "Set out with Dr Ottery on the Orm road" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, beacon) and at(ottery, beacon) and secondDay() and hour(clock) < 8 and not otteryOnRoad(ottery) and not otteryDecided(ottery).
+  Action set_out "Set out with Dr Ottery on the Orm road" at beacon {
+    Requires at(ottery, beacon) and secondDay() and hour(clock) < 8 and not otteryOnRoad(ottery) and not otteryDecided(ottery).
     Time 1 minute.
     On success { Assert otteryOnRoad(ottery). Assert acceptsEscort(ottery, actor). Assert following(ottery, actor). Retract otteryHome(ottery). }
     Result "'You came,' says Ottery, as if it were a minor scientific curiosity. 'Good. Walk on my left; I'm deaf in the right ear from a cannon at Ryle, and I'd like to argue with you all the way.'".
@@ -120,9 +120,9 @@ Module hessel "The Banns at Hessel" {
   Rule child_left when not childTreated(party) and following(ottery, party) and visitedBefore(hut) and not at(party, hut) and not childLeft(party) and not at(party, hut_yard) { Assert childLeft(party). }
   Event child_left_told at crossways when childLeft(party) and following(ottery, party) and at(party, crossways) and not spread(child_left_told) "Ottery has not said a word since the shepherd's hut. At the crossways he says, to the gibbet, not to you: 'She'll very likely live. They mostly do, at that age. It's the ones you sit with that you remember.'" then { Assert spread(child_left_told). }
   Entity child_left_told: fact "the child left".
-  Action treat_child(actor: group, site: place) "Stay while Dr Ottery sees to the child" {
+  Action treat_child "Stay while Dr Ottery sees to the child" at hut {
     Description "An hour; and an hour's walk is the difference between Orm before noon and Orm after it, unless someone can find the sheep-path.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hut) and following(ottery, actor) and not childTreated(actor).
+    Requires following(ottery, actor) and not childTreated(actor).
     Time 6.
     On success { Assert childTreated(actor). }
     Result "Ottery has his coat off before you are through the door. For an hour he works: cold water, a bark-tea from his bag, the window opened (the mother protests; he opens it anyway), the child sat up and made to drink, and drink. At the end of it she is no cooler that you can tell, but she is sleeping, and her breathing is different. Ottery washes his hands in the bucket. The shepherd has been standing by the door all the time with his hat in his hands. Now he says, to you, because Ottery has his back turned: 'Will she live?' And Ottery, at the bucket, does not turn round. He is waiting to hear what you say.".
@@ -160,9 +160,9 @@ Module hessel "The Banns at Hessel" {
     says "You come round under the gibbet with the garland on it, with a lump on your head and your purse gone, and the crossways empty but for the larks." { Assert spread(robbed_told). }
   Entity robbed_told: fact "robbed at the crossways".
   // The smallest wears a chairman's coat: a company the chairmen know can name the man whose coat it is.
-  Action name_lanyon(actor: group, site: place) "Ask the one in the chairman's coat whether Big Lanyon knows where he is this morning" {
+  Action name_lanyon "Ask the one in the chairman's coat whether Big Lanyon knows where he is this morning" at crossways {
     Description "The chairmen look after their own, and their own know it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, crossways) and at(footpads, crossways) and warned(footpads, actor)
+    Requires at(footpads, crossways) and warned(footpads, actor)
       and (stoodWith(actor) or goodwill(chairmen) >= 2) and not padsShamed(footpads).
     Time 2 minutes.
     On success { Retract warned(footpads, actor). Assert tolerates(footpads, actor). Assert padsShamed(footpads). Assert knows(actor, hartopp_paid_pads). Assert at(footpads, limbo). }
@@ -194,23 +194,23 @@ Module hessel "The Banns at Hessel" {
   Observe ottery_turn_comfort at orm_gate when ottTurned(party) and saidComfort(party) and following(ottery, party) and not otteryDecided(ottery) "Ottery is watching you with his head on one side. 'You said let her be happy,' he says. 'At the stile. You said what good is the truth to the dying. I've been chewing on it all the way. I'm sixty, and the College is going to tell me something I don't want to hear, and I find I'd like very much not to hear it.'".
   Observe ottery_turn_depends at orm_gate when ottTurned(party) and saidDepends(party) and following(ottery, party) and not otteryDecided(ottery) "Ottery is watching you with his head on one side. 'Ask her what she wants to know, you said,' he says. 'Well. Ask me.'".
   Query beforeCollege() means secondDay() and hour(clock) < 12.
-  Action stand_witness(actor: group, site: place) "Go in with Dr Ottery, and stand witness to his good character before the College" {
+  Action stand_witness "Go in with Dr Ottery, and stand witness to his good character before the College" at orm_gate {
     Description "The College sits at noon.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, orm_gate) and following(ottery, actor) and beforeCollege() and not otteryDecided(ottery).
+    Requires following(ottery, actor) and beforeCollege() and not otteryDecided(ottery).
     Time 12.
     On success { Assert otteryLicensed(ottery). Assert otteryDecided(ottery). Assert stoodWitness(actor). }
     Result "The College of Physicians sits in a long room that smells of beeswax and old men, and keeps you both standing. They have a great many letters. You are asked whether you know Dr Jonas Ottery to be of good character, and you say what you say, and the President looks at you over his spectacles exactly as Ottery does, and you realise they were students together. At two o'clock they give him back his licence, with a reprimand for intemperate language to a governor of the Hospital of the Waters, read aloud. Outside on the step Ottery puts the paper in his bag without looking at it. 'Well,' he says. 'Now I can be turned off again properly.' He shakes your hand. 'The carrier goes down to Hessel at three. I'll buy you a pie.'".
   }
   Relation stoodWitness(group).
-  Action let_ottery_go(actor: group, site: place) "Let Dr Ottery go on north, where nobody has heard of him" {
+  Action let_ottery_go "Let Dr Ottery go on north, where nobody has heard of him" at orm_gate {
     Grave "He will not come back to Hessel.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, orm_gate) and following(ottery, actor) and not otteryDecided(ottery).
+    Requires following(ottery, actor) and not otteryDecided(ottery).
     Time 2 minutes.
     On success { Assert otteryGone(ottery). Assert otteryDecided(ottery). Retract following(ottery, actor). Assert at(ottery, limbo). }
     Result "Ottery looks at you, and nods, and picks up his bag. 'North,' he says. 'There's sheep up there, and shepherds, and children with fevers, and not a College for a hundred miles.' He shakes your hand, hard. 'Tell Abigail Cherrett from me to stop drinking that muck.' And he goes off along the wall of Orm toward the north road, in his slept-in coat, not looking back, getting smaller.".
   }
-  Action bring_ottery_back(actor: group, site: place) "Take Dr Ottery back to Hessel, without going in" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, orm_gate) and following(ottery, actor) and not otteryDecided(ottery).
+  Action bring_ottery_back "Take Dr Ottery back to Hessel, without going in" at orm_gate {
+    Requires following(ottery, actor) and not otteryDecided(ottery).
     Time 2 minutes.
     On success { Assert otteryFugitive(ottery). Assert otteryStruck(ottery). Assert otteryDecided(ottery). }
     Result "'Back,' says Ottery. 'Struck off in my absence, unlicensed, and back to the ward that's turned me off.' He looks at the College's grey gate, and laughs. 'Well, they can't strike me off it twice,' he says. 'The carrier goes at three. I'll buy you a pie.'".
@@ -221,8 +221,8 @@ Module hessel "The Banns at Hessel" {
   Relation collegeMissed(group).
   Observe college_missed at orm_gate when collegeMissed(ottery) and not otteryDecided(ottery) "A clerk in black comes out of Orm's gate with a paper and nails it to the board by the wicket, and goes in again. Ottery reads it over your shoulder. 'Struck off,' he says, 'in my absence.' He does not seem surprised.".
   // Home by the carrier: three hours down, to the Abbey Yard by evening.
-  Action carrier_home(actor: group, site: place) "Ride the carrier's cart back over the down to Hessel, one coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, orm_gate) and hour(clock) >= 13 and hour(clock) < 20 and quantity(actor, gold) >= 1.
+  Action carrier_home "Ride the carrier's cart back over the down to Hessel, one coin" at orm_gate {
+    Requires hour(clock) >= 13 and hour(clock) < 20 and quantity(actor, gold) >= 1.
     Time 18.
     On success { Decrease quantity(actor, gold) by 1. Retract at(actor, site). Assert at(actor, abbey_yard). }
     Result "The carrier's cart goes down over the high down at a walk, with a load of cheeses and a curate, and you sleep most of the way, and wake with the sun going down and the steam of Hessel standing up gold out of the valley in front of you.".

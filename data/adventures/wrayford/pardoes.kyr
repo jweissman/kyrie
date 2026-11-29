@@ -71,17 +71,17 @@ Module wrayford "The Third Night" {
 
   // The vigil: a night sat up with her. It is what is done in Wrayford for the dead, and she is doing it alone, for a
   // man who is not in the house.
-  Action sit_vigil(actor: group, site: place) "Sit up with your mother by the fire" {
+  Action sit_vigil "Sit up with your mother by the fire" at pardoe_kitchen {
     Description "An hour, by the fire, with the bread proving. Nobody needs to say anything.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pardoe_kitchen) and at(maudie, pardoe_kitchen)
+    Requires at(maudie, pardoe_kitchen)
       and homecomer(actor) and (hour(clock) >= 20 or hour(clock) < 2) and lastVigil(maudie) != dayN(wray).
     Time 6.
     On success { Increase vigils(maudie) by 1. Set lastVigil(maudie) to dayN(wray). }
     Result "You sit up with her by the fire. The bread proves under its cloth. The clock on the dresser, which your father wound every Sunday, has stopped, and neither of you gets up to wind it.".
   }
-  Action sit_vigil_stranger(actor: group, site: place) "Sit up with Maudie Pardoe by the fire" {
+  Action sit_vigil_stranger "Sit up with Maudie Pardoe by the fire" at pardoe_kitchen {
     Description "An hour, by the fire. She has let you in; it is what is done in Wrayford for the dead.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pardoe_kitchen) and at(maudie, pardoe_kitchen)
+    Requires at(maudie, pardoe_kitchen)
       and stranger(actor) and maudieWelcomes(actor) and (hour(clock) >= 20 or hour(clock) < 2) and lastVigil(maudie) != dayN(wray).
     Time 6.
     On success { Increase vigils(maudie) by 1. Set lastVigil(maudie) to dayN(wray). }
@@ -147,9 +147,9 @@ Module wrayford "The Third Night" {
   }
   // Under the arches, after dark: the only place he can be talked to.
   Observe arches_kit at under_arches when at(kit, under_arches) and knows(party, kit_place) "Kit is sitting on the ford-stone under the first arch with his knees up, looking at the water going by, which is all there is to look at.".
-  Action sit_with_kit(actor: group, site: place) "Sit down by Kit on the ford-stone and say nothing" {
+  Action sit_with_kit "Sit down by Kit on the ford-stone and say nothing" at under_arches {
     Description "Half an hour by the water. He will talk or he won't.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, under_arches) and at(kit, under_arches)
+    Requires at(kit, under_arches)
       and not kitSat(actor) and not kitBetrayed(kit).
     Time 3.
     On success { Assert kitSat(actor). Increase kitTrust(kit) by 1. }

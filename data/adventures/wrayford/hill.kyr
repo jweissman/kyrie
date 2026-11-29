@@ -67,17 +67,17 @@ Module wrayford "The Third Night" {
     Says "He does not get up. 'You've got thin,' he says, as if you were a word he had been trying to remember for three years. 'I wrote to you. Three times. I didn't send them. I've been writing my father's letters instead.' A breath. 'His decrees.' He looks down at the paper under his hand. 'I wrote that one. On the gatehouse door. In my best hand.' His face does something, and stops. 'I'm glad you've come. I'm sorry it's now.'".
   }
   Observe starling_hal at starling when at(hal, starling) "Hal Hulme is sitting on the starling with his legs over the water and his back to the pier, where the two sets of initials are cut, as if he had been there every evening for three years.".
-  Action sit_hal(actor: group, site: place) "Sit down by Hal on the starling, the way you used to" {
+  Action sit_hal "Sit down by Hal on the starling, the way you used to" at starling {
     Description "Half an hour, with the river under your feet.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, starling) and at(hal, starling) and homecomer(actor) and not halSat(actor).
+    Requires at(hal, starling) and homecomer(actor) and not halSat(actor).
     Time 3.
     On success { Assert halSat(actor). }
     Result "You sit. He moves over without looking, the way he always did, to give you the dry bit. After a while his shoulder is against yours, and neither of you moves it. 'You went away,' he says to the river. 'I know why. I'd have gone with you if I'd had any sense.' The river goes under you, brown and fast and loud. 'I haven't any sense,' he says. 'I've done something.' And then he does not say what.".
   }
   Discovery hand_match "The letter that sent the riders to the fell road is in the same round careful hand as the reeve's decree on the gatehouse door: Hal Hulme's, who writes his father's papers.".
   Rule hand_known when knows(party, letter_read) and knows(party, decree_known) and homecomer(party) and not knows(party, hand_match) says "You knew the hand the moment you saw it. You learned your letters beside it at the same bench. Hal's." teaches hand_match { }
-  Action compare_hands(actor: group, site: place) "Hold the riders' letter in your mind against the decree on the gatehouse door" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_road) and knows(actor, letter_read) and stillHanging()
+  Action compare_hands "Hold the riders' letter in your mind against the decree on the gatehouse door" at gate_road {
+    Requires knows(actor, letter_read) and stillHanging()
       and not knows(actor, hand_match) and not benighted(actor).
     Time 2 minutes.
     On success { Assert knows(actor, hand_match). }
@@ -104,8 +104,8 @@ Module wrayford "The Third Night" {
   // Kit goes for Hal at the starling at dusk, unless someone is there to stop it.
   Rule kit_finds_hal when kitHunting(kit) and at(hal, starling) and not kitTaken(kit) and not halHurt(hal) and not at(party, starling) says "Word comes along Bridge Street at dusk: Kit Pardoe went down through the bridge chapel to the starling where Hal Hulme sits of an evening, and there was shouting under the arch, and Hal Hulme was pulled out of the river below the bridge by the fish-wives with his head cut open, alive, and Kit is in the Guildhall cellar." {
     Assert halHurt(hal). Assert kitTaken(kit). Retract kitHunting(kit). Assert at(kit, guild_cellar). Assert halAway(hal). Assert at(hal, hulme_study). }
-  Action stop_kit_hal(actor: group, site: place) "Put yourself between Kit and Hal" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, starling) and kitHunting(kit) and at(hal, starling).
+  Action stop_kit_hal "Put yourself between Kit and Hal" at starling {
+    Requires kitHunting(kit) and at(hal, starling).
     Time 1 minute.
     On success { Retract kitHunting(kit). }
     Result "Kit comes down the ladder fast and stops on the last rung when he sees you between them. For a moment nobody moves. Then Hal says, 'Let him,' and Kit says, 'Get out of the way,' and you do not, and after a long time Kit sits down on the wet stone where he is and puts his head in his hands and Hal, very slowly, sits down too.".

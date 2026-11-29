@@ -8,8 +8,8 @@ Module lowwater "Low Water" {
   Relation lwShown(group). Relation lwSawed(group). Relation lwRuanPie(group). Relation lwFennShut(group).
   Relation lwIsauraBoard(group).
 
-  Action lw_find_coin(actor: group, site: place) "Look inside the oldest pot on Ruan Tell's shelf" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, taproom) and not lwCoinFound(actor).
+  Action lw_find_coin "Look inside the oldest pot on Ruan Tell's shelf" at taproom {
+    Requires not lwCoinFound(actor).
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert lwCoinFound(actor). Give count_coin to actor. }
@@ -41,8 +41,8 @@ Module lowwater "Low Water" {
   Observe lw_gate_heard at taproom when lwGateTaken(party)
     "Ruan Tell says three men went up the Stair before dawn with a bronze thing on a pole between them, wrapped in a blanket, and none of them would take a drink.".
 
-  Action lw_fight(actor: group, site: place) "Put out the reader's lamp and go for his sappers" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, w_aeneans) and at(lw_reader, w_aeneans) and not lwFought(actor) and not befell(company_sworn_ash).
+  Action lw_fight "Put out the reader's lamp and go for his sappers" at w_aeneans {
+    Requires at(lw_reader, w_aeneans) and not lwFought(actor) and not befell(company_sworn_ash).
     Time 1 minute.
     On success { Assert lwFought(actor). Assert assails(lw_sappers, actor). Assert assails(lw_reader, actor). }
     Result "The lamp goes over. In the dark there is the clatter of a saw dropped on stone, and Maudrey's voice, high and furious: 'Mind the gate! Whatever you do, mind the gate!'".
@@ -53,8 +53,8 @@ Module lowwater "Low Water" {
   }
 
   // A reader can be read to. The third column was stopped on purpose: the cut is a hand's, and the company can show him.
-  Action lw_show(actor: group, site: place) "Show Maudrey the third column was closed by its own people" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, w_aeneans) and at(lw_reader, w_aeneans) and knows(actor, wheels_counted) and not lwShown(actor).
+  Action lw_show "Show Maudrey the third column was closed by its own people" at w_aeneans {
+    Requires at(lw_reader, w_aeneans) and knows(actor, wheels_counted) and not lwShown(actor).
     Time 20 minutes.
     Resolve check(actor, lore, dc_hard).
     On success { Assert lwShown(actor). Assert lwReaderGone(actor). Retract at(lw_reader, w_aeneans). Retract at(lw_sappers, w_aeneans). }

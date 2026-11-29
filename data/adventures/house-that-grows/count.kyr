@@ -6,8 +6,8 @@ Module hhg "The House That Grows" {
 
   Observe htg_coin_hint at haddo_well when not htgCoinFound(party)
     "A stone beside Haddo's well has been reset with pale mortar. The old cut on its underside points toward the barley.".
-  Action htg_find_coin(actor: group, site: place) "Lift the reset stone beside Haddo's well" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, haddo_well) and not htgCoinFound(actor).
+  Action htg_find_coin "Lift the reset stone beside Haddo's well" at haddo_well {
+    Requires not htgCoinFound(actor).
     Time 10 minutes.
     On success { Assert htgCoinFound(actor). Give count_coin to actor. }
     Result "A bronze disc lies in the damp earth, its face blank from wear. Haddo says his grandfather found it in the first bucket drawn from the well, cut through the old ring's midden.".
@@ -39,8 +39,8 @@ Module hhg "The House That Grows" {
   Rule htg_panes_arrive when at(htg_sabine, barley) and not htgGlassGone(party) {
     Assert at(htg_panes, barley).
   }
-  Action htg_read_glass(actor: group, site: place) "Read the backward tally scratched inside the glass room" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, root_cellar) and at(htg_sabine, barley) and not htgGlassGone(actor).
+  Action htg_read_glass "Read the backward tally scratched inside the glass room" at root_cellar {
+    Requires at(htg_sabine, barley) and not htgGlassGone(actor).
     Time 5 minutes.
     On success { Assert knows(actor, htg_pane_truth). }
     Result "The tally runs from the last pane backward. Sabine has counted the room as if it were built from the outside.".
@@ -49,14 +49,14 @@ Module hhg "The House That Grows" {
     Says "Haddo looks at the marks on the glass, then at the barley. 'It grew here before her board came,' he says. Sabine folds the thread. She will not count a room she cannot place.".
     On discuss { Assert htgGlassGone(actor). Retract at(htg_sabine, barley). Retract at(htg_panes, barley). Assert befell(glass_mage_broken). }
   }
-  Action htg_turn_the_watchers(actor: group, site: place) "Turn your back while the watchers open the glass door" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, barley) and at(htg_sabine, barley) and knows(actor, doors_known) and not htgGlassGone(actor).
+  Action htg_turn_the_watchers "Turn your back while the watchers open the glass door" at barley {
+    Requires at(htg_sabine, barley) and knows(actor, doors_known) and not htgGlassGone(actor).
     Time 1 minute.
     On success { Assert htgGlassGone(actor). Retract at(htg_sabine, barley). Retract at(htg_panes, barley). Assert befell(glass_mage_broken). }
     Result "The door opens when you look away. Sabine takes one step into a room that was not there, then the house shuts it behind her.".
   }
-  Action htg_challenge_sabine(actor: group, site: place) "Challenge Sabine and her pane-wardens" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, barley) and able(htg_sabine) and not htgGlassGone(actor).
+  Action htg_challenge_sabine "Challenge Sabine and her pane-wardens" at barley {
+    Requires able(htg_sabine) and not htgGlassGone(actor).
     Time 1 minute.
     On success { Assert assails(htg_sabine, actor). Assert assails(htg_panes, actor). }
     Result "Sabine gives a short order. The wardens draw their blades.".
@@ -64,8 +64,8 @@ Module hhg "The House That Grows" {
   Rule htg_sabine_broken when at(htg_sabine, barley) and assails(htg_panes, party) and (not able(htg_panes) or routed(htg_panes)) {
     Assert htgGlassGone(party). Retract at(htg_sabine, barley). Retract at(htg_panes, barley). Assert befell(glass_mage_broken).
   }
-  Action htg_serve_sabine(actor: group, site: place) "Promise Sabine the fallen room for the Ash's count" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, barley) and at(htg_sabine, barley) and befell(company_sworn_ash) and not htgGlassGone(actor).
+  Action htg_serve_sabine "Promise Sabine the fallen room for the Ash's count" at barley {
+    Requires at(htg_sabine, barley) and befell(company_sworn_ash) and not htgGlassGone(actor).
     Time 10 minutes.
     On success { Assert htgGlassGone(actor). Retract at(htg_sabine, barley). Retract at(htg_panes, barley). Assert befell(glass_mage_served). Increase quantity(actor, gold) by 8. }
     Result "Sabine gives you eight marks from her case. The wardens lift their board into the room and follow her through.".
@@ -77,8 +77,8 @@ Module hhg "The House That Grows" {
     Says "Haddo points out the old path through the barley. 'The watchers have enough to watch,' he says. 'You can pass without their mark.'".
     On discuss { Assert knows(actor, htg_ri_word). }
   }
-  Action htg_ri_pass(actor: group, site: place) "Take Haddo's old path through the barley" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, barley) and knows(actor, htg_ri_word).
+  Action htg_ri_pass "Take Haddo's old path through the barley" at barley {
+    Requires knows(actor, htg_ri_word).
     Time 5 minutes.
     On success { Assert htgRiAid(actor). Increase quantity(actor, gold) by 2. }
     Result "Haddo walks you past the watchers. He slips two marks into your hand for the west road.".
@@ -87,8 +87,8 @@ Module hhg "The House That Grows" {
     Says "Haddo puts his bucket over the well. 'Not while that name is on your board,' he says. 'Go to the pond for water.'".
     On discuss { Assert knows(actor, htg_ash_word). }
   }
-  Action htg_ash_well(actor: group, site: place) "Draw water at Haddo's well under the Ash's tally" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, haddo_well) and knows(actor, htg_ash_word) and quantity(actor, gold) >= 2.
+  Action htg_ash_well "Draw water at Haddo's well under the Ash's tally" at haddo_well {
+    Requires knows(actor, htg_ash_word) and quantity(actor, gold) >= 2.
     Time 10 minutes.
     On success { Assert htgAshRefused(actor). Decrease quantity(actor, gold) by 2. }
     Result "Haddo takes two marks for the water and leaves the bucket on the far side of the wall.".

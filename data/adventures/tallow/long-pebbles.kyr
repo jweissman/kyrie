@@ -8,9 +8,8 @@ Module tallow "Tallow Deep" {
     Says "'Eight pebbles. We take one or two each, in turn. Whoever takes the last loses. A ferryman taught me that one summer. He was better at this than at boats.'".
     On discuss { Assert knows(actor, lc_pebble_rules). }
   }
-  Action lc_pebble_start(actor: group, site: place) "Play the pebble game with Merren" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, taproom)
-      and at(lc_quartermaster, site) and able(lc_quartermaster) and knows(actor, lc_pebble_rules)
+  Action lc_pebble_start "Play the pebble game with Merren" at taproom {
+    Requires at(lc_quartermaster, site) and able(lc_quartermaster) and knows(actor, lc_pebble_rules)
       and not lcPebblePlaying(actor) and not lcPebbleWon(actor) and watch(clock) >= lcPebbleAgain(actor).
     Time 10 minutes.
     On success { Set lcPebbles(actor) to 8. Assert lcPebblePlaying(actor). }
@@ -19,17 +18,15 @@ Module tallow "Tallow Deep" {
   Observe lc_pebble_count at taproom when lcPebblePlaying(party) and not lcPebbleReply(party)
     and at(lc_quartermaster, taproom) and able(lc_quartermaster)
     "There are {lcPebbles(party)} pebbles on the table. It is your turn.".
-  Action lc_pebble_one(actor: group, site: place) "Take one pebble" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, taproom)
-      and at(lc_quartermaster, site) and able(lc_quartermaster)
+  Action lc_pebble_one "Take one pebble" at taproom {
+    Requires at(lc_quartermaster, site) and able(lc_quartermaster)
       and lcPebblePlaying(actor) and not lcPebbleReply(actor) and lcPebbles(actor) >= 1.
     Time 10 minutes.
     On success { Decrease lcPebbles(actor) by 1. Assert lcPebbleReply(actor). }
     Result "You take one pebble.".
   }
-  Action lc_pebble_two(actor: group, site: place) "Take two pebbles" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, taproom)
-      and at(lc_quartermaster, site) and able(lc_quartermaster)
+  Action lc_pebble_two "Take two pebbles" at taproom {
+    Requires at(lc_quartermaster, site) and able(lc_quartermaster)
       and lcPebblePlaying(actor) and not lcPebbleReply(actor) and lcPebbles(actor) >= 2.
     Time 10 minutes.
     On success { Decrease lcPebbles(actor) by 2. Assert lcPebbleReply(actor). }

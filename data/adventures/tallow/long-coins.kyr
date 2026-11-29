@@ -15,8 +15,8 @@ Module tallow "Tallow Deep" {
 
   Observe lc_trough_hint at green when not lcTroughCoin(party)
     "A boy at the trough keeps pushing his thumb up under the stone lip and looking at it. The thumb comes out green.".
-  Action lc_trough_coin(actor: group, site: place) "Feel along the underside of the trough's lip" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and not lcTroughCoin(actor).
+  Action lc_trough_coin "Feel along the underside of the trough's lip" at green {
+    Requires not lcTroughCoin(actor).
     Time 5 minutes.
     On success { Assert lcTroughCoin(actor). Give count_coin to actor. }
     Result "Under the lip, pressed into a seam of old lead, is a green bronze disc the size of a thumbnail. Eleven strokes round the edge, and a gap. The boy watches you take it and says nothing, with great dignity.".

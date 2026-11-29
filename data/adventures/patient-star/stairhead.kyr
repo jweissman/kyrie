@@ -104,8 +104,8 @@ Module season "The Patient Star" {
     Change answer_argued "Answer as the Coverers argued: it fell" from asking to answered after learning coverer_case.
   }
   Measure doorSealedAt(entity).
-  Action answer_given(actor: group, site: place) "Answer that the hour was given" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, way_door_room) and state(the_door, asking).
+  Action answer_given "Answer that the hour was given" at way_door_room {
+    Requires state(the_door, asking).
     Time 1 minute.
     On success { Assert state(the_door, sealed_year). Set doorSealedAt(the_door) to watch(clock). }
     Result "The Door does not move. Below the question, letters you had not seen fill with light: a year and a day.".
@@ -118,17 +118,17 @@ Module season "The Patient Star" {
     State counted "You have the count of the steps, and the stair lets you down.".
     Change count_names "Count the steps aloud in the twelve hour-names, round and round" from uncounted to counted after learning hour_names.
   }
-  Action count_numbers(actor: group, site: place) "Count the steps in numbers" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_stair) and state(ringing, uncounted).
+  Action count_numbers "Count the steps in numbers" at counting_stair {
+    Requires state(ringing, uncounted).
     Time 18.
     Result "Somewhere past four thousand the notes run together, and you find you have said a number twice. You are standing at the top again, and three hours have gone.".
   }
 
   Observe relief_scene at separation_gallery when true "A relief two kilometres long, carved by no hand you know: a war across a sky divided, figures with light for wings and figures made of darkness and hooks, struck and striking; and below them tall figures in white, in a ring, holding the world apart like the pages of a book.".
   Relation wroteDown(group).
-  Action write_as_you_walk(actor: group, site: place) "Walk the relief writing down only what you see" {
+  Action write_as_you_walk "Walk the relief writing down only what you see" at separation_gallery {
     Description "A day's walk. The Remembrancer at its end asks what you saw, and lets through only those who add nothing.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, separation_gallery) and not wroteDown(actor) and not benighted(actor).
+    Requires not wroteDown(actor) and not benighted(actor).
     Time 72.
     On success { Assert wroteDown(actor). }
     Result "You walk it slowly, a day long, and write down what is carved and nothing else. Your hand aches.".
@@ -160,9 +160,8 @@ Module season "The Patient Star" {
     Change ward_two "Answer: Answerer loyalists, her father's men" from second_q to third_q after learning selane_murdered.
     Change ward_three "Answer: the Masonry; the held are its keystones" from third_q to warded after learning held_feed.
   }
-  Action ward_guess(actor: group, site: place) "Answer the lit question as best you can guess" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, vault_ward)
-      and (state(vault_seal, first_q) or state(vault_seal, second_q) or state(vault_seal, third_q)).
+  Action ward_guess "Answer the lit question as best you can guess" at vault_ward {
+    Requires (state(vault_seal, first_q) or state(vault_seal, second_q) or state(vault_seal, third_q)).
     Time 1 minute.
     On success { Assert state(vault_seal, turned). Set doorSealedAt(vault_seal) to watch(clock). }
     Result "The light goes out of the questions one by one, and the white door does not open.".
@@ -216,29 +215,29 @@ Module season "The Patient Star" {
   Initially Assert redLine(bren, motion_cover). Initially Assert redLine(aske, motion_bargain).
   Observe concord_scene at chapter when convened(chapter) "The chapter house is full: the Warden in his sash for the Crown; Ayzhe of the Split Ear; Bren of Ennick with his hood in his hands; Dagny Ferrow for the Mutual; the prior at the head of the table; Ruan Haldane for the Waiting. Nobody sits next to anybody they can help it.".
   // Evidence, shown with its proof, moves every seat that cares about it.
-  Action show_feeding(actor: group, site: place) "Show the Concord what the held feed" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter) and convened(chapter)
+  Action show_feeding "Show the Concord what the held feed" at chapter {
+    Requires convened(chapter)
       and knows(actor, held_feed) and not shownTo(chapter, held_feed).
     Time 6.
     On success { Assert shownTo(chapter, held_feed). Retract redLine(bren, motion_cover). }
     Result "Bren asks for a recess, and is gone an hour. When he comes back he says that Ennick will stop holding, and that it will not have the Pit covered while one of its held is still in the glass.".
   }
-  Action show_procession(actor: group, site: place) "Show the Concord the procession's warning: the Masonry takes from the newest backward" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter) and convened(chapter)
+  Action show_procession "Show the Concord the procession's warning: the Masonry takes from the newest backward" at chapter {
+    Requires convened(chapter)
       and knows(actor, newest_backward) and not shownTo(chapter, newest_backward).
     Time 6.
     On success { Assert shownTo(chapter, newest_backward). Assert redLine(ruan, motion_bargain). Assert favours(ruan, motion_descend). }
     Result "The Waiting's elder goes white. Nobody at the table will speak for bargaining after that.".
   }
-  Action show_way(actor: group, site: place) "Show the Concord that the Way to the jewel is under this house" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter) and convened(chapter)
+  Action show_way "Show the Concord that the Way to the jewel is under this house" at chapter {
+    Requires convened(chapter)
       and knows(actor, way_found) and not shownTo(chapter, way_found).
     Time 6.
     On success { Assert shownTo(chapter, way_found). Assert favours(dagny, motion_descend). Assert favours(ruan, motion_descend). }
     Result "The prior's seat is suddenly worth a great deal, and he knows it. The Mutual and the Waiting come round to a sanctioned descent.".
   }
-  Action show_breach(actor: group, site: place) "Name to the Concord who cut the Breach" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter) and convened(chapter)
+  Action show_breach "Name to the Concord who cut the Breach" at chapter {
+    Requires convened(chapter)
       and knows(actor, breach_cut) and not shownTo(chapter, breach_cut).
     Time 6.
     On success { Assert shownTo(chapter, breach_cut). Retract at(ayzhe, chapter). Assert at(ayzhe, split_ear_camp). }
@@ -246,8 +245,8 @@ Module season "The Patient Star" {
   }
   Relation shownTo(place, fact).
   Discovery newest_backward "The Masonry quarries a world's past from the newest moment backward: when it reached the beginning of the procession's world, that world was not.".
-  Action call_vote(actor: group, site: place) "Ask the Concord to vote" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapter) and convened(chapter) and not voting(chapter).
+  Action call_vote "Ask the Concord to vote" at chapter {
+    Requires convened(chapter) and not voting(chapter).
     Time 6.
     On success { Assert voting(chapter). }
     Result "The prior calls the seats, one by one.".

@@ -116,9 +116,9 @@ Module larum "The Quiet in the Sky" {
   Entity edith_in_told: fact "Edith coming in".
   Rule edith_to_evenhall when edithDead(edith) and at(edith, snow_gate) and not at(party, snow_gate) and (spoke(edith_in_told) or watch(clock) >= givenUpAt(edith) + 144) { Assert at(edith, even_hall). }
   // Brought to the ring, she confesses before Torold.
-  Action bring_edith(actor: group, site: place) "Bring Edith Marl in among the spears, before Torold Hame" {
+  Action bring_edith "Bring Edith Marl in among the spears, before Torold Hame" at the_ring {
     Description "She will say what she did, aloud, to him and to all Halt. What he does then is his.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_ring) and following(edith, actor) and at(torold, site) and state(halvard, lying) and not edithConfessed(edith).
+    Requires following(edith, actor) and at(torold, site) and state(halvard, lying) and not edithConfessed(edith).
     Grave "Torold Hame is the best sword in Evenhall, and she is living.".
     Time 2 minutes.
     On success { Assert edithConfessed(edith). Assert truthSpoken(field_country). Assert toroldKnows(torold). }

@@ -76,14 +76,14 @@ Module ombra "The Book of Faces" {
     State filled "The Urn stands on its plinth, its wax broken, filled to the throat with clay tesserae.".
     Change fill "Fill the Urn with tesserae from the Registry's shelves" from sealed to filled at urn_hall.
   }
-  Action shake_urn(actor: group, site: place) "Take the Urn by its handles and shake it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and state(urn, sealed) and not knows(actor, lie_urn).
+  Action shake_urn "Take the Urn by its handles and shake it" at urn_hall {
+    Requires state(urn, sealed) and not knows(actor, lie_urn).
     Time 2 minutes.
     On success { Assert knows(actor, lie_urn). Increase heat(actor) by 1. }
     Result "It does not rattle. It does not shift. It is a bronze jar the weight of a bronze jar, and a very old stillness comes up through your wrists. Forty thousand tesserae, the Concord says: one for every citizen. There is not one of them in it.".
   }
-  Action fill_urn(actor: group, site: place) "Carry tesserae from the Registry's shelves to the Urn, and fill it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and knows(actor, urn_hollow) and state(urn, sealed) and drawingDay().
+  Action fill_urn "Carry tesserae from the Registry's shelves to the Urn, and fill it" at urn_hall {
+    Requires knows(actor, urn_hollow) and state(urn, sealed) and drawingDay().
     Time 120.
     On success { Assert state(urn, filled). Assert urnFilled(actor). }
     Result "Forty thousand clay tesserae are kept in sacks in the Registry's lowest shelf, each pressed with a name, and have been since the Concord, against the day they were wanted. It takes two hours and a barrow. When it is done the Urn is as heavy as it has always pretended to be.".

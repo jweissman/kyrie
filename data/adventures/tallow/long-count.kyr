@@ -170,9 +170,8 @@ Module tallow "Tallow Deep" {
     On success { Assert knows(actor, lc_disc_window). }
     Result "The disc is stamped on one side with {lcDisc(rill)} small holes in a ring, and on the other with a square like a window.".
   }
-  Action lc_floor_prints(actor: group, site: place) "Look at the floor of the Chandler's Arms" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, taproom)
-      and lcCountBegun(actor) and not lcCountClosed(actor)
+  Action lc_floor_prints "Look at the floor of the Chandler's Arms" at taproom {
+    Requires lcCountBegun(actor) and not lcCountClosed(actor)
       and (knows(actor, lc_count_hands) or knows(actor, lc_count_water)) and not knows(actor, lc_count_prints).
     Time 10 minutes.
     On success { Assert knows(actor, lc_count_prints). }
@@ -233,25 +232,22 @@ Module tallow "Tallow Deep" {
 
   Observe lc_panes_counted at lc_mirror_array when lcCountClosed(party) and not lcPaneOpened(party)
     "Beneath the row of nine panes, somebody has scratched a sum into the floor: three rings of holes, a line, and a square.".
-  Action lc_count_panes(actor: group, site: place) "Step along to the next pane" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and lcCountClosed(actor) and knows(actor, lc_disc_window) and not lcPaneOpened(actor).
+  Action lc_count_panes "Step along to the next pane" at lc_mirror_array {
+    Requires lcCountClosed(actor) and knows(actor, lc_disc_window) and not lcPaneOpened(actor).
     Time 0.
     On success { Increase lcPaneAt(actor) by 1. }
     Result "You stand before the pane numbered {lcPaneAt(actor)}, counting from the left.".
   }
   Rule lc_panes_wrap when lcPaneAt(party) > 9 { Set lcPaneAt(party) to 1. }
-  Action lc_press_wrong(actor: group, site: place) "Press your palm to the pane" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and lcCountClosed(actor) and not lcPaneOpened(actor) and lcPaneAt(actor) >= 1
+  Action lc_press_wrong "Press your palm to the pane" at lc_mirror_array {
+    Requires lcCountClosed(actor) and not lcPaneOpened(actor) and lcPaneAt(actor) >= 1
       and (lcPaneAt(actor) < lcPaneTarget(actor) or lcPaneAt(actor) > lcPaneTarget(actor)).
     Time 10 minutes.
     On success { Assert strikes(lc_pane_cold, actor). Set lcPaneAt(actor) to 0. }
     Result "The glass is colder than ice. It holds the hand a moment too long. You lose your count pulling free.".
   }
-  Action lc_press_right(actor: group, site: place) "Press your palm to the pane" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and lcCountClosed(actor) and not lcPaneOpened(actor) and lcPaneAt(actor) == lcPaneTarget(actor).
+  Action lc_press_right "Press your palm to the pane" at lc_mirror_array {
+    Requires lcCountClosed(actor) and not lcPaneOpened(actor) and lcPaneAt(actor) == lcPaneTarget(actor).
     Time 10 minutes.
     On success { Assert lcPaneOpened(actor). Assert knows(actor, lc_counting_city). Assert knows(actor, lc_true_count). }
     Result "The glass gives like cold water. Beyond it are the terraces round the mere, boats lying on mud, and a long hall of tables where people sit counting. At the nearest a woman in a weather-stained coat writes in a ledger with her boots off. She does not look up. Chalked on the far wall are the Ferryman's posts and their rations, every one. Then the pane is hard again.".

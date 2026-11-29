@@ -5,32 +5,32 @@ Module sennet "The Grand Tour" {
   // (undertow.kyr). Whoever is first through it is the Doorward: from the Nexus, the Door opens for them on any town
   // they have stood in; and from any door in the world, knocked on three times, they can step back into the Nexus.
   Relation socketed(entity). Measure socketCount(place). Relation doorward(group). Relation rectorMeansFirst(group).
-  Action set_fire(actor: group, site: place) "Set the Fire petal in the rose of the Door of Doors" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and carries(actor, fire_petal) and not socketed(fire_petal).
+  Action set_fire "Set the Fire petal in the rose of the Door of Doors" at nexus {
+    Requires carries(actor, fire_petal) and not socketed(fire_petal).
     Time 1 minute.
     On success { Spend fire_petal_kind from actor. Assert socketed(fire_petal). Increase socketCount(nexus) by 1. }
     Result "It goes into its hollow in the boss with a click, and the light in it moves, and the door, which has been only a door, is warm under your hand.".
   }
-  Action set_earth(actor: group, site: place) "Set the Earth petal in the rose of the Door of Doors" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and carries(actor, earth_petal) and not socketed(earth_petal).
+  Action set_earth "Set the Earth petal in the rose of the Door of Doors" at nexus {
+    Requires carries(actor, earth_petal) and not socketed(earth_petal).
     Time 1 minute.
     On success { Spend earth_petal_kind from actor. Assert socketed(earth_petal). Increase socketCount(nexus) by 1. }
     Result "It goes in heavily, with a sound like a stone settling in a wall, and the door's frame stands a little more firmly on the floor, as if it had grown roots.".
   }
-  Action set_water(actor: group, site: place) "Set the Water petal in the rose of the Door of Doors" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and carries(actor, water_petal) and not socketed(water_petal).
+  Action set_water "Set the Water petal in the rose of the Door of Doors" at nexus {
+    Requires carries(actor, water_petal) and not socketed(water_petal).
     Time 1 minute.
     On success { Spend water_petal_kind from actor. Assert socketed(water_petal). Increase socketCount(nexus) by 1. }
     Result "It goes in wet, and the sound of the sea in it fills the round room for a moment, and the boards of the door darken, as if a wave had gone over them.".
   }
-  Action set_air(actor: group, site: place) "Set the Air petal in the rose of the Door of Doors" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and carries(actor, air_petal) and not socketed(air_petal).
+  Action set_air "Set the Air petal in the rose of the Door of Doors" at nexus {
+    Requires carries(actor, air_petal) and not socketed(air_petal).
     Time 1 minute.
     On success { Spend air_petal_kind from actor. Assert socketed(air_petal). Increase socketCount(nexus) by 1. }
     Result "It goes into its hollow pulling upward, and stops pulling, and a cold wind comes out from under the door, smelling of snow.".
   }
-  Action turn_rose(actor: group, site: place) "Turn the Rose" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and socketCount(nexus) >= 4 and not doorOpen(sennet_bay).
+  Action turn_rose "Turn the Rose" at nexus {
+    Requires socketCount(nexus) >= 4 and not doorOpen(sennet_bay).
     Grave "The Door of Doors has not been opened in two hundred years. Opened, it is open.".
     Time 1 minute.
     On success { Assert doorOpen(sennet_bay). Assert roseMade(sennet_bay). Set openedAt(sennet_bay) to watch(clock). }
@@ -39,16 +39,16 @@ Module sennet "The Grand Tour" {
   Observe door_open at nexus when doorOpen(sennet_bay) "The Door of Doors stands open in the middle of the round room, and through it, everywhere: the coast road, the Hour Court, a beach, the moon, a kitchen with a woman singing, all of them at once and each the only one. A wind comes through it that smells of every weather.".
   Observe door_shut at nexus when not doorOpen(sennet_bay) and socketCount(nexus) >= 1 "Petals set in the rose of the Door of Doors: {socketCount(nexus) in words} of the four.".
   Measure firstAt(group).
-  Action step_through(actor: group, site: place) "Step through the Door of Doors, first" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and doorOpen(sennet_bay) and not firstThrough(actor) and not rectorThrough(quance).
+  Action step_through "Step through the Door of Doors, first" at nexus {
+    Requires doorOpen(sennet_bay) and not firstThrough(actor) and not rectorThrough(quance).
     Time 1 minute.
     On success { Assert firstThrough(actor). Assert doorward(actor). Set firstAt(actor) to watch(clock). }
     Result "You step through, and for a moment you are everywhere, and it is not like anything; it is like being a door. Then you think of the Nexus, because it is the last place you were, and you are standing in it again with the wind of everywhere at your back, and you are the first person in two hundred years to have done that, and you know, without anybody telling you, that the Door knows you now. That it will open for you on anywhere you have stood. And that any door in the world, knocked on three times by you, will open on this room.".
   }
   // The Doorward's door: from the Nexus to any town square or street the company has stood in; and
   // back, from anywhere indoors, by knocking.
-  Action open_on(actor: group, site: place, dest: place) "Open the Door of Doors on {dest}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and doorward(actor) and been(actor, dest)
+  Action open_on(actor: group, site: place, dest: place) "Open the Door of Doors on {dest}" at nexus {
+    Requires doorward(actor) and been(actor, dest)
       and settled(dest) and not indoors(dest).
     Time 1.
     On success { Assert at(actor, dest). }
@@ -62,8 +62,8 @@ Module sennet "The Grand Tour" {
   }
 
   // Chert, who is the size of a cat, goes where the House's cat goes, and draws the bolt from inside.
-  Action chert_flap(actor: group, site: place) "Ask Chert to roll through the cat-flap and draw the bolt of the tower door from inside" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tower_stair) and travelsWith(chert, actor) and state(tower_lock, locked).
+  Action chert_flap "Ask Chert to roll through the cat-flap and draw the bolt of the tower door from inside" at tower_stair {
+    Requires travelsWith(chert, actor) and state(tower_lock, locked).
     Time 1 minute.
     On success { Assert state(tower_lock, open). }
     Result "Chert looks at the cat-flap, and at you, and says that he has been waiting six hundred and forty years for somebody to ask him to do something disreputable. He rolls through it, flap and all. There is a long pause, and the sound of a small stone person climbing a large wooden door, and then the bolt goes back with a clank, and the tower door swings open on the round room, and Chert, hanging off the bolt by both arms, says, 'There's a cat's dish.'".
@@ -77,8 +77,8 @@ Module sennet "The Grand Tour" {
   }
   Observe keel_feel at keel when state(keel_rose, set) and not knows(party, keel_petal) "There is something set in the rock at the end of the ledge. You can feel the wind of it from here." teaches keel_seen.
   Discovery keel_seen "Something is set in the rock at the end of the ledge under Cloudgate, and a cold wind pours out of it downward.".
-  Action take_keel(actor: group, site: place) "Take the Air petal out of the keel of Cloudgate" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, keel) and state(keel_rose, set) and not giftRenewed(sennet_bay).
+  Action take_keel "Take the Air petal out of the keel of Cloudgate" at keel {
+    Requires state(keel_rose, set) and not giftRenewed(sennet_bay).
     Grave "Cloudgate stands on that petal. Taken out, the hill will come down where it came from, on the Whelm.".
     Time 1 minute.
     On success { Assert state(keel_rose, taken). Give air_petal to actor. Assert petalTaken(air_petal). Assert descending(sennet_bay). Set descent(sennet_bay) to 0. Assert tookKeel(actor). }
@@ -87,8 +87,8 @@ Module sennet "The Grand Tour" {
   // Given again, by leave, it is a keepsake and not a key: it does not come out of the rock for anyone.
   Observe keel_kept at keel when giftRenewed(sennet_bay) and state(keel_rose, set) "The petal in the rock at the end of the ledge pours its cold wind down as it always has; but there is frost on the rock round it now, in the shape of a fern, and when you put your hand to it, it does not move at all, as a ring does not that has been worn too long to come off.".
   Relation tookKeel(group). Relation rectorTookKeel(group).
-  Action swap_keel(actor: group, site: place) "Take the Air petal out of the keel, and set Prue Quickly's petal in its place" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, keel) and state(keel_rose, set) and carries(actor, made_petal) and not giftRenewed(sennet_bay).
+  Action swap_keel "Take the Air petal out of the keel, and set Prue Quickly's petal in its place" at keel {
+    Requires state(keel_rose, set) and carries(actor, made_petal) and not giftRenewed(sennet_bay).
     Time 1 minute.
     On success { Assert state(keel_rose, replaced). Spend made_petal_kind from actor. Give air_petal to actor. Assert petalTaken(air_petal). Assert madeSet(sennet_bay). }
     Result "You have to do it in one movement, the old out and the new in, with your hands numb and your heart going. For the length of a breath the wind stops and the hill leans on nothing, and the ledge tilts under you, and somewhere above you a great many plates fall off a great many dressers. Then the Lamp Street petal takes the weight, and the wind comes out of it, steady, cold, smelling of snow; and Cloudgate holds. In your other hand the true petal pulls upward, toward home.".
