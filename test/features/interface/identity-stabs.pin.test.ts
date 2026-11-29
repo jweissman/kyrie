@@ -46,7 +46,7 @@ describe('Interface › The studio\'s stab and the game\'s', () => {
   it('then draws the mage\'s figure in the five tones, and the game\'s name under it', () => {
     const mage = Creation.catalog().callings.find(c => c.id === 'mage')!.figure!;
     expect(Identity.figure).toEqual(mage);
-    expect(html).toContain(`<image href="${Figures.src('callings')}" x="0" y="0" width="64" height="256">`);
+    expect(html).toContain(`<image href="${Figures.src('callings')}" x="0" y="0" width="64" height="384">`);
     expect(html).toContain(`fill="url(#${Ident.prism})"`);
     expect([...html.matchAll(/stop-color:var\(--tone-(\w+)\)/g)].map(m => m[1])).toEqual([...Ident.tones]);
     expect(html).toContain(`<p class="game" style="animation-delay:${Ident.at.game}ms">${Identity.game}</p>`);

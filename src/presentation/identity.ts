@@ -22,7 +22,7 @@ export class Identity {
   // The game's own figure, drawn in its stab after the studio's (the owner: "the wizard from these icons … in prismatic
   // colors and 'Westernesse' below it, plain white"): the mage's, the first cell of the callings' sheet
   // (data/origins/making.json's figures).
-  static readonly figure: Figure = { sheet: 'callings', at: 0, of: 4 };
+  static readonly figure: Figure = { sheet: 'callings', at: 0, of: 6 };
   // As long a name as a mark will carry on a phone held upright.
   static readonly longest = 24;
   // The names this address asks for, or the game's and the studio's own.
