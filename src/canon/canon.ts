@@ -106,7 +106,9 @@ export class Canon {
   static readonly conditions = Canon.merge<Condition>('condition', orsinoConditions.conditions,
     { ...conditions.conditions, ...Canon.favours() });
   static readonly traits = Canon.merge<Trait>('trait', orsinoTraits.traits, traits.traits);
-  static readonly ancestries = ancestries.ancestries as unknown as Record<string, Ancestry>;
+  // A people's size is a trait its members are born with (small, large: see Sizes), beside its own.
+  static readonly ancestries = Object.fromEntries(Object.entries(ancestries.ancestries as unknown as
+    Record<string, Ancestry>).map(([id, a]) => [id, a.size ? { ...a, traits: [...a.traits, a.size] } : a]));
   // The base creatures, every one in one of two authored files (animals.json, monsters.json): Orsino's kinds among
   // them by provenance (source.orsino), none generated beside them (the owner, 5 November: one authoritative record).
   static readonly species = Canon.defended(Canon.lived({ ...animals.species, ...monsters.species } as unknown as

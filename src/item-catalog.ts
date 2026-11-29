@@ -248,6 +248,8 @@ export class CatalogContext {
     return stock;
   }
   // How many things a slot holds at once: a ring to each hand, one of anything else (the item audit's G10).
+  // The weapon a wielder of a people fights with, of its own size (see CanonRuntime.wielded).
+  static wielded(raceId: string | undefined, kind: string): string { return CanonRuntime.wielded(raceId, kind); }
   // What a dealer in rare things buys: a wonder, or a thing of a rare make (dagger/ironglass).
   static wonder(id: string): boolean { return CanonRuntime.isWonder(id); }
   static holds(slot: string): number { return slot === 'ring' ? 2 : 1; }

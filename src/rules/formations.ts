@@ -41,6 +41,8 @@ export class Formations {
   static rear(f: { classId?: string; equipment?: { weapon?: { missile?: boolean } } }): boolean {
     return !!f.equipment?.weapon?.missile || (!!f.classId && Callings.of(f.classId)?.rank === 'rear');
   }
+  // Whether a fighter's blow reaches over a side's front to its rear (the SRD's reach, a Large body's: Trait.reach).
+  static reaches(f: { traits?: string[] }): boolean { return (f.traits ?? []).some(t => !!Traits.of(t)?.reach); }
   // A formation a player's company could ever make: every class or ancestry it names can be chosen.
   static possible(trait: Trait): boolean {
     const company = trait.requires!.company!;

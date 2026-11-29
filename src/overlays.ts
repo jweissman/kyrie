@@ -100,7 +100,8 @@ export class Overlays {
     const named = c.classId ? Callings.of(Canon.resolve('classes', c.classId)) : undefined;
     if (c.classId && !named) { throw new Error(`No calling ${c.classId}: it is none of ${Object.keys(Callings.table()).join(', ')}`); }
     const classes = named ? [named] : Object.values(Callings.table()).filter(k => k.adventuring !== false);
-    const tables = [...c.weapon ? [c.weapon] : classes.flatMap(k => k.weapons),
+    const held = (c.weapon ? [c.weapon] : classes.flatMap(k => k.weapons)).map(w => ItemCatalog.wielded(c.raceId, w));
+    const tables = [...held,
       ...c.armor ? [c.armor] : classes.flatMap(k => k.armor)];
     return [...new Set(tables.filter(k => catalog.find(k) && !catalog.find(k)!.weapon?.natural))];
   }

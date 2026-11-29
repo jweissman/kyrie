@@ -23,16 +23,23 @@ export class ItemOverlays {
   private static readonly rows = [['1d2', '1d3', '1d4', '1d6', '1d8', '2d6', '3d6', '4d6', '6d6', '8d6', '12d6'],
     ['1d10', '2d8', '3d8', '4d8', '6d8', '8d8', '12d8']];
   private static readonly joins: Record<string, string> = { '1d12': '3d6', '2d4': '2d6', '2d10': '4d8', '2d12': '6d6' };
+  private static readonly lesser: Record<string, string> = { '2d6': '1d10', '1d12': '1d10', '2d4': '1d6', '1d10': '1d8' };
   // A weapon's damage so many sizes larger, its bonus kept ("1d8+2", great: "2d6+2").
   static stepped(damage: string, steps: number): string {
     const m = /^(\d+d\d+)(.*)$/.exec(damage.replace(/\s/g, ''));
-    if (!m || steps <= 0) { return damage; }
+    if (!m || !steps) { return damage; }
     let die = m[1]!;
-    for (let n = 0; n < steps; n++) {
-      const row = this.rows.find(r => r.includes(die));
-      die = row ? row[Math.min(row.length - 1, row.indexOf(die) + 1)]! : this.joins[die] ?? die;
-    }
+    for (let n = 0; n < Math.abs(steps); n++) { die = steps > 0 ? this.up(die) : this.down(die); }
     return `${die}${m[2]}`;
+  }
+  private static up(die: string): string {
+    const row = this.rows.find(r => r.includes(die));
+    return row ? row[Math.min(row.length - 1, row.indexOf(die) + 1)]! : this.joins[die] ?? die;
+  }
+  // A size smaller (the SRD's Small weapons): a step down its row, a greatsword's 2d6 and a d12 to a d10.
+  private static down(die: string): string {
+    const row = this.rows.find(r => r.includes(die));
+    return this.lesser[die] ?? (row ? row[Math.max(0, row.indexOf(die) - 1)]! : die);
   }
   // Whether an id is a base and overlays laid over it.
   static composed(id: string): boolean { return id.includes('/'); }

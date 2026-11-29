@@ -2,6 +2,11 @@
   "about": "What makes one thing other than the rest of its kind, along one axis each, as variations.json does for creatures (the owner, 29 November, night: \"we shouldn't have 'dagger' and 'fine dagger' or '+1 great dagger' defined differently, they're all just 'dagger' with different effects\"). A thing is its base kind with any of these laid over it, one at most of each axis, named by its path as a creature is (dagger/great/ironglass), and called by their words before its own in the order of the axes (a +1 fine great jeweled ironglass dagger). kinds: what it can be laid on (weapon, armor). What each does: steps, the size steps its blows take up the SRD's table for a weapon's damage by size (Medium to Large is one; srd35-westernesse-v1, the same as the attributes'), its mass and price doubled for each; toHit, what it adds to every blow struck with it; plus, what it adds to every blow's damage and to an armour's protection; material, what it is made of (data/catalog/materials.json), which passes what the material passes; modifiers, what its bearer has of it besides (a graft's, the arcana's: a charm's two); value, its price as the base's times so much and so much more; rare, a thing a dealer in rare things buys as a wonder; plates, its own painting for a base whose own would contradict it.",
   "axes": ["enchantment", "make", "size", "adornment", "material", "graft"],
   "variations": {
+    "small": {
+      "axis": "size", "word": "small", "kinds": ["weapon"], "steps": -1, "value": { "times": 1 },
+      "says": "made for a small hand, a goblin's or a halfling's",
+      "source": { "kyr": true, "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5's Small weapon: its damage one step down the table of damage by size (1d4 to 1d3, 1d8 to 1d6), its weight halved and its cost the same." }
+    },
     "great": {
       "axis": "size", "word": "great", "kinds": ["weapon"], "steps": 1, "value": { "times": 2 },
       "says": "made for a big hand, an ogre's, and heavy in anyone else's",

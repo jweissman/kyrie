@@ -91,6 +91,11 @@ export interface Trait {
   skills?: string[];
   // Checks this trait settles by proof rather than chance, once their evidence has been encountered.
   automaticChecks?: string[];
+  // What it adds to its holder's checks of a skill, or of a way's obstacle (the SRD's racial bonuses: a Small body's
+  // stealth), trained or not.
+  checks?: Record<string, number>;
+  // Its holder's blow reaches over a side's front to its rear (the SRD's reach, a Large body's: see Reach).
+  reach?: boolean;
 }
 export type AbilityKind = 'technique' | 'spell' | 'natural';
 export interface Ability {
@@ -130,6 +135,9 @@ export interface Ancestry {
   homeland?: Homeland;
   attributes: Partial<Record<Attribute, number>>; traits: string[]; forbiddenTraits?: string[];
   techniques?: string[]; feature?: string; source: Source;
+  // Its members' size, the SRD's (Medium, unless it says): what a Small or Large body is given (the trait of its
+  // name: harder or easier to hit, a reach) and the size of the weapons it fights with (see Sizes).
+  size?: 'small' | 'large';
 }
 export type Homeland = 'plains' | 'coast' | 'desert' | 'valley' | 'waste' | 'sky' | 'mountain' | 'woodland' | 'marsh';
 export interface Statistics {

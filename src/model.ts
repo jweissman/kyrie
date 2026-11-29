@@ -107,7 +107,9 @@ export type CombatEvent = (
   | { type: 'check'; turn: number; actor: string; skill: string; rolled: number; difficulty: number; success: boolean;
     die?: number; stat?: string; modifier?: number; trained?: number; unrolled?: boolean; proof?: boolean;
     // What a tool to hand added, and which kind of thing it was (thieves' tools, at a lock), by its kind's name too.
-    tool?: number; using?: string; usingName?: string }
+    tool?: number; using?: string; usingName?: string;
+    // What its maker's nature added (a Small body's stealth, a lizardfolk's swim: Trait.checks).
+    racial?: number }
   // A guard takes a blow meant for the one they guard; a creature winds up a big blow, or loses it to a stun.
   | { type: 'intercept'; turn: number; actor: string; target: string }
   // A caster's check against a creature's spell resistance: d20 and casting level against it (see SpellResistance).

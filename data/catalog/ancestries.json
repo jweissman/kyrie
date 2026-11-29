@@ -132,6 +132,7 @@
       "build": "Three feet or a little more, thin and slight.",
       "ages": "Grown at eight; old at sixty.",
       "nameGroup": "goblin",
+      "size": "small",
       "classes": [
         "thief",
         "ranger",
@@ -231,6 +232,7 @@
       "build": "About three feet tall, round-faced and solid.",
       "ages": "Grown at twenty; old at a hundred and fifty.",
       "nameGroup": "hero",
+      "size": "small",
       "classes": [
         "warrior",
         "thief",
@@ -266,6 +268,7 @@
       "build": "Three feet or a little more, small and wiry.",
       "ages": "Grown at forty; old at four hundred.",
       "nameGroup": "hero",
+      "size": "small",
       "classes": [
         "thief",
         "bard",
@@ -617,6 +620,7 @@
       "build": "Seven feet tall and heavy in the shoulder.",
       "ages": "Grown at twenty; a keeper may hold one way for a century.",
       "nameGroup": "hero",
+      "size": "large",
       "classes": [
         "warrior",
         "commoner"
@@ -652,6 +656,7 @@
       "build": "Nine or ten feet tall and broad to match.",
       "ages": "Grown at fifteen; old at sixty.",
       "nameGroup": "hero",
+      "size": "large",
       "classes": [
         "warrior",
         "mage",
@@ -763,6 +768,7 @@
       "build": "About eight hands tall, light and wiry.",
       "ages": "Grown at six; old at a hundred and twenty.",
       "nameGroup": "hero",
+      "size": "small",
       "classes": [
         "warrior",
         "thief",
@@ -799,6 +805,7 @@
       "build": "Nine feet tall, long-armed and lean.",
       "ages": "Grown at forty; the oldest are older than the bridges they keep.",
       "nameGroup": "hero",
+      "size": "large",
       "classes": [
         "warrior",
         "commoner"

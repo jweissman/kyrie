@@ -31,6 +31,15 @@ export class Positions {
   }
   // Its shape, if it is an area: its own (see CanonRuntime.ability), or that of the area it casts (a scroll of
   // fireball).
+  // What a blow in hand reaches, the formation being abstract (one line of three places, never a grid): a side's front
+  // stands between its foes and its rear, so a foe who fights from the rear behind a front still standing (an archer, a
+  // mage) is out of reach of a weapon swung by hand, and is reached by a missile, a spell, or a body whose blow reaches
+  // over the front (the SRD's reach, a Large body's). Once a side's front is down, all of it stands in the press.
+  static readonly blows: readonly string[] = ['melee', 'bite_and_blade'];
+  static screened(actor: Fighter, target: Fighter, fighters: readonly Fighter[], ability: string): boolean {
+    if (!this.blows.includes(ability) || target.team === actor.team || actor.equipment.weapon.missile) { return false; }
+    return this.zone(target, fighters) === target.team && !Formations.reaches(actor);
+  }
   static area(ability: Pick<ArenaAbility, 'id' | 'effects' | 'area'>): Area | undefined {
     if (ability.area) { return ability.area; }
     const cast = ability.effects.find(e => e.kind === 'cast');

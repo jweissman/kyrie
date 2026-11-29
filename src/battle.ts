@@ -243,8 +243,9 @@ export class Battle {
       const reach = Targeting.reach(ability.effects, actor, this.fighters);
       if (!reach) { return []; }
       // An area is aimed at a place a foe stands in, by the first foe there (see Positions).
-      const targets = selected.length ? this.fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id)))
-        : Positions.aims(actor, this.fighters, ability);
+      // A blow in hand reaches no foe behind its side's front, unless its body's reach does (Positions.screened).
+      const targets = selected.length ? this.fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id))
+        && !Positions.screened(actor, t, this.fighters, ability.id)) : Positions.aims(actor, this.fighters, ability);
       const aimed = HitDicePool.aims(ability, actor, targets, this.fighters);
       return aimed.map(target => ({ actor: actor.id, ability: ability.id, target: target.id }));
     });

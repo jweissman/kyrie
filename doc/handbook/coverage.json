@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 647,
+    "kyr": 649,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -879,7 +879,7 @@
       "faithful": 16,
       "adapted": 3,
       "represented": 0,
-      "kyr": 31,
+      "kyr": 33,
       "unsupported": 4,
       "unreachable": 0,
       "data-only": 0
@@ -6060,6 +6060,20 @@
    "id": "trait:versatile",
    "title": "Jack of All Trades",
    "status": "adapted",
+   "book": "phb",
+   "section": "traits/traits-lineage"
+  },
+  {
+   "id": "trait:small",
+   "title": "Small",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-lineage"
+  },
+  {
+   "id": "trait:large",
+   "title": "Large",
+   "status": "kyr",
    "book": "phb",
    "section": "traits/traits-lineage"
   },

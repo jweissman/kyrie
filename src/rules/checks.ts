@@ -66,22 +66,27 @@ export class Checks {
   // A capability of a campaign's own rests on the quality it names (restsOn, in the world: BX-01's L5), the
   // catalog's skills on theirs, anything else on wisdom.
   static bonus(catalog: ItemCatalog, c: Creature, skill: string, rests?: Attribute): { modifier: number;
-    stat: Attribute; trained: number; tool: number; using?: string; usingName?: string } {
+    stat: Attribute; trained: number; tool: number; racial: number; using?: string; usingName?: string } {
     const stat = this.qualities[skill] ?? rests ?? 'wisdom', modifier = Math.floor((catalog.quality(c, stat) - 10) / 2);
     const trained = PartyCapabilities.skilled(catalog, skill, c) ? this.proficiency(c.base.level) : 0;
     const using = PartyCapabilities.tool(catalog, skill, c);
-    return { modifier, stat, trained, tool: using ? this.toolBonus : 0, ...using ? { using,
+    const racial = this.racial(c, skill);
+    return { modifier, stat, trained, tool: using ? this.toolBonus : 0, racial, ...using ? { using,
       usingName: catalog.get(using).name } : {} };
   }
   // What knowing a skill adds to its checks, by level: two at the first, one more each four levels.
   static proficiency(level: number): number { return 2 + Math.floor((level - 1) / 4); }
-  private static added(b: { modifier: number; trained: number; tool: number }): number {
-    return b.modifier + b.trained + b.tool;
+  private static added(b: { modifier: number; trained: number; tool: number; racial: number }): number {
+    return b.modifier + b.trained + b.tool + b.racial;
+  }
+  // What its maker's nature adds to a check of a skill, or of a way's obstacle (Trait.checks: a Small body's stealth).
+  static racial(c: Pick<Creature, 'traits'>, check: string): number {
+    return (c.traits ?? []).reduce((n, t) => n + (Traits.of(t)?.checks?.[check] ?? 0), 0);
   }
   // What a check event says of how its roll was made up.
   private static parts(b: ReturnType<typeof Checks.bonus>): Partial<Check> {
     const tool = b.using ? { tool: b.tool, using: b.using, usingName: b.usingName } : {};
-    return { stat: b.stat, modifier: b.modifier, trained: b.trained, ...tool };
+    return { stat: b.stat, modifier: b.modifier, trained: b.trained, ...b.racial ? { racial: b.racial } : {}, ...tool };
   }
   // Training can change the difficulty as well as the bonus.
   static maker(catalog: ItemCatalog, creatures: readonly Creature[], skill: string,

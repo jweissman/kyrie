@@ -4968,5 +4968,11 @@
   "OR-2416": "TB-09",
   "OR-2551": "TB-09",
   "OR-2558": "OR-2551"
+ },
+ "OR-2623": {
+  "kind": "direction",
+  "was": "defect",
+  "pri": "P2",
+  "why": "OR-2622's remainder: sizes for creatures and the screening weighed, wanted surface, no contract broken"
  }
 }

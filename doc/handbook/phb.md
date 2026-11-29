@@ -110,9 +110,11 @@ Enduring: +2 hit points each level.
 - Build: Three feet or a little more, thin and slight.
 - Ages: Grown at eight; old at sixty.
 - Callings: Thief, Ranger, Commoner
-- Born with: Humanoid Traits
+- Born with: Humanoid Traits, Small
 
 +1 against charms, +1 against fear.
+
++1 to hit, 1 harder to hit.
 
 > A small, sharp-fanged person of the dark places, dangerous in numbers.
 
@@ -176,11 +178,13 @@ Enduring: +2 hit points each level.
 - Lives among others in: forest country, marsh country, mountain country and desert country
 - Names: Andry, Bree, Callie, Alton, Cade, Eldon, Bramble, Clover, Tansy
 - Callings: Warrior, Thief, Bard, Commoner
-- Born with: Humanoid Traits, Small and Quick, Not How I Remember It
+- Born with: Humanoid Traits, Small and Quick, Not How I Remember It, Small
 
 +1 against charms, +1 against fear.
 
 2 harder to hit, +2 evasion.
+
++1 to hit, 1 harder to hit.
 
 > A small, lucky person of the low plains.
 
@@ -202,10 +206,12 @@ Enduring: +2 hit points each level.
 - Lives among others in: forest country and mountain country
 - Names: Bimpnottin, Caramip, Ellyjobell, Alston, Boddynock, Dimble, Pip, Tock, Quill
 - Callings: Thief, Bard, Mage, Commoner
-- Born with: Humanoid Traits, Tinker, Inquisitive Mind
+- Born with: Humanoid Traits, Tinker, Inquisitive Mind, Small
 - May not take: Necromancy Specialist, Abjuration Specialist, Conjuration Specialist, Divination Specialist, Enchantment Specialist, Evocation Specialist
 
 +1 against charms, +1 against fear.
+
++1 to hit, 1 harder to hit.
 
 > A small person, inventive and curious, with a knack for tinkering and illusion.
 
@@ -436,13 +442,15 @@ Faerie Charm: what they cast lasts 1 turn longer.
 - Build: Seven feet tall and heavy in the shoulder.
 - Ages: Grown at twenty; a keeper may hold one way for a century.
 - Callings: Warrior, Commoner
-- Born with: Humanoid Traits, Enduring, Berserker Rage
+- Born with: Humanoid Traits, Enduring, Berserker Rage, Large
 
 +1 against charms, +1 against fear.
 
 Enduring: +2 hit points each level.
 
 +1 damage.
+
+−1 to hit, 1 easier to hit.
 
 > A bull-headed person, powerful and patient, a keeper of difficult ways.
 
@@ -462,13 +470,15 @@ Enduring: +2 hit points each level.
 - Build: Nine or ten feet tall and broad to match.
 - Ages: Grown at fifteen; old at sixty.
 - Callings: Warrior, Mage, Commoner
-- Born with: Humanoid Traits, Enduring, Berserker Rage
+- Born with: Humanoid Traits, Enduring, Berserker Rage, Large
 
 +1 against charms, +1 against fear.
 
 Enduring: +2 hit points each level.
 
 +1 damage.
+
+−1 to hit, 1 easier to hit.
 
 > A huge, idle person of the waste, quick to anger and slow to forget.
 
@@ -540,9 +550,11 @@ Keen Senses: +4 to searching.
 - Build: About eight hands tall, light and wiry.
 - Ages: Grown at six; old at a hundred and twenty.
 - Callings: Warrior, Thief, Ranger, Commoner
-- Born with: Humanoid Traits, Tinker
+- Born with: Humanoid Traits, Tinker, Small
 
 +1 against charms, +1 against fear.
+
++1 to hit, 1 harder to hit.
 
 > A small, cowardly reptile person of the dark places, cruel and a maker of traps.
 
@@ -562,11 +574,13 @@ Keen Senses: +4 to searching.
 - Build: Nine feet tall, long-armed and lean.
 - Ages: Grown at forty; the oldest are older than the bridges they keep.
 - Callings: Warrior, Commoner
-- Born with: Humanoid Traits, Enduring, Rises Again
+- Born with: Humanoid Traits, Enduring, Rises Again, Large
 
 +1 against charms, +1 against fear.
 
 Enduring: +2 hit points each level.
+
+−1 to hit, 1 easier to hit.
 
 > A tall, rubbery person of the cold woods, always hungry and hard to kill.
 
@@ -2272,6 +2286,22 @@ Jack of All Trades: +1 to searching.
 *Left out — disarmTrapBonus: Kyr skill checks are deterministic.*
 
 *Left out — gatherInformationBonus: Kyr skill checks are deterministic.*
+
+#### Small
+
+*Kyr · lineage trait* · `trait:small`
+
++1 to hit, 1 harder to hit.
+
+> Small, of a goblin's height or a halfling's: the harder to hit, a little the surer of a blow at a bigger foe, and the easier to miss in the dark.
+
+#### Large
+
+*Kyr · lineage trait* · `trait:large`
+
+−1 to hit, 1 easier to hit.
+
+> Large, half again a man's height: the easier to hit and the harder to hide, but long enough in the arm to reach over a foe's front to whoever stands behind it.
 
 ### Character
 

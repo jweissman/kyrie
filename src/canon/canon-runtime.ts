@@ -1,5 +1,6 @@
 import { parseAbility, type Amount, type Area, type ArenaAbility } from '../lang/parse';
 import { Canon, type Family } from './canon';
+import { ItemOverlays } from './item-overlays';
 import { FantasyVerbs } from './fantasy-verbs';
 import { Amounts } from '../rules/amounts';
 import type { Ability, Condition, Hooks, ItemKind, Modifiers, Perk, Species, WeaponStats } from '../rules/catalog-schema';
@@ -24,6 +25,14 @@ export class CanonRuntime {
   static itemIds(): string[] { return Object.keys(Canon.items); }
   // The old names of things, each with what it names now (jeweled_dagger: dagger/jeweled).
   static itemAliases(): Readonly<Record<string, string>> { return Canon.aliases.items ?? {}; }
+  // The weapon a wielder of a people fights with, of its own size (the SRD's: an ogre's club is a great club, a
+  // goblin's a small one): the kind with its size laid over it, where the kind takes one and has none already.
+  private static readonly sized: Record<string, string> = { small: 'small', large: 'great' };
+  static wielded(raceId: string | undefined, kind: string): string {
+    const overlay = this.sized[(raceId && Canon.ancestries[raceId]?.size) || ''];
+    if (!overlay || kind.split('/').slice(1).some(o => ItemOverlays.overlays[o]?.axis === 'size')) { return kind; }
+    return Canon.item(`${kind}/${overlay}`) ? `${kind}/${overlay}` : kind;
+  }
   // What a dealer in rare things buys (see Canon.isWonder).
   static isWonder(id: string): boolean { return Canon.isWonder(id); }
   static isBody(id: string): boolean { return Canon.isBody(id); }

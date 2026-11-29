@@ -49,7 +49,9 @@ export class Creation {
     }
     const features = this.features(classId, 0, level);
     return { hitDie: c.hitDie, attributes, abilities: [...c.abilities, ...features.abilities],
-      traits: [...a.traits, ...features.traits], weapons: c.weapons, armor: c.armor };
+      // A wielder fights with weapons of its own size (an ogre a great club: see Sizes).
+      traits: [...a.traits, ...features.traits], weapons: c.weapons.map(w => CanonRuntime.wielded(raceId, w)),
+      armor: c.armor };
   }
   // A level-1 character has its hit die plus its positive CON modifier (the pc template). A creature made above level 1
   // uses Orsino's NPC formula: max(2, round(hitDie + (level − 1) × hitDie / 2 + statMod(con))).

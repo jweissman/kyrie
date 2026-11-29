@@ -262,7 +262,7 @@ export class Content {
         const item = catalog.find(g);
         return table === chassis.weapons ? !!item?.weapon && !!item.slot : !!item?.armor;
       });
-    const kind = choice ?? authored ?? (table.length ? new Content(RandomStreams.key(this.seed, table === chassis.weapons ? 'weapon' : 'armor', randomIdentity), this.setting).pick([...table]) : undefined);
+    const kind = (choice && CanonRuntime.wielded(creature.raceId, choice)) ?? authored ?? (table.length ? new Content(RandomStreams.key(this.seed, table === chassis.weapons ? 'weapon' : 'armor', randomIdentity), this.setting).pick([...table]) : undefined);
     if (!kind || catalog.find(kind)?.weapon?.natural) { continue; }
     if (!catalog.has(kind)) { throw new Error(`${creature.id}: unknown starting equipment ${kind}`); }
       // A background that already gave one (an outlaw's dagger) has it in hand: there is one of each kind.
