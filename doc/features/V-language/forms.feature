@@ -88,11 +88,33 @@ Feature: Authoring forms and their lint
       a string literal (`using "Heal (2d4) health to ally."`) matched later by the other grammar, unchecked by World's
       compiler, and Effect Kyr inherits World Kyr (KyrAbilities <: Kyr) | the owner, 28 November
       (doc/design/direction-2026-11-28-two-kyrs.md)
-    Status: open (28 Nov)
     How: acceptance: the grammars base first (KyrCore, Effect on it, World on Effect) with their recipes and
       KyrQuick's parity, every module and catalog compiling to the same result as before; World's act slots (an item's
       using, an On body, a rule's consequence) parse Effect in place, with one symbol table; lint fails an effect
       string in a .kyr; the catalogs stay strings compiled at ingest
+    When: M22-beta, Instruments
+    Status: closed (29 Nov, final-1129, on its layering; the interoperation is OR-2231): the grammars stand base first,
+      each on the one below and naming none above: KyrCore (names, literals, the Deem slot, typed parameters:
+      packages/kyr-lang/src/KyrCore.ohm), KyrEffect on it (once Abilities.ohm, `KyrAbilities <: Kyr`), Kyr (World) on
+      KyrEffect, KyrQuick on Kyr at parity (test/small/kyr-quick), Mercy on World; the recipes made as one namespace,
+      each holding those beneath it and starting from its own whole text (scripts/grammar-recipes.ts); every module of
+      data/ and every effect sentence of the catalogs, 961 texts, makes what it made on main before
+      (test/kyr-corpus-digest, scripts/kyr-corpus-digest.ts)
+    Spec: test/small/grammar-recipes.test.ts
+    In: the grammars loaded from their recipes
+    Test: stand base first, each on the one below and knowing none above
+
+  @OR-2231 @P2 @requirement
+  Scenario: World's act slots still read an effect as a string
+    Wanted: World's act slots still read an effect as a string: an item's `using "Heal (2d4) health to ally."`, a
+      hazard's effect and the other slots are matched later by KyrEffect, unchecked by World's compiler, though World
+      now stands on Effect (OR-2156's interoperation, split from its layering) | OR-2156, 28 November
+      (doc/design/direction-2026-11-28-two-kyrs.md, first steps 2)
+    Status: open (29 Nov)
+    How: acceptance: World's act slots (an item's using, an On body, a rule's consequence, a hazard's effect) parse
+      KyrEffect's production in place, in one pass, its verbs and targets resolved against the one symbol table; lint
+      fails an effect string in a .kyr; the catalogs stay strings compiled at ingest by the same production; every
+      module and catalog makes what it made before (test/kyr-corpus-digest)
     When: M22-beta, Instruments
 
   @OR-2351 @P2 @requirement

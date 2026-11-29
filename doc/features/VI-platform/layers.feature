@@ -9,6 +9,22 @@ Feature: Architecture and layers
     In: the layers
     Test: gain no import that goes the wrong way
 
+  @OR-2230 @P2 @requirement
+  Scenario: Kyr is a package of its own, imported by its one entry
+    Wanted: Kyr had no package of its own: src/lang, which imports nothing of Kyrie, was read by deep imports into its
+      files from src, the specs and the scripts, and its parse store's port was an anonymous shape, so the language
+      could not stand as a product (the owner's Kyr as a language in its own right, 28 November: OR-2221's first
+      slice; platform-separation.md, stage 2) | the owner, 28 November (doc/design/direction-2026-11-28-kyr-product.md)
+    Status: closed (29 Nov, final-1129): packages/kyr-lang, a Bun workspace, its exports its entry alone
+      (packages/kyr-lang/src/index.ts) and its dependencies ohm-js and Deem; 115 files moved from src/lang, every
+      import outside it re-pointed by one codemod at `kyr-lang` (850 files), none into its files (test/small/lang-entry,
+      0 kept); its one port, ParseStorage, filled by the composition roots (the runtime's ParseStore on disk, the page's
+      ParseKeep in IndexedDB), the package touching no file system; the layers, the cycles and the scanners that read
+      src/lang read the package; its first page of a manual (packages/kyr-lang/README.md, run by test/small/kyr-readme)
+    Spec: test/small/lang-entry.test.ts
+    In: Kyr's public entry
+    Test: gains no deep import into the language
+
   @AX-04 @P1 @requirement
   Scenario: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing…
     Wanted: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the 1.7 MB of
