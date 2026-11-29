@@ -10,7 +10,7 @@ Module hole "The morning of the army" {
   // A drummer run from the army, hidden in the hole with you: heard in the dark, seen by the light.
   Person drummer "{handhe}" nowhere {
     Role "a drummer boy run from the army". Pronouns he. Peaceable. Ancestry human. Calling thief.
-    Joins "'Stay by me,' you say, and {handhe} nods too many times. 'I won't go back to them,' he says. 'Whatever you do.'".
+    Joins "'Stay by me,' you say, and {handhe} nods too many times. 'I won't go back to them,' he says. 'Not if they flog me for it.'".
   }
   Stage army_morning "the morning of the army" of hole at hole {
     farm bound to farm.
