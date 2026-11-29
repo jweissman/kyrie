@@ -73,11 +73,11 @@
 .working .you::after { content: ' …'; }
 .working { animation: breathe 1.4s var(--ease) infinite; }
 @keyframes breathe { 50% { opacity: .55; } }
-/* Something seen through, or a level gained: a moment set apart in the light. */
+/* Something seen through, or a level gained: a moment set apart by the room about it, not a box (M22: the bordered card
+   had been cut through by the conversation's edge), and no spotlight (the owner, 29 November: "No wavey
+   lights/spotlights/etc"; OR-2510: it had come up in a pool of light). */
 :is(.happened, .lines) .seen-through { margin: 28px 0 10px; padding: 22px 22px 20px; text-align: center;
-  /* Light, not a box (M22: the bordered card had been cut through by the conversation's edge). */
-  border: 0; background: radial-gradient(ellipse at 50% 0%, rgba(239, 230, 209, .14), transparent 70%);
-  animation: moment .9s var(--ease) both; }
+  border: 0; animation: moment .9s var(--ease) both; }
 @keyframes moment { from { opacity: 0; transform: scale(.98); } }
 /* A check's dice in a conversation: a quiet disclosure under what came of it, as a fight's How it fell (ruling 1). */
 .lines .how { margin: 4px 0 0; font: 400 12.5px/1.45 var(--do); color: var(--faint); }
@@ -508,8 +508,8 @@
 .throw .track i { display: block; height: 3px; background: var(--edge-strong); }
 .throw .track i.lit { background: rgba(239, 230, 209, .38); }
 .throw .die { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--accent);
-  transform: rotate(45deg); box-shadow: 0 0 10px var(--accent); animation: thrown 600ms var(--ease) both; }
-.throw.missed .die { background: var(--ember); box-shadow: 0 0 10px var(--ember); }
+  transform: rotate(45deg); animation: thrown 600ms var(--ease) both; }
+.throw.missed .die { background: var(--ember); }
 .throw.missed .words { color: var(--ivory); }
 .throw.sure .track i.lit { background: rgba(239, 230, 209, .55); }
 @keyframes thrown { from { left: 0; opacity: 0; } 30% { opacity: 1; } }

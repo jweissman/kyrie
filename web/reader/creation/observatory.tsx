@@ -90,7 +90,6 @@ export class Observatory {
           </g>
           </g>
         </svg>
-        <i className="obs-meteor a" /><i className="obs-meteor b" />
       </div>
     );
   }

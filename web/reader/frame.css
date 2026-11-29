@@ -167,30 +167,28 @@ html, body { overflow: hidden; }
 /* The mark in the page itself, before the script (SiteBuild.mark): the whole screen, put away where not to be played. */
 #pre-ident { position: fixed; }
 .no-pre-ident #pre-ident { display: none; }
-/* The Atlas's indicator in heroic size: a tall rounded upright rising from its foot and held, its light about it
-   neutral; within it the five tones flowing in one OKLab gradient, a strip three times its height carried up through it.
-   Each tone is the Atlas's own token (glance.css --tone-*), no colour the mark's own; the flow moves the colours within
-   it, and its light never changes. */
+/* The Atlas's indicator in heroic size: a tall rounded upright rising from its foot and held; within it the five tones
+   in one OKLab gradient, still. Each tone is the Atlas's own token (glance.css --tone-*), no colour the mark's own. No
+   light about it and nothing flowing through it (the owner, 29 November: "No wavey lights/spotlights/etc"; OR-2510):
+   it rises, and stands. */
 .ident .upright { position: relative; display: block; overflow: hidden; width: clamp(9px, 1vw, 13px);
   height: min(40vh, 340px); border-radius: 999px; transform-origin: 50% 100%;
-  box-shadow: 0 0 26px -6px rgba(236, 234, 230, .42); animation: indicator-rise .8s var(--ease) both; }
+  animation: indicator-rise .8s var(--ease) both; }
 .ident .indicator { --gold-t: var(--tone-gold); --red-t: var(--tone-red); --green-t: var(--tone-green);
-  --blue-t: var(--tone-blue); --violet-t: var(--tone-violet); display: block; height: 300%;
+  --blue-t: var(--tone-blue); --violet-t: var(--tone-violet); display: block; height: 100%;
   background: linear-gradient(in oklab 180deg, var(--gold-t), var(--red-t), var(--green-t), var(--blue-t),
-    var(--violet-t), var(--gold-t), var(--red-t), var(--green-t));
-  animation: indicator-flow 3.9s linear both; }
+    var(--violet-t)); }
 /* The indicator stands in its own place, the sparks struck from it set by it (Ident.sparks, OR-1804): each a point of
-   neutral light at the height the tip had risen to, thrown up and aside and gone, once. */
+   neutral ivory at the height the tip had risen to, thrown up and aside and gone, once; no glow about it (OR-2510). */
 .ident .stand { position: relative; display: block; }
 .ident .spark { position: absolute; left: 50%; bottom: var(--sh); width: var(--ss); height: var(--ss);
   margin: 0 0 calc(var(--ss) / -2) calc(var(--ss) / -2); border-radius: 50%; background: rgb(236, 234, 230);
-  box-shadow: 0 0 8px 1px rgba(236, 234, 230, .6); opacity: 0; animation: spark var(--st) var(--sd) ease-out both; }
+  opacity: 0; animation: spark var(--st) var(--sd) ease-out both; }
 @keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: .95; }
   100% { opacity: 0; transform: translate(var(--sx), var(--sy)); } }
 @keyframes indicator-rise { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
-@keyframes indicator-flow { from { transform: translateY(0); } to { transform: translateY(-66.667%); } }
 /* Kyr's console at the indicator's tip (the owner, 28 November, evening: "kyr console lights up"): the Atlas's diamond,
-   its four facets lit one after another, each in its tone, and its light coming up about it, neutral. */
+   its four facets lit one after another, each in its tone; no glow comes up about it (OR-2510). */
 .ident .indicator-console { --console: clamp(22px, 2.4vw, 30px); position: absolute; left: 50%; bottom: calc(100% + 14px);
   width: var(--console); height: var(--console); margin-left: calc(var(--console) / -2); isolation: isolate; }
 .ident .indicator-console .facet { position: absolute; inset: 0; background: var(--facet); opacity: 0;
@@ -200,10 +198,6 @@ html, body { overflow: hidden; }
 .ident .indicator-console .facet:nth-child(3) { clip-path: polygon(50% 100%, 0 50%, 50% 50%); }
 .ident .indicator-console .facet:nth-child(4) { clip-path: polygon(0 50%, 50% 0, 50% 50%); }
 @keyframes facet-lit { from { opacity: 0; transform: scale(.55); } to { opacity: .95; transform: scale(1); } }
-.ident .indicator-console .console-light { position: absolute; inset: -90%; z-index: -1; border-radius: 50%; opacity: 0;
-  background: radial-gradient(closest-side, rgba(236, 234, 230, .34), rgba(236, 234, 230, .08) 60%, rgba(236, 234, 230, 0));
-  animation: console-light .6s var(--ease) both; }
-@keyframes console-light { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
 .ident .studio { margin: 0; font: 300 clamp(11px, 1.15vw, 15px)/1 var(--do); letter-spacing: .5em; padding-left: .5em;
   color: var(--ivory); white-space: nowrap; opacity: 0; animation: studio .8s var(--ease) both; }
 @keyframes studio { from { opacity: 0; transform: translateY(4px) scaleX(1.06); } to { opacity: .82; transform: none; } }

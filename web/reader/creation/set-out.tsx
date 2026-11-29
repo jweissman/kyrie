@@ -7,8 +7,8 @@ import { HeldPress } from '../held-press';
 // Setting out, the making's last row, held long (the engine's made press, OR-2228: the owner, 28 November, evening,
 // "one final celebratory 'ultralong' press for 3-5 seconds or so to finalize our character"): the fill crosses the row
 // over the whole hold, so that how far it has come is seen throughout; let go early, it runs back and nothing is made.
-// Held to its end, the life is made: the row stays full and taken, a light crosses it, the name over it comes forward,
-// and a moment after, the life sets out (SetOut.moment). A press arms it, and a second press while armed takes it, for
+// Held to its end, the life is made: the row stays full and taken, the name over it comes forward (no light crosses it:
+// the owner, 29 November, "No wavey lights/spotlights/etc"; OR-2510), and a moment after, the life sets out (SetOut.moment). A press arms it, and a second press while armed takes it, for
 // one who cannot hold (as TakeRow). It is the engine's choice, taken as the engine says it is taken.
 export class SetOut {
   // How long the made life is shown before it sets out, in milliseconds.
@@ -25,7 +25,6 @@ export class SetOut {
     const pressed = HeldPress.use(made?.press, { read: () => { if (armed) { make(); } else { arm(true); } }, take: make });
     return <ChoiceRow.Button className="composed-row set-out" data={{ option: 'set-out' }} label={Typography.curl(name)}
         aside={armed && !done ? 'Hold it, or press again' : ''} number={1} plain={done ? 'chosen' : 'neutral'}
-        extra={done && <i className="made-light" aria-hidden="true" />}
         own={{ 'data-nav': true, 'data-considered': true, ...pressed, ...done ? { 'data-made': true, 'aria-busy': true } : {} }} />;
   }
 }

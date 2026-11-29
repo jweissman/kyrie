@@ -54,7 +54,8 @@ describe('Interface › The studio\'s stab and the game\'s', () => {
   });
   it('moves every part by its opacity and transform alone, which no script beneath it can hold', () => {
     const used = [...frame.matchAll(/^\.ident[^{]*\{[^}]*?animation: ([\w-]+)/gm)].map(m => m[1]!);
-    expect(used.length).toBeGreaterThanOrEqual(10);
+    // Eight since OR-2510 (the owner, 29 November: no light moves): the indicator's flow and the console's glow gone.
+    expect(used.length).toBeGreaterThanOrEqual(8);
     const moved = used.flatMap(name => [...(keyframes.get(name) ?? 'missing: x').matchAll(/([\w-]+)\s*:/g)]
       .map(m => `${name} ${m[1]}`)).filter(p => !/ (opacity|transform)$/.test(p));
     expect(moved).toEqual([]);
