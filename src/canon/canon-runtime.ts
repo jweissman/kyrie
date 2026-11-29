@@ -11,7 +11,7 @@ export interface RuntimeItem {
   name: string; description: string; value?: number; mass?: number; carries?: number; category?: ItemKind['category']; slot?: string;
   capability?: string; ability?: string; use?: string; casterLevel?: number;
   modifiers?: Modifiers; hooks?: Hooks; weapon?: WeaponStats; armorAc?: number; armor?: ItemKind['armor']; fuel?: string;
-  charges?: number; tool?: string[]; aids?: string[];
+  charges?: number; tool?: string[]; aids?: string[]; charm?: ItemKind['charm'];
 }
 
 // Lowers the canonical catalogs into the shapes the executor reads: the ability list for AbilityUse, condition
@@ -110,7 +110,7 @@ export class CanonRuntime {
       ...i.use ? { use: i.use } : {}, ...i.casterLevel !== undefined ? { casterLevel: i.casterLevel } : {},
       ...i.fuel ? { fuel: i.fuel } : {},
       ...i.charges ? { charges: i.charges } : {}, ...i.tool ? { tool: i.tool } : {},
-      ...i.aids ? { aids: i.aids } : {} } as RuntimeItem]));
+      ...i.aids ? { aids: i.aids } : {}, ...i.charm ? { charm: i.charm } : {} } as RuntimeItem]));
     return this.withAliases('items', own);
   }
   // The permanent modifiers and hooks of the traits a creature holds, with the perks that hold only somewhere (in a

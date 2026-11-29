@@ -22,7 +22,7 @@ const fields = {
     'omits', 'unsupported', 'source', 'skills', 'automaticChecks', 'discipline'],
   item: ['name', 'category', 'description', 'value', 'slot', 'use', 'casterLevel', 'modifiers', 'weapon', 'armor',
     'hooks', 'fuel', 'charges', 'grants', 'unsupported', 'source', 'tool', 'aids', 'omits', 'rank', 'portrait', 'points',
-    'tier', 'drops',
+    'tier', 'drops', 'charm',
     'mass', 'carries'],
   weapon: ['damage', 'type', 'kind', 'weight', 'missile', 'intercept', 'natural', 'tags'],
   armor: ['ac', 'weight', 'type'],

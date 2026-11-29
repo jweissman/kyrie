@@ -29,7 +29,7 @@ export class IntentCatalogue {
       'transfer_item', 'equip_item', 'use_item', 'eat_item', 'draw_out', 'light', 'light_item', 'light_lamp',
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'bury_companion', 'raise_quality', 'change_thing'],
     practice: ['learn_skill', 'learn_spell', 'learn_reward', 'train_member', 'take_feat', 'prepare_spell', 'gather',
-      'make_remedy', 'make_plain', 'work_keep', 'field_spell'],
+      'make_remedy', 'make_plain', 'work_keep', 'field_spell', 'learn_card', 'slot_card', 'unslot_card'],
     relationships: ['recruit', 'send_off', 'part_ways', 'pet', 'lead', 'hold_here', 'call_on'],
     conflict: ['attack', 'assail', 'face_down', 'lie_still', 'risk'],
     reflection: ['wait', 'watch_sky', 'wait_hour', 'wait_watch', 'wait_for_dark', 'wait_for_light', 'rest', 'rest_unfed', 'camp',

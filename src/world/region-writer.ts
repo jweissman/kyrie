@@ -371,7 +371,7 @@ export class RegionWriter {
       ...region.sites.map(w => ['siteKind', w.id, w.kind]), ...Object.entries(taken).map(([w, by]) => ['taken', w, by]),
       // The Empire's posting-house is no band's hold: a kit may not take it, as no scenario may.
       ...region.sites.filter(w => w.work?.imperial && !taken[w.id]).map(w => ['taken', w.id, 'empire'])];
-    return { version: 1, source: sources, rules: ['world', 'elements', 'devotion'], globals: ['party'],
+    return { version: 1, source: sources, rules: ['world', 'elements', 'devotion', 'arcana'], globals: ['party'],
       canon: [ModuleCanon.imbar, ...region.settlements.flatMap(s => s.seat ? [s.seat] : [])], ...beyond ? { imports: ['party'], roles: { party: { type: 'group' } } } : {},
       exports: Object.fromEntries([...ids.map(id => [id, id]), ...lands]), assembly: { commitments },
       chart: this.chart(region, roads) };

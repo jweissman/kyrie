@@ -1,0 +1,129 @@
+Module world_arcana "The arcana: cards that are charms" {
+  // The arcana (the owner, 29 November; doc/design/arcana-2026-11-29.md). A card is a thing in the world and a charm.
+  // What it gives carried and worn, and the technique it lends in a fight, are the catalog's, as every thing's are
+  // (data/catalog/items/arcana.json). What is written here is what the world does about it: what a card teaches, kept
+  // for good; the price of a black card and its one strange gift; and a card set in a tier of the character's book.
+  Kind booktier.
+  Relation arcanum(itemkind). Relation blackCard(itemkind).
+  Initially Assert arcanum(masked_heart). Initially Assert arcanum(horned_bride). Initially Assert arcanum(bonfire).
+  Initially Assert arcanum(the_fool).
+  Initially Assert blackCard(masked_heart). Initially Assert blackCard(horned_bride). Initially Assert blackCard(bonfire).
+  // A company's leader at any table (doc/design/arcana-2026-11-29.md): the card it wears in the charm slot, in play
+  // from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
+  Query leads(c: group, k: itemkind) means memberOf(?m, c) and ownedItem(?i, ?m) and wearing(?i, ?m) and itemKind(?i, k)
+    and arcanum(k).
+  // ---- Learnt: carried three days, what a card raises is its bearer's for good (the owner: "permanently improve a
+  // stat just from carrying it"). The quality each teaches; when the company first carried it; and who has learnt it.
+  Relation teachesQuality(itemkind, quality).
+  Initially Assert teachesQuality(masked_heart, charisma). Initially Assert teachesQuality(horned_bride, strength).
+  Initially Assert teachesQuality(bonfire, constitution). Initially Assert teachesQuality(the_fool, dexterity).
+  Measure heldSince(group, itemkind). Relation learntFrom(member, itemkind).
+  Rule card_taken_up when company(?c) and holding(?c, ?k) and arcanum(?k) and heldSince(?c, ?k) < 1 {
+    Set heldSince(?c, ?k) to watch(clock) + 1.
+  }
+  Rule card_let_go when company(?c) and arcanum(?k) and heldSince(?c, ?k) >= 1 and not holding(?c, ?k) { Set heldSince(?c, ?k) to 0. }
+  Query ripe(c: group, k: itemkind) means heldSince(c, k) >= 1 and watch(clock) >= heldSince(c, k) + 431.
+  Action learn_card(actor: group, bearer: member, card: item, form: itemkind, quality: quality) "Take to heart what {card} has taught {bearer}" {
+    Description "Carried three days, a card's truth is learnt: what it raises carried is raised for good, by one, whether or not it is carried after. Once for each card.".
+    Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
+      and itemKind(card, form) and teachesQuality(form, quality) and ripe(actor, form) and not learntFrom(bearer, form).
+    Time 1.
+    Resolve endow(bearer, quality, by_one).
+    On success { Assert learntFrom(bearer, form). }
+    Result "{bearer} has carried {card} long enough to know it. What it gave is {bearer}'s own now.".
+  }
+  // ---- The book's five tiers, left to right (the owner, 29 November): skills, abilities, spells and effects,
+  // legend, and bonds (doc/design/arcana-2026-11-29.md: the people and oaths the character holds). A card is set in
+  // one tier of one bearer's book, one card to a tier; what it does there is shaded by the tier, below.
+  Entity tier_skills: booktier "skills". Entity tier_abilities: booktier "abilities".
+  Entity tier_spells: booktier "spells and effects". Entity tier_legend: booktier "legend". Entity tier_bonds: booktier "bonds".
+  Relation slotted(item, member, booktier). Relation setIn(group, itemkind, booktier).
+  Query tierTaken(m: member, t: booktier) means slotted(?i, m, t).
+  Query cardSet(i: item) means slotted(i, ?m, ?t).
+  Action slot_card(actor: group, card: item, form: itemkind, bearer: member, tier: booktier) "Set {card} in {bearer}'s {tier}" {
+    Description "A card set in a tier of the book gives what that tier is for: a skill in skills, a knack in abilities, its own price held off in spells and effects, its second price turned to a name in legend, and in bonds a pledge no table can take.".
+    Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
+      and itemKind(card, form) and arcanum(form) and not cardSet(card) and not tierTaken(bearer, tier).
+    Time 1.
+    On success { Assert slotted(card, bearer, tier). Assert setIn(actor, form, tier). }
+    Result "{bearer} sets {card} in the book, among {tier}.".
+  }
+  Action unslot_card(actor: group, card: item, form: itemkind, bearer: member, tier: booktier) "Take {card} out of {bearer}'s {tier}" {
+    Requires able(actor) and memberOf(bearer, actor) and slotted(card, bearer, tier) and itemKind(card, form).
+    Time 1.
+    On success { Retract slotted(card, bearer, tier). Retract setIn(actor, form, tier). }
+    Result "{bearer} takes {card} out of the book.".
+  }
+  // A card that leaves the bearer's hands leaves the book.
+  Rule card_unset when slotted(?i, ?m, ?t) and not ownedItem(?i, ?m) and itemKind(?i, ?k) and memberOf(?m, ?c) {
+    Retract slotted(?i, ?m, ?t). Retract setIn(?c, ?k, ?t).
+  }
+  // Skills: the card's skill, as one who knows it. Abilities: the card's knack.
+  Relation tierGives(itemkind, booktier, capability). Relation tierGiven(group, capability).
+  Initially Assert tierGives(masked_heart, tier_skills, deception). Initially Assert tierGives(masked_heart, tier_abilities, stealth).
+  Initially Assert tierGives(horned_bride, tier_skills, intimidation). Initially Assert tierGives(horned_bride, tier_abilities, brawn).
+  Initially Assert tierGives(bonfire, tier_skills, performance). Initially Assert tierGives(bonfire, tier_abilities, flame).
+  Initially Assert tierGives(the_fool, tier_skills, tumbling). Initially Assert tierGives(the_fool, tier_abilities, climbing).
+  Rule tier_gives when setIn(?c, ?k, ?t) and tierGives(?k, ?t, ?a) and not granted(?c, ?a) {
+    Assert granted(?c, ?a). Assert tierGiven(?c, ?a).
+  }
+  Rule tier_taken_back when tierGiven(?c, ?a) and not tierSet(?c, ?a) {
+    Retract granted(?c, ?a). Retract tierGiven(?c, ?a).
+  }
+  Query tierSet(c: group, a: capability) means setIn(c, ?k, ?t) and tierGives(?k, ?t, a).
+  // Spells and effects: the card's working turned on its own first price, which is held off while it is set there.
+  // Legend: its second price turned outward, into a name (said where the company is first seen in a town).
+  Query firstHeld(c: group, k: itemkind) means setIn(c, k, tier_spells).
+  Query secondHeld(c: group, k: itemkind) means setIn(c, k, tier_legend).
+  Relation legendHeard(group, group).
+  Rule legend_heart when setIn(?c, masked_heart, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
+    says "{?o} has heard of someone who wears faces, and looks twice at yours." { Assert legendHeard(?o, ?c). }
+  Rule legend_bride when setIn(?c, horned_bride, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
+    says "{?o} has heard of the Bride's own, and stands out of your way." { Assert legendHeard(?o, ?c). }
+  Rule legend_bonfire when setIn(?c, bonfire, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
+    says "{?o} has heard of the one who stood in the fire, and comes a little closer." { Assert legendHeard(?o, ?c). }
+  Rule legend_fool when setIn(?c, the_fool, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
+    says "{?o} has heard of someone who walked off a cliff and landed on their feet, and grins at you." { Assert legendHeard(?o, ?c). }
+  // Bonds: a card pledged, which no table can take (data/generation/town/table.kyrt).
+  Query pledged(c: group, k: itemkind) means setIn(c, k, tier_bonds).
+  // ---- The Masked Heart: a debt (a coin goes from the purse each day), and no one will follow a face they cannot
+  // read (none joins the company while it is carried); its gift, that no grudge outlasts the company's leaving.
+  Measure heartDue(group).
+  Rule heart_due when company(?c) and holding(?c, masked_heart) and heartDue(?c) < 1 {
+    Set heartDue(?c) to watch(clock) + 144.
+  }
+  Rule heart_toll when company(?c) and holding(?c, masked_heart) and heartDue(?c) >= 1 and watch(clock) >= heartDue(?c)
+    and not firstHeld(?c, masked_heart) says "A coin is gone from the purse. The Masked Heart takes its due each day." {
+    Decrease quantity(?c, gold) by 1 or to nothing. Set heartDue(?c) to watch(clock) + 144.
+  }
+  Rule heart_unfollowed when company(?c) and holding(?c, masked_heart) and willing(?r, ?c) and not secondHeld(?c, masked_heart)
+    says "{?r} looks at you as if at someone they have not met, and thinks better of going anywhere with you." {
+    Retract willing(?r, ?c).
+  }
+  Rule heart_forgets when company(?c) and holding(?c, masked_heart) and hostile(?o, ?c) and peaceable(?o)
+    and not perceives(?o, ?c) { Retract hostile(?o, ?c). }
+  // ---- The Horned Bride: a hunger (the company eats twice as often), and no quarter (no band in her sight yields);
+  // her gift, that she keeps the watch (the company never grows weary).
+  Rule bride_hunger when company(?c) and holding(?c, horned_bride) and eats(?c) and nextMeal(?c) > watch(clock) + 72
+    and not firstHeld(?c, horned_bride) { Set nextMeal(?c) to watch(clock) + 72. }
+  Rule bride_no_quarter when company(?c) and holding(?c, horned_bride) and yields(?b) and at(?b, ?p) and at(?c, ?p)
+    and not secondHeld(?c, horned_bride) says "They have seen what you carry. Nobody here will be asking for quarter." {
+    Retract yields(?b).
+  }
+  Rule bride_keeps_watch when company(?c) and holding(?c, horned_bride) and weary(?c) {
+    Retract weary(?c). Set lastSlept(?c) to watch(clock).
+  }
+  // ---- The Bonfire: a fever (the company grows weary after twelve hours awake, not eighteen), and it will not be
+  // hidden (no one the company would go unseen by fails to see it); its gift, that it burns in the dark, a light.
+  Rule bonfire_fever when company(?c) and holding(?c, bonfire) and sleeps(?c) and watch(clock) >= lastSlept(?c) + 72
+    and not weary(?c) and not firstHeld(?c, bonfire) { Assert weary(?c). }
+  Rule bonfire_seen when company(?c) and holding(?c, bonfire) and unseen(?c, ?o) and not secondHeld(?c, bonfire) {
+    Retract unseen(?c, ?o).
+  }
+  Relation bonfireLit(group).
+  Rule bonfire_light when company(?c) and holding(?c, bonfire) and not bonfireLit(?c) {
+    Assert granted(?c, light). Assert bonfireLit(?c).
+  }
+  Rule bonfire_dark when bonfireLit(?c) and not holding(?c, bonfire) { Retract granted(?c, light). Retract bonfireLit(?c). }
+  Goal false.
+}

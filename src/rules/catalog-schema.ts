@@ -297,6 +297,16 @@ export interface ItemKind {
   // Where it lies among the loot a room may hold (see LootTables): its own tier, where its worth would put it wrong;
   // or none, where it is no ruin's to hold (a pack mule).
   tier?: string; drops?: boolean;
+  // A charm (the arcana: the owner, 29 November; doc/design/arcana-2026-11-29.md): what it gives carried, in the pack,
+  // beside what it gives worn in the charm slot (modifiers, the larger); what it would add to a weapon it is grafted
+  // onto; and whether it is a black card. What it teaches, kept, is the world's (data/rules/arcana.kyr).
+  charm?: Charm;
+}
+// told: what it is said to do in plain words, where it is offered (creation's card step, the reference): its gift
+// carried, its battle technique, its price and its perk (the rules are Kyr's).
+export interface Charm {
+  carried: Modifiers; graft?: number; black?: boolean;
+  told?: { gift: string; battle?: string; price: string[]; perk: string };
 }
 export interface Domain {
   name: string; alignment: 'good' | 'neutral' | 'evil'; description?: string; spellDomain?: string;

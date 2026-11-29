@@ -86,7 +86,8 @@ export class CatalogContext {
       ...item.casterLevel !== undefined ? { casterLevel: item.casterLevel } : {},
       ...item.grants?.skill ? { capability: item.grants.skill } : {},
       ...item.grants?.ability ? { ability: item.grants.ability } : {},
-      ...item.tool ? { tool: item.tool } : {}, ...item.aids ? { aids: item.aids } : {} } as ItemDefinition;
+      ...item.tool ? { tool: item.tool } : {}, ...item.aids ? { aids: item.aids } : {},
+      ...item.charm ? { charm: item.charm } : {} } as ItemDefinition;
   }
   private readonly own: Frozen;
   private readonly species: Readonly<Record<string, Species>>;
@@ -186,8 +187,9 @@ export class CatalogContext {
     if (!result) { throw new Error(`Unknown item definition ${id}`); }
     return result;
   }
+  // What a creature can do by what it wears, and by a charm it carries (a black card's battle technique: the arcana).
   abilities(creature: Creature): Record<string, { id: string; kind: 'item'; name: string }> {
-    return Object.fromEntries((creature.state.inventory ?? []).filter(i => i.equipped)
+    return Object.fromEntries((creature.state.inventory ?? []).filter(i => i.equipped || this.get(i.definition).charm)
       .flatMap(i => { const d = this.get(i.definition); return d.ability
         ? [[d.ability, { id: i.id, kind: 'item' as const, name: d.name }]] : []; }));
   }
@@ -240,10 +242,18 @@ export class CatalogContext {
   static holds(slot: string): number { return slot === 'ring' ? 2 : 1; }
   // A quality as its bearer has it with what they wear (a belt of giant strength's six), out of a fight as in one (the
   // item audit's G9: a field check and what one can carry had read the bare quality).
+  // And with a charm it carries unworn: the charm's carried bonus, the smaller (the arcana: doc/design/
+  // arcana-2026-11-29.md).
   quality(creature: Creature, stat: Attribute): number {
-    const worn = (creature.state.inventory ?? []).filter(i => i.equipped)
-      .reduce((n, i) => n + (this.get(i.definition).modifiers?.attributes?.[stat] ?? 0), 0);
+    const worn = this.held(creature).reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
     return creature.base[stat] + worn;
+  }
+  // The modifiers of everything a creature has about it: what it wears, and what a charm gives carried in the pack.
+  held(creature: Creature): Modifiers[] {
+    return (creature.state.inventory ?? []).flatMap(i => {
+      const d = this.get(i.definition);
+      return i.equipped ? [d.modifiers ?? {}] : d.charm ? [d.charm.carried] : [];
+    });
   }
   weapon(id: string, name?: string, material?: string): WeaponProfile {
     const w = this.get(id).weapon;
@@ -278,7 +288,7 @@ export class CatalogContext {
     }
 
     // A body's own blows carry its kind's riders (see Statistics.riders); a weapon in hand carries none of them.
-    return { modifiers: ModifierSet.sum(equipped.map(i => this.get(i.definition).modifiers ?? {})), hooks,
+    return { modifiers: ModifierSet.sum(this.held(creature)), hooks,
       weapon: wielded ? this.weapon(wielded.definition, undefined, wielded.material)
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac

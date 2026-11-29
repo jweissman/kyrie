@@ -19,6 +19,7 @@ import { Leaders } from './leaders';
 import { ChoiceIds } from './choice-ids';
 import { ChoiceWords } from './choice-words';
 import { ChoiceTries } from './choice-tries';
+import { ArcanaRows } from './arcana-rows';
 
 type Slot = 'exit' | 'target' | 'item' | 'member' | 'camp';
 export interface Rule {
@@ -155,7 +156,7 @@ export class ChoiceGrouping {
     take_out: { slot: 'target', param: 'find', path: ['Take {find} from {box}', 'for {recipient}'] },
     put_in: { slot: 'target', param: 'box', path: ['Put in', '{cargo}'] },
     search: { slot: 'camp', path: ['Search here'] },
-    ...ChoiceTries.rules,
+    ...ChoiceTries.rules, ...ArcanaRows.rules,
     // What it fetches is said before it is sold (the follow-up review sold a lamp and learned its price after).
     sell: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {sellfee} coin'] },
     sell_valuable: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
@@ -166,8 +167,7 @@ export class ChoiceGrouping {
     pick_door: { slot: 'target', param: 'door', path: ['Pick the lock'] },
     take_control: { slot: 'target', param: 'device', path: ['Take the key from {keeper}'] },
     disable: { slot: 'target', param: 'device', path: ['Disable'] },
-    shut: { slot: 'target', param: 'device', path: ['Close'] },
-    open: { slot: 'target', param: 'device', path: ['Open'] },
+    shut: { slot: 'target', param: 'device', path: ['Close'] }, open: { slot: 'target', param: 'device', path: ['Open'] },
     use_item: { slot: 'item', param: 'dose', path: ['Use on', '{recipient}'] },
     light_item: { slot: 'item', param: 'dose', path: ['Light'] },
     read_item: { slot: 'item', param: 'page', path: ['Read'] },
