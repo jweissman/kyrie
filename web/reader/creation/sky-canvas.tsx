@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { SkyRng } from './sky-rng';
 import { SkyTexture } from './sky-texture';
+import { SkyDrift } from './sky-drift';
 
 // The sky behind the sign's page, drawn live (the owner, 17 November: "pixellated; jerky; not dynamic or suggestive enough
 // of spatial depth"): a canvas at the screen's own pixel density, so that no star is a scaled-up picture of one, and layers
@@ -134,15 +135,18 @@ export class SkyCanvas {
     g.globalAlpha = 1;
   }
 
-  // The canvas, filling what it is in; pan: where the ring has turned to, in the page's units, which it eases to.
-  static View({ pan, still }: { pan: number; still: boolean }) {
-    const canvas = useRef<HTMLCanvasElement>(null), target = useRef(pan), now = useRef(pan);
-    target.current = pan;
+  // The canvas, filling what it is in; pan: where the ring has turned to, in the page's units, which it drifts to as the
+  // sky does (SkyDrift: the same time and ease, from wherever it stands); follow: where the hand's turn has it, which is
+  // eased already (SkyTurn) and followed as it is.
+  static View({ pan, follow = 0, still }: { pan: number; follow?: number; still: boolean }) {
+    const canvas = useRef<HTMLCanvasElement>(null), target = useRef(pan), hand = useRef(follow);
+    const drift = useRef({ from: pan, to: pan, since: 0, now: pan });
+    target.current = pan; hand.current = follow;
     useEffect(() => {
       const el = canvas.current, g = el?.getContext('2d');
       if (!el || !g) { return undefined; }
       const begun = performance.now();
-      let frame = 0, last = begun, w = 0, h = 0, dpr = 1;
+      let frame = 0, w = 0, h = 0, dpr = 1;
       const size = () => {
         dpr = Math.min(2.5, window.devicePixelRatio || 1);
         const box = el.getBoundingClientRect();
@@ -150,13 +154,12 @@ export class SkyCanvas {
         el.width = w; el.height = h;
       };
       const tick = (at: number) => {
-        // Eased by time, not by frame: the same glide at any rate of frames.
-        now.current += (target.current - now.current) * (still ? 1 : 1 - Math.exp(-(at - last) / 260));
-        last = at;
-        SkyCanvas.draw(g, w, h, dpr, now.current, still ? 0 : (at - begun) / 1000);
+        // Drifted by time, not by frame: the same drift at any rate of frames.
+        const pan = SkyDrift.toward(at, drift.current, target.current, still);
+        SkyCanvas.draw(g, w, h, dpr, pan + hand.current, still ? 0 : (at - begun) / 1000);
         frame = document.hidden ? 0 : requestAnimationFrame(tick);
       };
-      const resume = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+      const resume = () => { if (!frame) { frame = requestAnimationFrame(tick); } };
       size(); frame = requestAnimationFrame(tick);
       window.addEventListener('resize', size); document.addEventListener('visibilitychange', resume);
       return () => {

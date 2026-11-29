@@ -62,22 +62,20 @@ class Sheets {
     }).map(m => m[0]);
     return [...tokens, ...literals];
   }
-}
-
-// No light moves (the owner, 29 November: "I'm still seeing weird wavey lights on creation. Just the embers … No wavey
-// lights/spotlights/etc"; OR-2510): no keyframes animates what draws light (a gradient, a glow, a shadow, a filter, a
-// stroke or a fill), and no rule that runs an animation paints a light of its own: a radial or conic gradient, a
-// gradient with a pale stop or a token's, a pale glow about it, or a filter that blurs or brightens (one that dims a
-// painting is no light). The embers are
-// exempt: they are particles, carried by the page's one field (.motes; a canvas once OR-2224 lands), steady and quiet.
-class Lights {
-  static readonly drawn = ['background', 'background-color', 'background-image', 'background-position', 'background-size',
-    'box-shadow', 'text-shadow', 'filter', 'backdrop-filter', 'stroke', 'stroke-width', 'fill', 'mask', 'mask-image'];
+  // No light moves (the owner, 29 November: "I'm still seeing weird wavey lights on creation. Just the embers …
+  // No wavey lights/spotlights/etc"; OR-2510): no keyframes animates what draws light (a gradient, a glow, a shadow, a
+  // filter, a stroke or a fill), and no rule that runs an animation paints a light of its own: a radial or conic
+  // gradient, a gradient with a pale stop or a token's, a pale glow about it, or a filter that blurs or brightens (one
+  // that dims a painting is no light). The embers are exempt: they are particles, carried by the page's one field
+  // (.motes; a canvas once OR-2224 lands), steady and quiet.
+  static readonly drawn = ['background', 'background-color', 'background-image', 'background-position',
+    'background-size', 'box-shadow', 'text-shadow', 'filter', 'backdrop-filter', 'stroke', 'stroke-width', 'fill', 'mask', 'mask-image'];
   static readonly embers = /\.motes\b/;
   // Every rule of the sheets, comments and keyframes taken out: its selector and its declarations.
   static rules(): { selector: string; body: string; file: string }[] {
     return Sheets.all().flatMap(({ file, text }) => {
-      const flat = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+      const flat = text.replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/@keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
       return [...flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ selector: m[1]!.trim(), body: m[2]!, file }));
     });
   }
@@ -93,10 +91,10 @@ class Lights {
       const [, prop, value] = m as unknown as [string, string, string];
       if (/^background/.test(prop) && /(radial|conic)-gradient/.test(value)) { out.push(`${prop}: radial`); }
       else if (/^background/.test(prop) && /gradient\(/.test(value)
-        && [...value.matchAll(/(rgba?\([^)]+\)|#[0-9a-f]{3,6}\b|var\(--[\w-]+\))/gi)].some(c => Lights.pale(c[0]))) {
+        && [...value.matchAll(/(rgba?\([^)]+\)|#[0-9a-f]{3,6}\b|var\(--[\w-]+\))/gi)].some(c => Sheets.pale(c[0]))) {
         out.push(`${prop}: pale gradient`);
       } else if (/shadow/.test(prop) && value.split(/,(?![^(]*\))/).some(s => !/\binset\b/.test(s)
-        && /\S+\s+\S+\s+[1-9]/.test(s.trim()) && Lights.pale(s))) { out.push(`${prop}: glow`); }
+        && /\S+\s+\S+\s+[1-9]/.test(s.trim()) && Sheets.pale(s))) { out.push(`${prop}: glow`); }
       else if (prop === 'filter' && (/blur|drop-shadow/.test(value)
         || [...value.matchAll(/brightness\(([\d.]+)\)/g)].some(x => Number(x[1]) > 1))) { out.push(`${prop}: ${value.trim()}`); }
     }
@@ -106,19 +104,19 @@ class Lights {
 
 describe('no light moves', () => {
   it('animates nothing that draws light in any keyframes', () => {
-    expect(Sheets.keyframes().flatMap(k => Lights.drawn.filter(p => new RegExp(`(^|[;{\\s])${p}\\s*:`).test(k.body))
+    expect(Sheets.keyframes().flatMap(k => Sheets.drawn.filter(p => new RegExp(`(^|[;{\\s])${p}\\s*:`).test(k.body))
       .map(p => `${k.file} @keyframes ${k.name}: ${p}`))).toEqual([]);
   });
   it('runs no animation on a rule that paints a light, but the embers', () => {
-    const lit = Lights.rules().filter(r => /animation\s*:\s*(?!none)/.test(r.body) && !Lights.embers.test(r.selector))
-      .flatMap(r => Lights.lit(r.body).map(l => `${r.file} ${r.selector}: ${l}`));
+    const lit = Sheets.rules().filter(r => /animation\s*:\s*(?!none)/.test(r.body) && !Sheets.embers.test(r.selector))
+      .flatMap(r => Sheets.lit(r.body).map(l => `${r.file} ${r.selector}: ${l}`));
     expect(lit).toEqual([]);
   });
   it('reads a light where one is painted (the census is not blind)', () => {
-    expect(Lights.lit('background: radial-gradient(closest-side, rgba(236, 234, 230, .34), transparent)')).toHaveLength(1);
-    expect(Lights.lit('box-shadow: 0 0 8px 1px rgba(236, 234, 230, .6)')).toHaveLength(1);
-    expect(Lights.lit('box-shadow: 0 12px 32px rgba(0, 0, 0, .5), inset 0 0 0 5px rgba(236, 230, 217, .2)')).toEqual([]);
-    expect(Lights.lit('background: linear-gradient(180deg, rgba(24, 25, 30, .96), rgba(13, 14, 18, .97))')).toEqual([]);
+    expect(Sheets.lit('background: radial-gradient(closest-side, rgba(236, 234, 230, .34), transparent)')).toHaveLength(1);
+    expect(Sheets.lit('box-shadow: 0 0 8px 1px rgba(236, 234, 230, .6)')).toHaveLength(1);
+    expect(Sheets.lit('box-shadow: 0 12px 32px rgba(0, 0, 0, .5), inset 0 0 0 5px rgba(236, 230, 217, .2)')).toEqual([]);
+    expect(Sheets.lit('background: linear-gradient(180deg, rgba(24, 25, 30, .96), rgba(13, 14, 18, .97))')).toEqual([]);
   });
 });
 

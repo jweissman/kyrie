@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type WheelEvent } from 'react';
 import type { Catalog } from '../../../src/creation/protocol';
 import type { PageHints } from '../../../src/creation/opening-pages';
+import { SkyDrift } from './sky-drift';
 
 type Sign = Catalog['signs'][number];
 type Sky = PageHints['sky'];
@@ -15,7 +16,6 @@ type Sky = PageHints['sky'];
 export class SkyTurn {
   // How far a drag goes, in degrees round the ring, before it is a turn and not a press.
   static readonly slop = 3;
-  static readonly settle = 420;
   // ring: the ring's centre in the sky's units (Observatory.cx, cy).
   // follow: the sign the rows are on, which the ring turns to (a phone's window on it), the nearest way round.
   static use({ whole, at, signs, read, ring, follow }: { whole: boolean; at: Sky; signs: Sign[];
@@ -27,14 +27,15 @@ export class SkyTurn {
     const now = useRef(turn), frame = useRef(0);
     now.current = turn;
     useEffect(() => () => cancelAnimationFrame(frame.current), []);
-    // Eased to a turn, frame by frame (at once for one who asks for less motion).
+    // Drifted to a turn, frame by frame, as the sky drifts between its signs (SkyDrift, OR-2511: a turn had settled in
+    // under half a second, eased out); at once for one who asks for less motion, which the observatory cross-fades.
     const ease = (to: number) => {
       cancelAnimationFrame(frame.current);
       const from = now.current, t0 = performance.now();
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(to); return; }
       const step = (t: number) => {
-        const k = Math.min(1, (t - t0) / SkyTurn.settle), e = 1 - (1 - k) ** 3;
-        now.current = from + (to - from) * e;
+        const k = Math.min(1, (t - t0) / SkyDrift.ms);
+        now.current = from + (to - from) * SkyDrift.at(k);
         set(now.current);
         if (k < 1) { frame.current = requestAnimationFrame(step); }
       };

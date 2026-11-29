@@ -6,13 +6,14 @@ import { HeldPress } from '../held-press';
 import { SkyCanvas } from './sky-canvas';
 import { SkyTexture } from './sky-texture';
 import { SkyTurn } from './sky-turn';
+import { SkyDrift } from './sky-drift';
 
 type Sign = Catalog['signs'][number];
 type Sky = PageHints['sky'];
 
 // The sky you were born under, as an observatory sees it (the owner, 14 and 15 November, TO-04: a starfield whose
 // constellations answer focus). Imbar's twelve signs stand round one great ring of the sky, a month apart, each drawn
-// from its own stars and lines (data/imbar/sky.json); the ring turns, over most of a second, to bring the sign the hand
+// from its own stars and lines (data/imbar/sky.json); the ring drifts, over a second and a half, to bring the sign the hand
 // or the keys are on to the top of the dome, where it is lit and the rest are dim. The rows beside it answer at once;
 // the sky follows them, never the other way. It decides nothing: which signs there are and what choosing one settles
 // are the engine's (CreationFlow), and a sign chosen in the sky is chosen by the same row's act.
@@ -67,23 +68,28 @@ export class Observatory {
     // the hand has turned it, each sign placed so (the hand's turn eased by SkyTurn, never by the ring's long glide).
     const want = whole ? 0 : -place(signs[i]!, i), now = turned.current;
     turned.current = whole ? 0 : now + ((((want - now) % 360) + 540) % 360) - 180;
-    const { cx, cy } = Observatory, pan = (turned.current + hand.turn) * Observatory.pan;
+    const { cx, cy } = Observatory;
     const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const view = inset ? Observatory.window() : whole ? Observatory.wheel() : Observatory.view();
-    const near = whole && zoom ? signs.findIndex(s => s.id === zoom) : -1;
-    const lens = near >= 0 ? Observatory.lens(signs[near]!, place(signs[near]!, near) + hand.turn) : 'none';
+    const asked = whole && zoom ? signs.findIndex(s => s.id === zoom) : -1;
+    // What is in view drifts to what is asked (SkyDrift, OR-2511); for less motion it goes out and comes back changed,
+    // unless the hand is turning it.
+    const asks = { near: asked, turn: hand.turn, turned: turned.current };
+    const [shown, dipping] = SkyDrift.useShown(asks, `${asked}:${Math.round(hand.turn * 10)}:${Math.round(turned.current)}`,
+      still && !hand.dragging);
+    const near = shown.near, lens = near >= 0 ? Observatory.lens(signs[near]!, place(signs[near]!, near) + shown.turn) : 'none';
     return (
-      <div className={`observatory${whole ? ' whole' : ''}${inset ? ' inset' : ''}${near >= 0 ? ' zoomed' : ''}${hand.dragging ? ' turning' : ''}`}
-        aria-hidden="true" data-zoom={near >= 0 ? zoom : ''} data-turn={Math.round(hand.turn)}
+      <div className={`observatory${whole ? ' whole' : ''}${inset ? ' inset' : ''}${near >= 0 ? ' zoomed' : ''}${hand.dragging ? ' turning' : ''}${dipping ? ' dipping' : ''}`}
+        aria-hidden="true" data-zoom={near >= 0 ? signs[near]!.id : ''} data-turn={Math.round(shown.turn)} style={SkyDrift.style()}
         onClick={near >= 0 && onOut ? Observatory.open.bind(null, onOut) : undefined} {...hand.handlers}>
-        <SkyCanvas.View pan={pan} still={still} />
+        <SkyCanvas.View pan={shown.turned * Observatory.pan} follow={shown.turn * Observatory.pan} still={still} />
         <svg viewBox={view.box} preserveAspectRatio={view.align} focusable="false">
           <Observatory.Defs />
           <g className="obs-lens" style={{ transform: lens }}>
-          <g className="obs-turned" style={{ '--turn': `${turned.current}deg` } as CSSProperties}>
+          <g className="obs-turned" style={{ '--turn': `${shown.turned}deg` } as CSSProperties}>
           <g className="obs-ring" style={{ transformOrigin: `${cx}px ${cy}px` }}>
             <circle className="obs-arc" cx={cx} cy={cy} r={Observatory.r} />
-            {signs.map((s, k) => <Observatory.Figure key={s.id} sign={s} angle={place(s, k) + (whole ? hand.turn : 0)}
+            {signs.map((s, k) => <Observatory.Figure key={s.id} sign={s} angle={place(s, k) + (whole ? shown.turn : 0)}
               lit={s.id === focus} chosen={s.id === chosen} flare={s.id === flare} onFocus={onFocus}
               onRead={onRead ?? onFocus} onChoose={onChoose} press={press} upright={whole} />)}
           </g>
@@ -105,7 +111,8 @@ export class Observatory {
   // we hover over the menu action item for that sign"): the sky's units moved and scaled so that the sign stands where
   // the wheel's middle is, about two thirds of the wheel across, its stars and lines plain; on a narrow screen, where the
   // rows cover the wheel, in the band between the rows and the foot, as large as that band allows. A transform of the
-  // sky's units, as the ring is turned, eased by creation.css and cut for one who asks for less motion.
+  // sky's units, as the ring is turned, drifted to by creation.css (SkyDrift) and cross-faded for one who asks for less
+  // motion.
   static lens(sign: Sign, angle: number): string {
     const { cx, cy, r, field } = Observatory, [bx, by, bw, bh] = Observatory.wheel().box.split(' ').map(Number) as
       [number, number, number, number];
