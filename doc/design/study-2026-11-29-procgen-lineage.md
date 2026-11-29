@@ -83,3 +83,52 @@ scale, which compactification rules out (one place, depth within it).
 4. **The arcana** take Verdigris's lesson: generated cards balanced by simulated tables.
 
 Rows: OR-2532 (the deep's budget and grammar from Orsino) and OR-2533 (a generated set balanced by simulated play).
+
+## Addendum: Verdigris's design, the arcadia music, the Oryx megapack (29 November, later)
+
+**Verdigris's design** (`games/verdigris/design`, 2,468 lines of YAML):
+- **archetypes.yml:** its `legendary` archetypes are the major arcana by name (magician, hierophant, emperor, empress,
+  hermit, fool, star, moon, sun, world, tower, death, wheel, judgment, fortuna) beside seer, lich, sphinx and oracle.
+  The arcana builder should take them as the twenty-two's names and aspects.
+- **modifiers.yml:** overlays (`starving`: power +2, toughness −2, agility −1; aspects hunger and decay). That is OR-158's
+  model exactly, an overlay of stats and aspects on a base body.
+- **microtypes.yml:** abilities as `target`/`condition`/`effect`/`trigger` (zealot: `spot.damage(my.faith + 1)` on the
+  closest enemy when its hp ≤ faith). It is close to Effect Kyr's shape, and a reference for Kyr's targeting words.
+- **moieties.yml:** named groups by template with fills (`"${region} ${animal} Clan"`), as Deem's templates do.
+- **bodies.yml:** bodies with power, toughness, ability rarity counts and aspects, the base of the card set.
+
+**The arcadia music** (`arcadia/packages/game/content/sound`): 28 MP3s of 4–9 MB, with no ID3 tags and Ableton analysis
+files beside them (likely the owner's own). They are the owner's own (29 November), whose ruling is procgen first: "let's see how far we can go with procgen music before bloating the startup any further". Nothing recorded is checked in; 200 MB would
+also want the image-lane treatment. A first assignment by title, for the owner to rate:
+
+| Track | Moment |
+|---|---|
+| Eclipsed | the dark opening |
+| Daybreak | the release onto the explorable place |
+| Exploring the Ruins | the barrow |
+| Short Rest | a rest |
+| Lounge Lizard | the inn and the card table |
+| Empress | the arcana |
+| Starfold | the sky's instrument |
+| Dreamvault | a wonder |
+
+"how high the moon.mid" is a 1940 standard, still under copyright, and is not used. The Spectrum's own music stays the
+AY chip's (the tracker, spectrum2).
+
+**The Oryx megapack** (`arcadia/.../sources/oryx_megapack`, Oryx Design Lab, licence online at
+oryxdesignlab.com/license):
+- **lofi_1bit_obj.png:** 96×216, 8×8 one-bit object glyphs (weapons, potions, keys, rings, doors, chests, runes), native
+  to the Spectrum.
+- **tiny_dungeon_items.png:** 256×96, 16×16 colour icons for nearly every item category: books, keys, scrolls, hearts,
+  potions, gems, armour, hats, weapons, bows, shields, rings.
+- **oryx_8-bit_sounds:** 128 WAVs (attacks, spells, heal, telepathy, teleport, interface, creatures, status).
+
+The repository is public, and the Oryx licence (as commonly granted) allows the assets in a game but not
+redistribution as files. So the sheets are not checked in until the owner decides. The ways open:
+1. a git-ignored local path the build reads when present, the page falling back to our own glyphs;
+2. the owner's confirmation that the licence allows them in a public repository;
+3. our own icon-scale glyphs drawn in their spirit, one per item category, 8×8 one-bit (the Spectrum's) and 16×16
+   (the painted page's).
+
+The icon language itself (OR-2534) is wanted either way: a glyph per item category, used in the pack, the shops, the
+cards and the encyclopedia.
