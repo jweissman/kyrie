@@ -31,9 +31,13 @@ describe('the page before anything has come', () => {
   it('holds the studio\'s mark in its own body, first, ahead of the script', () => {
     const mark = SiteBuild.mark();
     expect(mark).toMatch(/^<div class="ident" id="pre-ident"/);
-    const body = html.slice(html.indexOf('<body>')).replace('<body>', `<body>${SiteBuild.early}${mark}`);
-    expect(body.indexOf('id="pre-ident"')).toBeGreaterThan(0);
+    const page = SiteBuild.dress(html), body = page.slice(page.indexOf('<body>'));
+    expect(body.startsWith(`<body>${mark}`)).toBe(true);
     expect(body.indexOf('id="pre-ident"')).toBeLessThan(body.indexOf('<script src='));
+    // The early script in the head, ahead of every stylesheet, which would hold it (and the body's parsing) back.
+    const head = page.slice(0, page.indexOf('</head>'));
+    expect(head.indexOf(SiteBuild.early)).toBeGreaterThan(0);
+    expect(head.indexOf(SiteBuild.early)).toBeLessThan(head.indexOf('<link rel="stylesheet"'));
     // The few words of script before it put it away only where it is not to be played (automation, less motion, seen
     // already this session, another studio asked for).
     expect(SiteBuild.early).toMatch(/no-pre-ident/);

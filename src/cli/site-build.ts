@@ -113,13 +113,19 @@ export class SiteBuild {
     'folio.css', 'scale.css', 'spectrum.css'];
   // The page, its title the game's name (src/presentation/identity.ts) and the given script before its end.
   private static async page(out: string, script: string) {
-    const html = (await readFile(join(this.root, 'web/reader/index.html'), 'utf8'))
-      .replace(/<title>[^<]*<\/title>/, `<title>${Identity.spoken()}</title>`).replace('</body>', `${script}</body>`)
-      .replace('<body>', `<body>${SiteBuild.early}${SiteBuild.mark()}`);
+    const html = SiteBuild.dress(await readFile(join(this.root, 'web/reader/index.html'), 'utf8'))
+      .replace(/<title>[^<]*<\/title>/, `<title>${Identity.spoken()}</title>`).replace('</body>', `${script}</body>`);
     for (const name of ['index.html', 'mono.html']) { await writeFile(join(out, name), html); }
     for (const sheet of SiteBuild.sheets) { await cp(join(this.root, 'web/reader', sheet), join(out, sheet)); }
     await cp(join(this.root, 'web/reader/fonts'), join(out, 'fonts'), { recursive: true });
     await cp(join(this.root, 'web/reader/paintings'), join(out, 'paintings'), { recursive: true });
+  }
+  // The page's first words: the early script in its head, ahead of every stylesheet (a script after a stylesheet waits
+  // for it, and the body's parsing with it), and the studio's mark first in its body, so that the first frame painted
+  // holds the mark (test/studio-first-frame-browser: with the script first in the body, the first frame had been the
+  // dark alone, the mark a frame later; OR-2083).
+  static dress(html: string): string {
+    return html.replace('<title>', `${SiteBuild.early}<title>`).replace('<body>', `<body>${SiteBuild.mark()}`);
   }
   // The studio's mark in the page itself, drawn by its stylesheet from the first frame while the script is fetched and
   // read beneath it (the owner, 16 November: a blank screen, then a long wait, before the mark); the title takes it up
