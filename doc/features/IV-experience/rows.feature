@@ -494,10 +494,18 @@ Feature: Rows, lenses and the frame
     In: a fight that fits its window
     Test: a company of 1 against 1, at every size
 
+  @OR-4285 @P1 @requirement
   Scenario: a company of 2 against 3, at every size
     Spec: test/fight-fit-browser.test.ts
     In: a fight that fits its window
     Test: a company of 2 against 3, at every size
+    Status: closed (29 Nov, fightlayout-1129): the fight on the folio, the whole screen one dusk parchment (Folio.ink),
+      no painting under it and the cards ink on the paper, held in every case of the spec; chosen of three built and
+      weighed (the folio, a spread of two pages, the painting dimmed under dark cards), the spread failing six foes at
+      1366 by 650 and the dimmed painting setting the beasts' parchment plates as light squares on the dark | the
+      owner, 29 November, night: "combat … just looks goofy … The tones (parchment) clashes badly. Maybe we need to
+      conceptualize fights as happening backstage as well so we can harmonize the whole screen with the necessary
+      parchment color"
 
   Scenario: a company of 3 against 5, at every size
     Spec: test/fight-fit-browser.test.ts

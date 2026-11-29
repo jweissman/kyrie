@@ -353,26 +353,6 @@
   .fight .fighter .chance { display: none; }
 }
 
-/* ---- Parchment (the engine's hint, CombatScreen.theme; the owner's playtest of 27 November, OR-1493): each card a
-   leaf of the folio's parchment on the dark of the place, its inks the folio's, so the fight reads as a page of the
-   same book as the backstage; the foes' edge a darker red ink, the one acting ringed in the ink; and a foe's likeness
-   a plate on its card, square-cornered and whole, never an oval (a beast's figure contained on its own parchment).
-   What is told and the hand stay on the dark, as the scene's words do. ---- */
-.fight.theme-parchment .fighter {
-  --ivory: #2A2119; --ink: #2A2119; --grey: #4A3F31; --dim: #4A3F31; --faint: #51453A; --text-meta: #4A3F31;
-  --edge: rgba(42, 33, 25, .3); --lift: #C6B795; --life: #4E6B3A; --ember: #9A3B24;
-  color: #2A2119; border: 1px solid rgba(42, 33, 25, .45); box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 80% 70% at 50% 40%, #DCCEAD, #C9B990 80%, #B9A77D); }
-.fight.theme-parchment .foes .fighter { border-color: rgba(122, 40, 22, .55); }
-.fight.theme-parchment .fighter.acting { outline: 2px solid #2A2119; outline-offset: -2px; }
-.fight.theme-parchment .fighter .hp { background: rgba(42, 33, 25, .14); }
-:root .fight.theme-parchment .fighter .face { border-radius: 2px; aspect-ratio: auto; border: 1px solid rgba(42, 33, 25, .35);
-  background: #E3D3AE; }
-:root .fight.theme-parchment .fighter .face.whole img { padding: 4%; }
-/* The company's own faces stay round on the parchment, as everywhere (OR-504): only a foe's likeness is a plate. */
-:root .fight.theme-parchment .ours .fighter .face { aspect-ratio: 1; border-radius: 50%; }
-
 /* ---- One card, and the field beside the hand (OR-4280, OR-4282; the owner, 29 November: "lots of things being cut
    off on the right", a thief and an elf ranger against three zombies, and the foes' cards "should be 'the same' as the
    player card sizes, which we should keep reasonable so we can pack more in for larger fights"). The foes had taken a
@@ -402,7 +382,7 @@
   /* The field is as wide as its cards, a column of them or two (two where either side has two or more), each card at
      most --card-w; the column beside it takes the rest, the telling from the field's edge and the hand's rows in the
      frame's menu column at its right. */
-  .fight { --face: 56px; --card-w: 21rem; --cols: 1; }
+  .fight { --face: 48px; --card-w: 18.5rem; --cols: 1; }
   .fight:has(.side > .fighter:nth-child(2)) { --cols: 2; }
   .fight.fight { display: grid; grid-template-columns: minmax(0, calc(var(--safe-l) + var(--cols) * var(--card-w)
     + (var(--cols) - 1) * 8px + 12px)) minmax(calc(var(--menu-rows) + var(--menu-edge)), 1fr);
@@ -435,6 +415,8 @@
     margin: 3px 0 0; }
   /* A part's dot hidden past the line's left edge, and nothing cut at its foot. */
   .fight .fighter .tags { overflow: visible; overflow-x: clip; }
+  /* The telling at a reading measure, however wide the column (at 1920 its lines had run 780 px). */
+  .fight > .slot > .sides > .beat > * { max-width: 38rem; }
   .fight > .slot > .sides > .beat { grid-column: 2; grid-row: 3; align-self: stretch; min-height: 0; overflow-y: auto;
     overscroll-behavior: contain;
     padding: 14px var(--menu-edge) 0 var(--menu-inset); }
@@ -461,8 +443,49 @@
    at once. The company's numbers go (the bar and the word say how they stand), and a foe's kind (its name says it);
    what either is under stays. */
 @media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {
-  .fight { --face: 48px; }
+  .fight { --face: 42px; }
   .fight .ours .fighter p.of { display: none; }
   .fight .foes .fighter .tags .part[data-part="line"] { display: none; }
   .fight .foes .fighter .tags:not(:has(.part:not([data-part="line"]))) { display: none; }
 }
+
+/* ---- The fight on the folio (the engine's hint, CombatScreen.theme 'parchment'; the owner, 29 November, night: the
+   fight "just looks goofy … They should not be so gigantic … The tones (parchment) clashes badly. Maybe we need to
+   conceptualize fights as happening backstage as well so we can harmonize the whole screen with the necessary
+   parchment color"). Three compositions were built and weighed (the folio, a spread of two pages, the painting dimmed
+   under dark cards: fightlayout-1129's sheets); the folio is the one kept. The whole screen one dusk parchment, the
+   Encyclopedia's and the backstage's (Folio.ink: paper #AE9C7C, ink #120C08), no painting under it, so no light leaf
+   lies on a dark painting; the cards small and ruled in ink on the paper, a beast's likeness a plate of its own paper
+   (its figure is drawn on parchment), a person's a round; the telling, whose turn and the rows in the folio's inks, the
+   rows where every page's stand. ---- */
+.shell:has(.fight.theme-parchment) .ambient { display: none; }
+.shell:has(.fight.theme-parchment) {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(110% 85% at 50% 40%, rgba(255, 246, 222, .12), rgba(255, 246, 222, 0) 60%),
+    radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%), #AE9C7C; }
+:root .fight.theme-parchment {
+  --ivory: #120C08; --ink: #120C08; --grey: #2E241A; --dim: #2E241A; --faint: #33291F; --accent: #120C08;
+  --text-meta: #2E241A; --row-neutral: rgba(30, 22, 14, .36); --hair: rgba(30, 22, 14, .16); --edge: rgba(30, 22, 14, .3);
+  --edge-strong: rgba(30, 22, 14, .46); --accent-line: rgba(30, 22, 14, .34); --surface: #AE9C7C; --raised: #A39173;
+  --lift: #98876A; --paper: rgba(255, 246, 222, .14); --wash: #A39173; --deep: #A39173; --life: #3F5A2E;
+  --ember: #8A3320; --choice-ground: rgba(42, 33, 25, .05); --choice-edge: rgba(42, 33, 25, .15);
+  --choice-ground-hot: rgba(42, 33, 25, .1); --choice-edge-hot: rgba(42, 33, 25, .34); --accent-glow: rgba(42, 33, 25, .06);
+  color: #120C08; color-scheme: light; background: none; }
+:root .fight.theme-parchment :is(h1, h2, h3, p, li, span, b, button, summary) { text-shadow: none; }
+:root .fight.theme-parchment :is(.beat, .hand) { background: none; }
+:root .fight.theme-parchment .fighter { background: rgba(255, 246, 222, .1); border: 1px solid rgba(30, 22, 14, .42);
+  box-shadow: none; }
+:root .fight.theme-parchment .foes .fighter { border-color: rgba(110, 36, 18, .55); }
+:root .fight.theme-parchment .fighter .hp { background: rgba(30, 22, 14, .14); }
+:root .fight.theme-parchment .fighter .hp::after {
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #AE9C7C calc(25% - 1px) 25%); }
+:root .fight.theme-parchment .fighter.acting { border-color: #120C08; box-shadow: inset 0 0 0 1px #120C08; }
+:root .fight.theme-parchment .fighter.acting::before { background: #120C08; color: #AE9C7C; }
+:root .fight.theme-parchment .fighter.down { background: rgba(30, 22, 14, .06); }
+/* A beast's likeness a plate of its own paper, square-cornered and whole; a person's a round (OR-504). */
+:root .fight.theme-parchment .fighter .face { border-radius: 2px; aspect-ratio: auto; background: #C9B78F;
+  border: 1px solid rgba(30, 22, 14, .35); }
+:root .fight.theme-parchment .fighter .face.whole img { padding: 4%; }
+:root .fight.theme-parchment .ours .fighter .face { aspect-ratio: 1; border-radius: 50%; }
+:root .fight.theme-parchment .beat .moment { color: #120C08; background: none; border-color: rgba(30, 22, 14, .34); }
+:root .fight.theme-parchment > .slot > .status span:first-child::before { background: #8A3320; box-shadow: none; }
