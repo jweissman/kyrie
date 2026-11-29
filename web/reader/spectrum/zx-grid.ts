@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
 // The Spectrum's screen as a grid of character cells (the owner, 29 November: "make the image take up the entire
 // background. No transparency or any effects that couldn't be made on ZX spectrum"): the painting fills the page at the
@@ -22,20 +22,31 @@ export class ZxGrids {
   }
   static use(): ZxGrid {
     const [grid, set] = useState(() => ZxGrids.now());
-    useEffect(() => {
-      const watch = new ResizeObserver(() => set(g => ZxGrids.same(g, ZxGrids.now())));
-      watch.observe(document.documentElement);
-      return watch.disconnect.bind(watch);
-    }, []);
+    useEffect(ZxGrids.watch.bind(ZxGrids, set), []);
     return grid;
   }
+  // Measured again when the window resizes, and when Options' size changes the page's zoom (data-size), which resizes
+  // nothing a resize observer sees.
+  static watch(set: Dispatch<SetStateAction<ZxGrid>>): () => void {
+    const again = ZxGrids.again.bind(ZxGrids, set);
+    const watch = new ResizeObserver(again), sized = new MutationObserver(again);
+    watch.observe(document.documentElement);
+    sized.observe(document.documentElement, { attributes: true, attributeFilter: ['data-size'] });
+    return ZxGrids.unwatch.bind(ZxGrids, watch, sized);
+  }
+  static again(set: Dispatch<SetStateAction<ZxGrid>>): void { set(g => ZxGrids.same(g, ZxGrids.now())); }
+  static unwatch(watch: ResizeObserver, sized: MutationObserver): void { watch.disconnect(); sized.disconnect(); }
   // The grid kept where the page's change leaves it as it was (no new screen for a pixel's resize).
   static same(was: ZxGrid, now: ZxGrid): ZxGrid {
     return now.cols === was.cols && now.rows === was.rows && now.k === was.k ? was : now;
   }
+  // The window as the zoomed page sees it (the owner, 29 November, night: the Spectrum's boxes stood past the window at
+  // Options' Larger): the page is zoomed by Options' size (--z, reader.css), so the window is its CSS size divided by
+  // that zoom, and each cell is drawn on that many more device pixels.
   static now(): ZxGrid {
-    return typeof innerWidth === 'number' ? ZxGrids.of(innerWidth, innerHeight, devicePixelRatio || 1)
-      : ZxGrids.of(1280, 800, 1);
+    if (typeof innerWidth !== 'number') { return ZxGrids.of(1280, 800, 1); }
+    const z = Number(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
+    return ZxGrids.of(innerWidth / z, innerHeight / z, (devicePixelRatio || 1) * z);
   }
   // The box of words, in one place on every page (the owner, 29 November: "We shouldn't flip between full screen menus
   // and side menus; let's choose one menu style and stick to it"; OR-3053): on a phone the whole width at the foot (the
