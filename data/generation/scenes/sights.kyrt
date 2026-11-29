@@ -1,0 +1,15 @@
+# sights: what is seen from a high place of wild country once it is climbed (src/world/region-sights.ts)
+// A Kyr template (see src/world/kyr-template.ts); what is seen is told by the writer, from where it lies and how far
+// off, and goes in as a Kyr string ({!told}, {!known}, {!way}, {!skyline}); {!seen} is when it can be seen from the
+// height {at} (its view above, the glass held, the sky clear). `saw` each sight {fact}, known from then on and
+// somewhere to set out toward ({to}); `site` a site's name and the way to it, for one who knows the old works or the
+// lie of the country; `beyond` something of the country over a march-stone, or of a province.
+--- saw
+  Entity {fact}: fact {!told}.
+  Initially Assert leadsTo({fact}, {to}).
+  Observe {fact}_seen at {at} as sign when {!seen} {!told} teaches {fact}.
+--- site
+  Observe {fact}_known at {at} as sign when {!seen} and not knows(party, {to}_named) and (capable(party, lore) or capable(party, wayfinding)) {!known} teaches {to}_named.
+  Observe {fact}_way at {at} as sign when {!seen} and not knows(party, {to}_found) {!way} teaches {to}_found.
+--- beyond
+  Observe {fact}_beyond at {at} as sign when {!seen} {!skyline}.

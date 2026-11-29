@@ -10,6 +10,8 @@ import { SettlementWriter } from './settlement-writer';
 import { RegionSites } from './region-sites';
 import { Foundings } from './founding';
 import { ReferenceSettlement } from './reference-settlement';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/scenes/sights.kyrt' with { type: 'text' };
 
 // What can be seen from each high place of wild country once it is climbed (the crag, the cairn, the oak, the
 // willow): the settlements, the sites, the marches and the landmarks of other wild country in sight of it (see
@@ -21,6 +23,10 @@ import { ReferenceSettlement } from './reference-settlement';
 // authored country beyond is seen (its skyline): a mountain hanging in the sky over the Corrow.
 export class RegionSights {
   static readonly haze = ['foggy', 'misty', 'stormy', 'snowy', 'rainy'];
+  static readonly template = KyrTemplates.parse(text);
+  private static group(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'sights');
+  }
   static lines(region: Region): string[] {
     const atlas = RegionGeography.atlas(region), land = atlas.land, q = JSON.stringify;
     const kinds = region.calendar ? RegionWeather.kinds(region, region.calendar) : [];
@@ -41,8 +47,7 @@ export class RegionSights {
       .flatMap((s, k) => {
       const glass = s.glass ? ' and holding(party, spyglass)' : '';
       const fact = `${h.at}_saw${k + 1}`, text = this.told(s), seen = `state(${h.at}_view, above)${glass}${s.far ? clear : ''}`;
-      return [`  Entity ${fact}: fact ${q(text)}.`, `  Initially Assert leadsTo(${fact}, ${s.id}).`,
-        `  Observe ${fact}_seen at ${h.at} as sign when ${seen} ${q(text)} teaches ${fact}.`,
+      return [...this.group('saw', { fact, to: s.id, at: h.at, seen, told: q(text) }),
         ...this.site(region, s, { id: fact, at: h.at, seen }),
         ...this.beyond(region, s, { id: fact, at: h.at, seen: s.far ? seen : `${seen}${clear}` })];
     }));
@@ -58,11 +63,8 @@ export class RegionSights {
     if (!seat) { return []; }
     // A long way off, only the glass shows it well enough (past the edge of sight, it is seen through the glass only).
     const seen = `${o.seen}${s.far && !s.glass ? ' and holding(party, spyglass)' : ''}`;
-    return [`  Observe ${id}_known at ${at} as sign when ${seen} and not knows(party, ${s.id}_named)`
-      + ` and (capable(party, lore) or capable(party, wayfinding)) ${q(`You know it by its look: that is ${seat.site.name}.`)}`
-      + ` teaches ${s.id}_named.`,
-    `  Observe ${id}_way at ${at} as sign when ${seen} and not knows(party, ${s.id}_found)`
-      + ` ${q(RegionSites.way(seat, region))} teaches ${s.id}_found.`];
+    return this.group('site', { fact: id, at, to: s.id, seen, known: q(`You know it by its look: that is ${seat.site.name}.`),
+      way: q(RegionSites.way(seat, region)) });
   }
   // Over a march-stone seen from up there, something of the country beyond it, when its authors give it a skyline;
   // and over the way into a province of the country (Gate B), something of the province.
@@ -71,7 +73,8 @@ export class RegionSights {
     const province = (region.provinces ?? []).find(p => Provinces.room(p.country) === s.id);
     const skyline = side ? region.beyond?.[side]?.skyline : province && Provinces.country(province.country).skyline;
     const where = side ? 'Beyond it, over the march' : `Beyond it, in ${province?.name ?? ''}`;
-    return skyline ? [`  Observe ${o.id}_beyond at ${o.at} as sign when ${o.seen} ${JSON.stringify(`${where}: ${skyline}.`)}.`] : [];
+    return skyline ? this.group('beyond', { fact: o.id, at: o.at, seen: o.seen,
+      skyline: JSON.stringify(`${where}: ${skyline}.`) }) : [];
   }
   // What is seen from a high place: by eye, and past the edge of sight through the glass, a few.
   private static sighted(land: Land, h: { cell: number; kind?: string }, places: { id: string; cell: number }[]) {

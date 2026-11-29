@@ -15,7 +15,6 @@
   "src/world/region-gates.ts": 1,
   "src/world/region-roads.ts": 4,
   "src/world/region-shops.ts": 1,
-  "src/world/region-sights.ts": 4,
   "src/world/region-threads.ts": 1,
   "src/world/region-weather.ts": 2,
   "src/world/region-writer.ts": 1,
@@ -24,5 +23,5 @@
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 69
+ "templates": 70
 }
