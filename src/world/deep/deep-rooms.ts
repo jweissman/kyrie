@@ -40,9 +40,10 @@ export class DeepRooms {
         : [],
       ...c.riddle ? this.casket(r.id, { difficulty: c.riddle, purpose: at.purpose }) : [],
       ...c.wonder ? this.wonder(c.wonder, r.id, at.fragment) : [],
-      ...(c.treasure?.items ?? []).map((kind, n) => `  Item ${r.id}_find${n} ${this.q(this.called(kind, at.purpose))} is ${kind} at ${r.id}.`),
-      ...(c.treasure?.stones ?? []).flatMap((g, n) => [`  Kind ${g.kind} ${this.q(g.name)} like ${g.type}`
-        + ` worth ${g.worth} described ${this.q(g.text)}.`, `  Item ${r.id}_gem${n} ${this.q(g.name)} is ${g.kind} at ${r.id}.`]),
+      ...(c.treasure?.items ?? []).flatMap((kind, n) => this.section('find', { room: r.id, n: String(n),
+        name: this.q(this.called(kind, at.purpose)), kind })),
+      ...(c.treasure?.stones ?? []).flatMap((g, n) => this.section('stone', { room: r.id, n: String(n), kind: g.kind,
+        name: this.q(g.name), type: g.type, worth: String(g.worth), text: this.q(g.text) })),
       ...c.treasure?.coin && ['treasure', 'elite', 'special', 'mob'].includes(c.guide) ? this.coins(r.id, c.treasure.coin) : [],
       ...c.special ? this.camp(r.id, { level: r.level, purpose: at.purpose, first: at.first === r.id }) : [],
       ...c.special ? this.left(r.id) : []];
@@ -57,12 +58,12 @@ export class DeepRooms {
     const who = g.species ? `Species ${g.species}.` : `Ancestry ${g.ancestry}. Calling ${g.calling ?? 'warrior'}.`;
     // A party's second kind stands beside the first, and is fought with it (data/rules/inhabitants.kyr, beside).
     const b = d.beside, varied = DeepRooms.varied;
-    return [`  Person ${d.id} ${q(label)} at ${room} { Role ${q(g.role)}. ${who} Numbers ${g.count}. Level ${d.level}.`
-      + ` Temperament ${g.temperament}.${d.aspect && g.species ? ` Aspect ${d.aspect}.` : ''}${varied(g.variations)}`
-      + ` Lair ${room}. }`,
-    ...b ? [`  Person ${b.id} ${q(b.group.label)} at ${room} { Role ${q(b.group.role)}. Species ${b.group.species}.`
-      + ` Numbers ${b.group.count}. Level ${b.level}.${varied(b.group.variations)} Lair ${room}. }`,
-    `  Initially Assert beside(${b.id}, ${d.id}).`] : []];
+    return [...this.section('dwellers', { id: d.id, label: q(label), room, role: q(g.role), who,
+      count: String(g.count), level: String(d.level), temperament: g.temperament,
+      aspect: d.aspect && g.species ? ` Aspect ${d.aspect}.` : '', varied: varied(g.variations) }),
+    ...b ? this.section('beside', { id: b.id, label: q(b.group.label), room, role: q(b.group.role),
+      species: b.group.species!, count: String(b.group.count), level: String(b.level),
+      varied: varied(b.group.variations), by: d.id }) : []];
   }
   private static varied(this: void, ids?: string[]): string {
     return (ids ?? []).map(id => ` Variant ${id}.`).join('');
@@ -73,8 +74,7 @@ export class DeepRooms {
     const kinds = purpose.devices ?? [], draw = new Draw(`${room}:device`);
     if (!kinds.length || !draw.chance(0.2)) { return []; }
     const d = kinds[Math.floor(draw.next() * kinds.length)]!, q = this.q;
-    return [`  Person ${room}_device ${q(d.label)} at ${room} { Role ${q(d.role)}. Device ${d.id}. Level ${level}.`
-      + ` Temperament obedient. Lair ${room}. }`];
+    return this.section('device', { room, label: q(d.label), role: q(d.role), device: d.id, level: String(level) });
   }
   // A casket with a riddle on its lid and four words with a hollow beside each; the right one opens it.
   private static casket(room: string, at: { difficulty: string; purpose: DeepPurpose }): string[] {
@@ -89,7 +89,7 @@ export class DeepRooms {
     const reward = own.length && draw.next() < 0.6 ? draw.pick(own) : tier.length ? draw.pick(tier) : undefined;
     return [...this.section('casket', { id, room, breath: this.breath[difficulty]!, question: riddle.question,
       row: riddle.answer.length === 1 ? 'letters' : 'words' }),
-    ...reward ? [`  Item ${id}_gift ${q(this.called(reward, at.purpose))} is ${reward} in ${id}.`] : [],
+    ...reward ? this.section('gift', { id, name: q(this.called(reward, at.purpose)), kind: reward }) : [],
     ...draw.shuffle([riddle.answer, ...wrong]).flatMap((word, n) => this.section(word === riddle.answer ? 'right' : 'wrong',
       { id, room, word, n: String(n), unit: word.length === 1 ? 'letter' : 'word' }))];
   }
@@ -115,7 +115,8 @@ export class DeepRooms {
       return pool.length && (n === 0 || draw.next() < 0.5) ? [draw.pick(pool)[0]] : [];
     });
     return kinds.length ? [...this.section('pack', { room }),
-      ...kinds.map((kind, n) => `  Item ${room}_left${n} ${this.q(this.called(kind))} is ${kind} in ${room}_pack.`)] : [];
+      ...kinds.flatMap((kind, n) => this.section('left', { room, n: String(n), name: this.q(this.called(kind)),
+        kind: kind! }))] : [];
   }
   private static camp(room: string, at: { level: number; purpose: DeepPurpose; first: boolean }): string[] {
     const camp = at.purpose.camp, journal = camp.journal[Math.min(at.level, camp.journal.length - 1)]!;

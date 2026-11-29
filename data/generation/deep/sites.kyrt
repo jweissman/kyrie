@@ -1,0 +1,127 @@
+# sites: a region's deep site, its levels, rooms and ways, its keeper and its heart, and the town that tells of it.
+// A Kyr template (see src/world/kyr-template.ts), written for every deep site (see src/world/deep/deep-sites.ts, which
+// lays it out from its purpose, data/generation/deep, and chooses which of these each site and each room has). {id}
+// is the thing's id, {site} the site's, {w} the site as the country names it; each line's words come quoted, naming
+// people as Kyr names them; conditions, changes and figures as Kyr.
+--- water
+  Measure deepWater(place). Measure deepPumped(place).
+--- treasure
+  // What a deep site holds that no catalog does: its ore, what the makers died for, and what they left.
+  Kind {kind} {!name} is treasure worth {worth} weighing {weight} described {!text}.
+--- like
+  // What the keeper cannot bear, where it is like a catalog thing: {!grants} and {!worn} as Kyr, or nothing.
+  Kind {kind} {!name} like {base} described {!text}{!grants}{!worn}.
+--- site
+  Place {site}_site {!name} is site within {land} at {x}, {y}.
+  Observe {site}_outside at {site} when true {!outside} teaches {site}_named.
+--- marks
+  // The makers' marks at the way in, read with lore: what they did and held, which is their history.
+  Thing {site}_makers {!name} at {site} {
+    State unread {!unread}.
+    State read {!read}.
+    Change read {!label} from unread to read needing lore.
+  }
+  Observe {site}_makers_learned at {site} of {site}_makers as reading when state({site}_makers, read) {!learned} teaches {fact}.
+--- level
+  Place {level} {!name} is level within {site}_site.
+--- room
+  // A room as it looks: {air} "outdoors" or "underground"; {!seen} when it is seen (a drowned level's once the
+  // water is down, and only then).
+  Place {room} {!name} is room within {level} at {x}, {y} {air}.
+  Observe {room}_scene at {room} when {!seen} {!scene}.
+--- unlit
+  Initially Assert unlit({room}).
+--- in
+  Passage {site}_in "the way in" is tunnel between {site} and {mouth} taking 2 minutes.
+--- way
+  // The ways the mechanisms do not write themselves: the galleries, the ladders, the ore pass. {!oneway} and
+  // {!needs} as Kyr, or nothing.
+  Passage {id} {!name} is {kind} between {a} and {b}{!oneway} taking {minutes} minutes{!needs}.
+--- ore
+  // What the site was worked for, where it was left: lumps of ore in the stopes and the tubs.
+  Item {room}_ore{n} {!name} is {kind} at {room}.
+--- levels
+  Relation deepLevelOf(place, place).
+--- levelof
+  Initially Assert deepLevelOf({room}, {level}).
+--- restful
+  // Where a company can rest: a hall, a store-room, an old camp.
+  Initially Assert restful({room}).
+--- wanders
+  // The savage and the territorial of a level go about it, and now and then one comes to wherever the company is on
+  // their level: one watch in twenty.
+  Rule {id}_wanders when able({id}) and at({id}, ?o) and at(party, ?p) and deepLevelOf(?p, {level}) and deepLevelOf(?o, {level}) and distinct(?o, ?p) and dice({id}) <= 5 says {!says} {
+    Retract at({id}, ?o). Assert at({id}, ?p). }
+--- keeper
+  // At the bottom of the makers' works, what keeps what they died for: it shrinks back into its refuge from what it
+  // fears, and taken from under it, the heart brings it at once, in its own words or its kind's.
+  Person {id} {!label} at {heart} { Role {!role}. Species {species}.{!varied} Level {level}. Temperament {temperament}. Lair {heart}.{!shrinks}{!words} }
+  Item {site}_heart {!item} is {kind} at {heart}.
+  Rule {id}_robbed when company(?c) and together({id}, ?c) and able({id}) and not routed({id}) and not tolerates({id}, ?c) and not assails({id}, ?c) and ownedItem({site}_heart, ?m) and memberOf(?m, ?c) and onslaught({id}, ?o) says {!robbed} { Assert assails({id}, ?c). Retract warned({id}, ?c). }
+--- bane
+  // Where the makers left what the keeper cannot bear, and what reading their words tells of it.
+  Entity {id}: fact {!fact}.
+  Item {id}_item {!name} is {item} at {room}.
+  Observe {id}_seen at {room} when at({id}_item, {room}) {!seen}.
+--- baneaim
+  // Once it is known, by whatever way, an aim toward the room it lies in until it is carried.
+  Objective {id}_aim when knows(party, {id}) and not holding(party, {item}){!until} toward {room} {!aim}.
+--- raised
+  // Bringing up what they died for: to be done once its story is known, and told when it is first in daylight.
+  Entity {site}_story: fact {!text}.
+  Relation {site}_raised().
+  Objective {site}_bring when knows(party, {site}_story) and not {site}_raised() {!goal}.
+  Rule {site}_brought when at(party, ?p) and not unlit(?p) and not dark() and ownedItem({site}_heart, ?m) and memberOf(?m, party) and not {site}_raised() says {!raised} { Assert {site}_raised(). }
+--- rumour
+  // Who tells of it: the innkeeper of the settlement nearest it. {!heard}: and what the company must know first.
+  Topic {w}_rumour with {keeper} {!ask} when toldMatter({keeper}, actor){!heard} once {
+    Says {!says}.
+    On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
+  }
+--- saying
+  // Where it has a bane, the innkeeper's grandmother's saying names it, asked after by one who has heard of it.
+  Topic {w}_saying with {keeper} {!ask} when knows(actor, {w}_named) and not knows(actor, {w}_bane) once {
+    Says {!says}.
+    On discuss { Assert knows(actor, {w}_bane). }
+  }
+--- trade
+  // And the merchant, in his own words. {!heard} as the rumour's; {!story}: and its story, where it has one.
+  Topic {w}_rumour2 with {merchant} {!ask} when toldMatter({merchant}, actor){!heard} once {
+    Says {!says}.
+    On discuss { Assert knows(actor, {w}_named).{!story} }
+  }
+--- pays
+  // Half its ore's worth, as a dealer pays for any valuable.
+  Initially Set pays({merchant}, {kind}) to {price}.
+--- brought
+  // The ore the company brought up and sold, answered by whoever bought it, once the buyer keeps some.
+  Topic {w}_brought with {merchant} {!ask} when keeps({merchant}, ?o) and itemKind(?o, {kind}) once {
+    Says {!says}.
+    On discuss { Assert knows(actor, {w}_named).{!story} }
+  }
+--- home
+  // When it is brought home: the innkeeper who told of it hears what the company brought up while it has it, and
+  // of it, sold, without handling it.
+  Relation {w}_home_told().
+  Topic {w}_home with {keeper} {!tell} when {w}_raised() and holding(actor, {kind}) and not {w}_home_told() once {
+    Says {!home}.
+    On discuss { Assert onTheHouse({keeper}, actor). Assert {w}_home_told(). }
+  }
+  Topic {w}_home_sold with {keeper} {!tell} when {w}_raised() and not holding(actor, {kind}) and not {w}_home_told() once {
+    Says {!gone}.
+    On discuss { Assert onTheHouse({keeper}, actor). Assert {w}_home_told(). }
+  }
+--- shown
+  // What the town sold out of it, shown where the buyer keeps it while he does.
+  Observe {w}_ore_shown near {merchant} as sign when keeps({merchant}, ?o) and ({!sold}) {!shown}.
+--- below
+  // The keeper of the inn hearing, once, that the company has been below the first level.
+  Relation {w}_below_told().
+  Rule {w}_below_talk when been(party, {below}) and at(party, {at}) and at({keeper}, {at}) and not {w}_below_told() says {!said} { Assert {w}_below_told(). Assert onTheHouse({keeper}, party). }
+--- blight
+  // The land round it, while what keeps its bottom is there and after.
+  Observe {site}_blight at {site} as sign when able({keeper}) {!text}.
+--- sign
+  Observe {site}_{skill}_sign at {site} as sign noticed by {skill} when able({keeper}) {!text}.
+--- healed
+  Observe {site}_healed at {site} as sign when not able({keeper}) {!text}.
