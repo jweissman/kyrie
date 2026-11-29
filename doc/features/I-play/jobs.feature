@@ -95,3 +95,52 @@ Feature: Jobs, debts and payoffs
       29 Nov (doc/design/direction-2026-11-29-anchors.md)
     Status: open (29 Nov)
     When: M22-beta, World
+
+  Scenario: meets the first return by name and deed, sets the matter, and chalks the way walked to go down in one act
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: meets the first return by name and deed, sets the matter, and chalks the way walked to go down in one act
+
+  Scenario: stands one of two, and the one not taken is closed where it is asked, saying why
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: stands one of two, and the one not taken is closed where it is asked, saying why
+
+  Scenario: brings the overdue delver up: paid, the deed recorded, and owing the company his life
+    Spec: test/small/second-expedition.test.ts
+    In: the second expedition
+    Test: brings the overdue delver up: paid, the deed recorded, and owing the company his life
+
+  Scenario: meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand
+    Spec: test/features/world/the-second-expedition.pin.test.ts
+    In: World › The second expedition
+    Test: meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand
+
+  Scenario: meets the first return by name and deed, and sends the company down again to a new problem, with the blessing
+    Spec: test/features/world/the-second-expedition.pin.test.ts
+    In: World › The second expedition
+    Test: meets the first return by name and deed, and sends the company down again to a new problem, with the blessing
+
+  Scenario: leads by gold that explains itself on the board's own second trip: the search where the stick lies, the next job asked
+    Spec: test/features/world/the-second-expedition.pin.test.ts
+    In: World › The second expedition
+    Test: leads by gold that explains itself on the board's own second trip: the search where the stick lies, the next job asked
+
+  @OR-4441 @P1 @requirement
+  Scenario: The third expedition set by the second return
+    Wanted: The rescued delver's word (the others went on to the king's door) made the third expedition's matter: his
+      leg mended, he goes down with the company; the king's door, its seal and what the others met there a stake of
+      its own, so that five expeditions each pose a different question (the owner's focus strike, its target) |
+      expedition2-1129, 29 Nov
+    Status: open (29 Nov)
+    When: M22-beta, Game
+
+  @OR-4442 @P2 @direction
+  Scenario: An aim's waits read whole where they are written over every job
+    Wanted: AimAdvances.match passes over a wait whose arguments are all variables (posted(?j), taken(?j)), so that an
+      aim written once for any job had read as advanced by nothing, and its gold fell to whatever else the person
+      offered (the bounty's claim). The board's aim is now written one a job; a matcher that reads such a wait
+      against the act's own ground call, held by the held test on that call, would serve every such aim |
+      expedition2-1129, 29 Nov
+    Status: open (29 Nov)
+    When: M22-beta, Instruments

@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 530 pins (499 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 849 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 535 pins (504 met, 0 missing, 31 unwritten; 63 experience pins in 6 families); 852 live rows, 289 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -232,7 +232,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Undertakings
 
-- **Aims and the gold thread** · represented · 19 met · 10 wanted · 25 defects
+- **Aims and the gold thread** · represented · 19 met · 10 wanted · 26 defects
   - ✓ leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
   - ✓ leads no way out toward a town the company knows no journey to
   - ✓ leads no way out of its own town for one in a room of it not yet been to
@@ -262,7 +262,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2131 P2: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - direction OR-469 P3: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern…
-- **Jobs, debts and payoffs** · represented · 13 met · 3 wanted · 0 defects
+- **Jobs, debts and payoffs** · represented · 19 met · 5 wanted · 0 defects
   - ✓ leads to each part in turn under the gold, focus held, the Notes saying which parts are done
   - ✓ recognises what the company did unprompted, offers the undertaking after, and rewards each part once
   - ✓ is led from the proof to the sale, paid, and on to the road west, by the gold alone
@@ -273,6 +273,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ has the shrine-keeper read the brothers' copies for the jar of day
   - ✓ reveals the keep, the Walk and the career only after asking or searching
   - ✓ turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
+  - ✓ meets the first return by name and deed, and sends the company down again to a new problem, with ${choice === 'hand' ? 'the Company's hand' : 'the blessing'}
+  - ✓ leads by gold that explains itself on the board's own second trip: the search where the stick lies, the next job asked
   - ✓ gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below
   - ✓ draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
   - ✓ always has work: a job chalked, then the next, and the standing bounty once they are done
@@ -280,8 +282,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
   - ✓ is never empty: asked with nothing chalked, the keeper names the standing bounty
   - ✓ gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it
+  - ✓ meets the first return by name and deed, sets the matter, and chalks the way walked to go down in one act
+  - ✓ stands one of two, and the one not taken is closed where it is asked, saying why
+  - ✓ brings the overdue delver up: paid, the deed recorded, and owing the company his life
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
   - requirement OR-4041 P2: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried…
+  - requirement OR-4441 P1: The rescued delver's word (the others went on to the king's door) made the third expedition's…
+  - direction OR-4442 P2: AimAdvances.match passes over a wait whose arguments are all variables (posted(?j), taken(?j)), so…
 - **Notes, journal and recap** · represented · 1 met · 5 wanted · 0 defects
   - ✓ holds the Notes to what still holds, the aims few, and far news to one question a person
   - ○ the notes hold the open threads and the decisions taken, and say what happened since a return
@@ -1968,9 +1975,11 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (5)
+### Proofs that do not hold (7)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
+- Jobs, debts and payoffs: "meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand": no test "meets the first return by name and deed, and sends the company down again to a new problem, with the Company's hand" in test/features/world/the-second-expedition.pin.test.ts
+- Jobs, debts and payoffs: "meets the first return by name and deed, and sends the company down again to a new problem, with the blessing": no test "meets the first return by name and deed, and sends the company down again to a new problem, with the blessing" in test/features/world/the-second-expedition.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 1280 by 800 the foes' region holds two whole cards": no test "at 1280 by 800 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 1024 by 768 the foes' region holds two whole cards": no test "at 1024 by 768 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 820 by 1180 the foes' region holds two whole cards": no test "at 820 by 1180 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts

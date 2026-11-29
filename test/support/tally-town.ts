@@ -25,18 +25,27 @@ export class TallyTown {
     { id: 'oak_wyrm', name: 'the wyrm', room: 'oak_ud_f', level: 2, rank: 81 }];
   // The fragment's places by their names, for a way's row.
   static readonly names: Record<string, string> = { oak_green: 'the green', oak_taproom: 'Finnan\'s house',
+    oak_shrine: 'the shrine',
     oak_ud: 'the stair under the fallen stones', ...Object.fromEntries(TallyTown.layout.levels.flatMap(l =>
       l.rooms.map(r => [r.id, r.name]))) };
-  static town(key: string): Town {
+  static town(key: string, second = false): Town {
     return { t: 'oak', town: 'Oakhythe', key, site: 'the barrow', wooded: true, keeper: 'oak_innkeeper',
       keeperName: 'Finnan', house: 'oak_taproom', priest: 'oak_priest', priestName: 'Samwise', merchant: 'oak_merchant',
-      merchantName: 'Levan', ledge: 'oak_ud', layout: this.layout, bands: this.bands, lost: ['Gervase', 'Jennet'] };
+      merchantName: 'Levan', ledge: 'oak_ud', layout: second ? this.stairs : this.layout, bands: this.bands,
+      lost: ['Gervase', 'Jennet'],
+      // The second expedition's people (TownReturn), where it is asked for.
+      ...second ? { overdue: { lost: 'Swein Pendle', hand: 'Juliana Pendle', folk: 'human', calling: 'warrior' } } : {} };
   }
+  // The deep with its ways between levels laid (the stair from the far room down to the stair foot, and on), as the
+  // second expedition reads it (TownReturn.stair).
+  static readonly stairs: DeepLayout = { ...TallyTown.layout, links: [
+    { id: 'oak_stair2', a: 'oak_ud_c', b: 'oak_ud_d', kind: 'stair', name: 'the stair', minutes: 3, between: true },
+    { id: 'oak_stair3', a: 'oak_ud_e', b: 'oak_ud_f', kind: 'stair', name: 'the stair', minutes: 3, between: true }] };
   // A key whose first three jobs are those a fragment can do without a fight (a lamp, a mark, a stick), found by
   // looking: the draw is the generator's, never set by hand.
   static readonly quiet = Array.from({ length: 60 }, (_, i) => `k${i}`)
     .find(k => !TownTally.jobs(TallyTown.town(k)).slice(0, 3).some(j => j.kind === 'slay'))!;
-  static kyr(key = TallyTown.quiet, coin = 30, extra: string[] = []): string {
+  static kyr(key = TallyTown.quiet, coin = 30, extra: string[] = [], second = false): string {
     const places = this.layout.levels.flatMap(l => l.rooms.map(r =>
       `Place ${r.id} "${r.name}" is room within oak at ${r.x + 1}, ${l.index + 3} underground.\nInitially Assert deepLevelOf(${r.id}, ${l.id}).`));
     const ways = this.layout.levels.flatMap(l => l.rooms.slice(1).map((r, i) =>
@@ -68,13 +77,18 @@ export class TallyTown {
       'Topic oak_innkeeper_matter with oak_innkeeper "Ask {oak_innkeeper} what the matter is in Oakhythe" when not '
         + 'toldMatter(oak_innkeeper, actor) once { Says "\'Rain on the thatch.\'". On discuss { Assert '
         + 'toldMatter(oak_innkeeper, actor). } }',
-      ...TownTally.lines(this.town(key)),
+      ...TownTally.lines(this.town(key, second)),
       ...extra, 'Company party "You" of 1 at oak_taproom.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');
   }
-  static async start(key?: string, coin?: number, extra?: string[]): Promise<Tiny> {
-    return Tiny.start(this.kyr(key, coin, extra), { horizon: this.horizon, seed: 'tally',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
+  static async start(key?: string, coin?: number, extra?: string[], second = false): Promise<Tiny> {
+    return Tiny.start(this.kyr(key, coin, extra, second), { horizon: second ? [...this.horizon, 'people'] : this.horizon,
+      seed: 'tally', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
+  }
+  // The town with its second expedition (TownReturn): hailed already, where asked, as a first return leaves it.
+  static second(o: { hailed?: boolean } = {}): Promise<Tiny> {
+    return this.start(TallyTown.quiet, 30, o.hailed ? ['Initially Assert oak_hail(party).',
+      'Initially Set oak_trips(party) to 1.', 'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.'] : [], true);
   }
   static n(t: Tiny, name: string, ...args: string[]): number {
     return t.world.number(ModuleWriter.call(name, ...args));

@@ -1,0 +1,66 @@
+import text from '../../data/generation/town/notice.kyrt' with { type: 'text' };
+import { KyrTemplates } from './kyr-template';
+import type { DeepLink } from './deep/deep-layout';
+import type { TallyBand, TallyTown } from './town-tally';
+
+// The company's first return from the deep, and the second expedition it sets (data/generation/town/notice.kyrt's
+// return groups; the owner's focus strike, 29 November, late night: "make the second expedition categorically different
+// from the first"). Written for a town with a tally-board over a deep of two levels or more: the keeper meets the first
+// return by name and by deed, read from the world (the strongest band of the first level put down, else the level
+// reached); one of the Company's own is overdue at the foot of the way down to the second level, and the Company stands
+// one of two things to go after him (its hand, or the shrine-keeper's blessing against the dead); and the way down
+// walked is chalked on the board, made sure, so that the second expedition goes down to it in one act.
+export interface ReturnTown extends Pick<TallyTown, 't' | 'keeper' | 'keeperName' | 'house' | 'priest' | 'priestName'
+  | 'layout' | 'bands'> {
+  co: string;
+  // The overdue delver's name and the Company's hand's (she), the town's people and the hand's calling; and whether a
+  // kind of creature is of the dead, as the catalog has it (DeepSites.undead).
+  overdue: string; hand: string; folk: string; calling: string; undead?: (species: string) => boolean;
+}
+export class TownReturn {
+  static readonly template = KyrTemplates.parse(text);
+  static lines(at: ReturnTown): string[] {
+    const link = this.stair(at);
+    if (!link) { return []; }
+    const values = this.values(at, link);
+    // The first level's bands, the strongest first; who is at the foot of the stair (the dead there let the blessed
+    // by as he is found); the matter; and the dead of every level.
+    const firsts = at.bands.filter(b => b.level === 0).sort((a, b) => b.rank - a.rank || (a.id < b.id ? -1 : 1));
+    const foot = at.bands.filter(b => b.room === link.b);
+    return [...this.put(values, 'base'), ...firsts.flatMap(b => this.put(values, 'deed', this.band(at, b))),
+      ...this.put(values, 'reached'),
+      ...foot.flatMap(b => [...this.put(values, 'foot', this.band(at, b)),
+        ...this.dead(at, b) ? this.put(values, 'footdead', this.band(at, b)) : []]),
+      ...this.put(values, 'hail'),
+      ...at.bands.filter(b => this.dead(at, b)).flatMap(b => this.put(values, 'dead', this.band(at, b)))];
+  }
+  // The way down from the first level to the second.
+  static stair(at: Pick<ReturnTown, 'layout'>): DeepLink | undefined {
+    const [first, second] = at.layout.levels;
+    return first && second ? at.layout.links.find(l => l.between && first.rooms.some(r => r.id === l.a)
+      && second.rooms.some(r => r.id === l.b)) : undefined;
+  }
+  private static values(at: ReturnTown, link: DeepLink): Record<string, string> {
+    const first = at.layout.levels[0]!, second = at.layout.levels[1]!;
+    // The far room of the second level: where the way on down goes from, else its last.
+    const on = at.layout.links.find(l => l.between && second.rooms.some(r => r.id === l.a) && l.b !== link.a);
+    const far = on?.a ?? second.rooms.at(-1)!.id;
+    return { t: at.t, keeper: at.keeper, keepername: at.keeperName, house: at.house, priest: at.priest,
+      priestname: at.priestName, co: at.co, fromroom: link.a, fromname: this.room(at, link.a), stair: link.name,
+      foot: link.b, footname: this.room(at, link.b), farname: this.room(at, far), firstname: first.name,
+      lost: `${at.t}_overdue`, lostname: at.overdue, hand: `${at.t}_cohand`, handname: at.hand,
+      handcalling: at.calling, folk: at.folk };
+  }
+  private static room(at: Pick<ReturnTown, 'layout'>, id: string): string {
+    return at.layout.levels.flatMap(l => l.rooms).find(r => r.id === id)?.name ?? 'the deep';
+  }
+  private static band(at: ReturnTown, b: TallyBand): Record<string, string> {
+    return { b: b.id, bandname: b.name, bandup: b.name.charAt(0).toUpperCase() + b.name.slice(1), room: b.room,
+      roomname: this.room(at, b.room) };
+  }
+  private static put(shared: Record<string, string>, group: string, values: Record<string, string> = {}): string[] {
+    return KyrTemplates.group(this.template, `return${group}`, { ...shared, ...values }, 'town return');
+  }
+  // Whether a band is of the dead, by its kind as the catalog has it.
+  static dead(at: Pick<ReturnTown, 'undead'>, b: TallyBand): boolean { return !!b.species && !!at.undead?.(b.species); }
+}

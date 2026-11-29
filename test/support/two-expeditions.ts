@@ -1,0 +1,199 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { ModuleWriter, type World } from 'kyr-lang';
+import { PlayTool } from '../../src/cli/play-tool';
+import { Runner, type Aim, type Offered, type Said } from '../../src/cli/runner';
+import { RunnerFight } from '../../src/cli/runner-fight';
+import type { Campaign } from '../../src/campaign/campaign';
+import { TalkWay } from './talk-way';
+import { RunnerFind } from './runner-find';
+import { MarkTruth } from './mark-truth';
+import { TrustCensus } from './trust-census';
+
+// The reference life's two expeditions on s0, walked and measured (the owner's focus strike, 29 November, late night:
+// "make the second expedition categorically different from the first"; data/generation/town/notice.kyrt's return
+// groups). A warrior buys light, takes on Thea at Finnan's fire and the first job off the tally-board, goes up through
+// the woods and down under the stones, fights what the job names, and comes out; is met in town by name and deed and
+// told who is overdue; takes one of the two things the Company stands (its hand, or the shrine-keeper's blessing); goes
+// down again by the way chalked on the board in one act, past the portal stone, to the delver at the foot of the stair;
+// and brings him up. Or, on the board's own path (main), takes the next job instead. Every act by the rows the runner
+// offers. Each act is kept with its kind (a routine move, a light, a wait, a talk, an act, a fight), what it told and
+// what it wrote to the world; as a gold-follower plays it (follow: the newest aim taken is followed), the gold on each
+// turn and the aim that explains it; with census, the trust contracts read at every turn (MarkTruth, TrustCensus); with
+// scenes (a directory), a checkpoint kept just before each moment to be pictured (scripts/expedition-sheets.ts).
+export type Kind = 'move' | 'light' | 'wait' | 'talk' | 'act' | 'fight';
+export interface Step { trip: string; kind: Kind; label: string; told: string[]; wrote: number; minutes: number;
+  gold: string[]; aim?: string }
+export type Choice = 'hand' | 'bless' | 'main';
+export class TwoExpeditions {
+  readonly steps: Step[] = [];
+  readonly breaches: string[] = [];
+  readonly told: Record<string, string> = {};
+  private readonly held = new Set<string>();
+  trip = 'town';
+  scene?: string;
+  private constructor(readonly r: Runner, readonly campaign: Campaign, public s: Said,
+    readonly o: { follow?: boolean; census?: boolean; scenes?: string }) {}
+  static async start(o: TwoExpeditions['o'] = {}): Promise<TwoExpeditions> {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
+      '--opening', 'none']));
+    const r = new Runner(journey.session);
+    return new TwoExpeditions(r, journey.session.campaign, r.said('look'), o);
+  }
+  get world(): World { return this.campaign.world; }
+  static P(x: string): string { return `region__s1_${x}`; }
+  at(): string | undefined { return this.world.one('at', 'party'); }
+  holds(name: string, ...args: string[]): boolean { return this.world.test(ModuleWriter.call(name, ...args)); }
+  n(name: string, ...args: string[]): number { return this.world.number(ModuleWriter.call(name, ...args)); }
+  said(): string { return this.s.scene.lines.join(' '); }
+  name(x: string): string {
+    return this.campaign.module.entities.find(e => e.id === TwoExpeditions.P(x))?.name.split(', ')[0] ?? x;
+  }
+  rows(): Offered[] { return TalkWay.rows(this.s); }
+  // Routine: a way gone by, a light lit, a wait.
+  static routine(k: Kind): boolean { return ['move', 'light', 'wait'].includes(k); }
+  count(trip: string, routine = true): number {
+    return this.steps.filter(x => x.trip === trip && (!routine || TwoExpeditions.routine(x.kind))).length;
+  }
+  private static kind(id: string, label: string): Kind {
+    if (/^(exit|travel):/.test(id) || /^(Out to|Down to|Up to|Into|To) /.test(label)) { return 'move'; }
+    if (/^Light a (torch|candle)/.test(label)) { return 'light'; }
+    if (/^Wait/.test(label)) { return 'wait'; }
+    return /^(Ask|Tell|Pay|Give|Say|Talk)\b|: whether/.test(label) ? 'talk' : 'act';
+  }
+  async say(id: string, label = id): Promise<void> {
+    if (this.scene && this.o.scenes) {
+      mkdirSync(this.o.scenes, { recursive: true });
+      writeFileSync(`${this.o.scenes}/${this.scene}.checkpoint.json`, JSON.stringify({ step: { n: 0,
+        act: this.r.does(id), label }, checkpoint: this.r.session.checkpoint(), log: [] }));
+      this.scene = undefined;
+    }
+    const before = this.world, t0 = this.n('watch', 'clock');
+    const said = await this.r.ask(JSON.stringify({ act: id }));
+    if ('error' in said) { throw new Error(`${label}: ${said.error}`); }
+    this.s = await RunnerFind.heard(this.r, said);
+    const told = [...this.s.scene.lines];
+    let fought = false;
+    for (let i = 0; i < 40 && this.s.moment === 'fight' && !this.s.end; i++) {
+      this.s = await this.r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
+      told.push(...this.s.scene.lines); fought = true;
+    }
+    const wrote = this.world.changesSince(before)
+      .filter(c => !/"name":"(at|been|watch|seen|visited)"/.test(JSON.stringify(c))).length;
+    await this.followed();
+    if (this.o.census && this.s.moment !== 'fight') {
+      const turn = `${this.trip}: ${label}`;
+      this.breaches.push(...await MarkTruth.of(this.r.session, turn), ...TrustCensus.of(this.r.session, turn));
+    }
+    const gold = [...new Set(this.rows().filter(x => x.aspects.includes('undertaking')).map(x => x.label))];
+    this.steps.push({ trip: this.trip, kind: fought ? 'fight' : TwoExpeditions.kind(id, label), label, told, wrote,
+      minutes: this.n('watch', 'clock') - t0, gold, ...this.s.aim ? { aim: this.s.aim } : {} });
+  }
+  // A gold-follower: the newest aim taken is followed, as a player follows the job just taken; else, nothing followed,
+  // the first held.
+  private async followed(): Promise<void> {
+    if (!this.o.follow || this.s.moment === 'fight') { return; }
+    const aims: Aim[] = this.s.aims ?? [], fresh = aims.find(a => !this.held.has(a.id));
+    for (const a of aims) { this.held.add(a.id); }
+    const pick = fresh && !fresh.followed ? fresh : !aims.some(a => a.followed) ? aims[0] : undefined;
+    if (!pick) { return; }
+    const f = await this.r.ask(JSON.stringify({ follow: pick.id }));
+    if (!('error' in f)) { this.s = f; }
+  }
+  async to(place: string): Promise<void> { await this.say(`exit:${TwoExpeditions.P(place)}`, `To ${place}`); }
+  private async find(words: string): Promise<Offered | undefined> {
+    const way = await TalkWay.find(this.r, this.s, x => new RegExp(words, 'i').test(x.label));
+    this.s = way.said;
+    return way.o;
+  }
+  async act(words: string): Promise<void> {
+    const o = await this.find(words);
+    if (!o) { throw new Error(`${words} at ${this.at()}: ${this.rows().map(x => x.label).join(' | ')}`); }
+    await this.say(o.id, o.label);
+  }
+  async maybe(words: string): Promise<boolean> {
+    const o = await this.find(words);
+    if (o) { await this.say(o.id, o.label); }
+    return !!o;
+  }
+  async lit(): Promise<void> {
+    if (/pitch dark|gutters out|burns down/.test(this.said())) { await this.maybe('light a torch|light a candle'); }
+  }
+  private async answered(): Promise<void> {
+    for (let i = 0; i < 4 && await this.maybe('^Say you (have come for|do not know|would rather not)'); i++) { /* */ }
+  }
+  // The first level, the way the first trip walks it: the rune sprung with the pole, the back-stone.
+  private async down(): Promise<void> {
+    await this.to('ud_barrow_mouth'); await this.to('ud_barrow_passage'); await this.lit();
+    await this.maybe('^Look closely at the glowing rune'); await this.maybe('pole'); await this.lit();
+    await this.to('ud_barrow_chamber'); await this.lit(); await this.to('ud_barrow_back_stone'); await this.lit();
+  }
+  // The opening and the first expedition: a light, Thea, the first job, the woods, the stones, the barrow, the fight
+  // it names, and out.
+  async first(): Promise<void> {
+    await this.to('green'); await this.to('shop');
+    await this.act('^(Talk to|Ask) '); await this.act('^Buy a torch'); await this.maybe('^Buy a torch');
+    await this.to('green'); await this.to('taproom');
+    await this.act('^(Talk to .*come along|.*: whether .* would come along)'); await this.act('to join the company');
+    await this.act('what the matter is'); await this.answered();
+    await this.act('what work there is');
+    this.told.job = this.said();
+    this.trip = 'one';
+    await this.to('green'); await this.to('wood_edge'); await this.to('wood_ride');
+    await this.act('^Search here'); await this.maybe('^Collect a stand of woundwort'); await this.to('wood_stones');
+    await this.act('^Wait an hour'); await this.maybe('^Light a torch'); await this.to('ud'); await this.lit();
+    await this.maybe('^Search here'); await this.maybe('^Collect a hooded lantern');
+    await this.down(); await this.maybe('^Attack the'); await this.lit();
+    await this.maybe('^Hide in the cleft|^Wait until first light');
+    await this.act(`^Out to ${this.name('green')}`);
+  }
+  // The return: met at the board, paid, and what the Company stands asked; then the one taken.
+  async back(choice: Choice): Promise<void> {
+    this.trip = 'town2';
+    this.scene = 'recognition';
+    await this.to('taproom');
+    this.told.hail = this.steps.at(-1)!.told.join(' ');
+    const dealer = this.name('innkeeper');
+    await this.maybe(`^(Tell ${dealer} the (lamp|mark|work)|Give ${dealer} .*tally-stick)`); await this.answered();
+    if (choice === 'main') { return; }
+    this.scene = 'choice';
+    await this.act('what the Company will stand you');
+    this.told.stands = this.steps.at(-1)!.told.join(' ');
+    if (choice === 'hand') {
+      await this.act(`to send ${this.name('cohand')} down`); await this.act(`^Ask ${this.name('cohand')} to join the company`);
+    } else {
+      await this.to('green'); await this.to('shrine'); await this.act(`^Ask ${this.name('priest')} to bless`);
+      this.told.blessed = this.steps.at(-1)!.told.join(' ');
+    }
+  }
+  // The second expedition: down by the way chalked on the board in one act, the portal stone's counterweight freed,
+  // the foot of the stair; the delver got up and brought out.
+  async second(choice: Exclude<Choice, 'main'>): Promise<void> {
+    await this.to('green'); await this.maybe('^Light a torch');
+    this.trip = 'two';
+    await this.act('^Down to the back-stone'); await this.lit();
+    await this.act('^Lever the jammed counterweight'); await this.lit();
+    this.scene = `problem-${choice}`;
+    await this.act('^Down to the foot of the stair'); await this.lit();
+    this.told.foot = this.steps.at(-1)!.told.join(' ');
+    if (choice === 'hand') { await this.maybe('^Attack'); await this.lit(); }
+    await this.act(`^Ask ${this.name('overdue')} to come with you`);
+    await this.act(`^Out to ${this.name('green')}`);
+    this.trip = 'town3';
+    await this.to('taproom');
+    this.told.home = this.steps.at(-1)!.told.join(' ');
+    await this.act(`^Ask ${this.name('overdue')} about`);
+    this.told.owed = this.steps.at(-1)!.told.join(' ');
+  }
+  // The board's own second trip, for the census: the next job taken, gone down to, done and paid.
+  async next(): Promise<void> {
+    await this.act('what work there is');
+    this.trip = 'two';
+    await this.to('green'); await this.maybe('^Light a torch');
+    await this.act('^Down to the back-stone'); await this.lit();
+    await this.maybe('^Search here'); await this.maybe('tally-stick'); await this.maybe('^Attack'); await this.lit();
+    await this.act(`^Out to ${this.name('green')}`);
+    this.trip = 'town3';
+    await this.to('taproom');
+    await this.maybe(`^(Tell ${this.name('innkeeper')} the|Give ${this.name('innkeeper')} .*tally-stick)`);
+  }
+}

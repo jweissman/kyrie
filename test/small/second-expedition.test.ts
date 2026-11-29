@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'bun:test';
+import { TallyTown as T } from '../support/tally-town';
+
+// The second expedition set by the first return (data/generation/town/notice.kyrt's return groups,
+// src/world/town-return.ts; the owner's focus strike, 29 November, late night), in the tally-board's fragment
+// (TallyTown) with a stair between its first and second levels: the keeper meets the first return by name and by what
+// the world records of it; one of the Company's own is overdue at the foot of the stair; the Company stands one of two
+// things to go after him, its hand or the shrine-keeper's blessing, and the one not taken is closed and says why; the
+// way walked is chalked on the board and gone down in one act; and the delver brought up is paid for, recorded and owes
+// the company his life. The whole life on s0, both choices, is CI's walk (test/features/world/the-second-expedition).
+const go = (t: Awaited<ReturnType<typeof T.start>>, ...rooms: string[]) => rooms.reduce(async (at, r) => {
+  await at; await t.play(`^(To|Down to|Up to|Back to|Out to|In to|Back up to|On to|Into) ${T.names[r]}$`);
+}, Promise.resolve());
+const down = async (t: Awaited<ReturnType<typeof T.start>>) => {
+  await go(t, 'oak_green', 'oak_ud'); await t.play('?^a torch: Light');
+  await go(t, 'oak_ud_a', 'oak_ud_b', 'oak_ud_c');
+};
+describe('the second expedition', () => {
+  it('meets the first return by name and deed, sets the matter, and chalks the way walked to go down in one act', async () => {
+    const t = await T.second();
+    await down(t);
+    await go(t, 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green');
+    expect(T.n(t, 't__oak_trips', 'party')).toBe(1);
+    await go(t, 'oak_taproom');
+    expect(T.told(t)).toMatch(/'Wenna, back up from the first level,' says Finnan\./);
+    expect(T.told(t)).toMatch(/'Swein Pendle's party went down the stair three days ago, and is not up\.'/);
+    expect(T.told(t)).toMatch(/Your way down to the far room is chalked on it/);
+    // Made sure (data/rules/passages.kyr's secured): gone down to from the town in one act (Descents; CI's walk).
+    expect(T.holds(t, 'secured', 't__oak_ud_c')).toBe(true);
+  });
+  it('stands one of two, and the one not taken is closed where it is asked, saying why', async () => {
+    for (const kit of ['hand', 'bless'] as const) {
+      const t = await T.second({ hailed: true });
+      await t.play('^Ask Finnan what the Company will stand you');
+      expect(T.told(t)).toMatch(/Juliana Pendle to go down with you, or Samwise's blessing against the dead/);
+      if (kit === 'hand') {
+        await t.play('^Ask Finnan to send Juliana Pendle down with you');
+        expect([T.holds(t, 'willing', 't__oak_cohand', 'party'), T.n(t, 'hire', 't__oak_cohand')]).toEqual([true, 0]);
+        await go(t, 'oak_green', 'oak_shrine');
+        await t.play('^Ask Samwise to bless you against the dead');
+        expect(T.told(t)).toMatch(/The Company spent its offering on Juliana Pendle/);
+        expect(T.holds(t, 't__oak_blessed', 'party')).toBe(false);
+      } else {
+        await go(t, 'oak_green', 'oak_shrine');
+        await t.play('^Ask Samwise to bless you against the dead');
+        expect(T.holds(t, 't__oak_blessed', 'party')).toBe(true);
+        await go(t, 'oak_green', 'oak_taproom');
+        expect(T.labels(t)).not.toContain('Ask Finnan to send Juliana Pendle down with you');
+        await t.play('^Ask Juliana Pendle to come down with you');
+        expect(T.told(t)).toMatch(/Twenty coin, then/);
+        // She would come, at her own price: more than a first return pays.
+        expect(T.holds(t, 'willing', 't__oak_cohand', 'party')).toBe(true);
+        expect(T.n(t, 'hire', 't__oak_cohand')).toBe(20);
+      }
+    }
+  });
+  it('brings the overdue delver up: paid, the deed recorded, and owing the company his life', async () => {
+    const t = await T.second({ hailed: true });
+    await down(t); await go(t, 'oak_ud_d');
+    expect(T.told(t)).toMatch(/'Here,' says Swein Pendle/);
+    await t.play('^Ask (him|Swein Pendle) to come with you');
+    const coin = T.n(t, 'quantity', 'party', 'gold'), deeds = T.n(t, 'deedsFor', 'party', 't__oak_co');
+    await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green', 'oak_taproom');
+    expect(T.holds(t, 't__oak_saved', 'party')).toBe(true);
+    expect(T.n(t, 'quantity', 'party', 'gold')).toBe(coin + 20);
+    expect(T.n(t, 'deedsFor', 'party', 't__oak_co')).toBe(deeds + 2);
+    expect(T.n(t, 'standingWith', 't__oak_overdue', 'party')).toBe(6);
+    await t.play('^Ask Swein Pendle about');
+    expect(T.told(t)).toMatch(/I go down with you, for nothing/);
+  });
+});
