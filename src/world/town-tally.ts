@@ -111,7 +111,7 @@ export class TownTally {
     rooms.set(at.ledge, ledgeName);
     const shared = { t: at.t, town: at.town, keeper: at.keeper, keepername: at.keeperName, house: at.house,
       priest: at.priest, merchant: at.merchant, co, coup: TownTally.up(co), site: at.site,
-      bounty: this.bounty(levels.length) };
+      bounty: this.bounty(levels.length), ...at.wooded ? { wooded: 'yes' } : {} };
     const second = levels[1] ?? levels[0]!;
     const duty = second.rooms[Math.floor(second.rooms.length / 2)] ?? second.rooms[0]!;
     return [...this.put(shared, 'base', {}),
@@ -120,7 +120,7 @@ export class TownTally {
           : `'Nobody of ours has chalked anything below ${l.name},' says ${at.keeperName}.` })),
       ...this.put(shared, 'company', { priestname: at.priestName }),
       ...this.put(shared, 'duty', { room: duty.id, roomname: duty.name, levelname: second.name }),
-      ...this.put(shared, 'bounty', {}),
+      ...this.put(shared, 'bounty', {}), ...at.wooded ? this.put(shared, 'aim', {}) : [],
       ...at.bands.flatMap(b => this.put(shared, 'band', { b: b.id,
         fee: String(this.fees[Math.min(b.level, this.fees.length - 1)]) })),
       ...jobs.flatMap((j, i) => this.posted(shared, j, jobs[i - 1], this.said(at, j, { co, levels, rooms })))];
@@ -132,6 +132,7 @@ export class TownTally {
     // A job's station: heroic where it fights or goes deep, menial where it is a servant's errand (OR-3949).
     const station = j.kind === 'lamp' ? 'menial' : j.kind === 'lost' ? undefined : 'heroic';
     return [...this.put(shared, 'job', said), ...station ? this.put(shared, station, { j: j.id }) : [],
+      ...shared.wooded ? this.put(shared, 'lead', { j: j.id, room: j.room }) : [],
       ...prev ? this.put(shared, 'next', { j: j.id, prev: prev.id }) : this.put(shared, 'first', { j: j.id }),
       ...this.put(shared, j.kind === 'warden' ? 'slay' : j.kind, { j: j.id, room: j.room, band: j.band?.id ?? '',
         lostname: j.lost ?? '' })];

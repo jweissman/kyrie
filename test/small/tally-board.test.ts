@@ -9,7 +9,7 @@ import { TownTally } from '../../src/world/town-tally';
 // jobs are drawn, each a different kind on the first level and a level further on after; rank in the Company is a
 // measure of the world, had by a fee or a vouching and risen by the deeds it records; and a delver is called on, a
 // duty left a shirking the board holds against them until it is paid off.
-const work = '^Ask Finnan what work there is$';
+const work = '^Ask Finnan what work there is$', matter = '?^Ask Finnan what the matter is';
 describe('the tally-board', () => {
   it('draws three different kinds of job on the first level, then deeper, and varies them over twenty towns', () => {
     const drawn = Array.from({ length: 20 }, (_, i) => TownTally.jobs(T.town(`town${i}`)));
@@ -32,8 +32,9 @@ describe('the tally-board', () => {
   it('always has work: a job chalked, then the next, and the standing bounty once they are done', async () => {
     const t = await T.start();
     const jobs = TownTally.jobs(T.town(T.quiet));
-    await t.play('^Ask Finnan about', '^Pay Finnan 10 coin to join');
-    await t.play(work);
+    // Not asked for before the keeper has said what the matter is (OR-423); then the first job, and the Company.
+    expect(T.labels(t)).not.toContain('Ask Finnan what work there is');
+    await t.play(matter, work, '^Ask Finnan about', '^Pay Finnan 10 coin to join');
     expect(T.holds(t, 't__oak_taken', 't__oak_job1')).toBe(true);
     // Asked again with the job in hand, the keeper names the standing bounty: never nothing.
     await t.play(work);
@@ -86,12 +87,12 @@ describe('the tally-board', () => {
   });
   it('lets the shrine-keeper speak for one she is warm to, for nothing', async () => {
     const t = await T.start(undefined, 0, ['Initially Set standingWith(oak_priest, party) to 3.']);
-    await t.play('^Ask Finnan about', '^To the green', '^To the shrine', '^Ask Samwise to speak for you');
+    await t.play(matter, work, '^Ask Finnan about', '^To the green', '^To the shrine', '^Ask Samwise to speak for you');
     expect([T.rank(t), T.holds(t, 'keepsRoom', 'party', 't__oak_taproom')]).toEqual([1, true]);
   });
   it('makes rank a world fact: a fee or a vouching, a bed of one\'s own, and a rise on three deeds', async () => {
     const t = await T.start();
-    await t.play('^Ask Finnan about', '^Pay Finnan 10 coin to join');
+    await t.play(matter, work, '^Ask Finnan about', '^Pay Finnan 10 coin to join');
     expect(T.rank(t)).toBe(1);
     expect(T.holds(t, 'keepsRoom', 'party', 't__oak_taproom')).toBe(true);
     expect(T.holds(t, 'grateful', 't__oak_merchant', 'party')).toBe(true);
@@ -103,7 +104,7 @@ describe('the tally-board', () => {
   });
   it('is never empty: asked with nothing chalked, the keeper names the standing bounty', async () => {
     const lines = T.kyr().replace(/Initially Assert oak_posted\(oak_job1\)\./, '');
-    expect(lines).toContain('Topic oak_bounty_ask with oak_innkeeper "Ask {oak_innkeeper} what work there is" when not (oak_posted(?j) and not oak_taken(?j))');
+    expect(lines).toContain('Topic oak_bounty_ask with oak_innkeeper "Ask {oak_innkeeper} what work there is" when oak_heard(actor) and not (oak_posted(?j) and not oak_taken(?j))');
     expect(TownTally.bounty(4)).toBe('2 coin a band in the first level, 5 coin a band in the second, 10 coin a band in the third, 20 coin a band in anything below that');
   });
   it('gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it', async () => {
@@ -112,14 +113,14 @@ describe('the tally-board', () => {
     const as = (station: string) => [`Initially Assert stationOf(party, station_${station}).`];
     // A heroic first job (a band) is not a hired hand's; the lamp is, and is beneath a house.
     const hand = await T.start(first('slay'), 30, as('commoner'));
-    await hand.play(work);
+    await hand.play(matter, work);
     expect(T.told(hand)).toMatch(/That is a delver's work, not a hireling's/);
     expect(T.holds(hand, 't__oak_taken', 't__oak_job1')).toBe(false);
     const lamp = await T.start(first('lamp'), 30, as('commoner'));
-    await lamp.play(work);
+    await lamp.play(matter, work);
     expect(T.holds(lamp, 't__oak_taken', 't__oak_job1')).toBe(true);
     const lord = await T.start(first('lamp'), 30, as('aristocrat'));
-    await lord.play(work);
+    await lord.play(matter, work);
     expect(T.told(lord)).toMatch(/Not work for one of your house/);
     // The Company takes a commoner, who rises no further on any number of deeds.
     const lines = T.kyr(T.quiet, 30, as('commoner'));

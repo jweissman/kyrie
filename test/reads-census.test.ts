@@ -19,7 +19,10 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // the table's hand, rules 4,675 -> 4,796, held 601; groundings 3,448 -> 3,495 and 2,930 -> 2,977.
 // perf2 (29 November): a grounding kept for a supposed world held by what it read, as the world played in's is, in
 // either slot (KeptGroundings.held): groundings 3,495 -> 3,356 and 2,977 -> 2,866, the rules unchanged.
-const kept = { rules: 4796, held: 601, groundings: 3356, nothing: 2866 };
+// anchors-1129: the tally-board's depth kept in one rule woken as a room is first been in (22 on the walk; it had been
+// four rules woken as the company moved, 225 more), and the station rules beside it (standing-1129's: its keep and
+// song asked of a house's station): rules 4,796 -> 4,863, groundings 3,356 -> 3,429 and 2,866 -> 2,937, held 601.
+const kept = { rules: 4863, held: 601, groundings: 3429, nothing: 2937 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

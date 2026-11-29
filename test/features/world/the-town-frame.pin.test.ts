@@ -81,7 +81,7 @@ describe('the first town\'s frame', () => {
   }, 300000);
   it('in the quarry, the she-bear\'s den and her wolves, a real fight, and the house pays', async () => {
     const walk = await Walk.begun('bench-2');
-    await walk.play(['^To the landing', '^Read the notice', '^Into the Fierce Dragon', ': the old quarry$', 'landing|Out',
+    await walk.play(['^To the landing', '^Read the notice', '^Into the Fierce Dragon', ': the old quarry$', '^(To the landing|Out to the landing)',
       'old quarry pit', '^Down to the quarry adit$', 'light a torch', 'cut gallery|old cutting', '^Attack the wol', 'through',
       '^To the den', '^Attack the she-bear', 'through']);
     expect(walk.holds('able', 'region__s1_u_bear')).toBe(false);
@@ -105,7 +105,7 @@ describe('the first town\'s frame', () => {
     '^Attack the wol', 'through'];
   it('smokes the she-bear out with oil, a thief warned that she is beyond them', async () => {
     const walk = await Walk.begun('bench-2', 'human/thief/Ned');
-    await walk.play([...quarry, 'landing|Out', "To Mildred's chandlery", 'Mildred', 'Buy a flask of lamp oil', 'leave',
+    await walk.play([...quarry, '^(To the landing|Out to the landing)', "To Mildred's chandlery", 'Mildred', 'Buy a flask of lamp oil', 'leave',
       '^To the landing|Out to the landing', ...down, '^To the den']);
     expect(rows(walk.s).find(x => /^Attack the she-bear/.test(x.label))?.aside).toMatch(/^Beyond you/);
     await walk.play(['^To the cut gallery', 'Pour lamp oil on wet bracken']);
@@ -117,7 +117,7 @@ describe('the first town\'s frame', () => {
   }, 300000);
   it('lets the she-bear by, her cub read by a ranger at the den\'s mouth', async () => {
     const walk = await Walk.begun('bench-2', 'elf/ranger/Aud');
-    await walk.play([...quarry, 'landing|Out', ...down]);
+    await walk.play([...quarry, '^(To the landing|Out to the landing)', ...down]);
     expect(walk.holds('knows', 'party', 'region__s1_u_bear_cub')).toBe(true);
     await walk.play(['^To the den', 'Stand aside from the crack']);
     expect(walk.holds('region__s1_u_bear_gone')).toBe(true);

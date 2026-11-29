@@ -64,6 +64,10 @@ export class TallyTown {
       'Person oak_innkeeper "Finnan" at oak_taproom { Role "herb-wife". Ancestry human. Peaceable. Pronouns she. }',
       'Person oak_priest "Samwise" at oak_shrine { Role "priestess". Ancestry human. Peaceable. Pronouns she. }',
       'Person oak_merchant "Levan" at oak_green { Role "keeper of the store". Ancestry human. Peaceable. Pronouns he. }',
+      // What the matter is, asked of the keeper: where asking for work begins (OR-423), as TownMatters writes it.
+      'Topic oak_innkeeper_matter with oak_innkeeper "Ask {oak_innkeeper} what the matter is in Oakhythe" when not '
+        + 'toldMatter(oak_innkeeper, actor) once { Says "\'Rain on the thatch.\'". On discuss { Assert '
+        + 'toldMatter(oak_innkeeper, actor). } }',
       ...TownTally.lines(this.town(key)),
       ...extra, 'Company party "You" of 1 at oak_taproom.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');
