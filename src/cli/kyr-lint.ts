@@ -24,6 +24,7 @@ import { RestatedWeaponLint } from './restated-weapon-lint';
 import { FateChainLint } from './fate-chain-lint';
 import { WorldAssembler } from '../world/world-assembler';
 import { SpeechLint } from './speech-lint';
+import { ModuleLint } from './module-lint';
 
 // An error fails the lint; a warning fails it in recommended content; advice is for the author to look at, and fails
 // nothing (a rule that may be meant: see CampaignLint.anchors).
@@ -183,6 +184,8 @@ export class KyrLint {
   }
   static async main(args: string[]): Promise<number> {
     if (args.includes('--inventory')) { console.log(this.inventory().join('\n')); return 0; }
+    // One module's file as changed, against the checkout's last commit of it (Studio's guard: ModuleLint).
+    if (args.includes('--module')) { return ModuleLint.main(args.filter(a => a !== '--module')); }
     // Every module's exports and the role each plays (see ExportRoles).
     if (args.includes('--exports')) { return ExportRoles.main(args); }
     // Errors only, for an author who wants to know whether it loads and plays (the Book of Faces' BOF-14).

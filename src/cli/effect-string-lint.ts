@@ -8,9 +8,13 @@ import type { Finding } from './kyr-lint';
 export class EffectStringLint {
   static readonly quoted = [/^\s*Hazard\s+[\w-]+\s+"(?:[^"\\]|\\.)*"\s+means\s+"/, /^\s*Kind\b.*\busing\s+"/];
   static run(files: readonly string[], root: string): Finding[] {
-    return files.flatMap(file => readFileSync(file, 'utf8').split('\n').flatMap((line, i) =>
+    return files.flatMap(file => this.lines(file.slice(root.length + 1), readFileSync(file, 'utf8')));
+  }
+  // One file's, by its text (a module as an author drafted it: ModuleLint).
+  static lines(where: string, text: string): Finding[] {
+    return text.split('\n').flatMap((line, i) =>
       this.quoted.some(re => re.test(line)) ? [{ level: 'error' as const, check: 'effect-string',
-        where: `${file.slice(root.length + 1)}:${i + 1}`, message: 'an effect written as a string: write it in place, '
-          + '`means { … }` or `using { … }`, Effect Kyr read as the module is' }] : []));
+        where: `${where}:${i + 1}`, message: 'an effect written as a string: write it in place, '
+          + '`means { … }` or `using { … }`, Effect Kyr read as the module is' }] : []);
   }
 }
