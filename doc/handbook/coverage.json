@@ -801,7 +801,7 @@
     "faithful": 718,
     "adapted": 432,
     "represented": 4,
-    "kyr": 655,
+    "kyr": 662,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -905,7 +905,7 @@
       "faithful": 242,
       "adapted": 84,
       "represented": 0,
-      "kyr": 120,
+      "kyr": 124,
       "unsupported": 7,
       "unreachable": 0,
       "data-only": 0
@@ -944,7 +944,7 @@
       "faithful": 52,
       "adapted": 4,
       "represented": 0,
-      "kyr": 9,
+      "kyr": 12,
       "unsupported": 3,
       "unreachable": 0,
       "data-only": 0
@@ -1010,7 +1010,7 @@
     "faithful": 230,
     "adapted": 37,
     "represented": 28,
-    "kyr": 382,
+    "kyr": 416,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 334,
+      "kyr": 368,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -9039,6 +9039,34 @@
    "section": "equipment/gear"
   },
   {
+   "id": "item:masked_heart",
+   "title": "the Masked Heart",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:horned_bride",
+   "title": "the Horned Bride",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:bonfire",
+   "title": "the Bonfire",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
+   "id": "item:the_fool",
+   "title": "the Fool",
+   "status": "kyr",
+   "book": "phb",
+   "section": "equipment/gear"
+  },
+  {
    "id": "item:amaranth_gathered",
    "title": "Amaranth",
    "status": "kyr",
@@ -11678,6 +11706,13 @@
    "section": "magic/spells-divine/spells-divine-9"
   },
   {
+   "id": "ability:borrowed_face",
+   "title": "A Borrowed Face",
+   "status": "kyr",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
    "id": "ability:arrow_volley",
    "title": "Arrow Volley",
    "status": "faithful",
@@ -12115,6 +12150,20 @@
    "id": "ability:taunt",
    "title": "Taunt",
    "status": "faithful",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
+   "id": "ability:brides_due",
+   "title": "The Bride's Due",
+   "status": "kyr",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
+   "id": "ability:the_kindling",
+   "title": "The Kindling",
+   "status": "kyr",
    "book": "phb",
    "section": "techniques"
   },
@@ -14420,6 +14469,244 @@
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-ambitions"
+  },
+  {
+   "id": "rule:world_arcana.booktier",
+   "title": "booktier",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.leads",
+   "title": "leads",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.arcanumface",
+   "title": "arcanumface, faceNumber, faceMeans, faceTurned",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.teachesQuality",
+   "title": "teachesQuality",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_taken_up",
+   "title": "card_taken_up",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_let_go",
+   "title": "card_let_go",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.learn_card",
+   "title": "learn card",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.slotted",
+   "title": "slotted, setIn",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.slot_card",
+   "title": "slot card",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.unslot_card",
+   "title": "unslot card",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.card_unset",
+   "title": "card_unset",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.tierGives",
+   "title": "tierGives, tierGiven",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.tier_gives",
+   "title": "tier_gives",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.tier_taken_back",
+   "title": "tier_taken_back",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.firstHeld",
+   "title": "firstHeld",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.legend_heart",
+   "title": "legend_heart",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.legend_bride",
+   "title": "legend_bride",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.legend_bonfire",
+   "title": "legend_bonfire",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.legend_fool",
+   "title": "legend_fool",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.cardPledged",
+   "title": "cardPledged",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.maskedHeartPaid",
+   "title": "maskedHeartPaid",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.heart_due",
+   "title": "heart_due",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.heart_toll",
+   "title": "heart_toll",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.heart_unfollowed",
+   "title": "heart_unfollowed",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.heart_forgets",
+   "title": "heart_forgets",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.brideMeal",
+   "title": "brideMeal",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.bride_hunger",
+   "title": "bride_hunger",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.bride_no_quarter",
+   "title": "bride_no_quarter",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.bride_keeps_watch",
+   "title": "bride_keeps_watch",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.feverSlept",
+   "title": "feverSlept",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.bonfire_fever",
+   "title": "bonfire_fever",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.bonfire_seen",
+   "title": "bonfire_seen",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.bonfire_light",
+   "title": "bonfire_light",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
+  },
+  {
+   "id": "rule:world_arcana.bonfire_dark",
+   "title": "bonfire_dark",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-arcana"
   },
   {
    "id": "rule:world_belief.believes",

@@ -5625,6 +5625,53 @@ Used: Paralyzing Touch, at no cost.
 
 > An amulet made of gold, intricately designed and polished.
 
+#### the Masked Heart
+
+*Kyr · equipment* · `item:masked_heart`
+
+- Worn: charm
+
+Lets its bearer use A Borrowed Face.
+
+Charisma +2.
+
+> A black card: a mask with an easy mouth, and under it a heart a blade has gone through. Whoever carries it is easier to believe.
+
+#### the Horned Bride
+
+*Kyr · equipment* · `item:horned_bride`
+
+- Worn: charm
+
+Lets its bearer use The Bride's Due.
+
+Strength +2.
+
+> A black card: a woman with horns, a blade raised behind her head, smiling at someone the card does not show. Whoever carries it hits harder.
+
+#### the Bonfire
+
+*Kyr · equipment* · `item:bonfire`
+
+- Worn: charm
+
+Lets its bearer use The Kindling.
+
+Constitution +2.
+
+> A black card: one figure with its arms raised in the fire, and the crowd all round it, and nobody putting it out. Whoever carries it does not tire of the heat.
+
+#### the Fool
+
+*Kyr · equipment* · `item:the_fool`
+
+- Worth: 6
+- Worn: charm
+
+Dexterity +2.
+
+> A card of the major arcana, soft at the corners: a traveller with a bundle on a stick, one foot over the edge of a cliff, looking at the sky. Whoever carries it lands on their feet.
+
 #### Amaranth
 
 *Kyr · consumable* · `item:amaranth_gathered`
@@ -9178,6 +9225,14 @@ You gain steelskin for 3 turns. Steelskin: 10 harder to hit, resists 50% of pier
 
 Abilities that are not spells: a calling's, a feat's or an item's. They cost nothing but time, unless they say so.
 
+### A Borrowed Face
+
+*Kyr · technique* · `ability:borrowed_face`
+
+You gain mirror images for 5 turns; 2 piercing damage to yourself (may leave whoever it hurts bleeding: a Constitution save against 15 avoids it). Mirror Images: images of them, each as likely as they to take a blow or a touch, one struck gone. Bleeding: takes 1d2 (1–2) bleed damage each turn. Once a day, until a night's rest.
+
+> The Masked Heart's: show the fight a face that is not yours, and blows meant for you fall on faces that are not there. The heart under the mask pays for it: two points of your own blood. Once a day.
+
 ### Arrow Volley
 
 *Faithful · technique* · `ability:arrow_volley`
@@ -9810,6 +9865,22 @@ Weapon attack against one enemy; it is prone for 3 turns (a Dexterity save again
 One enemy is taunted for 3 turns (a Wisdom save against 18 + level + the caster's spell bonus avoids it). Taunted: whoever has it can strike at nobody but whoever gave it. Again after 3 turns.
 
 > Taunt an enemy, forcing them to target you on their next turn.
+
+### The Bride's Due
+
+*Kyr · technique* · `ability:brides_due`
+
+2d8 (2–16) slashing damage to one enemy (may leave whoever it hurts armor shred: a Dexterity save against 15 avoids it); 1d4 (1–4) slashing damage to yourself (may leave whoever it hurts armor shred: a Dexterity save against 15 avoids it). Armor Shred: 2 easier to hit. Once a day, until a night's rest.
+
+> The Horned Bride's: one blow with her behind it, as hard as two. Her blade comes back on the hand that called it. Once a day.
+
+### The Kindling
+
+*Kyr · technique* · `ability:the_kindling`
+
+2d6 (2–12) fire damage to every enemy (a Dexterity save against 13 avoids it; may leave whoever it hurts burning: a Constitution save against 15 avoids it); 1d6 (1–6) fire damage to yourself (may leave whoever it hurts burning: a Constitution save against 15 avoids it). Burning: takes 1d3 (1–3) fire damage each turn. Once a day, until a night's rest.
+
+> The Bonfire's: raise your arms, and the fire is all round you and every foe in it. You stand in it too. Once a day.
 
 ### Trickfire
 

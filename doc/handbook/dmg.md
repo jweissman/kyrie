@@ -28,6 +28,296 @@ A power pursues an ambition in stages, the next due so many watches after the la
 
 > Then: Increase stage(?a) by 1. Increase stageDue(?a) by pace(?a).
 
+### The arcana: cards that are charms
+
+Also kept, without comment: arcanum, blackCard, cardTable, dealerLeads, learntFrom, legendHeard, bonfireLit, tricksMine, tricksHers, heldSince.
+
+| Kinds | Relations | Measures | Queries | Rules | Actions |
+|---|---|---|---|---|---|
+| 2 | 14 | 7 | 8 | 20 | 3 |
+
+#### booktier
+
+*Kyr · kind* · `rule:world_arcana.booktier`
+
+The arcana (the owner, 29 November; doc/design/arcana-2026-11-29.md). A card is a thing in the world and a charm. What it gives carried and worn, and the technique it lends in a fight, are the catalog's, as every thing's are (data/catalog/items/arcana.json). What is written here is what the world does about it: what a card teaches, kept for good; the price of a black card and its one strange gift; and a card set in a tier of the character's book.
+
+#### leads
+
+*Kyr · query(c: group, k: itemkind)* · `rule:world_arcana.leads`
+
+A company's leader at any table (doc/design/arcana-2026-11-29.md): the card it wears in the charm slot, in play from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
+
+#### arcanumface, faceNumber, faceMeans, faceTurned
+
+*Kyr · kind; measure(arcanumface); relation(arcanumface, fact); relation(arcanumface, fact)* · `rule:world_arcana.arcanumface`
+
+A table a card game is dealt at (data/generation/town/neighbours.kyrt's table): the tricks each side has taken of the hand dealt, and the dealer's own leader, one of the major arcana (data/arcana/faces.json), for every client to draw (Engagement: the engine's hint of a table). The major arcana I to XXI as the world knows them (data/arcana/faces.json, held equal by test/small/arcana-faces): each its number and its meaning upright and turned, for a reading to say (the Fool, 0, is a thing: the_fool).
+
+#### teachesQuality
+
+*Kyr · relation(itemkind, quality)* · `rule:world_arcana.teachesQuality`
+
+---- Learnt: carried three days, what a card raises is its bearer's for good (the owner: "permanently improve a stat just from carrying it"). The quality each teaches; when the company first carried it; and who has learnt it.
+
+#### card_taken_up
+
+*Kyr · rule* · `rule:world_arcana.card_taken_up`
+
+> When: company(?c); holding(?c, ?k); arcanum(?k); heldSince(?c, ?k) < 1
+
+> Then: Set heldSince(?c, ?k) to (watch(clock) + 1).
+
+#### card_let_go
+
+*Kyr · rule* · `rule:world_arcana.card_let_go`
+
+> When: company(?c); arcanum(?k); heldSince(?c, ?k) >= 1; not (holding(?c, ?k))
+
+> Then: Set heldSince(?c, ?k) to 0.
+
+#### learn card
+
+*Kyr · action (group, member, item, itemkind, quality)* · `rule:world_arcana.learn_card`
+
+- Shown as: Take to heart what {card} has taught {bearer}
+- Takes: 10 minutes
+- Costs: 1
+
+Carried three days, a card's truth is learnt: what it raises carried is raised for good, by one, whether or not it is carried after. Once for each card.
+
+> Needs: able(actor); memberOf(bearer, actor); awake(bearer); ownedItem(card, bearer); itemKind(card, form); teachesQuality(form, quality); ripe(actor, form); not (learntFrom(bearer, form))
+
+> Then: Assert learntFrom(bearer, form).
+
+#### slotted, setIn
+
+*Kyr · relation(item, member, booktier); relation(group, itemkind, booktier)* · `rule:world_arcana.slotted`
+
+---- The book's five tiers, left to right (the owner, 29 November): skills, abilities, spells and effects, legend, and bonds (doc/design/arcana-2026-11-29.md: the people and oaths the character holds). A card is set in one tier of one bearer's book, one card to a tier; what it does there is shaded by the tier, below.
+
+#### slot card
+
+*Kyr · action (group, item, itemkind, member, booktier)* · `rule:world_arcana.slot_card`
+
+- Shown as: Set {card} in {bearer}'s {tier}
+- Takes: 10 minutes
+- Costs: 1
+
+A card set in a tier of the book gives what that tier is for: a skill in skills, a knack in abilities, its own price held off in spells and effects, its second price turned to a name in legend, and in bonds a pledge no table can take.
+
+> Needs: able(actor); memberOf(bearer, actor); awake(bearer); ownedItem(card, bearer); itemKind(card, form); arcanum(form); not (cardSet(card)); not (tierTaken(bearer, tier))
+
+> Then: Assert slotted(card, bearer, tier). Assert setIn(actor, form, tier).
+
+#### unslot card
+
+*Kyr · action (group, item, itemkind, member, booktier)* · `rule:world_arcana.unslot_card`
+
+- Shown as: Take {card} out of {bearer}'s {tier}
+- Takes: 10 minutes
+- Costs: 1
+
+> Needs: able(actor); memberOf(bearer, actor); slotted(card, bearer, tier); itemKind(card, form)
+
+> Then: Retract slotted(card, bearer, tier). Retract setIn(actor, form, tier).
+
+#### card_unset
+
+*Kyr · rule* · `rule:world_arcana.card_unset`
+
+A card that leaves the bearer's hands leaves the book.
+
+> When: slotted(?i, ?m, ?t); not (ownedItem(?i, ?m)); itemKind(?i, ?k); memberOf(?m, ?c)
+
+> Then: Retract slotted(?i, ?m, ?t). Retract setIn(?c, ?k, ?t).
+
+#### tierGives, tierGiven
+
+*Kyr · relation(itemkind, booktier, capability); relation(group, capability)* · `rule:world_arcana.tierGives`
+
+Skills: the card's skill, as one who knows it. Abilities: the card's knack.
+
+#### tier_gives
+
+*Kyr · rule* · `rule:world_arcana.tier_gives`
+
+> When: setIn(?c, ?k, ?t); tierGives(?k, ?t, ?a); not (granted(?c, ?a))
+
+> Then: Assert granted(?c, ?a). Assert tierGiven(?c, ?a).
+
+#### tier_taken_back
+
+*Kyr · rule* · `rule:world_arcana.tier_taken_back`
+
+> When: tierGiven(?c, ?a); not (tierSet(?c, ?a))
+
+> Then: Retract granted(?c, ?a). Retract tierGiven(?c, ?a).
+
+#### firstHeld
+
+*Kyr · query(c: group, k: itemkind)* · `rule:world_arcana.firstHeld`
+
+Spells and effects: the card's working turned on its own first price, which is held off while it is set there. Legend: its second price turned outward, into a name (said where the company is first seen in a town).
+
+#### legend_heart
+
+*Kyr · rule* · `rule:world_arcana.legend_heart`
+
+Says: "{?o} has heard of someone who wears faces, and looks twice at yours."
+
+> When: setIn(?c, masked_heart, tier_legend); peaceable(?o); perceives(?o, ?c); not (legendHeard(?o, ?c))
+
+> Then: Assert legendHeard(?o, ?c).
+
+#### legend_bride
+
+*Kyr · rule* · `rule:world_arcana.legend_bride`
+
+Says: "{?o} has heard of the Bride's own, and stands out of your way."
+
+> When: setIn(?c, horned_bride, tier_legend); peaceable(?o); perceives(?o, ?c); not (legendHeard(?o, ?c))
+
+> Then: Assert legendHeard(?o, ?c).
+
+#### legend_bonfire
+
+*Kyr · rule* · `rule:world_arcana.legend_bonfire`
+
+Says: "{?o} has heard of the one who stood in the fire, and comes a little closer."
+
+> When: setIn(?c, bonfire, tier_legend); peaceable(?o); perceives(?o, ?c); not (legendHeard(?o, ?c))
+
+> Then: Assert legendHeard(?o, ?c).
+
+#### legend_fool
+
+*Kyr · rule* · `rule:world_arcana.legend_fool`
+
+Says: "{?o} has heard of someone who walked off a cliff and landed on their feet, and grins at you."
+
+> When: setIn(?c, the_fool, tier_legend); peaceable(?o); perceives(?o, ?c); not (legendHeard(?o, ?c))
+
+> Then: Assert legendHeard(?o, ?c).
+
+#### cardPledged
+
+*Kyr · query(c: group, k: itemkind)* · `rule:world_arcana.cardPledged`
+
+Bonds: a card pledged, which no table can take (data/generation/town/neighbours.kyrt's table).
+
+#### maskedHeartPaid
+
+*Kyr · measure(group)* · `rule:world_arcana.maskedHeartPaid`
+
+---- The Masked Heart: a debt (a coin goes from the purse each day), and no one will follow a face they cannot read (none joins the company while it is carried); its gift, that no grudge outlasts the company's leaving. Paid by the day (day(clock): a rule woken once a day, never each watch).
+
+#### heart_due
+
+*Kyr · rule* · `rule:world_arcana.heart_due`
+
+> When: company(?c); holding(?c, masked_heart); maskedHeartPaid(?c) < 1
+
+> Then: Set maskedHeartPaid(?c) to day(clock).
+
+#### heart_toll
+
+*Kyr · rule* · `rule:world_arcana.heart_toll`
+
+Says: "A coin is gone from the purse. The Masked Heart takes its due each day."
+
+> When: company(?c); holding(?c, masked_heart); maskedHeartPaid(?c) >= 1; day(clock) > maskedHeartPaid(?c); not (firstHeld(?c, masked_heart))
+
+> Then: Decrease quantity(?c, gold) by 1 or to nothing. Set maskedHeartPaid(?c) to day(clock).
+
+#### heart_unfollowed
+
+*Kyr · rule* · `rule:world_arcana.heart_unfollowed`
+
+Says: "{?r} looks at you as if at someone they have not met, and thinks better of going anywhere with you."
+
+> When: company(?c); holding(?c, masked_heart); willing(?r, ?c); not (secondHeld(?c, masked_heart))
+
+> Then: Retract willing(?r, ?c).
+
+#### heart_forgets
+
+*Kyr · rule* · `rule:world_arcana.heart_forgets`
+
+> When: company(?c); holding(?c, masked_heart); hostile(?o, ?c); peaceable(?o); not (perceives(?o, ?c))
+
+> Then: Retract hostile(?o, ?c).
+
+#### brideMeal
+
+*Kyr · measure(group)* · `rule:world_arcana.brideMeal`
+
+---- The Horned Bride: a hunger (the company eats twice as often), and no quarter (no band hostile to her bearer yields); her gift, that she keeps the watch (the company never grows weary). Each meal set, the next is brought half as far off (woken by the meal, never by the clock; brideMeal is one past the meal brought in, so that an unset meal is seen as new).
+
+#### bride_hunger
+
+*Kyr · rule* · `rule:world_arcana.bride_hunger`
+
+> When: company(?c); holding(?c, horned_bride); eats(?c); nextMeal(?c) + 1) != brideMeal(?c; not (firstHeld(?c, horned_bride))
+
+> Then: Set brideMeal(?c) to (nextMeal(?c) - 71). Set nextMeal(?c) to (nextMeal(?c) - 72).
+
+#### bride_no_quarter
+
+*Kyr · rule* · `rule:world_arcana.bride_no_quarter`
+
+Says: "They have seen what you carry. Nobody here will be asking for quarter."
+
+> When: company(?c); holding(?c, horned_bride); hostile(?b, ?c); yields(?b); not (secondHeld(?c, horned_bride))
+
+> Then: Retract yields(?b).
+
+#### bride_keeps_watch
+
+*Kyr · rule* · `rule:world_arcana.bride_keeps_watch`
+
+> When: company(?c); holding(?c, horned_bride); weary(?c)
+
+> Then: Retract weary(?c). Set lastSlept(?c) to watch(clock).
+
+#### feverSlept
+
+*Kyr · measure(group)* · `rule:world_arcana.feverSlept`
+
+---- The Bonfire: a fever (the company grows weary after twelve hours awake, not eighteen), and it will not be hidden (no one the company would go unseen by fails to see it); its gift, that it burns in the dark, a light. Each sleep, the waking is counted half a day earlier: weary at twelve hours, by the needs' own rule (woken by the sleep, never by the clock; feverSlept one past the waking counted).
+
+#### bonfire_fever
+
+*Kyr · rule* · `rule:world_arcana.bonfire_fever`
+
+> When: company(?c); holding(?c, bonfire); sleeps(?c); lastSlept(?c) + 1) != feverSlept(?c; not (firstHeld(?c, bonfire))
+
+> Then: Set feverSlept(?c) to (lastSlept(?c) - 35). Set lastSlept(?c) to (lastSlept(?c) - 36).
+
+#### bonfire_seen
+
+*Kyr · rule* · `rule:world_arcana.bonfire_seen`
+
+> When: company(?c); holding(?c, bonfire); unseen(?c, ?o); not (secondHeld(?c, bonfire))
+
+> Then: Retract unseen(?c, ?o).
+
+#### bonfire_light
+
+*Kyr · rule* · `rule:world_arcana.bonfire_light`
+
+> When: company(?c); holding(?c, bonfire); not (bonfireLit(?c))
+
+> Then: Assert granted(?c, light). Assert bonfireLit(?c).
+
+#### bonfire_dark
+
+*Kyr · rule* · `rule:world_arcana.bonfire_dark`
+
+> When: bonfireLit(?c); not (holding(?c, bonfire))
+
+> Then: Retract granted(?c, light). Retract bonfireLit(?c).
+
 ### What people hold true, and how they come to let it go
 
 Also kept, without comment: refutes, scorns.
