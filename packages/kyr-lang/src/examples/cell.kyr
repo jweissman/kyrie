@@ -1,0 +1,56 @@
+// The door grown into a small story: the manual's first chapter (doc/authoring/kyr-tutorial.md). The key is under
+// the straw, and the door's hinges creak: opened dry, they are heard on the stair, and the gaoler comes before
+// anyone is out. Read and run by the reference interpreter alone (bin/kyrie kyr check, run).
+Module cell "Out of the cell" {
+  Place cell "the cell" is room at 0, 0 indoors.
+  Place yard "the yard" is room at 1, 0 outdoors.
+  Company party "You" of 1 at cell.
+  Kind thing.
+  Entity key: thing "an iron key".
+  Entity door: thing "the door".
+  Entity cup: thing "a cup of lamp oil".
+  Relation holding(group, thing). Relation hidden(thing). Relation locked(thing). Relation shut(thing).
+  Relation oiled(thing). Relation caught(group). Relation free(group).
+  Measure noise(place).
+  Initially Assert at(key, cell). Initially Assert hidden(key). Initially Assert at(cup, cell).
+  Initially Assert locked(door). Initially Assert shut(door).
+  // A query names a condition, so that the acts and the rules can ask it by name.
+  Query heard(p: place) means noise(p) >= 2.
+  Action search(actor: group) "Search the straw" {
+    Requires at(actor, cell) and hidden(key) and not caught(actor).
+    On success { Retract hidden(key). }
+    Result "Under the straw, where the wall meets the floor, your fingers find iron.".
+  }
+  Action take(actor: group) "Pick up the key" {
+    Requires at(actor, cell) and at(key, cell) and not hidden(key) and not caught(actor).
+    On success { Retract at(key, cell). Assert holding(actor, key). }
+    Result "The key is cold, and heavier than it looks.".
+  }
+  Action oil(actor: group) "Oil the hinges from the cup" {
+    Requires at(actor, cell) and at(cup, cell) and not oiled(door) and not caught(actor).
+    On success { Assert oiled(door). }
+    Result "The oil runs black down the hinge-pins.".
+  }
+  Action unlock(actor: group) "Unlock the door" {
+    Requires at(actor, cell) and holding(actor, key) and locked(door) and not caught(actor).
+    On success { Retract locked(door). }
+    Result "The lock turns over with a clank.".
+  }
+  Action open(actor: group) "Open the door" {
+    Requires at(actor, cell) and shut(door) and not locked(door) and not caught(actor).
+    On success {
+      If not oiled(door), Increase noise(cell) by 2.
+      Retract shut(door).
+    }
+    Result "The door swings out onto daylight.".
+  }
+  Action leave(actor: group) "Go out into the yard" {
+    Requires at(actor, cell) and not shut(door) and not caught(actor).
+    On success { Assert at(actor, yard). }
+  }
+  Rule gaoler when heard(cell) and not caught(party) says "Boots on the stair: the hinges were heard." {
+    Assert caught(party).
+  }
+  Rule outside when at(party, yard) once says "You are out, under the open sky." { Assert free(party). }
+  Goal free(party).
+}

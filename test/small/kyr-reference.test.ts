@@ -72,8 +72,12 @@ describe('Kyr\'s reference interpreter', () => {
     if ('error' in checked) { throw new Error(checked.error); }
     expect(() => KyrInterpreter.start(checked.module).take('Light the lamps')).toThrow('glow, dim still firing');
   });
-  for (const [file, acts] of [['door.kyr', door], ['lamps.kyr', ['Light the lamps']]] as const) {
-    it(`is the oracle Kyrie's runtime is held to: ${file}, act by act`, async () => {
+  // The manual's first chapter's cell (doc/authoring/kyr-tutorial.md) both ways: out quietly, and heard and caught.
+  const cell = ['Search the straw', 'Pick up the key', 'Unlock the door'];
+  for (const [file, acts, reached] of [['door.kyr', door, true], ['lamps.kyr', ['Light the lamps'], true],
+    ['cell.kyr', [...cell.slice(0, 2), 'Oil the hinges from the cup', ...cell.slice(2), 'Open the door',
+      'Go out into the yard'], true], ['cell.kyr', [...cell, 'Open the door'], false]] as const) {
+    it(`is the oracle Kyrie's runtime is held to: ${file}, act by act${reached ? '' : ', to no goal'}`, async () => {
       const m = module(file), prefix = `${m.id}__`;
       const host = await Tiny.start(read(file).replace('  Kind thing.\n', ''), { horizon: [] });
       let run = KyrInterpreter.start(m);
@@ -83,7 +87,7 @@ describe('Kyr\'s reference interpreter', () => {
         await host.play(act);
         expect(own(m, host.world, prefix)).toEqual(own(m, run.world));
       }
-      expect(run.reached).toBe(true);
+      expect(run.reached).toBe(reached);
     });
   }
 });
