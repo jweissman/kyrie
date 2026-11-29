@@ -38,7 +38,15 @@ export interface Scene {
 }
 
 export class SceneModel {
+  // Worked out once for each screen, which no reader changes (ScreenModel.build): the leaf, its glance, its likenesses
+  // and the menu each drew the one scene again, four times a turn (perf2, 29 November). Never changed by a reader.
+  private static readonly built = new WeakMap<Screen, Scene>();
   static build(screen: Screen): Scene {
+    let scene = this.built.get(screen);
+    if (!scene) { scene = this.drawn(screen); this.built.set(screen, scene); }
+    return scene;
+  }
+  private static drawn(screen: Screen): Scene {
     const sections = ChoiceList.explore(screen), astray = this.astray(sections);
     const ways = sections.find(s => s.tone === 'way')?.choices ?? [];
     const all = [...ways, ...astray];
