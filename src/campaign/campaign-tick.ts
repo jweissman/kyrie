@@ -17,6 +17,7 @@ import { Journey } from './journey';
 import { Consequences } from './consequences';
 import { RuleWakes } from './rule-wakes';
 import { RuleHolds, type Held } from './rule-holds';
+import { RuleTimers, type Timer } from './rule-timers';
 import type { Call, Change, Module, Operator, Predicate, WorldRule, WorldState } from '../lang/module';
 import type { CampaignDefinition } from './definition';
 import type { CreatureStore } from '../creature-store';
@@ -27,7 +28,10 @@ export interface PendingAction { action: string; until: number }
 // keeps it from holding alone (RuleHolds); the module it was found idle in, weakly: a rule not asked again since a
 // module was joined (a placement taken up, a country drawn) had kept the module it was found idle in, and every index
 // made of it, alive for the rest of the game (OR-2401).
-interface Idle { reads: string[]; held?: string[]; part?: Predicate; stamped?: number[]; module?: WeakRef<Module> }
+// timer: where it is held to a reading of the clock, when that lets it hold (RuleTimers).
+interface Idle {
+  reads: string[]; held?: string[]; part?: Predicate; stamped?: number[]; module?: WeakRef<Module>; timer?: Timer;
+}
 export interface TickHost {
   readonly world: World; readonly module: Module; readonly playerActor: string | undefined;
   readonly operators: Operators;
@@ -210,12 +214,12 @@ export class CampaignTick {
   // and what it wrote may wake a rule after it in the pass, so the rules asleep are read again from the world it left.
   private static pass(host: TickHost, rules: readonly WorldRule[], again: boolean,
     { happenings, began }: { happenings: Happening[]; began: World }) {
-    let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
+    let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world), due = this.due(world);
     for (const rule of this.passed(rules, again)) {
-      if (!this.afresh && wakes.sleeps(asleep, rule)) { this.oracle?.(rule, world, 'asleep'); continue; }
+      if (!this.afresh && wakes.sleeps(asleep, rule) && !due.has(rule)) { this.oracle?.(rule, world, 'asleep'); continue; }
       this.fire(host, rule, happenings, { began });
       if (host.world === world) { continue; }
-      world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
+      world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world); due = this.due(world);
     }
   }
   // The rules a pass asks, in their order: the upkeep and the late again, else all but the late; picked out once a
@@ -396,7 +400,7 @@ export class CampaignTick {
     let idle = this.idle.get(rule);
     if (!idle) { idle = { reads: Reads.names(world.module, [rule.when]) }; this.idle.set(rule, idle); }
     const same = idle.module?.deref() === world.module;
-    if (same && world.agrees(idle.held ?? idle.reads, idle.stamped)) {
+    if (same && world.agrees(idle.held ?? idle.reads, idle.stamped) && !RuleTimers.due(idle.timer, world)) {
       this.oracle?.(rule, world, 'unwritten'); return [];
     }
     // Woken by what the part it was held on reads: that part asked again first (see RuleHolds.still).
@@ -416,7 +420,10 @@ export class CampaignTick {
   }
   // A rule asked, held idle on these keys (or none: it held), and filed by them where it is (RuleWakes).
   private static held(rule: WorldRule, idle: Idle, world: World, held: Partial<Held> | undefined) {
-    idle.held = held?.reads; idle.part = held?.part;
+    const timed = RuleTimers.of(rule, world, held);
+    idle.held = timed?.reads ?? held?.reads; idle.part = timed ? undefined : held?.part; idle.timer = timed?.timer;
+    const timers = this.timers(world.module);
+    if (timed) { timers.add(rule); } else { timers.delete(rule); }
     idle.stamped = idle.held && world.stamped(idle.held);
     const was = idle.module?.deref();
     if (was !== world.module) {
@@ -425,6 +432,20 @@ export class CampaignTick {
     }
     const wakes = RuleWakes.of(world.module);
     if (idle.held) { wakes.file(rule, idle.held, idle.stamped!, world); } else { wakes.free(rule); }
+  }
+  // The rules of a module held to the clock (see RuleTimers), and of those the ones its reading has come to in a world.
+  private static readonly timed = new WeakMap<Module, Set<WorldRule>>();
+  private static timers(module: Module): Set<WorldRule> {
+    let timers = this.timed.get(module);
+    if (!timers) { timers = new Set(); this.timed.set(module, timers); }
+    return timers;
+  }
+  private static due(world: World): Set<WorldRule> {
+    const due = new Set<WorldRule>();
+    for (const rule of this.timed.get(world.module) ?? []) {
+      if (RuleTimers.due(this.idle.get(rule)?.timer, world)) { due.add(rule); }
+    }
+    return due;
   }
   private static found(rule: WorldRule, world: World): [Change[], Record<string, string>][] {
     if (!World.variables(rule.when)) { return world.test(rule.when) ? [[rule.effects, {}]] : []; }
