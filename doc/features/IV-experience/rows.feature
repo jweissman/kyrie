@@ -189,6 +189,15 @@ Feature: Rows, lenses and the frame
     Wanted: One Question on the frame: the resting scene's menu (Frame.menu, MenuTree) retired for the question the
       session asks, each client reading the question's rows alone (the place's, a talk's, a trade's, a fight's hand, a
       sheet), MenuModel.build gone | split from OR-1455 (arch-1129, 29 Nov; engine-focus.md §6, step 5)
+    How: several slices (the lead's plan, 29 Nov, arch2-1129). First each thing a client reads from frame.menu moves
+      into the question, one kind a slice, the frame's output byte-identical each time, each held by a kind of
+      test/small/client-decisions that only falls: (1) the marks (frame.menu.marks: led, rows, within, lensed, local,
+      map, place, places, journeys; MapMenu, LensRows, PlaceStage, WorldStage, Glance, AtHand, SceneRail, PlaceMark,
+      ZxPlay); (2) the ways (frame.menu.ways: Wayfinder); (3) the sheets and books (frame.menu.sheets, books: the
+      pack, the company's pages, Raised); (4) the scene and the rest of Menu the page reads through app.menu (scene,
+      leads, leading, said, overland, destinations, around: MapMenu, NextPull, Told). Then, once no web/ file reads
+      frame.menu or calls MenuModel.build (a kind of the census at 0), Frame.menu and MenuModel.build are retired,
+      EngineRepeat and the parity census reading the question
     Status: open (29 Nov)
     When: M22-beta, Instruments
 
