@@ -30,6 +30,55 @@
       "rest": [
         "aeolian 0 2 3 5 7 8 10",
         "dorian 0 2 3 5 7 9 10"
+      ],
+      "hearth": [
+        "dorian 0 2 3 5 7 9 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "shrine": [
+        "dorian 0 2 3 5 7 9 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "muster": [
+        "phrygian 0 1 3 5 7 8 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "hall": [
+        "dorian 0 2 3 5 7 9 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "deep1": [
+        "aeolian 0 2 3 5 7 8 10",
+        "dorian 0 2 3 5 7 9 10"
+      ],
+      "deep2": [
+        "phrygian 0 1 3 5 7 8 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "deep3": [
+        "phrygian 0 1 3 5 7 8 10",
+        "locrian 0 1 3 5 6 8 10"
+      ],
+      "town": [
+        "dorian 0 2 3 5 7 9 10",
+        "mixolydian 0 2 4 5 7 9 10"
+      ],
+      "woods": [
+        "dorian 0 2 3 5 7 9 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "marsh": [
+        "aeolian 0 2 3 5 7 8 10",
+        "phrygian 0 1 3 5 7 8 10"
+      ],
+      "hold": [
+        "dorian 0 2 3 5 7 9 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "wild": [
+        "aeolian 0 2 3 5 7 8 10",
+        "dorian 0 2 3 5 7 9 10",
+        "mixolydian 0 2 4 5 7 9 10"
       ]
     }
   },
@@ -71,6 +120,56 @@
         "F",
         "C",
         "G"
+      ],
+      "hearth": [
+        "G",
+        "D"
+      ],
+      "shrine": [
+        "F",
+        "D"
+      ],
+      "muster": [
+        "E",
+        "D"
+      ],
+      "hall": [
+        "D",
+        "A"
+      ],
+      "deep1": [
+        "D",
+        "E"
+      ],
+      "deep2": [
+        "C",
+        "D"
+      ],
+      "deep3": [
+        "A",
+        "B"
+      ],
+      "town": [
+        "G",
+        "C",
+        "D"
+      ],
+      "woods": [
+        "E",
+        "A"
+      ],
+      "marsh": [
+        "D",
+        "E"
+      ],
+      "hold": [
+        "C",
+        "D"
+      ],
+      "wild": [
+        "G",
+        "A",
+        "D"
       ]
     }
   },
@@ -112,6 +211,53 @@
       "rest": [
         "0 3 0 4",
         "0 5 3 0"
+      ],
+      "town": [
+        "0 3 4 0",
+        "0 4 5 3"
+      ],
+      "wild": [
+        "0 6 3 4",
+        "0 3 0 4"
+      ],
+      "woods": [
+        "0 5 3 4",
+        "0 6 5 6"
+      ],
+      "marsh": [
+        "0 0 5 0",
+        "0 1 0 6"
+      ],
+      "hold": [
+        "0 6 3 0",
+        "0 4 0 6"
+      ],
+      "hearth": [
+        "0 3 0 4"
+      ],
+      "shrine": [
+        "0 3 0 4",
+        "0 5 3 0"
+      ],
+      "muster": [
+        "0 1 0 6",
+        "0 0 1 0"
+      ],
+      "hall": [
+        "0 5 3 4",
+        "0 3 5 4"
+      ],
+      "deep1": [
+        "0 5 0 6",
+        "0 3 1 0"
+      ],
+      "deep2": [
+        "0 0 1 0",
+        "0 1 0 6"
+      ],
+      "deep3": [
+        "0 0 0 1",
+        "0 1 0 0"
       ]
     }
   },
@@ -144,6 +290,47 @@
       ],
       "rest": [
         "R~~~~~~~~~~~"
+      ],
+      "town": [
+        "R~~~5~~~8~~~",
+        "R~~5~~8~~5~~"
+      ],
+      "wild": [
+        "R~~~~~5~~~~~"
+      ],
+      "woods": [
+        "R~~~~~5~~~~~",
+        "R~~~5~~~~~~~"
+      ],
+      "marsh": [
+        "R~~~~~~~~~..",
+        "R~~~~~~~~~~~"
+      ],
+      "hold": [
+        "R~~~R~~~5~~~"
+      ],
+      "hearth": [
+        "R~~~~~5~~~~~"
+      ],
+      "shrine": [
+        "R~~~~~~~~~~~"
+      ],
+      "muster": [
+        "R~~~R~~~R~~~",
+        "R~~R~~R~~5~~"
+      ],
+      "hall": [
+        "R~~~~~5~~~~~"
+      ],
+      "deep1": [
+        "R~~~~~5~~~~~"
+      ],
+      "deep2": [
+        "R~~~~~~~~~..",
+        "R~~~~~~~~~~~"
+      ],
+      "deep3": [
+        "R~~~~~~~~~~~"
       ]
     }
   },
@@ -173,6 +360,42 @@
       ],
       "rest": [
         "1 -1 -1 1"
+      ],
+      "town": [
+        "1 1 -1 -1 2 -1 -1 0"
+      ],
+      "wild": [
+        "1 1 1 -1 -1 -1"
+      ],
+      "woods": [
+        "0 1 1 -1 -1 0"
+      ],
+      "marsh": [
+        "0 -1 0 1"
+      ],
+      "hold": [
+        "1 1 -1 1 -1 -1"
+      ],
+      "hearth": [
+        "1 -1 -1 1"
+      ],
+      "shrine": [
+        "0 1 -1 0"
+      ],
+      "muster": [
+        "0 1 -1 0"
+      ],
+      "hall": [
+        "1 1 -1 -1"
+      ],
+      "deep1": [
+        "0 -1 0 1"
+      ],
+      "deep2": [
+        "0 0 -1 1"
+      ],
+      "deep3": [
+        "0 -1 0 1"
       ]
     }
   },
@@ -209,11 +432,57 @@
       "rest": [
         "x~~~~~",
         "x~~~x~"
+      ],
+      "town": [
+        "x~~x~x",
+        "x~x~x~"
+      ],
+      "wild": [
+        "x~~~x~",
+        "x~~~~~"
+      ],
+      "woods": [
+        "x~~x~~",
+        "x~~~x~"
+      ],
+      "marsh": [
+        "x~~~~~",
+        "x~~~.."
+      ],
+      "hold": [
+        "x~x~x~",
+        "x~~~x~"
+      ],
+      "hearth": [
+        "x~~~~~",
+        "x~~~x~"
+      ],
+      "shrine": [
+        "x~~~~~"
+      ],
+      "muster": [
+        "x~~x~~",
+        "x~~~x~"
+      ],
+      "hall": [
+        "x~~~x~",
+        "x~~~~~"
+      ],
+      "deep1": [
+        "x~~~~~",
+        "x~~~x~"
+      ],
+      "deep2": [
+        "x~~~~~",
+        "x~~~.."
+      ],
+      "deep3": [
+        "x~~~.."
       ]
     }
   },
   "musicLead": {
-    "about": "Who carries the tune: the flute; the horns, two channels a fifth apart; or the choir.",
+    "about": "Who carries the tune: the flute; the horns, two channels a fifth apart; the choir; or, at the inn with people in it, the fiddle at its fire (diegetic: the owner, 29 November).",
     "discriminator": "mood",
     "groups": {
       "title": [
@@ -231,7 +500,7 @@
         "flute"
       ],
       "inn": [
-        "flute"
+        "fiddle"
       ],
       "fight": [
         "horn"
@@ -239,6 +508,47 @@
       "rest": [
         "choir",
         "flute"
+      ],
+      "town": [
+        "flute"
+      ],
+      "wild": [
+        "flute",
+        "choir"
+      ],
+      "woods": [
+        "flute",
+        "choir"
+      ],
+      "marsh": [
+        "choir"
+      ],
+      "hold": [
+        "horn",
+        "choir"
+      ],
+      "hearth": [
+        "choir",
+        "flute"
+      ],
+      "shrine": [
+        "choir"
+      ],
+      "muster": [
+        "horn"
+      ],
+      "hall": [
+        "choir"
+      ],
+      "deep1": [
+        "choir",
+        "flute"
+      ],
+      "deep2": [
+        "choir"
+      ],
+      "deep3": [
+        "choir"
       ]
     }
   },
@@ -273,6 +583,54 @@
       "rest": [
         "12",
         "13"
+      ],
+      "town": [
+        "8",
+        "9"
+      ],
+      "wild": [
+        "9",
+        "10"
+      ],
+      "woods": [
+        "10",
+        "11"
+      ],
+      "marsh": [
+        "12",
+        "13"
+      ],
+      "hold": [
+        "9",
+        "10"
+      ],
+      "hearth": [
+        "11",
+        "12"
+      ],
+      "shrine": [
+        "12",
+        "14"
+      ],
+      "muster": [
+        "8",
+        "9"
+      ],
+      "hall": [
+        "11",
+        "12"
+      ],
+      "deep1": [
+        "11",
+        "12"
+      ],
+      "deep2": [
+        "13",
+        "14"
+      ],
+      "deep3": [
+        "15",
+        "16"
       ]
     }
   },
@@ -299,6 +657,42 @@
         "buzz"
       ],
       "rest": [
+        "round"
+      ],
+      "hearth": [
+        "round"
+      ],
+      "shrine": [
+        "round"
+      ],
+      "muster": [
+        "round"
+      ],
+      "hall": [
+        "round"
+      ],
+      "deep1": [
+        "round"
+      ],
+      "deep2": [
+        "round"
+      ],
+      "deep3": [
+        "round"
+      ],
+      "town": [
+        "round"
+      ],
+      "woods": [
+        "round"
+      ],
+      "marsh": [
+        "round"
+      ],
+      "hold": [
+        "round"
+      ],
+      "wild": [
         "round"
       ]
     }
@@ -327,33 +721,168 @@
       ],
       "rest": [
         "2 3"
+      ],
+      "hearth": [
+        "2 3"
+      ],
+      "shrine": [
+        "2 3"
+      ],
+      "muster": [
+        "2 4"
+      ],
+      "hall": [
+        "2 3"
+      ],
+      "deep1": [
+        "2 3"
+      ],
+      "deep2": [
+        "2 4"
+      ],
+      "deep3": [
+        "2 3"
+      ],
+      "town": [
+        "2 3"
+      ],
+      "woods": [
+        "2 3"
+      ],
+      "marsh": [
+        "2 3"
+      ],
+      "hold": [
+        "2 4"
+      ],
+      "wild": [
+        "2 3"
       ]
     }
   },
   "musicLevel": {
-    "about": "Each mood's level, a share of the worklet's gain, so that the moods sit together: set from the soft census's measures (test/features/interface/spectrum-soft.pin), most at about -34 dBFS RMS at a gain of a half, the dark and a rest a decibel back, a fight two forward (it had been five: its buzz is the one bass at the chip's whole range).",
+    "about": "Each mood's level, a share of the desk's gain (AyDesk.trim), so that the moods sit together: set from the census's measures over six seeds (doc/design/spectrum-atmosphere-2026-11-29.md), most at about -34 dBFS RMS at a gain of a half, a fight and a town a little forward, the dark, a rest, an empty inn's hearth, a marsh, the shrine and the levels below further back the deeper they go.",
     "discriminator": "mood",
     "groups": {
       "title": [
-        "0.912"
+        "1.161"
       ],
       "creation": [
         "1.202"
       ],
       "dark": [
-        "1.084"
+        "1.216"
       ],
       "release": [
-        "0.933"
+        "1.035"
       ],
       "inn": [
-        "0.891"
+        "1.047"
       ],
       "fight": [
-        "0.692"
+        "0.543"
       ],
       "rest": [
-        "1.047"
+        "1.035"
+      ],
+      "hearth": [
+        "1.048"
+      ],
+      "shrine": [
+        "1.396"
+      ],
+      "muster": [
+        "1.136"
+      ],
+      "hall": [
+        "1.334"
+      ],
+      "deep1": [
+        "1.035"
+      ],
+      "deep2": [
+        "1.121"
+      ],
+      "deep3": [
+        "1.096"
+      ],
+      "town": [
+        "1.096"
+      ],
+      "woods": [
+        "1.188"
+      ],
+      "marsh": [
+        "1.202"
+      ],
+      "hold": [
+        "1.161"
+      ],
+      "wild": [
+        "1.175"
+      ]
+    }
+  },
+  "musicThird": {
+    "about": "What the third channel does: auto (the choir holding the chord, or the horns' second voice a fifth above the first where the horns lead); chord (the choir holding it whatever leads); a bell tolling each bar's root (the shrine's); a drum, a soft low thump on the bass's beats (a band mustered); none.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "auto"
+      ],
+      "creation": [
+        "auto"
+      ],
+      "dark": [
+        "auto"
+      ],
+      "release": [
+        "auto"
+      ],
+      "inn": [
+        "auto"
+      ],
+      "fight": [
+        "auto"
+      ],
+      "rest": [
+        "auto"
+      ],
+      "hearth": [
+        "auto"
+      ],
+      "shrine": [
+        "bell"
+      ],
+      "muster": [
+        "drum"
+      ],
+      "hall": [
+        "chord"
+      ],
+      "deep1": [
+        "auto"
+      ],
+      "deep2": [
+        "auto"
+      ],
+      "deep3": [
+        "auto"
+      ],
+      "town": [
+        "auto"
+      ],
+      "woods": [
+        "auto"
+      ],
+      "marsh": [
+        "auto"
+      ],
+      "hold": [
+        "auto"
+      ],
+      "wild": [
+        "auto"
       ]
     }
   }

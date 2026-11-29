@@ -2241,7 +2241,10 @@
         "Interface › Trade in the Spectrum",
         "Interface › The Spectrum's sound",
         "Interface › The cards in the Spectrum",
-        "Interface › The Spectrum's sound is soft"
+        "Interface › The Spectrum's sound is soft",
+        "Interface › The Spectrum's sound is safe to hear",
+        "Interface › The Spectrum's music by place",
+        "Interface › The Spectrum's weather and night"
        ],
        "words": [
         "spectrum"
@@ -2256,7 +2259,14 @@
         "OR-2552",
         "OR-2553",
         "OR-2554",
-        "OR-2559"
+        "OR-2559",
+        "OR-2690",
+        "OR-2691",
+        "OR-2692",
+        "OR-2693",
+        "OR-2694",
+        "OR-2695",
+        "OR-2696"
        ]
       }
      ]

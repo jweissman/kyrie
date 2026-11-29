@@ -30,11 +30,27 @@ export class AyComposer {
     const bassline = bars.flatMap(root => bass.map(t => t === 'R' ? this.note(root, low) : t === '5'
       ? this.note(root + 4, low) : t === '8' ? this.note(root + 7, low) : t));
     const tune = this.tune(bars, lead === 'horn' ? high - 1 : high);
-    const third: AyTrack = lead === 'horn' ? { instrument: 'horn5', notes: tune }
-      : { instrument: lead === 'choir' ? 'choir2' : 'choir', notes: bars.flatMap(root =>
-        [this.note(root + 2, 3), ...Array<string>(bass.length - 1).fill('-')]).join(' ') };
     return { id: `${this.mood}:${this.seed}`, speed, tracks: [{ instrument: voice, notes: bassline.join(' ') },
-      { instrument: lead, notes: tune }, third] };
+      { instrument: lead, notes: tune }, this.third({ bars, bass, lead, tune })] };
+  }
+  // The third channel, by its table (musicThird): the choir holding each bar's chord (its second voice where the choir
+  // leads); the horns' second voice a fifth above the first; a bell tolling each bar's root and left to ring (the
+  // shrine's); a drum, a soft low thump on the chord's root wherever the bass strikes its root or octave (a band
+  // mustered; a tone, not the noise, which is the weather's alone); or nothing. Each bar as long as the bass's.
+  private third(at: { bars: number[]; bass: string[]; lead: string; tune: string }): AyTrack {
+    const how = this.draw('musicThird'), long = at.bass.length;
+    if (how === 'bell') { return { instrument: 'bell', notes: AyComposer.held(at.bars, long, root => this.note(root, 4)) }; }
+    if (how === 'drum') {
+      return { instrument: 'drum', notes: at.bars.flatMap(root => at.bass.map(t => /[R8]/.test(t) ? this.note(root, 3)
+        : '.')).join(' ') };
+    }
+    if (how === 'none') { return { instrument: 'choir', notes: at.bars.flatMap(() => Array<string>(long).fill('.')).join(' ') }; }
+    if (how === 'auto' && at.lead === 'horn') { return { instrument: 'horn5', notes: at.tune }; }
+    return { instrument: at.lead === 'choir' ? 'choir2' : 'choir', notes: AyComposer.held(at.bars, long, root => this.note(root + 2, 3)) };
+  }
+  // A note at each bar's start, held through the bar.
+  static held(bars: number[], long: number, first: (root: number) => string): string {
+    return bars.flatMap(root => [first(root), ...Array<string>(long - 1).fill('-')]).join(' ');
   }
   // The highest note a tune may sound (E5): the middle and low registers preferred, nothing shrill.
   static readonly highest = 76;

@@ -136,15 +136,26 @@ describe('Interface › The Spectrum\'s sound', () => {
       expect(Object.keys(table.groups).sort()).toEqual([...Moods.all].sort());
     }
   });
-  it('takes the moment\'s mood from the engine: the pages before play, a fight and its release, the inn, quiet', () => {
+  it('takes the moment\'s mood from the engine: the pages before play, a fight and its release, and the place', () => {
     expect([Moods.page('title'), Moods.page('creation'), Moods.page('opening')]).toEqual(['title', 'creation', 'dark']);
-    const screen = (name: string) => ({ place: { id: name.toLowerCase(), name }, party: [] });
-    const frame = (combat?: object, name = 'The landing') => ({ ...combat ? { combat } : {}, screen: screen(name) }) as
-      unknown as Parameters<typeof Moods.frame>[0];
-    expect(Moods.frame(frame({ outcome: null }))).toBe('fight');
-    expect(Moods.frame(frame({ outcome: 'won' }))).toBe('release');
-    expect(Moods.frame(frame(undefined, 'The Bell inn'))).toBe('inn');
-    expect(Moods.frame(frame())).toBeUndefined();
+    type At = { name?: string; combat?: object; people?: object[]; path?: object[]; depth?: number; terrain?: string };
+    const frame = (at: At = {}) => ({ ...at.combat ? { combat: at.combat } : {}, ...at.terrain ? { atmosphere:
+      { terrain: at.terrain } } : {}, screen: { place: { id: 'p', name: at.name ?? 'The landing', kind: 'room',
+      ...at.depth ? { underground: true, depth: at.depth } : {} }, path: at.path ?? [], people: at.people ?? [],
+      party: [] } }) as unknown as Parameters<typeof Moods.frame>[0];
+    expect(Moods.frame(frame({ combat: { outcome: null } }))).toBe('fight');
+    expect(Moods.frame(frame({ combat: { outcome: 'won' } }))).toBe('release');
+    // Music by place (the owner, 29 November): diegetic where it can be, by depth below, by the region's terrain.
+    const host = { id: 'h', kind: 'person', name: 'Ama', acts: [] }, band = { id: 'g', kind: 'creature', name: 'goblins',
+      many: true, acts: [] }, town = { id: 't', kind: 'settlement', name: 'Oakhythe' };
+    expect(Moods.frame(frame({ name: 'The Bell inn', people: [host] }))).toBe('inn');
+    expect(Moods.frame(frame({ name: 'The Bell inn' }))).toBe('hearth');
+    expect(Moods.frame(frame({ name: 'The shrine of Lugh' }))).toBe('shrine');
+    expect(Moods.frame(frame({ depth: 1, people: [band] }))).toBe('muster');
+    expect([1, 2, 3, 5].map(depth => Moods.frame(frame({ depth })))).toEqual(['deep1', 'deep2', 'deep3', 'deep3']);
+    expect(Moods.frame(frame({ path: [town] }))).toBe('town');
+    expect(['forest', 'marsh', 'mountain', 'plains'].map(terrain => Moods.frame(frame({ terrain }))))
+      .toEqual(['woods', 'marsh', 'hold', 'wild']);
   });
   it('is a setting of Options in the Spectrum\'s dress alone, off the first time', () => {
     const painted: Settings = { size: 'usual', rolls: 'shown', render: 'painted' };

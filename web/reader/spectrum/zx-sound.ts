@@ -1,34 +1,54 @@
 import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { Stage } from '../stage/stage';
+import { Moods } from '../../../src/presentation/moods';
+import { Atmospheres } from '../../../src/presentation/atmosphere';
+import type { AyAirAsk, AyAsk, AyPlay } from './ay-desk';
+import { ZxSky } from './zx-sky';
 import { ZxMute } from './zx-mute';
-import { Moods, type Mood } from '../../../src/presentation/moods';
+import { AySafety } from './ay-safety';
 
 // The Spectrum's sound (OR-2553; the owner, 29 November: "a tiny tracker and synthbox could really bring this
-// together"): the AY chip and its tracker in an audio worklet (ay.js, ay-worklet.ts), sounding only in the Spectrum's
-// dress, where Options' Sound is on (on unless turned off: the owner, 29 November, put on headphones for it; M mutes it
-// and turns it back on, kept; its level low, after the owner found it harsh), and only once the player has pressed or
-// touched something (the browser's rule, and the courteous one). What plays is drawn, never recorded: a piece from a
-// seed and the moment's mood, the engine's (Moods): the title's, the making of a life's, the opening's dark, and in
-// play a fight, its release, the inn, a rest; nothing where the place is quiet. The chip and the composer are fetched
-// only then (ay.js), after the first frame, so the start does not grow.
+// together"): the AY chip and its tracker in an audio worklet (ay.js, ay-worklet.ts: AyDesk), sounding only in the
+// Spectrum's dress, where Options' Sound is on (on unless turned off: the owner, 29 November, put on headphones for it;
+// M mutes it and turns it back on, kept; at the usual gain the census sets, AySafety.usual), and only once the player
+// has pressed or touched something (the browser's rule, and the courteous one). What plays is drawn, never recorded: a
+// piece from a seed and the moment's mood, the engine's (Moods): the title's, the making of a life's, the opening's
+// dark, and in play a fight, its release, a rest, else the place's (the town, the woods, a barrow's levels, the inn's
+// fiddle, the shrine's bell), the same piece for the same seed and place, cross-faded from one place to the next. Under
+// it, the weather and the night from the same hint the painting draws them by (Frame.atmosphere): rain and wind, a
+// storm's thunder, the music thinned by night (the owner, 29 November, night: "especially with audio we could really
+// make a storm come in or night overwhelm you"). The chip and the composer are fetched only then (ay.js), after the
+// first frame, so the start does not grow; sound turned off fades out before the worklet is put to sleep.
+export interface ZxWanted { play: AyPlay | null; air: AyAirAsk | null }
 export class ZxSound {
   private static context?: AudioContext;
   private static node?: AudioWorkletNode;
   private static starting?: Promise<void>;
-  private static wanted: { seed: string; mood: Mood } | null = null;
+  private static sleeping?: ReturnType<typeof setTimeout>;
+  private static wanted: ZxWanted = { play: null, air: null };
+  // The desk's gain asked: the usual, set from the census (AySafety.usual; the desk caps it at AySafety.most).
+  static readonly gain = AySafety.usual;
   // The piece for the page now (a seed and a mood), or none.
-  static song(app: ReaderApp): { seed: string; mood: Mood } | null {
+  static song(app: ReaderApp): AyPlay | null {
     const s = app.state;
     if (s.options.sound !== 'on') { return null; }
     const mood = ['title', 'begin', 'options', 'closed'].includes(s.phase) ? Moods.page('title')
       : ['company', 'loading'].includes(s.phase) ? Moods.page('creation')
         : s.phase === 'play' && s.frame ? Stage.prologue(app) ? Moods.page('opening') : Moods.frame(s.frame) : undefined;
-    return mood ? { seed: s.phase === 'play' ? s.seed : 'kyr', mood } : null;
+    // In play the piece is the place's as well (the same seed and place, the same piece; Atmosphere.where).
+    const where = s.phase === 'play' ? s.frame?.atmosphere?.where : undefined;
+    return mood ? { seed: s.phase === 'play' ? `${s.seed}${where ? `:${where}` : ''}` : 'kyr', mood } : null;
+  }
+  // The weather and the light heard now: the engine's hint in play, past the opening's pages; none before.
+  static air(app: ReaderApp): AyAirAsk | null {
+    const s = app.state, a = ZxSky.of(app);
+    if (s.options.sound !== 'on' || !a) { return null; }
+    return { levels: Atmospheres.levels(a), sky: a.sky, light: a.light };
   }
   static use(app: ReaderApp) {
-    const song = ZxSound.song(app), key = song ? `${song.mood}:${song.seed}` : '';
-    useEffect(() => { ZxSound.want(song); }, [key]);
+    const wanted = { play: ZxSound.song(app), air: ZxSound.air(app) }, key = JSON.stringify(wanted);
+    useEffect(() => { ZxSound.want(wanted); }, [key]);
     useEffect(() => {
       addEventListener('pointerdown', ZxSound.gesture, true); addEventListener('keydown', ZxSound.gesture, true);
       return ZxSound.stop;
@@ -38,19 +58,30 @@ export class ZxSound {
   }
   static stop(this: void) {
     removeEventListener('pointerdown', ZxSound.gesture, true); removeEventListener('keydown', ZxSound.gesture, true);
-    ZxSound.want(null);
+    ZxSound.want({ play: null, air: null });
   }
-  // A press or a touch: the worklet begun where a song is wanted.
+  // A press or a touch: the worklet begun where something is wanted.
   private static readonly gesture = new ZxSound();
-  handleEvent() { if (ZxSound.wanted) { void ZxSound.start(); } }
-  static want(song: { seed: string; mood: Mood } | null) {
-    ZxSound.wanted = song;
-    ZxSound.node?.port.postMessage({ play: song });
+  handleEvent() { if (ZxSound.any(ZxSound.wanted)) { void ZxSound.start(); } }
+  static any(w: ZxWanted): boolean { return !!w.play || !!w.air; }
+  static want(wanted: ZxWanted) {
+    ZxSound.wanted = wanted;
+    const ask: AyAsk = { play: wanted.play, air: wanted.air };
+    ZxSound.node?.port.postMessage(ask);
     // Asked for after a press or a touch already came (Sound turned on in Options): begun now, not at the next one.
     type Activated = { userActivation?: { hasBeenActive: boolean } } | undefined;
-    const active = (globalThis.navigator as Activated)?.userActivation;
-    if (song && !ZxSound.node && active?.hasBeenActive) { void ZxSound.start(); }
-    if (ZxSound.context) { void (song ? ZxSound.context.resume() : ZxSound.context.suspend()).catch(() => undefined); }
+    const active = (globalThis.navigator as Activated)?.userActivation, on = ZxSound.any(wanted);
+    if (on && !ZxSound.node && active?.hasBeenActive) { void ZxSound.start(); }
+    ZxSound.rest(on);
+  }
+  // Woken where something is wanted; else put to sleep once the desk has faded out (a second, and a little more), never
+  // cut.
+  private static rest(on: boolean) {
+    const context = ZxSound.context;
+    if (ZxSound.sleeping) { clearTimeout(ZxSound.sleeping); ZxSound.sleeping = undefined; }
+    if (!context) { return; }
+    if (on) { void context.resume().catch(() => undefined); return; }
+    ZxSound.sleeping = setTimeout(() => { void context.suspend().catch(() => undefined); }, 1200);
   }
   // The worklet begun, at a press or a touch: its module added, its node joined to the speakers. Where it cannot be
   // (a page opened from files, a browser without worklets) the Spectrum is silent.
@@ -62,12 +93,16 @@ export class ZxSound {
         const node = new AudioWorkletNode(context, 'ay-3-8912', { outputChannelCount: [1] });
         node.connect(context.destination);
         ZxSound.context = context; ZxSound.node = node;
-        node.port.postMessage({ play: ZxSound.wanted, gain: 0.5 });
+        const ask: AyAsk = { ...ZxSound.wanted, gain: ZxSound.gain };
+        node.port.postMessage(ask);
         await context.resume();
       } catch { ZxSound.context = undefined; ZxSound.node = undefined; }
     })();
     return ZxSound.starting;
   }
   // What automation may read: whether it sounds, and what.
-  static inspect() { return { started: !!ZxSound.node, state: ZxSound.context?.state, song: ZxSound.wanted }; }
+  static inspect() {
+    const w = ZxSound.wanted;
+    return { started: !!ZxSound.node, state: ZxSound.context?.state, song: w.play, air: w.air };
+  }
 }

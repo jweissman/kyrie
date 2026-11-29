@@ -4908,6 +4908,48 @@
    "was": "defect",
    "pri": "P2",
    "why": "A language capability wanted (a blow as a sentence); the behaviour runs as a typed effect, no contract broken"
+  },
+  "OR-2690": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's request for the Spectrum's weather and night, built; nothing a player met was broken"
+  },
+  "OR-2691": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's request for the weather heard, built; nothing a player met was broken"
+  },
+  "OR-2692": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's ask that the sound be validated safe, built; nothing a player met was broken"
+  },
+  "OR-2693": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P1",
+   "why": "29 Nov: the owner heard harm (\"painful\") in the shipped default sound: a defect of its contract, closed on its pin"
+  },
+  "OR-2694": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's request for music by place, built; nothing a player met was broken"
+  },
+  "OR-2695": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a revision asked of the owner's ears, not a broken contract"
+  },
+  "OR-2696": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a typing want found by construction (the place's kind and people read by words); nothing a player meets is broken"
   }
  },
  "blockedBy": {

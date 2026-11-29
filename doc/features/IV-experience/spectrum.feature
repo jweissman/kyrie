@@ -285,3 +285,117 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-soft.pin.test.ts
     In: Interface › The Spectrum's sound is soft
     Test: rounds the squares: a square of 2 kHz keeps little of its overtones above 5 kHz
+
+  Scenario: takes the moment's mood from the engine: the pages before play, a fight and its release, and the place
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: takes the moment's mood from the engine: the pages before play, a fight and its release, and the place
+
+  Scenario: holds every mood but the places', alone and under every weather and light, to the bounds
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: holds every mood but the places', alone and under every weather and light, to the bounds
+
+  Scenario: holds another seed's pieces to them too, alone and in a storm
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: holds another seed's pieces to them too, alone and in a storm
+
+  Scenario: sums the music and the weather as the whole desk does (the census hears what is heard)
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: sums the music and the weather as the whole desk does (the census hears what is heard)
+
+  Scenario: caps the master gain, whatever is asked
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: caps the master gain, whatever is asked
+
+  Scenario: floors the tone and the noise, and slows a tremolo, whatever is written
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: floors the tone and the noise, and slows a tremolo, whatever is written
+
+  Scenario: eases a volume written over a millisecond and a half, never a step
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: eases a volume written over a millisecond and a half, never a step
+
+  Scenario: cross-fades one mood into the next, never cut
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: cross-fades one mood into the next, never cut
+
+  Scenario: lets a storm come in over minutes, its thunder rolling, and never swells too fast
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: lets a storm come in over minutes, its thunder rolling, and never swells too fast
+
+  Scenario: thins the music by night and fills it again by day, over seconds
+    Spec: test/features/interface/spectrum-audio.pin.test.ts
+    In: Interface › The Spectrum's sound is safe to hear
+    Test: thins the music by night and fills it again by day, over seconds
+
+  Scenario: holds every place's mood, alone and under every weather and light, to the bounds
+    Spec: test/features/interface/spectrum-audio-places.pin.test.ts
+    In: Interface › The Spectrum's music by place
+    Test: holds every place's mood, alone and under every weather and light, to the bounds
+
+  Scenario: keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
+    Spec: test/features/interface/spectrum-audio-places.pin.test.ts
+    In: Interface › The Spectrum's music by place
+    Test: keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
+
+  Scenario: takes the weather and the light from the world's own state, in the frame's hint
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: takes the weather and the light from the world's own state, in the frame's hint
+
+  Scenario: says the light by the clock and the dark, and what is drawn and heard of it
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: says the light by the clock and the dark, and what is drawn and heard of it
+
+  Scenario: lets a storm come in over minutes and night fall over seconds, a new place at once
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: lets a storm come in over minutes and night fall over seconds, a new place at once
+
+  Scenario: drags the rain down within the attribute grid, and holds it still under reduced motion
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: drags the rain down within the attribute grid, and holds it still under reduced motion
+
+  Scenario: makes night by the attributes, from the edges in, never by an alpha
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: makes night by the attributes, from the edges in, never by an alpha
+
+  Scenario: flashes nothing: no pixel or cell lighter for the weather than the painting under it
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: flashes nothing: no pixel or cell lighter for the weather than the painting under it
+
+  Scenario: sounds the same hint: rain and wind on the noise, thunder in a storm, the music thinned by night
+    Spec: test/features/interface/spectrum-weather.pin.test.ts
+    In: Interface › The Spectrum's weather and night
+    Test: sounds the same hint: rain and wind on the noise, thunder in a storm, the music thinned by night
+
+  @OR-2695 @P3 @requirement
+  Scenario: The Spectrum's sound not yet heard by a human after its softening and its places
+    Wanted: The Spectrum's sound not yet heard by a human after its softening and its places: its tables' next
+      revision waits on the owner's ears (the listening sheet: doc/design/spectrum-atmosphere-2026-11-29.md) |
+      atmosphere-1129, 29 November
+    Status: open
+    How: the builder measured and never listened; revision 1 of the soft sound and the place tour are rendered to WAV
+    When: M22-gamma, Game
+
+  @OR-2696 @P3 @requirement
+  Scenario: The music's place read by words and terrain alone
+    Wanted: The music's place read by words and terrain alone: the inn, the shrine and the singing hall known by their
+      names (text inference, AR-05's kind), the region's people not read at all ("a dwarf hold's" stands in for a
+      mountain's terrain) | atmosphere-1129, 29 November
+    Status: open
+    How: the engine should type a place's kind and its people for every client (a field on the place, not its words);
+      Moods.place then reads the field
+    When: M22-gamma, Game

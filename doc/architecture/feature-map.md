@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 430 pins (399 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 749 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 448 pins (417 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 751 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1038,7 +1038,18 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 34 met · 8 wanted · 4 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 53 met · 10 wanted · 4 defects
+  - ✓ holds every place's mood, alone and under every weather and light, to the bounds
+  - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
+  - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
+  - ✓ holds another seed's pieces to them too, alone and in a storm
+  - ✓ sums the music and the weather as the whole desk does (the census hears what is heard)
+  - ✓ caps the master gain, whatever is asked
+  - ✓ floors the tone and the noise, and slows a tremolo, whatever is written
+  - ✓ eases a volume written over a millisecond and a half, never a step
+  - ✓ cross-fades one mood into the next, never cut
+  - ✓ lets a storm come in over minutes, its thunder rolling, and never swells too fast
+  - ✓ thins the music by night and fills it again by day, over seconds
   - ✓ is a template of its own, drawn while the engine says the company sits at a card table
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
   - ✓ lays out creation's three black cards, the one considered bright
@@ -1067,12 +1078,19 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ steps its noise by its own register at the chip's rate, the same each time it is run
   - ✓ tracks a pattern into the chip's registers, frame by frame
   - ✓ draws a piece from a seed and a mood: the same each time, another for another mood
-  - ✓ takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet
+  - ✓ takes the moment's mood from the engine: the pages before play, a fight and its release, and the place
   - ✓ is a setting of Options in the Spectrum's dress alone, off the first time
   - ✓ is a template of its own, its rows the engine's trade question's in its order, a page at a time
   - ✓ puts the purse in the status line, each ware's price at its right and a sale's takings
   - ✓ says what the trader buys, cannot pay for, and has with no way to buy it, as lines, not rows
   - ✓ wraps a row's longest aside inside its words' column, never beside it
+  - ✓ takes the weather and the light from the world's own state, in the frame's hint
+  - ✓ says the light by the clock and the dark, and what is drawn and heard of it
+  - ✓ lets a storm come in over minutes and night fall over seconds, a new place at once
+  - ✓ drags the rain down within the attribute grid, and holds it still under reduced motion
+  - ✓ makes night by the attributes, from the edges in, never by an alpha
+  - ✓ flashes nothing: no pixel or cell lighter for the weather than the painting under it
+  - ✓ sounds the same hint: rain and wind on the noise, thunder in a storm, the music thinned by night
   - direction OR-2222 P3: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five…
   - requirement OR-2414 P3: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=,…
   - requirement OR-2419 P3: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold JIT)…
@@ -1081,6 +1099,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2556 P3: The painted page's resting scene shares its painting with the words' ground; the Spectrum's…
   - direction OR-2557 P3: The painted page says a considered row's second look in several places; the Spectrum says it in…
   - direction OR-2558 P3: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws…
+  - requirement OR-2695 P3: The Spectrum's sound not yet heard by a human after its softening and its places: its tables' next…
+  - requirement OR-2696 P3: The music's place read by words and terrain alone: the inn, the shrine and the singing hall known…
 
 ### Words
 
@@ -1762,8 +1782,9 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Reputation and standing** (Consequence): 2 wanted, 0 defects
 - **Free-form input** (The page): 2 wanted, 1 defects
 
-### Proofs that do not hold (0)
+### Proofs that do not hold (1)
 
+- The Spectrum: the player descaled, a rendering option: "takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet": no test "takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet" in test/features/interface/spectrum-sound.pin.test.ts
 
 ### Pins not yet met (31)
 
