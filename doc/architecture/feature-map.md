@@ -1883,10 +1883,9 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Status won or lost by birth, service, appointment, purchase, recognition or strife** (Law, crime and politics): 1 wanted, 0 defects
 - **Free-form input** (The page): 2 wanted, 0 defects
 
-### Proofs that do not hold (2)
+### Proofs that do not hold (1)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet": no test "takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet" in test/features/interface/spectrum-sound.pin.test.ts
 
 ### Pins not yet met (31)
 
