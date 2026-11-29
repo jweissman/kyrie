@@ -35,3 +35,13 @@ Feature: Saving and loading
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
       World Continuity: "Resuming into a world that kept moving or kept its history"
     Note: crosses III world-goes-on
+
+  @OR-4005 @P3 @direction
+  Scenario: Saves carry the compiled module rather than chiefly state
+    Wanted: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB of it the
+      compiled module); wanted: durable save schemas, content digests and references to immutable content, with
+      migrations and cache-empty restore tests (Stage 5)
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-27
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

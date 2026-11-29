@@ -333,3 +333,13 @@ Feature: Countries and regions
       Structure Colliding With Ground Truth: "Regional character shaping what is normal"
     Note: the climate's crops are met; the expectations are this row
     When: M22-beta, feature map
+
+  @OR-4012 @P3 @direction
+  Scenario: The middle scale inside a hex
+    Wanted: The middle scale inside a hex (the owner, 15 November): a gallery of existing hexes at local scale as a
+      world-design instrument, and travel along a hex's own paths in minutes on one geography, movement system and
+      clock. Split from OB-03
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OB-19
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

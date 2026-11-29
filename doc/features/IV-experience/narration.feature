@@ -201,3 +201,15 @@ Feature: Narration
     Spec: test/features/world/the-barrow-in-the-dark.pin.test.ts
     In: World › The barrow in the dark
     Test: beholds the hall below the ledge only by a light
+
+  @OR-4001 @P3 @direction
+  Scenario: Show dice rolls, a setting
+    Wanted: Show dice rolls, a setting (the owner, 20 November: "I'd prefer 'how it fell' to be a global settings option
+      ('show dice rolls?' flag)… in general we should show the dice by default, but it can get very noisy/distracting
+      from the prose"): on by default, a check's roll said as one plain line after what came of it in every client (the
+      engine's roll as it is, never a click-to-reveal); off, the telling's prose alone. In place of ruling 1's "How it
+      fell" disclosure (OR-20), under the owner's rule that nothing unfolds outside a fight
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-138
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

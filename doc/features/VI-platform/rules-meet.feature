@@ -12,3 +12,15 @@ Feature: Two rules met coherently: side effects and secondary collisions
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Rule Generalization vs.
       Special-Case Exceptions: "Side effects and secondary collisions"
     Note: crosses III armour-regions
+
+  @OR-4010 @P3 @direction
+  Scenario: The SRD migration's change of unit
+    Wanted: The SRD migration's change of unit (the owner's strategy, 18 November: doc/architecture/reviews/srd-spell-
+      migration-strategy-2026-11-18.md): from one spell and its proof slice to a typed capability and every spell it
+      unlocks; execution grades E0–E3 beside the fidelity census; engine support apart from Westernesse availability (so
+      breadth moves no draw); phases A (manifest), B (typed resolution, by an equivalence gate), C (broad E1), D (world
+      magic), E (fidelity and product)
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was SR-03
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

@@ -11,3 +11,12 @@ Feature: Things improved, changed, enchanted, grafted or combined, keeping who t
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Objects, Claims, and
       Custody Across Systems: "Mutating or specialized objects"
     Note: crosses III enchantment
+
+  @OR-4002 @P3 @direction
+  Scenario: Lesser and greater
+    Wanted: Lesser and greater (superb) versions of spells, items and creatures, the SRD's tradition, as one structure:
+      a version of a thing, not a separate thing, keeping each version's own effects where they differ
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-157
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

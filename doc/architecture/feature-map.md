@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 514 pins (483 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 817 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 514 pins (483 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 841 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -209,7 +209,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-344 P2: Journeys over known ways: the capability as its pins hold it (the land is revealed as a journey…
   - requirement OR-1540 P3: What is left blank in the reference game's first level, after the way on was marked (OR-1502):…
   - direction OR-1912 P3: In play only the barrow's counterweight makes a place below sure. The ropes (the dead-shaft, the…
-- **Wayfinding and bearings** · represented · 6 met · 9 wanted · 10 defects
+- **Wayfinding and bearings** · represented · 6 met · 10 wanted · 10 defects
   - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex
   - ✓ as a mage: led on from the first level, never twice between two rooms with nothing changed
   - ✓ as a monk: led on from the first level, never twice between two rooms with nothing changed
@@ -225,6 +225,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction TR-22 P2: A thing told in passing on a journey (a pedlar far off, a coach at a ford) leaves no mark on the…
   - requirement OR-2415 P3: The Spectrum leaves the world map raised over the land (Stage.overworld, Stage.mapped) to the…
   - direction OR-510 P3: The map as the character's own parchment: ink paths, small drawn marks for kinds of place, unknown…
+  - direction OR-4013 P3: Wander (the owner, 15 November): a deterministic, authoritative exploration policy over known…
 - **Passage arranged between cities** · represented · 1 met · 2 wanted · 0 defects
   - direction OR-452 P2: Relational pins (gamma G3): a required relationship between places declared and assembled,…
   - requirement OR-2634 P2: Obstacle ways, so that a leap, a swim and a crossing mean something (lizardfolk-1129's slice 4,…
@@ -394,7 +395,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The land
 
-- **Countries and regions** · represented · 1 met · 29 wanted · 7 defects
+- **Countries and regions** · represented · 1 met · 30 wanted · 7 defects
   - requirement OR-173 P1: Activities fictionalized without participation: the Fun Friday pins say what is done and remember…
   - requirement WD-02 P1: The first country is composed by accretion: its own seed's land, then 27 authored provinces and 13…
   - requirement WD-09 P1: A country inherits one word from above, its terrain: nothing says what polity, livelihoods, roads,…
@@ -424,6 +425,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2591 P3: A creature's overlay is chosen by its season and by the deep's haunt nowhere: a den's beasts take…
   - direction OR-2625 P2: A world reads as many tongues, not simply Common (the owner, 29 November, night): of 3,158 sites…
   - direction OR-3164 P3: Regional character shaping what is normal, in its people: a place's climate, terrain, scarcity or…
+  - direction OR-4012 P3: The middle scale inside a hex (the owner, 15 November): a gallery of existing hexes at local scale…
 - **Weather, sky and season** · represented · 1 met · 0 wanted · 1 defects
 - **The planes** · represented · 1 met · 2 wanted · 0 defects
   - requirement GT-01 P1: Every plane differs in play: an inner plane's law has an ambient effect by its element, per round…
@@ -458,8 +460,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Religion and devotion** · represented · 7 met · 2 wanted · 0 defects
   - direction WB-04 P3: The ten-year present history: countries affecting one another (rivalry, migration, trade, war,…
   - requirement OR-2523 P2: The coin of an offering at an altar (devotion's make_offering) goes to the shrine it is left at,…
-- **Learning: colleges, libraries, scholars** · no representative · 0 met · 1 wanted · 0 defects
+- **Learning: colleges, libraries, scholars** · no representative · 0 met · 2 wanted · 0 defects
   - direction OR-366 P3: Learning: colleges, libraries and scholars as institutions a company can use (study, a book to…
+  - direction OR-4007 P3: Philosophical schools that argue in good faith, teach by dialectic (for a fee, improving speech…
 - **Guilds and crafts** · represented · 6 met · 0 wanted · 0 defects
   - ✓ Edderwick: a generated tinker, a child's bird, a pair of hands lent, and he goes on by evening
   - ✓ Edderwick: a fumbled try is a shared laugh, and the bird left unmended when he goes
@@ -582,9 +585,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Lore and history
 
-- **Lore, history and the codex** · represented · 1 met · 2 wanted · 1 defects
+- **Lore, history and the codex** · represented · 1 met · 3 wanted · 1 defects
   - ○ a proper noun met in play is found in the in-game reference with what the company knows of it
   - requirement OR-354 P2: Lore, history and the codex: the capability as its pins hold it (a proper noun met in play is…
+  - direction OR-4019 P3: Whether the Account bible is withdrawn as a corpus-wide authoring mandate and kept as one period's…
 
 ### Exploration and adventure sites
 
@@ -666,7 +670,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Things that keep their identity through movement, ownership, repair and change** · no representative · 0 met · 0 wanted · 0 defects
 - **Things measured: mass, size, volume and condition, where they matter** · no representative · 0 met · 0 wanted · 0 defects
 - **A body's measures in play: reach, clearance, leverage, carrying, what fits** · represented · 1 met · 0 wanted · 0 defects
-- **Things holding things, with limits of room, weight and reach** · no representative · 0 met · 0 wanted · 0 defects
+- **Things holding things, with limits of room, weight and reach** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-4022 P3: Creation's order unchanged; the pack has no physical model
 - **Materials that differ: strength, give, wear, heat and burning** · no representative · 0 met · 0 wanted · 0 defects
 - **Things split, joined, used up, taken apart and made again, their parts accounted** · no representative · 0 met · 0 wanted · 0 defects
 - **Things that decay, rust, dry, freeze, burn and break** · no representative · 0 met · 1 wanted · 0 defects
@@ -679,7 +684,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 - **Land with height, slope and passage, joined to what lies round it** · no representative · 0 met · 0 wanted · 0 defects
 - **Rivers, lakes, coasts, springs and watersheds that join up** · represented · 1 met · 0 wanted · 0 defects
-- **Ground that sets the pace: speed, sight, fatigue, burden and shelter** · no representative · 0 met · 0 wanted · 0 defects
+- **Ground that sets the pace: speed, sight, fatigue, burden and shelter** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-4014 P3: Travel cost (F): a six-to-eight-hex journey differs from one hex only in time
 - **A place with several points of interest and ways in to find** · no representative · 0 met · 0 wanted · 0 defects
 - **Seasons that change daylight, weather, growth, beasts, work and roads** · no representative · 0 met · 0 wanted · 0 defects
 - **Weather that changes locally and has effects: flood, fog, exposure** · represented · 1 met · 0 wanted · 0 defects
@@ -712,21 +718,26 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-3175 P3: Contagion, taint or lingering residue on places and objects: bad magic, corruption, filth or…
 - **Rest, medicine, surgery and magic that heal by different means and limits** · represented · 1 met · 0 wanted · 0 defects
 - **Bound, stunned, senseless, yielding and dying as different states** · represented · 1 met · 0 wanted · 0 defects
-- **Death that leaves a body, belongings, debts, grief and loose ends** · no representative · 0 met · 0 wanted · 0 defects
+- **Death that leaves a body, belongings, debts, grief and loose ends** · no representative · 0 met · 2 wanted · 0 defects
+  - direction OR-4009 P3: A party's end continues as a relative (the brother) in the same world, as it was, not a reload…
+  - direction OR-4017 P3: Remains as entities (the owner, 19 November: "there needs to be a clear corpse entity if you're…
 - **Healing and change that keep their history** · no representative · 0 met · 0 wanted · 0 defects
 - **Other bodies and changed forms acting in the world as they are able** · no representative · 0 met · 0 wanted · 0 defects
 
 ### Perception, evidence and knowledge
 
 - **What is true apart from what anyone knows of it** · represented · 1 met · 0 wanted · 0 defects
-- **Senses with their reach, keenness and limits** · no representative · 0 met · 0 wanted · 0 defects
+- **Senses with their reach, keenness and limits** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-4021 P3: Verify the existing character-specific perception in real play (owner's "M20 now" item 5)
 - **Seeing that gives evidence, not the answer** · represented · 1 met · 0 wanted · 0 defects
 - **Mistaken belief, suspicion, testimony and knowledge told apart** · represented · 1 met · 0 wanted · 0 defects
 - **Knowing how a thing is known: seen, taught, remembered, told, inferred, read** · no representative · 0 met · 0 wanted · 0 defects
 - **Knowledge passed by talk, letters, books, maps and instruments** · no representative · 0 met · 0 wanted · 0 defects
 - **Knowledge that opens what could not be done before** · no representative · 0 met · 0 wanted · 0 defects
 - **Letters, reckoning, craft and scholarship that open different understanding** · no representative · 0 met · 0 wanted · 0 defects
-- **Instruments that extend the senses and observe as they are made to** · no representative · 0 met · 0 wanted · 0 defects
+- **Instruments that extend the senses and observe as they are made to** · no representative · 0 met · 2 wanted · 0 defects
+  - direction OR-4000 P3: The sky of creation's sign is not majestic as an instrument: wants real astrophysical depth (the…
+  - direction OR-4011 P3: Books and practices as instruments (the owner, 15 November): a bestiary's catalogue and the…
 - **Observations joined into a justified inference or a proof** · represented · 1 met · 0 wanted · 0 defects
 - **Discoveries that overturn an explanation without changing what happened** · no representative · 0 met · 0 wanted · 0 defects
 - **A page that shows only what the character may know, uncertainty included** · no representative · 0 met · 0 wanted · 0 defects
@@ -748,7 +759,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Speech and social action
 
-- **Asking, telling, persuading, bargaining, deceiving, threatening, inspiring, apologising and promising** · represented · 1 met · 0 wanted · 0 defects
+- **Asking, telling, persuading, bargaining, deceiving, threatening, inspiring, apologising and promising** · represented · 1 met · 1 wanted · 0 defects
+  - direction OR-4008 P3: Persuading a crowd as a contested roll against the crowd; a disputation narrated as mass…
 - **A word said with its proposition, listener, grounds, manner and the resistance it meets** · no representative · 0 met · 0 wanted · 0 defects
 - **Listeners who understand only what their tongues, wits and knowledge allow** · no representative · 0 met · 0 wanted · 0 defects
 - **Lies and concealment that keep what is said, believed and true apart** · no representative · 0 met · 1 wanted · 0 defects
@@ -766,7 +778,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Making that turns declared inputs into outputs, their materials traced** · no representative · 0 met · 0 wanted · 0 defects
 - **Workshops with equipment, room, hands and access** · no representative · 0 met · 0 wanted · 0 defects
 - **Techniques learnt that open new making and mending** · no representative · 0 met · 0 wanted · 0 defects
-- **Things improved, changed, enchanted, grafted or combined, keeping who they are** · represented · 1 met · 0 wanted · 0 defects
+- **Things improved, changed, enchanted, grafted or combined, keeping who they are** · represented · 1 met · 1 wanted · 0 defects
+  - direction OR-4002 P3: Lesser and greater (superb) versions of spells, items and creatures, the SRD's tradition, as one…
 - **Mechanisms whose parts explain what they do** · no representative · 0 met · 0 wanted · 0 defects
 - **Locks, springs, gears, counterweights, traps and barriers bound by their physics** · no representative · 0 met · 0 wanted · 0 defects
 - **Mechanisms inspected, worked, broken, mended, bypassed or turned to other use** · no representative · 0 met · 0 wanted · 0 defects
@@ -796,7 +809,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Raw stuff worked through stages before it is of use** · no representative · 0 met · 0 wanted · 0 defects
 - **Goods in quantities, stored, spoiled, carried and used up** · no representative · 0 met · 0 wanted · 0 defects
 - **Workers with upkeep, needs and their own hours** · no representative · 0 met · 0 wanted · 0 defects
-- **Many hands on work beyond one** · no representative · 0 met · 0 wanted · 0 defects
+- **Many hands on work beyond one** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-4016 P3: Allegiance as a ladder beyond the fight (the owner, 19 November, on CB-11): persuaded (a talk…
 - **Training that costs output now for skill later** · no representative · 0 met · 0 wanted · 0 defects
 - **Carrying, roads, beasts, boats and storage setting what trade can do** · no representative · 0 met · 0 wanted · 0 defects
 - **An absent worker or a cut road felt by the work that depends on it** · no representative · 0 met · 0 wanted · 0 defects
@@ -934,7 +948,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
   - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
   - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
-- **Character creation** · represented · 46 met · 16 wanted · 3 defects
+- **Character creation** · represented · 46 met · 17 wanted · 3 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -994,7 +1008,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2841 P3: The terminal shows a step's cards four at a time with the rest under more…
   - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
   - requirement OR-3193 P2: The sky's drift between constellations measured in a browser for its frames (dropped frames, the…
-- **Openings** · represented · 18 met · 3 wanted · 2 defects
+  - direction OR-4003 P3: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
+- **Openings** · represented · 18 met · 4 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
   - ✓ is begun only when asked: the country keeps its own start
@@ -1023,6 +1038,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OPR-06 P2: Names of the opening from mixed tongues
   - direction ST-09 P2: Clear opening beats, and the starting scenarios made variable: an origin's opening elaborated beat…
   - direction OR-3984 P3: A formative childhood episode: three errands, the third goes wrong; the start confined, then…
+  - direction OR-4015 P3: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
 - **A life begun inside threads already in motion: a debt, a feud, a claim, a thing with a past** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-3162 P3: Borrowed stakes from another life or era, beyond the origins' debts: stepping into an unsettled…
 
@@ -1211,7 +1227,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 6 met · 17 wanted · 18 defects
+- **Narration** · represented · 6 met · 18 wanted · 18 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1231,14 +1247,16 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-3131 P2: The engine reads which senses the company has where it stands (sight lost to the dark and to…
   - direction OR-3132 P3: Not every place opens on what is seen: where a place's lead line has variants in several senses…
   - requirement OR-3133 P1: The axe carried on through the corpus, by how often a line is read (the owner, 29 November: "we…
-- **Voices and dialogue** · represented · 1 met · 3 wanted · 1 defects
+  - direction OR-4001 P3: Show dice rolls, a setting (the owner, 20 November: "I'd prefer 'how it fell' to be a global…
+- **Voices and dialogue** · represented · 1 met · 4 wanted · 1 defects
   - ○ two people of different callings and peoples answer the same question in distinct registers
   - requirement OR-362 P2: Voices and dialogue: the capability as its pins hold it (two people of different callings and…
   - requirement OR-2504 P3: The corpus's dialogue beyond the first hour's speakers still carries what the prose rules find:…
+  - direction OR-4023 P3: The reference corpus: the 30 passages a first hour meets most, read aloud by the owner and…
 
 ### Pictures
 
-- **Paintings and portraits** · represented · 13 met · 13 wanted · 10 defects
+- **Paintings and portraits** · represented · 13 met · 14 wanted · 10 defects
   - ✓ is the same for the same name, whatever the order of the paintings, and spread among them
   - ✓ keeps everyone's portrait when one is painted later, but whoever it is drawn for
   - ✓ sets out in the face creation showed
@@ -1264,6 +1282,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2703 P3: The peoples the canon has and no sheet paints are met by their emblem, never a portrait: gnomes,…
   - requirement OR-2704 P3: The figures painted whole (the kobolds, the centaurs, and in part the snakefolk and the ogres)…
   - requirement OR-1093 P1: The portrait corpus under-used: 1,293 paintings, 434 of them single-sitter portraits, yet people…
+  - direction OR-4020 P3: Paintings the first hour lacks (toll-house hall and counting-house, a warehouse, a muck pit, cave…
 - **Paintings by terrain, subject, season, weather and light** · represented · 1 met · 2 wanted · 0 defects
   - requirement OR-442 P2: Asset metadata and placement interfaces (the direction's §6 and §11, beta case 6): a painting's…
   - direction OR-454 P3: The visual atlas (gamma G5): assets indexed terrain → subject → place or archetype → season →…
@@ -1342,7 +1361,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement AU-09 P2: Structure, namespaces and diagnostics: state names share the module namespace; a module's kinds…
   - requirement AU-15 P2: About 200 legacy objectives without `toward` still rely on inference from their words
   - direction AU-16 P3: Calling and ancestry data: a dwarf thief refused only after load; halflings not playable; the…
-- **Generation and tables** · represented · 2 met · 23 wanted · 0 defects
+- **Generation and tables** · represented · 2 met · 24 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
   - direction AU-10 P2: Deem: module-local tables, weighted and conditional choice, generated families; draw order…
@@ -1366,11 +1385,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2221 P2: Kyr as a product in its own right: a workspace package of the statics (kyr-lang) and a small…
   - requirement AU-08 P2: Things and kinds: a lend lint; flame and chart kinds; `_gathered` naming; scenery initial state;…
   - requirement AU-02 P3: The Kyr/Deem shells review, as M21 input
+  - direction OR-4004 P3: Step 7 (E): a bounded projection of generated social facts (person, home, trade, office, kin,…
 
 ### Generation and coherent worlds
 
 - **Generation that makes material and causal relations, not only random words** · no representative · 0 met · 0 wanted · 0 defects
-- **Places whose resources, dwellers, building and troubles come from one history** · no representative · 0 met · 0 wanted · 0 defects
+- **Places whose resources, dwellers, building and troubles come from one history** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-4018 P3: Kyr places carry literal coordinates ("room within X at 0, 0") whose units differ by level (a cell…
 - **People with motives and bonds that matter to what was generated** · no representative · 0 met · 0 wanted · 0 defects
 - **Generated stories that play authored patterns with local people, places and facts** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-3990 P3: One bounded authorability experiment: a genuinely new reusable item kind and its properties…
@@ -1388,10 +1409,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Saves and start-up
 
-- **Saving and loading** · represented · 2 met · 2 wanted · 2 defects
+- **Saving and loading** · represented · 2 met · 3 wanted · 2 defects
   - ✓ keeps where the company stands, the hour and what it has done, across a save
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement PR-02 P2: R6: durable command aliases and step-scoped digests for kept transcripts
+  - direction OR-4005 P3: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
 - **Start-up and loading** · represented · 2 met · 15 wanted · 8 defects
   - ✓ keeps the game once, however many legs it goes
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
@@ -1434,7 +1456,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2180 P2: What was told and how the page dresses it are each client's, so that the narrator's leaf and the…
   - requirement OR-2790 P1: A still turn's presentation worked out again whole though little of it changed, its parts turning…
   - requirement OR-2791 P2: A schema's groundings asked again for a supposed world kept for two worlds only…
-- **Architecture and layers** · represented · 2 met · 32 wanted · 14 defects
+- **Architecture and layers** · represented · 2 met · 33 wanted · 14 defects
   - requirement AX-04 P1: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the…
   - direction AX-07 P1: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs): global…
   - requirement MT-16 P1: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical…
@@ -1467,6 +1489,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2057 P3: No type says what kind of data it is: compiled modules, projected facts, revisions, screens,…
   - direction OR-2285 P3: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000…
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
+  - direction OR-4006 P3: The review's Stage 0 guardrails, together (Finding L): a dependency-cycle baseline beside the…
 - **Testing instruments** · represented · 1 met · 23 wanted · 9 defects
   - requirement OR-1151 P1: An oracle in dev builds (the owner: "an oracle ball somewhere in dev builds that shows the world…
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
@@ -1505,7 +1528,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### Rules that compose
 
 - **Shared rules and mechanisms over one-off scripts** · represented · 2 met · 0 wanted · 0 defects
-- **Two rules met coherently: side effects and secondary collisions** · represented · 1 met · 0 wanted · 0 defects
+- **Two rules met coherently: side effects and secondary collisions** · represented · 1 met · 1 wanted · 0 defects
+  - direction OR-4010 P3: The SRD migration's change of unit (the owner's strategy, 18 November:…
 - **The strange within the invariants: unusual rules that keep the world consistent** · represented · 1 met · 0 wanted · 0 defects
 - **Where a rule stops: blocked, asleep or not fitting, and said** · represented · 1 met · 0 wanted · 0 defects
 
@@ -1581,7 +1605,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book) · 0 wanted · 0 defects
 - Every power given traced to its source and its terms (Character development, charms and the Book) · 1 wanted · 0 defects
 - Cities of the canon, seated by rule (Settlements) · 1 wanted · 0 defects
-- Learning: colleges, libraries, scholars (Institutions) · 1 wanted · 0 defects
+- Learning: colleges, libraries, scholars (Institutions) · 2 wanted · 0 defects
 - Orders, troupes and companies (Institutions) · 0 wanted · 0 defects
 - Wonders declared, discovered and afforded (Places to explore) · 1 wanted · 0 defects
 - A place searched again, finding more by conditions, skill, gear and time (Exploration and adventure sites) · 0 wanted · 0 defects
@@ -1615,14 +1639,14 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Reputation and standing (Consequence) · 3 wanted · 0 defects
 - Things that keep their identity through movement, ownership, repair and change (Things and their properties) · 0 wanted · 0 defects
 - Things measured: mass, size, volume and condition, where they matter (Things and their properties) · 0 wanted · 0 defects
-- Things holding things, with limits of room, weight and reach (Things and their properties) · 0 wanted · 0 defects
+- Things holding things, with limits of room, weight and reach (Things and their properties) · 1 wanted · 0 defects
 - Materials that differ: strength, give, wear, heat and burning (Things and their properties) · 0 wanted · 0 defects
 - Things split, joined, used up, taken apart and made again, their parts accounted (Things and their properties) · 0 wanted · 0 defects
 - Things that decay, rust, dry, freeze, burn and break (Things and their properties) · 1 wanted · 0 defects
 - Repair that mends and leaves its mark (Things and their properties) · 0 wanted · 0 defects
 - Wonders and ordinary things under the same rules of identity and change (Things and their properties) · 0 wanted · 0 defects
 - Land with height, slope and passage, joined to what lies round it (Land, weather and the turning year) · 0 wanted · 0 defects
-- Ground that sets the pace: speed, sight, fatigue, burden and shelter (Land, weather and the turning year) · 0 wanted · 0 defects
+- Ground that sets the pace: speed, sight, fatigue, burden and shelter (Land, weather and the turning year) · 1 wanted · 0 defects
 - A place with several points of interest and ways in to find (Land, weather and the turning year) · 0 wanted · 0 defects
 - Seasons that change daylight, weather, growth, beasts, work and roads (Land, weather and the turning year) · 0 wanted · 0 defects
 - Fire, smoke, water, light and sound reaching what is near them (Land, weather and the turning year) · 0 wanted · 0 defects
@@ -1638,15 +1662,15 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Ancestry, age, growth and training in a body's make (Bodies, health and death) · 0 wanted · 0 defects
 - Fatigue, hunger, thirst, cold, sleep and exposure that matter without chores (Bodies, health and death) · 0 wanted · 0 defects
 - Wounds that take a limb or a power, not only a number (Bodies, health and death) · 0 wanted · 0 defects
-- Death that leaves a body, belongings, debts, grief and loose ends (Bodies, health and death) · 0 wanted · 0 defects
+- Death that leaves a body, belongings, debts, grief and loose ends (Bodies, health and death) · 2 wanted · 0 defects
 - Healing and change that keep their history (Bodies, health and death) · 0 wanted · 0 defects
 - Other bodies and changed forms acting in the world as they are able (Bodies, health and death) · 0 wanted · 0 defects
-- Senses with their reach, keenness and limits (Perception, evidence and knowledge) · 0 wanted · 0 defects
+- Senses with their reach, keenness and limits (Perception, evidence and knowledge) · 1 wanted · 0 defects
 - Knowing how a thing is known: seen, taught, remembered, told, inferred, read (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Knowledge passed by talk, letters, books, maps and instruments (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Knowledge that opens what could not be done before (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - Letters, reckoning, craft and scholarship that open different understanding (Perception, evidence and knowledge) · 0 wanted · 0 defects
-- Instruments that extend the senses and observe as they are made to (Perception, evidence and knowledge) · 0 wanted · 0 defects
+- Instruments that extend the senses and observe as they are made to (Perception, evidence and knowledge) · 2 wanted · 0 defects
 - Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds) · 0 wanted · 0 defects
@@ -1684,7 +1708,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Raw stuff worked through stages before it is of use (Work, production and logistics) · 0 wanted · 0 defects
 - Goods in quantities, stored, spoiled, carried and used up (Work, production and logistics) · 0 wanted · 0 defects
 - Workers with upkeep, needs and their own hours (Work, production and logistics) · 0 wanted · 0 defects
-- Many hands on work beyond one (Work, production and logistics) · 0 wanted · 0 defects
+- Many hands on work beyond one (Work, production and logistics) · 1 wanted · 0 defects
 - Training that costs output now for skill later (Work, production and logistics) · 0 wanted · 0 defects
 - Carrying, roads, beasts, boats and storage setting what trade can do (Work, production and logistics) · 0 wanted · 0 defects
 - An absent worker or a cut road felt by the work that depends on it (Work, production and logistics) · 0 wanted · 0 defects
@@ -1735,14 +1759,14 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - A story done becoming the stuff of later stories, callings, institutions or Deeds (Situations, occasions and stories) · 0 wanted · 0 defects
 - Free-form input (The page) · 2 wanted · 0 defects
 - Generation that makes material and causal relations, not only random words (Generation and coherent worlds) · 0 wanted · 0 defects
-- Places whose resources, dwellers, building and troubles come from one history (Generation and coherent worlds) · 0 wanted · 0 defects
+- Places whose resources, dwellers, building and troubles come from one history (Generation and coherent worlds) · 1 wanted · 0 defects
 - People with motives and bonds that matter to what was generated (Generation and coherent worlds) · 0 wanted · 0 defects
 - Generated clues pointing to evidence that exists (Generation and coherent worlds) · 0 wanted · 0 defects
 - Generated situations an author can edit and the simulation still runs (Generation and coherent worlds) · 0 wanted · 0 defects
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (151)
+### Capabilities neither built nor asked for (144)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
@@ -1781,13 +1805,11 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - A tune, a practice or a rite that returns changed in meaning (Art, music and everyday pleasures)
 - Things that keep their identity through movement, ownership, repair and change (Things and their properties)
 - Things measured: mass, size, volume and condition, where they matter (Things and their properties)
-- Things holding things, with limits of room, weight and reach (Things and their properties)
 - Materials that differ: strength, give, wear, heat and burning (Things and their properties)
 - Things split, joined, used up, taken apart and made again, their parts accounted (Things and their properties)
 - Repair that mends and leaves its mark (Things and their properties)
 - Wonders and ordinary things under the same rules of identity and change (Things and their properties)
 - Land with height, slope and passage, joined to what lies round it (Land, weather and the turning year)
-- Ground that sets the pace: speed, sight, fatigue, burden and shelter (Land, weather and the turning year)
 - A place with several points of interest and ways in to find (Land, weather and the turning year)
 - Seasons that change daylight, weather, growth, beasts, work and roads (Land, weather and the turning year)
 - Fire, smoke, water, light and sound reaching what is near them (Land, weather and the turning year)
@@ -1802,15 +1824,12 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Ancestry, age, growth and training in a body's make (Bodies, health and death)
 - Fatigue, hunger, thirst, cold, sleep and exposure that matter without chores (Bodies, health and death)
 - Wounds that take a limb or a power, not only a number (Bodies, health and death)
-- Death that leaves a body, belongings, debts, grief and loose ends (Bodies, health and death)
 - Healing and change that keep their history (Bodies, health and death)
 - Other bodies and changed forms acting in the world as they are able (Bodies, health and death)
-- Senses with their reach, keenness and limits (Perception, evidence and knowledge)
 - Knowing how a thing is known: seen, taught, remembered, told, inferred, read (Perception, evidence and knowledge)
 - Knowledge passed by talk, letters, books, maps and instruments (Perception, evidence and knowledge)
 - Knowledge that opens what could not be done before (Perception, evidence and knowledge)
 - Letters, reckoning, craft and scholarship that open different understanding (Perception, evidence and knowledge)
-- Instruments that extend the senses and observe as they are made to (Perception, evidence and knowledge)
 - Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge)
 - A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge)
 - People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds)
@@ -1844,7 +1863,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Raw stuff worked through stages before it is of use (Work, production and logistics)
 - Goods in quantities, stored, spoiled, carried and used up (Work, production and logistics)
 - Workers with upkeep, needs and their own hours (Work, production and logistics)
-- Many hands on work beyond one (Work, production and logistics)
 - Training that costs output now for skill later (Work, production and logistics)
 - Carrying, roads, beasts, boats and storage setting what trade can do (Work, production and logistics)
 - An absent worker or a cut road felt by the work that depends on it (Work, production and logistics)
@@ -1889,35 +1907,41 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Authored words and events kept specific and tied to the rules (Situations, occasions and stories)
 - A story done becoming the stuff of later stories, callings, institutions or Deeds (Situations, occasions and stories)
 - Generation that makes material and causal relations, not only random words (Generation and coherent worlds)
-- Places whose resources, dwellers, building and troubles come from one history (Generation and coherent worlds)
 - People with motives and bonds that matter to what was generated (Generation and coherent worlds)
 - Generated clues pointing to evidence that exists (Generation and coherent worlds)
 - Generated situations an author can edit and the simulation still runs (Generation and coherent worlds)
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (20)
+### Capabilities asked for that no scenario proves (27)
 
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
-- **Learning: colleges, libraries, scholars** (Institutions): 1 wanted, 0 defects
+- **Learning: colleges, libraries, scholars** (Institutions): 2 wanted, 0 defects
 - **Wonders declared, discovered and afforded** (Places to explore): 1 wanted, 0 defects
 - **Preparation, light, supplies, wounds and retreat in how exploring goes** (Exploration and adventure sites): 0 wanted, 2 defects
 - **Differences between peoples that teach and trade, not only colour** (Art, music and everyday pleasures): 1 wanted, 0 defects
 - **Ordinary life with worth of its own, apart from danger and loot** (Art, music and everyday pleasures): 2 wanted, 0 defects
 - **Reputation and standing** (Consequence): 3 wanted, 0 defects
+- **Things holding things, with limits of room, weight and reach** (Things and their properties): 1 wanted, 0 defects
 - **Things that decay, rust, dry, freeze, burn and break** (Things and their properties): 1 wanted, 0 defects
+- **Ground that sets the pace: speed, sight, fatigue, burden and shelter** (Land, weather and the turning year): 1 wanted, 0 defects
 - **Near things simulated closely, far things advanced in aggregate** (Land, weather and the turning year): 1 wanted, 0 defects
+- **Death that leaves a body, belongings, debts, grief and loose ends** (Bodies, health and death): 2 wanted, 0 defects
+- **Senses with their reach, keenness and limits** (Perception, evidence and knowledge): 1 wanted, 0 defects
+- **Instruments that extend the senses and observe as they are made to** (Perception, evidence and knowledge): 2 wanted, 0 defects
 - **Strangers, friends, enemies, authorities and dependants met differently** (People's motives, memory and bonds): 1 wanted, 0 defects
 - **Lies and concealment that keep what is said, believed and true apart** (Speech and social action): 1 wanted, 0 defects
 - **Gesture, signs, writing and ritual as ways to speak** (Speech and social action): 1 wanted, 0 defects
 - **Tools that change what can be done, how well and how fast** (Skills, tools, craft and mechanisms): 1 wanted, 0 defects
+- **Many hands on work beyond one** (Work, production and logistics): 1 wanted, 0 defects
 - **Groups with identities, members, roles, means and purposes that outlast their people** (Households, companies and institutions): 1 wanted, 0 defects
 - **Status won or lost by birth, service, appointment, purchase, recognition or strife** (Law, crime and politics): 1 wanted, 0 defects
 - **Towns and bodies in alliance, rivalry, tribute and claims to land** (Law, crime and politics): 1 wanted, 0 defects
 - **Situations of participants, circumstances, interests, tensions and ways on** (Situations, occasions and stories): 1 wanted, 0 defects
 - **Stories that keep their participants, stakes, pressures and continuations analysable** (Situations, occasions and stories): 1 wanted, 0 defects
 - **Free-form input** (The page): 2 wanted, 0 defects
+- **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
 ### Proofs that do not hold (2)
 

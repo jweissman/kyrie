@@ -11,3 +11,13 @@ Feature: Learning: colleges, libraries, scholars
       built nor asked for)
     Status: open (24 Nov)
     When: M22-beta, feature map
+
+  @OR-4007 @P3 @direction
+  Scenario: Philosophical schools that argue in good faith, teach by dialectic
+    Wanted: Philosophical schools that argue in good faith, teach by dialectic (for a fee, improving speech and
+      reasoning), and contend in public for a crowd (doc/design/ten-star-ideas.md; an undelivered ask of an earlier
+      mission)
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was TS-01
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

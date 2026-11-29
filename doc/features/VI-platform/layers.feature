@@ -555,3 +555,14 @@ Feature: Architecture and layers
       (TemplateShapes), so that each keeper's topic is one shape filled, 51 → 46 in 23 files. Left:
       community-writer.ts 10, region-writer.ts 7, deep-loosed.ts 4, then twos and ones
     When: M22-beta, Instruments
+
+  @OR-4006 @P3 @direction
+  Scenario: The review's Stage 0 guardrails, together
+    Wanted: The review's Stage 0 guardrails, together (Finding L): a dependency-cycle baseline beside the layers' upward
+      edges (the ui/presentation cycle: 33 value imports one way, 49 the other); two-campaign interleaving and phase-
+      failure harnesses, documenting failures first; startup, frame, save and restore budgets at tiny, scenario and full
+      scales
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-29
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

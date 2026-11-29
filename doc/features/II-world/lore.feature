@@ -22,3 +22,12 @@ Feature: Lore, history and the codex
     How: 0 of 1 pins met; open: a proper noun met in play is found in the in-game reference with what the company
       knows of it
     When: M22-beta, feature map
+
+  @OR-4019 @P3 @direction
+  Scenario: Whether the Account bible is withdrawn as a corpus-wide authoring mand
+    Wanted: Whether the Account bible is withdrawn as a corpus-wide authoring mandate and kept as one period's and one
+      region's tradition (the report's first immediate action)
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was WB-07
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

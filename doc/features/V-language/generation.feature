@@ -317,3 +317,12 @@ Feature: Generation and tables
     Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a review to read and fold into AU-04, AU-09 and
       AU-10, not an observed violation
     When: M21, lead
+
+  @OR-4004 @P3 @direction
+  Scenario: Step 7
+    Wanted: Step 7 (E): a bounded projection of generated social facts (person, home, trade, office, kin, ownership)
+      into the assembly ledger, so a situation binds a resident rather than duplicating one (R37, R38, R85)
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-07
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

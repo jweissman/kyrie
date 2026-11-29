@@ -127,3 +127,14 @@ Feature: Openings
     Sources: the owner, 20 Nov (doc/design/directions-2026-11-20.md), §2, a proving experiment of the seven programs
       (kept whole, not commissioned; filed by the asks audit of 29 Nov)
     When: a direction kept whole
+
+  @OR-4015 @P3 @direction
+  Scenario: The first choices present in the first quarter hour
+    Wanted: The first choices present in the first quarter hour (the owner's thought, 19 November): help someone or
+      ignore them, a cave or the town, companions or alone; the one met on the way in recruitable, the cave talked of,
+      an Explore… lottery over a deep site's hidden rooms, perhaps a start in the dark (content-thread.md, "The first
+      choices")
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was AT-08
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

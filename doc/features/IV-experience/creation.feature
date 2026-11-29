@@ -390,3 +390,11 @@ Feature: Character creation
       lane
     Sources: OR-96's remainder, 29 November (map-1129)
     When: M22-beta, Game
+
+  @OR-4003 @P3 @direction
+  Scenario: One unusual gift per sign, a global effect and not a stat bump
+    Wanted: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OR-118
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

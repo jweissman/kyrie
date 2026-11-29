@@ -228,3 +228,12 @@ Feature: Paintings and portraits
     Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: research then a slice (a census of people met
       without a portrait, the chooser widened): a wanted measure and widening, no contract broken
     When: M22-beta, World
+
+  @OR-4020 @P3 @direction
+  Scenario: Paintings the first hour lacks
+    Wanted: Paintings the first hour lacks (toll-house hall and counting-house, a warehouse, a muck pit, cave
+      interiors); rooms of one kind share one painting; scenery kinds not yet placed
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was CP-02
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov

@@ -111,3 +111,13 @@ Feature: Wayfinding and bearings
       contact sheets, 24 Nov ("take with a grain of salt"), the coordinator's calls
     Status: open (24 Nov)
     When: M23, map
+
+  @OR-4013 @P3 @direction
+  Scenario: Wander
+    Wanted: Wander (the owner, 15 November): a deterministic, authoritative exploration policy over known routes,
+      routine rest and resupply, pausing at opportunity, never committing danger. Split from OB-03; the intent runner's
+      `explore` (mission-22/audit/intent-runner.md)
+    Status: open (29 Nov)
+    Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OB-20
+      (doc/architecture/register-archive.md)
+    When: re-heard, 29 Nov
