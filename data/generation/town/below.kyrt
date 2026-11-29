@@ -4,8 +4,10 @@
 // party left on the ledge for its next time down (a light and food, found by searching), and someone who came down
 // and will not go on alone, to be taken on for a fee (the owner, 24 November, OR-311: "ideally a companion at the
 // dungeon, and searchable gear near the secure entry"). {w} is the stair's id; {site} the deep site's name; {name} the
-// one who waits there, {he}, {his}, {him}; {calling} their class; {fee} their hire. Change what is said or left here;
-// nothing in the engine needs to change.
+// one who waits there, {he}, {his}, {him}; {calling} their class; {fee} their hire. And the deep place below
+// (DeepSites.beside, OR-2134): a section may be written for what it is or its art ("--- … if barrow", "if bone"), and
+// may name its rooms by role, run together ({vent}, the barrow's light-box; {stairfoot}). Change what is said or left
+// here; nothing in the engine needs to change.
 --- left
   // An earlier party's cache on the ledge, under a slab: a lantern with oil in it, food, a rope.
   Discovery {w}_ledge_cache "Under a loose slab at the back of the ledge, an earlier party's cache." {

@@ -3,7 +3,7 @@ import { KyrTemplates, type KyrSection } from './kyr-template';
 import { ModuleSource } from './kyr-values';
 import { Outfitters } from './outfitters';
 import { SettlementWriter } from './settlement-writer';
-import { DeepPurposes } from './deep/deep-purposes';
+import { DeepPurposes, type DeepPurpose } from './deep/deep-purposes';
 import { DeepSites } from './deep/deep-sites';
 import { Foundings } from './founding';
 import { RegionMarket } from './region-market';
@@ -195,7 +195,7 @@ export class RegionUndertown {
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, ModuleSource.text(deep), x => DeepSites.defenses(x))
         : [],
-      ...this.below(region, s, { w, site: site.name })];
+      ...this.below(region, s, { w, site: site.name, deep: this.besideDeep(region, site, { purpose, wooded }) })];
   }
   // The way down from the vault under the town, past its keeper (the undertown's own: see catacombs).
   private static vaulted(s: Settlement, at: { w: string; site: string }): string[] {
@@ -227,9 +227,18 @@ export class RegionUndertown {
     ];
   }
   static readonly ledge = KyrTemplates.parse(below);
+  // What the ledge's template may name of the deep place beside it: its purpose and its rooms by role (OR-2134).
+  private static besideDeep(region: Region, site: Site, at: { purpose: DeepPurpose; wooded: boolean }):
+    Record<string, string> {
+    const { purpose, layout } = DeepSites.laid(region, site, at);
+    return DeepSites.beside(purpose, layout);
+  }
   // The stair below the vault made ready to go on from (data/generation/town/below.kyrt): what an earlier party left
   // on its ledge, and someone waiting there who would come down for a fee (OR-311).
-  private static below(region: Region, s: Settlement, at: { w: string; site: string }): string[] {
+  // Its template chosen and filled with the deep place's purpose and rooms beside the ledge's own values, so that a
+  // section may be written for a purpose ("if barrow") and name its rooms ({vent}).
+  private static below(region: Region, s: Settlement,
+    at: { w: string; site: string; deep: Record<string, string> }): string[] {
     const key = `${RegionKey.of(region)}:${s.id}:below`, draw = new Draw(key), ancestry = s.folk ?? region.ancestry;
     const pronoun = draw.pick(['she', 'he']), given = folk.given as unknown as Record<string, Record<string, string[]>>;
     const name = Communities.distinct((given[ancestry] ?? given.human!)[pronoun] ?? given.human!.she!, ancestry,
@@ -238,8 +247,9 @@ export class RegionUndertown {
       { draw, taken: new Set([...Communities.everyone(region), ...StoryPeople.country(region),
         ...Object.values(this.hand(region, s.id))]), reserved: region.reserved });
     const calling = RegionRecruits.fighting(ancestry);
-    const values = { w: at.w, site: at.site, name, he: pronoun, his: pronoun === 'she' ? 'her' : 'his',
+    const values = { ...at.deep, w: at.w, site: at.site, name, he: pronoun, his: pronoun === 'she' ? 'her' : 'his',
       him: pronoun === 'she' ? 'her' : 'him', calling, fee: '6', town: s.name, folk: ancestry };
-    return KyrTemplates.choose(this.ledge, key).flatMap(x => KyrTemplates.declared(x.lines, values, 'undertown below'));
+    return KyrTemplates.choose(this.ledge, key, values)
+      .flatMap(x => KyrTemplates.declared(x.lines, values, 'undertown below'));
   }
 }

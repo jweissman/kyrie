@@ -45,10 +45,8 @@ export class DeepSites {
   static lines(region: Region, site: Site,
     at: { purpose: DeepPurpose; values: Record<string, string>; rivals?: boolean; buried?: string; wooded?: boolean }):
     string[] {
-    // Under the reference game's woods, one level more below the makers' last (DeepBelow).
-    const purpose = at.wooded ? DeepBelow.extend(at.purpose) : at.purpose, values = at.values;
-    const key = `${RegionKey.of(region)}:${site.id}:deep`;
-    const layout = DeepLayouts.make(purpose, site.id, key), content = DeepPacing.plan(purpose, layout, key);
+    const { purpose, layout, key } = this.laid(region, site, at), values = at.values;
+    const content = DeepPacing.plan(purpose, layout, key);
     const handled = this.handled(layout, content), order = DeepOrder.lines(layout, content, { purpose, key });
     // What the kingdom after the makers did with it, and what its fall left there.
     const after = [...purpose.after?.[values.kingdomkind!] ?? [], ...purpose.fallen?.[values.fallen!] ?? []];
@@ -78,6 +76,23 @@ export class DeepSites {
       ...DeepArgument.lines(layout, values, purpose),
       ...at.rivals === false ? [] : DeepRivals.lines(region, site, { layout, purpose, values }),
       ...this.land(purpose, layout, !!at.wooded)];
+  }
+  // A deep site's purpose and layout, as its lines are written from them: under the reference game's woods, one level
+  // more below the makers' last (DeepBelow).
+  static laid(region: Region, site: Site, at: { purpose: DeepPurpose; wooded?: boolean }):
+    { purpose: DeepPurpose; layout: DeepLayout; key: string } {
+    const purpose = at.wooded ? DeepBelow.extend(at.purpose) : at.purpose, key = `${RegionKey.of(region)}:${site.id}:deep`;
+    return { purpose, layout: DeepLayouts.make(purpose, site.id, key), key };
+  }
+  // What a template written beside a deep site may name of it (OR-2134): what it is and its purpose's art, as values
+  // its sections may be written for ("--- light if barrow", "if bone"), and the first room of each of its roles by the
+  // role's name, run together (the barrow's light-box {vent}, its stair's foot {stairfoot}), so that what it writes is
+  // where the site has it.
+  static beside(purpose: DeepPurpose, layout: DeepLayout): Record<string, string> {
+    const rooms = layout.levels.flatMap(l => l.rooms);
+    const named: Record<string, string> = { [purpose.art]: purpose.art, [purpose.plan.kind]: purpose.plan.kind };
+    for (const r of rooms) { named[r.role.replace(/_/g, '')] ??= r.id; }
+    return named;
   }
   // The makers' marks at the way in, read with lore: what they did and held, which is their history (see marks).
   private static marks(id: string, purpose: DeepPurpose, values: Record<string, string>): string[] {
