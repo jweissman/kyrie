@@ -2,6 +2,9 @@ import type { Press } from '../../../src/presentation/press';
 import { Presses } from '../../../src/presentation/press';
 import type { Attested } from '../../../src/presentation/attest';
 import { HeldPress } from '../held-press';
+import type { Figure } from '../../../src/creation/protocol';
+import { FigureMark } from '../../../src/presentation/figure-mark';
+import { ZxSprite } from './zx-sprite';
 
 // A row of the Spectrum's menu: one character cell at its left, a bar in the colour of what it is (the Atlas's tone;
 // a plain row none: the owner, 29 November, "get rid of the numbers and make the indicator/atlas sigil just the simple
@@ -21,6 +24,8 @@ export interface ZxRow {
   aside?: string; price?: string; dear?: boolean;
   // Whom it is aimed at (a fighter's id), as the engine's row says it: lit among the foes while the row is lit.
   aims?: string;
+  // Its figure, where the engine draws one (a calling's: FigureMark), two cells square beside its words.
+  figure?: Figure;
 }
 // The question's depths, as the engine carries them where it does (OR-2223: RowDepths, by row id), read where they are
 // and the label where they are not: typed here by what is read of them, so the Spectrum stands with or without them.
@@ -37,24 +42,33 @@ export class ZxRows {
   // A mark's one colour: the first tone of what it bears (a cell has one ink).
   static tone(mark: Attested | undefined): string | undefined { return mark?.tone ?? undefined; }
   static held(row: ZxRow): boolean { return Presses.held(row.press); }
+  // What a row the engine holds says of it before it is pressed (the owner, 29 November: "There's no indication when you
+  // need to long press on zx, or progress while you're doing it"; OR-3054), at its right where a price would stand:
+  // its fill then crossing it cell by cell while it is held (spectrum.css).
+  static readonly hold = 'HOLD';
   // A row drawn: its bar's cell, its words and aside, its price; lit where the keys or the hand are on it (ink and
   // paper swapped, nothing moved), filling while held.
   // taken: how many times the keys have taken it while armed (Enter again), committed as a hold is (HeldPress).
-  static Row({ row, n, lit, armed, taken = 0, onLight }: { row: ZxRow; n: number; lit: boolean; armed: boolean;
-    taken?: number; onLight: () => void }) {
-    const pressed = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go }, taken);
-    const inside = <>
+  static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight }: { row: ZxRow; n: number; lit: boolean;
+    armed: boolean; taken?: number; pressed?: boolean; onLight: () => void }) {
+    const handlers = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go }, taken);
+    const f = row.figure, inside = <>
       <i className={`row-mark zx-bar${row.tone ? ` tone-${row.tone}` : ''}`} aria-hidden="true" />
+      {f && <ZxSprite.View src={FigureMark.src(f.sheet)} by="light" size={[16, 16]} className="zx-figure"
+        cut={{ x: 0, y: (f.h ?? FigureMark.cell) * f.at, w: f.w ?? FigureMark.cell, h: f.h ?? FigureMark.cell }}
+        inverse={lit} down={!!row.shut} />}
       <span className="zx-words">{row.chosen ? '* ' : ''}{row.label}
         {(row.aside ?? row.shut) && <span className="zx-aside">{row.aside ?? row.shut}</span>}</span>
-      {row.price && <span className={`zx-price${row.dear ? ' dear' : ''}`}>{row.price}</span>}
+      {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}`}>{row.price}</span>
+        : ZxRows.held(row) && !row.shut ? <span className="zx-hold" title={row.press?.kind === 'hold' ? row.press.take : undefined}>
+          {ZxRows.hold}</span> : null}
     </>;
-    const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}`;
+    const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}${f ? ' figured' : ''}${pressed ? ' pressed' : ''}`;
     if (row.href) {
       return <a className={cls} href={row.href} target="_blank" rel="noopener" data-row={row.id} data-n={n}
         onMouseEnter={onLight} onFocus={onLight}>{inside}</a>;
     }
     return <button type="button" className={cls} data-control="zx-row" data-row={row.id} data-n={n} onMouseEnter={onLight} onFocus={onLight}
-      {...row.shut ? { 'aria-disabled': true } : pressed} {...row.tone ? { 'data-tone': row.tone } : {}}>{inside}</button>;
+      {...row.shut ? { 'aria-disabled': true } : handlers} {...row.tone ? { 'data-tone': row.tone } : {}}>{inside}</button>;
   }
 }

@@ -21,6 +21,15 @@
 .zx p, .zx h1, .zx button, .zx a, .zx span { font-family: inherit; letter-spacing: 0; }
 .zx-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block;
   image-rendering: pixelated; image-rendering: crisp-edges; }
+/* A heavy blow taken (OR-3057): the painting alone shaken, a quarter of a cell and less each way, by whole steps,
+   once; the boxes of words stand still over it. Never under reduced motion. */
+.zx-canvas.zx-shake { animation: zx-shake 360ms steps(1, end) 1; }
+@keyframes zx-shake { 0% { transform: translate(calc(var(--zx-cell) / 4), 0); }
+  20% { transform: translate(calc(var(--zx-cell) / -4), calc(var(--zx-cell) / 8)); }
+  40% { transform: translate(calc(var(--zx-cell) / 8), calc(var(--zx-cell) / -8)); }
+  60% { transform: translate(calc(var(--zx-cell) / -8), 0); } 80% { transform: translate(calc(var(--zx-cell) / 16), 0); }
+  100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .zx-canvas.zx-shake { animation: none; } }
 /* The status line: the top row of cells, ink for paper. */
 .zx-head { position: absolute; left: 0; top: 0; right: 0; height: var(--zx-cell); display: flex; align-items: center;
   justify-content: space-between; gap: 2ch; padding: 0 1ch; box-sizing: border-box; background: var(--zx-ink);
@@ -63,6 +72,17 @@
 .zx-foe { flex: none; display: grid; grid-template-columns: 1ch minmax(0, 1fr) auto; column-gap: 1ch; line-height: 1.25;
   background: var(--zx-paper); }
 .zx-foe-state { grid-column: 2 / 4; display: flex; gap: 1ch; min-width: 0; }
+/* A foe by its sprite (OR-3052): its kind's silhouette four cells by three at its left, its words beside it; the
+   number a blow cost rising over the sprite a pixel row at a time and stepping down to the dim ink, once (OR-3057). */
+.zx-foe.sprited { grid-template-columns: 4ch 1ch minmax(0, 1fr) auto; min-height: 3em; }
+.zx-foe.sprited .zx-foe-state { grid-column: 3 / 5; }
+.zx-foe-sprite { grid-row: span 2; position: relative; width: 4ch; height: 3em; overflow: hidden; }
+.zx-sprite { display: block; width: 4ch; height: 3em; image-rendering: pixelated; image-rendering: crisp-edges; }
+.zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
+  background: var(--zx-paper); animation: zx-hit 900ms steps(6, end) 1 both; }
+@keyframes zx-hit { 0% { transform: translateY(0); color: #FFFFFF; } 60% { color: #D7D7D7; }
+  100% { transform: translateY(-1.5em); color: #9A9A9A; } }
+@media (prefers-reduced-motion: reduce) { .zx-hit { animation: none; display: none; } }
 .zx-foe-marks { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; color: var(--zx-dim); }
 .zx-foe.acting .zx-gauge-name, .zx-foe-turn { color: var(--zx-bright); }
 .zx-foe.down .zx-gauge-name, .zx-foe.down .zx-gauge-value, .zx-foe.down .zx-gauge-bar { color: var(--zx-dim); }
@@ -84,6 +104,10 @@
   font: inherit; line-height: 1.25; text-align: left; text-decoration: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent; outline: none; box-sizing: border-box; position: relative; }
 .row-mark.zx-bar { display: block; width: 1ch; height: 1.25em; background: var(--zx-paper); }
+/* A row with its figure (a calling's, OR-3055): the figure two cells square between its bar and its words, its two
+   colours the row's ink and paper (ZxSprite), by whole pixels. */
+.zx-row.figured { grid-template-columns: 1ch 2ch minmax(0, 1fr) auto; align-items: center; }
+.zx-figure { display: block; width: 2ch; height: 2em; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-words { min-width: 0; overflow-wrap: anywhere; }
 .zx-aside { display: block; color: var(--zx-dim); overflow-wrap: anywhere; }
 .zx-price { white-space: nowrap; color: var(--zx-bright); text-align: right; }
@@ -92,13 +116,20 @@
 /* Lit (the keys or the hand on it): the row in inverse video, as a Spectrum's menus were; nothing moves. Armed: a held
    row read once, its bar's cell outlined. */
 .zx-row.lit, .zx-row:focus-visible { background: var(--zx-ink); color: var(--zx-paper); }
+/* Pressed (OR-3057): a frame in the BRIGHT inverse before it is taken, as a committed row is drawn; nothing moves. */
+.zx-row.pressed, .zx-row.lit.pressed { background: var(--zx-bright); color: var(--zx-paper); }
 .zx-row.lit .zx-aside, .zx-row.lit .zx-price { color: var(--zx-paper); }
 .zx-row.lit .row-mark.zx-bar:not([class*="tone-"]) { background: var(--zx-ink); }
 .zx-row.armed .row-mark.zx-bar { outline: 1px solid var(--zx-bright); }
-/* Held: a line of ink filling under the row from the left, over its time (the engine's Press). */
-.zx-row[data-press="hold"]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
-  background: var(--zx-bright); }
-.zx-row[data-press="hold"][data-holding]::after { width: 100%; transition: width var(--hold, 650ms) linear; }
+/* Held (the engine's Press; OR-3054): HOLD at its right before it is pressed, in the dim ink (the price's place), and
+   while it is held a band of BRIGHT ink a quarter of a cell high along its foot, filling from the left a cell at a
+   time over the hold's time (whole steps, never a slide or a fade), as mono's fill crosses its row. */
+.zx-hold { white-space: nowrap; color: var(--zx-dim); text-align: right; }
+.zx-row.lit .zx-hold { color: var(--zx-paper); }
+.zx-row[data-press="hold"]::after { content: ''; position: absolute; left: 0; bottom: 0;
+  height: calc(var(--zx-font) / 4); width: 0; background: var(--zx-bright); }
+.zx-row[data-press="hold"][data-holding]::after { width: 100%; transition: width var(--hold, 650ms) steps(20, end); }
+.zx-row.lit[data-press="hold"]::after { background: var(--zx-paper); }
 /* A row's bar: none where it is nothing in particular, else the Spectrum's BRIGHT colour nearest the Atlas's. */
 .row-mark.zx-bar.tone-gold { background: #FFFF00; }
 .row-mark.zx-bar.tone-red { background: #FF0000; }
@@ -168,5 +199,23 @@
   color: var(--zx-dim); white-space: nowrap; overflow: hidden; }
 .zx-boot .zx { width: calc(100% - 32px); height: calc(100% - 32px); font-size: 16px; display: grid;
   grid-template-rows: 1fr auto; place-items: center; padding-bottom: 16px; box-sizing: border-box; }
-.zx-boot .zx-maker { margin: 0; color: var(--zx-bright); letter-spacing: 0; font-size: 32px; }
+.zx-boot .zx-maker { margin: 0; color: var(--zx-bright); letter-spacing: 0; font-size: 32px; min-height: 32px; }
+/* The studio's stab (OR-3056): the indicator a column of whole cells, a band of each tone risen a cell at a time, the
+   diamond's facets at its tip, the name typed under it; then the game's figure. Steady colours, whole steps. */
+.zx-stab { display: grid; justify-items: center; align-content: center; gap: 16px; }
+.zx-stab-upright { display: grid; grid-auto-rows: 32px; width: 32px; }
+.zx-band { display: block; width: 32px; height: 32px; background: #000000; }
+.zx-band.tone-gold { background: #FFFF00; }
+.zx-band.tone-red { background: #FF0000; }
+.zx-band.tone-green { background: #00FF00; }
+.zx-band.tone-blue { background: #00FFFF; }
+.zx-band.tone-violet { background: #FF00FF; }
+.zx-stab-tip { display: grid; grid-template-columns: repeat(4, 32px); height: 32px; font-size: 32px; line-height: 1;
+  font-style: normal; }
+.zx-facet { font-style: normal; text-align: center; color: #000000; }
+.zx-facet.tone-gold { color: #FFFF00; }
+.zx-facet.tone-red { color: #FF0000; }
+.zx-facet.tone-green { color: #00FF00; }
+.zx-facet.tone-blue { color: #00FFFF; }
+.zx-stab-figure { width: 128px; height: 128px; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-boot .zx-rom { margin: 0; color: var(--zx-ink); }
