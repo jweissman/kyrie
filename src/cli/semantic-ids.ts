@@ -22,7 +22,9 @@ export class SemanticIds {
     for (const path of this.modules()) {
       const read = await ExportRoles.module(path), where = path.slice(KyrLint.root.length + 1);
       if ('error' in read) { out.push(`${where} unread: ${read.error}`); continue; }
-      out.push(...(read.semantic ?? []).map(r => `${where} ${r.kind}:${r.name}: ${r.phases.map(p => p.id).join(', ')}`));
+      // A macro's expansion is a trace of how the text was written (MacroUses), not a process a replay names.
+      out.push(...(read.semantic ?? []).filter(r => r.kind !== 'expansion')
+        .map(r => `${where} ${r.kind}:${r.name}: ${r.phases.map(p => p.id).join(', ')}`));
     }
     return out;
   }

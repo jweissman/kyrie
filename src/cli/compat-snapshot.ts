@@ -71,7 +71,9 @@ export class CompatSnapshot {
     for (const id of c.readout.creatures.map(x => x.id).sort()) { people[id] = w.one('at', id) ?? 'nowhere'; }
     const within = Object.fromEntries(c.module.entities.filter(e => e.type === 'place')
       .map(e => [e.id, `within ${e.space?.parent ?? 'nothing'}${e.space?.shelter ? `, ${e.space.shelter}` : ''}`]));
-    const semantic = Object.fromEntries((c.module.semantic ?? []).map(r => [r.id, r.phases.map(p => p.id).join(', ')]));
+    // A macro's expansion is a trace of how the text was written, not what a replay names (see SemanticIds).
+    const semantic = Object.fromEntries((c.module.semantic ?? []).filter(r => r.kind !== 'expansion')
+      .map(r => [r.id, r.phases.map(p => p.id).join(', ')]));
     return { places, within, passages, people, words: CompatSnapshot.words(c), semantic };
   }
   private static words(c: Campaign): Record<string, string> {
