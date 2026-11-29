@@ -1,5 +1,5 @@
 {
-  "about": "What the first town's shrine-keeper says along the path to companionship (data/generation/town/bond.kyrt), in the keeper's own voice: droll where their wit is high, grim where their demeanor is low, plain otherwise (src/world/town-standing.ts). {P} is the keeper, {D} Trader 2, {M} Trader 1; {they}, {them}, {their} and {They} the keeper's pronouns; {aword} the one feature word they are said by, with its article; {town} the town; {called} what its shrine keeps. Each turn within the speech rules: three things or five lines.",
+  "about": "What the first town's shrine-keeper says along the path to companionship (data/generation/town/bond.kyrt), in the keeper's own voice: droll where their wit is high, grim where their demeanor is low, plain otherwise (src/world/town-standing.ts). {P} is the keeper, {D} Trader 2, {M} Trader 1; {they}, {them}, {their} and {They} the keeper's pronouns; {aword} the one feature word they are said by, with its article; {town} the town; {called} what its shrine keeps. The dealer's lines (dealer) are Trader 2's own, in their voice by their own grades, {D} speaking. Each turn within the speech rules: three things or five lines.",
   "voices": {
     "plain": {
       "lacks": "'The thatch lets the rain in, and the lamp has no oil,' says {P}. 'The bell went down under the stones with the keeper before me. It never came up.'",
@@ -51,5 +51,32 @@
     "store": "'Rope and lamp oil sell out soonest,' says {M}. 'I order by what comes back down the hill. Nobody tells me what is up there.'",
     "below": "{M} writes it down on the back of a tally. 'Then I will want more oil, and more rope.'",
     "discount": "'You have been straight with me,' says {M}. 'A coin off anything you buy here.'"
+  },
+  "dealt": "{P} does not look up from the fire. 'I hear the bell is in {D}'s chest. You might have brought it here.'",
+  "dealer": {
+    "plain": {
+      "custom": "'What grows wild up there,' says {D}. 'Woundwort, bark, a good root. And what comes up out of the ground, if it comes here before {M}'s. {M} pays you in rope.'",
+      "lead": "'Nobody has been up to the stones since my father,' says {D}. 'If you go up, come and tell me what is there.'",
+      "told": "{D} hears you out, then chalks it on the post by the door with the rest. 'Steps going down. My father said as much.'",
+      "dwarm": "{D} keeps a stool by the fire for you now, and puts the kettle on when you come in.",
+      "dtrust": "'You bring it to me before {M},' says {D}. 'I don't forget that.'",
+      "dcome": "'I have wanted to see under the stones since my father came down,' says {D}. '{M} will mind the fire and the chest. I'll come.'"
+    },
+    "droll": {
+      "custom": "'Anything green that isn't a cabbage,' says {D}. 'And what comes up out of the ground, if it comes here before {M}'s. {M} pays you in rope.'",
+      "lead": "'Nobody goes up to the stones,' says {D}. 'Nobody but my father, and see how he came down. Go and tell me what is there.'",
+      "told": "{D} chalks it on the post by the door. 'Steps. There's always steps. My father would have liked to be wrong.'",
+      "dwarm": "{D} has the good stool by the fire kept for you now, and nobody else is let sit in it.",
+      "dtrust": "'I'd let you mind the chest,' says {D}. 'I'd count it after, but I'd let you.'",
+      "dcome": "'I'd like to see you come back up,' says {D}. '{M} can mind the fire and the chest. I'll come.'"
+    },
+    "grim": {
+      "custom": "'Roots and bark from the woods,' says {D}. 'And what comes up out of the ground, if it comes here before {M}'s. {M} pays in rope.'",
+      "lead": "'Nobody has been up to the stones since my father,' says {D}. 'Go up, if you must. Then tell me what is there.'",
+      "told": "{D} chalks it on the post by the door without a word. Then: 'Steps. He said so.'",
+      "dwarm": "{D} does not like strangers. You are not one now.",
+      "dtrust": "{D} nods to you once. 'You bring it to me before {M}.'",
+      "dcome": "'The stones took my father's fire,' says {D}. '{M} will mind the fire. I'll come.'"
+    }
   }
 }

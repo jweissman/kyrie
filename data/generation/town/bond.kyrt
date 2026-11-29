@@ -35,7 +35,7 @@
   }
   Observe {c}_paragon_after at {place} when {c}_paragon(party) "{after}".
 // ---- The first town's standing (OR-2520): a path to companionship with its people, written by
-// src/world/town-standing.ts for the reference game's town (the groups shrine, bell, steps, asks and trader).
+// src/world/town-standing.ts for the reference game's town (the groups shrine, bell, steps, asks, trader and dealer).
 // A Kyr template (see src/world/kyr-template.ts), written for the reference game's first town by
 // src/world/town-standing.ts, on the bonds' rules (data/rules/bonds.kyr: standing, what each role esteems). The owner,
 // 29 November: "I wish I could invest in her temple, or build up a social relationship, or that there was at least a
@@ -101,7 +101,8 @@
   // nothing), and they say so when next the company comes to the shrine. It may yet be bought back and given.
   Relation {t}_bell_sold().
   Rule {t}_bell_sold_on when keeps(?buyer, {t}_shrine_bell) and not {t}_bell_sold() { Assert {t}_bell_sold(). If standingWith({t}_priest, party) >= 2, Decrease standingWith({t}_priest, party) by 2. If not standingWith({t}_priest, party) >= 2, Set standingWith({t}_priest, party) to 0. }
-  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} { }
+  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and keeps({t}_merchant, {t}_shrine_bell) and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} { }
+  Rule {t}_sold_dealt heard at {t}_shrine when {t}_bell_sold() and keeps({dealer}, {t}_shrine_bell) and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!dealt} { }
   // Its boon: the bell rung over one of the company before they go below, the god's favour asked for nothing, once a
   // day as the observance is (devotion's bless, its blessing).
   Action {t}_rung_over(actor: group, recipient: member, site: place) "Ask {{t}_priest} to ring the bell over {recipient}" {
@@ -121,9 +122,10 @@
     Says {!come}.
     On discuss { Assert willing({t}_priest, actor). Set hire({t}_priest) to 0. }
   }
-  // Who minds the shrine while its keeper is away: Trader 2, who keeps its fire.
-  Rule {t}_minded when travelsWith({t}_priest, party) and not tendsFor({dealer}, {t}_shrine) { Assert tendsFor({dealer}, {t}_shrine). }
-  Rule {t}_unminded when tendsFor({dealer}, {t}_shrine) and not travelsWith({t}_priest, party) { Retract tendsFor({dealer}, {t}_shrine). }
+  // Who minds the shrine while its keeper is away: Trader 2, who keeps its fire, unless Trader 2 is away with the company
+  // too.
+  Rule {t}_minded when travelsWith({t}_priest, party) and not travelsWith({dealer}, party) and not tendsFor({dealer}, {t}_shrine) { Assert tendsFor({dealer}, {t}_shrine). }
+  Rule {t}_unminded when tendsFor({dealer}, {t}_shrine) and (not travelsWith({t}_priest, party) or travelsWith({dealer}, party)) { Retract tendsFor({dealer}, {t}_shrine). }
   Observe {t}_minding at {t}_shrine as fixture when tendsFor({dealer}, {t}_shrine) "{{dealer}} comes by to keep the fire while {{t}_priest} is away.".
 // What the keeper asks of the company unasked, once they know its face: their nature's question, and two answers.
 --- asks
@@ -149,3 +151,46 @@
     On discuss { Assert {t}_store_told(actor). Increase standingWith({t}_merchant, actor) by 1. If esteemed({t}_merchant, deed_honesty), Increase standingWith({t}_merchant, actor) by 1. }
   }
   Rule {t}_store_thanks heard at {t}_shop when standingWith({t}_merchant, party) >= 2 once says {!discount} { Assert grateful({t}_merchant, party). }
+// Trader 2's path to companionship (OR-2521; the owner's play of 29 November: "I wanted to ally/partner with Orym … or
+// that there was at least a path to companionship"): the one who deals in what the woods give and hears what is seen in
+// them values what a dealer in the woods' goods would, each raising their standing by what it is worth to anyone and by
+// one more where their drawn role esteems the deed (bonds.kyr): what fetches a price there asked once they have said
+// what the matter is (a question asked well); the first of what grows wild sold to them, and a third (something to eat
+// or burn, brought), hung over their fire as anyone in the house sees; a find out of the ground sold to them rather
+// than to Trader 1 (worth two to a dealer, whatever their role), on top in the chest under the bench; and the lead they
+// give once they know the company's face, the old stones, gone up to and told back (an errand carried out), chalked on
+// the post by the door for whoever comes in. At six they can be asked along, by the recruit the inn's traveller is
+// hired by, and say who keeps the house meanwhile: Trader 1, from the store. {dthey} Trader 2's pronoun; {!x} a line of
+// their voice (standing.json's dealer).
+--- dealer
+  Relation {t}_custom_asked(group). Relation {t}_led(group). Relation {t}_stones_told(group). Relation {t}_board_stones().
+  Topic {t}_custom with {dealer} "Ask {{dealer}} what fetches a price here" when toldMatter({dealer}, actor) and not {t}_custom_asked(actor) once {
+    Says {!custom}.
+    On discuss { Assert {t}_custom_asked(actor). Increase standingWith({dealer}, actor) by 1. If esteemed({dealer}, deed_question), Increase standingWith({dealer}, actor) by 1. }
+  }
+  // What grows wild, sold to them (what they pay for by name: belongings' sell, the ware theirs and realized), the
+  // first and the third, hung over their fire.
+  Rule {t}_goods when count(keeps({dealer}, ?w) and realized(?w) and itemKind(?w, ?f) and pays({dealer}, ?f) >= 1) >= 1 once { Increase standingWith({dealer}, party) by 1. If esteemed({dealer}, deed_provision), Increase standingWith({dealer}, party) by 1. }
+  Rule {t}_goods_more when count(keeps({dealer}, ?w) and realized(?w) and itemKind(?w, ?f) and pays({dealer}, ?f) >= 1) >= 3 once { Increase standingWith({dealer}, party) by 1. }
+  Observe {t}_racks at {t}_taproom as fixture when count(keeps({dealer}, ?w) and realized(?w) and itemKind(?w, ?f) and pays({dealer}, ?f) >= 1) >= 1 "Among the old bunches over the fire hang fresh ones, of your gathering.".
+  // A find out of the ground, sold to them rather than elsewhere (sell_valuable): on top in the chest.
+  Rule {t}_find when count(keeps({dealer}, ?w) and realized(?w) and itemKind(?w, ?f) and valuable(?f)) >= 1 once { Increase standingWith({dealer}, party) by 2. }
+  Observe {t}_chest at {t}_taproom as fixture when count(keeps({dealer}, ?w) and realized(?w) and itemKind(?w, ?f) and valuable(?f)) >= 1 "The iron-bound chest under the bench stands open a hand's breadth. What you brought up out of the ground lies on top.".
+  // The lead, given once they know the company's face, as it next comes in: nobody has been up to the old stones. Gone
+  // up to, and told.
+  Rule {t}_lead heard at {t}_taproom when knowsYou({dealer}, party) and at(party, {t}_taproom) and at({dealer}, {t}_taproom) and not addressed({dealer}, party) and not {t}_led(party) says {!lead} { Assert {t}_led(party). }
+  Topic {t}_stones_back with {dealer} "Tell {{dealer}} what is up at the old stones" when {t}_led(actor) and been(actor, {t}_wood_stones) and not {t}_stones_told(actor) once {
+    Says {!told}.
+    On discuss { Assert {t}_stones_told(actor). Assert {t}_board_stones(). Increase standingWith({dealer}, actor) by 1. If esteemed({dealer}, deed_errand), Increase standingWith({dealer}, actor) by 1. }
+  }
+  Observe {t}_board at {t}_taproom as fixture when {t}_board_stones() "Chalked on the post by the door, where what is seen in the woods is put up: the old stones, and steps going down between them.".
+  // Their steps, said as they come, and the end of the path: asked along at six, Trader 1 keeping the house.
+  Rule {t}_dealer_warm heard at {t}_taproom when warmTo({dealer}, party) once says {!dwarm} { }
+  Rule {t}_dealer_trust heard at {t}_taproom when trustsYou({dealer}, party) once says {!dtrust} { }
+  Topic {t}_dealer_along with {dealer} "Ask {{dealer}} whether {dthey} would come with you" when trustsYou({dealer}, actor) and not willing({dealer}, actor) and not travelsWith({dealer}, actor) once {
+    Says {!dcome}.
+    On discuss { Assert willing({dealer}, actor). Set hire({dealer}) to 0. }
+  }
+  Rule {t}_house_kept when travelsWith({dealer}, party) and not tendsFor({t}_merchant, {t}_taproom) { Assert tendsFor({t}_merchant, {t}_taproom). }
+  Rule {t}_house_unkept when tendsFor({t}_merchant, {t}_taproom) and not travelsWith({dealer}, party) { Retract tendsFor({t}_merchant, {t}_taproom). }
+  Observe {t}_house_minded at {t}_taproom as fixture when tendsFor({t}_merchant, {t}_taproom) "{{t}_merchant} comes over from the store to keep the fire and the chest while {{dealer}} is away.".

@@ -185,9 +185,12 @@ export class ReferenceSettlement {
     const local = own.stock.filter(([w]) => !have.has(w) && !this.provisions.some(([p]) => p === w));
     const buys = [...new Map([...own.buys, ...Herbals.buys()]).entries()]
       .map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ');
+    // A ranger, where their people may be one: one the company may come to ask along (TownStanding's dealer, OR-2521).
+    const people = s.people?.innkeeper ?? s.folk ?? region.ancestry;
+    const calling = RegionRecruits.allows(people, 'ranger') ? ' Calling ranger.' : '';
     return `  Person ${t}_innkeeper ${q(s.innkeeper)} at ${t}_taproom { Role "${own.role} at ${s.name}, who trades in what`
       + ` the woods give and hears what is seen in them". ${SettlementWriter.of(s, 'innkeeper', region)}`
-      + ` Profession herbalist. Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''} }\n`
+      + ` Profession herbalist.${calling} Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''} }\n`
       + `  Initially Assert buysValuables(${t}_innkeeper). Initially Set purse(${t}_innkeeper) to 200.`
       + ` Initially Set quantity(${t}_innkeeper, gold) to 200.${RegionShops.dealsIn(`${t}_innkeeper`, 'remedies')}`
       + `${RegionShops.dealsIn(`${t}_innkeeper`, 'rare')}`;
