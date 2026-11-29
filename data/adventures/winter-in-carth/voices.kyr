@@ -5,30 +5,25 @@ Module gaunt "A Winter in Carth" {
   // is their calling, and print their name. Said once for the company, by whoever it has of the calling.
 
   // ── Act II, Carth: the cleric at the byre ─────────────────────────────────────────────────────────────────────────
-  Rule voice_byre at carth_byre when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, carth_byre) and not ralphLaid(carth_vigil) once
-    says "{?m} stands over the hurdle and looks, for a long time, at the dead man's hands. 'Folded two ways,' {?m} says, very low, 'and slept with, and folded again. Somebody has been keeping him from going.' A pause. 'A man who is kept is not at peace. He is waiting. I have seen what that does to the one who keeps him.' {?m} does not look at the old woman on the stool. 'I could say the words. It would be a kindness to somebody. I do not know which of them it would be a kindness to.'" {
-  }
+  Use voice(carth_byre, calling_cleric, also: not ralphLaid(carth_vigil),
+    "{?m} stands over the hurdle and looks, for a long time, at the dead man's hands. 'Folded two ways,' {?m} says, very low, 'and slept with, and folded again. Somebody has been keeping him from going.' A pause. 'A man who is kept is not at peace. He is waiting. I have seen what that does to the one who keeps him.' {?m} does not look at the old woman on the stool. 'I could say the words. It would be a kindness to somebody. I do not know which of them it would be a kindness to.'") as voice_byre.
 
   // ── Act III, the Bishop's Wood: the ranger ────────────────────────────────────────────────────────────────────────
-  Rule voice_deadfall at deadfall when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, deadfall) once
-    says "{?m} goes along the edge of the clearing with a hand out, not touching. 'All in the same prints,' {?m} says. 'Five of them, and not one has put a foot down on its own.' {?m} straightens. 'They have a road, in a wood where no wolf has been given one. I should be out of here by four.'" {
-  }
+  Use voice(deadfall, calling_ranger,
+    "{?m} goes along the edge of the clearing with a hand out, not touching. 'All in the same prints,' {?m} says. 'Five of them, and not one has put a foot down on its own.' {?m} straightens. 'They have a road, in a wood where no wolf has been given one. I should be out of here by four.'") as voice_deadfall.
 
   // ── Act III, the Row: the thief in Heb's cellar ───────────────────────────────────────────────────────────────────
-  Rule voice_heb at heb_cellar when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, heb_cellar) once
-    says "{?m} takes a tally from the nearest bundle and tilts it to the lamp. 'Cut yesterday, smoked, rubbed with ash and mutton fat,' {?m} says. 'Whoever sold you one of these knew the Assessor looks at the ends and not at the notches.' A shrug. 'It's good work. It would be better if it were not the same work for the Fabric's accounts.'" {
-  }
+  Use voice(heb_cellar, calling_thief,
+    "{?m} takes a tally from the nearest bundle and tilts it to the lamp. 'Cut yesterday, smoked, rubbed with ash and mutton fat,' {?m} says. 'Whoever sold you one of these knew the Assessor looks at the ends and not at the notches.' A shrug. 'It's good work. It would be better if it were not the same work for the Fabric's accounts.'") as voice_heb.
 
   // ── Act IV, the Minster: the mage and the plinth ──────────────────────────────────────────────────────────────────
   Discovery plinth_lines "Five lines were dressed off the plinth of Saint Oswy's shrine by a different hand than cut the three that remain, perhaps a hundred years after them; the stone has not forgotten the depth of the letters.".
-  Rule voice_plinth at minster_nave when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, minster_nave) and not ashDay() once
-    says "{?m} runs two fingers across the dressed-back place on Oswy's plinth with the grain of the chisel. 'Five lines,' {?m} says. 'Not three. A stone remembers the depth of a letter the way a bruise remembers a hand.' The fingers come away. 'This was done later than the cutting by a hundred years, and by someone who was careful. It was not defaced. It was edited.'" teaches plinth_lines {
-  }
+  Use voice(minster_nave, calling_mage, also: not ashDay(), lesson: plinth_lines,
+    "{?m} runs two fingers across the dressed-back place on Oswy's plinth with the grain of the chisel. 'Five lines,' {?m} says. 'Not three. A stone remembers the depth of a letter the way a bruise remembers a hand.' The fingers come away. 'This was done later than the cutting by a hundred years, and by someone who was careful. It was not defaced. It was edited.'") as voice_plinth.
 
   // ── Act IV, Fastens' Eve: the bard and the missing verse ──────────────────────────────────────────────────────────
-  Rule voice_lamb at fat_lamb when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, fat_lamb) and licence() once
-    says "{?m} sits with a cup untouched and an ear turned to the fiddle and the drum. 'Listen to the fiddler,' {?m} says. 'Eight bars into every tune he takes a breath, and the drum takes it with him, and not one of these people has noticed that all four tunes stopped at the same place.' {?m} taps the table at the gap, once, and the man across the table taps it too, looking puzzled. 'Somebody asked the whole city to stop singing the same eight bars. It did, and then it forgot it had been asked.'" {
-  }
+  Use voice(fat_lamb, calling_bard, also: licence(),
+    "{?m} sits with a cup untouched and an ear turned to the fiddle and the drum. 'Listen to the fiddler,' {?m} says. 'Eight bars into every tune he takes a breath, and the drum takes it with him, and not one of these people has noticed that all four tunes stopped at the same place.' {?m} taps the table at the gap, once, and the man across the table taps it too, looking puzzled. 'Somebody asked the whole city to stop singing the same eight bars. It did, and then it forgot it had been asked.'") as voice_lamb.
 
   // ── The first leaf of the Register: the calling-unique reading ────────────────────────────────────────────────────
   // The Register's first book opens with a line every clerk in the Penitentiary can read. Under it, the original goes on

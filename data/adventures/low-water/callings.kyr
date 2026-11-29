@@ -4,22 +4,14 @@ Module lowwater "Low Water" {
   // ── The company's ear ───────────────────────────────────────────────────────────────────────────────────────────
   // Said once, by whoever the company has of the calling. A company without the calling does not hear it.
   Relation heardBailiffs(group). Relation heardNave(group). Relation heardWardWell(group). Relation heardMoot(group).
-  Rule voice_bailiffs at quill_outer when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, quill_outer) and not heardBailiffs(party)
-    says "{?m} does not look at the bailiffs, which is how {?m} counts them. 'Six by the door, two on the stair, none who would use it on a customer,' {?m} says. 'They are here for the books. A man who guards ledgers with that many staves has a great deal in them he would sooner not have counted.'" {
-    Assert heardBailiffs(party).
-  }
-  Rule voice_nave at nave when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, nave) and not heardNave(party)
-    says "{?m} stands under the vault and hums, very low, until the nave hums back. 'A fifth short,' {?m} says. 'The room was built for seven voices and it is being sung to by six. You can hear where the missing one would sit, the way you can hear a dropped stitch.'" {
-    Assert heardNave(party).
-  }
-  Rule voice_ward_well at ward_well when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, ward_well) and not heardWardWell(party)
-    says "{?m} looks into the Ward well a while and then at the people queueing with their buckets, and counts neither. 'They are not afraid of the water,' {?m} says. 'They are afraid of being the ones who are seen to take it. That is an older fear, and I have buried a great many people who died of it.'" {
-    Assert heardWardWell(party).
-  }
-  Rule voice_moot at moot_hall when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, moot_hall) and not heardMoot(party)
-    says "{?m} walks the length of the Moot Hall and back without speaking, and stops at the dais. 'Three chairs face the room,' {?m} says, 'and the room's chairs face them, and nothing in between but floor. Nobody has ever been persuaded in a hall like this. They are arranged to be convicted.'" {
-    Assert heardMoot(party).
-  }
+  Use voice_kept(quill_outer, calling_warrior, heardBailiffs,
+    "{?m} does not look at the bailiffs, which is how {?m} counts them. 'Six by the door, two on the stair, none who would use it on a customer,' {?m} says. 'They are here for the books. A man who guards ledgers with that many staves has a great deal in them he would sooner not have counted.'") as voice_bailiffs.
+  Use voice_kept(nave, calling_bard, heardNave,
+    "{?m} stands under the vault and hums, very low, until the nave hums back. 'A fifth short,' {?m} says. 'The room was built for seven voices and it is being sung to by six. You can hear where the missing one would sit, the way you can hear a dropped stitch.'") as voice_nave.
+  Use voice_kept(ward_well, calling_cleric, heardWardWell,
+    "{?m} looks into the Ward well a while and then at the people queueing with their buckets, and counts neither. 'They are not afraid of the water,' {?m} says. 'They are afraid of being the ones who are seen to take it. That is an older fear, and I have buried a great many people who died of it.'") as voice_ward_well.
+  Use voice_kept(moot_hall, calling_bard, heardMoot,
+    "{?m} walks the length of the Moot Hall and back without speaking, and stops at the dais. 'Three chairs face the room,' {?m} says, 'and the room's chairs face them, and nothing in between but floor. Nobody has ever been persuaded in a hall like this. They are arranged to be convicted.'") as voice_moot.
 
   // ── The cleric's way ────────────────────────────────────────────────────────────────────────────────────────────
   // The Reflected can be sung down, which stills them for a night, and the Ear's bell can break them, which takes the

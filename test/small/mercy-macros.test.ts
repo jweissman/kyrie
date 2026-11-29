@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'bun:test';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { MercyMacros, ModuleParser, VocabularyContext, type Module } from '../../src/lang';
+import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 
 // Mercy's macros (OR-2461's second proving case; doc/design/direction-2026-11-29-mercy.md): a shape of World Kyr
 // written once with typed holes, used by name (`Use … as <id>.`), expanded into World's declarations as the module is
 // made, each traced to its use. Proved on a fragment and the kernel's empty vocabulary: a use makes exactly the module
 // its rule written out makes (its names and spans the use's, a record of the expansion beside it), each argument is
-// checked against its hole at the use's line, and a macro's body is checked where it is defined.
+// checked against its hole at the use's line, and a macro's body is checked where it is defined. The fantasy rules'
+// calling voices (data/rules/voices.mercy) are its case in the corpus: 134 of the 155 voices the adventures wrote out,
+// each read the same module as before (the commit's proof), and no voice of their shape is written out again.
 const library = MercyMacros.library(`
 // A test's macros.
 Macro voice(place: place, calling: callingkind, words: string, also: Predicate?, lesson: fact?) {
@@ -95,5 +100,23 @@ describe('a macro of Mercy, used in World', () => {
       'bad.mercy:1: macro a names a hole twice',
       'bad.mercy:2: macro a is defined twice',
     ]);
+  });
+});
+describe('the calling voices, written once', () => {
+  const files: string[] = [];
+  const walk = (dir: string) => { for (const e of readdirSync(dir)) {
+    const p = join(dir, e); if (statSync(p).isDirectory()) { walk(p); } else if (p.endsWith('.kyr')) { files.push(p); } } };
+  walk(join(import.meta.dir, '../../data'));
+  const texts = files.map(f => readFileSync(f, 'utf8'));
+  it('are the fantasy rules\' macros, each checked', () => {
+    expect(CanonVocabulary.macros.names()).toEqual(['voice', 'voice_kept']);
+  });
+  it('are used where the adventures wrote them, and none of their shape is written out again', () => {
+    const uses = texts.join('\n').match(/^\s*Use voice(_kept)?\(/gm) ?? [];
+    // The shape either macro writes: a voice at a place, said once or latched by what it asserts (the codemod's).
+    const shape = new RegExp(String.raw`Rule [\w-]+ at ([\w-]+) when memberOf\(\?m, party\) and hasCalling\(\?m, [\w-]+\)`
+      + String.raw` and awake\(\?m\) and at\(party, \1\) once\s`, 'g');
+    expect(uses.length).toBe(134);
+    expect(texts.flatMap(t => t.match(shape) ?? [])).toEqual([]);
   });
 });

@@ -4,21 +4,14 @@ Module tessary "What Tessary Owes" {
   // ── The thief's ear ─────────────────────────────────────────────────────────────────────────────────────────────
   // Said once for the company, by whoever it has of the calling. A company without a thief walks through all of it.
   Relation heardStrongbox(group). Relation heardQueue(group). Relation heardStilts(group).
-  Rule thief_strongbox at sault_office when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, sault_office) and not heardStrongbox(party)
-    says "{?m} looks once at the strongbox behind the Factor's desk and then not again, which is how a thief looks at a thing. 'Iron outside, oak inside, and a lock a child could shim,' {?m} says, very low. 'She did not buy that to keep anything in it. She bought it to be seen to own something that locks.'" {
-    Assert heardStrongbox(party).
-  }
-  Rule thief_queue at seals_hall when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, seals_hall) and not heardQueue(party)
-    says "{?m} stands at the end of the Office of Seals' queue for the length of one slow breath and is bored beyond bearing. 'Seven hundred people, and not a purse out of place,' {?m} says. 'They are too frightened of the clerks to be robbed. The only living in this hall is for whoever sells the places in the line.'" {
-    Assert heardQueue(party).
-  }
-  Rule thief_stilts at withies when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, withies) and not heardStilts(party)
-    says "{?m} walks the length of one gangway with a hand on the rail, and counts the doors. 'Not one bolt on the outside of any door,' {?m} says. 'Not one in the whole ward. Either they have nothing worth the taking, or everyone here has agreed on a thing they will not tell a stranger.'" {
-    Assert heardStilts(party).
-  }
-  Rule thief_quay at landing when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, landing) once
-    says "{?m} looks at the board of notches by the tunnel mouth, and does not look at the woman with the cutlass at all. 'A tally, in cant,' {?m} says. 'It is not for counting. It says who has paid, and who may come and go, and who is not to be touched. If that were mine, I would want to know it by heart.'" {
-  }
+  Use voice_kept(sault_office, calling_thief, heardStrongbox,
+    "{?m} looks once at the strongbox behind the Factor's desk and then not again, which is how a thief looks at a thing. 'Iron outside, oak inside, and a lock a child could shim,' {?m} says, very low. 'She did not buy that to keep anything in it. She bought it to be seen to own something that locks.'") as thief_strongbox.
+  Use voice_kept(seals_hall, calling_thief, heardQueue,
+    "{?m} stands at the end of the Office of Seals' queue for the length of one slow breath and is bored beyond bearing. 'Seven hundred people, and not a purse out of place,' {?m} says. 'They are too frightened of the clerks to be robbed. The only living in this hall is for whoever sells the places in the line.'") as thief_queue.
+  Use voice_kept(withies, calling_thief, heardStilts,
+    "{?m} walks the length of one gangway with a hand on the rail, and counts the doors. 'Not one bolt on the outside of any door,' {?m} says. 'Not one in the whole ward. Either they have nothing worth the taking, or everyone here has agreed on a thing they will not tell a stranger.'") as thief_stilts.
+  Use voice(landing, calling_thief,
+    "{?m} looks at the board of notches by the tunnel mouth, and does not look at the woman with the cutlass at all. 'A tally, in cant,' {?m} says. 'It is not for counting. It says who has paid, and who may come and go, and who is not to be touched. If that were mine, I would want to know it by heart.'") as thief_quay.
 
   // ── The thief's way on the quay ─────────────────────────────────────────────────────────────────────────────────
   // Bettany Slake will let a company use her quay for five coin, or if it works for the Factor. She has a third rule that

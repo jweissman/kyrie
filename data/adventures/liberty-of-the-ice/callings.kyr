@@ -11,9 +11,8 @@ Module pellam "The Liberty of the Ice" {
   // Any company can be told by the verger that Harker pays for a pound of wax every spring, "for the weight". Only a
   // cleric knows what office that is. It is not a pardon. It is what is lit for a thing that cannot be put back.
   Discovery candle_office "The pound of wax Master Harker burns each spring before the Saint's scales is the office called the Weight, which is lit for a thing that cannot be put back, and which asks for no pardon.".
-  Rule voice_candle at evenhands when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, evenhands) and knows(party, harker_candle) once
-    says "{?m} stands a while before the Saint's scales with a hand flat on the cold beam. 'A pound of wax, a week, every spring after the hiring,' {?m} says. 'I know that office. A fault you confess and are given a weight to carry. This is what you light for a thing you cannot put back. It is called the Weight, because that is what it says: here is a weight I cannot lay down.' The hand comes away. 'He is not asking to be forgiven. He is paying rent.'" teaches candle_office {
-  }
+  Use voice(evenhands, calling_cleric, also: knows(party, harker_candle), lesson: candle_office,
+    "{?m} stands a while before the Saint's scales with a hand flat on the cold beam. 'A pound of wax, a week, every spring after the hiring,' {?m} says. 'I know that office. A fault you confess and are given a weight to carry. This is what you light for a thing you cannot put back. It is called the Weight, because that is what it says: here is a weight I cannot lay down.' The hand comes away. 'He is not asking to be forgiven. He is paying rent.'") as voice_candle.
   Relation harkerWeighed(group).
   Topic harker_weight with harker "Tell Master Harker that you know what a pound of wax before the Saint's scales is for" when knows(actor, candle_office) and not harkerWeighed(harker) once {
     Says "He does not turn his ring. It is the first time you have seen his hands do nothing. 'The verger talks,' says Master Harker, 'because nobody has asked him not to.' He looks, for a moment, not at you but at the brass scales on his own wall. 'Rent,' he says. 'Yes. It would be paid in a different coin if I knew to whom it was owed.' The quarter-inch of his bow is back. 'Do not tell me the price of a thing you cannot refund. I have heard it at every hiring for nineteen years, from the other side of the rope.'".
@@ -21,19 +20,16 @@ Module pellam "The Liberty of the Ice" {
   }
 
   // ── The warrior: the Ring ─────────────────────────────────────────────────────────────────────────────────────────
-  Rule voice_ring at hiring_ring when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, hiring_ring) and hiringOn() once
-    says "{?m} watches Harker go round the rope, and what he passes over. 'The lame girl,' {?m} says, low. 'The clever-looking boy with the spectacles on a string. He wants shoulders, wrists, backs that will not argue.' A long breath. 'I have been picked like that. By a sergeant filling a rank. That is not a man hiring for a farm.'" {
-  }
+  Use voice(hiring_ring, calling_warrior, also: hiringOn(),
+    "{?m} watches Harker go round the rope, and what he passes over. 'The lame girl,' {?m} says, low. 'The clever-looking boy with the spectacles on a string. He wants shoulders, wrists, backs that will not argue.' A long breath. 'I have been picked like that. By a sergeant filling a rank. That is not a man hiring for a farm.'") as voice_ring.
 
   // ── The mage: the Glove ───────────────────────────────────────────────────────────────────────────────────────────
-  Rule voice_glove at freezeland when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, freezeland) and not iceGone() once
-    says "{?m} walks once round the foot of the mast with head back, watching the great leather fingers turn. 'Left glove,' {?m} says. 'And the Reeve has shaken with her right all morning. The sign and the hand do not match. I should like to know which of them is older.'" {
-  }
+  Use voice(freezeland, calling_mage, also: not iceGone(),
+    "{?m} walks once round the foot of the mast with head back, watching the great leather fingers turn. 'Left glove,' {?m} says. 'And the Reeve has shaken with her right all morning. The sign and the hand do not match. I should like to know which of them is older.'") as voice_glove.
 
   // ── The bard: the bench ───────────────────────────────────────────────────────────────────────────────────────────
-  Rule voice_bench at lamb when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, lamb) and not iceGone() once
-    says "{?m} sits with an ear turned to the room for a quarter of an hour, counting on one finger under the table. 'Eleven lies since we sat down,' {?m} says. 'Nine of them end on something small and true, a name or a price, set at the back where you would trip on it. Broom is not listening for the lie. Her eyes are shut for the flinch.'" {
-  }
+  Use voice(lamb, calling_bard, also: not iceGone(),
+    "{?m} sits with an ear turned to the room for a quarter of an hour, counting on one finger under the table. 'Eleven lies since we sat down,' {?m} says. 'Nine of them end on something small and true, a name or a price, set at the back where you would trip on it. Broom is not listening for the lie. Her eyes are shut for the flinch.'") as voice_bench.
 
   // ── The ranger: the road the wolves keep to ───────────────────────────────────────────────────────────────────────
   // Said, and not explained. The Book of Frosts has the wolves in four frosts of seven and nobody has ever written down
@@ -45,10 +41,8 @@ Module pellam "The Liberty of the Ice" {
 
   // ── The thief: the board that is not nailed ───────────────────────────────────────────────────────────────────────
   Discovery hatch_suspected "At the end of the rope-walk house on the bridge one board is worn at the edge by a thumb, and the rope-ends are swept away from it: it is not nailed.".
-  Rule voice_hatch at saffery_shop when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, saffery_shop) and not heardHatch(party)
-    says "{?m} walks the length of the rope-walk heel and toe, eyes down, and stops at the far end by a board that is no different from the rest. 'Boards,' {?m} says, very low, 'are nailed or they aren't. That one has a thumb-worn edge and the hemp swept off it. She has walked backward the length of this room twelve hundred times and never once across it.' {?m} straightens. 'There is a hatch. I could have it up before her wheel has turned twice.'" teaches hatch_suspected {
-    Assert heardHatch(party).
-  }
+  Use voice_kept(saffery_shop, calling_thief, heardHatch, lesson: hatch_suspected,
+    "{?m} walks the length of the rope-walk heel and toe, eyes down, and stops at the far end by a board that is no different from the rest. 'Boards,' {?m} says, very low, 'are nailed or they aren't. That one has a thumb-worn edge and the hemp swept off it. She has walked backward the length of this room twelve hundred times and never once across it.' {?m} straightens. 'There is a hatch. I could have it up before her wheel has turned twice.'") as voice_hatch.
   // The company is offered two doors to the same cellar. The thief's is quick, and it is a door nobody asked about.
   Relation safferyAffronted(group).
   Action thief_lifts_hatch(actor: group, site: place, m: member) "Have {m} lift the loose board at the end of the rope-walk while Widow Saffery's wheel is turning" {

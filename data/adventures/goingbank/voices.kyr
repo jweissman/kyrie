@@ -7,10 +7,8 @@ Module goingbank "The Going Bank" {
   Rule voice_thief at loft when at(party, loft) and memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(sabra, loft) once
     says "{?m} watches the splicing hand and the apron pocket beside it, the way a pocket is watched that is touched every time a question is asked. 'There is a cord in there with forty knots in it,' {?m} says, low. 'She puts a hand on it when you say frost.' Later, when she is at the bench, it is a small thing to lift it, read it by the window, and put it back." teaches cord_known {
   }
-  Rule voice_bard at drum_ridge when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, drum_ridge) once
-    says "{?m} hums a low note, and the stone hums it back, a long breath later, a little flat. 'That is not an echo,' {?m} says. 'An echo is the same note. That is an answer.'" teaches drum_known {
-  }
-  Rule voice_cleric at churchyard when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, churchyard) once
-    says "{?m} walks the rows slowly, reading the lean of the stones. 'The oldest graves are on the Lip side, and the newest at the sea side,' {?m} says. 'The sexton has reset the markers three times. See the old holes. Nobody here has said why, and they have been burying toward the east for three hundred years, as if toward a place that kept moving.'" teaches cairns_known {
-  }
+  Use voice(drum_ridge, calling_bard, lesson: drum_known,
+    "{?m} hums a low note, and the stone hums it back, a long breath later, a little flat. 'That is not an echo,' {?m} says. 'An echo is the same note. That is an answer.'") as voice_bard.
+  Use voice(churchyard, calling_cleric, lesson: cairns_known,
+    "{?m} walks the rows slowly, reading the lean of the stones. 'The oldest graves are on the Lip side, and the newest at the sea side,' {?m} says. 'The sexton has reset the markers three times. See the old holes. Nobody here has said why, and they have been burying toward the east for three hundred years, as if toward a place that kept moving.'") as voice_cleric.
 }

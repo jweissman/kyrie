@@ -4,22 +4,14 @@ Module sennet "The Grand Tour" {
   // ── The bard's ear ──────────────────────────────────────────────────────────────────────────────────────────────
   // Said once for the company, by whoever it has of the calling. A company without a bard has nobody to hear any of it.
   Relation heardQuayCries(group). Relation heardRoll(group). Relation heardDrownedStreet(group). Relation heardBalustrade(group).
-  Rule bard_quay at quay when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, quay) and not heardQuayCries(party)
-    says "{?m} stands at the end of the Quay with eyes shut for the length of three street-cries. 'Eel pie, a penny,' {?m} says at last, to nobody. 'Always the same four notes, down to the last one, and then she drops the last one. Twenty years of it. Somebody taught her the whole tune, and she has kept the part that sells.'" {
-    Assert heardQuayCries(party).
-  }
-  Rule bard_roll at hall_of_doors when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, hall_of_doors) and not heardRoll(party)
-    says "{?m} reads the gilt of the Roll aloud, under the breath, and stops at the entry for 1088. 'DECLARED NOTHING,' {?m} says. 'A clerk wrote that. A clerk who had been told nothing, and did not like it, and found the only verdict he had. Nobody declares nothing. You declare nothing when what you have to say will not go into a column.'" {
-    Assert heardRoll(party).
-  }
-  Rule bard_drowned at drowned_street when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, drowned_street) and not heardDrownedStreet(party)
-    says "{?m} tilts a head toward the water and listens to the shop-signs knock on their chains. 'Four of them in tune,' {?m} says, pleased in spite of the cold. 'Somebody hung the signs by pitch, a long time before there were merfolk to name themselves out of them. I would not have thought a draper cared.'" {
-    Assert heardDrownedStreet(party).
-  }
-  Rule bard_balustrade at balustrade when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, balustrade) and aloft() and not heardBalustrade(party)
-    says "{?m} leans on the rail where the young man went over it, and does not look down. 'No echo,' {?m} says. 'You can shout off any rail in the world and the sea shouts back. Here the cloud eats it.' A pause. 'He would have heard nothing at all on the way down. Not even himself.'" {
-    Assert heardBalustrade(party).
-  }
+  Use voice_kept(quay, calling_bard, heardQuayCries,
+    "{?m} stands at the end of the Quay with eyes shut for the length of three street-cries. 'Eel pie, a penny,' {?m} says at last, to nobody. 'Always the same four notes, down to the last one, and then she drops the last one. Twenty years of it. Somebody taught her the whole tune, and she has kept the part that sells.'") as bard_quay.
+  Use voice_kept(hall_of_doors, calling_bard, heardRoll,
+    "{?m} reads the gilt of the Roll aloud, under the breath, and stops at the entry for 1088. 'DECLARED NOTHING,' {?m} says. 'A clerk wrote that. A clerk who had been told nothing, and did not like it, and found the only verdict he had. Nobody declares nothing. You declare nothing when what you have to say will not go into a column.'") as bard_roll.
+  Use voice_kept(drowned_street, calling_bard, heardDrownedStreet,
+    "{?m} tilts a head toward the water and listens to the shop-signs knock on their chains. 'Four of them in tune,' {?m} says, pleased in spite of the cold. 'Somebody hung the signs by pitch, a long time before there were merfolk to name themselves out of them. I would not have thought a draper cared.'") as bard_drowned.
+  Use voice_kept(balustrade, calling_bard, heardBalustrade, also: aloft(),
+    "{?m} leans on the rail where the young man went over it, and does not look down. 'No echo,' {?m} says. 'You can shout off any rail in the world and the sea shouts back. Here the cloud eats it.' A pause. 'He would have heard nothing at all on the way down. Not even himself.'") as bard_balustrade.
 
   // ── The Quay's song ─────────────────────────────────────────────────────────────────────────────────────────────
   // A tune that old women on the Quay hum over the eels and cut off before the end; they will give the end to someone who
