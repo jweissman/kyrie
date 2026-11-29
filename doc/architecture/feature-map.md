@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 757 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 756 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -116,7 +116,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Conflict
 
-- **Engagements and warnings** · represented · 9 met · 7 wanted · 11 defects
+- **Engagements and warnings** · represented · 9 met · 7 wanted · 10 defects
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -132,7 +132,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 17 met · 15 wanted · 19 defects
+- **Fights that cost** · represented · 18 met · 15 wanted · 19 defects
+  - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
@@ -275,9 +276,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 5 met · 8 wanted · 3 defects
+- **Companions and hirelings** · represented · 7 met · 8 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
+  - ✓ a companion fights with the weapon she carries, never her fists
+  - ✓ her weapon's sale is asked about first, in the runner as on the page
   - ✓ lets the company work for its keep, and then sleep on the house
   - ✓ lets a bard sing for the supper, for coin, once an evening
   - requirement OR-1200 P1: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel…

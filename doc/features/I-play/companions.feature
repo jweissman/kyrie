@@ -29,6 +29,16 @@ Feature: Companions and hirelings
     In: Character › The company drawn by one face
     Test: draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
 
+  Scenario: a companion fights with the weapon she carries, never her fists
+    Spec: test/features/conflict/recruit-arms.pin.test.ts
+    In: Conflict › A recruit's own arms
+    Test: a companion fights with the weapon she carries, never her fists
+
+  Scenario: her weapon's sale is asked about first, in the runner as on the page
+    Spec: test/features/conflict/recruit-arms.pin.test.ts
+    In: Conflict › A recruit's own arms
+    Test: her weapon's sale is asked about first, in the runner as on the page
+
   @OR-1200 @P1 @requirement
   Scenario: Fatigue as the engine's pacing
     Wanted: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel for every

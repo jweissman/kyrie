@@ -220,7 +220,8 @@
         "Conflict › The banshees' fight turns",
         "Conflict › Words before blows",
         "Conflict › Words that could cost a life",
-        "Conflict › Going in unseen"
+        "Conflict › Going in unseen",
+        "Conflict › A bare hand's blow"
        ],
        "default": true
       },
@@ -385,7 +386,8 @@
        "pins": [
         "at the inn",
         "Character › The company drawn by one face",
-        "Character › A bond with the keeper"
+        "Character › A bond with the keeper",
+        "Conflict › A recruit's own arms"
        ],
        "words": [
         "companion",
