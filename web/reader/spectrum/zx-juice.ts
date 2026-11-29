@@ -23,7 +23,7 @@ export class ZxJuice {
       if (!key || !ZxJuice.once(key)) { return; }
       set(true);
       const off = setTimeout(() => set(false), ms);
-      return () => clearTimeout(off);
+      return clearTimeout.bind(globalThis, off);
     }, [key]);
     return on;
   }
@@ -36,7 +36,7 @@ export class ZxJuice {
       let i = 0;
       set(0);
       const tick = setInterval(() => { i++; set(i < n ? i : -1); if (i >= n) { clearInterval(tick); } }, each);
-      return () => clearInterval(tick);
+      return clearInterval.bind(globalThis, tick);
     }, [key]);
     return at;
   }

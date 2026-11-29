@@ -40,7 +40,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 246 → 247: a new game's opening asked by the engine (arch3-1129, OR-2412), on the kernel.
 // 247 → 248: the template words (lang-34), on its horizon.
 // 248 → 249: sight in the dark (axe-1129), on probing.
-// 249 → 251: inert acts' yard on the kernel (test-cheapening, its corpus case moved to CI) and sight in the dark (axe-1129).
+// 249 → 251: inert acts' yard on the kernel (test-cheapening, its corpus case moved to CI) and sight in the dark
+// (axe-1129).
 const kept = { horizon: 251, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
