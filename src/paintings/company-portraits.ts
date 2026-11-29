@@ -102,6 +102,12 @@ export class CompanyPortraits {
   }
   // What they are painted as: their calling (or the nearest painted), where the paintings have it; with none, or a
   // commoner's, the aristocrat if they were born or bred to the court and the commoner if not.
+  // Whether their own people's sheets paint their calling at all, in any presentation (where none does, someone met is
+  // painted by the old masters by their work instead: Sittings).
+  static covers(who: Pick<Sitting, 'classId' | 'backgroundId' | 'raceId'>): boolean {
+    const kind = this.kind(who);
+    return !!kind && this.usable.some(p => p.class === kind && p.ancestry === who.raceId);
+  }
   static kind(who: Pick<Sitting, 'classId' | 'backgroundId'>): string | undefined {
     const resolved = who.classId ? Canon.resolve('classes', who.classId) : 'commoner';
     const calling = this.near[resolved] ?? resolved;

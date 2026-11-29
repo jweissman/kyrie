@@ -124,15 +124,17 @@ export class Sittings {
   // painted in a portrait of their own people, their calling and how they present (CompanyPortraits: an elf
   // innkeeper had been a Dutch burgher, a lizardfolk guide his people's emblem), unless the world names their likeness.
   static readonly masters = new Set(['human']);
-  // Whether someone is painted in a portrait of their own people (see masters).
+  // Whether someone is painted in a portrait of their own people (see masters): where their people's sheets paint
+  // their calling at all; where none does, by the old masters by their work, as one of the folk the masters painted
+  // is, never by their emblem alone.
   private static portrayed(campaign: Campaign, id: string, creatures?: Map<string, Creature>): boolean {
     const member = this.member(campaign, id, creatures);
-    return !!member && !this.masters.has(member.raceId) && !this.own(campaign, id);
+    return !!member && !this.masters.has(member.raceId) && !this.own(campaign, id) && CompanyPortraits.covers(member);
   }
   // The portrait of their own people for one who is not of the folk the old masters painted: of their calling, their
   // station, how the world says they present (else drawn from who they are), one none of their country hangs in
-  // (pcs/<id>: see CompanyPortraits.prefix). Where every one of them is taken, none: they are met by their people's
-  // emblem, as one whose painting is all taken is (two elves of one green had been one face).
+  // (pcs/<id>: see CompanyPortraits.prefix). Where every one of them is taken, none here (two elves of one green had
+  // been one face): they are painted by the old masters by their work instead (see fit).
   private static portrait(campaign: Campaign, id: string, at: { key: string; taken: Set<string>;
     creatures?: Map<string, Creature> }): string | undefined {
     const member = this.member(campaign, id, at.creatures)!, sex = this.asked(campaign, id, at.creatures).sex;
@@ -171,12 +173,16 @@ export class Sittings {
     // A generated country's people are keyed by its world too: by id alone, the first town's innkeeper of every world
     // (region__s1_innkeeper) had been one face, the art-dealer's (CO-03).
     const key = id.startsWith('region__') ? `${campaign.readout.seed}:${id}` : id;
+    const masters = { ...asked, key, taken: at.taken, ...at.held ? { held: at.held } : {},
+      ...sole !== undefined ? { sole } : {} };
+    // Their own people's portrait, else, where every one of them is taken in their country, the old masters' by their
+    // work (an elf innkeeper of a green of elves had been met by her emblem, a talk with no portrait: the world gate's
+    // paintings, 22 of 834 first frames, once portraits-1129 painted every other people by their own sheets).
     if (this.portrayed(campaign, id, at.creatures)) {
       return this.portrait(campaign, id, { key, taken: new Set([...at.taken, ...at.held ?? []]),
-        ...at.creatures ? { creatures: at.creatures } : {} });
+        ...at.creatures ? { creatures: at.creatures } : {} }) ?? Likeness.of(masters);
     }
-    return Likeness.of({ ...asked, key, taken: at.taken, ...at.held ? { held: at.held } : {},
-      ...sole !== undefined ? { sole } : {} });
+    return Likeness.of(masters);
   }
   private static asked(campaign: Campaign, id: string, creatures?: Map<string, Creature>): Asked {
     const w = campaign.world, entities = campaign.module.entities, member = this.member(campaign, id, creatures);
