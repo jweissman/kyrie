@@ -2,6 +2,7 @@ import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Operator } from 'kyr-lang';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Owed } from '../presentation/speech-turns';
+import type { Told as Opened } from '../presentation/prologue';
 
 // What the company is attending to: the step the question is asked from (OR-1451, engine-focus.md §2). The place, or
 // someone talked with (the page of their replies shown, and whether their wares are open). The session's own, never a
@@ -11,8 +12,14 @@ import type { Owed } from '../presentation/speech-turns';
 // owed: what the one who last spoke has yet to say, past their turn (SpeechOwed: asked for by focus:on), at either.
 // armed: the grave act chosen once (OR-2802), by its command, which asks again before it is done (Grave.press): set
 // by focus:arm:<command>, let go by anything else done or turned to.
+// opening: a new game's opening told apart before the first place (OR-2412: the engine's step, not a client's count),
+// its words as the host told them (Prologue.of), the page of it up (each beat, then whoever is met on the road), and
+// whether the meeting has been answered (the page of what came of it); set by the host as it tells it
+// (SessionFocus.open), turned by focus:opening:<page>, left by focus:place. A replay tells no opening: its commands
+// then change nothing.
 export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string }
-  | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed; armed?: string };
+  | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed; armed?: string }
+  | { kind: 'opening'; told: Opened; page: number; answered?: boolean; owed?: Owed; armed?: string };
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
 // what turn the last thing was done in it; its lines, the text the player saw (narration is durable); the commands put
 // in it; heard, the commands that could be said before the last thing said (what is new since stands out); turned, the
@@ -26,7 +33,8 @@ export interface Conversation {
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).
 export type FocusCommand = { kind: 'place' } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
-  | { kind: 'trade'; open: boolean } | { kind: 'on' } | { kind: 'arm'; command: string };
+  | { kind: 'trade'; open: boolean } | { kind: 'on' } | { kind: 'arm'; command: string }
+  | { kind: 'opening'; page: number };
 
 export class Focusing {
   static readonly place: Focus = { kind: 'place' };
@@ -51,6 +59,7 @@ export class Focusing {
     if (kind === 'page' && /^\d+$/.test(arg ?? '')) { return { kind: 'page', page: Number(arg) }; }
     if (kind === 'trade' && (arg === 'on' || arg === 'off')) { return { kind: 'trade', open: arg === 'on' }; }
     if (kind === 'arm' && arg && !this.is(arg)) { return { kind: 'arm', command: arg }; }
+    if (kind === 'opening' && /^\d+$/.test(arg ?? '')) { return { kind: 'opening', page: Number(arg) }; }
     return undefined;
   }
   // Whether an act offered now is someone's: spoken by them, or done with them (bound to them).
@@ -81,6 +90,10 @@ export class Focusing {
     heard?: string[] }):
     { focus: Focus; conversation?: Conversation } {
     const { focus, conversation: was, op, event, campaign } = at, schema = op?.schema;
+    // Whoever is met on the road answered: the opening's page of what came of it (OR-2412), unless it is all over.
+    if (focus.kind === 'opening') {
+      return { focus: campaign.running ? { ...this.unarmed(focus), answered: true } : this.place };
+    }
     const ended = at.moved || at.fought || !campaign.running || schema === 'take_leave';
     if (ended) { return { focus: this.place }; }
     if (schema === 'talk_to') {
@@ -106,6 +119,11 @@ export class Focusing {
     turned: string[] }): { focus: Focus; conversation?: Conversation } {
     const { command: c, campaign } = at, focus = this.unarmed(at.focus);
     if (c.kind === 'place') { return { focus: this.place }; }
+    // The opening's next page (OR-2412); with no opening told (a replay), nothing.
+    if (c.kind === 'opening') {
+      return focus.kind === 'opening' && !focus.answered ? { focus: { ...focus, page: c.page } }
+        : { focus, ...at.conversation ? { conversation: at.conversation } : {} };
+    }
     // A grave act chosen once: armed where the company is attending, nothing else changed.
     if (c.kind === 'arm') {
       return { focus: { ...focus, armed: c.command }, ...at.conversation ? { conversation: at.conversation } : {} };

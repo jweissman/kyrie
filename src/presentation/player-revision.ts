@@ -10,7 +10,7 @@ import { CampaignReading } from './campaign-reading';
 export interface SessionViewState { focus: Focus; conversation?: Conversation }
 // The question the engine is asking the player now: the activity it is of (the place, a talk, a fight, the end) and
 // the focus it is asked from. A client chooses which of the nodes supplied is open, never which of these is asked.
-export interface EngineQuestion { kind: 'place' | 'talk' | 'fight' | 'ended'; focus: Focus }
+export interface EngineQuestion { kind: 'place' | 'talk' | 'opening' | 'fight' | 'ended'; focus: Focus }
 // Whatever holds a campaign's session view (PlaySession's SessionFocus), read where the revision is taken.
 export interface SessionHolder { readonly state: SessionViewState }
 

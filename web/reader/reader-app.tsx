@@ -2,7 +2,7 @@ import { News, type Item } from './news';
 import { MapView } from './map-view';
 import { Component, type ReactNode } from 'react';
 import type { Choice } from '../../src/ui/choice-list';
-import type { Catalog, CompanyView, Entry, Frame, Leaf, Member, Message, Setting } from '../../src/creation/protocol';
+import type { Catalog, CompanyView, Entry, Frame, Member, Message, Setting } from '../../src/creation/protocol';
 import { EngineClient } from './engine-client';
 import { JourneyCourse } from './journey-course';
 import { MenuModel, type Menu, type Travel, type View } from '../../src/frame/menu-model';
@@ -70,10 +70,10 @@ export interface AppState {
   memorial?: import('../../src/memorial').Memorial;
   frame?: Frame; view: View; cursor: number; hovered?: string; member: string;
   // The aim the player follows, chosen in the Notes (see Followed).
-  // Which beat of a new game's opening is shown, while it is, and when it came; and the opening itself, kept while it
-  // is told, past the meeting on the road answered in it (see PrologueStage).
+  // When the page of a new game's opening up came (its page and the opening itself are the engine's question:
+  // OpeningQuestion, OR-2412), so that it is read before it is gone on from (see PrologueStage.next).
   // opened: the opening's beats, when its pages were shown (the first place says neither them nor the first goal again).
-  prologue?: number; beat?: number; told?: Leaf['prologue']; opened?: string[];
+  beat?: number; opened?: string[];
   // Whether the opening's last page said the first goal (else the first place says it).
   goalSaid?: boolean;
   // Whether the company is setting out from the choice of a life: the page says only that, over the country.
@@ -151,8 +151,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // A press taken once, on the screen it was made on (IG-17, IG-18).
     // The screen a press is taken on: the frame, or the phase before one; a page of the opening is a screen of its own
     // (they share one frame).
-    PressGuard.attach(() => this.state.told && this.state.prologue !== undefined ? `opening:${this.state.prologue}`
-      : this.state.frame ?? this.state.phase);
+    PressGuard.attach(() => {
+      const opening = this.state.frame?.question?.focus;
+      return opening?.kind === 'opening' ? `opening:${opening.page}${opening.answered ? ':answered' : ''}`
+        : this.state.frame ?? this.state.phase;
+    });
     // The keys' labels shown to a hand that can press them, on every page (OR-1560).
     KeyLabels.attach();
     ReaderOptions.apply(this.state.options);
@@ -396,7 +399,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         // owner, 5 November: the inn to the smithy had gone by way of the whole country's map).
         // Only a journey stays on the map it was walked on; anything else that crossed comes back as it would have
         // (inside Tessary an act about the Landgate had left the map up: the scratch full run of 20 November).
-        outdoors: Surfaces.has(next.screen, 'the_map') && (walked && journey ? !fromScene && !next.combat
+        // Gone on from the opening, play begins where it left the company (WorldStage.begins).
+        outdoors: frame.question?.opening && !next.question?.opening ? WorldStage.begins(next)
+          : Surfaces.has(next.screen, 'the_map') && (walked && journey ? !fromScene && !next.combat
           : journey && fromScene ? false : ReaderApp.outdoors(frame, next)),
         walking: undefined,
         exploring: keeps ? this.state.exploring : undefined, kept: keeps,

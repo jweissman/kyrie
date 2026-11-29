@@ -18,6 +18,7 @@ import { SpeechOwed } from '../presentation/speech-owed';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
 import type { Books, SheetNode } from './sheet-tree';
+import type { OpeningAsked } from './opening-question';
 import type { MenuMarks, Resting } from './menu-tree';
 import type { WayNode } from './place-ways';
 
@@ -41,6 +42,8 @@ import type { WayNode } from './place-ways';
 export interface Question {
   focus: Focus; talk?: TalkAsked; place?: PlaceAsked; fight?: SheetNode; armed?: Armed; marks?: MenuMarks;
   ways?: WayNode[]; resting?: Resting; books?: Books;
+  // A new game's opening told apart, the page of it up and its rows (OpeningQuestion, OR-2412), while it is.
+  opening?: OpeningAsked;
 }
 export interface Armed { command: string; said: string }
 // A conversation's question: whom, what has passed (its lines), and what can be said now, in the order it is drawn

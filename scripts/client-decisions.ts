@@ -51,6 +51,10 @@ export class ClientDecisions {
     // QuestionMenu.drawn).
     menu: { why: 'the frame\'s menu read, or the page\'s built from the frame, not drawn from the question '
       + '(QuestionMenu.drawn, OR-2803)', at: /\b(frame|next|was|now)\??!?\.menu\b|\bMenuModel\.build\(/g },
+    // OR-2412: which page of a new game's opening is up, counted by a client (AppState.prologue and told), not asked
+    // by the engine (Question.opening: OpeningQuestion).
+    opening: { why: 'the opening\'s page counted by a client, not the engine\'s question (OpeningQuestion, OR-2412)',
+      at: /\b(?:s|state)\.(?:prologue|told)\b|\bprologue\??: /g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};

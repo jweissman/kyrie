@@ -11,6 +11,7 @@ import { Creation } from '../../../web/engine/creation';
 import { TitlePage } from '../../../web/reader/title-page';
 import { LoadingPage } from '../../../web/reader/loading-page';
 import { PrologueStage } from '../../../web/reader/stage/prologue-stage';
+import { OpeningQuestion } from '../../../src/frame/opening-question';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The beginning says how to go on (OR-2104,
@@ -65,10 +66,13 @@ describe('Interface › The beginning says how to go on', () => {
     const told = { title: 'Coming home', beats: ['Why you came.', 'The town comes into sight.'], on: Prologue.onward,
       meeting: { who: 'w', name: 'The wagoner', text: 'A cart is in the ditch.', choices: [
         { label: 'Help him', command: 'help' }, { label: 'Go on by', command: 'pass' }] } };
-    const frame = { screen: { dark: true, objectives: [], place: { id: 'p' } }, leaf: {} };
+    // Each page as the engine asks it (OpeningQuestion, OR-2412): the two beats, the meeting, what came of it.
     for (const at of [0, 1, 2, 3]) {
-      const html = renderToStaticMarkup(createElement(PrologueStage.View, { app: app({ phase: 'play', frame, told, seed: 's0', setting: { terrain: 'forest' },
-        prologue: at }) }));
+      const focus = { kind: 'opening' as const, told, page: Math.min(at, 2), ...at === 3 ? { answered: true } : {} };
+      const frame = { screen: { dark: true, objectives: [], place: { id: 'p' } }, leaf: {},
+        question: { focus, opening: OpeningQuestion.of(focus) } };
+      const html = renderToStaticMarkup(createElement(PrologueStage.View, { app: app({ phase: 'play', frame, seed: 's0',
+        setting: { terrain: 'forest' } }) }));
       expect(rows(html).filter(r => r === 'go-on' || r === 'beat' || r === 'answer').length).toBeGreaterThan(0);
     }
   });

@@ -48,4 +48,7 @@ describe('what a client decides for itself', () => {
   it('no web/ file reads the frame\'s menu or builds the page\'s from the frame, not the question (OR-2803)', () => {
     expect(ClientDecisions.total(now, 'menu')).toBe(0);
   });
+  it('no web/ file counts the opening\'s pages for itself (OR-2412)', () => {
+    expect(ClientDecisions.total(now, 'opening')).toBe(0);
+  });
 });

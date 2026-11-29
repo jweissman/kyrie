@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Prologue, type Told } from '../../src/presentation/prologue';
 import { PrologueStage } from '../../web/reader/stage/prologue-stage';
+import { OpeningQuestion } from '../../src/frame/opening-question';
 
 // The opening's way on is the engine's (the owner's play, 27 November, OR-1682: "There's no interaction on the
 // introduction page, even an 'okay…'"): every page read of it, the last one too, has one row to go on by, in the
@@ -11,9 +12,12 @@ import { PrologueStage } from '../../web/reader/stage/prologue-stage';
 // once what was answered is told.
 const told: Told = { title: 'The brothers\' errand', beats: ['You have the letter inside your coat.',
   'The first person you ask points the way to the priest.'], aim: 'Give the priest the letter.', on: Prologue.onward };
+// The page drawn as the engine asks it (OpeningQuestion, OR-2412): the opening's page up is its question's.
 const drawn = (at: number, pending?: boolean) => renderToStaticMarkup(createElement(PrologueStage.View, { app: {
-  state: { told, prologue: at, seed: 'fresh1', ...pending ? { pending: { said: 'Waiting' } } : {},
-    frame: { screen: { dark: true, objectives: [] }, leaf: {} } },
+  state: { phase: 'play', seed: 'fresh1', ...pending ? { pending: { said: 'Waiting' } } : {},
+    frame: { screen: { dark: true, objectives: [] }, leaf: {},
+      question: { focus: { kind: 'opening', told, page: at }, opening: OpeningQuestion.of({ kind: 'opening', told,
+        page: at }) } } },
   props: { query: new URLSearchParams() } } as never }));
 const rows = (html: string) => [...html.matchAll(/<button[^>]*data-action="([^"]+)"[^>]*>(.*?)<\/button>/g)]
   .map(m => [m[1], m[2]!.replace(/<[^>]+>/g, ''), /disabled/.test(m[0])]);

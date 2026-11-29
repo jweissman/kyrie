@@ -5,6 +5,7 @@ import type { TalkLine } from '../frame/talk-lines';
 import type { Operator } from 'kyr-lang';
 import { Focusing, type Focus, type Conversation } from './focus';
 import type { Owed } from '../presentation/speech-turns';
+import type { Told as Opened } from '../presentation/prologue';
 
 // The session's focus and the conversation under way (OR-1451, engine-focus.md §2 and §3), kept by the session beside
 // its steps: set by its own commands (focus:…) and by the kind of each act of the world. Each client tells it the
@@ -37,6 +38,13 @@ export class SessionFocus {
     const turned = parsed.kind === 'talk' ? this.turned(parsed.with) : [];
     this.now = Focusing.turned({ ...this.now, command: parsed, campaign, turned });
     return undefined;
+  }
+  // A new game's opening told apart, its first page up (OR-2412): the host's, as it tells it; told again (a frame
+  // told twice), the page it is at stays.
+  open(told: Opened): void {
+    const f = this.now.focus;
+    if (f.kind === 'opening' && f.told.title === told.title && f.told.beats.join() === told.beats.join()) { return; }
+    this.now = { focus: { kind: 'opening', told, page: 0 } };
   }
   // The grave act chosen once, or nothing armed (see PlaySession.arm).
   arm(command: string | undefined): void {
