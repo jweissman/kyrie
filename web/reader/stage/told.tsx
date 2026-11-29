@@ -27,12 +27,8 @@ export class Told {
   // In the dark with nothing to see by, said with what a light costs and where it is had: a dark room had not said
   // that a light is cheap, nor where it is sold (the authors' AB-05).
   static readonly unlit = 'It is dark here. You have no light to see by. A torch or a candle is a coin at a chandler\u2019s or a general store.';
-  // The dark is the engine's to say (its own line, or what is heard and felt in it), never the page's: the page's own
-  // "It is dark here." had stood in italic over the undercroft's one sentence heard (OR-2310). The page adds only where
-  // a light is had, to a company the engine says has none to hand (its need, "No light"), and none it can make.
-  static dark(screen: Screen, need: readonly string[] | undefined): string | undefined {
-    return need?.includes('No light') && !Illumination.kindles(screen) ? Told.unlit : undefined;
-  }
+  // A company that can make a light is told only that it is dark: its lighting acts are below (Illumination.kindles).
+  static dark(screen: Screen): string { return Illumination.kindles(screen) ? 'It is dark here.' : Told.unlit; }
   // With the journey (journey: false leaves the way here to the facing page, see Told.Travelled), and who and what is
   // here after the place's first paragraph (M17-05: a town's people had been under the whole telling, a scroll away).
   // Its heading (the chapter, the place's name, where and when) is the stage's own head where the stage draws one
@@ -62,7 +58,7 @@ export class Told {
     return <>
       {headed && <Told.Heading frame={frame} app={app} />}
       {recap && (recap.aim || recap.last) && <Told.Recap recap={recap} />}
-      {screen.dark && Told.dark(screen, leaf.glance?.need) && <p className="dark-note">{Told.dark(screen, leaf.glance?.need)}</p>}
+      {screen.dark && !Told.says(leaf, /\bdark\b/i) && <p className="dark-note">{Told.dark(screen)}</p>}
       {s.pending && !whole && <Told.Working pending={{ ...s.pending, stage: s.stage }} />}
       {journey && <Told.Travelled app={app} />}
       {!s.pending && (stayed || struck) && <Told.Happened exchange={told!} said={stayed} ready={Moments.ready(screen)}
@@ -115,6 +111,10 @@ export class Told {
           `${recap.last.said}${/[.!?]$/.test(recap.last.said) ? '' : '.'} ${recap.last.told}`.trim())}</p>}
       </div>
     );
+  }
+  // Whether the page already says it (the dark, in the place's own words), so it is not said twice.
+  static says(leaf: Frame['leaf'], pattern: RegExp): boolean {
+    return [...leaf.situation, ...leaf.exchange?.lines.map(l => l.text) ?? []].some(t => pattern.test(t));
   }
   // A paragraph's first sentence: the place, recalled while something is done in it.
   static first(text: string): string {

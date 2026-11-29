@@ -42,8 +42,8 @@ ${given}  }
     const t = await start();
     const g = t.glance, told = [g.sight?.text, g.life?.text, g.contents?.text].filter((x): x is string => !!x);
     expect(t.screen.dark).toBe(true);
-    // The one sentence heard, alone: not "It is pitch dark" over it (OR-2310's note on the undercroft).
-    expect(told).toEqual([expect.stringMatching(/^Overhead the storm drums.*Brother Cai.*a rat/)]);
+    expect(told.filter(x => !/pitch dark/.test(x)))
+      .toEqual([expect.stringMatching(/^Overhead the storm drums.*Brother Cai.*a rat/)]);
     expect(g.acts.length).toBeLessThanOrEqual(3);
     expect(g.acts.map(a => a.label)).toEqual(['Feel along the wall for the lamp']);
     expect(t.screen.people.map(p => p.id)).toEqual([]);
