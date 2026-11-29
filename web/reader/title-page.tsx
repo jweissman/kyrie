@@ -10,10 +10,9 @@ import { BeginMenu } from './begin-menu';
 import { PressGuard } from './press-guard';
 import { OpeningPages, type PageRow } from '../../src/creation/opening-pages';
 import { Embers } from './embers';
+import { PageActs } from './page-acts';
 
 type Beat = 'ident' | 'dark' | 'reveal' | 'ready';
-// A way in, by what it is: the sky behind the title answers the one the hand or the keys are on.
-type Way = 'continue' | 'begin' | 'options' | 'quit';
 
 // The title, the first page of the game's own language (the owner, 14 November, TO-01..03: "a quiet, extremely
 // legible foreground over a deeper, more complex, subtly moving background"; the moving double box about the choices
@@ -32,9 +31,9 @@ export class TitlePage {
     const s = app.state, query = app.props.query;
     const named = Identity.named(query), [beat, skip] = TitlePage.useBeat(query.has('ident') || query.has('studio'));
     // The title is the engine's page (OpeningPages.title, OR-382): its rows, its heading and its backdrop.
-    const page = OpeningPages.title(app.opening.kept()), first = page.chosen as Way, [active, activate] = useState<Way>(first);
+    const page = OpeningPages.title(app.opening.kept()), first = page.chosen, [active, activate] = useState(first);
     // The way the hand or the keys are on, marked at once by the reticule, the one sign of focus; the sky is still.
-    const item = (way: Way) => ({ 'data-nav': true, onMouseEnter: () => activate(way), onFocus: () => activate(way),
+    const item = (way: string) => ({ 'data-nav': true, onMouseEnter: () => activate(way), onFocus: () => activate(way),
       'data-considered': active === way || undefined, 'aria-current': active === way || undefined, 'data-way': way });
     // The keys are on Play as soon as it is offered, not one Tab away: Enter on it plays (M22: Enter on the lit row
     // had done nothing). And again on coming back from how a new game begins (Escape).
@@ -62,16 +61,14 @@ export class TitlePage {
       over={<>{beat === 'ident' && <TitlePage.Skip skip={skip} />}
         <Toast.View app={app} /></>} />;
   }
-  // A row of the title's page as the engine gives it: the ways in, Options and Quit; what each does said to a pointer
-  // and a reader only, never a line of its own.
-  static row(app: ReaderApp, row: PageRow, item: (way: Way) => Record<string, unknown>) {
-    const way = row.id as Way, own = { ...item(way), ...row.said ? { 'aria-label': row.said } : {} };
-    const go = way === 'options' ? TitlePage.options.bind(null, app) : way === 'quit' ? app.opening.quit
-      : app.opening.way.bind(null, way);
+  // A row of the title's page as the engine gives it: the ways in, Options and Quit, each sending its act (PageActs);
+  // what each does said to a pointer and a reader only, never a line of its own.
+  static row(app: ReaderApp, row: PageRow, item: (way: string) => Record<string, unknown>) {
+    const own = { ...item(row.id), ...row.said ? { 'aria-label': row.said } : {} };
     return <ChoiceRow.Button className="way-in" data={{ action: row.id }} label={row.label}
-      plain={row.every ? 'every' : 'neutral'} own={{ ...PressGuard.once(go), ...own }} />;
+      plain={row.every ? 'every' : 'neutral'} own={{ ...PressGuard.once(PageActs.take(app, row)), ...own }} />;
   }
-  static focus(way: Way) {
+  static focus(way: string) {
     if (!document.activeElement || document.activeElement === document.body) {
       document.querySelector<HTMLElement>(`[data-way="${way}"]`)?.focus({ preventScroll: true });
     }
@@ -174,7 +171,6 @@ export class TitlePage {
     try { seen = sessionStorage.getItem('kyrie.ident') === '1'; sessionStorage.setItem('kyrie.ident', '1'); } catch { /* no storage */ }
     return OpeningPages.stabbed({ starting, seen, asked, still, automation }) ? 'ident' : 'reveal';
   }
-  private static options(app: ReaderApp) { app.setState({ phase: 'options' }); }
   static load(app: ReaderApp, e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (file) { void file.text().then(text => app.opening.resume(text)); }

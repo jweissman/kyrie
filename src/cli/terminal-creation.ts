@@ -8,7 +8,7 @@ import { TerminalInput, type Asking, type Picking } from './terminal-input';
 import type { Menu, Row } from './terminal-picker';
 import { FirstChoice, type FirstStep, type Where } from '../creation/first-choice';
 import { FreshSeeds } from '../world/fresh-seeds';
-import type { EnginePage } from '../creation/opening-pages';
+import { OpeningPages, type EnginePage, type PageRow } from '../creation/opening-pages';
 
 // A step as it is asked: creation's (CreationFlow), or how the game begins (FirstChoice).
 type Asked = Pick<CreationStep, 'ask' | 'cards' | 'chosen' | 'drawn' | 'all' | 'many' | 'picked' | 'place'>;
@@ -31,17 +31,20 @@ export class TerminalCreation {
     const where: Where = kept ? { kept } : {};
     const seed = named ?? FreshSeeds.seed(FirstChoice.seed);
     await host.handle({ kind: 'ahead', seed });
+    // The card taken is the engine's row of New Game, and what it does that row's act (PageAct, OR-2410).
     const id = (await this.card(await host.handle({ kind: 'beginning', ...where }) as FirstStep)).id;
-    if (id === 'back') { return undefined; }
-    if (id === 'build') { await this.choose(host, seed); return { rolled: false }; }
+    const act = OpeningPages.begin(where).rows.find(r => r.id === id)?.act;
+    if (act?.kind !== 'begin') { return undefined; }
+    if (act.how === 'build') { await this.choose(host, seed); return { rolled: false }; }
     await host.handle({ kind: 'world', seed });
     return { rolled: true };
   }
   // A page of the engine's (OpeningPages, OR-382), its rows asked as numbered lines, as the page draws them: the
   // title's Continue, New Game, Options and Quit.
-  async row(page: EnginePage): Promise<string> {
-    return (await this.card({ ask: page.ask, chosen: page.chosen, all: true,
+  async row(page: EnginePage): Promise<PageRow> {
+    const id = (await this.card({ ask: page.ask, chosen: page.chosen, all: true,
       cards: page.rows.map(r => ({ id: r.id, name: r.label })) })).id;
+    return page.rows.find(r => r.id === id)!;
   }
   async choose(host: EngineHost, seed: string): Promise<{ state: CreationState; setting: Setting }> {
     const setting = await host.handle({ kind: 'world', seed }) as Setting;

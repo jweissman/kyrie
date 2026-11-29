@@ -11,6 +11,7 @@ import { Stage } from './stage';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { PageFrame } from '../page-frame';
+import { PageActs } from '../page-acts';
 import { Folio } from '../../../src/handbook/folio';
 
 // What is read rather than lived: notes, the story so far, what the company carries, the company itself, the map.
@@ -51,11 +52,7 @@ export class BookStage {
   // character", its text grey on a blurred picture, and it did not use the menu): who they were (the name made at
   // creation, their people and calling, how far they had come), how it ended in plain bright words, what they did
   // there, who fell with them, and the two things that can be done, as the menu's own rows.
-  // The engine's page of it (EndingPage, OR-2416), as the Spectrum draws it too.
-  // What a row of the end does, by its id (OR-2410: a page's row before play carries no act of its own yet).
-  static ended(app: ReaderApp, id: string): () => void {
-    return id === EndingPage.again ? app.opening.again : app.opening.title;
-  }
+  // The engine's page of it (EndingPage, OR-2416), as the Spectrum draws it too, each row sending its act (PageActs).
   static Ending({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, ending = EndingPage.of(frame), did = ending.did;
     return (
@@ -77,7 +74,7 @@ export class BookStage {
           {ending.fellows && <p className="ending-fellows">{Typography.curl(ending.fellows)}</p>}
           <ol {...PageFrame.slot('menu')} className="led ending-menu" aria-label="What can be done now">
             {ending.rows.map(r => <li key={r.id}><ChoiceRow.Button className="led-act" data={{ action: r.id }}
-              onClick={BookStage.ended(app, r.id)} plain="neutral" label={r.label} /></li>)}
+              onClick={PageActs.take(app, r)} plain="neutral" label={r.label} /></li>)}
           </ol>
         </div>
       </div>

@@ -27,6 +27,12 @@ export class ClientDecisions {
       at: /Choose it again|\bGrave\.asked\(/g },
     // OR-2750: how deep, said in a client's own words beside the engine's (Depth.said).
     depth: { why: 'how deep said in a client\'s own words (Depth.said, OR-2750)', at: /'levels?'\s*:\s*'levels?'|levels? down`/g },
+    // OR-2410: what a row before play does (the title's, New Game's, Options', the end of a life's) mapped from its id
+    // by a client, not sent as the engine's act (PageRow.act, PageActs).
+    'page-rows': { why: 'a row before play done by a client from its id, not its act (PageRow.act, OR-2410)',
+      at: new RegExp([/\bid\s*===\s*'(options|quit|back|title|load-file|continue|begin|build|set-out-now)'/.source,
+        /\bas (Way|Paused|Beginning)\b/.source, /\bEndingPage\.(again|title)\b/.source, /\brow\.setting\b/.source]
+        .join('|'), 'g') },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};
