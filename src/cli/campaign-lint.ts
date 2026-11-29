@@ -209,10 +209,11 @@ export class CampaignLint {
       return;
     }
     if (!node || typeof node !== 'object') { return; }
-    const n = node as { kind?: string; name?: string; call?: { name: string }; value?: unknown };
+    const n = node as { kind?: string; name?: string; call?: { name: string }; value?: unknown; when?: unknown };
     if (n.kind && ['assert', 'retract', 'set', 'increase', 'decrease'].includes(n.kind) && n.call) {
       written.add(n.call.name);
-      if (n.value) { this.walk(n.value, read, written); }
+      // What it is made of and, for a guarded change (`If e3Cracked(rierdan), …`), what its guard reads.
+      for (const v of [n.value, n.when]) { if (v) { this.walk(v, read, written); } }
       return;
     }
     if (n.kind === 'call' && n.name) { read.add(n.name); }
