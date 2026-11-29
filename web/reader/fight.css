@@ -353,27 +353,6 @@
   .fight .fighter .chance { display: none; }
 }
 
-/* Portraits (the engine's hint, CombatScreen.stage; the owner, 26 November, the combat experiment's layout): every foe
-   has a likeness, and the foes take most of the stage's left side, large, each its likeness over its card's words;
-   the company and what has just passed beside them. On a narrow screen the cards stand as they do. */
-@media (min-width: 900px) and (orientation: landscape) {
-  .fight.portraits > .slot > .sides { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    grid-template-areas: "foes ours" "foes beat"; grid-template-rows: auto 1fr; }
-  .fight.portraits .side.foes { grid-area: foes; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-    align-content: start; }
-  .fight.portraits .side.foes::before { grid-column: 1 / -1; }
-  .fight.portraits .side.ours { grid-area: ours; }
-  .fight.portraits .sides > .beat { grid-area: beat; }
-  .fight.portraits .foes .fighter.faced { --panel: 100%; display: flex; flex-direction: column; min-height: 0;
-    padding: 0 0 10px; }
-  .fight.portraits .foes .fighter.faced .face { position: relative; inset: auto; width: 100%;
-    height: clamp(140px, calc(var(--frame-h) * .38), 340px); border-right: 0; border-bottom: 1px solid var(--edge); }
-  .fight.portraits .foes .fighter.faced > :not(.face) { padding-left: 14px; padding-right: 14px; }
-  .fight.portraits .foes .fighter.faced .n { margin-top: 10px; }
-  .fight.portraits .foes .fighter.faced .hp { margin-left: 14px; margin-right: 14px; padding: 0; }
-  .fight.portraits .fighter.faced .chance { left: 8px; bottom: auto; top: 8px; max-width: none; }
-}
-
 /* ---- Parchment (the engine's hint, CombatScreen.theme; the owner's playtest of 27 November, OR-1493): each card a
    leaf of the folio's parchment on the dark of the place, its inks the folio's, so the fight reads as a page of the
    same book as the backstage; the foes' edge a darker red ink, the one acting ringed in the ink; and a foe's likeness
@@ -391,10 +370,99 @@
 :root .fight.theme-parchment .fighter .face { border-radius: 2px; aspect-ratio: auto; border: 1px solid rgba(42, 33, 25, .35);
   background: #E3D3AE; }
 :root .fight.theme-parchment .fighter .face.whole img { padding: 4%; }
-@media (min-width: 900px) and (orientation: landscape) {
-  :root .fight.theme-parchment.portraits .foes .fighter.faced .face { top: 0; left: 0; width: 100%; border: 0;
-    height: clamp(110px, calc(var(--frame-h) * .24), 210px); border-bottom: 1px solid rgba(42, 33, 25, .3);
-    border-radius: 0; }
-}
 /* The company's own faces stay round on the parchment, as everywhere (OR-504): only a foe's likeness is a plate. */
 :root .fight.theme-parchment .ours .fighter .face { aspect-ratio: 1; border-radius: 50%; }
+
+/* ---- One card, and the field beside the hand (OR-4280, OR-4282; the owner, 29 November: "lots of things being cut
+   off on the right", a thief and an elf ranger against three zombies, and the foes' cards "should be 'the same' as the
+   player card sizes, which we should keep reasonable so we can pack more in for larger fights"). The foes had taken a
+   track of 1.55 parts to the company's one, three tall portrait cards filling less of it than it held, and the company's
+   cards and the telling beside them had run past the window's edge; Naivara's round face had run past her card's foot.
+   - One card, foe and friend alike: a face of --face square at its left, wholly inside it (a foe's likeness a plate of
+     that size, never a tall portrait), its name and how hurt, the bar, and two lines: the company's what is left of
+     them and what they are; a foe's what it is and whom it means to strike (what it shrugs off or fears is
+     said against each blow, in the row that aims it).
+   - On a wide screen the field of cards is the page's left, the foes over the company, both in the same tracks, so that
+     each card is the same box; the telling, whose turn it is, what the move under the hand does and the hand's rows
+     are the frame's menu column, hard right, as on every page. Six foes and four of the company fit a laptop's 1366 by
+     650 without the field scrolling. ---- */
+.fight { --face: 56px; }
+.fight .fighter.faced.faced { --panel: calc(var(--face) + 16px); padding-left: calc(var(--face) + 22px);
+  min-height: calc(var(--face) + 18px); }
+:root .fight .fighter.faced .face { top: 8px; left: 8px; bottom: auto; width: var(--face); height: var(--face); }
+:root .fight.theme-parchment .foes .fighter.faced .face { height: var(--face); }
+.fight .fighter :is(.of, .tags, .intent, .intent-held) { min-height: 1.3em; }
+@media (max-width: 560px) { .fight { --face: 40px; } .fight .fighter.faced { padding-left: calc(var(--face) + 16px); } }
+/* On a narrow or upright screen the field is no box of its own: the company, the foes and the telling stand in the
+   sides as they did, which scroll together. */
+@media (max-width: 899px), (orientation: portrait) { .fight .sides > .field { display: contents; } }
+/* More of the field or the telling below than is in view: its foot fades (see Scrolled). */
+.fight .sides > :is(.field, .beat)[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
+@media (min-width: 900px) and (orientation: landscape) {
+  /* The field is as wide as its cards, a column of them or two (two where either side has two or more), each card at
+     most --card-w; the column beside it takes the rest, the telling from the field's edge and the hand's rows in the
+     frame's menu column at its right. */
+  .fight { --face: 56px; --card-w: 21rem; --cols: 1; }
+  .fight:has(.side > .fighter:nth-child(2)) { --cols: 2; }
+  .fight.fight { display: grid; grid-template-columns: minmax(0, calc(var(--safe-l) + var(--cols) * var(--card-w)
+    + (var(--cols) - 1) * 8px + 12px)) minmax(calc(var(--menu-rows) + var(--menu-edge)), 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto; column-gap: 0; }
+  .fight > .slot > .status { grid-column: 1 / -1; grid-row: 1; }
+  .fight > .slot > .law { grid-column: 1 / -1; grid-row: 2; }
+  .fight > .slot > .sides { display: contents; }
+  .fight .sides > .field { grid-column: 1; grid-row: 3 / span 3; min-height: 0; overflow-y: auto; display: flex;
+    flex-direction: column; gap: 16px; padding: 14px 12px var(--safe-b) var(--safe-l); }
+  .fight .side, .fight.fight .side { grid-template-columns: repeat(var(--cols), minmax(0, var(--card-w))); gap: 8px; }
+  .fight .side::before { grid-column: 1 / -1; }
+  .fight .side.foes { order: -1; }
+  /* The card's words as a grid: the name the card's width (cut short by nothing beside it), how hurt beside the bar
+     under it, then its lines. */
+  .fight .fighter { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-content: start; }
+  .fight .fighter > :not(.face, .chance, .pick) { grid-column: 1 / -1; }
+  .fight .fighter > .n { display: contents; }
+  .fight .fighter > .n > b { grid-column: 1 / -1; grid-row: 1; white-space: normal; overflow: visible; margin-bottom: 4px; }
+  .fight .fighter > .n:has(.took) > b { grid-column: 1; }
+  .fight .fighter > .n > .took { grid-column: 2; grid-row: 1; }
+  .fight .fighter > .hp { grid-column: 1; grid-row: 2; align-self: center; }
+  .fight .fighter > .n > .hurt { grid-column: 2; grid-row: 2; align-self: center; line-height: 1; }
+  :root .fight .fighter.faced .n b { white-space: normal; overflow: visible; text-overflow: clip; }
+  /* The card close set: two lines under the bar, foe and friend. */
+  .fight .fighter, .fight .foes .fighter { padding-top: 8px; padding-bottom: 8px; padding-right: 12px; }
+  .fight .fighter:not(.faced) { padding-left: 12px; }
+  .fight .fighter .n, .fight .foes .fighter .n { font-size: 15.5px; line-height: 1.25; }
+  .fight .fighter :is(p.of, .tags, .intent, .intent-held) { font-size: 12.5px; line-height: 17px; min-height: 17px; }
+  .fight .fighter p.of, .fight .fighter .tags, .fight .foes .fighter .tags, .fight .fighter :is(.intent, .intent-held) {
+    margin: 3px 0 0; }
+  /* A part's dot hidden past the line's left edge, and nothing cut at its foot. */
+  .fight .fighter .tags { overflow: visible; overflow-x: clip; }
+  .fight > .slot > .sides > .beat { grid-column: 2; grid-row: 3; align-self: stretch; min-height: 0; overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px var(--menu-edge) 0 var(--menu-inset); }
+  .fight > .slot > :is(.turn, .moves) { grid-column: 2; justify-self: end; box-sizing: border-box;
+    width: calc(var(--menu-rows) + var(--menu-edge)); }
+  .fight > .slot > .turn { grid-row: 4; padding: 12px var(--menu-edge) 0 0; }
+  .fight > .slot > .moves { grid-row: 5; padding: 8px var(--menu-edge) var(--safe-b) 0; }
+  /* The hand in the column: what the move under the hand does (whom, a kind's Back) over its rows, a line's room
+     always kept for it, so that the rows never move. */
+  .fight .hand, .fight.fight .hand { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 4px; }
+  .fight .hand > .hand-menu { grid-column: 1; grid-row: 2; }
+  .fight .hand > .hand-detail { grid-column: 1; grid-row: 1; contain: none; height: 44px; overflow: hidden;
+    grid-template-rows: none; }
+  .fight .hand-detail .aiming, .fight .hand-detail .aiming.kind-ways { display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; }
+  .fight .hand-detail:has(.aiming) .hand-note { display: none; }
+  .fight .hand-note { text-align: left; margin: 0; padding-top: 4px; }
+  .fight .hand > .hand-detail:not(:has(.aiming)) { overflow-y: auto; }
+  .fight .turn .now, .fight .turn .grind { flex: 1 1 100%; margin-left: 0; }
+  .fight .turn .order { order: 0; flex: 1 1 100%; margin: 0; }
+  .fight .turn .now { order: 1; }
+}
+/* A short stage (a laptop's 1366 by 650): one line under the bar, so that six foes and four of the company are in view
+   at once. The company's numbers go (the bar and the word say how they stand), and a foe's kind (its name says it);
+   what either is under stays. */
+@media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {
+  .fight { --face: 48px; }
+  .fight .ours .fighter p.of { display: none; }
+  .fight .foes .fighter .tags .part[data-part="line"] { display: none; }
+  .fight .foes .fighter .tags:not(:has(.part:not([data-part="line"]))) { display: none; }
+}
