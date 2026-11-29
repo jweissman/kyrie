@@ -46,7 +46,21 @@ export interface CreationEntry {
   // … much more detail from the encyclopedia about the class"): the one word over it, the same for every calling; how
   // it plays; its own acts by name; its plate of nine figures. Read from its encyclopedia entry, never written again.
   kicker?: string; plays?: string; acts?: NonNullable<CatalogEntry['acts']>; plate?: string[];
+  // Its page as an open book (the owner, 29 November, "Let's make this page wonderful if we can"): which parts stand on
+  // which leaf, the left then the right, in their order (every client draws the same structure: the painted page as a
+  // spread, the Spectrum as its lines); its hit die, saves and gear in a compact block (brief); its levels to the tenth
+  // at a glance; and who becomes one.
+  leaves?: CallingPart[][]; brief?: [string, string][]; glance?: CallingGlance; becomes?: string;
   groups?: { heading: string; rows: { id: string; name: string; line: string; emblem?: string }[] }[]; after?: string;
+}
+// A part of a calling's page on its step, by what it is: how it plays, its plate of nine figures, its six, its compact
+// statbox, its arts, its levels at a glance and who becomes one (CreationEntries.leaves).
+export type CallingPart = 'plays' | 'plate' | 'six' | 'brief' | 'acts' | 'glance' | 'becomes';
+// A calling's levels to the tenth at a glance: what the levels that bring something in kind bring, by their numbers;
+// and what it casts with, a line for each spell level (or its power points) and a number under each level, none where
+// it has none yet.
+export interface CallingGlance {
+  top: number; gains: [number, string][]; table: { head: string; cells: (number | null)[] }[];
 }
 // How a step is best drawn, a hint every client may take or leave (the owner, 17 November: the engine says the
 // question, its options and how they may be shown; no client keeps a page of its own per step): as cards (a people,

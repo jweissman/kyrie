@@ -11,8 +11,10 @@ import { CompanyPortraits } from '../paintings/company-portraits';
 import { Abilities } from '../ports/abilities';
 
 // A level of a calling as its page sets it out: the level, the experience it is reached at, what it casts with (its
-// slots by spell level, or its power points) and what it brings in kind.
-export interface CallingLevel { level: number; experience: number; casts?: string; gains: string[] }
+// slots by spell level, or its power points) and what it brings in kind; and the same slots and points as numbers, for
+// a page that sets them out at a glance (a calling's step: CreationEntries.glance).
+export interface CallingLevel { level: number; experience: number; casts?: string; gains: string[]; slots?: number[];
+  points?: number }
 // A way of the calling (its specialization: a warrior's bent, a mage's school, a mystic's discipline), a small
 // choosable trait at the making, by name and what it does.
 export interface CallingWay { id: string; name: string; line: string }
@@ -110,7 +112,9 @@ export class CallingPage {
         : c.powers ? `${c.powers.points[r.level - 1]} power points` : undefined;
       const first = r.level === 1 ? CallingPage.first(c) : [];
       const gains = [...first, ...r.gains.filter(g => !/^level \d+ spells$/.test(g))];
-      return { level: r.level, experience: Advancement.threshold(r.level), ...casts ? { casts } : {}, gains };
+      const points = c.powers?.points[r.level - 1];
+      return { level: r.level, experience: Advancement.threshold(r.level), ...casts ? { casts } : {}, gains,
+        ...c.spellcasting ? { slots: r.slots } : {}, ...points !== undefined ? { points } : {} };
     });
   }
   // What it begins knowing, by name: its own techniques, and the arts that come with its way (Defend is every

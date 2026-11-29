@@ -390,3 +390,27 @@ Feature: Character creation
       lane
     Sources: OR-96's remainder, 29 November (map-1129)
     When: M22-beta, Game
+
+  Scenario: sets a calling's page as an open book, each leaf's parts as the engine says them, in both clients
+    Spec: test/features/character/calling-step-page.pin.test.ts
+    In: Character › A calling chosen from its page
+    Test: sets its page as an open book, each leaf's parts as the engine says them, in both clients
+    Sources: the owner, 29 November ("Let's make this page wonderful if we can"); OR-4120
+
+  Scenario: says a calling's hit die, saves and gear in a compact block, and its levels to the tenth at a glance
+    Spec: test/features/character/calling-step-page.pin.test.ts
+    In: Character › A calling chosen from its page
+    Test: says its hit die, saves and gear in a compact block, and its levels to the tenth at a glance
+    Sources: OR-4120
+
+  Scenario: sets each calling's open book above the fold at a laptop's 1366×650, its figures large, on the folio's paper
+    Spec: test/calling-book-browser.test.ts
+    In: the calling's open book and the sign's step, at a laptop's height
+    Test: sets each calling's page as an open book above the fold at 1366×650, its figures large, on the folio's paper
+    Sources: OR-4120
+
+  Scenario: sets the sign's rows, the row that takes, how and Set out now in the window at a laptop's 1366×650, and Enter again takes
+    Spec: test/calling-book-browser.test.ts
+    In: the calling's open book and the sign's step, at a laptop's height
+    Test: sets the sign's rows, the row that takes, how and Set out now in the window at 1366×650
+    Sources: the lead's play of 29 November; OR-4121

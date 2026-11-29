@@ -32,6 +32,7 @@ export class SheetCallings {
       if (where === 'go' || seen.has(where)) { break; }
       seen.add(where);
       if (presses > 0) { await cam.shot(where, `Creation: ${where}`); }
+      if (where === 'sign') { await SheetCallings.sign(cam, page); }
       if (where === 'calling') { await SheetCallings.read(cam, page); }
       const pick = where === 'calling' ? '[data-option="ranger"]'
         : '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
@@ -43,18 +44,21 @@ export class SheetCallings {
     await cam.step('review', 'Creation: Change something, the review of what was taken', () =>
       page.click('[data-option="change"]'));
   }
-  // Each calling read at a press: its page in the book, then back to the figures.
+  // Each calling read at a press: its page, the open book across the page (CreationCards.Calling), turned to it.
   private static async read(cam: SheetCamera, page: Page): Promise<void> {
     for (const id of SheetCallings.six) {
       if (!await page.locator(`[data-option="${id}"]`).count()) { continue; }
       await page.click(`[data-option="${id}"]`);
-      await page.waitForSelector('.creation-book');
-      await cam.shot(`calling-${id}`, `Creation: the ${id}'s page, read from its figure`);
-      await page.evaluate(() => { const b = document.querySelector('.creation-book .book-body')!; b.scrollTop = b.scrollHeight; });
-      await cam.shot(`calling-${id}-end`, `Creation: the ${id}'s page, read to its foot`);
-      await page.keyboard.press('Escape');
-      await page.waitForSelector('.creation-book', { state: 'detached' });
+      await page.waitForSelector(`.calling-spread[data-entry="${id}"]`);
+      await cam.shot(`calling-${id}`, `Creation: the ${id}'s page, an open book`);
     }
+  }
+  // The sign read at a press (its sky drawn up, its entry and the row that takes it under the twelve).
+  private static async sign(cam: SheetCamera, page: Page): Promise<void> {
+    await page.click('.composed-rows [data-option] >> nth=4');
+    await page.waitForSelector('.take-row');
+    await page.waitForTimeout(700);
+    await cam.shot('sign-read', 'Creation: a sign read at a press, its sky drawn up');
   }
   private static at(site: string, file: string): string { return `file://${join(site, 'encyclopedia', file)}`; }
   private static async book(run: SheetRun): Promise<void> {

@@ -35,6 +35,11 @@
 .zx-box { position: absolute; background: var(--zx-paper); overflow: hidden; }
 .zx-inner { display: flex; flex-direction: column; gap: 1em; box-sizing: border-box;
   padding: calc(var(--zx-cell) / 2) 1ch; }
+/* What stands beside the box of words (a calling's page: ZxLeaf), on the screen's own black, its heads bright. */
+.zx-beside { position: absolute; overflow: hidden; color: var(--zx-ink); }
+.zx-leaf .zx-title { margin-bottom: .75em; }
+.zx-leaf .zx-line { margin-bottom: .5em; }
+.zx-leaf-head { color: var(--zx-bright); }
 .zx-text { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-text::-webkit-scrollbar { display: none; }
 .zx-title { font: inherit; color: var(--zx-bright); margin: 0 0 1em; text-transform: uppercase; }

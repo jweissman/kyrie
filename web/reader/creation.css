@@ -191,10 +191,11 @@
    question had gone off the page). */
 @media (max-width: 760px) { .composed[data-page="sign"] .ask { width: auto; max-width: none; } }
 /* Back out from a sign drawn up to the twelve (OR-89): the open sky takes a touch, and All twelve stands in the sky at
-   the foot of the wheel, a row of the one grammar, only while a sign is drawn up. */
+   the foot of the wheel, a row of the one grammar, only while a sign is drawn up; on a wide screen level with Back,
+   beside it, under the sign's name (the lead's play of 29 November: it had stood over WAKING BEAR at 1366×650). */
 .observatory.whole.zoomed { pointer-events: auto; cursor: zoom-out; }
-:root .composed .sky-out.choice-row.choice-row { position: absolute; z-index: 2; left: 10%; bottom: calc(var(--safe-b) + 104px);
-  width: auto; padding-right: 18px; }
+:root .composed .sky-out.choice-row.choice-row { position: absolute; z-index: 2; left: calc(var(--safe-l) + 56px);
+  bottom: calc(var(--safe-b) - 3px); width: auto; padding-right: 18px; }
 @media (max-width: 760px) {
   :root .composed .sky-out.choice-row.choice-row { left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-b) + 72px); }
 }
@@ -421,6 +422,25 @@
 @media (min-width: 761px) {
   .composed[data-page="sign"] .consider { height: 3em; -webkit-line-clamp: 2; }
 }
+/* And at a laptop's height (the lead's play of 29 November, at 1366×650: the twelve in two columns, then the sign's
+   entry, had run past the window, the row that takes cut at its foot and Set out now drawn under the gifts' words):
+   on a wide screen the sign's sentence one line, the twelve three to a line, their months left to the entry, which says
+   it; the entry's facts on one line, the month and the gifts, its name left to the row that takes it, which says it;
+   so that every row, the row that takes and the note on how stand above the rail's marks
+   (test/sign-fold-browser, at 1366×650, 1536×730 and 1280×800). */
+@media (min-width: 761px) and (orientation: landscape) {
+  .composed[data-page="sign"] .composed-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :root .composed[data-page="sign"] .composed-list .choice-row.choice-row > .row-aside { display: none; }
+  .composed[data-page="sign"] .composed-rows { min-height: 0; }
+  .composed[data-page="sign"] .consider { height: 1.5em; -webkit-line-clamp: 1; font-size: 15.5px; }
+  .composed[data-page="sign"] .composed-rows > .creation-entry { margin-top: 8px; }
+  .composed[data-page="sign"] .composed-rows > .creation-entry h2 { display: none; }
+  .composed[data-page="sign"] .composed-rows > .creation-entry dl { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-bottom: 4px; }
+  .composed[data-page="sign"] .composed-rows > .creation-entry dl > div { display: flex; gap: 8px; align-items: baseline; }
+  .composed[data-page="sign"] .composed-rows > .creation-entry ul { font-size: 13.5px; line-height: 1.4; }
+  .composed[data-page="sign"] .composed-rows > .creation-entry .entry-take { margin-top: 8px; }
+  .composed[data-page="sign"] .composed-how { margin-top: 6px; }
+}
 /* On a phone the sky is an instrument set in the page (OR-1976): a window under the question on the top of the turning
    ring, the signs overhead large in it, turned by a finger drawn across it and turning to the sign the rows are on. */
 .composed .sky-window { position: relative; z-index: 1; height: clamp(150px, 22vh, 200px);
@@ -480,25 +500,83 @@
 .composed-go:has([data-made]) .ask { transform: scale(1.06); transform-origin: 0 50%; }
 .composed-go:has([data-made]) .composed-review { opacity: .3; }
 .composed-go .set-out { overflow: hidden; }
-/* A calling's page on its step (CreationCards.Calling), the encyclopedia's in the manual's dress: one word over it that
-   never changes, its name, its nine figures as a frieze, how it plays, its arts by name in italic, its levels at a
-   glance, and what it is in the world under run-in heads. It scrolls within its room. */
-.composed .creation-entry.calling-leaf { overflow-y: auto; scrollbar-width: none;
-  max-height: calc(100dvh - max(72px, 9vh) - 84px - var(--safe-b) - 120px); }
-.composed .calling-leaf .calling-kicker { margin: 0 0 2px; font: var(--t-label); letter-spacing: var(--track-label);
+/* ---- A calling's page on its step as an open book across the page (CreationCards.Calling; the owner, 29 November:
+   "Let's make this page wonderful if we can"): one sheet of the folio's paper (folio.css: the Encyclopedia's dusk
+   parchment and its inks) under the figures' row, from the safe zone's left to its right and down to the rail, folded
+   at its middle; on the left leaf the running head, the calling's name and its nine figures three by three, the page's
+   picture, beside its six and its hit die, saves and gear; on the right how it plays, its arts by name in italic, its
+   levels to the tenth at a glance and who becomes one, the row that takes it at its foot. Its type is set by the
+   page's height, so that the whole stands above the fold at a laptop's 650 as at 800 (test/features/character/
+   calling-spread-browser); nothing in it scrolls but on a phone, where it is one leaf, its figures first. The telling
+   over the figures and their short line are let go while it is open: its leaves say both. ---- */
+.composed { --spread-top: calc(max(96px, 11.5vh) + 104px); --spread-foot: calc(var(--safe-b) + 50px);
+  --spread-pad: clamp(12px, 2.2vh, 24px); --spread-x: clamp(16px, 2.2vw, 32px); --spread-type: clamp(12.5px, 2vh, 15.5px); }
+.composed .calling-spread { position: absolute; z-index: 1; left: var(--safe-l); right: var(--safe-r);
+  top: var(--spread-top); bottom: var(--spread-foot); display: flex; min-height: 0; font-size: var(--spread-type); }
+.calling-spread .spread-leaf { min-height: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column;
+  padding: var(--spread-pad) var(--spread-x); }
+.calling-spread .book-running { flex: none; display: flex; justify-content: space-between; gap: 12px; margin: 0 0 .6em;
+  padding-bottom: 5px; border-bottom: 1px solid var(--hair); font: 500 10.5px/1.4 var(--do); letter-spacing: .2em;
   text-transform: uppercase; color: var(--dim); }
-.composed .calling-leaf .calling-name { margin: 0 0 10px; font: 400 30px/1.15 var(--told); letter-spacing: 0;
-  text-transform: none; color: var(--ivory); }
-.calling-plate { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; margin: 0 0 12px; }
-.calling-plate img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; filter: sepia(.25); }
-.composed .calling-leaf .calling-plays { margin: 0 0 10px; font: italic 400 16px/1.5 var(--told); }
-.composed .calling-leaf h3 { margin: 12px 0 4px; font: 500 12px/1.5 var(--do); letter-spacing: .06em; color: var(--dim); }
-.composed .calling-leaf .calling-acts ul, .composed .calling-leaf .calling-glance ol { list-style: none; padding: 0;
-  margin: 0; color: var(--ivory); }
-.calling-acts .act-name { font-style: italic; font-weight: 500; } .calling-acts li > span { color: var(--dim); }
-.calling-glance b { display: inline-block; min-width: 1.6em; font-weight: 500; }
-.composed .calling-leaf .calling-part { margin: 8px 0 0; font: 400 14px/1.55 var(--do); }
-.calling-leaf .run-in { font-weight: 600; }
+.calling-spread .calling-name { flex: none; margin: 0 0 .2em; font: 400 2.2em/1.1 var(--told); letter-spacing: 0; color: var(--ink); }
+/* The left leaf: its head and name, how it plays under them, then the plate (a square as tall as the room the leaf
+   leaves it, never more than half its width) beside its six and its compact block. */
+.calling-spread .leaf-body { flex: 1 1 auto; min-height: 0; container-type: size; display: flex;
+  gap: clamp(14px, 1.6vw, 24px); margin-top: .6em; }
+.calling-spread .calling-plate { --plate: min(100cqh, 58cqw); flex: none; width: var(--plate); height: var(--plate);
+  display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 3px; margin: 0; }
+.calling-spread .calling-plate img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.3) saturate(.8);
+  box-shadow: 0 0 0 1px rgba(30, 22, 14, .3); }
+.calling-spread .leaf-beside { flex: 1 1 0; min-width: 0; }
+.calling-spread .book-six { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 14px;
+  margin: 0 0 .6em; font: 400 1em/1.35 var(--do); color: var(--ink); }
+.calling-spread .calling-brief { margin: 0; padding: .5em 0 0; border-top: 1px solid var(--hair); display: grid; gap: .35em; }
+.calling-spread .calling-brief > div { display: block; }
+.calling-spread .calling-brief dt { display: inline; margin-right: .5em; font: 600 .74em/1 var(--do); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink); }
+.calling-spread .calling-brief dd { display: inline; margin: 0; font: 400 1em/1.38 var(--told); color: var(--ink); }
+.calling-spread .calling-plays { flex: none; margin: 0; font: italic 400 1.08em/1.38 var(--told); color: var(--ink); text-wrap: pretty; }
+/* The right leaf: its arts, its levels and who becomes one, each a short block under a quiet head; the row that takes it
+   at the foot. */
+.calling-spread .leaf-right { gap: .6em; }
+.calling-spread .leaf-right h3 { margin: 0 0 .15em; font: 600 .74em/1.4 var(--do); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); }
+.calling-spread :is(.calling-acts ul, .calling-glance ol) { margin: 0; padding: 0; list-style: none; }
+.calling-spread .calling-acts ul:has(> li:nth-child(4)) { columns: 2; column-gap: 1.4em; }
+.calling-spread .calling-acts li { break-inside: avoid; font: 400 1em/1.32 var(--told); color: var(--ink); margin-bottom: .15em; }
+.calling-spread .calling-acts .act-name { font-style: italic; font-weight: 600; }
+.calling-spread .calling-acts li > span { color: var(--dim); }
+.calling-spread .calling-glance ol { display: flex; flex-wrap: wrap; gap: .1em 1.1em; font: 400 1em/1.35 var(--told); color: var(--ink); }
+.calling-spread .calling-glance b { font: 600 .9em/1 var(--do); margin-right: .25em; }
+.calling-spread .glance-table { border-collapse: collapse; margin: 0 0 .3em; font: 400 .92em/1.2 var(--do); color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+.calling-spread .glance-table :is(th, td) { padding: .14em .55em .14em 0; text-align: center; min-width: 1.5em; }
+.calling-spread .glance-table th[scope="row"], .calling-spread .glance-table thead th:first-child { text-align: left;
+  font-weight: 600; padding-right: .9em; }
+.calling-spread .glance-table thead th { font-weight: 600; border-bottom: 1px solid var(--hair); }
+.calling-spread .calling-becomes p { margin: 0; font: 400 1em/1.4 var(--told); color: var(--ink); text-wrap: pretty; }
+.calling-spread .leaf-right > .entry-take { margin-top: auto; padding-top: .2em; }
+:root .composed .calling-spread .entry-take .choice-row.choice-row { --row-tone: rgb(42, 33, 25); color: var(--ink); }
+:root .composed .calling-spread .entry-take .choice-row.choice-row:is(.sel, :focus-visible, [data-considered], :active,
+  [data-taken]) { color: var(--ink); }
+.composed:has(.calling-spread) :is(.consider, .figure-said) { display: none; }
+/* An upright tablet: under the figures, across the safe zone. A phone: one leaf in the question's flow over the
+   figures, its plate first, scrolling within itself. */
+@media (orientation: portrait) and (min-width: 761px) {
+  .composed .calling-spread { top: calc(max(96px, 11.5vh) + 130px); }
+}
+@media (max-width: 760px) {
+  .composed .calling-spread { position: relative; inset: auto; height: max(320px, calc(100dvh - 380px));
+    margin: 0 var(--safe-r) 14px var(--safe-l); font-size: 14px; }
+  .calling-spread .spread-leaf { overflow: visible; padding: 14px 18px; }
+  .calling-spread .leaf-left { padding-bottom: 0; }
+  .calling-spread .leaf-body { display: contents; }
+  .calling-spread .calling-plate { order: -1; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 12px; }
+  .calling-spread .leaf-beside { margin-top: 10px; }
+  .calling-spread .leaf-left > .book-running { order: -2; }
+  .calling-spread .leaf-right { padding-top: 10px; }
+  .calling-spread .calling-acts ul:has(> li:nth-child(4)) { columns: 1; }
+}
 /* The six as one line (CreationCards.Six), never a block of their own. */
 .book-six { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 8px; font: 400 14px/1.4 var(--do); }
 .book-six .six-name { font-weight: 600; letter-spacing: .04em; }

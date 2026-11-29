@@ -114,7 +114,9 @@ export class ComposedCreation {
     const book = CreationCards.useBook(step?.id, consider, step?.present !== 'figures');
     // Read at a press: the people's page opened, the sign drawn up, the entry opened (under the rows, on a phone).
     const read = (id: string) => {
-      // A people's card, or a calling's figure, opens its page in the book (OR-1801, OR-2513).
+      // A calling's figure turns its open book to its page (its spread is always open: CreationCards.Calling).
+      if (step?.cards.find(c => c.id === id)?.entry?.leaves) { consider(id); return; }
+      // A people's card, or a figure, opens its page in the book (OR-1801, OR-2513).
       if (step?.present === 'cards' || step?.present === 'figures') { book.open(id); return; }
       consider(id); open(id);
       if (sky && !narrow) { draw(id); }
@@ -137,7 +139,9 @@ export class ComposedCreation {
       zoom={inset ? undefined : zoom} onOut={out} />;
     // Where the entry stands: beside the question on a wide page; over the sky, and on a phone once a row is read,
     // under the rows (on a phone there is no room beside the question).
-    const under = sky || (narrow && !!held && opened === lit && step.present !== 'cards');
+    // A calling's open book stands in the question's flow at every width (on a phone, over the figures).
+    const spread = !!card?.entry?.leaves;
+    const under = !spread && (sky || (narrow && !!held && opened === lit && step.present !== 'cards'));
     return <PageFrame.View kind="creation" {...frame} body="composed-step"
       column="composed-col"
       background={sky && !narrow && <>{sky && instrument(false)}
@@ -150,7 +154,7 @@ export class ComposedCreation {
           ? <CreationCards.Beside step={step} offer={offer} lit={lit} book={book} look={look} choose={choose} />
           : step.present === 'figures' && book.reading
             ? <CreationCards.Opened step={step} offer={offer} lit={lit} book={book} choose={choose} />
-            : !under && !narrow && entry}</>}
+            : !under && (!narrow || spread) && entry}</>}
       narrative={<p className="consider" aria-live="polite">{Typography.curl(offer.say(lit))}</p>}
       menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit}
         {...step.many ? { picked: step.picked ?? [], learn: step.cards.at(-1)?.id } : {}}

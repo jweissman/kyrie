@@ -9,6 +9,7 @@ import { CreationCards } from '../../../web/reader/creation/creation-cards';
 import { ZxCreation } from '../../../web/reader/spectrum/zx-creation';
 import { Typography } from '../../../src/presentation/typography';
 import type { CreationCard } from '../../../src/creation/creation-flow';
+import { ZxLeaf } from '../../../web/reader/spectrum/zx-leaf';
 
 // Character › A calling chosen from its page (the owner, 29 November: "Class selection should be simple — no eyebrow
 // text changing, the subtitle is fine though. Again there should be much more detail from the encyclopedia about the
@@ -46,5 +47,36 @@ describe('Character › A calling chosen from its page', () => {
       expect([card.id, html.includes('data-region="six"'), html.includes('<table class="book-scores"')])
         .toEqual([card.id, true, false]);
     }
+  });
+  // Its page an open book (the owner, 29 November: "Let's make this page wonderful if we can"): the engine says which
+  // parts stand on which leaf, in their order; the painted page draws them so, and the Spectrum says the same parts in
+  // the same order in its own dress (ZxLeaf); the figures, which only a painting shows, are the painted page's alone.
+  it('sets its page as an open book, each leaf\'s parts as the engine says them, in both clients', () => {
+    for (const card of cards) {
+      const html = drawn(card), [left, right] = card.entry!.leaves!;
+      const leaf = (side: string) => html.slice(html.indexOf(`data-leaf="${side}"`));
+      const order = (at: string, parts: string[]) => parts.map(p => at.indexOf(`data-region="${p}"`));
+      const l = order(leaf('left').slice(0, leaf('left').indexOf('data-leaf="right"')), left!);
+      // A part with nothing to say is not drawn (the cleric's arts are its god's, chosen next).
+      const g = card.entry!.glance!, has = (p: string) => p === 'acts' ? card.entry!.acts!.length > 0
+        : p === 'glance' ? g.table.length + g.gains.length > 0 : true;
+      const r = order(leaf('right'), right!.filter(has));
+      expect([card.id, l.every((x, i) => x >= 0 && (i === 0 || x > l[i - 1]!))]).toEqual([card.id, true]);
+      expect([card.id, r.every((x, i) => x >= 0 && (i === 0 || x > r[i - 1]!))]).toEqual([card.id, true]);
+      const said = card.entry!.leaves!.flat().flatMap(p => ZxLeaf.lines(p, card.entry!).map(([h]) => h))
+        .filter(Boolean);
+      expect([card.id, said.indexOf('HIT DIE') < said.indexOf('WHO BECOMES ONE')]).toEqual([card.id, true]);
+    }
+  });
+  it('says its hit die, saves and gear in a compact block, and its levels to the tenth at a glance', () => {
+    for (const card of cards) {
+      const e = card.entry!;
+      expect([card.id, e.brief!.map(([k]) => k).filter(k => ['Hit die', 'Saves', 'Gear'].includes(k))])
+        .toEqual([card.id, ['Hit die', 'Saves', 'Gear']]);
+      expect([card.id, !!e.becomes]).toEqual([card.id, true]);
+    }
+    const mage = cards.find(c => c.id === 'mage')!.entry!.glance!;
+    expect([mage.top, mage.table.length, mage.table[0]!.cells.length, mage.table[0]!.head]).toEqual([10, 5, 10, '1st']);
+    expect(cards.find(c => c.id === 'warrior')!.entry!.glance!.gains.map(([n]) => n)).toEqual([3, 5, 7, 9, 10]);
   });
 });

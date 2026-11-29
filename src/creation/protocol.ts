@@ -70,7 +70,8 @@ export interface FirstSpell {
 // A calling's carries its page (OR-2513): its statbox's lines, its levels and its ways (CallingPage).
 export interface CatalogEntry {
   facts: [string, string][]; rules: string[]; text?: { heading?: string; text: string }[]; book?: string;
-  statbox?: [string, string][]; levels?: { level: number; experience: number; casts?: string; gains: string[] }[];
+  statbox?: [string, string][];
+  levels?: { level: number; experience: number; casts?: string; gains: string[]; slots?: number[]; points?: number }[];
   ways?: { id: string; name: string; line: string }[];
   // A calling's own acts by name, drawn in italic (CallingPage.acts), and its plate of nine figures
   // (CallingPage.plate).

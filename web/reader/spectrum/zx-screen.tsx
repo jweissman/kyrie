@@ -52,6 +52,8 @@ export interface ZxParts {
   // drawn as they are and never paged again by the frame (OR-2542, OR-2844: two More… rows on one screen).
   paged?: boolean;
   back?: () => void;
+  // What the lit row is, drawn in the cells the box of words leaves beside it at a desk (a calling's page: ZxLeaf).
+  leaf?: (id: string) => ReactNode;
 }
 export class ZxScreen {
   static View({ parts }: { parts: ZxParts }) {
@@ -90,6 +92,7 @@ export class ZxScreen {
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.clear(grid, !!parts.field), grid) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
+      {parts.leaf && !grid.phone && <ZxScreen.Beside grid={grid}>{parts.leaf(shown.rows[lit]?.id ?? '')}</ZxScreen.Beside>}
       <header className="zx-head" {...PageFrame.slot('header')}>
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
@@ -147,6 +150,13 @@ export class ZxScreen {
       top: `${place.top * grid.cell}px`, width: `${place.width * grid.cell}px`, height: `${h * grid.cell}px` }}>
       <div className="zx-inner" ref={inner} style={{ maxHeight: `${place.most * grid.cell}px` }}>{children}</div>
     </section>;
+  }
+  // What stands beside the box of words, in the cells it leaves (ZxGrids.clear), a cell in from them.
+  private static Beside({ grid, children }: { grid: ZxGrid; children: ReactNode }) {
+    const r = ZxGrids.clear(grid);
+    return <section className="zx-beside" data-region="beside" style={{ left: `${(r.left + 1) * grid.cell}px`,
+      top: `${(r.top + 1) * grid.cell}px`, width: `${Math.max(1, r.width - 2) * grid.cell}px`,
+      height: `${Math.max(1, r.height - 1) * grid.cell}px` }}>{children}</section>;
   }
   // A gauge as the line has room for it (OR-2544: a phone's line had left the names four letters, HEAL, STRE): at a
   // desk its name whole and a bar of eight; on a phone its short name where the engine gives one (a quality's STR,

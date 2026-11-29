@@ -26500,7 +26500,61 @@
           "paintings/pcs/medium/warrior-orc-woman-classes-vii.webp",
           "paintings/pcs/medium/warrior-human-man-classes-viii.webp",
           "paintings/pcs/medium/warrior-human-man-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d12"
+          ],
+          [
+           "Saves",
+           "Fortitude best, Will worst"
+          ],
+          [
+           "Gear",
+           "The best of ring mail, scale mail or chain mail; a longsword or battleaxe; torch, ten-foot pole"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [
+           [
+            3,
+            "Dig In"
+           ],
+           [
+            5,
+            "a feat (Savage Attacker, or another)"
+           ],
+           [
+            7,
+            "Rapid Strike"
+           ],
+           [
+            9,
+            "Weapon master"
+           ],
+           [
+            10,
+            "a feat (Fearsome Shout, or another)"
+           ]
+          ],
+          "table": []
+         },
+         "becomes": "Most are younger sons and daughters of farms with more children than land. They go to a lord's levy or a town's watch and learn the trade there. The ones who come home whole tend to keep at it, since little else pays as well for a strong back."
         }
        },
        {
@@ -26649,61 +26703,111 @@
            "gains": [
             "Begins knowing Light",
             "its first spells, by its way"
+           ],
+           "slots": [
+            1
            ]
           },
           {
            "level": 2,
            "experience": 1000,
            "casts": "2 of level 1",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2
+           ]
           },
           {
            "level": 3,
            "experience": 3000,
            "casts": "2 of level 1, 1 of level 2",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2,
+            1
+           ]
           },
           {
            "level": 4,
            "experience": 6200,
            "casts": "2 of level 1, 2 of level 2",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2,
+            2
+           ]
           },
           {
            "level": 5,
            "experience": 10900,
            "casts": "2 of level 1, 2 of level 2, 1 of level 3",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2,
+            2,
+            1
+           ]
           },
           {
            "level": 6,
            "experience": 17400,
            "casts": "2 of level 1, 2 of level 2, 2 of level 3",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2,
+            2,
+            2
+           ]
           },
           {
            "level": 7,
            "experience": 26000,
            "casts": "3 of level 1, 2 of level 2, 2 of level 3, 1 of level 4",
-           "gains": []
+           "gains": [],
+           "slots": [
+            3,
+            2,
+            2,
+            1
+           ]
           },
           {
            "level": 8,
            "experience": 37000,
            "casts": "3 of level 1, 3 of level 2, 2 of level 3, 2 of level 4",
-           "gains": []
+           "gains": [],
+           "slots": [
+            3,
+            3,
+            2,
+            2
+           ]
           },
           {
            "level": 9,
            "experience": 50700,
            "casts": "3 of level 1, 3 of level 2, 3 of level 3, 2 of level 4, 1 of level 5",
-           "gains": []
+           "gains": [],
+           "slots": [
+            3,
+            3,
+            3,
+            2,
+            1
+           ]
           },
           {
            "level": 10,
            "experience": 67400,
            "casts": "3 of level 1, 3 of level 2, 3 of level 3, 3 of level 4, 2 of level 5",
-           "gains": []
+           "gains": [],
+           "slots": [
+            3,
+            3,
+            3,
+            3,
+            2
+           ]
           }
          ],
          "ways": [
@@ -26768,7 +26872,120 @@
           "paintings/pcs/medium/mage-elf-man-classes-vii.webp",
           "paintings/pcs/medium/mage-elf-woman-classes-viii.webp",
           "paintings/pcs/medium/mage-elf-woman-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d4"
+          ],
+          [
+           "Saves",
+           "Will best, Fortitude worst"
+          ],
+          [
+           "Casts",
+           "By Intelligence"
+          ],
+          [
+           "Gear",
+           "Clothing; a staff or dagger; spellbook"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [],
+          "table": [
+           {
+            "head": "1st",
+            "cells": [
+             1,
+             2,
+             2,
+             2,
+             2,
+             2,
+             3,
+             3,
+             3,
+             3
+            ]
+           },
+           {
+            "head": "2nd",
+            "cells": [
+             null,
+             null,
+             1,
+             2,
+             2,
+             2,
+             2,
+             3,
+             3,
+             3
+            ]
+           },
+           {
+            "head": "3rd",
+            "cells": [
+             null,
+             null,
+             null,
+             null,
+             1,
+             2,
+             2,
+             2,
+             3,
+             3
+            ]
+           },
+           {
+            "head": "4th",
+            "cells": [
+             null,
+             null,
+             null,
+             null,
+             null,
+             null,
+             1,
+             2,
+             2,
+             3
+            ]
+           },
+           {
+            "head": "5th",
+            "cells": [
+             null,
+             null,
+             null,
+             null,
+             null,
+             null,
+             null,
+             null,
+             1,
+             2
+            ]
+           }
+          ]
+         },
+         "becomes": "A mage is chosen young by a master who needs a copyist, or comes to the art late with a book bought out of a dead man's chest. The first years are ink and failure either way. Few have the patience, and fewer still have the eyes for it at forty."
         }
        },
        {
@@ -27039,7 +27256,53 @@
           "paintings/pcs/medium/thief-elf-neither-classes-vii.webp",
           "paintings/pcs/medium/thief-human-man-classes-viii.webp",
           "paintings/pcs/medium/thief-human-man-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d6"
+          ],
+          [
+           "Saves",
+           "Reflex best, Fortitude worst"
+          ],
+          [
+           "Gear",
+           "The best of leather armor or studded leather armor; a dagger, dart or shortsword; thieves' tools"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [
+           [
+            3,
+            "Hide"
+           ],
+           [
+            5,
+            "a feat (Silent Footsteps, or another)"
+           ],
+           [
+            7,
+            "Slippery"
+           ]
+          ],
+          "table": []
+         },
+         "becomes": "Thieves are made in cities, where a child with quick fingers is noticed early by the wrong people, or the right ones. They learn at an older thief's elbow. A locksmith's apprentice gone bad is the same thing with better tools."
         }
        },
        {
@@ -27301,7 +27564,53 @@
           "paintings/pcs/medium/ranger-dwarf-man-classes-vii.webp",
           "paintings/pcs/medium/ranger-human-woman-classes-viii.webp",
           "paintings/pcs/medium/ranger-human-woman-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d10"
+          ],
+          [
+           "Saves",
+           "Reflex best, Will worst"
+          ],
+          [
+           "Gear",
+           "The best of leather armor, chain mail, studded leather armor or scale mail; a longsword, spear, javelin or shortbow; bedroll, firewood, flask"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [
+           [
+            3,
+            "Hide"
+           ],
+           [
+            7,
+            "Arrow Volley"
+           ],
+           [
+            10,
+            "Weapon master"
+           ]
+          ],
+          "table": []
+         },
+         "becomes": "Rangers come from the edges of the settled land, the children of foresters and of poachers. They learn from an older ranger a season at a time, until they can be left alone in the hills for a month."
         }
        },
        {
@@ -27582,7 +27891,49 @@
           "paintings/pcs/medium/monk-lizardfolk-neither-classes-vii.webp",
           "paintings/pcs/medium/monk-human-man-classes-viii.webp",
           "paintings/pcs/medium/monk-human-man-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d8"
+          ],
+          [
+           "Saves",
+           "Reflex best, Will worst"
+          ],
+          [
+           "Gear",
+           "Clothing; robe, alms bowl, needle and thread"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [
+           [
+            3,
+            "Fleet"
+           ],
+           [
+            7,
+            "Rapid Strike"
+           ]
+          ],
+          "table": []
+         },
+         "becomes": "Most monks were given to an order as children, by a family with a mouth too many. Others come to its gate grown, with nothing left for them elsewhere. The order keeps them for years before it lets them walk out again."
         }
        },
        {
@@ -27734,7 +28085,8 @@
            "casts": "2 power points",
            "gains": [
             "Begins knowing Mind Thrust, Inertial Armour"
-           ]
+           ],
+           "points": 2
           },
           {
            "level": 2,
@@ -27742,13 +28094,15 @@
            "casts": "6 power points",
            "gains": [
             "A held mind"
-           ]
+           ],
+           "points": 6
           },
           {
            "level": 3,
            "experience": 3000,
            "casts": "11 power points",
-           "gains": []
+           "gains": [],
+           "points": 11
           }
          ],
          "ways": [
@@ -27789,7 +28143,58 @@
           "paintings/pcs/medium/monk-lizardfolk-neither-classes-vii.webp",
           "paintings/pcs/medium/monk-human-man-classes-viii.webp",
           "paintings/pcs/medium/monk-human-man-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d6"
+          ],
+          [
+           "Saves",
+           "Will best, Fortitude worst"
+          ],
+          [
+           "Powers",
+           "By Intelligence"
+          ],
+          [
+           "Gear",
+           "Clothing; a staff, dagger, club, spear or light crossbow; candle, chalk"
+          ]
+         ],
+         "glance": {
+          "top": 3,
+          "gains": [
+           [
+            2,
+            "A held mind"
+           ]
+          ],
+          "table": [
+           {
+            "head": "Points",
+            "cells": [
+             2,
+             6,
+             11
+            ]
+           }
+          ]
+         },
+         "becomes": "Mystics are found, not made: a child who knows what the room is thinking and frightens the family. If the child is lucky, a mystic finds them and takes them away to be taught, one to one, through years of stillness. If not, the village decides the child is mad."
         }
        }
       ],
@@ -28855,7 +29260,61 @@
           "paintings/pcs/medium/warrior-orc-woman-classes-vii.webp",
           "paintings/pcs/medium/warrior-human-man-classes-viii.webp",
           "paintings/pcs/medium/warrior-human-man-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d12"
+          ],
+          [
+           "Saves",
+           "Fortitude best, Will worst"
+          ],
+          [
+           "Gear",
+           "The best of ring mail, scale mail or chain mail; a longsword or battleaxe; torch, ten-foot pole"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [
+           [
+            3,
+            "Dig In"
+           ],
+           [
+            5,
+            "a feat (Savage Attacker, or another)"
+           ],
+           [
+            7,
+            "Rapid Strike"
+           ],
+           [
+            9,
+            "Weapon master"
+           ],
+           [
+            10,
+            "a feat (Fearsome Shout, or another)"
+           ]
+          ],
+          "table": []
+         },
+         "becomes": "Most are younger sons and daughters of farms with more children than land. They go to a lord's levy or a town's watch and learn the trade there. The ones who come home whole tend to keep at it, since little else pays as well for a strong back."
         }
        },
        {
@@ -29004,61 +29463,111 @@
            "gains": [
             "Begins knowing Light",
             "its first spells, by its way"
+           ],
+           "slots": [
+            1
            ]
           },
           {
            "level": 2,
            "experience": 1000,
            "casts": "2 of level 1",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2
+           ]
           },
           {
            "level": 3,
            "experience": 3000,
            "casts": "2 of level 1, 1 of level 2",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2,
+            1
+           ]
           },
           {
            "level": 4,
            "experience": 6200,
            "casts": "2 of level 1, 2 of level 2",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2,
+            2
+           ]
           },
           {
            "level": 5,
            "experience": 10900,
            "casts": "2 of level 1, 2 of level 2, 1 of level 3",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2,
+            2,
+            1
+           ]
           },
           {
            "level": 6,
            "experience": 17400,
            "casts": "2 of level 1, 2 of level 2, 2 of level 3",
-           "gains": []
+           "gains": [],
+           "slots": [
+            2,
+            2,
+            2
+           ]
           },
           {
            "level": 7,
            "experience": 26000,
            "casts": "3 of level 1, 2 of level 2, 2 of level 3, 1 of level 4",
-           "gains": []
+           "gains": [],
+           "slots": [
+            3,
+            2,
+            2,
+            1
+           ]
           },
           {
            "level": 8,
            "experience": 37000,
            "casts": "3 of level 1, 3 of level 2, 2 of level 3, 2 of level 4",
-           "gains": []
+           "gains": [],
+           "slots": [
+            3,
+            3,
+            2,
+            2
+           ]
           },
           {
            "level": 9,
            "experience": 50700,
            "casts": "3 of level 1, 3 of level 2, 3 of level 3, 2 of level 4, 1 of level 5",
-           "gains": []
+           "gains": [],
+           "slots": [
+            3,
+            3,
+            3,
+            2,
+            1
+           ]
           },
           {
            "level": 10,
            "experience": 67400,
            "casts": "3 of level 1, 3 of level 2, 3 of level 3, 3 of level 4, 2 of level 5",
-           "gains": []
+           "gains": [],
+           "slots": [
+            3,
+            3,
+            3,
+            3,
+            2
+           ]
           }
          ],
          "ways": [
@@ -29123,7 +29632,120 @@
           "paintings/pcs/medium/mage-elf-man-classes-vii.webp",
           "paintings/pcs/medium/mage-elf-woman-classes-viii.webp",
           "paintings/pcs/medium/mage-elf-woman-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d4"
+          ],
+          [
+           "Saves",
+           "Will best, Fortitude worst"
+          ],
+          [
+           "Casts",
+           "By Intelligence"
+          ],
+          [
+           "Gear",
+           "Clothing; a staff or dagger; spellbook"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [],
+          "table": [
+           {
+            "head": "1st",
+            "cells": [
+             1,
+             2,
+             2,
+             2,
+             2,
+             2,
+             3,
+             3,
+             3,
+             3
+            ]
+           },
+           {
+            "head": "2nd",
+            "cells": [
+             null,
+             null,
+             1,
+             2,
+             2,
+             2,
+             2,
+             3,
+             3,
+             3
+            ]
+           },
+           {
+            "head": "3rd",
+            "cells": [
+             null,
+             null,
+             null,
+             null,
+             1,
+             2,
+             2,
+             2,
+             3,
+             3
+            ]
+           },
+           {
+            "head": "4th",
+            "cells": [
+             null,
+             null,
+             null,
+             null,
+             null,
+             null,
+             1,
+             2,
+             2,
+             3
+            ]
+           },
+           {
+            "head": "5th",
+            "cells": [
+             null,
+             null,
+             null,
+             null,
+             null,
+             null,
+             null,
+             null,
+             1,
+             2
+            ]
+           }
+          ]
+         },
+         "becomes": "A mage is chosen young by a master who needs a copyist, or comes to the art late with a book bought out of a dead man's chest. The first years are ink and failure either way. Few have the patience, and fewer still have the eyes for it at forty."
         }
        },
        {
@@ -29394,7 +30016,53 @@
           "paintings/pcs/medium/thief-elf-neither-classes-vii.webp",
           "paintings/pcs/medium/thief-human-man-classes-viii.webp",
           "paintings/pcs/medium/thief-human-man-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d6"
+          ],
+          [
+           "Saves",
+           "Reflex best, Fortitude worst"
+          ],
+          [
+           "Gear",
+           "The best of leather armor or studded leather armor; a dagger, dart or shortsword; thieves' tools"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [
+           [
+            3,
+            "Hide"
+           ],
+           [
+            5,
+            "a feat (Silent Footsteps, or another)"
+           ],
+           [
+            7,
+            "Slippery"
+           ]
+          ],
+          "table": []
+         },
+         "becomes": "Thieves are made in cities, where a child with quick fingers is noticed early by the wrong people, or the right ones. They learn at an older thief's elbow. A locksmith's apprentice gone bad is the same thing with better tools."
         }
        },
        {
@@ -29656,7 +30324,53 @@
           "paintings/pcs/medium/ranger-dwarf-man-classes-vii.webp",
           "paintings/pcs/medium/ranger-human-woman-classes-viii.webp",
           "paintings/pcs/medium/ranger-human-woman-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d10"
+          ],
+          [
+           "Saves",
+           "Reflex best, Will worst"
+          ],
+          [
+           "Gear",
+           "The best of leather armor, chain mail, studded leather armor or scale mail; a longsword, spear, javelin or shortbow; bedroll, firewood, flask"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [
+           [
+            3,
+            "Hide"
+           ],
+           [
+            7,
+            "Arrow Volley"
+           ],
+           [
+            10,
+            "Weapon master"
+           ]
+          ],
+          "table": []
+         },
+         "becomes": "Rangers come from the edges of the settled land, the children of foresters and of poachers. They learn from an older ranger a season at a time, until they can be left alone in the hills for a month."
         }
        },
        {
@@ -29937,7 +30651,49 @@
           "paintings/pcs/medium/monk-lizardfolk-neither-classes-vii.webp",
           "paintings/pcs/medium/monk-human-man-classes-viii.webp",
           "paintings/pcs/medium/monk-human-man-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d8"
+          ],
+          [
+           "Saves",
+           "Reflex best, Will worst"
+          ],
+          [
+           "Gear",
+           "Clothing; robe, alms bowl, needle and thread"
+          ]
+         ],
+         "glance": {
+          "top": 10,
+          "gains": [
+           [
+            3,
+            "Fleet"
+           ],
+           [
+            7,
+            "Rapid Strike"
+           ]
+          ],
+          "table": []
+         },
+         "becomes": "Most monks were given to an order as children, by a family with a mouth too many. Others come to its gate grown, with nothing left for them elsewhere. The order keeps them for years before it lets them walk out again."
         }
        },
        {
@@ -30089,7 +30845,8 @@
            "casts": "2 power points",
            "gains": [
             "Begins knowing Mind Thrust, Inertial Armour"
-           ]
+           ],
+           "points": 2
           },
           {
            "level": 2,
@@ -30097,13 +30854,15 @@
            "casts": "6 power points",
            "gains": [
             "A held mind"
-           ]
+           ],
+           "points": 6
           },
           {
            "level": 3,
            "experience": 3000,
            "casts": "11 power points",
-           "gains": []
+           "gains": [],
+           "points": 11
           }
          ],
          "ways": [
@@ -30144,7 +30903,58 @@
           "paintings/pcs/medium/monk-lizardfolk-neither-classes-vii.webp",
           "paintings/pcs/medium/monk-human-man-classes-viii.webp",
           "paintings/pcs/medium/monk-human-man-classes-ix.webp"
-         ]
+         ],
+         "leaves": [
+          [
+           "plays",
+           "plate",
+           "six",
+           "brief"
+          ],
+          [
+           "acts",
+           "glance",
+           "becomes"
+          ]
+         ],
+         "brief": [
+          [
+           "Hit die",
+           "d6"
+          ],
+          [
+           "Saves",
+           "Will best, Fortitude worst"
+          ],
+          [
+           "Powers",
+           "By Intelligence"
+          ],
+          [
+           "Gear",
+           "Clothing; a staff, dagger, club, spear or light crossbow; candle, chalk"
+          ]
+         ],
+         "glance": {
+          "top": 3,
+          "gains": [
+           [
+            2,
+            "A held mind"
+           ]
+          ],
+          "table": [
+           {
+            "head": "Points",
+            "cells": [
+             2,
+             6,
+             11
+            ]
+           }
+          ]
+         },
+         "becomes": "Mystics are found, not made: a child who knows what the room is thinking and frightens the family. If the child is lucky, a mystic finds them and takes them away to be taught, one to one, through years of stillness. If not, the village decides the child is mad."
         }
        }
       ],

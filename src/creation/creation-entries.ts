@@ -4,7 +4,7 @@ import { Words } from '../presentation/words';
 import { PerkText } from '../presentation/perk-text';
 import { MechanicsText } from '../presentation/mechanics-text';
 import type { Catalog } from './protocol';
-import type { CreationEntry } from './creation-flow';
+import type { CallingGlance, CallingPart, CreationEntry } from './creation-flow';
 import { CardLines } from './card-lines';
 
 type Calling = Catalog['callings'][number];
@@ -81,8 +81,50 @@ export class CreationEntries {
         ...found.book ? { book: found.book } : {}, ...found.text?.length ? { text: found.text } : {},
         ...found.statbox ? { scores: CreationEntries.scores(c.qualities), statbox: found.statbox,
           levels: found.levels ?? [], ways: found.ways ?? [], kicker: CreationEntries.kicker,
-          ...found.rules[0] ? { plays: found.rules[0] } : {}, acts: found.acts ?? [], plate: found.plate ?? [] } : {} };
+          ...found.rules[0] ? { plays: found.rules[0] } : {}, acts: found.acts ?? [], plate: found.plate ?? [],
+          ...CreationEntries.spread(found) } : {} };
     });
+  }
+  // A calling's page as an open book (the owner, 29 November: "Let's make this page wonderful if we can"): on the left
+  // leaf under its name how it plays (the subtitle, which the owner kept: "the subtitle is fine though"), its nine
+  // figures, its six and its hit die, saves and gear in a compact block; on the right its arts, its levels at a glance
+  // and who becomes one.
+  static readonly leaves: CallingPart[][] = [['plays', 'plate', 'six', 'brief'], ['acts', 'glance', 'becomes']];
+  private static spread(found: NonNullable<Calling['entry']>): Pick<CreationEntry, 'leaves' | 'brief' | 'glance' | 'becomes'> {
+    const becomes = found.text?.find(p => p.heading === 'Who becomes one')?.text ?? found.text?.find((p, i) => i > 0 && !p.heading)?.text;
+    return { leaves: CreationEntries.leaves, brief: CreationEntries.brief(found.statbox ?? []),
+      glance: CreationEntries.glance(found.levels ?? []), ...becomes ? { becomes } : {} };
+  }
+  // Its statbox in a compact block: the hit die, the saves, the quality it casts or wills by, and its gear (the armour
+  // and the weapon it sets out with, and what it carries). What it may wear and wield besides is the encyclopedia's.
+  static brief(statbox: [string, string][]): [string, string][] {
+    const at = new Map(statbox), first = CreationEntries.first.bind(null, at), out = CreationEntries.out.bind(null, at);
+    const gear = [out('Armour'), first('Weapons', '; ') === 'Unarmed' ? undefined : out('Weapons'),
+      at.get('Carries')?.toLowerCase()].filter((g): g is string => !!g && g !== 'nothing of its own');
+    return [...['Hit die', 'Saves'].flatMap(k => at.has(k) ? [[k, at.get(k)!] as [string, string]] : []),
+      ...['Casts', 'Powers'].flatMap(k => first(k, ',') ? [[k, Words.upper(first(k, ',')!)] as [string, string]] : []),
+      ...gear.length ? [['Gear', Words.upper(gear.join('; '))] as [string, string]] : []];
+  }
+  // A statbox line's words before the first of by (what it may wear or wield, what it casts by).
+  private static first(at: Map<string, string>, k: string, by: string): string | undefined {
+    return at.get(k)?.split(by)[0];
+  }
+  // What a statbox line says it sets out in or with.
+  private static out(at: Map<string, string>, k: string): string | undefined {
+    return at.get(k)?.split('; ').slice(1).join('; ').replace(/^sets out (?:in|with) /, '');
+  }
+  // Its levels to the tenth at a glance: those that bring something in kind, by their numbers (the first's, what it
+  // begins knowing, is its arts); and its slots for each spell level, or its power points, a number under each level.
+  private static readonly nth = ['1st', '2nd', '3rd'];
+  static glance(levels: NonNullable<CreationEntry['levels']>): CallingGlance {
+    const top = Math.max(0, ...levels.map(l => l.level));
+    const gains = levels.filter(l => l.level > 1 && l.gains.length).map(l => [l.level, l.gains.join('; ')] as [number, string]);
+    const deepest = Math.max(0, ...levels.map(l => l.slots?.length ?? 0));
+    const slots = Array.from({ length: deepest }, (_, k) => ({ head: CreationEntries.nth[k] ?? `${k + 1}th`,
+      cells: levels.map(l => l.slots?.[k] || null) }));
+    const points = levels.some(l => l.points !== undefined)
+      ? [{ head: 'Points', cells: levels.map(l => l.points ?? null) }] : [];
+    return { top, gains, table: [...slots, ...points] };
   }
   // The one word over a calling's page on its step, the same for every calling as they are browsed.
   static readonly kicker = 'Calling';

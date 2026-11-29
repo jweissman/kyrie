@@ -4,6 +4,7 @@ import { ZxScreen, type ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
 import { ZxCards } from './zx-cards';
+import { ZxLeaf } from './zx-leaf';
 import { ZxPainting } from './zx-painting';
 import { FigureMark } from '../../../src/presentation/figure-mark';
 
@@ -45,7 +46,10 @@ export class ZxCreation {
       ...step.write !== undefined ? { under: <ZxCreation.Name app={app} placeholder={step.write} />,
         ...ZxCreation.face(app) } : {},
       // A step of cards with faces (the black cards: the arcana) draws them over the rows (ZxCards.Faces).
-      ...step.id === 'card' ? { body: <ZxCards.Faces step={step} /> } : {} };
+      ...step.id === 'card' ? { body: <ZxCards.Faces step={step} /> } : {},
+      // A calling's page beside the rows, the lit one's (ZxLeaf: the painted page's open book, in the Spectrum's dress).
+      ...step.cards.some(c => c.entry?.leaves) ? { leaf: (id: string) => <ZxLeaf.View card={step.cards.find(c => c.id === id)} /> }
+        : {} };
   }
   // A calling's own acts by name, as its page on the painted step says them (CreationCards.Acts: one source, the
   // encyclopedia's CallingPage), said after its line.

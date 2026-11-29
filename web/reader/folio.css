@@ -30,7 +30,7 @@
   max(8px, calc(var(--safe-l) - var(--folio-x))); scrollbar-width: thin; }
 /* The paper: one size on every page (it fills the leaf, and grows only with what is written), the Encyclopedia's. */
 /* The ancestry's page in creation's book is a leaf of the same paper (CreationCards.Book, OR-1801). */
-:root :is([data-theme="folio"], .creation-book) .folio-sheet.folio-sheet { flex: 1 0 auto; box-sizing: border-box; width: 100%;
+:root :is([data-theme="folio"], .creation-book, .calling-spread) .folio-sheet.folio-sheet { flex: 1 0 auto; box-sizing: border-box; width: 100%;
   max-width: none; margin: 0; padding: clamp(22px, 3vw, 40px) var(--folio-x) 56px;
   --ivory: #120C08; --ink: #120C08; --grey: #2E241A; --dim: #2E241A; --faint: #33291F; --accent: #120C08;
   --text-meta: #2E241A; --row-neutral: rgba(30, 22, 14, .36);
@@ -51,7 +51,7 @@
     radial-gradient(110% 85% at 52% 42%, rgba(255, 246, 222, .14), rgba(255, 246, 222, 0) 58%),
     radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%),
     repeating-linear-gradient(0deg, rgba(92, 66, 32, .025) 0 1px, rgba(0, 0, 0, 0) 1px 3px), #AE9C7C; }
-:is([data-theme="folio"], .creation-book) .folio-sheet :is(h1, h2, h3, p, li, span, b, dt, dd) { text-shadow: none; }
+:is([data-theme="folio"], .creation-book, .calling-spread) .folio-sheet :is(h1, h2, h3, p, li, span, b, dt, dd) { text-shadow: none; }
 /* Set as a book is: ragged right. */
 [data-theme="folio"] .folio-sheet p { text-align: left; }
 /* A page's name on the paper as the Book's are (What you carry, Notes, The story so far). */
@@ -110,3 +110,19 @@
 @keyframes leaf-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 [data-theme="folio"] .folio-leaf { animation: leaf-up 220ms var(--ease) both; }
 @media (prefers-reduced-motion: reduce) { [data-theme="folio"] .folio-leaf { animation: none; } }
+/* A calling's page on its step, an open book of the same paper (CreationCards.Calling; creation.css sets its leaves). */
+:root :is([data-theme="folio"], .calling-spread) .spread-paper.folio-sheet { flex: 1 1 auto; min-height: 0; display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0; overflow: hidden; border-radius: 2px;
+  /* The fold at its middle in place of the folio's binding at its left: its grain, the gutter's shade either side of
+     the fold, the light toward each leaf's middle and the edges darkened with age. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(58, 40, 18, 0) calc(50% - 46px), rgba(58, 40, 18, .1) calc(50% - 14px),
+      rgba(40, 28, 12, .34) 50%, rgba(58, 40, 18, .1) calc(50% + 14px), rgba(58, 40, 18, 0) calc(50% + 46px)),
+    radial-gradient(60% 85% at 26% 42%, rgba(255, 246, 222, .12), rgba(255, 246, 222, 0) 70%),
+    radial-gradient(60% 85% at 74% 42%, rgba(255, 246, 222, .12), rgba(255, 246, 222, 0) 70%),
+    radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%), #AE9C7C; }
+@media (max-width: 760px) {
+  :root :is([data-theme="folio"], .calling-spread) .spread-paper.folio-sheet { display: block; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; background-size: auto; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+      radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%); }
+}

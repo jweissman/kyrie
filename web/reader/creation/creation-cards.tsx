@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import type { CreationCard, CreationStep } from '../../../src/creation/creation-flow';
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode, type RefObject } from 'react';
+import type { CallingPart, CreationCard, CreationStep } from '../../../src/creation/creation-flow';
 import { Typography } from '../../../src/presentation/typography';
 import { Presses, type Press } from '../../../src/presentation/press';
 import { PressGuard } from '../press-guard';
@@ -171,25 +171,73 @@ export class CreationCards {
       <span className="six-name">{k}</span> {v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '—'}</span>)}</p>;
   }
   // A calling's page on its step (the owner, 29 November: "Class selection should be simple — no eyebrow text changing,
-  // the subtitle is fine though … much more detail from the encyclopedia about the class"), the encyclopedia's own
-  // (CallingPage, through the engine's entry: one source): the one word over it, the same for every calling; its name;
-  // its plate of nine figures; how it plays; what it is in the world under its heads; its own acts by name, in italic;
-  // its levels at a glance; and the row that takes it.
+  // the subtitle is fine though … much more detail from the encyclopedia about the class. Let's make this page wonderful
+  // if we can"), the encyclopedia's own (CallingPage, through the engine's entry: one source), as an open book across
+  // the page on the folio's paper: its running head, the one word over it the same for every calling, and its name; then
+  // each leaf's parts as the engine sets them (CreationEntry.leaves), its nine figures standing beside what follows them
+  // on their leaf; and at the right leaf's foot the row that takes it. Its type is let down a little where a leaf would
+  // run past its foot (useFit), so that the whole stands above the fold; on a phone one leaf that scrolls, its figures
+  // first.
   static Calling({ card, take }: { card: CreationCard; take?: ReactNode }) {
-    const e = card.entry!;
-    return <aside className="creation-entry calling-leaf" data-region="entry" data-entry={card.id} aria-live="polite">
-      <p className="calling-kicker" data-region="kicker">{e.kicker}</p>
-      <h2 className="calling-name">{Typography.curl(card.name)}</h2>
-      <CreationCards.Plate entry={e} />
-      {e.plays && <p className="calling-plays">{Typography.curl(e.plays)}</p>}
-      <CreationCards.Acts entry={e} />
-      <CreationCards.Glance entry={e} />
-      {(e.text ?? []).filter(p => p.heading).map(p => <p key={p.heading} className="calling-part">
-        <b className="run-in">{Typography.curl(p.heading!)}. </b>{Typography.curl(p.text)}</p>)}
-      {take && <div className="entry-take">{take}</div>}
+    const e = card.entry!, [left = [], right = []] = e.leaves ?? [], spread = useRef<HTMLElement>(null);
+    const at = left.indexOf('plate'), before = at < 0 ? left : left.slice(0, at), beside = at < 0 ? [] : left.slice(at + 1);
+    CreationCards.useFit(spread, card.id);
+    const part = (p: CallingPart) => <CreationCards.Part key={p} part={p} entry={e} />;
+    return <aside className="calling-spread" data-region="entry" data-entry={card.id} aria-live="polite" ref={spread}>
+      <article className="spread-paper folio-sheet">
+        <section className="spread-leaf leaf-left" data-leaf="left" aria-label={card.name}>
+          <header className="book-running"><span>The Encyclopedia of Imbar</span>
+            <span data-region="kicker">{e.kicker}</span></header>
+          <h2 className="calling-name">{Typography.curl(card.name)}</h2>
+          {before.map(part)}
+          {at >= 0 && <div className="leaf-body"><CreationCards.Plate entry={e} />
+            <div className="leaf-beside">{beside.map(part)}</div></div>}
+        </section>
+        <section className="spread-leaf leaf-right" data-leaf="right" aria-label={`${card.name}, in play`}>
+          {right.map(part)}
+          {take && <div className="entry-take">{take}</div>}
+        </section>
+      </article>
     </aside>;
   }
-  // A calling's plate: its nine figures from the owner's sheets, side by side, a frieze.
+  // Each leaf's type let down by steps, to no less than four fifths of it, while it runs past its foot (a warrior's
+  // eleven arts at a laptop's 650); whole again as each page comes or the window changes. Only where the spread stands
+  // in its room: on a phone its one leaf scrolls.
+  static useFit(spread: RefObject<HTMLElement | null>, at: string) {
+    useLayoutEffect(() => {
+      const el = spread.current;
+      if (!el) { return; }
+      const fit = () => {
+        for (const leaf of el.querySelectorAll<HTMLElement>('.spread-leaf')) {
+          leaf.style.fontSize = '';
+          if (getComputedStyle(el).position !== 'absolute') { continue; }
+          for (let k = 1; leaf.scrollHeight > leaf.clientHeight + 1 && k > CreationCards.least; ) {
+            k -= 0.02; leaf.style.fontSize = `${k.toFixed(3)}em`;
+          }
+        }
+      };
+      fit();
+      void document.fonts?.ready.then(fit);
+      window.addEventListener('resize', fit);
+      return () => window.removeEventListener('resize', fit);
+    }, [spread, at]);
+  }
+  static readonly least = 0.8;
+  // One part of a calling's page, by what it is (CallingPart).
+  static Part({ part, entry: e }: { part: CallingPart; entry: NonNullable<CreationCard['entry']> }) {
+    switch (part) {
+      case 'plate': return <CreationCards.Plate entry={e} />;
+      case 'six': return e.scores ? <CreationCards.Six scores={e.scores} /> : null;
+      case 'brief': return (e.brief?.length ?? 0) > 0 && <dl className="calling-brief" data-region="brief">{e.brief!.map(([k, v]) =>
+        <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>;
+      case 'plays': return e.plays && <p className="calling-plays" data-region="plays">{Typography.curl(e.plays)}</p>;
+      case 'acts': return <CreationCards.Acts entry={e} />;
+      case 'glance': return <CreationCards.Glance entry={e} />;
+      case 'becomes': return e.becomes && <section className="calling-becomes" data-region="becomes" aria-label="Who becomes one">
+        <h3>Who becomes one</h3><p>{Typography.curl(e.becomes)}</p></section>;
+    }
+  }
+  // A calling's plate: its nine figures from the owner's sheets, three by three, the page's picture.
   static Plate({ entry }: { entry?: CreationCard['entry'] }) {
     return (entry?.plate?.length ?? 0) > 0 && <div className="calling-plate" data-region="plate" aria-hidden="true">
       {entry!.plate!.map(src => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)}</div>;
@@ -203,12 +251,19 @@ export class CreationCards {
         {a.level > 1 && <span className="act-level"> at {a.level}</span>}{a.line && <span>: {Typography.curl(a.line)}</span>}
       </li>)}</ul></section>;
   }
-  // Its levels at a glance: each that brings something of its own, by its number and what it brings.
+  // Its levels to the tenth at a glance (CallingGlance): what it casts with, a line for each spell level (or its power
+  // points) and a number under each level; then the levels that bring something in kind, by their numbers.
   static Glance({ entry }: { entry?: CreationCard['entry'] }) {
-    const levels = (entry?.levels ?? []).filter(l => l.level > 1 && l.gains.length);
-    return levels.length > 0 && <section className="calling-glance" data-region="glance" aria-label="As it goes on">
+    const g = entry?.glance;
+    if (!g || (!g.gains.length && !g.table.length)) { return null; }
+    const levels = Array.from({ length: g.top }, (_, i) => i + 1);
+    return <section className="calling-glance" data-region="glance" aria-label="As it goes on">
       <h3>As it goes on</h3>
-      <ol>{levels.map(l => <li key={l.level} data-level={l.level}><b>{l.level}</b> {Typography.curl(l.gains.join('; '))}</li>)}</ol>
+      {g.table.length > 0 && <table className="glance-table"><thead><tr><th scope="col">Level</th>
+        {levels.map(n => <th key={n} scope="col">{n}</th>)}</tr></thead>
+        <tbody>{g.table.map(r => <tr key={r.head}><th scope="row">{r.head}</th>
+          {r.cells.map((c, i) => <td key={i}>{c ?? '·'}</td>)}</tr>)}</tbody></table>}
+      {g.gains.length > 0 && <ol>{g.gains.map(([n, said]) => <li key={n} data-level={n}><b>{n}</b> {Typography.curl(said)}</li>)}</ol>}
     </section>;
   }
   // A calling's ways, the small traits chosen at the making, each by its name and what it does (OR-2513).
