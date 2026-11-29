@@ -14,15 +14,15 @@
   "leg95": 117.5,
   "ci": 6.1,
   "wide": 0,
-  "words": 1595,
+  "words": 1572,
   "answer": 6.6,
   "crowded": 45,
   "lines": 16,
   "clauses": 26,
   "doubled": 0,
   "updates": 0,
-  "unsensed": 345,
-  "mixed": 31
+  "unsensed": 349,
+  "mixed": 27
  },
  "local": {
   "slice": 32,
@@ -45,14 +45,14 @@
   "plateau": 224.6,
   "ahead": 621,
   "aheadFirst": 917,
-  "words": 1595,
+  "words": 1572,
   "answer": 6.6,
   "crowded": 45,
   "lines": 16,
   "clauses": 26,
   "doubled": 0,
   "updates": 0,
-  "unsensed": 345,
-  "mixed": 31
+  "unsensed": 349,
+  "mixed": 27
  }
 }

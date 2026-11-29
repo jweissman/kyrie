@@ -14,8 +14,9 @@ describe('a creature present', () => {
       Person keeper "the keeper of the vault" at green { Role "the last of whoever built the undercroft". Species ghoul.
         Variant barrow. Numbers 1. Level 2. Temperament territorial. Lair green. }`,
     { horizon: ['probing', 'inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
+    // Its looks by their first clause (the owner, 29 November: a screen gives little at once); the rest its card's.
     expect(t.look().glance.life?.text).toBe('The keeper of the vault is here: a barrow ghoul. A gaunt grey thing that '
-      + 'was a man, long-nailed and hollow-cheeked, crouched over bones.');
+      + 'was a man.');
   });
   // A band whose name already says its kind is not told it again, and never in a made-up plural: "The wolves are
   // here: wolfs." (the porthalen loop's old stope, 26 November).

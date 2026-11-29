@@ -1,4 +1,5 @@
 import type { ExchangeLine } from './narrator';
+import { ScreenEconomy } from './screen-economy';
 
 // Turning the lines a command produced into what a player reads: sentences start with a capital, one fight is told
 // by its turning points rather than every blow, and what everyone gained is said once.
@@ -46,7 +47,9 @@ export class Narration {
     // "Elen takes the silver.") adds nothing.
     clean = clean.filter(l => {
       const m = /^(.+) (?:gains 1|takes) (.+)\.$/.exec(l);
-      return !m || !clean.some(o => o !== l && o.includes(m[1]!) && o.includes(m[2]!));
+      // Not by an engine update ("Odile gains 15 experience: found an antique compass."), which leaves the flow for the
+      // log: the act is the flow's (the owner, 29 November).
+      return !m || !clean.some(o => o !== l && !ScreenEconomy.update(o) && o.includes(m[1]!) && o.includes(m[2]!));
     });
     // A fight was told blow by blow as it happened; afterwards only how it turned out is told again, and the blow
     // that felled each who fell, since the last of them was struck as the fight's own page closed.
