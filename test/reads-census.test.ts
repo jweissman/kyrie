@@ -10,8 +10,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // batch5 (the Atlas grounds): 3,403 and 2,885, the builder's base having been older.
 // The core's callings (OR-2093, OR-2094): a thief's catch at the deep's casket and order chest and a monk's tumble over
 // a wire are schemas more, asked over the walk and giving nothing there: 14 groundings each way, 3,403 -> 3,417 and
-// 2,885 -> 2,899, the rules unchanged.
-const kept = { rules: 5575, held: 600, groundings: 3417, nothing: 2899 };
+// 2,885 -> 2,899, the rules unchanged. The mystic (OR-2440): Empathy's reading of a feeling, a schema more, asked
+// over the walk and giving nothing there: 3,417 -> 3,419 and 2,899 -> 2,901, the rules unchanged.
+const kept = { rules: 5575, held: 600, groundings: 3419, nothing: 2901 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
