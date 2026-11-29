@@ -56,6 +56,28 @@ export class ZxWalk {
     }
     return seen;
   }
+  // Each row hovered in turn, and every row's box read before and after: what moved, by the hovered row's words (the
+  // owner, 29 November: a row's words shown on hover grew the page under it, moved the row from under the pointer and
+  // flickered for ever). selector: the rows (the Spectrum's by default; the painted page's buttons for its check).
+  async steady(selector = '.zx-row'): Promise<string[]> {
+    const boxes = () => this.page.locator(selector).evaluateAll(els => els.map(e => {
+      const r = e.getBoundingClientRect();
+      return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}`;
+    }));
+    const moved: string[] = [], n = await this.page.locator(selector).count();
+    for (let i = 0; i < n; i++) {
+      await this.page.mouse.move(0, 0);
+      await this.page.waitForTimeout(60);
+      const before = await boxes(), row = this.page.locator(selector).nth(i);
+      if (!await row.isVisible()) { continue; }
+      await row.hover({ timeout: 2000 }).catch(() => undefined);
+      await this.page.waitForTimeout(120);
+      const after = await boxes();
+      if (after.join('|') !== before.join('|')) { moved.push((await row.textContent())?.trim() ?? `row ${i}`); }
+    }
+    await this.page.mouse.move(0, 0);
+    return moved;
+  }
   // Each painting filtered, and drawn.
   async filtered(): Promise<{ src: string; ms: number; filter: number }[]> {
     return (await this.page.evaluate(() => (window as unknown as { kyrieMono: { spectrum(): {

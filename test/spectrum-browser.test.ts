@@ -66,4 +66,52 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);
+  // Hovering never moves a row (the owner, 29 November, P0: a row's words shown on hover had grown the page under it,
+  // moved the row from under the pointer, ended the hover, put it back, and flickered for ever, so it could not be
+  // pressed: OR-2550). Each row of each page of the first minutes hovered in turn, every row's box the same after.
+  for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    it(`moves no row when one is hovered, from the title to the barrow's stair, at ${size.width} by ${size.height}`, async () => {
+      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?render=spectrum&opening' });
+      const walk = new ZxWalk(page, false), moved: string[] = [];
+      const look = async (where: string) => { moved.push(...(await walk.steady()).map(r => `${where}: ${r}`)); };
+      await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
+      await look('title');
+      await walk.take(1);
+      await page.waitForSelector('.zx [data-row="set-out-now"]');
+      await look('begin');
+      await walk.take(1);
+      await page.waitForSelector('.zx-head:has-text("Step 1 of")', { timeout: 120000 });
+      await look('creation');
+      await page.locator('.zx [data-row="set-out-now"]').click();
+      await walk.opening(async i => { await look(`opening ${i}`); });
+      await walk.toTheStair(async i => { await look(`play ${i}`); });
+      expect(moved).toEqual([]);
+      expect(errors).toEqual([]);
+      await page.close();
+    }, 400000);
+  }
+  // The painted page, the same check: its title, how a new game begins and the first scene.
+  it('moves nothing on the painted page when a control is hovered, at 1280 by 800', async () => {
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?opening' });
+    const walk = new ZxWalk(page, false), moved: string[] = [], buttons = '#page button:visible, .shell button:visible';
+    const look = async (where: string) => { moved.push(...(await walk.steady(buttons)).map(r => `${where}: ${r}`)); };
+    await page.waitForSelector('[data-action="options"]', { timeout: 120000 });
+    await look('title');
+    await page.click('[data-action="begin"]');
+    await page.waitForSelector('[data-action="set-out-now"]');
+    await page.waitForTimeout(800);
+    await look('begin');
+    await page.click('[data-action="set-out-now"]');
+    await page.waitForSelector('[data-mode="prologue"]', { timeout: 120000 });
+    for (let i = 0; i < 12 && !await page.locator('[data-mode="explore"]').count(); i++) {
+      await page.waitForTimeout(2600);
+      await page.keyboard.press(await page.locator('[data-action="answer"]').count() ? '1' : 'Enter');
+    }
+    await page.waitForSelector('[data-mode="explore"]', { timeout: 30000 });
+    await page.waitForTimeout(2500);
+    await look('the first scene');
+    expect(moved).toEqual([]);
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 300000);
 });
