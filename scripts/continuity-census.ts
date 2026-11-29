@@ -17,7 +17,7 @@ import { Outcome } from '../src/presentation/outcome';
 import { EntityIndex } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { RunnerOffer } from '../src/cli/runner-offer';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import type { Screen } from '../src/ui/screen-types';
 
 // The three continuity invariants of the alpha acceptance record (mission-22/alpha-acceptance.md), counted over every
@@ -166,7 +166,7 @@ export class ContinuityCensus {
     const out: Breach[] = stray.map(o => ({ ...at, what: `offered beside ${by}: ${o.label}` }));
     const leaves = [...acts].some(a => /^go\(/.test(a) || (threat && a === 'wait'));
     if (!leaves) { out.push({ ...at, what: `no way to leave ${by}` }); }
-    const drawn = this.flat(MenuModel.build(Glanced.of(s).frame(), 'here', []).choices).filter(c => c.command);
+    const drawn = this.flat(QuestionMenu.drawn(Glanced.of(s).frame(), 'here', []).choices).filter(c => c.command);
     out.push(...drawn.filter(c => !acts.has(c.command!) && !acts.has(c.id))
       .map(c => ({ ...at, what: `the page draws what the runner does not offer: ${c.label}` })));
     return out;

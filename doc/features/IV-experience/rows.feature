@@ -198,14 +198,19 @@ Feature: Rows, lenses and the frame
       leads, leading, said, overland, destinations, around: MapMenu, NextPull, Told). Then, once no web/ file reads
       frame.menu or calls MenuModel.build (a kind of the census at 0), Frame.menu and MenuModel.build are retired,
       EngineRepeat and the parity census reading the question
-    Status: open (29 Nov), advanced (arch3-1129): (1) the marks are the question's (Question.marks, the resting
-      scene's whatever the focus), every client drawing them from it (test/small/one-question;
-      test/small/client-decisions, kind marks: no web/ file reads them from frame.menu, 14 to 0); (2) the ways are the
-      question's (Question.ways, PlaceWays, whatever the focus), the page's Go… reading them there (kind ways, 1 to 0);
-      (3) the resting scene's menu and the books are the question's (Question.resting, Question.books), the page's
-      menu drawn from the question alone (QuestionMenu.drawn), MenuModel.build and frame.menu read by no web/ file
-      (EngineRepeat and the armed row reading the question; kind menu, 7 to 0). Left: Frame.menu and MenuModel.build
-      retired from src/, the specs and the censuses (MenuTree.framed's frames asked their question)
+    Spec: test/small/one-question.test.ts
+    In: one question on the frame
+    Test: carries the resting scene's menu and the books, which a client draws as they are
+    Status: closed (29 Nov, arch3-1129), in four slices, each client's look unchanged: (1) the scene's marks are the
+      question's (Question.marks, whatever the focus), every client drawing them from it (test/small/client-decisions,
+      kind marks: no web/ file reads them from frame.menu, 14 to 0); (2) every way from here (Question.ways, PlaceWays),
+      the page's Go… reading them there (kind ways, 1 to 0); (3) the resting scene's menu and the books
+      (Question.resting, Question.books), the page's menu the question drawn for its view with its folds open
+      (QuestionMenu.drawn), EngineRepeat and the armed row reading the question (kind menu: no web/ file reads
+      frame.menu or builds its menu from the frame, 7 to 0); (4) Frame.menu and MenuModel.build retired: every client
+      and spec asks the frame's question (QuestionAsked.settle, MenuTree.framed at a focus, MenuTree.question over the
+      kept menu), the frame carrying no menu of its own. Which view, which thing looked at and which of the company are
+      still the page's, OR-1452 to OR-1454
     When: M22-beta, Instruments
 
   @OR-149 @P1 @requirement

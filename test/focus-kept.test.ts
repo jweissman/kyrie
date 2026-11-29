@@ -28,7 +28,7 @@ async function act(host: EngineHost, command: string): Promise<Frame> {
 describe('a conversation kept with the game', () => {
   it('is the same talk reloaded, and the replay of its steps', async () => {
     const { host, frame } = await begun(), start = await kept(host);
-    const talk = frame.menu.choices.find(c => c.does === 'talk_to' && c.command)!;
+    const talk = frame.question!.resting!.choices.find(c => c.does === 'talk_to' && c.command)!;
     let now = await act(host, talk.command!);
     const person = /^talk_to\((.+)\)$/.exec(talk.command!)![1]!;
     expect(now.question?.focus).toEqual({ kind: 'talk', with: person, page: 0, trading: false });

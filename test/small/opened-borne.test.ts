@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { Glanced } from '../support/glanced';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { Act } from '../../web/reader/stage/act';
 import { PlaceStage } from '../../web/reader/stage/place-stage';
 import { GlanceStage } from '../../web/reader/stage/glance';
@@ -16,7 +16,7 @@ import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 // so a tablet lit blue opened onto three plain rows; and a lens's mark read only its first page, its More… neutral.
 class Page {
   constructor(public state: AppState) {}
-  get menu() { return MenuModel.build(this.state.frame, 'here', this.state.open); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', this.state.open); }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
   setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; }
   choose() { /* nothing is done from here */ }

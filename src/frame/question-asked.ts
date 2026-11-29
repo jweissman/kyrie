@@ -2,7 +2,7 @@ import type { Frame } from '../creation/protocol';
 import type { PlaySession } from '../session/play-session';
 import type { Choice } from '../ui/choice-list';
 import { SceneModel } from '../ui/scene';
-import { MenuTree } from './menu-tree';
+import { MenuTree, type Told } from './menu-tree';
 import { TalkLines, type TalkLine } from './talk-lines';
 import type { Question } from './talk-question';
 
@@ -11,7 +11,7 @@ import type { Question } from './talk-question';
 // said and what came of it), then the question (MenuTree.question), which the session keeps as what was there to say.
 // Every client tells its frames by this one way: the page's host, the terminal and the runner.
 export class QuestionAsked {
-  static settle(session: PlaySession, frame: Pick<Frame, 'screen' | 'leaf'> & Partial<Pick<Frame, 'menu'>>): Question {
+  static settle(session: PlaySession, frame: Told): Question {
     const c = session.conversation, untold = c?.untold;
     if (c && untold) {
       const says = untold.opening ? SceneModel.build(session.told?.screen ?? frame.screen).subjects

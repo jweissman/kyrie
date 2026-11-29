@@ -15,7 +15,7 @@ import { Attending } from '../../src/ui/attention';
 import { ChoiceList } from '../../src/ui/choice-list';
 import { Journey } from '../../src/session/journey';
 import { CharacterSheet } from '../../src/frame/character-sheet';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
@@ -83,7 +83,7 @@ export class Glanced {
   // What the page draws to choose among; in a town or a site its ways out into the country among them, drawn as
   // going out to the country (see MenuModel.place).
   menu(): string[] {
-    const m = MenuModel.build(this.frame(), 'here', []);
+    const m = QuestionMenu.drawn(this.frame(), 'here', []);
     return [...m.choices.map(c => c.id), ...m.overland ?? []];
   }
   // Every command a player can reach from here: the place and everything opened under it, the pack, each member.

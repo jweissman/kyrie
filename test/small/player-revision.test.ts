@@ -12,7 +12,6 @@ import { Narrator } from '../../src/presentation/narrator';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { Costs, type Stage } from '../../src/costs';
 import { Runner } from '../../src/cli/runner';
-import type { Frame } from '../../src/creation/protocol';
 import type { Campaign } from '../../src/campaign/campaign';
 
 // One player revision (OR-740's first slice): one value for a campaign as it stands, which the frame, what is
@@ -118,7 +117,7 @@ describe('a player revision', () => {
   };
   const read = (c: Campaign) => {
     const screen = ScreenModel.build(c), leaf = Narrator.leaf(c, screen);
-    return { screen, leaf, menu: MenuTree.framed({ screen, leaf } as Omit<Frame, 'menu'>).menu };
+    return { screen, leaf, menu: MenuTree.kept({ screen, leaf }) };
   };
   it('works out its screen, leaf and menu tree once, for every reader', async () => {
     const c = (await Arrivals.start()).campaign;

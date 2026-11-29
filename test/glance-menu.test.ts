@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { Glanced } from './support/glanced';
 import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Routes } from '../src/ui/route';
 import type { Frame } from '../src/creation/protocol';
 
@@ -9,13 +10,13 @@ import type { Frame } from '../src/creation/protocol';
 // is placed under one of the sheets raised over it (Look about, Every way, More); and the place the aim names is
 // offered to set out for however far it is, as the engine says (it had been the page matching the aim's words: play 7).
 class Menus {
-  static ids(frame: Frame): string[] { return MenuModel.build(frame, 'here', []).choices.map(c => c.id); }
+  static ids(frame: Frame): string[] { return QuestionMenu.drawn(frame, 'here', []).choices.map(c => c.id); }
   // The same frame with nothing led with (the aims' places as they are).
   static unglanced(frame: Frame): Frame {
     return { ...frame, leaf: { ...frame.leaf, glance: { ...frame.leaf.glance!, acts: [] } } };
   }
   static check(g: Glanced) {
-    const frame = g.frame(), glance = frame.leaf.glance!, menu = MenuModel.build(frame, 'here', []);
+    const frame = g.frame(), glance = frame.leaf.glance!, menu = QuestionMenu.drawn(frame, 'here', []);
     // A road draws no glance, and keeps its own order.
     expect(Routes.of(frame.screen)).toBeUndefined();
     // In a town or a site, a way out into the country the glance leads with is its own row, opening the map at where it
@@ -44,9 +45,9 @@ describe('the menu at a glance', () => {
     // Talking to your brother is led with among the rest, the keys' 2 after the aim's gold way out (the owner, 18
     // November), as well as by his likeness (the owner, 12 November: someone with something for the company is among
     // the few things led with, not only on the picture); and the one on the green who would come along (AT-08, MT-15).
-    expect([Menus.ids(g.frame()).slice(0, 2), [...MenuModel.build(g.frame(), 'here', []).leading ?? []]])
+    expect([Menus.ids(g.frame()).slice(0, 2), [...QuestionMenu.drawn(g.frame(), 'here', []).leading ?? []]])
       .toEqual([['exit:region__s5_s2_way', 'drover__son#talk'], ['drover__son#talk', 'region__s2_u_hand#talk']]);
-    expect(MenuModel.build(g.frame(), 'here', []).sheets!.look).toContain('drover__son#talk');
+    expect(QuestionMenu.drawn(g.frame(), 'here', []).sheets!.look).toContain('drover__son#talk');
     await g.to('region__w11');
     Menus.check(g);
   }, 30000);

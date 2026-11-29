@@ -6,7 +6,7 @@ import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
 import { RunnerOffer } from '../../../src/cli/runner-offer';
 import { Glanced } from '../../support/glanced';
-import { MenuModel } from '../../../src/frame/menu-model';
+import { QuestionMenu } from '../../../src/frame/question-menu';
 import type { Choice } from '../../../src/ui/choice-list';
 
 // The old woman's riddle on Porthalen's green as an engagement (the owner's playtest, 21 November: "listening to an
@@ -50,10 +50,10 @@ describe('the old woman\'s riddle', () => {
     // The riddle leads the page, and since a thing's acts are its own page's (one flat level outside a fight,
     // OR-1295), her answers are drawn on the riddle's page, first, one act from the scene (OR-1463: that an engaged
     // frame open on its engagement's page is the frame's to say).
-    const frame = Glanced.of(session).frame(), scene = MenuModel.build(frame, 'here', []).choices;
+    const frame = Glanced.of(session).frame(), scene = QuestionMenu.drawn(frame, 'here', []).choices;
     expect(scene[0]!.label).toBe('the old woman\'s riddle');
     const id = scene[0]!.id.replace(/#.*$/, '');
-    const drawn = flat(MenuModel.build(frame, 'here', [], { attention: { kind: 'thing', id } }).choices)
+    const drawn = flat(QuestionMenu.drawn(frame, 'here', [], { examined: id }).choices)
       .filter(c => c.command);
     expect(drawn.filter(c => !offered.has(c.command!)).map(c => c.label)).toEqual([]);
     expect(drawn.slice(0, 3).map(c => c.label).every(l => /^(Tell her it is|Say you do not know)/.test(l))).toBe(true);

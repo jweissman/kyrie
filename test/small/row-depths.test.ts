@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { RowDepth } from '../../src/frame/row-depth';
 import { RowDepths } from '../../src/frame/row-depths';
 import { MenuTree } from '../../src/frame/menu-tree';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { TerminalDepths } from '../../src/cli/terminal-depths';
 import type { Frame } from '../../src/creation/protocol';
 import type { ReaderApp } from '../../web/reader/reader-app';
@@ -106,7 +106,7 @@ describe('a row\'s second look (OR-2270)', () => {
     const t = await (await start()).play('Talk to Eamon'), frame = framed(t);
     const question = MenuTree.question(frame, { kind: 'talk', with: 't__eamon', page: 0, trading: false });
     const talk = question.talk!;
-    const app = { state: { frame, open: [], keyed: false, cursor: 0 }, menu: MenuModel.build(frame, 'here', []),
+    const app = { state: { frame, open: [], keyed: false, cursor: 0 }, menu: QuestionMenu.drawn(frame, 'here', []),
       props: { query: new URLSearchParams() }, choose: () => undefined } as unknown as ReaderApp;
     for (const row of talk.rows) {
       const depth = talk.depths![row.id]!;
@@ -127,7 +127,7 @@ describe('the engine\'s question', () => {
     const t = await start(), frame = framed(t);
     const place = MenuTree.question(frame, { kind: 'place' }).place!;
     expect(place.rows.every(r => place.depths?.[r.id])).toBe(true);
-    const menu = MenuModel.build(frame, 'here', []);
+    const menu = QuestionMenu.drawn(frame, 'here', []);
     const app = { state: { frame: { ...frame, question: { focus: { kind: 'place' }, place } }, open: [] }, menu,
       props: { query: new URLSearchParams() } } as unknown as ReaderApp;
     for (const a of GlanceStage.offered(app) ?? []) {
@@ -168,7 +168,7 @@ describe('the engine\'s question', () => {
     const t = await (await start()).play('Talk to Eamon'), frame = framed(t);
     const talk = MenuTree.question(frame, { kind: 'talk', with: 't__eamon', page: 0, trading: false }).talk!;
     const news = talk.rows.find(r => r.command?.includes('eamon_news'))!, depth = talk.depths![news.id]!;
-    const app = { state: { frame, open: [], keyed: false, cursor: 0 }, menu: MenuModel.build(frame, 'here', []),
+    const app = { state: { frame, open: [], keyed: false, cursor: 0 }, menu: QuestionMenu.drawn(frame, 'here', []),
       props: { query: new URLSearchParams() }, choose: () => undefined } as unknown as ReaderApp;
     const html = renderToStaticMarkup(createElement(TalkStage.Reply, { choice: news, draw: Act.draw(app),
       leaves: talk.marks[news.id], depth }));

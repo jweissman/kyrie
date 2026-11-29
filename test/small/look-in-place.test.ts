@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Promoted } from '../../src/presentation/glance-types';
 import { Doable } from '../../src/presentation/doable';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { Act } from '../../web/reader/stage/act';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import { Tiny } from '../support/tiny';
@@ -18,7 +18,7 @@ import { TalkLines } from '../../src/frame/talk-lines';
 // its first act, a guess of the page's own (CL-34: the speaking door's look done as "Push and pull").
 class Page {
   constructor(public state: AppState) {}
-  get menu() { return MenuModel.build(this.state.frame, 'here', this.state.open); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', this.state.open); }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
   setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; }
   choose() { /* nothing is done from here */ }

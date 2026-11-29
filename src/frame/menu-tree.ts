@@ -36,6 +36,8 @@ export interface MenuNode {
   // The pack and each of the company's own page (SheetTree.books, OR-2062), kept with the screen they are of.
   books?: Books;
 }
+// What a question is asked of: the frame's screen and its leaf, the journey held and the fight, if any.
+export type Told = Pick<Frame, 'screen' | 'leaf'> & Partial<Pick<Frame, 'bound' | 'combat'>>;
 // The resting scene's menu as the question holds it (Question.resting), less its marks, its ways and its books, which
 // the question holds apart.
 export type Resting = Omit<MenuNode, 'marks' | 'ways' | 'books'>;
@@ -60,16 +62,17 @@ export interface MenuMarks {
 }
 
 export class MenuTree {
-  // The frame with its menu: worked out where the frame leaves the engine (EngineHost), once all of it is settled.
-  static framed<F extends Omit<Frame, 'menu'>>(frame: F): F & Pick<Frame, 'menu'> {
-    return { ...frame, menu: this.kept(frame) };
+  // A frame with its question asked from a focus (the place, unless another is said), as a spec, a census or a client
+  // with no session reads it (OR-2803: the frame carries the question alone, no menu of its own).
+  static framed<F extends Told>(frame: F, focus: Focus = { kind: 'place' }): F & { question: Question } {
+    return { ...frame, question: this.question(frame, focus) };
   }
   // The menu of what it is worked out from (the screen, the glance and the journey held), worked out once for each and
-  // read by every client that frames them as the one tree (OR-2060): the screen a reading of the player's revision
+  // read by every client through the question (OR-2060, OR-2803): the screen a reading of the player's revision
   // (ScreenModel.build), it is the revision's, kept with its screen across a question changed alone (a page turned,
   // someone turned to), since none of it turns on the question. Never changed by a reader.
   private static readonly trees = new WeakMap<object, Map<unknown, Map<string, MenuNode>>>();
-  private static kept(frame: Omit<Frame, 'menu'>): MenuNode {
+  static kept(frame: Told): MenuNode {
     if (!PlayerRevision.keeping) { return this.of(frame); }
     const by = this.trees.get(frame.screen) ?? new Map<unknown, Map<string, MenuNode>>();
     this.trees.set(frame.screen, by);
@@ -81,15 +84,16 @@ export class MenuTree {
   // The question asked from the session's focus (OR-1451): while it is a talk, the talk's menu, built once here over
   // the frame for every client (TalkQuestion). Its rows come from the player's immutable kept rows, never a fresh
   // PlayerFrame rebuild for this question.
-  // At the place, its own question, the four and the rest a page at a time (PlaceQuestion, OR-1490), where the frame
-  // has its menu.
+  // At the place, its own question, the four and the rest a page at a time (PlaceQuestion, OR-1490).
   // In a fight, its hand (SheetTree.fight, OR-2062), whatever the focus.
-  static question(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: Frame['combat'] }, focus: Focus,
-    conversation?: Conversation, campaign?: Campaign): Question {
-    const focused = this.ofFocus(frame, focus, conversation, campaign);
+  // rest: false, the question asked without the resting scene's menu (the runner's talk: Runner.asking).
+  static question(frame: Told & { rest?: false }, focus: Focus, conversation?: Conversation, campaign?: Campaign):
+    Question {
+    const menu = frame.rest === false ? undefined : this.kept(frame);
+    const focused = this.ofFocus(frame, menu, { focus, conversation, campaign });
     // The resting scene's menu, its marks, its ways and its books, whatever the focus (OR-2803): read from the
     // question by every client.
-    const question = frame.menu ? { ...focused, ...this.rested(frame.menu) } : focused;
+    const question = menu ? { ...focused, ...this.rested(menu) } : focused;
     const asked = frame.combat ? { ...question, fight: SheetTree.fight(frame.combat) } : question;
     // The grave act chosen once, where it is still offered (OR-2802).
     const armed = ArmedRow.of(focus.armed, asked);
@@ -99,17 +103,16 @@ export class MenuTree {
     const { marks, ways, books, ...resting } = menu;
     return { marks, ways, resting, ...books ? { books } : {} };
   }
-  private static ofFocus(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode }, focus: Focus,
-    conversation?: Conversation, campaign?: Campaign): Question {
+  private static ofFocus(frame: Told, menu: MenuNode | undefined,
+    { focus, conversation, campaign }: { focus: Focus; conversation?: Conversation; campaign?: Campaign }): Question {
     const asked = TalkQuestion.of(frame, focus, conversation, campaign);
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
     // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk) } : asked; }
-    const place = PlaceQuestion.of(frame, asked.focus.page ?? 0, asked.focus.owed);
-    return place && frame.menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(frame.menu, [])) }
-      : asked;
+    const place = menu && PlaceQuestion.of({ ...frame, menu }, asked.focus.page ?? 0, asked.focus.owed);
+    return place && menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(menu, [])) } : asked;
   }
-  static of(frame: Omit<Frame, 'menu'>): MenuNode {
+  static of(frame: Told): MenuNode {
     const raw = SceneModel.build(frame.screen), found = Attending.place(raw);
     const tops = [...found.subjects.flatMap(s => s.choices), ...found.near, ...found.far, ...found.you];
     const openers = new Set(Attending.all(tops).filter(c => c.children?.length).map(c => c.id));

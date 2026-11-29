@@ -6,7 +6,7 @@ import { CharacterSheet } from './character-sheet';
 // step 1, platform-separation.md): worked out by the engine once a frame, each with its sections, every row and each
 // opener's rows beneath it in the order drawn, and of each row the openers it is inside (within), so that a client
 // chooses only which of its rows are open (SheetTree.opened) and composes none of them. The fight's is asked with the
-// question (Question.fight); the pack's and the character's are the frame's menu's (MenuNode.books), kept with its
+// question (Question.fight); the pack's and the character's are the question's too (Question.books), kept with its
 // screen. What can be prepared in place of each spell is drawn under it, open, never folded (CharacterPage.Prepared).
 export interface SheetNode { sections: Section[]; choices: Choice[]; within: string[][] }
 export interface Books { pack: SheetNode; company: Record<string, SheetNode> }

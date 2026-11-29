@@ -7,7 +7,7 @@ import { Journey } from '../src/session/journey';
 import { Attending } from '../src/ui/attention';
 import { SceneModel } from '../src/ui/scene';
 import type { Lens } from '../src/presentation/glance-types';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Act } from '../web/reader/stage/act';
 import { GlanceStage } from '../web/reader/stage/glance';
 import type { AppState, ReaderApp } from '../web/reader/reader-app';
@@ -27,7 +27,7 @@ import { Typography } from '../src/presentation/typography';
 // whom, by the engine's own ids (exit:, travel:, go(); #talk, talk_to()), along the weir road too.
 class Page {
   constructor(public state: AppState) {}
-  get menu() { return MenuModel.build(this.state.frame, 'here', this.state.open); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', this.state.open); }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
   setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; }
   choose() { /* nothing is done from here */ }

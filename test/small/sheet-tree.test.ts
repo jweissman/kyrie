@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { SheetTree } from '../../src/frame/sheet-tree';
 import type { Choice, Section } from '../../src/ui/choice-list';
 import type { Frame } from '../../src/creation/protocol';
@@ -47,15 +47,15 @@ describe('the sheets as nodes of the frame', () => {
     const hand = fight.question?.fight;
     expect(hand?.choices.length).toBeGreaterThan(1);
     // The page's menu is the node as it stands, its folds shut: nothing of the page's own.
-    expect(MenuModel.build(fight, 'here', []).choices).toEqual(SheetTree.opened(hand, []).choices);
-    const books = fight.menu.books!, ilse = fight.screen.party[0]!.id;
+    expect(QuestionMenu.drawn(fight, 'here', []).choices).toEqual(SheetTree.opened(hand, []).choices);
+    const books = fight.question!.books!, ilse = fight.screen.party[0]!.id;
     expect(Object.keys(books.company)).toEqual(fight.screen.party.map(m => m.id));
     expect(books.company[ilse]!.sections.map(s => s.id)).toContain('acts');
     expect(books.pack.sections.length).toBeGreaterThan(0);
     const after = { ...fight, combat: undefined } as Frame;
-    expect(MenuModel.build(after, 'pack', []).sections).toBe(books.pack.sections);
-    expect(MenuModel.build(after, 'company', [], { member: ilse }).sections).toBe(books.company[ilse]!.sections);
+    expect(QuestionMenu.drawn(after, 'pack', []).sections).toBe(books.pack.sections);
+    expect(QuestionMenu.drawn(after, 'company', [], { member: ilse }).sections).toBe(books.company[ilse]!.sections);
     // A member the frame has no page for is shown as the first of the company.
-    expect(MenuModel.build(after, 'company', [], { member: 'nobody' }).sections).toBe(books.company[ilse]!.sections);
+    expect(QuestionMenu.drawn(after, 'company', [], { member: 'nobody' }).sections).toBe(books.company[ilse]!.sections);
   });
 });

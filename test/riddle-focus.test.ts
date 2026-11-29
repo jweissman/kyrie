@@ -8,6 +8,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { RegionRiddles } from '../src/world/region-riddles';
 import type { PlaySession } from '../src/session/play-session';
 import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { GlanceStage } from '../web/reader/stage/glance';
 import type { ReaderApp } from '../web/reader/reader-app';
 import { LensRows } from '../web/reader/stage/lens-rows';
@@ -52,7 +53,7 @@ describe('the speaking door, focused', () => {
   });
   it('on the page: the gold row opens in place (no try pressed), its riddle whole, the way barred said in a line', () => {
     const g = Glanced.of(session), frame = g.frame();
-    const app = { state: { frame }, menu: MenuModel.build(frame, 'here', []), props: {} } as unknown as ReaderApp;
+    const app = { state: { frame }, menu: QuestionMenu.drawn(frame, 'here', []), props: {} } as unknown as ReaderApp;
     const a = g.glance.acts.find(x => x.choice === door)!;
     expect(a.continues).toBe(true);
     expect(a.command).toBeUndefined();
@@ -67,7 +68,7 @@ describe('the speaking door, focused', () => {
   it('in the Look lens: focused on the door, the riddle above its rows, and every word reachable', () => {
     const g = Glanced.of(session), frame = g.frame(), lensed = g.glance.lenses.things;
     const at = (focused: string[]) => ({ state: { frame, exploring: 'look', focused }, setState: () => undefined,
-      menu: MenuModel.build(frame, 'here', []), props: {} }) as unknown as ReaderApp;
+      menu: QuestionMenu.drawn(frame, 'here', []), props: {} }) as unknown as ReaderApp;
     const { all } = LensRows.of(at([]), 'things', lensed, GlanceStage.choice);
     const thing = 'thing:region__w2_riddle', named = (s: string) => GlanceStage.named(at([]), s);
     expect(LensFocus.of(all, [], named).rows.some(r => LensFocus.unit(r) && r.key === thing)).toBe(true);

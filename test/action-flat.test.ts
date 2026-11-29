@@ -3,7 +3,7 @@ import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { GlanceStage } from '../web/reader/stage/glance';
 import type { ReaderApp } from '../web/reader/reader-app';
 import { Glanced } from './support/glanced';
@@ -19,7 +19,7 @@ class Town {
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', c.world.one('at', 'party')!) },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', place) }]));
     const g = Glanced.of(s), frame = g.frame();
-    const app = { state: { frame }, menu: MenuModel.build(frame, 'here', []), props: {} } as unknown as ReaderApp;
+    const app = { state: { frame }, menu: QuestionMenu.drawn(frame, 'here', []), props: {} } as unknown as ReaderApp;
     return { s, g, app };
   }
 }

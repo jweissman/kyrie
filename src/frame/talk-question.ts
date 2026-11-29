@@ -24,17 +24,17 @@ import type { WayNode } from './place-ways';
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
 // it). Examination, the map, the place's parts and sheets join it in their own steps.
-// At the place, its rows: the four, then the rest a page at a time (PlaceQuestion, OR-1490), where the frame's menu
-// is had to ask it of.
+// At the place, its rows: the four, then the rest a page at a time (PlaceQuestion, OR-1490), asked of the resting
+// scene's menu.
 // In a fight, its hand (SheetTree, OR-2062): its kinds of move and whom each is aimed at, every row and what it is
 // inside, a client choosing only which are open.
 // armed: the grave act chosen once (OR-2802), by its command and what it says, which asks again before it is done: the
 // session's (Focus.armed), every client reading it here (Grave.press, Armed).
 // marks: the leaves each of the scene's marks is the fold of (the place's own, the map's, each row's, each lens's: the
-// resting scene's, whatever the focus), where the frame's menu is had (MenuTree.marks): every client draws its marks
-// from these (OR-2803), never from the frame's menu.
-// ways: every way from here, with what goes by it and its marks (PlaceWays), whatever the focus, where the frame's menu
-// is had: the page's Go…, its ways lens and its rail read them as they are (OR-2803).
+// resting scene's, whatever the focus), where the resting scene's menu is asked (MenuTree.marks): every client draws
+// its marks from these (OR-2803).
+// ways: every way from here, with what goes by it and its marks (PlaceWays), whatever the focus, where the resting
+// scene's menu is asked: the page's Go…, its ways lens and its rail read them as they are (OR-2803).
 // resting: the resting scene's menu (its rows, sections, scene, the journeys and the places about, what the glance
 // leads with and where each row is drawn: MenuTree), and books, the pack and each of the company's own page
 // (SheetTree.books): a client draws them as they are, with the folds it has open (QuestionMenu.drawn, OR-2803).

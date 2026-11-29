@@ -509,7 +509,7 @@ export class EngineHost {
   }
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
   private readonly aside = new EngineAside(); private readonly keeping = () => { this.saving(); };
-  private asked(frame: Omit<Frame, 'menu'>): Frame { return this.aside.asked(this.session!, frame); }
+  private asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }
   // The journey held, as the page shows it: where to, the way on from here leg by leg and how long; or, come to it
   // (by whatever way), none.
   private journeying(): Pick<Frame, 'bound'> {

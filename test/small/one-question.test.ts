@@ -2,22 +2,23 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
-import { Fold } from '../../src/presentation/fold';
-import { MenuModel, type View } from '../../src/frame/menu-model';
 import { QuestionMenu } from '../../src/frame/question-menu';
+import { TalkQuestion } from '../../src/frame/talk-question';
+import { SheetTree } from '../../src/frame/sheet-tree';
+import { Fold } from '../../src/presentation/fold';
 import type { Frame } from '../../src/creation/protocol';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { PlaceMark } from '../../web/reader/stage/place-mark';
 import { AtHand } from '../../web/reader/stage/at-hand';
 import { GlanceStage } from '../../web/reader/stage/glance';
-import { Wayfinder } from '../../web/reader/stage/wayfinder';
 import { ChoiceRow } from '../../web/reader/stage/choice-row';
+import { Wayfinder } from '../../web/reader/stage/wayfinder';
 
-// One Question on the frame (OR-2803): what a client reads of the resting scene is the question's, the frame's menu
-// (Frame.menu) to be retired once nothing reads it. Each slice moves one kind of it into the question: first the
-// scene's marks (Question.marks: the place's own, the map's, each row's, each lens's), the same whatever the focus;
-// then every way from here (Question.ways, PlaceWays); then the resting scene's menu and the books (Question.resting,
-// Question.books), which the page draws as they are (QuestionMenu.drawn), never building its own from the frame.
+// One Question on the frame (OR-2803): what a client reads of the resting scene is the question's, the frame carrying
+// no menu of its own (Frame.menu retired, and MenuModel.build with it). It was moved a kind a slice: the scene's marks
+// (Question.marks: the place's own, the map's, each row's, each lens's), the same whatever the focus; every way from
+// here (Question.ways, PlaceWays); the resting scene's menu and the books (Question.resting, Question.books), which a
+// client draws as they are (QuestionMenu.drawn), never building its own from the frame.
 // Setting-independent: a lane with a tablet to read, a way on and someone to talk to, on the kernel.
 const lane = `
   Place lane "the lane" is room at 0, 0 outdoors.
@@ -33,63 +34,60 @@ const lane = `
   Person ostler "the ostler" at lane { Role "ostler, who keeps the gate". }
   Company party "You" of 1 at lane.
   Goal false.`;
+const told = (t: Tiny) => { t.look(); return { screen: t.screen, leaf: t.leaf } as Frame; };
 const asked = (t: Tiny) => {
-  t.look();
-  const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Omit<Frame, 'menu'>);
-  return { framed, question: QuestionAsked.settle(t.session, framed) };
+  const frame = told(t), question = QuestionAsked.settle(t.session, frame);
+  return { frame: { ...frame, question }, question, menu: MenuTree.of(frame) };
 };
-// A client's app over a frame that has the question alone, no menu: what it draws, it draws from the question.
-const app = (frame: Frame) => ({ state: { frame: { ...frame, menu: undefined } },
-  props: { query: new URLSearchParams() } }) as unknown as ReaderApp;
+// A client's app over a frame: what it draws, it draws from the question.
+const app = (frame: Frame) => ({ state: { frame }, props: { query: new URLSearchParams() } }) as unknown as ReaderApp;
 describe('one question on the frame', () => {
   it('carries the scene\'s marks whatever the focus, the menu\'s own', async () => {
     const t = await Tiny.start(lane, { horizon: ['probing'] });
     const at = asked(t);
-    expect(at.question.marks).toBe(at.framed.menu.marks);
+    expect(at.question.marks).toEqual(at.menu.marks);
     expect(at.question.marks!.place.length).toBeGreaterThan(0);
     await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
     const talking = asked(t);
     expect(talking.question.focus.kind).toBe('talk');
     expect(talking.question.marks).toEqual(at.question.marks!);
   });
-  it('carries every way from here whatever the focus, the menu\'s own, and the page\'s Go… reads them there', async () => {
+  it('is what the painted page draws the scene\'s marks from', async () => {
     const t = await Tiny.start(lane, { horizon: ['probing'] });
-    const at = asked(t);
-    expect(at.question.ways).toBe(at.framed.menu.ways);
-    expect(at.question.ways!.map(w => w.to)).toEqual([t.screen.exits[0]!.destination.id]);
-    expect(Wayfinder.ways(app({ ...at.framed, question: at.question } as Frame))).toBe(at.question.ways!);
-    await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
-    expect(asked(t).question.ways).toEqual(at.question.ways!);
-  });
-  it('is what the painted page draws the scene\'s marks from, with no menu on the frame', async () => {
-    const t = await Tiny.start(lane, { horizon: ['probing'] });
-    const { framed, question } = asked(t), page = app({ ...framed, question } as Frame), marks = question.marks!;
+    const { frame, question } = asked(t), page = app(frame), marks = question.marks!;
     expect(PlaceMark.facets(page)).toEqual(Fold.mark(marks.place, true)!);
     const read = Object.keys(marks.led).find(id => /tablet#look$/.test(id))!;
     expect(GlanceStage.marked(page, read, true)).toEqual(ChoiceRow.mark(Fold.mark(marks.led[read]!, true)));
     expect(GlanceStage.marked(page, read, true).indicator).toBeDefined();
-    const look = framed.menu.choices.filter(c => /#look$/.test(c.id));
+    const look = question.resting!.choices.filter(c => /#look$/.test(c.id));
     expect(AtHand.leaves(page, { choices: look } as never)).toEqual(look.flatMap(c => marks.rows[c.id] ?? []));
     expect(AtHand.leaves(page, { choices: look } as never).length).toBeGreaterThan(0);
   });
-  it('carries the resting scene\'s menu and the books, which the page draws as the frame\'s menu had them', async () => {
+  it('carries every way from here whatever the focus, the menu\'s own, and the page\'s Go… reads them there', async () => {
     const t = await Tiny.start(lane, { horizon: ['probing'] });
-    const at = asked(t), { marks, ways, books, ...resting } = at.framed.menu;
-    expect([at.question.marks, at.question.ways]).toEqual([marks, ways]);
+    const at = asked(t);
+    expect(at.question.ways).toEqual(at.menu.ways);
+    expect(at.question.ways!.map(w => w.to)).toEqual([t.screen.exits[0]!.destination.id]);
+    expect(Wayfinder.ways(app(at.frame))).toBe(at.question.ways!);
+    await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
+    expect(asked(t).question.ways).toEqual(at.question.ways!);
+  });
+  it('carries the resting scene\'s menu and the books, which a client draws as they are', async () => {
+    const t = await Tiny.start(lane, { horizon: ['probing'] });
+    const at = asked(t), { marks, ways, books, ...resting } = at.menu, frame = at.frame;
+    expect([at.question.marks, at.question.ways, at.question.books]).toEqual([marks, ways, books]);
     expect(at.question.resting).toEqual(resting);
-    expect(at.question.books).toBe(books!);
-    const frame = { ...at.framed, question: at.question } as Frame, only = { ...frame, menu: undefined } as never;
-    for (const view of ['here', 'pack', 'company'] as View[]) {
-      expect(QuestionMenu.drawn(only, view, [])).toEqual(MenuModel.build(frame, view, []));
-    }
+    expect(Object.keys(MenuTree.framed(told(t)))).not.toContain('menu');
+    expect(QuestionMenu.drawn(frame, 'here', [])).toEqual(MenuTree.opened(resting, []));
+    expect(QuestionMenu.drawn(frame, 'pack', [])).toEqual(SheetTree.opened(books!.pack, []));
+    const first = t.screen.party[0]!.id;
+    expect(QuestionMenu.drawn(frame, 'company', [], { member: 'nobody' }))
+      .toEqual(SheetTree.opened(books!.company[first], []));
     const tablet = /^(.+)#look$/.exec(resting.choices.find(c => /tablet#look$/.test(c.id))!.id)![1]!;
-    expect(QuestionMenu.drawn(only, 'here', [], { examined: tablet })).toEqual(MenuModel.build(frame, 'here', [],
-      { attention: { kind: 'thing', id: tablet } }));
-    expect(QuestionMenu.drawn(only, 'here', [], { examined: tablet }).examined?.subject.id).toBe(tablet);
-    const who = t.screen.people[0]!.id;
-    await t.session.perform(`focus:talk:${who}`);
-    const talk = asked(t), talking = { ...talk.framed, question: talk.question } as Frame;
-    expect(QuestionMenu.drawn({ ...talking, menu: undefined } as never, 'here', [])).toEqual(MenuModel.build(talking,
-      'here', [], { attention: { kind: 'person', id: who } }));
+    expect(QuestionMenu.drawn(frame, 'here', [], { examined: tablet }).examined?.subject.id).toBe(tablet);
+    await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
+    const talking = asked(t).frame;
+    expect(QuestionMenu.drawn(talking, 'here', [])).toEqual(TalkQuestion.menu(talking)!);
+    expect(QuestionMenu.drawn(talking, 'here', []).talk?.subject.id).toBe(t.screen.people[0]!.id);
   });
 });

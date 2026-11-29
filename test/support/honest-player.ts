@@ -4,7 +4,7 @@ import { SceneModel } from '../../src/ui/scene';
 import { Attending } from '../../src/ui/attention';
 import { TalkFocus } from '../../src/ui/talk-focus';
 import { Glanced } from './glanced';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { LedAgain } from '../../src/presentation/led-again';
 import { PlayerView } from '../../src/presentation/player-view';
 
@@ -77,7 +77,7 @@ export class HonestPlayer {
   private opened(choice: string): string | undefined {
     const lead = this.g.glance.acts[0], within = lead?.inside?.find(x => !x.borne)?.command;
     if (within) { return within; }
-    const c = MenuModel.build(this.g.frame(), 'here', []).choices.find(x => x.id === choice);
+    const c = QuestionMenu.drawn(this.g.frame(), 'here', []).choices.find(x => x.id === choice);
     return Attending.all(c?.children ?? []).find(k => k.command && !k.disabled && !this.tried.has(k.command))?.command;
   }
   // Follows the page until the condition holds, or it leads nowhere new, or the company falls.

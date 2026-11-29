@@ -27,14 +27,14 @@ describe('the key acts of a place, with no lens earned', () => {
   it('stand on the one menu\'s pages, the ways among the four', async () => {
     const t = await Tiny.start(lane, { party, horizon: ['probing'] });
     expect(t.screen.surfaces).toEqual([]);
-    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Omit<Frame, 'menu'>);
+    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const first = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
     expect(first.rows.slice(0, first.promoted).map(r => r.command)).toContain('go(t__gate,t__lane)');
     const pages = Array.from({ length: first.page.of }, (_, n) =>
       MenuTree.question(framed, { kind: 'place', page: n })!.place!.rows).flat();
     // Each thing at hand is a row of the menu, and each of its acts its own page's.
     expect(pages.map(r => r.id)).toEqual(expect.arrayContaining(['t__cart#look', 't__hatch#look']));
-    const acts = framed.menu.scene.subjects.flatMap(s => s.choices).flatMap(c => [c, ...c.children ?? []])
+    const acts = framed.question!.resting!.scene.subjects.flatMap(s => s.choices).flatMap(c => [c, ...c.children ?? []])
       .map(c => c.label);
     expect(acts).toEqual(expect.arrayContaining(['Lead the horse while he heaves', 'Lift the hatch', 'Bar the hatch']));
   });

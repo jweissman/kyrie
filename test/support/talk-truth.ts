@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
 import { SceneModel } from '../../src/ui/scene';
 import { Attending } from '../../src/ui/attention';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import { MenuTree } from '../../src/frame/menu-tree';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 
 // A conversation held to the focus contract (OR-212; BRIEF §5B: the census extended to the rendered talk drawer, its
@@ -33,7 +34,7 @@ export class TalkTruth {
   }
   // The acts each page of their drawer draws, by the page's own ids; none where no talk is drawn for them.
   static pages(frame: Frame, id: string): string[][] | undefined {
-    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id } });
+    const menu = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: id, page: 0, trading: false }), 'here', []);
     if (!menu.talk) { return undefined; }
     const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;

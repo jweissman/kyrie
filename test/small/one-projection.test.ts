@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Atlas, type Kind, type Where } from '../support/atlas';
 import { Glanced } from '../support/glanced';
 import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { TerminalDoable } from '../../src/cli/terminal-doable';
@@ -24,7 +25,7 @@ class Projected {
 }
 const read = async (kind: Kind, at: Where, aim: boolean) => {
   const t = await Atlas.start(kind, at, { aim }), g = Glanced.of(t.session), frame = g.frame();
-  const app = { state: { frame }, menu: MenuModel.build(frame, 'here', []), props: {} } as unknown as ReaderApp;
+  const app = { state: { frame }, menu: QuestionMenu.drawn(frame, 'here', []), props: {} } as unknown as ReaderApp;
   const page = GlanceStage.offered(app) ?? GlanceStage.foreground(app, g.glance.acts);
   const runner = new Runner(t.session).said().offer.primary;
   return {

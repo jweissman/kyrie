@@ -23,8 +23,8 @@ const shaft = `
   Goal false.`;
 const ask = (t: Tiny) => {
   t.look();
-  const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Omit<Frame, 'menu'>);
-  return { question: QuestionAsked.settle(t.session, framed), rows: Attending.all(framed.menu.choices) };
+  const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame);
+  return { question: QuestionAsked.settle(t.session, framed), rows: Attending.all(framed.question!.resting!.choices) };
 };
 describe('a grave act chosen once', () => {
   it('is armed by the session and said by its question, then done when chosen again', async () => {

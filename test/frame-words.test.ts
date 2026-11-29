@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { Drawn } from './support/drawn';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -10,7 +11,7 @@ import type { Attention } from '../src/ui/attention';
 import type { Choice } from '../src/ui/choice-list';
 import { ReaderApp, type AppState } from '../web/reader/reader-app';
 import { MenuTree } from '../src/frame/menu-tree';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Stage } from '../web/reader/stage/stage';
 import { ChoiceRow } from '../web/reader/stage/choice-row';
 import { RowWords } from '../web/reader/stage/row-words';
@@ -63,12 +64,12 @@ function leaves(cs: Choice[]): Choice[] { return cs.flatMap(c => [c, ...leaves(c
 // Whatever at this turn has no words, by stage: the engine's frame, the page's menu, the page drawn.
 function unworded(session: PlaySession): Unworded[] {
   const g = Glanced.of(session), frame = g.frame(), out = [...Worded.of(g.screen, g.glance)];
-  const scene = MenuModel.build(frame, 'here', []).scene;
+  const scene = QuestionMenu.drawn(frame, 'here', []).scene;
   const attentions: Attention[] = [{ kind: 'place' }, ...(scene?.subjects ?? []).map(x => ({
     kind: x.kind === 'thing' ? 'thing' as const : 'person' as const, id: x.id }))];
   for (const attention of attentions) {
     for (const trading of [false, true]) {
-      for (const c of leaves(MenuModel.build(frame, 'here', [], { attention }).choices)) {
+      for (const c of leaves(Drawn.of(frame, attention).choices)) {
         if (!Worded.said(c.alone || c.label)) { out.push({ act: c.command ?? c.id, stage: 'MenuModel', words: c.label }); }
       }
       for (const extra of [{}, { talking: true }, { exploring: 'go' as const }, { exploring: 'look' as const }]) {
@@ -78,7 +79,7 @@ function unworded(session: PlaySession): Unworded[] {
       }
     }
   }
-  for (const c of leaves(MenuModel.build(frame, 'pack', []).choices)) {
+  for (const c of leaves(QuestionMenu.drawn(frame, 'pack', []).choices)) {
     if (!Worded.said(c.alone || c.label)) { out.push({ act: c.command ?? c.id, stage: 'MenuModel pack', words: c.label }); }
   }
   return out;
@@ -115,7 +116,7 @@ describe('the player\'s frame, in words', () => {
     said(await runner.ask(JSON.stringify({ act: 'drover__son_plan' })));
     expect(unworded(session)).toEqual([]);
     const frame = Glanced.of(session).frame();
-    const talk = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id: 'drover__son' } });
+    const talk = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: 'drover__son', page: 0, trading: false }), 'here', []);
     const join = talk.choices.find(c => c.command === 'recruit(drover__son)')!;
     expect(join.alone || join.label).toBe('Ask Tibb Holt to join the company');
     const html = renderToStaticMarkup(createElement(Stage.View, { app: app(session, { kind: 'person', id: 'drover__son' }) }));

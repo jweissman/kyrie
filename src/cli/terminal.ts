@@ -1,5 +1,3 @@
-import type { Frame } from '../creation/protocol';
-import { MenuTree } from '../frame/menu-tree';
 import { TerminalPlace } from './terminal-place';
 import { TerminalInput, type Asking, type Picking } from './terminal-input';
 import { TerminalFight } from './terminal-fight';
@@ -133,8 +131,8 @@ export class Terminal {
       turn.profile.world = undefined;
     }
     // The question asked of the turn told (a talk's rows, as every client has them).
-    // Over the frame's menu, so that the place's pages are asked of it as the page's are (OR-1494).
-    return { screen, leaf, question: QuestionAsked.settle(session, MenuTree.framed({ screen, leaf } as Omit<Frame, 'menu'>)) };
+    // With the resting scene's menu, so that the place's pages are asked of it as the page's are (OR-1494).
+    return { screen, leaf, question: QuestionAsked.settle(session, { screen, leaf }) };
   }
   // What a turn offers (read by test/support/three-clients too, beside the page's and the runner's: OR-1450).
   static foreground(session: PlaySession, glance: ReturnType<typeof Narrator.leaf>['glance'], screen: Screen,

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
 import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Words } from '../src/presentation/words';
 import { PlayerView } from '../src/presentation/player-view';
 import type { PlaySession } from '../src/session/play-session';
@@ -20,7 +21,7 @@ class Page {
   static inner(host: EngineHost) {
     return host as unknown as { bound?: string; frame(): Frame; session: PlaySession };
   }
-  static going(frame: Frame): string[] { return (MenuModel.build(frame, 'here', []).destinations ?? []).map(c => c.label); }
+  static going(frame: Frame): string[] { return (QuestionMenu.drawn(frame, 'here', []).destinations ?? []).map(c => c.label); }
   // Takes the first way on whose name matches.
   static async take(host: EngineHost, pattern: RegExp): Promise<Frame> {
     const c = PlayerView.choices(Page.inner(host).session.campaign)
@@ -42,7 +43,7 @@ describe('the page of the first town', () => {
       .filter(d => /__s\d+$/.test(d.id) && d.id !== 'region__s1')).toEqual([]);
     for (const frame of [green]) {
       // In a town the page goes out to the country, where the map sets out by the roads it plans (see MenuModel.place).
-      const menu = MenuModel.build(frame, 'here', []), inside = MenuModel.inside(frame.screen);
+      const menu = QuestionMenu.drawn(frame, 'here', []), inside = MenuModel.inside(frame.screen);
       if (inside) { expect(menu.choices.map(c => c.id)).toContain(MenuModel.country.id); }
       const going = inside ? MenuModel.destinations(frame.screen).filter(c => c.id !== MenuModel.country.id)
         : menu.destinations ?? [];
