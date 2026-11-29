@@ -4051,6 +4051,12 @@
    "pri": "P2",
    "why": "OR-2221's oracle: the runtime held to the language's reference over the fragment corpus, no contract yet claimed"
   },
+  "OR-2603": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2561's remainder: the reference widened further, no contract broken"
+  },
   "OR-2220": {
    "kind": "direction",
    "was": "defect",
