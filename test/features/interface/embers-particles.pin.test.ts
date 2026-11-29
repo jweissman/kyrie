@@ -21,10 +21,11 @@ const lit = () => {
 };
 
 describe('Interface › The embers, a field with depth', () => {
-  it('hangs the curtain with no bands of light: one still light from below, the dark at its edges', () => {
+  // The embers on darkness and nothing else (the owner, 29 November, night: "just the embers on darkness I think is
+  // fine, we don't need highlights as well"; AGENTS.md): no band, no light from below, no glow; a flat dark.
+  it('hangs the curtain with no light at all: the embers on a flat dark', () => {
     const curtain = rule('.curtain');
-    expect(curtain).not.toMatch(/repeating-/);
-    expect(curtain.match(/radial-gradient/g)).toHaveLength(2);
+    expect(curtain).not.toMatch(/repeating-|gradient/);
     expect(curtain).not.toMatch(/animation|transition|transform/);
     expect(ColourCensus.greyless(curtain)).toBe(false);
     expect(renderToStaticMarkup(createElement(Backdrop.View, { kind: 'curtain' })))
