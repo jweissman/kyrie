@@ -1,0 +1,29 @@
+# antique-books: an innkeeper's antique book of itineraries, lent to a company that asks (src/world/region-books.ts)
+// A Kyr template (see src/world/kyr-template.ts); the words antique-books.json draws go in as Kyr strings ({!title},
+// {!cover}, {!ask}...). For each book {id}, kept by {keeper} at {room}: `book` the volume, its loan, the itinerary that
+// makes its destination {site} found, and the mathematical appendix that names it.
+--- book
+  Kind {id}_kind {!title} is gear worth 3 weighing 1 described {!cover}.
+  Item {id} {!title} is {id}_kind at {room}.
+  Initially Assert owns({keeper}, {id}).
+  Topic {id}_loan with {keeper} {!ask} when not lends({keeper}, {id}, party) {
+    Says {!lent}.
+    On discuss { Assert lends({keeper}, {id}, actor). }
+  }
+  Relation {id}_target(item). Initially Assert {id}_target({id}).
+  Action {id}_index(actor: group, target: item) {!read} {
+    Requires able(actor) and {id}_target(target) and lends({keeper}, target, actor) and carries(actor, target)
+      and not benighted(actor) and not knows(actor, {site}_found).
+    Time 5 minutes.
+    On success { Assert knows(actor, {site}_found). }
+    Result {!index}.
+  }
+  Entity {id}_dc: difficulty "the book's mathematical appendix". Initially Set toBeat({id}_dc) to 30.
+  Action {id}_study(actor: group, target: item) {!resolve} {
+    Requires able(actor) and {id}_target(target) and lends({keeper}, target, actor) and carries(actor, target)
+      and not benighted(actor) and knows(actor, {site}_found) and not knows(actor, {site}_named).
+    Time 10 minutes. Resolve check(actor, mathematics, {id}_dc).
+    On success { Assert knows(actor, {site}_named). }
+    Result {!proof}.
+    Otherwise {!unresolved}.
+  }
