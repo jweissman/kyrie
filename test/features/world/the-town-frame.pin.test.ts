@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { PlayerView } from '../../../src/presentation/player-view';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
@@ -60,9 +61,11 @@ describe('the first town\'s frame', () => {
       // His talk is led for who opened the old shelves in the ossuary, asked whole (OR-802: too long for its row).
       await walk.play(['^To the crypt', 'churchyard', '^Talk to Job Dunstall$']);
       expect(walk.holds('knows', 'party', 'region__s1_u_sexton_sold')).toBe(true);
+      const before = walk.session.campaign.fighters[0]!.experience;
       await walk.play(['crypt', 'ossuary', '^Put the grave-goods back']);
       expect(walk.holds('region__s1_u_done', 'region__s1_u_pickers_job')).toBe(true);
-      expect(walk.s.scene.lines.join(' ')).toMatch(/150 experience/);
+      // Its experience the world's, and the Log's: no longer said in the flow (the owner, 29 November).
+      expect(walk.session.campaign.fighters[0]!.experience - before).toBe(150);
       // Their young are gone from the charnel passage with them, and the way down to the undercroft is open.
       await walk.play(['charnel', 'undercroft|steps']);
       expect(walk.session.campaign.world.one('at', 'party')).toBe('region__s1_u_undercroft');
@@ -118,7 +121,9 @@ describe('the first town\'s frame', () => {
     expect(walk.holds('knows', 'party', 'region__s1_u_bear_cub')).toBe(true);
     await walk.play(['^To the den', 'Stand aside from the crack']);
     expect(walk.holds('region__s1_u_bear_gone')).toBe(true);
-    expect(walk.s.scene.lines.join(' ')).toMatch(/75 experience: let the she-bear take her cub away/);
+    // Its experience the Log's (the chronicle's last entry), no longer said in the flow (the owner, 29 November).
+    expect(PlayerView.chronicle(walk.session.campaign).at(-1)!.detail.join(' '))
+      .toMatch(/75 experience: let the she-bear take her cub away/);
   }, 300000);
   it('keeps Iscoed\'s first town as it was, and draws both causes of each among other towns', () => {
     const atlas = JSON.parse(readFileSync('data/imbar/atlas.json', 'utf8')) as

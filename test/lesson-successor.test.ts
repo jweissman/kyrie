@@ -1,16 +1,20 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
+import { SeenThrough } from '../src/ui/seen-through';
+import type { Campaign } from '../src/campaign/campaign';
 
 // An aim's successor may be a new verb within reach (BX-01's progression gap; OR-60): an aim seen through, with a
 // lesson earned and its fee in the purse, what pulls next is the mentor who would teach it now, and the way to them.
 // In a1, the boundary stones followed and seen through (300 experience), the purse holding a lesson's fee: Ebba at
 // the drill-yard.
 class Stones {
+  static campaign?: Campaign;
   static async walk(purse: number): Promise<Said> {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'a1', '--origin', 'wanderer',
       '--as', 'human/warrior/Wenna']));
     journey.coin(purse);
+    Stones.campaign = journey.session.campaign;
     const r = new Runner(journey.session);
     let s = await r.ask(JSON.stringify({ follow: 'quarrel__stones' })) as Said;
     // The drill-yard looked into first, and Ebba seen there: the gold leads only to someone the company knows where to
@@ -27,7 +31,9 @@ class Stones {
 describe('an aim seen through, a lesson earned', () => {
   it('leads to the mentor who would teach it now, where the fee can be paid', async () => {
     const s = await Stones.walk(30);
-    expect(s.scene.lines.join(' ')).toMatch(/the boundary stones, seen through/);
+    // Seen through as the world keeps it, and the Book's news and the Log say it: no longer in the flow (the owner, 29
+    // November: engine updates leave the narrative).
+    expect(SeenThrough.of(Stones.campaign!).join(' ')).toMatch(/The boundary stones — /);
     expect(s.next).toMatchObject({ text: 'Ebba would teach you now, at the drill-yard behind the Lucky Phoenix.',
       act: 'travel:region__s1_drill' });
     // Without the fee, the next is the town's own business, as before.
