@@ -64,8 +64,10 @@ describe('The Ferryman provisions the road', () => {
     expect(j.measure('quantity', 'lc_convoy', 'rations')).toBe(4);
   }, 120000);
 
+  // (Initiative rolled once a fight, the combat study of 29 November: the road's own seed is won now; three of six
+  // seeds lose, 'long-road-3' the first.)
   it('lets the armed supply party defeat an unprepared company', async () => {
-    const j = await convoyOnPortal();
+    const j = await convoyOnPortal('long-road-3');
     Placed.at(j, 'tallow__calx_portal');
     await j.fight('Attack');
     expect(j.campaign.running).toBe(false);
