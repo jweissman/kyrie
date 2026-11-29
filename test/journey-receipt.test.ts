@@ -88,17 +88,23 @@ describe('a journey told leg by leg from its receipts', () => {
     expect(legs).toBeGreaterThan(30);
     expect(screens.told).toBeLessThan(screens.whole - legs / 2);
   }, 600000);
-  // A company of two on the same roads, other journeys (every seventh place): the pikes, night, weariness, and a band
-  // that sets upon the company on the way, its fight with what one of the two calls out in it (a bark), each leg told
-  // by its receipt where it can be and the same frames, story and game as every leg's frame built whole (OR-1361).
+  // A company of two on the same roads, other journeys (every thirteenth place): the pikes, night, weariness, and a
+  // band that sets upon the company on the way, its fight with what one of the two calls out in it (a bark), each leg
+  // told by its receipt where it can be and the same frames, story and game as every leg's frame built whole (OR-1361).
+  // The places set out for are the country's own, not the provinces' ways in (region__gate_…): every adventure placed
+  // adds a way in to what the map offers, and so moved which place every seventh was (integrate-1129: Woadsel, Selve
+  // and Sennow's three ways in made 123 places 127, and the company set out for Wrayford's gate at the fourth journey
+  // and was set upon there before night came on, every frame, story and game still the same both ways). Without the
+  // ways in, the journeys do not move as adventures are placed; every thirteenth meets all four in seventeen.
   it('comes to the same frames, story and game through a fight on the way, with a companion beside', async () => {
     const two = [...Both.alone, { name: 'Tam', raceId: 'human', classId: 'thief' }];
     const whole = await Both.begin(true, two), told = await Both.begin(false, two);
     const stops = new Set<string>();
     let [a, b] = [whole.frame, told.frame];
     for (let n = 0; n < 45 && a.screen.running; n++) {
-      const offered = [...a.screen.roads ?? [], ...a.screen.destinations ?? [], ...a.screen.mapped ?? []];
-      const to = a.bound?.id ?? offered[(n * 7) % Math.max(1, offered.length)]?.id;
+      const offered = [...a.screen.roads ?? [], ...a.screen.destinations ?? [], ...a.screen.mapped ?? []]
+        .filter(p => !p.id.startsWith('region__gate_'));
+      const to = a.bound?.id ?? offered[(n * 13) % Math.max(1, offered.length)]?.id;
       if (!to) { break; }
       a = await whole.host.handle({ kind: 'travel', destination: to }) as Frame;
       b = await told.host.handle({ kind: 'travel', destination: to }) as Frame;
