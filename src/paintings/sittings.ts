@@ -116,7 +116,8 @@ export class Sittings {
     if (!members || members.length > 1 || id === campaign.playerActor) { return undefined; }
     const body = members[0] ?? `${id}_person`;
     const member = creatures ? creatures.get(body) : campaign.readout.creatures.find(c => c.id === body);
-    return member && Canon.ancestries[member.raceId]?.playable === true ? member : undefined;
+    const people = member ? Canon.ancestries[member.raceId] : undefined;
+    return member && people?.playable === true && !people.unpainted ? member : undefined;
   }
   private static own(campaign: Campaign, id: string): string | undefined {
     const w = campaign.world, own = w.relates('likeness') ? w.one('likeness', id) : undefined;

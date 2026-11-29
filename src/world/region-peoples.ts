@@ -34,7 +34,7 @@ export class RegionPeoples {
     const settlements = region.settlements.map((s, i) => {
       const people = Object.fromEntries(this.roles.map(r => [r,
         rng.number('1d100') <= this.local[r] ? folk[i]! : this.pick(peoples, rng)])) as Record<Townsfolk, string>;
-      const names = Object.fromEntries(this.roles.map(r => [r, this.name(people[r], used, rng)]));
+      const names = Object.fromEntries(this.roles.map(r => [r, this.name(people[r], used, rng, region.ancestry)]));
       const pronouns = Object.fromEntries((['innkeeper', 'priest', 'merchant', 'traveller'] as const)
         .map(r => [r, sexes.number('1d2') === 1 ? 'he' : 'she'] as const)
         .map(([r, drawn]) => [r, RegionPeoples.sex(names[r]!, people[r]) ?? drawn]));
@@ -50,7 +50,7 @@ export class RegionPeoples {
     for (const s of region.settlements) {
       for (const role of this.roles.filter(r => reserved.includes(s[r]))) {
         s[role] = this.name(s.people?.[role] ?? s.folk ?? region.ancestry, used,
-          new Expressions(`${RegionKey.of(region)}:${s.id}:${role}:apart`));
+          new Expressions(`${RegionKey.of(region)}:${s.id}:${role}:apart`), region.ancestry);
       }
     }
   }
@@ -80,9 +80,11 @@ export class RegionPeoples {
     return folk;
   }
   private static pick<T>(list: T[], rng: Expressions): T { return list[rng.number(`1d${list.length}`) - 1]!; }
-  private static name(ancestry: string, used: Set<string>, rng: Expressions): string {
-    // A people of a tongue of its own is named in it (TongueNames: the lizardfolk in Vyrmál).
-    const list = TongueNames.people(ancestry) ?? this.tables.townsfolkName.groups[ancestry]
+  private static name(ancestry: string, used: Set<string>, rng: Expressions, majority?: string): string {
+    // A people of a tongue of its own is named in it in a country of its own (TongueNames: the lizardfolk in Vyrmál
+    // in their marshes); among others, by the names it is known by there.
+    const own = majority === ancestry ? TongueNames.people(ancestry) : undefined;
+    const list = own ?? this.tables.townsfolkName.groups[ancestry]
       ?? this.tables.townsfolkName.groups.human!;
     const free = list.filter(n => !used.has(n));
     const name = this.pick(free.length ? free : list, rng);

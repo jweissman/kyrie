@@ -5,6 +5,7 @@ import type { Frame, Message } from '../../../src/creation/protocol';
 import type { PlaySession } from '../../../src/session/play-session';
 import { CompanyFaces } from '../../../src/autoplay/company-faces';
 import { SceneModel } from '../../../src/ui/scene';
+import { Foregone } from '../../../src/ui/foregone';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts.
 // OR-1070 (the owner, 26 November: "companion icons not always reflected"): Gesk, a lizardfolk hired in Gatesend's
@@ -37,12 +38,18 @@ describe('Character › The company drawn by one face', () => {
         expect(f.screen.party[1]?.portrait ?? f.screen.party[1]?.face).toBeUndefined();
       }
     }
-    for (const command of ['travel:region__s4_u_store', 'go(region__s4_u_trap,region__s4_u_cellar)',
-      'light_item(region__party_1__candle)', 'go(region__s4_u_runs,region__s4_u_warren)', 'attack(region__s4_u_rats)']) {
-      const f = await (command.startsWith('travel:') ? host.handle({ kind: 'travel', destination: command.slice(7) })
-        : host.handle({ kind: 'perform', command })) as Frame;
-      check(f, command);
-    }
+    // The warren's rats fought turn by turn, never as a foregone fight (Foregone: with Gesk's hide and bite, OR-2627
+    // and OR-2628, they are easily won, and a fight won at once sends no frame of its own to hold the face in).
+    const foregone = Foregone.is;
+    Foregone.is = () => false;
+    try {
+      for (const command of ['travel:region__s4_u_store', 'go(region__s4_u_trap,region__s4_u_cellar)',
+        'light_item(region__party_1__candle)', 'go(region__s4_u_runs,region__s4_u_warren)', 'attack(region__s4_u_rats)']) {
+        const f = await (command.startsWith('travel:') ? host.handle({ kind: 'travel', destination: command.slice(7) })
+          : host.handle({ kind: 'perform', command })) as Frame;
+        check(f, command);
+      }
+    } finally { Foregone.is = foregone; }
     const fought = frames.filter(f => f.combat);
     expect(fought.length).toBeGreaterThan(0);
     expect(fought.every(f => f.combat!.allies.some(a => a.name === 'Gesk' && !a.face))).toBe(true);

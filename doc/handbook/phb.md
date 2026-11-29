@@ -114,7 +114,7 @@ Enduring: +2 hit points each level.
 
 +1 against charms, +1 against fear.
 
-+1 to hit, 1 harder to hit.
+1 harder to hit.
 
 > A small, sharp-fanged person of the dark places, dangerous in numbers.
 
@@ -184,7 +184,7 @@ Enduring: +2 hit points each level.
 
 2 harder to hit, +2 evasion.
 
-+1 to hit, 1 harder to hit.
+1 harder to hit.
 
 > A small, lucky person of the low plains.
 
@@ -211,7 +211,7 @@ Enduring: +2 hit points each level.
 
 +1 against charms, +1 against fear.
 
-+1 to hit, 1 harder to hit.
+1 harder to hit.
 
 > A small person, inventive and curious, with a knack for tinkering and illusion.
 
@@ -284,7 +284,7 @@ Jack of All Trades: +1 to searching.
 - Ages: Grown at fourteen; old at sixty.
 - Folk of: marsh country
 - Tongue: Vyrmál
-- Callings: Warrior, Mage, Ranger, Thief
+- Callings: Warrior, Ranger, Thief
 - Born with: Humanoid Traits, Small and Quick, Inquisitive Mind
 
 +1 against charms, +1 against fear.
@@ -303,7 +303,7 @@ Jack of All Trades: +1 to searching.
 
 > **A life begun as one.** Strong and hardy, a lizardfolk is at home in the water. Its own tongue is Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter.
 
-*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling). Its bite and claws are the SRD's (1d4 each), its own beside any weapon it holds; it bites after a weapon's blow, at -2 (Blade and bite, the SRD's Multiattack). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its bite and claws are the SRD's (1d4 each), its own beside any weapon it holds; it bites after a weapon's blow, at -2 (Blade and bite, the SRD's Multiattack). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
 
 ### Catfolk
 
@@ -455,7 +455,7 @@ Enduring: +2 hit points each level.
 
 +1 damage.
 
-−1 to hit, 1 easier to hit.
+1 easier to hit.
 
 > A bull-headed person, powerful and patient, a keeper of difficult ways.
 
@@ -483,7 +483,7 @@ Enduring: +2 hit points each level.
 
 +1 damage.
 
-−1 to hit, 1 easier to hit.
+1 easier to hit.
 
 > A huge, idle person of the waste, quick to anger and slow to forget.
 
@@ -562,7 +562,7 @@ Keen Senses: +4 to searching.
 
 +1 against charms, +1 against fear.
 
-+1 to hit, 1 harder to hit.
+1 harder to hit.
 
 > A small, cowardly reptile person of the dark places, cruel and a maker of traps.
 
@@ -588,7 +588,7 @@ Keen Senses: +4 to searching.
 
 Enduring: +2 hit points each level.
 
-−1 to hit, 1 easier to hit.
+1 easier to hit.
 
 > A tall, rubbery person of the cold woods, always hungry and hard to kill.
 
@@ -2299,15 +2299,15 @@ Jack of All Trades: +1 to searching.
 
 *Kyr · lineage trait* · `trait:small`
 
-+1 to hit, 1 harder to hit.
+1 harder to hit.
 
-> Small, of a goblin's height or a halfling's: the harder to hit, a little the surer of a blow at a bigger foe, and the easier to miss in the dark.
+> Small, of a goblin's height or a halfling's: the harder to hit, and the easier to miss in the dark.
 
 #### Large
 
 *Kyr · lineage trait* · `trait:large`
 
-−1 to hit, 1 easier to hit.
+1 easier to hit.
 
 > Large, half again a man's height: the easier to hit and the harder to hide, but long enough in the arm to reach over a foe's front to whoever stands behind it.
 

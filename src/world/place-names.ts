@@ -112,7 +112,9 @@ export class PlaceNames {
   private static settled(region: Region, tongue: string, kinds?: string[]): string[] {
     const heartland = CommonNames.heartland(region);
     return region.settlements.map((s, i) => {
-      const own = this.tongues[s.folk ?? ''];
+      // In the heartland a people of a tongue of its own (TongueNames: the lizardfolk) is named in Common like its
+      // neighbours, as the half-orcs are: only the old kingdoms' peoples, the elves and the dwarves, keep their own.
+      const own = heartland && TongueNames.of(s.folk ?? '') ? undefined : this.tongues[s.folk ?? ''];
       if (!heartland || (own && own !== tongue)) { return own ?? tongue; }
       return kinds?.[i] === 'ancient' ? tongue : 'common';
     });

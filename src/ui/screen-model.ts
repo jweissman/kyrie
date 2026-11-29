@@ -313,7 +313,9 @@ export class ScreenModel {
         ? undefined : this.look(catalog, p.members ?? []);
       const name = Band.last(p, dark ? p.name.split(', ')[0]! : this.called(w, p.id, p.name));
       // A painting is of one person, of a people who look like the folk in the paintings: not a band of goblins.
-      const likened = playable && (p.members?.length ?? 1) === 1 && Canon.ancestries[member!.raceId]?.playable === true;
+      // Of a people the paintings are of: a playable one the corpus has painted (the lizardfolk not yet: OR-2626).
+      const painted = Canon.ancestries[member?.raceId ?? ''];
+      const likened = playable && (p.members?.length ?? 1) === 1 && painted?.playable === true && !painted.unpainted;
       // A creature is shown by its kind's painting, where its kind has one (see CreaturePortraits).
       const portrait = likened && at.campaign ? Portraits.of(at.campaign, p.id)
         : !playable && member && !dark

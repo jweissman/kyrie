@@ -143,6 +143,8 @@ export interface Ancestry {
   // Its members' own natural weapons, by the catalog's natural weapon and their damage (a lizardfolk's bite, 1d4),
   // theirs beside any weapon they hold, struck by an ability that names one (Blade and bite).
   natural?: Record<string, string>;
+  // Played, but painted by none of the corpus's likenesses yet (OR-2626): met by its emblem, never another's face.
+  unpainted?: boolean;
 }
 export type Homeland = 'plains' | 'coast' | 'desert' | 'valley' | 'waste' | 'sky' | 'mountain' | 'woodland' | 'marsh';
 export interface Statistics {
