@@ -208,8 +208,12 @@
 .composed-rows[data-committed] { pointer-events: none; }
 .composed-rows[data-committed] .composed-row:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
 /* Where the making stands (the engine's stages, OR-2256; its phases, OR-2480; OR-1136's line before it): a rail over the
-   question apart from the menu, a short mark for each phase with its name in the label role, a tick in the mark for each
-   of its steps, faint ahead, lit where done, the ivory where it stands; a phase begun is a press back to it. The calling
+   question apart from the menu, each phase its name in the label role over a dot for each of its steps, in neutral ink
+   and told by weight alone: a fine ring ahead, a dot where done, a larger ivory dot where it stands. Never a short
+   horizontal dash: that is the place-mark's, a physical place's alone (the owner's play, 29 November: "it misused the
+   'current place' horizontal indicator, which should really only be for physical places … never … for nonphysical
+   places/concepts like 'a step in a form'"; OR-2515), and no Atlas colour, a step holding no opportunity. A phase
+   begun is a press back to it. The calling
    taken stands beside its phase as its tiny figure (14 px; the owner, 29 November: "tiny icons, indicators in the rail
    where the person is being built"). On a phone in the question's flow, only the phase it stands at named: the ticks
    say how far remains. */
@@ -218,10 +222,11 @@
 .stages-rail li > :is(button, .stage-mark) { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0;
   padding: 0; border: 0; background: none; font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase;
   color: var(--faint); outline: none; }
-.stages-rail .stage-ticks { display: flex; gap: 3px; }
-.stages-rail .stage-ticks i { display: block; width: 14px; height: 2px; border-radius: 1px; background: var(--faint); opacity: .55; }
-.stages-rail .stage-ticks i[data-step="done"] { background: var(--dim); opacity: 1; }
-.stages-rail .stage-ticks i[data-step="here"] { background: var(--ivory); opacity: 1; }
+.stages-rail .stage-ticks { display: flex; align-items: center; gap: 5px; height: 7px; }
+.stages-rail .stage-ticks i { display: block; box-sizing: border-box; width: 5px; height: 5px; border-radius: 50%;
+  border: 1px solid var(--faint); background: none; }
+.stages-rail .stage-ticks i[data-step="done"] { border-color: var(--dim); background: var(--dim); }
+.stages-rail .stage-ticks i[data-step="here"] { width: 7px; height: 7px; border-color: var(--ivory); background: var(--ivory); }
 .stages-rail .stage-name { display: flex; align-items: center; gap: 6px; min-height: 14px; }
 .stages-rail .stage-figure { display: block; width: 14px; height: 14px; flex: none; color: inherit; }
 .stages-rail li[data-stage="done"] > * { color: var(--dim); }
@@ -231,7 +236,6 @@
 @media (max-width: 760px) {
   .stages-rail { position: relative; inset: auto; padding: 0 var(--safe-r) 8px var(--safe-l); }
   .stages-rail ol { gap: 8px 12px; }
-  .stages-rail .stage-ticks i { width: 10px; }
   .stages-rail li:not([data-stage="here"]) .stage-name > span { display: none; }
 }
 /* The life made, an instrument beside the making's last page (LifeCard, OR-2256), in the entry's room; on a phone over

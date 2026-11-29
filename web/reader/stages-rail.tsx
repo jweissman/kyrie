@@ -4,8 +4,9 @@ import { Figures } from './creation/figures';
 
 // The stages of a long act as the engine says them (Stages: creation's phases and setting out, OR-2256, OR-2480; a
 // fight's targeting may say its own), a rail apart from the menu (the owner's play, 28 November, evening: "phases need
-// to be distinct from actions you're taking within those phases"): a short mark for each, a tick in it for each of its
-// steps, lit where done, brightest where the act stands, faint ahead, so that how far remains is read in the ticks
+// to be distinct from actions you're taking within those phases"): for each, a dot for each of its steps (never the
+// place-mark's horizontal dash, a physical place's alone: OR-2515), filled where done, largest where the act stands,
+// a ring ahead, so that how far remains is read in the ticks
 // alone where the names are not said; a stage done that may be gone back to is a press on its mark. Its names are said
 // beside the marks where there is room, and the one it stands at always; the small figure the engine gives a stage (the
 // calling taken) stands beside its name, whether the name is said or not. It decides nothing: going back is the
