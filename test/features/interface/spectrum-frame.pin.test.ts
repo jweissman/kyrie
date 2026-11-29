@@ -119,13 +119,7 @@ describe('Interface › The Spectrum\'s frame', () => {
     const borders = Frame.css.match(/\.zx-app\[data-border="\w+"\] \{[^}]*\}/g) ?? [];
     expect(borders).toHaveLength(8);
     expect(borders.every(b => /^[^{]+\{ background: #[0-9A-F]{6}; \}$/.test(b))).toBe(true);
-    // Nothing animates the border or a background: the juice's few moments (OR-3057) move a painting or a sprite's
-    // number, in the neutral inks, once.
-    expect(Frame.css).not.toMatch(/\.zx-app[^{]*\{[^}]*animation:/);
-    for (const k of Frame.css.matchAll(/@keyframes [\w-]+ \{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g)) {
-      expect(k[1]!).not.toMatch(/background|border|fill|outline/);
-      expect([...k[1]!.matchAll(/#([0-9A-F]{6})/gi)].every(m => /^(..)\1\1$/.test(m[1]!))).toBe(true);
-    }
+    expect(Frame.css).not.toMatch(/@keyframes|animation:/);
     const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'SCENE  9:40 A.M.' },
       createElement(ZxScreen.View, { parts: Frame.parts('scene') })));
     expect(html).toContain('<p class="zx-console" data-region="console">SCENE  9:40 A.M.</p>');

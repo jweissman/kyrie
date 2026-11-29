@@ -16,15 +16,18 @@ import type { ZxScreen } from './zx-filter';
 //   night's own moonlight (ZxWeather's ladder: white and yellow to cyan, the rest to blue) and nothing more, a second
 //   cooling having drowned the painting in blue on the sheet;
 // - land: a palette by region or depth: the woods' greens and yellows, the marsh's greens and cyans, the heights' blues
-//   and whites, and under the ground fewer colours the deeper (the first level black, blue, magenta, red and white; the
-//   second black, blue, magenta and white; deeper still black, blue and cyan): each colour the nearest the land allows;
+//   and whites, and under the ground fewer colours the deeper (to four levels down black, blue, magenta, red and
+//   white; to eight black, blue, magenta and white; deeper still black, blue and cyan): each colour the nearest the
+//   land allows;
+// - world, the default: the light and then the land, both (the sheet's call: each read best where the other is silent,
+//   dusk in the open and depth under the ground);
 // - border: the painting as filtered, and the console's border answering the moment (ZxConsole.border): dusk magenta,
 //   night blue, the dark black, rain and fog cyan, a hurt company red, else the place's.
-export type ZxColourMode = 'plain' | 'light' | 'land' | 'border';
+export type ZxColourMode = 'world' | 'plain' | 'light' | 'land' | 'border';
 // What a colour table is read from: the moment's air, and how deep the place stands (none above ground).
 export interface ZxColourAt { air?: Pick<Atmosphere, 'light' | 'sky' | 'terrain'>; depth?: number }
 export class ZxColour {
-  static readonly modes: readonly ZxColourMode[] = ['plain', 'light', 'land', 'border'];
+  static readonly modes: readonly ZxColourMode[] = ['world', 'plain', 'light', 'land', 'border'];
   // The moment's colour for the screens under it (Spectrum.View provides it in play): the mode, and what it reads.
   static readonly Asked = createContext<{ mode: ZxColourMode; at: ZxColourAt } | undefined>(undefined);
   // The mode the settings make: the one Options sets, else the first of its values (the one that read best).
@@ -35,7 +38,7 @@ export class ZxColour {
   // The templates whose painting a mode tints: the place's paintings by the land, and a likeness too by the light.
   static tints(mode: ZxColourMode, kind: string): boolean {
     const place = ['scene', 'fight'].includes(kind);
-    return mode === 'light' ? place || ['talk', 'trade'].includes(kind) : mode === 'land' && place;
+    return mode === 'light' || mode === 'world' ? place || ['talk', 'trade'].includes(kind) : mode === 'land' && place;
   }
   // Each colour's red, green and blue bits (the attribute's: blue 1, red 2, green 4), for the nearest of a palette.
   private static bits(c: number): [number, number, number] { return [c >> 1 & 1, c >> 2 & 1, c & 1]; }
@@ -54,10 +57,10 @@ export class ZxColour {
   // The table of a mode for the moment: each of the eight colours the colour it is drawn as; none where the painting
   // stands as filtered.
   static table(mode: ZxColourMode, at: ZxColourAt): number[] | undefined {
-    if (mode === 'light') { return ZxColour.lit[at.air?.light ?? 'day']; }
-    if (mode !== 'land') { return undefined; }
-    const palette = ZxColour.palette(at);
-    return palette ? [0, 1, 2, 3, 4, 5, 6, 7].map(c => ZxColour.nearest(c, palette)) : undefined;
+    const lit = mode === 'light' || mode === 'world' ? ZxColour.lit[at.air?.light ?? 'day'] : undefined;
+    const palette = mode === 'land' || mode === 'world' ? ZxColour.palette(at) : undefined;
+    if (!palette) { return lit; }
+    return [0, 1, 2, 3, 4, 5, 6, 7].map(c => ZxColour.nearest(lit?.[c] ?? c, palette));
   }
   // By the light: dusk warms the pale cells, night cools them; day and the dark as filtered (the dark is the night's
   // darkness's to draw).
@@ -68,7 +71,7 @@ export class ZxColour {
   static palette(at: ZxColourAt): readonly number[] | undefined {
     if (at.air?.sky === 'under' || (at.depth ?? 0) > 0) {
       const depth = Math.max(1, at.depth ?? 1);
-      return depth <= 1 ? [0, 1, 2, 3, 7] : depth === 2 ? [0, 1, 3, 7] : [0, 1, 5];
+      return depth <= 4 ? [0, 1, 2, 3, 7] : depth <= 8 ? [0, 1, 3, 7] : [0, 1, 5];
     }
     const terrain = at.air?.terrain ?? '';
     return ZxColour.lands.find(([re]) => re.test(terrain))?.[1];

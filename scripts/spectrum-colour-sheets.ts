@@ -21,7 +21,7 @@ import type { Atmosphere } from '../src/presentation/atmosphere';
 interface Run { page: Page; size: string; out: string; shots: SheetShot[] }
 class ColourSheets {
   static readonly sizes = ['1280x800', '390x844'];
-  static readonly colours = ['plain', 'light', 'land', 'border'] as const;
+  static readonly colours = ['world', 'plain', 'light', 'land', 'border'] as const;
   static at(a: Partial<Atmosphere>): Atmosphere {
     const out: Atmosphere = { weather: 'clear', wind: false, light: 'day', sky: 'open', words: [], ...a };
     out.words = [...out.weather !== 'clear' ? [out.weather] : [], ...out.light !== 'day' ? [out.light] : []];

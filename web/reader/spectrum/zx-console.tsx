@@ -94,9 +94,9 @@ export class ZxConsole {
     useEffect(() => { if (at.done) { done(); } }, [at.done, done]);
     return <div className="zx-app zx-boot" data-border={at.bands ? 'blue' : 'black'} data-render="spectrum">
       <div className="zx" id="page" data-template="boot" data-page="boot" data-stab={at.game ? 'game' : 'studio'}>
-        {!at.game ? <div className="zx-stab">
+        {!at.game ? <div className="zx-stab ident">
           <span className="zx-stab-tip" aria-hidden="true">{[0, 1, 2, 3].map(i => <i key={i}
-            className={`zx-facet${i < at.facets ? ` tone-${ZxConsole.bands[i]}` : ''}`}>{i < at.facets ? '◆' : ''}</i>)}</span>
+            className={`zx-facet${i < at.facets ? ` tone-${ZxConsole.bands[i]}` : ''}`} />)}</span>
           <span className="zx-stab-upright" aria-hidden="true">{[...ZxConsole.bands].reverse().map((t, i) => <i key={t}
             className={`zx-band${ZxConsole.bands.length - 1 - i < at.bands ? ` tone-${t}` : ''}`} />)}</span>
           <p className="zx-maker">{ZxConsole.maker.slice(0, at.letters)}</p>

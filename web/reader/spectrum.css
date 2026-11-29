@@ -21,15 +21,9 @@
 .zx p, .zx h1, .zx button, .zx a, .zx span { font-family: inherit; letter-spacing: 0; }
 .zx-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block;
   image-rendering: pixelated; image-rendering: crisp-edges; }
-/* A heavy blow taken (OR-3057): the painting alone shaken, a quarter of a cell and less each way, by whole steps,
-   once; the boxes of words stand still over it. Never under reduced motion. */
-.zx-canvas.zx-shake { animation: zx-shake 360ms steps(1, end) 1; }
-@keyframes zx-shake { 0% { transform: translate(calc(var(--zx-cell) / 4), 0); }
-  20% { transform: translate(calc(var(--zx-cell) / -4), calc(var(--zx-cell) / 8)); }
-  40% { transform: translate(calc(var(--zx-cell) / 8), calc(var(--zx-cell) / -8)); }
-  60% { transform: translate(calc(var(--zx-cell) / -8), 0); } 80% { transform: translate(calc(var(--zx-cell) / 16), 0); }
-  100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .zx-canvas.zx-shake { animation: none; } }
+/* A heavy blow taken (OR-3057): the painting alone shaken, a quarter of a cell and less each way, a whole step at a
+   time (ZxJuice.shake, set on the canvas by the client: the Spectrum's sheet animates nothing); the boxes of words
+   stand still over it. Never under reduced motion. */
 /* The status line: the top row of cells, ink for paper. */
 .zx-head { position: absolute; left: 0; top: 0; right: 0; height: var(--zx-cell); display: flex; align-items: center;
   justify-content: space-between; gap: 2ch; padding: 0 1ch; box-sizing: border-box; background: var(--zx-ink);
@@ -72,6 +66,9 @@
 .zx-foe { flex: none; display: grid; grid-template-columns: 1ch minmax(0, 1fr) auto; column-gap: 1ch; line-height: 1.25;
   background: var(--zx-paper); }
 .zx-foe-state { grid-column: 2 / 4; display: flex; gap: 1ch; min-width: 0; }
+/* A foe's name whole at every width: wrapped to a second line where the region is narrow (at 1024 and 820 its sprite
+   leaves "THE SECOND SPIRIT" a dozen cells), never cut. */
+.zx-foe .zx-gauge-name { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 /* A foe by its sprite (OR-3052): its kind's silhouette four cells by three at its left, its words beside it; the
    number a blow cost rising over the sprite a pixel row at a time and stepping down to the dim ink, once (OR-3057). */
 .zx-foe.sprited { grid-template-columns: 4ch 1ch minmax(0, 1fr) auto; min-height: 3em; }
@@ -79,10 +76,9 @@
 .zx-foe-sprite { grid-row: span 2; position: relative; width: 4ch; height: 3em; overflow: hidden; }
 .zx-sprite { display: block; width: 4ch; height: 3em; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
-  background: var(--zx-paper); animation: zx-hit 900ms steps(6, end) 1 both; }
-@keyframes zx-hit { 0% { transform: translateY(0); color: #FFFFFF; } 60% { color: #D7D7D7; }
-  100% { transform: translateY(-1.5em); color: #9A9A9A; } }
-@media (prefers-reduced-motion: reduce) { .zx-hit { animation: none; display: none; } }
+  background: var(--zx-paper); }
+.zx-hit[data-step="3"], .zx-hit[data-step="4"] { color: var(--zx-ink); }
+.zx-hit[data-step="5"] { color: var(--zx-dim); }
 .zx-foe-marks { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; color: var(--zx-dim); }
 .zx-foe.acting .zx-gauge-name, .zx-foe-turn { color: var(--zx-bright); }
 .zx-foe.down .zx-gauge-name, .zx-foe.down .zx-gauge-value, .zx-foe.down .zx-gauge-bar { color: var(--zx-dim); }
@@ -200,22 +196,19 @@
 .zx-boot .zx { width: calc(100% - 32px); height: calc(100% - 32px); font-size: 16px; display: grid;
   grid-template-rows: 1fr auto; place-items: center; padding-bottom: 16px; box-sizing: border-box; }
 .zx-boot .zx-maker { margin: 0; color: var(--zx-bright); letter-spacing: 0; font-size: 32px; min-height: 32px; }
-/* The studio's stab (OR-3056): the indicator a column of whole cells, a band of each tone risen a cell at a time, the
-   diamond's facets at its tip, the name typed under it; then the game's figure. Steady colours, whole steps. */
+/* The studio's stab (OR-3056), mono's ident in the machine's own (an instrument, as mono's is: its tones are the
+   Atlas's indicator's, never words'): the indicator a column of whole cells, a band of each tone risen a cell at a
+   time, the diamond's four facets a row of cells at its tip lit one after another, the name typed under it; then the
+   game's figure. Steady colours, whole steps. */
 .zx-stab { display: grid; justify-items: center; align-content: center; gap: 16px; }
 .zx-stab-upright { display: grid; grid-auto-rows: 32px; width: 32px; }
-.zx-band { display: block; width: 32px; height: 32px; background: #000000; }
-.zx-band.tone-gold { background: #FFFF00; }
-.zx-band.tone-red { background: #FF0000; }
-.zx-band.tone-green { background: #00FF00; }
-.zx-band.tone-blue { background: #00FFFF; }
-.zx-band.tone-violet { background: #FF00FF; }
-.zx-stab-tip { display: grid; grid-template-columns: repeat(4, 32px); height: 32px; font-size: 32px; line-height: 1;
-  font-style: normal; }
-.zx-facet { font-style: normal; text-align: center; color: #000000; }
-.zx-facet.tone-gold { color: #FFFF00; }
-.zx-facet.tone-red { color: #FF0000; }
-.zx-facet.tone-green { color: #00FF00; }
-.zx-facet.tone-blue { color: #00FFFF; }
+.zx-stab-tip { display: grid; grid-template-columns: repeat(4, 16px); gap: 0 8px; height: 16px; }
+.ident .zx-band { display: block; width: 32px; height: 32px; background: #000000; }
+.ident .zx-facet { display: block; width: 16px; height: 16px; background: #000000; }
+.ident :is(.zx-band, .zx-facet).tone-gold { background: #FFFF00; }
+.ident :is(.zx-band, .zx-facet).tone-red { background: #FF0000; }
+.ident :is(.zx-band, .zx-facet).tone-green { background: #00FF00; }
+.ident :is(.zx-band, .zx-facet).tone-blue { background: #00FFFF; }
+.ident .zx-band.tone-violet { background: #FF00FF; }
 .zx-stab-figure { width: 128px; height: 128px; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-boot .zx-rom { margin: 0; color: var(--zx-ink); }

@@ -2264,7 +2264,11 @@
         "Interface › A committed row and a held screen in the Spectrum",
         "Interface › The Spectrum's statbox says every name whole",
         "Interface › The Spectrum's keys said whole",
-        "Interface › The Spectrum's scene holds the act just done to be done again"
+        "Interface › The Spectrum's scene holds the act just done to be done again",
+        "Interface › The Spectrum's likenesses",
+        "Interface › The Spectrum's colour",
+        "Interface › What the Spectrum says before it is pressed",
+        "Interface › The Spectrum's creature and juice"
        ],
        "words": [
         "spectrum"

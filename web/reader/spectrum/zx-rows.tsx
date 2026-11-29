@@ -60,8 +60,7 @@ export class ZxRows {
       <span className="zx-words">{row.chosen ? '* ' : ''}{row.label}
         {(row.aside ?? row.shut) && <span className="zx-aside">{row.aside ?? row.shut}</span>}</span>
       {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}`}>{row.price}</span>
-        : ZxRows.held(row) && !row.shut ? <span className="zx-hold" title={row.press?.kind === 'hold' ? row.press.take : undefined}>
-          {ZxRows.hold}</span> : null}
+        : ZxRows.held(row) && !row.shut ? <span className="zx-hold">{ZxRows.hold}</span> : null}
     </>;
     const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}${f ? ' figured' : ''}${pressed ? ' pressed' : ''}`;
     if (row.href) {

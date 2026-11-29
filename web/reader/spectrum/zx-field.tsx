@@ -57,13 +57,14 @@ export class ZxField {
     const ref = useRef<HTMLLIElement>(null);
     useLayoutEffect(() => { if (aimed) { ref.current?.scrollIntoView?.({ block: 'nearest' }); } }, [aimed]);
     // Struck: its sprite in inverse a moment, and what it cost rising over the sprite (never over its words).
-    const hit = ZxJuice.use(foe.struck?.key, ZxJuice.ms.struck), rose = ZxJuice.use(foe.struck && `${foe.struck.key}#n`,
-      ZxJuice.ms.number);
+    const hit = ZxJuice.use(foe.struck?.key, ZxJuice.ms.struck);
+    const rose = ZxJuice.steps(foe.struck && `${foe.struck.key}#n`, ZxField.rise, ZxJuice.ms.number);
     return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}${
       foe.sprite ? ' sprited' : ''}`} data-foe={foe.id} {...aimed ? { 'aria-current': true } : {}}>
       {foe.sprite && <span className="zx-foe-sprite" aria-hidden="true">
         <ZxSprite.View src={foe.sprite} inverse={aimed !== hit} {...foe.down ? { down: true } : {}} />
-        {rose && foe.struck && <span className="zx-hit">-{foe.struck.amount}</span>}</span>}
+        {rose >= 0 && foe.struck && <span className="zx-hit" data-step={rose}
+          style={{ transform: `translateY(-${rose * 0.25}em)` }}>-{foe.struck.amount}</span>}</span>}
       <span className="zx-foe-turn" aria-hidden="true">{foe.acting ? '>' : ''}</span>
       <span className="zx-gauge-name">{foe.name}</span><span className="zx-gauge-value">{foe.value}</span>
       <span />
@@ -71,6 +72,8 @@ export class ZxField {
         {foe.marks.length > 0 && <span className="zx-foe-marks">{foe.marks.join(', ')}</span>}</span>
     </li>;
   }
+  // The steps the number a blow cost rises by, a quarter of a line each, its ink stepping down after the third.
+  static readonly rise = 6;
   // A bar of eight cells (or as many as given), whole blocks and the rest dotted.
   static bar(part: number, cells = 8): string {
     const n = Math.max(0, Math.min(cells, Math.round(part * cells)));

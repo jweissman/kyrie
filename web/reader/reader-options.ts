@@ -21,7 +21,8 @@ export class ReaderOptions {
   // The Spectrum's colour kept, or asked by the address for the visit (?colour=light|land|border|plain: a sheet's).
   static coloured(query?: URLSearchParams, kept?: string): Pick<Options, 'colour'> {
     const asked = query?.get('colour') ?? kept;
-    return asked === 'light' || asked === 'land' || asked === 'border' || asked === 'plain' ? { colour: asked } : {};
+    return asked === 'world' || asked === 'light' || asked === 'land' || asked === 'border' || asked === 'plain'
+      ? { colour: asked } : {};
   }
   // The client the address asks for the visit: by the setting's own values (?render=painted|spectrum) or by the
   // clients' names (?client=mono|spec), the render first where both are asked.

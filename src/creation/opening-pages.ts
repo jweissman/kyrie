@@ -73,7 +73,7 @@ export interface Settings {
   // The Spectrum's sound (OR-2553): its chip's music, off until it is asked for, and only in its dress.
   sound?: 'off' | 'on';
   // The Spectrum's colour (OR-3051): how its paintings' cells answer the moment, in its dress alone (ZxColour).
-  colour?: 'plain' | 'light' | 'land' | 'border';
+  colour?: 'world' | 'plain' | 'light' | 'land' | 'border';
 }
 type Value = { id: string; label: string; note: string };
 // only: shown under that rendering alone.
@@ -168,7 +168,8 @@ export class OpeningPages {
     // Its colour (the owner, 29 November: "I wonder if we could experiment with some color effects"; OR-3051): the
     // experiments, each looked at on a sheet (scripts/spectrum-colour-sheets.ts), the first the one that read best.
     { key: 'colour', label: 'Colour', values: [
-      { id: 'light', label: 'By the light', note: 'the paintings warm at dusk and cool by night' },
+      { id: 'world', label: 'By the world', note: 'the paintings warm at dusk, and fewer colours the deeper' },
+      { id: 'light', label: 'By the light', note: 'the paintings warm at dusk' },
       { id: 'land', label: 'By the land', note: 'each land and depth its own few colours' },
       { id: 'border', label: 'The border', note: 'the border answers the hour, the weather and the hurt' },
       { id: 'plain', label: 'Plain', note: 'the paintings in their own colours' }],

@@ -48,8 +48,10 @@ export class Spectrum {
     useEffect(() => { document.getElementById('pre-ident')?.remove(); }, []);
     ZxSound.use(app);
     const [booted, boot] = useState(ZxConsole.booted), done = useCallback(() => { ZxConsole.booted = true; boot(true); }, []);
+    // Every hook before the boot's early return (React's rule: as many hooks each drawing).
+    const pulse = ZxJuice.use(Spectrum.levelled(app), ZxJuice.ms.pulse);
     if (!booted && app.state.phase === 'title') { return <ZxConsole.Boot done={done} />; }
-    const template = Spectrum.template(app), pulse = ZxJuice.use(Spectrum.levelled(app), ZxJuice.ms.pulse);
+    const template = Spectrum.template(app);
     const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
     const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
     return <div className="zx-app" data-render="spectrum" data-border={pulse ? 'white' : ZxConsole.border(app, template, mode)}
