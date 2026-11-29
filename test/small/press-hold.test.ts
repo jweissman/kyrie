@@ -77,7 +77,7 @@ describe('a row\'s second look, at a touch', () => {
   const held = () => {
     const said: string[] = [], clock = new Clock(), looks = new SecondLooks(), screen = {};
     const ends = looks.held('row', screen, () => said.push('take'));
-    const m = new PressHold(650, { ...ends, holding: () => undefined }, clock);
+    const m = new PressHold(650, { ...ends, holding: () => undefined, commit: () => undefined }, clock);
     return { said, clock, looks, screen, m };
   };
   it('opens at a tap on a held row and takes nothing; a second tap closes it', () => {
