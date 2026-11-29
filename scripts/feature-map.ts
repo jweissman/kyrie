@@ -12,6 +12,7 @@
 //   bun scripts/feature-map.ts --list     the features as a grouped list, without the tree's pins
 //   bun scripts/feature-map.ts --write    the tree written to doc/architecture/feature-map.md
 //   bun scripts/feature-map.ts --json     all of it composed, as data (for a page drawn from it)
+//   bun scripts/feature-map.ts --html f   the page drawn from it, beside the lookbook (scripts/feature-map-page.tsx)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { FeatureCoverage, type Covered } from './features/coverage';
@@ -257,9 +258,18 @@ export class FeatureMap {
         + `${String(k.coverage.met).padStart(3)} · wanted ${String(k.coverage.wanted).padStart(3)} · defects `
         + `${String(k.defects.live).padStart(3)}`)])]).join('\n');
   }
-  static run(args: string[]): number {
+  // The page (OR-2102), written where asked.
+  static async html(file: string): Promise<number> {
+    const { FeatureMapPage } = await import('./feature-map-page');
+    writeFileSync(file, FeatureMapPage.html(this.data()));
+    console.log(`wrote ${file}`);
+    return 0;
+  }
+  static run(args: string[]): number | Promise<number> {
     if (args.includes('--list')) { console.log(this.list()); return 0; }
     if (args.includes('--json')) { console.log(JSON.stringify(this.data())); return 0; }
+    const html = args.indexOf('--html');
+    if (html >= 0) { return this.html(args[html + 1] ?? 'out/site/lookbook/feature-map.html'); }
     const page = this.page();
     if (args.includes('--write')) { writeFileSync(this.out, `${page}\n`); console.log(`wrote ${this.out}`); return 0; }
     console.log(page);
@@ -267,4 +277,4 @@ export class FeatureMap {
   }
 }
 
-if (import.meta.main) { process.exit(FeatureMap.run(process.argv.slice(2))); }
+if (import.meta.main) { process.exit(await FeatureMap.run(process.argv.slice(2))); }

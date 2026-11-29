@@ -1,0 +1,87 @@
+import '../canon/setting-install';
+import '../paintings/presentation-install';
+import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { SiteBuild } from './site-build';
+import { FrameCensus } from './frame-census';
+import { LookbookPage, type LookbookFacts } from '../../web/lookbook/lookbook-page';
+import { Specimens } from '../../web/lookbook/specimens';
+import type { LookbookRowSet } from '../../web/lookbook/lookbook-app';
+
+// The lookbook written (OR-543): its specimens' markup, the record a change to a component shows in
+// (doc/lookbook/specimens.html, held fresh by test/small/lookbook); and the pages published beside the handbooks
+// (out/site/lookbook: the lookbook itself, a page for each specimen to be drawn in, its script and stylesheet), whose
+// specimens the game's own components draw in the browser from the same rows.
+export class LookbookSite {
+  static readonly snapshot = 'doc/lookbook/specimens.html';
+  static readonly script = 'web/lookbook/specimen-main.tsx';
+  // Every specimen in every client and variant, as the game's components draw it from the rows, one after another.
+  static specimens(rows: LookbookRowSet): string {
+    const out = ['<!doctype html>', '<!-- The lookbook\'s specimens as the game\'s components draw them from its rows '
+      + '(web/lookbook/rows.generated.json). Written by `bin/kyrie lookbook`; do not edit. -->'];
+    for (const s of Specimens.all) {
+      for (const d of Specimens.dresses) {
+        for (const v of Specimens.pages(s)) {
+          const draw = s.draw[d], at = [s.id, d, v ?? '-'].join('/');
+          const html = draw ? renderToStaticMarkup(createElement('div', null,
+            draw(rows, { ...v ? { variant: v } : {}, told: LookbookSite.quiet }))) : `<p>${s.apart?.[d] ?? ''}</p>`;
+          out.push(`<section data-specimen="${at}">`, html.replace(/></g, '>\n<'), '</section>');
+        }
+      }
+    }
+    return `${out.join('\n')}\n`;
+  }
+  private static quiet(): void { /* drawn once */ }
+  static facts(): LookbookFacts {
+    const foundations = readFileSync(join(SiteBuild.root, 'web/reader/foundations.css'), 'utf8');
+    // Each token as it is first set (a narrower screen's own are set again below it).
+    const type = [...new Map([...foundations.matchAll(/--type-([a-z]+): ([^;]+);/g)].toReversed()
+      .map(m => [m[1]!, m[2]!] as [string, string])).entries()].toReversed();
+    return { commit: SiteBuild.commit(), divergences: FrameCensus.divergences(), held: FrameCensus.kept().count, type,
+      grammar: LookbookSite.grammar() };
+  }
+  // The colour grammar as AGENTS.md rules it, and the two rulings on where an Atlas colour may stand.
+  static grammar(): string[] {
+    const text = readFileSync(join(SiteBuild.root, 'AGENTS.md'), 'utf8');
+    const at = text.indexOf('- **Colour grammar:**'), end = text.indexOf('\n- **', at + 1);
+    const bullets = text.slice(at, end).split('\n').slice(1).join('\n').split(/\n {2}- /).map(b => b.replace(/^ {2}- /, '')
+      .replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const ruled = ['Atlas indicators belong to menu action rows alone', 'The place-mark is for physical places alone']
+      .map(t => { const i = text.indexOf(`**${t}**`); return text.slice(i, text.indexOf('.', text.indexOf(')', i)) + 1); })
+      .map(t => t.replace(/\*\*/g, '').replace(/\s+/g, ' '));
+    return [...bullets, ...ruled];
+  }
+  static page(facts: LookbookFacts): string {
+    return LookbookSite.document(renderToStaticMarkup(createElement(LookbookPage.View, { facts })),
+      { title: 'The lookbook', base: '../', script: LookbookSite.sizing });
+  }
+  // A page of the site's: the game's stylesheets in the game's order, the lookbook's after them, from the site's root.
+  static document(body: string, at: { title: string; base: string; script: string }): string {
+    const sheets = [...SiteBuild.sheets, 'lookbook/lookbook.css'].map(s => `<link rel="stylesheet" href="${s}">`).join('');
+    return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
+      + 'content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">'
+      + `<title>${at.title}</title><base href="${at.base}">${sheets}</head>\n<body>${body}${at.script}</body></html>\n`;
+  }
+  // The frames set down to their columns, and each element's page as high as it is, as it says.
+  static readonly sizing = '<script>(function(){function fit(){document.querySelectorAll(".lb-screen").forEach('
+    + 'function(s){var w=+getComputedStyle(s).getPropertyValue("--w");s.style.setProperty("--k",s.clientWidth/w);});}'
+    + 'addEventListener("resize",fit);fit();addEventListener("message",function(e){var d=e.data;if(!d||!d.lookbook)'
+    + '{return;}document.querySelectorAll("iframe.lb-element").forEach(function(f){if(f.contentWindow===e.source)'
+    + '{f.style.height=Math.max(60,d.height)+"px";}});});})();</script>';
+  static async site(out: string) {
+    await mkdir(out, { recursive: true });
+    await writeFile(join(out, 'index.html'), LookbookSite.page(LookbookSite.facts()));
+    await writeFile(join(out, 'specimen.html'), LookbookSite.document('<div id="specimen"></div>',
+      { title: 'A specimen', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
+    await cp(join(SiteBuild.root, 'web/lookbook/lookbook.css'), join(out, 'lookbook.css'));
+    const built = await Bun.build({ entrypoints: [join(SiteBuild.root, LookbookSite.script)], target: 'browser',
+      format: 'iife', outdir: out, naming: 'lookbook.js', minify: true,
+      plugins: [{ name: 'single-ohm', setup: SiteBuild.singleOhm }],
+      define: { 'process.env.NODE_ENV': '"production"', KYRIE_COMMIT: JSON.stringify(SiteBuild.commit()),
+        KYRIE_DEV: 'false' } });
+    if (!built.success) { throw new AggregateError(built.logs, 'Lookbook build failed'); }
+  }
+}

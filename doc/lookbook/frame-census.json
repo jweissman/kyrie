@@ -1,0 +1,76 @@
+{
+ "about": "What does not go through the one frame (src/cli/frame-census.ts): written by `bin/kyrie lookbook`; its count only falls (test/small/lookbook).",
+ "count": 14,
+ "divergences": [
+  {
+   "kind": "page",
+   "at": "web/reader/spectrum/zx-console.tsx",
+   "what": "ZxConsole.Boot makes its page itself (<div class=\"zx\">), not by PageFrame.View"
+  },
+  {
+   "kind": "page",
+   "at": "web/reader/spectrum/zx-screen.tsx",
+   "what": "ZxScreen.Keyed makes its page itself (<div class=\"zx\">), not by PageFrame.View"
+  },
+  {
+   "kind": "page",
+   "at": "web/reader/stage/book-stage.tsx",
+   "what": "BookStage.View makes its page itself (<div class=\"book-frame\">), not by PageFrame.View"
+  },
+  {
+   "kind": "page",
+   "at": "web/reader/stage/book-stage.tsx",
+   "what": "BookStage.Ending makes its page itself (<div class=\"ending-page\">), not by PageFrame.View"
+  },
+  {
+   "kind": "page",
+   "at": "web/reader/stage/fight-stage.tsx",
+   "what": "FightStage.Told makes its page itself (<div class=\"fight-told\">), not by PageFrame.View"
+  },
+  {
+   "kind": "page",
+   "at": "web/reader/stage/place-stage.tsx",
+   "what": "PlaceStage.View makes its page itself (<article class=\"scene-page\">), not by PageFrame.View"
+  },
+  {
+   "kind": "page",
+   "at": "web/reader/stage/thing-stage.tsx",
+   "what": "ThingStage.View makes its page itself (<div class=\"thing\">), not by PageFrame.View"
+  },
+  {
+   "kind": "page",
+   "at": "web/reader/stage/world-stage.tsx",
+   "what": "WorldStage.View makes its page itself (<article class=\"world-page\">), not by PageFrame.View"
+  },
+  {
+   "kind": "phase",
+   "at": "web/reader/campaign-page.tsx",
+   "what": "CampaignPage, a phase's page, draws no frame"
+  },
+  {
+   "kind": "phase",
+   "at": "web/reader/company-page.tsx",
+   "what": "CompanyPage, a phase's page, draws no frame"
+  },
+  {
+   "kind": "client",
+   "at": "lookbook:place-mark",
+   "what": "A place-mark: drawn by the painted page alone. The Spectrum names the place in its status line, with no mark."
+  },
+  {
+   "kind": "client",
+   "at": "lookbook:stages",
+   "what": "The stages rail: drawn by the painted page alone. The Spectrum says the step in its status line (\"Step 3 of 5\"), with no rail."
+  },
+  {
+   "kind": "client",
+   "at": "lookbook:cards",
+   "what": "A creation card: drawn by the painted page alone. The Spectrum takes every choice of the making as a row."
+  },
+  {
+   "kind": "client",
+   "at": "lookbook:figures",
+   "what": "A calling's figure: drawn by the painted page alone. The Spectrum draws no figure: the calling is its name."
+  }
+ ]
+}

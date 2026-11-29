@@ -1,11 +1,18 @@
 #!/usr/bin/env bun
 // Builds the static site. `--serve` is a local preview convenience only; playing needs no server.
 import { resolve } from 'node:path';
+import { writeFile } from 'node:fs/promises';
 import { SiteBuild } from '../src/cli/site-build';
+import { LookbookSite } from '../src/cli/lookbook-site';
+import { FeatureMapPage } from './feature-map-page';
 
 const out = resolve(SiteBuild.root, process.env.KYRIE_SITE_DIR ?? 'out/site');
 const size = await SiteBuild.site(out);
 console.log(`Built ${out} (${(size / 1024).toFixed(0)} KiB of scripts and maps)`);
+// Beside the handbooks, the lookbook (OR-543) and the feature map as a page (OR-2102): tool pages, never reached from
+// play, drawn from the rows and the register as they are now.
+await LookbookSite.site(resolve(out, 'lookbook'));
+await writeFile(resolve(out, 'lookbook/feature-map.html'), FeatureMapPage.html());
 // The worlds the page's New Game draws first, made ahead (EngineAhead, OR-2711), unless KYRIE_AHEAD=0: a cache the
 // page does without.
 if (process.env.KYRIE_AHEAD !== '0' && !process.argv.includes('--serve')) {

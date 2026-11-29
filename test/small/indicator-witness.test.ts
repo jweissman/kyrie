@@ -18,7 +18,9 @@ describe('a semantic indicator', () => {
       'web/reader/stage/folded-rail.tsx',
       // The studio's stab: the Atlas's indicator in heroic size, its console's facets and the game's figure in its
       // tones (OR-2252, OR-2253), the Atlas's own mark shown once before the title, no opportunity's.
-      'web/reader/ident.tsx']);
+      'web/reader/ident.tsx',
+      // The Atlas's legend: the lookbook's palette, each tone's swatch beside its meaning and word (OR-543).
+      'web/lookbook/lookbook-page.tsx']);
     const tones = files.filter(f => f.startsWith('web/') && !allowed.has(f) && /var\(--tone-|`var\(--tone-\$\{/.test(read(f)));
     expect(tones).toEqual([]);
     // Where a tone is drawn from a variable, it is an indicator's.

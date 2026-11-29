@@ -1,0 +1,73 @@
+/* ---- The lookbook (OR-543): a tool page on the backstage's one folio, its words the folio's inks, and the game's
+   own stylesheets under it for every specimen; read after them. The folio's table is the whole document here (the
+   lookbook is read top to bottom, not a page of play held to the screen), so its leaf grows with what is on it. ---- */
+/* A document read top to bottom: it scrolls as a page does, and its words may be selected. */
+html:has(> body > .lookbook), html:has(> body > .lookbook) > body { height: auto; overflow: visible; -webkit-user-select: text;
+  user-select: text; }
+.lookbook[data-theme="folio"] { box-sizing: border-box; min-height: 100vh; margin: 0; background: #0A0B0E;
+  display: grid; grid-template-rows: auto auto; }
+:root .lookbook[data-theme="folio"] .folio-leaf.folio-leaf { overflow: visible; }
+.lookbook .folio-sheet { font: var(--type-body); }
+.lookbook .folio-sheet h2 { margin: 48px 0 12px; font: 300 28px/1.15 var(--do); color: var(--ink); }
+.lookbook .folio-sheet h3 { margin: 28px 0 8px; font: 500 17px/1.3 var(--do); color: var(--ink); }
+.lookbook .folio-sheet p, .lookbook .folio-sheet li { max-width: 78ch; }
+.lookbook .folio-sheet a { color: var(--ink); }
+.lookbook .folio-sheet code { font: 400 13.5px/1.4 ui-monospace, monospace; color: var(--grey); }
+.lookbook .lb-lead { font: var(--type-lead); }
+.lookbook .lb-variant { margin: 18px 0 6px; font: var(--type-kicker); letter-spacing: var(--track-kicker);
+  text-transform: uppercase; color: var(--grey); }
+.lookbook .lb-specimen { margin: 0 0 40px; }
+/* The two clients side by side, the painted page's first; one above the other on a phone. */
+.lookbook .lb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 12px; }
+.lookbook .lb-pair.lb-phones { grid-template-columns: repeat(2, minmax(0, 220px)); }
+.lookbook figure { margin: 0; min-width: 0; }
+.lookbook figcaption { margin: 0 0 6px; font: var(--type-note); color: var(--grey); }
+/* A frame: the game's page at a desk's size or a phone's, drawn whole in its own page and set down to the column. */
+.lookbook .lb-screen { position: relative; width: 100%; aspect-ratio: var(--w) / var(--h); overflow: hidden;
+  background: #0A0B0E; border: 1px solid var(--edge-strong); }
+.lookbook .lb-screen iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0;
+  transform: scale(var(--k, .4)); }
+.lookbook iframe.lb-element { display: block; width: 100%; border: 1px solid var(--edge-strong); background: #0A0B0E; }
+.lookbook .lb-apart { margin: 0; padding: 12px 14px; border: 1px dashed var(--edge-strong); font: var(--type-note);
+  color: var(--grey); }
+.lookbook .lb-divergences { padding-left: 1.2em; }
+.lookbook .lb-divergences li { margin: 0 0 6px; font: var(--type-note); }
+.lookbook .lb-tones { border-collapse: collapse; font: var(--type-note); }
+.lookbook .lb-tones :is(th, td) { padding: 6px 14px 6px 0; text-align: left; border-bottom: 1px solid var(--hair); }
+.lookbook .lb-swatch { display: inline-block; width: 28px; height: 14px; vertical-align: middle; border-radius: 2px; }
+.lookbook .lb-swatch.lb-wide { width: 240px; }
+.lookbook .lb-type > div { margin: 0 0 14px; }
+.lookbook .lb-type dt { font: var(--type-note); color: var(--grey); }
+.lookbook .lb-type dd { margin: 2px 0 0; color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .lookbook .lb-pair, .lookbook .lb-pair.lb-phones { grid-template-columns: minmax(0, 1fr); }
+  .lookbook .lb-pair.lb-phones .lb-screen { max-width: 260px; }
+}
+
+/* ---- A specimen's page: the game's ground, and the element's context its stylesheets read. ---- */
+html[data-specimen] body { margin: 0; background: #0A0B0E; }
+html[data-specimen] .lookbook-element { position: relative; box-sizing: border-box; min-height: 0; padding: 16px;
+  width: 100%; height: auto; inset: auto; }
+html[data-specimen] .zx.lookbook-element { width: 100%; height: auto; padding: 16px; }
+html[data-specimen] .zx .lookbook-box { position: static; width: auto; height: auto; }
+html[data-specimen] .lookbook-rail { position: static; display: flex; gap: 8px; }
+html[data-specimen] .lookbook-figures p { display: flex; align-items: end; gap: 18px; color: var(--ivory); }
+html[data-specimen] .lookbook-figures .figure { width: var(--figure); height: var(--figure); }
+html[data-specimen] .lookbook-figures small { font: var(--type-note); color: var(--dim); }
+/* The frame's regions, outlined over the page (LookbookRegions): a tool's dashed line and its name, neutral. */
+.lookbook-regions { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; }
+.lookbook-region { position: absolute; box-sizing: border-box; border: 2px dashed #EFE6D1;
+  box-shadow: 0 0 0 1px #0A0B0E, inset 0 0 0 1px #0A0B0E; }
+.lookbook-region::before { content: attr(data-name); position: absolute; left: 4px; top: 4px; padding: 2px 6px;
+  font: 600 12px/1.2 'Source Sans 3', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  color: #0A0B0E; background: #EFE6D1; }
+/* Each name where it is not under another's: the painting's at its foot, the diamond's above it, at its right. */
+.lookbook-region.region-painting::before { top: auto; bottom: 4px; }
+.lookbook-region.region-diamond::before, .lookbook-region.region-rail::before { left: auto; right: 0; top: -22px; }
+/* The feature map on the same folio (OR-2102): each capability a line, what it holds opened under it. */
+.feature-map .fm-capabilities { list-style: none; padding: 0; }
+.feature-map .fm-capabilities > li { margin: 0 0 4px; font: var(--type-note); }
+.feature-map summary { cursor: pointer; }
+.feature-map summary b { font-weight: 600; }
+.feature-map :is(.fm-said, .fm-layers, .fm-none, .fm-file) { color: var(--grey); }
+.feature-map details ul { margin: 4px 0 10px; padding-left: 1.4em; }
