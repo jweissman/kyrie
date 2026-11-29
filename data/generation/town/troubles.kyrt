@@ -21,7 +21,7 @@
   Observe {t}_hesper_missed at {t}_green when {t}_hesper_gone(party) and not {t}_hesper_found(party) "The merchant keeps looking toward the hill. The apprentice's apron hangs on the well-curb, soot-side out, and the sheds have not heard the hammer since yesterday.".
   Objective {t}_hesper_aim when {t}_hesper_gone(party) and not {t}_hesper_found(party) toward {t}_merchant "Hesper Lowe's apron was found on the well-curb and she has not been seen since: ask {{t}_merchant}, who has not slept.".
   Topic {t}_hesper_lead with {t}_merchant "Ask {{t}_merchant} where Hesper Lowe has gone" when {t}_hesper_gone(party) and not {t}_hesper_found(party) once {
-    Says "{{t}_merchant} has not slept. 'She asked me yesterday which way the wind blew from the quarry, and whether there was a way in under the Hall. I said no. She said she had a rope.' A breath. 'She is nineteen, and afraid of nothing that is not a person. Go. I will give you what I have.'".
+    Says "{{t}_merchant} has not slept. 'She asked me yesterday whether there was a way in under the Hall, and said she had a rope. She is nineteen, and afraid of nothing that is not a person. Go. I will give you what I have.'".
     On discuss { Give 10 gold to actor. }
   }
   Observe {t}_hesper_rope at {t}_manor_cellar when {t}_hesper_gone(party) and not {t}_hesper_found(party) "One of the Hall's small grey bricks has been pulled right out of the old wall, and a coil of good boat-rope runs from a rack-leg down into the dark of a passage you had not found." teaches {t}_tunnel_found.
@@ -39,7 +39,7 @@
   }
   Initially Assert acceptsEscort({t}_pilgrim, party). Initially Set thanks({t}_pilgrim) to 14.
   Topic {t}_pilgrim_why with {t}_pilgrim "Ask Osmund Pyle where he is going" when true once {
-    Says "'To leave her coin,' says Osmund Pyle. 'Thirty years she left one at the stone, for a safe road for whoever was on it. She died in the spring.' He turns the coin over. 'I cannot walk far in a day. I shall tell you when to stop.'".
+    Says "'To leave her coin,' says Osmund Pyle. 'Thirty years she left one at the stone, for a safe road, and she died in the spring.' He turns the coin over. 'I cannot walk far in a day. I shall tell you when to stop.'".
     On discuss { Assert {t}_pilgrim_asked(party). }
   }
 --- pilgrim road 1 if station
@@ -56,14 +56,14 @@
   Observe {t}_box_learned at {t}_shrine of {t}_box as reading when state({t}_box, seen) "Somebody took only the bronze: rings, a bracelet, a little bell. Somebody who wanted metal, not money." teaches {t}_theft_clue.
   Entity {t}_theft_clue: fact "The shrine's offering-box was emptied of its bronze only, and left its coppers, with a soot-smear on the lid.".
   Topic {t}_theft_ask with {t}_innkeeper "Ask {{t}_innkeeper} who was near the shrine last night" when knows(party, {t}_theft_clue) once {
-    Says "'Nobody,' says {{t}_innkeeper}, too quickly. 'The merchant was at the sheds, the traveller in here till late. And the girl from the landing has been about the shrine since the bell went. But she is a good girl.' They stop. 'I should not have said that.'".
+    Says "'Nobody,' says {{t}_innkeeper}, too quickly. 'The merchant was at the sheds, the traveller in here till late. And the girl from the landing has been about the shrine since the bell went.' They stop. 'I should not have said that.'".
   }
   Topic {t}_accuse_right with {t}_anselm "Tell {{t}_anselm} the bronze was taken by Hesper Lowe" when knows(party, {t}_theft_clue) and not {t}_theft_solved(party) and not {t}_theft_wrong(party) once {
-    Says "{{t}_anselm} shuts his eyes. 'She asked me in the spring whether an offering could be melted for a better thing. I said no, and gave her a lecture.' He opens them. 'I am the one who should be sorry. I will tell the priest the box is as it should be, pay my debt to the shrine, and see she gets bronze.'".
+    Says "{{t}_anselm} shuts his eyes. 'She asked me in the spring whether an offering could be melted down. I gave her a lecture.' He opens them. 'I will tell the priest the box is as it should be. I will pay my debt to the shrine, and see she gets bronze.'".
     On discuss { Assert {t}_theft_solved(party). Give 8 gold to actor. }
   }
   Topic {t}_accuse_wrong with {t}_anselm "Tell {{t}_anselm} the bronze was taken by the traveller at the inn" when knows(party, {t}_theft_clue) and not {t}_theft_solved(party) and not {t}_theft_wrong(party) once {
-    Says "{{t}_anselm} goes very white. 'You are sure? You have seen the traveller's hands, the metal?' He is already at the door. 'I will not do it. But the priest will. I should have asked you what you saw first.'".
+    Says "{{t}_anselm} goes very white. 'You have seen the traveller's hands, the metal?' He is already at the door. 'I will not do it, but the priest will. I should have asked you what you saw first.'".
     On discuss { Assert {t}_theft_wrong(party). }
   }
   Observe {t}_theft_wrong_after at {t}_taproom when {t}_theft_wrong(party) "The traveller's pack stands by the door, packed, and the traveller is not in the room: the priest has had a word with the castellan, and nobody at the inn will look at the stairs.".
@@ -76,10 +76,10 @@
   Observe {t}_box_learned at {t}_shrine of {t}_box as reading when state({t}_box, seen) "Somebody on the road, in a road-cloak, who did not mind being seen leaving." teaches {t}_theft_clue.
   Entity {t}_theft_clue: fact "The shrine's offering-box was emptied of its bronze, with a thread of a grey road-cloak on the hinge.".
   Topic {t}_theft_ask with {t}_innkeeper "Ask {{t}_innkeeper} about the traveller who left in a hurry" when knows(party, {t}_theft_clue) once {
-    Says "'Left at dawn,' says {{t}_innkeeper}. 'Paid in full, for a debt at the coast, they said. They sold something at the sheds, and it rang.' A pause. 'The girl at the landing was out late. But she is always about.'".
+    Says "'Left at dawn,' says {{t}_innkeeper}. 'Paid in full, for a debt at the coast, they said. They sold something at the sheds that rang.' A pause. 'The girl at the landing was out late. But she is always about.'".
   }
   Topic {t}_accuse_right with {t}_anselm "Tell {{t}_anselm} the bronze was taken by the traveller who left at dawn" when knows(party, {t}_theft_clue) and not {t}_theft_solved(party) and not {t}_theft_wrong(party) once {
-    Says "{{t}_anselm} lets out a breath. 'Bronze, sold at the sheds: then I can buy it back.' He stops. 'I was about to think it was a person of the house, and I am ashamed of how long.' He presses coin into your hand. 'For the walking.'".
+    Says "{{t}_anselm} lets out a breath. 'Bronze, sold at the sheds: then I can buy it back. I was about to think it was a person of the house.' He presses coin into your hand. 'For the walking.'".
     On discuss { Assert {t}_theft_solved(party). Give 8 gold to actor. }
   }
   Topic {t}_accuse_wrong with {t}_anselm "Tell {{t}_anselm} the bronze was taken by Hesper Lowe" when knows(party, {t}_theft_clue) and not {t}_theft_solved(party) and not {t}_theft_wrong(party) once {
@@ -97,7 +97,7 @@
   Observe {t}_tracks_learned at {t}_manor_garden of {t}_tracks as reading when state({t}_tracks, read) "A vixen is bringing kits up in the old wall of the Hall's cellar, and has been taking what the town cannot count." teaches {t}_animals_fact.
   Entity {t}_animals_fact: fact "A vixen has her kits in the old wall behind the Hall cellar's racks and has been taking the town's hens.".
   Topic {t}_animals_cook with {t}_manor_cook "Tell {{t}_manor_cook} about the vixen in the wall" when knows(party, {t}_animals_fact) and not {t}_animals_known(party) once {
-    Says "'A *vixen*,' says {{t}_manor_cook}, 'in my walls.' She puts the spoon down. 'The steward will want her out and the hens paid for. Leave her till the kits are weaned, and I will make it right with the town in hens. Or drive her off. I will not say a word.'".
+    Says "'A *vixen*,' says {{t}_manor_cook}, 'in my walls. The steward will want her out and the hens paid for. Leave her till the kits are weaned, and I will make it right with the town in hens. Or drive her off: I will not say a word.'".
     On discuss { Assert {t}_animals_known(party). Give 6 gold to actor. }
   }
   Observe {t}_animals_after at {t}_green when {t}_animals_known(party) "The geese have gone back to the pond. Somebody has left a half-dozen hens at the inn's door with a note in a cook's blunt hand: FOR THE TOWN.".
@@ -126,7 +126,7 @@
   Observe {t}_draught_learned at {t}_manor_cellar of {t}_draught as reading when state({t}_draught, heard) "At dusk the wind comes round into the passage and sounds the chime's four notes without anyone to strike it. The dogs hear it before we do." teaches {t}_animals_fact.
   Entity {t}_animals_fact: fact "At dusk the wind sounds the undercroft's four notes through the old passage and the Hall cellar's wall: that is what the town's dogs face the hill for.".
   Topic {t}_animals_cook with {t}_manor_cook "Tell {{t}_manor_cook} it is only the wind in the old passage" when knows(party, {t}_animals_fact) and not {t}_animals_known(party) once {
-    Says "{{t}_manor_cook} wipes her hands slowly. 'Wind. Hmm. The boy hums that tune, and wind does not hum it to a boy. A thing that has waited a thousand years to be asked will answer in the draught, if that is its only voice.' She does not look at you. 'Do not tell the steward. Tell Anselm.'".
+    Says "{{t}_manor_cook} wipes her hands slowly. 'The boy hums that tune, and wind does not hum it to a boy. Something waiting a thousand years to be asked answers in the draught. Do not tell the steward. Tell Anselm.'".
     On discuss { Assert {t}_animals_known(party). Give 6 gold to actor. }
   }
   Observe {t}_animals_after at {t}_green when {t}_animals_known(party) "At dusk the dogs lift their heads, as ever, and then lie down again. Somebody has hung a bit of cloth across the cellar-grating, and the notes are quieter.".
