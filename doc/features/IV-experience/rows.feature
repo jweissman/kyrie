@@ -201,7 +201,11 @@ Feature: Rows, lenses and the frame
     Status: open (29 Nov), advanced (arch3-1129): (1) the marks are the question's (Question.marks, the resting
       scene's whatever the focus), every client drawing them from it (test/small/one-question;
       test/small/client-decisions, kind marks: no web/ file reads them from frame.menu, 14 to 0); (2) the ways are the
-      question's (Question.ways, PlaceWays, whatever the focus), the page's Go… reading them there (kind ways, 1 to 0)
+      question's (Question.ways, PlaceWays, whatever the focus), the page's Go… reading them there (kind ways, 1 to 0);
+      (3) the resting scene's menu and the books are the question's (Question.resting, Question.books), the page's
+      menu drawn from the question alone (QuestionMenu.drawn), MenuModel.build and frame.menu read by no web/ file
+      (EngineRepeat and the armed row reading the question; kind menu, 7 to 0). Left: Frame.menu and MenuModel.build
+      retired from src/, the specs and the censuses (MenuTree.framed's frames asked their question)
     When: M22-beta, Instruments
 
   @OR-149 @P1 @requirement

@@ -46,6 +46,11 @@ export class ClientDecisions {
     // Its second: every way from here (PlaceWays) read from the frame's menu, not the question (Question.ways).
     ways: { why: 'the ways from here read from the frame\'s menu, not the question (Question.ways, OR-2803)',
       at: /\bmenu\??!?\.ways\b/g },
+    // Its third: the resting scene's menu, the pack and the company's pages read from the frame's menu, or the page's
+    // menu built from the frame (MenuModel.build), not drawn from the question (Question.resting and books,
+    // QuestionMenu.drawn).
+    menu: { why: 'the frame\'s menu read, or the page\'s built from the frame, not drawn from the question '
+      + '(QuestionMenu.drawn, OR-2803)', at: /\b(frame|next|was|now)\??!?\.menu\b|\bMenuModel\.build\(/g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};

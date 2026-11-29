@@ -45,4 +45,7 @@ describe('what a client decides for itself', () => {
   it('no web/ file reads the ways from here from the frame\'s menu rather than the question (OR-2803)', () => {
     expect(ClientDecisions.total(now, 'ways')).toBe(0);
   });
+  it('no web/ file reads the frame\'s menu or builds the page\'s from the frame, not the question (OR-2803)', () => {
+    expect(ClientDecisions.total(now, 'menu')).toBe(0);
+  });
 });

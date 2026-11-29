@@ -36,6 +36,9 @@ export interface MenuNode {
   // The pack and each of the company's own page (SheetTree.books, OR-2062), kept with the screen they are of.
   books?: Books;
 }
+// The resting scene's menu as the question holds it (Question.resting), less its marks, its ways and its books, which
+// the question holds apart.
+export type Resting = Omit<MenuNode, 'marks' | 'ways' | 'books'>;
 // place: what the place leads with, each act by its leaves (PlaceMark, the rail's mark over the scene); local: the
 // same, less the journeys across the country (the map's way back to the scene); map: the aim's next step where it is a
 // journey across the country, the map's gold; led: each act led with (the glance's, a lens's, the offer's), by id;
@@ -84,14 +87,17 @@ export class MenuTree {
   static question(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: Frame['combat'] }, focus: Focus,
     conversation?: Conversation, campaign?: Campaign): Question {
     const focused = this.ofFocus(frame, focus, conversation, campaign);
-    // The scene's marks and its ways, whatever the focus (OR-2803): read from the question by every client.
-    const question = frame.menu ? { ...focused, marks: frame.menu.marks, ways: frame.menu.ways } : focused;
+    // The resting scene's menu, its marks, its ways and its books, whatever the focus (OR-2803): read from the
+    // question by every client.
+    const question = frame.menu ? { ...focused, ...this.rested(frame.menu) } : focused;
     const asked = frame.combat ? { ...question, fight: SheetTree.fight(frame.combat) } : question;
     // The grave act chosen once, where it is still offered (OR-2802).
-    const armed = ArmedRow.of(focus.armed, { ...frame.menu ? { menu: frame.menu } : {},
-      ...asked.place ? { place: asked.place.rows } : {}, ...asked.talk ? { talk: asked.talk.rows } : {},
-      ...asked.fight ? { fight: asked.fight } : {} });
+    const armed = ArmedRow.of(focus.armed, asked);
     return armed ? { ...asked, armed } : asked;
+  }
+  private static rested(menu: MenuNode): Pick<Question, 'marks' | 'ways' | 'resting' | 'books'> {
+    const { marks, ways, books, ...resting } = menu;
+    return { marks, ways, resting, ...books ? { books } : {} };
   }
   private static ofFocus(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode }, focus: Focus,
     conversation?: Conversation, campaign?: Campaign): Question {
