@@ -72,3 +72,16 @@ Feature: Belongings with a history
     Spec: test/features/character/the-book-tiers.pin.test.ts
     In: Character › A card in the book
     Test: in spells and effects holds off its first price, and in legend turns its second to a name
+
+  @OR-2621 @P3 @direction
+  Scenario: Named wonders still restate a base weapon (the restated-weapon lint's baseline
+    Wanted: Named wonders still restate a base weapon (the restated-weapon lint's baseline: the Warden's blade a
+      shortsword's stats with 1d2, the darkwood staff a staff's with its spell bonus), and nothing draws an overlay: a
+      deep's cache, a hoard or a smith's stock never holds a +1 or a great or a silver weapon, the arcana's charms are
+      no graft overlay yet, and the handbook lists no item variation | OR-2620's closing, 29 November
+      (lizardfolk-1129)
+    Status: open (29 Nov)
+    How: acceptance: the two named wonders as their base and overlays (or a reason each is its own); a loot table
+      drawing an overlay by depth (the SRD's treasure by level) and a smith selling one; the PHB's item variations
+      table
+    When: M23, rules

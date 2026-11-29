@@ -319,3 +319,13 @@ Feature: Authoring forms and their lint
       World (`Use … as <id>.`), 134 of the corpus's 155, every module the same. Next: World's generic instance
       production and the first setting word moved out of the grammar
     When: M22-beta, Instruments
+
+  @OR-2629 @P2 @requirement
+  Scenario: The ability language cannot say a blow
+    Wanted: The ability language cannot say a blow: a weapon's attack, or one with the body's own weapon at a bonus
+      (Blade and bite's bite at −2), is a typed effect of the catalog and no sentence of Kyr's, so an ancestry's
+      technique is not yet written in Kyr | OR-2628's closing, 29 November (lizardfolk-1129)
+    Status: open (29 Nov)
+    How: acceptance: a verb for a blow (Strike {target} with {weapon} at {bonus}) that prints and parses back, Blade
+      and bite written with it, the abilities' census one sentence the more
+    When: M23, language

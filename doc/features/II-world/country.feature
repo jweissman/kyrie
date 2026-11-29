@@ -300,3 +300,16 @@ Feature: Countries and regions
       rows naming base kinds and its haunt laying the overlay; the world gate's density and fairness within their
       bands
     When: M23, generation
+
+  @OR-2625 @P2 @direction
+  Scenario: A world reads as many tongues, not simply Common (the owner, 29 November, night)
+    Wanted: A world reads as many tongues, not simply Common (the owner, 29 November, night): of 3,158 sites across
+      336 countries none is named in Common, even in the human heartland (2,486 Aenean, 672 Westron); a dwarf country
+      in five and an elf country in two is named in English, Khuzdul and Quenya lacking the region's affixes; and the
+      name chain draws only Vyrmál's settlements so far (doc/design/note-2026-11-29-world-names.md) | OR-2624's
+      census, 29 November (lizardfolk-1129)
+    Status: open (29 Nov)
+    How: acceptance: a heartland's sites called by their meaning in Common, the old name told when learnt; the
+      languages project's words for fells, carr, wold, reach and waste; the chain turned on for another tongue once
+      the owner has heard Vyrmál's
+    When: M23, world

@@ -227,3 +227,16 @@ Feature: Fights that cost
     Status: open (28 Nov)
     How: a direction, after the command census (OR-2157)
     When: M22-gamma, Instruments
+
+  @OR-2623 @P2 @direction
+  Scenario: Sizes beyond the peoples
+    Wanted: Sizes beyond the peoples: no creature of the bestiary has a size (a giant's reach, a rat's smallness, the
+      size variations runt and great not read as a size), and a side's front does not keep its rear from a blow in
+      hand (built with OR-2622 and withdrawn: with no sizes a dragon could not reach the mage), nor does size move an
+      attack roll (the SRD's ±1, left out: with it the reference game's goblin chief beat its warrior) | OR-2622's
+      closing, 29 November (lizardfolk-1129)
+    Status: open (29 Nov)
+    How: acceptance: a species' size in its record read as a person's is (its reach, its armour class); then the front
+      screening its rear and size's ±1 on attack, the world gate's combat fairness within its band and the reference
+      walks mended to prove what they proved
+    When: M23, rules

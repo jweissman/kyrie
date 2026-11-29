@@ -104,3 +104,13 @@ Feature: Paintings and portraits
       from the generation tables. The terrains are also in the Encyclopedia, from the same data | the owner, 25 Nov
     Status: open (25 Nov)
     When: M22-beta, presentation
+
+  @OR-2626 @P2 @requirement
+  Scenario: A lizardfolk has no face
+    Wanted: A lizardfolk has no face: the player characters' corpus (data/paintings/pcs.json) paints humans, elves,
+      dwarves, catfolk and birdfolk, so a playable lizardfolk is made and plays without a likeness, and the
+      conversation page draws none for one met | OR-2624's closing, 29 November (lizardfolk-1129)
+    Status: open (29 Nov)
+    How: a commission (the corpus lacks the people, not a named person): a lizardfolk sheet of the callings, as the
+      birdfolk's
+    When: M23, art

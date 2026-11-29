@@ -5,7 +5,8 @@
   {"date":"2026-11-29","base":"5b190b351d42ed0ac51a1db12c793777db2d0a05","defects":7,"wanted":3,"bankrupt":0},
   {"date":"2026-11-29","base":"7b02114961c2f54fb7b1ec5a1443f4a49d4d9534","defects":1,"wanted":5,"bankrupt":0},
   {"date":"2026-11-29","base":"c7d0ac7323bd10a4bec141529bad87784f36ea34","defects":0,"wanted":2,"bankrupt":4},
-  {"date":"2026-11-29","base":"ecf498db3ca9665a0a7e48142f9e2e55019f63dc","defects":0,"wanted":4,"bankrupt":0}
+  {"date":"2026-11-29","base":"ecf498db3ca9665a0a7e48142f9e2e55019f63dc","defects":0,"wanted":4,"bankrupt":0},
+  {"date":"2026-11-29","base":"0380a8ca0a3d31202d11918f8e0d484a1de3bdad","defects":0,"wanted":5,"bankrupt":0}
  ],
  "moved": {
   "FH-01": "doc/features/IV-experience/title.feature",
@@ -940,6 +941,11 @@
   "OR-2712": "doc/features/VI-platform/startup.feature",
   "OR-2713": "doc/features/VI-platform/startup.feature",
   "OR-2714": "doc/features/VI-platform/startup.feature",
-  "OR-2715": "doc/features/VI-platform/startup.feature"
+  "OR-2715": "doc/features/VI-platform/startup.feature",
+  "OR-2621": "doc/features/I-play/belongings.feature",
+  "OR-2623": "doc/features/I-play/fights.feature",
+  "OR-2625": "doc/features/II-world/country.feature",
+  "OR-2626": "doc/features/IV-experience/paintings.feature",
+  "OR-2629": "doc/features/V-language/forms.feature"
  }
 }
