@@ -1,0 +1,21 @@
+# vault: the way down from the vault under the first town, past its keeper, into the deep place it was built over
+// A Kyr template (see src/world/kyr-template.ts), written for the town's undertown (src/world/region-undertown.ts):
+// {t} is the town's id, {w} the deep place's, {town} the town's name and {site} the deep place's.
+--- vault
+  Entity {w}_named: fact "Below the vault under {town} a stair goes on down, into {site}.".
+  Entity {w}_found: fact "The way down into {site} is behind the keeper's chair in the vault.".
+  Place {w} "the stair below the vault" is room within {t} at 1, 7 underground 4 down.
+  Initially Assert unlit({w}).
+// The one sight of awe at the bottom of the first hour's under-the-town (doc/design/first-hour-beats.md, 15–35
+// minutes): a vast old place under a small town, told once, the first time the company comes out on the stair, and
+// nothing to fight there.
+  Relation {w}_beheld(group).
+  Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) says "The stair comes out on a ledge, and your light goes out into nothing. Below you is a hall that could hold the whole of {town}. Its pillars go down further than the light does, and far down water lies still. Those who dug the cellars of {town} did not know it was here." { Assert {w}_beheld(party). }
+// What it is for comes before the way to it is known (the crown, heard of at the inn): the next thing to find is said,
+// and where, so that the aim leads somewhere (the product-design review's PD-03). Not "is under {town}" of a site named
+// under it, nor a chain of clauses (OR-248).
+  Objective {w}_way when knows(party, {w}_story) and not {w}_raised() and not knows(party, {t}_u_vault_found) toward {t}_u_undercroft by {t}_u_yard "The way down to {{w}_site} is below a sealed vault, found from {{t}_u_undercroft}: go down to it by {{t}_u_crypt} under {{t}_u_yard}.".
+// Past its keeper only: fallen, or sat down by the rite of the door (the undertown's vault), or from below.
+  Passage {t}_u_deeper "a narrow stair behind the keeper's chair" is stair between {t}_u_vault and {w} opening when not able({t}_u_keeper) or tolerates({t}_u_keeper, party) or at(party, {w}) "The keeper of the vault stands between you and its chair, and the stair is behind the chair.".
+// The keeper fallen, what he kept is the way on down: said, with where it goes.
+  Objective {w}_below when not able({t}_u_keeper) and not been(party, {w}) toward {w} by {t}_u_vault "Behind the keeper's chair in {{t}_u_vault} a narrow stair goes on down, into {{w}_site}.".

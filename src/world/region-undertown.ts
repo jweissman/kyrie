@@ -13,6 +13,8 @@ import { RegionKey } from './region-key';
 import { FamilyNames } from './family-names';
 import { StoryPeople } from './story-people';
 import below from '../../data/generation/town/below.kyrt' with { type: 'text' };
+import vault from '../../data/generation/town/vault.kyrt' with { type: 'text' };
+import notice from '../../data/generation/town/notice.kyrt' with { type: 'text' };
 import folk from '../../data/generation/scenes/folk.json';
 import { RegionRecruits } from './region-recruits';
 import { Draw } from './land/draw';
@@ -29,6 +31,8 @@ import { RegionWeather } from './region-weather';
 // of itself (the talk of it on the green had been lost under an arrival's news). Read, the notice is an aim for each.
 export class RegionUndertown {
   static readonly template = KyrTemplates.parse(text);
+  static readonly vault = KyrTemplates.parse(vault);
+  static readonly notices = KyrTemplates.parse(notice);
   // fix: an option fixed for a group (see KyrTemplates.choose), by default the country's own (StrategicAtlas.fix).
   static lines(region: Region, s: Settlement, company = 3, fix = StrategicAtlas.fix(region, 'undertown')): string[] {
     // The reference game's town has no troubles under it, nor a notice of them: its old woods, and under them the deep
@@ -100,30 +104,23 @@ export class RegionUndertown {
       .some(x => x.said.length > 0);
   }
   // The notice on the green that gathers what each trouble chosen says of itself; read, a lead in the Notes, and each
-  // job an aim only when the one who gives it is asked (HP-01).
+  // job an aim only when the one who gives it is asked (HP-01). Its Kyr is the author's (data/generation/town/
+  // notice.kyrt; OR-2560), given what it says and of whom.
   static notice(t: string, sections: KyrSection[], values: Record<string, string>): string[] {
-    const troubles = sections.filter(x => x.said.length), notice = `${t}_u_notice`, q = JSON.stringify;
+    const troubles = sections.filter(x => x.said.length), notice = `${t}_u_notice`;
     const givers = this.givers(t, troubles);
     const open = troubles.map(x => `able(${t}_u_${x.option})`).join(' or ');
+    if (!open) { return []; }
     const said = KyrTemplates.fill([`A notice on the post by the well, in ${troubles.length === 3 ? 'three' : 'several'}`
       + ` hands. ${troubles.flatMap(x => x.said).join(' ')}`], values)[0]!;
-    return [...open ? [`  Entity ${notice}: fact ${q(said)}.`,
-        // The notice is a thing on the green, found among what is there to look at, not a line of the green's own
-        // description (the owner, 7 November: the place had read as a list of objects).
-        `  Thing ${notice}_post "the notice on the well-post" at ${t}_green { }`,
-        // A sign while unread: the first dungeon's invitation, led as soon as no held aim leads (the coordinator's
-        // call, 24 November, on OR-370 and the owner's "unmistakable" first dungeon).
-        `  Observe ${notice}_up near ${notice}_post of ${notice}_post as sign when (${open}) and not knows(party, ${notice})`
-          + ` and not stale(${notice})`
-          + ` ${q('A notice is nailed to the post by the well, written over in several hands.')}.`,
-        `  Action ${notice}_read(actor: group, site: place) "Read the notice on the well-post" {`,
-        `    Requires able(actor) and at(actor, site) and at(actor, ${t}_green) and not knows(actor, ${notice})`
-          + ` and (${open}) and not stale(${notice}).`,
-        // Read, it has told the company what the matter is with each who gives a job on it: their troubles can be
-        // asked of them (OR-423), as if they had said it themselves.
-        '    Time 1.', `    On success { Assert knows(actor, ${notice}).${givers.map(g => ` Assert toldMatter(${g}, actor).`)
-          .join('')} }`, `    Result ${q(said)}.`, '  }',
-        ...this.spent(t, troubles, givers)] : []];
+    const paid = troubles.map(x => `${t}_u_paid(${t}_u_${x.option}_job)`).join(' and ');
+    const told = givers.map(g => ` Assert toldMatter(${g}, actor).`).join('');
+    return [...this.posted('notice', { t, notice, said: JSON.stringify(said), open, told }),
+      ...givers.flatMap(giver => this.posted('asked', { notice, giver })), ...this.posted('spent', { notice, paid })];
+  }
+  // A group of the notice's template filled: the notice itself, one who is asked of it, or its spending.
+  private static posted(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.notices, group, values, 'undertown notice');
   }
   // Who each job on the notice is asked of: its giver, the one its _job_ask topic is with.
   private static givers(t: string, troubles: KyrSection[]): string[] {
@@ -134,14 +131,6 @@ export class RegionUndertown {
       if (by) { givers.add(`${t}${by}`); }
     }
     return [...givers];
-  }
-  // The notice a lead asked of its givers, and spent (stale) once every job on it is paid, a lead let go from the
-  // Notes: it had stayed among them after (FH-05).
-  private static spent(t: string, troubles: KyrSection[], givers: string[]): string[] {
-    const notice = `${t}_u_notice`;
-    const paid = troubles.map(x => `${t}_u_paid(${t}_u_${x.option}_job)`).join(' and ');
-    return [...givers.map(g => `  Initially Assert askedOf(${notice}, ${g}).`),
-      `  Rule ${notice}_spent when ${paid} and not stale(${notice}) { Assert stale(${notice}). }`];
   }
   // Under the vault, behind its keeper's chair, a stair down into what the town was built over: the barrow of the
   // country's first dead, three levels more (the passage-grave, the halls of the dead, the king's grave), written by
@@ -198,33 +187,9 @@ export class RegionUndertown {
       ...this.below(region, s, { w, site: site.name, deep: this.besideDeep(region, site, { purpose, wooded }) })];
   }
   // The way down from the vault under the town, past its keeper (the undertown's own: see catacombs).
+  // Its Kyr is the author's (data/generation/town/vault.kyrt; OR-2560).
   private static vaulted(s: Settlement, at: { w: string; site: string }): string[] {
-    const q = JSON.stringify, t = s.id, w = at.w, site = { name: at.site };
-    return [`  Entity ${w}_named: fact ${q(`Below the vault under ${s.name} a stair goes on down, into ${site.name}.`)}.`,
-      `  Entity ${w}_found: fact ${q(`The way down into ${site.name} is behind the keeper's chair in the vault.`)}.`,
-      `  Place ${w} "the stair below the vault" is room within ${t} at 1, 7 underground 4 down.`,
-      `  Initially Assert unlit(${w}).`,
-      // The one sight of awe at the bottom of the first hour's under-the-town (doc/design/first-hour-beats.md, 15–35
-      // minutes): a vast old place under a small town, told once, the first time the company comes out on the stair,
-      // and nothing to fight there.
-      `  Relation ${w}_beheld(group).`,
-      `  Rule ${w}_awe heard at ${w} when at(party, ${w}) and not ${w}_beheld(party) says ${q(`The stair comes out on a ledge, and your light goes out into nothing. Below you is a hall that could hold the whole of ${s.name}, its pillars going down further than the light does, and far down water lies still. Those who dug the cellars of ${s.name} did not know it was here.`)} { Assert ${w}_beheld(party). }`,
-      // What it is for comes before the way to it is known (the crown, heard of at the inn): the next thing to find is
-      // said, and where, so that the aim leads somewhere (the product-design review's PD-03: "a barrow, not yet made
-      // out", and nothing to say the way was down through the town).
-      `  Objective ${w}_way when knows(party, ${w}_story) and not ${w}_raised() and not knows(party, ${t}_u_vault_found)`
-        + ` toward ${t}_u_undercroft by ${t}_u_yard ${q(`The way down to {${w}_site} is below a sealed vault, found from`
-        // Not "is under {town}" of a site named under it, nor a chain of clauses (OR-248: "The way down to the old
-        // workings under Gatesend is under Gatesend: below a sealed vault, …, which the crypt … goes down to").
-        + ` {${t}_u_undercroft}: go down to it by {${t}_u_crypt} under {${t}_u_yard}.`)}.`,
-      // Past its keeper only: fallen, or sat down by the rite of the door (the undertown's vault), or from below.
-      `  Passage ${t}_u_deeper "a narrow stair behind the keeper's chair" is stair between ${t}_u_vault and ${w}`
-        + ` opening when not able(${t}_u_keeper) or tolerates(${t}_u_keeper, party) or at(party, ${w})`
-        + ` ${q("The keeper of the vault stands between you and its chair, and the stair is behind the chair.")}.`,
-      // The keeper fallen, what he kept is the way on down: said, with where it goes.
-      `  Objective ${w}_below when not able(${t}_u_keeper) and not been(party, ${w})`
-        + ` toward ${w} by ${t}_u_vault ${q(`Behind the keeper's chair in {${t}_u_vault} a narrow stair goes on down, into {${w}_site}.`)}.`,
-    ];
+    return KyrTemplates.group(this.vault, 'vault', { t: s.id, w: at.w, town: s.name, site: at.site }, 'undertown vault');
   }
   static readonly ledge = KyrTemplates.parse(below);
   // What the ledge's template may name of the deep place beside it: its purpose and its rooms by role (OR-2134).
