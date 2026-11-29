@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 290 capabilities; 382 pins (351 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 907 live rows, 304 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities; 383 pins (352 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 907 live rows, 304 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1077,10 +1077,11 @@ page's colours and opportunities.)
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - requirement OB-06 P2: The owner's rulings of 16 Nov, their unverified remainders (owner-rulings-nov16.md's status): #3…
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
-- **The Spectrum: the player descaled, a rendering option** · 26 pins · 3 defects · 8 asks
+- **The Spectrum: the player descaled, a rendering option** · 27 pins · 3 defects · 8 asks
   - ✓ gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
   - ✓ mixes a cell's two colours by the 2×2 dither, the nearer of them flat
   - ✓ lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
+  - ✓ keeps a dark warm painting's dark black, never a field of blue
   - ✓ filters a screen in a few milliseconds once warm
   - ✓ fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
   - ✓ is warmed on a small screen of its own and gives the same screen after

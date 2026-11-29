@@ -30,7 +30,8 @@ export class ZxSides {
       ...(combat.after ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'after' }))];
     const rows = s.pending ? [] : ZxTree.rows(app, app.menu.sections, { path, go });
     return <ZxScreen.View parts={{ kind: 'fight', id: `fight:${combat.turn}:${combat.exchanges.length}:${path.join('/')}`,
-      head: ['A FIGHT', `ROUND ${Math.max(1, combat.round)}`, ZxPages.plain(frame.screen.place.name)],
+      // The round first: the border's red already says a fight, and on a phone the head is clipped from its end.
+      head: [`ROUND ${Math.max(1, combat.round)}`, ZxPages.plain(frame.screen.place.name)],
       status: combat.allies.map(a => `${ZxPages.plain(Words.short(a.name)).toUpperCase()} ${a.down ? 'DOWN' : `${a.hp}/${a.maxHp}`}`).join('  '),
       ...ZxPlay.picture(frame), diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(turn),
       gauges: combat.foes.map(f => ZxSides.fighter(f)), lines, rows, lit: 0,
