@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 530 pins (499 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 849 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 530 pins (499 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 856 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -135,7 +135,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 18 met · 19 wanted · 18 defects
+- **Fights that cost** · represented · 21 met · 22 wanted · 22 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -173,6 +173,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement CB-06 P2: The Gaffer alone on his ledge dies in a round or without a choice
   - requirement CB-27 P2: The Bound Howe's camp is beyond a drawn company of four at the fourth level since the spell draw…
   - requirement CB-16 P3: Locks open with no visible roll or tension
+  - requirement OR-3304 P2: A wound-up blow answered: a foe winding up (Telegraph) is the clearest choice a round can offer,…
+  - requirement OR-3305 P2: Running is an honest choice: a careful novice who runs at half strength or when warned wins less…
+  - requirement OR-3306 P2: The choice-mattered share held by the world gate: whether the hand's best and the plain blow end a…
 - **Spellcasting** · represented · 4 met · 14 wanted · 5 defects
   - ○ a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
   - ✓ burns the embalmers' linen by a torch held to it
@@ -1587,8 +1590,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 16 (9 P0/P1) over 10 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2412 (Openings), OR-2980 (Acts offered in a scene)
+- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 17 (9 P0/P1) over 10 capabilities
+  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2412 (Openings), OR-2980 (Acts offered in a scene), OR-3303 (Fights that cost)
 - **OR-743** :  · blocks 9 (1 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** :  · blocks 7 (5 P0/P1) over 7 capabilities
