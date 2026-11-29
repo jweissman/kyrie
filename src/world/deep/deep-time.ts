@@ -1,3 +1,5 @@
+import text from '../../../data/generation/deep/time.kyrt' with { type: 'text' };
+import { KyrTemplates } from '../kyr-template';
 import { Canon } from '../../canon/canon';
 import { Draw } from '../land/draw';
 import type { DeepContent } from './deep-pacing';
@@ -35,7 +37,7 @@ export class DeepTime {
       const pool = purpose.dwellers.find(d => d.depth === level.index)?.groups ?? [];
       if (!held.length || !pool.length) { return []; }
       const beyond = `${level.id}_beyond`;
-      return [`  Place ${beyond} "the workings beyond" is room within ${level.id}.`,
+      return [...this.kyr('beyond', { beyond, level: level.id }),
         ...this.drawn({ purpose, level, content, key, pool }, waves).flatMap(wave =>
           this.wave(wave, { layout, level, beyond, held, purpose, key }))];
     });
@@ -63,17 +65,17 @@ export class DeepTime {
   }
   private static wave(w: Wave, at: { layout: DeepLayout; level: DeepLevel; beyond: string; held: DeepContent[];
     purpose: DeepPurpose; key: string }): string[] {
-    const { layout, level, beyond, held } = at, { id, group } = w, q = this.q;
+    const { layout, level, beyond, held } = at, { id, group } = w;
     const who = group.species ? `Species ${group.species}.` : `Ancestry ${group.ancestry}. Calling ${group.calling ?? 'warrior'}.`;
     const kind = group.species ? Canon.creature(group.species).type : undefined;
-    return [`  Person ${id} ${q(group.label)} at ${beyond} { Role ${q(group.role)}. ${who} Numbers ${group.count}.`
-      + ` Level ${w.rank}. Temperament ${group.temperament}. }`,
+    return [...this.kyr('band', { id, label: group.label, beyond, role: group.role, who, count: String(group.count),
+      rank: String(w.rank), temperament: group.temperament }),
     ...this.seen({ id, beyond, level: level.id, entry: DeepKnown.entry(layout, level)?.id,
       temperament: group.temperament }),
-    ...w.after ? [this.moves({ id, beyond, level: level.id, rule: `${id}_follows`,
+    ...w.after ? [...this.moves({ id, beyond, level: level.id, rule: `${id}_follows`,
       when: `dead(${w.after}) and at(${w.after}, ?r) and distinct(?r, ${beyond})`, to: '?r' }),
     // Put to flight, the band before them is gone from the room it held, wherever it ran (deepHeld).
-    this.moves({ id, beyond, level: level.id, rule: `${id}_follows_routed`,
+    ...this.moves({ id, beyond, level: level.id, rule: `${id}_follows_routed`,
       when: `routed(${w.after}) and not dead(${w.after}) and deepHeld(${w.after}, ?r)`, to: '?r' })] : [],
     // The first follow whoever the company killed in a room, wherever they fell; those after them, the band before
     // them, into the room it held.
@@ -91,41 +93,37 @@ export class DeepTime {
       + ' lives here came after you went.',
     settled: 'The newcomers have made this place their own. They have heaped the old bones at the door, and they do not'
       + ' wait to warn.',
+    picked: 'The dead you left here have been dragged into a corner and picked over, and the place smells of something'
+      + ' else now: whoever lives here came after you went.',
   };
+  static readonly template = KyrTemplates.parse(text);
+  private static kyr(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'deep time');
+  }
   // Moved in, they are seen at the way onto the level (OR-1449); and a dawn later, with the company off the level,
-  // they have made it their own, and fall on whoever comes in without warning (OR-1460: delay costs).
+  // they have made it their own, and fall on whoever comes in without warning (OR-1460: delay costs). Their words
+  // are the template's (data/generation/deep/time.kyrt).
   private static seen(at: { id: string; beyond: string; level: string; entry?: string; temperament: string }):
     string[] {
-    const { id, beyond, level, entry, temperament } = at, q = this.q;
-    const off = `not (at(party, ?p) and deepLevelOf(?p, ${level}))`;
-    return [...entry ? [`  Observe ${id}_sign at ${entry} as sign when not at(${id}, ${beyond}) and able(${id})`
-      + ` ${q(this.said.sign)}.`] : [],
-    ...temperament === 'savage' ? [] : [`  Rule ${id}_settles when not at(${id}, ${beyond}) and able(${id})`
-      + ` and not dugIn(${id}) and deepMoved(${id}) < day(clock) and untilLight(clock) == 1 and ${off} {`
-      + ` Assert dugIn(${id}). Retract temperament(${id}, temper_${temperament}). Assert temperament(${id}, temper_savage). }`]];
+    const { id, beyond, level, entry, temperament } = at;
+    return [...entry ? this.kyr('sign', { id, entry, beyond, sign: this.said.sign }) : [],
+      ...temperament === 'savage' ? [] : this.kyr('settles', { id, beyond, level, temperament })];
   }
   // The first band's rules keep the names they had when it was the only one (gone_succeeded), so a kept trace reads
   // them as it did; a later band's are its own, and it comes only where the band before it fell.
   // A band moving in at the first dawn the company is off the level: the first into the room it was written for, one
   // after it into wherever the band before it fell, by one rule, not one a room (a new world's start).
   private static moves(at: { id: string; beyond: string; level: string; rule: string; when: string; to: string }):
-    string {
-    const { id, beyond, level, rule, when, to } = at;
-    return `  Rule ${rule} when ${when} and at(${id}, ${beyond}) and untilLight(clock) == 1`
-      + ` and not (at(party, ?p) and deepLevelOf(?p, ${level}))`
-      + ` { Retract at(${id}, ${beyond}). Assert at(${id}, ${to}). Assert deepHeld(${id}, ${to}).`
-      + ` Set deepMoved(${id}) to day(clock). }`;
+    string[] {
+    return this.kyr('moves', at);
   }
   private static succession(at: Succession): string[] {
     const { id, beyond, level, gone, room, n, first } = at;
     const seen = first ? `${gone}_succession` : `${id}_after_${n}`;
-    return [...first ? [this.moves({ id, beyond, level, rule: `${gone}_succeeded`, when: `dead(${gone})`, to: room }),
-      this.moves({ id, beyond, level, rule: `${gone}_succeeded_routed`, when: `routed(${gone}) and not dead(${gone})`,
-        to: room })] : [],
-      `  Observe ${seen}_routed at ${room} when routed(${gone}) and not dead(${gone}) and at(${id}, ${room})`
-        + ` ${this.q(this.said.routed)}.`,
-      `  Observe ${id}_settled_${room} at ${room} when dugIn(${id}) and at(${id}, ${room}) and able(${id})`
-        + ` ${this.q(this.said.settled)}.`,
-      `  Observe ${seen} at ${room} when dead(${gone}) and at(${id}, ${room}) ${this.q('The dead you left here have been dragged into a corner and picked over, and the place smells of something else now: whoever lives here came after you went.')}.`];
+    const into = { id, beyond, level, to: room };
+    return [...first ? [...this.moves({ ...into, rule: `${gone}_succeeded`, when: `dead(${gone})` }),
+      ...this.moves({ ...into, rule: `${gone}_succeeded_routed`, when: `routed(${gone}) and not dead(${gone})` })] : [],
+      ...this.kyr('succession', { seen, room, gone, id, routed: this.said.routed, settled: this.said.settled,
+        picked: this.said.picked })];
   }
 }
