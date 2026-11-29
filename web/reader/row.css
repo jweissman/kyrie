@@ -59,6 +59,10 @@
    row's own colour, never a tone. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label > .row-glyph {
   width: 20px; height: 20px; margin: 0 10px -4px 0; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .85; }
+/* Or a calling's figure, the design system's at its icon size (FigureMark, OR-2512), standing beside the words. */
+:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label:has(> .row-figure) {
+  display: flex; align-items: center; gap: 10px; }
+:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed) .choice-row > .row-label > .row-figure { margin: -8px 0; }
 
 /* ---- Portraits are true circles (OR-504, the owner's playtest of 24 November), wherever a face is drawn small: a
    square box, round, its picture covering it (a beast's whole figure contained on its parchment within the circle).

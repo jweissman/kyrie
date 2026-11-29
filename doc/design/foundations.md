@@ -36,6 +36,15 @@ controls from one sheet, `web/reader/foundations.css`, read before every other. 
 - **`.card`** — a choice held up (creation's decks).
 - **`.cornered`** — gold corners marking bounds, as the play stage's frame does.
 - **`.portrait-ring`** — a round, gold-edged likeness: creation's corner, the one met on the road, a scene.
+- **`.calling-figure`** — a calling's figure (`FigureMark`, `Figures.View`; the encyclopedia writes the same element
+  with `FigureMark.svg`): one 64 px cell of the callings' sheet, white on black, read as a mask and filled in the ink
+  of the words beside it. Three sizes, each a whole fraction of the cell, and no other: **tiny** 16 px (`.figure-tiny`,
+  the making's rail), **icon** 32 px (`.figure-icon`, a row, an entry, the review, the encyclopedia: wherever a calling
+  is named) and **whole** 64 px (`.figure-whole`, the one come forward on the calling's step, the game's stab). Its
+  pixels are never smoothed where they fall one for one on the screen's; where the cell is halved or quartered on a
+  screen of fewer pixels, each two by two is evenly meant, aligned to the cell, since a nearest pick drops every other
+  line of a figure drawn a pixel wide (the owner, 29 November: "one tick higher magnification (small-medium icon
+  size) … they need to become design system elements"; OR-2512).
 
 ## Rules
 
@@ -44,3 +53,6 @@ controls from one sheet, `web/reader/foundations.css`, read before every other. 
 3. The way on is `.option.go`; there is one per page.
 4. No interface commentary: nothing under a button saying what it does.
 5. Motion respects `prefers-reduced-motion` (the motion tokens go to 0; decorative motion is removed).
+6. No light moves: no gradient, glow, spotlight or band is animated, nothing shimmers or pulses; the embers are
+   particles and the one exception (the owner, 29 November: "No wavey lights/spotlights/etc"; OR-2510,
+   `test/small/no-flash`).

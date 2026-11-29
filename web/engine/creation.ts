@@ -30,7 +30,6 @@ import { FirstSpells } from '../../src/creation/first-spells';
 import { CardLines } from '../../src/creation/card-lines';
 import { ReferenceCatalog } from './reference-catalog';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
-import making from '../../data/origins/making.json';
 
 
 // The engine's side of forming a company: what there is to choose from, what a campaign asks of the company, a
@@ -91,8 +90,8 @@ export class Creation {
   }
   // A calling's small figure, where the setting draws one (data/origins/making.json's figures).
   private static figure(id: string): Pick<Catalog['callings'][number], 'figure'> {
-    const { sheet, cells } = making.figures, at = cells.indexOf(id);
-    return at < 0 ? {} : { figure: { sheet, at, of: cells.length } };
+    const figure = ReferenceSettlement.figure(id);
+    return figure ? { figure } : {};
   }
   // A school, a god's domain or a way: a school by its name without "Specialist" and its specialist ("Abjurer"), a
   // domain by its own name ("Life", not "Vitalist", which is its clerics' title), a way by its name, with a sentence

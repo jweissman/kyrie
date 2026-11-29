@@ -1,6 +1,7 @@
 import { Presses, type Held, type Press } from '../presentation/press';
 import type { CreationStep, CreationStepId } from './creation-flow';
 import type { PageHints } from './opening-pages';
+import type { Figure } from './protocol';
 
 // What creation says of how its choices are taken, and of what was taken, for every client (OR-1975; the owner, 28
 // November: "these are consequential decisions; you should commit to them, and again at least be able to read about
@@ -16,7 +17,8 @@ import type { PageHints } from './opening-pages';
 // - The sky: where each sign stands round the ring, by its month (a sign a twelfth of the turn), and the one overhead
 //   as the page comes (the one chosen, else the one the life was drawn under), for the instrument the page reads it
 //   through (OR-1976).
-export interface Reviewed { step: CreationStepId; head: string; name: string }
+// figure: the figure of what was taken, where it has one (a calling's: FigureMark, OR-2512).
+export interface Reviewed { step: CreationStepId; head: string; name: string; figure?: Figure }
 export class CreationReview {
   // Each consequential step, and the words of the row that takes what is read there.
   static readonly takes: Partial<Record<CreationStepId, string>> = { you: 'Be born of this people',
@@ -44,9 +46,11 @@ export class CreationReview {
   static review(steps: CreationStep[], name?: string): Reviewed[] {
     return steps.flatMap(step => {
       const value = step.chosen ?? step.drawn;
+      const card = step.many || step.id === 'name' ? undefined : step.cards.find(c => c.id === value);
       const said = step.id === 'name' ? name : step.many ? step.cards.filter(c => step.picked?.includes(c.id))
-        .map(c => c.name).join(', ') : step.cards.find(c => c.id === value)?.name;
-      return said ? [{ step: step.id, head: CreationReview.heads[step.id], name: said }] : [];
+        .map(c => c.name).join(', ') : card?.name;
+      return said ? [{ step: step.id, head: CreationReview.heads[step.id], name: said,
+        ...card?.figure ? { figure: card.figure } : {} }] : [];
     });
   }
   // The sky's signs round the ring, a month apart in the months' order, and the one overhead.

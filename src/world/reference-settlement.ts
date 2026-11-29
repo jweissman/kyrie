@@ -62,6 +62,11 @@ export class ReferenceSettlement {
     return { ancestries: [...making.ancestries], callings: [...making.callings], perks: [...making.perks], unasked };
   }
   // The country's settlements but the reference game's.
+  // A calling's small figure, where the owner's sheet has one (making.json's figures; FigureMark draws it, OR-2512).
+  static figure(id: string): { sheet: string; at: number; of: number } | undefined {
+    const { sheet, cells } = making.figures, at = cells.indexOf(id);
+    return at < 0 ? undefined : { sheet, at, of: cells.length };
+  }
   static others(region: Region): Settlement[] { return region.settlements.filter(s => !this.is(region, s)); }
   static of(region: Region): Settlement | undefined {
     const s = region.settlements[0];
