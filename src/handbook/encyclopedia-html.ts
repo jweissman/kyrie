@@ -10,6 +10,7 @@ import { StatBlock } from './stat-block';
 import { CallingPage } from './calling-page';
 import { FigureMark } from '../presentation/figure-mark';
 import { EncyclopediaGroups, type Group } from './encyclopedia-groups';
+import { EncyclopediaLinks, type Named } from './encyclopedia-links';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
@@ -103,8 +104,13 @@ export class EncyclopediaHtml {
       + (s.sections ?? []).map(x => this.section(x, depth + 1)).join('') + '</section>';
   }
   private table(t: Table): string {
-    const rows = t.rows.map((r, i) => `<tr class="item"${t.ids?.[i] ? ` id="${HandbookHtml.anchor(t.ids[i]!)}"` : ''}>`
-      + r.map(c => `<td>${EncyclopediaHtml.esc(c)}</td>`).join('') + '</tr>').join('');
+    // Each row's cells with the names the table says of other entries linked, once a row (a variation's additions).
+    const names = this.named(t.refs ?? []);
+    const rows = t.rows.map((r, i) => {
+      const say = EncyclopediaLinks.writer(names, EncyclopediaHtml.esc);
+      return `<tr class="item"${t.ids?.[i] ? ` id="${HandbookHtml.anchor(t.ids[i]!)}"` : ''}>`
+        + r.map(c => `<td>${say(c)}</td>`).join('') + '</tr>';
+    }).join('');
     return `<div class="scroll"><table><thead><tr>${t.head.map(h => `<th>${EncyclopediaHtml.esc(h)}</th>`).join('')}`
       + `</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
@@ -116,24 +122,33 @@ export class EncyclopediaHtml {
       ?? (spell && SpellSchools.emblem(spell));
     return of ? Emblems.svg(of, className) : '';
   }
+  // The entries an entry names, each by its title and where it is, for its words' links (EncyclopediaLinks).
+  private named(ids: string[]): Named[] {
+    return [...new Set(ids)].flatMap(id => {
+      const w = this.where.get(id);
+      return w ? [{ title: w.title, href: `${w.chapter}.html#${HandbookHtml.anchor(id)}`, act: id.startsWith('ability:') }]
+        : [];
+    });
+  }
   private entry(e: Entry): string {
     const see = [...new Set(e.refs ?? [])].filter(id => id !== e.id).map(id => this.link(id)).filter(Boolean);
     const also = see.length ? `<p class="see"><span class="label">See also</span> ${see.join(', ')}</p>` : '';
+    const say = EncyclopediaLinks.writer(this.named((e.refs ?? []).filter(id => id !== e.id)), EncyclopediaHtml.esc);
     // A calling's, a page deep (OR-2513).
-    if (e.levels) { return CallingPage.html(e, EncyclopediaHtml.esc, also, HandbookHtml.anchor(e.id)); }
+    if (e.levels) { return CallingPage.html(e, say, also, HandbookHtml.anchor(e.id)); }
     return `<article class="item entry" id="${HandbookHtml.anchor(e.id)}"><h3>${EncyclopediaHtml.emblem(e.id)}${
       EncyclopediaHtml.esc(e.title)}</h3>`
       // A creature by its painting, as play shows it (the owner, 6 November: the bestiary and the menagerie).
       + (e.painting ? `<img class="painting" src="../paintings/${EncyclopediaHtml.esc(e.painting)}.webp" alt="" loading="lazy">`
         : '')
       + (e.kind ? `<p class="kind">${EncyclopediaHtml.esc(e.kind)}</p>` : '')
-      + (e.text ?? []).map(p => `<p class="text">${EncyclopediaHtml.esc(p)}</p>`).join('')
+      + (e.text ?? []).map(p => `<p class="text">${say(p)}</p>`).join('')
       + (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${EncyclopediaHtml.esc(h)}.</b> ${
-        EncyclopediaHtml.esc(p)}</p>`).join('')
+        say(p)}</p>`).join('')
       + (StatBlock.html(e, EncyclopediaHtml.esc) ?? (e.facts?.length ? `<dl>${e.facts.map(([k, v]) => `<dt>${
-        EncyclopediaHtml.esc(k)}</dt><dd>${EncyclopediaHtml.esc(v)}</dd>`).join('')}</dl>` : ''))
+        EncyclopediaHtml.esc(k)}</dt><dd>${say(v)}</dd>`).join('')}</dl>` : ''))
       + (e.rules?.length ? `<div class="rules"><p class="label">In play</p>${e.rules.map(r => `<p>${
-        EncyclopediaHtml.esc(r)}</p>`).join('')}</div>` : '')
+        say(r)}</p>`).join('')}</div>` : '')
       + also + '</article>';
   }
   private static count(ss: Section[]): number {

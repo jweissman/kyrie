@@ -44,7 +44,8 @@ export interface Entry {
   acts?: CallingAct[]; plate?: string[];
 }
 // A table may stand for entries too many and too alike to read one by one: ids and statuses then run with its rows.
-export interface Table { head: string[]; rows: string[][]; ids?: string[]; statuses?: Status[] }
+// refs: the entries its cells name, linked where they are said (a variation's additions).
+export interface Table { head: string[]; rows: string[][]; ids?: string[]; statuses?: Status[]; refs?: string[] }
 // A section may stand under an emblem (an order of the bestiary's: its engraving, under the site's paintings).
 export interface Section {
   id: string; title: string; intro?: string[]; table?: Table; entries?: Entry[]; sections?: Section[]; emblem?: string;

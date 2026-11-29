@@ -27,3 +27,8 @@ Feature: Lore, history and the codex
     Spec: test/encyclopedia.test.ts
     In: the Encyclopedia of Imbar
     Test: has its chapters, each with entries
+
+  Scenario: Every name an entry says of another is a link to it, an act's in italic
+    Spec: test/encyclopedia.test.ts
+    In: the Encyclopedia of Imbar
+    Test: links the names an entry says of others, an act's in italic

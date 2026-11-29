@@ -115,7 +115,9 @@ export class MonsterManual {
       + 'Person (Variant elder.); a generated country lays them on what dens where the hint holds.'],
     table: { head: ['Variation', 'Axis', 'Called', 'What is seen', 'Adds', 'Laid on where'],
       rows: Object.entries(CreatureVariants.variations).map(([id, v]) => [id, v.axis, v.word, v.says,
-        MonsterManual.adds(v) || '—', v.hint ?? 'only by an author']) } };
+        MonsterManual.adds(v) || '—', v.hint ?? 'only by an author']),
+      refs: Object.values(CreatureVariants.variations).flatMap(v => [...(v.traits ?? []).map(t => `trait:${t}`),
+        ...(v.abilities ?? []).map(a => `ability:${a}`)]) } };
   }
   static adds(v: (typeof CreatureVariants.variations)[string]): string {
     return [...Object.entries(v.attributes ?? {}).map(([k, n]) => `${HandbookText.capital(k)} ${MonsterManual.signed(n)}`),

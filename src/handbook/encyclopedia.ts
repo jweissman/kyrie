@@ -143,7 +143,7 @@ export class Encyclopedia {
     const cols = t ? t.head.map((h, i) => [h, i] as const).filter(([h]) => !/status|source|fidelity/i.test(h)
       && !this.making.test(h)).map(([, i]) => i) : [];
     const table = t && rows.length ? { head: cols.map(i => t.head[i]!), rows: rows.map(([r]) => cols.map(i => r[i] ?? '')),
-      ...t.ids ? { ids: rows.map(([, , id]) => id!) } : {} } : undefined;
+      ...t.ids ? { ids: rows.map(([, , id]) => id!) } : {}, ...t.refs ? { refs: t.refs } : {} } : undefined;
     const sections = (s.sections ?? []).flatMap(x => this.kept(x) ?? []);
     const intro = (s.intro ?? []).filter(p => !this.making.test(p));
     if (!entries.length && !table && !sections.length) { return undefined; }
@@ -161,7 +161,10 @@ export class Encyclopedia {
       ...e.facts?.length ? { facts: e.facts } : {}, ...e.abilities ? { abilities: e.abilities } : {},
       ...rules.length ? { rules } : {},
       ...e.text?.length ? { text: e.text.filter(p => !this.making.test(p)) } : {}, ...e.parts ? { parts: e.parts } : {},
-      ...e.refs ? { refs: e.refs } : {},
+      // What it names: its own refs, and the abilities and traits its rules tell of (told once where they are shared,
+      // and linked from here).
+      ...e.refs || e.rulesOf ? { refs: [...new Set([...e.refs ?? [],
+        ...(e.rulesOf ?? []).filter(Boolean) as string[]])] } : {},
       ...e.painting ? { painting: e.painting } : {},
       ...e.levels ? { levels: e.levels } : {}, ...e.ways?.length ? { ways: e.ways } : {},
       ...e.acts?.length ? { acts: e.acts } : {}, ...e.plate?.length ? { plate: e.plate } : {},

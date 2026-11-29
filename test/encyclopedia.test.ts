@@ -40,6 +40,15 @@ describe('the Encyclopedia of Imbar', () => {
     const where = book.where();
     expect([where.get('species:titan')?.chapter, where.get('species:yuanti')?.chapter]).toEqual(['creatures', 'peoples']);
   });
+  // Every name an entry says of another is a link to it (the owner, 29 November: "related abilities are shown but not
+  // linked"), an act's name in italic: a calling's arts in its levels, a creature's abilities and traits in its rules.
+  it('links the names an entry says of others, an act\'s in italic', () => {
+    const callings = html.chapter(book.chapters.find(c => c.id === 'callings')!);
+    const warrior = /id="class-warrior"[^]*?<\/article>/.exec(callings)![0];
+    expect(warrior).toContain('<a class="named act" href="magic.html#ability-guard"><i>Guard</i></a>');
+    const creatures = html.chapter(book.chapters.find(c => c.id === 'creatures')!);
+    expect((creatures.match(/<a class="named/g) ?? []).length).toBeGreaterThan(50);
+  });
   // Its history and its gods, from the data every country draws its past and its faith from (Mission 19's progress:
   // the Encyclopedia had lacked history and institutions).
   it('tells of the old makers, those after them, and the gods', () => {

@@ -594,7 +594,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Lore and history
 
-- **Lore, history and the codex** · represented · 2 met · 2 wanted · 1 defects
+- **Lore, history and the codex** · represented · 3 met · 2 wanted · 1 defects
   - ✓ holds no instance: no wonder, no old name of a varied kind, no fine make
   - ✓ holds every weapon kind of the arms, and nothing else among its weapons
   - ✓ tells each variation once, by its word
