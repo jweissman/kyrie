@@ -27,7 +27,7 @@ export class LookbookSite {
         for (const v of Specimens.pages(s)) {
           const draw = s.draw[d], at = [s.id, d, v ?? '-'].join('/');
           const variant = { ...v ? { variant: v } : {}, told: LookbookSite.quiet };
-          const html = draw ? LookbookSite.drawn(() => draw(rows, variant)) : `<p>${s.apart?.[d] ?? ''}</p>`;
+          const html = draw ? LookbookSite.drawn(rows, r => draw(r, variant)) : `<p>${s.apart?.[d] ?? ''}</p>`;
           out.push(`<section data-specimen="${at}">`, html.replace(/></g, '>\n<'), '</section>');
         }
       }
@@ -35,12 +35,13 @@ export class LookbookSite {
     return `${out.join('\n')}\n`;
   }
   private static quiet(): void { /* drawn once */ }
-  // Drawn as a page already open draws it: once before, and kept as drawn the second time, so that what a page does
-  // only the first time it is drawn in a process (the title's studio mark, the Spectrum's console booting) is never the
-  // record's, whatever the process drew before it (the push lane draws many pages in one).
-  static drawn(draw: () => ReactNode): string {
-    renderToStaticMarkup(createElement('div', null, draw()));
-    return renderToStaticMarkup(createElement('div', null, draw()));
+  // Drawn as a page already open draws it: once, then again from the same rows anew, and kept as drawn the second
+  // time, so that what a page says only the first time (the title's studio mark, the Spectrum's console booting, the
+  // hour said as news: Stage.fresh, which remembers the last hour said in the process) is never the record's, whatever
+  // the process drew before it (the push lane draws many pages in one).
+  static drawn(rows: LookbookRowSet, draw: (rows: LookbookRowSet) => ReactNode): string {
+    renderToStaticMarkup(createElement('div', null, draw(structuredClone(rows))));
+    return renderToStaticMarkup(createElement('div', null, draw(structuredClone(rows))));
   }
   static facts(): LookbookFacts {
     const foundations = readFileSync(join(SiteBuild.root, 'web/reader/foundations.css'), 'utf8');
