@@ -118,35 +118,35 @@
     }
   },
   "musicBass": {
-    "about": "A bar of the bass (sixteen rows): R the chord's root, 5 its fifth, 8 its octave, - held, . let go.",
+    "about": "A bar of the bass, a row a letter: R the chord's root, 5 its fifth, 8 its octave, ~ held, . let go.",
     "discriminator": "mood",
     "groups": {
       "title": [
-        "R - - - . . R - 5 - - - R - - -",
-        "R - - - - - - - 5 - - - 8 - 5 -"
+        "R~~~..R~5~~~R~~~",
+        "R~~~~~~~5~~~8~5~"
       ],
       "creation": [
-        "R - . R 5 - . 5 R - . R 8 - 5 -",
-        "R - - - 5 - - - R - - - 5 - - -"
+        "R~.R5~.5R~.R8~5~",
+        "R~~~5~~~R~~~5~~~"
       ],
       "dark": [
-        "R - - - - - - - - - - - . . . .",
-        "R - - - - - - - 5 - - - - - - -"
+        "R~~~~~~~~~~~....",
+        "R~~~~~~~5~~~~~~~"
       ],
       "release": [
-        "R - 5 - 8 - 5 - R - 5 - 8 - 5 -",
-        "R - - - 5 - - - 8 - - - 5 - - -"
+        "R~5~8~5~R~5~8~5~",
+        "R~~~5~~~8~~~5~~~"
       ],
       "inn": [
-        "R - 5 - R - 5 - R - 5 - 8 - 5 -",
-        "R . 5 . R . 5 . R . 5 . 8 . 5 ."
+        "R~5~R~5~R~5~8~5~",
+        "R.5.R.5.R.5.8.5."
       ],
       "fight": [
-        "R . R . R . R . 5 . 5 . 8 . 5 .",
-        "R R . R R . R . 5 5 . 5 8 . 5 ."
+        "R.R.R.R.5.5.8.5.",
+        "RR.RR.R.55.58.5."
       ],
       "rest": [
-        "R - - - - - - - 5 - - - - - - -"
+        "R~~~~~~~5~~~~~~~"
       ]
     }
   },
@@ -185,39 +185,39 @@
     }
   },
   "musicRhythm": {
-    "about": "Half a bar of the tune (eight rows): x a note, - held, . a rest.",
+    "about": "Half a bar of the tune, a row a letter: x a note, ~ held, . a rest.",
     "discriminator": "mood",
     "groups": {
       "title": [
-        "x - - - x - x -",
-        "x - x - x - - -",
-        "x - - - - - x -"
+        "x~~~x~x~",
+        "x~x~x~~~",
+        "x~~~~~x~"
       ],
       "creation": [
-        "x - x x x - - -",
-        "x - x - x x x -",
-        "x - - x - - x -"
+        "x~xxx~~~",
+        "x~x~xxx~",
+        "x~~x~~x~"
       ],
       "dark": [
-        "x - - - - - - -",
-        "x - - - - - . ."
+        "x~~~~~~~",
+        "x~~~~~.."
       ],
       "release": [
-        "x x x - x - x -",
-        "x - x x x - x -"
+        "xxx~x~x~",
+        "x~xxx~x~"
       ],
       "inn": [
-        "x - x x x - x x",
-        "x x x - x - x -",
-        "x - x - x x x -"
+        "x~xxx~xx",
+        "xxx~x~x~",
+        "x~x~xxx~"
       ],
       "fight": [
-        "x x x x x - x -",
-        "x x . x x . x x"
+        "xxxxx~x~",
+        "xx.xx.xx"
       ],
       "rest": [
-        "x - - - x - - -",
-        "x - - - - - - -"
+        "x~~~x~~~",
+        "x~~~~~~~"
       ]
     }
   },

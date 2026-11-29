@@ -20,7 +20,7 @@ export class AyComposer {
   }
   static compose(seed: string, mood: Mood): AySong { return new AyComposer(seed, mood).song(); }
   song(): AySong {
-    const chords = this.draw('musicProgression').split(' ').map(Number), bass = this.draw('musicBass').split(' ');
+    const chords = this.draw('musicProgression').split(' ').map(Number), bass = AyComposer.rows(this.draw('musicBass'));
     const lead = this.draw('musicLead'), speed = Number(this.draw('musicSpeed'));
     const bars = Array.from({ length: AyComposer.bars }, (_, i) => chords[i % chords.length]!);
     const bassline = bars.flatMap(root => bass.map(t => t === 'R' ? this.note(root, 1) : t === '5' ? this.note(root + 4, 1)
@@ -40,7 +40,7 @@ export class AyComposer {
   // The tune, bar by bar: two halves of rhythm, each note the contour's next step along the scale, the first of a bar
   // on its chord (its root, third or fifth, whichever is nearest), kept within an octave and a half of the root.
   private tune(bars: number[], octave: number): string {
-    const rhythm = [...this.draw('musicRhythm').split(' '), ...this.draw('musicRhythm', 1).split(' ')];
+    const rhythm = [...AyComposer.rows(this.draw('musicRhythm')), ...AyComposer.rows(this.draw('musicRhythm', 1))];
     const contour = this.draw('musicContour').split(' ').map(Number);
     let degree = bars[0]! + 2, step = 0;
     return bars.flatMap(root => rhythm.map((t, i) => {
@@ -51,6 +51,8 @@ export class AyComposer {
       return this.note(degree, octave);
     })).join(' ');
   }
+  // A table's row-a-letter pattern as the tracker's rows: ~ held is the tracker's -.
+  static rows(pattern: string): string[] { return [...pattern].map(c => c === '~' ? '-' : c); }
   static nearest(of: number[], to: number): number {
     return of.reduce((a, b) => Math.abs(b - to) < Math.abs(a - to) ? b : a);
   }

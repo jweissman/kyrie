@@ -24,7 +24,9 @@ export class ZxTrade {
   static parts(app: ReaderApp): ZxParts {
     const s = app.state, frame = s.frame!, t = frame.question!.talk!, who = t.talk.subject, purse = frame.screen.purse;
     const depths = (t as { depths?: Depths }).depths, of = ZxTrade.wares(t.wares);
-    const rows = t.rows.map(c => ZxTrade.row(ZxPlay.row(app, c, { marks: t.marks, depths }), c, of.get(c.id)));
+    const sales = new Set(t.sales.map(c => c.id));
+    const rows = t.rows.map(c => ZxTrade.row(ZxPlay.row(app, c, { marks: t.marks, depths }), c,
+      { ware: of.get(c.id), sale: sales.has(c.id) }));
     const heard: ZxLine[] = t.lines.slice(-ZxTrade.heard).map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
       kind: l.kind }));
     return { kind: 'trade', id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}`,
@@ -42,7 +44,9 @@ export class ZxTrade {
   }
   // A row of the trade: a ware's name (and whom it is bought for, where it is bought for one of the company), how many
   // are left, its price; a sale's words and what it fetches; quiet and shut where the purse will not reach.
-  static row(base: ZxRow, c: Choice, ware: Ware | undefined): ZxRow {
+  // sale: one of what the trader would buy of the company's (the question's sales).
+  static row(base: ZxRow, c: Choice, at: { ware?: Ware | undefined; sale?: boolean }): ZxRow {
+    const ware = at.ware;
     const dear = /^It costs \d+/.test(c.disabled ?? '');
     if (ware) {
       const name = ZxPages.plain(Words.upper(ware.name)), one = ware.buy?.children?.length ? `: ${ZxPages.plain(c.label)}` : '';
@@ -52,8 +56,8 @@ export class ZxTrade {
     }
     const coin = ZxTrade.coin(c);
     if (coin === undefined) { return { ...base, ...dear ? { dear, aside: base.shut } : {} }; }
-    const rest = ZxTrade.unsaid(base), sale = /^sell_/.test(c.command ?? '');
-    return { ...rest, price: sale ? `+${coin}` : String(coin), ...dear ? { dear, aside: base.shut } : {} };
+    const rest = ZxTrade.unsaid(base);
+    return { ...rest, price: at.sale ? `+${coin}` : String(coin), ...dear ? { dear, aside: base.shut } : {} };
   }
   // A row without its second look: what it costs is at its right, not said again under the rows.
   static unsaid(row: ZxRow): ZxRow { const out = { ...row }; delete out.say; return out; }
