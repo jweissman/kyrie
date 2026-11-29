@@ -1663,6 +1663,18 @@
       }
      }
     },
+    "told": [
+     {
+      "kind": "setting",
+      "lines": [],
+      "presence": [
+       "The well’s bucket is down."
+      ],
+      "held": [
+       "Wenna, the smith’s daughter, is here."
+      ]
+     }
+    ],
     "marks": {
      "place": [
       {
@@ -5888,6 +5900,38 @@
       }
      }
     },
+    "told": [
+     {
+      "kind": "setting",
+      "lines": [],
+      "presence": [],
+      "held": [
+       "The well’s bucket is down.",
+       "Wenna, the smith’s daughter, is here."
+      ],
+      "look": true
+     },
+     {
+      "kind": "happened",
+      "exchange": {
+       "lines": [
+        {
+         "kind": "telling",
+         "text": "You set your mind to it: Go up to the barrow on the hill."
+        }
+       ],
+       "notes": [],
+       "tone": "act"
+      },
+      "lines": [
+       {
+        "kind": "telling",
+        "text": "You set your mind to it: Go up to the barrow on the hill."
+       }
+      ],
+      "said": true
+     }
+    ],
     "marks": {
      "place": [
       {

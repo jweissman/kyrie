@@ -14,7 +14,8 @@ export class ClientDecisions {
   static readonly file = 'doc/architecture/mission-22-beta/client-decisions.json';
   static readonly scope = ['web/**/*.{ts,tsx}'];
   // Each kind of decision, by what a client writes to make it.
-  static readonly kinds: Record<string, { why: string; at: RegExp }> = {
+  // in: the files a kind is counted in, where not every file of web/ (the two clients' own, web/reader).
+  static readonly kinds: Record<string, { why: string; at: RegExp; in?: RegExp }> = {
     // OR-2551: a trade's wares matched to its rows, its prices read from its words, its pages counted by the client.
     trade: { why: 'a trade paged, matched to its wares or priced from its words by a client (TradeQuestion, OR-2551)',
       at: /\bWares\.of\(|\bZxGrids\.list\(|\bZxTrade\.(wares|coin)\(|\/[^/\n]*\\d\+[^/\n]*coin[^/\n]*\//g },
@@ -55,13 +56,21 @@ export class ClientDecisions {
     // by the engine (Question.opening: OpeningQuestion).
     opening: { why: 'the opening\'s page counted by a client, not the engine\'s question (OpeningQuestion, OR-2412)',
       at: /\b(?:s|state)\.(?:prologue|told)\b|\bprologue\??: /g },
+    // OR-2413: what the scene tells (the place, who is about, what came of an act, the way here, the dark's note, the
+    // first goal, what has changed) composed by a client from the leaf and the glance, not drawn from the question's
+    // telling (Question.told: SceneTold), in the two clients' own files.
+    told: { why: 'what the scene tells composed by a client, not drawn from the question (SceneTold, OR-2413)',
+      at: new RegExp([/\bleaf\??\.(?:glanced|journey|changed|roll)\b/.source, /\bTold\.(?:first|dark|opened)\(/.source,
+        /\bgoalSaid\b|\b(?:s|state)\.opened\b/.source, /\bg\??\.(?:came|changed|goal|life)\b/.source].join('|'), 'g'),
+      in: /^web\/reader\// },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};
     const files = this.scope.flatMap(g => [...new Glob(g).scanSync(root)]).filter(f => !/\.test\.tsx?$/.test(f));
     for (const f of [...new Set(files)].sort()) {
       const lines = readFileSync(`${root}/${f}`, 'utf8').split('\n').filter(l => !l.trim().startsWith('//'));
-      for (const [kind, { at }] of Object.entries(this.kinds)) {
+      for (const [kind, { at, in: within }] of Object.entries(this.kinds)) {
+        if (within && !within.test(f)) { continue; }
         const n = lines.reduce((a, l) => a + [...l.matchAll(at)].length, 0);
         if (n) { (out[kind] ??= {})[f] = n; }
       }

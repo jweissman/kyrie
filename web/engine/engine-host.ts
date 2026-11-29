@@ -191,7 +191,8 @@ export class EngineHost {
     // (test/action-identity), which no telling of what came before decides.
     if (command.startsWith('follow:')) {
       const event = await session.perform(command); this.told = undefined; this.saving();
-      return EngineAside.followed(this.settled(), event.response);
+      // Its question asked again over the line (what the scene tells: SceneTold, OR-2413).
+      return this.asked(EngineAside.followed(this.settled(), event.response));
     }
     // A command of the focus (turning to someone, a page of the talk, the wares): the session's, no world act, so the
     // frame last told is told again with its question asked anew (EngineAside).
@@ -285,8 +286,8 @@ export class EngineHost {
     const travel = { to, arrived: done.arrived, legs, ...done.stopped ? { stopped: done.stopped } : {} };
     // The journey is one line of the glance where it ends; its legs stay with the place's full telling.
     const glance = frame.leaf.glance && Glance.came(frame.leaf.glance, travel);
-    // Its menu worked out again over the glance as it now is.
-    return glance ? this.asked({ ...frame, leaf: { ...frame.leaf, glance }, travel }) : { ...frame, travel };
+    // Its question asked again over the glance as it now is, and the journey made (what the scene tells: SceneTold).
+    return this.asked(glance ? { ...frame, leaf: { ...frame.leaf, glance }, travel } : { ...frame, travel });
   }
   // One leg of a journey, done as the page does a way chosen, and kept as it was told: by its receipt (LegTold), where
   // it tells all the page tells of it; else by its frame, built whole. wholeLegs: every leg by its frame, as before

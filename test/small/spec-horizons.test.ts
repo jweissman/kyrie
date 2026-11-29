@@ -38,7 +38,7 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 244 → 245: armed once (arch2-1129), on the kernel.
 // 245 → 246: one question on the frame (arch3-1129, OR-2803), on probing.
 // 246 → 247: a new game's opening asked by the engine (arch3-1129, OR-2412), on the kernel.
-// 247 → 248: the template words (lang-34), on its horizon.
+// 247 → 248: what the scene tells asked by the engine (arch4-1129, OR-2413), on probing and the inhabitants.
 const kept = { horizon: 248, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();

@@ -21,6 +21,7 @@ import type { Books, SheetNode } from './sheet-tree';
 import type { OpeningAsked } from './opening-question';
 import type { MenuMarks, Resting } from './menu-tree';
 import type { WayNode } from './place-ways';
+import type { ToldPart } from './scene-told';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
@@ -44,6 +45,9 @@ export interface Question {
   ways?: WayNode[]; resting?: Resting; books?: Books;
   // A new game's opening told apart, the page of it up and its rows (OpeningQuestion, OR-2412), while it is.
   opening?: OpeningAsked;
+  // At the place, what the scene tells, part by part in the order it is told (SceneTold, OR-2413): every client draws
+  // it as it is.
+  told?: ToldPart[];
 }
 export interface Armed { command: string; said: string }
 // A conversation's question: whom, what has passed (its lines), and what can be said now, in the order it is drawn

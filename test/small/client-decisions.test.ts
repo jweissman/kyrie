@@ -51,4 +51,7 @@ describe('what a client decides for itself', () => {
   it('no web/ file counts the opening\'s pages for itself (OR-2412)', () => {
     expect(ClientDecisions.total(now, 'opening')).toBe(0);
   });
+  it('no web/ file composes what the scene tells for itself (OR-2413)', () => {
+    expect(ClientDecisions.total(now, 'told')).toBe(0);
+  });
 });

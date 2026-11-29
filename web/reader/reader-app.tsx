@@ -75,10 +75,7 @@ export interface AppState {
   // The aim the player follows, chosen in the Notes (see Followed).
   // When the page of a new game's opening up came (its page and the opening itself are the engine's question:
   // OpeningQuestion, OR-2412), so that it is read before it is gone on from (see PrologueStage.next).
-  // opened: the opening's beats, when its pages were shown (the first place says neither them nor the first goal again).
-  beat?: number; opened?: string[];
-  // Whether the opening's last page said the first goal (else the first place says it).
-  goalSaid?: boolean;
+  beat?: number;
   // Whether the company is setting out from the choice of a life: the page says only that, over the country.
   leaving?: boolean;
   // The way in, coming up behind the last of setting out before the opening begins over it (see Shell.plate).

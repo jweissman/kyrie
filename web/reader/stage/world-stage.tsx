@@ -87,7 +87,7 @@ export class WorldStage {
                 {/* Go, Look and Wait are lenses of the scene's own (GlanceStage.Lens: CN-01), the painting kept: no
                     page of Go, Look or Wait over it (the owner, 11 November: Look a conversation with the place). */}
                 {frame.leaf.glance ? <GlanceStage.View app={app} draw={draw} apart />
-                  : <div className="telling"><Told.Place app={app} headed={false}
+                  : <div className="telling"><Told.Place app={app}
                     here={<PlaceStage.Here app={app} draw={draw} />} /></div>}</>}
             {panel && <SceneRail.View app={app} draw={draw} />}
           </aside>
