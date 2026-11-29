@@ -55,7 +55,7 @@ export class MarkTruth {
     return out;
   }
   static pages(frame: Frame, id: string): { rows: Set<string>; more: Set<string> }[] {
-    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id }, asked: [] });
+    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id } });
     if (!menu.talk) { return []; }
     const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;

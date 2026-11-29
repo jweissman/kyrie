@@ -4,7 +4,7 @@ import type { Choice, Section } from '../../../src/ui/choice-list';
 import { ChoiceIds } from '../../../src/ui/choice-ids';
 import { ZxPages } from './zx-pages';
 import type { ZxRow } from './zx-rows';
-import { Act } from '../stage/act';
+import { Grave } from '../../../src/presentation/grave';
 
 // A menu the engine gives as sections of choices, some opening others (a fight's kinds and whom a blow is aimed at;
 // the character's sheet and pack), walked one level at a time in the Spectrum's rows: a section of one choice is that
@@ -35,8 +35,8 @@ export class ZxTree {
     const under = (c.children ?? []).filter(k => k.command || k.children?.length);
     const go = !under.length ? () => app.choose(c) : under.length === 1 && under[0]!.command && !under[0]!.children?.length
       ? () => app.choose(under[0]!) : () => walk.go([...walk.path, c.id]);
-    // A grave one is said first and done when chosen again, as the engine asks it (Act.asks; the painted page's own).
-    const asks = app.state.confirming === c.id ? Act.asks(c) : undefined;
+    // A grave one is said first and done when chosen again, in the engine's words for it (Grave.said).
+    const asks = app.state.confirming === c.id ? Grave.said(c) : undefined;
     // Whom it is aimed at, as the engine's row names it (the one under it where it is done at once).
     const aims = c.targets?.[0] ?? (under.length === 1 ? under[0]!.targets?.[0] : undefined);
     // The act just done, offered again: held to be done again, as the engine asks (Frame.repeat, OR-2226).
@@ -44,6 +44,6 @@ export class ZxTree {
     return { id: c.id, label: `${ZxPages.plain(c.label)}${under.length > 1 ? '…' : ''}`,
       go: repeat ? () => app.choose(c, true) : go, ...repeat ? { press: repeat.press } : {}, ...aims ? { aims } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
-      ...asks ? { say: ZxPages.plain(`${asks} Choose it again to do it.`) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
+      ...asks ? { say: ZxPages.plain(asks) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }
 }

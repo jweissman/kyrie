@@ -103,14 +103,18 @@ export class ClientParity {
     return does?.startsWith('view:map:') ? does : undefined;
   }
   // Whoever is here as the page draws them, by their likeness (taken, it talks to them: PlaceStage.into), and what
-  // their talk drawer holds once the company turns to them, trading too (MenuModel's attention, Wares): the measure
+  // their talk drawer holds once the company turns to them, trading too, page by page (the engine's): the measure
   // had not read these (MT-18: talk_to, take_leave and buy_item counted the engine's only).
   private static attended(frame: Frame, menu: ReturnType<typeof MenuModel.build>): Drawn[] {
     const people = (menu.scene?.subjects ?? []).filter(x => ['person', 'companion'].includes(x.kind));
     return people.flatMap(x => {
       const into = PlaceStage.into(x), attention = { kind: 'person' as const, id: x.id };
-      const drawer = [false, true].flatMap(trading => this.leaves(MenuModel.build(frame, 'here', [],
-        { attention, trading }).choices));
+      // Every page of the talk's question, and of its trade (the engine's: TalkQuestion, TradeQuestion).
+      const drawer = [false, true].flatMap(trading => {
+        const of = MenuTree.question(frame, { kind: 'talk', with: x.id, page: 0, trading }).talk?.page.of ?? 1;
+        return Array.from({ length: of }, (_, page) => this.leaves(MenuModel.build(frame, 'here', [],
+          { attention, trading, page }).choices)).flat();
+      });
       return [...into?.command ? [{ act: into.command, words: into.label, id: into.id, where: 'likeness' as const }]
         : [], ...drawer.map(c => ({ act: c.command!, words: c.label, id: c.id, where: 'talk' as const }))];
     });
@@ -146,8 +150,10 @@ export class ClientParity {
     // the engine's where a row of the engine's by that id opens: it does no act, so it is met by its id.
     const opening = new Set(Doable.flat(rows).filter(r => r.opens?.length).map(r => r.id));
     for (const [act, at] of acts) {
-      // (A talk with no greeting is turned to by the session's command, focus:talk, no act of the world's: OR-1451.)
+      // (A talk with no greeting is turned to by the session's command, focus:talk, no act of the world's: OR-1451; and
+      // a talk's own turns, its pages, Trade and Back, the session's, no act: OR-1455.)
       if (act.startsWith('focus:talk:') && at.every(d => d.id.endsWith('#talk'))) { continue; }
+      if (/^focus:(page|trade|place)/.test(act) && at.every(d => d.where === 'talk')) { continue; }
       if (!engine.has(act) && !at.every(d => d.id === act && opening.has(d.id))) {
         out.add(`page only: ${at[0]!.where} ${this.short(act)}`);
       }

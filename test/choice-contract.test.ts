@@ -30,10 +30,13 @@ describe('the choices on the page', () => {
         && c.id !== MenuModel.country.id);
       expect(leaves.length).toBeGreaterThan(0);
       for (const c of leaves) {
-        // A journey (travel:) and a page of the book (view:) are the page's to do; anything else is the engine's.
-        const engine = !c.command || /^(travel|view):/.test(c.command) || offered.has(c.command);
+        // A journey (travel:) and a page of the book (view:) are the page's to do, a turn of the question (focus::
+        // Trade, a page, Back) the session's (OR-1455: a talk drawn is the engine's question); else the engine's.
+        const own = /^(travel|view|focus):/.test(c.command ?? '');
+        const engine = !c.command || own || offered.has(c.command);
         expect([c.label, engine, !!c.command !== !!c.disabled]).toEqual([c.label, true, true]);
-        if (!/^(travel|view):/.test(c.command ?? '')) { expect([c.label, !!c.does]).toEqual([c.label, true]); }
+        // Each of a kind, but a shut row of the trade's own (what cannot be had today: TradeQuestion, trade:…).
+        if (!own && !c.id.startsWith('trade:')) { expect([c.label, !!c.does]).toEqual([c.label, true]); }
       }
     }
     const talk = menus[1]!.talk!, counter = frame.screen.trade.find(c => c.id === 'region__s2_merchant')!;

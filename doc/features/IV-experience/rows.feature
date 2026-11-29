@@ -131,14 +131,35 @@ Feature: Rows, lenses and the frame
     When: M22-beta, Instruments
 
   @OR-1455 @P1 @requirement
-  Scenario: The frame's menu is drawn differently by what each client remembers (MenuModel.build's…
-    Wanted: The frame's menu is drawn differently by what each client remembers (MenuModel.build's attention, asked,
-      heard, trading; the page's confirming): one Question on the frame, its menu, hints and confirmation the
-      engine's, Frame.menu retired for it | the Game builder, 27 November (OR-1364's design, engine-focus.md §6, step
-      5)
-    Status: open (27 Nov)
-    How: the Spectrum (29 Nov, OR-2222) asks it too: a grave act's second press is the page's (AppState.confirming,
-      Act.asks), which a second client can only take by calling the page's own choose.
+  Scenario: The frame's menu is drawn by no client's memory of what was asked, heard or traded
+    Spec: test/small/asked-once.test.ts
+    In: what a client remembers
+    Test: draws a person attended to as the engine's question of a talk with them, nothing of its own
+    Status: closed (29 Nov, arch-1129): MenuModel.build keeps nothing asked, heard or traded of its own; a person
+      attended to is the engine's question of a talk with them (TalkQuestion over MenuTree.question, its page and its
+      trade the session's focus), the page's own composition of a talk and a trade (MenuModel.attending's person,
+      Wares, TalkFocus) deleted; what a grave act says when chosen once is the engine's one sentence (Grave.said), the
+      Spectrum's own words for it (which left out that it cannot be undone) gone (test/small/asked-once's second test;
+      test/small/client-decisions, kind confirm, 3 to 0). Its remainder: which row is pressed once and asks again is
+      still the page's (AppState.confirming), OR-2802; one Question on the frame, Frame.menu retired for it, OR-2803; a
+      thing examined is OR-1452's
+
+  @OR-2802 @P1 @requirement
+  Scenario: Which grave act has been chosen once is the page's to remember
+    Wanted: Which grave act has been chosen once, and asks again before it is done, is the page's (AppState.confirming,
+      ReaderApp.choose), so the Spectrum takes it only through the page's own choose and the runner and the terminal
+      never ask: the session's focus to hold the row chosen once (a focus command taking no time), the question to say
+      it (its id and Grave.said), every client reading it; a fight's grave rows asked again within the battle's turn |
+      split from OR-1455 (arch-1129, 29 Nov)
+    Status: open (29 Nov)
+    When: M22-beta, Instruments
+
+  @OR-2803 @P1 @requirement
+  Scenario: The frame still carries the resting scene's menu beside the question
+    Wanted: One Question on the frame: the resting scene's menu (Frame.menu, MenuTree) retired for the question the
+      session asks, each client reading the question's rows alone (the place's, a talk's, a trade's, a fight's hand, a
+      sheet), MenuModel.build gone | split from OR-1455 (arch-1129, 29 Nov; engine-focus.md §6, step 5)
+    Status: open (29 Nov)
     When: M22-beta, Instruments
 
   @OR-149 @P1 @requirement

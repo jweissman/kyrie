@@ -72,14 +72,13 @@ export class Act {
         {c.disabled && !quiet && <span className="why">{Typography.curl(c.disabled)}</span>}
         {warned && <span className="about">{Typography.curl(c.about!)}</span>}
         {asks && s.confirming === c.id && <span className="grave-said" role="alert">
-          {Typography.curl(Act.asked(asks, !!c.grave))}</span>}
+          {Typography.curl(Grave.said(c)!)}</span>}
       </button>
     );
   }
   // What a choice that is asked again says when it is chosen once: what it cannot undo, or how a fight would go.
   // The shared rule (Grave), as every client asks it.
   static asks(c: Choice): string | undefined { return Grave.asks(c); }
-  static asked(said: string, grave: boolean): string { return Grave.asked(said, grave); }
   // The tags a choice carries where it is drawn: not what its look says already (cannot be undone, a risk); a way
   // with no coming back says that, in place of cannot be undone.
   static tags(c: Choice): Mark[] {

@@ -1,6 +1,5 @@
 import type { Choice, Section } from '../ui/choice-list';
 import { SheetTree } from './sheet-tree';
-import { TalkFocus } from '../ui/talk-focus';
 import { ChoiceTree } from '../ui/choice-tree';
 import { SceneModel, type Scene } from '../ui/scene';
 import { Attending, type Attention, type Examined, type Talk } from '../ui/attention';
@@ -9,9 +8,9 @@ import type { Glance, Promoted } from '../presentation/glance-types';
 import { Words } from '../presentation/words';
 import { Doable } from '../presentation/doable';
 import { Hours } from './hours';
-import { Wares } from './wares';
 import { Leaving } from '../presentation/leaving';
 import { MenuTree } from './menu-tree';
+import { TalkQuestion } from './talk-question';
 import { Surfaces } from '../presentation/surfaces';
 
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
@@ -41,15 +40,19 @@ export interface Menu {
 export interface Sheets { look: string[]; ways: string[]; more: string[] }
 
 export class MenuModel {
+  // A person attended to is the engine's question of a talk with them (TalkQuestion, OR-1455): the page keeps nothing
+  // of what was asked, heard or traded; a census asks another page of it, or its trade, as the session would.
   static build(frame: Frame | undefined, view: View, open: string[],
-    at: { attention?: Attention; member?: string; asked?: string[]; heard?: string[]; trading?: boolean } = {}): Menu {
+    at: { attention?: Attention; member?: string; page?: number; trading?: boolean } = {}): Menu {
     const { attention, member } = at;
     if (!frame) { return { sections: [], choices: [] }; }
     const opened = new Set(open);
     // The resting scene is the frame's own (MenuTree): drawn with the folds open that the player opened.
     if (!frame.combat && !['pack', 'company'].includes(view)) {
-      const attended = attention && attention.kind !== 'place' ? this.attending(SceneModel.build(frame.screen), opened,
-        { attention, asked: at.asked, heard: at.heard, trading: at.trading }, frame) : undefined;
+      const attended = attention?.kind === 'person' ? TalkQuestion.menu({ screen: frame.screen,
+        question: MenuTree.question(frame, { kind: 'talk', with: attention.id, page: at.page ?? 0,
+          trading: !!at.trading }) }) : attention?.kind === 'thing'
+        ? this.examining(SceneModel.build(frame.screen), opened, attention.id) : undefined;
       return attended ?? MenuTree.opened(frame.menu, opened);
     }
     // A fight's hand, the pack or one of the company's page: the frame's own node, its folds as they are open
@@ -187,10 +190,6 @@ export class MenuModel {
         does: acts.find(a => a.choice === id)?.command }) ?? []))];
     return [...first, ...choices.filter(c => !first.includes(c))];
   }
-  // A thing for sale, open whole (its quantities are among the choices).
-  private static ware(w: Choice, opened: Set<string>): Choice[] {
-    return this.unfold(w, new Set([...opened, ...this.all(w)]));
-  }
   // Something in a way and what can be done about it are drawn under the way, open, and are among the choices (they
   // had been a fold: play 7): a choice of a way's own that holds choices of its own, the first of them too (a way
   // barred by a portcullis drew "Push and pull at it" under it, and a touch on it found nothing: play 9).
@@ -272,40 +271,15 @@ export class MenuModel {
     return { id: `travel:${d.id}`, label: `Set out ${d.toward ? 'toward' : 'for'} ${d.name}`, tone: 'way',
       command: `travel:${d.id}`, minutes: d.minutes };
   }
-  // Someone spoken with: what can be said to them, and taking leave. Something looked at: what can be done with it, by
-  // kind, and turning away. The scene is kept whole, so what is said is said to them by name.
-  // In the order the page draws them (see TalkFocus): an answer owed, the few salient things to say, the rest to say,
-  // what has been said; or, trading, what the company can sell, the wares that can be had, the services, the rest of
-  // the wares; taking leave last of all, always (Leaving: the owner's playtest, 25 November; it had led once
-  // everything was said).
-  private static attending(scene: Scene, opened: Set<string>, { attention, asked = [], heard, trading }: {
-    attention?: Attention; asked?: string[]; heard?: string[]; trading?: boolean }, frame?: Frame): Menu | undefined {
-    if (attention?.kind === 'person') {
-      const talk = Attending.talk(scene, attention.id);
-      const sold = talk && Wares.of(frame?.screen.trade.find(c => c.id === talk.subject.id), talk.replies);
-      const led = talk && frame?.leaf.glance?.acts.find(a => a.subject === talk.subject.id)?.for;
-      const focus = TalkFocus.of(sold?.rest ?? [], { ...led ? { led } : {}, ...heard ? { heard } : {}, asked,
-        weighty: frame?.screen.weighty ?? [], paying: frame?.screen.paying ?? [] });
-      const buys = (sold?.wares ?? []).flatMap(w => w.buy ? [w.buy] : []), can = buys.filter(b => !b.disabled);
-      const said = [...focus.answers, ...focus.salient, ...focus.more];
-      // Trading, what the company has to sell comes first, as the page draws it (see TalkFocus.parted).
-      const { sales, rest } = TalkFocus.parted(focus.services);
-      const choices = talk && (trading ? [...sales, ...can, ...rest, ...buys.filter(b => b.disabled)]
-        .flatMap(c => this.ware(c, opened)).concat(talk.leave)
-        : [...said.flatMap(c => this.unfold(c, opened)), talk.leave]);
-      return talk && { scene, talk, choices: choices!, sections: [{ id: talk.subject.id, title: talk.subject.name,
-        tone: 'person', glyph: '☺', choices: choices! }] };
-    }
-    if (attention?.kind === 'thing') {
-      const examined = Attending.thing(scene, attention.id);
-      const choices = examined && [...examined.groups.flatMap(g => g.choices.flatMap(c => this.unfold(c, opened))),
-        examined.back];
-      return examined && { scene, examined, choices: choices!, sections: examined.groups.map(g => ({ id: g.title,
-        title: g.title, tone: 'thing' as const, glyph: '·', choices: g.choices })) };
-    }
-    return undefined;
+  // Something looked at: what can be done with it, by kind, and turning away (the page's own until OR-1452). The scene
+  // is kept whole, so what is said is said to them by name.
+  private static examining(scene: Scene, opened: Set<string>, id: string): Menu | undefined {
+    const examined = Attending.thing(scene, id);
+    const choices = examined && [...examined.groups.flatMap(g => g.choices.flatMap(c => this.unfold(c, opened))),
+      examined.back];
+    return examined && { scene, examined, choices: choices!, sections: examined.groups.map(g => ({ id: g.title,
+      title: g.title, tone: 'thing' as const, glyph: '·', choices: g.choices })) };
   }
-  private static all(c: Choice): string[] { return [c.id, ...(c.children ?? []).flatMap(k => this.all(k))]; }
   private static unfold(c: Choice, open: Set<string>): Choice[] {
     return [c, ...open.has(c.id) && c.children ? c.children.flatMap(k => this.unfold(k, open)) : []];
   }

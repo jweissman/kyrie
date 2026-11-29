@@ -9,7 +9,7 @@ import { Words } from '../../../src/presentation/words';
 import { Scenery } from '../../../src/ui/scenery';
 import { Guidance } from '../guidance';
 import { Shell } from '../shell';
-import { Act } from '../stage/act';
+import { Grave } from '../../../src/presentation/grave';
 import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
@@ -19,16 +19,16 @@ import { ZxPages } from './zx-pages';
 // talked with in their likeness, the exchange's last lines, the talk's question) and a thing looked at (its acts).
 // Each row's words its intent where the engine carries its depths, its one colour cell the first tone of its marks;
 // taken by app.choose as the painted page takes it, so that the page's own handling (a grave act said first and done
-// when chosen again: Act.asks) is the same in both.
+// when chosen again, in the engine's words: Grave.said) is the same in both.
 export class ZxPlay {
   // A row of the engine's question, as the Spectrum draws it.
   static row(app: ReaderApp, c: Choice, at: { marks?: Record<string, Leaf[]>; depths: Depths }): ZxRow {
     const words = ZxRows.words(c.id, ZxPages.plain(c.label), at.depths);
     const tone = ZxRows.tone(Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)));
-    const confirming = app.state.confirming === c.id ? Act.asks(c) : undefined;
+    const confirming = app.state.confirming === c.id ? Grave.said(c) : undefined;
     return { id: c.id, label: words.label, go: () => app.choose(c), ...tone ? { tone } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
-      ...confirming ? { say: ZxPages.plain(`${confirming} Choose it again to do it.`) }
+      ...confirming ? { say: ZxPages.plain(confirming) }
         : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }
   // Where, and the diamond: what the folded lenses hold, as the engine says it (Surfaces.diamond), one ink.

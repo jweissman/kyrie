@@ -44,8 +44,8 @@ export class TradeQuestion {
       priced: { coin: x.pays, fetches: true } };
   }
   // A thing on the counter: a row where it can be bought (one for each of the company that could take it, where it is
-  // bought for one of them), named for what it is, its price, how many are left and how it compares; a shut one where
-  // nothing buys it.
+  // bought for one of them), in the act's own words as every client says it ("A torch", "A spear for Wenna"), its
+  // price, how many are left and how it compares; a shut one, named for what it is, where nothing buys it.
   private static ware(w: Ware, purse: number): Choice[] {
     const name = Words.upper(w.name);
     if (!w.buy) {
@@ -57,7 +57,7 @@ export class TradeQuestion {
       const versus = / · ((?:better|worse|as good) (?:than|as) your .+)$/.exec(k.label)?.[1];
       const priced: Priced = { coin: w.price, left: w.stock, ...versus ? { versus } : {},
         ...!k.command && w.price > purse ? { dear: true as const } : {} };
-      return { ...k, label: each ? `${name} ${k.label}` : name, priced };
+      return { ...k, label: each ? `${w.buy!.label} ${k.label}` : k.label, priced };
     });
   }
 }

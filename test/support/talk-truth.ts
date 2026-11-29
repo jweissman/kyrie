@@ -33,7 +33,7 @@ export class TalkTruth {
   }
   // The acts each page of their drawer draws, by the page's own ids; none where no talk is drawn for them.
   static pages(frame: Frame, id: string): string[][] | undefined {
-    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id }, asked: [] });
+    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id } });
     if (!menu.talk) { return undefined; }
     const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;

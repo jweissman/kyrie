@@ -22,6 +22,9 @@ export class ClientDecisions {
     // the frame's nodes (SheetTree).
     sheets: { why: 'a fight\'s hand, the pack or a character\'s page composed by a client (SheetTree, OR-2062)',
       at: /\bChoiceList\.(combat|pack|party)\(|\bCharacterSheet\.\w+\(|\bMenuModel\.(carried|character)\(/g },
+    // OR-1455: what a grave act says when chosen once, put in a client's own words, not the engine's (Grave.said).
+    confirm: { why: 'what a grave act says when chosen once, in a client\'s own words (Grave.said, OR-1455)',
+      at: /Choose it again|\bGrave\.asked\(/g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};

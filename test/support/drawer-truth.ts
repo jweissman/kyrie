@@ -30,7 +30,7 @@ export class DrawerTruth {
   }
   // The tones the drawer draws on its rows and its More…, nothing asked: none where no talk is drawn for them.
   static drawn(frame: Frame, id: string): Set<string> | undefined {
-    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id }, asked: [] });
+    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id } });
     if (!menu.talk) { return undefined; }
     const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;

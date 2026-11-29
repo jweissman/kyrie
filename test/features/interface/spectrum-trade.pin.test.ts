@@ -85,9 +85,9 @@ describe('Interface › Trade in the Spectrum', () => {
     expect(html).toMatch(/<span class="zx-status"[^>]*>12 COIN<\/span>/);
     const row = (id: string) => rows.find(r => r.id.endsWith(id))!;
     expect(row('Sell a battleaxe — 2 coin')).toMatchObject({ label: 'Sell a battleaxe', price: '+2' });
-    expect(row('Buy/0:A torch — 1 coin')).toMatchObject({ label: 'Torch', price: '1' });
+    expect(row('Buy/0:A torch — 1 coin')).toMatchObject({ label: 'A torch', price: '1' });
     expect(row('Buy/0:A torch — 1 coin').aside).toBeUndefined();
-    expect(row('Buy/0:A spike 1 — 1 coin')).toMatchObject({ label: 'Spike 1', price: '1', aside: '2 left' });
+    expect(row('Buy/0:A spike 1 — 1 coin')).toMatchObject({ label: 'A spike 1', price: '1', aside: '2 left' });
     // Dearer than the purse: quiet and shut, its price dim, the purse said once above, not again on the row.
     expect(row('Buy/0:Plate mail — 100 coin')).toMatchObject({ label: 'Plate mail', price: '100', dear: true,
       shut: 'It costs 100 coin, and you have 12.' });

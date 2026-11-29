@@ -66,13 +66,13 @@ describe('trade\'s question', () => {
     expect(rows[1]).toMatchObject({ id: 'trade:short:A string of rings', label: 'Sell a string of rings',
       disabled: 'Levan has not the coin for it today', priced: { coin: 30, fetches: true } });
     expect(rows[1]!.command).toBeUndefined();
-    expect(at('Torch')).toMatchObject({ command: 'buy_item(A torch,p1)', priced: { coin: 1, left: 8 } });
+    expect(at('A torch')).toMatchObject({ command: 'buy_item(A torch,p1)', priced: { coin: 1, left: 8 } });
     // Beyond the purse, dear, by the purse and the price (no words read).
     expect(at('Plate mail').priced).toEqual({ coin: 100, left: 1, dear: true });
-    // A ware bought for one of the company: a row for each, named for the ware, its comparison a field.
-    expect(at('Spear for Wenna · better than your club')).toMatchObject({ command: 'buy_item(spear,wenna)',
+    // A ware bought for one of the company: a row for each in the act's own words, its comparison a field.
+    expect(at('A spear for Wenna · better than your club')).toMatchObject({ command: 'buy_item(spear,wenna)',
       priced: { coin: 3, left: 2, versus: 'better than your club' } });
-    expect(at('Spear for Bran').priced).toEqual({ coin: 3, left: 2 });
+    expect(at('A spear for Bran').priced).toEqual({ coin: 3, left: 2 });
     // What nothing buys is shut, its price and none left said as fields.
     expect(at('Lamp oil')).toMatchObject({ id: 'trade:ware:oil', disabled: 'Not to be bought today',
       priced: { coin: 1, left: 0 } });
