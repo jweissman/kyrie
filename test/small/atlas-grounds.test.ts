@@ -85,19 +85,26 @@ describe('a coloured claim\'s grounds', () => {
     expect(way.aspects).toContain('companionship');
     expect(grounds(t, way.choice).find(g => g.aspect === 'companionship')).toMatchObject({ signal: 'uncertain' });
   });
+  // Lit only by what the lens adds (the owner, 29 November: "The diamond shouldn't be blue unless it actually has
+  // investigation/perception/knowledge checks you can do"): one tablet's reading is among the four, and the diamond
+  // holds no blue; five, and the fifth's reading is the lens's alone, which lights it and says why.
   it('tells what the diamond\'s colour means here, and how the company knows it, from its folded lens\'s rows', async () => {
-    const t = await Tiny.start(`
-      Place lane "the lane" is room at 0, 0 outdoors.
-      Thing tablet "a wax tablet in a wooden case" at lane {
+    const tablets = (n: number) => Array.from({ length: n }, (_, i) => `
+      Thing tablet${i} "a wax tablet in a wooden case" at lane {
         State shut "A wax tablet in a wooden case lies on the step, its wax scratched in rows.".
         State read "Rows of notches: so many oaks, felled by night.".
         Change read "Read the strokes on the wax tablet" from shut to read.
       }
-      Entity oak: fact "Someone was felling the Hall's oak by night.".
-      Observe tablet_learned at lane of tablet as reading when state(tablet, read) "The count of oak cut by night." teaches oak.
+      Entity oak${i}: fact "Someone was felling the Hall's oak by night.".
+      Observe tablet${i}_learned at lane of tablet${i} as reading when state(tablet${i}, read) "The count of oak cut by night." teaches oak${i}.`)
+      .join('');
+    const start = (n: number) => Tiny.start(`
+      Place lane "the lane" is room at 0, 0 outdoors.${tablets(n)}
       Company party "You" of 1 at lane.
       Goal false.`, { horizon: ['canon', 'probing'],
       party: [{ name: 'Oswy', raceId: 'human', classId: 'warrior', perk: 'keen_eyed' }] });
+    expect((await start(1)).glance.rail?.diamond ?? []).not.toContain('knowledge');
+    const t = await start(5);
     expect(t.glance.rail?.diamond).toContain('knowledge');
     expect(t.glance.rail?.why).toContainEqual({ aspect: 'knowledge', said: 'a closer look would tell you something',
       source: 'perception', signal: 'inferred' });

@@ -31,7 +31,7 @@ export class Surfaces {
   static rail(screen: Pick<Screen, 'surfaces' | 'party' | 'dark'>, lensed?: Partial<Record<Lens, Lensed>>,
     offer?: Offer): Rail {
     const lenses = Surfaces.lenses.filter(l => l !== 'go' && Surfaces.has(screen, `lens_${l}`));
-    const held = new Set(lenses.flatMap(l => lensed?.[Surfaces.drawn[l]]?.aspects ?? []));
+    const held = new Set(lenses.flatMap(l => Surfaces.added(lensed?.[Surfaces.drawn[l]], offer)));
     const diamond = Surfaces.lights.filter(a => held.has(a));
     const over = Math.max(0, ...(screen.party ?? []).map(m => m.level)) >= Earned.act;
     const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
@@ -43,8 +43,32 @@ export class Surfaces {
     if (!lens) { return false; }
     const acts = [...lens.promoted, ...lens.rest];
     if (!offer) { return acts.length > 0; }
-    const four = new Set(offer.primary.flatMap(o => [o.choice, o.command ?? '']));
-    return acts.some(a => !four.has(a.choice) && !(a.command && four.has(a.command)));
+    const four = Surfaces.four(offer);
+    return acts.some(a => !Surfaces.among(a, four));
+  }
+  // What a lens would light the diamond with: the colours of its acts that the menu's four do not already draw (the
+  // owner, 29 November: "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge checks
+  // you can do"), each act's own, or the offer's for an act of its rest; never a colour only a row already drawn
+  // carries. All it holds where the four are not known, or an act it adds is one whose colours nothing says.
+  static added(lens: Lensed | undefined, offer?: Offer): Aspect[] {
+    if (!lens || !offer) { return lens?.aspects ?? []; }
+    const four = Surfaces.four(offer), offered = new Map<string, Aspect[]>();
+    for (const o of [...offer.primary, ...offer.rest]) {
+      offered.set(o.choice, o.aspects);
+      if (o.command) { offered.set(o.command, o.aspects); }
+    }
+    const adds = [...lens.promoted, ...lens.rest].filter(a => !Surfaces.among(a, four));
+    const known = adds.map(a => ('aspects' in a ? a.aspects : offered.get(a.choice)
+      ?? (a.command ? offered.get(a.command) : undefined)));
+    if (known.some(k => !k)) { return lens.aspects; }
+    const fresh = new Set(known.flatMap(k => k ?? []));
+    return lens.aspects.filter(a => fresh.has(a));
+  }
+  private static four(offer: Offer): Set<string> {
+    return new Set(offer.primary.flatMap(o => [o.choice, o.command ?? '']));
+  }
+  private static among(act: { choice: string; command?: string }, four: Set<string>): boolean {
+    return four.has(act.choice) || (!!act.command && four.has(act.command));
   }
   // The diamond as every client draws it: the tones of what it holds, in the one precedence, the words for a reader,
   // and whether someone who might join is among it (an icon); the aim's gold only where the way is shown (gilded).

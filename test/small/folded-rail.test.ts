@@ -69,6 +69,20 @@ describe('the rail', () => {
       .toMatchObject({ drawn: true, unfolded: true, diamond: ['knowledge'] });
     expect(Surfaces.rail(screen(['lens_look']), { things }, four('look:t__well')).unfolded).toBe(false);
   });
+  // The owner, 29 November: "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge
+  // checks you can do": lit only by the colours of what the lens would add, never by a row the four already draw.
+  it('takes no colour from an act the four already draw', () => {
+    const led = (choice: string, ...aspects: Lensed['aspects']) => ({ choice, label: choice, aspects }) as never;
+    const things = { promoted: [led('look:t__well', 'knowledge'), led('take:t__rope', 'exploration')], rest: [],
+      aspects: ['knowledge', 'exploration'] } as unknown as Lensed;
+    const screen = { surfaces: ['lens_look'], party: [{ level: 1 }] } as never;
+    const four = (...choices: string[]) => ({ primary: choices.map(choice => ({ choice, label: choice, type: 'act',
+      aspects: [], marks: [] })), rest: [] }) as never;
+    // The well's look among the four: the lens adds only the rope, and the diamond holds no blue.
+    expect(Surfaces.rail(screen, { things }, four('look:t__well'))).toMatchObject({ drawn: true, diamond: [] });
+    // Neither among them: both its colours.
+    expect(Surfaces.rail(screen, { things }, four('wait')).diamond).toEqual(['knowledge']);
+  });
 });
 describe('the diamond', () => {
   it('is filled with the tones of what it holds, one or a still gradient, and none without', () => {
