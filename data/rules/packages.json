@@ -6,10 +6,12 @@
     "passages": {},
     "people": {},
     "needs": {},
+    "station": {},
     "services": {
       "needs": "hungry, nextMeal, lastSlept, weary: a bed and a supper",
       "care": "fallen, levelDrained: raising the dead and restoring",
-      "belongings": "forSale, soldBy, price: haggling over goods for sale"
+      "belongings": "forSale, soldBy, price: haggling over goods for sale",
+      "station": "genteel: work for one's keep is beneath a house"
     },
     "discovery": {},
     "care": {
