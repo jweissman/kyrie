@@ -2,7 +2,8 @@ import { Arithmetic } from './arithmetic';
 import type { Call, Change, Module, NumberValue, Predicate, Signature, Value, WorldState } from './module';
 import { ComputedRelations } from './computed-relations'; import { RelationViews } from './relation-views';
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
-import { Displaced } from './displaced'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
+import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
+import { WorldDiff } from './world-diff';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -49,7 +50,7 @@ export class World {
     next.stamps = from.stamps.fork(); next.sums = [...from.sums]; next.lineage = from.lineage;
     return next;
   }
-  private static copy(call: Call): Call { return { ...call, args: [...call.args] }; }
+  private static copy(call: Call): Call { WorldDiff.saw(call); return { ...call, args: [...call.args] }; }
   // Every fact and measure, as the world holds them: for reading only (`snapshot` is a copy to keep or change).
   get view(): Readonly<WorldState> {
     WorldReads.all(); this.memoSnapshot ??= { relations: this.allFacts(), measures: this.allMeasures() };
@@ -308,16 +309,17 @@ export class World {
     named.set(key, m); this.sum(`${key}=${m.value}`, 1);
   }
   // Copy-on-write: a forked world shares per-name maps with its parent until it first writes that name.
+  // Each copied with its line (FactLineage), so that what is read of it after is read off what it was copied from.
   private named(name: string): Map<string, Call> {
     if (this.owned.has(name)) { return this.byName.get(name)!; }
-    const own = new Map(this.byName.get(name) ?? []);
-    this.byName.set(name, own); this.owned.add(name);
+    const from = this.byName.get(name), own = new Map(from ?? []);
+    FactLineage.derived(from, own); this.byName.set(name, own); this.owned.add(name);
     return own;
   }
   private namedMeasures(name: string): Map<string, Measure> {
     if (this.ownedMeasures.has(name)) { return this.measuresByName.get(name)!; }
-    const own = new Map(this.measuresByName.get(name) ?? []);
-    this.measuresByName.set(name, own); this.ownedMeasures.add(name);
+    const from = this.measuresByName.get(name), own = new Map(from ?? []);
+    FactLineage.derived(from, own); this.measuresByName.set(name, own); this.ownedMeasures.add(name);
     return own;
   }
   // A name's stamp, or a name's for one first or second argument (Stamps.key: a KeyedRead).
@@ -348,16 +350,26 @@ export class World {
     this.memoSnapshot = undefined; this.stamps.write(change.call.name, change.call.args);
     const named = this.named(change.call.name);
     RelationViews.forget(named);
-    if (named.delete(key)) { this.sum(key, -1); this.count--; displaced.removed(change.call, key); }
+    if (World.taken(named, key)) { this.sum(key, -1); this.count--; displaced.removed(change.call, key); }
     if (change.kind === 'assert' && relation.exclusive) {
       // A fact displaced is written too, by its own first argument (an exclusive fact of one argument: another's).
-      const gone = this.stamps.displaced(change.call.name, named, displaced.take(named, change.call));
-      for (const k of gone) { if (named.delete(k)) { this.sum(k, -1); this.count--; } }
+      const gone = this.stamps.displaced(change.call.name, named, displaced.take(named, change.call, World.key));
+      for (const k of gone) { if (World.taken(named, k)) { this.sum(k, -1); this.count--; } }
     }
     if (change.kind === 'assert') {
-      const call = World.copy(change.call); named.set(key, call); this.sum(key, 1); this.count++;
+      const call = World.copy(change.call); World.given(named, key, call); this.sum(key, 1); this.count++;
       displaced.added(call, key);
     } else if (!named.size) { this.byName.delete(change.call.name); this.owned.delete(change.call.name); }
+    RelationViews.forget(named);
+  }
+  // An entry taken from a map being written, or given to it, its line told (FactLineage).
+  private static taken<V>(named: Map<string, V>, key: string): boolean {
+    const held = named.get(key);
+    if (held === undefined) { return false; }
+    FactLineage.deleting(named, key, held); return named.delete(key);
+  }
+  private static given<V>(named: Map<string, V>, key: string, held: V) {
+    FactLineage.adding(named, key, held); named.set(key, held);
   }
   // A measure set, raised or lowered; set to what it is, nothing is written and the name keeps its stamp (the clock's
   // hour, day, dark and untilLight, set every watch and mostly unchanged, had stirred every rule reading them: OR-183).
@@ -373,10 +385,12 @@ export class World {
     this.stamps.write(change.call.name, change.call.args);
     const { name } = change.call, named = this.namedMeasures(name), held = named.get(key);
     RelationViews.forget(named);
-    if (held) { named.delete(key); this.sum(`${key}=${held.value}`, -1); this.measureCount--; }
+    if (held) { World.taken(named, key); this.sum(`${key}=${held.value}`, -1); this.measureCount--; }
     if (value !== 0) {
-      named.set(key, { call: World.copy(change.call), value }); this.sum(`${key}=${value}`, 1); this.measureCount++;
+      World.given(named, key, { call: World.copy(change.call), value }); this.sum(`${key}=${value}`, 1);
+      this.measureCount++;
     } else if (!named.size) { this.measuresByName.delete(name); this.ownedMeasures.delete(name); }
+    RelationViews.forget(named);
   }
   static literal(value: NumberValue): number {
     if (value.kind !== 'number') { throw new Error('Unresolved Deem expression'); }
@@ -439,29 +453,9 @@ export class World {
     return [...retracted, ...asserted, ...set];
   }
   // The facts and measures of these names that differ between an earlier world of this line and this one: held in one
-  // and not the other, or of another value (one gone to nothing among them). A name either shares with the other is
-  // passed over at once.
-  differing(prior: World, names: readonly string[]): Call[] {
-    WorldReads.note(names); const out: Call[] = [];
-    for (const name of names) {
-      const was = prior.byName.get(name), is = this.byName.get(name);
-      if (was !== is) {
-        for (const [key, call] of was ?? []) { if (!is?.has(key)) { out.push(call); } }
-        for (const [key, call] of is ?? []) { if (!was?.has(key)) { out.push(call); } }
-      }
-      const then = prior.measuresByName.get(name), now = this.measuresByName.get(name);
-      if (then === now) { continue; }
-      for (const [key, m] of now ?? []) { if (then?.get(key)?.value !== m.value) { out.push(m.call); } }
-      for (const [key, m] of then ?? []) { if (!now?.has(key)) { out.push(m.call); } }
-    }
-    return out;
-  }
+  // and not the other, or of another value (one gone to nothing among them), in no order to count on (WorldDiff).
+  differing(prior: World, names: readonly string[]): Call[] { return WorldDiff.differing(prior, this, names); }
   // What changed from an earlier world to this one, as "- fact" and "+ fact" lines: of the same line, only what was
-  // written since is compared; of another, everything.
-  changes(from: World): string[] {
-    const names = from.lineage === this.lineage ? new Set(this.stamps.written(from.stamps, true)) : undefined;
-    const previous = from.describe(names), next = this.describe(names);
-    const was = new Set(previous), is = new Set(next);
-    return [...previous.filter(s => !is.has(s)).map(s => `- ${s}`), ...next.filter(s => !was.has(s)).map(s => `+ ${s}`)];
-  }
+  // written since is compared; of another, everything (WorldDiff).
+  changes(from: World): string[] { return WorldDiff.changes(from, this); }
 }

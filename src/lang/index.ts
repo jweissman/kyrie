@@ -23,6 +23,7 @@ export * from './engine-owned';
 export * from './entity-index';
 export * from './goers';
 export * from './grammars';
+export * from './fact-lineage';
 export * from './guards';
 export * from './item-names';
 export * from './kept-parses';
