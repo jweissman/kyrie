@@ -4229,7 +4229,7 @@
    "kind": "requirement",
    "was": "defect",
    "pri": "P2",
-   "why": "29 Nov: the owner's sixth calling, the mystic, from the 3.5 SRD's psion; a calling asked for, not yet built"
+   "why": "29 Nov: the owner's sixth calling, the mystic, from the 3.5 SRD's psion; built as a proof slice of levels 1 to 3, closed on its pins"
   },
   "OR-2441": {
    "kind": "requirement",
@@ -4242,6 +4242,48 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the owner's thought of a volumetric fog behind the embers; a wanted look, not a violated contract"
+  },
+  "OR-2443": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the psion's other disciplines: wanted, no contract broken"
+  },
+  "OR-2444": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a feat the slice left out: wanted, no contract broken"
+  },
+  "OR-2445": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the mystic's levels past the slice: asked for, not built; its placeholder traits are said as such"
+  },
+  "OR-2446": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a power that waits on the world's tongues; blocked, no contract broken"
+  },
+  "OR-2447": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: mystics among the world's people: a world to write, no contract broken"
+  },
+  "OR-2448": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the page rule that every change is looked at, owed for the gauge: a check to make, not an observed fault"
+  },
+  "OR-2449": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a portrait asked for every playable calling (test/company-portraits names its kinds); none painted yet"
   }
  },
  "blockedBy": {
