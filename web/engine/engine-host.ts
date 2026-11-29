@@ -57,11 +57,10 @@ export class EngineHost {
   // coming into another is marked. last: the last act and its timings, for the oracle (OR-1151).
   private told?: Told; private last?: OracleAct;
   private country?: string; private crossed = false;
-  // Whether the page tells the game's opening apart, before the first place (see Prologue).
-  private apart = false;
-  // Whether the next page is the first of a game taken up again: it opens on what the company was about; and how long
-  // the last command took the engine, before the screen was built and told.
-  private resumed = false; private spent = 0;
+  // Whether the page tells the game's opening apart, before the first place (see Prologue); whether the next page is
+  // the first of a game taken up again: it opens on what the company was about; and how long the last command took the
+  // engine, before the screen was built and told.
+  private apart = false; private resumed = false; private spent = 0;
   private turn?: { battle: Battle; resolve: (c: Command) => void };
   // The last fight the company chose in, held on its page once it has ended, until the player goes on.
   private fought?: Battle;
@@ -78,8 +77,7 @@ export class EngineHost {
   // Which game the host plays: one begun or opened is the next. A command that ends after another game has begun
   // writes nothing into it, and a fight it is in is fought on by the game's tactics (the architecture review's A2: a
   // new game took the old command's journal entry). The game a command is under way in, while it is.
-  private game = 0;
-  private busy?: number;
+  private game = 0; private busy?: number;
   constructor(private readonly post: (message: Message) => void) {}
   // The game begun, for a client in the same process (the terminal) that plays it on the same session.
   get played(): PlaySession | undefined { return this.session; }
@@ -132,13 +130,18 @@ export class EngineHost {
     const session = await this.starts.take(r);
     this.starts.said('Telling where you are');
     if (game !== this.game) { throw new Error('Another game was begun meanwhile.'); }
-    this.session = session;
     this.frontier = r.campaign === Creation.generated
       ? new Frontier(r.seed, Scenarios.source(), r.terrain ? { region: { terrain: r.terrain } } : {}) : undefined;
-    if (this.frontier) { this.session.extend({ expand: this.widening(game) }); }
-    this.log = []; this.opening = []; this.screen = undefined; this.told = undefined; this.country = undefined;
-    this.crossed = false; this.world = undefined; this.apart = !!r.apart;
-    return this.settled();
+    if (this.frontier) { session.extend({ expand: this.widening(game) }); }
+    return this.took(session, !!r.apart);
+  }
+  // A session begun elsewhere, told as one begun here, its opening apart: the lookbook's fixed fragment (OR-543), whose
+  // frames are the rows its specimens are drawn from, the engine's own as the page has them.
+  adopt(session: PlaySession): Frame { this.abandon(); this.frontier = undefined; return this.took(session, true); }
+  // A game begun: its session played, nothing of the last one's telling kept, and its first page told.
+  private took(session: PlaySession, apart: boolean): Frame {
+    this.session = session; this.log = []; this.opening = []; this.screen = undefined; this.told = undefined;
+    this.country = undefined; this.crossed = false; this.world = undefined; this.apart = apart; return this.settled();
   }
   // A game kept in this browser (packed), or a save file: a checkpoint, with or without the page's telling of it.
   // A game kept in this browser is its state and the world it names, kept apart (see KeptGame).
