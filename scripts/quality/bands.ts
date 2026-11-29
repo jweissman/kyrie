@@ -34,6 +34,11 @@ export class QualityBands {
     plateau: 'Heap after the last turn, warrior walk (MB)',
     words: 'Words a first hour reads, warrior on the reference seed',
     answer: 'Sentences a talk\'s answer tells, first hour (mean)',
+    crowded: 'Screens past four lines or ten clauses, four first hours',
+    lines: 'Most lines on one screen, four first hours', clauses: 'Most clauses on one screen, four first hours',
+    doubled: 'Aims narrated that the menu offers, four first hours',
+    updates: 'Engine updates in the narrative flow, four first hours',
+    unsensed: 'Sentences of no sense, four first hours', mixed: 'Sentences of more than one sense, four first hours',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' } as const;
   // Of the walk's readings, the one count: the four's intents wider than a phone's line (OR-2223), which may not rise.
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'), 'case',

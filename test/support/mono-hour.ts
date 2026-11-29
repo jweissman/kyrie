@@ -13,14 +13,20 @@ import { MonoDriver } from './mono-driver';
 // - a drawn number on a row (OR-2555: none);
 // - on a place at rest, its words' grounds (OR-2556: solid, the painting whole behind them, no shade laid over it);
 // - the place-mark and its dash, drawn only where the page stands at a physical place (the owner, 29 November).
+// - every row of the menu inside the window as the page stands, scrolled where it scrolls to (the owner, 29 November,
+//   at a laptop's window: "it shouldn't make content hidden due to overflowing the area"; an answer and three notes
+//   had put the four under the window's foot).
 export interface MonoPage { at: string; mode: string; four: string[]; moved: string[]; numbered: string[];
-  ground: string[]; marks: number }
+  ground: string[]; marks: number; outside: string[] }
 export class MonoHour {
   readonly pages: MonoPage[] = [];
   private readonly taken = new Map<string, number>();
   private readonly talked = new Set<string>();
   readonly d: MonoDriver;
-  constructor(readonly page: Page) { this.d = new MonoDriver(page); }
+  // seen: told each page once it is counted (a contact sheet's camera: scripts/mono-hour-sheets).
+  constructor(readonly page: Page, private readonly seen?: (at: string) => Promise<void>) {
+    this.d = new MonoDriver(page);
+  }
   static readonly rows = '#page .choice-row, .shell .choice-row';
   // The pages where the company stands somewhere: a place, a talk there, a thing looked at, a fight, a book over it.
   static readonly placed = new Set(['explore', 'talk', 'examine', 'combat', 'journal', 'party', 'pack', 'story', 'map']);
@@ -61,9 +67,13 @@ export class MonoHour {
         if (bar && getComputedStyle(bar).backgroundColor !== 'rgba(0, 0, 0, 0)') { ground.push('a band over the painting'); }
       }
       const marks = [...document.querySelectorAll('.place-mark, .place-dash')].filter(visible).length;
-      return { four, numbered, ground, marks };
+      const outside = store ? [] : menus.flatMap(m => [...m.querySelectorAll('.choice-row')]).filter(visible)
+        .filter(e => { const r = e.getBoundingClientRect(); return r.bottom > innerHeight + 1 || r.top < -1; })
+        .map(e => `${(e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 40)} at ${Math.round(e.getBoundingClientRect().top)}`);
+      return { four, numbered, ground, marks, outside };
     });
     const moved = await this.steady();
+    await this.seen?.(at);
     const shown = { at, mode, moved, ...seen };
     this.pages.push(shown);
     return shown;

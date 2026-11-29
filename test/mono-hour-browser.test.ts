@@ -25,7 +25,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the painted page\'s first minutes, 
     browser = await MonoBrowser.launch();
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
-  for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+  // And a laptop's windows (the owner, 29 November, at 1366 by 650 and 1536 by 730: a conversation's rows had stood
+  // under the window's foot).
+  for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }, { width: 1366, height: 650 },
+    { width: 1536, height: 730 }]) {
     it(`holds the four, moves nothing at a hover, numbers no row and keeps the words on solid ground, at ${size.width} by ${size.height}`, async () => {
       const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?client=mono&opening' });
       const hour = new MonoHour(page);
@@ -39,6 +42,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the painted page\'s first minutes, 
       expect(pages.flatMap(p => p.moved.map(m => `${p.at}: ${m}`))).toEqual([]);
       expect(pages.flatMap(p => p.numbered.map(n => `${p.at}: ${n}`))).toEqual([]);
       expect(pages.flatMap(p => p.ground.map(g => `${p.at}: ${g}`))).toEqual([]);
+      expect(pages.flatMap(p => p.outside.map(o => `${p.at}: ${o}`))).toEqual([]);
       expect(pages.filter(p => p.marks > 0 && !MonoHour.placed.has(p.mode)).map(p => p.at)).toEqual([]);
       // The walk reached play, and a place at rest among it.
       expect(pages.filter(p => p.mode === 'explore').length).toBeGreaterThan(5);

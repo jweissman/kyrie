@@ -23,6 +23,10 @@
 //   words:     the words a first hour reads, and answer, the sentences a talk's answer tells on the mean: a
 //              warrior's first hour on the reference seed, followed by the page's leads (scripts/quality/words-read.ts;
 //              the owner, 29 November: "we are way too wordy"), each a count that may only fall
+//   screens:   what each screen of four first hours says at once (scripts/quality/screen-census.ts; the owner, 29
+//              November: "a screen shouldn't give you that much at once"): crowded, the screens past four lines or ten
+//              clauses; lines and clauses, the most on one; doubled, an aim narrated that the menu offers; updates, an
+//              engine update in the flow; unsensed and mixed, sentences of no sense and of more than one. Counts.
 //   breaches:  the continuity census's opportunity and undertaking breaches over its three walks
 //   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
 // Each is compared with scripts/quality/baseline.json, kept apart for CI and for a local machine (times differ): a
@@ -44,9 +48,11 @@ import { QualityBands } from './bands';
 import { type Reading, type Walked, WalkTimings } from './walk-timings';
 import { type Cased, CaseTimings } from './case-timings';
 import { WordsRead } from './words-read';
+import { ScreenCensus } from './screen-census';
 
-type Measure = 'slice' | Walked | Cased | Worded | 'breaches' | 'ci';
+type Measure = 'slice' | Walked | Cased | Worded | Screened | 'breaches' | 'ci';
 type Worded = 'words' | 'answer';
+type Screened = typeof ScreenCensus.measures[number];
 type Baseline = Record<'ci' | 'local', Partial<Record<Measure, number>>>;
 
 export class Quality {
@@ -56,6 +62,7 @@ export class Quality {
   static readonly walked: Walked[] = [...QualityBands.walked];
   static readonly cased: Cased[] = ['case', 'case80'];
   static readonly worded: Worded[] = ['words', 'answer'];
+  static readonly screened: Screened[] = [...ScreenCensus.measures];
   // What a run prints its readings after, for --from to find in its log.
   static readonly said = 'quality readings: ';
   static readonly labels: Record<Measure, string> = QualityBands.labels;
@@ -104,6 +111,10 @@ export class Quality {
     if (this.worded.some(m => this.want(only, m))) {
       const worded = await WordsRead.played();
       for (const m of this.worded.filter(w => this.want(only, w))) { read[m] = worded[m]; }
+    }
+    if (this.screened.some(m => this.want(only, m))) {
+      const screened = await ScreenCensus.played();
+      for (const m of this.screened.filter(w => this.want(only, w))) { read[m] = screened[m]; }
     }
     if (this.want(only, 'breaches')) { read.breaches = await this.breaches(); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
