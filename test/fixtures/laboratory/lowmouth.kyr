@@ -28,15 +28,15 @@ Module lab "The undercroft at Lowmouth" {
   Initially Set quantity(party, gold) to 6.
   Goal false.
   Topic low_innkeeper_matter with low_innkeeper "Ask {low_innkeeper} what the matter is in Lowmouth" when not toldMatter(low_innkeeper, actor) once {
-    Says "'Where do I start?' says {low_innkeeper}, leaning on the counter. 'Who owes the house, who lodges upstairs, and what is under the town that nobody goes near now. Ask me.'".
+    Says "'Who owes the house, who lodges upstairs, and what is under the town that nobody goes near,' says {low_innkeeper}. 'Ask me.'".
     On discuss { Assert toldMatter(low_innkeeper, actor). }
   }
   Topic low_merchant_matter with low_merchant "Ask {low_merchant} what the matter is in Lowmouth" when not toldMatter(low_merchant, actor) once {
-    Says "'Trade is poor,' says {low_merchant}. 'Folk would rather talk about the old places out in the country than buy. There is trouble under the town too, if you have the stomach for it.'".
+    Says "'Trade is poor,' says {low_merchant}. 'Folk talk of the old places out in the country, and of trouble under the town.'".
     On discuss { Assert toldMatter(low_merchant, actor). }
   }
   Topic low_priest_matter with low_priest "Ask {low_priest} what the matter is in Lowmouth" when not toldMatter(low_priest, actor) once {
-    Says "'The dead do not all lie quiet here,' says {low_priest}, 'and the living bring me their quarrels. Ask, and I will tell you what I can.'".
+    Says "'The dead do not all lie quiet here,' says {low_priest}, 'and the living bring me their quarrels.'".
     On discuss { Assert toldMatter(low_priest, actor). }
   }
   Relation low_u_paid(entity). Relation low_u_done(entity). Relation low_u_given(entity).

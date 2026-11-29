@@ -14,7 +14,7 @@
   "leg95": 117.5,
   "ci": 6.1,
   "wide": 0,
-  "words": 1786,
+  "words": 1763,
   "answer": 6.8
  },
  "local": {
@@ -38,7 +38,7 @@
   "plateau": 224.6,
   "ahead": 621,
   "aheadFirst": 917,
-  "words": 1786,
+  "words": 1763,
   "answer": 6.8
  }
 }
