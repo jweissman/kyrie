@@ -214,6 +214,14 @@ export class DangerSense {
     for (let trial = this.trials; first > 0 && (first < 0.9 || near) && trial < more; trial++) {
       played.push(this.trial(ours, foes, `${key}:${trial}`, place));
     }
+    // And one whose odds then sit within a tenth of the line between could be lost and likely won is played on to
+    // twice that, so that the word given is not the dice's: a lone thief who beats two rats nine times in ten had been
+    // told the fight could be lost from thirteen wins in eighteen (the combat study, 29 November).
+    const line = ours.length === 1 ? 0.75 : 0.6, between = more > this.trials * 2;
+    for (let trial = played.length; between && Math.abs(DangerSense.won(played) - line) < 0.1 && trial < more * 2;
+      trial++) {
+      played.push(this.trial(ours, foes, `${key}:${trial}`, place));
+    }
     // One every fight of which went the company's way is played on until it is sure, either way (FightOdds): an easy
     // win is what a fight is pressed through on, as one act (Foregone), and six of six is no proof of it (BP-01).
     while (first === 1 && !near && FightOdds.open(played.filter(t => t.won).length, played.length)) {
@@ -228,6 +236,9 @@ export class DangerSense {
       worst: Math.max(0, ...won.map(t => t.hurt)), harmed: won.some(t => t.harmed), mortal: played.some(t => t.lead),
       sure: FightOdds.easy(won.length, played.length),
       ...held ? { held } : {}, ...this.bite(played) };
+  }
+  private static won(played: readonly { won: boolean }[]): number {
+    return played.filter(t => t.won).length / (played.length || 1);
   }
   // How hurt the company could come out of a fight it wins: as it does one time in four, not on average (two great
   // rats were "no match" to a fresh warrior on their mean, and one bit him from fifteen to six: Mission 19's play).
