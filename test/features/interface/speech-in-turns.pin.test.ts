@@ -10,10 +10,11 @@ import type { Frame } from '../../../src/creation/protocol';
 // owner's play of 28 November: "This character Rudd tells you way too many sentences at once … direct speech needs
 // its own paragraph. Narration in conversation should only be about something interesting that the interlocutor is
 // doing"). Rudd, who buys what the old woods give, says seven sentences of the woods when asked of them, as the woods'
-// dealer does (data/generation/town/woods.kyrt). His turn is three sentences, said in its own paragraph; the rest is
-// the company's to ask for, in his talk and at the place alike (Ask Rudd to go on: the engine's question, every client
-// drawing it), three at a time, until he has said it all. A line that tells what he does and then what he says is
-// told as the two: the doing, then his words, a paragraph each.
+// dealer did (data/generation/town/woods.kyrt). His turn is three things said (OR-2500: a sentence, and each clause
+// joined into it; test/features/interface/speech-latch.pin holds the bound and its five lines, with Orym and Aster),
+// said in its own paragraph; the rest is the company's to ask for, in his talk and at the place alike (Ask Rudd to go
+// on: the engine's question, every client drawing it), three things at a time, until he has said it all. A line that
+// tells what he does and then what he says is told as the two: the doing, then his words, a paragraph each.
 const green = `
   Place green "the green" is room at 0, 0 outdoors.
   Company party "You" of 1 at green.
@@ -29,13 +30,14 @@ const framed = (t: Tiny) => MenuTree.framed({ title: '', screen: t.screen, entri
   chronicle: [], transcript: { steps: [] } } as unknown as Frame);
 const topic = (t: Tiny, name: string) => t.campaign.offered().find(o => o.id.startsWith(`t__${name}(`))!.id;
 describe('Interface › Speech said in turns', () => {
-  it('says three sentences of a long answer in the talk, and the rest as Rudd is asked to go on', async () => {
+  it('says three things of a long answer in the talk, and the rest as Rudd is asked to go on', async () => {
     const t = await Tiny.start(green, { horizon: [] });
     await t.perform('focus:talk:t__rudd');
     QuestionAsked.settle(t.session, framed(t));
     await t.perform(topic(t, 'rudd_woods'));
     const said = t.leaf.exchange!.lines.filter(l => l.kind === 'speech');
-    expect(said.map(l => SpeechTurns.spoken(l.text))).toEqual([3]);
+    expect(said.map(l => SpeechTurns.said(l.text))).toEqual([3]);
+    expect(said.map(l => SpeechTurns.spoken(l.text))).toEqual([2]);
     const asked = QuestionAsked.settle(t.session, framed(t)).talk!;
     expect(asked.rows[0]!.label).toBe('Ask Rudd to go on');
     expect(asked.lines.filter(l => l.kind === 'speech').map(l => l.text)).toEqual(said.map(l => l.text));
@@ -43,8 +45,8 @@ describe('Interface › Speech said in turns', () => {
     for (let i = 0; i < 4 && t.session.focus.owed; i++) {
       turns.push((await t.session.perform('focus:on')).response!);
     }
-    expect(turns.map(x => SpeechTurns.spoken(x))).toEqual([3, 1]);
-    expect(turns.at(-1)).toBe('‘The burners went, and didn’t burn in the woods again.’');
+    expect(turns.map(x => SpeechTurns.said(x))).toEqual([3, 3]);
+    expect(turns.at(-1)).toBe('‘Nobody goes there. The burners went, and didn’t burn in the woods again.’');
     // Each turn among the talk's lines, said back to his asking; and none left to ask for.
     const lines = t.session.conversation!.lines;
     expect(lines.filter(l => l.kind === 'you' && l.text === 'You ask Rudd to go on.').length).toBe(2);
@@ -60,7 +62,7 @@ describe('Interface › Speech said in turns', () => {
     expect(at).toBe(place.promoted);
     const shown = Terminal.foreground(t.session, t.glance, t.screen, { question }).first.map(c => c.name);
     expect(shown).toContain('Ask Rudd to go on');
-    expect(SpeechTurns.spoken((await t.session.perform('focus:on')).response!)).toBe(3);
+    expect(SpeechTurns.said((await t.session.perform('focus:on')).response!)).toBe(3);
   });
   it('tells what he does apart from what he says, a paragraph each', async () => {
     const t = await Tiny.start(green, { horizon: [] });

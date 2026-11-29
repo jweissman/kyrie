@@ -1,5 +1,6 @@
 import { Sentences } from './sentences';
 import { Typography } from './typography';
+import { SpeechMeasure } from './speech-measure';
 
 // A run of a line: what is said, between its marks, or the narration around it.
 interface Span { quoted: boolean; from: number; to: number }
@@ -10,29 +11,43 @@ export interface Owed { with: string; by: string; turns: string[]; said: string 
 // A speech line put in turns: the first, and the rest, if there is any.
 export interface Cut { said: string; rest?: string }
 
-// A speaker's turn is three sentences at most (the owner's play of 28 November, OR-2103: "Rudd tells you way too many
-// sentences at once"): the dealer of the old woods had said seven at once. What is left is the company's to ask for
-// ("Ask Rudd to go on": the question's row, SpeechOwed), and is said three sentences at a time again. Only what is
-// said is counted: the narration between the marks ("says Finnan, and looks at your boots") goes with the turn it
-// follows. One rule for every client, said by the engine (Narrator's exchange).
+// A speaker's turn says three things at most, and fills five lines of the talk page at most, whichever comes first
+// (OR-2500, the owner's play of 29 November: "Orym told me five different things"; SpeechMeasure says what a thing and
+// a line are). It began at three sentences (OR-2103, the owner's play of 28 November: "Rudd tells you way too many
+// sentences at once"): the dealer of the old woods had said seven at once, and three sentences still carried five
+// things. A turn is cut between sentences, never within one: its first sentence is always said, however much it
+// carries (the prose census's run-ons are the remedy for that one: scripts/speech-census.ts). What is left is the
+// company's to ask for ("Ask Rudd to go on": the question's row, SpeechOwed), and is said by the same bounds again.
+// Nothing said is lost. Only what is said is counted as things: the narration between the marks ("says Finnan, and
+// looks at your boots") goes with the turn it follows, and is counted among its lines. One rule for every client,
+// said by the engine (Narrator's exchange).
 // And direct speech is its own paragraph: a line that tells what the speaker does and then what they say ("Finnan looks
 // at your boots before your face. ‘You’re not from here.’") is told as the two, the doing and the words.
 export class SpeechTurns {
-  static readonly sentences = 3;
-  // The first turn of a line of speech, and what it leaves.
-  static cut(text: string, room = SpeechTurns.sentences): Cut {
+  static readonly things = SpeechMeasure.things;
+  // The first turn of a line of speech, and what it leaves. room: the things a turn may say.
+  static cut(text: string, room = SpeechTurns.things): Cut {
     const { line, src } = this.read(text), spans = this.spans(line);
     if (!spans.some(s => s.quoted)) { return this.plain(src, room); }
-    let left = room;
+    let said = 0;
     for (const s of spans.filter(x => x.quoted)) {
       const parts = Sentences.split(src.slice(s.from + 1, s.to).trim());
-      if (left === 0) { return this.parted(src, src.slice(0, s.from), src.slice(s.from)); }
-      if (parts.length <= left) { left -= parts.length; continue; }
-      const [open, close] = [src.charAt(s.from), src.charAt(s.to)];
-      return this.parted(src, `${src.slice(0, s.from)}${open}${parts.slice(0, left).join(' ')}${close}`,
-        `${open}${parts.slice(left).join(' ')}${src.slice(s.to)}`);
+      const open = src.charAt(s.from);
+      for (let k = 0; k < parts.length; k++) {
+        const things = SpeechMeasure.said(parts[k]!);
+        if (said && SpeechMeasure.over(said + things, this.upto(src, s, parts, k + 1), room)) {
+          return k === 0 ? this.parted(src, src.slice(0, s.from), src.slice(s.from))
+            : this.parted(src, this.upto(src, s, parts, k), `${open}${parts.slice(k).join(' ')}${src.slice(s.to)}`);
+        }
+        said += things;
+      }
     }
     return { said: text };
+  }
+  // A line up to the first k sentences of one of its speeches, as a turn ending there would be drawn.
+  private static upto(src: string, s: Span, parts: string[], k: number): string {
+    return k === parts.length ? src.slice(0, s.to + 1)
+      : `${src.slice(0, s.from)}${src.charAt(s.from)}${parts.slice(0, k).join(' ')}${src.charAt(s.to)}`;
   }
   // The line with its marks curled, by which its words are found and told: a line that came part curled (its first
   // sentences set already) is told curled throughout, as the page sets it.
@@ -41,7 +56,7 @@ export class SpeechTurns {
     return { line, src: line };
   }
   // Every turn of a line of speech, in order.
-  static turns(text: string, room = SpeechTurns.sentences): string[] {
+  static turns(text: string, room = SpeechTurns.things): string[] {
     const out: string[] = [];
     for (let rest: string | undefined = text; rest;) {
       const c = this.cut(rest, room);
@@ -92,11 +107,31 @@ export class SpeechTurns {
     }
     return maybe;
   }
-  // Words with no marks, cut at their sentences.
+  // Words with no marks, cut between their sentences by the same bounds.
   private static plain(line: string, room: number): Cut {
     const parts = Sentences.split(line);
-    return parts.length <= room ? { said: line }
-      : { said: parts.slice(0, room).join(' '), rest: parts.slice(room).join(' ') };
+    let said = 0;
+    for (let k = 0; k < parts.length; k++) {
+      const things = SpeechMeasure.said(parts[k]!);
+      if (said && SpeechMeasure.over(said + things, parts.slice(0, k + 1).join(' '), room)) {
+        return { said: parts.slice(0, k).join(' '), rest: parts.slice(k).join(' ') };
+      }
+      said += things;
+    }
+    return { said: line };
+  }
+  // How many things a line says (its quoted words), or, unmarked, its sentences say.
+  static said(text: string): number {
+    const line = Typography.curl(text), quoted = this.spans(line).filter(s => s.quoted);
+    const parts = quoted.length ? quoted.flatMap(s => Sentences.split(line.slice(s.from + 1, s.to).trim()))
+      : Sentences.split(line);
+    return parts.reduce((n, p) => n + SpeechMeasure.said(p), 0);
+  }
+  // Whether a turn is past the bounds: more than three things said, or more than five lines drawn up to its last
+  // words said (the narration after them goes with the turn, as it is cut).
+  static over(turn: string): boolean {
+    const line = Typography.curl(turn), last = this.spans(line).filter(s => s.quoted).at(-1);
+    return SpeechMeasure.over(this.said(turn), last ? line.slice(0, last.to + 1) : line);
   }
   private static parted(line: string, said: string, rest: string): Cut {
     const r = rest.trim();

@@ -1,31 +1,35 @@
 import { describe, expect, it } from 'bun:test';
-import { Glob } from 'bun';
-import { ClauseCensus } from '../../scripts/clause-census';
+import { SpeechCorpus } from '../../src/cli/speech-corpus';
+import { SpeechMeasure } from '../../src/presentation/speech-measure';
 import { SpeechTurns } from '../../src/presentation/speech-turns';
 import { Typography } from '../../src/presentation/typography';
 
-// A speaker's turn is three sentences at most (OR-2103, the owner's play of 28 November: Rudd, the old woods' dealer,
-// had said seven at once): SpeechTurns says a speech in turns, the rest asked for (SpeechOwed). Over what every first
-// hour meets (ClauseCensus's first hour: the origins, the town and its undertown, the region's places, the voice
-// tables), every speech said so comes in turns of three sentences or fewer, its words all said and none twice; and a
-// ratchet on how many are written past a turn, which may fall as they are edited and never rise.
-class FirstHourSpeech {
-  static all(): string[] {
-    const files = [...new Glob('data/**/*.{kyr,kyrt}').scanSync('.'),
-      ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')].filter(f => ClauseCensus.firstHour.test(f));
-    return files.flatMap(f => ClauseCensus.strings(f))
-      .filter(s => SpeechTurns.spans(Typography.curl(s)).some(x => x.quoted));
-  }
-  static bare(text: string): string {
-    return Typography.curl(text).replace(/[‘’“”'"]/g, '').replace(/\s+/g, ' ').trim();
-  }
-}
+// A speaker's turn says three things at most and fills five lines of the talk page on a phone at most, whichever comes
+// first (OR-2500, the owner's play of 29 November: "Orym told me five different things"; before it OR-2103, three
+// sentences, the owner's play of 28 November: Rudd, the old woods' dealer, had said seven at once): SpeechTurns says a
+// speech in turns by SpeechMeasure, the rest asked for (SpeechOwed). Over every speech line every first hour meets
+// (SpeechCorpus's first hour: the origins, the generation tables and templates, the voice tables), every turn is
+// within the bounds but one whose single sentence is past them (a turn is never cut within a sentence: the prose
+// census's run-ons are its remedy), its words all said and none twice; and a ratchet on how many lines are written
+// past a turn, which may fall as they are edited and never rise.
+const bare = (text: string) => Typography.curl(text).replace(/[‘’“”'"]/g, '').replace(/\s+/g, ' ').trim();
 describe('speech in turns', () => {
-  it('cuts a speech at its third sentence said, the narration between the words kept with its turn', () => {
+  it('counts a thing for each sentence and each clause joined into one, and a line for each forty characters', () => {
+    expect(SpeechMeasure.said('Go up by the field path.')).toBe(1);
+    expect(SpeechMeasure.said('Go up by the field path, and keep to the old ride.')).toBe(2);
+    expect(SpeechMeasure.said('Rain on the thatch; the price of skins.')).toBe(2);
+    expect(SpeechMeasure.said('Bring bread and salt and a coin.')).toBe(3);
+    expect(SpeechMeasure.said('Bread and salt.')).toBe(1);
+    expect(SpeechMeasure.drawn('x'.repeat(40))).toBe(1);
+    expect(SpeechMeasure.drawn(`${'word '.repeat(8)}word`)).toBe(2);
+  });
+  it('cuts a speech before its fourth thing said, the narration between the words kept with its turn', () => {
     const said = '‘Have you been into the old woods?’ says Rudd, and looks at your boots. ‘Go up by the field path. '
       + 'Bring back woundwort. Keep away from the holly. Nobody goes there.’';
     expect(SpeechTurns.turns(said)).toEqual(['‘Have you been into the old woods?’ says Rudd, and looks at your boots. '
       + '‘Go up by the field path. Bring back woundwort.’', '‘Keep away from the holly. Nobody goes there.’']);
+    expect(SpeechTurns.turns('‘Go up by the field path, and keep to the old ride. Bring back woundwort, and sell it.’'))
+      .toEqual(['‘Go up by the field path, and keep to the old ride.’', '‘Bring back woundwort, and sell it.’']);
     // An apostrophe is no closing mark, nor is a plural's where a stop closes the words later.
     expect(SpeechTurns.turns('‘The burners’ fire went out. They didn’t come back. A. B.’ says Tam.'))
       .toEqual(['‘The burners’ fire went out. They didn’t come back. A.’', '‘B.’ says Tam.']);
@@ -33,17 +37,22 @@ describe('speech in turns', () => {
       .toEqual({ doing: 'Rudd looks up.', words: '‘You’re not from here.’' });
     expect(SpeechTurns.apart('Aldith says, ‘Not here.’')).toBeUndefined();
   });
-  it('says every first-hour speech in turns of three sentences, every word of it once', () => {
-    const all = FirstHourSpeech.all();
-    expect(all.length).toBeGreaterThan(500);
-    const over = all.filter(s => SpeechTurns.turns(s).some(t => SpeechTurns.spoken(t) > SpeechTurns.sentences));
+  it('cuts a speech before its sixth line, however few things it has said', () => {
+    const long = 'The old ride runs on between the oaks for a mile or more past the stumps the burners left behind them '
+      + 'in the wet ground.';
+    const turns = SpeechTurns.turns(`‘${long} ${long}’`);
+    expect(turns.map(t => [SpeechTurns.said(t), SpeechMeasure.drawn(t)])).toEqual([[1, 4], [1, 4]]);
+    expect(SpeechMeasure.drawn(`‘${long} ${long}’`)).toBe(7);
+  });
+  it('says every first-hour speech in turns within the bounds, every word of it once', () => {
+    const all = SpeechCorpus.lines(true).map(l => l.text);
+    expect(all.length).toBeGreaterThan(900);
+    const over = all.filter(s => SpeechTurns.turns(s).some(t => SpeechTurns.over(t) && SpeechTurns.spoken(t) > 1));
     expect(over).toEqual([]);
-    const changed = all.filter(s => FirstHourSpeech.bare(SpeechTurns.turns(s).join(' ')) !== FirstHourSpeech.bare(s));
-    expect(changed).toEqual([]);
+    expect(all.filter(s => bare(SpeechTurns.turns(s).join(' ')) !== bare(s))).toEqual([]);
   });
   it('is written past a turn no more often than it was', () => {
-    const held = 274;
-    expect(FirstHourSpeech.all().filter(s => SpeechTurns.spoken(s) > SpeechTurns.sentences).length)
-      .toBeLessThanOrEqual(held);
+    const held = 401;
+    expect(SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length).toBeLessThanOrEqual(held);
   });
 });

@@ -47,6 +47,7 @@
    "character/peoples-told": "creation",
    "interface/talk-focus": "talk",
    "interface/speech-in-turns": "talk",
+   "interface/speech-latch": "talk",
    "interface/teaching-outcome": "atlas",
    "pleasure/a-letter-home": "scene",
    "pleasure/evening-at-the-inn": "scene",
