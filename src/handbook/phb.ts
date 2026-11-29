@@ -30,7 +30,9 @@ export class PlayersHandbook {
       { id: 'traits-character', title: 'Character', entries: PlayersHandbook.category('character') },
       { id: 'traits-sign', title: 'Gifts of the sky', entries: PlayersHandbook.category('sign') },
       { id: 'traits-calling', title: 'Calling', intro: ['What a calling brings at later levels (Kyr\'s own progression).'],
-        entries: PlayersHandbook.category('calling') }] };
+        entries: PlayersHandbook.category('calling') },
+      { id: 'traits-perk', title: 'Perks', intro: ['What sets a life apart, chosen as it begins: one of each of the '
+        + 'Atlas\'s five families.'], entries: PlayersHandbook.category('perk') }] };
   }
   static category(category: string): Entry[] {
     return Object.entries(Canon.traits).filter(([, t]) => t.category === category)

@@ -586,62 +586,56 @@ A calling is what a companion does in a fight and on the road: their hit die, th
 
 *Faithful · calling* · `class:warrior`
 
+- STR +2 · DEX +1 · CON +2 · INT −1 · WIS −1 · CHA 0
 - Hit die: d12
-- Qualities: +2 strength, +1 dexterity, +2 constitution, −1 intelligence, −1 wisdom
-- Weapons: all
-- Armour: all
-- Carries from the start: Torch, Ten-foot pole
+- Leans on: Strength and Constitution
+- Saves: Fortitude best, Will worst
+- Armour: Any; sets out in the best of ring mail, scale mail or chain mail
+- Weapons: Any; sets out with a longsword or battleaxe
+- Carries: Torch, ten-foot pole
+- Coin: None: a life's purse is the life's, not the calling's
 - Skills: Brawn, Intimidation
-- Specializations: Toughness, Bravery, Strong Willed
-- Later: 3: Dig In; 7: Rapid Strike; 9: Weapon master; 13: Veteran; 17: Unbroken
+- Can learn: Climbing, mending, woodcraft, digging, insight, persuasion
 
 Takes and deals the most harm and wears any armour. Brawn: lifts what has fallen and wrenches what is stuck.
 
-Begins knowing Defend.
+> A warrior fights for a living. Any farmhand can swing an axe; a warrior has been paid to swing it at folk who swung back, and has lived.
 
-Begins knowing Guard.
+> **Who becomes one.** Most are younger sons and daughters of farms with more children than land. They go to a lord's levy or a town's watch and learn the trade there. The ones who come home whole tend to keep at it, since little else pays as well for a strong back.
 
-Begins knowing Taunt.
+> **How they are seen.** Folk are glad of a warrior at the gate and uneasy with one at the table. A sworn warrior is trusted to stand where the danger comes; a hired one is trusted as far as the next purse. In a village the old soldier is sent for before the reeve when a brawl wants settling.
 
-Begins knowing Steel Yourself.
+> **Where they gather.** Warriors gather where wages are paid: a garrison's yard, or the inn at the head of a caravan road. Between seasons they drink together and compare scars. An old sergeant's word on a stranger counts for more there than any letter.
 
-Begins knowing Cleave.
-
-Begins knowing Prepare Charge.
-
-Begins knowing Charge.
-
-Begins knowing Set Spear.
-
-Begins knowing Second Wind.
-
-Begins knowing Sweeping Strike.
-
-> Warriors are skilled combatants, excelling in melee and ranged combat with a variety of weapons and armor.
-
-> Most warriors learned the trade in a lord's levy, a town's watch or a caravan's guard; some learned it alone, in a hard place. They are hired by the day or by the season. In a company, a warrior is the one the others stand behind.
+> **What they are paid.** A warrior is paid by the day on the road and by the season in a garrison, a few coin a week and board. A company that clears a barrow takes a share of what it carries out, and argues over the shares.
 
 ### Mage
 
 *Adapted · calling; casts with intelligence* · `class:mage`
 
+- STR −2 · DEX +1 · CON −1 · INT +3 · WIS +1 · CHA 0
 - Hit die: d4
-- Qualities: −2 strength, +1 dexterity, −1 constitution, +3 intelligence, +1 wisdom
-- Weapons: blade, staff, dart, sling (light)
-- Armour: cloth (light)
-- Carries from the start: Spellbook
+- Leans on: Intelligence
+- Saves: Will best, Fortitude worst
+- Armour: None, cloth only; sets out in clothing
+- Weapons: Blade, staff, dart, sling (light); sets out with a staff or dagger
+- Carries: Spellbook
+- Coin: None: a life's purse is the life's, not the calling's
+- Casts: by Intelligence, spells prepared from a book; a first-level slot more at 14
 - Skills: Lore
-- Specializations: Abjuration Specialist, Conjuration Specialist, Divination Specialist, Enchantment Specialist, Evocation Specialist, Illusion Specialist, Necromancy Specialist, Transmutation Specialist
+- Can learn: Reading the dead, insight, persuasion, deception
 
 Few hit points and no armour, but prepared spells that can turn a fight. Lore: reads old scripts and the workings of magic.
 
-Begins knowing Defend.
+> A mage works magic by learning it. Spells are copied out and fixed in the memory each morning, then cast by the reasoning mind. The art is old and narrow, and each school of it keeps its own books.
 
-Begins knowing Light.
+> **Who becomes one.** A mage is chosen young by a master who needs a copyist, or comes to the art late with a book bought out of a dead man's chest. The first years are ink and failure either way. Few have the patience, and fewer still have the eyes for it at forty.
 
-> Mages are masters of arcane magic, wielding powerful spells to manipulate the forces of the world.
+> **How they are seen.** Folk ask a mage for small things, a lost ring found or a fever named, and pay gladly. They fear the large ones. A mage is trusted with what is written and never with what is owed; in most towns a mage may not hold land.
 
-> A mage learns from a master, or from the books a master left, over years of copying, reading and failing. Most villages have none; a city has a few, each of a school. People ask them for small things, and fear them for large ones.
+> **Where they gather.** Mages keep to the cities, near the libraries and near each other's quarrels. A school is often one house and its apprentices. They meet over a manuscript worth arguing about, and between meetings they write each other long letters.
+
+> **What they are paid.** A mage is paid by the task, and paid well when the task is dangerous. A village will save for a year to have its well warded against fever. Most of what a mage earns goes on books and on the candles to read them by.
 
 *Adapted: Orsino chassis: hit die, attribute modifiers, gold, class abilities (with defend as the core ability and melee or ranged from the weapon), starting weapon and armour tables, proficiencies, specialization choices. Orsino gives a caster one pool of slots (mage 6 + level + twice the Intelligence modifier; cleric 4 + level + the Wisdom modifier; bard 3 + level + the Charisma modifier) that any spell up to level ceil(level / 2) spends. Kyr keeps old-school slots by spell level, prepared at rest, reaching the same spell levels as Orsino: a sixth-level spell at 11, a ninth at 17. Bards lag, as in Orsino's smaller pool, and reach seventh-level spells at 18.*
 
@@ -649,31 +643,28 @@ Begins knowing Light.
 
 *Adapted · calling* · `class:thief`
 
+- STR −1 · DEX +2 · CON +1 · INT +1 · WIS −1 · CHA +1
 - Hit die: d6
-- Qualities: −1 strength, +2 dexterity, +1 constitution, +1 intelligence, −1 wisdom, +1 charisma
-- Weapons: blade, bow, crossbow, dart, sling (light, medium)
-- Armour: leather (light)
-- Carries from the start: Thieves' tools
+- Leans on: Dexterity
+- Saves: Reflex best, Fortitude worst
+- Armour: Leather (light); sets out in the best of leather armor or studded leather armor
+- Weapons: Blade, bow, crossbow, dart, sling (light or medium); sets out with a dagger, dart or shortsword
+- Carries: Thieves' tools
+- Coin: None: a life's purse is the life's, not the calling's
 - Skills: Lockwork, Trapwork, Stealth, Deception
-- Later: 3: Hide; 7: Slippery; 11: Rapid Strike; 13: Killing eye; 17: Veteran
+- Can learn: Climbing, insight, persuasion, lore, tumbling
 
 Light armour and a quick blade. Picks locks, finds and pins traps, and slips past watchers unseen.
 
-Begins knowing Defend.
+> A thief lives by the quiet hand: the lock opened without its key, the room crossed without a sound. The name is older than the trade's honesty, and not every thief steals.
 
-Begins knowing Dodge.
+> **Who becomes one.** Thieves are made in cities, where a child with quick fingers is noticed early by the wrong people, or the right ones. They learn at an older thief's elbow. A locksmith's apprentice gone bad is the same thing with better tools.
 
-Begins knowing Poison Weapon.
+> **How they are seen.** Nobody admits to trusting a thief. Merchants hire them all the same, to test a strongroom or open a dead debtor's chest, and a reeve will pay one to read a forged seal. They are feared in the market and welcome in a barrow, where a trap found is a life kept.
 
-Begins knowing Smoke Screen.
+> **Where they gather.** Thieves meet in the back rooms of inns that ask no names, and in the guilds the cities pretend are not there. A guild keeps its streets and its rates. A thief who works outside them is soon found, and not by the watch.
 
-Begins knowing Backstab.
-
-Begins knowing Dirty Trick.
-
-> Thieves are stealthy and cunning, adept at sneaking, lockpicking, and dealing precise strikes.
-
-> A thief learns from another thief, in a city's alleys or a market's crowd: locks, pockets, how to walk unseen. Not every thief steals. The same hands open a sealed door for a reeve as for a burglar.
+> **What they are paid.** A thief is paid by the job, half before and half after, or by a share of what is carried out. An honest picklock takes a fee; a dishonest one takes a tenth of what the fee was for.
 
 *Adapted: Orsino chassis: hit die, attribute modifiers, gold, class abilities (with defend as the core ability and melee or ranged from the weapon), starting weapon and armour tables, proficiencies, specialization choices and spell slots. Kyr adds the trapwork, lockwork skill for its deterministic world actions; Orsino's Deactivate Device, which Kyr cannot play (its disabled status), is left out, trapwork doing what it does in the world (OR-256).*
 
@@ -681,17 +672,19 @@ Begins knowing Dirty Trick.
 
 *Adapted · calling; casts with wisdom* · `class:cleric`
 
+- STR +1 · DEX −1 · CON +1 · INT 0 · WIS +2 · CHA +1
 - Hit die: d8
-- Qualities: +1 strength, −1 dexterity, +1 constitution, +2 wisdom, +1 charisma
-- Weapons: flail, mace, light_warhammer, staff, club (light, medium, heavy)
-- Armour: cloth, leather, metal (light, medium)
-- Carries from the start: Holy symbol
+- Leans on: Wisdom
+- Saves: Fortitude best, Reflex worst
+- Armour: Cloth or leather or metal (light or medium); sets out in the best of studded leather armor, splint mail or chain mail
+- Weapons: Flail, mace, light warhammer, staff, club (light or medium or heavy); sets out with a light mace, light warhammer or staff
+- Carries: Holy symbol
+- Coin: None: a life's purse is the life's, not the calling's
+- Casts: by Wisdom, spells prepared from a book; a first-level slot more at 14
 - Skills: Mending, Rites of the dead, Insight
-- Specializations: Vitalist, Deathspeaker, Lightbringer, Shadowmancer, Oathkeeper, Wildcaller, Chaotician, Warbringer, Oceanist, Cherubist, Stormcaller, Veneficium
+- Can learn: Lore, persuasion, reading the dead, woodcraft
 
 Prayers of the god they are sworn to, as that god's domain is: some heal and protect, others curse, drain or call down the storm. Mends wounds outside a fight and knows the rites that put the dead to rest.
-
-Begins knowing Defend.
 
 > Clerics are divine spellcasters who draw power from their faith to heal allies and smite foes.
 
@@ -703,27 +696,19 @@ Begins knowing Defend.
 
 *Adapted · calling; casts with charisma* · `class:bard`
 
+- STR 0 · DEX +1 · CON 0 · INT +1 · WIS +1 · CHA +3
 - Hit die: d6
-- Qualities: +1 dexterity, +1 intelligence, +1 wisdom, +3 charisma
-- Weapons: blade, bow, crossbow, staff, light_mace (light)
-- Armour: leather, cloth (light)
-- Carries from the start: Musical instrument
+- Leans on: Charisma
+- Saves: Will best, Fortitude worst
+- Armour: Leather or cloth (light); sets out in the best of leather armor, clothing or studded leather armor
+- Weapons: Blade, bow, crossbow, staff, light mace (light); sets out with a dagger, shortsword or light mace
+- Carries: Musical instrument
+- Coin: None: a life's purse is the life's, not the calling's
+- Casts: by Charisma, spells prepared from a book; a first-level slot more at 14
 - Skills: Lore, Persuasion, Performance
-- Later: 9: Major Inspire
+- Can learn: Deception, insight, stealth, reading the dead, tumbling
 
 A few spells, a steady voice and lore: songs and histories that remember what others forget.
-
-Begins knowing Defend.
-
-Begins knowing Cure Light Wounds.
-
-Begins knowing Inspire.
-
-Begins knowing Charm Person.
-
-Begins knowing Taunt.
-
-Begins knowing Riposte.
 
 > Bards are charismatic performers who inspire allies and confound enemies through music and magic.
 
@@ -735,85 +720,83 @@ Begins knowing Riposte.
 
 *Faithful · calling* · `class:ranger`
 
+- STR +1 · DEX +2 · CON +1 · INT 0 · WIS +2 · CHA −1
 - Hit die: d10
-- Qualities: +1 strength, +2 dexterity, +1 constitution, +2 wisdom, −1 charisma
-- Weapons: blade, bow, crossbow, polearm (light, medium)
-- Armour: all
-- Carries from the start: Bedroll, Firewood, Flask
+- Leans on: Dexterity and Wisdom
+- Saves: Reflex best, Will worst
+- Armour: Any (light or medium); sets out in the best of leather armor, chain mail, studded leather armor or scale mail
+- Weapons: Blade, bow, crossbow, polearm (light or medium); sets out with a longsword, spear, javelin or shortbow
+- Carries: Bedroll, firewood, flask
+- Coin: None: a life's purse is the life's, not the calling's
 - Skills: Woodcraft
-- Later: 3: Hide; 7: Arrow Volley; 10: Weapon master; 13: Rapid Fire; 17: Veteran
+- Can learn: Wayfinding, stealth, climbing, mending, trapwork
 
 Bow and spear, and woodcraft: reads beasts and wild country, and knows the safe way past them.
 
-Begins knowing Defend.
+> A ranger knows the wild country well enough to live in it and to bring others through it. The craft is reading the ground and the weather, with a bow for whatever the safe way does not avoid.
 
-Begins knowing Call Animal Companion.
+> **Who becomes one.** Rangers come from the edges of the settled land, the children of foresters and of poachers. They learn from an older ranger a season at a time, until they can be left alone in the hills for a month.
 
-Begins knowing Set Spear.
+> **How they are seen.** Townsfolk find rangers rough, and are glad of them when the wolves come down. A ranger is trusted to know the way and not to say where it goes. Lords hire them to keep the marches, and suspect them of keeping the deer as well.
 
-Begins knowing Hunter's Mark.
+> **Where they gather.** Rangers do not gather much. They meet at the last inn before the wild country, or at the lodges the marches keep for them. A ranger knows a few others by name and leaves word for them where only a ranger would look.
 
-Begins knowing Ensnare.
-
-> Rangers are skilled hunters and trackers, proficient with bows and survival in the wilderness.
-
-> A ranger learns the wild from a forester, a hunter or a warden of the marches: tracks, weather, the ways through. They guide travellers, hunt for the table, and keep watch on the edges of the settled land.
+> **What they are paid.** A ranger is paid by the day to guide and by the carcass to hunt. A march-warden's ranger has a lord's wage and a cottage. The rest sell meat and furs in the autumn and guide whoever pays in the spring.
 
 ### Monk
 
 *Faithful · calling* · `class:monk`
 
+- STR +1 · DEX +2 · CON +1 · INT 0 · WIS +2 · CHA 0
 - Hit die: d8
-- Qualities: +1 strength, +2 dexterity, +1 constitution, +2 wisdom
-- Weapons: unarmed
-- Armour: cloth (light)
-- Carries from the start: Robe, Alms bowl, Needle and thread
+- Leans on: Dexterity and Wisdom
+- Saves: Reflex best, Will worst
+- Armour: None, cloth only; sets out in clothing
+- Weapons: Unarmed; sets out with a fist
+- Carries: Robe, alms bowl, needle and thread
+- Coin: None: a life's purse is the life's, not the calling's
 - Skills: Climbing, Mending, Insight, Tumbling
-- Specializations: Wisdom, Compassionate Heart, Disciplined Mind
-- Later: 3: Fleet; 7: Rapid Strike; 11: Diamond body; 13: Veteran; 17: Unbroken
+- Can learn: Stealth, lore, persuasion, woodcraft
 
 Unarmoured and quick. Climbs where others need a rope, and mends wounds.
 
-Begins knowing Defend.
+> A monk is trained to fight with empty hands and to keep the body as a discipline. The orders hold that a mind made still can take a blow and give one back without anger.
 
-Begins knowing Roundhouse Kick.
+> **Who becomes one.** Most monks were given to an order as children, by a family with a mouth too many. Others come to its gate grown, with nothing left for them elsewhere. The order keeps them for years before it lets them walk out again.
 
-Begins knowing Flurry of Blows.
+> **How they are seen.** Folk give a monk bread and a place by the fire, and expect a prayer for it. A monk is trusted with a sick child and with a message, for a monk is not thought to lie. Lords are warier, since an order answers to its abbot and not to the castle.
 
-Begins knowing Meditate.
+> **Where they gather.** Monks keep to the houses of their orders, high up or far out, and to the roads between them. A wandering monk sleeps in barns and wayside shrines, and knows which villages will feed a stranger.
 
-Begins knowing Dodge.
-
-Begins knowing Second Wind.
-
-> Monks are disciplined martial artists who harness their inner energy to perform extraordinary feats.
-
-> A monk is trained in a house of their order, by hard discipline, to fight with empty hands and to master the body. They leave the house to wander, to serve, or because they were sent.
+> **What they are paid.** A monk owns what they can carry and is paid in alms. What is given beyond a meal goes back to the order. Hired to guard a road, a monk takes their board and lets the master name the gift.
 
 ### Mystic
 
 *Kyr · calling* · `class:mystic`
 
+- STR −1 · DEX +1 · CON 0 · INT +3 · WIS +1 · CHA 0
 - Hit die: d6
-- Qualities: −1 strength, +1 dexterity, +3 intelligence, +1 wisdom
-- Weapons: club, staff, blade, spear, crossbow (light)
-- Armour: cloth (light)
-- Carries from the start: Candle, Chalk
+- Leans on: Intelligence
+- Saves: Will best, Fortitude worst
+- Armour: None, cloth only; sets out in clothing
+- Weapons: Club, staff, blade, spear, crossbow (light); sets out with a staff, dagger, club, spear or light crossbow
+- Carries: Candle, chalk
+- Coin: None: a life's purse is the life's, not the calling's
+- Powers: by Intelligence, a pool of points back with a long rest
 - Skills: Lore
-- Specializations: Seer, Telepath
-- Later: 2: A held mind; 5: Fleet; 9: Diamond body; 13: Slippery; 17: Veteran
+- Can learn: Insight, persuasion, wayfinding, astronomy
 
 A thrust of the will, and a few points of it a day; no armour, but a ward of its own. Reads what others feel, or sees a blow before it falls.
 
-Begins knowing Defend.
+> A mystic works the arts of the mind alone, and nothing of it is learned from a book. A mystic has been taught to turn the will outward, so that it strikes like a hand or reads what another feels under their words.
 
-Begins knowing Mind Thrust.
+> **Who becomes one.** Mystics are found, not made: a child who knows what the room is thinking and frightens the family. If the child is lucky, a mystic finds them and takes them away to be taught, one to one, through years of stillness. If not, the village decides the child is mad.
 
-Begins knowing Inertial Armour.
+> **How they are seen.** Folk are not sure what a mystic is, and dislike not knowing. They will pay one to say whether a man is lying, and afterwards avoid the one who said it. A priest calls the art a gift misused; a mage calls it no art at all.
 
-> Mystics are psions: their arts are of the mind alone, a thrust of the will that wounds, a feeling read under the words, a blow seen before it falls.
+> **Where they gather.** Mystics gather hardly anywhere. There are too few to make a house of, and they do not seek each other out. Two mystics in one town notice each other on the first day, and say nothing.
 
-> A mystic is taught by another, one to one, over years of stillness, in a hermitage or a back room or on the road. There are few of them, and they do not say much of what they do. People take them for diviners, or for mad, and are not wholly wrong either way.
+> **What they are paid.** A mystic is paid for the truth of things: whether a buyer means to pay, or a witness saw what he swears to. It is uncertain work and poorly paid. Most live by a plainer trade and keep the other to themselves.
 
 *Adapted: The 3.5 SRD's Psion (OR-2440), a proof slice of its first three levels in the game's 5e-shaped rules. A d6 hit die for the psion's d4, as the wizard's in 5e; Intelligence its key; power points 2, 6 and 11 at the first three levels with the Intelligence modifier added (the SRD's bonus points, simplified), all back on a long rest (camp_recovery), two on a night in the open, as a rough rest gives one slot; three powers known at first level, Mind Thrust and Inertial Armor and its discipline's own (the seer's Defensive Precognition, the telepath's Empathy), each spending its points as stated. The psion's weapons (club, dagger, crossbows, quarterstaff, shortspear) as the light of those kinds; no armour, and none hinders a power. Its saves are the game's by ability, as every calling's (none is proficient in a save), its Intelligence and Wisdom placed high, and at the second level a held mind (held_mind: better saves against magic and madness), the 5e psion's saves of the mind; Mind Thrust's DC is the SRD's 10 + the power's level + the Intelligence modifier. Past the third level it is not yet the SRD's: a level above keeps the third's points, and the calling traits it takes at the fifth, ninth, thirteenth and seventeenth (fleet, diamond_body, slippery, veteran: a mind a moment ahead, schooled against harm) stand for the psion's higher powers until they are built (OR-2445). Omitted: the other four disciplines, the psicrystal, powers known past the first level, and the world's people drawn to it (drawn: false).*
 
@@ -2650,6 +2633,54 @@ A telling blow on 18 or more.
 +2 to every save.
 
 > Mind and body schooled against harm: +2 to every save.
+
+### Perks
+
+What sets a life apart, chosen as it begins: one of each of the Atlas's five families.
+
+#### Far-seeing
+
+*Kyr · perk trait* · `trait:far_seeing`
+
++1 to will saves.
+
+Skilled in insight.
+
+> Reads what is meant behind what is said, and what is coming: Insight, and a steadier will.
+
+#### Keen-eyed
+
+*Kyr · perk trait* · `trait:keen_eyed`
+
+Skilled in lore.
+
+> Has read and remembers, and sees what is out of its place: Lore.
+
+#### Tactician
+
+*Kyr · perk trait* · `trait:tactician`
+
++2 initiative.
+
+> Sees the shape of a fight before it begins: +2 initiative.
+
+#### Haggler
+
+*Kyr · perk trait* · `trait:haggler`
+
+Skilled in persuasion.
+
+> Knows what things are worth and how to talk a price down: Persuasion.
+
+#### Mathematician
+
+*Kyr · perk trait* · `trait:mathematician`
+
+Intelligence +1.
+
+Skilled in lockwork and mathematics.
+
+> Thinks number and pattern through to proof: +1 intelligence, Lockwork and Mathematics. Mathematical checks succeed by proof; unseen properties and safe operation still require evidence.
 
 ## Company formations
 

@@ -1,4 +1,6 @@
 import type { Omissions, Source } from '../rules/catalog-schema';
+import type { Figure } from '../creation/protocol';
+import type { CallingLevel, CallingWay } from './calling-page';
 
 // The three references are views of the game's own definitions. Every entry carries a status that says how far the
 // game can actually play it:
@@ -36,6 +38,8 @@ export interface Entry {
   painting?: string;
   // The entry each of its rules tells of (a creature's: its abilities' and traits'), where each is one of its own.
   rulesOf?: string[];
+  // A calling's levels as its page sets them out, its ways, and its figure (CallingPage, FigureMark: OR-2512, OR-2513).
+  levels?: CallingLevel[]; ways?: CallingWay[]; figure?: Figure;
 }
 // A table may stand for entries too many and too alike to read one by one: ids and statuses then run with its rows.
 export interface Table { head: string[]; rows: string[][]; ids?: string[]; statuses?: Status[] }

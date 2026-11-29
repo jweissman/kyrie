@@ -3,7 +3,7 @@ import { CreationDefaults } from './creation-defaults';
 import { BackgroundCatalog } from '../rules/background-catalog';
 import { CreationRules } from './creation-rules';
 import { Words } from '../presentation/words';
-import type { Catalog, Figure, Member, Setting } from './protocol';
+import type { Catalog, CatalogEntry, Figure, Member, Setting } from './protocol';
 import type { PageHints } from './opening-pages';
 import { CreationPerks } from './creation-perks';
 import { CreationSpells, type SpellStepId } from './creation-spells';
@@ -34,10 +34,13 @@ export interface CreationCard {
 // gives: what it gives in play besides, as facts read from the rules (a people's callings, the ways shut to it), set
 // with play and the groups before the reference's other facts (OR-1973: a people's card had put its life and numbers
 // where what it gives had stood).
-// scores: the six qualities and what it adds to each, for a stat block's row (a people's).
+// scores: the six qualities and what it adds to each, for a stat block's row (a people's, a calling's).
+// statbox, levels and ways: a calling's page, a page deep (CallingPage, OR-2513): its statbox's lines under the six,
+// its levels from the first, and its ways, the small traits chosen at the making.
 export interface CreationEntry {
   facts: [string, string][]; rules: string[]; play?: string; text?: { heading?: string; text: string }[]; book?: string;
   gives?: [string, string][]; scores?: [string, number][];
+  statbox?: [string, string][]; levels?: NonNullable<CatalogEntry['levels']>; ways?: NonNullable<CatalogEntry['ways']>;
   groups?: { heading: string; rows: { id: string; name: string; line: string; emblem?: string }[] }[]; after?: string;
 }
 // How a step is best drawn, a hint every client may take or leave (the owner, 17 November: the engine says the

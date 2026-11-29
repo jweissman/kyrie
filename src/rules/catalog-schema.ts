@@ -221,6 +221,9 @@ export interface Proficiencies { all?: true; kinds?: string[]; weights?: string[
 export interface CharacterClass {
   // What the calling is in the world: who learns it where, and what folk make of it (the encyclopedia's, OR-83).
   life?: string;
+  // Its page in the encyclopedia (OR-2513): what it is, defined; who becomes one; how folk see them, what they are
+  // trusted and feared for; where they gather; and what they are paid. Each a short paragraph in the setting's voice.
+  defined?: string; becomes?: string; regard?: string; gather?: string; paid?: string;
   name: string; description: string; hitDie: number; attributes: Partial<Record<Attribute, number>>; gold: number;
   abilities: string[]; playable?: boolean; adventuring?: false; skills?: string[];
   // The skills the calling can take up with a level's development, beyond those it starts with: what a warrior or

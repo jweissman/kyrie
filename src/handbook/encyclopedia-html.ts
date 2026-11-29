@@ -7,6 +7,8 @@ import { Signs } from '../presentation/signs';
 import { Emblems } from '../presentation/emblems';
 import { SpellSchools } from '../presentation/spell-schools';
 import { StatBlock } from './stat-block';
+import { CallingPage } from './calling-page';
+import { FigureMark } from '../presentation/figure-mark';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
@@ -39,23 +41,40 @@ export class EncyclopediaHtml {
       + `<div class="leaf"><div class="folio">${body}</div></div>`
       + `<script>${EncyclopediaHtml.script}</script></body></html>\n`;
   }
-  // The title page: what the book is, its chapters, and a search over everything in it.
+  // The four chapters the book opens on, by their cards (the owner, 29 November: "a nice entrypoint into it which
+  // gives you clear entrypoints. Four big cards: wonders, ancestries, classes, perks"; OR-2514).
+  static readonly four = ['wonders', 'peoples', 'callings', 'perks'];
+  // The title page: what the book is, its four big cards, a search over everything in it, and the rest of its
+  // chapters, ruled under them. The callings' card shows their figures (FigureMark, at its icon size).
   landing(): string {
     const index = [...this.where].map(([id, w]) => [w.title, w.kind ?? '', `${w.chapter}.html#${HandbookHtml.anchor(id)}`]);
-    const cards = this.book.chapters.map(c => {
-      const n = EncyclopediaHtml.count(c.sections);
-      return `<a class="card" href="${c.id}.html"><h2>${EncyclopediaHtml.esc(c.title)}</h2>`
-        + `${c.lede.map(p => `<p>${EncyclopediaHtml.esc(p)}</p>`).join('')}<span class="n">${n} entries</span></a>`;
-    }).join('');
+    const four = EncyclopediaHtml.four.flatMap(id => this.book.chapters.filter(c => c.id === id))
+      .map(c => this.card(c, true));
+    const cards = this.book.chapters.filter(c => !EncyclopediaHtml.four.includes(c.id)).map(c => this.card(c, false))
+      .join('');
     const body = '<main class="landing"><p class="over">A reference for travellers</p>'
-      + `<h1>${EncyclopediaHtml.title}</h1><p class="lede">Imbar is old, and full of people who were there before you: `
+      + `<h1>${EncyclopediaHtml.title}</h1><nav class="four" aria-label="Where to begin">${four.join('')}</nav>`
+      + '<p class="lede">Imbar is old, and full of people who were there before you: '
       + 'farmers and clerks, priests and thieves, the folk of the hills and the things under them. This book tells what '
       + 'is known of its peoples and callings, its magic, its creatures and the countries spoken of at its inns. What '
       + 'your own protagonist knows is in their notes; this is what anyone might read.</p>'
       + '<input type="search" id="find-all" placeholder="Look something up" aria-label="Look something up">'
-      + `<ol id="found" hidden></ol><div class="cards">${cards}</div>`
+      + `<ol id="found" hidden></ol><p class="over rest">The rest of the book</p><div class="cards">${cards}</div>`
       + `<script type="application/json" id="index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script></main>`;
     return this.page(EncyclopediaHtml.title, body);
+  }
+  // A chapter's card: its title, its lede and how many entries it has; big, one of the four.
+  private card(c: Chapter, big: boolean): string {
+    return `<a class="card${big ? ' big' : ''}" href="${c.id}.html" data-chapter="${c.id}"><h2>${
+      EncyclopediaHtml.esc(c.title)}</h2>${big && c.id === 'callings' ? this.figures(c) : ''}${
+      c.lede.map(p => `<p>${EncyclopediaHtml.esc(p)}</p>`).join('')}<span class="n">${
+      EncyclopediaHtml.count(c.sections)} entries</span></a>`;
+  }
+  // The callings' figures in a row, each the design system's at its icon size, in the paper's ink.
+  private figures(c: Chapter): string {
+    const entries = c.sections.flatMap(s => s.entries ?? []).filter(e => e.figure);
+    return `<span class="figures" aria-hidden="true">${entries.map(e => FigureMark.svg(e.figure!,
+      { size: 'icon', root: '../', apart: 'card' })).join('')}</span>`;
   }
   chapter(c: Chapter): string {
     const contents = c.sections.map(s => `<li><a href="#${HandbookHtml.anchor(s.id)}">${EncyclopediaHtml.esc(s.title)}</a>`
@@ -72,7 +91,8 @@ export class EncyclopediaHtml {
     const h = `h${Math.min(depth, 4)}`;
     return `<section id="${HandbookHtml.anchor(s.id)}" class="sec"><${h}>${EncyclopediaHtml.esc(s.title)}</${h}>`
       + (s.intro ?? []).map(p => `<p class="intro">${EncyclopediaHtml.esc(p)}</p>`).join('')
-      + (s.table ? this.table(s.table) : '') + (s.entries?.length ? `<div class="entries">${
+      + (s.table ? this.table(s.table) : '') + (s.entries?.length ? `<div class="entries${
+        s.entries.some(e => e.levels) ? ' pages' : ''}">${
         s.entries.map(e => this.entry(e)).join('')}</div>` : '')
       + (s.sections ?? []).map(x => this.section(x, depth + 1)).join('') + '</section>';
   }
@@ -92,6 +112,9 @@ export class EncyclopediaHtml {
   }
   private entry(e: Entry): string {
     const see = [...new Set(e.refs ?? [])].filter(id => id !== e.id).map(id => this.link(id)).filter(Boolean);
+    const also = see.length ? `<p class="see"><span class="label">See also</span> ${see.join(', ')}</p>` : '';
+    // A calling's, a page deep (OR-2513).
+    if (e.levels) { return CallingPage.html(e, EncyclopediaHtml.esc, also, HandbookHtml.anchor(e.id)); }
     return `<article class="item entry" id="${HandbookHtml.anchor(e.id)}"><h3>${EncyclopediaHtml.emblem(e.id)}${
       EncyclopediaHtml.esc(e.title)}</h3>`
       // A creature by its painting, as play shows it (the owner, 6 November: the bestiary and the menagerie).
@@ -105,7 +128,7 @@ export class EncyclopediaHtml {
         EncyclopediaHtml.esc(k)}</dt><dd>${EncyclopediaHtml.esc(v)}</dd>`).join('')}</dl>` : ''))
       + (e.rules?.length ? `<div class="rules"><p class="label">In play</p>${e.rules.map(r => `<p>${
         EncyclopediaHtml.esc(r)}</p>`).join('')}</div>` : '')
-      + (see.length ? `<p class="see"><span class="label">See also</span> ${see.join(', ')}</p>` : '') + '</article>';
+      + also + '</article>';
   }
   private static count(ss: Section[]): number {
     return ss.reduce((n, s) => n + (s.entries?.length ?? 0) + (s.table?.rows.length ?? 0)
@@ -149,6 +172,16 @@ input[type=search]::placeholder { color: var(--dim); } input[type=search]:focus-
 .card h2 { font: 300 24px/1.2 var(--do); margin: 0 0 6px; color: var(--ink); border: 0; padding: 0; }
 .card p { margin: 0 0 8px; color: var(--dim); font-size: 16px; }
 .card .n { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+/* The four the book opens on: big cards, two to a line, one on a phone; ruled in ink on the paper, never a hue. */
+.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 30px 0 8px; }
+.card.big { display: flex; flex-direction: column; gap: 4px; min-height: 168px; padding: 22px 24px 18px;
+  border: 1px solid var(--rule); border-radius: 2px; background: rgba(42, 33, 25, .035); }
+.card.big h2 { font-size: 30px; } .card.big p { flex: 1 1 auto; }
+.card.big:hover { background: rgba(42, 33, 25, .07); }
+.card.big .figures { display: flex; gap: 10px; margin: 4px 0 8px; color: var(--ink); }
+.rest { margin: 34px 0 0; }
+@media (max-width: 640px) { .four { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .card.big { min-height: 0; padding: 14px 18px 12px; } .card.big p { display: none; } }
 .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
 .toc { position: sticky; top: 0; align-self: start; max-height: 76vh; overflow: auto; padding: 4px 0;
   font: 400 14.5px/1.55 var(--do); } .toc ol { list-style: none; padding-left: 0; margin: 0; } .toc ol ol { padding-left: 14px; }
@@ -174,6 +207,7 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.
 .emblem { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--sepia); stroke-width: 1.4; stroke-linecap: round;
   stroke-linejoin: round; }
 ${StatBlock.css('var(--ink)')}
+${CallingPage.css}
 .entry .text { font-style: italic; margin: 8px 0; } .entry .text.part { font-style: normal; }
 /* A part's head run in to its paragraph, as an encyclopedia sets it (OR-1801). */
 .entry .run-in { font: 600 .74em/1 var(--do); letter-spacing: .12em; text-transform: uppercase; }

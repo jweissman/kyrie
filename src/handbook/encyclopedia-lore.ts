@@ -6,6 +6,8 @@ import making from '../../data/rules/making.kyr' with { type: 'text' };
 import { ModuleParser } from '../lang/module-parser';
 import type { VocabularyContext } from '../lang';
 import type { CanonItemReader } from './catalog';
+import wonders from '../../data/catalog/items/wonders.json';
+import { CompanyChapters } from './phb-company';
 
 interface Art { epithet: string; plans: string[]; craft: string; belief: string; fates: string[]; said?: string[] }
 interface Successor { id: string; were: string; made: string }
@@ -39,6 +41,17 @@ export class EncyclopediaLore {
     { id: 'domains-all', title: 'The domains', entries: Object.entries(domains).map(([id, x]) => ({
       id: `domain:${id}`, title: x.name, status: 'kyr' as const, kind: x.alignment,
       text: [`Prayed to through ${this.list(deities.filter(d => d.domains.includes(id)).map(d => d.name))}.`] })) }];
+  }
+  // The wonders of Imbar (data/catalog/items/wonders.json: rings, amulets, cloaks, staves and blades of power, and the
+  // wands, scrolls and deck that are used up), each as the reference has a thing carried: what it does while worn or
+  // wielded, and when used (OR-2514: the encyclopedia's first card).
+  static wonders(items: CanonItemReader): Section[] {
+    const all = Object.keys(wonders.items).flatMap(id => {
+      const i = items.definition(id);
+      return i ? [CompanyChapters.item(id, i)] : [];
+    }).sort((a, b) => a.title.localeCompare(b.title));
+    return [{ id: 'wonders-kept', title: 'Worn and wielded', entries: all.filter(e => e.kind !== 'consumable') },
+      { id: 'wonders-spent', title: 'Used up', entries: all.filter(e => e.kind === 'consumable') }];
   }
   // What can be made of what is carried, read from the making rules as Kyr parses them (data/rules/making.kyr): each
   // way of making, what it takes and makes, and whether it is a mender's remedy, which can spoil.

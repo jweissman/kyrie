@@ -56,30 +56,31 @@ export class CreationEntries {
         ...traits.length ? { groups: [{ heading: 'Born with', rows: traits.map(t => CreationEntries.trait(t)) }] } : {} };
     });
   }
-  // A calling: its hit die, its armour where it is any or none (else among the facts), and how it casts; its
-  // qualities, weapons, skills and gear; what it knows from the start, each by what it does (Defend, every calling's,
-  // said once under them); and what it learns later. Not the reference's gold, which no life is given: a bard's "Gold
-  // 25" was set out with as 13 coin, the life's own and the trade's (OR-257).
+  // A calling: its hit die, its armour where it is any or none, and how it casts; its qualities, armour, weapons,
+  // skills and gear, read from its statbox; what it knows from the start, each by what it does (Defend, every
+  // calling's, said once under them); and what it learns later. Not the reference's gold, which no life is given: a
+  // bard's "Gold 25" was set out with as 13 coin, the life's own and the trade's (OR-257). With its page in the book
+  // (OR-2513): its six, its statbox's lines, its levels and its ways, and its words under their heads.
   static calling(c: Calling): CreationEntry | undefined {
     return CreationEntries.once(`class:${c.id}`, () => {
       const found = c.entry, k = Canon.classes[c.id];
       if (!found || !k) { return undefined; }
       const knows = k.abilities.map(a => Canon.resolve('abilities', a)).filter(a => a !== 'defend');
-      const later = CreationEntries.fact(found, 'Later')[0]?.[1].split('; ').flatMap(part => {
-        const [, level = '', names = ''] = /^(\d+): (.*)$/.exec(part) ?? [];
-        return names.split(', ').map(name => `${name} (${level})`);
-      }) ?? [];
+      // What its later levels bring in kind, as its page sets them out (the reference's, OR-2513).
+      const later = (found.levels ?? []).slice(1).flatMap(l => l.gains.map(g => `${g} (${l.level})`));
       const plain = c.armour === 'clothing' ? 'no armour' : c.armour === 'any armour' ? c.armour : undefined;
+      const box = CreationEntries.fact.bind(null, { ...found, facts: found.statbox ?? found.facts });
       return { play: [`d${c.hitDie} hit die`, ...plain ? [plain] : [], ...c.casts ? [`casts by ${Words.upper(c.casts)}`] : []]
         .join(' · '),
-        facts: [['Qualities', CreationEntries.stats(c.qualities)], ...plain ? [] : CreationEntries.fact(found, 'Armour'),
-          ...CreationEntries.fact(found, 'Weapons').map(([x, v]): [string, string] => [x, v === 'all' ? 'any' : v.replaceAll('_', ' ')]),
-          ...CreationEntries.fact(found, 'Skills'),
-          ...CreationEntries.fact(found, 'Carries from the start').map(([, v]): [string, string] => ['Carries', v])],
+        facts: [['Qualities', CreationEntries.stats(c.qualities)], ...plain ? [] : box('Armour'), ...box('Weapons'),
+          ...box('Skills'), ...box('Carries')],
         rules: [], ...knows.length ? { groups: [{ heading: 'Begins knowing', rows: knows.map(a => CreationEntries.ability(a)) }] }
           : {},
         after: [k.abilities.includes('defend') ? 'And Defend, as every calling.' : '', CreationEntries.given(k),
-          later.length ? `Later, by level: ${Words.listed(later)}.` : ''].filter(Boolean).join(' ') };
+          later.length ? `Later, by level: ${Words.listed(later)}.` : ''].filter(Boolean).join(' '),
+        ...found.book ? { book: found.book } : {}, ...found.text?.length ? { text: found.text } : {},
+        ...found.statbox ? { scores: CreationEntries.scores(c.qualities), statbox: found.statbox,
+          levels: found.levels ?? [], ways: found.ways ?? [] } : {} };
     });
   }
   // Where a calling's first spells come from a way chosen next (a god's domain, a mage's art), so it is said: the

@@ -377,6 +377,26 @@
 .creation-book .book-gives .book-group ul { margin: 0; padding: 0; list-style: none; font: 400 14.5px/1.45 var(--told); color: var(--ink); }
 .creation-book .book-gives .book-group li { margin: 0 0 3px; }
 .creation-book .book-gives .book-given { margin: 8px 0 0; padding: 6px 0 0; }
+/* A calling's page (CreationCards.Statbox, OR-2513): its figure by its name, at the design system's icon size; its six,
+   then its statbox's lines, then its levels, ruled as a reference's table is; after its account, its ways. */
+.creation-book .book-title { display: flex; align-items: center; gap: 12px; }
+.creation-book .book-figure { color: var(--ink); }
+.creation-book .book-statbox .book-lines { margin: 4px 0 10px; padding-top: 8px; border-top: 1px solid var(--hair); }
+.creation-book .book-statbox .book-lines > div { grid-template-columns: 6.5em 1fr; }
+.creation-book .book-levels { width: 100%; border-collapse: collapse; font: 400 14px/1.4 var(--told); color: var(--ink); }
+.creation-book .book-levels th { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--hair); text-align: left;
+  font: 600 10.5px/1.4 var(--do); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.creation-book .book-levels td { padding: 5px 8px 5px 0; vertical-align: top; border-bottom: 1px solid var(--hair); }
+.creation-book .book-levels td:first-child { width: 2.8em; font-variant-numeric: tabular-nums; }
+.creation-book .book-ways { margin: 14px 0 4px; padding-top: 8px; border-top: 1px solid var(--hair); }
+.creation-book .book-ways > h3 { margin: 0 0 6px; font: 600 11px/1.4 var(--do); letter-spacing: .16em;
+  text-transform: uppercase; color: var(--ink); }
+.creation-book .book-ways ul { margin: 0; padding: 0; list-style: none; font: 400 14.5px/1.45 var(--told); color: var(--ink); }
+.creation-book .book-ways li { margin: 0 0 4px; }
+@media (max-width: 599px) {
+  .creation-book .book-statbox .book-lines > div { grid-template-columns: 5.4em 1fr; gap: 8px; }
+  .creation-book .book-statbox .book-lines dt { font-size: 10.5px; letter-spacing: .06em; }
+}
 .creation-book .book-body[data-went] { animation: leaf-on 220ms var(--ease) both; }
 .creation-book .book-body[data-went="back"] { animation-name: leaf-back; }
 @keyframes leaf-on { from { transform: translateX(18px); opacity: .3; } }
