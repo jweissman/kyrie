@@ -110,12 +110,19 @@ Feature: Authoring forms and their lint
       hazard's effect and the other slots are matched later by KyrEffect, unchecked by World's compiler, though World
       now stands on Effect (OR-2156's interoperation, split from its layering) | OR-2156, 28 November
       (doc/design/direction-2026-11-28-two-kyrs.md, first steps 2)
-    Status: open (29 Nov)
     How: acceptance: World's act slots (an item's using, an On body, a rule's consequence, a hazard's effect) parse
       KyrEffect's production in place, in one pass, its verbs and targets resolved against the one symbol table; lint
       fails an effect string in a .kyr; the catalogs stay strings compiled at ingest by the same production; every
       module and catalog makes what it made before (test/kyr-corpus-digest)
     When: M22-beta, Instruments
+    Status: closed (29 Nov, lang-3f-1129): a hazard's `means { … }` and a kind's `using { … }` read KyrEffect's own
+      Program in place as the module is read, its verbs among the module's, refused at its line; `bin/kyrie
+      lint` refuses an effect written as a string in a .kyr; the corpus's 177 (176 hazards, the adit's bread and cheese)
+      in 100 files written in place, all 865 modules making the same with source positions set aside; the .kyrt
+      templates, a generator's text and the catalogs stay strings
+    Spec: test/small/effect-in-place.test.ts
+    In: Effect Kyr in a hazard's means and an item's use
+    Test: makes what the string made
 
   @OR-2351 @P2 @requirement
   Scenario: Learning and promising are not checked against what they write
