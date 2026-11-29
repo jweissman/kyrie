@@ -303,7 +303,7 @@ Jack of All Trades: +1 to searching.
 
 > **A life begun as one.** Strong and hardy, a lizardfolk is at home in the water. Its own tongue is Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter.
 
-*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
 
 ### Catfolk
 
@@ -493,7 +493,7 @@ Enduring: +2 hit points each level.
 
 > **How they live.** Ogres are lazier than goblins and keep no craft. Their days are idle until hunger moves them, and they will fight for any reason or none. They fear only adventurers, and a wrong done to one is paid back swiftly. Their hands are too large for art or music, but they talk without end, of food and of stories; their humour is bawdy, their boasts long, their tales crude. An ogre mage is another creature: a master of wit and high culture, at home in most societies, and with polymorph able to pass among humans unnoticed. Every people keeps clear of an ogre, and pays for it later if it does not. Its stories are worth hearing, from a distance.
 
-*Adapted: The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+*Adapted: Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
 ### Merfolk
 
@@ -598,7 +598,7 @@ Enduring: +2 hit points each level.
 
 > **How they live.** Trolls are hunger given a body. A troll lives alone or with one mate under a bridge, in a fen or in the cold woods. It claims a crossing as its own and takes its toll in meat. Trolls heal from almost any wound but fire and acid, and they know it. They are not clever, but they are patient and they keep grudges: a troll will wait at a ford all winter for the one who cheated it. They fear fire above everything and hate the smell of smoke. In frost they are at their strongest, for a frozen river is a troll's road. Old trolls grow stony and slow, and the hill folk say some of them become hills. Travellers pay the toll or go a long way round.
 
-*Adapted: The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
+*Adapted: Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md).*
 
 ## Callings
 
@@ -8306,7 +8306,7 @@ Everyone but you where it bursts, friend or foe is entangled for 10 turns at the
 
 *Adapted · level 2 divine spell, transmutation, nature domain* · `ability:barkskin`
 
-One ally gains barkskin by min(3, floor(max(0, castingLevel - 3) / 3)) for 100 turns at the first casting level, 1000 turns at the tenth. Barkskin: 2 harder to hit. A divine spell of the second level. Takes a second-level slot.
+One ally gains barkskin by min(3, floor(max(0, castingLevel - 3) / 3)) for 100 turns at the first casting level, 1000 turns at the tenth. Barkskin: skin hardened like bark. A divine spell of the second level. Takes a second-level slot.
 
 > The skin of the one you touch, yourself or a companion, thickens and toughens like bark: two harder to hit, and a point more for every three levels you have past the third, to five, for ten minutes for every level you have.
 
@@ -10441,11 +10441,9 @@ Cannot act.
 
 *Adapted · lasts the fight at most* · `condition:barkskin`
 
-2 harder to hit.
-
 > Skin hardened like bark.
 
-*Adapted: Orsino's barkskin, two harder to hit (the SRD's natural armour +2, added to worn armour), and a point more for each it was laid with (perAmount: the SRD's Barkskin grows a point each three casting levels past the third, to +5 at the twelfth; srd-proving-cases.md case 59). A consumable that lays it lays the two alone.*
+*Adapted: Orsino's barkskin, two harder to hit (the SRD's enhancement of natural armour +2, added to worn armour; on a body with a hide of its own, the better of the two counts, never both: Fighting.armorClass), and a point more for each it was laid with (perAmount: the SRD's Barkskin grows a point each three casting levels past the third, to +5 at the twelfth; srd-proving-cases.md case 59). A consumable that lays it lays the two alone.*
 
 ### Battlecry
 

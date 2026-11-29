@@ -24,6 +24,8 @@ export interface BodyStatistics {
 }
 export interface Equipment {
   modifiers: Modifiers; hooks: Hooks; weapon: WeaponProfile; armorAc: number;
+  // Its body's natural armour, its hide, beside what it wears (see Statistics.hide).
+  hide?: number;
   // Resolved by the campaign's catalog; null explicitly means no species body.
   body: BodyStatistics | null;
   // A kind's natural attacks in a round, each its own weapon (a dragon's claw, claw and bite; see Species).
@@ -248,6 +250,8 @@ export class CatalogContext {
     return stock;
   }
   // How many things a slot holds at once: a ring to each hand, one of anything else (the item audit's G10).
+  // A body's hide: its kind's (a unicorn's), else its people's (a lizardfolk's scales).
+  static hide(raceId: string, natural?: Statistics): number { return natural?.hide ?? CanonRuntime.hide(raceId) ?? 0; }
   // The weapon a wielder of a people fights with, of its own size (see CanonRuntime.wielded).
   static wielded(raceId: string | undefined, kind: string): string { return CanonRuntime.wielded(raceId, kind); }
   // What a dealer in rare things buys: a wonder, or a thing of a rare make (dagger/ironglass).
@@ -306,6 +310,7 @@ export class CatalogContext {
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,
+      ...CatalogContext.hide(creature.raceId, natural) ? { hide: CatalogContext.hide(creature.raceId, natural) } : {},
       body: species ? this.bodyStats(species) : null,
       ...routine ? { routine } : {} };
   }

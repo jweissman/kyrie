@@ -60,7 +60,8 @@ export class Effects {
   static combatant(fighter: Fighter): Combatant {
     const scores = Effects.scores(fighter), fixedToHit = FixedStatBlock.toHit(fighter);
     return { level: fighter.level, strength: scores.strength, dexterity: scores.dexterity,
-      armorAc: fighter.equipment?.armorAc ?? 0, weapon: fighter.equipment?.weapon ?? { ...RuleConstants.combat.fist },
+      armorAc: fighter.equipment?.armorAc ?? 0, hide: fighter.equipment?.hide ?? 0,
+      weapon: fighter.equipment?.weapon ?? { ...RuleConstants.combat.fist },
       modifiers: Effects.modifiers(fighter), ...fixedToHit !== undefined ? { fixedToHit } : {} };
   }
   static saveModifier(fighter: Fighter, kind?: string): number {

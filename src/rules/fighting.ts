@@ -22,6 +22,8 @@ export interface WeaponProfile {
 // What the attack roll reads about one combatant: level, effective scores, equipment and gathered modifiers.
 export interface Combatant {
   level: number; strength: number; dexterity: number; armorAc: number; weapon: WeaponProfile; modifiers: Modifiers;
+  // Its natural armour, its hide (a lizardfolk's scales): beside what it wears.
+  hide?: number;
   // A fixed stat block's to-hit, in place of its score's modifier (FixedStatBlock).
   fixedToHit?: number;
 }
@@ -45,7 +47,9 @@ export class Fighting {
   static armorClass(defender: Combatant): number {
     // Worn armour, or an armour of force where that is better (never both: the SRD's armour bonus does not stack).
     const armour = Math.max(defender.armorAc, defender.modifiers.force ?? 0);
-    return 10 - armour + (defender.modifiers.ac ?? 0) - this.statMod(defender.dexterity);
+    // Its hide beside it, or an enhancement of the hide where that is better (Barkskin's: never both).
+    const hide = Math.max(defender.hide ?? 0, defender.modifiers.hide ?? 0);
+    return 10 - armour - hide + (defender.modifiers.ac ?? 0) - this.statMod(defender.dexterity);
   }
   // Fighting.attack: a d20 at or above THAC0 − AC − to-hit hits; a natural 1 always misses; 20 less the critical range
   // increase is a critical; a defender with evasion then rolls d20 at or above 20 − evasion to cancel the hit.
@@ -116,7 +120,7 @@ export class Fighting {
   private static touching(attacker: Combatant, defender: Combatant, ranged: boolean): [Combatant, Combatant] {
     return [{ ...attacker, weapon: { ...attacker.weapon, missile: ranged,
       attackBonus: undefined, damageBonus: undefined } },
-      { ...defender, armorAc: 0, modifiers: { ...defender.modifiers, force: 0 } }];
+      { ...defender, armorAc: 0, hide: 0, modifiers: { ...defender.modifiers, force: 0, hide: 0 } }];
   }
   // Weapon damage after the die: a critical adds max(1, round(damage × 0.2 × max(1, ⌊level / 5⌋))), then the positive
   // STR (melee) or DEX (missile) modifier, then bonusMeleeDamage for melee weapons (Commands.handleAttack).

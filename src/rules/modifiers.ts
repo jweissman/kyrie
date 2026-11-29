@@ -10,7 +10,10 @@ export interface Periodic { kind: 'damage' | 'heal'; amount: string; damageType?
 // Bonuses Orsino evaluates with Deem at each use may be dice ("1d4"); sums of dice are kept as one expression.
 export type Dice = number | string;
 export interface Modifiers {
-  toHit?: number; ac?: number; evasion?: number; bonusDamage?: Dice; bonusMeleeDamage?: Dice;
+  toHit?: number; ac?: number; evasion?: number;
+  // An enhancement of its holder's natural armour (Barkskin's): its hide made harder, never beside the hide it has
+  // already, the better counting (the SRD's enhancement bonus to natural armour: see Fighting.armorClass).
+  hide?: number; bonusDamage?: Dice; bonusMeleeDamage?: Dice;
   damageReduction?: number; criticalRangeIncrease?: number; initiative?: number; allRolls?: number;
   saveVersusAll?: number; saves?: Record<string, number>; attributes?: Partial<Record<Attribute, number>>;
   // The share of a blow its holder sends back on whoever dealt it (Orsino's reflect).
@@ -39,13 +42,13 @@ export interface Modifiers {
   invisible?: boolean; seeInvisible?: boolean;
 }
 export type DiceModifier = 'bonusDamage' | 'bonusMeleeDamage' | 'bonusHealing';
-export type NumericModifier = 'toHit' | 'ac' | 'evasion' | 'damageReduction' | 'criticalRangeIncrease' | 'initiative'
+export type NumericModifier = 'toHit' | 'ac' | 'hide' | 'evasion' | 'damageReduction' | 'criticalRangeIncrease' | 'initiative'
   | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent';
 export type FlagModifier = 'noActions' | 'noSpellcasting' | 'randomActions' | 'changeAllegiance' | 'controlledActions'
   | 'flee' | 'invisible' | 'seeInvisible';
 
 export class ModifierSet {
-  static readonly numeric: NumericModifier[] = ['toHit', 'ac', 'evasion', 'damageReduction', 'criticalRangeIncrease',
+  static readonly numeric: NumericModifier[] = ['toHit', 'ac', 'hide', 'evasion', 'damageReduction', 'criticalRangeIncrease',
     'initiative', 'allRolls', 'saveVersusAll', 'bonusSpellDC', 'bonusSpellDamage', 'extraAttacksPerTurn',
     // Orsino's reflect: the share of a blow (0.25, 0.5, 0.75) its holder sends back on whoever dealt it.
     'reflectDamagePercent'];

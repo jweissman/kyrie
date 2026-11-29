@@ -604,14 +604,14 @@
       "name": "Barkskin",
       "description": "Skin hardened like bark.",
       "lifetime": "encounter",
-      "modifiers": { "ac": -2 },
-      "perAmount": { "ac": -1 },
+      "modifiers": { "hide": 2 },
+      "perAmount": { "hide": 1 },
       "source": {
         "orsino": "status:barkskin",
         "srd35": "spell:barkskin",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "Orsino's barkskin, two harder to hit (the SRD's natural armour +2, added to worn armour), and a point more for each it was laid with (perAmount: the SRD's Barkskin grows a point each three casting levels past the third, to +5 at the twelfth; srd-proving-cases.md case 59). A consumable that lays it lays the two alone."
+        "notes": "Orsino's barkskin, two harder to hit (the SRD's enhancement of natural armour +2, added to worn armour; on a body with a hide of its own, the better of the two counts, never both: Fighting.armorClass), and a point more for each it was laid with (perAmount: the SRD's Barkskin grows a point each three casting levels past the third, to +5 at the twelfth; srd-proving-cases.md case 59). A consumable that lays it lays the two alone."
       }
     },
     "blessed": {

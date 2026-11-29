@@ -1902,7 +1902,6 @@ Maul: Weapon attack against one enemy; 1d6 + statMod(strength) bludgeoning damag
 - Hit points: 42 (4d10+20), whatever level it is met at
 - Qualities: strength 20, dexterity 17, constitution 21, intelligence 10, wisdom 21, charisma 24
 - Attack: horn, 1d8 piercing; hooves, 1d4 bludgeoning; hooves, 1d4 bludgeoning, in one round
-- Hide: Shell Armor, armour 4
 - Defenses: immune to poison; acid, cold, lightning, electric 10 off each blow; turns 10 of a blow unless magic
 - Spells a day: 2 + its level, its own powers drawing on them, back after a night's rest
 - Worth: 150 + 50 experience a level
@@ -1913,7 +1912,7 @@ Heal Ally: Heal one ally for 4d8 + level; end diseased, poison, cursed, blinded,
 
 > These fierce, noble beasts shun contact with all but sylvan creatures (dryads, pixies, and the like), showing themselves only to defend their woodland homes. Unicorns are elusive but occasionally allow themselves to be tamed and ridden by good human or elven maidens of pure heart.
 
-*Adapted: The SRD unicorn (srd35-westernesse-v1): its 4d10+20 Hit Dice (42), its scores, its horn (1d8) and two hooves (1d4), and its immunity to poison. Its AC 18 is Westernesse 3 (its hide borrowed from the catalog's shell, ac 4, until bodies have natural armour: the briefing's section 2). The record's own 10 against acid, cold and lightning and 10 off a blow unless magic are kept as the author wrote them; they are the SRD celestial template's at twelve Hit Dice, not the SRD unicorn's. Adapted: its hooves take no Strength (a lesser blow). Omitted: magic circle against evil, teleport, its cure and neutralize powers beyond Heal, immunity to charm and compulsion, wild empathy. An author's own creation (the owner, 6 November) before.*
+*Adapted: The SRD unicorn (srd35-westernesse-v1): its 4d10+20 Hit Dice (42), its scores, its horn (1d8) and two hooves (1d4), and its immunity to poison. Its AC 18 is Westernesse 3: its hide of 4 (natural armour, Statistics.hide), which it had borrowed from the catalog's shell until bodies had natural armour (the briefing's section 2), so that what it is hit by is as it was. The record's own 10 against acid, cold and lightning and 10 off a blow unless magic are kept as the author wrote them; they are the SRD celestial template's at twelve Hit Dice, not the SRD unicorn's. Adapted: its hooves take no Strength (a lesser blow). Omitted: magic circle against evil, teleport, its cure and neutralize powers beyond Heal, immunity to charm and compulsion, wild empathy. An author's own creation (the owner, 6 November) before.*
 
 #### Wendigo
 

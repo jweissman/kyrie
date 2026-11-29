@@ -38,7 +38,7 @@
       "source": {
         "orsino": "ancestry:human",
         "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling)."
+        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry."
       },
       "demography": "The most numerous of the peoples, and the greater part of most countries. Most humans live in villages of thirty to a hundred households, a day's walk from a market town; a town of two thousand souls is a great place.",
       "regard": "Other peoples find them hasty and short-lived, always building and always moving the boundary stones. Their coin and their law are the ones most others deal in, so a human is seldom a stranger anywhere.",
@@ -387,6 +387,7 @@
       "ages": "Grown at fourteen; old at sixty.",
       "playable": true,
       "nameGroup": "hero",
+      "hide": 2,
       "classes": [
         "warrior",
         "mage",
@@ -413,7 +414,7 @@
         "srd35": "monster:lizardfolk",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
       },
       "regard": "Dykers and fishers trade with a tribe they know, and keep clear of one they do not. Townsfolk lock up their geese when a lizardfolk comes in, and are slow to sell it a bed.",
       "life": "Strong and hardy, a lizardfolk is at home in the water. Its own tongue is Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter.",
@@ -660,6 +661,7 @@
       "build": "Nine or ten feet tall and broad to match.",
       "ages": "Grown at fifteen; old at sixty.",
       "nameGroup": "hero",
+      "hide": 2,
       "size": "large",
       "classes": [
         "warrior",
@@ -685,7 +687,7 @@
         "srd35": "monster:ogre",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
       },
       "demography": "A family of three to six keeps a cave or a ruin in the waste and the hills above it. Ogres are seldom more than a handful together, except where a chief has gathered them."
     },
@@ -809,6 +811,7 @@
       "build": "Nine feet tall, long-armed and lean.",
       "ages": "Grown at forty; the oldest are older than the bridges they keep.",
       "nameGroup": "hero",
+      "hide": 2,
       "size": "large",
       "classes": [
         "warrior",
@@ -833,7 +836,7 @@
         "srd35": "monster:troll",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
       },
       "demography": "One troll to a crossing, or a pair, and seldom another within a day. They keep the cold woods and the rivers that freeze through them."
     }

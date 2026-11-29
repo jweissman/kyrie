@@ -45,7 +45,7 @@ export class Conditions {
     const damage = typeof modifiers.bonusDamage === 'number' ? Math.sign(modifiers.bonusDamage)
       : modifiers.bonusDamage ? 1 : 0;
     const heals = (modifiers.onTurnEnd ?? []).some(effect => effect.kind === 'heal');
-    return Math.sign(modifiers.toHit ?? 0) + damage - Math.sign(modifiers.ac ?? 0)
+    return Math.sign(modifiers.toHit ?? 0) + damage - Math.sign(modifiers.ac ?? 0) + Math.sign(modifiers.hide ?? 0)
       + Math.sign(modifiers.evasion ?? 0) + Math.sign(modifiers.allRolls ?? 0)
       + Math.sign(modifiers.saveVersusAll ?? 0) + this.sum(modifiers.saves) + this.sum(modifiers.attributes)
       + this.sum(modifiers.resistances) + this.sum(modifiers.resist) + (modifiers.immune?.length ?? 0)

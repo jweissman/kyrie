@@ -138,11 +138,16 @@ export interface Ancestry {
   // Its members' size, the SRD's (Medium, unless it says): what a Small or Large body is given (the trait of its
   // name: harder or easier to hit, a reach) and the size of the weapons it fights with (see Sizes).
   size?: 'small' | 'large';
+  // Its members' natural armour, their hide (a lizardfolk's scales: see Statistics.hide).
+  hide?: number;
 }
 export type Homeland = 'plains' | 'coast' | 'desert' | 'valley' | 'waste' | 'sky' | 'mountain' | 'woodland' | 'marsh';
 export interface Statistics {
   attributes: 'rolled' | Record<Attribute, number>; hitPoints?: number; hitDie?: number;
   level?: number; weapon: string; armor?: string; primary: Attribute;
+  // Its natural armour, its hide (the SRD's natural armour bonus, at this scale): beside any armour it wears, never
+  // beside an enhancement of the hide (Barkskin's), where the better counts (see Fighting.armorClass).
+  hide?: number;
   // Actions a turn (Orsino's monsterAttacksPerTurn); one when unstated.
   actions?: number;
   // Its natural attacks in a round, in order, each a natural weapon of the catalog (a dragon's claws, claws, bite):

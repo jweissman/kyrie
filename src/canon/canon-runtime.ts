@@ -25,6 +25,8 @@ export class CanonRuntime {
   static itemIds(): string[] { return Object.keys(Canon.items); }
   // The old names of things, each with what it names now (jeweled_dagger: dagger/jeweled).
   static itemAliases(): Readonly<Record<string, string>> { return Canon.aliases.items ?? {}; }
+  // A people's natural armour, its hide (a lizardfolk's scales).
+  static hide(raceId: string): number | undefined { return Canon.ancestries[raceId]?.hide; }
   // The weapon a wielder of a people fights with, of its own size (the SRD's: an ogre's club is a great club, a
   // goblin's a small one): the kind with its size laid over it, where the kind takes one and has none already.
   private static readonly sized: Record<string, string> = { small: 'small', large: 'great' };
