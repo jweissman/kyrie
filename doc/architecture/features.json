@@ -104,6 +104,8 @@
    "world/finds-open-the-deep": "undertakings",
    "interface/oracle": "testing",
    "character/calling-figures": "creation",
+   "character/the-mystic": "creation",
+   "character/the-mystic-first-hour": "creation",
    "interface/identity-stabs": "opening",
    "interface/commit-grammar": "creation",
    "interface/creation-stages": "creation"
@@ -2116,7 +2118,14 @@
   "OR-2538": "page-ui",
   "OR-2440": "creation",
   "OR-2441": "creation",
-  "OR-2442": "opening"
+  "OR-2442": "opening",
+  "OR-2443": "creation",
+  "OR-2444": "creation",
+  "OR-2445": "creation",
+  "OR-2446": "creation",
+  "OR-2447": "creation",
+  "OR-2448": "creation",
+  "OR-2449": "creation"
  },
  "aspects": [
   {
