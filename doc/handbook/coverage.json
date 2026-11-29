@@ -1010,7 +1010,7 @@
     "faithful": 229,
     "adapted": 38,
     "represented": 28,
-    "kyr": 416,
+    "kyr": 420,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 368,
+      "kyr": 372,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -15148,6 +15148,34 @@
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-belongings"
+  },
+  {
+   "id": "rule:world_bonds.nature",
+   "title": "nature, socialrole, deed, feature",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-bonds"
+  },
+  {
+   "id": "rule:world_bonds.natureOf",
+   "title": "natureOf, roleOf",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-bonds"
+  },
+  {
+   "id": "rule:world_bonds.fabric",
+   "title": "fabric, tendsFor",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-bonds"
+  },
+  {
+   "id": "rule:world_bonds.knowsYou",
+   "title": "knowsYou",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-bonds"
   },
   {
    "id": "rule:world_canon.identity",

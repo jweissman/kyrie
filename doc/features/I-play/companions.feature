@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Companions and hirelings
 
+  Scenario: walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
+    Spec: test/features/character/a-bond-with-the-keeper.pin.test.ts
+    In: Character › A bond with the keeper
+    Test: walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
+
+  Scenario: offers no companionship before trust, and at six she comes for nothing, who keeps the fire said
+    Spec: test/small/town-standing.test.ts
+    In: the path to companionship with the first town
+    Test: offers no companionship before trust, and at six she comes for nothing, who keeps the fire said
+
   Scenario: lets the company work for its keep, and then sleep on the house
     Spec: test/inn-work.test.ts
     In: at the inn
@@ -80,3 +90,21 @@ Feature: Companions and hirelings
       save), without putting a modifier back beside every value | split from OR-307, 24 Nov
     Status: open (24 Nov)
     When: M22-beta, Game
+
+  @OR-2521 @P2 @requirement
+  Scenario: A path to companionship with Trader 2 (Orym)
+    Wanted: A path to companionship with the dealer in what the woods give (Orym on s1938, Finnan on s0), as the
+      keeper's is: her standing raised by what she values (woundwort brought, her father's story heard, the burners'
+      bench), at six asked along by the recruit, someone else at the fire meanwhile | the owner's play, 29 November ("I
+      wanted to ally/partner with Orym"); OR-2520 built the keeper's and Trader 1's
+    Status: open (29 Nov)
+    How: acceptance: a pin on s1938 walking Orym from meeting to companion on bonds.kyr's standingWith, no new rules
+    When: M22-beta, Game
+
+  @OR-2522 @P2 @requirement
+  Scenario: A keeper whose people may not be clerics joins as a commoner
+    Wanted: A shrine-keeper whose people the setting lets be no cleric (a halfling, as Samwise on s0) joins the
+      company as a level-1 commoner: the end of a long path is a weak companion. The keeper's calling should be the
+      nearest their people allow to a cleric's, or the peoples' callings widened | OR-2520's walk on s0
+    Status: open (29 Nov)
+    When: M22-beta, World

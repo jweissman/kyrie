@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 750 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 754 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -275,7 +275,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 3 met · 6 wanted · 3 defects
+- **Companions and hirelings** · represented · 5 met · 8 wanted · 3 defects
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ lets the company work for its keep, and then sleep on the house
@@ -286,6 +286,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement PV-02 P2: **The Befriender:** bond with a recruitable animal, travel together, a consequential event,…
   - requirement PV-04 P2: **The Commander:** recruit a small group, issue an order, resolve a conflict by the rules,…
   - requirement OR-386 P3: The owner's "calculations on demand" (OR-307): the folio writes no modifier beside a value, and…
+  - requirement OR-2521 P2: A path to companionship with the dealer in what the woods give (Orym on s1938, Finnan on s0), as…
+  - requirement OR-2522 P2: A shrine-keeper whose people the setting lets be no cleric (a halfling, as Samwise on s0) joins…
 - **Each calling with something of its own** · represented · 20 met · 0 wanted · 0 defects
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
@@ -341,7 +343,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 3 met · 13 wanted · 2 defects
+- **Markets and prices** · represented · 4 met · 13 wanted · 2 defects
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
   - direction OR-678 P1: Progression and economy (the owner's playtest, 25 November): little treasure, nothing to spend it…
@@ -365,7 +367,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Perks that make possible what was impossible** · no representative · 0 met · 0 wanted · 0 defects
 - **Charms with identities and properties of their own, fitted or not** · no representative · 0 met · 0 wanted · 0 defects
 - **A charm that gives differently in each slot it fits** · no representative · 0 met · 0 wanted · 0 defects
-- **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · no representative · 0 met · 0 wanted · 0 defects
+- **The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions** · represented · 2 met · 0 wanted · 0 defects
 - **Letters, schooling, wealth and standing as different roads to more agency** · no representative · 0 met · 0 wanted · 0 defects
 - **Undertakings done that become Deeds, with their skills, perks, recognition and duties** · represented · 1 met · 0 wanted · 0 defects
 - **Epic growth that brings new kinds of identity or power, not bigger numbers** · no representative · 0 met · 0 wanted · 0 defects
@@ -435,8 +437,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Institutions
 
-- **Religion and devotion** · represented · 1 met · 1 wanted · 0 defects
+- **Religion and devotion** · represented · 7 met · 2 wanted · 0 defects
   - direction WB-04 P3: The ten-year present history: countries affecting one another (rivalry, migration, trade, war,…
+  - requirement OR-2523 P2: The coin of an offering at an altar (devotion's make_offering) goes to the shrine it is left at,…
 - **Learning: colleges, libraries, scholars** · no representative · 0 met · 1 wanted · 0 defects
   - direction OR-366 P3: Learning: colleges, libraries and scholars as institutions a company can use (study, a book to…
 - **Guilds and crafts** · represented · 6 met · 0 wanted · 0 defects
@@ -703,9 +706,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### People's motives, memory and bonds
 
 - **People with lasting interests, commitments, fears, desires and priorities** · no representative · 0 met · 0 wanted · 0 defects
-- **Temperament in how a person acts and speaks, never in what an act means** · no representative · 0 met · 0 wanted · 0 defects
+- **Temperament in how a person acts and speaks, never in what an act means** · represented · 4 met · 1 wanted · 0 defects
+  - direction OR-2524 P3: Natures, roles and graded features for every person a world draws (beyond the first town's three),…
 - **Mood and the moment apart from settled disposition** · no representative · 0 met · 0 wanted · 0 defects
-- **People who remember what was done to them and with them** · no representative · 0 met · 0 wanted · 0 defects
+- **People who remember what was done to them and with them** · represented · 3 met · 0 wanted · 0 defects
 - **Trust, affection, rivalry, loyalty, resentment and fear grown by experience** · no representative · 0 met · 0 wanted · 0 defects
 - **Strangers, friends, enemies, authorities and dependants met differently** · no representative · 0 met · 0 wanted · 0 defects
 - **People who refuse, abandon an undertaking or change their minds, for reasons** · no representative · 0 met · 0 wanted · 0 defects
@@ -1389,7 +1393,7 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities without a representative (198)
+### Capabilities without a representative (195)
 
 The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:
 `bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).
@@ -1401,7 +1405,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Perks that make possible what was impossible (Character development, charms and the Book) · 0 wanted · 0 defects
 - Charms with identities and properties of their own, fitted or not (Character development, charms and the Book) · 0 wanted · 0 defects
 - A charm that gives differently in each slot it fits (Character development, charms and the Book) · 0 wanted · 0 defects
-- The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions (Character development, charms and the Book) · 0 wanted · 0 defects
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book) · 0 wanted · 0 defects
 - Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book) · 0 wanted · 0 defects
 - Every power given traced to its source and its terms (Character development, charms and the Book) · 0 wanted · 0 defects
@@ -1486,9 +1489,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge) · 0 wanted · 0 defects
 - People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds) · 0 wanted · 0 defects
-- Temperament in how a person acts and speaks, never in what an act means (People's motives, memory and bonds) · 0 wanted · 0 defects
 - Mood and the moment apart from settled disposition (People's motives, memory and bonds) · 0 wanted · 0 defects
-- People who remember what was done to them and with them (People's motives, memory and bonds) · 0 wanted · 0 defects
 - Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds) · 0 wanted · 0 defects
 - Strangers, friends, enemies, authorities and dependants met differently (People's motives, memory and bonds) · 0 wanted · 0 defects
 - People who refuse, abandon an undertaking or change their minds, for reasons (People's motives, memory and bonds) · 0 wanted · 0 defects
@@ -1593,7 +1594,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (191)
+### Capabilities neither built nor asked for (188)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
@@ -1602,7 +1603,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Perks that make possible what was impossible (Character development, charms and the Book)
 - Charms with identities and properties of their own, fitted or not (Character development, charms and the Book)
 - A charm that gives differently in each slot it fits (Character development, charms and the Book)
-- The Book that grows to hold skills, abilities, perks, knowledge, a company and distinctions (Character development, charms and the Book)
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book)
 - Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book)
 - Every power given traced to its source and its terms (Character development, charms and the Book)
@@ -1681,9 +1681,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Discoveries that overturn an explanation without changing what happened (Perception, evidence and knowledge)
 - A page that shows only what the character may know, uncertainty included (Perception, evidence and knowledge)
 - People with lasting interests, commitments, fears, desires and priorities (People's motives, memory and bonds)
-- Temperament in how a person acts and speaks, never in what an act means (People's motives, memory and bonds)
 - Mood and the moment apart from settled disposition (People's motives, memory and bonds)
-- People who remember what was done to them and with them (People's motives, memory and bonds)
 - Trust, affection, rivalry, loyalty, resentment and fear grown by experience (People's motives, memory and bonds)
 - Strangers, friends, enemies, authorities and dependants met differently (People's motives, memory and bonds)
 - People who refuse, abandon an undertaking or change their minds, for reasons (People's motives, memory and bonds)

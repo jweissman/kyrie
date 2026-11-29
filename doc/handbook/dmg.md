@@ -918,6 +918,38 @@ A lesson, for the proof of what the student has done (experience) and, where the
 
 > Then: Decrease quantity(actor, gold) by lessonFee(mentor). Increase quantity(mentor, gold) by lessonFee(mentor).
 
+### Standing with people, and what each of them values
+
+Also kept, without comment: esteems, grade, standingWith.
+
+| Kinds | Relations | Measures | Queries | Rules | Actions |
+|---|---|---|---|---|---|
+| 4 | 4 | 3 | 4 | 0 | 0 |
+
+#### nature, socialrole, deed, feature
+
+*Kyr · kind; kind; kind; kind* · `rule:world_bonds.nature`
+
+A bond (the owner, 29 November: "I wanted to ally/partner with Orym … or that there was at least a path to companionship"; OR-2520): a person's standing with a company, a measure of the world that rises and falls by what the company does, never a private flag. What raises it is what that person values, and what a person values is their role's (the owner's eco and chancery models, OR-2537; doc/design/direction-2026-11-29-concept-algebra.md): each of the four natures opens into four roles, and each role esteems a deed or two. An act that does a deed for someone raises their standing by what it is worth to anyone, and by one more where they esteem that deed:   Increase standingWith(keeper, actor) by 1. If esteemed(keeper, deed_care), Increase standingWith(keeper, actor) by 1. The town that writes a person writes their nature and role (natureOf, roleOf) and their graded features (grade), all drawn for them; the words for a standing and a grade are the page's (src/ports/person-words.ts).
+
+#### natureOf, roleOf
+
+*Kyr · relation(person: group, n: nature); relation(person: group, r: socialrole)* · `rule:world_bonds.natureOf`
+
+What a company may do for someone. A person's graded features (chancery's), each a grade from one to five; wealth is not among them, since it is the coin a person has (quantity), read where it is said.
+
+#### fabric, tendsFor
+
+*Kyr · measure(place); relation(keeper: group, p: place)* · `rule:world_bonds.fabric`
+
+What has been spent on mending a place, in coin (a shrine's thatch); and who minds a place while its keeper is away.
+
+#### knowsYou
+
+*Kyr · query(person: group, company: group)* · `rule:world_bonds.knowsYou`
+
+The steps of a standing: known to them, warm to the company, trusting it.
+
 ### What every world holds before any adventure is in it, and what can be said of it
 
 Also kept, without comment: seatOf.

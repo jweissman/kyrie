@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Markets and prices
 
+  Scenario: lets Trader 1 take a coin off every ware at two
+    Spec: test/small/town-standing.test.ts
+    In: the path to companionship with the first town
+    Test: lets Trader 1 take a coin off every ware at two
+
   Scenario: A trader's wares priced by a haggle
     Spec: test/small/haggle.test.ts
     In: haggling over a price
