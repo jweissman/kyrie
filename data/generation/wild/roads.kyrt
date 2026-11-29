@@ -4,6 +4,27 @@
 // {w} is the road's way (the room the road is), to make its own ids with; {on} the passage on from it, where the ford
 // is; {river} the river's name, {pass} the pass's. Change a hazard, a state or the words here; nothing in the engine
 // needs to change.
+// The road itself, written for every road of a generated country: `places` its stretch of country {land} (named
+// {!country}, at {x}, {y}) and its way {way} ({!called}), each {!seenland} and {!seenway} seen by its axis and ground
+// until its milestone is read, where its name names a town; `named` that milestone, the fact {fact} ({!runs}) that
+// leads to both towns {from} and {to}, over once both are visited; `ways` the passage out to it from {from} ({!out},
+// taking {!outtime}) and on from it to {to} ({!onward}, a {kind}, taking {!ontime}), and its look ({!scene}); `form`
+// the lie of its land ({form}).
+--- places
+  Place {land} {!country} is wilderness within region at {x}, {y}{!seenland}.
+  Place {way} {!called} is room within {land} at 1, 1{!seenway}.
+--- named
+  Entity {fact}: fact {!runs}.
+  Initially Assert leadsTo({fact}, {from}). Initially Assert leadsTo({fact}, {to}).
+  Observe {fact}_stone at {way} as reading when true {!stone} teaches {fact}.
+  // Over once the company has been to both towns: the map names the road then, and the Notes need not (FH-25).
+  Rule {fact}_over when been(party, {from}_green) and been(party, {to}_green) and not stale({fact}) { Assert stale({fact}). }
+--- ways
+  Passage road_{from}_{to} {!out} is road between {from}_green and {way} taking {!outtime}.
+  Passage road_{from}_{to}_on {!onward} is {kind} between {way} and {to}_green taking {!ontime}.
+  Observe {way}_scene at {way} when true {!scene}.
+--- form
+  Initially Assert landform({land}, land_{form}).
 --- ford
   // A ford is crossed knee-deep; when the river is up it can be risked, and whoever goes first may be swept off it.
   Hazard {w}_swept "Swept off the ford" means "Deal (1d6) physical damage to ally unless strength save against (12).".

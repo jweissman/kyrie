@@ -24,13 +24,11 @@ export class RegionRoads {
     const q = JSON.stringify, { from, to, land, way, form } = road, [x, y] = road.spot, n = this.names(road, region);
     const [out, on] = this.halves(road, region);
     const seen = this.unnamed(road, region, n);
-    const lines = [`  Place ${land} ${q(n.land)} is wilderness within region at ${x}, ${y}${seen.land}.`,
-      `  Place ${way} ${q(n.way)} is room within ${land} at 1, 1${seen.way}.`, ...seen.lines,
-      `  Passage road_${from.id}_${to.id} ${q(n.out)} is road between ${from.id}_green and ${way} taking ${out}.`,
-      `  Passage road_${from.id}_${to.id}_on ${q(n.on)} is ${n.kind} between ${way} and ${to.id}_green taking ${on}.`,
-      `  Observe ${way}_scene at ${way} when true ${q(`${n.scene} ${RegionEcology.sign(this.habitat(road, region), way)}`
-        .trim())}.`];
-    if (form) { lines.push(`  Initially Assert landform(${land}, land_${form.form}).`); }
+    const lines = [...this.section('places', { land, country: q(n.land), x: `${x}`, y: `${y}`, seenland: seen.land,
+      way, called: q(n.way), seenway: seen.way }), ...seen.lines,
+    ...this.section('ways', { from: from.id, to: to.id, way, out: q(n.out), outtime: out, onward: q(n.on), kind: n.kind,
+      ontime: on, scene: q(`${n.scene} ${RegionEcology.sign(this.habitat(road, region), way)}`.trim()) })];
+    if (form) { lines.push(...this.section('form', { land, form: form.form })); }
     if (form?.form === 'river' && road.route.crossings[0]?.kind === 'ford') { lines.push(...this.ford(road)); }
     if (road.route.over) { lines.push(...this.pass(road)); }
     return lines;
@@ -53,12 +51,9 @@ export class RegionRoads {
     const named = this.towns(road, n.way) ? alias : n.way;
     return { land: this.towns(road, n.land) ? ` seen as ${q(land)} until ${fact}` : '',
       way: this.towns(road, n.way) ? ` seen as ${q(alias)} until ${fact}` : '',
-      lines: [`  Entity ${fact}: fact ${q(`The ${named.slice(4)} runs between ${from.name} and ${to.name}.`)}.`,
-        `  Initially Assert leadsTo(${fact}, ${from.id}). Initially Assert leadsTo(${fact}, ${to.id}).`,
-        `  Observe ${fact}_stone at ${way} as reading when true ${q(`A milestone: ${from.name} one way, ${to.name} the other.`)} teaches ${fact}.`,
-        // Over once the company has been to both towns: the map names the road then, and the Notes need not (FH-25).
-        `  Rule ${fact}_over when been(party, ${from.id}_green) and been(party, ${to.id}_green) and not stale(${fact})`
-        + ` { Assert stale(${fact}). }`] };
+      lines: this.section('named', { fact, from: from.id, to: to.id, way,
+        runs: q(`The ${named.slice(4)} runs between ${from.name} and ${to.name}.`),
+        stone: q(`A milestone: ${from.name} one way, ${to.name} the other.`) }) };
   }
   // Whether a name names either town at a road's ends.
   private static towns(road: Road, name: string): boolean {
@@ -181,7 +176,7 @@ export class RegionRoads {
   static readonly woods = scenes.woods;
   static readonly passes = scenes.passes;
   static readonly open: Record<string, string[]> = scenes.open;
-  // What a ford or a pass asks of a company: the author's, in data/generation/wild/roads.kyrt.
+  // The road, and what a ford or a pass asks of a company: the author's, in data/generation/wild/roads.kyrt.
   static readonly template = KyrTemplates.parse(text);
   private static section(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.declared(this.template.sections.filter(t => t.group === group).flatMap(t => t.lines), values,

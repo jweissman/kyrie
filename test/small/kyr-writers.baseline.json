@@ -13,7 +13,6 @@
   "src/world/region-borders.ts": 4,
   "src/world/region-fellows.ts": 4,
   "src/world/region-gates.ts": 1,
-  "src/world/region-roads.ts": 4,
   "src/world/region-shops.ts": 1,
   "src/world/region-threads.ts": 1,
   "src/world/region-weather.ts": 2,
