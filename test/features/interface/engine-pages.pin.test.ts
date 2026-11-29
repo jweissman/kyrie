@@ -15,8 +15,9 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 // question, its rows and its hints (OpeningPages); the page draws those rows and no others, and the terminal asks the
 // same rows as numbered lines.
 const kept = { where: 'The lane', when: 'Morning, the first day', seed: 'bakelo' };
+// The painted page's (the Spectrum is the default since 29 November, OR-2559).
 const app = (phase: string, extra: Record<string, unknown> = {}) => ({ state: { phase, options: { size: 'usual',
-  rolls: 'shown' }, ...extra }, props: { query: new URLSearchParams() },
+  rolls: 'shown', render: 'painted' }, ...extra }, props: { query: new URLSearchParams() },
 opening: { way: () => undefined, kept: () => kept, beginAs: () => undefined, where: () => ({ kept: kept.seed }) } }) as
   unknown as ReaderApp;
 const actions = (html: string) => [...html.matchAll(/data-action="([\w-]+)"/g)].map(m => m[1]);
@@ -38,7 +39,7 @@ describe('Interface › Pages the engine draws', () => {
     // No map asked (OR-1271): the acts that set out say the saved game is replaced then.
     expect(OpeningPages.begin({ kept: 'bakelo' }).rows[0]!.say).toMatch(/saved game is replaced as this life sets out/);
     // Options and the Book are the backstage's folio, by the engine's hint, which the frame applies (OR-1073).
-    expect(OpeningPages.options({ size: 'usual', rolls: 'shown' }, false).hints.theme).toBe('folio');
+    expect(OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, false).hints.theme).toBe('folio');
   });
   it('is drawn by the page as the engine gives it, no row of the page\'s own', () => {
     const title = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
@@ -48,7 +49,7 @@ describe('Interface › Pages the engine draws', () => {
     const closed = renderToStaticMarkup(createElement(TitlePage.View, { app: app('closed') }));
     expect(menu(closed)).toEqual(OpeningPages.closed(true).rows.map(r => r.id));
     const options = renderToStaticMarkup(createElement(OptionsPage.View, { app: app('options') }));
-    const rows = OpeningPages.options({ size: 'usual', rolls: 'shown' }, false).rows;
+    const rows = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, false).rows;
     expect(actions(options)).toEqual(rows.map(r => r.id.startsWith('option:') ? 'option' : r.id));
     expect(options).toContain('data-theme="folio"');
     const paused = renderToStaticMarkup(createElement(OptionsPage.View, { app: app('options', { frame: {} }) }));
