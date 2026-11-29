@@ -32,8 +32,8 @@ export class ZxPainting {
   static readonly timings: ZxTiming[] = [];
   private static work?: CanvasRenderingContext2D | null;
   private static warmed = false;
-  static View({ src, focus, grid, air, kind, sitter, tint }: { src: string; focus?: number; grid: ZxGrid;
-    air?: ZxAirAsked; kind?: string; sitter?: ZxSitter; tint?: number[] }) {
+  static View({ src, focus, grid, air, kind, sitter, tint, shaken }: { src: string; focus?: number; grid: ZxGrid;
+    air?: ZxAirAsked; kind?: string; sitter?: ZxSitter; tint?: number[]; shaken?: boolean }) {
     const canvas = useRef<HTMLCanvasElement>(null), [drawn, draw] = useState<string>(), [face, place] = useState<string>();
     const width = grid.cols * 8, height = grid.rows * 8, asked = air ? JSON.stringify(air) : '';
     const held = sitter ? `${sitter.across}:${sitter.down}:${sitter.clear.join()}` : '', tinted = tint?.join('') ?? '';
@@ -51,7 +51,7 @@ export class ZxPainting {
       });
       return () => { live = false; stop(); };
     }, [src, focus, width, height, asked, held, tinted]);
-    return <canvas ref={canvas} className="zx-canvas" width={width} height={height} data-region="painting"
+    return <canvas ref={canvas} className={`zx-canvas${shaken ? ' zx-shake' : ''}`} width={width} height={height} data-region="painting"
       data-painting={src} data-drawn={drawn === `${src}@${width}x${height}` || undefined}
       data-air={air ? ZxPainting.said(air) : undefined} data-sitter={held || undefined} data-face={face} data-tint={tinted || undefined}
       aria-hidden="true" />;

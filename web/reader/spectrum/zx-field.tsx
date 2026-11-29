@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { PageFrame } from '../page-frame';
 import { ZxGrids, type ZxGrid, type ZxRect } from './zx-grid';
+import { ZxSprite } from './zx-sprite';
+import { ZxJuice } from './zx-juice';
 
 // The fight broken apart into three regions on whole cells (the owner, 29 November: "the spectrum forces us to make
 // some useful decisions about placement of information ... The combat window needs to be completely broken apart
@@ -15,6 +17,10 @@ export interface ZxFoe {
   // Its conditions as the engine names them (those that hurt and those that help), in a line under its name.
   marks: string[];
   down?: boolean; acting?: boolean;
+  // Its kind's painting (the engine's: CreaturePortraits, the foe's face), drawn as its sprite (ZxSprite; OR-3052).
+  sprite?: string;
+  // Struck by the last exchange, as the engine says it (CombatScreen's struck): by how much, and the moment's key.
+  struck?: { amount: number; key: string };
 }
 export interface ZxFieldParts {
   foes: ZxFoe[]; log: { text: string; kind?: string }[];
@@ -50,8 +56,14 @@ export class ZxField {
   private static Foe({ foe, aimed }: { foe: ZxFoe; aimed: boolean }) {
     const ref = useRef<HTMLLIElement>(null);
     useLayoutEffect(() => { if (aimed) { ref.current?.scrollIntoView?.({ block: 'nearest' }); } }, [aimed]);
-    return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}`}
-      data-foe={foe.id} {...aimed ? { 'aria-current': true } : {}}>
+    // Struck: its sprite in inverse a moment, and what it cost rising over the sprite (never over its words).
+    const hit = ZxJuice.use(foe.struck?.key, ZxJuice.ms.struck), rose = ZxJuice.use(foe.struck && `${foe.struck.key}#n`,
+      ZxJuice.ms.number);
+    return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}${
+      foe.sprite ? ' sprited' : ''}`} data-foe={foe.id} {...aimed ? { 'aria-current': true } : {}}>
+      {foe.sprite && <span className="zx-foe-sprite" aria-hidden="true">
+        <ZxSprite.View src={foe.sprite} inverse={aimed !== hit} {...foe.down ? { down: true } : {}} />
+        {rose && foe.struck && <span className="zx-hit">-{foe.struck.amount}</span>}</span>}
       <span className="zx-foe-turn" aria-hidden="true">{foe.acting ? '>' : ''}</span>
       <span className="zx-gauge-name">{foe.name}</span><span className="zx-gauge-value">{foe.value}</span>
       <span />

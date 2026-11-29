@@ -279,6 +279,31 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's frame
     Test: stands the menu in one place on every page: the right column at a desk, the foot on a phone
 
+  Scenario: says whom each exchange struck, by how much, heavily where it took a quarter or felled them
+    Spec: test/features/interface/spectrum-juice.pin.test.ts
+    In: Interface › The Spectrum's creature and juice
+    Test: says whom each exchange struck, by how much, heavily where it took a quarter or felled them
+
+  Scenario: draws a foe by its kind's painting as a sprite, and marks the one the last exchange struck
+    Spec: test/features/interface/spectrum-juice.pin.test.ts
+    In: Interface › The Spectrum's creature and juice
+    Test: draws a foe by its kind's painting as a sprite, and marks the one the last exchange struck
+
+  Scenario: cuts a creature from its parchment: the figure the ink, the ground the paper
+    Spec: test/features/interface/spectrum-juice.pin.test.ts
+    In: Interface › The Spectrum's creature and juice
+    Test: cuts a creature from its parchment: the figure the ink, the ground the paper
+
+  Scenario: plays a moment once, and none of it under reduced motion
+    Spec: test/features/interface/spectrum-juice.pin.test.ts
+    In: Interface › The Spectrum's creature and juice
+    Test: plays a moment once, and none of it under reduced motion
+
+  Scenario: moves no row and no words, flashes no hue, and stills every motion under reduced motion
+    Spec: test/features/interface/spectrum-juice.pin.test.ts
+    In: Interface › The Spectrum's creature and juice
+    Test: moves no row and no words, flashes no hue, and stills every motion under reduced motion
+
   @OR-2222 @P3 @direction
   Scenario: The Spectrum
     Wanted: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five

@@ -1,0 +1,91 @@
+import { afterEach, describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Battle } from '../../../src/arena';
+import { Content } from '../../../src/content';
+import { CombatModel } from '../../../src/ui/combat-model';
+import type { Fighter } from '../../../src/model';
+import type { Frame } from '../../../src/creation/protocol';
+import { ZxSides } from '../../../web/reader/spectrum/zx-sides';
+import { ZxField } from '../../../web/reader/spectrum/zx-field';
+import { ZxSprite } from '../../../web/reader/spectrum/zx-sprite';
+import { ZxJuice } from '../../../web/reader/spectrum/zx-juice';
+import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's creature and juice (the
+// owner, 29 November: "Combat needs to show the creature somehow … We should think of ways to do subtle versions of
+// modern juice: screen shake etc."; OR-3052, OR-3057): the engine says whom each exchange struck, by how much, and
+// whether heavily (CombatScreen's struck); a foe is drawn by its kind's painting as a two-colour sprite (ZxSprite), a
+// struck foe's key once; the painting shakes once on a heavy blow taken; and all of it is off under reduced motion,
+// none of it animating a row, the words, or a colour other than the neutral inks.
+class Fight {
+  static readonly c = new Content('juice');
+  static fighter(id: string, team: Fighter['team'], hp: number): Fighter {
+    return { ...Fight.c.character('warrior', id, team), level: 1, hp, maxHp: hp };
+  }
+  static battle(): Battle {
+    return new Battle({ id: 'juice', combatants: [Fight.fighter('hero', 'fighters', 8),
+      Fight.fighter('g1', 'goblins', 8)], abilities: Content.abilities }, 'juice', 200);
+  }
+  static frame(combat: Frame['combat']): Frame {
+    return { combat, opening: [], screen: { place: { name: 'Here' } } } as unknown as Frame;
+  }
+  static readonly css = readFileSync(join(import.meta.dir, '../../../web/reader/spectrum.css'), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+}
+describe('Interface › The Spectrum\'s creature and juice', () => {
+  afterEach(() => { ZxJuice.reset(); delete (globalThis as { matchMedia?: unknown }).matchMedia; });
+  it('says whom each exchange struck, by how much, heavily where it took a quarter or felled them', () => {
+    const b = Fight.battle();
+    for (let i = 0; i < 30 && !b.state.outcome; i++) { b.step(b.chosen()); }
+    const exchanges = CombatModel.build(b).exchanges, struck = exchanges.flatMap(e => e.struck ?? []);
+    expect(struck.length).toBeGreaterThan(0);
+    const dealt = b.events.reduce((n, e) => n + (e.type === 'damage' && e.amount > 0 ? e.amount : 0), 0);
+    expect(struck.reduce((n, s) => n + s.amount, 0)).toBe(dealt);
+    const felled = (id: string) => b.state.combatants.find(f => f.id === id)!.hp <= 0;
+    expect(struck.filter(s => s.heavy).every(s => s.amount * 4 >= 8 || felled(s.id)))
+      .toBe(true);
+  });
+  it('draws a foe by its kind\'s painting as a sprite, and marks the one the last exchange struck', () => {
+    const foe = { id: 'rat', name: 'rat', line: '', hp: 2, maxHp: 4, mana: 0, maxMana: 0, statuses: [], acting: false,
+      down: false, face: { id: 'rat', src: 'paintings/animals/rat.webp', medium: 'paintings/animals/rat.webp' } };
+    const combat = { turn: 3, foes: [foe], allies: [{ ...foe, id: 'ours', face: undefined }], exchanges: [{ n: 0,
+      text: 'A bite.', detail: '', round: 1, struck: [{ id: 'rat', amount: 2 }, { id: 'ours', amount: 3, heavy: true }] }] };
+    const field = ZxSides.field(Fight.frame(combat as unknown as Frame['combat']));
+    expect(field.foes[0]).toMatchObject({ sprite: 'paintings/animals/rat.webp', struck: { amount: 2 } });
+    expect(ZxSides.shake(Fight.frame(combat as unknown as Frame['combat'])).shake).toMatch(/^shake:3:0$/);
+    const html = renderToStaticMarkup(createElement(ZxField.View, { grid: ZxGrids.of(1280, 800, 1), field,
+      children: null }));
+    expect(html).toMatch(/<canvas class="zx-sprite" width="32" height="24"/);
+    expect(html).toContain('data-sprite="paintings/animals/rat.webp"');
+  });
+  it('cuts a creature from its parchment: the figure the ink, the ground the paper', () => {
+    const w = 8, h = 6, rgba = new Uint8Array(w * h * 4);
+    for (let i = 0; i < w * h; i++) {
+      const x = i % w, y = Math.floor(i / w), figure = x >= 3 && x <= 4 && y >= 2 && y <= 3;
+      rgba.set(figure ? [60, 40, 30, 255] : [240, 220, 180, 255], i * 4);
+    }
+    const mask = ZxSprite.silhouette(rgba, w, h);
+    expect([...mask].filter(Boolean).length).toBe(4);
+    expect(mask[2 * w + 3]).toBe(1);
+  });
+  it('plays a moment once, and none of it under reduced motion', () => {
+    expect(ZxJuice.once('a')).toBe(true);
+    expect(ZxJuice.once('a')).toBe(false);
+    (globalThis as { matchMedia?: unknown }).matchMedia = () => ({ matches: true });
+    expect(ZxJuice.once('b')).toBe(false);
+  });
+  it('moves no row and no words, flashes no hue, and stills every motion under reduced motion', () => {
+    const animated = [...Fight.css.matchAll(/([^{}]+)\{[^{}]*animation:\s*(?!none)[^;}]+/g)].map(m => m[1]!.trim());
+    expect(animated.length).toBeGreaterThan(0);
+    expect(animated.filter(s => /zx-row|zx-words|zx-line|zx-text|zx-box|zx-region/.test(s))).toEqual([]);
+    for (const s of animated) {
+      const still = new RegExp(`prefers-reduced-motion: reduce\\)\\s*\\{[^}]*${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{[^}]*animation: none`);
+      expect(Fight.css).toMatch(still);
+    }
+    // The number's inks are the neutral three, its rise in whole steps.
+    expect(Fight.css).toMatch(/@keyframes zx-hit \{[^@]*#FFFFFF[^@]*#D7D7D7[^@]*#9A9A9A/);
+  });
+});
