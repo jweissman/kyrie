@@ -102,6 +102,23 @@ ${given}  }
     expect(acts.length).toBe(11);
   }, 10000);
 
+  it('leads a mage past the straggler by the drummer, who knows him, where the fight could fell her', async () => {
+    const t = await Tiny.start(farm(), { horizon: [], seed: 'tiny',
+      party: [{ name: 'Odo', raceId: 'human', classId: 'mage' }] });
+    await t.play('Put your eye to the gap in the hurdle');
+    take(t);
+    await t.play('Ask Wat to join');
+    await t.play('Search here');
+    await t.play('To the yard');
+    // Neither the fight nor words at an even chance are led where the fight could end the one who plays (OR-2091):
+    // the drummer's are sure, and first (OR-2661).
+    expect(t.glance.acts[0]?.label).toBe('Let Wat speak to the straggler');
+    expect(t.glance.acts.map(a => a.command)).not.toContain(`attack(${id('straggler')})`);
+    await t.play('Let Wat speak to the straggler');
+    expect(t.journey.holds('knows', 'party', id('head_mark'))).toBe(true);
+    expect(t.gold.map(a => a.command)).toEqual([`go(${id('ruts')},t__ridge)`]);
+  }, 10000);
+
   it('talked round, the straggler gives up the tassel and where the head went, without the coins', async () => {
     const t = await start();
     await t.play('Put your eye to the gap in the hurdle');

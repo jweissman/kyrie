@@ -118,11 +118,14 @@ Module hole "Hiding from the army" {
   // ── The burned farm: the creep, a fight that pays, and the standard's tassel ────────────────────────────────────────
   Passage creep "the creep under the orchard" is crawl between hole and farm hidden until way_found taking 10 minutes.
   Observe farm_scene at farm when true "The farmhouse is a black shell, its roof gone, its smoke going straight up into a sky the army has left empty. The yard is trodden to mud by a thousand feet.".
+  // Armed as he is said to be, with a spear: bare-handed, a commoner's fists had laid a warrior out one fight in eighteen,
+  // and a fight that could fell the one who plays is never led, nor the words that could end in it (OR-2091; OR-2660).
   Person straggler "a straggler" at farm {
     Role "a straggler of the army, going through what the fire left". Ancestry human. Numbers 1. Level 1. Temperament territorial. Lair farm. Pronouns he.
-    Warns "In the yard a soldier in a torn coat is turning over the ashes with a pike. He straightens and looks at you, and does not put the pike down.".
-    Comes "The straggler comes at you with the pike.".
-    Pleads "The straggler throws down the pike and runs for the road.".
+    Carries spear.
+    Warns "In the yard a soldier in a torn coat is turning over the ashes with a spear. He straightens and looks at you, and does not put the spear down.".
+    Comes "The straggler comes at you with the spear.".
+    Pleads "The straggler throws down the spear and runs for the road.".
   }
   Initially Set encounterXp(straggler) to 20.
   Entity head_mark: fact "The standard's tassel".
@@ -131,6 +134,17 @@ Module hole "Hiding from the army" {
   // Talked round, he gives up the tassel and says where the head went, but not the farm's coins, and goes his way.
   Event tassel_given at farm when tolerates(straggler, party) and able(straggler) and not routed(straggler) and not yielded(party, straggler) and not knows(party, head_mark) "The straggler spits, and digs in his sack, and holds out a tassel of old gold thread on a bronze pin. 'Off the flag,' he says. 'The corporal wrenched its head off for the bronze and lost it when the horse went down. Up there, over the ridge, where the crow is.' He shoulders his sack and goes off down the lane." teaches head_mark then {
     Retract at(straggler, farm). }
+  // The drummer knows him (OR-2661): a man of the company he beat the step for, who lets the boy talk him round, with
+  // no roll. A sure way past him for a company the fight could cost a life (OR-2091: words at an even chance whose
+  // failure could fell the one who plays are never led), beside the fight that pays; and the tassel given as above.
+  Action fellow_hails(actor: group, site: place) "Let {fellow} speak to the straggler" {
+    Description "{fellow} beat the step for the straggler's company, and knows the man.".
+    Requires able(actor) and company(actor) and at(actor, farm) and at(actor, site) and travelsWith(fellow, actor)
+      and at(straggler, farm) and able(straggler) and not tolerates(straggler, actor) and not routed(straggler).
+    Time 3 minutes.
+    On success { Assert tolerates(straggler, actor). }
+    Result "{fellow} steps out in front of you with his hands open. 'Hob,' he says. 'It's me, from the drums. They're with me.' The straggler looks at the boy, and at you, and grounds the spear.".
+  }
   Passage ruts "the army's road" is road between farm and road taking 10 minutes.
   Observe road_scene at road when true "The army's road goes over the ridge, trodden a hundred feet wide. What an army drops lies along it: a boot, a broken wheel, a drum-stick.".
   Item head "the standard's bronze head" is head_kind at road hidden until head_mark.
