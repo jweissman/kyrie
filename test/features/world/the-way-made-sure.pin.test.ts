@@ -25,7 +25,7 @@ const world = [
   'Place elsewhere "somewhere else" is room.',
   'Person n_innkeeper "Sable" at n_green { Role "herb-wife". Ancestry human. Peaceable. }',
   'Person n_priest "Ida" at n_green { Role "shrine-keeper". Ancestry human. Peaceable. }',
-  ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement, { w: 'n_ud', site: 'the old dead', old: 'the Barrow-Kin' }),
+  ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement, { w: 'n_ud', site: 'the barrow', old: 'the Barrow-Kin' }),
   'Place n_mouth "the forecourt" is room within n at 1, 8 underground.',
   'Place n_back "the back-stone" is room within n at 1, 9 underground.',
   'Place n_foot "the foot of the stair" is room within n at 1, 10 underground.',

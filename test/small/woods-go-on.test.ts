@@ -19,7 +19,7 @@ const woods = (sky: string) => [
   `Thing sky "the sky" at n is scenery { State weather_fair "Fair.". State weather_${sky} "${sky}.". }`,
   `Initially Assert state(sky, weather_fair).`,
   ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement,
-    { w: 'n_ud', site: 'the old dead', old: 'the Barrow-Kin', sky: ['fair', sky] }),
+    { w: 'n_ud', site: 'the barrow', old: 'the Barrow-Kin', sky: ['fair', sky] }),
 ].join('\n');
 // A fact as the world holds it.
 const call = (name: string, ...args: string[]) => ({ kind: 'call' as const, name, args });

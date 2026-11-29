@@ -149,11 +149,12 @@ export class RegionUndertown {
     return history.makers.find(m => m.art === art) ?? history.makers[0]!;
   }
   // What the deep place is called: called and kinded as what it is (the Delvers' mine under a town had been "the old
-  // dead", a barrow: SI-02), under the old woods where the town is the reference game's.
+  // dead", a barrow: SI-02), under the old woods where the town is the reference game's; and named as it is seen, a
+  // barrow, never "the old dead" (a place that read as walking into corpses: OR-2760).
   static called(region: Region, s: Settlement): string {
     const plan = DeepPurposes.of(this.art(region))?.plan;
-    return (ReferenceSettlement.is(region, s) ? plan?.wooded ?? 'the old dead under the old woods'
-      : plan?.buried ?? 'the old dead under {town}').replace('{town}', s.name);
+    return (ReferenceSettlement.is(region, s) ? plan?.wooded ?? 'the barrow under the old woods'
+      : plan?.buried ?? 'the barrow under {town}').replace('{town}', s.name);
   }
   // The way into the deep under the town: its first level's mouth, and the room the mouth opens on (DeepSites.entry).
   static entry(region: Region, s: Settlement): { mouth: string; in: string } | undefined {

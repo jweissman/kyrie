@@ -7,13 +7,13 @@ import { Tiny } from '../../support/tiny';
 // in read that they were leaving. A way's words say down where it goes down out of a place (the old woods, a site),
 // up where it comes up out of the ground into one, and out only where it leaves at the same depth. The reference
 // woods' stair as RegionWoods and the deep sites lay it: the stones a room of the woods, the stair's head a room under
-// the town four storeys down, and the old dead a site of its own beyond it.
+// the town four storeys down, and the barrow a site of its own beyond it.
 const kyr = ['Place nm "Newmeet" is settlement at 0, 0.',
   'Place wood "the old woods above Newmeet" is site within nm at 0, 4.',
   'Place ride "the old ride" is room within wood at 1, 1 outdoors.',
   'Place stones "the fallen stones under the beeches" is room within wood at 1, 0 outdoors.',
   'Place head "the stair under the fallen stones" is room within nm at 1, 7 underground 4 down.',
-  'Place dead "the old dead under the old woods" is site within nm at 2, 7.',
+  'Place dead "the barrow under the old woods" is site within nm at 2, 7.',
   'Place adit "the adit level" is level within dead.',
   'Place mouth "the adit mouth" is room within adit at 0, 1 underground.',
   'Passage slope "the slope up to the stones" is path between ride and stones taking 30 minutes.',
@@ -37,10 +37,10 @@ describe('World › The stair says which way it goes', () => {
     await t.play('Down to the stair under the fallen stones');
     expect(t.where()).toBe('t__head');
     expect(words(t, 'stones')).toEqual(['Up to the fallen stones under the beeches']);
-    expect(words(t, 'mouth')[0]).toMatch(/^Into the old dead under the old woods/);
-    await t.play('^Into the old dead');
+    expect(words(t, 'mouth')[0]).toMatch(/^Into the barrow under the old woods/);
+    await t.play('^Into the barrow');
     expect(t.where()).toBe('t__mouth');
-    // From the adit mouth the way to the stair's head leaves the old dead at the same depth: out, rightly.
+    // From the adit mouth the way to the stair's head leaves the barrow at the same depth: out, rightly.
     expect(words(t, 'head')).toEqual(['Out to the stair under the fallen stones']);
     await t.play('Out to the stair under the fallen stones', 'Up to the fallen stones under the beeches');
     expect(t.where()).toBe('t__stones');

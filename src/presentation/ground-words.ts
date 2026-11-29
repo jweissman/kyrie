@@ -9,7 +9,7 @@ import type { Unjustified } from './glance-types';
 // is found in what the company has met: what it knows and the aims it holds, the places on its map, whoever and
 // whatever is before it, and every line it has been told or shown in this life (the history keeps what it saw). A
 // word found nowhere there is something the question knows and the company does not ("Ask about the king-barrow",
-// where the company had heard only of the old dead under the beeches). Diagnostic (census and strict modes): it reads
+// where the company had heard only of the barrow under the beeches). Diagnostic (census and strict modes): it reads
 // the whole history, and a production glance does not ask it.
 export class GroundWords {
   static readonly frame = new Set(['ask', 'about', 'what', 'whether', 'would', 'come', 'along', 'the', 'and', 'for',

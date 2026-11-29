@@ -18,7 +18,7 @@ const woods = [
   'Place elsewhere "somewhere else" is room.',
   'Person n_innkeeper "Sable" at n_green { Role "herb-wife". Ancestry human. Peaceable. }',
   'Person n_priest "Ida" at n_green { Role "shrine-keeper". Ancestry human. Peaceable. }',
-  ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement, { w: 'n_ud', site: 'the old dead', old: 'the Barrow-Kin' }),
+  ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement, { w: 'n_ud', site: 'the barrow', old: 'the Barrow-Kin' }),
   'Company party "You" of 1 at n_wood_ride.', 'Initially Assert knows(party, n_wood_wort).', 'Goal false.',
 ].join('\n');
 const call = (name: string, ...args: string[]) => ({ kind: 'call' as const, name, args });
@@ -38,7 +38,7 @@ describe('World › The burners\' bench', () => {
     expect([knows('wood_hut'), knows('wood_mark')]).toEqual([true, true]);
     // The shrine-keeper, told the mark unasked, says what lies under the stones: the company has never been there.
     await t.play('^Take your leave', '^Talk to Ida', '^Tell Ida a shut door is cut on the stones');
-    expect(told()).toMatch(/a stair goes down, into the old dead/);
+    expect(told()).toMatch(/a stair goes down, into the barrow/);
     expect([knows('ud_named'), t.world.test(call('been', 'party', 't__n_wood_stones'))]).toEqual([true, false]);
     // And in the burners' clearing, the lamp under the bench, nothing searched for.
     await t.play('^Take your leave', '>t__n_wood_edge', '>t__n_wood_ride', '>t__n_wood_burners');

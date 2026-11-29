@@ -17,7 +17,7 @@ const woods = [
   'Place elsewhere "somewhere else" is room.',
   'Person n_innkeeper "Sable" at n_green { Role "herb-wife". Ancestry human. Peaceable. }',
   'Person n_priest "Ida" at n_green { Role "shrine-keeper". Ancestry human. Peaceable. }',
-  ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement, { w: 'n_ud', site: 'the old dead', old: 'the Barrow-Kin' }),
+  ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement, { w: 'n_ud', site: 'the barrow', old: 'the Barrow-Kin' }),
   'Company party "You" of 1 at n_green.', 'Goal false.',
 ].join('\n');
 const call = (name: string, ...args: string[]) => ({ kind: 'call' as const, name, args });

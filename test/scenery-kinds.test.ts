@@ -107,7 +107,7 @@ describe('the painting of a place', () => {
     expect(Scene.seen(Scene.room('x__study', 'the necromancer\'s study'))).toBe('scene-necromanteion');
   });
   it('is of a site by its kind, and varies from room to room of a barrow', () => {
-    const site: PlaceRef = { id: 'region__s1_ud_site', name: 'the old dead under Newmeet', kind: 'site' };
+    const site: PlaceRef = { id: 'region__s1_ud_site', name: 'the barrow under Newmeet', kind: 'site' };
     const level: PlaceRef = { id: 'region__s1_ud_barrow', name: 'the passage-grave', kind: 'level' };
     const rooms = [['mouth', 'the forecourt'], ['passage', 'the long passage'], ['chamber', 'the cross-chamber'],
       ['back_stone', 'the back-stone'], ['recess', 'a side recess'], ['recess2', 'the north recess'],

@@ -55,7 +55,7 @@ export class SheetUndercroft {
       case 'novice':
         await d.pick(c => c.id.endsWith('novice#talk'), 'the novice'); await d.choose('Ask'); return d.away();
       case 'search': return d.choose('Search');
-      case 'barrow': return d.choose('Into the old dead');
+      case 'barrow': return d.choose('Into the barrow');
       case 'fought':
         await d.pick(c => /brood\/0:Attack/.test(c.id), 'the old rat');
         if (await page.locator('.fight').count()) { await d.fight(); }

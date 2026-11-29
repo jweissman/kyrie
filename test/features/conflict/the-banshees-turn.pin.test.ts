@@ -16,7 +16,7 @@ import { ChoiceList } from '../../../src/ui/choice-list';
 // that key does. By the third round the fight says the blows barely bite and offers Flee under Get away, saying why;
 // pressed on, it stops there once, as it stops for a fall, and pressed on again it goes on.
 const hall = `
-  Place mound "the old dead under the beeches" is site at 0, 0.
+  Place mound "the barrow under the beeches" is site at 0, 0.
   Place halls "the halls of the dead" is level within mound.
   Place bones "the hall of the bones" is room within halls at 0, 0.
   Person banshees "the swift banshees" at bones { Role "mourners who never stopped mourning". Species banshee.

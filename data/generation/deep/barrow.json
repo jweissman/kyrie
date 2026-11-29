@@ -3,8 +3,8 @@
   "art": "bone",
   "walks": ["the passage", "the way through", "the low way"],
   "plan": {
-    "buried": "the old dead under {town}",
-    "wooded": "the old dead under the beeches",
+    "buried": "the barrow under {town}",
+    "wooded": "the barrow under the beeches",
     "id": "deep_barrow",
     "kind": "barrow",
     "seen": "a great long mound with a door of stone",

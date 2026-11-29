@@ -5,7 +5,7 @@ import { FirstQuestions } from './support/first-questions';
 // A question asked on grounds (OR-1680; the pin is test/features/choice/grounded-questions), in a whole fresh life: the
 // reference game come into by the brothers' errand (the life creation begins with, its country's first origin), and
 // everyone in its first town spoken with where they stand, nothing done. The woods unseen, the king-barrow never heard
-// of and the walled stair under the stones never come to are none of them asked; the old dead under the woods, named in
+// of and the walled stair under the stones never come to are none of them asked; the barrow under the woods, named in
 // the brothers' letter, is asked of with that said; every other question is anyone's to ask (what the matter is,
 // news, where someone is going, whether they would come along). About ten seconds: CI's suite, not the push lane.
 describe('a fresh life\'s first town', () => {

@@ -79,7 +79,9 @@ describe('the reference game\'s settlement', () => {
   it('says of the deep place under the woods only what is so there: no town over it (OR-643)', () => {
     const { t, text } = written('s0');
     const deep = text.split('\n').filter(l => new RegExp(`\\b${t}_ud`).test(l)).join('\n');
-    expect(deep).toContain('the old dead under the beeches');
+    expect(deep).toContain('the barrow under the beeches');
+    // Named as it is seen, never "the old dead" as a place (OR-2760).
+    expect(text).not.toMatch(/the old dead under|"the old dead"|(Into|Set out for|at) the old dead\b/);
     expect(deep.match(/under Oakhythe|the town was built|smelling of the town|town's cellars/g)).toBeNull();
   });
   it('has its shrine-keeper say what each depth below the first wants, once the company has been above it (OR-644)', () => {

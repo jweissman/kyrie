@@ -49,7 +49,7 @@ export class ReferenceOrigins {
     return { delving: [`region.${at === 'stones' ? `${t}_wood_stones` : w}`, 'place'], named: [`region.${w}_named`, 'fact'],
       found: [`region.${t}_wood_${door ? 'door' : 'stones_known'}`, 'fact'] };
   }
-  // Where it is, said after its name: not "the old dead under the old woods, out in the old woods above" a town.
+  // Where it is, said after its name: not "the barrow under the old woods, out in the old woods above" a town.
   static where(region: Region, s: Settlement): string {
     return `${/woods/.test(RegionUndertown.called(region, s)) ? 'the' : 'the old'} woods above ${s.name}`;
   }
@@ -80,7 +80,7 @@ export class ReferenceOrigins {
       history: [`region.history_${makers.art}`, 'fact'], fate: [`region.history_${makers.art}_fate`, 'fact'],
       bane: [`region.${s.id}_ud_bane`, 'fact'], stones: [`region.${s.id}_wood_stones_known`, 'fact'] } };
   }
-  // The debt is paid from what lies with the old dead under the stones: asked about the old woods (the stones then
+  // The debt is paid from what lies with the barrow's dead under the stones: asked about the old woods (the stones then
   // known), the aim is the deep place. No load to carry to another town, nor an old place two hexes off.
   private static debt(region: Region, s: Settlement, by: Arrive): OriginBound {
     // A life of the town knows the house the woods' trade comes in at, and the way to it (OR-2036's walk of every

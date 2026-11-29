@@ -107,7 +107,7 @@
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }
 --- hook bound 1
-  Topic {w}_hook with {priest} "Ask {{priest}} about the old dead" when not knows(actor, {w}_named) once {
+  Topic {w}_hook with {priest} "Ask {{priest}} about the old graves" when not knows(actor, {w}_named) once {
     Says "'The howe at {name} keeps the old bound, out in {where},' says {{priest}}. 'The stone across its door was set there for a reason. If ever you hear it has been moved, come and tell me.'".
     On discuss { Assert knows(actor, {w}_named). Assert knows(actor, {w}_found). }
   }

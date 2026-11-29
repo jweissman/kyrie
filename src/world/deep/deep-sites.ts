@@ -246,7 +246,7 @@ export class DeepSites {
     // to a place whose way nobody had found.
     const heard = values.heard ? ` and ${values.heard}` : ` and not knows(actor, ${w}_named)`;
     // Asked by the name the company has heard it by, where it has heard of it (OR-2030): "Ask Finnan about the
-    // king-barrow" had named what only the answer tells, to a company told only of the old dead under the beeches.
+    // king-barrow" had named what only the answer tells, to a company told only of the barrow under the beeches.
     const about = values.heard ? values.name! : purpose.hook.topic;
     return [...this.kyr('rumour', { w, keeper: values.keeper!, ask: q(`Ask {${values.keeper}} about ${about}`), heard,
       says: q(`${first} {${values.keeper}} wipes the counter. '${this.lies(values.where!)} Go in daylight, and take`
