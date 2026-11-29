@@ -8,8 +8,8 @@ const campaign = 'data/campaigns/the-dorothea.campaign.json';
 const k = (id: string) => `dorothea__${id}`;
 const gold = (j: Journey) => j.measure('quantity', 'party', 'gold');
 const cargo = (j: Journey) => j.measure(k('cargo'), k('hull'));
-const aboardAtHail = async () => {
-  const j = await Journey.start(campaign, 's1');
+const aboardAtHail = async (seed = 's1') => {
+  const j = await Journey.start(campaign, seed);
   j.assert(k('seaQuiet'), k('hull'));
   await j.play('^To Tolleth quay', 'Ask Captain Bascom for passage', 'Pay Captain Bascom six', "^To the Dorothea's waist", '=until at(dorothea__jago, dorothea__deck)');
   expect(j.holds(k('hailed'), k('hull'))).toBe(true);
@@ -22,8 +22,8 @@ const looked = async (j: Journey) => {
   expect(j.holds(k('looked'), 'party')).toBe(true);
 };
 // Shamed Rune, then failed to make Pendry put the casks back: his hands are on the deck.
-const handsOnDeck = async () => {
-  const j = await aboardAtHail();
+const handsOnDeck = async (seed?: string) => {
+  const j = await aboardAtHail(seed);
   await looked(j);
   await j.play('Take Rune aside and say what you saw');
   j.roll('fail');
@@ -106,8 +106,10 @@ describe('The Kestrel, Jago Pendry and the casks', () => {
     expect(cargo(j)).toBe(hold);
   }, 400000);
 
+  // (Initiative rolled once a fight, the combat study of 29 November: 's1' is won with one of the three standing, and
+  // eight seeds of eight won, seven with two or more: 's2'.)
   it('lets a company that is armed and has Tam at the front beat the three, and keeps the casks', async () => {
-    const j = await handsOnDeck();
+    const j = await handsOnDeck('s2');
     const hold = cargo(j);
     await j.play('Attack');
     expect(j.holds(k('handsBeaten'), 'party')).toBe(true);
