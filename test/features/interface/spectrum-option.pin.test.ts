@@ -19,7 +19,7 @@ describe('Interface › The Spectrum, a rendering of the main player', () => {
     unknown as ReaderApp;
   it('is a row of Options, the engine\'s setting, whose taking makes the Spectrum the application\'s theme', () => {
     const row = OpeningPages.options(painted, false).rows.find(r => r.setting?.key === 'render')!;
-    expect(row).toMatchObject({ id: 'option:render:spectrum', label: 'Rendering', aside: 'Painted' });
+    expect(row).toMatchObject({ id: 'option:render:spectrum', label: 'Client', aside: 'Mono: the painted page' });
     const now = OpeningPages.set(painted, row)!;
     expect(now.render).toBe('spectrum');
     expect(OpeningPages.theme(now)).toBe('spectrum');
@@ -32,7 +32,7 @@ describe('Interface › The Spectrum, a rendering of the main player', () => {
     // look"; OR-2559): Painted the choice.
     expect(OpeningPages.theme({ size: 'usual', rolls: 'shown' })).toBe('spectrum');
     expect(OpeningPages.options({ size: 'usual', rolls: 'shown' }, false).rows.find(r => r.setting?.key === 'render'))
-      .toMatchObject({ id: 'option:render:painted', aside: 'Spectrum: the paintings in its colours, the words in its type' });
+      .toMatchObject({ id: 'option:render:painted', aside: 'Spec: the paintings in its colours, the words in its type' });
   });
   it('is applied by the frame to every page, the title too, and asked for by the address', () => {
     const spectrum = { ...painted, render: 'spectrum' as const };
@@ -46,5 +46,17 @@ describe('Interface › The Spectrum, a rendering of the main player', () => {
     expect(ReaderOptions.read(new URLSearchParams('render=spectrum')).render).toBe('spectrum');
     expect(ReaderOptions.read(new URLSearchParams()).render).toBe('spectrum');
     expect(ReaderOptions.read(new URLSearchParams('render=painted')).render).toBe('painted');
+  });
+  // The two clients by their names (the owner, 29 November, night: mono, the painted page, and spec, the Spectrum):
+  // Options says Client: Mono or Spec; the address asks for one by name as by the setting's own value.
+  it('names the clients Mono and Spec, and is asked for one by ?client= beside ?render=', () => {
+    const row = OpeningPages.options(painted, false).rows.find(r => r.setting?.key === 'render')!;
+    expect(row).toMatchObject({ label: 'Client', said: 'Client: Mono' });
+    expect(OpeningPages.options({ ...painted, render: 'spectrum' }, false).rows.find(r => r.setting?.key === 'render'))
+      .toMatchObject({ label: 'Client', said: 'Client: Spec' });
+    expect(ReaderOptions.read(new URLSearchParams('client=mono')).render).toBe('painted');
+    expect(ReaderOptions.read(new URLSearchParams('client=spec')).render).toBe('spectrum');
+    expect(ReaderOptions.read(new URLSearchParams('client=spec&render=painted')).render).toBe('painted');
+    expect(ReaderOptions.read(new URLSearchParams('client=other')).render).toBe('spectrum');
   });
 });

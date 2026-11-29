@@ -128,9 +128,11 @@ export class OpeningPages {
     // just a rendering option in the main kyrie player"; doc/design/direction-2026-11-28-spectrum.md).
     // The Spectrum the default (the owner, 29 November, late: "I think maybe the spectrum is the default look"),
     // painted the choice: once the first hour's census found no page of it blank or broken at 1280 and 390.
-    { key: 'render', label: 'Rendering', glyph: 'sight', values: [
-      { id: 'spectrum', label: 'Spectrum', note: 'the paintings in its colours, the words in its type' },
-      { id: 'painted', label: 'Painted', note: '' }] },
+    // The two clients by their names (the owner, 29 November, night: mono, the painted page, and spec, the
+    // Spectrum): the setting's values stay painted and spectrum inside, as every address and kept setting has them.
+    { key: 'render', label: 'Client', glyph: 'sight', values: [
+      { id: 'spectrum', label: 'Spec', note: 'the paintings in its colours, the words in its type' },
+      { id: 'painted', label: 'Mono', note: 'the painted page' }] },
     // Its sound, in its dress alone (the owner, 29 November: "a tiny tracker and synthbox"), off the first time.
     { key: 'sound', label: 'Sound', values: [{ id: 'off', label: 'Off', note: '' },
       { id: 'on', label: 'On', note: 'the AY chip\'s music, in the Spectrum\'s dress' }],
