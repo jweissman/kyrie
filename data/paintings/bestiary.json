@@ -1,0 +1,15 @@
+{
+  "about": "The bestiary's nine orders, by which the encyclopedia orders its creatures (the owner, 29 November: beasts and true monsters go in these nine orders; a sentient species that can carry a calling is a people, under Planes; giants are a variant of existing creatures, not an order). Engravings on parchment, cut from the owner's sheet assets/emblems-monsters.png (three by three) by python3 scripts/library-emblems.py. The top row an eye with tentacles (Aberration), a stag's head (Beast), a winged figure under a halo (Celestial); the middle a golem of blocks (Construct), a horned and snarling head (Demon), a dragon's head (Dragon); the bottom fire, a wave and rock in one round (Elemental), a dryad crowned with leaves (Fey), a wraith (Spirit and undead). Each creature's order is the encyclopedia's (BestiaryOrders), not this file's.",
+  "source": "emblems-monsters.png",
+  "groups": [
+    { "id": "aberration", "title": "Aberrations", "cell": [0, 0], "file": "paintings/bestiary/aberration.webp" },
+    { "id": "beast", "title": "Beasts", "cell": [0, 1], "file": "paintings/bestiary/beast.webp" },
+    { "id": "celestial", "title": "Celestials", "cell": [0, 2], "file": "paintings/bestiary/celestial.webp" },
+    { "id": "construct", "title": "Constructs", "cell": [1, 0], "file": "paintings/bestiary/construct.webp" },
+    { "id": "demon", "title": "Demons", "cell": [1, 1], "file": "paintings/bestiary/demon.webp" },
+    { "id": "dragon", "title": "Dragons", "cell": [1, 2], "file": "paintings/bestiary/dragon.webp" },
+    { "id": "elemental", "title": "Elementals", "cell": [2, 0], "file": "paintings/bestiary/elemental.webp" },
+    { "id": "fey", "title": "Fey", "cell": [2, 1], "file": "paintings/bestiary/fey.webp" },
+    { "id": "spirit", "title": "Spirits and the undead", "cell": [2, 2], "file": "paintings/bestiary/spirit.webp" }
+  ]
+}
