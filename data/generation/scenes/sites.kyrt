@@ -1,0 +1,47 @@
+# sites: a country's places off the roads, how they are found, named and asked after (src/world/region-sites.ts)
+// A Kyr template (see src/world/kyr-template.ts); what is said of a place, made from sites.json and the country, goes
+// in as Kyr strings ({!told}, {!scene}, {!says}...). For each site {id}: `zone` its place in its wild country {zone}
+// and its track from {from}, or `wild` its own stretch of country {land} (known by {!country} until the town {town}
+// is seen) and its track from {from}, {!taking}; {!hidden} where the track is not seen until it is found. `named` what
+// knowing its name is, and the life of the place ({!ambience} for a work's); `known` the place known for what it is
+// called; `asked` the innkeeper {keeper} asked of it, and asked again, {!also} where the telling teaches the way too;
+// `leads` and `via` (once a way, {way}) where its way goes; `found` the way to it, or `hiddenway` that way found by
+// searching {room}; `hint` what is noticed there before anyone searches; `letters` a name cut over its door; `old`
+// what its makers called it, {!before} what must be known first.
+--- zone
+  Place {id} {!name} is room within {zone} at {x}, {y} seen as {!seen} until {id}_named.
+  Passage {id}_track {!track} is track between {from} and {id} taking 1 hour{!hidden}.
+--- wild
+  Place {land} {!where} is wilderness within region at {x}, {y} seen as {!country} until {town}_why.
+  Place {id} {!name} is room within {land} at 1, 1 seen as {!seen} until {id}_named.
+  Passage {id}_track {!track} is track between {from} and {id} taking {!taking}{!hidden}.
+--- named
+  Discovery {id}_named {!told}.
+  Initially Assert leadsTo({id}_named, {id}).
+  Observe {id}_scene at {id}{!ambience} when true {!scene}.
+--- known
+  Observe {id}_known at {id} as feature when knows(party, {id}_named) {!told}.
+--- asked
+  Topic {id}_asked with {keeper} {!ask} when toldMatter({keeper}, actor) and not knows(actor, {id}_named) once only {
+    Says {!says}.
+    On discuss { Assert knows(actor, {id}_named).{!also} }
+  }
+  Topic {id}_asked_again with {keeper} {!again} when said_{id}_asked() and not been(party, {id}) {
+    Says {!says}.
+  }
+--- leads
+  Initially Assert leadsTo({id}_found, {id}).
+--- via
+  Initially Assert leadsVia({id}_found, {way}).
+--- found
+  Discovery {id}_found {!told}.
+--- hiddenway
+  Discovery {id}_found {!told} { Found by searching {room} {!here}. }
+--- hint
+  Observe {id}_hint at {room} as sign when not knows(party, {id}_found) {!hint}.
+--- letters
+  Observe {id}_letters at {id} when true {!cut} teaches {id}_named.
+--- old
+  Discovery {id}_old {!told}.
+  Observe {id}_old_cut at {id} when {!before}not knows(party, {id}_old) {!cut} teaches {id}_old.
+  Observe {id}_old_known at {id} as feature when knows(party, {id}_old) {!known}.

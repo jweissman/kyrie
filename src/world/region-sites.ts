@@ -8,6 +8,8 @@ import { RegionGeography, type Seat } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionZones } from './region-zones';
 import type { Region } from './region-writer';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/scenes/sites.kyrt' with { type: 'text' };
 import { RegionKey } from './region-key';
 
 // The sites of a generated region as a stranger meets them. A site is seen for what it looks like (a lone tower, a
@@ -65,6 +67,10 @@ export class RegionSites {
     const same = region.sites.filter(s => s.work?.plan === site.work!.plan);
     return (same.indexOf(site) + new Draw(`${RegionKey.of(region)}:${site.work!.plan}:shapes`).int(3)) % 3;
   }
+  static readonly template = KyrTemplates.parse(text);
+  private static group(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'sites');
+  }
   static lines(region: Region, taken: Record<string, string> = {}): string[] {
     return RegionGeography.seats(region).flatMap(seat => this.seat(seat, region, !!taken[seat.site.id]));
   }
@@ -74,27 +80,27 @@ export class RegionSites {
     const great = !!site.work?.great, zone = RegionGeography.atlas(region).zones.find(z => z.id === site.zone);
     const hidden = great || (!claimed && (site.part ?? 0) > 0), tells = hidden || !!zone;
     const lines = [...this.stand(seat, region, { where, hidden }),
-      `  Discovery ${id}_named ${q(`${site.name}: ${seen} in ${said}.${site.work ? '' : RegionGeography.meaning(site)}`)}.`,
-      `  Initially Assert leadsTo(${id}_named, ${id}).`,
       // A work's own plan says how it looks; what is said here of it is the life of the place, told after.
-      `  Observe ${id}_scene at ${id}${site.work ? ' as ambience' : ''} when true ${q(this.scene(seat, region))}.`,
+      ...this.group('named', { id, told: q(`${site.name}: ${seen} in ${said}.${site.work ? '' : RegionGeography.meaning(site)}`),
+        ambience: site.work ? ' as ambience' : '', scene: q(this.scene(seat, region)) }),
       // Where the name is cut over the door, the stone says it; elsewhere the place is known for what it is called.
-      ...this.cut[site.kind] && !site.work ? [] : [`  Observe ${id}_known at ${id} as feature when knows(party, ${id}_named) ${q(`This is ${site.name}${this.worn(region, site) ? ', as the folk call it' : ''}.`)}.`],
+      ...this.cut[site.kind] && !site.work ? [] : this.group('known', { id,
+        told: q(`This is ${site.name}${this.worn(region, site) ? ', as the folk call it' : ''}.`) }),
       // A work's own people tell of it in its plan's words (RegionWorks); anything else, the innkeeper knows.
       ...site.work ? [] : this.asked(seat, region, said, tells)];
     // Every site's way can be learned, told landmark by landmark where it is in wild country; one deep in wild country
     // can also be found by searching where it starts. Told, it is a way the company can set out along (leadsVia).
     const ways = [...zone ? RegionZones.told(region, zone, site.part ?? 0) : [], `${id}_track`];
-    lines.push(`  Initially Assert leadsTo(${id}_found, ${id}).`, ...ways.map(w => `  Initially Assert leadsVia(${id}_found, ${w}).`));
+    lines.push(...this.group('leads', { id }), ...ways.flatMap(way => this.group('via', { id, way })));
     // Found by searching where its track starts, it is told from there, not from the wild's far edge as a teller would
     // (the cold play searched the old bank and was told the way from the edge of the wood: M17-22).
     const told = this.way(seat, region), here = `A track you had not seen goes off from here: the way to {${id}}.`;
-    lines.push(hidden && !great
-      ? `  Discovery ${id}_found ${q(told)} { Found by searching ${RegionZones.room(zone!, site.part!)} ${q(here)}. }`
-      : `  Discovery ${id}_found ${q(told)}.`, ...hidden && !great ? this.hint(region, seat) : []);
+    lines.push(...hidden && !great
+      ? this.group('hiddenway', { id, told: q(told), room: RegionZones.room(zone!, site.part!), here: q(here) })
+      : this.group('found', { id, told: q(told) }), ...hidden && !great ? this.hint(region, seat) : []);
     if (this.cut[site.kind] && !site.work) {
       const cut = (site.old ?? site.name).toUpperCase();
-      lines.push(`  Observe ${id}_letters at ${id} when true ${q(`${this.cut[site.kind]}: ${cut}.`)} teaches ${id}_named.`);
+      lines.push(...this.group('letters', { id, cut: q(`${this.cut[site.kind]}: ${cut}.`) }));
     }
     return [...lines, ...this.old(site)];
   }
@@ -103,12 +109,10 @@ export class RegionSites {
   // answer, with the way there). Written here, not as the topic's own copy, which knows nothing of the place.
   private static asked(seat: Seat, region: Region, where: string, tells: boolean): string[] {
     const q = JSON.stringify, { site, town } = seat, id = site.id, keeper = `${town.id}_innkeeper`;
-    const says = `    Says ${q(`'${site.name},' says {${keeper}}.${this.gloss(site)} '${this.saying(region, site)}'${tells
-      ? ` And {${keeper}} tells you how to find it in ${where}.` : ''}`)}.`;
-    return [`  Topic ${id}_asked with ${keeper} ${q(`Ask {${keeper}} about {${id}}`)} when toldMatter(${keeper}, actor) and not knows(actor, ${id}_named) once only {`,
-      says, `    On discuss { Assert knows(actor, ${id}_named).${tells ? ` Assert knows(actor, ${id}_found).` : ''} }`, '  }',
-      `  Topic ${id}_asked_again with ${keeper} ${q(`Ask {${keeper}} again about {${id}}`)} when said_${id}_asked() and not been(party, ${id}) {`,
-      says, '  }'];
+    const says = q(`'${site.name},' says {${keeper}}.${this.gloss(site)} '${this.saying(region, site)}'${tells
+      ? ` And {${keeper}} tells you how to find it in ${where}.` : ''}`);
+    return this.group('asked', { id, keeper, ask: q(`Ask {${keeper}} about {${id}}`), says,
+      also: tells ? ` Assert knows(actor, ${id}_found).` : '', again: q(`Ask {${keeper}} again about {${id}}`) });
   }
   // An old place called by its Common meaning (see OldPlaces) has its old name cut on it, in its makers' letters: read
   // there, on arriving, it is learned, and said with the place from then on (T24-20).
@@ -119,11 +123,10 @@ export class RegionSites {
       : 'Cut in the old stone, in the old letters';
     // Where its letters are what names it (a barrow's), they are read as its old name once they have named it, without
     // giving the name again: the letters had been told twice running, cut and then read (BL-09: WĪDBRYCG twice).
-    return [`  Discovery ${id}_old ${q(`${site.name}: its makers called it ${site.old}.`)}.`,
-      `  Observe ${id}_old_cut at ${id} when ${letters ? `knows(party, ${id}_named) and ` : ''}not knows(party, ${id}_old) `
-        + `${q(letters ? 'The letters are its makers\' own name for it.' : `${cut}: ${site.old.toUpperCase()}.`)}`
-        + ` teaches ${id}_old.`,
-      `  Observe ${id}_old_known at ${id} as feature when knows(party, ${id}_old) ${q(`Its makers called it ${site.old}.`)}.`];
+    return this.group('old', { id, told: q(`${site.name}: its makers called it ${site.old}.`),
+      before: letters ? `knows(party, ${id}_named) and ` : '',
+      cut: q(letters ? 'The letters are its makers\' own name for it.' : `${cut}: ${site.old.toUpperCase()}.`),
+      known: q(`Its makers called it ${site.old}.`) });
   }
   // Where a track goes off unseen, something noticed there before anyone searches, once for the place, until the
   // way is found: searching had been a lottery played everywhere in case (REV-02).
@@ -131,8 +134,7 @@ export class RegionSites {
     const zone = RegionGeography.atlas(region).zones.find(z => z.id === seat.site.zone)!, part = seat.site.part!;
     const hint = RegionZones.table[zone.wild]?.hint, id = seat.site.id, room = RegionZones.room(zone, part);
     const first = region.sites.find(s => s.zone === zone.id && s.part === part && !s.work?.great) === seat.site;
-    return hint && first ? [`  Observe ${id}_hint at ${room} as sign when not knows(party, ${id}_found)`
-      + ` ${JSON.stringify(hint)}.`] : [];
+    return hint && first ? this.group('hint', { id, room, hint: JSON.stringify(hint) }) : [];
   }
   // The way to a site, as the innkeeper tells it or as it is seen from somewhere high (see RegionSights): through its
   // wild country landmark by landmark to where its track starts, or where its track goes from. Named as the company
@@ -154,18 +156,17 @@ export class RegionSites {
     if (zone) {
       const from = RegionZones.room(zone, site.part ?? 0);
       const [x, y] = seat.spot;
-      return [`  Place ${id} ${q(site.name)} is room within ${zone.id} at ${x}, ${y} seen as ${q(seen)} until ${id}_named.`,
-        `  Passage ${id}_track ${q(`the track to {${id}}`)} is track between ${from} and ${id} taking 1 hour${hidden ? ` hidden until ${id}_found` : ''}.`];
+      return this.group('zone', { id, name: q(site.name), zone: zone.id, x: `${x}`, y: `${y}`, seen: q(seen), from,
+        track: q(`the track to {${id}}`), hidden: hidden ? ` hidden until ${id}_found` : '' });
     }
     const [x, y] = seat.spot, start = this.start(seat, region);
     // Known by the town it lies from only once that town is seen (OR-812): till then by its side of the country ("the
     // south-eastern fen"), or, in the middle of it, by what stands there.
     const country = RegionGeography.country[region.terrain] ?? 'country', side = this.side(seat, region);
     const land = side === 'here' ? `the ${country} about ${seen}` : `the ${side}ern ${country}`;
-    return [`  Place ${seat.land} ${q(where)} is wilderness within region at ${x}, ${y} seen as ${q(land)}`
-      + ` until ${seat.town.id}_why.`,
-      `  Place ${id} ${q(site.name)} is room within ${seat.land} at 1, 1 seen as ${q(seen)} until ${id}_named.`,
-      `  Passage ${id}_track ${q(`the track to {${id}}`)} is track between ${start.from} and ${id} taking ${RegionRoads.time(start.minutes)}${hidden ? ` hidden until ${id}_found` : ''}.`];
+    return this.group('wild', { id, land: seat.land, where: q(where), x: `${x}`, y: `${y}`, country: q(land),
+      town: seat.town.id, name: q(site.name), seen: q(seen), track: q(`the track to {${id}}`), from: start.from,
+      taking: RegionRoads.time(start.minutes), hidden: hidden ? ` hidden until ${id}_found` : '' });
   }
   // Which of the sites in the same part of the same wild country this is, for its place on the chart.
   private static rank(region: Region, seat: Seat): number {
