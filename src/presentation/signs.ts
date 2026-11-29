@@ -1,4 +1,5 @@
 import { PresentationResources } from '../ports/presentation-resources';
+import { AtlasRead } from './atlas-read';
 import { Emblems } from './emblems';
 import { Emphasis } from './emphasis';
 import type { Aspect, MarkKind } from './glance-types';
@@ -45,10 +46,11 @@ export class Signs {
     const domain = PresentationResources.domain(), kept = this.derived.get(domain);
     if (kept) { return kept; }
     const texts = Object.assign({}, ...Object.values(Emblems.sets).map(s => s.text ?? {}));
-    const aspects: Record<Aspect, { sign: string; plain: string }> = {
-      undertaking: { sign: '✦', plain: '*' }, danger: { sign: '⚠', plain: '!' }, exploration: { sign: '◇', plain: '+' },
-      payoff: { sign: '¤', plain: '$' }, knowledge: { sign: 'ℹ', plain: 'i' }, wonder: { sign: '✧', plain: '~' },
-      companionship: { sign: texts.companion ?? '&', plain: '&' } };
+    // Each aspect's signs as the setting's Atlas declares them (data/rules/atlas.mercy), the emblem's where it names
+    // one the setting's emblems draw.
+    const aspects: Record<Aspect, { sign: string; plain: string }> = Object.fromEntries(
+      Object.entries(AtlasRead.of(PresentationResources.atlas()).signs).map(([a, { sign, plain, emblem }]) =>
+        [a, { sign: (emblem === undefined ? undefined : texts[emblem]) ?? sign, plain }]));
     const acts = { talk: texts.someone ?? '·', fight: '⚔', act: '◆', search: texts.search ?? '?',
       go: texts.go_on ?? '→', journey: texts.journey ?? '⇢', light: '☀', wait: texts.wait ?? '·', care: '✚',
       study: '✎', other: '·' };
@@ -58,7 +60,7 @@ export class Signs {
   }
   // Each aspect as one character, and as a plain one where a terminal has no unicode: drawn where colour is not (an
   // act's indicator without colour), and for what an act is besides its colour (see Indicator). A companion is the
-  // emblem the page draws beside such an act (acts.companion).
+  // emblem the page draws beside such an act (the Atlas names it: its emblem companion).
   static get aspects(): Record<Aspect, { sign: string; plain: string }> { return this.maps().aspects; }
   // One aspect's signs; an aspect with none is refused by name.
   static aspect(a: Aspect): { sign: string; plain: string } {

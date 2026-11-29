@@ -367,6 +367,11 @@ Feature: Authoring forms and their lint
     In: an act at a place
     Test: is the act its guard written out makes
 
+  Scenario: The aspects' signs and a perception's reach are the Atlas's, declared in Mercy
+    Spec: test/small/mercy-ontology.test.ts
+    In: an ontology in Mercy
+    Test: declares the aspects' signs and how far off each is perceived, as their tables had been
+
   @OR-2629 @P2 @requirement
   Scenario: The ability language cannot say a blow
     Wanted: The ability language cannot say a blow: a weapon's attack, or one with the body's own weapon at a bonus

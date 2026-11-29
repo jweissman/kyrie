@@ -5,24 +5,35 @@
 // this is how the meaning is drawn. Gold is the aim the player follows and nothing else; green what is to be gained;
 // blue what is to be learned or looked into; red a danger seen (a fight); violet the mathematical (the owner, 15
 // November: five colours and no more). An aspect with no tone is drawn as its icon, in the order written here: a
-// companion first, then somewhere worth a look.
+// companion first, then somewhere worth a look. Each aspect has its sign, one character drawn where colour is not (an
+// act's indicator without colour, the terminal's rows: src/presentation/signs.ts), and a plain one where a terminal has
+// no unicode; a sign the setting's emblems draw (data/paintings/emblems.json, its `text`) is the emblem's.
 Ontology atlas "the Atlas" {
   // A colour of the page, as its sRGB (the terminal's true colour; the page's own tokens give it in OKLCH:
   // web/reader/foundations.css, glance.css, --tone-*, held to these by test/small/terminal-colour).
   Form Tone(red: integer, green: integer, blue: integer).
   // What an opportunity is to the company, in words, and its colour where it has one. Ordered: the first toned aspect
   // an act has is its colour (the followed aim's gold strictly first, then a danger seen, then the most particular).
-  Form Aspect(tone: Tone?) named ordered.
+  Form Aspect(tone: Tone?, sign: string, plain: string, emblem: string?) named ordered.
+  // How many places off, along the ways the company can see from where it stands, it perceives an aspect
+  // (src/presentation/perception.ts; the owner, 11 November: perception range is not actionability): for anyone, or
+  // by a capability the company has (a perk, a calling's gift). The farthest it has is its reach; none, it perceives
+  // nothing of that aspect off along a way.
+  Form Reach(aspect: Aspect, places: integer, by: string?).
 }
 Tone gold red 242 green 189 blue 76.
 Tone green red 95 green 211 blue 182.
 Tone blue red 121 green 174 blue 247.
 Tone red red 255 green 107 blue 69.
 Tone violet red 180 green 156 blue 255.
-Aspect undertaking "your aim" tone gold.
-Aspect danger "danger" tone red.
-Aspect payoff "to gain" tone green.
-Aspect knowledge "to learn" tone blue.
-Aspect wonder "uncanny" tone violet.
-Aspect companionship "a companion".
-Aspect exploration "worth a look".
+Aspect undertaking "your aim" tone gold sign "✦" plain "*".
+Aspect danger "danger" tone red sign "⚠" plain "!".
+Aspect payoff "to gain" tone green sign "¤" plain "$".
+Aspect knowledge "to learn" tone blue sign "ℹ" plain "i".
+Aspect wonder "uncanny" tone violet sign "✧" plain "~".
+Aspect companionship "a companion" sign "&" plain "&" emblem "companion".
+Aspect exploration "worth a look" sign "◇" plain "+".
+// A possible companion one place off, for anyone; a Gregarious company (a perk or a bard's gift, not yet in the game)
+// three.
+Reach companion aspect companionship places 1.
+Reach gregarious aspect companionship places 3 by "gregarious".

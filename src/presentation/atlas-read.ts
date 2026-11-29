@@ -2,11 +2,15 @@ import { MercyOntologies, type MercyOntology } from 'kyr-lang';
 import type { Aspect } from './glance-types';
 
 // The Atlas as the setting declares it (data/rules/atlas.mercy, a Mercy ontology: OR-2461), read once for every text a
-// setting gives: each Aspect its words and, where it has one, its Tone; each Tone its sRGB.
+// setting gives: each Aspect its words, its signs and, where it has one, its Tone; each Tone its sRGB; each Reach how
+// far off an aspect is perceived, and by what.
+export interface AspectSigns { sign: string; plain: string; emblem?: string }
+export interface Reach { aspect: Aspect; places: number; by?: string }
 export interface Atlas {
   tones: Readonly<Record<Aspect, string>>; words: Readonly<Record<Aspect, string>>;
   rgb: Readonly<Record<string, readonly [number, number, number]>>; precedence: readonly Aspect[];
   iconed: readonly Aspect[]; order: readonly Aspect[];
+  signs: Readonly<Record<Aspect, AspectSigns>>; reach: readonly Reach[];
 }
 export class AtlasRead {
   private static readonly read = new Map<string, Atlas>();
@@ -15,7 +19,8 @@ export class AtlasRead {
     if (!atlas) { this.read.set(text, atlas = text ? this.made(MercyOntologies.read(text)) : this.none); }
     return atlas;
   }
-  private static readonly none: Atlas = { tones: {}, words: {}, rgb: {}, precedence: [], iconed: [], order: [] };
+  private static readonly none: Atlas = { tones: {}, words: {}, rgb: {}, precedence: [], iconed: [], order: [],
+    signs: {}, reach: [] };
   private static made(o: MercyOntology): Atlas {
     const aspects = o.instances.Aspect, tones = o.instances.Tone;
     if (!aspects || !tones) { throw new Error(`The Atlas ${o.id} declares no form Aspect or Tone`); }
@@ -26,6 +31,10 @@ export class AtlasRead {
       rgb: Object.fromEntries(tones.map(t => [t.id, [t.fields.red, t.fields.green, t.fields.blue].map(Number) as
         [number, number, number]])),
       precedence: toned.map(a => a.id), iconed: iconed.map(a => a.id), order: [...toned, ...iconed].map(a => a.id),
+      signs: Object.fromEntries(aspects.map(a => [a.id, { sign: String(a.fields.sign), plain: String(a.fields.plain),
+        ...a.fields.emblem === undefined ? {} : { emblem: String(a.fields.emblem) } }])),
+      reach: (o.instances.Reach ?? []).map(r => ({ aspect: String(r.fields.aspect), places: Number(r.fields.places),
+        ...r.fields.by === undefined ? {} : { by: String(r.fields.by) } })),
     };
   }
 }

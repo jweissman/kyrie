@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MercyOntologies, type MercyOntology } from 'kyr-lang';
 import { Emphasis } from '../../src/presentation/emphasis';
+import { Signs } from '../../src/presentation/signs';
 
 // Mercy as an ontology (OR-2461; doc/design/direction-2026-11-29-mercy.md), its first proving case: a setting's words
 // declared as forms and their instances, not as TypeScript. The Atlas's aspects (data/rules/atlas.mercy, given by the
@@ -44,7 +45,7 @@ describe('an ontology in Mercy', () => {
     // The aspects with no tone are drawn as icons, a companion first (TP-03); every aspect in one order.
     expect([[...Emphasis.iconed], [...Emphasis.order]]).toEqual([['companionship', 'exploration'],
       ['undertaking', 'danger', 'payoff', 'knowledge', 'wonder', 'companionship', 'exploration']]);
-    expect([atlas.id, atlas.name, Object.keys(atlas.forms)]).toEqual(['atlas', 'the Atlas', ['Tone', 'Aspect']]);
+    expect([atlas.id, atlas.name, Object.keys(atlas.forms)]).toEqual(['atlas', 'the Atlas', ['Tone', 'Aspect', 'Reach']]);
   });
   // An aspect's id is the engine's name for a meaning (Aspects: the aim it gilds is its undertaking); its words, its
   // tone and the tone's colour are the Atlas's alone.
@@ -56,6 +57,20 @@ describe('an ontology in Mercy', () => {
     expect([named, /\btype (Aspect|Tone)\b/.test(code), /\b\d{2,3}, \d{2,3}, \d{2,3}\b/.test(code)])
       .toEqual([[], false, false]);
     expect(() => Emphasis.word('wanderlust')).toThrow("No aspect wanderlust in the setting's Atlas");
+  });
+  // The aspects' signs (Signs.aspects) and a perception's reach (Perception.reach) were TypeScript tables keyed by
+  // aspect until 29 November (lang-33-1129); each is now the Atlas's, a field of its Aspect and a form of its own.
+  it("declares the aspects' signs and how far off each is perceived, as their tables had been", () => {
+    const signs = Object.fromEntries(Object.entries(Signs.aspects).map(([a, s]) => [a, [s.sign, s.plain]]));
+    expect(signs).toEqual({ undertaking: ['✦', '*'], danger: ['⚠', '!'], exploration: ['◇', '+'],
+      payoff: ['¤', '$'], knowledge: ['ℹ', 'i'], wonder: ['✧', '~'],
+      // A companion's sign is the emblem the setting draws beside such an act (data/paintings/emblems.json).
+      companionship: [Signs.emblem('companion')!, '&'] });
+    expect(atlas.instances.Reach!.map(r => [r.fields.aspect, r.fields.places, r.fields.by ?? null]))
+      .toEqual([['companionship', 1, null], ['companionship', 3, 'gregarious']]);
+    const code = ['signs.ts', 'perception.ts'].map(f => readFileSync(join(import.meta.dir, '../../src/presentation', f),
+      'utf8').split('\n').filter(l => !l.trim().startsWith('//')).join('\n')).join('\n');
+    expect([/[✦⚠◇¤ℹ✧]/.test(code), /gregarious|companionship: \{/.test(code)]).toEqual([false, false]);
   });
   it('checks each instance against its form, at its line', () => {
     expect([
