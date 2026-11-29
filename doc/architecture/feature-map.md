@@ -5,14 +5,15 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 494 pins (463 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 764 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 494 pins (463 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 772 live rows, 305 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 1 met · 1 wanted · 2 defects
+- **Acts offered in a scene** · represented · 1 met · 2 wanted · 2 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
+  - requirement OR-2966 P2: In someone's own store or house, they are among the four: standing in Cedric's store (s0) the four…
 - **Looking, searching and reading a place** · represented · 1 met · 8 wanted · 3 defects
   - ○ a second look or search at a place gives something its first look did not
   - ○ every layer (world, country, region, hex, building) has its icon, shown where it is named
@@ -132,7 +133,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 18 met · 16 wanted · 19 defects
+- **Fights that cost** · represented · 18 met · 16 wanted · 20 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -349,7 +350,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Trade
 
-- **Markets and prices** · represented · 4 met · 13 wanted · 2 defects
+- **Markets and prices** · represented · 4 met · 14 wanted · 2 defects
   - requirement BO-12 P1: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over…
   - requirement OR-1440 P1: Five expeditions on the reference seed prepare and go about much the same way (the economy…
   - direction OR-678 P1: Progression and economy (the owner's playtest, 25 November): little treasure, nothing to spend it…
@@ -363,6 +364,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-610 P2: A domain-tier buyer, and something to buy between the field and the domain: a deep site's prize…
   - requirement PV-01 P2: **The Alchemist:** collect three plants, experiment, discover a preparation, reproduce it, use or…
   - direction WD-04 P2: No price follows a country's want: a merchant's stock and prices are by trade, the same wherever…
+  - requirement OR-2963 P2: A store's trade leads with what it sells, not with selling what the company wields and wears: at…
 
 ### Character development, charms and the Book
 
@@ -1017,7 +1019,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 23 met · 32 wanted · 30 defects
+- **Rows, lenses and the frame** · represented · 23 met · 32 wanted · 32 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1073,7 +1075,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 79 met · 8 wanted · 3 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 79 met · 8 wanted · 5 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1369,7 +1371,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2057 P3: No type says what kind of data it is: compiled modules, projected facts, revisions, screens,…
   - direction OR-2285 P3: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000…
   - requirement OR-2560 P2: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205…
-- **Testing instruments** · represented · 1 met · 22 wanted · 11 defects
+- **Testing instruments** · represented · 1 met · 22 wanted · 12 defects
   - requirement OR-1151 P1: An oracle in dev builds (the owner: "an oracle ball somewhere in dev builds that shows the world…
   - requirement OR-508 P1: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has…
   - direction OR-1080 P2: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting…

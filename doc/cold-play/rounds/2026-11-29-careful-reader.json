@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-29",
+  "sha": "4266b4fb7a6194a6afb89f164a8473bdc4056613",
+  "kind": "careful-reader",
+  "session": "cold-D2-2026-11-29T14:34Z",
+  "rubric": {
+    "id": "first-hour",
+    "version": "1"
+  },
+  "criteria": {
+    "beginning": {
+      "score": 4,
+      "max": 4
+    },
+    "agency": {
+      "score": 3,
+      "max": 4
+    },
+    "trust": {
+      "score": 2,
+      "max": 4
+    },
+    "discovery": {
+      "score": 4,
+      "max": 4
+    },
+    "continuation": {
+      "score": 3,
+      "max": 4
+    }
+  },
+  "total": 80,
+  "clarity": 7,
+  "wantingToGoOn": 7,
+  "moves": 89,
+  "fictionalTime": "the morning to the afternoon of 30 Haysel, day 1, a storm above ground (the painted page says the part of the day, not the hour)",
+  "client": "the painted page (?client=mono), read beside round D1's Spectrum",
+  "configuration": {
+    "agent": "claude -p (Claude Code 2.1.312 native binary)",
+    "model": "claude-sonnet-5-5",
+    "tools": [
+      "send.sh",
+      "show.py (by path)"
+    ],
+    "prompt": "scripts/cold-play.sh on cold-1129 (regimen v1, the default kind; the page runner mended to begin a life on the painted page, OR-2968, and to keep a line repeated further down the page, OR-2967)"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "audit": "The lead checked the citations against out.jsonl. 107 moves sent, 89 played: 18 refused, most of them ids from a page before (the store's talk sent while trading, T11 and T29; the stair's rows sent from Cedric's, T26; 'fight:through' after a fight was won), two the runner's own: the bronze mirror's look row timed out twice (T66, T67: 'attribute: Timeout 8000ms', OR-1850's family, open). The first start was lost to the runner (OR-2968) and the round begun again from nothing at 14:34. The agent could not write log.md or report.md (Edit only, outside its working directory); its report is its reply, kept as report.md. Beginning 4 holds (T0-6). Agency 3 holds (T16 a scroll bought, T37-39 the pole, candle and battleaxe sold for Alma's fee, T58 the glyph unsaid by what the character knew, T60-62 the casket's riddle). Trust 2 is kept, though most of its citations do not hold as the game's failures: the scroll (T14) was never said to be needed, and the character's reading of the old hand was the game's to tell, not to warn; Alma's fee (T25) is said as soon as she is asked; the rows that 'changed with the page' (T26, T29) were ids sent from a page before; the zombies after the parley (T69) had come into the camp and were said to be there ('Should be won … It has not reached you yet'), the parley's success and their onslaught both told, though their onslaught twice (OR-2965); the coins (T88) had their row among the rest ('scattered coins'). What does hold against trust was met but not cited: the aim's row leading the four as 'You have read' for thirty turns (OR-2962). No score is moved toward a target. Discovery 4 holds (T19-20 the humming stone, T42 the kerb-stones read, T57-58 the glyph read as a word and unsaid, T60-62 the casket). Continuation 3 holds on concrete reasons: Alma's brother ('If we find him, we bring him up'), the barrow going deeper, and the copy to show Hadrian. Not filed: the pole's rows offered after the pole was sold (T56-60; Alma, a warrior with her own pack, may carry one: unverified, so not a defect); the painting's artist credit ('Trujillo Juan') drawn over the keeper's words in his talk (the credit is the painted page's, by design).",
+  "filed": [
+    "OR-2962",
+    "OR-2963",
+    "OR-2965",
+    "OR-2966",
+    "OR-2968"
+  ],
+  "evidence": [
+    "doc/cold-play/rounds/2026-11-29-careful-reader/out.jsonl",
+    "doc/cold-play/rounds/2026-11-29-careful-reader/lines.txt",
+    "doc/cold-play/rounds/2026-11-29-careful-reader/report.md",
+    "doc/cold-play/rounds/2026-11-29-careful-reader/played.txt",
+    "doc/cold-play/rounds/2026-11-29-careful-reader/prompt.md"
+  ]
+}

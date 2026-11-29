@@ -1,0 +1,107 @@
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest/0:Talk/0:Give Hadrian the brothers' letter"}
+{"act":"region__s1_priest/0:Talk/0:Ask Hadrian what the matter is in Broadbourne"}
+{"act":"talk:trade"}
+{"act":"talk:back"}
+{"act":"region__s1_priest#leave"}
+{"act":"travel:region__s1_wood_edge"}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"region__s1_merchant/0:Talk/0:Ask Cedric what the matter is in Broadbourne"}
+{"act":"talk:trade"}
+{"act":"talk:more"}
+{"act":"trade:more"}
+{"act":"trade:more"}
+{"act":"trade:more"}
+{"act":"region__s1_merchant/0:Buy/0:A scroll of comprehend languages — 10 coin"}
+{"act":"talk:back"}
+{"act":"region__s1_merchant/0:Talk/0:Ask Cedric what is buried in the barrow under the beeches"}
+{"act":"region__s1_merchant#leave"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"region__s1_wood_doorstone#look"}
+{"act":"region__s1_wood_doorstone/0:Listen at it"}
+{"act":"region__s1_wood_doorstone/0:Listen at it"}
+{"act":"region__s1_wood_doorstone#look"}
+{"act":"exit:region__s1_ud"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting/0:Talk/0:Ask Alma whether she would come down with you"}
+{"act":"speech:on"}
+{"act":"region__s1_ud_waiting#leave"}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"talk:trade"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"talk:trade"}
+{"act":"region__s1_merchant/0:Talk/0:Tell Cedric what is down under the fallen stones"}
+{"act":"region__s1_merchant/0:Sell a ten-foot pole — 1 coin"}
+{"look":true}
+{"act":"trade:more"}
+{"act":"trade:more"}
+{"act":"trade:more"}
+{"act":"trade:more"}
+{"act":"trade:more"}
+{"act":"trade:more"}
+{"act":"region__s1_merchant/0:Sell a ten-foot pole — 1 coin"}
+{"act":"region__s1_merchant/0:Sell a candle — 1 coin"}
+{"act":"region__s1_merchant/0:Sell a battleaxe — 2 coin"}
+{"act":"talk:back"}
+{"act":"region__s1_merchant#leave"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"region__s1_wood_doorstone/0:Listen at it"}
+{"act":"exit:region__s1_ud"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting/0:Talk/0:Ask Alma whether she would come down with you"}
+{"act":"region__s1_ud_waiting/0:Ask Alma to join the company — 6 coin"}
+{"act":"region__s1_ud_waiting#leave"}
+{"act":"light:region__party_1__torch"}
+{"act":"region__s1_ud_makers/0:Read the marks on the kerb-stones"}
+{"act":"company/0:Copy the old writing into your book, stroke by stroke"}
+{"act":"light:region__s1_ud_waiting_person__torch"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"look":true}
+{"act":"region__s1_ud_barrow_mouth_find0#look"}
+{"act":"exit:region__s1_ud_barrow_robbers/0:Look at the arcane glyph/0:Look closely"}
+{"look":true}
+{"act":"region__s1_ud_barrow_mouth_find0/0:Take"}
+{"act":"exit:region__s1_ud_barrow_robbers/0:Look at the arcane glyph/0:Look closely"}
+{"act":"exit:region__s1_ud_barrow_robbers/0:Unsay the glyph, letter by letter"}
+{"act":"exit:region__s1_ud_barrow_robbers"}
+{"act":"region__s1_ud_barrow_robbers_casket#look"}
+{"look":true}
+{"act":"region__s1_ud_barrow_robbers_casket/0:Press the word “Artichoke” on the casket"}
+{"look":true}
+{"act":"fight:auto"}
+{"act":"fight:through"}
+{"act":"onward"}
+{"act":"region__s1_ud_barrow_robbers_casket_gift#look"}
+{"look":true}
+{"act":"region__s1_ud_barrow_robbers_casket_gift#look"}
+{"look":true}
+{"act":"region__s1_ud_barrow_robbers_dwellers/0:Tell the grave-robbers you are after the same thing · an even chance · one try"}
+{"act":"fight:auto"}
+{"act":"fight:through"}
+{"look":true}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:through"}
+{"act":"fight:auto"}
+{"act":"fight:through"}
+{"act":"onward"}
+{"act":"region__s1_ud_barrow_robbers_casket_gift/0:Take a bronze mirror from the stone casket"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud_barrow_passage/0:Go"}
+{"look":true}
+{"act":"exit:region__s1_ud_barrow_passage"}
+{"act":"exit:region__s1_ud_barrow_chamber"}
+{"act":"region__s1_ud_barrow_chamber_dwellers/0:Attack"}
+{"act":"fight:through"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:through"}
+{"act":"onward"}
+{"act":"exit:region__s1_ud_barrow_recess2"}

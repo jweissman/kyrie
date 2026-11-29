@@ -1,0 +1,1 @@
+the deployed page https://jweissman.github.io/kyrie/?client=mono, built {"commit":"4266b4fb","built":"2026-11-29T14:23:27.006Z"}

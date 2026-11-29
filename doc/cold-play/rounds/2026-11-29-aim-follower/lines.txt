@@ -1,0 +1,80 @@
+{"act":"begin"}
+{"act":"set-out-now"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest/0:Talk/0:Give Hadrian the brothers' letter"}
+{"act":"region__s1_priest/0:Talk/0:Ask Hadrian what the matter is in Broadbourne"}
+{"act":"region__s1_priest/0:Talk/0:Ask Hadrian what the shrine is short of"}
+{"act":"region__s1_priest#leave"}
+{"follow":"origin__errand"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_shop"}
+{"act":"place:more"}
+{"act":"region__s1_merchant#talk"}
+{"act":"talk:trade"}
+{"act":"talk:back"}
+{"act":"region__s1_merchant#leave"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"region__s1_wood_doorstone#look"}
+{"act":"region__s1_wood_doorstone/0:Listen at it"}
+{"act":"region__s1_wood_doorstone#back"}
+{"act":"exit:region__s1_ud"}
+{"act":"light:region__party_1__torch"}
+{"act":"region__s1_ud_makers#look"}
+{"act":"region__s1_ud_makers/0:Read the marks on the kerb-stones"}
+{"act":"region__s1_ud_makers#back"}
+{"act":"company/0:Copy the old writing into your book, stroke by stroke"}
+{"act":"company/0:Copy the old writing into your book, stroke by stroke"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting/0:Talk/0:Ask Alma whether she would come down with you"}
+{"act":"region__s1_ud_waiting/0:Ask Alma to join the company — 6 coin"}
+{"act":"region__s1_ud_waiting#leave"}
+{"act":"light:region__party_1__candle"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud_barrow_passage/0:Draw out what is in there, and wait for it here"}
+{"act":"ability:melee"}
+{"act":"ability:melee/region__s1_ud_barrow_passage_dwellers_person"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"go"}
+{"act":"onward"}
+{"act":"zx-more"}
+{"act":"exit:region__s1_ud_barrow_robbers/0:Unsay the glyph, letter by letter"}
+{"act":"exit:region__s1_ud_barrow_robbers/0:Go"}
+{"act":"region__s1_ud_barrow_robbers_device/0:Attack"}
+{"act":"region__s1_ud_barrow_robbers_dwellers/0:Ask the grave-robbers to let you by · an even chance · one try"}
+{"act":"region__s1_ud_barrow_robbers_casket#look"}
+{"look":true}
+{"act":"region__s1_ud_barrow_robbers_casket/0:Press the word “Artichoke” on the casket"}
+{"look":true}
+{"act":"region__s1_ud_barrow_robbers_casket_gift/0:Take a bronze mirror from the stone casket"}
+{"key":"Escape"}
+{"act":"travel:region__s1_green"}
+{"act":"travel:region__s1_shrine"}
+{"look":true}
+{"act":"exit:region__s1_shrine"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest/0:Talk/0:Show Hadrian what you copied at the barrow under the beeches"}
+{"act":"region__s1_priest#leave"}
+{"follow":"region__s1_ud_bane_aim"}
+{"act":"travel:region__s1_ud_site"}
+{"act":"exit:region__s1_ud_barrow_passage"}
+{"act":"company/0:Search here"}
+{"look":true}
+{"act":"exit:region__s1_ud_barrow_vent/0:Look at the hidden switch/0:Look closely"}
+{"look":true}
+{"act":"exit:region__s1_ud_barrow_vent/0:Look at the hidden switch"}
+{"act":"exit:region__s1_ud_barrow_chamber"}
+{"act":"region__s1_ud_barrow_chamber_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"look":true}
+{"act":"onward"}
+{"act":"region__s1_ud_barrow_chamber_coins#look"}
+{"look":true}
+{"act":"region__s1_ud_barrow_chamber_coins/0:Gather up the coins"}
+{"act":"region__s1_ud_barrow_chamber_coins#back"}
+{"act":"exit:region__s1_ud_barrow_back_stone"}

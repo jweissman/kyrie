@@ -6,7 +6,7 @@ If you are blocked or stop early, say where and why, and score what you met. Nev
 
 You are a blind player: do NOT read any source code, data files, documents, tests, or git history anywhere on this machine. The only things you may use are these, in {DIR}/:
 - `python3 {DIR}/show.py {DIR}/out.jsonl` shows every turn so far (add `full` after it to include routine rows it hides). Start with it to see turn 0.
-- `{DIR}/send.sh '<one JSON line>'` sends one move and prints what came of it (add a second argument `full` to see every row). A move is one of: `{"act":"<id>"}` with an id from the offered rows (lines starting P are what the game leads with, R the rest), `{"look":true}` to look about, `{"follow":"<aim id>"}` to follow one of your aims. One move per call; never run two at once.
+- `{DIR}/send.sh '<one JSON line>'` sends one move and prints what came of it (add a second argument `full` to see every row). A move is one of: `{"act":"<id>"}` with an id from the offered rows (lines starting P are what the game leads with, R the rest), `{"look":true}` to look about, `{"follow":"<aim id>"}` to follow one of your aims, `{"key":"Escape"}` where the page says a key does something. One move per call; never run two at once.
 The game is already running; do not start or stop anything else.
 
 Keep a think-aloud log as you play in {DIR}/log.md (a line or two per turn or group of turns: what you see, what you want, what confused you, quoting the game's words). When you stop, write {DIR}/report.md in this shape:
