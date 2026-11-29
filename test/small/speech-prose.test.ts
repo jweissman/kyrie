@@ -10,8 +10,8 @@ import { SpeechProse, type SpeechRule } from '../../src/presentation/speech-pros
 // breaking a rule is counted against it, and taken out again the census is as it was; and `bin/kyrie lint` advises
 // each fault at its line. The first hour's speakers are held to none (test/first-hour-speakers).
 const held: { corpus: SpeechCount; firstHour: SpeechCount } = {
-  corpus: { cluster: 1462, overused: 9596, 'run-on': 3425, list: 1358, clutter: 942 },
-  firstHour: { cluster: 129, overused: 676, 'run-on': 114, list: 50, clutter: 34 },
+  corpus: { cluster: 1444, overused: 9508, 'run-on': 3403, list: 1345, clutter: 936 },
+  firstHour: { cluster: 111, overused: 588, 'run-on': 92, list: 37, clutter: 28 },
 };
 const lines = SpeechCorpus.lines(), overused = SpeechLint.overused(lines);
 const faults = SpeechLint.faults(lines, overused);

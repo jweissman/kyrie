@@ -54,7 +54,7 @@ describe('speech in turns', () => {
     expect(all.filter(s => bare(SpeechTurns.turns(s).join(' ')) !== bare(s))).toEqual([]);
   });
   it('is written past a turn no more often than it was', () => {
-    const held = 367;
+    const held = 324;
     expect(SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length).toBeLessThanOrEqual(held);
   });
 });

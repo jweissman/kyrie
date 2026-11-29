@@ -144,7 +144,7 @@ Module lab "The undercroft at Lowmouth" {
   Entity low_u_rats_job: fact "Clear the rats out of the corn-store cellar, under the old corn-store at Lowmouth.".
   Entity low_u_rats_source: fact "The rats come up into the cellar by a run of their own from their nest below, over the old drain.".
   Topic low_u_rats_job_ask with low_merchant "Ask {low_merchant} about the rats in the corn-store" when (toldMatter(low_merchant, actor) or knows(actor, low_u_notice) or been(actor, low_u_store)) and not low_u_given(low_u_rats_job) and not low_u_done(low_u_rats_job) once {
-    Says "'They've got into the old corn-store from underneath,' says {low_merchant}. 'Rats, a couple of them at the least, and bold with it. I've lost a third of the grain.' A key comes off a nail behind the counter. 'There's a trapdoor in the floor. Kill them, and find where they're getting in, or they'll be back by harvest. Ten coin, and I'll see you right for a lantern besides.'".
+    Says "'They've got into the old corn-store from underneath,' says {low_merchant}. 'Rats, a couple of them at the least. I've lost a third of the grain.' A key comes off a nail. 'There's a trapdoor in the floor. Kill them and find where they get in. Ten coin, and a lantern.'".
     On discuss { Assert knows(actor, low_u_rats_job). Assert low_u_given(low_u_rats_job). Give corn_store_key to actor. Assert keyholder(actor, low_u_store_lock). }
   }
   Observe low_u_rats_run_seen at low_u_warren as sign when not knows(party, low_u_rats_source) "The rats have worn a path in the dirt along the back wall of the runs. It goes down through the old brickwork, toward the smell of the drain." teaches low_u_rats_source.
@@ -215,7 +215,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Measure low_u_thanked_at(group).
   Topic low_u_favour with low_merchant "Ask {low_merchant} how the corn-store is keeping" when grateful(low_merchant, actor) and watch(clock) >= low_u_thanked_at(low_merchant) + 72 once {
-    Says "'Dry and quiet,' says {low_merchant}. 'The grain is going out by the cartload.' A candle and a flask of oil come across the counter. 'No charge. You'll be going down again, I don't doubt.'".
+    Says "'Dry and quiet,' says {low_merchant}. 'The grain is going out by the cartload.' A candle and a flask of oil come across the counter. 'No charge.'".
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
   Objective low_u_door_owed when low_u_hasp_noted(low_u_store_lock) and state(low_u_store_lock, torn) and not low_u_docked(low_u_store_lock) toward low_u_store "{low_merchant} will know you by the splinters. Set the corn-store's hasp back, or be docked for the door.".
@@ -228,7 +228,7 @@ Module lab "The undercroft at Lowmouth" {
   }
   Item low_u_cellar_purse "an old corn-factor's purse" is steel_coin at low_u_cellar hidden until low_u_cellar_box.
   Topic low_u_cellar_box_asked with low_merchant "Ask {low_merchant} about the strongbox under the cellar sacks" when knows(actor, low_u_cellar_box) once {
-    Says "{low_merchant} turns the empty box over and laughs once. 'Not mine. The old corn-factor kept the store before me. He went off owing half the town. Keep what was in it. If he comes asking, you never saw it.'".
+    Says "{low_merchant} turns the empty box over and laughs. 'Not mine. The old corn-factor's, who went off owing half the town. Keep what was in it.'".
     On discuss { Increase quantity(actor, gold) by 2. }
   }
   Observe low_u_yard_scene at low_u_yard as fixture when true "Old stones lean in the grass. In the corner by the wall, a low stone door goes into the ground. Its iron ring is bright where someone has pulled at it lately.".
@@ -259,11 +259,11 @@ Module lab "The undercroft at Lowmouth" {
   }
   Entity low_u_dead_job: fact "Lay the dead in the ossuary under the churchyard at Lowmouth.".
   Topic low_u_dead_job_ask with low_priest "Ask {low_priest} about the noises under the churchyard" when (toldMatter(low_priest, actor) or knows(actor, low_u_notice) or been(actor, low_u_yard)) and not low_u_given(low_u_dead_job) and not low_u_done(low_u_dead_job) once {
-    Says "{low_priest} looks at the floor. 'The catacombs. Something has come up out of the bone-heaps, and there have been lights in the churchyard at night that were not mine.' The crypt key is unhooked from a belt. 'I cannot ask anyone to go. If you will, lay them, and find out who is doing it. Fifteen coin, and what the shrine can give besides.'".
+    Says "{low_priest} looks at the floor. 'Something has come up out of the bone-heaps in the catacombs, and there are lights in the churchyard at night that are not mine.' The crypt key is unhooked from a belt. 'Lay them, and find who is doing it. Fifteen coin, and what the shrine can give.'".
     On discuss { Assert knows(actor, low_u_dead_job). Assert low_u_given(low_u_dead_job). Give crypt_key to actor. Assert keyholder(actor, low_u_crypt_lock). }
   }
   Topic low_u_dead_lodger_ask with low_innkeeper "Ask {low_innkeeper} who goes out at night" when knows(actor, low_u_dead_robbed) and not knows(actor, low_u_dead_lodger) and not low_u_done(low_u_raiser) once {
-    Says "{low_innkeeper} wipes the same place on the counter twice. 'There's a man in the back room, been here a fortnight, pays in old coin. Goes out after dark and comes in before light. There's grave-dirt on his boots that I scrub off the step.'".
+    Says "{low_innkeeper} wipes the same place on the counter twice. 'There's a man in the back room, a fortnight now, pays in old money. Out after dark, in before light, grave-dirt on his boots.'".
     On discuss { Assert knows(actor, low_u_dead_lodger). }
   }
   Observe low_u_lodger_goes at low_u_yard as sign when dark() and knows(party, low_u_dead_lodger) and able(low_u_raiser) and not low_u_done(low_u_raiser) "Late, a man in good boots crosses the churchyard with a lantern shuttered to a slit. He goes down the crypt stair without looking back. The innkeeper's lodger keeps his hours.".
@@ -313,11 +313,11 @@ Module lab "The undercroft at Lowmouth" {
   Observe low_u_graves_mended at low_u_yard as fixture when low_u_done(low_u_raiser) "The three graves by the wall have been dug again and filled properly, and turfed. A fresh stone stands at the head of each, with no name cut on it yet.".
   Objective low_u_dead_job_aim when low_u_given(low_u_dead_job) and not low_u_done(low_u_dead_job) toward low_u_dead, low_u_raiser by low_u_yard "Lay the dead in {low_u_ossuary} under {low_u_yard} at Lowmouth, and find out who raised them.".
   Topic low_u_dead_job_paid with low_priest "Tell {low_priest} the dead under the churchyard are laid, and the man who raised them gone" when low_u_done(low_u_dead_job) and low_u_done(low_u_raiser) and not low_u_halved(low_u_dead_job) and not low_u_paid(low_u_dead_job) once {
-    Says "{low_priest} hears it all with eyes shut. At the end come the names of the three in the opened graves, one after another. Then 15 coin. From the shrine's own chest come a charm of ashwood and bronze wire, and two small stoppered bottles. 'The charm was made for those who go among the dead,' {low_priest} says. 'The bottles are for after.'".
+    Says "{low_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then 15 coin, and from the shrine's chest a charm of ashwood and bronze wire and two stoppered bottles. 'The charm is for going among the dead. The bottles are for after.'".
     On discuss { Increase quantity(actor, gold) by 15. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert low_u_paid(low_u_dead_job). Retract knows(actor, low_u_dead_job). }
   }
   Topic low_u_dead_job_rest with low_priest "Tell {low_priest} the man who raised the dead under the churchyard is gone" when low_u_done(low_u_dead_job) and low_u_done(low_u_raiser) and low_u_halved(low_u_dead_job) and not low_u_paid(low_u_dead_job) once {
-    Says "{low_priest} hears it all with eyes shut. At the end come the names of the three in the opened graves, one after another. Then the rest of the coin. From the shrine's own chest come a charm of ashwood and bronze wire, and two small stoppered bottles. 'The charm was made for those who go among the dead,' {low_priest} says. 'The bottles are for after.'".
+    Says "{low_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then the rest of the money, and from the shrine's chest a charm of ashwood and bronze wire and two stoppered bottles. 'The charm is for going among the dead. The bottles are for after.'".
     On discuss { Increase quantity(actor, gold) by 5. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert low_u_paid(low_u_dead_job). Retract knows(actor, low_u_dead_job). }
   }
   Topic low_u_dead_job_half with low_priest "Tell {low_priest} the dead under the churchyard are laid" when low_u_done(low_u_dead_job) and not low_u_done(low_u_raiser) and not low_u_paid(low_u_dead_job) once {
@@ -335,7 +335,7 @@ Module lab "The undercroft at Lowmouth" {
     Found by searching low_u_crypt "In the dust by the pushed coffins, a small brass token.".
   }
   Topic low_u_crypt_token_asked with low_innkeeper "Show {low_innkeeper} the brass token from the crypt" when knows(actor, low_u_crypt_token) and not knows(actor, low_u_dead_lodger) once {
-    Says "{low_innkeeper} turns the token over. 'That's my back-stair token. The man in the back room has it. He has been here a fortnight and pays in old coin. He goes out after dark. He comes in before light with grave-dirt on his boots.'".
+    Says "{low_innkeeper} turns the token over. 'My back-stair token. The man in the back room has it: a fortnight here, paying in old money, out after dark and in before light with grave-dirt on his boots.'".
     On discuss { Assert knows(actor, low_u_dead_lodger). }
   }
   Person low_u_shamblers "the dead in the charnel passage" at low_u_charnel {
@@ -366,11 +366,11 @@ Module lab "The undercroft at Lowmouth" {
   Entity low_u_spiders_eggs: fact "The spiders' mother has hung her eggs at the back of the old workings. Unless they are burned, the spiders will come again.".
   Kind hobb_knife "a bone-handled knife" like dagger worth 2 weighing 1 described "A working man's knife with a bone handle, H burned into it.".
   Topic low_u_spiders_job_ask with low_innkeeper "Ask {low_innkeeper} about the old quarry" when (toldMatter(low_innkeeper, actor) or knows(actor, low_u_notice) or been(actor, low_u_pit)) and not low_u_given(low_u_spiders_job) and not low_u_done(low_u_spiders_job) once {
-    Says "'Nobody goes in the old quarry now,' says {low_innkeeper}. 'There's webs across the adit thick as sailcloth. The Hobb boy went in after a ferret and came out white. We put a gate on it.' A small key, put down on the counter. 'Twelve coin from the house to whoever burns them out, and a pot of the salve the firemen use. Talk to the boy first. He saw more than he says.' A stoppered phial follows it, the cork waxed. 'Hobb's mother made that, for the bite. Drink it the moment one has you, not after.'".
+    Says "'Nobody goes in the old quarry now,' says {low_innkeeper}. 'Webs across the adit thick as sailcloth. The Hobb boy went in after a ferret and came out white.' A small key goes down on the counter, and a phial with a waxed cork. 'Twelve coin from the house to whoever burns them out, and the firemen's salve. The phial is for the bite: drink it the moment one has you. Talk to the boy first.'".
     On discuss { Assert knows(actor, low_u_spiders_job). Assert low_u_given(low_u_spiders_job). Give quarry_key to actor. Give antidote to actor. Assert keyholder(actor, low_u_adit_lock). }
   }
   Topic low_u_hobb_told with low_u_hobb "Ask Dannel Hobb what he saw in the old quarry" when knows(actor, low_u_spiders_job) and not knows(actor, low_u_spiders_eggs) once {
-    Says "The boy looks at the door before he answers. 'There's a big one at the back,' he says. 'Bigger than a dog. And bags. Hanging up, white, like puddings. They was moving.' He swallows. 'I dropped Dad's knife. Don't tell him.'".
+    Says "The boy looks at the door. 'There's a big one at the back, bigger than a dog. And white bags hanging up, like puddings. They was moving. I dropped Dad's knife there.'".
     On discuss { Assert knows(actor, low_u_spiders_eggs). }
   }
   Observe low_u_adit_web at low_u_adit as sign when capable(party, woodcraft) and not knows(party, low_u_spiders_eggs) "Something big at the back is laying: the web across the cutting is new at the edges and old in the middle. The drag-lines all run back one way." teaches low_u_spiders_eggs.
