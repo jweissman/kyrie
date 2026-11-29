@@ -1,3 +1,5 @@
+import text from '../../../data/generation/deep/parley.kyrt' with { type: 'text' };
+import { KyrTemplates } from '../kyr-template';
 import { DeepKnown } from './deep-known';
 import type { DeepLayout, DeepLink } from './deep-layout';
 import type { DeepContent } from './deep-pacing';
@@ -21,6 +23,10 @@ export interface Parley {
 }
 export class DeepParley {
   static readonly q = JSON.stringify;
+  static readonly template = KyrTemplates.parse(text);
+  private static kyr(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'deep parley');
+  }
   // The connectors the bands met there hide (written here, not as a plain way).
   static ways(layout: DeepLayout, content: DeepContent[]): DeepLink[] {
     return content.flatMap(c => c.dwellers?.group.parley ? this.way(layout, c.dwellers.group.parley) ?? [] : []);
@@ -30,7 +36,7 @@ export class DeepParley {
       const p = c.dwellers?.group.parley, b = c.dwellers?.id;
       const level = layout.levels[c.room.level], entry = level && DeepKnown.entry(layout, level)?.id;
       return p && b ? [...this.band(layout, { b, room: c.room.id, p }),
-        ...p.sign && entry ? [`  Observe ${b}_gone at ${entry} as sign when quit(${b}) ${this.say(b, p.sign)}.`] : []] : [];
+        ...p.sign && entry ? this.kyr('gone', { b, entry, sign: this.say(b, p.sign) }) : []] : [];
     });
   }
   private static way(layout: DeepLayout, p: Parley): DeepLink | undefined {
@@ -41,19 +47,10 @@ export class DeepParley {
   // A line of the band's, with the band named where it says {band}.
   private static say(b: string, s: string): string { return this.q(s.replaceAll('{band}', `{${b}}`)); }
   private static band(layout: DeepLayout, at: { b: string; room: string; p: Parley }): string[] {
-    const { b, room, p } = at, q = this.q, told = `${b}_told`, way = this.way(layout, p);
-    const say = this.say.bind(this, b);
-    return [...way ? [`  Discovery ${told} ${q(p.found)} { Found by searching ${way.a}. }`,
-      `  Passage ${way.id} ${q(way.name)} is ${way.kind} between ${way.a} and ${way.b} taking ${way.minutes} minutes`
-        + ` hidden until ${told}.`] : [`  Discovery ${told} ${q(p.found)}.`],
-    `  Topic ${b}_tells with ${b} ${say(p.ask)} when tolerates(${b}, actor) and not deceived(${b}, actor)`
-      + ` and not knows(actor, ${told}) once {`,
-    `    Says ${say(p.tells)}.`, `    On discuss { Assert knows(actor, ${told}). }`, '  }',
-    `  Rule ${b}_lets_slip when deceived(${b}, party) and not knows(party, ${told}) says ${say(p.slips)}`
-      + ` teaches ${told} { }`,
-    `  Rule ${b}_quits when warnedOff(${b}, party) and not together(${b}, party) and at(${b}, ${room}) {`,
-    `    Retract at(${b}, ${room}). Assert quit(${b}).`, '  }',
-    `  Observe ${b}_quit at ${room} when quit(${b}) ${say(p.quit)}.`,
-    `  Observe ${b}_known at ${room} when seenThrough(${b}, party) and able(${b}) ${say(p.known)}.`];
+    const { b, room, p } = at, told = `${b}_told`, way = this.way(layout, p), say = this.say.bind(this, b);
+    return [...way ? this.kyr('hidden', { told, found: p.found, a: way.a, way: way.id, name: way.name, kind: way.kind,
+      to: way.b, minutes: String(way.minutes) }) : this.kyr('open', { told, found: p.found }),
+    ...this.kyr('band', { b, room, told, ask: say(p.ask), tells: say(p.tells), slips: say(p.slips), quit: say(p.quit),
+      known: say(p.known) })];
   }
 }

@@ -1,0 +1,47 @@
+# argument: the priest who holds that a deep site's sealed stair stay walled, and how the company may argue it open.
+// A Kyr template (see src/world/kyr-template.ts), written where a site's seal has a town and a priest above it (see
+// src/world/deep/deep-argument.ts, whose words, data/generation/deep/argument.json, are filled with the priest and the
+// site named). {w} is the argument's id, {p} the priest; each line's words come quoted, naming the priest as Kyr names
+// them; conditions and changes come as Kyr.
+--- relations
+  Relation {w}_heard(group). Relation {w}_won(group). Relation {w}_promised(group).
+  Relation {w}_argued(group, entity).
+  Entity {w}_grief: fact {!grief}.
+--- stand
+  // What the priest holds, and says once asked; and what they say once won over. Asked once the wall has been seen,
+  // from the room above it (OR-1680: knowing the place's name, a fresh life had been offered the walled stair in it).
+  Topic {w}_wall with {p} {!ask} when knows(actor, {w}_named) and been(actor, {above}) and not {w}_heard({p}) {
+    Says {!stand}.
+    On discuss { Assert {w}_heard({p}). }
+  }
+  Topic {w}_since with {p} {!again} when {w}_won({p}) once {
+    Says {!careful}.
+  }
+--- move
+  // A way of arguing it, tried once: what it needs to be tried, how hard it is, what comes of it.
+  Entity {w}_move_{id}: fact {!label}.
+  Action {w}_{id}(actor: group, site: place) {!label} {
+    Speaker {p}.
+    Time 5 minutes.
+    Requires able(actor) and at(actor, site) and at({p}, site) and {w}_heard({p}) and not {w}_won({p}) and able({p}) and not refusesService({p}, actor) and not {!latch}{!needs}.
+    Resolve check(actor, {check}).
+    On success { Assert {!latch}. {!gain} }
+    On failure { Assert {!latch}.{!caught} }
+    Result {!yes}.
+    Otherwise {!no}.
+  }
+--- promise
+  // A commitment: to wall the stair up again on the way back. It is taken at the priest's word, no roll.
+  Action {w}_promise(actor: group, site: place) {!label} {
+    Speaker {p}.
+    Time 2 minutes.
+    Requires able(actor) and at(actor, site) and at({p}, site) and {w}_heard({p}) and not {w}_won({p}) and able({p}) and not refusesService({p}, actor).
+    On success { Assert {w}_won({p}). Assert {w}_promised({p}). Assert knows(actor, {w}_bane). }
+    Result {!yes}.
+  }
+--- after
+  // What follows: the stair opened against the priest's word, or a promise broken once the heart is brought up,
+  // shuts the shrine to the company; it is seen there, and said.
+  Rule {w}_defied when {w}_heard({p}) and not {w}_won({p}) and state({wall}, broken) and not refusesService({p}, party) { Assert refusesService({p}, party). }
+  Rule {w}_word_broken when {w}_promised({p}) and {w}_raised() and state({wall}, broken) and at(party, {holy}) and not refusesService({p}, party) says {!broken} { Assert refusesService({p}, party). }
+  Observe {w}_shut at {holy} when refusesService({p}, party) {!shut}.

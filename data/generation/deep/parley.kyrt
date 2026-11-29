@@ -1,0 +1,22 @@
+# parley: a band of a deep site that will talk: what it tells of a hidden way, lets slip, and does once warned off.
+// A Kyr template (see src/world/kyr-template.ts), written for each band whose kind has a parley (see
+// src/world/deep/deep-parley.ts, which finds the way it hides). {b} is the band, {room} its room, {told} knowing the
+// way; its lines are quoted, the band named in them as Kyr names it ({b}); {found} the way's discovery, in words.
+--- hidden
+  Discovery {told} "{found}" { Found by searching {a}. }
+  Passage {way} "{name}" is {kind} between {a} and {to} taking {minutes} minutes hidden until {told}.
+--- open
+  Discovery {told} "{found}".
+--- band
+  Topic {b}_tells with {b} {!ask} when tolerates({b}, actor) and not deceived({b}, actor) and not knows(actor, {told}) once {
+    Says {!tells}.
+    On discuss { Assert knows(actor, {told}). }
+  }
+  Rule {b}_lets_slip when deceived({b}, party) and not knows(party, {told}) says {!slips} teaches {told} { }
+  Rule {b}_quits when warnedOff({b}, party) and not together({b}, party) and at({b}, {room}) {
+    Retract at({b}, {room}). Assert quit({b}).
+  }
+  Observe {b}_quit at {room} when quit({b}) {!quit}.
+  Observe {b}_known at {room} when seenThrough({b}, party) and able({b}) {!known}.
+--- gone
+  Observe {b}_gone at {entry} as sign when quit({b}) {!sign}.

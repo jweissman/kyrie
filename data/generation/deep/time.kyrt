@@ -1,0 +1,23 @@
+# time: newcomers who move into a deep site's emptied rooms while the company is away, wave after wave.
+// A Kyr template (see src/world/kyr-template.ts), written for each level of a deep site its purpose sends newcomers
+// to (see src/world/deep/deep-time.ts, which draws each wave and finds the rooms it follows into). {id} is the band,
+// {beyond} the workings it waits in, {level} its level; {who} what it is, as Kyr; {rule} a move's rule, {when} what it
+// waits on and {to} where it goes, as Kyr; {sign}, {routed}, {settled} and {picked} what is told (DeepTime.said).
+--- beyond
+  Place {beyond} "the workings beyond" is room within {level}.
+--- band
+  Person {id} "{label}" at {beyond} { Role "{role}". {!who} Numbers {count}. Level {rank}. Temperament {temperament}. }
+--- sign
+  // Moved in, they are seen at the way onto the level (OR-1449).
+  Observe {id}_sign at {entry} as sign when not at({id}, {beyond}) and able({id}) "{sign}".
+--- settles
+  // A dawn later, with the company off the level, they have made it their own, and fall on whoever comes in without
+  // warning (OR-1460: delay costs).
+  Rule {id}_settles when not at({id}, {beyond}) and able({id}) and not dugIn({id}) and deepMoved({id}) < day(clock) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Assert dugIn({id}). Retract temperament({id}, temper_{temperament}). Assert temperament({id}, temper_savage). }
+--- moves
+  // A band moving in at the first dawn the company is off the level.
+  Rule {rule} when {!when} and at({id}, {beyond}) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Retract at({id}, {beyond}). Assert at({id}, {!to}). Assert deepHeld({id}, {!to}). Set deepMoved({id}) to day(clock). }
+--- succession
+  Observe {seen}_routed at {room} when routed({gone}) and not dead({gone}) and at({id}, {room}) "{routed}".
+  Observe {id}_settled_{room} at {room} when dugIn({id}) and at({id}, {room}) and able({id}) "{settled}".
+  Observe {seen} at {room} when dead({gone}) and at({id}, {room}) "{picked}".
