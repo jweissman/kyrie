@@ -10,17 +10,29 @@ this help the player forget the interface and become interested in what happens 
 
 ## Planning and the register
 
-- **One record:** [doc/architecture/open-register.md](doc/architecture/open-register.md), with the archive. Stable IDs.
-  Growth from honest discovery is not regress.
+- **Two registers and a record** (the owner, 29 November; [doc/architecture/registers.md](doc/architecture/registers.md)).
+  Stable ids. Growth from honest discovery is not regress.
+  - **Features as files:** every capability of the feature map has its file,
+    `doc/features/<aspect>/<capability>.feature`. Its scenarios are met (each names the spec and test that prove it)
+    or wanted (a requirement or direction: what we add and how, tagged with its id, priority and kind).
+    `bun scripts/features.ts run <capability|aspect|all>` runs the met ones' specs and counts the wanted ones pending.
+  - **The buglist:** defects only, in doc/architecture/bugs.md, each with its priority, the row that blocks it and
+    its capability.
+  - **The record:** open-register.md and its archive hold the closed rows, and the bankrupt batch of 29 November.
+  - **Filing:** a row filed in the record is moved by `bun scripts/features.ts migrate --apply`.
+- **The first principle of housekeeping:** every capability on the map has a representative, a met scenario whose
+  spec passes. `bun scripts/features.ts census` counts those without one. Its ratchet
+  (doc/architecture/feature-census.json) only falls: a capability arrives with its representative.
 - **Three views** (`bun scripts/planning-views.ts`), each with its own purpose:
-  - the record;
-  - the supported slice's P0/P1 gate, counted against every row declared in it, never narrowed after a problem is
-    found;
-  - the active queue: at most ten blockers and three platform rows, each with an owner and acceptance. An urgent
-    defect (a blank row, an act that lies, a softlock, lost state) displaces one.
+  - the two registers;
+  - the supported slice's P0/P1 gate, counted from the buglist against every row declared in it, never narrowed
+    after a problem is found;
+  - the active queue: at most ten blockers and three platform rows, each a bug or a wanted scenario with an owner
+    and an acceptance. An urgent defect (a blank row, an act that lies, a softlock, lost state) displaces one.
 - **Three instruments,** generated, not hand-kept (`bun scripts/planning-instruments.ts
   defects|atlas|roadmap|trend|next`):
-  - each row's kind (defect, requirement or direction) is in doc/architecture/register-kinds.json, with why;
+  - each row's kind (defect, requirement or direction) is its register's, a reclassification in
+    doc/architecture/register-kinds.json, with why;
   - a defect is an observed violation of a claimed contract;
   - a wanted future feature is not a defect.
 - **No "partly".** A row is open, closed, duplicate, deferred or reference. Close on the proving spec and split the
@@ -30,7 +42,7 @@ this help the player forget the interface and become interested in what happens 
   - keep directions apart from defects;
   - name the architecture row that blocks a defect (a blocked defect is still a defect).
 - **Burn down before adding surface.** Prefer work that closes a row, with its test and evidence.
-- **Adventure branches' friction** (`doc/adventures/<id>/friction.md`) is carried into the register: checked against
+- **Adventure branches' friction** (`doc/adventures/<id>/friction.md`) is carried into the registers: checked against
   main, deduplicated, given priority and verification. Integrating a branch includes mending its simple dead ends
   (talk whose words are all it does, a softlock) by something taught, given or changed that later play reads.
 - **Adventure material is integrated continuously, never left to rot** (the owner, 26 November). Each branch is a
@@ -45,10 +57,14 @@ this help the player forget the interface and become interested in what happens 
 - **The feature map** is M22's instrument project: a behavioural map of the product, read top-down and run like a
   test. ("Atlas" means only the design Atlas: the page's colours and opportunities.)
   - Its tree is doc/architecture/feature-map.json: aspects (I, II, III…), sections, and capabilities titled as
-    features. Each capability holds its feature and experience pins, its rows, and the layers its code is in.
-  - `bun scripts/feature-map.ts --write` generates doc/architecture/feature-map.md. Its negative space shows
-    capabilities neither built nor asked for, pinned with no request, or asked for with no pin. A request is filed
-    under its capability's title.
+    features. Each capability holds its feature and experience pins, and the layers its code is in. Its coverage is
+    read from its feature file and its bugs from the buglist.
+  - `bun scripts/feature-map.ts --write` generates doc/architecture/feature-map.md. Its negative space shows:
+    - capabilities without a representative;
+    - those neither built nor asked for;
+    - those asked for that no scenario proves;
+    - proofs that do not hold.
+  - A request is a wanted scenario in its capability's file.
   - Common blockers go in register-kinds.json's blockedBy. Prefer the maturity work that retires the most rows at
     once.
 
