@@ -1,7 +1,7 @@
 import { Tiny } from './tiny';
 import { TownStanding } from '../../src/world/town-standing';
 import type { Nature } from '../../src/world/town-natures';
-import { ModuleWriter } from '../../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 
 // The reference town's path to companionship (data/generation/town/bond.kyrt, OR-2520) in a fragment: the town's
 // three, its shrine and altar, its store and the stair under the stones, and the path written for them as

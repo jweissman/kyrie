@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter } from '../lang/index';
+import { ModuleWriter } from 'kyr-lang';
 import { PersonWords, type Feature } from '../ports/person-words';
 
 // A bond the company holds: someone whose standing with it the world has raised (data/rules/bonds.kyr), said by their
