@@ -16,6 +16,8 @@ import { TownMatters } from './town-matters';
 import { ReferenceSettlement } from './reference-settlement';
 import type { Region, Settlement } from './region-writer';
 import forms from '../../data/catalog/forms.json';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/town/settlement.kyrt' with { type: 'text' };
 
 // A merchant's trade: who they are, their shop and what it looks like inside (a salt-house had no words of its own:
 // play 7), and what they sell and buy.
@@ -37,6 +39,11 @@ interface Tables {
 // what they are and where they stand is the founding's.
 export class SettlementWriter {
   static readonly q = JSON.stringify;
+  // The town's own places: the author's, in data/generation/town/settlement.kyrt.
+  static readonly template = KyrTemplates.parse(text);
+  private static group(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'settlement');
+  }
   // An Observe of the town, declared as a value (ModuleSource: AX-04, generated-ir.md's first step), its Kyr beside it
   // for inspection: what the parser would make of the line, made here, never parsed. when: one of the few conditions
   // a town's scenes are told under, as their Kyr.
@@ -75,13 +82,11 @@ export class SettlementWriter {
     const q = this.q, [x, y] = RegionGeography.town(region, i), cult = RegionFaith.cults(region)[i]!;
     const f = Foundings.of(region, i), has = this.rooms(region, s);
     return [
-      `  Place ${s.id} ${q(s.name)} is settlement within region at ${x}, ${y}.`,
-      `  Initially Assert townSize(${s.id}, size_${s.size}).`,
-      `  Place ${s.id}_green ${q(f.heart)} is room within ${s.id} at 1, 1.`,
+      ...this.group('town', { t: s.id, name: q(s.name), x: `${x}`, y: `${y}`, size: s.size, heart: q(f.heart) }),
       ...has.taproom ? this.keeping(s, f) : [],
       ...has.shrine ? this.holy(s, f, cult) : [],
-      ...has.shop ? [`  Place ${s.id}_shop ${q(`${s.merchant}'s ${this.trade(s).shop}`)} is room within ${s.id} at 2, 1.`,
-        `  Passage ${s.id}_shop_door ${q(`${s.merchant}'s door`)} is door between ${s.id}_shop and ${s.id}_green.`,
+      ...has.shop ? [...this.group('shop', { t: s.id, name: q(`${s.merchant}'s ${this.trade(s).shop}`),
+        door: q(`${s.merchant}'s door`) }),
         ...this.trade(s).scene ? [this.observe(`${s.id}_shop_scene`, `${s.id}_shop`, { aspect: 'fixture', when: 'true',
           text: this.trade(s).scene! })] : []]
         : [],
@@ -98,7 +103,7 @@ export class SettlementWriter {
         when: 'true', text: SettlementScenes.taproom(region, i) })] : [],
       // Why the place is there is history: it goes in the company's notes on first seeing the place, not in what is
       // seen there (doc/authoring/narratology.md).
-      `  Entity ${s.id}_why: fact ${q(`${f.why} ${this.oldest(region, s)}`.trim())}.`,
+      ...this.group('why', { t: s.id, why: q(`${f.why} ${this.oldest(region, s)}`.trim()) }),
       ...SettlementScenes.life(region, i) ? [this.observe(`${s.id}_life`, `${s.id}_green`, { aspect: 'ambience',
         when: 'not dark()', text: SettlementScenes.life(region, i)! })] : [],
       ...RegionFaith.lines(s, cult, has.shrine ? `${s.id}_shrine` : `${s.id}_green`, this.wayside(f, cult)),
@@ -122,15 +127,13 @@ export class SettlementWriter {
     const q = this.q, k = Foundings.table.keeping[f.keeping], words = this.words(s);
     const building = f.keeping === 'inn' ? s.inn : f.keeping === 'alehouse' ? `${s.innkeeper}'s house`
       : f.keeping === 'guesthouse' ? `the brothers' house at ${s.name}` : `the fort at ${s.name}`;
-    return [`  Place ${s.id}_inn ${q(building)} is building within ${s.id}.`,
-      `  Place ${s.id}_taproom ${q(Foundings.fill(k.room!, words))} is room within ${s.id}_inn at 1, 0.`,
-      `  Passage ${s.id}_inn_door ${q(Foundings.fill(k.door!, words))} is door between ${s.id}_taproom and ${s.id}_green.`];
+    return this.group('inn', { t: s.id, house: q(building), room: q(Foundings.fill(k.room!, words)),
+      door: q(Foundings.fill(k.door!, words)) });
   }
   private static holy(s: Settlement, f: Founding, cult: Cult): string[] {
     const q = this.q, h = Foundings.table.holy[f.holy], words = { ...this.words(s), cult: cult.name };
-    return [`  Place ${s.id}_shrine ${q(Foundings.fill(h.room!, words))} is room within ${s.id} at 0, 1.`,
-      `  Passage ${s.id}_shrine_door ${q(Foundings.fill(h.door!, words))} is doorway between ${s.id}_shrine and ${s.id}_green.`,
-      ...this.tower(s, h.tower, words)];
+    return [...this.group('shrine', { t: s.id, room: q(Foundings.fill(h.room!, words)),
+      door: q(Foundings.fill(h.door!, words)) }), ...this.tower(s, h.tower, words)];
   }
   // A town's shrine has a tower: climbed, it shows what can be seen from it (see RegionSights), and climbed again on
   // another day, what the haze hid; once the company has gone from it, it is a tower to climb again.
@@ -141,13 +144,12 @@ export class SettlementWriter {
     words: Record<string, string>): string[] {
     if (!t || !this.towered(s)) { return []; }
     const q = this.q, id = `${s.id}_shrine_view`;
-    return [`  Thing ${id} ${q(Foundings.fill(t.name, words))} at ${s.id}_shrine is scenery {`,
-      `    State below ${q(Foundings.fill(t.unseen, words))}.`,
-      `    State above "The way down is the stair you came up.".`,
-      `    Change climb ${q(Foundings.fill(t.change, words))} from below to above.`, '  }',
+    return [...this.group('tower', { t: s.id, v: id, name: q(Foundings.fill(t.name, words)),
+      unseen: q(Foundings.fill(t.unseen, words)), down: q('The way down is the stair you came up.'),
+      change: q(Foundings.fill(t.change, words)) }),
       this.observe(`${id}_seen`, `${s.id}_shrine`, { aspect: 'sign', when: `state(${id}, above)`,
         text: Foundings.fill(t.seen, words) }),
-      `  Rule ${id}_down when state(${id}, above) and not at(party, ${s.id}_shrine) { Assert state(${id}, below). }`];
+      ...this.group('down', { t: s.id, v: id })];
   }
   private static wayside(f: Founding, cult: Cult): string | undefined {
     return f.holy === 'wayside' ? Foundings.fill(Foundings.table.holy.wayside.thing!, { cult: cult.name }) : undefined;

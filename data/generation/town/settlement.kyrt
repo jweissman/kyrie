@@ -1,0 +1,31 @@
+# settlement: a generated country's town, its heart, its inn, its shrine and its shop (src/world/settlement-writer.ts)
+// A Kyr template (see src/world/kyr-template.ts); the names, made in the writer from the foundings' tables and the
+// town's people, go in as Kyr strings ({!name}, {!heart}...). For the town {t}: `town` the settlement at {x}, {y}, its
+// size ({size}) and its heart; `shop` the merchant's shop and its door; `why` why the place is there ({!why}), which
+// goes in the company's notes on first seeing it; `inn` the house where travellers sleep ({!house}), its room and its
+// door onto the heart; `shrine` the shrine and its doorway; `tower` the shrine's tower {v}, to climb, and `down` its
+// climb undone once the company has gone from it.
+--- town
+  Place {t} {!name} is settlement within region at {x}, {y}.
+  Initially Assert townSize({t}, size_{size}).
+  Place {t}_green {!heart} is room within {t} at 1, 1.
+--- shop
+  Place {t}_shop {!name} is room within {t} at 2, 1.
+  Passage {t}_shop_door {!door} is door between {t}_shop and {t}_green.
+--- why
+  Entity {t}_why: fact {!why}.
+--- inn
+  Place {t}_inn {!house} is building within {t}.
+  Place {t}_taproom {!room} is room within {t}_inn at 1, 0.
+  Passage {t}_inn_door {!door} is door between {t}_taproom and {t}_green.
+--- shrine
+  Place {t}_shrine {!room} is room within {t} at 0, 1.
+  Passage {t}_shrine_door {!door} is doorway between {t}_shrine and {t}_green.
+--- tower
+  Thing {v} {!name} at {t}_shrine is scenery {
+    State below {!unseen}.
+    State above {!down}.
+    Change climb {!change} from below to above.
+  }
+--- down
+  Rule {v}_down when state({v}, above) and not at(party, {t}_shrine) { Assert state({v}, below). }

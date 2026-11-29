@@ -14,9 +14,9 @@
   "src/world/region-threads.ts": 1,
   "src/world/region-weather.ts": 2,
   "src/world/region-writer.ts": 1,
-  "src/world/settlement-writer.ts": 2,
+  "src/world/settlement-writer.ts": 1,
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 76
+ "templates": 77
 }
