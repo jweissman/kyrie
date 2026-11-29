@@ -64,6 +64,10 @@ export class SiteBuild {
     const board = await Bun.build({ entrypoints: [join(this.root, 'web/reader/board/board-main.ts')], target: 'browser',
       format: 'iife', outdir: out, naming: 'board.js', minify });
     if (!board.success) { throw new AggregateError(board.logs, 'Board build failed'); }
+    // The Spectrum's sound chip and tracker, run in an audio worklet (OR-2553): a module of its own the page adds.
+    const ay = await Bun.build({ entrypoints: [join(this.root, 'web/reader/spectrum/ay-worklet.ts')], target: 'browser',
+      format: 'esm', outdir: out, naming: 'ay.js', minify });
+    if (!ay.success) { throw new AggregateError(ay.logs, 'Sound build failed'); }
     return result.outputs.reduce((sum, o) => sum + o.size, engine.length);
   }
   // The engine's script: run where it is a worker's (served, the worker loads it by its address); read in as a script

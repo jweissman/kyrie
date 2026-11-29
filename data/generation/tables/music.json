@@ -1,0 +1,292 @@
+{
+  "musicMode": {
+    "about": "The Spectrum's music (OR-2553; the owner, 29 November: \"let's see how far we can go with procgen music\"): drawn by a seed and the moment's mood (#mood, Moods), never recorded. A mode: its name and its seven steps above the tonic, in semitones.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "aeolian 0 2 3 5 7 8 10",
+        "dorian 0 2 3 5 7 9 10"
+      ],
+      "creation": [
+        "dorian 0 2 3 5 7 9 10",
+        "mixolydian 0 2 4 5 7 9 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "dark": [
+        "phrygian 0 1 3 5 7 8 10",
+        "aeolian 0 2 3 5 7 8 10"
+      ],
+      "release": [
+        "ionian 0 2 4 5 7 9 11",
+        "lydian 0 2 4 6 7 9 11"
+      ],
+      "inn": [
+        "mixolydian 0 2 4 5 7 9 10",
+        "ionian 0 2 4 5 7 9 11",
+        "dorian 0 2 3 5 7 9 10"
+      ],
+      "fight": [
+        "phrygian 0 1 3 5 7 8 10",
+        "harmonic 0 2 3 5 7 8 11"
+      ],
+      "rest": [
+        "ionian 0 2 4 5 7 9 11",
+        "dorian 0 2 3 5 7 9 10"
+      ]
+    }
+  },
+  "musicTonic": {
+    "about": "The tonic, by its letter: the bass sounds it in the first octave, the tune in the fourth.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "A",
+        "D",
+        "E"
+      ],
+      "creation": [
+        "D",
+        "G",
+        "A"
+      ],
+      "dark": [
+        "E",
+        "A",
+        "D"
+      ],
+      "release": [
+        "C",
+        "G",
+        "F"
+      ],
+      "inn": [
+        "G",
+        "D",
+        "A"
+      ],
+      "fight": [
+        "E",
+        "A",
+        "B"
+      ],
+      "rest": [
+        "F",
+        "C",
+        "G"
+      ]
+    }
+  },
+  "musicProgression": {
+    "about": "Four bars' chords, by the scale's degree each is built on (0 the tonic); played twice.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "0 5 3 4",
+        "0 3 4 0",
+        "0 6 5 4",
+        "0 5 2 4"
+      ],
+      "creation": [
+        "0 3 0 4",
+        "0 1 3 4",
+        "0 5 3 4"
+      ],
+      "dark": [
+        "0 0 1 0",
+        "0 5 0 6",
+        "0 3 1 0"
+      ],
+      "release": [
+        "0 3 4 0",
+        "0 4 5 3",
+        "0 5 3 4"
+      ],
+      "inn": [
+        "0 3 4 0",
+        "0 4 0 3",
+        "0 6 3 4"
+      ],
+      "fight": [
+        "0 1 0 6",
+        "0 5 6 0",
+        "0 1 5 0"
+      ],
+      "rest": [
+        "0 3 0 4",
+        "0 5 3 0"
+      ]
+    }
+  },
+  "musicBass": {
+    "about": "A bar of the bass (sixteen rows): R the chord's root, 5 its fifth, 8 its octave, - held, . let go.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "R - - - . . R - 5 - - - R - - -",
+        "R - - - - - - - 5 - - - 8 - 5 -"
+      ],
+      "creation": [
+        "R - . R 5 - . 5 R - . R 8 - 5 -",
+        "R - - - 5 - - - R - - - 5 - - -"
+      ],
+      "dark": [
+        "R - - - - - - - - - - - . . . .",
+        "R - - - - - - - 5 - - - - - - -"
+      ],
+      "release": [
+        "R - 5 - 8 - 5 - R - 5 - 8 - 5 -",
+        "R - - - 5 - - - 8 - - - 5 - - -"
+      ],
+      "inn": [
+        "R - 5 - R - 5 - R - 5 - 8 - 5 -",
+        "R . 5 . R . 5 . R . 5 . 8 . 5 ."
+      ],
+      "fight": [
+        "R . R . R . R . 5 . 5 . 8 . 5 .",
+        "R R . R R . R . 5 5 . 5 8 . 5 ."
+      ],
+      "rest": [
+        "R - - - - - - - 5 - - - - - - -"
+      ]
+    }
+  },
+  "musicContour": {
+    "about": "The tune's shape: the steps it takes along the scale, note by note, round again at its end.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "0 1 1 -1 -1 2 -1 -1",
+        "0 -1 -2 1 2 1 -1 0",
+        "2 -1 -1 3 -2 -1 1 -1"
+      ],
+      "creation": [
+        "0 1 2 -1 1 -2 1 -2",
+        "1 1 1 -2 -1 2 -2 0"
+      ],
+      "dark": [
+        "0 -1 0 1 0 -1 -1 2",
+        "0 0 -1 1"
+      ],
+      "release": [
+        "0 2 1 2 -1 -2 1 -3",
+        "1 1 2 -1 -1 -2 1 -1"
+      ],
+      "inn": [
+        "0 2 -1 2 -1 -1 2 -3",
+        "1 -1 2 -2 3 -1 -1 -1"
+      ],
+      "fight": [
+        "0 1 -1 1 -1 2 -2 0",
+        "3 -1 -1 -1 3 -1 -1 -1"
+      ],
+      "rest": [
+        "0 -1 -1 2 0 -1 1 0"
+      ]
+    }
+  },
+  "musicRhythm": {
+    "about": "Half a bar of the tune (eight rows): x a note, - held, . a rest.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "x - - - x - x -",
+        "x - x - x - - -",
+        "x - - - - - x -"
+      ],
+      "creation": [
+        "x - x x x - - -",
+        "x - x - x x x -",
+        "x - - x - - x -"
+      ],
+      "dark": [
+        "x - - - - - - -",
+        "x - - - - - . ."
+      ],
+      "release": [
+        "x x x - x - x -",
+        "x - x x x - x -"
+      ],
+      "inn": [
+        "x - x x x - x x",
+        "x x x - x - x -",
+        "x - x - x x x -"
+      ],
+      "fight": [
+        "x x x x x - x -",
+        "x x . x x . x x"
+      ],
+      "rest": [
+        "x - - - x - - -",
+        "x - - - - - - -"
+      ]
+    }
+  },
+  "musicLead": {
+    "about": "Who carries the tune: the flute; the horns, two channels a fifth apart; or the choir.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "flute",
+        "horn",
+        "flute"
+      ],
+      "creation": [
+        "flute",
+        "choir"
+      ],
+      "dark": [
+        "choir"
+      ],
+      "release": [
+        "horn",
+        "flute"
+      ],
+      "inn": [
+        "flute",
+        "flute",
+        "horn"
+      ],
+      "fight": [
+        "horn"
+      ],
+      "rest": [
+        "flute",
+        "choir"
+      ]
+    }
+  },
+  "musicSpeed": {
+    "about": "How many of the Spectrum's frames (fifty a second) a row lasts.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "7",
+        "8"
+      ],
+      "creation": [
+        "6",
+        "7"
+      ],
+      "dark": [
+        "10",
+        "12"
+      ],
+      "release": [
+        "6",
+        "7"
+      ],
+      "inn": [
+        "5",
+        "6"
+      ],
+      "fight": [
+        "4",
+        "5"
+      ],
+      "rest": [
+        "9",
+        "10"
+      ]
+    }
+  }
+}
