@@ -83,13 +83,16 @@
   }
   // And the observance kept at the shrine's own altar (devotion's make_offering), the first time.
   Rule {t}_observance when honored(party, {t}_altar) once { Increase standingWith({t}_priest, party) by 1. If esteemed({t}_priest, deed_care), Increase standingWith({t}_priest, party) by 1. }
-// The bell, under the fallen stones: lying where the last keeper fell, a find before it is anyone's errand.
+// The bell, under the fallen stones: lying in the dust where the last keeper fell, found by searching there, a find
+// before it is anyone's errand.
 --- bell
-  Kind {t}_bell_kind "the shrine's bell" is gear worth 6 weighing 2 described "A bronze hand-bell, green with damp. Its handle is worn smooth, and its clapper is tied up in a rag.".
-  Item {t}_shrine_bell "a bronze hand-bell" is {t}_bell_kind at {t}_ud.
+  Kind {t}_bell_kind "the shrine's bell" is gear worth 6 weighing 1 described "A bronze hand-bell, green with damp. Its handle is worn smooth, and its clapper is tied up in a rag.".
+  Discovery {t}_bell_found "In the dust under the bottom step lies a bronze hand-bell, its clapper tied up in a rag." {
+    Found by searching {t}_ud "The bottom step rings faintly under your foot.".
+  }
+  Item {t}_shrine_bell "a bronze hand-bell" is {t}_bell_kind at {t}_ud hidden until {t}_bell_found.
   // Old bronze, and worth something to a trader: it can be sold, instead of given back.
   Initially Assert valuable({t}_bell_kind).
-  Observe {t}_bell_lies at {t}_ud when at({t}_shrine_bell, {t}_ud) "A bronze hand-bell lies on its side on the bottom step, its clapper tied up in a rag.".
   Topic {t}_bell_back with {t}_priest "Give {{t}_priest} the bell from under the stones" when holding(actor, {t}_bell_kind) once {
     Says {!bell}.
     On discuss { Spend {t}_shrine_bell from actor. Assert {t}_shrine_bell_hung(). Assert knows(actor, {t}_bell_lost). Increase standingWith({t}_priest, actor) by 3. If esteemed({t}_priest, deed_cause), Increase standingWith({t}_priest, actor) by 1. }

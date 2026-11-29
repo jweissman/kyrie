@@ -94,7 +94,10 @@ describe('the path to companionship with the first town', () => {
   it('finds the bell under the stones, and hangs it again given back, a cause taken up', async () => {
     const t = await S.start(teacher);
     await t.play('To the green', '>t__oak_ud');
-    expect(t.screen.observed.map(o => o.text).join(' ')).toMatch(/A bronze hand-bell lies on its side on the bottom step/);
+    // Not to be seen until the stair's foot is searched.
+    expect(S.labels(t).some(l => /hand-bell/.test(l))).toBe(false);
+    await t.play('Search here');
+    expect(S.told(t)).toMatch(/In the dust under the bottom step lies a bronze hand-bell/);
     await t.play('Take', '>t__oak_green', 'To the shrine of Lugh', '?^Talk to Samwise');
     // Recognized without being asked after: a find, before it is an errand.
     await t.play('^Give Samwise the bell from under the stones');
@@ -130,7 +133,7 @@ describe('the path to companionship with the first town', () => {
   it('falls by two when the bell is sold instead of given back, and she says so', async () => {
     const t = await S.start(provider);
     await S.asked(t);
-    await t.play('^Give Samwise 5 coin for the shrine', '?^Take your leave', 'To the green', '>t__oak_ud', 'Take',
+    await t.play('^Give Samwise 5 coin for the shrine', '?^Take your leave', 'To the green', '>t__oak_ud', 'Search here', 'Take',
       '>t__oak_green', 'To Levan\'s store');
     expect(S.standing(t)).toBe(3);
     await t.play('?^Talk to Levan', 'Sell › A bronze hand-bell', '?^Take your leave', 'Wait a while');
@@ -140,7 +143,7 @@ describe('the path to companionship with the first town', () => {
   });
   it('rings the bell over a member once it hangs and she is warm, the god\'s favour asked for nothing', async () => {
     const t = await S.start(S.nature('champion', 'idealist'));
-    await t.play('To the green', '>t__oak_ud', 'Take', '>t__oak_green', 'To the shrine of Lugh',
+    await t.play('To the green', '>t__oak_ud', 'Search here', 'Take', '>t__oak_green', 'To the shrine of Lugh',
       '?^Talk to Samwise', '^Give Samwise the bell from under the stones');
     const coin = S.coin(t, 'party');
     await t.play('^Ask Samwise to ring the bell over Wenna');

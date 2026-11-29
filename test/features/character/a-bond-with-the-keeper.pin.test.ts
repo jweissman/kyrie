@@ -89,10 +89,12 @@ describe('Character › A bond with the keeper', () => {
     expect(standing('priest')).toBe(5);
     // Still short of trust: no companionship to ask for.
     expect(labels().some(l => /come with you|join the company/.test(l))).toBe(false);
-    // Under the fallen stones, the bell lies on the bottom step: a find, before it is an errand.
+    // Under the fallen stones, the bell lies in the dust of the bottom step, found by searching: a find, before it is
+    // an errand.
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_stones'); await to('ud');
     await say('light:region__party_1__torch');
-    expect(told()).toMatch(/A bronze hand-bell lies on its side on the bottom step/);
+    await say('company/0:Search here');
+    expect(told()).toMatch(/The bottom step rings faintly under your foot\./);
     await act('^Collect a bronze hand-bell');
     // Levan told what is below: an inventor esteems an honest account too.
     await to('green'); await to('shop');
