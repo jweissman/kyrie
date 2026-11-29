@@ -162,8 +162,10 @@ describe('Entries: the Gannet\'s Widow, fought (Port Ness)', () => {
     expect(j.holds(k('raided'), 'party')).toBe(false);
     expect(standing(j)).toBeGreaterThanOrEqual(2);
   }, 600000);
+  // (Initiative rolled once a fight, the combat study of 29 November, moved the dice: 'd' is won now, three of the
+  // eight seeds tried lose, 'c' the first.)
   it('is not safe: on a bad seed the same fight takes the company', async () => {
-    const j = await onThePier('d');
+    const j = await onThePier('c');
     await j.play('Attack');
     expect(standing(j)).toBe(0);
     expect(j.holds(k('raidTurned'), 'party')).toBe(false);
