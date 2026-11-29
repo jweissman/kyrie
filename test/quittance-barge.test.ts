@@ -167,8 +167,8 @@ describe('The Scuttled Barge: caught in Skell\'s yard', () => {
 
   it('caught, and fought, and lost: three men with boat-hooks are not a figure of speech', async () => {
     // (Seeds swapped with the case below: since a foe brought to nothing stays down (CO-05), the dice fall otherwise;
-    // and since initiative is rolled once a fight (the combat study, 29 November), 'm' is won, and 'e' lost, four of the
-    // nine seeds that come to the fight.)
+    // and since initiative is rolled once a fight (the combat study, 29 November), 'm' is won, and 'e' lost, four of
+    // the nine seeds that come to the fight.)
     const j = await start('e', warriors);
     await j.play(...caught);
     expect(City.page(j)).toContain('private tarpaulin');
