@@ -1,0 +1,52 @@
+# fellows: whoever goes along with a company is somebody (src/world/region-fellows.ts)
+// A Kyr template (see src/world/kyr-template.ts); what fellows.json gives them to say, filled in the writer, goes in
+// as Kyr strings ({!asks}, {!says}...). Once for the country, `places` the kinds of place a fellow may have something
+// to say at: `mark` each kind of landmark ({kind}) and `marked` each landmark of it ({at}), `door` each door of the
+// makers' works ({at}), `green` each town's green ({at}). For each fellow {f} (one of the company as {member}):
+// `fellow` that they are one; `home` asked about home; `knows` what their calling taught them, the fact {fact} told;
+// `night` each night of their story ({n} the nights told before, {i} this one's number); `kin` their own at home
+// ({kin}, at {green} and {room}), the welcome there with food for the road and what their kin says of them; `remark`
+// the first time at a landmark of a kind ({kind}), `ruin` at a door of the makers' works, `market` at another town's
+// green ({green} their own), `prays` at each shrine ({town}'s). All of it only while they travel with the company and
+// are awake.
+--- places
+  Relation work_door(place). Relation town_green(place).
+--- mark
+  Relation mark_{kind}(place).
+--- marked
+  Initially Assert mark_{kind}({at}).
+--- door
+  Initially Assert work_door({at}).
+--- green
+  Initially Assert town_green({at}_green).
+--- fellow
+  Initially Assert fellow({member}).
+--- home
+  Topic {f}_home with {f} travelling {!asks} when awake({member}) once {
+    Says {!says}.
+  }
+--- knows
+  Topic {f}_knows with {f} travelling {!asks} when awake({member}) once {
+    Says {!says}.
+    On discuss { Assert knows(actor, {fact}). }
+  }
+--- night
+  Topic {f}_night{i} with {f} travelling {!asks} when awake({member}) and dark() and not hushed({f}) and confided({f}) == {n} once {
+    Says {!says}.
+    On discuss { Increase confided({f}) by 1. Assert hushed({f}). }
+  }
+--- kin
+  Initially Assert kin({f}, {kin}).
+  Event {f}_homecoming at {green} when travelsWith({f}, party) and awake({member}) and at(party, {green}) {!home}.
+  Event {f}_welcomed at {room} when travelsWith({f}, party) and awake({member}) and at(party, {room}) {!greets} then { Increase quantity(party, rations) by 2. }
+  Topic {f}_asked with {kin} {!asks} when travelsWith({f}, actor) once {
+    Says {!says}.
+  }
+--- remark
+  Event {f}_{kind} near {f} when travelsWith({f}, party) and awake({member}) and at(party, ?p) and mark_{kind}(?p) {!says}.
+--- ruin
+  Event {f}_ruin near {f} when travelsWith({f}, party) and awake({member}) and at(party, ?p) and work_door(?p) {!says}.
+--- market
+  Event {f}_market near {f} when travelsWith({f}, party) and awake({member}) and at(party, ?p) and town_green(?p) and not at(party, {green}) {!says}.
+--- prays
+  Event {f}_prays_{town} at {town}_shrine when travelsWith({f}, party) and awake({member}) and at(party, {town}_shrine) {!says}.

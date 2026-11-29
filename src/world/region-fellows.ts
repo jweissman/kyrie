@@ -10,6 +10,8 @@ import { RegionZones } from './region-zones';
 import type { Region, Settlement } from './region-writer';
 import tables from '../../data/generation/scenes/fellows.json';
 import { RegionKey } from './region-key';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/scenes/fellows.kyrt' with { type: 'text' };
 
 interface Knows { of: string; label: string; says: string }
 interface Calling { knows?: Knows; remarks: Record<string, string>; ruin: string[]; story: string[][]; shrine?: string;
@@ -29,6 +31,10 @@ interface Fellow { s: Settlement; id: string; member: string; name: string; call
 export class RegionFellows {
   static readonly table = tables as unknown as Table;
   static readonly roles = ['innkeeper', 'merchant', 'priest'] as const;
+  static readonly template = KyrTemplates.parse(text);
+  private static group(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'fellows');
+  }
   static lines(region: Region): string[] {
     const fellows = region.settlements.flatMap(s => this.fellow(region, s));
     return [...this.places(region),
@@ -38,10 +44,10 @@ export class RegionFellows {
   // landmarks of each kind, the doors of the makers' works, the greens of the towns.
   private static places(region: Region): string[] {
     const marks = this.marks(region), kinds = [...new Set(marks.map(l => l.kind!))];
-    return ['  Relation work_door(place). Relation town_green(place).', ...kinds.map(k => `  Relation mark_${k}(place).`),
-      ...marks.map(l => `  Initially Assert mark_${l.kind}(${l.id}).`),
-      ...this.doors(region).map(x => `  Initially Assert work_door(${x.site.id}).`),
-      ...region.settlements.filter(x => x.size === 'town').map(x => `  Initially Assert town_green(${x.id}_green).`)];
+    return [...this.group('places', {}), ...kinds.flatMap(kind => this.group('mark', { kind })),
+      ...marks.flatMap(l => this.group('marked', { kind: l.kind!, at: l.id })),
+      ...this.doors(region).flatMap(x => this.group('door', { at: x.site.id })),
+      ...region.settlements.filter(x => x.size === 'town').flatMap(x => this.group('green', { at: x.id }))];
   }
   private static marks(region: Region) {
     const said = new Set(Object.values(this.table.callings).flatMap(c => Object.keys(c.remarks)));
@@ -72,21 +78,19 @@ export class RegionFellows {
   }
   // What can be said with them on the road: where they come from, what they know, and a story over three nights.
   private static talk(region: Region, f: Fellow): string[] {
-    const q = JSON.stringify, { id, member, name, calling, values } = f, awake = `awake(${member})`;
-    const lines = [`  Initially Assert fellow(${member}).`];
+    const q = JSON.stringify, { id, member, name, calling, values } = f, at = { f: id, member };
+    const lines = this.group('fellow', at);
     if (values.home) {
-      lines.push(`  Topic ${id}_home with ${id} travelling ${q(`Ask ${name} about home`)} when ${awake} once {`,
-        `    Says ${q(this.fill(f.draw.pick(this.table.home), values))}.`, '  }');
+      lines.push(...this.group('home', { ...at, asks: q(`Ask ${name} about home`),
+        says: q(this.fill(f.draw.pick(this.table.home), values)) }));
     }
     const knows = calling.knows && this.knows(region, f, calling.knows);
     if (knows) {
-      lines.push(`  Topic ${id}_knows with ${id} travelling ${q(this.fill(calling.knows!.label, values))} when ${awake} once {`,
-        `    Says ${q(knows.says)}.`, `    On discuss { Assert knows(actor, ${knows.fact}). }`, '  }');
+      lines.push(...this.group('knows', { ...at, asks: q(this.fill(calling.knows!.label, values)), says: q(knows.says),
+        fact: knows.fact }));
     }
-    f.draw.pick(calling.story).forEach((beat, n) => lines.push(
-      `  Topic ${id}_night${n + 1} with ${id} travelling ${q(`Sit up late with ${name}`)} when ${awake} and dark()`
-        + ` and not hushed(${id}) and confided(${id}) == ${n} once {`,
-      `    Says ${q(this.fill(beat, values))}.`, `    On discuss { Increase confided(${id}) by 1. Assert hushed(${id}). }`, '  }'));
+    f.draw.pick(calling.story).forEach((beat, n) => lines.push(...this.group('night', { ...at, i: `${n + 1}`, n: `${n}`,
+      asks: q(`Sit up late with ${name}`), says: q(this.fill(beat, values)) })));
     return lines;
   }
   // What their calling taught them that a company could use: the paths of the nearest wild country of their kind;
@@ -148,32 +152,27 @@ export class RegionFellows {
     const v = f.values, q = JSON.stringify, home = region.settlements.find(s => s.id === v.homeId);
     if (!v.homeId || !home) { return []; }
     const kin = `${v.homeId}_${v.role}`, room = SettlementWriter.standing(region, home, v.role as 'innkeeper'), green = `${v.homeId}_green`;
-    const here = `travelsWith(${f.id}, party) and awake(${f.member})`;
-    return [`  Initially Assert kin(${f.id}, ${kin}).`,
-      `  Event ${f.id}_homecoming at ${green} when ${here} and at(party, ${green}) ${q(this.fill(f.draw.pick(this.table.homecoming), v))}.`,
-      `  Event ${f.id}_welcomed at ${room} when ${here} and at(party, ${room}) ${q(this.fill(this.table.greet[v.role!]!, v))}`
-        + ' then { Increase quantity(party, rations) by 2. }',
-      `  Topic ${f.id}_asked with ${kin} ${q(this.fill(this.table.ask.label, v))} when travelsWith(${f.id}, actor) once {`,
-      `    Says ${q(this.fill(f.draw.pick(this.table.ask.says), v))}.`, '  }'];
+    return this.group('kin', { f: f.id, member: f.member, kin, green, room,
+      home: q(this.fill(f.draw.pick(this.table.homecoming), v)), greets: q(this.fill(this.table.greet[v.role!]!, v)),
+      asks: q(this.fill(this.table.ask.label, v)), says: q(this.fill(f.draw.pick(this.table.ask.says), v)) });
   }
   // What they say on coming somewhere that touches their calling, the first time only: a charcoal-burners' clearing,
   // a fold on the fell, the first ruin, a market; and at every shrine, a pilgrim's words to its god.
   private static remarks(region: Region, f: Fellow): string[] {
-    const c = f.calling, q = JSON.stringify, here = `travelsWith(${f.id}, party) and awake(${f.member})`;
+    const c = f.calling, q = JSON.stringify, at = { f: f.id, member: f.member };
     const kinds = new Set(this.marks(region).map(l => l.kind!));
-    const lines = Object.entries(c.remarks).filter(([k]) => kinds.has(k)).map(([k, text]) =>
-      `  Event ${f.id}_${k} near ${f.id} when ${here} and at(party, ?p) and mark_${k}(?p) ${q(this.fill(text, f.values))}.`);
+    const lines = Object.entries(c.remarks).filter(([k]) => kinds.has(k)).flatMap(([kind, said]) =>
+      this.group('remark', { ...at, kind, says: q(this.fill(said, f.values)) }));
     if (this.doors(region).length) {
-      lines.push(`  Event ${f.id}_ruin near ${f.id} when ${here} and at(party, ?p) and work_door(?p) ${q(this.fill(f.draw.pick(c.ruin), f.values))}.`);
+      lines.push(...this.group('ruin', { ...at, says: q(this.fill(f.draw.pick(c.ruin), f.values)) }));
     }
     if (c.market && region.settlements.some(x => x.size === 'town' && x.id !== f.s.id)) {
-      lines.push(`  Event ${f.id}_market near ${f.id} when ${here} and at(party, ?p) and town_green(?p) and not at(party, ${f.s.id}_green)`
-        + ` ${q(this.fill(c.market, f.values))}.`);
+      lines.push(...this.group('market', { ...at, green: `${f.s.id}_green`, says: q(this.fill(c.market, f.values)) }));
     }
     const cults = RegionFaith.cults(region);
     if (c.shrine) {
-      region.settlements.forEach((x, i) => SettlementWriter.rooms(region, x).shrine && lines.push(`  Event ${f.id}_prays_${x.id} at ${x.id}_shrine when ${here}`
-        + ` and at(party, ${x.id}_shrine) ${q(this.fill(c.shrine!, { ...f.values, god: cults[i]!.name }))}.`));
+      region.settlements.forEach((x, i) => SettlementWriter.rooms(region, x).shrine && lines.push(...this.group('prays',
+        { ...at, town: x.id, says: q(this.fill(c.shrine!, { ...f.values, god: cults[i]!.name })) })));
     }
     return lines;
   }
