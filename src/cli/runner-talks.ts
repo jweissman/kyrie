@@ -5,6 +5,7 @@ import { TradeModel } from '../ui/trade-model';
 import type { Offered } from './runner';
 import { Doable, type Row } from '../presentation/doable';
 import type { Question } from '../frame/talk-question';
+import type { Choice } from '../ui/choice-list';
 
 // What can be said to each of the people here, as the engine holds it (MT-18, mt18-grouping.md): a row within a
 // person's talk (Doable's within) is drawn when the company turns to them, by their talk (talk_to, the engine's own
@@ -66,9 +67,16 @@ export class RunnerTalks {
       const known = all.find(o => o.does === r.command || o.id === r.command);
       const aspects = [...new Set((talk.marks[r.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))]
         .map(String);
-      return [{ ...known ?? { id: r.command, label: r.label, type: 'talk' as const, marks: [] }, does: r.command,
-        aspects, ...r.note && !known ? { note: r.note } : {} }];
+      const base = known ?? { id: r.command, label: r.label, type: 'talk' as const, marks: [] };
+      return [{ ...base, does: r.command, aspects, marks: this.marked(base.marks, r),
+        ...r.note && !known ? { note: r.note } : {} }];
     });
+  }
+  // A row's marks as the question asks it: what it asks before it is done (Grave) is said on it, as the page asks it,
+  // where the scene's offer of the same act had none (a companion's battleaxe sold at the counter, unasked: OR-2890).
+  private static marked(marks: string[], r: Choice): string[] {
+    const own = (r.marks ?? []).map(m => m.kind), grave = r.grave && !own.length ? ['grave'] : [];
+    return [...new Set([...marks, ...own, ...grave])];
   }
   // The place's page (PlaceQuestion.paged, OR-1494): each row as the offer has it, else by its command.
   static placed(place: PlaceAsked, all: Offered[]): Offered[] {
