@@ -32,6 +32,8 @@ export class QualityBands {
     case: 'Corpus case, six steps of Ombra (headless ms)', case80: 'Corpus case, eighty watches waited (headless ms)',
     begun: 'Heap after the start and first act, warrior walk (MB)',
     plateau: 'Heap after the last turn, warrior walk (MB)',
+    words: 'Words a first hour reads, warrior on the reference seed',
+    answer: 'Sentences a talk\'s answer tells, first hour (mean)',
     breaches: 'Continuity census breaches', ci: 'Main CI on a push (minutes)' } as const;
   // Of the walk's readings, the one count: the four's intents wider than a phone's line (OR-2223), which may not rise.
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => m !== 'wide'), 'case',
