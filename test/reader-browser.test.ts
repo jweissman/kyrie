@@ -81,9 +81,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     // Something done from the pack in the middle of a conversation is not said in it: the follow-up review tended a
     // wound from the pack and was put back in the creditor's dialogue with the bandaging told there.
     expect((await d.inspect()).mode).toBe('talk');
+    // The pack is on the character's page, the first of the company's (OR-1492): Elen's candle lit from it.
     await d.mode('i');
-    await d.choose('A torch', 'Light');
-    expect([(await d.inspect()).mode, (await d.inspect()).talk]).toEqual(['explore', []]);
+    // Lit there, the page stays on the character's (a book's page is put away by the player), the talk left.
+    await d.choose('A candle', 'Light');
+    expect([(await d.inspect()).mode, (await d.inspect()).talk]).toEqual(['party', []]);
+    await d.back();
+    expect((await d.inspect()).mode).toBe('explore');
     // Across country to the causeway; the map shows where the company is.
     await d.go('causeway');
     expect((await d.inspect()).place?.id).toBe('march__causeway');
@@ -97,7 +101,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     expect(await page.locator('.foes .intent').count()).toBeGreaterThan(0);
     // Each of the company by their portrait at the card's left, a true circle (OR-504, the owner's playtest of 24
     // November; it had been the card's whole height and a quarter of its width, the owner's 30 October), inside the
-    // card; a foe with a painting (a beast) the same, never laid over its words (the owner, 6 November).
+    // card; a foe with a painting (a beast) never laid over its words (the owner, 6 November).
     const panel = (side: string) => page.locator(`.${side} .fighter .face`).evaluateAll(faces => faces.map(f => {
       const p = f.getBoundingClientRect(), card = f.parentElement!.getBoundingClientRect();
       const name = f.parentElement!.querySelector('.n')?.getBoundingClientRect();
@@ -106,7 +110,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     }));
     const ours = await page.locator('.ours .fighter .face').evaluateAll(faces => faces.map(f => !!f.querySelector('img')));
     expect([ours, await panel('ours')]).toEqual([Array(3).fill(true), Array(3).fill([true, true])]);
-    expect((await panel('foes')).every(([tall, wide]) => tall && wide)).toBe(true);
+    // A foe's likeness is a plate on its card, never an oval (OR-1493): never over its words.
+    expect((await panel('foes')).every(([, clear]) => clear)).toBe(true);
     // The company seen whole above the hand, each face with its card, on a phone and on a small laptop (at 1180 by 820
     // the third of three had been cut at the mouth).
     const seen = [await Reading.whole(page)];

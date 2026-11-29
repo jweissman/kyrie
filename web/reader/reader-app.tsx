@@ -541,6 +541,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       attention: this.attention, talk: frame?.question?.talk?.lines ?? [],
       sections: menu.sections.map(sec => ({ id: sec.id, title: sec.title, choices: sec.choices.map(MenuModel.shape) })),
       choices: menu.choices.map(MenuModel.shape), selected: s.keyed ? menu.choices[s.cursor]?.id : undefined, trail: s.open,
+      // The engine's question at the place: the rows it asks, the four first (PlaceQuestion), which the page draws.
+      ...frame?.question?.place ? { asked: frame.question.place.rows.map(MenuModel.shape) } : {},
       // A place at a glance: how the company came, what it leads with and why, the ways it rows; where the rest is drawn;
       // and a choice chosen once that asks again before it is done.
       ...frame?.leaf.glance && menu.sheets && s.view === 'here' && this.attention.kind === 'place' && !frame.combat

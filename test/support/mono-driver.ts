@@ -9,6 +9,8 @@ export interface MonoInspection {
   mode: string; place?: { id: string; name: string }; path?: { kind: string; name: string }[];
   sections: { id: string; title: string; choices: ChoiceShape[] }[];
   choices: ChoiceShape[]; selected?: string; trail: string[];
+  // The engine's question at a place: the rows it asks (PlaceQuestion), a row the four draw from inside an opener too.
+  asked?: ChoiceShape[];
   combat?: { ours: boolean; outcome: string | null; actorName: string; foes: { name: string; hp: number }[] };
   log: { title: string; lines: string[] }[]; party?: { name: string; hp: number }[]; pending: boolean; error: string;
   talk?: { kind: string; text: string }[];
@@ -331,17 +333,41 @@ export class MonoDriver {
     let state = await this.inspect(), index = state.choices.findIndex(test);
     // What is bought or had for coin is in the trading, opened from the conversation as a player opens it (Trade is
     // among what can be said, a page at a time).
+    // Each page read as it is turned to (the talk's pages: Something else…).
     for (let p = 0; p < 12 && index < 0 && !await this.page.locator('[data-action="trade"]').count()
-      && await this.page.locator('[data-action="more-talk"]').count(); p++) { await this.click('[data-action="more-talk"]'); }
+      && await this.page.locator('[data-action="more-talk"]').count(); p++) {
+      await this.click('[data-action="more-talk"]'); await this.settle();
+      state = await this.inspect(); index = state.choices.findIndex(test);
+    }
     if (index < 0 && (await this.page.locator('[data-action="trade"]').count()) > 0) {
       await this.click('[data-action="trade"]');
       state = await this.inspect(); index = state.choices.findIndex(test);
     }
+    // A row of the engine's question the menu's own list does not hold (an act the four draw from inside the thing it
+    // is about, once looked at): pressed where it is drawn, by its id.
+    const asked = index < 0 ? [...state.asked ?? [], ...await this.within()].find(test) : undefined;
+    if (asked) { await this.pressAsked(asked.id); return; }
     if (index < 0) { throw new Error(`No choice ${what}: ${state.choices.map(c => `${c.id} "${c.label}"`).join(' | ')}`); }
     for (let again = 0; again < 2; again++) {
       if (this.pointer || !await this.keyed(state, index)) { await this.tap(index); }
       if ((await this.inspect()).armed !== state.choices[index]!.id) { return; }
     }
+  }
+  // The acts drawn from inside what was looked at (the things lens's rows, a thing's acts after its look), each by its
+  // engine id, `<subject>/<n>:<act>`, whose last part is the act's own words as the engine names it.
+  private async within(): Promise<ChoiceShape[]> {
+    const ids = await this.page.locator('.intentions [data-choice]').evaluateAll(es =>
+      es.map(e => (e as HTMLElement).dataset.choice ?? ''));
+    return ids.filter(id => /\/\d+:/.test(id)).map(id => ({ id, label: id.replace(/^.*\/\d+:/, '') }));
+  }
+  // A row of the engine's question pressed where the page draws it, its pages turned by Something else… to it.
+  private async pressAsked(id: string) {
+    const drawn = `.intentions [data-choice="${id.replace(/["\\]/g, '\\$&')}"] >> visible=true >> nth=0`;
+    if (!await this.page.locator(drawn).count() && await this.page.locator(PlacePages.more).count()) {
+      await PlacePages.seek(this.page, drawn, () => this.settle());
+    }
+    await this.click(drawn);
+    await this.settle();
   }
   // A choice done by the keys, as a player at a keyboard does it: where the arrows reach it (on the page; at a place at
   // rest, what is drawn there; a way, in Go…, opened by G), the arrows brought to it and Enter. False where the keys
@@ -375,11 +401,14 @@ export class MonoDriver {
     if (!(await this.inspect()).choices.some(c => this.about(c.id, subject))) { await this.away(); }
     const rest = labels.slice(1), state = await this.inspect();
     const direct = state.choices.find(c => this.about(c.id, subject) && (!first || c.label.startsWith(first)));
-    if (!direct) {
-      const opener = state.choices.find(c => this.about(c.id, subject) && c.children);
-      if (opener) { await this.pick(c => c.id === opener.id, `${subject} (open)`); }
-    }
-    await this.pick(c => this.about(c.id, subject) && (!first || c.label.startsWith(first)), `${subject} ${first ?? ''}`);
+    // Else the one choice that opens them: a list of its own, or the talk with them ("Talk to Wren" is one row, and
+    // what can be said to them the talk's own rows once it is open: OR-1451), found among the engine's rows.
+    const opener = direct ? undefined : state.choices.find(c => this.about(c.id, subject) && c.children)
+      ?? (first ? state.choices.find(c => this.about(c.id, subject) && MonoDriver.talks(c)) : undefined);
+    if (opener) { await this.pick(c => c.id === opener.id, `${subject} (open)`); }
+    const talking = !!opener && MonoDriver.talks(opener) && (await this.inspect()).mode === 'talk';
+    await this.pick(c => (talking || this.about(c.id, subject)) && (!first || c.label.startsWith(first)),
+      `${subject} ${first ?? ''}`);
     await this.choose(...rest);
   }
   // Labels picked in order from whatever list is on show.
@@ -416,18 +445,31 @@ export class MonoDriver {
     // The map is the whole screen, closed by its own cross (Mission 18).
     const shut = '.field-map [data-action="close"]';
     if (key === 'm' && await this.page.locator(shut).count()) { await this.click(shut); return; }
-    const tab = `[data-action="mode"][data-key="${key}"]`;
+    // The map by its mark on the rail, once earned (SceneRail.MapMark), or the book's tab.
+    const tab = key === 'm' ? ':is([data-action="mode"][data-view="map"], [data-action="mode"][data-key="m"])'
+      : `[data-action="mode"][data-key="${key}"]`;
     // The map is no page of the book: from the book, back to the scene and its rail (the owner, 11 November).
-    if (key === 'm' && !await this.page.locator(tab).count()) { await this.click('[data-action="back"]'); }
+    if (key === 'm' && !await this.page.locator(tab).count() && await this.page.locator('[data-action="back"]').count()) {
+      await this.click('[data-action="back"]');
+    }
     if (!await this.page.locator(tab).count()) {
       // A conversation has no rail (OR-503: nothing floats over its words; the keys still open the book): by touch,
-      // the company turns away from it first, as a player would, and opens the book from the place.
-      if (!await this.page.locator('[data-action="book"]').count()) { await this.away(); }
-      await this.click('[data-action="book"]');
-      const opened = { j: 'journal', c: 'party', i: 'pack', m: 'map', h: 'story' }[key];
-      if ((await this.inspect()).mode === opened) { return; }
+      // the company turns away from it first, as a player would, and opens the book from the place: the book where the
+      // journal is earned, else the character's own page by its mark (Rail.keep), else by the one menu's row for it
+      // (Your character, view:company: the backstage is the character, OR-1492, whose pack is on its page).
+      const has = async (s: string) => (await this.page.locator(s).count()) > 0;
+      if (!await has('[data-action="book"]') && !await has('[data-action="keep"]')) { await this.away(); }
+      if (await has('[data-action="book"]')) { await this.click('[data-action="book"]'); }
+      else if (await has('[data-action="keep"]')) { await this.click('[data-action="keep"]'); }
+      else { await this.pick(c => c.id === 'view:company' || c.command === 'view:company', 'your character'); }
+      const opened = { j: 'journal', c: 'party', i: 'party', m: 'map', h: 'story' }[key];
+      if ((await this.inspect()).mode === opened || !await has(tab)) { return; }
     }
     await this.click(tab);
+  }
+  // A row that turns to someone to talk with them: the person's talk, or a command that turns to them.
+  static talks(c: ChoiceShape): boolean {
+    return /#talk$/.test(c.id) || /^(focus:)?talk:/.test(c.command ?? '') || /^talk_to\(/.test(c.command ?? c.id);
   }
   private about(id: string, subject: string): boolean {
     const head = id.split('/')[0]!;

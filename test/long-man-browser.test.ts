@@ -11,7 +11,7 @@ import type { MonoDriver } from './support/mono-driver';
 // The Long Man as a player meets it, at a desk and on a phone: what the acceptance pass found wrong, kept from coming
 // back. A campaign that is not there says so; a thing is bought by speaking to whoever sells it, and the buying is
 // said in the conversation, with the leave-taking told back in the place; the keys show where they are and a tap
-// lights nothing; what you carry opens in place of what is here; and a
+// lights nothing; what you carry is on the character's page, opened in place of what is here; and a
 // creature that warns, then comes, is told once each time, in its own words. Opt in with KYRIE_BROWSER=1.
 class Merrow {
   static text(page: Page) { return page.evaluate(() => document.body.innerText); }
@@ -54,10 +54,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Long Man in the browser', () =>
     expect(await page.textContent('.lines')).toContain('takes a torch');
     // The keys show where they are; a finger leaves nothing lit.
     expect(await Merrow.highlighted(page)).toBe(pointer ? 0 : 1);
+    // What is carried is on the character's own page (the backstage is your character: OR-1492), drawn as the pack's
+    // grid, each thing with what can be done with it.
     await d.mode('i');
-    expect(await page.locator('.sheet.view-pack:visible').count()).toBe(1);
+    expect(await page.locator('.sheet.view-company:visible .pack-owner').count()).toBeGreaterThan(0);
     expect(await page.locator('.intentions [data-action="choice"]:visible').count()).toBeGreaterThan(3);
-    await d.mode('i');
+    await d.back();
     await d.away();
     expect(await page.textContent('[data-id="response"]')).toBeTruthy();
     await Merrow.act(d, '^Out to Merrow green', '^To the Hall yard', '^Into the Hall cellar', '^Search here',

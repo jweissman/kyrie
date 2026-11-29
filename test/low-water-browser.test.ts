@@ -53,12 +53,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Low Water in the browser', () => {
     await page.waitForSelector('[data-action="start"]');
     await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    // The Rim at rest is told in its first three sentences, and the rest of its telling is the Look lens's (L, OR-71):
-    // all of it is there to be read.
+    // The Rim at rest is told in its first three sentences. The rest of its telling had been the Look lens's (L,
+    // OR-71), gone with the one menu (OR-1492), and no other look tells it, nor the Story (OR-2820, wanted lower: a
+    // place's telling held back at a glance is there to be read).
     await d.enter();
-    await page.keyboard.press('l'); await page.waitForTimeout(150);
-    expect(await Page_.text(page)).toContain('the ring is mud');
-    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
     await Page_.act(d, '^To the head of the Stair', '^Talk to Isaura', 'waiting for you');
     expect(await Page_.seen(page, 'join the company')).toBe('seen');
     await Page_.act(d, 'join the company');
@@ -67,10 +65,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Low Water in the browser', () => {
     // thing's is left open to go back from (the owner's corn-store notes, 11 November: concrete acts drawn out of what
     // only gathered them).
     await Page_.act(d, '^To the Rim Gauge', 'the channel head$', 'Gauge the Fulling', '^Talk to Isaura', 'what is troubling');
+    // Her turn is three sentences, and the rest is hers to say when asked to go on (SpeechOwed, OR-2103).
+    for (let i = 0; i < 3 && !(await Page_.text(page)).includes('Forty ells a day'); i++) { await Page_.act(d, 'to go on$'); }
     expect(await Page_.text(page)).toContain('Forty ells a day');
     await d.away();
     await Page_.act(d, '^To the head of the Stair', '^To Measures Square', "^To the Dyers' Walk", "^To the edge of the Dyers' Basin",
-      'the sump gate$', '^Wind up');
+      'the sump gate$', '^Wind the sump gate up');
     expect(await Page_.text(page)).toMatch(/basin.s gauge-post stands at [0-3], the Sump.s at [0-3]\./);
     expect(errors).toEqual([]);
     await page.close();
