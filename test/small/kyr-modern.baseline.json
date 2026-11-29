@@ -1,7 +1,7 @@
 {
  "kinds": {
   "once": {
-   "all": 103,
+   "all": 105,
    "ready": 0
   },
   "double": {
@@ -72,6 +72,8 @@
   "data/adventures/wrayford/market.kyr": 1,
   "data/adventures/wrayford/northgate.kyr": 1,
   "data/adventures/wrayford/voices.kyr": 3,
+  "data/generation/deep/carried.kyrt": 1,
+  "data/generation/deep/mechanisms.kyrt": 1,
   "data/generation/town/undertown.kyrt": 7,
   "data/goings-on/circus/acts.kyr": 1,
   "data/goings-on/circus/progress.kyr": 1,
