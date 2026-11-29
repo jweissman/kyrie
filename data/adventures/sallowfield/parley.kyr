@@ -1,6 +1,6 @@
 Module sallowfield "Three Nights at Sallowfield" {
   // ── The scout in the cellar, and the captain at the stone ──────────────────────────────────────────────────────
-  Relation vollTried(group). Relation lowesKind(group). Relation lowesBristled(group). Relation lowesHard(group). Relation lowesCarries(group). Relation parleyOpen(group). Relation parleyRefused(group).
+  Relation vollTried(group). Relation lowesKind(group). Relation lowesBristled(group). Relation lowesHard(group). Relation lowesCarries(group). Relation lowesRunner(group). Relation parleyOpen(group). Relation parleyRefused(group).
   Relation bluffed(group). Relation vollLooked(group). Relation fothergillBought(group).
   Relation lowesAsked(group).
   Entity fothergill_known: fact "Lieutenant Fothergill wants the village burned for what the Margrave owes him personally, and Wyre keeps him on a rein.".
@@ -30,16 +30,24 @@ Module sallowfield "Three Nights at Sallowfield" {
     Result "It does not take long. He tells you all of it fast, looking at your hands. When he is done he says 'Please' once and then nothing, and you have what you wanted and none of it is as good as it should be.".
     Otherwise "You frighten him, and he is no use to anyone. He says the same three words over and over, and then he is through the cellar door and up the lane, and he knows what you are.".
   }
+  Action keep_lowes_runner(actor: group, site: place) "Give Kit Lowes the red sash and ask him to run orders for Sallowfield" {
+    Speaker lowes.
+    Grave "Kit will not carry a report back to Wyre; Sallowfield keeps the boy and loses that leverage.".
+    Requires able(actor) and company(actor) and at(actor, site) and at(lowes, site) and heldScout(lowes) and lowesKind(party) and not lowesCarries(party) and not lowesRunner(party).
+    Time 0.
+    On success { Assert lowesRunner(party). Retract at(lowes, site). Assert at(lowes, green). Increase drillBonus(party) by 1. }
+    Result "Kit takes the sash in both hands. 'A runner,' he says. 'Not a boy in a cellar.' He ties it, wrong, and reties it. 'I know every hedge. I know where the dogs are.' He is at the green door before the dust has settled, waiting for an order he can be trusted with.".
+  }
   Action send_lowes_back(actor: group, site: place) "Send the boy back to Wyre with the truth: what you have built, and what you have not" {
     Speaker lowes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lowes, site) and heldScout(lowes) and (lowesKind(party) or lowesHard(party)) and not lowesCarries(party).
+    Requires able(actor) and company(actor) and at(actor, site) and at(lowes, site) and heldScout(lowes) and (lowesKind(party) or lowesHard(party)) and not lowesCarries(party) and not lowesRunner(party).
     Time 0.
     On success { Assert lowesCarries(party). Assert lowesTruth(party). Retract at(lowes, site). Assert parleyOpen(party). }
     Result "He puts on his boots on the barrel, and the coat, and stands there with your word in his mouth like a coin. 'I'll say it,' he says. 'All of it. The way you said it.' He goes out by the cellar door and up the lane at a walk, which is a courage, and then at a run.".
   }
   Action send_lowes_lying(actor: group, site: place) "Send the boy back to Wyre with a lie: that the ford is where the village is weak" {
     Speaker lowes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lowes, site) and heldScout(lowes) and (lowesKind(party) or lowesHard(party)) and not lowesCarries(party).
+    Requires able(actor) and company(actor) and at(actor, site) and at(lowes, site) and heldScout(lowes) and (lowesKind(party) or lowesHard(party)) and not lowesCarries(party) and not lowesRunner(party).
     Time 0.
     On success { Assert lowesCarries(party). Assert lowesLie(party). Retract at(lowes, site). Assert parleyOpen(party). }
     Result "'The ford,' says Kit Lowes. 'Soft at the ford. Two old men and a coach.' He says it twice, and the second time it is better than yours. He looks at you as if he would like to be told it is all right. You tell him it is.".

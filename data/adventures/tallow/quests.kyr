@@ -7,7 +7,8 @@ Module tallow "Tallow Deep" {
   Relation sibExposed(group). Relation sibKept(group). Relation sibBurned(group). Relation sibSold(group).
   Relation oskPromised(group). Relation oskCut(group). Relation oskHolds(group).
   Relation motiveCoin(group). Relation motiveDead(group). Relation motiveCurious(group).
-  Relation nibTold(group). Relation nibLied(group). Relation cookKnown(group). Relation oreNamed(group). Relation sibGone(group).
+  Relation nibTold(group). Relation nibLied(group). Relation nibHeardBell(group).
+  Relation cookKnown(group). Relation oreNamed(group). Relation sibGone(group).
 
   // Lowen asks the one question: why go up.
   Topic hester_why with hester "Say why you are going up the hill" when true once {
@@ -171,6 +172,10 @@ Module tallow "Tallow Deep" {
   Topic orpe_curious with orpe "Tell Mistress Orpe you came to see what is there" when motiveCurious(party) once {
     Says "'Then you will want this,' says Mistress Orpe, and goes to the drawer marked NOT BLACK, and unlocks it with her back to you. She takes out a map on hide, much folded. 'The Company's survey of the Conduit. The Aeneans' numbers are on it, 800 down to nothing. They count down to the Swallow, not up. Nobody could ever say what to.'".
     On discuss { Give faded_map to actor. }
+  }
+  Topic nib_bell with nib "Tell Nib what the cat's bell called out of the webs" when collarRung(party) and not nibHeardBell(party) once {
+    Says "Nib holds both hands out, then lets them drop. 'Not her,' he says. 'No. Spiders. I knew it was the wrong little noise, didn't I?' He looks at the portal. 'They've gone up the chimney for it now. If you need a road through there, go down on the left: knees and hands, behind Enys's back. She hated that stair. They all know that.'".
+    On discuss { Assert nibHeardBell(party). Assert knows(actor, stope_known). }
   }
   Topic nib_stope_free with nib "Ask Nib again about the hole in the chimney" when nibTold(party) and not nibLied(party) and not knows(party, stope_known) once {
     Says "'You didn't lie to me,' says Nib. 'So.' He lowers his voice to the barrel. 'The bat chimney. It goes down on the left, all knees. You come out behind Enys's back. Never said.'".
