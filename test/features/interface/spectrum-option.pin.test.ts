@@ -18,20 +18,20 @@ describe('Interface › The Spectrum, a rendering of the main player', () => {
   opening: { kept: () => undefined, way: () => undefined, quit: () => undefined, title: () => undefined } }) as
     unknown as ReaderApp;
   it('is a row of Options, the engine\'s setting, whose taking makes the Spectrum the application\'s theme', () => {
-    const row = OpeningPages.options(painted, false).rows.find(r => r.setting?.key === 'render')!;
+    const row = OpeningPages.options(painted, false).rows.find(r => OpeningPages.setting(r)?.key === 'render')!;
     expect(row).toMatchObject({ id: 'option:render:spectrum', label: 'Client', aside: 'Mono: the painted page' });
     const now = OpeningPages.set(painted, row)!;
     expect(now.render).toBe('spectrum');
     expect(OpeningPages.theme(now)).toBe('spectrum');
     expect(OpeningPages.options(now, false).hints.theme).toBe('spectrum');
     // Taken again, painted, and the folio stands as the backstage's theme (OR-1073).
-    const back = OpeningPages.set(now, OpeningPages.options(now, false).rows.find(r => r.setting?.key === 'render')!)!;
+    const back = OpeningPages.set(now, OpeningPages.options(now, false).rows.find(r => OpeningPages.setting(r)?.key === 'render')!)!;
     expect(OpeningPages.theme(back)).toBeUndefined();
     expect(OpeningPages.options(back, false).hints.theme).toBe('folio');
     // A setting not yet kept is the Spectrum (the owner, 29 November, late: "I think maybe the spectrum is the default
     // look"; OR-2559): Painted the choice.
     expect(OpeningPages.theme({ size: 'usual', rolls: 'shown' })).toBe('spectrum');
-    expect(OpeningPages.options({ size: 'usual', rolls: 'shown' }, false).rows.find(r => r.setting?.key === 'render'))
+    expect(OpeningPages.options({ size: 'usual', rolls: 'shown' }, false).rows.find(r => OpeningPages.setting(r)?.key === 'render'))
       .toMatchObject({ id: 'option:render:painted', aside: 'Spec: the paintings in its colours, the words in its type' });
   });
   it('is applied by the frame to every page, the title too, and asked for by the address', () => {
@@ -50,9 +50,9 @@ describe('Interface › The Spectrum, a rendering of the main player', () => {
   // The two clients by their names (the owner, 29 November, night: mono, the painted page, and spec, the Spectrum):
   // Options says Client: Mono or Spec; the address asks for one by name as by the setting's own value.
   it('names the clients Mono and Spec, and is asked for one by ?client= beside ?render=', () => {
-    const row = OpeningPages.options(painted, false).rows.find(r => r.setting?.key === 'render')!;
+    const row = OpeningPages.options(painted, false).rows.find(r => OpeningPages.setting(r)?.key === 'render')!;
     expect(row).toMatchObject({ label: 'Client', said: 'Client: Mono' });
-    expect(OpeningPages.options({ ...painted, render: 'spectrum' }, false).rows.find(r => r.setting?.key === 'render'))
+    expect(OpeningPages.options({ ...painted, render: 'spectrum' }, false).rows.find(r => OpeningPages.setting(r)?.key === 'render'))
       .toMatchObject({ label: 'Client', said: 'Client: Spec' });
     expect(ReaderOptions.read(new URLSearchParams('client=mono')).render).toBe('painted');
     expect(ReaderOptions.read(new URLSearchParams('client=spec')).render).toBe('spectrum');

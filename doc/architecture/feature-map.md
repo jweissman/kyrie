@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 760 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 759 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -851,7 +851,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Beginning
 
-- **The title and Play** · represented · 30 met · 14 wanted · 4 defects
+- **The title and Play** · represented · 33 met · 14 wanted · 4 defects
   - ✓ hangs the curtain with no light at all: the embers on a flat dark
   - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
   - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
@@ -1049,7 +1049,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1884 P2: The compass as an instrument of its own: today it is the places lens's mark (its rows the ways out…
   - requirement OR-1881 P3: An illiterate character has no book, not even of themselves (the owner, 27 November, late):…
   - requirement OR-2540 P2: Fourteen pages and parts are drawn outside the one frame (the lookbook's census,…
-- **Free-form input** · no representative · 0 met · 2 wanted · 1 defects
+- **Free-form input** · no representative · 0 met · 2 wanted · 0 defects
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
 - **Accessibility and readability** · represented · 1 met · 5 wanted · 3 defects
@@ -1371,8 +1371,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 18 (9 P0/P1) over 12 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene)
+- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 17 (9 P0/P1) over 11 capabilities
+  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene)
 - **OR-743** :  · blocks 10 (2 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CO-19 (Narration), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** :  · blocks 7 (5 P0/P1) over 7 capabilities
@@ -1593,7 +1593,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Stories that keep their participants, stakes, pressures and continuations analysable (Situations, occasions and stories) · 0 wanted · 0 defects
 - Authored words and events kept specific and tied to the rules (Situations, occasions and stories) · 0 wanted · 0 defects
 - A story done becoming the stuff of later stories, callings, institutions or Deeds (Situations, occasions and stories) · 0 wanted · 0 defects
-- Free-form input (The page) · 2 wanted · 1 defects
+- Free-form input (The page) · 2 wanted · 0 defects
 - Generation that makes material and causal relations, not only random words (Generation and coherent worlds) · 0 wanted · 0 defects
 - Places whose resources, dwellers, building and troubles come from one history (Generation and coherent worlds) · 0 wanted · 0 defects
 - People with motives and bonds that matter to what was generated (Generation and coherent worlds) · 0 wanted · 0 defects
@@ -1802,11 +1802,12 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Learning: colleges, libraries, scholars** (Institutions): 1 wanted, 0 defects
 - **Wonders declared, discovered and afforded** (Places to explore): 1 wanted, 0 defects
 - **Reputation and standing** (Consequence): 2 wanted, 0 defects
-- **Free-form input** (The page): 2 wanted, 1 defects
+- **Free-form input** (The page): 2 wanted, 0 defects
 
-### Proofs that do not hold (2)
+### Proofs that do not hold (3)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
+- Character creation: "once taken, stands for the life tiny in the rail and in the life made, never large": failed on its last run
 - The Spectrum: the player descaled, a rendering option: "takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet": no test "takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet" in test/features/interface/spectrum-sound.pin.test.ts
 
 ### Pins not yet met (31)

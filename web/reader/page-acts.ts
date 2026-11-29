@@ -1,0 +1,37 @@
+import type { ReaderApp } from './reader-app';
+import { ReaderOptions, type Options } from './reader-options';
+import { OpeningPages, type PageAct, type PageRow } from '../../src/creation/opening-pages';
+
+// What a row before play does, as the engine says it (PageRow.act, OR-2410), sent by both of the page's clients alike
+// (the painted page's title, New Game, Options and the end of a life; the Spectrum's pages of them): no client maps a
+// row's id to what it does. The acts are the engine's; how a browser does each is this one place's.
+export class PageActs {
+  static take(app: ReaderApp, row: PageRow): () => void {
+    return PageActs.send.bind(PageActs, app, row.act);
+  }
+  static send(app: ReaderApp, act: PageAct): void {
+    const opening = app.opening;
+    switch (act.kind) {
+      case 'continue': opening.way('continue'); return;
+      case 'new': opening.anew(); return;
+      case 'begin': opening.beginAs(act.how); return;
+      case 'again': opening.again(); return;
+      case 'options': app.setState({ phase: 'options' }); return;
+      case 'quit': opening.quit(); return;
+      case 'title': opening.title(); return;
+      case 'play': app.setState({ phase: 'play' }); return;
+      case 'set': PageActs.set(app, act); return;
+      // The file is chosen through the page's own hidden field (#load), as a label had opened it.
+      case 'file': document.getElementById('load')?.click(); return;
+      // Drawn as a link, which opens it apart; sent, it is opened so too.
+      case 'read': window.open(act.href, '_blank', 'noopener'); return;
+      case 'wait': return;
+    }
+  }
+  private static set(app: ReaderApp, act: Extract<PageAct, { kind: 'set' }>) {
+    const options = OpeningPages.set(app.state.options, { id: '', label: '', act }) as Options | undefined;
+    if (!options) { return; }
+    ReaderOptions.write(options);
+    app.setState({ options });
+  }
+}

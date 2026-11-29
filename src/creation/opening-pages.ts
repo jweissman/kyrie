@@ -1,4 +1,4 @@
-import { FirstChoice, type Kept, type Where } from './first-choice';
+import { FirstChoice, type Beginning, type Kept, type Where } from './first-choice';
 import { Identity } from '../presentation/identity';
 import { Presses, type Press } from '../presentation/press';
 import { Prologue } from '../presentation/prologue';
@@ -24,16 +24,24 @@ export type Instrument = 'stars';
 export type Theme = 'folio' | 'spectrum';
 export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: Theme;
   sky?: { signs: { id: string; at: number }[]; zenith?: string } }
-// A row: its id, its words, and as needed what it does said to a reader (said), what the row the keys are on means
-// (say), what it is now (aside), the group it stands under, the address it opens apart (href: the encyclopedia), its
-// emblem, and whether its mark holds every tone (the way into a new life, as the title has always drawn it).
+// What a row before play does (OR-2410), the engine's to say and every client's to send as it is, never a row's id
+// mapped to a call (the title's, New Game's, the game put away's, Options' and the end of a life's had been mapped so
+// in each client: TitlePage.row, BeginMenu.rows, OptionsPage.row, ZxPages, BookStage.ended, TerminalPlay): the game
+// kept here taken up; New Game, which asks how a new life begins; a new life begun, built or at once; this country
+// again after a death in it; Options; the game put away (Quit); back to the title; back into the game paused; a
+// setting set, to what; a save file opened; an address opened apart (the encyclopedia); and a row that waits.
+export type PageAct = { kind: 'continue' } | { kind: 'new' } | { kind: 'begin'; how: Beginning } | { kind: 'again' }
+  | { kind: 'options' } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
+  | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
+  | { kind: 'wait' };
+// A row: its id, its words, what it does (act), and as needed what it does said to a reader (said), what the row the
+// keys are on means (say), what it is now (aside), the group it stands under, its emblem, and whether its mark holds
+// every tone (the way into a new life, as the title has always drawn it).
 export interface PageRow {
-  id: string; label: string; said?: string; say?: string; aside?: string; group?: string; href?: string;
+  id: string; label: string; act: PageAct; said?: string; say?: string; aside?: string; group?: string;
   glyph?: string; every?: true;
   // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
   press?: Press;
-  // A setting this row sets, and to what (Options): read by its field, never from the row's id.
-  setting?: { key: keyof Settings; value: string };
 }
 export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting';
 export interface EnginePage {
@@ -84,9 +92,11 @@ export class OpeningPages {
     const step = FirstChoice.title(kept);
     return { id: 'title', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', heading: 'name' },
       line: Identity.line,
-      rows: [...step.cards.map(c => ({ id: c.id, label: c.name, said: c.said, ...c.id === 'begin' ? { every: true as const } : {} })),
-        { id: 'options', label: 'Options' },
-        { id: 'quit', label: 'Quit', said: 'Quit: put the game away, kept as it is' }],
+      rows: [...step.cards.map(c => ({ id: c.id, label: c.name, said: c.said,
+        act: c.id === 'begin' ? { kind: 'new' } as const : { kind: 'continue' } as const,
+        ...c.id === 'begin' ? { every: true as const } : {} })),
+      { id: 'options', label: 'Options', act: { kind: 'options' } },
+      { id: 'quit', label: 'Quit', said: 'Quit: put the game away, kept as it is', act: { kind: 'quit' } }],
       ...step.told ? { told: step.told } : {} };
   }
   // New Game (FirstChoice.step): its question over its rows, over the embers; where a country is kept, which world.
@@ -94,6 +104,7 @@ export class OpeningPages {
     const step = FirstChoice.step(where);
     return { id: 'begin', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers' },
       rows: step.cards.map(c => ({ id: c.id, label: c.name,
+        act: c.id === 'back' ? { kind: 'title' } as const : { kind: 'begin', how: c.id } as const,
         say: `${c.say ?? c.line ?? ''}${c.id === 'set-out-now' && where.kept ? ' Hold it to set out.' : ''}`,
         ...c.aside ? { aside: c.aside, said: `${c.name}: ${c.aside}` } : {},
         ...c.id === 'build' ? { every: true as const } : {},
@@ -105,14 +116,14 @@ export class OpeningPages {
   static closed(kept: boolean): EnginePage {
     return { id: 'closed', ask: 'The game is put away', chosen: 'title', hints: { backdrop: 'dark' },
       line: kept ? 'It is kept in this browser as you left it. This page may be closed.' : 'This page may be closed.',
-      rows: [{ id: 'title', label: 'Back to the title' }] };
+      rows: [{ id: 'title', label: 'Back to the title', act: { kind: 'title' } }] };
   }
   // While the world is made for a life set out (the owner's play of 28 November, OR-2104: "We can't have a page that
   // doesn't tell you what to do. If it's a forced wait, say that"): the opening's first page had stood with no row and
   // nothing said while the world was drawn under it. Its way on stands, waiting, and the page says it waits.
   static waiting(stage?: string): EnginePage {
     return { id: 'waiting', ask: stage ?? 'Setting out', chosen: Prologue.onward.id, hints: { backdrop: 'embers' },
-      rows: [{ id: Prologue.onward.id, label: Prologue.onward.label }], waits: OpeningPages.waits };
+      rows: [{ id: Prologue.onward.id, label: Prologue.onward.label, act: { kind: 'wait' } }], waits: OpeningPages.waits };
   }
   static readonly waits = 'Wait a moment: the world is being made.';
   // Whether a page says how to go on: a row to take, or that it waits (OR-2104).
@@ -151,22 +162,27 @@ export class OpeningPages {
       const at = s.values.findIndex(v => v.id === (now[s.key] ?? s.values[0]!.id)), value = s.values[Math.max(0, at)]!;
       const next = s.values[(Math.max(0, at) + 1) % s.values.length]!;
       return { id: `option:${s.key}:${next.id}`, label: s.label, ...s.glyph ? { glyph: s.glyph } : {}, group: 'Reading',
-        setting: { key: s.key, value: next.id },
+        act: { kind: 'set', key: s.key, value: next.id } as const,
         aside: [value.label, value.note].filter(Boolean).join(': '), said: `${s.label}: ${value.label}` };
     });
     const ways: PageRow[] = paused ? FirstChoice.paused().cards.map(c => ({ id: c.id, label: c.name,
-      ...c.id === 'back' ? { glyph: 'back' } : {} })) : [{ id: 'back', label: 'Back', glyph: 'back' }];
+      act: c.id === 'back' ? { kind: 'play' } as const : { kind: 'title' } as const,
+      ...c.id === 'back' ? { glyph: 'back' } : {} })) : [{ id: 'back', label: 'Back', glyph: 'back', act: { kind: 'title' } }];
     return { id: 'options', ask: 'Options', chosen: set[0]!.id, hints: { backdrop: 'dark',
       theme: OpeningPages.theme(now) ?? 'folio' },
-      rows: [...set, { id: 'load-file', label: 'Open a save file', glyph: 'courier', group: 'Books',
+      rows: [...set, { id: 'load-file', label: 'Open a save file', glyph: 'courier', group: 'Books', act: { kind: 'file' },
         aside: 'Downloaded from this browser or another' },
       // The encyclopedia's mark is the knowledge blue, and it has no emblem (the owner, 18 November, OR-86).
-      ...read ? [{ id: 'encyclopedia', label: 'The encyclopedia', group: 'Books',
-        said: 'The encyclopedia, opens apart', href: 'encyclopedia/index.html' }] : [], ...ways] };
+      ...read ? [{ id: 'encyclopedia', label: 'The encyclopedia', group: 'Books', said: 'The encyclopedia, opens apart',
+        act: { kind: 'read', href: 'encyclopedia/index.html' } as const }] : [], ...ways] };
+  }
+  // The setting a row sets, and to what: its act's, never read from its id.
+  static setting(row: PageRow): { key: keyof Settings; value: string } | undefined {
+    return row.act.kind === 'set' ? { key: row.act.key, value: row.act.value } : undefined;
   }
   // A setting's row taken: the settings it makes, or none where the row sets none.
   static set(now: Settings, row: PageRow): Settings | undefined {
-    const to = row.setting, s = to && OpeningPages.settings.find(x => x.key === to.key);
+    const to = OpeningPages.setting(row), s = to && OpeningPages.settings.find(x => x.key === to.key);
     return s && s.values.some(v => v.id === to!.value) ? { ...now, [s.key]: to!.value } as Settings : undefined;
   }
 }

@@ -61,7 +61,7 @@ describe('Interface › Pages the engine draws', () => {
     const page = OpeningPages.title(kept);
     const say = (line: string) => { said.push(line); };
     const way = await TerminalPlay.way(page, new TerminalCreation(input, say), say);
-    expect(way).toBe('begin');
+    expect(way).toEqual({ kind: 'new' });
     expect(said.filter(l => /^ {2}\d\. /.test(l)).slice(0, 4).map(l => l.replace(/^ {2}\d\. | \*$/g, '')))
       .toEqual(page.rows.map(r => r.label));
     expect(said.filter(l => l === TerminalPlay.apart.options)).toHaveLength(1);

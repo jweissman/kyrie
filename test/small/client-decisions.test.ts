@@ -30,4 +30,7 @@ describe('what a client decides for itself', () => {
   it('no web/ file composes a fight\'s hand or a sheet (OR-2062), says a grave act (OR-1455) or how deep (OR-2750)', () => {
     expect(['sheets', 'confirm', 'depth'].map(k => ClientDecisions.total(now, k))).toEqual([0, 0, 0]);
   });
+  it('no web/ file does a row before play from its id rather than its act (OR-2410)', () => {
+    expect(ClientDecisions.total(now, 'page-rows')).toBe(0);
+  });
 });

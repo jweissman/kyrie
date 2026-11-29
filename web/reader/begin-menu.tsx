@@ -4,8 +4,8 @@ import { ChoiceRow } from './stage/choice-row';
 import { HeldPress } from './held-press';
 import type { Press } from '../../src/presentation/press';
 import { Typography } from '../../src/presentation/typography';
-import type { Beginning } from '../../src/creation/first-choice';
 import { OpeningPages, type EnginePage } from '../../src/creation/opening-pages';
+import { PageActs } from './page-acts';
 
 // A question the title's own dark asks where its rows stood (OR-120, OR-1072, OR-1072): New Game (OpeningPages.begin:
 // Create a character, A new life at once, where a country is kept the World it begins in, and Back), or the game put
@@ -22,15 +22,13 @@ export class BeginMenu {
     return app.state.phase === 'closed' ? OpeningPages.closed(!!app.opening.kept())
       : OpeningPages.begin(app.opening.where());
   }
-  // Each row as the engine asks it, and what pressing it does: the page draws these and nothing else, and a spec
-  // presses one by its id as the row would (test/begin-flow).
+  // Each row as the engine asks it, and what pressing it does, its act sent (PageActs): the page draws these and
+  // nothing else, and a spec presses one by its id as the row would (test/begin-flow).
   static rows(app: ReaderApp): { id: string; label: string; say: string; aside?: string; said?: string; every: boolean;
     go: () => void; press?: Press }[] {
-    const opening = app.opening;
-    const go = (id: string): (() => void) => id === 'back' || id === 'title' ? opening.title : opening.beginAs.bind(opening, id as Beginning);
     return BeginMenu.page(app).rows.map(row => ({ id: row.id, label: row.label, say: row.say ?? '',
       ...row.aside ? { aside: row.aside } : {}, ...row.said ? { said: row.said } : {}, every: !!row.every,
-      go: go(row.id), ...row.press ? { press: row.press } : {} }));
+      go: PageActs.take(app, row), ...row.press ? { press: row.press } : {} }));
   }
   static View({ app }: { app: ReaderApp }) {
     const step = BeginMenu.page(app), rows = BeginMenu.rows(app), [lit, consider] = useState(step.chosen);
