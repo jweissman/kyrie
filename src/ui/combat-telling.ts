@@ -7,6 +7,7 @@ import { Barks } from '../narrative/barks';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames } from 'kyr-lang';
+import { FoeVolley, type Volleyed } from './foe-volley';
 
 // One exchange: what was told, the dice behind it, the round it fell in, and who acted (if anyone did); told as one
 // line of its actor's (the owner, 26 November, the combat experiment's legibility: "one line per actor, cause then
@@ -34,8 +35,12 @@ export class CombatTelling {
   // (the owner's headless review, 14 November: never the same line twice in one fight).
   static since(events: CombatEvent[], from: number, state: BattleState, said?: ReadonlyMap<string, string>): Telling[] {
     const barks = this.barker(state, said), told = new CombatTelling(state, CombatTelling.unlasted(events));
-    return this.groups(events).map((g, n) => ({ g, bark: barks.of(g.events, n) })).filter(({ g }) => g.at >= from)
-      .map(({ g, bark }) => this.tell(CombatTelling.unheld(g.events), g.round, told, bark)).filter(t => t.text);
+    const tellings = this.groups(events).map((g, n) => ({ g, bark: barks.of(g.events, n) }))
+      .filter(({ g }) => g.at >= from)
+      .map(({ g, bark }) => this.told(CombatTelling.unheld(g.events), g.round, told, bark))
+      .filter(t => t.telling.text);
+    // The other side's plain blows in a round, at one of the company, told as one line (see FoeVolley).
+    return FoeVolley.batched(tellings, id => !!told.fighter(id)?.team && told.fighter(id)?.team !== 'fighters', id => told.name(id));
   }
   // What fighters said in a fight, line by line, as its telling says them: for the campaign's record of what has been
   // told, so that a line said in one fight is not said again in the next (CL-37).
@@ -73,6 +78,21 @@ export class CombatTelling {
   private static blow(e: { amount?: number; rolled?: number; hp?: number }): number { return BlowWeight.of(e); }
   // What is rolled for, whose numbers say how a blow fell.
   private static readonly rolled = new Set<CombatEvent['type']>(['attack', 'damage', 'save', 'check']);
+  // An exchange told, and whether it was a plain blow or blows at one fighter and nothing else besides their falling
+  // (see FoeVolley): who was struck at, the harm of each blow that landed, how many missed.
+  private static told(group: CombatEvent[], round: number, told: CombatTelling, bark?: string): Volleyed {
+    const telling = this.tell(group, round, told, bark), [first, ...rest] = group;
+    if (bark || first?.type !== 'action' || !['melee', 'ranged'].includes(first.command.ability)) { return { telling }; }
+    const target = first.command.target, blows = CombatTelling.blows(rest);
+    const plain = blows.length > 0 && blows.every(b => b.attack.target === target && !b.attack.image
+      && !b.attack.concealed && !b.attack.evaded) && !group.some(e => e.type === 'intercept');
+    const dealt = new Set<CombatEvent>(blows.flatMap(b => b.damage ? [b.damage] : []));
+    const after = told.after(rest, dealt), fell = `${told.name(target)} falls.`;
+    if (!plain || after.some(a => a !== fell) || told.guards(group).length) { return { telling }; }
+    return { telling, plain: { target, misses: blows.filter(b => !b.attack.success).length,
+      hits: blows.filter(b => b.attack.success).map(b => b.damage ? CombatTelling.blow(b.damage) : 0),
+      ...after.length ? { fell: target } : {} } };
+  }
   private static tell(group: CombatEvent[], round: number, told: CombatTelling, bark?: string): Telling {
     const [first, ...rest] = group;
     // One stepping in front of another is told before the blow they stepped into, and the blow as it fell on them:

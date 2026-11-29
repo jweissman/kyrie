@@ -21,12 +21,18 @@ const fight = (seed: string) => {
 describe('a fight told turn by turn', () => {
   it('is the fight told whole, and says no line twice', () => {
     for (const seed of ['bark-a', 'bark-b', 'bark-c', 'bark-d', 'bark-e', 'bark-f']) {
-      const battle = fight(seed), turns: string[] = [];
+      // Told as the terminal tells it, at each of the company's turns, all that came since the last (the other
+      // side's blows between two of the company's turns are one line of theirs: FoeVolley).
+      const battle = fight(seed), turns: string[] = [], ours = new Set(['ama', 'osk']);
+      let from = 0;
       for (let n = 0; n < 60 && !battle.state.outcome; n++) {
-        const from = battle.events.length;
         battle.step(Tactics.choose(battle.state, battle.plain(battle.legalCommands())));
-        turns.push(...CombatTelling.since(battle.events, from, battle.state).map(t => t.text));
+        if (ours.has(battle.state.actor) || battle.state.outcome) {
+          turns.push(...CombatTelling.since(battle.events, from, battle.state).map(t => t.text));
+          from = battle.events.length;
+        }
       }
+      turns.push(...CombatTelling.since(battle.events, from, battle.state).map(t => t.text));
       const whole = CombatTelling.exchanges(battle.events, battle.state).map(t => t.text);
       const quoted = turns.flatMap(t => t.match(/[‘"“][^’"”]+[’"”]/g) ?? []);
       expect([seed, turns]).toEqual([seed, whole]);
