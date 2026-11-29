@@ -9,7 +9,7 @@ export class StandardRules {
   static readonly world = ['core', 'passages', 'people', 'needs', 'services', 'discovery', 'care', 'belongings',
     'dominion', 'probing', 'inhabitants', 'growing', 'making', 'belief', 'ambitions', 'canon', 'fantasy',
     'minds'];
-  static readonly names = [...StandardRules.world, 'elements', 'devotion', 'venturing', 'arcana'];
+  static readonly names = [...StandardRules.world, 'elements', 'devotion', 'venturing', 'arcana', 'bonds'];
   // Its own sources and the shared rules it names, with what they read: "world" as it is listed.
   static async paths(manifest: BundleManifest, path: string, source: BundleSource, canonless = false) {
     const rules = typeof manifest.rules === 'string' ? [manifest.rules] : manifest.rules;

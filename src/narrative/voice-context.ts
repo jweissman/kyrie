@@ -46,6 +46,10 @@ export class VoiceContext {
     if (person && this.holds(campaign, 'expects', actor, company)) { return 'expected'; }
     if (person && this.holds(campaign, 'inDebtTo', company, actor)) { return 'creditor'; }
     if (person && this.holds(campaign, 'grateful', actor, company)) { return 'friend'; }
+    // And one whose standing with the company is of trust (data/rules/bonds.kyr's trustsYou: six): the shrine's keeper
+    // asked along at the end of the path to companionship (OR-2520), never "nothing is keeping me here".
+    if (person && campaign.world.module.measures.some(r => r.name === 'standingWith')
+      && campaign.world.number(ModuleWriter.call('standingWith', actor, company)) >= 6) { return 'friend'; }
     if (campaign.world.number(ModuleWriter.call('hire', actor)) > 0) { return 'hire'; }
     if (this.holds(campaign, 'acceptsEscort', actor, company)) { return 'escort'; }
     const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.test(actor);

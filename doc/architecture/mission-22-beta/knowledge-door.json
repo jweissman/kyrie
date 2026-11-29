@@ -11,7 +11,8 @@
   "src/presentation/player-revision.ts": "the player revision's key: the world compared by identity, never read (PlayerRevision.of)",
   "src/presentation/campaign-reading.ts": "the campaign reading's key (the player revision's campaign part): the world compared by identity, never read (CampaignReading.of)",
   "src/cli/runner-fidelity.ts": "diagnostic: promise fidelity, an act tried in a copy of the world; nothing of it is shown",
-  "web/engine/kept-game.ts": "persistence: the save writes the whole world, which is never shown"
+  "web/engine/kept-game.ts": "persistence: the save writes the whole world, which is never shown",
+  "src/ui/bonds-shown.ts": "the projector's record of the company's bonds (OR-2520): whom it stands with and how far (bonds.kyr's standingWith, the company's own relation to each, which it knows as it knows its purse), each said by the one word the narration already says them by (BondsShown.of)"
  },
  "crossing": [
   "Knowing.of(campaign): the projection of one player revision (here, present, inView, visited, marvels, knows, foresees, taught, teaches); Knowing.here(campaign), where the company stands, for what works the rows out",
@@ -22,7 +23,8 @@
   "CompanyMap.of(campaign, actor, travel): the places remembered and the ways known",
   "KnownCountry.of(world, actor): what the company knows of the country, for its map and its journeys (told, sighted, directions, looked, wayfinding, aimed)",
   "CompanySenses (capable, standing, passages, acquainted, toldAt, family, label, noticer, growing, observations): what the company perceives of itself and about it, for the narrator and the glance's perception",
-  "PlayerFrame.knowing: the revision's projection, as the frame's consumers read it"
+  "PlayerFrame.knowing: the revision's projection, as the frame's consumers read it",
+  "BondsShown.of(campaign): whom the company holds a bond with, for the book's bonds on the character's page (Screen.bonds)"
  ],
  "counts": {
   "src/cli/play-tool.ts": {

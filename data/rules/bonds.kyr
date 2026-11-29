@@ -1,0 +1,60 @@
+Module world_bonds "Standing with people, and what each of them values" {
+  // A bond (the owner, 29 November: "I wanted to ally/partner with Orym … or that there was at least a path to
+  // companionship"; OR-2520): a person's standing with a company, a measure of the world that rises and falls by what
+  // the company does, never a private flag. What raises it is what that person values, and what a person values is
+  // their role's (the owner's eco and chancery models, OR-2537; doc/design/direction-2026-11-29-concept-algebra.md):
+  // each of the four natures opens into four roles, and each role esteems a deed or two. An act that does a deed for
+  // someone raises their standing by what it is worth to anyone, and by one more where they esteem that deed:
+  //   Increase standingWith(keeper, actor) by 1. If esteemed(keeper, deed_care), Increase standingWith(keeper, actor) by 1.
+  // The town that writes a person writes their nature and role (natureOf, roleOf) and their graded features (grade), all
+  // drawn for them; the words for a standing and a grade are the page's (src/ports/person-words.ts).
+  Kind nature. Kind socialrole. Kind deed. Kind feature.
+  Entity nature_guardian: nature "guardian". Entity nature_artisan: nature "artisan".
+  Entity nature_rational: nature "rational". Entity nature_idealist: nature "idealist".
+  Entity role_provider: socialrole "provider". Entity role_protector: socialrole "protector".
+  Entity role_supervisor: socialrole "supervisor". Entity role_inspector: socialrole "inspector".
+  Entity role_performer: socialrole "performer". Entity role_composer: socialrole "composer".
+  Entity role_persuader: socialrole "persuader". Entity role_crafter: socialrole "crafter".
+  Entity role_inventor: socialrole "inventor". Entity role_architect: socialrole "architect".
+  Entity role_fieldmarshal: socialrole "fieldmarshal". Entity role_mastermind: socialrole "mastermind".
+  Entity role_champion: socialrole "champion". Entity role_healer: socialrole "healer".
+  Entity role_teacher: socialrole "teacher". Entity role_counselor: socialrole "counselor".
+  // What a company may do for someone.
+  Entity deed_provision: deed "something to eat or burn, brought". Entity deed_question: deed "a question asked well".
+  Entity deed_honesty: deed "an honest account". Entity deed_cause: deed "a cause taken up".
+  Entity deed_gift: deed "a gift". Entity deed_care: deed "care for what they keep".
+  Entity deed_errand: deed "an errand carried out".
+  // A person's graded features (chancery's), each a grade from one to five; wealth is not among them, since it is the
+  // coin a person has (quantity), read where it is said.
+  Entity feature_empathy: feature "empathy". Entity feature_integrity: feature "integrity".
+  Entity feature_faith: feature "faith". Entity feature_wit: feature "wit". Entity feature_demeanor: feature "demeanor".
+  Relation natureOf(person: group, n: nature). Relation roleOf(person: group, r: socialrole).
+  Relation esteems(r: socialrole, d: deed). Measure grade(group, feature).
+  Measure standingWith(group, group).
+  // What has been spent on mending a place, in coin (a shrine's thatch); and who minds a place while its keeper is away.
+  Measure fabric(place). Relation tendsFor(keeper: group, p: place).
+  Query esteemed(person: group, d: deed) means roleOf(person, ?r) and esteems(?r, d).
+  // The steps of a standing: known to them, warm to the company, trusting it.
+  Query knowsYou(person: group, company: group) means standingWith(person, company) >= 1.
+  Query warmTo(person: group, company: group) means standingWith(person, company) >= 3.
+  Query trustsYou(person: group, company: group) means standingWith(person, company) >= 6.
+  // What each role esteems (eco's sixteen): the guardians what keeps a house going, the artisans what is made and
+  // shown, the rationals what is found out and carried through, the idealists what is cared for and held to.
+  Initially Assert esteems(role_provider, deed_provision). Initially Assert esteems(role_provider, deed_gift).
+  Initially Assert esteems(role_protector, deed_cause). Initially Assert esteems(role_protector, deed_care).
+  Initially Assert esteems(role_supervisor, deed_errand). Initially Assert esteems(role_supervisor, deed_care).
+  Initially Assert esteems(role_inspector, deed_honesty). Initially Assert esteems(role_inspector, deed_errand).
+  Initially Assert esteems(role_performer, deed_gift). Initially Assert esteems(role_performer, deed_question).
+  Initially Assert esteems(role_composer, deed_question). Initially Assert esteems(role_composer, deed_care).
+  Initially Assert esteems(role_persuader, deed_gift). Initially Assert esteems(role_persuader, deed_errand).
+  Initially Assert esteems(role_crafter, deed_care). Initially Assert esteems(role_crafter, deed_provision).
+  Initially Assert esteems(role_inventor, deed_question). Initially Assert esteems(role_inventor, deed_honesty).
+  Initially Assert esteems(role_architect, deed_care). Initially Assert esteems(role_architect, deed_question).
+  Initially Assert esteems(role_fieldmarshal, deed_cause). Initially Assert esteems(role_fieldmarshal, deed_errand).
+  Initially Assert esteems(role_mastermind, deed_errand). Initially Assert esteems(role_mastermind, deed_honesty).
+  Initially Assert esteems(role_champion, deed_cause). Initially Assert esteems(role_champion, deed_honesty).
+  Initially Assert esteems(role_healer, deed_care). Initially Assert esteems(role_healer, deed_provision).
+  Initially Assert esteems(role_teacher, deed_question). Initially Assert esteems(role_teacher, deed_cause).
+  Initially Assert esteems(role_counselor, deed_honesty). Initially Assert esteems(role_counselor, deed_question).
+  Goal false.
+}

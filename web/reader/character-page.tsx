@@ -57,6 +57,7 @@ export class CharacterPage {
             {acts.length > 0 && <section><h3>What can be done</h3><Act.List choices={acts} draw={draw} className="column" />
             </section>}</div>
         </div>
+        <CharacterPage.Bonds screen={screen} />
         {!Surfaces.has(screen, 'the_journal') && <CompanyGoals.View app={app} />}
       </article>
     );
@@ -199,6 +200,13 @@ export class CharacterPage {
       {sheet && <CharacterPage.Skills heading="Knows" skills={sheet.skills.filter(k => !k.means)} />}
       {sheet && <CharacterPage.Skills heading="Holds" skills={sheet.skills.filter(k => k.means)} />}
     </section>;
+  }
+  // The book's fifth tier, bonds: whom the company holds a bond with, each by name, the one word they are said by and the
+  // step their standing has come to (the engine's rows: BondsShown).
+  static Bonds({ screen }: { screen: Screen }) {
+    if (!(screen.bonds ?? []).length) { return null; }
+    return <section className="bonds"><h3>Bonds</h3><p className="skill-line">{screen.bonds!.map((b, i) =>
+      <span key={b.id}>{i > 0 && ' · '}{Typography.curl(b.line)}</span>)}</p></section>;
   }
   // What they know (a craft learned) and, apart, what they hold (a means: a light, an oath they have been given).
   static Skills({ heading, skills }: { heading: string; skills: SkillRow[] }) {

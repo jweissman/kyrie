@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 464 pins (433 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 750 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 750 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -276,6 +276,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### The company
 
 - **Companions and hirelings** · represented · 3 met · 6 wanted · 3 defects
+  - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ lets the company work for its keep, and then sleep on the house
   - ✓ lets a bard sing for the supper, for coin, once an evening

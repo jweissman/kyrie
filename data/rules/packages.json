@@ -53,6 +53,7 @@
       "needs": "eats, nextMeal, sleeps, weary, lastSlept: a black card's hunger, fever and watch",
       "care": "quality, by_one: what a card teaches, kept (endow)",
       "belongings": "wearing: the card worn is a table's leader"
-    }
+    },
+    "bonds": {}
   }
 }

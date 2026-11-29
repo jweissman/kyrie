@@ -1,0 +1,55 @@
+{
+  "about": "What the first town's shrine-keeper says along the path to companionship (data/generation/town/bond.kyrt), in the keeper's own voice: droll where their wit is high, grim where their demeanor is low, plain otherwise (src/world/town-standing.ts). {P} is the keeper, {D} Trader 2, {M} Trader 1; {they}, {them}, {their} and {They} the keeper's pronouns; {aword} the one feature word they are said by, with its article; {town} the town; {called} what its shrine keeps. Each turn within the speech rules: three things or five lines.",
+  "voices": {
+    "plain": {
+      "lacks": "'The thatch lets the rain in, and the lamp has no oil,' says {P}. 'The bell went down under the stones with the keeper before me. It never came up.'",
+      "thanks": "{P} puts the coins in the box under {called}. 'That keeps the fire a month. Thank you.'",
+      "thatch": "'There is reed cut down by the landing,' says {P}. 'I will have it on in a few hours.'",
+      "oil": "{P} fills the lamp and lights it from the fire. 'It has been dark since the frost.'",
+      "bell": "{P} turns the bell over and unties the rag. 'This was the last keeper's. I will hang it where it was.'",
+      "rung": "{P} rings the bell over {recipient} and says the god's name. The sound goes out over the green.",
+      "warm": "{P} is {aword} keeper, and slow to warm to a stranger. You are no stranger now.",
+      "trust": "{P} looks at you a long while. 'I would trust you with the shrine's own box.'",
+      "come": "'I have wanted to see under the stones since the bell went down,' says {P}. '{D} will tend the fire. I will come.'"
+    },
+    "droll": {
+      "lacks": "'It is a fine shrine, if you like rain on your head,' says {P}. 'The bell went under the stones with the last keeper, who never came up.'",
+      "thanks": "{P} weighs the coins in one palm. 'The god thanks you. I will spend it.'",
+      "thatch": "'Then the god will stay dry,' says {P}. 'There is reed down by the landing. It will be on in a few hours.'",
+      "oil": "{P} lights the lamp. 'Now the god can see who comes in.'",
+      "bell": "'You found it,' says {P}, and laughs. 'The last keeper always did lose things.' The bell goes up in its frame by the door.",
+      "rung": "{P} rings the bell over {recipient}, rather loudly. 'The god is a little deaf.'",
+      "warm": "{P} has {aword} way with strangers. With you it is kinder now.",
+      "trust": "'I would lend you the god's own lamp,' says {P}. 'I have lent you worse.'",
+      "come": "'I would like to see you come back up,' says {P}. '{D} can tend the fire. I will come.'"
+    },
+    "grim": {
+      "lacks": "'The roof leaks and the lamp is dry,' says {P}. 'The bell went under the stones with the last keeper. Neither came back.'",
+      "thanks": "{P} puts the coins in the box without counting them. 'It will go on oil.'",
+      "thatch": "'Reed is cut by the landing,' says {P}. 'It will be on in a few hours.'",
+      "oil": "{P} lights the lamp and stands by it a while. 'It has been dark too long.'",
+      "bell": "{P} holds the bell a long time before speaking. 'That was the last keeper's. I will hang it.'",
+      "rung": "{P} rings the bell over {recipient} and says the god's name, low.",
+      "warm": "{P} is {aword} keeper, and does not like strangers. You are not one now.",
+      "trust": "{P} nods to you, once. 'You do what you say.'",
+      "come": "'The dead under the stones took the last keeper,' says {P}. '{D} will tend the fire. I will come.'"
+    }
+  },
+  "asks": {
+    "idealist": { "ask": "'You carry a weight,' says {P}. 'What troubles you?'", "truly": "Tell {P} what troubles you",
+      "heard": "{P} listens to the end. 'Then you are not alone with it.'" },
+    "guardian": { "ask": "'Have you eaten?' says {P}. 'You have come a long way.'", "truly": "Tell {P} how far you have come",
+      "heard": "'Then warm yourself by the fire,' says {P}." },
+    "rational": { "ask": "'What do you mean to do in {town}?' says {P}. 'Folk do not come here for the thatch.'",
+      "truly": "Tell {P} plainly what you mean to do", "heard": "{P} nods slowly. 'Then take light, and plenty of it.'" },
+    "artisan": { "ask": "'Where did you come from?' says {P}. 'Tell it well.'", "truly": "Tell {P} the road you came by",
+      "heard": "{P} laughs in the right places. 'I will tell that one at the fire.'" }
+  },
+  "unheard": "'As you like,' says {P}.",
+  "sold": "{P} does not look up from the fire. 'I hear the bell is for sale at {M}'s. You might have brought it here.'",
+  "trader": {
+    "store": "'Rope and lamp oil sell out soonest,' says {M}. 'I order by what comes back down the hill. Nobody tells me what is up there.'",
+    "below": "{M} writes it down on the back of a tally. 'Then I will want more oil, and more rope.'",
+    "discount": "'You have been straight with me,' says {M}. 'A coin off anything you buy here.'"
+  }
+}

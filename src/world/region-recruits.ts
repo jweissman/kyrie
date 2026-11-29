@@ -84,6 +84,10 @@ export class RegionRecruits {
   private static lines(group: string, values: Record<string, string> = {}): string[] {
     return KyrTemplates.fill(this.template.sections.filter(s => s.group === group).flatMap(s => s.lines), values);
   }
+  // Whether one of a people may follow a calling.
+  static allows(ancestry: string, calling: string): boolean {
+    return Canon.ancestries[ancestry]?.classes?.includes(calling) ?? false;
+  }
   // A calling one of a people can take for going down into the dark: the first of these their people allow.
   static fighting(ancestry: string): string {
     const allowed = Canon.ancestries[ancestry]?.classes ?? [];

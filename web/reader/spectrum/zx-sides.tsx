@@ -67,7 +67,7 @@ export class ZxSides {
       ...m?.portrait ? { picture: { src: m.portrait.large, focus: m.portrait.focus } }
         : m?.face ? { picture: { src: m.face.medium, focus: Math.round((m.face.at?.[1] ?? 0.3) * 100) } }
           : ZxPlay.picture(frame),
-      diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(m?.name ?? ''), lines: m ? ZxSides.who(m) : [],
+      diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(m?.name ?? ''), lines: m ? [...ZxSides.who(m), ...ZxSides.bonds(frame.screen)] : [],
       gauges: m ? ZxSides.stats(m) : [], rows, lit: 0,
       back: path.length ? () => go(path.slice(0, -1)) : app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
@@ -79,6 +79,11 @@ export class ZxSides {
       ...m.conditions.length ? [{ text: ZxPages.plain(m.conditions.join(', ')) }] : [],
       ...sheet?.skills.some(k => !k.means) ? [{ text: ZxPages.plain(`Knows ${sheet.skills.filter(k => !k.means)
         .map(k => k.name.toLowerCase()).join(', ')}.`), kind: 'line' }] : []];
+  }
+  // The book's fifth tier, bonds: one line of whom the company holds a bond with (the engine's rows: BondsShown).
+  static bonds(screen: { bonds?: { line: string }[] }): ZxLine[] {
+    return (screen.bonds ?? []).length ? [{ text: ZxPages.plain(`Bonds: ${screen.bonds!.map(b => b.line).join('; ')}.`),
+      kind: 'line' }] : [];
   }
   // The statbox: hurt and spells as bars, then each quality as a bar (out of twenty), its word and its score (the owner's
   // chancery ratings).

@@ -28,6 +28,7 @@ import { Seats } from '../world/seats'; import { TalkWeight } from '../presentat
 import { Stakes } from './stakes'; import { Quarters } from './quarters'; import { TownPlan } from './town-plan'; import { Undertakings } from '../presentation/undertakings';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from './screen-types';
 import { Deeds } from '../presentation/deeds';
+import { BondsShown } from './bonds-shown';
 import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
 
@@ -87,13 +88,13 @@ export class ScreenModel {
       // A kind's painting is of its kind, as an emblem is (the menagerie, 6 November): two dogs here are both dogs.
       people: Portraits.joined([...rows.filter(r => ['person', 'creature', 'animal'].includes(r.kind)), ...companions],
         campaign, party, Emblems.has.bind(Emblems)),
-      things: rows.filter(r => r.kind === 'thing' || r.kind === 'feature'),
-      party, items, camp: grouped.camp,
+      things: rows.filter(r => r.kind === 'thing' || r.kind === 'feature'), party, items, camp: grouped.camp,
       purse: { coin: view.resources?.find(r => r.id === 'gold')?.amount ?? 0,
         rations: view.resources?.find(r => r.id === 'rations')?.amount ?? 0,
         other: (view.resources ?? []).filter(r => !['gold', 'rations'].includes(r.id) && r.amount > 0)
           .map(r => `${r.amount} ${r.name}`), ...CanonInstall.currency(campaign.module) },
-      knowledge: this.knowledge(view), ...Deeds.seen(campaign, view), surfaces: Earned.of(world, campaign.playerActor),
+      knowledge: this.knowledge(view), ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign),
+      surfaces: Earned.of(world, campaign.playerActor),
       deadlines: view.deadlines.map(d => `${d.pressure}: ${FictionalTime.at(d.at)}${d.passed ? ' (passed)' : ''}`),
       capabilities: (view.capabilities ?? []).map(c => `${c.name} — ${c.providers.join(', ')}`),
       formations: this.formations(campaign),

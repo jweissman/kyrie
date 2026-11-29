@@ -77,6 +77,8 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   // And the one who plays, as the page's own card says them: a cold player had not been told who they were beyond the
   // drove (cold play 3, CL-26).
   you?: string;
+  // Whom the company holds a bond with, as the character's page says them (the book's bonds: BondsShown).
+  bonds?: string[];
   // Of the four, those that act on the aim followed's next step (the glance's lead, US-07; see RunnerLed).
   led?: string[];
   // Instruments (the experience measures): where the company stands, what the act just done changed beyond time and
@@ -175,9 +177,10 @@ export class Runner {
   private static going(c: Continuance): NonNullable<Said['going']> {
     return { kind: c.kind, ...'witness' in c ? { act: c.witness } : {}, ...c.said ? { said: c.said } : {} };
   }
-  private static company(screen: Screen): Pick<Said, 'company' | 'you'> {
+  private static company(screen: Screen): Pick<Said, 'company' | 'you' | 'bonds'> {
     const [you, ...rest] = (screen.party ?? []).map(m => `${m.name}, ${m.line}, ${m.hp} of ${m.maxHp}`);
-    return { ...you ? { you } : {}, ...rest.length ? { company: rest } : {} };
+    return { ...you ? { you } : {}, ...rest.length ? { company: rest } : {},
+      ...screen.bonds?.length ? { bonds: screen.bonds.map(b => b.line) } : {} };
   }
   // The story's end as the page's last page tells it (AB-04: an agent had been left with an empty offer and no word of
   // how it came to it).

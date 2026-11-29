@@ -1,3 +1,4 @@
+import type { BondRow } from './bonds-shown';
 import type { QuarterRow } from './quarters';
 import type { Surface } from 'kyr-lang';
 import type { Counter } from './trade-model';
@@ -213,6 +214,8 @@ export interface Screen {
   party: MemberRow[]; items: ItemRow[]; camp: Act[];
   // currency: the word for its money where the campaign names its own (BX-01's L4), else coin.
   purse: { coin: number; rations: number; other: string[]; currency?: string };
+  // The people whose standing with the company the world has raised, the book's fifth tier (see BondsShown).
+  bonds?: BondRow[];
   // What the company knows, newest first, each with how it came to know it ("Agnes told you", "you saw it") and when.
   // What the company knows, and how sure it can be: seen or found for itself, heard and since borne out, or only heard.
   knowledge: { text: string; how: string; kind: 'seen' | 'confirmed' | 'reported' | 'known' }[];

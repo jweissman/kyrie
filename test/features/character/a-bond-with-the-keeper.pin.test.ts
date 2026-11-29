@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'bun:test';
+import { PlayTool } from '../../../src/cli/play-tool';
+import { Runner, type Said } from '../../../src/cli/runner';
+import { ModuleWriter } from '../../../src/lang/index';
+import { TalkWay } from '../../support/talk-way';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Character › A bond with the keeper (OR-2520; the
+// owner's play of 29 November: "I wanted to ally/partner with Orym. I wish I could invest in her temple, or build up a
+// social relationship, or that there was at least a path to companionship, even if so indirect … it wouldn't register
+// as an active offer"). On s0, the reference town's shrine-keeper (Samwise, a guardian and a provider, droll) is walked
+// from first meeting to companion. Nothing is offered at first but to talk: what the shrine is short of is seen there
+// and asked after once she has been asked what the matter is; a gift into the shrine's purse, oil for its lamp and the
+// bell found under the fallen stones each change the shrine as anyone sees it and raise her standing (bonds.kyr),
+// by one more where a provider esteems the deed; her steps are said as they come, and on the character's page (the
+// book's bonds). At six she can be asked along, says who keeps the fire, and joins by the inn's recruit, for nothing.
+// Trader 1 (Levan, an inventor) beside her: asked well how the store keeps, she takes a coin off every ware.
+const P = (x: string) => `region__s1_${x}`;
+describe('Character › A bond with the keeper', () => {
+  it('walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
+      '--opening', 'none']));
+    const r = new Runner(journey.session), c = journey.session.campaign, w = () => c.world;
+    let s = r.said('look');
+    const rows = () => TalkWay.rows(s), labels = () => rows().map(x => x.label);
+    const say = async (id: string) => {
+      const next = await r.ask(JSON.stringify({ act: id }));
+      if ('error' in next) { throw new Error(`${id}: ${next.error}`); }
+      s = next as Said;
+    };
+    const act = async (words: string) => {
+      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label));
+      s = way.said;
+      if (!way.o) { throw new Error(`${words}: ${labels().join(' | ')}`); }
+      await say(way.o.id);
+    };
+    const to = async (place: string) => {
+      if (TalkWay.talking(s)) { await say('focus:place'); }
+      const way = rows().find(x => x.id === `exit:${P(place)}` || x.id.startsWith(`exit:${P(place)}/`))
+        ?? rows().find(x => x.id.startsWith('travel:') && x.id.includes(P(place)));
+      if (!way) { throw new Error(`no way to ${place}`); }
+      await say(way.id);
+    };
+    const standing = (who: string) => w().number(ModuleWriter.call('standingWith', P(who), 'party'));
+    const told = () => s.scene.lines.join(' ');
+    const holds = (name: string, ...args: string[]) => w().test(ModuleWriter.call(name, ...args));
+    const gold = (who: string) => w().number(ModuleWriter.call('quantity', P(who), 'gold'));
+    // Drawn for her, by her own id: a guardian, a provider.
+    expect([holds('natureOf', P('priest'), 'region__nature_guardian'), holds('roleOf', P('priest'), 'region__role_provider')])
+      .toEqual([true, true]);
+    await to('green'); await to('shrine');
+    // Met: a stranger, and nothing of the shrine's wants is offered yet, nor any companionship.
+    await act('^Talk to Samwise|^Samwise: ');
+    expect(labels().some(l => /short of|come with you|join the company/.test(l))).toBe(false);
+    expect(s.bonds).toBeUndefined();
+    await act('what the matter is');
+    await act('what the shrine is short of');
+    expect(told()).toMatch(/The bell went under the stones with the last keeper/);
+    expect(standing('priest')).toBe(1);
+    expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+: acquainted$/)]);
+    // She asks unasked, by her nature (a guardian's: have you eaten?).
+    expect(told()).toMatch(/‘Have you eaten\?’ says Samwise/);
+    // A gift into the shrine's own purse: the coin goes from the company to hers, every piece of it.
+    const coin = s.purse!.coin, hers = gold('priest');
+    await act('^Give Samwise 5 coin for the shrine');
+    expect([s.purse!.coin, gold('priest')]).toEqual([coin - 5, hers + 5]);
+    // A provider esteems a gift: two, and warm, said in her droll voice by the one word she is said by.
+    expect(standing('priest')).toBe(3);
+    expect(told()).toMatch(/Samwise has an? \w+ way with strangers\. With you it is kinder now\./);
+    expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+: warm$/)]);
+    await act('^Tell Samwise how far you have come');
+    expect(standing('priest')).toBe(3);
+    // Oil for the lamp, bought of Levan; Levan asked how the store keeps.
+    await to('green'); await to('shop');
+    await act('what the matter is');
+    const rations = () => w().number(ModuleWriter.call('goodsPrice', P('merchant'), 'rations'));
+    expect(rations()).toBe(2);
+    await act('^Ask Levan how the store keeps');
+    // Levan is an inventor, who esteems a question asked well: two, and a coin off every ware.
+    expect(standing('merchant')).toBe(2);
+    expect(told()).toMatch(/‘A coin off anything you buy here\.’/);
+    expect(holds('grateful', P('merchant'), 'party')).toBe(true);
+    await act('lamp.oil');
+    await to('green'); await to('shrine');
+    // (Her prices are lowered as the world's rules next pass: data/rules/services.kyr's thanks_priced.)
+    expect(rations()).toBe(1);
+    await act('^Talk to Samwise|^Samwise: ');
+    await act('flask of lamp oil');
+    expect(told()).toMatch(/A lamp burns before the painted wall of Lugh\./);
+    expect(standing('priest')).toBe(5);
+    // Still short of trust: no companionship to ask for.
+    expect(labels().some(l => /come with you|join the company/.test(l))).toBe(false);
+    // Under the fallen stones, the bell lies on the bottom step: a find, before it is an errand.
+    await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_stones'); await to('ud');
+    await say('light:region__party_1__torch');
+    expect(told()).toMatch(/A bronze hand-bell lies on its side on the bottom step/);
+    await act('^Collect a bronze hand-bell');
+    // Levan told what is below: an inventor esteems an honest account too.
+    await to('green'); await to('shop');
+    await act('^Tell Levan what is down under the fallen stones');
+    expect(standing('merchant')).toBe(4);
+    // The bell given back: it hangs in its frame, and she trusts the company.
+    await to('green'); await to('shrine');
+    await act('^Talk to Samwise|^Samwise: ');
+    await act('the bell from under the stones');
+    expect(standing('priest')).toBe(8);
+    expect(told()).toMatch(/The old bell hangs in its frame by the door again\./);
+    expect(told()).toMatch(/‘I would lend you the god’s own lamp,’ says Samwise/);
+    expect(s.bonds).toEqual(expect.arrayContaining([expect.stringMatching(/^Samwise, \w+: trusted$/),
+      expect.stringMatching(/^Levan, \w+: warm$/)]));
+    // And now she can be asked along: she says who keeps the fire, and joins for nothing.
+    await act('^Ask Samwise whether she would come with you');
+    expect(told()).toMatch(/Finnan can tend the fire\. I will come\./);
+    const purse = s.purse!.coin;
+    await act('^Ask Samwise to join the company');
+    expect(s.purse!.coin).toBe(purse);
+    expect(holds('travelsWith', P('priest'), 'party')).toBe(true);
+    expect(told()).not.toMatch(/nothing is keeping me here/);
+    expect(holds('tendsFor', P('innkeeper'), P('shrine'))).toBe(true);
+  }, 60000);
+});

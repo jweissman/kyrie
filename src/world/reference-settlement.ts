@@ -16,6 +16,7 @@ import type { Region, Settlement } from './region-writer';
 import making from '../../data/origins/making.json';
 import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
+import { TownStanding } from './town-standing';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
 // The reference game's settlement (the owner, 25 November: doc/design/direction-2026-11-25-reference-game.md §2;
@@ -131,6 +132,8 @@ export class ReferenceSettlement {
         text: SettlementScenes.night(region, i) }),
       `  Entity ${t}_why: fact ${q(`${f.why} ${this.oldest(region, s)}`.trim())}.`,
       ...RegionFaith.lines(s, cult, `${t}_shrine`),
+      // A path to companionship with the town's people, proved on its shrine's keeper (OR-2520).
+      ...TownStanding.lines(region, s, f, cult),
       // And one table, at the fire in Trader 2's house: the arcana's card game (OR-2582; doc/design/
       // arcana-2026-11-29.md).
       ...ReferenceSettlement.table(t),
@@ -193,7 +196,10 @@ export class ReferenceSettlement {
   // and the old learning of a restoration) and reflection, at its altar (RegionFaith).
   private static keeper(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string {
     const q = JSON.stringify, t = s.id;
-    return `  Person ${t}_priest ${q(s.priest)} at ${t}_shrine { Role ${q(SettlementWriter.called(region, s))}. ${SettlementWriter.of(s, 'priest', region)} Profession priest. Peaceable.${SettlementWriter.pronoun(s, 'priest', f)}`
+    // A cleric, where their people may be one: one the company may come to ask along (TownStanding).
+    const people = s.people?.priest ?? s.folk ?? region.ancestry;
+    const calling = RegionRecruits.allows(people, 'cleric') ? ' Calling cleric.' : '';
+    return `  Person ${t}_priest ${q(s.priest)} at ${t}_shrine { Role ${q(SettlementWriter.called(region, s))}. ${SettlementWriter.of(s, 'priest', region)} Profession priest.${calling} Peaceable.${SettlementWriter.pronoun(s, 'priest', f)}`
       + ` Offers lodging "a pallet by the shrine's fire, and a bowl of what is in the pot" for 1 coin.`
       + ` Offers healing "a dressing, and a prayer said over it" for 2 coin.`
       + ` Offers restoring "a restoration" for 100 coin. }`;

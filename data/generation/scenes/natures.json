@@ -1,0 +1,46 @@
+{
+  "about": "A person's nature, role and graded features (the owner's eco and chancery models, OR-2537; doc/design/direction-2026-11-29-concept-algebra.md), drawn for each person of the first town by src/world/town-natures.ts, keyed by the person's own id, the nature weighted by what they do: a shrine-keeper leans idealist or guardian, a storekeeper guardian, one who trades in what the woods give artisan. Each nature opens into its four roles (eco's sixteen, after Keirsey). A feature is a grade from one to five on its scale (the words are src/presentation/person-words.ts'), the middle grades oftener than the ends, and a keeper's faith leans high.",
+  "tables": {
+    "nature": {
+      "discriminator": "occupation",
+      "groups": {
+        "priest": [{"__weight": 5, "__value": "idealist"}, {"__weight": 4, "__value": "guardian"}, {"__weight": 1, "__value": "rational"}, {"__weight": 1, "__value": "artisan"}],
+        "merchant": [{"__weight": 5, "__value": "guardian"}, {"__weight": 2, "__value": "artisan"}, {"__weight": 2, "__value": "rational"}, {"__weight": 1, "__value": "idealist"}],
+        "innkeeper": [{"__weight": 4, "__value": "artisan"}, {"__weight": 3, "__value": "guardian"}, {"__weight": 2, "__value": "idealist"}, {"__weight": 1, "__value": "rational"}],
+        "anyone": ["guardian", "artisan", "rational", "idealist"]
+      }
+    },
+    "role": {
+      "discriminator": "nature",
+      "groups": {
+        "guardian": ["provider", "protector", "supervisor", "inspector"],
+        "artisan": ["performer", "composer", "persuader", "crafter"],
+        "rational": ["inventor", "architect", "fieldmarshal", "mastermind"],
+        "idealist": ["champion", "healer", "teacher", "counselor"]
+      }
+    },
+    "grade": {
+      "discriminator": "lean",
+      "groups": {
+        "even": [{"__weight": 1, "__value": 1}, {"__weight": 3, "__value": 2}, {"__weight": 4, "__value": 3}, {"__weight": 3, "__value": 4}, {"__weight": 1, "__value": 5}],
+        "high": [{"__weight": 1, "__value": 2}, {"__weight": 3, "__value": 3}, {"__weight": 4, "__value": 4}, {"__weight": 3, "__value": 5}]
+      }
+    },
+    "faithLean": {
+      "discriminator": "occupation",
+      "groups": { "priest": "high", "merchant": "even", "innkeeper": "even", "anyone": "even" }
+    }
+  },
+  "templates": {
+    "townsperson": {
+      "__no_id": true,
+      "nature": "=lookup(nature, #occupation)",
+      "role": "=lookup(role, #nature)",
+      "empathy": "=lookup(grade, 'even')",
+      "integrity": "=lookup(grade, 'even')",
+      "faith": "=lookup(grade, lookup(faithLean, #occupation))",
+      "wit": "=lookup(grade, 'even')",
+      "demeanor": "=lookup(grade, 'even')"
+    }
+  }
+}

@@ -34,3 +34,115 @@
     On discuss { Assert {c}_paragon(party). Assert knows(actor, {c}_gift_fact). {!effect} }
   }
   Observe {c}_paragon_after at {place} when {c}_paragon(party) "{after}".
+// ---- The first town's standing (OR-2520): a path to companionship with its people, written by
+// src/world/town-standing.ts for the reference game's town (the groups shrine, bell, steps, asks and trader).
+// A Kyr template (see src/world/kyr-template.ts), written for the reference game's first town by
+// src/world/town-standing.ts, on the bonds' rules (data/rules/bonds.kyr: standing, what each role esteems). The owner,
+// 29 November: "I wish I could invest in her temple, or build up a social relationship, or that there was at least a
+// path to companionship, even if so indirect … it wouldn't register as an active offer". Nothing here is offered in the
+// four: what the shrine lacks is seen there (its thatch, its lamp, its bell-frame), and asked after it is told; each
+// gift, repair and offering changes the shrine as anyone sees it, and the keeper's standing with the company rises by
+// what the act is worth and by one more where their role esteems it. The bell lies under the fallen stones, a find
+// before it is an errand. At the stated standing (trustsYou: six) the keeper can be asked along, by the recruit the
+// inn's traveller is hired by, and says who keeps the shrine meanwhile. Trader 1's bond is lighter: two acts, and a
+// coin off every ware (grateful: data/rules/services.kyr's thanks_priced).
+// {t} the town's id, {town} its name, {called} what its shrine keeps (a painted wall), {faith} its faith's entity,
+// {dealer} Trader 2's id (who minds the shrine while its keeper is away); {they}, {them}, {their} the keeper's pronouns
+// and {They} as a sentence begins. {!x} a line of the keeper's voice (standing.json), said as Kyr.
+--- shrine
+  Entity {t}_shrine_lacks: fact "The shrine of {town} is short of thatch, oil for its lamp and the bell for its empty frame.".
+  Entity {t}_bell_lost: fact "The shrine's bell went down under the fallen stones with the keeper before {{t}_priest}, and did not come up.".
+  Relation {t}_shrine_roofed(). Relation {t}_shrine_lamp_lit(). Relation {t}_shrine_bell_hung().
+  Relation {t}_lack_told(group). Relation {t}_gave(group). Measure {t}_roof_due(group).
+  Observe {t}_drip at {t}_shrine as fixture when not {t}_shrine_roofed() "Rain has come in through the thatch, and a bucket stands under the drip." teaches {t}_shrine_lacks.
+  Observe {t}_dry at {t}_shrine as fixture when {t}_shrine_roofed() "The thatch over the shrine is new, and the floor under it is dry.".
+  Observe {t}_dark_lamp at {t}_shrine as fixture when not {t}_shrine_lamp_lit() "The lamp before {called} is dark.".
+  Observe {t}_lit_lamp at {t}_shrine as fixture when {t}_shrine_lamp_lit() "A lamp burns before {called}.".
+  Observe {t}_empty_frame at {t}_shrine as fixture when not {t}_shrine_bell_hung() "By the door stands a bell-frame with no bell in it.".
+  Observe {t}_bell_frame at {t}_shrine as fixture when {t}_shrine_bell_hung() "The old bell hangs in its frame by the door again.".
+  // Asked, once it is seen: what the shrine is short of, and where its bell went (a question asked well).
+  Topic {t}_lacks with {t}_priest "Ask {{t}_priest} what the shrine is short of" when knows(actor, {t}_shrine_lacks) and toldMatter({t}_priest, actor) and not {t}_lack_told(actor) once {
+    Says {!lacks}.
+    On discuss { Assert {t}_lack_told(actor). Assert knows(actor, {t}_bell_lost). Increase standingWith({t}_priest, actor) by 1. If esteemed({t}_priest, deed_question), Increase standingWith({t}_priest, actor) by 1. }
+  }
+  // A gift of coin, into the shrine's own purse (the keeper's).
+  Topic {t}_gift with {t}_priest "Give {{t}_priest} 5 coin for the shrine" when {t}_lack_told(actor) and not {t}_gave(actor) and quantity(actor, gold) >= 5 once {
+    Says {!thanks}.
+    On discuss { Decrease quantity(actor, gold) by 5. Increase quantity({t}_priest, gold) by 5. Assert {t}_gave(actor). Increase standingWith({t}_priest, actor) by 1. If esteemed({t}_priest, deed_gift), Increase standingWith({t}_priest, actor) by 1. }
+  }
+  // Repairs bought: the coin goes into the shrine's fabric, and the thatch is on by the next watch of the day.
+  Topic {t}_thatch with {t}_priest "Pay {{t}_priest} 10 coin to have the thatch mended" when {t}_lack_told(actor) and not {t}_shrine_roofed() and {t}_roof_due(actor) == 0 and quantity(actor, gold) >= 10 once {
+    Says {!thatch}.
+    On discuss { Decrease quantity(actor, gold) by 10. Increase fabric({t}_shrine) by 10. Set {t}_roof_due(actor) to watch(clock) + 36. Increase standingWith({t}_priest, actor) by 1. If esteemed({t}_priest, deed_care), Increase standingWith({t}_priest, actor) by 1. }
+  }
+  Rule {t}_roof_on when {t}_roof_due(party) > 0 and watch(clock) >= {t}_roof_due(party) and not {t}_shrine_roofed() { Assert {t}_shrine_roofed(). }
+  // An offering kept: oil for the lamp before the god, which burns from then on.
+  Topic {t}_oil with {t}_priest "Give {{t}_priest} a flask of lamp oil for the lamp" when {t}_lack_told(actor) and not {t}_shrine_lamp_lit() and holding(actor, lamp_oil) once {
+    Says {!oil}.
+    On discuss { Spend lamp_oil from actor. Assert {t}_shrine_lamp_lit(). Increase standingWith({t}_priest, actor) by 1. If esteemed({t}_priest, deed_provision), Increase standingWith({t}_priest, actor) by 1. }
+  }
+  // And the observance kept at the shrine's own altar (devotion's make_offering), the first time.
+  Rule {t}_observance when honored(party, {t}_altar) once { Increase standingWith({t}_priest, party) by 1. If esteemed({t}_priest, deed_care), Increase standingWith({t}_priest, party) by 1. }
+// The bell, under the fallen stones: lying where the last keeper fell, a find before it is anyone's errand.
+--- bell
+  Kind {t}_bell_kind "the shrine's bell" is gear worth 6 weighing 2 described "A bronze hand-bell, green with damp. Its handle is worn smooth, and its clapper is tied up in a rag.".
+  Item {t}_shrine_bell "a bronze hand-bell" is {t}_bell_kind at {t}_ud.
+  // Old bronze, and worth something to a trader: it can be sold, instead of given back.
+  Initially Assert valuable({t}_bell_kind).
+  Observe {t}_bell_lies at {t}_ud when at({t}_shrine_bell, {t}_ud) "A bronze hand-bell lies on its side on the bottom step, its clapper tied up in a rag.".
+  Topic {t}_bell_back with {t}_priest "Give {{t}_priest} the bell from under the stones" when holding(actor, {t}_bell_kind) once {
+    Says {!bell}.
+    On discuss { Spend {t}_shrine_bell from actor. Assert {t}_shrine_bell_hung(). Assert knows(actor, {t}_bell_lost). Increase standingWith({t}_priest, actor) by 3. If esteemed({t}_priest, deed_cause), Increase standingWith({t}_priest, actor) by 1. }
+  }
+  // Sold instead of given back, what the keeper cares about is treated so: their standing falls by two (never below
+  // nothing), and they say so when next the company comes to the shrine. It may yet be bought back and given.
+  Relation {t}_bell_sold().
+  Rule {t}_bell_sold_on when keeps(?buyer, {t}_shrine_bell) and not {t}_bell_sold() { Assert {t}_bell_sold(). If standingWith({t}_priest, party) >= 2, Decrease standingWith({t}_priest, party) by 2. If not standingWith({t}_priest, party) >= 2, Set standingWith({t}_priest, party) to 0. }
+  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} { }
+  // Its boon: the bell rung over one of the company before they go below, the god's favour asked for nothing, once a
+  // day as the observance is (devotion's bless, its blessing).
+  Action {t}_rung_over(actor: group, recipient: member, site: place) "Ask {{t}_priest} to ring the bell over {recipient}" {
+    Speaker {t}_priest.
+    Description "The keeper rings the shrine's bell over them and asks the god's favour, as an offering would. Once a day.".
+    Requires able(actor) and at(actor, site) and at(actor, {t}_shrine) and at({t}_priest, site) and {t}_shrine_bell_hung() and warmTo({t}_priest, actor) and memberOf(recipient, actor) and awake(recipient) and not honored(actor, {t}_altar).
+    Time 3.
+    Resolve bless({t}_altar, {faith}, recipient).
+    On success { Assert honored(actor, {t}_altar). }
+    Result {!rung}.
+  }
+// The steps of the keeper's standing, said as they come, and the end of the path: asked along at six.
+--- steps
+  Rule {t}_warm heard at {t}_shrine when warmTo({t}_priest, party) once says {!warm} { }
+  Rule {t}_trust heard at {t}_shrine when trustsYou({t}_priest, party) once says {!trust} { }
+  Topic {t}_along with {t}_priest "Ask {{t}_priest} whether {they} would come with you" when trustsYou({t}_priest, actor) and not willing({t}_priest, actor) and not travelsWith({t}_priest, actor) once {
+    Says {!come}.
+    On discuss { Assert willing({t}_priest, actor). Set hire({t}_priest) to 0. }
+  }
+  // Who minds the shrine while its keeper is away: Trader 2, who keeps its fire.
+  Rule {t}_minded when travelsWith({t}_priest, party) and not tendsFor({dealer}, {t}_shrine) { Assert tendsFor({dealer}, {t}_shrine). }
+  Rule {t}_unminded when tendsFor({dealer}, {t}_shrine) and not travelsWith({t}_priest, party) { Retract tendsFor({dealer}, {t}_shrine). }
+  Observe {t}_minding at {t}_shrine as fixture when tendsFor({dealer}, {t}_shrine) "{{dealer}} comes by to keep the fire while {{t}_priest} is away.".
+// What the keeper asks of the company unasked, once they know its face: their nature's question, and two answers.
+--- asks
+  Relation {t}_asked(group). Relation {t}_answered(group).
+  Rule {t}_ask heard at {t}_shrine when knowsYou({t}_priest, party) and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_asked(party) says {!ask} { Assert {t}_asked(party). }
+  Topic {t}_answer_true with {t}_priest {!truly} when {t}_asked(actor) and not {t}_answered(actor) once {
+    Says {!heard}.
+    On discuss { Assert {t}_answered(actor). If esteemed({t}_priest, deed_honesty), Increase standingWith({t}_priest, actor) by 1. }
+  }
+  Topic {t}_answer_not with {t}_priest "Say you would rather not say" when {t}_asked(actor) and not {t}_answered(actor) once {
+    Says {!unheard}.
+    On discuss { Assert {t}_answered(actor). }
+  }
+// Trader 1's lighter bond: learned of, and told what is below, she takes a coin off every ware.
+--- trader
+  Relation {t}_store_asked(group). Relation {t}_store_told(group).
+  Topic {t}_store with {t}_merchant "Ask {{t}_merchant} how the store keeps" when toldMatter({t}_merchant, actor) and not {t}_store_asked(actor) once {
+    Says {!store}.
+    On discuss { Assert {t}_store_asked(actor). Increase standingWith({t}_merchant, actor) by 1. If esteemed({t}_merchant, deed_question), Increase standingWith({t}_merchant, actor) by 1. }
+  }
+  Topic {t}_below with {t}_merchant "Tell {{t}_merchant} what is down under the fallen stones" when been(actor, {t}_ud) and not {t}_store_told(actor) once {
+    Says {!below}.
+    On discuss { Assert {t}_store_told(actor). Increase standingWith({t}_merchant, actor) by 1. If esteemed({t}_merchant, deed_honesty), Increase standingWith({t}_merchant, actor) by 1. }
+  }
+  Rule {t}_store_thanks heard at {t}_shop when standingWith({t}_merchant, party) >= 2 once says {!discount} { Assert grateful({t}_merchant, party). }

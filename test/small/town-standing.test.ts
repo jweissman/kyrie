@@ -1,0 +1,171 @@
+import { describe, expect, it } from 'bun:test';
+import { StandingTown as S } from '../support/standing-town';
+
+// The path to companionship with the first town's people (OR-2520; data/generation/town/bond.kyrt on
+// data/rules/bonds.kyr), act by act in a fragment on the smallest horizon it reads (StandingTown): each act raises the
+// keeper's standing by what it is worth and by one more where her role esteems it, and changes the shrine as anyone
+// sees it; the coin of a gift and a repair goes whole to the shrine's purse and fabric; no companionship is asked for
+// before trust (six), and at six she comes for nothing; Trader 1 takes a coin off at two. Each is broken and restored:
+// the template's own lines edited, and the property seen to fail.
+const provider = S.nature('provider'), teacher = S.nature('teacher', 'idealist'), counselor = S.nature('counselor', 'idealist');
+const k = 't__oak_priest', shrine = 't__oak_shrine';
+describe('the path to companionship with the first town', () => {
+  it('raises the keeper by a gift as her role esteems it: a provider by two, a teacher by one', async () => {
+    const gift = async (who = provider, edit?: (l: string) => string) => {
+      const t = await S.start(who, edit);
+      await S.asked(t);
+      const before = S.standing(t);
+      await t.play('^Give Samwise 5 coin for the shrine');
+      return S.standing(t) - before;
+    };
+    expect([await gift(provider), await gift(teacher)]).toEqual([2, 1]);
+    // Broken: the esteem taken out of the gift, the provider is raised as the teacher is.
+    expect(await gift(provider, l => l.replace(/(Assert oak_gave\(actor\)\. Increase standingWith\(oak_priest, actor\) by 1\.) If esteemed\(oak_priest, deed_gift\), Increase standingWith\(oak_priest, actor\) by 1\./, '$1'))).toBe(1);
+  });
+  it('rises for one who esteems an honest answer and not for one who does not', async () => {
+    const answer = async (who: typeof provider) => {
+      const t = await S.start(who);
+      await S.asked(t);
+      const before = S.standing(t);
+      await t.play(who.nature === 'idealist' ? '^Tell Samwise what troubles you' : '^Tell Samwise how far you have come');
+      return S.standing(t) - before;
+    };
+    expect([await answer(counselor), await answer(provider)]).toEqual([1, 0]);
+  });
+  it('asks a question of the company unasked, by the keeper\'s nature, once she knows its face', async () => {
+    const t = await S.start(teacher);
+    await t.play('?^Talk to Samwise', '^Ask Samwise what the matter is');
+    expect(S.labels(t).some(l => /what troubles you/.test(l))).toBe(false);
+    await t.play('^Ask Samwise what the shrine is short of');
+    expect(S.told(t)).toMatch(/'You carry a weight,' says Samwise\. 'What troubles you\?'/);
+    expect(S.labels(t)).toEqual(expect.arrayContaining(['Tell Samwise what troubles you', 'Say you would rather not say']));
+  });
+  it('says what the shrine lacks only once she has been asked what the matter is, it having been seen', async () => {
+    const t = await S.start(provider);
+    await t.play('?^Talk to Samwise');
+    expect(S.labels(t).some(l => /short of/.test(l))).toBe(false);
+    await t.play('^Ask Samwise what the matter is');
+    expect(S.labels(t)).toContain('Ask Samwise what the shrine is short of');
+    await t.play('^Ask Samwise what the shrine is short of');
+    expect(S.holds(t, 'knows', 'party', 't__oak_bell_lost')).toBe(true);
+    expect(S.standing(t)).toBe(1);
+  });
+  it('carries the coin of a gift whole to the shrine\'s purse, and of a repair to its fabric', async () => {
+    const run = async (edit?: (l: string) => string) => {
+      const t = await S.start(provider, edit);
+      await S.asked(t);
+      const total = () => S.coin(t, 'party') + S.coin(t, k) + S.fabric(t);
+      const before = total(), purse = S.coin(t, k);
+      await t.play('^Give Samwise 5 coin for the shrine', '^Pay Samwise 10 coin to have the thatch mended');
+      return { kept: total() === before, purse: S.coin(t, k) - purse, fabric: S.fabric(t) };
+    };
+    expect(await run()).toEqual({ kept: true, purse: 5, fabric: 10 });
+    // Broken: the gift's coin not put in the shrine's purse, the coin is no longer whole.
+    expect((await run(l => l.replace(' Increase quantity(oak_priest, gold) by 5.', ''))).kept).toBe(false);
+  });
+  it('mends the thatch a few hours after it is paid for, as anyone at the shrine sees', async () => {
+    const t = await S.start(provider);
+    await S.asked(t);
+    await t.play('^Pay Samwise 10 coin to have the thatch mended');
+    expect(S.holds(t, 't__oak_shrine_roofed')).toBe(false);
+    for (let i = 0; i < 7; i++) { await t.play('Wait an hour'); }
+    expect(S.holds(t, 't__oak_shrine_roofed')).toBe(true);
+    await t.play('To the green', 'To the shrine of Lugh');
+    expect(t.screen.observed.map(o => o.text).join(' ')).toMatch(/The thatch over the shrine is new/);
+  });
+  it('lights the lamp with oil given, which a provider esteems', async () => {
+    const t = await S.start(provider);
+    await S.asked(t);
+    const before = S.standing(t);
+    await t.play('^Give Samwise a flask of lamp oil for the lamp');
+    expect([S.standing(t) - before, S.holds(t, 't__oak_shrine_lamp_lit')]).toEqual([2, true]);
+    expect(S.told(t)).toMatch(/A lamp burns before the painted wall of Lugh\./);
+  });
+  it('raises her once for the observance kept at the shrine\'s own altar', async () => {
+    const t = await S.start(provider);
+    await t.play('^Leave an offering, and ask the god\'s favour for Wenna');
+    await t.play('Wait a while');
+    expect(S.standing(t)).toBe(1);
+    await t.play('Wait until dark', 'Wait until first light', 'Wait an hour');
+    await t.play('^Leave an offering, and ask the god\'s favour for Wenna');
+    await t.play('Wait a while');
+    expect(S.standing(t)).toBe(1);
+  });
+  it('finds the bell under the stones, and hangs it again given back, a cause taken up', async () => {
+    const t = await S.start(teacher);
+    await t.play('To the green', '>t__oak_ud');
+    expect(t.screen.observed.map(o => o.text).join(' ')).toMatch(/A bronze hand-bell lies on its side on the bottom step/);
+    await t.play('Take', '>t__oak_green', 'To the shrine of Lugh', '?^Talk to Samwise');
+    // Recognized without being asked after: a find, before it is an errand.
+    await t.play('^Give Samwise the bell from under the stones');
+    expect([S.standing(t), S.holds(t, 't__oak_shrine_bell_hung')]).toEqual([4, true]);
+    expect(S.holds(t, 'knows', 'party', 't__oak_bell_lost')).toBe(true);
+  });
+  it('offers no companionship before trust, and at six she comes for nothing, who keeps the fire said', async () => {
+    const run = async (edit?: (l: string) => string) => {
+      const t = await S.start(provider, edit);
+      const along = () => S.labels(t).some(l => /come with you|join the company/.test(l));
+      const seen: boolean[] = [];
+      await S.asked(t); seen.push(along());
+      await t.play('^Give Samwise 5 coin for the shrine'); seen.push(along());
+      await t.play('^Give Samwise a flask of lamp oil'); seen.push(along());
+      return { t, seen, standing: S.standing(t), along };
+    };
+    const { t, seen, standing, along } = await run();
+    expect([seen, standing]).toEqual([[false, false, false], 5]);
+    await t.play('^Pay Samwise 10 coin to have the thatch mended');
+    expect(S.standing(t)).toBe(6);
+    expect(along()).toBe(true);
+    await t.play('^Ask Samwise whether she would come with you');
+    expect(S.told(t)).toMatch(/Finnan will tend the fire\. I will come\./);
+    const coin = S.coin(t, 'party');
+    await t.play('^Ask Samwise to join the company');
+    expect([S.holds(t, 'travelsWith', k, 'party'), S.coin(t, 'party')]).toEqual([true, coin]);
+    await t.play('Wait a while');
+    expect(S.holds(t, 'tendsFor', 't__oak_innkeeper', shrine)).toBe(true);
+    // Broken: asked along at warmth (three), the negative pin fails.
+    const broken = await run(l => l.replace('when trustsYou(oak_priest, actor) and not willing', 'when warmTo(oak_priest, actor) and not willing'));
+    expect(broken.seen.some(Boolean)).toBe(true);
+  });
+  it('falls by two when the bell is sold instead of given back, and she says so', async () => {
+    const t = await S.start(provider);
+    await S.asked(t);
+    await t.play('^Give Samwise 5 coin for the shrine', '?^Take your leave', 'To the green', '>t__oak_ud', 'Take',
+      '>t__oak_green', 'To Levan\'s store');
+    expect(S.standing(t)).toBe(3);
+    await t.play('?^Talk to Levan', 'Sell › A bronze hand-bell', '?^Take your leave', 'Wait a while');
+    expect([S.standing(t), S.holds(t, 't__oak_bell_sold')]).toEqual([1, true]);
+    await t.play('To the green', 'To the shrine of Lugh');
+    expect(t.journey.taken.map(x => x.told ?? '').join(' ')).toMatch(/I hear the bell is for sale at Levan's/);
+  });
+  it('rings the bell over a member once it hangs and she is warm, the god\'s favour asked for nothing', async () => {
+    const t = await S.start(S.nature('champion', 'idealist'));
+    await t.play('To the green', '>t__oak_ud', 'Take', '>t__oak_green', 'To the shrine of Lugh',
+      '?^Talk to Samwise', '^Give Samwise the bell from under the stones');
+    const coin = S.coin(t, 'party');
+    await t.play('^Ask Samwise to ring the bell over Wenna');
+    expect([S.holds(t, 'honored', 'party', 't__oak_altar'), S.coin(t, 'party')]).toEqual([true, coin]);
+  });
+  it('holds each bond in the book\'s bonds, the screen\'s rows every client draws on the character\'s page', async () => {
+    const t = await S.start(provider);
+    expect(t.screen.bonds).toBeUndefined();
+    await S.asked(t);
+    expect(t.screen.bonds?.map(b => [b.name, b.step, b.line])).toEqual([['Samwise', 'acquainted',
+      'Samwise, impoverished: acquainted']]);
+    await t.play('^Give Samwise 5 coin for the shrine');
+    expect(t.screen.bonds?.map(b => b.step)).toEqual(['warm']);
+  });
+  it('lets Trader 1 take a coin off every ware at two', async () => {
+    const t = await S.start(provider);
+    const price = () => t.world.number({ kind: 'call', name: 'goodsPrice', args: ['t__oak_merchant', 'rations'] });
+    await t.play('To the green', 'To Levan\'s store', '?^Talk to Levan', '^Ask Levan what the matter is',
+      '^Ask Levan how the store keeps');
+    expect([S.standing(t, 'merchant'), S.holds(t, 'grateful', 't__oak_merchant', 'party')]).toEqual([1, false]);
+    await t.play('?^Take your leave', '>t__oak_ud', '>t__oak_green', 'To Levan\'s store', '?^Talk to Levan',
+      '^Tell Levan what is down under the fallen stones');
+    // An inspector esteems an honest account: three.
+    expect(S.standing(t, 'merchant')).toBe(3);
+    await t.play('?^Take your leave', 'Wait a while', 'Wait a while');
+    expect([S.holds(t, 'grateful', 't__oak_merchant', 'party'), price()]).toEqual([true, 1]);
+  });
+});
