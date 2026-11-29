@@ -41,6 +41,14 @@ export class ZxFilter {
   // The 2×2 Bayer thresholds, by where a pixel stands in its square.
   static readonly bayer = [0.125, 0.625, 0.875, 0.375];
   static readonly saturation = 2.5;
+  // The most a channel is stretched (the lead's spike, 29 November: a dark warm painting's thin blue, stretched to its
+  // own percentiles, had come up a full blue and drowned the hierophant and the sphinx in it).
+  static readonly gain = 2;
+  // A cell darker than this (its mean, weighted, 0 to 255) prefers black paper: any other paper's error counts this
+  // much more, so the dark of a dark painting stays black.
+  static readonly dark = 56;
+  static readonly darker = 1.75;
+  private static penalty = 1;
   static readonly contrast = 1.12;
   static readonly gamma = 0.8;
   // A perceptual-ish weighting of a colour's difference: green counts most (the spike's).
@@ -117,7 +125,7 @@ export class ZxFilter {
       let lo = 0, hi = 255;
       for (let v = 0, acc = 0; v < 256; v++) { acc += hist[c * 256 + v]!; if (acc >= tail) { lo = v; break; } }
       for (let v = 255, acc = 0; v >= 0; v--) { acc += hist[c * 256 + v]!; if (acc >= tail) { hi = v; break; } }
-      const k = 255 / Math.max(1, hi - lo);
+      const k = Math.min(ZxFilter.gain, 255 / Math.max(1, hi - lo));
       for (let v = 0; v < 256; v++) { stretch[c * 256 + v] = Math.min(255, Math.max(0, Math.trunc((v - lo) * k))); }
     }
     const curve = ZxFilter.curve;
@@ -147,6 +155,9 @@ export class ZxFilter {
       counts[half[r]! << 1 | half[g]! << 2 | half[b]!]!++;
       counts[8 + (half[256 + r]! << 1 | half[256 + g]! << 2 | half[256 + b]!)]!++;
     }
+    let lum = 0;
+    for (let p = 0; p < 64; p++) { lum += 2 * R[p]! + 4 * G[p]! + 3 * B[p]!; }
+    ZxFilter.penalty = lum / (64 * 9) < ZxFilter.dark ? ZxFilter.darker : 1;
     let used = 1 | (1 << 7) | (1 << 8) | (1 << 15);
     for (let c = 0; c < 16; c++) { if (counts[c]! >= ZxFilter.few) { used |= 1 << c; } }
     for (let c = 0; c < 16; c++) {
@@ -169,14 +180,14 @@ export class ZxFilter {
     // the bound it sets cuts the others short; a pair is tried again only to be beaten, so the choice is the same.
     const guess = ZxFilter.guess(), gl = guess >> 6, gi = Math.min(guess & 7, (guess >> 3) & 7);
     const gj = Math.max(guess & 7, (guess >> 3) & 7);
-    let best = ZxFilter.error(near, gl + gi, gl + gj, Infinity), key = (gl ? 64 : 0) | gi << 3 | gj;
+    let best = ZxFilter.weighed(near, gl + gi, gl + gj, Infinity), key = (gl ? 64 : 0) | gi << 3 | gj;
     for (let level = 0; level <= 8; level += 8) {
       for (let i = 0; i < 8; i++) {
         if (!(used & (1 << (level + i)))) { continue; }
         for (let j = i; j < 8; j++) {
           if (!(used & (1 << (level + j)))) { continue; }
-          let err = ZxFilter.error(near, level + i, level + j, best);
-          if (err === best) { err = ZxFilter.error(near, level + i, level + j, Infinity); }
+          let err = ZxFilter.weighed(near, level + i, level + j, best);
+          if (err === best) { err = ZxFilter.weighed(near, level + i, level + j, Infinity); }
           // A tie goes to the first in the search's order (normal before BRIGHT, then by paper, then ink), as it would
           // without the guess.
           const k = (level ? 64 : 0) | i << 3 | j;
@@ -185,6 +196,11 @@ export class ZxFilter {
       }
     }
     return key;
+  }
+  // A pair's error as it is weighed: more, for a dark cell, where the paper is not black.
+  private static weighed(near: Int32Array, a: number, b: number, bound: number): number {
+    const pen = (a & 7) === 0 ? 1 : ZxFilter.penalty;
+    return pen === 1 ? ZxFilter.error(near, a, b, bound) : ZxFilter.error(near, a, b, bound / pen) * pen;
   }
   // The summed distance of a cell's pixels to the line from paper a to ink b (colours of one level, 0 to 15), given
   // up once past bound.

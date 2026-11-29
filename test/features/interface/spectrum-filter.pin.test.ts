@@ -71,6 +71,22 @@ describe('Interface › The Spectrum\'s painting filter', () => {
     expect(blue(ZxFilter.screen(image))).toBe(12 * 32);
     expect(blue(ZxFilter.screen(image, { lift: false }))).toBe(0);
   });
+  it('keeps a dark warm painting\'s dark black, never a field of blue', () => {
+    // The lead's spike (29 November): the hierophant's and the sphinx's dark brown grounds, each channel stretched to
+    // its own percentiles, had come up a full blue. A dark brown ground, a warm figure in it.
+    const image = Known.image([34, 24, 16], (x, y) => x > 96 && x < 160 && y > 48 && y < 160 ? [150, 100, 40]
+      : (x + y) % 23 === 0 ? [60, 44, 30] : undefined);
+    const screen = ZxFilter.screen(image);
+    const at = (k: number) => ({ x: (k % 32) * 8, y: Math.floor(k / 32) * 8 });
+    const ground = screen.cells.filter((_, k) => at(k).x < 80 || at(k).x > 168);
+    const blue = ground.filter(c => [c.ink, c.paper].some(v => v === 1 || v === 5));
+    expect(blue.length).toBe(0);
+    expect(ground.filter(c => c.paper === 0).length / ground.length).toBeGreaterThan(0.9);
+    // The figure stays warm: red or yellow in its cells.
+    const figure = screen.cells.filter((_, k) => at(k).x > 104 && at(k).x < 152 && at(k).y > 56 && at(k).y < 152);
+    const warm = figure.filter(c => [c.ink, c.paper].some(v => v === 2 || v === 6));
+    expect(warm.length / figure.length).toBeGreaterThan(0.8);
+  });
   it('filters a screen in a few milliseconds once warm', () => {
     const noise = Known.image([0, 0, 0], (x, y) => [(x * 37 + y * 11) % 256, (x * 13 + y * 29) % 256,
       (x * 7 + y * 41) % 256]);
