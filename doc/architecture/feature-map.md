@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 426 pins (395 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 744 live rows, 312 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 426 pins (395 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 745 live rows, 312 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1126,6 +1126,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### Kyr and Deem
 
 - **Authoring forms and their lint** · represented · 1 met · 28 wanted · 18 defects
+  - direction OR-2461 P2: Mercy as an ontology and a macro language beside its commands…
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…

@@ -72,6 +72,26 @@ A tiny language product that stands without Kyrie:
 - the fragment harness gets cheaper, since a fragment runs on the reference interpreter with no world;
 - authors get a language they can learn on its own.
 
+## Re-scored, 29 November (the language lane)
+
+The scores below count the lane's branches as landed: If in every kind of consequence (OR-1841), the corpus's pairs of
+rules (OR-1842), the claim lints (OR-2351), the command census (OR-2157), the writers' census (OR-2155), the package and
+its grammars base first (OR-2230, OR-2156), Effect parsed in World's act slots (OR-2231), and Mercy's ontology prototyped
+(OR-2461; doc/design/direction-2026-11-29-mercy.md). Where a branch is still queued, its score moves when it lands.
+
+| Criterion | Was | Now | Why |
+|---|---|---|---|
+| **Expressiveness** | 3 | 3.5 | If written in a rule's, an event's, a promise's and a topic's changes. The census's 42 pairs of rules are 3, each left with why, and an item's effect is written in place, not as a string. Still by hand: 103 latches the engine or a spec names, and act pairs (OR-2460). |
+| **Type safety** | 2.5 | 3 | An effect in a module is checked as the module compiles, at its line. An act's claim is read against its writes, and a guard's reads count as reads. Identity is still carried in id strings (AR-11), and the ontology's typed forms are a prototype. |
+| **Performance** | 2 | 2 | Unchanged where it is measured: a PEG parser, the parse store, no compiled form. The four recipes declared to tsc cut the check's memory (2.37 → 1.99 GB), not Kyr's running time. |
+| **Ecosystem** | 2 | 2.5 | kyr-lang is a workspace package with one entry, one port (ParseStorage) and a first page whose example runs. Still no editor support and no user outside Kyrie. |
+| **Maintainability** | 2.5 | 3 | Four grammars stand base first, each naming none above it, with the corpus held to its digest across the change. Mercy is its own grammar. The setting's words are still the grammar's (`worth`, `using`), and the ontology is the way out. |
+| Correctness and specification | pass | pass | The grammars are the specification. The corpus digest (945 texts) holds a change that should change nothing, and there are still no written semantics. |
+| Error handling | exemplary / pass | exemplary / pass | An effect's mistake is now said at the hazard's or the kind's line, and an ontology's at its instance's. |
+| Language features | pass | pass | A block of changes under one guard, and a condition with its not as one choice. Forms of declaration are prototyped in Mercy. No user functions, and no macros yet. |
+| Code quality and architecture | pass | pass | A package with an entry ratchet at 0 deep imports, and layered grammars. The dynamics are still the runtime's (the reference interpreter, OR-2221, is next). |
+| Documentation | pass | pass | The package's first page, the three Kyrs and Mercy's design. No manual yet. |
+
 ## Rows
 
 OR-2221 holds this direction, in the lead's block. Its first slice is the language's house: the kyr-lang package

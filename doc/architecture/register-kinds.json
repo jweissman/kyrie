@@ -4111,6 +4111,12 @@
    "pri": "P2",
    "why": "the owner's direction of 28 November: Kyr as a language in its own right, no contract broken"
   },
+  "OR-2461": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the owner's direction of 29 November: Mercy as an ontology and macro language, no contract broken"
+  },
   "OR-2220": {
    "kind": "direction",
    "was": "defect",
