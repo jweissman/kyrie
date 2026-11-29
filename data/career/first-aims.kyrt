@@ -1,0 +1,42 @@
+# first-aims: the First Aims (OR-443; src/world/first-aims.ts places it): one optional, nested undertaking a new life may take up or never, a module written whole
+// The horizon, a chapter of the country's book; the undertaking within it, an aim (finding your feet in the country);
+// and what it is made of, each a milestone recognised from the world's facts as it comes, whether or not the aim was
+// ever followed: the workings under the first town found and gone down into, and explored to their second level;
+// someone found who would go with you; Dun Rìerdan, the Rì's city, learnt of (where the career is, `if career`).
+// {home} is the first town's name, {region} the country's; one `room` for each of the workings' rooms; {first} the
+// first of them come to. Pieces of condition: {!found} and {!explored}, having been in any of the rooms come to first
+// or two levels down; {!any}, two of its first three things done (what was done before counts), not the first of them
+// alone, which a companion met on the road is, so that the first day keeps its few aims; {!parts}, all its parts
+// achieved. {far} is what the aims add of Dun Rìerdan where the career is.
+--- head
+Module first_aims "First aims" {
+  Entity party: group "You".
+--- room
+  Place {room} "the workings" is room.
+--- body
+  Place company "where travellers sit" is room.
+--- body posted if career
+  Place posted "the green" is room.
+  Entity far: fact "The Rì's commission".
+--- body found
+  Milestone dungeon_found "found the old workings under {home} and went down into them" worth 25 when {!found}.
+  Milestone dungeon_explored "went down into the workings under {home} as far as their second level" worth 50 when {!explored}.
+  Milestone help_gained "found someone who would go with you" worth 25 when travelsWith(?helper, party).
+--- body far if career
+  Milestone far_learnt "learnt of Dun Rìerdan, the Rì's city, far off" worth 25 when knows(party, far).
+// The undertaking in its parts, one aim at a time, each honest about where it leads (OR-468): the town's way down,
+// until the workings are explored to their second level; then, where no one goes with the company yet, where
+// travellers sit; then, where Dun Rìerdan is not yet learnt of, the green, where the Rì's proclamation is posted under
+// the town's notices. Each is of the one story (aims__), so the one followed goes on into the next as it arises
+// (Undertakings.after); each is held only while the whole is not achieved, which is what the Notes read its parts from
+// (AimParts).
+--- body aims
+  Milestone oriented "found your feet in {region}" worth 100 when {!parts}.
+  Objective orient when ({!any}) and not achieved(oriented) and not achieved(dungeon_explored) toward {first} "Find your feet in {region}: go down into the workings under {home}, find someone who will go with you{far}.".
+  Objective help when ({!any}) and not achieved(oriented) and achieved(dungeon_explored) and not achieved(help_gained) toward company "Find your feet in {region}: find someone who will go with you{far}.".
+--- body farther if career
+  Objective far when ({!any}) and not achieved(oriented) and achieved(dungeon_explored) and achieved(help_gained) and not achieved(far_learnt) toward posted "Find your feet in {region}: learn where Dun Rìerdan lies, from the Rì's proclamation under the notices in {home}.".
+--- body told
+  Event oriented_told when achieved(oriented) "You have found your feet in {region}: its workings, a friend on the road, and the way the world goes on beyond it.".
+  Goal false.
+}
