@@ -4,6 +4,8 @@ import { RegionUndertown } from './region-undertown';
 import { ModuleSource } from './kyr-values';
 import { SettlementWriter } from './settlement-writer';
 import { Career } from './career';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/career/first-aims.kyrt' with { type: 'text' };
 
 type Files = Record<string, string>;
 
@@ -15,9 +17,11 @@ type Files = Record<string, string>;
 // and explored to their second level; someone found who would go with you; Dun Rìerdan, the Rì's city, learnt of.
 // Available, followed and achieved are apart: the aim is available once two of its parts are done (what was done
 // before counts), followed only if the player chooses it, and achieved when all of it is, by its own milestone. Each
-// is given its worth once (Milestones), and the end of it is told once.
+// is given its worth once (Milestones), and the end of it is told once. Its Kyr is the author's, in
+// data/career/first-aims.kyrt (OR-2560); this places it and fills it.
 export class FirstAims {
   static readonly id = 'aims';
+  static readonly template = KyrTemplates.parse(text);
   // The rooms of the workings under the town a company comes to first, and those two levels down (the undertown's
   // template: data/generation/town/undertown.kyrt), as the town has them.
   static readonly found = ['cellar', 'crypt', 'adit'];
@@ -38,29 +42,18 @@ export class FirstAims {
     : BundleRequest | undefined {
     const { found, explored } = this.rooms(region, home);
     if (!home || !found.length || !explored.length) { return undefined; }
-    const q = JSON.stringify, dir = `${at.root}/${this.id}`, rooms = [...found, ...explored];
+    const dir = `${at.root}/${this.id}`, rooms = [...found, ...explored];
     const parts = ['dungeon_explored', 'help_gained', ...at.career ? ['far_learnt'] : []];
     // Two of its first three things done, and the undertaking is there to take up (what was done before counts): not
     // on the first of them, which a companion met on the road is, so that the first day keeps its few aims.
     const first = ['dungeon_found', 'help_gained', ...at.career ? ['far_learnt'] : []];
     const any = first.flatMap((a, i) => first.slice(i + 1).map(b => `(achieved(${a}) and achieved(${b}))`)).join(' or ');
-    const source = [`Module first_aims "First aims" {`, '  Entity party: group "You".',
-      ...rooms.map(r => `  Place ${r} "the workings" is room.`), '  Place company "where travellers sit" is room.',
-      ...at.career ? ['  Place posted "the green" is room.'] : [],
-      ...at.career ? ['  Entity far: fact "The Rì\'s commission".'] : [],
-      `  Milestone dungeon_found ${q(`found the old workings under ${home.name} and went down into them`)} worth 25 `
-        + `when ${this.been(found)}.`,
-      `  Milestone dungeon_explored ${q(`went down into the workings under ${home.name} as far as their second level`)}`
-        + ` worth 50 when ${this.been(explored)}.`,
-      '  Milestone help_gained "found someone who would go with you" worth 25 when travelsWith(?helper, party).',
-      ...at.career ? ['  Milestone far_learnt "learnt of Dun Rìerdan, the Rì\'s city, far off" worth 25 when '
-        + 'knows(party, far).'] : [],
-      `  Milestone oriented ${q(`found your feet in ${region.name}`)} worth 100 when `
-        + `${parts.map(p => `achieved(${p})`).join(' and ')}.`,
-      ...this.aims({ any, region, home, found: found[0]!, career: at.career }),
-      `  Event oriented_told when achieved(oriented) ${q(`You have found your feet in ${region.name}: its workings, `
-        + 'a friend on the road, and the way the world goes on beyond it.')}.`,
-      '  Goal false.', '}', ''].join('\n');
+    const values = { home: home.name, region: region.name, first: found[0]!, found: this.been(found),
+      explored: this.been(explored), any, parts: parts.map(p => `achieved(${p})`).join(' and '),
+      far: at.career ? ', and learn where Dun Rìerdan lies' : '', career: at.career ? '1' : '' };
+    const source = [KyrTemplates.written(this.template, 'head', values),
+      ...rooms.map(room => KyrTemplates.written(this.template, 'room', { room })),
+      KyrTemplates.written(this.template, 'body', values)].join('');
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: `${this.id}.kyr`, rules: ['world'],
       globals: ['party'], imports: ['party', ...rooms, 'company', ...at.career ? ['far', 'posted'] : []],
       roles: Object.fromEntries([['party', { type: 'group' }], ...[...rooms, 'company', ...at.career ? ['posted'] : []]
@@ -70,24 +63,6 @@ export class FirstAims {
     return { id: this.id, bundle: `${dir}/module.json`, chapter: true, imports: { party: 'region.party',
       ...Object.fromEntries(rooms.map(r => [r, `region.${home.id}_u_${r}`])), ...this.places(region, home, at.career),
       ...at.career ? { far: 'career.commission' } : {} } };
-  }
-  // The undertaking in its parts, one aim at a time, each honest about where it leads (OR-468): the town's way down,
-  // until the workings are explored to their second level; then, where no one goes with the company yet, where
-  // travellers sit; then, where Dun Rìerdan is not yet learnt of, the green, where the Rì's proclamation is posted
-  // under the town's notices. Each is of the one story (aims__), so the one followed goes on into the next as it
-  // arises (Undertakings.after); each is held only while the whole is not achieved, which is what the Notes read its
-  // parts from (AimParts).
-  private static aims(at: { any: string; region: Region; home: Settlement; found: string; career: boolean }): string[] {
-    const q = JSON.stringify, open = `(${at.any}) and not achieved(oriented)`, place = at.region.name;
-    const far = at.career ? ', and learn where Dun Rìerdan lies' : '';
-    return [`  Objective orient when ${open} and not achieved(dungeon_explored) toward ${at.found} `
-        + `${q(`Find your feet in ${place}: go down into the workings under ${at.home.name}, find someone who will `
-        + `go with you${far}.`)}.`,
-      `  Objective help when ${open} and achieved(dungeon_explored) and not achieved(help_gained) toward company `
-        + `${q(`Find your feet in ${place}: find someone who will go with you${far}.`)}.`,
-      ...at.career ? [`  Objective far when ${open} and achieved(dungeon_explored) and achieved(help_gained) and not `
-        + `achieved(far_learnt) toward posted ${q(`Find your feet in ${place}: learn where Dun Rìerdan lies, from the `
-        + `Rì's proclamation under the notices in ${at.home.name}.`)}.`] : []];
   }
   // Where those parts lead, as the town has them: where its travellers sit, and where the proclamation is posted.
   private static places(region: Region, home: Settlement, career: boolean): Record<string, string> {
