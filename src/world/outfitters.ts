@@ -58,16 +58,14 @@ export class Outfitters {
   }
   static lines(region: Region, s: Settlement): string[] {
     if (!this.needed(s)) { return []; }
-    const q = JSON.stringify, id = `${s.id}_chandlery`, keeper = `${s.id}_chandler`, c = this.chandler;
+    const id = `${s.id}_chandlery`, keeper = `${s.id}_chandler`, c = this.chandler;
     const { name, pronoun } = this.keeper(region, s), ancestry = s.folk ?? region.ancestry;
     const draw = new Draw(`${RegionKey.of(region)}:${s.id}:chandler:manner`);
     const sells = [...c.stock, ...GeneralStores.village(region, s, c.stock.map(([what]) => what))]
       .map(([what, fee, n]) => `Sells ${what} for ${fee} coin from ${n}.`).join(' ');
     const likeness = CommunityWriter.likenessOf(region, { pronoun, painting: 'shopkeeper', id: keeper });
-    return [`  Place ${id} ${q(`${name}'s ${c.shop}`)} is room within ${s.id} at 3, 0 indoors.`,
-      `  Passage ${id}_door ${q(`${name}'s door`)} is door between ${id} and ${s.id}_green.`,
-      `  Person ${keeper} ${q(name)} at ${id} { Role ${q(c.role)}. Ancestry ${ancestry}.${likeness} Peaceable.`
-        + ` Pronouns ${pronoun}. Manner ${draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial'])}. ${sells} }`,
-      ...c.scene ? [`  Observe ${id}_scene at ${id} as fixture when true ${q(c.scene)}.`] : []];
+    return RegionShops.trader({ t: s.id, id, room: `${name}'s ${c.shop}`, x: '3', y: '0', keeper, name, role: c.role,
+      ancestry, likeness, pronoun, manner: draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial']), sells,
+      purse: '', scene: c.scene ?? '' }, 'outfitters');
   }
 }
