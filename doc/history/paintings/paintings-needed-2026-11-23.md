@@ -2,7 +2,7 @@
 
 The one current list of the paintings the game still lacks, scenes and portraits alike. It replaces the art wishlist,
 the place commissions and the scene-needs list of 21–22 November, which are kept in
-[doc/history/paintings/](../history/paintings/) as the record of how the list was made and what filled it.
+[doc/history/paintings/](./) as the record of how the list was made and what filled it.
 
 **Measured 23 November**, after the owner's ~200 scene paintings of 21–22 November and a tagging pass over the whole
 corpus. Re-measure after each batch with `bun scripts/scene-census.ts <world>`: it puts the company at every place of
