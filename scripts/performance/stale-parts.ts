@@ -2,9 +2,7 @@
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
 import { Travel } from '../../src/session/travel';
-import { WorldReads, type Picks } from '../../src/lang/world-reads';
-import { KeptReading, type Kept } from '../../src/lang/kept-reading';
-import type { World } from '../../src/lang/world';
+import { KeptReading, WorldReads, type Kept, type Picks, type World } from '../../src/lang/index';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 
