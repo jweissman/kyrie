@@ -110,6 +110,8 @@
    "interface/commit-grammar": "creation",
    "interface/creation-stages": "creation",
    "interface/creation-phases": "creation",
+   "interface/sky-drift": "creation",
+   "interface/place-mark-places": "page-ui",
    "character/calling-instrument": "creation"
   },
   "describes": {
@@ -2137,7 +2139,12 @@
   "OR-2486": "opening",
   "OR-2487": "creation",
   "OR-2488": "page-ui",
-  "OR-2489": "creation"
+  "OR-2489": "creation",
+  "OR-2510": "creation",
+  "OR-2511": "creation",
+  "OR-2515": "page-ui",
+  "OR-2516": "creation",
+  "OR-2517": "creation"
  },
  "aspects": [
   {

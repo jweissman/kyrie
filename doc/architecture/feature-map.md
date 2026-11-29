@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 315 pins (284 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 866 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 322 pins (291 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 866 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -882,7 +882,7 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 28 pins · 7 defects · 15 asks
+- **Character creation** · 33 pins · 7 defects · 15 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
@@ -910,6 +910,11 @@ page's colours and opportunities.)
   - ✓ sets the calling's figure beside its phase once it is taken, and the rail draws it tiny
   - ✓ says the making's stages, setting out last, the done ones reached back to from the rail
   - ✓ draws the life made as an instrument, the calling by its figure, and offers two acts at its end
+  - ✓ drifts for two seconds and more, eased in and out, never overshooting
+  - ✓ takes the one drift for every move of the sky: the lens, the ring's layers, the signs falling back
+  - ✓ drifts the canvas's far field and a turn settling by the same time and ease, from wherever they stand
+  - ✓ draws one night sky for every instrument that shows it: one catalogue, one projection, no glow
+  - ✓ cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
   - ✓ each see acts the others do not
   - direction OPR-07 P2: Creation's order unchanged; the pack has no physical model
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
@@ -968,8 +973,10 @@ page's colours and opportunities.)
   - ✓ is blue where the company would know something after it, and what it said is what is learned
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
-- **Rows, lenses and the frame** · 3 pins · 28 defects · 47 asks
+- **Rows, lenses and the frame** · 5 pins · 28 defects · 47 asks
   - ○ every offered act says what it will do or risk before it is taken, in the voice
+  - ✓ is drawn by the stages rail nowhere: each step a dot, by weight, in neutral ink
+  - ✓ is drawn only where the engine names the physical place: the place's head, and the way back to it
   - ✓ along the drove road, after every act, and the landing's ways gathered by quarter
   - ✓ along the weir road, after every act
   - requirement UI-10 P2: One design language across scene, travel, fight, talk, notes and pack; a specimen page of…
