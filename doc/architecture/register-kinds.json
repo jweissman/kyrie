@@ -4758,6 +4758,12 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the arcana as a deck, the owner's direction kept whole"
+  },
+  "OR-2561": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "OR-2221's oracle: the runtime held to the language's reference over the fragment corpus, no contract yet claimed"
   }
  },
  "blockedBy": {
