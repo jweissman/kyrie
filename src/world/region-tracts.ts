@@ -13,6 +13,8 @@ import { Vantage } from './vantage';
 import type { Region } from './region-writer';
 import tables from '../../data/generation/scenes/tracts.json';
 import { RegionKey } from './region-key';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/scenes/tracts.kyrt' with { type: 'text' };
 import { TractValues } from './tract-values';
 
 interface Lie { name: string; zoned: string; minutes: number; told: string[] }
@@ -68,14 +70,16 @@ export class RegionTracts {
     }
     return out;
   }
+  static readonly template = KyrTemplates.parse(text);
+  private static group(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'tracts');
+  }
   static lines(region: Region): string[] {
     const atlas = RegionGeography.atlas(region), W = atlas.land.width, q = JSON.stringify;
     const cells = new Set(this.cells(region)), centre = [...cells][Math.floor(cells.size / 2)] ?? 0;
     const zoneOf = new Map(atlas.zones.flatMap(z => z.parts.flat().map(c => [c, z.id] as [number, string])));
-    return [`  Place ${this.open} ${q(`the open country of ${region.name}`)} is wilderness within region at ${centre % W}, `
-      + `${Math.floor(centre / W)}.`,
-    '  Relation tract(place). Relation surveyed(group, place). Relation surveyedWell(group, place).',
-    '  Relation surveyedDim(group, place).', ...this.surveying(region),
+    return [...this.group('open', { open: this.open, name: q(`the open country of ${region.name}`), x: `${centre % W}`,
+      y: `${Math.floor(centre / W)}` }), ...this.surveying(region),
     ...[...cells].flatMap(c => this.stretch(region, c, { parent: zoneOf.get(c) ?? this.open, cells })),
     ...this.links(region, cells), ...this.sightings(region)];
   }
@@ -130,19 +134,10 @@ export class RegionTracts {
   private static surveying(region: Region): string[] {
     const q = JSON.stringify, t = this.table, hazy = this.hazy(region);
     const clear = hazy.map(k => ` and not state(sky, weather_${k})`).join('');
-    const lines = ['  Action survey(actor: group, site: place) "Look out over the country from here" {',
-      `    Requires able(actor) and company(actor) and at(actor, site) and tract(site) and not dark()${clear}`
-        + ' and not surveyed(actor, site).',
-      '    Time 20 minutes.', '    On success { Assert surveyed(actor, site). }', `    Result ${q(t.survey)}.`, '  }',
-      '  Entity spyglass: itemkind "Spyglass".',
-      '  Rule surveyed_well when surveyed(party, ?t) and (capable(party, wayfinding) or holding(party, spyglass))'
-        + ' and not surveyedWell(party, ?t) { Assert surveyedWell(party, ?t). }'];
+    const lines = this.group('survey', { clear, result: q(t.survey) });
     if (!hazy.length) { return lines; }
     const haze = hazy.map(k => `state(sky, weather_${k})`).join(' or ');
-    return [...lines, '  Action survey_haze(actor: group, site: place) "Look out over the country, as far as the weather lets you" {',
-      `    Requires able(actor) and company(actor) and at(actor, site) and tract(site) and not dark() and (${haze})`
-        + ' and not surveyed(actor, site) and not surveyedDim(actor, site).',
-      '    Time 10 minutes.', '    On success { Assert surveyedDim(actor, site). }', `    Result ${q(t.surveyHaze)}.`, '  }'];
+    return [...lines, ...this.group('haze', { haze, result: q(t.surveyHaze) })];
   }
   private static hazy(region: Region): string[] {
     if (!region.calendar) { return []; }
@@ -162,7 +157,7 @@ export class RegionTracts {
         const what = afar.find(a => a.id === s.id)!, fact = `${s.id}_sighted`;
         if (!seen.has(fact)) {
           seen.add(fact);
-          lines.push(`  Entity ${fact}: fact ${q(`${this.upper(what.afar!)}, seen across the open country.`)}.`,
+          lines.push(...this.group('sighted', { fact, told: q(`${this.upper(what.afar!)}, seen across the open country.`) }),
             TractValues.fact('leadsTo', fact, what.id));
         }
         // Said as from any height (RegionSights), so the page sets each out on its compass, with setting out for it.

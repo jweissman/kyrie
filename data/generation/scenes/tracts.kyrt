@@ -1,0 +1,28 @@
+# tracts: the open country between the places of a country, and looking out over it (src/world/region-tracts.ts)
+// A Kyr template (see src/world/kyr-template.ts); the words of tracts.json go in as Kyr strings ({!told}, {!result}).
+// `open` is the open country itself, {open} the place, {!name} its name and {x}, {y} where it lies, with the relations
+// its stretches are read by; `survey` looking out over the country from a stretch, not in the dark, {!clear} the
+// weathers that would hide it (none where the country has no haze); `haze` looking out as far as the weather lets,
+// {!haze} those weathers; and `sighted` what is known once a thing that stands up from the land is seen, {fact}.
+--- open
+  Place {open} {!name} is wilderness within region at {x}, {y}.
+  Relation tract(place). Relation surveyed(group, place). Relation surveyedWell(group, place).
+  Relation surveyedDim(group, place).
+--- survey
+  Action survey(actor: group, site: place) "Look out over the country from here" {
+    Requires able(actor) and company(actor) and at(actor, site) and tract(site) and not dark(){!clear} and not surveyed(actor, site).
+    Time 20 minutes.
+    On success { Assert surveyed(actor, site). }
+    Result {!result}.
+  }
+  Entity spyglass: itemkind "Spyglass".
+  Rule surveyed_well when surveyed(party, ?t) and (capable(party, wayfinding) or holding(party, spyglass)) and not surveyedWell(party, ?t) { Assert surveyedWell(party, ?t). }
+--- haze
+  Action survey_haze(actor: group, site: place) "Look out over the country, as far as the weather lets you" {
+    Requires able(actor) and company(actor) and at(actor, site) and tract(site) and not dark() and ({!haze}) and not surveyed(actor, site) and not surveyedDim(actor, site).
+    Time 10 minutes.
+    On success { Assert surveyedDim(actor, site). }
+    Result {!result}.
+  }
+--- sighted
+  Entity {fact}: fact {!told}.

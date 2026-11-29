@@ -20,7 +20,6 @@
   "src/world/region-sights.ts": 4,
   "src/world/region-sites.ts": 8,
   "src/world/region-threads.ts": 1,
-  "src/world/region-tracts.ts": 7,
   "src/world/region-weather.ts": 2,
   "src/world/region-woods.ts": 4,
   "src/world/region-writer.ts": 1,
@@ -30,5 +29,5 @@
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 64
+ "templates": 65
 }
