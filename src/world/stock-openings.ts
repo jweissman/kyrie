@@ -6,7 +6,6 @@ import { StrategicAtlas } from './strategic-atlas';
 import { RegionUndertown } from './region-undertown';
 import { RegionKey } from './region-key';
 import { StoryPeople } from './story-people';
-import type { Placement } from './world-assembler';
 
 // A stock opening (BRIEF §3.1; the owner, 23 November: two rooms, one person, one ration, one fight, a small hazard,
 // then the open world): a short situation a new life begins in, ahead of where its origin begins, chosen at creation
@@ -18,19 +17,14 @@ import type { Placement } from './world-assembler';
 // (data/openings/<id>/after.kyrt, a section by the origin's id).
 // binds: what else of the region its module is bound to, by the region's id ({s}: the town's, s1_shrine) and type: the
 // people and places a situation it stages is bound to (the undercroft's shrine, its keeper, the barrow it opens on).
-// A bind's module: what another installation exports, by its id and export (the ravine's arcology.landing), where the
-// opening is staged inside a placed adventure rather than the region's own places.
-// A room's within: the place of a placed scenario it is in (the ravine's rooms in the land of the arcology's works,
-// by the placement's binding and a part of it: works, land), so that it lies in that place's hex, not the town's.
 // exit: the road from its last room to where the origin begins; none where the module makes its own ways out.
 export interface OpeningManifest {
   id: string; title: string; source: string; after?: string; start: string;
-  rooms: { id: string; name: string; under?: boolean; unlit?: boolean;
-    within?: { scenario: string; place: string; part?: string } }[];
-  binds?: Record<string, { region?: string; module?: string; type: string }>;
+  rooms: { id: string; name: string; under?: boolean; unlit?: boolean }[];
+  binds?: Record<string, { region: string; type: string }>;
   exit?: { from: string; way: string; minutes: number };
 }
-type Room = Omit<OpeningManifest['rooms'][number], 'within'> & { within?: string };
+type Room = OpeningManifest['rooms'][number];
 // The opening as the region writes it: its rooms (ids the region's own), the one the life begins in, and the way from
 // the last of them to where the origin begins.
 export interface Opened {
@@ -66,18 +60,16 @@ export class StockOpenings {
   }
   // The opening written against this world, ahead of the start its origin gives: its module, and the start with the
   // opening in it (the life in its first room; the way out to where the origin begins).
-  static write(o: StockOpening, at: { region: Region; start: Start; root: string; files: Record<string, string>;
-    placements?: Placement[] }): { request: BundleRequest; start: Start } {
+  static write(o: StockOpening, at: { region: Region; start: Start; root: string; files: Record<string, string> })
+    : { request: BundleRequest; start: Start } {
     const s = at.start.approach?.settlement ?? /^(s\d+)_/.exec(at.start.place)?.[1] ?? at.region.settlements[0]!.id;
     const town = at.region.settlements.find(x => x.id === s)?.name ?? '', m = o.manifest, dir = `${at.root}/opening`;
     const names = m.rooms.map(r => r.id), binds = Object.entries(m.binds ?? {});
     const opening: Opened = { settlement: s, start: this.own(s, m, m.start), to: at.start.place,
-      rooms: m.rooms.map(({ within, ...r }) => ({ ...r, id: this.own(s, m, r.id), name: this.town(r.name, town),
-        ...within ? { within: this.placed(within, at.placements ?? [], m.id) } : {} })),
+      rooms: m.rooms.map(r => ({ ...r, id: this.own(s, m, r.id), name: this.town(r.name, town) })),
       ...m.exit ? { exit: { id: this.own(s, m, 'exit'), from: this.own(s, m, m.exit.from),
         way: this.town(m.exit.way, town), minutes: m.exit.minutes } } : {},
-      ...binds.some(([, b]) => b.region) ? { bound: binds.flatMap(([, b]) => b.region
-        ? [this.bound(b.region, at.region, s)] : []) } : {} };
+      ...binds.length ? { bound: binds.map(([, b]) => this.bound(b.region, at.region, s)) } : {} };
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'opening.kyr', rules: ['world'],
       globals: ['party'], imports: ['party', ...names, ...binds.map(([n]) => n)],
       roles: Object.fromEntries([['party', { type: 'group' }], ...names.map(n => [n, { type: 'place' }]),
@@ -85,7 +77,7 @@ export class StockOpenings {
     at.files[`${dir}/opening.kyr`] = this.filled(this.town(o.source, town), at.region, s, m.id);
     return { request: { id: m.id, bundle: `${dir}/module.json`,
       imports: { party: 'region.party', ...Object.fromEntries(names.map(n => [n, `region.${this.own(s, m, n)}`])),
-        ...Object.fromEntries(binds.map(([n, b]) => [n, b.module ?? `region.${this.bound(b.region!, at.region, s)}`])) } },
+        ...Object.fromEntries(binds.map(([n, b]) => [n, `region.${this.bound(b.region, at.region, s)}`])) } },
     start: { ...at.start, opening } };
   }
   // A region id bound: the town's ({s}), and the way into the deep under it as it is laid out ({deep.mouth}, its first
@@ -94,14 +86,6 @@ export class StockOpenings {
     const s = region.settlements.find(x => x.id === settlement), entry = s && /\{deep\./.test(id)
       ? RegionUndertown.entry(region, s) : undefined;
     return id.replace(/\{s\}/g, settlement).replace(/\{deep\.(mouth|in)\}/g, (whole, k: 'mouth' | 'in') => entry?.[k] ?? whole);
-  }
-  // The place of a placed scenario a room is within (see OpeningManifest): an opening staged in an adventure the world
-  // has not placed cannot be begun there.
-  private static placed(within: { scenario: string; place: string; part?: string }, placements: Placement[],
-    id: string): string {
-    const bound = placements.find(p => p.scenario === within.scenario && p.rid === 'region')?.bindings[within.place];
-    if (!bound) { throw new Error(`The ${id} opening is staged in ${within.scenario}, which this world has not placed`); }
-    return within.part ? `${bound}_${within.part}` : bound;
   }
   private static town(text: string, town: string): string { return text.replace(/\{town\}/g, town); }
   // And the country's terrain, and the names of whoever its module brings in drawn from the town's people by the
@@ -125,7 +109,7 @@ export class StockOpenings {
   // way out of the last to where the origin begins; and its ids, for the module that is bound to them.
   static lines(o: Opened): string[] {
     const q = JSON.stringify;
-    return [...o.rooms.map(r => `  Place ${r.id} ${q(r.name)} is room within ${r.within ?? o.settlement} `
+    return [...o.rooms.map(r => `  Place ${r.id} ${q(r.name)} is room within ${o.settlement} `
       + `${r.under ? 'underground' : 'outdoors'}.`),
     ...o.rooms.filter(r => r.unlit).map(r => `  Initially Assert unlit(${r.id}).`),
     ...o.exit ? [`  Passage ${o.exit.id} ${q(o.exit.way)} is road between ${o.exit.from} and ${o.to} taking `
