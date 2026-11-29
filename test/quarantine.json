@@ -26,11 +26,6 @@
       "why": "not a flake: a seeded walk of the reference game whose fight came out otherwise once initiative was rolled once a fight (the combat study, 29 November), the measured rates of its fights unchanged; to be re-pinned by setting the incidental fight aside or answering its halt as a player would (OR-4292)",
       "lower": "OR-4292: each walk's incidental fight set aside (barrow-walked's own precedent) or its halt answered, the walk's subject asserted as before"
     },
-    "test/features/world/the-reference-loop.pin.test.ts": {
-      "since": "2026-11-29",
-      "why": "not a flake: the loop's second descent meets the newcomer gnolls at the back-stone, a fight Wenna and Thea lose 29% of the time (142 of 200 won on main, 143 with initiative rolled once a fight); main's dice won it, initiative's lose it (OR-4291)",
-      "lower": "OR-4291: the second descent's problem rebuilt by the second-expedition builder, and its fight survived by the loop's company at least nine times in ten over forty seeded fights, then the loop out of quarantine"
-    },
     "test/small/aim-successor.test.ts": {
       "since": "2026-11-27",
       "why": "\"what pulls after an aim > offers the asking that would tell of somewhere\" passes alone (5 of 5) and failed under the machine's load in three unrelated gates in a night (the rules gate twice, a docs-only commit; the combat builder's test:small twice), at 2.9 to 4.0 s: a walk that runs near its time bound when other suites share the machine",
