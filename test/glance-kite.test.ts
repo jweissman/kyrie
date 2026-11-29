@@ -85,7 +85,7 @@ describe('kite at a glance', () => {
     const first = Kite.g.words();
     const glance = await Kite.g.to('region__s2_green');
     expect(glance.arrival).toBe('return');
-    expect(glance.sight?.text).toBe('The road runs down between the houses of Brightbridge and straight into the Redwater, and comes out on the far bank dark with wet.');
+    expect(glance.sight?.text).toBe('The road runs down between the houses of Brightbridge straight into the Redwater, and out dark with wet on the far bank.');
     expect(glance.life).toBeUndefined();
     expect(Kite.g.words().glance).toBeLessThan(first.glance);
     expect(glance.acts.slice(0, 2).map(a => a.why)).toEqual(['named', 'kin']);

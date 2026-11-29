@@ -56,7 +56,7 @@ describe('somewhere high', () => {
     const s = await PlaySession.start(w.path, 'kite', w.source);
     await GeneratedWorld.travel(s, 's1_shrine');
     const { lines, situation } = await High.page(s, 'Climb the tower and look out over Newmeet');
-    expect(lines[0]).toStartWith('From the top of the tower Newmeet lies below you');
+    expect(lines[0]).toStartWith('From the top of the tower you see Newmeet');
     expect(lines.filter(l => /^To the /.test(l)).every(l => !/, far off|through the glass/.test(l))).toBe(true);
     expect(lines.at(-1)).toBe('The way down is the stair you came up.');
     expect(situation.some(p => /^To the /.test(p))).toBe(false);
