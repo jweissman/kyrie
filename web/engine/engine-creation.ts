@@ -8,6 +8,7 @@ import type { PageHints } from '../../src/creation/opening-pages';
 import { CreationReview, type Reviewed } from '../../src/creation/creation-review';
 import type { Held } from '../../src/presentation/press';
 import { CreationPortrait, type Portrait } from '../../src/creation/creation-portrait';
+import { CreationPages, type CreationEdge } from '../../src/creation/creation-pages';
 import type { Stage } from '../../src/presentation/stages';
 
 // Where making a life stands, as the engine holds it for any client: every step as it now is (its question, its
@@ -25,6 +26,8 @@ type At = CreationStepId | 'go';
 export interface CreationState {
   steps: CreationStep[]; member: Member; origin?: string; country: string; at: At; on: At; back?: At; life: string[];
   hints: PageHints; review: Reviewed[]; made: { press: Held; how: string };
+  // The ways out of setting out's own page, the review (CreationPages.edges, OR-2411): each step carries its own.
+  edges: CreationEdge[];
   // The life made so far, an instrument beside the making; its stages, a rail apart from the menu; and setting out's
   // second act, the steps to change among (CreationPortrait, OR-2256).
   portrait: Portrait; stages: Stage[]; change: typeof CreationPortrait.change;
@@ -48,16 +51,26 @@ export class EngineCreation {
     this.at = at;
     return setting;
   }
+  // The page of the step asked turned to (More…, a creation choice of its own: page), let go when the step changes.
+  private turned = { at: '', n: 0 };
   state(): CreationState {
-    const flow = this.made();
-    return { steps: flow.steps(), member: structuredClone(flow.member), ...flow.origin ? { origin: flow.origin } : {},
+    const flow = this.made(), turned = this.turned;
+    // Each step its page and its ways out, so that a client gone on to a step before the engine's answer draws that
+    // step's own (ReaderOpening.pressed), never the step it left.
+    const steps = flow.steps().map((s, i) => ({ ...s, page: CreationPages.of(s, s.id === turned.at ? turned.n : 0),
+      edges: CreationPages.edges(i > 0, true) }));
+    return { steps, edges: CreationPages.edges(steps.length > 0, false),
+      member: structuredClone(flow.member), ...flow.origin ? { origin: flow.origin } : {},
       country: this.at!.seed, at: flow.current(), on: flow.next(), life: flow.life(), hints: CreationFlow.hints,
       review: flow.review(), made: { press: CreationReview.made, how: CreationReview.hows.made },
       portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
       ...flow.beside(-1) ? { back: flow.beside(-1) } : {} };
   }
   choose(step: CreationChoice, value: string): CreationState {
-    this.made().choose(step, value);
+    const flow = this.made(), at = flow.current();
+    if (step === 'page') { this.turned = { at, n: this.turned.at === at ? this.turned.n + 1 : 1 }; return this.state(); }
+    flow.choose(step, value);
+    if (flow.current() !== this.turned.at) { this.turned = { at: '', n: 0 }; }
     return this.state();
   }
   // What setting out begins: the country, and the life made, as it stands and as the name page shows it: named (a

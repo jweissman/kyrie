@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { CreationStep } from '../../../src/creation/creation-flow';
+import type { StepPage } from '../../../src/creation/creation-pages';
 import { Typography } from '../../../src/presentation/typography';
 import { PressGuard } from '../press-guard';
 import { ComposedRow } from './composed-row';
@@ -28,11 +29,10 @@ import { Presses, type Press } from '../../../src/presentation/press';
 // Back (Escape, or the corner) returns to a step with its choice still marked. Last, setting out, at a press as every
 // row of it is (OR-169: no long presses; it had been the one act held).
 export class ComposedCreation {
-  static readonly folded = 4;
   static View({ app }: { app: ReaderApp }) {
     // The step the engine asks now, and the one before it (CreationState: the flow keeps where the making stands).
-    const s = app.state, [more, turn] = useState(0), at = s.creation?.at ?? 'go', back = s.creation?.back;
-    useEffect(() => { PressGuard.changed(); turn(0); }, [at]);
+    const s = app.state, at = s.creation?.at ?? 'go';
+    useEffect(() => { PressGuard.changed(); }, [at]);
     useEffect(() => ComposedCreation.escape(() => {
       if (!app.state.creation?.back) { return false; }
       app.opening.move('back');
@@ -49,16 +49,16 @@ export class ComposedCreation {
       // as loose links beside the menu), each named on asking; but setting out is said in its words, as the first
       // choice of a new game says it (the owner, 19 November: "the existing 'set out now' is just an explore icon with
       // no explanation", OR-120): the scene's Go glyph had stood for it.
+      // Each the engine's way out where the making stands (CreationState.edges, OR-2411), sent by its act.
       rail: <nav className="creation-edge" aria-label="The choice of a life">
-        {back ? <ComposedCreation.Mark id="back" action="back" label="Back" go={() => app.opening.move('back')} />
-          : <ComposedCreation.Mark id="another" action="another" label="Another country" go={app.opening.another} />}
-        {step && <ComposedCreation.Mark id="" action="start" label="Set out now" words go={app.opening.begin} />}
+        {(step?.edges ?? s.creation?.edges ?? []).map(e => <ComposedCreation.Mark key={e.id} id={e.glyph ?? ''}
+          action={e.act === 'set-out' ? 'start' : e.act} label={e.label} {...e.glyph ? {} : { words: true }}
+          go={app.opening.edge.bind(app.opening, e.act)} />)}
       </nav>,
       over: <Signature.View app={app} likeness={!step || step.write !== undefined} passed={step ? ids.slice(0, i) : ids} /> };
     // One page from the first step to setting out, never keyed by its step: a step's change is the same page with its
     // words changed, its root the node it was (FM-01: the page had been made again at every choice, and faded up).
-    return <ComposedCreation.Step app={app} step={step} more={more} unfold={() => turn(m => m + 1)} onward={next}
-      frame={frame} />;
+    return <ComposedCreation.Step app={app} step={step} onward={next} frame={frame} />;
   }
   // words: the mark is its words, not a glyph.
   static Mark({ id, action, label, words, go }: { id: string; action: string; label: string; words?: boolean;
@@ -84,8 +84,8 @@ export class ComposedCreation {
   // A step whose choice is consequential (CreationStep.press, OR-1975) is read at a press and taken at a hold: a press
   // on a row opens what it is (the people's page in the book, the sign drawn up in the sky, the entry beside the
   // question, or under the rows on a phone), and the row that takes it stands at that entry's foot (TakeRow).
-  static Step({ app, step, more, unfold, onward, frame }: { app: ReaderApp; step?: CreationStep; more: number;
-    unfold: () => void; onward: () => void; frame: Frame }) {
+  static Step({ app, step, onward, frame }: { app: ReaderApp; step?: CreationStep; onward: () => void;
+    frame: Frame }) {
     // What is lit first: the choice already made where it is among those offered, else the first (M22's review: a mage's
     // "before" step had lit nothing and described Brawn, the warrior's default, which a mage is not offered).
     const offer = step ? ComposedOptions.of(step) : ComposedCreation.none;
@@ -145,7 +145,7 @@ export class ComposedCreation {
           ? <CreationCards.Beside step={step} offer={offer} lit={lit} book={book} look={look} choose={choose} />
           : !under && !narrow && entry}</>}
       narrative={<p className="consider" aria-live="polite">{Typography.curl(offer.say(lit))}</p>}
-      menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} more={more} unfold={unfold} chosen={step.chosen} lit={lit}
+      menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit}
         {...step.many ? { picked: step.picked ?? [], learn: step.cards.at(-1)?.id } : {}}
         consider={row} choose={choose} read={read} press={step.press} list={step.present === 'list' || (sky && !!step.all)}
         after={<><ComposedCreation.Own app={app} step={step} onward={onward} />{under && entry}
@@ -230,23 +230,17 @@ export class ComposedCreation {
   static readonly idle = 3000;
   // picked: at a step of many, those taken: each a press that takes or lets go, its last card (learn) going on.
   // press: how the step's rows are taken (CreationStep.press), read: what a press does where a hold takes them.
-  static Options({ offer, more, unfold, chosen, lit, consider, choose, read, press, after, list, committed, picked,
-    learn }: { committed?: string; offer: Offer; more: number; unfold: () => void; chosen?: string; lit: string;
+  static Options({ offer, page, turn, chosen, lit, consider, choose, read, press, after, list, committed, picked,
+    learn }: { committed?: string; offer: Offer; page?: StepPage; turn: () => void; chosen?: string; lit: string;
     consider: (id: string) => void; choose: (id: string) => void; read?: (id: string) => void; press?: Press;
     after?: ReactNode; list?: boolean; picked?: string[]; learn?: string }) {
-    // Folded, More… is the fourth row (the owner, 17 November: never more than four in view).
-    const all = offer.options, per = !offer.all && all.length > ComposedCreation.folded ? ComposedCreation.folded - 1
-      : ComposedCreation.folded;
-    // Never more than four at once, cards or rows (the owner, 15 and 16 November: four in the foreground, the rest a page
-    // on, never unfolded): a row turns the page, and the pages go round.
-    // Opened on the page that holds what is lit (the choice already made, carried from another life), so that what is
-    // told above the rows is of a row in view (M22's third review, OR-25/50: a mage's page had told of Arms, on a page
-    // not shown, with no row lit).
-    const at = all.findIndex(o => o.id === chosen), from = at >= per ? Math.floor(at / per) : 0;
-    const pages = Math.ceil(all.length / per), folds = !offer.all && all.length > per, page = (more + from) % Math.max(1, pages);
-    const shown = !folds ? all : all.slice(page * per, page * per + per);
-    const rest = !folds ? [] : [<ComposedRow.View key="more" option={{ id: 'more', name: 'More…',
-      aside: `${page + 1} of ${pages}` }} onConsider={() => undefined} onChoose={unfold} />];
+    // Never more than four at once, cards or rows (the owner, 15 and 16 November): the engine's page of them
+    // (CreationPages, OR-2411: three and More… where there are more, the page that holds the choice first, More… the
+    // engine's turn), unless the step's instrument shows them all at once (the sky's twelve).
+    const all = offer.options, more = !offer.all && page?.more, ids = new Set(page?.shown ?? []);
+    const shown = !more ? all : all.filter(o => ids.has(o.id));
+    const rest = !more ? [] : [<ComposedRow.View key="more" option={{ id: 'more', name: more.label,
+      aside: more.aside }} onConsider={() => undefined} onChoose={turn} />];
     const Drawn = offer.figures ? FigureCard.View : ComposedRow.View;
     const rows = shown.map((o, k) => <Drawn key={o.id} option={o} n={k < 9 ? k + 1 : undefined}
       chosen={chosen === o.id || !!picked?.includes(o.id)} lit={lit === o.id} taken={committed === o.id}

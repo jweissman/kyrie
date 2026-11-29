@@ -1,3 +1,4 @@
+import type { CreationEdge, StepPage } from './creation-pages';
 import { Rolls } from '../rules/rolls';
 import { CreationDefaults } from './creation-defaults';
 import { BackgroundCatalog } from '../rules/background-catalog';
@@ -58,7 +59,7 @@ export type CreationStepId = 'you' | 'sign' | 'calling' | 'specialty' | 'before'
 // asks it (OB-16).
 // to: straight to a step by its id, as the review before setting out goes back to one (OR-1975).
 export type CreationChoice = CreationStepId | 'trade' | 'weapon' | 'place' | 'reroll' | 'spells' | 'drawn' | 'back'
-  | 'onward' | 'roll' | 'origin' | 'to';
+  | 'onward' | 'roll' | 'origin' | 'to' | 'page';
 // One step of making the protagonist: its question, its cards, which is chosen, and for the name the names drawn.
 // cards: every card, the four the step leads with first (the owner, 14 November: four promoted on every surface, the
 // rest reachable); a client shows the first four and offers the rest, numbered as they stand, unless all (every card
@@ -88,6 +89,11 @@ export interface CreationStep {
   // review: the steps had looked alike, and nothing said how far through the player was): a hint every client draws
   // quietly (the page over its question, the terminal on the line before it).
   place?: { at: number; of: number };
+  // Its cards a page at a time, as the engine holds the page turned to (CreationPages, OR-2411); set by the engine's
+  // making (EngineCreation.state) on every step.
+  page?: StepPage;
+  // Its ways out (CreationPages.edges, OR-2411): Back, or Another country at the first, and Set out now.
+  edges?: CreationEdge[];
   // What the step's page is drawn with (PageHints): the making's curtain behind it (CreationFlow.hints), and the stars
   // it is read through where it asks the sky. Given every step by steps().
   hints?: PageHints;
