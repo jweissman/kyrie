@@ -18,6 +18,7 @@ import { SpeechOwed } from '../presentation/speech-owed';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
 import type { SheetNode } from './sheet-tree';
+import type { MenuMarks } from './menu-tree';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
@@ -28,7 +29,12 @@ import type { SheetNode } from './sheet-tree';
 // inside, a client choosing only which are open.
 // armed: the grave act chosen once (OR-2802), by its command and what it says, which asks again before it is done: the
 // session's (Focus.armed), every client reading it here (Grave.press, Armed).
-export interface Question { focus: Focus; talk?: TalkAsked; place?: PlaceAsked; fight?: SheetNode; armed?: Armed }
+// marks: the leaves each of the scene's marks is the fold of (the place's own, the map's, each row's, each lens's: the
+// resting scene's, whatever the focus), where the frame's menu is had (MenuTree.marks): every client draws its marks
+// from these (OR-2803), never from the frame's menu.
+export interface Question {
+  focus: Focus; talk?: TalkAsked; place?: PlaceAsked; fight?: SheetNode; armed?: Armed; marks?: MenuMarks;
+}
 export interface Armed { command: string; said: string }
 // A conversation's question: whom, what has passed (its lines), and what can be said now, in the order it is drawn
 // (an answer owed, a page of what can be said with Trade among it, taking leave; or, trading, what they buy of the

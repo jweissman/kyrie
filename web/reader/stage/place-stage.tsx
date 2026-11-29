@@ -199,7 +199,7 @@ export class PlaceStage {
   // act that bears it), never the opener's (AT-07 §5 step 3: Act.List had drawn them with no indicator at all, so an
   // opener lit worth a look or blue opened onto plain rows). What it opens in turn, beneath it.
   static Within({ choice: k, draw }: { choice: Choice; draw: Draw }) {
-    const indicator = Fold.mark(draw.app.state.frame?.menu.marks.within[k.id] ?? [], Guidance.shown(draw.app));
+    const indicator = Fold.mark(draw.app.state.frame?.question?.marks?.within[k.id] ?? [], Guidance.shown(draw.app));
     return <><ChoiceRow.Act choice={k} draw={draw} {...ChoiceRow.mark(indicator)}
       label={Typography.curl(k.alone || Words.shown(k.label))} {...k.note ? { aside: Typography.curl(k.note) } : {}} />
       {k.children && draw.open.has(k.id) && <Act.List choices={k.children} draw={draw} className="column" />}</>;
