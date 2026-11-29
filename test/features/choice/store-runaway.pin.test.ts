@@ -54,6 +54,9 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     s = await Store.walk(r, s, /^To the market/, /^To the shrine/,
       /^(Ask the girl|Talk to the girl — ask) what she saw down below/);
     expect(j.holds('knows', 'party', 'region__s1_u_letters')).toBe(true);
+    s = await Store.walk(r, s, /^(Ask the girl|Talk to the girl — ask) what the mill called her/);
+    expect(j.holds('knows', 'party', 'region__s1_u_runaway_mill')).toBe(true);
+    expect(j.campaign.readout.creatures[0]?.state.inventory?.some(i => i.definition === 'mill_chit')).toBe(true);
     s = await Store.walk(r, s, /^Take your leave/, /^Ask Carmine about the girl from the corn-store/);
     expect(said(s)).toMatch(/She has asked twice whether you will come back/);
     let h = await Store.walk(handed.r, handed.r.said() as Said, /^Take the girl up to Falkor/,

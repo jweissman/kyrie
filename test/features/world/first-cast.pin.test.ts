@@ -14,9 +14,11 @@ describe('the first town\'s green, by the life begun', () => {
     await drove.play('>s1_green', 'Ask the drover.s lad where his drove went');
     expect(drove.latest).toContain('Sold at the march, and me with nothing to drive');
     expect(drove.holds('willing', 'region__s1_u_hand', 'party')).toBe(true);
+    expect(drove.holds('knows', 'party', 'region__s1_u_hand_horizon')).toBe(true);
     const debt = await start('a1', 'debt');
     await debt.play('>s1_green', 'Ask the bailiff.s man what he is waiting for');
     expect(debt.latest.replace(/[‘’]/g, "'")).toContain('Same as you\'re waiting to pay');
     expect(debt.holds('willing', 'region__s1_u_hand', 'party')).toBe(true);
+    expect(debt.holds('knows', 'party', 'region__s1_u_hand_horizon')).toBe(true);
   }, 300000);
 });

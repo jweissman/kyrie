@@ -47,6 +47,8 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(all(s).some(l => /ratsbane|Sleep over the rats|firebomb/.test(l))).toBe(false);
     s = await Store.walk(r, s, /^Wait until dark/, /^Wait in the dark of the cellar/);
     expect(said(s)).toMatch(/holding the lantern up, is the apprentice of Caw/);
+    // The escape route leaves a material answer as well as prose: a factor's tally and a named office beyond town.
+    s = await Store.walk(r, s, /^Collect a factor.s brass tally/);
     // Two words, two houses: kept, the lad stays and tells of the drain; marched up, he is turned out.
     const marched = Store.fork(j);
     j.roll('pass');
@@ -54,7 +56,9 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(j.holds('region__s1_u_apprentice_kept', job)).toBe(true);
     s = await Store.walk(r, s, /^Up to the old corn-store/, /chandlery/, /^Tell Caw the grain will stop going/);
     expect(said(s)).toMatch(/Six, for a thing I.m not to know/);
-    s = await Store.walk(r, s, /^The apprentice: the old drain/);
+    s = await Store.walk(r, s, /^To the market/, /^Into the Lucky Pixie/, /Show .*factor.s brass tally/);
+    expect(j.holds('knows', 'party', 'region__s1_u_apprentice_factor')).toBe(true);
+    s = await Store.walk(r, s, /^Take your leave/, /chandlery/, /^The apprentice: the old drain/);
     expect(j.holds('knows', 'party', 'region__s1_u_drain_warm')).toBe(true);
     let m = await Store.walk(marched.r, marched.r.said() as Said, /^Take the apprentice up to Caw/);
     // The bounty is asked by its short title, or, too long for one, by Caw's plain talk, which asks it whole (OR-802).
