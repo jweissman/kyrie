@@ -15,11 +15,14 @@ export class FigureCard {
     const own = ComposedRow.useOwn(option, told);
     return <button type="button" className={`figure-card${told.chosen || told.taken ? ' chosen' : ''}`}
       data-control="figure" data-option={option.id} {...n !== undefined ? { 'data-n': n } : {}} {...own}>
-      {option.figure && <span className="figure-stand"><Figures.View figure={option.figure}
-        size={told.lit || told.taken ? 'whole' : 'icon'} className="figure" /></span>}
+      <span className="figure-stand">{option.figure ? <Figures.View figure={option.figure}
+        size={told.lit || told.taken ? 'whole' : 'icon'} className="figure" />
+        : <span className="figure figure-blank" aria-hidden="true" />}</span>
       <span className="figure-name">{Typography.curl(option.name)}</span>
     </button>;
   }
+  // A choice with no figure among those with one (None of them, beside the black cards) stands in a blank card's frame
+  // of the same size, not as bare words beside the faces (an external review of 29 November).
   // The short line of the one come forward (its aside: what the calling is in play), under the row.
   static Said({ option }: { option?: Option }) {
     return <p className="figure-said" data-figure-said={option?.id ?? ''} aria-live="polite">

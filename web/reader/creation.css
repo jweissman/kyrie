@@ -428,7 +428,7 @@
    it; the entry's facts on one line, the month and the gifts, its name left to the row that takes it, which says it;
    so that every row, the row that takes and the note on how stand above the rail's marks
    (test/sign-fold-browser, at 1366×650, 1536×730 and 1280×800). */
-@media (min-width: 761px) and (orientation: landscape) {
+@media (min-width: 761px) {
   .composed[data-page="sign"] .composed-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   :root .composed[data-page="sign"] .composed-list .choice-row.choice-row > .row-aside { display: none; }
   .composed[data-page="sign"] .composed-rows { min-height: 0; }
@@ -476,7 +476,10 @@
 .figure-card .figure-stand { display: flex; align-items: flex-end; justify-content: center; width: 64px; height: 72px; }
 .figure-card .figure.figure-icon { margin-bottom: 8px; }
 .figure-card .figure-name { white-space: nowrap; }
-/* A card's face (the black cards, 128 by 200: the arcana) drawn at its own shape, tall enough to be seen. */
+/* A card's face (the black cards, 128 by 200: the arcana) drawn at its own shape, tall enough to be seen; a choice with
+   none (None of them) a blank card's frame of that size, in the figure's own ink. */
+.figure-card .figure-blank { display: block; box-sizing: border-box; width: 48px; height: 75px;
+  border: 1px solid currentColor; border-radius: 3px; opacity: .7; }
 .figure-card .figure.tall { width: 48px; height: 75px; transform: none; }
 .figure-card:is([data-considered], :focus-visible, [data-taken]) { color: #fff; }
 .figure-card[data-press="hold"]::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 4px; height: 1px;
@@ -492,6 +495,8 @@
   .composed .composed-figures { grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 4px 2px; }
   .figure-card .figure-stand { width: 54px; }
   .figure-card { font-size: 10.5px; letter-spacing: .1em; }
+  /* A card's name of three words (The Masked Heart) set on two lines in its cell, never over its neighbour's. */
+  .figure-card .figure-name { white-space: normal; line-height: 1.25; max-width: 100%; }
 }
 .composed-rows[data-committed] .figure-card:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
 /* Setting out held long (SetOut, OR-2228), and the life made: the row's fill whole and held, the name over the page
@@ -580,3 +585,13 @@
 /* The six as one line (CreationCards.Six), never a block of their own. */
 .book-six { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 8px; font: 400 14px/1.4 var(--do); }
 .book-six .six-name { font-weight: 600; letter-spacing: .04em; }
+/* An upright tablet (an external review of 29 November, at 820×1180): the question may run to two lines (the card's),
+   so the column stands under them, the lists a little lower on the tall page, never under the question; the sign's sky
+   a window of its own under the question, and the sign's sentence, the twelve and its entry under the sky, never over
+   its lines and names. */
+@media (orientation: portrait) and (min-width: 761px) {
+  .composed:not([data-page="calling"]) .composed-col { top: calc(max(72px, 9vh) + 130px); }
+  .composed .sky-window { position: absolute; left: var(--safe-l); right: var(--safe-r); top: calc(max(72px, 9vh) + 64px);
+    height: clamp(160px, 20vh, 240px); margin: 0; }
+  .composed[data-page="sign"] .composed-col { top: calc(max(72px, 9vh) + 84px + clamp(160px, 20vh, 240px)); }
+}

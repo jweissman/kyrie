@@ -42,6 +42,8 @@ export class CreationSpells {
       : mine.length < way.first.count ? [...mine, value] : mine;
     m.spells = [...now, ...(m.spells ?? way.picks ?? []).filter(id => !ids.has(id))];
   }
+  static readonly full = 'Hand full: let one go';
+  static readonly set = 'ready';
   // Whether the hand may be learned: full, and one of the way's own among it.
   static ready(m: Member, way: Way): boolean {
     const mine = CreationSpells.mine(m, way);
@@ -56,7 +58,9 @@ export class CreationSpells {
     const taken = mine.includes(s.id), full = mine.length >= way.first!.count, school = way.first!.school;
     const emblem = SpellSchools.emblem(s.id);
     return { id: s.id, name: s.name, say: `${Words.upper(s.line)}.`, ...emblem ? { emblem } : {},
-      ...taken ? { aside: 'learned' } : full ? { shut: 'Hand full' } : {},
+      // Shut while the hand is full, saying how to free it (an external review of 29 November: what a press on a full
+      // hand's spell does had not been said; it does nothing until one is let go).
+      ...taken ? { aside: 'learned' } : full ? { shut: CreationSpells.full } : {},
       entry: { facts: [['Level', 'First'], ...way.of && school.includes(s.id) ? [['Of', Words.upper(way.of)] as [string, string]]
         : []], rules: [`${Words.upper(s.does)}.`, ...s.rules] } };
   }
@@ -65,8 +69,9 @@ export class CreationSpells {
     const count = way.first!.count, short = count - mine.length, noun = calling.id === 'cleric' ? 'prayer' : 'spell';
     const shut = short > 0 ? `${Words.upper(Words.many(short, noun))} more to choose`
       : !mine.some(id => way.first!.school.includes(id)) ? `One must be of ${way.of || 'your way'}` : undefined;
+    // Ready, said so (the same review: at three of three the row had looked as it did at none).
     return { id: CreationSpells.done, name: `Learn ${count === 3 ? 'these three' : `these ${count}`}`,
-      say: 'What you set out knowing.', ...shut ? { shut } : {},
+      say: 'What you set out knowing.', ...shut ? { shut } : { aside: CreationSpells.set },
       entry: { facts: [], rules: [], ...CreationSpells.shown(way, calling.name.toLowerCase(), m) } };
   }
   // The spells a way sets out knowing, as the reference beside its card shows them (OWN-15's strip, restored: OR-92):

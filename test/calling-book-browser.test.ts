@@ -51,7 +51,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the calling\'s open book and the si
     return { page, errors };
   };
 
-  for (const [width, height] of [[1366, 650], [1536, 730], [1280, 800]] as const) {
+  for (const [width, height] of [[1366, 650], [1536, 730], [1280, 800], [820, 1180]] as const) {
     it(`sets the sign's rows, the row that takes, how and Set out now in the window at ${width}×${height}`, async () => {
       const { page, errors } = await open(width, height);
       await onTo(page, 'sign');
@@ -66,8 +66,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the calling\'s open book and the si
       for (const r of rows) {
         expect([r.bottom <= Math.min(height, rail.top) + 0.5, apart(r, setOut)]).toEqual([true, true]);
       }
+      // All twelve, where the sky stands behind the page (a wide screen); on an upright one the sky is a window of its
+      // own over the twelve, its sentence under it, never over its lines.
       const all = await box(page, '.sky-out'), name = await box(page, '.obs-sign.lit .obs-name');
-      expect(!!all && !!name && apart(all, name) && all.bottom <= height).toBe(true);
+      if (width > height) { expect(!!all && !!name && apart(all, name) && all.bottom <= height).toBe(true); } else {
+        const sky = (await box(page, '.sky-window'))!, said = (await box(page, '.composed .consider'))!;
+        expect([apart(sky, said), sky.top >= ((await box(page, '.composed .ask'))!.bottom - 0.5)]).toEqual([true, true]);
+      }
       // The keys: Enter reads the row it is on; Enter again takes it.
       await page.locator('.composed-rows [data-option] >> nth=2').focus();
       await page.keyboard.press('Enter');
