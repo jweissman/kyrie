@@ -145,8 +145,8 @@ export class Wayfinder {
     return who.map(name => `${name}: ${Words.listed(at.filter(s => s.who === name).map(s => s.need.toLowerCase()))}`);
   }
   static town(screen: Screen): string | undefined { return PlaceWays.town(screen); }
-  // Every way from here, as the frame holds them (PlaceWays: the engine's, joined by no client).
-  static ways(app: ReaderApp): Way[] { return app.state.frame?.menu?.ways ?? []; }
+  // Every way from here, as the question holds them (PlaceWays: the engine's, joined by no client).
+  static ways(app: ReaderApp): Way[] { return app.state.frame?.question?.ways ?? []; }
   // Where a way goes: its exit's place, or the place a walk about the town goes to.
   static to(w: Pick<Way, 'to'>): string { return w.to; }
   // Whether the company has been where a way goes, as the map of what it knows has it; unknown, not said.

@@ -8,11 +8,13 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 import { PlaceMark } from '../../web/reader/stage/place-mark';
 import { AtHand } from '../../web/reader/stage/at-hand';
 import { GlanceStage } from '../../web/reader/stage/glance';
+import { Wayfinder } from '../../web/reader/stage/wayfinder';
 import { ChoiceRow } from '../../web/reader/stage/choice-row';
 
 // One Question on the frame (OR-2803): what a client reads of the resting scene is the question's, the frame's menu
 // (Frame.menu) to be retired once nothing reads it. Each slice moves one kind of it into the question: first the
-// scene's marks (Question.marks: the place's own, the map's, each row's, each lens's), the same whatever the focus.
+// scene's marks (Question.marks: the place's own, the map's, each row's, each lens's), the same whatever the focus;
+// then every way from here (Question.ways, PlaceWays).
 // Setting-independent: a lane with a tablet to read, a way on and someone to talk to, on the kernel.
 const lane = `
   Place lane "the lane" is room at 0, 0 outdoors.
@@ -46,6 +48,15 @@ describe('one question on the frame', () => {
     const talking = asked(t);
     expect(talking.question.focus.kind).toBe('talk');
     expect(talking.question.marks).toEqual(at.question.marks!);
+  });
+  it('carries every way from here whatever the focus, the menu\'s own, and the page\'s Go… reads them there', async () => {
+    const t = await Tiny.start(lane, { horizon: ['probing'] });
+    const at = asked(t);
+    expect(at.question.ways).toBe(at.framed.menu.ways);
+    expect(at.question.ways!.map(w => w.to)).toEqual([t.screen.exits[0]!.destination.id]);
+    expect(Wayfinder.ways(app({ ...at.framed, question: at.question } as Frame))).toBe(at.question.ways!);
+    await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
+    expect(asked(t).question.ways).toEqual(at.question.ways!);
   });
   it('is what the painted page draws the scene\'s marks from, with no menu on the frame', async () => {
     const t = await Tiny.start(lane, { horizon: ['probing'] });

@@ -43,6 +43,9 @@ export class ClientDecisions {
     // frame's menu (Frame.menu), not the question (Question.marks), which is to be the one thing on the frame.
     marks: { why: 'the scene\'s marks read from the frame\'s menu, not the question (Question.marks, OR-2803)',
       at: /\bmenu\??!?\.marks\b/g },
+    // Its second: every way from here (PlaceWays) read from the frame's menu, not the question (Question.ways).
+    ways: { why: 'the ways from here read from the frame\'s menu, not the question (Question.ways, OR-2803)',
+      at: /\bmenu\??!?\.ways\b/g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};
