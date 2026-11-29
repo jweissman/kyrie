@@ -528,6 +528,9 @@ Feature: Architecture and layers
       (data/generation/scenes/antique-books.kyrt, mathematical-traces.kyrt, sights.kyrt; town/woods.kyrt's stair and
       wild/roads.kyrt's places, named, ways and form; their words still made in code; 36 countries' text and every
       file seven assembled worlds write byte for byte the same; each declaration made as a value the field its own Kyr
-      parses to; text and values the same module and game on a1, kite, s0), 59 → 37 in 21 files. Left, the largest:
-      features.ts 4, region-borders.ts 4, region-fellows.ts 4, community-writer.ts 3
+      parses to; text and values the same module and game on a1, kite, s0), 59 → 37 in 21 files. 29 Nov,
+      lang-27-1129: a thing to look at closely 4, whoever goes along with a company 4 and a road's edge 2
+      (data/generation/scenes/features.kyrt, fellows.kyrt, borders.kyrt; the same proofs), 37 → 27 in 19 files. Left,
+      the largest: community-writer.ts 3, then twos (frontier.ts, memorial.ts, region-borders.ts, region-weather.ts,
+      region-zones.ts, settlement-writer.ts)
     When: M22-beta, Instruments
