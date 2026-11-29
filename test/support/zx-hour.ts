@@ -3,11 +3,11 @@ import type { Page } from 'playwright-core';
 import { ZxWalk, type ZxWalkRow } from './zx-walk';
 
 // The Spectrum's first hour, walked as a player meets it (test/spectrum-hour-browser, scripts/spectrum-sheets): the
-// title and Options, a life made step by step in the reference country s0, the opening, the first scene, a talk, a trade (a ware bought, a thing
-// sold), the character's page, the way to the barrow's stair and down it to the first fight, fought through. Every
-// page come to is read as it stands (looked), for the census: which template drew it, whether the painted page stood
-// in for it, whether it was blank (no words, no rows, nothing under way), where the diamond stood, and whether
-// anything ran past the screen's side.
+// title and Options, a life made step by step in the reference country s0, the opening, the first scene, a talk, a
+// trade (a ware bought, a thing sold), the character's page, the way to the barrow's stair and down it to the first
+// fight, fought through. Every page come to is read as it stands (looked), for the census: which template drew it,
+// whether the painted page stood in for it, whether it was blank (no words, no rows, nothing under way), where the
+// diamond stood, and whether anything ran past the screen's side.
 export interface ZxPage {
   at: string; template: string | null; where: string; fallback: boolean; blank: boolean; diamond: boolean;
   overflow: string[];

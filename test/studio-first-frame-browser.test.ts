@@ -50,7 +50,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the first frame before the studio\'
         await page.route('**/*.css', async route => { await new Promise(r => setTimeout(r, slow)); await route.continue(); });
       }
       await page.addInitScript(`(${probe.toString()})()`);
-      await page.goto(`http://localhost:${server.port}/mono.html?ident`);
+      await page.goto(`http://localhost:${server.port}/mono.html?ident&render=painted`);
       await page.waitForFunction(() => !!(window as unknown as { __first?: First }).__first, null, { timeout: 30000 });
       const first = await page.evaluate(() => (window as unknown as { __first: First }).__first);
       console.log(`  first frame: ${JSON.stringify(first)}`);

@@ -64,7 +64,7 @@ class Passage {
   // the opening), Continue pressed, and the first scene as it came up.
   static async continued(page: Page): Promise<void> {
     await page.waitForTimeout(3000);
-    await page.goto(`${page.url().split('?')[0]!}?opening`);
+    await page.goto(`${page.url().split('?')[0]!}?opening&render=painted`);
     await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
     await Passage.record(page);
     await page.click('[data-action="continue"]');

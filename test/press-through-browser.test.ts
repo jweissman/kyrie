@@ -43,7 +43,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a held press, lifted on the next pa
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await context.newPage(), errors: string[] = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(`file://${join(site, 'mono.html')}?world=a1&opening`);
+    await page.goto(`file://${join(site, 'mono.html')}?world=a1&opening&render=painted`);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="prologue"]', { timeout: 120000 });

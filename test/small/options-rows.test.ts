@@ -12,7 +12,8 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // Rendering, painted or the Spectrum's dress, is the third setting (OR-2222).
 // The encyclopedia only once the game in play has earned it, by a library stood in (compactification, OR-1243).
 describe('the options page', () => {
-  const app = { state: { options: { size: 'usual', rolls: 'shown' } }, props: { query: new URLSearchParams() } } as
+  // The painted page's Options (the Spectrum is the default since 29 November, OR-2559).
+  const app = { state: { options: { size: 'usual', rolls: 'shown', render: 'painted' } }, props: { query: new URLSearchParams() } } as
     unknown as ReaderApp;
   const html = renderToStaticMarkup(createElement(OptionsPage.View, { app }));
   it('is five rows, each with its own emblem, and no handbooks', () => {

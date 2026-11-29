@@ -143,7 +143,9 @@ export class PageRunner {
     page.setDefaultTimeout(8000);
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${url}${query}`);
+    // The painted page, which this runner reads (the Spectrum is the default since 29 November: OR-2559).
+    const painted = /[?&]render=/.test(query) ? query : `${query || '?'}${query.length > 1 ? '&' : ''}render=painted`;
+    await page.goto(`${url}${painted}`);
     // A new visit opens on the title: New Game first, as a player begins (the title's own first row, OR-1683); then a
     // new life at once, the stock opening, or, asked (--creation, --origin), a life made through creation's rows.
     // A life made in a country the address names waits for that country's creation page: New Game pressed on the

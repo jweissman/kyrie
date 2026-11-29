@@ -26,7 +26,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         await page.waitForSelector('.title-menu .way-in', { timeout: 120000 });
         expect(await ways(page)).toEqual(['begin', ...apart]);
         const base = page.url().split('?')[0]!;
-        await page.goto(`${base}?world=a1`);
+        await page.goto(`${base}?world=a1&render=painted`);
         await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
         await page.click('[data-action="start"]');
         await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
@@ -51,7 +51,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
           const about = JSON.parse(localStorage.getItem('kyrie.mono.v1.summary')!) as { stateSlot: string };
           localStorage.setItem(`kyrie.mono.v1.${about.stateSlot}`, '{"version":2,"world":"gone"}');
         });
-        await page.goto(base);
+        await page.goto(`${base}?render=painted`);
         await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
         await page.click('[data-action="continue"]');
         await page.waitForSelector('[data-id="refused"]', { timeout: 60000 });
