@@ -39,6 +39,18 @@
   }
 --- sealtold
   Observe {cut}_told at {a} when state({cut}, read) and not knows(party, {taught}) "{told}" teaches {taught}.
+// The seal's door {door} broken ({wall}, src/world/deep/deep-loosed.ts): `loosed` those who kept its far side
+// ({band}, in {from}) come up through it to its upper side {to} at the first dawn the company is off that level
+// ({level}); `spread` each dawn after, a room further up the level toward its way in ({i}: from {from} to {to});
+// `loosedseen` they are met at its upper side ({!scene}); `loosedsign` and are known of at the level's way in {entry}.
+--- loosed
+  Rule {door}_loosed when state({wall}, broken) and at({band}, {from}) and able({band}) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Retract at({band}, {from}). Assert at({band}, {to}). Set deepMoved({band}) to day(clock). }
+--- spread
+  Rule {door}_spread{i} when state({wall}, broken) and at({band}, {from}) and able({band}) and deepMoved({band}) < day(clock) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Retract at({band}, {from}). Assert at({band}, {to}). Set deepMoved({band}) to day(clock). }
+--- loosedseen
+  Observe {door}_loosed at {to} when at({band}, {to}) and able({band}) {!scene}.
+--- loosedsign
+  Observe {door}_sign at {entry} as sign when at({band}, ?p) and deepLevelOf(?p, {level}) and able({band}) {!sign}.
 --- drowned
   // A drowned level: every way on it but the one into it is under water until the water is down; it goes down only
   // while the water above is turned onto the wheel and the wheel's chain draws it, a watch at a time.
