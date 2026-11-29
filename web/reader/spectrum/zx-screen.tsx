@@ -97,9 +97,18 @@ export class ZxScreen {
       {parts.field
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
         : <ZxScreen.Box grid={grid} pictured={!!parts.picture}>{text}{menu}</ZxScreen.Box>}
-      <p className="zx-console" data-region="console">{useContext(ZxConsole.Line)}</p>
+      <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
+        <ZxScreen.Game phone={grid.phone} /></p>
       <ZxScreen.Diamond parts={parts} say={say} />
     </div>;
+  }
+  // The way out of play (OR-4480), in the console line's right, quiet in its ink: the key that opens it said at a desk.
+  private static Game({ phone }: { phone: boolean }) {
+    const mark = useContext(ZxConsole.Game);
+    if (!mark) { return null; }
+    return <button type="button" className="zx-game" data-control="game-mark" data-action="game"
+      {...mark.said ? { 'aria-label': mark.said } : {}} onClick={mark.go}>
+      {phone ? mark.label.toUpperCase() : `ESC ${mark.label.toUpperCase()}`}</button>;
   }
   // The words: the title, the lines, the gauges and what the template lays out, and what is under way.
   private static Words({ parts, grid }: { parts: ZxParts; grid: ZxGrid }) {

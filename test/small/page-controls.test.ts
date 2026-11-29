@@ -7,7 +7,7 @@ import { Glob } from 'bun';
 // should be strictly forbidden"). A "Back out to the map" of the page's own stood beside the engine's "Open the world
 // map". Every <button the page still writes is named here by its kind (its data-control, else its data-action), file
 // by file, with why it is allowed: a new kind of button fails, and so does one burnt and left listed (OR-94).
-type Why = 'row' | 'lens' | 'map' | 'book' | 'before play' | 'notice' | 'unreached' | 'developer';
+type Why = 'row' | 'lens' | 'map' | 'book' | 'before play' | 'notice' | 'unreached' | 'developer' | 'way out';
 const why: Record<Why, string> = {
   row: 'the one row: an engine choice (Act.View) or a row of the menu (ChoiceRow.Button), its kinds pinned below',
   lens: 'a lens\'s instrument: its mark on the rail, a tile of its strip, a likeness of who is here',
@@ -17,6 +17,7 @@ const why: Record<Why, string> = {
   'before play': 'the title, the choice of a campaign and of a company, creation\'s rail: no engine of play yet',
   notice: 'an error said, put away',
   developer: 'the oracle (OR-1151): a developer\'s, drawn in a dev build or under ?oracle alone, never in a player\'s game',
+  'way out': 'the way out of play (OR-4480): the engine\'s quiet mark (OpeningPages.mark), one a client, to the game\'s page',
   unreached: 'drawn by no page since the panel over a place went (Wayfinder.View, rendered only by specs: AT-07 I6)',
 };
 const allowed: Record<string, [string, Why][]> = {
@@ -41,6 +42,7 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/stage/told.tsx': [['dice', 'book']],
   'web/reader/toast.tsx': [['dismiss', 'notice']],
   'web/reader/oracle-mark.tsx': [['oracle', 'developer'], ['oracle-copy', 'developer']],
+  'web/reader/game-mark.tsx': [['game-mark', 'way out']],
   // The encyclopedia's quiet book link under the title's four (OpeningPages.book, OR-2514): the engine's row with its
   // own act, drawn as the owner asked, a link and not a fifth row.
   'web/reader/title-page.tsx': [['skip', 'before play'], ['book-link', 'before play']],
@@ -61,7 +63,7 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
   // The Spectrum's (OR-2222): its one row, every engine row drawn by it, and its diamond, the lens's mark.
   'web/reader/spectrum/zx-rows.tsx': [['zx-row', 'row']],
-  'web/reader/spectrum/zx-screen.tsx': [['diamond', 'lens']],
+  'web/reader/spectrum/zx-screen.tsx': [['diamond', 'lens'], ['game-mark', 'way out']],
   // The Spectrum's title's quiet book link (OpeningPages.book, OR-2514), under its rows and never one of them.
   'web/reader/spectrum/zx-pages.tsx': [['zx-quiet', 'before play']],
 };
@@ -156,10 +158,11 @@ describe('the page\'s own controls', () => {
   // need to be distinct from actions you're taking within those phases"), the engine's stages, apart from the menu.
   // 45 with the Spectrum (OR-2222, 29 November): a second rendering of the same rows, its one row and its diamond.
   // 48 with the encyclopedia brought back subtly (OR-2514): the engine's quiet book link on each client's title, and
-  // the four cards its page holds up.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 48 now', async () => {
+  // the four cards its page holds up. 50 with the way out of play (OR-4480, the owner, 29 November, night: "resorted to
+  // hard-refresh"): the engine's quiet mark, one in each client.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 50 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(48);
+    expect(Object.values(drawn).flat().length).toBe(50);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

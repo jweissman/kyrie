@@ -189,6 +189,13 @@ export class ReaderKeys {
       if (this.app.state.phase === 'book') {
         document.querySelector<HTMLElement>('[data-page="book"] [data-back]')?.click(); return true;
       }
+      // Back from the game's page is to the game as it stood; from Options over a game, to the game's page, which it
+      // was opened from (OR-4480); else to the title.
+      if (this.app.state.phase === 'game') { this.app.setState({ phase: 'play' }); return true; }
+      if (this.app.state.phase === 'options') {
+        if (this.app.state.frame) { this.app.pause(); } else { this.app.opening.title(); }
+        return true;
+      }
       // Back from how a new game begins, or from the campaigns, is to the title.
       if (['campaigns', 'begin', 'closed'].includes(this.app.state.phase)) {
         this.app.opening.title(); return true;

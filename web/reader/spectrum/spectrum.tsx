@@ -17,6 +17,7 @@ import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
 import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
+import { PageActs } from '../page-acts';
 import type { Atmosphere } from '../../../src/presentation/atmosphere';
 // Templates of their own, each registering itself (ZxTemplates): imported here.
 import './zx-cards';
@@ -58,8 +59,16 @@ export class Spectrum {
       data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
       <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}><ZxSky.Air.Provider value={air}>
-        <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
+        <ZxConsole.Game.Provider value={Spectrum.game(app)}>
+          <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
+        </ZxConsole.Game.Provider>
       </ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
+  }
+  // The way out of play, as the engine marks it (OpeningPages.mark, OR-4480): on every page of play, sending its act.
+  static game(app: ReaderApp): { label: string; said?: string; go: () => void } | undefined {
+    if (app.state.phase !== 'play' || !app.state.frame) { return undefined; }
+    const row = OpeningPages.mark;
+    return { label: row.label, ...row.said ? { said: row.said } : {}, go: PageActs.take(app, row) };
   }
   // A level gained in what was just told, as the engine types the line (Typed's levelled): the border pulses once
   // (OR-3057), as a Spectrum game's border answered its moment.
@@ -82,7 +91,7 @@ export class Spectrum {
     const s = app.state;
     switch (s.phase) {
       case 'title': return <ZxScreen.View parts={ZxPages.title(app)} />;
-      case 'begin': case 'closed': return <ZxScreen.View parts={ZxPages.begin(app)} />;
+      case 'begin': case 'closed': case 'game': return <ZxScreen.View parts={ZxPages.begin(app)} />;
       case 'options': return <ZxScreen.View parts={ZxPages.options(app)} />;
       case 'book': return <ZxScreen.View parts={ZxPages.book(app)} />;
       case 'company': return <ZxCreation.View app={app} />;

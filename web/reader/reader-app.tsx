@@ -43,7 +43,7 @@ import { Folds } from './folds';
 
 // begin: how a new game begins, asked over the title (see FirstChoice); closed: the game put away by Quit
 // (OpeningPages.closed); book: a page of the encyclopedia in the frame (BookPages, OR-2514).
-export type Phase = 'title' | 'begin' | 'closed' | 'options' | 'book' | 'campaigns' | 'company' | 'loading' | 'play';
+export type Phase = 'title' | 'begin' | 'closed' | 'game' | 'options' | 'book' | 'campaigns' | 'company' | 'loading' | 'play';
 // Where the company last chose in a fight: how many exchanges had been told, and how each fighter then stood, so the
 // page can show what happened since and what each blow took; and how the company stood as it began, for what the fight
 // cost it (see FightStage.Aftermath).
@@ -468,7 +468,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.view !== 'here') { this.setState({ view: 'here', cursor: 0 }); }
     else if (this.attention.kind === 'person' && this.menu.talk) { this.choose(this.menu.talk.leave); }
     else if (s.examined) { this.setState({ examined: undefined, cursor: 0 }); }
+    // Nothing nearer to go back to: the game's own page (OpeningPages.game, OR-4480), the way out of play.
+    else { this.pause(); }
   };
+  // The game's page over play, as its quiet mark and Escape open it (OR-4480); Continue comes back to play as it stood.
+  readonly pause = () => { if (this.state.frame) { this.setState({ phase: 'game', help: false }); } };
   show(asked: View, who?: string) {
     if (this.state.frame?.combat && asked !== 'here') { return; }
     // Only what is earned (Surfaces): no map yet, and the notes and the story only with the journal; else the company.
@@ -536,7 +540,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const armed = command ? Attending.all(menu.choices).find(c => c.command === command)
       ?? ArmedRow.row(command, frame.question!)
       : undefined;
-    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', options: 'options', book: 'book',
+    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', game: 'game', options: 'options', book: 'book',
       campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame?.combat ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', company: 'party', pack: 'pack',
@@ -571,7 +575,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   private page(): ReactNode {
     switch (this.state.phase) {
-      case 'title': case 'begin': case 'closed': return <TitlePage.View app={this} />;
+      case 'title': case 'begin': case 'closed': case 'game': return <TitlePage.View app={this} />;
       case 'options': return <OptionsPage.View app={this} />;
       case 'book': return <BookPage.View app={this} />;
       case 'campaigns': return <CampaignPage.View app={this} />;

@@ -50,6 +50,7 @@
    "interface/persistence": "persistence",
    "interface/play": "opening",
    "interface/title-four": "opening",
+   "interface/way-out": "opening",
    "interface/spectrum-filter": "page-ui",
    "interface/spectrum-option": "page-ui",
    "interface/spectrum-frame": "page-ui",

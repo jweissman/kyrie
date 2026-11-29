@@ -7,6 +7,7 @@ import { Flame } from './stage/flame';
 import { EncyclopediaOverlay } from './encyclopedia-overlay';
 import { Guidance } from './guidance';
 import { OracleMark } from './oracle-mark';
+import { GameMark } from './game-mark';
 import type { Frame } from '../../src/creation/protocol';
 
 // The lantern: a dark ground with the country's painting far behind it, dim and out of focus and tinted by the hour,
@@ -76,6 +77,7 @@ export class Shell {
         <div className="frame"><Flame.View app={app} />{children}</div>
         <EncyclopediaOverlay.View app={app} />
         <OracleMark.View app={app} />
+        <GameMark.View app={app} />
         {app.props.query.has('safe') && <div className="safe-zone" data-region="safe-zone" aria-hidden="true" />}
       </div>
     );

@@ -66,7 +66,9 @@ export class ZxPages {
     const page = BeginMenu.page(app);
     const rows: ZxRow[] = BeginMenu.rows(app).map(r => ({ id: r.id, label: r.label, go: r.go,
       ...r.press ? { press: r.press } : {}, ...r.say ? { say: ZxPages.plain(r.say) } : {} }));
-    return { kind: 'page', id: page.id, title: ZxPages.plain(page.ask), rows, lit: 0, back: app.opening.title,
+    // Back from the game's page is to the game as it stood (OR-4480); from the others, to the title.
+    const back = page.id === 'game' ? () => app.setState({ phase: 'play' }) : app.opening.title;
+    return { kind: 'page', id: page.id, title: ZxPages.plain(page.ask), rows, lit: 0, back,
       lines: page.line ? [{ text: page.line }] : [] };
   }
   // Options: each setting a row saying what it is now, taken to go on to the next; a save file opened; the
@@ -75,7 +77,7 @@ export class ZxPages {
     const frame = app.state.frame, read = !!frame && Surfaces.has(frame.screen, 'the_encyclopedia');
     const page = OpeningPages.options(app.state.options, !!frame, read);
     const rows = page.rows.map(row => ZxPages.option(app, row));
-    const back = frame ? () => app.setState({ phase: 'play' }) : () => app.setState({ phase: 'title' });
+    const back = frame ? app.pause : () => app.setState({ phase: 'title' });
     return { kind: 'page', id: 'options', title: page.ask, rows, lit: 0, back,
       lines: [{ text: `${Identity.spoken(Identity.named(app.props.query).game)}, build ${Build.commit}`, kind: 'line' },
         { text: ZxConsole.rom, kind: 'line' }],

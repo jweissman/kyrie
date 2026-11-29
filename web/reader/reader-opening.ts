@@ -308,21 +308,26 @@ export class ReaderOpening {
     this.app.setState({ error: message, phase: phase ?? this.app.state.phase, leaving: false, approach: undefined });
   }
   readonly title = () => {
+    this.released = false;
     this.app.setState({ phase: 'title', frame: undefined, view: 'here', pending: undefined, error: '' });
   };
   readonly campaigns = () => { this.app.setState({ phase: 'campaigns', error: '' }); };
   // A new game: first, how it begins (FirstChoice, the engine's question: build a character, or set out now), asked at
   // once, the country it will begin in drawn meanwhile if it is not drawn already (see foresee).
   // seed: the country it begins in, where the title names one (New character in the world kept here).
-  readonly anew = (seed?: string) => {
+  // released: the life in play let go of already, by the game's page's hold (OpeningPages.game, OR-4480), so that how
+  // the new one begins asks nothing of it again.
+  readonly anew = (seed?: string, released = false) => {
+    this.released = released;
     this.app.setState({ phase: 'begin', memorial: undefined, error: '' });
     if (!this.foreseen || (seed && seed !== this.foreseen.seed)) { this.foresee(seed); }
   };
   // What New Game says of the game kept here (FirstChoice.step): a new life always begins in a country never seen.
   where(): Where {
     const kept = this.kept()?.seed;
-    return kept ? { kept } : {};
+    return kept && !this.released ? { kept } : {};
   }
+  private released = false;
   // The seed a new game will use, named as the title shows, and its country drawn for it in the engine while the
   // title is up, with the start Set out now asks made ready behind it (OR-121, EngineForesight): never where a game is
   // kept, whose Continue must not wait on it, until New game is pressed.
@@ -345,10 +350,10 @@ export class ReaderOpening {
   // How the new game begins, as chosen (see FirstChoice): a life built step by step in the country drawn for it, or
   // set out at once.
   beginAs(how: Beginning) {
-    const foreseen = this.foreseen, where = this.where();
-    this.foreseen = undefined;
-    // The saved game replaced as the new life sets out (OR-1271), as its row said.
-    if (where.kept) { ReaderStore.forget(where.kept); }
+    const foreseen = this.foreseen, kept = this.kept()?.seed;
+    this.foreseen = undefined; this.released = false;
+    // The saved game replaced as the new life sets out (OR-1271), as its row said, or as the game's page's hold did.
+    if (kept) { ReaderStore.forget(kept); }
     void (async () => {
       const seed = await foreseen?.ready.catch(() => undefined) ?? await this.fresh();
       await (how === 'set-out-now' ? this.now(seed) : this.pick('world', seed));

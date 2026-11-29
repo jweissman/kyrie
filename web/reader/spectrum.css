@@ -200,6 +200,12 @@
 .zx-console { position: absolute; left: 0; right: 0; bottom: 0; height: var(--zx-cell); margin: 0; display: flex;
   align-items: center; padding: 0 var(--zx-cell) 0 1ch; box-sizing: border-box; background: var(--zx-paper);
   color: var(--zx-dim); white-space: nowrap; overflow: hidden; }
+.zx-console-line { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+/* The way out of play (OR-4480): the console line's right, by the diamond's cell, in its dim ink; the ink bright under
+   the hand or the keys, nothing else. */
+.zx-game { all: unset; box-sizing: border-box; flex: none; margin-left: 1ch; color: var(--zx-dim); cursor: pointer;
+  white-space: nowrap; }
+.zx-game:is(:hover, :focus-visible) { color: var(--zx-bright); }
 .zx-boot .zx { width: calc(100% - 32px); height: calc(100% - 32px); font-size: 16px; display: grid;
   grid-template-rows: 1fr auto; place-items: center; padding-bottom: 16px; box-sizing: border-box; }
 .zx-boot .zx-maker { margin: 0; color: var(--zx-bright); letter-spacing: 0; font-size: 32px; min-height: 32px; }

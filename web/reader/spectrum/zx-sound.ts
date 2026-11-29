@@ -33,7 +33,7 @@ export class ZxSound {
   static song(app: ReaderApp): AyPlay | null {
     const s = app.state;
     if (s.options.sound !== 'on') { return null; }
-    const mood = ['title', 'begin', 'options', 'closed'].includes(s.phase) ? Moods.page('title')
+    const mood = ['title', 'begin', 'options', 'closed', 'game'].includes(s.phase) ? Moods.page('title')
       : ['company', 'loading'].includes(s.phase) ? Moods.page('creation')
         : s.phase === 'play' && s.frame ? Stage.prologue(app) ? Moods.page('opening') : Moods.frame(s.frame) : undefined;
     // In play the piece is the place's as well (the same seed and place, the same piece; Atmosphere.where).

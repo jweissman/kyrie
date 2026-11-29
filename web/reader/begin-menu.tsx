@@ -19,8 +19,10 @@ import { PageActs } from './page-acts';
 export class BeginMenu {
   // The page asked now: New Game's, or the closing page's.
   static page(app: ReaderApp): EnginePage {
-    return app.state.phase === 'closed' ? OpeningPages.closed(!!app.opening.kept())
-      : OpeningPages.begin(app.opening.where());
+    const phase = app.state.phase;
+    return phase === 'closed' ? OpeningPages.closed(!!app.opening.kept())
+      : phase === 'game' ? OpeningPages.game(!!app.state.frame && !app.state.frame.ending)
+        : OpeningPages.begin(app.opening.where());
   }
   // Each row as the engine asks it, and what pressing it does, its act sent (PageActs): the page draws these and
   // nothing else, and a spec presses one by its id as the row would (test/begin-flow).
@@ -38,7 +40,7 @@ export class BeginMenu {
       }
     }, [step.chosen]);
     const line = step.line ?? rows.find(r => r.id === lit)?.say ?? '';
-    const cls = `title-menu begin-menu${step.id === 'closed' ? ' closed-menu' : ''}`;
+    const cls = `title-menu begin-menu${step.id === 'closed' ? ' closed-menu' : step.id === 'game' ? ' game-menu' : ''}`;
     return <nav className={cls} aria-label={Typography.plain(step.ask)}>
       <p className="begin-ask">{Typography.curl(step.ask)}</p>
       <ul>{rows.map(row => <li key={row.id}><BeginMenu.Row row={row} lit={lit === row.id} consider={consider} /></li>)}</ul>

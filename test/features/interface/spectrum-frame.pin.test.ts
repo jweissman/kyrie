@@ -122,7 +122,7 @@ describe('Interface › The Spectrum\'s frame', () => {
     expect(Frame.css).not.toMatch(/@keyframes|animation:/);
     const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'SCENE  9:40 A.M.' },
       createElement(ZxScreen.View, { parts: Frame.parts('scene') })));
-    expect(html).toContain('<p class="zx-console" data-region="console">SCENE  9:40 A.M.</p>');
+    expect(html).toContain('<p class="zx-console" data-region="console"><span class="zx-console-line">SCENE  9:40 A.M.</span></p>');
     expect(Frame.rule('.zx-console')).toContain('bottom: 0');
   });
   // A template of its own, registered by its file (the tarot's table: the owner, 29 November, "Let's get cards in

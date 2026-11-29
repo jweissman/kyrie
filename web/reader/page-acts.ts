@@ -13,7 +13,7 @@ export class PageActs {
     const opening = app.opening;
     switch (act.kind) {
       case 'continue': opening.way('continue'); return;
-      case 'new': opening.anew(); return;
+      case 'new': if (act.letGo) { opening.anew(undefined, true); } else { opening.anew(); } return;
       case 'begin': opening.beginAs(act.how); return;
       case 'again': opening.again(); return;
       case 'options': app.setState({ phase: 'options' }); return;
@@ -28,6 +28,8 @@ export class PageActs {
       // A page of the encyclopedia in the frame (BookPages, OR-2514): where in it, the engine's to say.
       case 'book': app.setState({ phase: 'book', book: act.at }); return;
       case 'wait': return;
+      // The game's own page, from play (OpeningPages.game, OR-4480).
+      case 'game': app.setState({ phase: 'game', help: false }); return;
     }
   }
   private static set(app: ReaderApp, act: Extract<PageAct, { kind: 'set' }>) {

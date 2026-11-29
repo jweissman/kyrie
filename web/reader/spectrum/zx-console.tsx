@@ -18,6 +18,9 @@ export class ZxConsole {
   static readonly rom = '© 2026 KYR STUDIOS';
   // The status line's words for the screen drawn under it (Spectrum.View provides them).
   static readonly Line = createContext('');
+  // The way out of play (OR-4480): the engine's quiet mark (OpeningPages.mark), drawn at the console line's right, by
+  // the diamond, on every page of play; none before it.
+  static readonly Game = createContext<{ label: string; said?: string; go: () => void } | undefined>(undefined);
   // Booted this visit (never in a page drawn as markup alone, a spec's).
   static booted = typeof window === 'undefined';
   // The border for the page now: the title and Options blue, the making of a life magenta, the wait and the opening
@@ -62,7 +65,8 @@ export class ZxConsole {
     return [page, ...clock ? [clock.toUpperCase()] : [], ...air ? [air.toUpperCase()] : []].join('  ');
   }
   static readonly pages: Record<string, string> = { title: 'READY', begin: 'NEW GAME', options: 'OPTIONS',
-    company: 'A NEW LIFE', loading: 'LOADING', closed: 'STOPPED' };
+    company: 'A NEW LIFE', loading: 'LOADING', closed: 'STOPPED',
+    game: 'PAUSED' };
   // The boot, the studio's stab in the Spectrum's own (the owner, 29 November: "We should recreate the studio stabs";
   // OR-3056): mono's stab (Ident) drawn as the machine would draw it, by whole cells and steady colours. The screen
   // dark a moment; the Atlas's indicator rising from its foot a cell at a time, a band of each of the Atlas's five

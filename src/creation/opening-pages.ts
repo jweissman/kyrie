@@ -35,11 +35,13 @@ export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; headi
 // kept here taken up; New Game, which asks how a new life begins; a new life begun, built or at once; this country
 // again after a death in it; Options; the game put away (Quit); back to the title; back into the game paused; a
 // setting set, to what; a save file opened; an address opened apart (the encyclopedia); a page of the encyclopedia
-// in the frame (BookPages: the four, the callings, a calling's own; OR-2514); and a row that waits.
-export type PageAct = { kind: 'continue' } | { kind: 'new' } | { kind: 'begin'; how: Beginning } | { kind: 'again' }
+// in the frame (BookPages: the four, the callings, a calling's own; OR-2514); a row that waits; and the game's own page
+// from play (OpeningPages.game, OR-4480). A new life let go of (letGo) was asked for by a hold already: it is not asked
+// again on the page of how it begins.
+export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { kind: 'begin'; how: Beginning } | { kind: 'again' }
   | { kind: 'options' } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
   | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
-  | { kind: 'book'; at: string } | { kind: 'wait' };
+  | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'game' };
 // A row: its id, its words, what it does (act), and as needed what it does said to a reader (said), what the row the
 // keys are on means (say), what it is now (aside), the group it stands under, its emblem, and whether its mark holds
 // every tone (the way into a new life, as the title has always drawn it); a calling's figure before its words, and
@@ -50,7 +52,7 @@ export interface PageRow {
   // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
   press?: Press;
 }
-export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book';
+export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'game';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
   // A line said under the rows, plainly, never a row (a kept game this build could not open).
@@ -128,6 +130,27 @@ export class OpeningPages {
         // Setting out at once over a game kept here replaces it there and then: held, a press reading what it does.
         ...c.id === 'set-out-now' && where.kept ? { press: Presses.hold('Set out, and let the kept game go') } : {} })) };
   }
+  // The way out of play (the owner, 29 November, night, OR-4480: "I got pretty frustrated not being able to find the
+  // options page or 'start a new life' for a character; resorted to hard-refresh which we really don't want to train
+  // people to do"): the game's own page, one press from anywhere in play (its quiet mark, OpeningPages.mark) and Escape
+  // where nothing nearer is open. Continue; Options; A new life, held where a life in play would be let go (a life
+  // ended loses nothing); Save and quit, the game kept as it stands (it is kept as each act is done) and put away.
+  static game(alive: boolean): EnginePage {
+    return { id: 'game', ask: 'The game', chosen: 'play', hints: { backdrop: 'dark' }, rows: [
+      { id: 'play', label: 'Continue', say: 'Back to the game, as it stands.', act: { kind: 'play' } },
+      { id: 'options', label: 'Options', say: 'The size of the letters, the dice, the client, a save file.',
+        act: { kind: 'options' } },
+      { id: 'anew', label: 'A new life', act: alive ? { kind: 'new', letGo: true } : { kind: 'new' },
+        say: alive ? 'Let this life go, and begin another in a country never seen. Hold it to let go.'
+          : 'Begin another life, in a country never seen.',
+        ...alive ? { press: Presses.hold('Let this life go, and begin another') } : {} },
+      { id: 'quit', label: 'Save and quit', said: 'Save and quit: the game kept as it stands, and put away',
+        say: 'The game is kept as it stands; Continue on the title takes it up again.', act: { kind: 'quit' } }] };
+  }
+  // The quiet way to the game's page, always in view in play (OR-4480): the engine's row, drawn apart from the page's
+  // rows in a corner of the frame and never one of the four.
+  static readonly mark: PageRow = { id: 'game', label: 'Game', said: 'The game: Continue, Options, A new life, Save and quit',
+    act: { kind: 'game' } };
   // Quit (OR-1072): a page cannot close the browser's tab it is in, so Quit puts the game away and says so, honestly,
   // in the dark: what is kept stays kept, the page may be closed, and one row back to the title.
   static closed(kept: boolean): EnginePage {

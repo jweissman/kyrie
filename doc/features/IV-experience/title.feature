@@ -360,3 +360,23 @@ Feature: The title and Play
       perks' from the catalog's perks, the wonders' from the item catalog, each a BookPages leaf both clients draw
     Sources: callport-1129, porting OR-2514 onto main (29 Nov)
     When: M22-beta, Game
+
+  Scenario: is the engine's page: Continue, Options, A new life held over a life in play, Save and quit
+    Spec: test/features/interface/way-out.pin.test.ts
+    In: Interface › The way out of play
+    Test: is the engine's page: Continue, Options, A new life held over a life in play, Save and quit
+
+  Scenario: asks once: a new life let go of by the hold opens how it begins, which asks nothing of it again
+    Spec: test/features/interface/way-out.pin.test.ts
+    In: Interface › The way out of play
+    Test: asks once: a new life let go of by the hold opens how it begins, which asks nothing of it again
+
+  Scenario: is opened by its quiet mark, the engine's row, drawn in play alone and never among the four
+    Spec: test/features/interface/way-out.pin.test.ts
+    In: Interface › The way out of play
+    Test: is opened by its quiet mark, the engine's row, drawn in play alone and never among the four
+
+  Scenario: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the game's page)
+    Spec: test/features/interface/way-out.pin.test.ts
+    In: Interface › The way out of play
+    Test: lets Escape pass in the Spectrum where its screen has no way back of its own, to the page's (the game's page)

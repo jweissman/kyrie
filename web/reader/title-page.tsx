@@ -42,7 +42,7 @@ export class TitlePage {
     }, [beat, first, s.phase]);
     // A new game asks first how it begins, where Play stood (see BeginMenu).
     // Quit's page is the dark alone (OpeningPages.closed): the embers gone out.
-    const over = s.phase === 'begin' || s.phase === 'closed', asked = over ? BeginMenu.page(app) : page;
+    const over = s.phase === 'begin' || s.phase === 'closed' || s.phase === 'game', asked = over ? BeginMenu.page(app) : page;
     return <PageFrame.View kind="title" className={`opening title-page beat-${beat}`}
       attrs={{ 'data-mode': over ? s.phase : 'title' }}
       body="title-main" hidden={beat === 'ident' || beat === 'dark'}
