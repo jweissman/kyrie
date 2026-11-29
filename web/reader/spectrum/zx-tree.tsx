@@ -4,6 +4,7 @@ import type { Choice, Section } from '../../../src/ui/choice-list';
 import { ChoiceIds } from '../../../src/ui/choice-ids';
 import { ZxPages } from './zx-pages';
 import type { ZxRow } from './zx-rows';
+import { Act } from '../stage/act';
 
 // A menu the engine gives as sections of choices, some opening others (a fight's kinds and whom a blow is aimed at;
 // the character's sheet and pack), walked one level at a time in the Spectrum's rows: a section of one choice is that
@@ -34,7 +35,10 @@ export class ZxTree {
     const under = (c.children ?? []).filter(k => k.command || k.children?.length);
     const go = !under.length ? () => app.choose(c) : under.length === 1 && under[0]!.command && !under[0]!.children?.length
       ? () => app.choose(under[0]!) : () => walk.go([...walk.path, c.id]);
+    // A grave one is said first and done when chosen again, as the engine asks it (Act.asks; the painted page's own).
+    const asks = app.state.confirming === c.id ? Act.asks(c) : undefined;
     return { id: c.id, label: `${ZxPages.plain(c.label)}${under.length > 1 ? '…' : ''}`, go,
-      ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {}, ...c.note ? { say: ZxPages.plain(c.note) } : {} };
+      ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
+      ...asks ? { say: ZxPages.plain(`${asks} Choose it again to do it.`) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }
 }

@@ -1,0 +1,61 @@
+import type { ZxParts } from './zx-screen';
+import { ZxRows, type ZxRow } from './zx-rows';
+
+// The Spectrum's keys, on the window before anything under it, for as long as its screen is up: Q and A (or the
+// arrows) move the light, Enter or Space take the lit row (a held row's first press reads it and arms it, the second
+// takes it: Press), O and P (or left and right) turn the pages of a long list, Escape goes back, D says what the
+// diamond holds; the digits 1 to 9 take a row of the page shown, unseen (no digit is drawn: the owner, 29 November).
+// Nothing under the screen hears them.
+export interface ZxNow { parts: ZxParts; rows: ZxRow[]; lit: number; armed?: string; pages: number; page: number }
+export interface ZxSet {
+  light: (n: number) => void; arm: (id?: string) => void; say: (s?: string) => void; turn: (page: number) => void;
+}
+export class ZxKeys {
+  constructor(private readonly latest: { current: ZxNow }, private readonly set: ZxSet) {}
+  static listen(latest: { current: ZxNow }, set: ZxSet): () => void {
+    const keys = new ZxKeys(latest, set);
+    window.addEventListener('keydown', keys, true);
+    return keys.stop.bind(keys);
+  }
+  stop() { window.removeEventListener('keydown', this, true); }
+  handleEvent(e: KeyboardEvent) {
+    if (e.metaKey || e.ctrlKey || e.altKey) { return; }
+    if ((e.target as HTMLElement | null)?.closest?.('input, textarea')) {
+      if (e.key === 'Escape') { (e.target as HTMLElement).blur(); }
+      return;
+    }
+    const handled = e.repeat ? /^(Enter| |[1-9])$/.test(e.key) : ZxKeys.key(e.key, this.latest.current, this.set);
+    if (handled) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }
+  static key(key: string, now: ZxNow, set: ZxSet): boolean {
+    const rows = now.rows.slice(0, ZxRows.most), n = /^[1-9]$/.test(key) ? Number(key) - 1
+      : key === 'Enter' || key === ' ' ? now.lit : -2;
+    if (n >= -1) { return ZxKeys.take(rows[n], n, now, set); }
+    const step = /^(ArrowDown|a|A)$/.test(key) ? 1 : /^(ArrowUp|q|Q)$/.test(key) ? -1 : 0;
+    if (step && rows.length) {
+      set.light(now.lit < 0 ? (step > 0 ? 0 : rows.length - 1) : (now.lit + step + rows.length) % rows.length);
+      set.say(undefined);
+      return true;
+    }
+    const page = /^(ArrowRight|p|P)$/.test(key) ? 1 : /^(ArrowLeft|o|O)$/.test(key) ? -1 : 0;
+    if (page && now.pages > 1) { set.turn(now.page + page); set.light(0); set.say(undefined); return true; }
+    if (key === 'Escape' && now.parts.back) { now.parts.back(); return true; }
+    if (key === 'd' || key === 'D') { set.say(ZxKeys.why(now.parts)); return true; }
+    return /^[1-9]$/.test(key);
+  }
+  private static take(row: ZxRow | undefined, n: number, now: ZxNow, set: ZxSet): boolean {
+    if (!row || row.shut || now.parts.busy) { return true; }
+    if (ZxRows.held(row) && now.armed !== row.id) {
+      set.light(n); set.arm(row.id); row.read?.();
+      set.say(`${row.say ?? row.label} (ENTER again, or hold, to take it)`);
+      return true;
+    }
+    set.arm(undefined); set.light(n); row.go();
+    return true;
+  }
+  // What the diamond holds, as the engine says it, in a line.
+  static why(parts: ZxParts): string {
+    const words = parts.diamond?.words ?? [];
+    return words.length ? `Here: ${words.join('; ')}.` : 'Nothing stands out here.';
+  }
+}
