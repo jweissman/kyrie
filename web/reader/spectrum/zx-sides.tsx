@@ -34,7 +34,7 @@ export class ZxSides {
       head: [`ROUND ${Math.max(1, combat.round)}`, ZxPages.plain(frame.screen.place.name)],
       status: combat.allies.map(a => `${ZxPages.plain(Words.short(a.name)).toUpperCase()} ${a.down ? 'DOWN' : `${a.hp}/${a.maxHp}`}`).join('  '),
       ...ZxPlay.picture(frame), diamond: ZxPlay.head(app, frame).diamond, ...turn ? { title: ZxPages.plain(turn) } : {},
-      lines: [], rows, lit: 0, field: ZxSides.field(frame),
+      lines: [], rows, lit: 0, field: ZxSides.field(frame), ...ZxSides.shake(frame),
       ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
@@ -45,17 +45,26 @@ export class ZxSides {
   static field(frame: Frame): ZxFieldParts {
     const combat = frame.combat!, told = (kind: string) => (t: string) => ({ text: ZxPages.plain(t), kind });
     const stands = [combat.reckoned, combat.grind, combat.halted].filter((t): t is string => !!t);
-    return { foes: combat.foes.map(f => ZxSides.foe(f)),
+    // The last exchange's blows, as the engine says whom they struck (OR-3052): each struck foe drawn struck, once.
+    const last = combat.exchanges.at(-1), struck = new Map((last?.struck ?? []).map(s => [s.id, s.amount]));
+    return { foes: combat.foes.map(f => ZxSides.foe(f, struck.has(f.id)
+      ? { amount: struck.get(f.id)!, key: `struck:${combat.turn}:${last!.n}:${f.id}` } : undefined)),
       coming: combat.ours && !combat.outcome ? (combat.coming ?? []).map(told('coming')) : [],
       log: [...frame.opening.filter(Boolean).map(told('began')),
         ...combat.exchanges.map((e, i, all) => told(i === all.length - 1 ? 'latest' : 'blow')(e.text)),
         ...stands.map(told('stands')), ...(combat.after ?? []).map(told('after'))] };
   }
-  static foe(f: CombatantRow): ZxFoe {
-    const down = f.down || f.hp <= 0;
+  // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): the painting shaken once.
+  static shake(frame: Frame): { shake?: string } {
+    const combat = frame.combat!, last = combat.exchanges.at(-1), ours = new Set(combat.allies.map(a => a.id));
+    return last?.struck?.some(s => s.heavy && ours.has(s.id)) ? { shake: `shake:${combat.turn}:${last.n}` } : {};
+  }
+  static foe(f: CombatantRow, struck?: ZxFoe['struck']): ZxFoe {
+    const down = f.down || f.hp <= 0, sprite = f.face?.medium;
     return { id: f.id, name: ZxPages.plain(Words.upper(f.name)), bar: down ? 0 : f.hp / Math.max(1, f.maxHp),
       value: down ? 'down' : `${f.hp}/${f.maxHp}`, marks: [...new Set([...f.statuses, ...f.boons ?? []])]
-        .map(m => ZxPages.plain(m).toLowerCase()), ...down ? { down } : {}, ...f.acting ? { acting: true } : {} };
+        .map(m => ZxPages.plain(m).toLowerCase()), ...down ? { down } : {}, ...f.acting ? { acting: true } : {},
+      ...sprite ? { sprite } : {}, ...struck ? { struck } : {} };
   }
   static Book({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, [path, go] = ZxTree.usePath(`${s.view}:${s.member}:${frame.screen.elapsed}`);

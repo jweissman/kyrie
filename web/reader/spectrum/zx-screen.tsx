@@ -9,6 +9,7 @@ import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
 import { ZxField, type ZxFieldParts } from './zx-field';
 import { ZxColour } from './zx-colour';
+import { ZxJuice } from './zx-juice';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
 // image, narration and options"; 29 November: "make the image take up the entire background. No transparency or any
@@ -45,6 +46,8 @@ export interface ZxParts {
   field?: ZxFieldParts;
   // The row lit as the screen comes, if any; something under way; what stands under the rows (a name being written).
   lit?: number; busy?: string; under?: ReactNode;
+  // A heavy blow taken, as the engine says it (CombatScreen's struck, heavy): the moment's key, the painting shaken once.
+  shake?: string;
   // Its rows a page the engine has paged already (the place's question, a talk's, a trade's, a step of the making's),
   // drawn as they are and never paged again by the frame (OR-2542, OR-2844: two More… rows on one screen).
   paged?: boolean;
@@ -60,9 +63,9 @@ export class ZxScreen {
     const [taken, takes] = useState<{ id: string; n: number }>();
     const take = (id: string) => takes(t => ({ id, n: (t?.n ?? 0) + 1 }));
     const [page, turn] = useState(() => Math.max(0, Math.floor((parts.lit ?? 0) / per)));
-    const paged = ZxScreen.paged(parts.rows, { per, page });
+    const paged = ZxScreen.paged(parts.rows, { per, page }), [pressed, press] = useState<string>();
     const shown = { ...paged, rows: paged.rows.map(r => r.id === 'zx-more'
-      ? { ...r, go: () => { turn(paged.page + 1); light(0); say(undefined); } } : r) };
+      ? { ...r, go: () => { turn(paged.page + 1); light(0); say(undefined); } } : ZxScreen.pressed(r, press)) };
     const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
     latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
@@ -73,10 +76,10 @@ export class ZxScreen {
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
     const tint = colour && ZxColour.tints(colour.mode, parts.kind) ? ZxColour.table(colour.mode, colour.at) : undefined;
     const text = <ZxScreen.Words parts={parts} grid={grid} />;
-    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, ...taken ? { taken } : {},
+    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, pressed, ...taken ? { taken } : {},
       said: late ? CommitHold.said : said ?? considered ?? '' }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
-    const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
+    const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined, shaken = ZxJuice.use(parts.shake, ZxJuice.ms.shake);
     const vars = { '--zx-font': `${8 * grid.k}px`, '--zx-cell': `${grid.cell}px`,
       width: `${grid.cols * grid.cell}px`, height: `${grid.rows * grid.cell}px` } as CSSProperties;
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
@@ -84,7 +87,8 @@ export class ZxScreen {
       {parts.picture && <ZxPainting.View src={parts.picture.src} grid={grid} kind={parts.kind} {...air ? { air } : {}}
         {...tint ? { tint } : {}}
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
-        {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.clear(grid, !!parts.field), grid) } : {}} />}
+        {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.clear(grid, !!parts.field), grid) } : {}}
+        shaken={shaken} />}
       <header className="zx-head" {...PageFrame.slot('header')}>
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
@@ -109,11 +113,13 @@ export class ZxScreen {
   }
   // The rows of the page shown, what stands under them, the line that says the lit row, and the keys.
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
-    at: { lit: number; armed?: string; said: string; light: (n: number) => void; taken?: { id: string; n: number } } }) {
+    at: { lit: number; armed?: string; said: string; light: (n: number) => void; taken?: { id: string; n: number };
+      pressed?: string } }) {
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do">
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
-          armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} onLight={() => at.light(i)} /></li>)}
+          armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
+          onLight={() => at.light(i)} /></li>)}
       </ol>
       {parts.under}
       <p className="zx-said" aria-live="polite">{at.said}</p>
@@ -175,6 +181,17 @@ export class ZxScreen {
   // question has (the character's and a fight's lists, OR-2414), never a page again (OR-2542, OR-2844).
   static per(parts: ZxParts, grid: ZxGrid): number {
     return parts.paged ? Math.max(1, parts.rows.length) : ZxGrids.per(grid);
+  }
+  // A row taken by a press drawn pressed for a frame before it is taken (OR-3057: the row in the BRIGHT inverse, once,
+  // as a key's press shows on a machine's screen), by the keys or the hand alike; a row the engine holds is drawn by
+  // its hold, and nothing under reduced motion.
+  static pressed(row: ZxRow, press: (id?: string) => void): ZxRow {
+    if (ZxRows.held(row) || row.shut || row.href) { return row; }
+    return { ...row, go: () => {
+      if (ZxSky.still()) { row.go(); return; }
+      press(row.id);
+      requestAnimationFrame(() => requestAnimationFrame(() => { press(undefined); row.go(); }));
+    } };
   }
   // A long list a page at a time: per rows, then More… where there are more pages (O and P turn them too). The four
   // and the rest a page on (the owner's ruling: one menu, at most four promoted), never a fifth choice beside them.

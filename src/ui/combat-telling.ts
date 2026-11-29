@@ -14,8 +14,10 @@ import { ItemNames } from 'kyr-lang';
 // cause, what the actor did and how it landed; effect, what came of it, a fighter it struck down said by "it" where it
 // was just named; and apart, what anyone said of it (bark), never run into the blow. text is all of them, for a client
 // that reads one line.
+// struck: each fighter its blows hurt, by how much and how much was left them (OR-3052: a struck foe drawn struck, a
+// heavy blow taken felt, by every client that draws one, from the engine's events and never from the words).
 export interface Telling { text: string; detail: string; round: number; actor?: string; cause?: string; effect?: string;
-  bark?: string }
+  bark?: string; struck?: { id: string; amount: number; hp: number }[] }
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
 interface Blow { attack: Extract<CombatEvent, { type: 'attack' }>; damage?: Harm }
@@ -99,7 +101,17 @@ export class CombatTelling {
       detail: group.filter(e => CombatTelling.rolled.has(e.type)).map(e => CombatPresenter.format(e, told.state))
         .filter(Boolean)
         .map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`).join(' '),
-      round, ...first?.type === 'action' ? { actor: first.command.actor } : {} };
+      round, ...first?.type === 'action' ? { actor: first.command.actor } : {}, ...CombatTelling.struck(group) };
+  }
+  // Each fighter an exchange's blows hurt, by how much in all and how much was left them.
+  private static struck(group: CombatEvent[]): Pick<Telling, 'struck'> {
+    const by = new Map<string, { id: string; amount: number; hp: number }>();
+    for (const e of group) {
+      if (e.type !== 'damage' || e.amount <= 0) { continue; }
+      const was = by.get(e.target);
+      by.set(e.target, { id: e.target, amount: (was?.amount ?? 0) + e.amount, hp: e.hp });
+    }
+    return by.size ? { struck: [...by.values()] } : {};
   }
   // Sentences as one telling: each begun as a sentence, two that come to the same thing said once.
   private static joined(sentences: string[]): string {

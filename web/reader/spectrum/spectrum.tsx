@@ -16,6 +16,7 @@ import { ZxTemplates } from './zx-templates';
 import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
 import { ZxColour } from './zx-colour';
+import { ZxJuice } from './zx-juice';
 import type { Atmosphere } from '../../../src/presentation/atmosphere';
 // Templates of their own, each registering itself (ZxTemplates): imported here.
 import './zx-cards';
@@ -48,14 +49,21 @@ export class Spectrum {
     ZxSound.use(app);
     const [booted, boot] = useState(ZxConsole.booted), done = useCallback(() => { ZxConsole.booted = true; boot(true); }, []);
     if (!booted && app.state.phase === 'title') { return <ZxConsole.Boot done={done} />; }
-    const template = Spectrum.template(app);
+    const template = Spectrum.template(app), pulse = ZxJuice.use(Spectrum.levelled(app), ZxJuice.ms.pulse);
     const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
     const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
-    return <div className="zx-app" data-render="spectrum" data-border={ZxConsole.border(app, template, mode)}
+    return <div className="zx-app" data-render="spectrum" data-border={pulse ? 'white' : ZxConsole.border(app, template, mode)}
+      data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
       <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}><ZxSky.Air.Provider value={air}>
         <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
       </ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
+  }
+  // A level gained in what was just told, as the engine types the line (Typed's levelled): the border pulses once
+  // (OR-3057), as a Spectrum game's border answered its moment.
+  static levelled(app: ReaderApp): string | undefined {
+    const frame = app.state.phase === 'play' ? app.state.frame : undefined;
+    return frame?.leaf.exchange?.lines.some(l => l.levelled) ? `level:${frame.screen.elapsed}` : undefined;
   }
   // Which template draws the page now (its border and its status line say it).
   static template(app: ReaderApp): string {

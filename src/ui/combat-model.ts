@@ -77,8 +77,17 @@ export class CombatModel {
         .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description })),
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
       round: battle.events.filter(e => e.type === 'initiative').length,
-      exchanges: CombatTelling.exchanges(battle.events, state, said).map((t, n) => ({ n, ...t })),
+      exchanges: CombatTelling.exchanges(battle.events, state, said).map((t, n) => ({ n, ...t,
+        ...t.struck ? { struck: this.struck(t.struck, state) } : {} })),
     };
+  }
+  // Who an exchange hurt, and whether heavily: a quarter of their health or more at a blow, or felled (OR-3052).
+  private static struck(struck: { id: string; amount: number; hp: number }[], state: BattleState):
+    { id: string; amount: number; heavy?: boolean }[] {
+    return struck.map(s => {
+      const most = state.combatants.find(f => f.id === s.id)?.maxHp ?? 0;
+      return { id: s.id, amount: s.amount, ...s.hp <= 0 || (most > 0 && s.amount * 4 >= most) ? { heavy: true } : {} };
+    });
   }
   // A fight the company's blows barely bite, said in its own turn (see FightTurn).
   private static grind(battle: Battle, ours: boolean): Pick<CombatScreen, 'grind'> {
