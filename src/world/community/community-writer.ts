@@ -92,32 +92,27 @@ export class CommunityWriter {
       ...work }, `${RegionKey.of(region)}:${who.id}`);
     return id ? ` Likeness ${this.q(id)}.` : '';
   }
+  // Their own lines in the author's words (community.kyrt's `resident`, then what they know, tell and recognise, then
+  // the day's `round`); what is made from the community's tables (who they are kin to, their calling and likeness,
+  // what they sell) made here.
   private static resident(region: Region, c: Community, r: Resident): string[] {
-    const s = c.settlement, q = this.q, work = r.workplace ?? `${s.id}_green`;
+    const s = c.settlement, work = r.workplace ?? `${s.id}_green`;
     const kin = r.kin ? `, ${c.residents.find(x => x.id === r.kin!.to)?.name}'s ${r.kin.as}` : '';
-    const role = `the ${r.work.name}${kin}`, their = VoiceWords.pronouns[r.pronoun]!.their;
-    const place = c.workplaces.find(w => w.id === r.workplace);
-    const about = place && !place.common ? place.name : `${their} work`;
-    const evening = r.evening === 'inn' && c.inn ? `${s.id}_taproom` : `${s.id}_houses`;
-    const free = `able(${r.id}) and not travelsWith(${r.id}, party) and not following(${r.id}, party)`;
-    return [
-      `  Person ${r.id} ${q(r.name)} at ${work} { Role ${q(role)}. Ancestry ${r.ancestry}.`
-        + ` ${Overlays.has(r.work.background, 'profession') ? 'Profession' : 'Background'} ${r.work.background}.`
-        + `${this.calling(r.work.background)}${this.likeness(region, r)}`
-        + `${(r.work.sells ?? []).map(([kind, price, count]) => ` Sells ${kind} for ${price} coin from ${count}.`).join('')}`
-        + ` Peaceable. Pronouns ${r.pronoun}. Manner ${r.manner}. }`,
-      `  Observe ${r.id}_seen near ${r.id} of ${r.id} when at(${r.id}, ${work}) ${q(this.said(r.seen, r, s.name))}.`,
-      ...r.evening === 'inn' && c.inn ? [`  Observe ${r.id}_evening near ${r.id} of ${r.id} when at(${r.id}, ${s.id}_taproom) ${q(this.said(r.tavern, r, s.name))}.`] : [],
-      // Asked once: asked again, the same answer would only come again.
-      `  Topic ${r.id}_work with ${r.id} ${q(`Ask ${r.name} about ${about}`)} when true once {`,
-      `    Says ${q(this.said(r.talk, r, s.name))}.`, '  }',
-      ...this.knowing(region, c, r), ...this.telling(region, c, r), ...this.recognising(r),
-      // The day's round: at work from seven, of an evening from six, indoors from nine; wherever they ought to be
-      // and are not, they go.
-      `  Rule ${r.id}_day when hour(clock) >= 7 and hour(clock) < 18 and not at(${r.id}, ${work}) and ${free} { Assert at(${r.id}, ${work}). }`,
-      `  Rule ${r.id}_evening when hour(clock) >= 18 and hour(clock) < 21 and not at(${r.id}, ${evening}) and ${free} { Assert at(${r.id}, ${evening}). }`,
-      `  Rule ${r.id}_night when (hour(clock) >= 21 or hour(clock) < 7) and not at(${r.id}, ${s.id}_houses) and ${free} { Assert at(${r.id}, ${s.id}_houses). }`,
-    ];
+    const their = VoiceWords.pronouns[r.pronoun]!.their, place = c.workplaces.find(w => w.id === r.workplace);
+    const tavern = r.evening === 'inn' && c.inn, evening = tavern ? `${s.id}_taproom` : `${s.id}_houses`;
+    const at = { t: s.id, r: r.id, name: r.name, work, evening, role: `the ${r.work.name}${kin}`,
+      ancestry: r.ancestry, background: r.work.background,
+      profession: Overlays.has(r.work.background, 'profession') ? 'yes' : '',
+      calling: this.calling(r.work.background), likeness: this.likeness(region, r),
+      sells: (r.work.sells ?? []).map(([kind, price, count]) => ` Sells ${kind} for ${price} coin from ${count}.`).join(''),
+      pronoun: r.pronoun, manner: r.manner, seen: this.said(r.seen, r, s.name),
+      tavern: tavern ? this.said(r.tavern, r, s.name) : '',
+      about: place && !place.common ? place.name : `${their} work`, talk: this.said(r.talk, r, s.name) };
+    return [...this.placedWhere('resident', at), ...this.knowing(region, c, r), ...this.telling(region, c, r),
+      ...this.recognising(r), ...this.placedWhere('round', at)];
+  }
+  private static placedWhere(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.declaredWhere(this.places, group, values, 'community');
   }
   // Someone whose work is by the water knows where the willow grows (and so what to strip for a fever): they say
   // where, and the company knows it, and can set out for it.
@@ -127,7 +122,7 @@ export class CommunityWriter {
     const where = RegionGrowth.near(region, 'willow', s.cell), names = where.map(w => w.name);
     if (!where.length) { return []; }
     const places = names.length > 1 ? `${names[0]}, and along ${names[1]}` : names[0]!, at = { r: r.id, name: r.name, places };
-    return [...this.section('willow', at), ...where.map(w => `  Initially Assert leadsTo(${r.id}_willows, ${w.id}).`),
+    return [...this.section('willow', at), ...where.flatMap(w => this.section('willowto', { r: r.id, to: w.id })),
       ...this.section('willowask', at)];
   }
   // Someone whose work takes them round the roads (a tinker crying "news for nothing") has news of a neighbour, asked
@@ -137,15 +132,14 @@ export class CommunityWriter {
     const s = c.settlement, road = RegionGeography.roads(region).find(x => x.from.id === s.id || x.to.id === s.id);
     if (!r.work.knows?.includes('roads') || !road) { return []; }
     const near = road.from.id === s.id ? road.to : road.from;
-    return [`  Topic ${r.id}_news with ${r.id} ${this.q(`Ask ${r.name} for news of ${near.name}`)} when true once {`,
-      `    Says ${this.q(RegionNews.heard(region, near, { name: r.name, pronoun: r.pronoun, key: r.id }))}.`, '  }'];
+    return this.placedWhere('news', { r: r.id, name: r.name, near: near.name,
+      news: RegionNews.heard(region, near, { name: r.name, pronoun: r.pronoun, key: r.id }) });
   }
   // Someone who has done the same kind of work knows the company for it, and is kind to it.
   private static recognising(r: Resident): string[] {
     const family = Canon.backgrounds[r.work.background]?.kind, line = family && this.recognition[family];
     if (!line) { return []; }
-    return [`  Topic ${r.id}_shop with ${r.id} ${this.q(`Talk shop with ${r.name}`)} when craft(actor, craft_${family}) once {`,
-      `    Says ${this.q(this.said(line, r, ''))}.`, '    On discuss { Increase quantity(actor, rations) by 1. }', '  }'];
+    return this.placedWhere('shop', { r: r.id, name: r.name, family, line: this.said(line, r, '') });
   }
   static readonly recognition = (trades as unknown as { recognition: Record<string, string> }).recognition;
   // The calling some work asks of whoever does it: a trapper is a ranger, an old soldier a warrior, a fiddler a bard.
@@ -154,10 +148,9 @@ export class CommunityWriter {
     return needs ? ` Calling ${needs}.` : '';
   }
   private static animal(a: Animal): string[] {
-    const q = this.q;
-    return [`  Person ${a.id} ${q(a.name)} at ${a.at} { Role ${q(a.role)}. Species ${a.species}. Pronouns ${a.pronoun}. Peaceable. }`,
-      ...a.seen ? [`  Observe ${a.id}_seen near ${a.id} of ${a.id} when at(${a.id}, ${a.at})${a.night ? ' and not dark()' : ''} ${q(this.said(a.seen, a, ''))}.`] : [],
-      ...a.night ? [`  Observe ${a.id}_dark near ${a.id} of ${a.id} when at(${a.id}, ${a.at}) and dark() ${q(this.said(a.night, a, ''))}.`] : []];
+    const seen = a.seen ? this.said(a.seen, a, '') : '';
+    return this.placedWhere('animal', { a: a.id, name: a.name, at: a.at, role: a.role, species: a.species,
+      pronoun: a.pronoun, day: a.night ? '' : seen, lit: a.night ? seen : '', dark: a.night ? this.said(a.night, a, '') : '' });
   }
   // The road a settlement's strayed animal is up: each settlement its own, so that two goats are not on one road.
   private static strayRoad(region: Region, id: string) {

@@ -1,4 +1,4 @@
-# borders: where a country's road comes to its edge (src/world/region-borders.ts)
+# borders: where a country's road comes to its edge, and what the country is beside its neighbours (src/world/region-borders.ts, src/world/strategic-atlas.ts)
 // A Kyr template (see src/world/kyr-template.ts); the names and what is seen there, made in the writer from
 // borders.json and the country beyond, go in as Kyr strings ({!country}, {!called}, {!road}, {!seen}). `edge` the
 // march or the shore {id}: its stretch of country at {x}, {y}, the place itself, the old road out to it from {from}
@@ -67,3 +67,12 @@
 --- farEnd
     }
   }
+// A country of the strategic atlas (data/imbar/atlas.json), as facts the lower generators read: `country` the country
+// {c}, {name}, and what it is ({polity}); `fact` each other fact {k} of it ({text}); `beside` each country beside it,
+// on its {side} ({facing}), {other}, and what that one is ({polity}).
+--- country
+  Entity country_{c}: fact "{name} is {polity}.".
+--- fact
+  Entity country_{c}_{k}: fact "{name}: {text}.".
+--- beside
+  Entity country_{c}_{side}: fact "{facing} of {name} is {other}, {polity}.".

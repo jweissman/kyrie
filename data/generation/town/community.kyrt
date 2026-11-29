@@ -1,9 +1,16 @@
-# community: a community's places, written as Kyr (src/world/community/community-writer.ts)
+# community: a community's places and people, written as Kyr (src/world/community/community-writer.ts)
 // A Kyr template (see src/world/kyr-template.ts); the names and what is seen, made in the writer from the community's
 // tables, go in as Kyr strings ({!name}, {!way}, {!scene}...). For the town {t}: `houses` where its people are at night
 // ({!name}); `workplace` each workplace {w} off the green, at {x}, {y}{!indoors}, its {kind} from the green; and at a
 // founding's own place, `below` the stair down to what lies under it ({b}{!under}), and `view` the climb to its top
 // ({v}), to see the country from.
+// Its people: `resident` each one {r}, {name}, at their work {work} by day, of an evening at {evening}, seen at what
+// they do ({seen}, and {tavern} at the inn), ready to say something of it ({talk}, asked about {about}); `round` the
+// day's round that brings them where they ought to be; `news` the news of a neighbour that one whose work takes them
+// round the roads has ({near}, {news}); `shop` the kindness of one who has done the company's kind of work ({family},
+// {line}); and `animal` each animal {a} at {at}, seen by day ({day}, or {lit} where it is seen otherwise by night,
+// {dark}). What the writer makes from the community's tables goes in as Kyr as it is: a calling some work asks of
+// whoever does it ({!calling}), a likeness ({!likeness}), what someone sells ({!sells}).
 --- houses
   Place {t}_houses {!name} is room within {t} indoors.
 --- workplace
@@ -22,3 +29,39 @@
   }
   Observe {v}_seen at {w} as sign when state({v}, above) {!seen}.
   Rule {v}_down when state({v}, above) and not at(party, {w}) { Assert state({v}, below). }
+--- resident person if profession
+  Person {r} "{name}" at {work} { Role "{role}". Ancestry {ancestry}. Profession {background}.{!calling}{!likeness}{!sells} Peaceable. Pronouns {pronoun}. Manner {manner}. }
+--- resident person unless profession
+  Person {r} "{name}" at {work} { Role "{role}". Ancestry {ancestry}. Background {background}.{!calling}{!likeness}{!sells} Peaceable. Pronouns {pronoun}. Manner {manner}. }
+--- resident seen
+  Observe {r}_seen near {r} of {r} when at({r}, {work}) "{seen}".
+--- resident tavern if tavern
+  Observe {r}_evening near {r} of {r} when at({r}, {t}_taproom) "{tavern}".
+--- resident work
+  // Asked once: asked again, the same answer would only come again.
+  Topic {r}_work with {r} "Ask {name} about {about}" when true once {
+    Says "{talk}".
+  }
+--- round
+  // At work from seven, of an evening from six, indoors from nine; wherever they ought to be and are not, and are
+  // free to go (not travelling with the company nor following it), they go.
+  Rule {r}_day when hour(clock) >= 7 and hour(clock) < 18 and not at({r}, {work}) and able({r}) and not travelsWith({r}, party) and not following({r}, party) { Assert at({r}, {work}). }
+  Rule {r}_evening when hour(clock) >= 18 and hour(clock) < 21 and not at({r}, {evening}) and able({r}) and not travelsWith({r}, party) and not following({r}, party) { Assert at({r}, {evening}). }
+  Rule {r}_night when (hour(clock) >= 21 or hour(clock) < 7) and not at({r}, {t}_houses) and able({r}) and not travelsWith({r}, party) and not following({r}, party) { Assert at({r}, {t}_houses). }
+--- news
+  Topic {r}_news with {r} "Ask {name} for news of {near}" when true once {
+    Says "{news}".
+  }
+--- shop
+  Topic {r}_shop with {r} "Talk shop with {name}" when craft(actor, craft_{family}) once {
+    Says "{line}".
+    On discuss { Increase quantity(actor, rations) by 1. }
+  }
+--- animal person
+  Person {a} "{name}" at {at} { Role "{role}". Species {species}. Pronouns {pronoun}. Peaceable. }
+--- animal day if day
+  Observe {a}_seen near {a} of {a} when at({a}, {at}) "{day}".
+--- animal lit if lit
+  Observe {a}_seen near {a} of {a} when at({a}, {at}) and not dark() "{lit}".
+--- animal dark if dark
+  Observe {a}_dark near {a} of {a} when at({a}, {at}) and dark() "{dark}".
