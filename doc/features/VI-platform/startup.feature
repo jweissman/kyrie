@@ -180,6 +180,19 @@ Feature: Start-up and loading
     Status: open (29 Nov)
     When: M22-beta, Instruments
 
+  @OR-2716 @P3 @requirement
+  Scenario: The site's pool of worlds made ahead grown, so that a new life is not one of four worlds
+    Wanted: The site's pool of worlds made ahead grown: the title names a seed of the pool where the site has one
+      (EngineAhead, OR-2711), so that every new life's world is one of four (pufopude, talirawe, nuvabefu, tazegoze)
+      until the pool grows. Wanted: more seeds made ahead (SiteSnapshots.pool), within what the site's build and its
+      size allow (each seed about 7-10 s to make and 11.4 MB of JSON, about 0.9 MB on the wire), or a pool rotated
+      between builds, so that a player's New Game draws among many
+    How: scripts/site-snapshots.ts makes the pool from a fixed draw FreshSeeds takes; a larger pool is its count, a
+      rotated one its draw keyed by the build. Measured by the build's time and the site's size
+    Status: open (29 Nov): the lead's call, 29 Nov: the four-world pool is the trade-off for now
+    Sources: start-1129, 29 Nov
+    When: M22-beta, Instruments
+
   @OR-2714 @P2 @requirement
   Scenario: The page's Play to its first act on a world made ahead, in Chromium
     Wanted: The page's Play to its first act on a world made ahead, in Chromium: the site served (a page from a file
