@@ -27,7 +27,9 @@ export class Folded {
   // A press on the diamond: the lenses folded or unfolded where it holds any; and, to a finger, its why opened or
   // closed at the menu's foot where it has one.
   static tapped(app: ReaderApp, why: boolean) {
-    if (why && SecondLook.touching()) { SecondLook.looks.toggle(SecondLook.rail, app.state.frame); }
+    if (why && SecondLook.touching()) {
+      SecondLook.looks.toggle(SecondLook.rail, app.state.frame, SecondLook.railWhy(app));
+    }
     Folded.toggle(app);
   }
   static toggle(app: ReaderApp) {

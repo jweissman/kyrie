@@ -135,12 +135,17 @@
 /* The mark's tap is not the row's press: the row is not drawn pressed under it. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:has(> .row-more:active):not([data-taken]) {
   background-color: transparent; }
-:root .second-look { margin: 4px 0 0; padding: 8px 14px 9px 22px; border-radius: var(--choice-radius);
-  background: var(--choice-ground-hot); font: var(--t-aside); color: var(--ivory); text-wrap: pretty; }
-:root .second-look > p { margin: 0; }
-:root .second-look > p + p { margin-top: 4px; }
-:root .second-look > .look-title { font: 400 15px/1.3 var(--do); }
-:root :is(ol.led, .replies) > li.rail-look { list-style: none; }
+/* The reserved line under the rows (the Spectrum's lesson, OR-2557): one height, two lines of the aside's type, held
+   whether or not a row is considered, so that nothing moves when one is; what it says, the look a finger opened or the
+   considered row's, plain words in the meta ink, cut at two lines, never grown. */
+:root .look-line { list-style: none; box-sizing: border-box; height: calc(2.8em + 8px);
+  margin: 2px 0 0; padding: 4px 14px 4px 22px; overflow: hidden; font: var(--t-aside); line-height: 1.4;
+  color: var(--text-meta, var(--dim)); }
+:root .look-line > :is(p, .second-look) { margin: 0; padding: 0; background: none; border-radius: 0; font: inherit;
+  line-height: inherit; color: inherit; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; text-wrap: pretty; }
+:root .look-line > .second-look { color: var(--ivory); }
+:root .look-line > .second-look > p { margin: 0; display: inline; }
 /* Taking one's leave, quieter than what can be said. */
 :root .talk .dialogue .leave .choice-row.choice-row { color: var(--dim); }
 :root .talk .dialogue .choosing:not(:has(button)) + .leave .choice-row.choice-row { color: var(--ivory); }

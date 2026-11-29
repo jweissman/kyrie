@@ -73,7 +73,7 @@ export class TalkStage {
         header={<TalkStage.Speaker app={app} name={name!} role={role.join(' · ')}>
           <Stage.When frame={frame} extra={frame.screen.place.name} /></TalkStage.Speaker>}
         narrative={<TalkStage.Lines lines={q.lines} pending={s.pending?.said} ready={Moments.ready(frame.screen)} app={app} />}
-        menu={<div className="answer">
+        menu={<div className="answer" {...SecondLook.considering(app)}>
             <div className="choosing">
               {q.trading ? <TalkStage.Trading app={app} q={q} draw={draw} /> : <>
                 {who.recruit && <TalkStage.Recruit recruit={who.recruit} coin={frame.screen.purse.coin} />}
@@ -106,6 +106,8 @@ export class TalkStage {
               {!q.trading && more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
                 onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
                 label={more.label} aside={more.note} /></li>}
+              {/* What a considered row says, in its reserved line at the foot (OR-2557). */}
+              <SecondLook.Line app={app} />
             </ol>
           </div>} />
     );
@@ -343,7 +345,6 @@ export class TalkStage {
           {...bar ? { indicator } : {}} {...seen.look ? { look: seen.look } : {}} more={seen.more}
           label={<span className="said">{Typography.curl(words)}{c.note && <small> · {Typography.curl(c.note)}</small>}
             {asked && <small> · asked</small>}{pays && <span className="for-you sr-only">, for you</span>}</span>} />
-        {seen.said}
         {c.children && draw.open.has(c.id) && <ol className="opened-list">{c.children.map(k => <TalkStage.Reply key={k.id}
           choice={k} draw={draw} />)}</ol>}
       </li>

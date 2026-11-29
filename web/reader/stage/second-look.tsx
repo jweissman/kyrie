@@ -1,8 +1,10 @@
-import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useSyncExternalStore, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode }
+  from 'react';
 import type { ReaderApp } from '../reader-app';
 import { RowDepth, type Depth } from '../../../src/frame/row-depth';
 import { Typography } from '../../../src/presentation/typography';
 import { SecondLooks } from '../second-looks';
+import { Considering } from '../considering';
 import { KeyLabels } from '../key-labels';
 import { Guidance } from '../guidance';
 
@@ -14,11 +16,15 @@ import { Guidance } from '../guidance';
 // press (OR-185), so that a tap meant to read never does the act its way to its look is a small mark beside it ('beside':
 // in the slot its key stands in for the keys, hidden while the hand is a finger, menu.css), whose tap opens the look and
 // does nothing else; a second tap, or a tap anywhere else, closes it. A row the engine holds ('press') is read at a press
-// as creation's are (Press, OR-1975). The diamond's why (Rail.why) is opened the same way by a tap on the diamond, at the
-// menu's foot, just above it.
-export interface Looked { look?: string; more?: ReactNode; said?: ReactNode }
+// as creation's are (Press, OR-1975). The diamond's why (Rail.why) is opened the same way by a tap on the diamond.
+// Where it is shown (the Spectrum's lesson for the painted page, OR-2557): in one line of fixed height under the rows,
+// two lines and no more, reserved whether or not anything is considered, so that nothing moves when a row is: the look
+// a finger opened, else the look of the row a mouse or the keys consider now. Never under the row, which had moved the
+// rows under it.
+export interface Looked { look?: string; more?: ReactNode }
 export class SecondLook {
   static readonly looks = new SecondLooks();
+  static readonly considered = new Considering();
   static readonly rail = 'rail';
   // The row whose look stands open on the frame drawn.
   static use(app: ReaderApp): string | undefined {
@@ -36,8 +42,7 @@ export class SecondLook {
     if (!lines.length) { return {}; }
     const look = lines.join('\n');
     if (depth.more !== 'beside') { return { look }; }
-    return { look, more: <SecondLook.Mark id={id} on={on} open={open === id} />,
-      said: open === id ? <SecondLook.Said {...title ? { title } : {}} why={why} /> : undefined };
+    return { look, more: <SecondLook.Mark id={id} on={on} open={open === id} lines={lines} /> };
   }
   // Whether the hand now is a finger (KeyLabels: the last input's).
   static touching(): boolean {
@@ -47,17 +52,43 @@ export class SecondLook {
   static railWhy(app: ReaderApp): string[] {
     return RowDepth.look({ why: app.state.frame?.leaf.glance?.rail?.why ?? [] }, undefined, Guidance.shown(app));
   }
-  // The diamond's look at the menu's foot, where a tap on it opened it.
-  static Rail({ app, open }: { app: ReaderApp; open: string | undefined }) {
-    const why = open === SecondLook.rail ? SecondLook.railWhy(app) : [];
-    return why.length ? <li className="rail-look"><SecondLook.Said why={why} /></li> : null;
+  // The reserved line under a menu's rows (OR-2557): the look a finger opened (a row's, or the diamond's), else what
+  // the row a mouse or the keys consider says; empty, it keeps its height all the same.
+  static Line({ app }: { app: ReaderApp }) {
+    const on = app.state.frame;
+    const open = useSyncExternalStore(SecondLook.looks.subscribe, () => SecondLook.looks.said(on), () => undefined);
+    const considered = useSyncExternalStore(SecondLook.considered.subscribe, () => SecondLook.considered.now(on),
+      () => undefined);
+    const lines = open ?? (considered ? considered.split('\n') : []);
+    return <li className="look-line" data-look-line="" aria-live="polite">
+      {open ? <SecondLook.Said lines={lines} /> : lines.length > 0 && <p className="look-considered">
+        {Typography.curl(SecondLook.sentence(lines))}</p>}</li>;
+  }
+  // The rows' own events that say which row is considered (spread on the list that holds them): the pointer over a
+  // row, or the keys' focus on it; the pointer gone from the list, none. On the screen drawn, which a new one clears.
+  static considering(app: ReaderApp) {
+    const on = app.state.frame;
+    return {
+      onPointerOver: (e: PointerEvent<HTMLElement>) => { SecondLook.consider(e.target, e.currentTarget, on); },
+      onFocus: (e: FocusEvent<HTMLElement>) => { SecondLook.consider(e.target, e.currentTarget, on); },
+      onPointerLeave: () => { SecondLook.considered.set(undefined, on); } };
+  }
+  // A row's look as its words' title holds it (ChoiceRow.Parts); a pointer between rows leaves the line as it was.
+  private static consider(target: EventTarget, list: HTMLElement, on: unknown) {
+    const row = (target as Element).closest?.('.choice-row');
+    if (!row || !list.contains(row)) { return; }
+    SecondLook.considered.set(row.querySelector('.row-label')?.getAttribute('title') ?? undefined, on);
+  }
+  // The lines said as one passage, each a sentence.
+  static sentence(lines: readonly string[]): string {
+    return lines.map(l => (/[.!?…:]$/.test(l) ? l : `${l}.`)).join(' ');
   }
   // The way to a row's look: a mark in the row, in its key's slot, whose tap opens or closes the look and is kept from
   // the row (whose press would take it). Hidden from a reader of the page, who has its words' title.
-  static Mark({ id, on, open }: { id: string; on: unknown; open: boolean }) {
+  static Mark({ id, on, open, lines }: { id: string; on: unknown; open: boolean; lines: readonly string[] }) {
     const tapped = (e: MouseEvent) => {
       e.stopPropagation(); e.preventDefault();
-      SecondLook.looks.toggle(id, on);
+      SecondLook.looks.toggle(id, on, lines);
     };
     return <span className="row-more" data-look-for={id} aria-hidden="true" {...open ? { 'data-open': true } : {}}
       onClick={tapped}>
@@ -67,7 +98,7 @@ export class SecondLook {
   // The look opened: its title, then each colour's why, in plain words. A tap anywhere but on what opened it closes it,
   // at its click, not as the finger comes down: closed at once, the rows under it had moved up under the finger, and
   // the tap that closed it had taken the row that came there.
-  static Said({ title, why }: { title?: string; why: string[] }) {
+  static Said({ lines }: { lines: readonly string[] }) {
     useEffect(() => {
       const away = (e: Event) => {
         if (!(e.target as Element | null)?.closest?.('[data-look-for]')) { SecondLook.looks.elsewhere(); }
@@ -75,12 +106,7 @@ export class SecondLook {
       window.addEventListener('click', away, true);
       return () => { window.removeEventListener('click', away, true); };
     }, []);
-    // Brought into the menu's view where the column scrolls, as little as it must be.
-    const shown = useRef<HTMLDivElement>(null);
-    useEffect(() => { shown.current?.scrollIntoView?.({ block: 'nearest' }); }, []);
-    return <div ref={shown} className="second-look" role="note" data-second-look="">
-      {title && <p className="look-title">{Typography.curl(title)}</p>}
-      {why.map(w => <p key={w} className="look-why">{Typography.curl(w)}</p>)}
-    </div>;
+    return <div className="second-look" role="note" data-second-look="">
+      <p>{Typography.curl(SecondLook.sentence(lines))}</p></div>;
   }
 }

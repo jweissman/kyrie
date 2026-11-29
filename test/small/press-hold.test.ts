@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PressHold, type HoldClock } from '../../web/reader/press-hold';
-import type { ReactElement } from 'react';
+import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SecondLooks } from '../../web/reader/second-looks';
 import { SecondLook } from '../../web/reader/stage/second-look';
@@ -101,15 +101,17 @@ describe('a row\'s second look, at a touch', () => {
     const screen = {}, depth = RowDepth.of('Ask Eamon for any news of the beeches beyond the mill-race');
     expect(depth.more).toBe('beside');
     const seen = SecondLook.parts(undefined, screen, 'row', { depth, drawn: depth.intent });
-    const mark = seen.more as ReactElement<{ id: string; on: unknown; open: boolean }>;
+    const mark = seen.more as ReactElement<{ id: string; on: unknown; open: boolean; lines: readonly string[] }>;
     const tap = (SecondLook.Mark(mark.props) as ReactElement<{ onClick: (e: unknown) => void }>).props.onClick;
     const event = { stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() { /* a tap */ } };
     tap(event);
     expect(event.stopped).toBe(true);
     expect(SecondLook.looks.open(screen)).toBe('row');
     expect(SecondLook.looks.open({})).toBeUndefined();
-    const open = SecondLook.parts('row', screen, 'row', { depth, drawn: depth.intent });
-    expect(renderToStaticMarkup(open.said as ReactElement)).toContain(depth.title);
+    // Said in the reserved line under the rows (OR-2557), never under the row: the lines it opened with.
+    expect(SecondLook.looks.said(screen)?.[0]).toBe(depth.title);
+    expect(renderToStaticMarkup(createElement(SecondLook.Said, { lines: SecondLook.looks.said(screen)! })))
+      .toContain(depth.title);
     SecondLook.looks.elsewhere();
     expect(SecondLook.looks.open(screen)).toBeUndefined();
     expect(SecondLook.parts(undefined, screen, 'row', { depth: RowDepth.of('Go down'), drawn: 'Go down' })).toEqual({});

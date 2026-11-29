@@ -216,8 +216,7 @@ export class GlanceStage {
     return <li data-question={row.id === PlaceQuestion.more ? 'more' : 'row'}>
       <ChoiceRow.Act choice={row} draw={draw} {...row.id === PlaceQuestion.more ? {} : { shown: n }} className="led-act asked"
         {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...seen.look ? { look: seen.look } : {}}
-        more={seen.more} label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} />
-      {seen.said}</li>;
+        more={seen.more} label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} /></li>;
   }
   // A row's three depths as the engine's question at the place holds them (OR-2223: RowDepths), by its id or, of the
   // four, by the act the glance leads with.
@@ -225,9 +224,10 @@ export class GlanceStage {
   // A page of the place's question past its four: its rows, and Something else….
   static Paged({ app, draw, rows }: { app: ReaderApp; draw: Draw; rows: Choice[] }) {
     const open = SecondLook.use(app);
-    return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now">
+    return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now"
+      {...SecondLook.considering(app)}>
       {rows.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={i + 1} open={open} />)}
-      <SecondLook.Rail app={app} open={open} /></ol>;
+      <SecondLook.Line app={app} /></ol>;
   }
   // The lens turned on at the rail (CN-01, CN-05; the owner, 14 November: "A lens is a change of attention, not a game
   // action or a new location"): Go the places, Look the things, Wait the time, Talk the people. Turning one on is the
@@ -542,7 +542,8 @@ export class GlanceStage {
     const open = SecondLook.use(app);
     if (!shown.length && !after.length) { return null; }
     return (
-      <ol {...PageFrame.slot('menu')} className="led" aria-label="What you could do now">{shown.map(({ a, c }, i) => {
+      <ol {...PageFrame.slot('menu')} className="led" aria-label="What you could do now" {...SecondLook.considering(app)}>
+        {shown.map(({ a, c }, i) => {
         // What it is to the company, drawn by the page's one table of tones (see Emphasis), and said in words; the aim's
         // gold and words only on the one choice that carries it on, where the page shows the way (see Guidance).
         const gilded = !!a.continues && Guidance.shown(app), depth = GlanceStage.depth(app, a.choice);
@@ -583,11 +584,10 @@ export class GlanceStage {
             label={Typography.curl(label)}
             aside={note && GlanceStage.aside(note)}
             extra={a.marks.map(m => <span key={m.kind} className={`led-mark mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}>{Typography.curl(Words.upper(m.said))}</span>)} />}
-          {seen.said}
           <PlaceStage.Opened choice={c} draw={draw} />
         </li>;
       })}{after.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={shown.length + i + 1}
-        open={open} />)}<SecondLook.Rail app={app} open={open} /></ol>
+        open={open} />)}<SecondLook.Line app={app} /></ol>
     );
   }
   // What a row says under its words: what it adds (whom it is done with, what it opens); but what kind of thing it is

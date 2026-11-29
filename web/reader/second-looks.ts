@@ -7,12 +7,17 @@ import type { HoldEnds } from './press-hold';
 // closed, and taken only at a hold. Nothing here takes an act: taking is its row's, as it always was.
 // Kept apart from the page (no DOM, no React), so that a spec holds it to its contract with a held press's own clock.
 export class SecondLooks {
-  private at?: { id: string; on: unknown };
+  private at?: { id: string; on: unknown; lines?: readonly string[] };
   private readonly heard = new Set<() => void>();
   // The row whose look is open on this screen (on: the frame it was opened on), or none.
   open(on: unknown): string | undefined { return this.at && this.at.on === on ? this.at.id : undefined; }
-  // A tap on a row's way to its look: opened, or closed where it was open.
-  toggle(id: string, on: unknown) { this.set(this.open(on) === id ? undefined : { id, on }); }
+  // What the open look says (its title, then each colour's why), where it was opened with its words.
+  said(on: unknown): readonly string[] | undefined { return this.open(on) !== undefined ? this.at?.lines : undefined; }
+  // A tap on a row's way to its look: opened, or closed where it was open; lines: what it says, for the reserved line
+  // under the rows that shows it (OR-2557).
+  toggle(id: string, on: unknown, lines?: readonly string[]) {
+    this.set(this.open(on) === id ? undefined : { id, on, ...lines ? { lines } : {} });
+  }
   // A tap anywhere else, or the row taken: closed.
   elsewhere() { this.set(undefined); }
   // A held row's press as it reads and takes (PressHold's ends): a press reads, its look opened or closed; a hold takes
@@ -32,3 +37,4 @@ export class SecondLooks {
     for (const heard of this.heard) { heard(); }
   }
 }
+
