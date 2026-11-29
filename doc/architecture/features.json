@@ -49,6 +49,7 @@
    "interface/spectrum-trade": "trade",
    "interface/spectrum-sound": "page-ui",
    "interface/spectrum-cards": "page-ui",
+   "interface/spectrum-soft": "page-ui",
    "interface/creation-curtain": "creation",
    "interface/embers-wind": "opening",
    "interface/embers-particles": "opening",

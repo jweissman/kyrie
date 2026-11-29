@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 426 pins (395 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 739 live rows, 311 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 430 pins (399 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 739 live rows, 311 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1027,7 +1027,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 30 met · 8 wanted · 4 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 34 met · 8 wanted · 4 defects
   - ✓ is a template of its own, drawn while the engine says the company sits at a card table
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
   - ✓ lays out creation's three black cards, the one considered bright
@@ -1046,6 +1046,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets a template of its own be registered, drawn in the one frame with a body of its own
   - ✓ is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
   - ✓ is applied by the frame to every page, the title too, and asked for by the address
+  - ✓ holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
+  - ✓ makes its voices soft: middle levels, swelling in, no tune above E5, a round bass but in a fight
+  - ✓ lilts: most moods in triple time, the tune breathing between phrases
+  - ✓ rounds the squares: a square of 2 kHz keeps little of its overtones above 5 kHz
   - ✓ gives a period its frequency, 1,773,400 / (16·P), and sounds it
   - ✓ steps the envelope through its shapes as the data sheet draws them
   - ✓ has sixteen levels on a measured curve, not a line, and its mixer enables at 0

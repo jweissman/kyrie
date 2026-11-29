@@ -9,28 +9,26 @@
       ],
       "creation": [
         "dorian 0 2 3 5 7 9 10",
-        "mixolydian 0 2 4 5 7 9 10",
         "aeolian 0 2 3 5 7 8 10"
       ],
       "dark": [
-        "phrygian 0 1 3 5 7 8 10",
-        "aeolian 0 2 3 5 7 8 10"
+        "aeolian 0 2 3 5 7 8 10",
+        "phrygian 0 1 3 5 7 8 10"
       ],
       "release": [
-        "ionian 0 2 4 5 7 9 11",
-        "lydian 0 2 4 6 7 9 11"
+        "dorian 0 2 3 5 7 9 10",
+        "mixolydian 0 2 4 5 7 9 10"
       ],
       "inn": [
-        "mixolydian 0 2 4 5 7 9 10",
-        "ionian 0 2 4 5 7 9 11",
-        "dorian 0 2 3 5 7 9 10"
+        "dorian 0 2 3 5 7 9 10",
+        "mixolydian 0 2 4 5 7 9 10"
       ],
       "fight": [
-        "phrygian 0 1 3 5 7 8 10",
-        "harmonic 0 2 3 5 7 8 11"
+        "aeolian 0 2 3 5 7 8 10",
+        "phrygian 0 1 3 5 7 8 10"
       ],
       "rest": [
-        "ionian 0 2 4 5 7 9 11",
+        "aeolian 0 2 3 5 7 8 10",
         "dorian 0 2 3 5 7 9 10"
       ]
     }
@@ -118,35 +116,34 @@
     }
   },
   "musicBass": {
-    "about": "A bar of the bass, a row a letter: R the chord's root, 5 its fifth, 8 its octave, ~ held, . let go.",
+    "about": "A bar of the bass, a row a letter: R the chord's root, 5 its fifth, 8 its octave, ~ held, . let go. Twelve rows in triple time (the lilt: the owner, 29 November), sixteen for a fight.",
     "discriminator": "mood",
     "groups": {
       "title": [
-        "R~~~..R~5~~~R~~~",
-        "R~~~~~~~5~~~8~5~"
+        "R~~~~~5~~~~~",
+        "R~~~5~~~8~~~"
       ],
       "creation": [
-        "R~.R5~.5R~.R8~5~",
-        "R~~~5~~~R~~~5~~~"
+        "R~~~5~~~8~~~",
+        "R~~~~~5~~~~~"
       ],
       "dark": [
-        "R~~~~~~~~~~~....",
-        "R~~~~~~~5~~~~~~~"
+        "R~~~~~~~~~~~",
+        "R~~~~~~~~~.."
       ],
       "release": [
-        "R~5~8~5~R~5~8~5~",
-        "R~~~5~~~8~~~5~~~"
+        "R~~~5~~~8~~~"
       ],
       "inn": [
-        "R~5~R~5~R~5~8~5~",
-        "R.5.R.5.R.5.8.5."
+        "R~~5~~8~~5~~",
+        "R~~~5~~~5~~~"
       ],
       "fight": [
         "R.R.R.R.5.5.8.5.",
         "RR.RR.R.55.58.5."
       ],
       "rest": [
-        "R~~~~~~~5~~~~~~~"
+        "R~~~~~~~~~~~"
       ]
     }
   },
@@ -155,69 +152,63 @@
     "discriminator": "mood",
     "groups": {
       "title": [
-        "0 1 1 -1 -1 2 -1 -1",
-        "0 -1 -2 1 2 1 -1 0",
-        "2 -1 -1 3 -2 -1 1 -1"
+        "1 1 -1 -1 1 -2 1 -1",
+        "0 1 1 1 -1 -1 -1 0"
       ],
       "creation": [
-        "0 1 2 -1 1 -2 1 -2",
-        "1 1 1 -2 -1 2 -2 0"
+        "1 1 -1 1 -1 -1"
       ],
       "dark": [
-        "0 -1 0 1 0 -1 -1 2",
-        "0 0 -1 1"
+        "0 -1 0 1"
       ],
       "release": [
-        "0 2 1 2 -1 -2 1 -3",
-        "1 1 2 -1 -1 -2 1 -1"
+        "1 1 1 -1 -1 -1"
       ],
       "inn": [
-        "0 2 -1 2 -1 -1 2 -3",
-        "1 -1 2 -2 3 -1 -1 -1"
+        "1 1 -1 -1 2 -1 -1 0"
       ],
       "fight": [
         "0 1 -1 1 -1 2 -2 0",
         "3 -1 -1 -1 3 -1 -1 -1"
       ],
       "rest": [
-        "0 -1 -1 2 0 -1 1 0"
+        "1 -1 -1 1"
       ]
     }
   },
   "musicRhythm": {
-    "about": "Half a bar of the tune, a row a letter: x a note, ~ held, . a rest.",
+    "about": "Half a bar of the tune, a row a letter: x a note, ~ held, . a rest (six rows in triple time, eight in a fight's).",
     "discriminator": "mood",
     "groups": {
       "title": [
-        "x~~~x~x~",
-        "x~x~x~~~",
-        "x~~~~~x~"
+        "x~~~x~",
+        "x~~~~~",
+        "x~x~x~"
       ],
       "creation": [
-        "x~xxx~~~",
-        "x~x~xxx~",
-        "x~~x~~x~"
+        "x~~~x~",
+        "x~x~x~"
       ],
       "dark": [
-        "x~~~~~~~",
-        "x~~~~~.."
+        "x~~~~~",
+        "x~~~.."
       ],
       "release": [
-        "xxx~x~x~",
-        "x~xxx~x~"
+        "x~x~x~",
+        "x~~~x~"
       ],
       "inn": [
-        "x~xxx~xx",
-        "xxx~x~x~",
-        "x~x~xxx~"
+        "x~~x~x",
+        "x~xx~~",
+        "x~~x~~"
       ],
       "fight": [
         "xxxxx~x~",
         "xx.xx.xx"
       ],
       "rest": [
-        "x~~~x~~~",
-        "x~~~~~~~"
+        "x~~~~~",
+        "x~~~x~"
       ]
     }
   },
@@ -227,8 +218,7 @@
     "groups": {
       "title": [
         "flute",
-        "horn",
-        "flute"
+        "choir"
       ],
       "creation": [
         "flute",
@@ -238,20 +228,17 @@
         "choir"
       ],
       "release": [
-        "horn",
         "flute"
       ],
       "inn": [
-        "flute",
-        "flute",
-        "horn"
+        "flute"
       ],
       "fight": [
         "horn"
       ],
       "rest": [
-        "flute",
-        "choir"
+        "choir",
+        "flute"
       ]
     }
   },
@@ -260,32 +247,113 @@
     "discriminator": "mood",
     "groups": {
       "title": [
+        "9",
+        "10"
+      ],
+      "creation": [
+        "8",
+        "9"
+      ],
+      "dark": [
+        "12",
+        "14"
+      ],
+      "release": [
+        "8",
+        "9"
+      ],
+      "inn": [
         "7",
         "8"
       ],
-      "creation": [
-        "6",
-        "7"
-      ],
-      "dark": [
-        "10",
-        "12"
-      ],
-      "release": [
-        "6",
-        "7"
-      ],
-      "inn": [
-        "5",
-        "6"
-      ],
       "fight": [
-        "4",
-        "5"
+        "6",
+        "7"
       ],
       "rest": [
-        "9",
-        "10"
+        "12",
+        "13"
+      ]
+    }
+  },
+  "musicBassVoice": {
+    "about": "The bass's voice: round, a soft square swelling in (the default: the owner, 29 November, \"softer, more sombre\"); buzz, the envelope's distorted saw, a fight's alone.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "round"
+      ],
+      "creation": [
+        "round"
+      ],
+      "dark": [
+        "round"
+      ],
+      "release": [
+        "round"
+      ],
+      "inn": [
+        "round"
+      ],
+      "fight": [
+        "buzz"
+      ],
+      "rest": [
+        "round"
+      ]
+    }
+  },
+  "musicOctave": {
+    "about": "The octaves the bass and the tune sound in (the bass's root, the tune's tonic; horns a tune an octave lower): the middle and low registers, the tune never above E5.",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "2 3"
+      ],
+      "creation": [
+        "2 3"
+      ],
+      "dark": [
+        "2 3"
+      ],
+      "release": [
+        "2 3"
+      ],
+      "inn": [
+        "2 3"
+      ],
+      "fight": [
+        "2 4"
+      ],
+      "rest": [
+        "2 3"
+      ]
+    }
+  },
+  "musicLevel": {
+    "about": "Each mood's level, a share of the worklet's gain, so that the moods sit together: set from the soft census's measures (test/features/interface/spectrum-soft.pin), most at about -34 dBFS RMS at a gain of a half, the dark and a rest a decibel back, a fight two forward (it had been five: its buzz is the one bass at the chip's whole range).",
+    "discriminator": "mood",
+    "groups": {
+      "title": [
+        "0.912"
+      ],
+      "creation": [
+        "1.202"
+      ],
+      "dark": [
+        "1.084"
+      ],
+      "release": [
+        "0.933"
+      ],
+      "inn": [
+        "0.891"
+      ],
+      "fight": [
+        "0.692"
+      ],
+      "rest": [
+        "1.047"
       ]
     }
   }

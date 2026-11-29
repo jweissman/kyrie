@@ -20,6 +20,8 @@ class AyProcessor extends scope.AudioWorkletProcessor {
   private tracker?: AyTracker;
   private left = 0;
   private gain = 0.6;
+  // The mood's own level (musicLevel), so that the moods sit together.
+  private level = 1;
   constructor() {
     super();
     this.port.onmessage = this.heard.bind(this);
@@ -33,6 +35,7 @@ class AyProcessor extends scope.AudioWorkletProcessor {
     if (this.tracker?.song.id === song?.id) { return; }
     this.chip = new AyChip();
     this.tracker = song ? new AyTracker(song) : undefined;
+    this.level = asked ? AyComposer.level(asked.mood) : 1;
     this.left = 0;
   }
   process(_inputs: Float32Array[][], outputs: Float32Array[][]): boolean {
@@ -41,7 +44,7 @@ class AyProcessor extends scope.AudioWorkletProcessor {
     for (let at = 0; at < first.length;) {
       if (this.left <= 0) { this.frame(); this.left += scope.sampleRate / 50; }
       const n = Math.min(first.length - at, Math.ceil(this.left));
-      this.chip.render(first.subarray(at, at + n), scope.sampleRate, this.tracker ? this.gain : 0);
+      this.chip.render(first.subarray(at, at + n), scope.sampleRate, this.tracker ? this.gain * this.level : 0);
       at += n; this.left -= n;
     }
     for (let c = 1; c < out.length; c++) { out[c]!.set(first); }

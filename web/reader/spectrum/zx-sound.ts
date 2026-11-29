@@ -62,7 +62,7 @@ export class ZxSound {
         const node = new AudioWorkletNode(context, 'ay-3-8912', { outputChannelCount: [1] });
         node.connect(context.destination);
         ZxSound.context = context; ZxSound.node = node;
-        node.port.postMessage({ play: ZxSound.wanted, gain: 0.15 });
+        node.port.postMessage({ play: ZxSound.wanted, gain: 0.5 });
         await context.resume();
       } catch { ZxSound.context = undefined; ZxSound.node = undefined; }
     })();

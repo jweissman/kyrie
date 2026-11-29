@@ -27,14 +27,20 @@ export interface AyTrack { instrument: string; notes: string }
 export interface AySong { id: string; speed: number; tracks: [AyTrack, AyTrack, AyTrack]; then?: string }
 interface Voice { note?: number; at: number; level: number; off: boolean }
 export class AyTracker {
+  // Soft (the owner, 29 November: "a bit harsh and painful -- I wonder if it could be softer, more sombre -- lilting"):
+  // every voice swells in over frames (no note at its loudest at once), stands in the chip's middle levels (8 to 10),
+  // and a long note's vibrato is slow (two seconds round), never a flutter. The round bass is the default, a soft
+  // square; the buzz only a fight's.
   static readonly instruments: Record<string, AyInstrument> = {
+    round: { levels: [4, 6, 7, 8, 9, 9, 9, 8], release: 1 },
     buzz: { levels: [16], release: 16, buzz: 8 },
-    choir: { levels: [2, 3, 4, 5, 6, 7, 7, 8, 8, 9, 9, 10], release: 1, vibrato: { depth: 0, every: 2, after: 0 } },
-    choir2: { levels: [2, 3, 4, 5, 6, 7, 7, 8, 8, 9, 9, 10], release: 1, vibrato: { depth: 0, every: 2, after: 0 },
-      detune: 1 },
-    flute: { levels: [7, 9, 10, 10, 9], release: 2, vibrato: { depth: 0.008, every: 8, after: 10 } },
-    horn: { levels: [15, 14, 13, 12, 12, 11], release: 3 },
-    horn5: { levels: [15, 14, 13, 12, 12, 11], release: 3, transpose: 7 },
+    choir: { levels: [1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8], release: 1,
+      vibrato: { depth: 0.004, every: 100, after: 25 } },
+    choir2: { levels: [1, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8], release: 1,
+      vibrato: { depth: 0.004, every: 100, after: 25 }, detune: 1 },
+    flute: { levels: [3, 5, 7, 8, 9, 10, 10, 9], release: 1, vibrato: { depth: 0.006, every: 100, after: 25 } },
+    horn: { levels: [5, 7, 9, 10, 10, 9], release: 1 },
+    horn5: { levels: [4, 6, 8, 9, 9, 8], release: 1, transpose: 7 },
   };
   // A note's MIDI number from its name: A4 is 69.
   static midi(token: string): number | undefined {
@@ -51,6 +57,8 @@ export class AyTracker {
   // The frames the song takes to play through once: its longest track's rows.
   get length(): number { return Math.max(...this.rows.map(r => r.length)) * this.song.speed; }
   get done(): boolean { return this.frame >= this.length; }
+  // Round again from the top, its voices as they are (the piece looped without a seam).
+  rewind() { this.frame = 0; }
   // One frame: the register writes it makes, in order (R13 only where a buzz begins, which restarts the envelope).
   tick(): [number, number][] {
     const { speed } = this.song, row = Math.floor(this.frame / speed), first = this.frame % speed === 0;

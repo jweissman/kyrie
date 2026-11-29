@@ -100,9 +100,9 @@ describe('Interface › The Spectrum\'s sound', () => {
     // The first frame: A's period and B's, both tones on, A handed to the envelope at the bass's buzz (its period a
     // sixteenth of the tone's), the flute soft, and the envelope's shape written last, which begins it.
     expect(t.tick()).toEqual([[0, a1 & 255], [1, a1 >> 8], [2, a4 & 255], [3, a4 >> 8], [7, 0b111100], [8, 16],
-      [9, 7], [10, 0], [11, Math.round(a1 / 16) & 255], [12, Math.round(a1 / 16) >> 8], [13, 8]]);
-    // Then only what changed: the flute swelling.
-    expect(t.tick()).toEqual([[9, 9]]);
+      [9, 3], [10, 0], [11, Math.round(a1 / 16) & 255], [12, Math.round(a1 / 16) >> 8], [13, 8]]);
+    // Then only what changed: the flute swelling in (softly: test/features/interface/spectrum-soft.pin).
+    expect(t.tick()).toEqual([[9, 5]]);
     for (let i = 2; i < 6; i++) { t.tick(); }
     // The bass let go: its channel silent, its tone off; the envelope not begun again.
     const off = t.tick();
@@ -122,7 +122,10 @@ describe('Interface › The Spectrum\'s sound', () => {
     expect(writes('s0', 'dark')).not.toEqual(writes('s1', 'dark'));
     for (const mood of Moods.all) {
       const song = AyComposer.compose('kyr', mood);
-      expect(song.tracks.map(tr => tr.notes.split(' ').length)).toEqual([128, 128, 128]);
+      // Eight bars of twelve rows (triple time) or sixteen (a fight's), every track as long.
+      const lengths = song.tracks.map(tr => tr.notes.split(' ').length);
+      expect([96, 128]).toContain(lengths[0]!);
+      expect(lengths).toEqual([lengths[0]!, lengths[0]!, lengths[0]!]);
       const notes = song.tracks.flatMap(tr => tr.notes.split(' '));
       expect(notes.every(n => /^[.-]$/.test(n) || AyTracker.midi(n) !== undefined)).toBe(true);
     }

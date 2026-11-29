@@ -265,3 +265,23 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum
     Test: lays out creation's three black cards, the one considered bright
+
+  Scenario: holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
+    Spec: test/features/interface/spectrum-soft.pin.test.ts
+    In: Interface › The Spectrum's sound is soft
+    Test: holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
+
+  Scenario: makes its voices soft: middle levels, swelling in, no tune above E5, a round bass but in a fight
+    Spec: test/features/interface/spectrum-soft.pin.test.ts
+    In: Interface › The Spectrum's sound is soft
+    Test: makes its voices soft: middle levels, swelling in, no tune above E5, a round bass but in a fight
+
+  Scenario: lilts: most moods in triple time, the tune breathing between phrases
+    Spec: test/features/interface/spectrum-soft.pin.test.ts
+    In: Interface › The Spectrum's sound is soft
+    Test: lilts: most moods in triple time, the tune breathing between phrases
+
+  Scenario: rounds the squares: a square of 2 kHz keeps little of its overtones above 5 kHz
+    Spec: test/features/interface/spectrum-soft.pin.test.ts
+    In: Interface › The Spectrum's sound is soft
+    Test: rounds the squares: a square of 2 kHz keeps little of its overtones above 5 kHz
