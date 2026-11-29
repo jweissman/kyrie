@@ -35,9 +35,10 @@ export interface ExchangeLine extends Typed {
 // act: the action told, by its name; struck: someone was hurt by it (a trap's blade on the way in).
 // held: a fight that had a page of its own, whose blows and end were told there (the page's host says so).
 // owed: what a speaker has yet to say, past their turn's three sentences (SpeechOwed).
+// whole: a deliberate look (the place looked about: PlaceLook), told whole past the budget (ToldLines' looked).
 export interface Exchange { said?: string; lines: ExchangeLine[]; notes: string[]; noted?: Note[]; owed?: Owed;
   tone: 'act' | 'fight' | 'fail'; aims?: { id: string; text: string; now?: true; begins?: string }[]; act?: string;
-  struck?: true; held?: true }
+  struck?: true; held?: true; whole?: true }
 // What the page tells, kept apart by what it is for: the present situation (what this place is, and who and what
 // is here), what has changed since the company was last here, and what came of the last thing it did.
 export interface Leaf {

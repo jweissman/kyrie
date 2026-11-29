@@ -32,6 +32,7 @@ import { RunnerTalks } from './runner-talks';
 import { MenuTree } from '../frame/menu-tree';
 import { PlaceQuestion } from '../frame/place-question';
 import { SpeechOwed } from '../presentation/speech-owed';
+import { PlaceLook } from '../presentation/place-look';
 import { QuestionAsked } from '../frame/question-asked';
 import type { Question } from '../frame/talk-question';
 import { PackSaid } from '../presentation/pack-said';
@@ -210,6 +211,12 @@ export class Runner {
     if (on && on.command) {
       made.offer.primary = [...made.offer.primary, { id: on.command, label: on.label, type: 'talk', marks: [],
         does: on.command, aspects: [] }];
+    }
+    // Looking about, where the glance left the place unread, on the first page as the page draws it (PlaceLook).
+    const look = !asked && !paged && question?.place?.rows.find(r => r.id === PlaceLook.id);
+    if (look) {
+      made.offer.rest = [...made.offer.rest, { id: PlaceLook.command, label: look.label, type: 'act', marks: [],
+        does: PlaceLook.command, aspects: [] }];
     }
     const out = asked ? { ...made, offer: { primary: asked, rest: [] }, under: [...made.offer.primary,
       ...made.offer.rest, ...made.under] } : paged ? { ...made, offer: { ...made.offer, primary: paged,
@@ -427,7 +434,12 @@ export class Runner {
   private async focused(command: string): Promise<Said | { error: string }> {
     let spoken: string | undefined;
     try { spoken = (await this.session.leg(command)).response; } catch (e) { return { error: `not offered: ${command}: ${e instanceof Error ? e.message : String(e)}` }; }
-    if (spoken) { const s = this.said('act'), l = [Typography.plain(spoken)]; return { ...s, moment: 'outcome', scene: { lines: l, prose: l } }; }
+    if (spoken) {
+      // The place looked about (PlaceLook): its telling whole, a line a paragraph.
+      const s = this.said('act'), l = (command === PlaceLook.command ? PlaceLook.paragraphs(spoken) : [spoken])
+        .map(x => Typography.plain(x));
+      return { ...s, moment: 'outcome', scene: { lines: l, prose: l } };
+    }
     const said = this.said('look'), who = this.with, screen = this.standing.screen;
     const p = who && command.startsWith('focus:talk:') ? screen.people.find(x => x.id === who) : undefined;
     if (!p) { return { ...said, moment: 'inspect' }; }

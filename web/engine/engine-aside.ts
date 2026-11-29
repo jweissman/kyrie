@@ -4,6 +4,7 @@ import { Focusing } from '../../src/session/focus';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { SceneBudget } from '../../src/presentation/scene-budget';
+import { PlaceLook } from '../../src/presentation/place-look';
 
 // What the host answers to a command of the session's own, no act of the world (an aim followed, the focus), and the
 // question asked of each frame it tells, from the session's focus (OR-1451, engine-focus.md §4). The frame last told is
@@ -19,11 +20,12 @@ export class EngineAside {
   }
   // The focus command done (and the game kept), and the frame last told told again; undefined where none has been.
   // Asked to go on at the place, what is said next is the frame's telling (SpeechOwed); in a talk, it is among the
-  // conversation's lines.
+  // conversation's lines. The place looked about, its telling whole is the frame's (PlaceLook).
   async again(session: PlaySession, command: string, keep: () => void): Promise<Frame | undefined> {
     const said = (await session.perform(command)).response; keep();
-    const shown = this.shown, was = shown && said && session.focus.kind === 'place' ? EngineAside.spoken(shown, said)
-      : shown;
+    const shown = this.shown, at = !!shown && !!said && session.focus.kind === 'place';
+    const was = at && command === PlaceLook.command ? PlaceLook.told(shown, said)
+      : at ? EngineAside.spoken(shown, said) : shown;
     if (!was) { return undefined; }
     return this.shown = { ...was, question: QuestionAsked.settle(session, was), transcript: session.transcript };
   }

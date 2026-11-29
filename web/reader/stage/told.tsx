@@ -218,7 +218,8 @@ export class Told {
     // the blind playtest's BP-03, "1 on the die, needing 11" beside a success the prose had made plain).
     // Over the budget (ToldLines: three sentences), the rest is had by the same look as the dice.
     const [looked, look] = useState(shown), rolled = exchange.lines.some(l => l.kind === 'roll');
-    const lines = ToldLines.said(exchange.lines, looked, room);
+    // The place looked about (PlaceLook) is a deliberate look already: told whole.
+    const lines = ToldLines.said(exchange.lines, looked || !!exchange.whole, room);
     const moments = Moments.of(lines.filter(l => !left.has(l.text))), { sights, ended, levels } = moments;
     const [plain, rest] = [moments.plain, moments.rest].map(ls => fought ? ls.filter(l => l.kind !== 'fight') : ls);
     // Its notes by their kind (AR-05), the aims among them said from the aims themselves (one folded into another is

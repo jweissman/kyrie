@@ -11,7 +11,9 @@ import type { Owed } from '../presentation/speech-turns';
 // owed: what the one who last spoke has yet to say, past their turn (SpeechOwed: asked for by focus:on), at either.
 // armed: the grave act chosen once (OR-2802), by its command, which asks again before it is done (Grave.press): set
 // by focus:arm:<command>, let go by anything else done or turned to.
-export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string }
+// unlooked: what the glance on coming here left unread of the place (PlaceLook), on the focus a question is asked from
+// alone (QuestionAsked.settle), never the session's own.
+export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string; unlooked?: true }
   | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed; armed?: string };
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
 // what turn the last thing was done in it; its lines, the text the player saw (narration is durable); the commands put
@@ -25,8 +27,9 @@ export interface Conversation {
 }
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).
+// look: the place looked about (PlaceLook), its telling said whole; the focus is as it was.
 export type FocusCommand = { kind: 'place' } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
-  | { kind: 'trade'; open: boolean } | { kind: 'on' } | { kind: 'arm'; command: string };
+  | { kind: 'trade'; open: boolean } | { kind: 'on' } | { kind: 'arm'; command: string } | { kind: 'look' };
 
 export class Focusing {
   static readonly place: Focus = { kind: 'place' };
@@ -47,6 +50,7 @@ export class Focusing {
     const [kind, arg] = command.slice(this.prefix.length).split(/:(.*)/s);
     if (kind === 'place') { return { kind: 'place' }; }
     if (kind === 'on' && arg === undefined) { return { kind: 'on' }; }
+    if (kind === 'look' && arg === undefined) { return { kind: 'look' }; }
     if (kind === 'talk' && arg) { return { kind: 'talk', with: arg }; }
     if (kind === 'page' && /^\d+$/.test(arg ?? '')) { return { kind: 'page', page: Number(arg) }; }
     if (kind === 'trade' && (arg === 'on' || arg === 'off')) { return { kind: 'trade', open: arg === 'on' }; }
@@ -125,6 +129,10 @@ export class Focusing {
     // What is owed of what was said is still to be asked for on any page (SpeechOwed).
     if (focus.kind === 'place' && c.kind === 'page') {
       return { focus: { kind: 'place', ...c.page ? { page: c.page } : {}, ...focus.owed ? { owed: focus.owed } : {} } };
+    }
+    if (c.kind === 'look') {
+      if (focus.kind !== 'place') { throw new Error('The place is looked about only at the place'); }
+      return { focus };
     }
     if (focus.kind !== 'talk' || c.kind === 'on') { throw new Error('Trade is turned to only in a talk'); }
     return { focus: c.kind === 'page' ? { ...focus, page: c.page } : { ...focus, trading: c.open, page: 0 },

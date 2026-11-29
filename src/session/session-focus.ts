@@ -5,6 +5,8 @@ import type { TalkLine } from '../frame/talk-lines';
 import type { Operator } from 'kyr-lang';
 import { Focusing, type Focus, type Conversation } from './focus';
 import type { Owed } from '../presentation/speech-turns';
+import type { Leaf } from '../presentation/narrator';
+import type { Unread } from '../presentation/place-look';
 
 // The session's focus and the conversation under way (OR-1451, engine-focus.md §2 and §3), kept by the session beside
 // its steps: set by its own commands (focus:…) and by the kind of each act of the world. Each client tells it the
@@ -21,6 +23,9 @@ export class SessionFocus {
   private seen?: Told;
   // An act of the world done, and no frame told of it yet (see owe).
   private fresh = false;
+  // What the glance on coming here left unread, and where the company has looked about while it stays (PlaceLook).
+  private unread?: Unread;
+  private looked?: string;
   constructor(kept?: Focused) { if (kept) { this.now = structuredClone(kept); } }
   get focus(): Focus { return this.now.focus; }
   get conversation(): Conversation | undefined { return this.now.conversation; }
@@ -36,7 +41,34 @@ export class SessionFocus {
     if (parsed.kind === 'on') { return this.on(); }
     const turned = parsed.kind === 'talk' ? this.turned(parsed.with) : [];
     this.now = Focusing.turned({ ...this.now, command: parsed, campaign, turned });
-    return undefined;
+    return parsed.kind === 'look' ? this.look() : undefined;
+  }
+  // The glance of a frame told (QuestionAsked.settle): what it leaves unread on coming somewhere, kept while the
+  // company stays (an act done there holds the whole place, and leaves what was unread as it was), let go elsewhere;
+  // looked about, not again until the company has been elsewhere.
+  glanced(place: string, at: number, glanced: Leaf['glanced']): void {
+    if (this.looked !== undefined && this.looked !== place) { this.looked = undefined; }
+    const now = SessionFocus.unread(place, at, glanced);
+    if (now && this.looked !== place) { this.unread = now; return; }
+    if (this.unread?.place !== place) { this.unread = undefined; }
+  }
+  // Whether the place's question offers looking about: something left unread, at the place.
+  get unlooked(): boolean { return !!this.unread && this.now.focus.kind === 'place'; }
+  // Looked about: the place's telling whole, said once.
+  private look(): string | undefined {
+    const u = this.unread;
+    if (!u) { return undefined; }
+    this.looked = u.place;
+    this.unread = undefined;
+    return u.lines.join('\n\n');
+  }
+  // What a glance leaves unread: the place's telling whole (what it tells at a glance and what it holds), where it
+  // holds any of it back on coming here; nothing after something done where the company stands (Leaf.glanced's
+  // stayed), whose glance holds the whole place only so as not to tell it again over the act. Said a paragraph to a
+  // blank line (PlaceLook.paragraphs).
+  private static unread(place: string, at: number, glanced: Leaf['glanced']): Unread | undefined {
+    if (!glanced || glanced.stayed || !glanced.held.length) { return undefined; }
+    return { place, at, lines: [...glanced.situation, ...glanced.held] };
   }
   // The grave act chosen once, or nothing armed (see PlaySession.arm).
   arm(command: string | undefined): void {

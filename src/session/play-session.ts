@@ -22,6 +22,7 @@ import { RepeatGuard } from './repeat-guard';
 import { SessionFocus, type Focused, type Told } from './session-focus';
 import { Focusing, type Focus, type Conversation } from './focus';
 import type { Owed } from '../presentation/speech-turns';
+import type { Leaf } from '../presentation/narrator';
 import type { TalkLine } from '../frame/talk-lines';
 
 // digest: what the game was after it (see Digest).
@@ -137,6 +138,9 @@ export class PlaySession {
   questioned(told: Told): void { this.attending.asked(told); }
   // What the frame told after an act owes of what was said (SessionFocus.owe).
   owe(owed: Owed | undefined): void { this.attending.owe(owed); }
+  // The glance of a frame told, for what it leaves to a look about (PlaceLook), and whether anything is so left.
+  glanced(place: string, at: number, glanced: Leaf['glanced']): void { this.attending.glanced(place, at, glanced); }
+  get unlooked(): boolean { return this.attending.unlooked; }
   // A grave move of a fight chosen once, or let go (OR-2802), within the battle's turn: the focus's alone, no step of
   // the transcript (the command under way holds the session, and the move done lets it go). At rest a grave act is
   // armed by its focus command (focus:arm), a step as every focus command is.

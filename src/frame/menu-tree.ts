@@ -97,7 +97,8 @@ export class MenuTree {
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
     // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk) } : asked; }
-    const place = PlaceQuestion.of(frame, asked.focus.page ?? 0, asked.focus.owed);
+    // (And what the glance on coming here left unread of the place, looked about for: PlaceLook.)
+    const place = PlaceQuestion.of(frame, asked.focus.page ?? 0, asked.focus.owed, !!asked.focus.unlooked);
     return place && frame.menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(frame.menu, [])) }
       : asked;
   }

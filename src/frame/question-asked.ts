@@ -22,7 +22,13 @@ export class QuestionAsked {
     }
     // What the act's telling owes of what was said, before the question that offers asking for it (SpeechOwed).
     session.owe(frame.leaf.exchange?.owed);
-    const question = MenuTree.question(frame, session.focus, session.conversation, session.campaign);
+    // And what its glance leaves unread of the place, for a look about (PlaceLook).
+    session.glanced(frame.screen.place.id, frame.screen.elapsed, frame.leaf.glanced);
+    const focus = session.focus.kind === 'place' && session.unlooked ? { ...session.focus, unlooked: true as const }
+      : session.focus;
+    const asked = MenuTree.question(frame, focus, session.conversation, session.campaign);
+    // (The question's focus the session's own again: what was left unread is the question's rows', never its focus.)
+    const question = asked.focus === focus ? { ...asked, focus: session.focus } : asked;
     session.questioned({ screen: frame.screen, glance: frame.leaf.glance, question });
     return question;
   }

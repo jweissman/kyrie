@@ -8,6 +8,7 @@ import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
 import { SpeechOwed } from '../presentation/speech-owed';
 import type { Owed } from '../presentation/speech-turns';
+import { PlaceLook } from '../presentation/place-look';
 
 // The place's question (the owner's playtest of 27 November, OR-1490: "one page, one menu, strict four"): what can be
 // done where the company stands, worked out once here for every client, in one menu from one source. Its first page is
@@ -33,22 +34,23 @@ export class PlaceQuestion {
   static readonly room = 4;
   static readonly yourself: Choice = { id: 'view:company', label: 'Your character', tone: 'company',
     command: 'view:company' };
-  // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
-  static of(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page = 0, owed?: Owed):
-    PlaceAsked | undefined {
-    const asked = this.asked(frame, page);
+  // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed); unlooked: what
+  // the glance on coming here left unread of the place, looked about for on the first page after the four (PlaceLook).
+  static of(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page = 0, owed?: Owed,
+    unlooked = false): PlaceAsked | undefined {
+    const asked = this.asked(frame, page, unlooked);
     if (!asked || !owed || asked.page.at) { return asked; }
     const at = asked.promoted;
     return { ...asked, rows: [...asked.rows.slice(0, at), SpeechOwed.row(owed), ...asked.rows.slice(at)] };
   }
-  private static asked(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page: number):
-    PlaceAsked | undefined {
+  private static asked(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: unknown }, page: number,
+    unlooked: boolean): PlaceAsked | undefined {
     const offer = frame.leaf.glance?.offer, menu = frame.menu;
     if (!offer || !menu || frame.combat) { return undefined; }
     const all = [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))];
     const four = offer.primary.map(o => this.chosen(all, o));
     const led = new Set(four.flatMap(c => [c.id, c.command ?? '']));
-    const rest = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu)]
+    const rest = [this.yourself, ...unlooked ? [PlaceLook.row()] : [], ...this.top(menu), ...this.lensed(frame, menu)]
       .filter(c => !led.has(c.id) && !(c.command && led.has(c.command)));
     // All of it on one page where it fits there.
     if (four.length + rest.length <= this.room) {
@@ -90,8 +92,11 @@ export class PlaceQuestion {
     const unseen = new Set(frame.screen.exits.filter(e => !e.visited && !e.crosses).map(e => e.id));
     // What is worth doing, one page of it at most, in the order the glance's offer ranks its rest (by reason).
     const ranked = new Map((frame.leaf.glance?.offer?.rest ?? []).flatMap((o, i) => [[o.choice, i], [o.command ?? '', i]]));
-    const worth = rest.filter(c => (marked[c.id] ?? []).some(l => l.witnesses.some(w => w.aspects.length > 0))
-      || unseen.has(c.id)).sort((a, b) => this.at(ranked, a) - this.at(ranked, b)).slice(0, this.room);
+    // Looking about, where the place's telling was left unread, on the first of them always, last (PlaceLook).
+    const look = rest.filter(c => c.id === PlaceLook.id);
+    const worth = [...rest.filter(c => c.id !== PlaceLook.id && ((marked[c.id] ?? [])
+      .some(l => l.witnesses.some(w => w.aspects.length > 0)) || unseen.has(c.id)))
+      .sort((a, b) => this.at(ranked, a) - this.at(ranked, b)).slice(0, this.room - look.length), ...look];
     const kinds = this.kinds.map(k => ({ ...k, rows: rest.filter(c => !worth.includes(c) && this.kind(c) === k.id) }))
       .filter(k => k.rows.length);
     const folded = kinds.filter(k => k.rows.length > 1);

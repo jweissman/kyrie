@@ -21,7 +21,8 @@
        "feature": "discovery",
        "pins": [
         "a search",
-        "World › Locations that reward reading"
+        "World › Locations that reward reading",
+        "Interface › Looking about"
        ],
        "words": [
         "search",

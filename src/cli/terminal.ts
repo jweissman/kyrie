@@ -36,6 +36,7 @@ import { ActionFeedbackView } from '../presentation/action-feedback';
 import type { Screen } from '../ui/screen-types';
 import { SceneModel } from '../ui/scene';
 import { Focusing } from '../session/focus';
+import { PlaceLook } from '../presentation/place-look';
 import type { Question } from '../frame/talk-question';
 import { QuestionAsked } from '../frame/question-asked';
 import { TerminalDepths } from './terminal-depths';
@@ -415,7 +416,9 @@ export class Terminal {
     if (Focusing.is(choice.id)) {
       try {
         const said = (await session.leg(choice.id)).response;
-        if (said) { console.log(TerminalColour.italic(Typography.plain(said), TerminalColour.depth())); }
+        // The place looked about (PlaceLook): its telling whole, a paragraph each.
+        const told = said && choice.id === PlaceLook.command ? PlaceLook.paragraphs(said) : said ? [said] : [];
+        for (const p of told) { console.log(TerminalColour.italic(Typography.plain(p), TerminalColour.depth())); }
       } catch (error) { console.log(`! ${error instanceof Error ? error.message : String(error)}`); }
       turn.told = undefined; turn.attended = true; turn.current = undefined;
       return true;

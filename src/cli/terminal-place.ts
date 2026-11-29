@@ -3,6 +3,7 @@ import type { PlaySession } from '../session/play-session';
 import type { Question } from '../frame/talk-question';
 import type { Listed, Offered } from './terminal';
 import { SpeechOwed } from '../presentation/speech-owed';
+import { PlaceLook } from '../presentation/place-look';
 
 // The place's page as the terminal draws it (OR-1494: one projection): the page's rows, from the same question the
 // page and the runner read (PlaceQuestion), each as the turn lists its act and marked as the question marks it; what
@@ -16,6 +17,10 @@ export class TerminalPlace {
     // Asking the one who last spoke to go on, after the four, as the page draws it (SpeechOwed).
     const asking = place.rows.find(r => r.id === SpeechOwed.id), owed = asking?.command
       ? [{ id: asking.command, name: asking.label, time: 0 } as Listed] : [];
+    // And looking about, where it stands on the first page with the four (PlaceLook).
+    const look = place.page.of === 1 && place.rows.some(r => r.id === PlaceLook.id)
+      ? [{ id: PlaceLook.command, name: PlaceLook.label, time: 0 } as Listed] : [];
+    owed.push(...look);
     if (!place.page.at) {
       return (next || owed.length) && at.shown.length ? { all: at.all, first: [...at.shown, ...owed],
         more: at.all.length - at.shown.length, ...next ? { next } : {} } : undefined;

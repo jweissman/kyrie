@@ -64,7 +64,8 @@ export class ZxPlay {
   static told(app: ReaderApp, frame: Frame): ZxLine[] {
     const leaf = frame.leaf, ex = leaf.exchange, glanced = leaf.glanced ?? { situation: leaf.situation,
       presence: leaf.presence, held: [] };
-    const happened = (ex ? ToldLines.said(ex.lines, false) : []).filter(l => l.kind !== 'fight' || !ex?.held)
+    // (The place looked about, PlaceLook, is told whole.)
+    const happened = (ex ? ToldLines.said(ex.lines, !!ex.whole) : []).filter(l => l.kind !== 'fight' || !ex?.held)
       .map(l => ({ text: ZxPages.plain(l.text), kind: l.kind }));
     const place = glanced.situation.map(t => ({ text: ZxPages.plain(t), kind: 'place' }));
     const about = glanced.presence.map(t => ({ text: ZxPages.plain(t), kind: 'presence' }));
