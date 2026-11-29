@@ -5,19 +5,15 @@
 // gold, else the aim offered to take up, else the first row led with, every fight pressed through. Each beat is said by
 // the world, never by an opening's ids: the dark (the first frame, unlit: how many acts, which senses, what is said);
 // the light; each of the five Atlas colours first drawn on a row; a companion travelling with the company; the
-// release (the company out of the room it began in); the first fight; and the chain's first close (a skill the
+// release (the company out of the opening's rooms); the first fight; and the chain's first close (a skill the
 // company did not have, kept). Each in acts and in the engine's milliseconds and game minutes to it.
 //   bun scripts/opening-beats.ts [--world s0] [--opening undercroft] [--as human/warrior/Wenna] [--origin order]
 //     [--most 40] [--strict] [--json]
-// --across: each of the dial-back's callings (warrior, mage, monk, thief, human) under each origin the world places,
-// a line of the beats' acts each; an origin the world does not place is passed over.
-//   bun scripts/opening-beats.ts --world s0 --opening hole --strict --across
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';
 import type { Offered } from '../src/cli/runner';
 import type { Journey } from '../src/session/journey';
-import origins from '../data/origins/library.json';
 
 export type Beat = 'light' | 'undertaking' | 'danger' | 'payoff' | 'knowledge' | 'wonder' | 'companion' | 'release'
   | 'fight' | 'chain';
@@ -39,9 +35,8 @@ export class OpeningBeats {
     const { journey: j } = await PlayTool.start(PlayTool.parse(args));
     const r = new Runner(j.session), m: Marks = { j, start: performance.now(), from: j.watch(), beats: {} };
     const log: string[] = [];
-    // The confinement is the room the life begins in: the hole's farm and road are the opening's rooms too, and the
-    // country it is released onto.
-    const rooms = new Set([j.at('party') ?? '']);
+    const rooms = new Set(j.session.campaign.module.entities.filter(e => e.type === 'place'
+      && e.id.includes(`_${opening}_`)).map(e => e.id));
     const skills = this.skills(j);
     let s: Said = r.said('look');
     const dark = { acts: s.offer.primary.length, labels: s.offer.primary.map(x => x.label), lines: s.scene.prose };
@@ -119,31 +114,7 @@ export class OpeningBeats {
     const i = argv.indexOf(`--${n}`);
     return i >= 0 ? argv[i + 1] : undefined;
   }
-  static readonly callings = ['warrior', 'mage', 'monk', 'thief'] as const;
-  // The beats across callings and origins (see --across): a row each, the acts to each beat, or what stopped it.
-  static async across(o: { world: string; opening?: string; strict?: boolean; most?: number }): Promise<string[]> {
-    const ids = origins.origins.map(f => f.split('/')[0]!), beats = ['light', ...this.colours, 'companion', 'release',
-      'fight', 'chain'] as Beat[], rows = [`| calling | origin | ${beats.join(' | ')} | stopped |`,
-      `|---|---|${beats.map(() => '---|').join('')}---|`];
-    for (const calling of this.callings) {
-      for (const origin of ids) {
-        const b = await this.walk({ ...o, origin, as: `human/${calling}/Wenna` }).catch((e: Error) => e);
-        if (b instanceof Error) {
-          if (!/no \w+ origin in/.test(b.message)) { rows.push(`| ${calling} | ${origin} | failed: ${b.message.split("\n").join(" ")} |`); }
-          continue;
-        }
-        rows.push(`| ${calling} | ${origin} | ${beats.map(k => b.beats[k]?.acts ?? '—').join(' | ')} | ${b.stopped ?? ''} |`);
-      }
-    }
-    return rows;
-  }
   static async main(argv: string[]): Promise<number> {
-    if (argv.includes('--across')) {
-      const rows = await this.across({ world: this.flag(argv, 'world') ?? 's0', opening: this.flag(argv, 'opening'),
-        strict: argv.includes('--strict'), most: Number(this.flag(argv, 'most') ?? 40) });
-      console.log(rows.join('\n'));
-      return 0;
-    }
     const b = await this.walk({ world: this.flag(argv, 'world'), opening: this.flag(argv, 'opening'),
       as: this.flag(argv, 'as'), origin: this.flag(argv, 'origin'), most: Number(this.flag(argv, 'most') ?? 40),
       strict: argv.includes('--strict') });
