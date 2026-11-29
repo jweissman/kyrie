@@ -1230,7 +1230,7 @@
    "province": true,
    "bundle": "woadsel/placed.json",
    "entry": "road",
-   "marker": "hester",
+   "marker": "tinctory",
    "side": "west",
    "beside": [
     "hills",

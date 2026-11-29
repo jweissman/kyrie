@@ -78,25 +78,25 @@ Module woadsel "The Blue Hour at Woadsel" {
     On discuss { Assert wdAubreyYes(actor). }
   }
 
-  Person ursel "Ursel Lisle" at shop {
+  Person ursel_lisle "Ursel Lisle" at shop {
     Role "glazier, who grinds lenses for the barge-masters". Pronouns she. Peaceable. Manner cheerful.
     Sells rope for 1 coin from 3.
     Greets "A woman with a loupe on a cord looks up from her treadle. 'Twelve days I've waited for a question I can answer,' says Ursel Lisle. 'Mind the dust.'".
     Greets again "'Ah,' says Ursel, glad.".
   }
-  Topic ursel_flash with ursel "Ask Ursel what she sees from her roof" when true once {
+  Topic ursel_flash with ursel_lisle "Ask Ursel what she sees from her roof" when true once {
     Says "'Every clear dusk, nine winks along the Ridge, in a line, like a finger counting.' She taps the spy-glass. 'Lightning does not have a hinge.'".
     On discuss { Assert knows(actor, f_flash). }
   }
-  Topic ursel_glass with ursel "Ask Ursel whether one glass could share an hour between two places" when knows(party, f_mirrors) and not knows(party, f_halfglass) once {
+  Topic ursel_glass with ursel_lisle "Ask Ursel whether one glass could share an hour between two places" when knows(party, f_mirrors) and not knows(party, f_halfglass) once {
     Says "She stops the treadle. 'A half-silvered pane: it passes half and throws half. It wants quicksilver, and I have none. Ask Madder for cinnabar.'".
     On discuss { Assert knows(actor, f_halfglass). }
   }
-  Topic ursel_order with ursel "Give Ursel the cinnabar, and ask for a half-silvered pane" when holding(party, cinnabar_kind) and not wdPaneOrdered(party) once {
+  Topic ursel_order with ursel_lisle "Give Ursel the cinnabar, and ask for a half-silvered pane" when holding(party, cinnabar_kind) and not wdPaneOrdered(party) once {
     Says "'Oh!' She holds the twist up to the hatch. 'Come back in six hours.'".
-    On discuss { Spend cinnabar_kind from actor. Assert wdPaneOrdered(actor). Set paneAt(ursel) to watch(clock). }
+    On discuss { Spend cinnabar_kind from actor. Assert wdPaneOrdered(actor). Set paneAt(ursel_lisle) to watch(clock). }
   }
-  Topic ursel_collect with ursel "Ask whether the pane is ready" when wdPaneOrdered(party) and watch(clock) >= paneAt(ursel) + 36 and not holding(party, pane_kind) once {
+  Topic ursel_collect with ursel_lisle "Ask whether the pane is ready" when wdPaneOrdered(party) and watch(clock) >= paneAt(ursel_lisle) + 36 and not holding(party, pane_kind) once {
     Says "She puts a disc wrapped in wool in your hand. 'Fit it in the ninth glass and tilt the rest a hair.'".
     On discuss { Give pane_kind to actor. }
   }
