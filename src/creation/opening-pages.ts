@@ -50,9 +50,12 @@ export interface EnginePage {
 // whole is rendered: painted, as the page is, or in the Spectrum's dress (OR-2222; unset, painted).
 export interface Settings {
   size: 'smaller' | 'usual' | 'larger'; rolls: 'shown' | 'hidden'; render?: 'painted' | 'spectrum';
+  // The Spectrum's sound (OR-2553): its chip's music, off until it is asked for, and only in its dress.
+  sound?: 'off' | 'on';
 }
 type Value = { id: string; label: string; note: string };
-type Setting = { key: keyof Settings; label: string; glyph: string; values: Value[] };
+// only: shown under that rendering alone.
+type Setting = { key: keyof Settings; label: string; glyph?: string; values: Value[]; only?: Settings['render'] };
 
 // What the page knows as it is first painted, before its script: whether the engine is starting with it (a page
 // loaded, not the title come back to with the engine running), whether the stab was played already this session,
@@ -125,7 +128,11 @@ export class OpeningPages {
     // just a rendering option in the main kyrie player"; doc/design/direction-2026-11-28-spectrum.md).
     { key: 'render', label: 'Rendering', glyph: 'sight', values: [
       { id: 'painted', label: 'Painted', note: '' },
-      { id: 'spectrum', label: 'Spectrum', note: 'the paintings in its colours, the words in its type' }] }];
+      { id: 'spectrum', label: 'Spectrum', note: 'the paintings in its colours, the words in its type' }] },
+    // Its sound, in its dress alone (the owner, 29 November: "a tiny tracker and synthbox"), off the first time.
+    { key: 'sound', label: 'Sound', values: [{ id: 'off', label: 'Off', note: '' },
+      { id: 'on', label: 'On', note: 'the AY chip\'s music, in the Spectrum\'s dress' }],
+    only: 'spectrum' }];
   // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame
   // applies to every page (OR-2222); else none, and each page's own hints stand.
   static theme(now: Partial<Settings>): Theme | undefined {
@@ -136,10 +143,10 @@ export class OpeningPages {
   // two ways (FirstChoice.paused), else Back to the title. A page of the backstage's folio (OR-1073). The encyclopedia
   // only once the game in play has earned it, by a library stood in (compactification, OR-1243): never before a game.
   static options(now: Settings, paused: boolean, read = false): EnginePage {
-    const set = OpeningPages.settings.map(s => {
+    const set = OpeningPages.settings.filter(s => !s.only || s.only === now.render).map(s => {
       const at = s.values.findIndex(v => v.id === (now[s.key] ?? s.values[0]!.id)), value = s.values[Math.max(0, at)]!;
       const next = s.values[(Math.max(0, at) + 1) % s.values.length]!;
-      return { id: `option:${s.key}:${next.id}`, label: s.label, glyph: s.glyph, group: 'Reading',
+      return { id: `option:${s.key}:${next.id}`, label: s.label, ...s.glyph ? { glyph: s.glyph } : {}, group: 'Reading',
         setting: { key: s.key, value: next.id },
         aside: [value.label, value.note].filter(Boolean).join(': '), said: `${s.label}: ${value.label}` };
     });
