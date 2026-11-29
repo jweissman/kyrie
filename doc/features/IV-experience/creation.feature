@@ -141,10 +141,10 @@ Feature: Character creation
     In: Character › The calling as an instrument
     Test: stands the figures in a row, the one considered come forward and said in a line
 
-  Scenario: once taken, stands for the life tiny in the rail and in the life made, never large
+  Scenario: once taken, stands for the life tiny in the rail, and at its icon size in the life made
     Spec: test/features/character/calling-instrument.pin.test.ts
     In: Character › The calling as an instrument
-    Test: once taken, stands for the life tiny in the rail and in the life made, never large
+    Test: once taken, stands for the life tiny in the rail, and at its icon size in the life made
 
   Scenario: drifts for two seconds and more, eased in and out, never overshooting
     Spec: test/features/interface/sky-drift.pin.test.ts
@@ -333,3 +333,50 @@ Feature: Character creation
       and turn it by the engine's page choice, as the page's clients do | split from OR-2411 (arch2-1129, 29 Nov)
     Status: open (29 Nov)
     When: M22-beta, Instruments
+
+  Scenario: has three sizes, each a whole fraction of its cell, and its rules the same on the page and in the book
+    Spec: test/features/character/calling-figure-mark.pin.test.ts
+    In: Character › A calling's figure, the design system's
+    Test: has three sizes, each a whole fraction of its cell, and its rules the same on the page and in the book
+
+  Scenario: stands at its icon size in the calling's row of figures, the one come forward whole
+    Spec: test/features/character/calling-figure-mark.pin.test.ts
+    In: Character › A calling's figure, the design system's
+    Test: stands at its icon size in the calling's row of figures, the one come forward whole
+
+  Scenario: stands at its icon size by the calling's name on its page in the book, in the life made and in the review
+    Spec: test/features/character/calling-figure-mark.pin.test.ts
+    In: Character › A calling's figure, the design system's
+    Test: stands at its icon size by the calling's name on its page in the book, in the life made and in the review
+
+  Scenario: stands at its icon size by each offered calling's name in the encyclopedia, and in a row on its card
+    Spec: test/features/character/calling-figure-mark.pin.test.ts
+    In: Character › A calling's figure, the design system's
+    Test: stands at its icon size by each offered calling's name in the encyclopedia, and in a row on its card
+
+  Scenario: gives every calling offered its statbox, levels, definition, place among folk and ways
+    Spec: test/features/character/calling-pages.pin.test.ts
+    In: Character › Each calling's page, a page deep
+    Test: gives every calling offered its statbox, levels, definition, place among folk and ways
+
+  Scenario: opens in creation's book as its page, read from its figure: statbox, levels, account and ways
+    Spec: test/features/character/calling-pages.pin.test.ts
+    In: Character › Each calling's page, a page deep
+    Test: opens in creation's book as its page, read from its figure: statbox, levels, account and ways
+
+  Scenario: is the Callings chapter of the encyclopedia, each a page: its statbox, its levels, its account
+    Spec: test/features/character/calling-pages.pin.test.ts
+    In: Character › Each calling's page, a page deep
+    Test: is the Callings chapter of the encyclopedia, each a page: its statbox, its levels, its account
+
+  @OR-2900 @P3 @requirement
+  Scenario: The Spectrum's making reads a calling's page as the painted page's book does
+    Wanted: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling read at a
+      press (its figure's tap) opens its page a page deep (its statbox, levels, account and ways), on spec the
+      calling's step is rows alone and its page is reached only from the title's book link (BookPages); the calling
+      read at the making as the engine's page (the step's card carries the same CreationEntry), drawn by both
+    Status: open (29 Nov)
+    How: the step's card entry drawn by ZxCreation as ZxPages.book draws a calling's leaf, once OR-2411 gives the
+      step its question; or the making's read a page of BookPages, opened and closed by the engine
+    Sources: callport-1129, porting OR-2513 onto main (29 Nov)
+    When: M22-beta, Game

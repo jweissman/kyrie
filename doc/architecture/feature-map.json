@@ -2095,7 +2095,8 @@
         "Interface › The studio's mark, struck",
         "Interface › The studio's stab and the game's",
         "Interface › The embers, a field with depth",
-        "Interface › The embers drawn only while seen"
+        "Interface › The embers drawn only while seen",
+        "Interface › The encyclopedia, brought back subtly"
        ],
        "words": [
         "title",
@@ -2123,7 +2124,9 @@
         "Interface › The phases of creation",
         "Character › The calling as an instrument",
         "Interface › The sky floats",
-        "Character › A card to begin with"
+        "Character › A card to begin with",
+        "Character › A calling's figure, the design system's",
+        "Character › Each calling's page, a page deep"
        ],
        "default": true
       },
