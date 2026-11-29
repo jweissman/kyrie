@@ -25,8 +25,8 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // work asked once the matter is heard), held 601.
 // The second expedition's (expedition2-1129): rules 4,863 -> 4,886, the first return met at the board's house, the
 // delver found and brought home, his time, and the dead let by the blessed, each one rule woken as the company moves;
-// groundings 3,429 -> 3,434 and 2,939 -> 2,944, the five questions of the matter (what the Company stands, the hand, the
-// blessing, and each closed), asked as the board is.
+// groundings 3,429 -> 3,434 and 2,939 -> 2,944, the five questions of the matter (what the Company stands, the hand,
+// the blessing, and each closed), asked as the board is.
 const kept = { rules: 4886, held: 601, groundings: 3434, nothing: 2944 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
