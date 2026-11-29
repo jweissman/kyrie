@@ -4309,6 +4309,18 @@
    "pri": "P3",
    "why": "29 Nov: the external review's ask for a softer step to the parchment; a look wanted, its inks still at AA"
   },
+  "OR-2511": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov: the owner's ask that the sky drift between its signs; a feel wanted, closed on its pins"
+  },
+  "OR-2517": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P0",
+   "why": "29 Nov: the owner's ask that the sky be the sky, slow and majestic, reusable by other instruments; closed on its pins"
+  },
   "OR-2486": {
    "kind": "direction",
    "was": "defect",
