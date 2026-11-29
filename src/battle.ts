@@ -6,7 +6,7 @@ import { CombatProjection } from './combat-projection';
 import { Content } from './content'; import { Expressions } from './expressions';
 import { Effects, type EffectContext } from './effects';
 import { Targeting } from './targeting'; import { Fighting } from './rules/fighting';
-import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
+import { Morale } from './rules/morale'; import { Windup, type Staggering } from './rules/windup'; import { ShakingOff } from './rules/shaking-off';
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { Positions } from './rules/positions'; import { HitDicePool } from './rules/hit-dice-pool';
 import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
@@ -270,13 +270,16 @@ export class Battle {
       if (!this.outcome) { this.advance(); }
       return this.settled(start);
     }
-    delete actor.windup;
+    // A blow wound up lands now: one braced against it takes half (see Windup).
+    const landing = this.winding(actor, command); delete actor.windup;
     if (ability.id === Parley.id) { this.demand(actor, command); return this.settled(start); }
-    const context = this.context(actor);
+    const context: EffectContext = { ...this.context(actor), ...landing ? { landing } : {} };
     if (actor.abilitySources?.[ability.id]) { context.source = actor.abilitySources[ability.id]; }
     AttackRoutine.strike(actor, ability.id, this.history, () => { AbilityUse.perform(ability, command.target,
       this.expressions, context); return (this.fighters.find(f => f.id === command.target)?.hp ?? 0) <= 0; });
     this.spend(actor, ability.id);
+    // A foe the company strikes hard before its wound-up blow lands loses it (see Windup).
+    if (actor.team === 'fighters') { Windup.staggered(this.fighters, this.history.slice(start), this.staggering); }
     if (actor.team === 'fighters' && ability.effects.some(e => e.kind === 'flee') && !context.retreat) { this.held++; }
     // One foe of several getting away leaves the fight alone, and the rest fight on; the last, or the company, ends
     // it (one wolf of three fleeing ended the fight, and counted as a win over all three: the review's A15).
@@ -367,6 +370,7 @@ export class Battle {
     }
     this.declare();
   }
+  private get staggering(): Staggering { return { turn: this.turn, history: this.history, abilities: this.abilities }; }
   private first(id: string): number { return Number(this.fighters.find(f => f.id === id)?.team === 'fighters'); }
   // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
   // a band that breaks, broken (see Morale).
@@ -428,11 +432,7 @@ export class Battle {
         return;
       }
       // A creature that loses its turn loses the blow it was winding up.
-      if (actor.windup) {
-        this.history.push({ type: 'interrupt', turn: this.turn, actor: actor.id, target: actor.windup.target,
-          detail: this.abilities.find(a => a.id === actor.windup!.ability)?.name ?? actor.windup.ability });
-        delete actor.windup;
-      }
+      Windup.lost(actor, this.staggering);
       ShakingOff.tick(actor, this.context(actor)); this.history.push({ type: 'skip', turn: this.turn, actor: actor.id });
       if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
       do {

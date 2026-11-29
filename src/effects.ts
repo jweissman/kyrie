@@ -23,6 +23,7 @@ import { SaveOutcome } from './rules/save-outcome';
 import { Lasting } from './rules/lasting';
 import { Images } from './rules/images';
 import { ConditionAmount } from './rules/condition-amount';
+import { Windup } from './rules/windup';
 import type { Attribute } from './creature';
 
 const ATTRIBUTES: Attribute[] = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];
@@ -186,7 +187,7 @@ export class Effects {
     const share = actor && actor.id !== target.id && type !== 'true' && !context.reflected
       ? Effects.modifiers(target).reflectDamagePercent ?? 0 : 0;
     const back = Math.floor(mitigated.amount * share);
-    const kept = share ? Math.floor(mitigated.amount * (1 - share)) : mitigated.amount;
+    const kept = Windup.braced(target, context, share ? Math.floor(mitigated.amount * (1 - share)) : mitigated.amount);
     const { applied, absorbed } = Effects.hp(target, kept, context);
     const event = context.events.findLast(e => e.type === 'damage');
     if (event?.type === 'damage') {

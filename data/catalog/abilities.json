@@ -1334,6 +1334,28 @@
         "notes": "Orsino's Maul without its slow (which Kyr cannot execute), given to bears as a blow they gather for a turn first: stun the bear in between and it is lost."
       }
     },
+    "smash": {
+      "name": "Smash",
+      "kind": "technique",
+      "description": "Unleash a powerful blow, gathered for a turn first.",
+      "effects": [
+        {
+          "kind": "damage",
+          "amount": {
+            "kind": "deem",
+            "expression": "2d6 + #level"
+          },
+          "damageType": "bludgeoning",
+          "target": "enemy"
+        }
+      ],
+      "windup": "draws itself up to its full height",
+      "source": {
+        "orsino": "ability:smash",
+        "fidelity": "adapted",
+        "notes": "Orsino's Smash, a blow that cannot miss, given a turn's windup (the combat builder's pacing, 29 November: OR-3304, a wound-up blow answered): its winder is seen gathering it on its card, and the company can brace against it (Defend: half its harm), strike its winder hard first (a quarter of its strength: it loses the blow), or take it."
+      }
+    },
     "detonation": {
       "name": "Detonation",
       "kind": "technique",

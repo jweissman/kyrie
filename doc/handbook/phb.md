@@ -9862,13 +9862,16 @@ You are braced for 3 turns. Braced: against an enemy who charges, 3d8 + 1 (4–2
 
 ### Smash
 
-*Faithful · technique* · `ability:smash`
+*Adapted · technique* · `ability:smash`
 
 - Again after: 3 turns
+- Wound up: draws itself up to its full height
 
 2d6 + level bludgeoning damage to one enemy (may leave whoever it hurts stunned: a Constitution save against 15 avoids it). Stunned: −2 to every roll, cannot act. Again after 3 turns.
 
-> Unleash a powerful blow.
+> Unleash a powerful blow, gathered for a turn first.
+
+*Adapted: Orsino's Smash, a blow that cannot miss, given a turn's windup (the combat builder's pacing, 29 November: OR-3304, a wound-up blow answered): its winder is seen gathering it on its card, and the company can brace against it (Defend: half its harm), strike its winder hard first (a quarter of its strength: it loses the blow), or take it.*
 
 ### Smoke Screen
 

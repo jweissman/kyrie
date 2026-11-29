@@ -798,8 +798,8 @@
   "phb": {
    "title": "Player's Handbook",
    "counts": {
-    "faithful": 716,
-    "adapted": 432,
+    "faithful": 715,
+    "adapted": 433,
     "represented": 4,
     "kyr": 675,
     "unsupported": 66,
@@ -941,8 +941,8 @@
      "id": "techniques",
      "title": "Techniques",
      "counts": {
-      "faithful": 52,
-      "adapted": 4,
+      "faithful": 51,
+      "adapted": 5,
       "represented": 0,
       "kyr": 14,
       "unsupported": 3,
@@ -12163,7 +12163,7 @@
   {
    "id": "ability:smash",
    "title": "Smash",
-   "status": "faithful",
+   "status": "adapted",
    "book": "phb",
    "section": "techniques"
   },

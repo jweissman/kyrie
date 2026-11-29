@@ -16,6 +16,8 @@ export interface EffectContext {
   expressions?: Expressions;
   // A blow sent back by a reflection, which is not reflected again.
   reflected?: boolean;
+  // A blow wound up for a turn, landing now: one braced against it takes half (see Windup).
+  landing?: boolean;
   // Runs a creature's status or item hooks (set by AbilityUse); hooking marks effects already inside a hook.
   hook?: (holder: Fighter, key: HookKey, subject: Fighter, context: EffectContext) => void;
   hooking?: boolean;

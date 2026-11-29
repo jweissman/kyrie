@@ -55,7 +55,7 @@ export class CombatModel {
         text: MechanicsText.full(c.ability, actor && Effects.context(actor)),
         cost: c.ability.cost ?? 0, price: MechanicsText.price(c.ability),
         cooldown: c.ability.cooldown ?? 0, scope: c.scope,
-        ...this.gist(c.ability, actor),
+        ...this.gist(c.ability, actor, state),
         rank: Math.max(...c.commands.map(command => Tactics.score(state, command))),
         ...(c.ability.spell ? { spell: { level: c.ability.spell.level,
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),
@@ -110,7 +110,13 @@ export class CombatModel {
     return out.length ? { unavailable: out } : {};
   }
   // What a technique does besides a blow, for its card; a spell is told by its own preview, and running by its odds.
-  private static gist(ability: ArenaAbility, actor?: Fighter): { gist?: string } {
+  // Standing on guard against a blow wound up at the one acting says what it buys (Windup: half its harm).
+  private static gist(ability: ArenaAbility, actor?: Fighter, state?: BattleState): { gist?: string } {
+    const coming = ability.id === 'defend' && actor && state?.combatants.find(f => f.hp > 0 && f.windup?.target === actor.id);
+    if (coming) {
+      const blow = Content.abilities.find(a => a.id === coming.windup!.ability);
+      return { gist: `braced: half the harm of ${CombatTelling.whose(coming.name, (blow?.name ?? 'blow').toLowerCase())}` };
+    }
     if (ability.spell || ability.effects.some(e => e.kind === 'flee')) { return {}; }
     const gist = MechanicsText.gist(ability, actor && Effects.context(actor));
     return gist ? { gist } : {};

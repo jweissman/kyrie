@@ -166,6 +166,7 @@
   },
   "gathered": {
     "maul": "{Who} towers over {whom}, about to come down.",
+    "smash": "{Who} rises over {whom}, about to bring its whole weight down.",
     "default": "{Who} is poised over {whom}, about to strike."
   },
   "spells": {
