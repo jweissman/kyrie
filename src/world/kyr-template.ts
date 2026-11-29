@@ -64,6 +64,12 @@ export class KyrTemplates {
   static declared(lines: string[], values: Record<string, string>, generator: string): string[] {
     return ModuleSource.filled(lines, values, this.fill(lines, values), { generator, construct: 'template' });
   }
+  // A group's sections in the order written, those whose condition the values meet, filled: a whole module's text, for
+  // a file written as it is (the career's three: OR-2560).
+  static written(template: KyrTemplate, group: string, values: Record<string, string>): string {
+    return [...this.fill(template.sections.filter(s => s.group === group && (!s.when || values[s.when])
+      && (!s.unless || !values[s.unless])).flatMap(s => s.lines), values), ''].join('\n');
+  }
   // A group's sections of a template, all of them, declared so (a generator's Kyr moved into data: OR-2155).
   static group(template: KyrTemplate, group: string, values: Record<string, string>, generator: string): string[] {
     return this.declared(template.sections.filter(s => s.group === group).flatMap(s => s.lines), values,
