@@ -5,11 +5,32 @@ import { TerminalInput, type Asking, type Picking } from './terminal-input';
 import { TerminalMenus } from './terminal-menus';
 import { TerminalColour } from './terminal-colour';
 import type { BattleState, Command } from '../model';
+import type { Battle } from '../battle';
+import { CombatTelling } from '../ui/combat-telling';
+import { RoundsTold } from '../ui/rounds-told';
+import { FoeIntents } from '../foe-intents';
 
 // A fight in the terminal, on the company's turn: its moves in one order from turn to turn, a strike first and the
 // rest by name, four in the hand and every one a step further, as the page's fight leads with. Typed (headless) by
 // number or name; picked (the human mode) from the same list, by the same keys as a scene (TP-01).
 export class TerminalFight {
+  // What came of each exchange since the company's last turn, each round said where it begins (RoundsTold), then what
+  // the other side means to do, told before the company chooses again, as the page's fight tells it (CombatTelling).
+  // from: where the last telling of this fight ended (none: the fight's start is told as it stands); rounds: the round
+  // each fight was last told in. Where this telling ends.
+  static told(battle: Battle, at: { from?: number; rounds: Map<Battle, number>; called?: ReadonlyMap<string, string> })
+    : number {
+    const events = battle.events;
+    for (const t of CombatTelling.since(events, at.from ?? events.length, battle.state)) {
+      if (t.round !== at.rounds.get(battle)) {
+        at.rounds.set(battle, t.round);
+        console.log(RoundsTold.heading(t.round));
+      }
+      console.log(t.text);
+    }
+    FoeIntents.lines(battle, at.called).forEach(l => console.log(l));
+    return events.length;
+  }
   // onward: the fight pressed on to its end by the company's tactics, one input, until it turns (the owner's headless
   // review, 14 November: after the first choice, `auto` turn by turn printed the whole table for routine blows).
   static async command(state: BattleState, legal: Command[], input: Asking, onward?: () => void)
@@ -21,7 +42,8 @@ export class TerminalFight {
     // By name, never by id ("region__s2_u_rats_person_2" had stood in the table: the headless review, 12 November).
     console.table(state.combatants.map(f => ({ name: f.name, hp: `${f.hp}/${f.maxHp}`,
       mana: f.mana, statuses: f.statuses.map(s => s.id).join(', ') })));
-    console.log(`Turn ${state.turn}: ${state.combatants.find(f => f.id === state.actor)!.name}`);
+    // Whose turn, as every client says it ("Wenna's turn"): the turn's count had read as a round's ("Turn 5").
+    console.log(`${state.combatants.find(f => f.id === state.actor)!.name}'s turn`);
     let every = false;
     for (;;) {
       const shown = every ? choices : choices.slice(0, 4);

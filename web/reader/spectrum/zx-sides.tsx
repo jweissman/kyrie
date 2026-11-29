@@ -8,6 +8,7 @@ import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
 import { ZxPainting } from './zx-painting';
+import { RoundsTold } from '../../../src/ui/rounds-told';
 
 // The fight and the book in the Spectrum's templates (OR-2222). The fight, broken apart into three regions on whole
 // cells (the owner, 29 November: "enemies at top left, actions at top right, history at wide log along the bottom";
@@ -17,6 +18,7 @@ import { ZxPainting } from './zx-painting';
 // whose turn, then what the one whose turn it is can do, the kinds and whom to aim at walked one level at a time
 // (ZxTree), a grave one said first and taken when chosen again, the act just done held to be done again, as the
 // engine asks. The log the whole width along the foot: how the fight began, each exchange in order, the newest last,
+// each round said where it begins and what came since the company last acted bright (RoundsTold, one grammar),
 // how the fight stands where the engine says it, and how it ended.
 // The book: the character as a Spectrum's screen, a statbox in the 8×8 face (who and what they are; their hurt, their
 // level and how far to the next; each quality as a bar and a score; what they know), the purse in the status line,
@@ -51,7 +53,7 @@ export class ZxSides {
       ? { amount: struck.get(f.id)!, key: `struck:${combat.turn}:${last!.n}:${f.id}` } : undefined)),
       coming: combat.ours && !combat.outcome ? (combat.coming ?? []).map(told('coming')) : [],
       log: [...frame.opening.filter(Boolean).map(told('began')),
-        ...combat.exchanges.map((e, i, all) => told(i === all.length - 1 ? 'latest' : 'blow')(e.text)),
+        ...RoundsTold.lines(combat.exchanges, new Set(combat.allies.map(a => a.id))).map(l => told(l.kind)(l.text)),
         ...stands.map(told('stands')), ...(combat.after ?? []).map(told('after'))] };
   }
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): the painting shaken once.
