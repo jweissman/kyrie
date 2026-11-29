@@ -5,10 +5,10 @@ import { ModuleWriter, type Change } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 import { RunnerFind } from './support/runner-find';
 
-// The held drove answers what was done (the defect-centres review's Centre 2; doc/design/drove-response-audit.md),
-// through the runner as a player plays it: the four found, Owain told, the count settled with Mardle, Bran out and
-// saying how, the landing remembering on the way back. Each answer once, where it belongs; and who knew what the
-// company did is answerable from the transcript alone.
+// The held drove answers what was done (the defect-centres review's Centre 2;
+// doc/history/design/drove-response-audit.md), through the runner as a player plays it: the four found, Owain told, the
+// count settled with Mardle, Bran out and saying how, the landing remembering on the way back. Each answer once, where
+// it belongs; and who knew what the company did is answerable from the transcript alone.
 class Drove {
   static async start() {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));

@@ -8,10 +8,10 @@ import { GeneratedWorld } from './support/generated';
 import { RunnerFind } from './support/runner-find';
 import type { PlaySession } from '../src/session/play-session';
 
-// The sea-gate answers what was done there (CL-32's own clauses; doc/design/sea-gate-response-audit.md): cold play
-// 5's elf mage on the weir route, by her own lines to the gate shut and Ifan Rhys's boat come up under it. Nest greets
-// the one who shut it; what is done about the boat is answered three ways, by the reeve, by Ifan and by Nest; and back
-// at Porthalen, what the reeve did not see is the company's to tell her, or keep.
+// The sea-gate answers what was done there (CL-32's own clauses; doc/history/design/sea-gate-response-audit.md): cold
+// play 5's elf mage on the weir route, by her own lines to the gate shut and Ifan Rhys's boat come up under it. Nest
+// greets the one who shut it; what is done about the boat is answered three ways, by the reeve, by Ifan and by Nest;
+// and back at Porthalen, what the reeve did not see is the company's to tell her, or keep.
 const lines = readFileSync('doc/architecture/mission-22/cold/cold-5-lines.txt', 'utf8').split('\n').filter(Boolean);
 const cutter = 'Find out who sawed through the pawl\'s pin, and why they want the sea-gate open.';
 const text = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");

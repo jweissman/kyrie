@@ -5,9 +5,9 @@ import { Runner, type Said } from '../src/cli/runner';
 import { AsMeant } from './support/as-meant';
 import { BeforeRooms } from './support/before-rooms';
 
-// Cold play 5's 30, 34, 36, 37 and 41 at the Hall (CL-32; doc/design/hall-response-audit.md), on the weir's mage's
-// own lines: the cook pays the eight coin and the pie (test/iscoed-cold-five); put out for the music box, the cook
-// takes it back to its shelf; and the steward it was taken from, the next time the company is in his hall, has
+// Cold play 5's 30, 34, 36, 37 and 41 at the Hall (CL-32; doc/history/design/hall-response-audit.md), on the weir's
+// mage's own lines: the cook pays the eight coin and the pie (test/iscoed-cold-five); put out for the music box, the
+// cook takes it back to its shelf; and the steward it was taken from, the next time the company is in his hall, has
 // counted it back, once.
 const lines = readFileSync('doc/architecture/mission-22/cold/cold-5-lines.txt', 'utf8').split('\n').filter(Boolean);
 const text = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");

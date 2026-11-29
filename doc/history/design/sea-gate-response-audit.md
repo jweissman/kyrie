@@ -4,7 +4,7 @@ The second proof of the defect-centres review's Centre 2, "the world does not an
 (doc/architecture/reviews/defect-centres-and-process-2026-11-20.md, §2's sea-gate increment: three people answering
 differently, and one new choice after the return). It takes CL-32's own clauses, cold play 5's
 (doc/architecture/mission-22/cold/cold-5-report.md, the elf mage on the weir route), as the drove's audit took its
-own (doc/design/drove-response-audit.md). The sea-gate is data/goings-on/iscoed-gate/situation.kyr; the weir's Nest is
+own (doc/history/design/drove-response-audit.md). The sea-gate is data/goings-on/iscoed-gate/situation.kyr; the weir's Nest is
 data/origins/weir/origin.kyr. As there, nothing new in Kyr: Topics, Rules, Greets, and relations one module exports to
 another (an origin's manifest now binds an imported relation without holding it to an entity's role).
 

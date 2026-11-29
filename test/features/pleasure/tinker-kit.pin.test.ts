@@ -5,15 +5,15 @@ import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
 
-// Fun Friday's tinker kit (data/kits/tinker; doc/design/fun-fridays-tinker-kit.md): a practitioner of a craft at
-// their characteristic work, and an opportunity to take part. Five occasions of it in Iscoed, one to a settlement,
+// Fun Friday's tinker kit (data/kits/tinker; doc/history/design/fun-fridays-tinker-kit.md): a practitioner of a craft
+// at their characteristic work, and an opportunity to take part. Five occasions of it in Iscoed, one to a settlement,
 // bound by the composer to each town's square: a travelling tinker, generated, with a child's clockwork bird
 // (Edderwick, passing through a town with a tinker of its own); an apprentice alone with a hurdy-gurdy he has made
-// worse (Reedbridge); a guild master short of a part
-// for the harbour lantern (Gatesend); and where someone who lives there already practises the craft, that resident,
-// bound from the assembler's ledger and made up by nobody, with the old pump on the square: Hesper Lowe in
-// Porthalen, Elfred the tinker in Wrackham. Each played through the runner by the rows' words, its checks forced
-// where the spec is about one way it can go; the three made up for it pass by evening.
+// worse (Reedbridge); a guild master short of a part for the harbour lantern (Gatesend); and where someone who lives
+// there already practises the craft, that resident, bound from the assembler's ledger and made up by nobody, with the
+// old pump on the square: Hesper Lowe in Porthalen, Elfred the tinker in Wrackham. Each played through the runner by
+// the rows' words, its checks forced where the spec is about one way it can go; the three made up for it pass by
+// evening.
 class Occasion {
   static async start(place: string) {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));

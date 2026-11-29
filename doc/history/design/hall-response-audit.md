@@ -1,7 +1,7 @@
 # The Hall and the corn-store: who answers what was done (21 November)
 
-This is the third of the defect-centres review's Centre 2 audits, after the drove (doc/design/drove-response-audit.md)
-and the sea-gate (doc/design/sea-gate-response-audit.md). It covers CL-32's remaining clauses, cold play 5's other
+This is the third of the defect-centres review's Centre 2 audits, after the drove (doc/history/design/drove-response-audit.md)
+and the sea-gate (doc/history/design/sea-gate-response-audit.md). It covers CL-32's remaining clauses, cold play 5's other
 unanswered deeds (doc/architecture/mission-22/cold/cold-5-report.md, items 12, 30, 34, 36, 37, 41). Each was played again on
 the weir mage's own lines through the runner, and the person each deed matters to was asked. The first town's Hall is
 data/generation/town/outskirts.kyrt and outskirts-deep.kyrt. The corn-store is data/generation/town/undertown.kyrt.

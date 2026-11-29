@@ -8,9 +8,9 @@ import { BeforeRooms } from './support/before-rooms';
 import { GeneratedWorld } from './support/generated';
 import { RunnerFind } from './support/runner-find';
 
-// Cold play 5's 12 (CL-32; doc/design/hall-response-audit.md): Gek promised "lay ratsbane… It wants a night", and no
-// ratsbane was to be had. Now the merchant says where it is had (her own shelf, the chandler's, or says nothing of
-// it), and the way is played on the weir's mage's own lines: the job asked, a creel of eels sold to Nest for the
+// Cold play 5's 12 (CL-32; doc/history/design/hall-response-audit.md): Gek promised "lay ratsbane… It wants a night",
+// and no ratsbane was to be had. Now the merchant says where it is had (her own shelf, the chandler's, or says nothing
+// of it), and the way is played on the weir's mage's own lines: the job asked, a creel of eels sold to Nest for the
 // coin, ratsbane bought of Gek, laid in the cellar, and the rats dead by morning with no fight.
 const lines = readFileSync('doc/architecture/mission-22/cold/cold-5-lines.txt', 'utf8').split('\n').filter(Boolean);
 const text = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");

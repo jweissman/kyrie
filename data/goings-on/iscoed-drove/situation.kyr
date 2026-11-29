@@ -180,7 +180,7 @@ Module drove "The held drove" {
   }
   // Let out, Bran says his thanks and where he is going himself, at once: the second cold play had him leave without
   // a word, his thanks behind a question nobody thought to ask (CL-03).
-  // The world answers what was done (the defect-centres review's Centre 2; doc/design/drove-response-audit.md): Owain
+  // The world answers what was done (the defect-centres review's Centre 2; doc/history/design/drove-response-audit.md): Owain
   // told of the four where he minds the drove, Bran saying how he came out, and the landing remembering it after.
   Topic owain_found with owain "Tell Owain you found the four in the Rhyne" when knows(actor, found_drowned) and not freed(party) and not sent(party) and not owainTold(party) once {
     Says "{owain}'s face goes still. 'All four,' he says. Then, not looking at you: 'Thanks. I couldn't go in there.'".

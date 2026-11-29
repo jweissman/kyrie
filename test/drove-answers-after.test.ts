@@ -4,11 +4,10 @@ import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFind } from './support/runner-find';
 import { ModuleWriter } from 'kyr-lang';
 
-// The held drove's still-open answers (doc/design/drove-response-audit.md; CL-32), test/drove-answers' sibling: the
-// reeve, after a quiet settlement at the counter, says what she has heard to the one who did it, until told how; the
-// customs-man who looked in the Rhyne is at the pens, getting the four out, once; Bran says what Mardle's family's
-// handcart was to him, once; and Owain goes on with his day on the landing, something else at each return by the
-// clock.
+// The held drove's still-open answers (doc/history/design/drove-response-audit.md; CL-32), test/drove-answers' sibling:
+// the reeve, after a quiet settlement at the counter, says what she has heard to the one who did it, until told how;
+// the customs-man who looked in the Rhyne is at the pens, getting the four out, once; Bran says what Mardle's family's
+// handcart was to him, once; and Owain goes on with his day on the landing, something else at each return by the clock.
 class After {
   static async start() {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
