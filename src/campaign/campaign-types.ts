@@ -61,8 +61,11 @@ export interface CampaignSave {
   creatures: Creature[]; events: CampaignEvent[]; encounter: number;
   observations: Record<string, number>;
 }
-// A save being resumed: copied unless handed over (owned); its module checked unless this engine kept it (trusted).
-export interface Restored { save: CampaignSave; owned?: boolean; trusted?: boolean }
+// A save being resumed: copied unless handed over (owned); its module checked unless this engine kept it (trusted);
+// and its creature facts checked against its creatures unless it was kept whole by this very engine, its facts kept
+// before it was written (settled: a world made ahead, StartSnapshots). A game kept in the browser is kept in two parts,
+// its state and its world (KeptGame), and is trusted but not settled: the parts may not be one game's.
+export interface Restored { save: CampaignSave; owned?: boolean; trusted?: boolean; settled?: boolean }
 export interface CampaignEvent {
   resolution?: CommandResolution;
   action: string; elapsed: number; changes: string[];

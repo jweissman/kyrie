@@ -22,6 +22,8 @@ import type { Stopwatch } from '../stopwatch';
 import { Journey } from '../session/journey';
 import { SingleModule } from '../campaign/single-module';
 import { DrawnWorld } from '../world/drawn-world';
+import { Frontier } from '../world/frontier';
+import { StartSnapshots } from '../session/start-snapshots';
 import { StockOpenings } from '../world/stock-openings';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleSource } from '../campaign/bundle-source';
@@ -74,6 +76,9 @@ export class PlayTool {
   private static async begun(o: ReturnType<typeof PlayTool.parse>, watch?: Stopwatch, made?: CreatureGenerationContext)
     : Promise<{ journey: Journey; lead: string[]; source?: BundleSource; report?: WorldReport }> {
     if (o.part) { return PlayParts.start(o.part.kind, o.part.id, o.part.into, o.part.context); }
+    // A world made ahead for this very start, where one is kept (StartSnapshots: the terminal's and the gate's store).
+    const kept = o.world ? await PlayTool.snapshot(o, made) : undefined;
+    if (kept) { return kept; }
     const [raceId = 'human', classId = 'ranger', name = 'Aud', backgroundId] =
       (o.as ?? '').split('/').map(x => x.trim() || undefined);
     // A campaign played as someone of the player's choosing (race/calling/Name[/background]), not its own company.
@@ -105,6 +110,22 @@ export class PlayTool {
       throw new Error(`no ${drawn.origin ? `${drawn.origin} origin` : 'origin'} in ${o.world}`);
     }
     return { journey: Journey.of(session), lead: [], source: world.source, report: world.report };
+  }
+  // What a drawn world's start is asked by, all of it: what it is drawn for follows from these alone (the origin given,
+  // the opening chosen, the life's rolls), so a snapshot is kept by them. What is done after the start (--earned, a
+  // check's roll, the steps) is not of it.
+  static ask(o: ReturnType<typeof PlayTool.parse>, made?: CreatureGenerationContext): unknown[] {
+    return ['play', o.world, o.as ?? null, o.origin ?? null, o.chain ?? null, o.opening ?? null, o.whole,
+      made ?? null];
+  }
+  // The start kept for these options, taken up, its country beyond drawn as a drawn world's is (see DrawnWorld).
+  private static async snapshot(o: ReturnType<typeof PlayTool.parse>, made?: CreatureGenerationContext)
+    : Promise<{ journey: Journey; lead: string[]; source: BundleSource } | undefined> {
+    const session = await StartSnapshots.take(PlayTool.ask(o, made));
+    const drawn = session?.transcript.drawn;
+    if (!session || !drawn) { return undefined; }
+    session.extend(new Frontier(o.world!, NodeBundleSource.shared, DrawnWorld.options(drawn)));
+    return { journey: Journey.of(session), lead: [], source: NodeBundleSource.shared };
   }
   // Where the world gives a life to begin, by the engine's own creation flow: the country drawn as the page draws it,
   // the past named in --as chosen as its kind, and the circumstance it asks for (see CreationFlow.circumstance).

@@ -48,8 +48,7 @@ export class Campaign implements WatchHost {
   // trusted.
   constructor(seed: string, instance: CampaignInstance, vocabulary: VocabularyContext,
     options: { restored?: Restored; dated?: Dated } = {}) {
-    const { restored, dated } = options;
-    this.vocabulary = vocabulary;
+    const { restored, dated } = options; this.vocabulary = vocabulary;
     const saved = restored && (restored.owned ? restored.save : structuredClone(restored.save));
     if (saved) {
       // Its own kinds first: the company carries things of them, in a page that may have played nothing yet.
@@ -63,7 +62,10 @@ export class Campaign implements WatchHost {
         this.compiled.actions = this.definition.schemas;
       }
       if (!restored.trusted) { new ModuleCompiler(RuntimeCapabilities.signatures, true).validate(this.module); }
-      if (this.definition && CreatureFacts.saved(this.world, this.live, this.creatures) === 'stale') { this.refresh(); }
+      // One this engine kept whole (settled) holds its facts as this engine projects them: it kept them before it was
+      // saved, and its projection stands where they are (Projection.settled).
+      const facts = this.definition && Projection.restored(this.world, this.live, this.creatures, restored);
+      if (facts instanceof Projection) { this.projection = facts; } else if (facts === 'stale') { this.refresh(); }
       // A game kept by an earlier build may carry its fights' weariness on whoever fought them (HeldConditions).
       if (!restored.trusted && HeldConditions.release(this.creatures)) { this.refresh(); }
       return;
@@ -182,7 +184,7 @@ export class Campaign implements WatchHost {
       encounter: this.encounter, observations: this.observations };
     return live ? save : structuredClone(save);
   }
-  static restore(saved: CampaignSave, handed: { owned?: boolean; trusted?: boolean } = {}): Campaign {
+  static restore(saved: CampaignSave, handed: Omit<Restored, 'save'> = {}): Campaign {
     if (saved.version !== 1) { throw new Error('Unsupported campaign save'); }
     return new Campaign(saved.state.seed,
       { module: saved.module, world: saved.state.world, budget: saved.state.deadline }, Content.vocabulary(),

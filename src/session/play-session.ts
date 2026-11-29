@@ -103,7 +103,9 @@ export class PlaySession {
       { scenario, seed, steps: [], complete: true, ...(at.party ? { party: at.party } : {}) });
   }
   // handed: the checkpoint is the session's own from now on (owned), and was kept by this engine (trusted).
-  static resume(checkpoint: SessionCheckpoint, handed: { owned?: boolean; trusted?: boolean } = {}): PlaySession {
+  // settled: kept whole by this engine, its facts as it kept them (see Restored).
+  static resume(checkpoint: SessionCheckpoint, handed: { owned?: boolean; trusted?: boolean; settled?: boolean } = {})
+    : PlaySession {
     if (checkpoint.version !== 1 && checkpoint.version !== 2) { throw new Error('Unsupported session checkpoint'); }
     const { focus, conversation } = checkpoint, focused = checkpoint.version === 2 && focus
       ? { focus, ...conversation ? { conversation } : {} } : undefined;

@@ -10,14 +10,18 @@ export class QualityBands {
   // p95, one of the walk's three slowest turns, acts or legs, which one pause moves (1.27 to 1.38 locally, CI's p90s
   // 1.52 and 1.58). The heap's far less: a tenth, its readings spreading within half a MB (three local runs, 28
   // November: begun 157.1-157.5, plateau 223.7-224.6).
-  static readonly slack: Readonly<Record<string, number>> = { start: 1.75, leg: 2, still95: 2, decision95: 2,
-    leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1 };
+  // A start from a world made ahead (ahead, aheadFirst) is a new process's too: three local runs at load spread 1.53
+  // (29 November: 482-738 ms to the frame, 826-1138 to the act), so the start's.
+  static readonly slack: Readonly<Record<string, number>> = { start: 1.75, ahead: 1.75, aheadFirst: 1.75, leg: 2,
+    still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1 };
   static readonly slackOf = 1.5;
-  static readonly walked = ['start', 'first', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
+  static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
     'page', 'page95', 'heap', 'wide', 'begun', 'plateau'] as const;
   // What each measure is, as the gate's table says it.
   static readonly labels = { slice: 'Supported slice P0/P1 defects',
     start: 'New life to first frame (headless ms)', first: 'New life to first act answered (headless ms)',
+    ahead: 'New life to first frame, its world made ahead (headless ms)',
+    aheadFirst: 'New life to first act, its world made ahead (headless ms)',
     turn: 'Median turn, warrior walk (headless ms)', still: 'Median turn setting out on no journey (headless ms)',
     still95: 'p95 turn setting out on no journey (headless ms)',
     decision: 'Median decision, act and legal actions (headless ms)',

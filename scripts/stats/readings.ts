@@ -23,7 +23,7 @@ export class StatsReadings {
     reads: 'scripts/performance/reads-census.ts', screen: 'scripts/screen-parts.ts', gate: 'scripts/quality/quality.ts' };
   // Each gate measure in the page's words, short enough for its column; the gate's own label else.
   static readonly labels: Record<string, string> = { start: 'A new life to its first frame', first: '  to its first act '
-    + 'answered', decision: 'A decision (act and legal actions), median', decision95: '  a decision, p95',
+    + 'answered', ahead: 'A new life made ahead, to its first frame', aheadFirst: '  made ahead, to its first act', decision: 'A decision (act and legal actions), median', decision95: '  a decision, p95',
   still: 'A turn setting out on no journey, median', still95: '  such a turn, p95', turn: 'A turn of the golden walk, '
     + 'median', leg: 'A journey leg whole, median', leg95: '  a journey leg, p95', page: 'A leg through the page\'s host, '
     + 'median', page95: '  through the page\'s host, p95', case: 'The corpus case\'s six steps (the Book of Faces)',
@@ -65,7 +65,8 @@ export class StatsReadings {
     return ids.map(id => this.keptReading(id)).filter((l): l is StatLine => !!l);
   }
   static start(): StatGroup {
-    return { title: 'The start', lines: [...this.gates(['start', 'first']), ...this.keptReadings(['fresh-start'])] };
+    return { title: 'The start', lines: [...this.gates(['start', 'first', 'ahead', 'aheadFirst']),
+      ...this.keptReadings(['fresh-start'])] };
   }
   static turn(): StatGroup {
     return { title: 'A turn and its parts', lines: [...this.gates(['decision', 'decision95', 'still', 'still95', 'turn',

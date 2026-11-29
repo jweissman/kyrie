@@ -47,6 +47,25 @@ export class Projection {
     }
     return copy;
   }
+  // As it stood when a game this engine kept was saved (a trusted restore: Campaign): every actor projected at this
+  // world with these creatures, as a save is made only once its facts are kept (Campaign.save). A game taken up from a
+  // world made ahead had projected every actor of its country again at its first act (0.27 s), finding nothing.
+  // A save's facts as it is taken up: settled where it was kept whole by this engine, else checked against what its
+  // creatures project (CreatureFacts.saved: the same, or stale and projected again).
+  static restored(world: World, actors: readonly CampaignActor[], store: CreatureStore,
+    handed: { trusted?: boolean; settled?: boolean }): Projection | 'same' | 'stale' {
+    return handed.settled && handed.trusted ? Projection.settled(world, actors, store)
+      : CreatureFacts.saved(world, [...actors], store);
+  }
+  static settled(world: World, actors: readonly CampaignActor[], store: CreatureStore): Projection {
+    const p = new Projection();
+    p.seen = world; p.store = store; p.revision = store.version; p.scanned = [...actors];
+    for (const actor of actors) {
+      p.inputs.set(actor.id, { actor, members: actor.members.map(id => store.peek(id)),
+        environment: Environment.of(world, actor.id) });
+    }
+    return p;
+  }
   private dirty(world: World, actors: readonly CampaignActor[], store: CreatureStore): CampaignActor[] {
     const seen = this.seen;
     const all = !seen || seen.module !== world.module || !seen.sameLine(world);

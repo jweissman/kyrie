@@ -11,9 +11,16 @@ import { EngineHost } from '../../web/engine/engine-host';
 import type { Frame, Message } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import { RowDepths } from '../row-depths';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Earned } from '../../src/lang/index';
+import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
+import { StartSnapshots } from '../../src/session/start-snapshots';
+import { StartSnapshotPlan } from '../start-snapshots';
 
 export interface Reading { value: number | null; note: string }
-export type Walked = 'start' | 'first' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
+export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
   | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
@@ -25,6 +32,8 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[] }
 // so that the gate's times cost one start (on a runner, about seven seconds of the job's minutes).
 //   start:      a new life begun and its first frame told (PlayTool.start, then the runner's first account of it)
 //   first:      the start, and the first act answered
+//   ahead:      the same start taken up from its world made ahead (StartSnapshots, OR-2710: kept as the walk began,
+//               then taken up in a new process, as a player's is) and its first frame told; aheadFirst, its first act
 //   turn:       the median turn, every turn of the walk
 //   still:      a turn that sets out on no journey (no leg taken in it), median and p95: the owner's budget is 30 ms
 //   decision:   the engine's act and what the company may do after it, on a turn of one act, median and p95: 15 ms
@@ -43,11 +52,14 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[] }
 export class WalkTimings {
   private static legs: number[] = [];
   static async played(): Promise<Record<Walked, Reading>> {
-    const t0 = performance.now();
-    const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
+    const t0 = performance.now(), o = PlayTool.parse(GoldenWalk.args());
+    // Its world made ahead as it began, before --earned (which is done after a start), the keeping not counted.
+    const { journey } = await PlayTool.start({ ...o, earned: false });
+    const ahead = await this.madeAhead(o, journey.session);
+    Earned.grant(journey.session.campaign);
     const r = new Runner(journey.session);
     r.said();
-    const begun = performance.now() - t0, turns: Turn[] = [], held: number[] = [], depths = new RowDepths();
+    const begun = performance.now() - t0 - ahead.ms, turns: Turn[] = [], held: number[] = [], depths = new RowDepths();
     this.timing(journey.session.campaign);
     const step = this.stepping();
     depths.take(journey.session.told?.question);
@@ -60,7 +72,8 @@ export class WalkTimings {
     } finally { step.restore(); }
     held.push(this.heap());
     const wide = depths.read();
-    return { ...this.started(begun, turns), ...this.turned(turns), ...this.decided(turns), ...this.legged(turns),
+    return { ...this.started(begun, turns), ...this.takenAhead(ahead.dir), ...this.turned(turns),
+      ...this.decided(turns), ...this.legged(turns),
       heap: this.kept(held, turns.length), ...this.held(held), ...await this.hosted(),
       wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
   }
@@ -74,6 +87,21 @@ export class WalkTimings {
     const once = turns[0]!.ms;
     return { start: { value: Math.round(begun), note: 'PlayTool.start and the runner\'s first frame told' },
       first: { value: Math.round(begun + once), note: `the start ${Math.round(begun)} ms, the first line ${Math.round(once)}` } };
+  }
+  // The walk's world kept as it began, in a directory of its own, and how long the keeping took.
+  private static async madeAhead(o: ReturnType<typeof PlayTool.parse>, session: PlaySession)
+    : Promise<{ dir: string; ms: number }> {
+    const t = performance.now(), dir = mkdtempSync(join(tmpdir(), 'kyrie-ahead-'));
+    await StartSnapshots.keep(PlayTool.ask(o), session, StartSnapshotFiles.open(process.cwd(), dir));
+    return { dir, ms: performance.now() - t };
+  }
+  // The walk's start taken up from its world made ahead, in a new process; the directory let go after.
+  private static takenAhead(dir: string): Pick<Record<Walked, Reading>, 'ahead' | 'aheadFirst'> {
+    try {
+      const t = StartSnapshotPlan.spawned('golden', ['--dir', dir, '--first']), at = t.take + t.frame;
+      return { ahead: { value: at, note: `taken up ${t.take} ms, the first frame ${t.frame}` },
+        aheadFirst: { value: at + t.first!, note: `the start ${at} ms, the first line ${t.first}` } };
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   }
   private static turned(turns: Turn[]): Pick<Record<Walked, Reading>, 'turn' | 'still' | 'still95'> {
     const all = this.sorted(turns.map(t => t.ms));

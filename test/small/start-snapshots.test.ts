@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'bun:test';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { Runner } from '../../src/cli/runner';
+import { Journey } from '../../src/session/journey';
+import { PlaySession } from '../../src/session/play-session';
+import { Digest } from '../../src/session/digest';
+import { StartSnapshots, type SnapshotStore } from '../../src/session/start-snapshots';
+
+// A start made ahead and taken up (StartSnapshots, OR-2710), on the ford road's small campaign: what the mechanism
+// promises, whatever the world. Taken up, the game is the one kept: its first frame byte for byte, and its next turns
+// the same as the game played on from where it was made. A store of other content, a start asked otherwise, or a
+// snapshot that will not read is no start: the caller draws the world as ever. The reference worlds' own proof is
+// test/start-snapshot-world (the golden walk's, in a process of its own).
+class Memory implements SnapshotStore {
+  readonly kept = new Map<string, string>();
+  constructor(readonly content = 'c1') {}
+  read(key: string) { return Promise.resolve(this.kept.get(key)); }
+  write(key: string, text: string) { this.kept.set(key, text); return Promise.resolve(); }
+}
+const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
+  { name: 'Bran', raceId: 'elf', classId: 'ranger' }];
+const begun = () => PlaySession.start('test/fixtures/ford-road/campaign.json', 'snapshot', NodeBundleSource.shared,
+  party);
+const ask = ['ford-road', party];
+// A few turns played by what each offers first (its first choice not a way out), each turn's page and digest.
+async function played(session: PlaySession): Promise<string[]> {
+  const j = Journey.of(session), out: string[] = [JSON.stringify(new Runner(session).said())];
+  for (let n = 0; n < 4; n++) {
+    const choice = j.choices().find(c => !/^(Leave|Go)\b/.test(c.label)) ?? j.choices()[0];
+    if (!choice) { break; }
+    out.push(`${choice.full} -> ${await j.step(choice.full)} @ ${Digest.of(session.campaign)}`);
+  }
+  return out;
+}
+
+describe('a start made ahead', () => {
+  it('is taken up as the game it was, its first frame and next turns the same', async () => {
+    const store = new Memory(), made = await begun();
+    const key = await StartSnapshots.keep(ask, made, store);
+    expect(key).toStartWith('c1-');
+    const taken = await StartSnapshots.take(ask, store);
+    expect(taken).toBeDefined();
+    expect(taken!.canonical()).toBe(made.canonical());
+    const turns = await played(taken!);
+    expect(turns).toHaveLength(5);
+    expect(turns).toEqual(await played(await begun()));
+  }, 30000);
+  it('is no start for other content, another ask, or a snapshot that will not read', async () => {
+    const store = new Memory(), made = await begun();
+    const key = (await StartSnapshots.keep(ask, made, store))!;
+    expect(await StartSnapshots.take(ask, new Memory('c2'))).toBeUndefined();
+    expect(await StartSnapshots.take(['ford-road', []], store)).toBeUndefined();
+    store.kept.set(key, store.kept.get(key)!.slice(0, 1000));
+    expect(await StartSnapshots.take(ask, store)).toBeUndefined();
+    expect(await StartSnapshots.take(ask, undefined)).toBeUndefined();
+  }, 30000);
+});
