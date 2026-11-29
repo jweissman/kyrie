@@ -5,7 +5,7 @@ Module lull "The Lull" {
   // the company is there every day. She notices what a week does to someone.
   Observe loft_scene at linnet_loft when lullOpen() "A long room under the roof of the Open Hand, all window on one side, the old loom-light: a fiddle on a nail, a bench, music written on the whitewashed wall in charcoal and rubbed out and written again until the wall is grey with it, and a young woman sitting in the window with her feet up, playing something and stopping and playing it differently.".
   Observe loft_dark at linnet_loft when folded() "The music room in the dark. The young woman is asleep on the window-seat with the fiddle across her knees and her hands open on it. You could touch her shoulder. She would not wake.".
-  Observe linnet_plays at green as sound when lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and at(linnet, green) "At the top of the Long Table Linnet Gale is playing, standing on the bench: a dance, then a slow air, then something new that nobody knows, which the Table listens to with its spoons held still.".
+  Observe linnet_plays at green when lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and at(linnet, green) by sound "At the top of the Long Table Linnet Gale is playing, standing on the bench: a dance, then a slow air, then something new that nobody knows, which the Table listens to with its spoons held still.".
   Person linnet "Linnet Gale" at linnet_loft {
     Role "who plays the Watching in". Ancestry human. Calling bard. Level 2. Peaceable. Pronouns she. Manner cheerful.
     Likeness "minstrel".

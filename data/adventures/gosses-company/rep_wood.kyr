@@ -132,7 +132,7 @@ Module pentrice "Gosse's Company" {
   Observe w_lovers near rafe when e4Hunt(rierdan) and loves(rafe, maud) "The Squire has gone down on one knee in the bracken to Nan Sellars, who is trying to get up from her own, and is saying, in a clear carrying voice, the finest verse he has ever made.".
   Observe w_lovers2 near jack when e4Hunt(rierdan) and loves(jack, idony) "Wat Dunstable, who has never in his life said a thing to a woman, is holding Idony's hat and reciting the order of service to her in a voice of anguish.".
   Observe w_loom near loom when e4QueenLoves(rierdan) and not e4LoomFree(rierdan) "Barnaby Loom lies on the moss in the oak ring with an ass's head on his shoulders, entirely happy, being fed strawberries by the Lady of the Ring. 'Mothwing,' he says, 'scratch me.' It is not clear that he was told to say it.".
-  Observe w_hunt at wd_lawn as sound when e4Hunt(rierdan) and not e4Dawn(rierdan) "From deep in the wood a horn, a goat's, a long way off, and the sound of hooves going the wrong way round.".
+  Observe w_hunt at wd_lawn when e4Hunt(rierdan) and not e4Dawn(rierdan) by sound "From deep in the wood a horn, a goat's, a long way off, and the sound of hooves going the wrong way round.".
 
   // The wood's rules, and ways through them: iron, names, music, refusal of thanks. The hunt strikes the unprotected.
   Item wd_iron "a handful of iron nails from the stage-carpenter's box" is iron_spikes at wd_lawn.

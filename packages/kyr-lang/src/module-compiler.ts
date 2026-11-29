@@ -1,3 +1,4 @@
+import { ObservationSense } from './observation-sense';
 import { Spatial } from './spatial';
 import { ComputedRelations } from './computed-relations';
 import { ObservationText } from './observation-text';
@@ -149,6 +150,9 @@ export class ModuleCompiler {
       throw new Error(`${o.id} is told as ${o.aspect}; an observation is one of ${ModuleCompiler.aspects.join(', ')}`);
     }
     if (o.by && this.type(module, o.by) !== 'capability') { throw new Error(`${o.id} is noticed by ${o.by}, not a capability`); }
+    const sensed = ObservationSense.refused(o);
+    if (sensed) { throw new Error(sensed); }
+    for (const v of o.variants ?? []) { this.text(module, v.text, subject ? { [subject]: 'entity' } : {}); }
   }
   // An aim's condition and words, and what it is toward: entities, each of them.
   private objective(module: Module, o: NonNullable<Module['objectives']>[number]) {

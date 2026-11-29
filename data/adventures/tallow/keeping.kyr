@@ -12,8 +12,8 @@ Module tallow "Tallow Deep" {
   Chapter ch_bore "The Weight" when been(party, breach) "Under the lid there is a stair, and at the bottom of the stair something has been counting for longer than there have been people to count for.".
 
   // A tick under the pipe, from the first day: the figure in the Bore is six breaths.
-  Observe pipe_tick at green as sound when true "Under the gurgle of the pipe, so faint you take it for your own pulse, something ticks: once, and again, six breaths apart.".
-  Observe shaft_tick at winding as sound when true "Under the water far below the cage there is a tick, and a tick, evenly, not a drip. It has the patience of a thing that does not mind who is listening.".
+  Observe pipe_tick at green when true by sound "Under the gurgle of the pipe, so faint you take it for your own pulse, something ticks: once, and again, six breaths apart.".
+  Observe shaft_tick at winding when true by sound "Under the water far below the cage there is a tick, and a tick, evenly, not a drip. It has the patience of a thing that does not mind who is listening.".
   Topic dunstan_tick with dunstan "Ask Barrick about the ticking under the pipe" when true {
     Says "'You hear it, then,' says Barrick. 'Not many do. We heard it in the shaft the winter before we broke the wall, and the Foreman had us stop work to listen, and it kept time, and not ours: six breaths between, and I counted a thousand of them before the wall went.' He drinks. 'Carr said the Legion's engineers heard it too. He'd read their wall. He said they were the first people who had the sense to be afraid of it, and the only ones who had the sense to leave it running.'".
     On discuss { Assert knows(actor, period_known). }
@@ -45,7 +45,7 @@ Module tallow "Tallow Deep" {
   Query crystalOut() means not at(dial_lens, dial_room) and not setBack(dial_lens).
   Query compassOut() means not at(dial_compass, dial_room) and not setBack(dial_compass).
   Query shelfShort() means orreryOut() or chartOut() or crystalOut() or compassOut().
-  Observe pipe_tick_slow at green instead of pipe_tick as sound when shelfShort() "Under the gurgle of the pipe the tick has changed. It comes late, and then twice, and then late. Lowen has stopped wiping her pots.".
+  Observe pipe_tick_slow at green instead of pipe_tick when shelfShort() by sound "Under the gurgle of the pipe the tick has changed. It comes late, and then twice, and then late. Lowen has stopped wiping her pots.".
   Observe pipe_cloudy at green when shelfShort() "The trough has gone from cloudy to brown, and the horses will not drink at it.".
   Action restore_orrery "Set the orrery back on the shelf of grey metal" at dial_room {
     Requires holding(actor, ancient_orrery).

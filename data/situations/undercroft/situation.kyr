@@ -32,7 +32,7 @@ Module undercroft "Shut in under the shrine" {
   Entity star: fact "the Wandering Star".
 
   // ── The dark: heard and felt, a light made by touch ───────────────────────────────────────────────────────────────
-  Observe dark_heard at cellar as sound when benighted(party) "Overhead {storm} drums on the boards, and close by in the black {fellow} breathes fast while {rat} scratches along the floor.".
+  Observe dark_heard at cellar when benighted(party) by sound "Overhead {storm} drums on the boards, and close by in the black {fellow} breathes fast while {rat} scratches along the floor.".
   Action feel_lamp(actor: group, site: place) "Feel along the wall for the lamp" {
     Description "A hand on the cold wall, feeling for the niche where the shrine's lamp is kept.".
     Requires able(actor) and at(actor, cellar) and at(actor, site) and unlit(cellar) and benighted(actor).

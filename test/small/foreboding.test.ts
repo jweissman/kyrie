@@ -36,7 +36,7 @@ describe('a band that falls on whoever comes in, foreboded', () => {
     for (const place of ['stair', 'passage']) {
       const signs = at(place);
       expect(signs.length).toBe(2);
-      expect(signs.some(l => / as sound /.test(l) && /never drawn in/.test(l))).toBe(true);
+      expect(signs.some(l => / by sound /.test(l) && /never drawn in/.test(l))).toBe(true);
       expect(signs.some(l => /feet that drag/.test(l))).toBe(true);
     }
   });

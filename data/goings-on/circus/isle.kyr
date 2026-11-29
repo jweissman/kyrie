@@ -88,8 +88,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Observe cliff_top_scene at cliff_top when true "The top of the cliffs is a green headland open to the whole sky. The colony drops off the edge below in one long unrolling, wing after wing, and catches the morning wind, and the sea is white with their shadows. From here the whole island is laid out like a map.".
 
   // ── Telegraphs: what tells of a danger before it is met ───────────────────────────────────────────────────────
-  Observe hook_click at cycad_aisle as sound when at(hook_claws, hook_den) and not dead(hook_claws) "Somewhere ahead a hard click, click, like a fingernail on stone, passes along the forest from one side to the other, and then there is no sound at all.".
-  Observe tyrant_ground_shake at plain_mid as sound when not dead(tyrant) and (hour(clock) >= 16 and hour(clock) < 21) "Through the soles of your feet, steady, a rhythm: a weight, and a weight, and a weight. The birds in the ferns have gone up in a body. The ferns to the north are laid flat in a line.".
+  Observe hook_click at cycad_aisle when at(hook_claws, hook_den) and not dead(hook_claws) by sound "Somewhere ahead a hard click, click, like a fingernail on stone, passes along the forest from one side to the other, and then there is no sound at all.".
+  Observe tyrant_ground_shake at plain_mid when not dead(tyrant) and (hour(clock) >= 16 and hour(clock) < 21) by sound "Through the soles of your feet, steady, a rhythm: a weight, and a weight, and a weight. The birds in the ferns have gone up in a body. The ferns to the north are laid flat in a line.".
   Observe tyrant_carcass at plain_south when not dead(tyrant) "Half a stilt-runner lies in the ferns, bitten in two. The bite is a yard across, and has taken the bone with it.".
   Observe sail_wing_shadow at cliff_foot as sign when true "A white streak of droppings has been laid across your boots from a great height, and a shadow the span of a cart goes over the strand and comes back.".
   Observe croc_bones at channels as sign when not dead(delta_croc) "A heap of picked bones against the roots, and a long groove in the mud from the water's edge.".

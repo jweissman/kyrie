@@ -49,7 +49,7 @@ Module tallow "Tallow Deep" {
   }
   Observe spate_news at green when state(wend, spate) "The pipe over the trough runs brown and thick. It rained on the downs in the night, and the Rising will be loud.".
   Observe spate_news_bank at bank when state(wend, spate) "The Wend comes out of the Rising in a brown standing wave. The bats are not flying.".
-  Observe rising_sound at rising_gallery as sound when state(wend, spate) "Somewhere upstream there is a long, even roar that was not there a minute ago.".
+  Observe rising_sound at rising_gallery when state(wend, spate) by sound "Somewhere upstream there is a long, even roar that was not there a minute ago.".
 
   // ---------------------------------------------------------------------------------------------------------------
   // The toll at the bend: a day's loan of the lantern, and the price of a hill is that you pay it again. The Tallymen bar
@@ -116,7 +116,7 @@ Module tallow "Tallow Deep" {
     Hurts with cage_drop when hung then fallen.
   }
   Hazard cage_drop "The cage's chain" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
-  Observe shaft_voice at winding as sound when true "A long way down, water is talking to itself.".
+  Observe shaft_voice at winding when true by sound "A long way down, water is talking to itself.".
   Observe sweet_smell at shaft_head as sign when true "The smell that comes up with the draught is sweet and wrong. Something dead has lain down there a long time.".
 
   // The sluice: the Aeneans' valve on the Wend. It does not stay shut: the river backs up the Swallow's throat and the
@@ -160,12 +160,12 @@ Module tallow "Tallow Deep" {
   Observe sluice_news at north_walk when state(sluice, wound) "From the Hall the sound of the river has changed: it is running down a grating, thinner, and the water-line on the wall is exposed in a band of green slime.".
   // The river comes back where it is cut, and every place below it is told before it comes: the Hall (where it hits), the
   // Cap, the Breach and Gear-Hall, the Quiet Gallery and the Dial. Two hours, three, and the gate gives at four.
-  Observe hall_damp at cistern_hall as sound when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 12 "From the stair that goes up to the Conduit, a groaning, a long way off, that was not there an hour ago. The mud along the causeway has stopped drying.".
-  Observe hall_damp2 at cistern_hall as sound when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 18 "Water is running down the Conduit stair in a thin sheet, and the black pools between the columns have begun to creep toward each other.".
-  Observe cap_damp at the_cap as sound when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 12 "Somewhere above the Hall, far off, a groaning has started that was not there an hour ago.".
+  Observe hall_damp at cistern_hall when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 12 by sound "From the stair that goes up to the Conduit, a groaning, a long way off, that was not there an hour ago. The mud along the causeway has stopped drying.".
+  Observe hall_damp2 at cistern_hall when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 18 by sound "Water is running down the Conduit stair in a thin sheet, and the black pools between the columns have begun to creep toward each other.".
+  Observe cap_damp at the_cap when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 12 by sound "Somewhere above the Hall, far off, a groaning has started that was not there an hour ago.".
   Observe cap_damp2 at the_cap when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 18 "The bronze ring is wet. The air coming up the stair has stopped moving, and water is beginning to stand on the causeway, a finger deep.".
-  Observe bore_damp at breach as sound when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 "Far above, a dull knock, then a long fall of water, going down the Bore wall.".
-  Observe bore_damp2 at gear_hall as sound when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 "The ticking is lost under a rising roar from the Bore wall: the river is coming back.".
+  Observe bore_damp at breach when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 by sound "Far above, a dull knock, then a long fall of water, going down the Bore wall.".
+  Observe bore_damp2 at gear_hall when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 by sound "The ticking is lost under a rising roar from the Bore wall: the river is coming back.".
   Observe gallery_damp at quiet_gallery as sign when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 "The floor takes no sound, but it shivers underfoot, as a bridge does under a cart a long way off.".
   Observe dial_damp at dial_room when state(sluice, wound) and watch(clock) >= shutAt(sluice) + 16 "The stars in the glass floor shiver, every one, and settle. Somewhere above, the river is on its way back down.".
   Action wind_cap_ring "Turn the Cap's bronze ring to hold the river back another four hours" at the_cap {
@@ -177,7 +177,7 @@ Module tallow "Tallow Deep" {
   Observe ring_stiff at the_cap when state(sluice, wound) and ringTurns(sluice) >= 3 "The ring will not move again. The Legion's grease is gone from it, and whatever you do the river will come back.".
   // The Cap and the Bore.
   Observe cap_sign at the_cap as sign when true "The bronze ring is polished on one side by something that has dragged on it, a very long time ago.".
-  Observe the_stair_cold at the_cap as sound when true "A tick, tick, tick comes up the stair from a long way below. It does not hurry.".
+  Observe the_stair_cold at the_cap when true by sound "A tick, tick, tick comes up the stair from a long way below. It does not hurry.".
 
   // The Calx Gate.
   Thing calx_gate "the Calx Gate" on gate_way {

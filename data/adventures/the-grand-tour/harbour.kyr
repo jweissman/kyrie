@@ -27,9 +27,9 @@ Module sennet "The Grand Tour" {
   // is the best noise in the world.
   Query tideTurn() means hour(clock) == 6 or hour(clock) == 18.
   Relation bellStopped(place). Relation bellMuffled(place). Relation bellForNed(place). Relation bellRungForNed(place).
-  Observe bell_heard at quay as sound when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) "Out in the bay, under the water, a bell is ringing: slow, deep, a long way down, as if someone had rung it in a dream. On the Quay nobody looks up, and everybody stops.".
-  Observe bell_heard_stairs at fish_stairs as sound when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) "Under your feet, under the stairs, under the water, a bell rings: slow, and deep, and very far down.".
-  Observe bell_heard_line at taproom as sound when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) "Through the window, out of the bay, a bell rings under the water. The fishermen at the bar stop talking until it has done.".
+  Observe bell_heard at quay when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) by sound "Out in the bay, under the water, a bell is ringing: slow, deep, a long way down, as if someone had rung it in a dream. On the Quay nobody looks up, and everybody stops.".
+  Observe bell_heard_stairs at fish_stairs when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) by sound "Under your feet, under the stairs, under the water, a bell rings: slow, and deep, and very far down.".
+  Observe bell_heard_line at taproom when tideTurn() and not bellStopped(sennet_bay) and not bellMuffled(sennet_bay) by sound "Through the window, out of the bay, a bell rings under the water. The fishermen at the bar stop talking until it has done.".
 
   // ── Old Bethan ────────────────────────────────────────────────────────────────────────────────────────────────────
   Kind eel_basket_kind "a basket of live eels" is gear worth 2 weighing 2 described "A wicker creel of live eels under a wet sack, heavy and moving, from Old Bethan's barrow. Eels are what the harbour lives on, and what lives on the harbour.".

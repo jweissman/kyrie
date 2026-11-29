@@ -68,7 +68,7 @@ export class DeepSounds {
     const seen = by ? this.sounds['ambush:seen']! : undefined;
     return [...drawn, ...lurks,
       ...said ? next.flatMap(at => this.kyr('heard',
-        { id, room, at, how: by || ' as sound', said: this.told(said, room) })) : [],
+        { id, room, at, how: by, by: by ? '' : 'by sound ', said: this.told(said, room) })) : [],
       ...seen ? next.flatMap(at => this.kyr('seen', { id, room, at, said: this.told(seen, room) })) : [],
       ...drawn.length ? this.tracks(band, next) : [],
       ...this.carried(layout, band, this.far[worst ?? (person ? 'person' : this.far[kindly] ? kindly : temperament)])];

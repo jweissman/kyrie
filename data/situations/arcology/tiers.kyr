@@ -7,7 +7,7 @@ Module arcology "The Numbered House" {
   Observe terrace_ways at terrace when true "An arch leads into a row of doors; a walk between flowerbeds runs out along the fourth ring; a gantry door stands shut beside a long span that crosses the dark. A brass gate at the head of a shaft is the lift. A gallery runs round the inside of the terraces to the rim of the Great Void.".
   Observe terrace_heavy at terrace when growth(house, growth_heavy) "Roots have split the paving in a hundred places and the ivy has come down off the balustrades onto the floor of the terrace; a young ash is growing out of the doorway of number nine.".
   Observe terrace_light at terrace when growth(house, growth_light) "The terrace is almost bare: lichen on the balustrade, a drift of wind-blown grit in every corner, a few small stubborn plants in the cracks that have lived on nothing for a long time.".
-  Observe terrace_hum at terrace as felt when hum(house) >= 1 "The ivy on the balustrade trembles in a way that has nothing to do with the wind.".
+  Observe terrace_hum at terrace when hum(house) >= 1 by touch "The ivy on the balustrade trembles in a way that has nothing to do with the wind.".
   Observe terrace_lift at terrace when state(cage_gear, stalled) "The cage of the lift hangs in its shaft halfway down, tilted a little, with something moving inside it.".
 
   // --- Tenants' Row, and a dwelling ----------------------------------------------------------------------------

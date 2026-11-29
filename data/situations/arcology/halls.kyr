@@ -4,11 +4,11 @@ Module arcology "The Numbered House" {
 
   // --- the Question Hall ---------------------------------------------------------------------------------------
   Observe hall_scene at hall when true "A long hall lined from floor to vault with niches, hundreds of them, and in each niche a tablet of brass the size of a hand, with a lamp-hollow beside it, a little bowl of stone for oil. Rolling ladders stand at intervals along the walls. The floor is a plain mosaic of black and white squares laid in a pattern you almost recognise.".
-  Observe hall_hum_0 at hall as sound when hum(house) == 0 "The hum is steady and low, the sound a held note makes when it is waiting for the next one.".
-  Observe hall_hum_1 at hall as sound when hum(house) >= 1 and hum(house) <= 2 "The hum has risen a little, and the lamp-hollows ring faintly to it, one after another, like a row of glasses.".
-  Observe hall_hum_3 at hall as sound when hum(house) == 3 "The hum has climbed a step. In the niches along the wall, the oil in the lamp-hollows stands trembling in its bowls.".
-  Observe hall_hum_5 at hall as sound when hum(house) >= 5 and hum(house) <= 7 "The hum is loud enough now to feel in the teeth. Down the hall, beyond the arch, there is the dry rattle of something very large winding itself.".
-  Observe hall_hum_8 at hall as sound when hum(house) >= 8 "A bell with a cracked voice strikes somewhere under the floor, and goes on striking.".
+  Observe hall_hum_0 at hall when hum(house) == 0 by sound "The hum is steady and low, the sound a held note makes when it is waiting for the next one.".
+  Observe hall_hum_1 at hall when hum(house) >= 1 and hum(house) <= 2 by sound "The hum has risen a little, and the lamp-hollows ring faintly to it, one after another, like a row of glasses.".
+  Observe hall_hum_3 at hall when hum(house) == 3 by sound "The hum has climbed a step. In the niches along the wall, the oil in the lamp-hollows stands trembling in its bowls.".
+  Observe hall_hum_5 at hall when hum(house) >= 5 and hum(house) <= 7 by sound "The hum is loud enough now to feel in the teeth. Down the hall, beyond the arch, there is the dry rattle of something very large winding itself.".
+  Observe hall_hum_8 at hall when hum(house) >= 8 by sound "A bell with a cracked voice strikes somewhere under the floor, and goes on striking.".
   Observe hall_tablets at hall as feature when true "Six of the tablets are not like the others. Each stands in its own niche at eye height, and each is engraved with a device: a flight of steps; a disc with a hand held under it; a notched ring; a row of dots; a door with a second door behind it; and a closed eye over a lifted hand.".
   Thing tab_steps "the tablet engraved with steps" at hall {
     State silent "The tablet engraved with a flight of steps stands in its niche, the lamp-hollow beside it dry.".

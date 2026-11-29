@@ -58,7 +58,7 @@ Module muster "The Long Muster's Road" {
     Lair causeway2.
   }
   Observe wolf_tracks at causeway1 as sign when true "Wolf tracks cross the causeway in the dust, many, fresh. The sheep on the hill are all up on the high side of the wall.".
-  Observe wolf_howl at causeway2 as sound when dark() "Far off, in the heather, a wolf starts, and is answered.".
+  Observe wolf_howl at causeway2 when dark() by sound "Far off, in the heather, a wolf starts, and is answered.".
   Thing causeway_fire "the causeway's old watch-fire" at causeway2 is scenery {
     State cold "A ring of fire-blackened stones where the legion's pickets made their fire on the ridge.".
   }

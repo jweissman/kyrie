@@ -123,8 +123,8 @@ Module tallow "Tallow Deep" {
     "Fresh bootprints turn off the west road toward the buried portal. There are several sets.".
   Observe lc_digging at calx_portal when lcFoeDigging(party) and at(lc_vanguard, calx_portal)
     "The Ferryman's men are working at the fall with their spades.".
-  Observe lc_road_guard at gate_house as sound when lcFoeInRoad(party) and at(lc_vanguard, calx_way) and able(lc_vanguard)
-    "Boots on the old road, west of the gate. There is more than one pair.".
+  Observe lc_road_guard at gate_house when lcFoeInRoad(party) and at(lc_vanguard, calx_way) and able(lc_vanguard)
+    by sound "Boots on the old road, west of the gate. There is more than one pair.".
   Action lc_close_gate "Lower the Calx Gate behind you" at gate_house {
     Requires state(calx_gate, raised)
       and not lcGateClosing(actor) and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)).

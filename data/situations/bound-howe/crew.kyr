@@ -54,7 +54,7 @@ Module bound_howe "The Bound Howe" {
     Retract tolerates(foreman, party). Retract tolerates(crew, party). Retract tolerates(watchers, party). Retract tolerates(sentry, party). }
 
   // ---- What the camp shows of the week.
-  Observe lee_dig at lee as sound when crew_digging() and not state(face_wall, broken) "From the trench, the ring of picks, in time. It stops when the foreman looks at it, and goes on when she looks away.".
+  Observe lee_dig at lee when crew_digging() and not state(face_wall, broken) by sound "From the trench, the ring of picks, in time. It stops when the foreman looks at it, and goes on when she looks away.".
   Observe lee_warrior at lee as sign noticed by intimidation when crew_digging() "The hands stand at the camp's edges, not its middle, and every face is turned to the hill or the high ground. Nobody is watching the road you came by. They are a crew that has been afraid for so long it has forgotten to be careful of anything else. Only the foreman sleeps in her boots.".
   Observe lee_ranger at rise as sign noticed by woodcraft when true "Twelve pairs of hobnails go down to the trench every morning and come back by dusk. Two lighter pairs go north to the hearth and stop at the salt. A third kind, newer and better-shod, goes along the ring and does not come near the camp at all.".
   Observe lee_lore at trench as reading noticed by lore when true "The timber of the trench has been marked with the foreman's tally; under the plank of the cutting-path, cut by someone long before the licence, is a single Kin-mark half-erased by spades. The mark is a ring, and the licence-men have been walking on it for a month.".

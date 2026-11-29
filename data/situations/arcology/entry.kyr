@@ -12,7 +12,7 @@ Module arcology "The Numbered House" {
 
   // --- the Bend ------------------------------------------------------------------------------------------------
   Observe bend_green at outside when true "What the folk call the fallen walls are the lips of terraces sunk under turf: course on course of dressed stone, each set a little back from the one below, climbing the hillside until the hill takes them. The old road comes up out of the country straight as a rule for a mile, and here it bends once, hard, round all that green, as if round a sleeper.".
-  Observe bend_hum at outside as felt when true "Lay a palm on the kerb and the stone is not quite still. It is a hum too low to hear, like a cart passing a mile off on a road that has no cart on it.".
+  Observe bend_hum at outside when true by touch "Lay a palm on the kerb and the stone is not quite still. It is a hum too low to hear, like a cart passing a mile off on a road that has no cart on it.".
   Thing bend_stone "the milestone at the Bend" at outside {
     State unread "A milestone stands at the kerb with two counts cut on it, one beneath the other. The upper count has been struck through with a chisel; the lower is eight miles more.".
     State read "The upper count is the road as the Posts laid it, straight; the lower is the road as they were made to lay it, and the difference is the Bend. Under both, in a smaller and later hand: NOT TO BE STRAIGHTENED.".

@@ -1,3 +1,4 @@
+import type { Sense } from './observation-sense';
 export interface Call { kind: 'call'; name: string; args: string[] }
 export type NumberValue = { kind: 'number'; value: number } | { kind: 'deem'; expression: string };
 export type Value = NumberValue | Call | Arithmetic | Count;
@@ -130,6 +131,10 @@ export interface Observation {
   by?: string;
   // Another observation it is told in place of, while it holds (see Superseded): lowered as the module is joined.
   instead?: string;
+  // The sense its words reach by, where its aspect does not say it, and its words in other senses, in the order its
+  // author prefers (ObservationSense).
+  sense?: Sense;
+  variants?: { sense: Sense; text: string }[];
 }
 // toward: whom or where the aim is pursued at, as its author says (Objective … toward keeper "…"): the page leads
 // there and to nothing else its words name (see Stakes.named).

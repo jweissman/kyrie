@@ -95,7 +95,7 @@
   // Leave the taproom with the tune, and it gets out ahead of you.
   Relation {t}_fiddle_left(group).
   Rule {t}_fiddle_walked_off when state({t}_fiddle, played) and not at(party, {t}_taproom) and not {t}_fiddle_left(party) { Assert {t}_fiddle_left(party). }
-  Observe {t}_fiddle_heard at {t}_green as sound when {t}_fiddle_left(party) "A boy sits on the edge of the horse-trough, whistling. It takes you a moment. It is your tune, with your wrong note in the same place.".
+  Observe {t}_fiddle_heard at {t}_green when {t}_fiddle_left(party) by sound "A boy sits on the edge of the horse-trough, whistling. It takes you a moment. It is your tune, with your wrong note in the same place.".
   // Fun Friday (20 November): watching wild animals (the Pleasant Activities List, #90). Below the hill-path to the old
   // stones, a fox's earth. At dusk or first light the company can sit still in the bracken and watch: if it keeps
   // still enough, a vixen and her cubs come out to play; if not, a blackbird gives it away. Nothing is gained but the

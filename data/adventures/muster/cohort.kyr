@@ -63,7 +63,7 @@ Module muster "The Long Muster's Road" {
     Result "There is a silence on the wall. The captain takes off his helmet. 'Eleven hundred and four years,' he says, and cannot finish. A horn begins, and the gate opens, and you walk in under it.".
     Otherwise "The captain's face does not change. 'The relief would have a seal,' he says. 'Lower your hands.' Spears come level along the wall, and nothing you say will move them before morning.".
   }
-  Observe gate_sound at gate as sound when true "From the wall a horn sounds the watch, three notes, as it has been sounded every watch for eleven hundred years.".
+  Observe gate_sound at gate when true by sound "From the wall a horn sounds the watch, three notes, as it has been sounded every watch for eleven hundred years.".
 
   // ── The standard, and the General's letters ────────────────────────────────────────────────────────────────────
   Thing standard "the standard of the Cohort" at forum is scenery {

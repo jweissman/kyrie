@@ -9,6 +9,29 @@ Feature: Authoring forms and their lint
     In: an aim the page can lead by
     Test: is advised where it is about a fact alone, and not where it names someone or somewhere
 
+  Scenario: An observation says the sense its words reach the company by, one way
+    Spec: test/small/kyr-senses.test.ts
+    In: the senses of what is told
+    Test: says the sense before the words, one way, and makes of `by sound` and `by touch` what the old aspects made
+
+  Scenario: An observation's words in several senses, the first the company has told
+    Spec: test/small/kyr-senses.test.ts
+    In: the senses of what is told
+    Test: tells in the dark the words of a sense that reaches there, and the sight once there is a light
+
+  @OR-3800 @P3 @requirement
+  Scenario: A rule's words and a thing's state say the sense they reach by
+    Wanted: A rule's words and a thing's state say the sense they reach by, as an observation's do (`says by sight
+      "…"`, `State still by sight "…"`), and the company's senses are read whole: sound lost to magical silence and
+      deafness, sight to blindness (the senses direction's Senses reading, OR-3131) | lang-46-1129, 29 Nov: the
+      observation's `by <sense>` and `or by` variants built (test/small/kyr-senses); the corpus's 110 `as sound` and
+      `as felt` converted, the lint refusing them
+    Status: open (29 Nov)
+    How: RuleSays and StatePart take `by <sense>` before their words (Kyr.ohm), lowered as ObservationSense lowers an
+      observation's; the ledge's awe in the reference country written `says by sight` where its condition says `not
+      benighted(party)` today
+    When: M22-beta, Instruments
+
   @OR-1370 @P1 @requirement
   Scenario: A reference in the symbol table has only its containing declaration's position, not the…
     Wanted: A reference in the symbol table has only its containing declaration's position, not the identifier's own

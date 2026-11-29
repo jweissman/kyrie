@@ -118,7 +118,7 @@ Module quittance "Quittance" {
     Retract at(bg_sons, skell_loft). Assert at(bg_sons, skell_yard). }
   Observe bg_tarp at skell_yard when not knows(party, bg_skell_dived) "Something under the tarpaulin in the corner of the yard is dripping steadily into a bucket that has been emptied recently, and a fish has not been the cause.".
   Observe bg_yard_night at skell_yard when dark() "The yard is shut for the night. The crew has gone into the bunkhouse, and the cards lie where they were left, under a lantern turned low. The tarpaulin drips.".
-  Observe bg_bunk_snore at skell_yard as sound when dark() "Behind the bunkhouse door, a good many men are asleep in a good many keys.".
+  Observe bg_bunk_snore at skell_yard when dark() by sound "Behind the bunkhouse door, a good many men are asleep in a good many keys.".
   Kind bg_jar "a wet cold-lamp jar" like lantern described "A sealed glass jar the size of a loaf, ringed with weed and still wet to the bottom. A small light burns in it, a long way off.".
   Item bg_jar_one "a wet cold-lamp jar" is bg_jar at nowhere.
   Relation bg_searched(group). Relation bg_shown(group).

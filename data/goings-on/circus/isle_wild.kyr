@@ -37,7 +37,7 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // What each of them tells you, without anyone fighting anyone.
-  Observe pipers_song at plain_south as sound when hour(clock) >= 4 and hour(clock) < 5 "In the grey, on the plain, forty small throats begin: not a song, a single breathed chord on forty hollow crests, rising and falling. Every other animal on the plain stops. It is, you realise slowly, a clock, and it says the herd is an hour from the lake." teaches piper_known.
+  Observe pipers_song at plain_south when hour(clock) >= 4 and hour(clock) < 5 by sound "In the grey, on the plain, forty small throats begin: not a song, a single breathed chord on forty hollow crests, rising and falling. Every other animal on the plain stops. It is, you realise slowly, a clock, and it says the herd is an hour from the lake." teaches piper_known.
   Observe glide_dusk at cycad_aisle when hour(clock) >= 17 and hour(clock) < 20 "At dusk the glide-lizards drop from the crowns in ones and twos, spread their ribs, and go across the forest in long flat curves, all in one direction, to a notch in the trees on the north-east. They have done it every evening for longer than there have been roads." teaches hollow_way_known.
   Observe scuttler_line at bone_beds when true "The files of bone-scuttlers cross the yellow crust in one line, over and over, and never put a foot a hand's breadth to either side. The crust to either side of the line is the colour of a sore." teaches crust_safe.
   Observe skimmers_flee at delta_edge when not dead(delta_croc) and hour(clock) >= 12 "The mud-skimmers are all out of the water, in rows along the bank, heads up and perfectly still. Not one is in the channels. The black water beyond them is smooth." teaches channels_warn.

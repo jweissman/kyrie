@@ -194,7 +194,7 @@ Module ombra "The Book of Faces" {
   // which it has done since the Aeneans and which the Heronry has never asked for; or to the Weighhouse Yard on the
   // Row, which is a sunk yard the Exchange has coveted for years.
   Observe ci_pump_scene at pump_chamber when true "A round hall of black stone under a low dome, and in the middle of it, in a pit, a wheel: twice a man's height, black metal, spokes like the ribs of something, a piston standing up beside it in a jacket of green bronze. A plaque in the wall is cut in letters you half know. Round the wheel's pit, the floor is silted, and in the silt the print of a boy's bare foot goes in a circle and does not go on. A valve-wheel as big as a cartwheel stands on a pillar by the door, with an arrow cut on its rim.".
-  Observe ci_pump_running at pump_chamber as sound when state(ci_pump, ci_running) "The great wheel turns, a quarter-turn to the minute, with the long wet knock of the piston going up and down inside its jacket, and the whole hall hums with it like a bell that has been struck and not stopped.".
+  Observe ci_pump_running at pump_chamber when state(ci_pump, ci_running) by sound "The great wheel turns, a quarter-turn to the minute, with the long wet knock of the piston going up and down inside its jacket, and the whole hall hums with it like a bell that has been struck and not stopped.".
   Thing ci_pump "the Aenean pump" at pump_chamber {
     State ci_silted "The wheel stands in its pit, locked in silt to the hub, with its piston down.".
     State ci_cleared "The silt is out of the wheel's pit. The wheel turns a hand's breadth when pushed, and stops, and is dry as a bone.".

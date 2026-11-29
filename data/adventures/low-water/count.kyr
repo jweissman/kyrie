@@ -28,8 +28,8 @@ Module lowwater "Low Water" {
     Arrives at w_aeneans when befell(ash_count_begun) and watch(clock) >= 36 and not lwReaderGone(party).
   }
   Initially Assert serves(lw_sappers, lw_reader).
-  Observe lw_saw_sound at count_gallery as sound when at(lw_reader, w_aeneans) and not lwGateTaken(party)
-    "Somewhere along the gallery, a saw is going through bronze: a long patient whine, a pause, a long patient whine.".
+  Observe lw_saw_sound at count_gallery when at(lw_reader, w_aeneans) and not lwGateTaken(party)
+    by sound "Somewhere along the gallery, a saw is going through bronze: a long patient whine, a pause, a long patient whine.".
 
   // On the third morning the gate is through. The count shakes, and the approach comes on faster.
   Rule lw_gate_taken when at(lw_reader, w_aeneans) and watch(clock) >= 324 and not lwGateTaken(party) and not lwReaderGone(party) {

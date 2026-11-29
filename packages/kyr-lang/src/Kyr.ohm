@@ -242,7 +242,12 @@ Kyr <: KyrEffect {
   RuleAgain = "again" string RuleThen*
   RuleThen = "then" string
   RuleTeaches = "teaches" ident
-  Observation = "Observe" ident Anchor ObservationInstead? ObservationAbout? ObservationAspect? ObservationBy? "when" Predicate string ObservationTeaches? "."
+  Observation = "Observe" ident Anchor ObservationInstead? ObservationAbout? ObservationAspect? ObservationBy? "when" Predicate ObservationTelling ObservationTeaches? "."
+  // Its words, or the sense each reaches the company by, in the order its author prefers: the first the company has
+  // now is told (direction-2026-11-29-senses.md). `by sound "…"` alone is what is heard, `by touch "…"` felt.
+  ObservationTelling = Sensed ("or" Sensed)* -- sensed
+    | string -- plain
+  Sensed = "by" ident string
   // Told in place of another while it holds (QTC-A25).
   ObservationInstead = "instead" "of" ident
   ObservationAbout = "of" term

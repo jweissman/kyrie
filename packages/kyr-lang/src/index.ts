@@ -31,6 +31,7 @@ export * from './keyed-reads';
 export * from './kept-reading';
 export * from './milestones';
 export * from './module';
+export * from './observation-sense';
 export * from './module-compiler';
 export * from './module-parser';
 export * from './module-source';

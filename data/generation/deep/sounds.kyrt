@@ -2,7 +2,7 @@
 // A Kyr template (see src/world/kyr-template.ts), written for each band of a deep site (see
 // src/world/deep/deep-sounds.ts, which chooses what it sounds like by its temperament and kind, and from where). {id}
 // is the band, {room} its room, {at} the room it is heard or seen from; {said} what is told there, quoted, naming the
-// room as Kyr names it ({d1_r2}); {how} how it is told (as a sound, or a sign noticed by woodcraft).
+// room as Kyr names it ({d1_r2}); {how} how it is told (a sign noticed by woodcraft) and {by} by what sense (heard: `by sound `).
 --- drawn
   // What falls on whoever comes in, or is one of the worst, can be drawn out to be met (inhabitants.kyr).
   Initially Assert drawable({id}).
@@ -12,7 +12,7 @@
 --- heard
   // What is heard is a sound, told in the dark as well as the light (LocalObservations); a sign is seen, and only by
   // a light (a lethal band had been heard only by a company carrying a torch: the register's GT-05).
-  Observe {id}_heard_{room}_{at} at {at}{!how} when able({id}) and at({id}, {room}) {!said}.
+  Observe {id}_heard_{room}_{at} at {at}{!how} when able({id}) and at({id}, {room}) {!by}{!said}.
 --- seen
   Observe {id}_seen_{room}_{at} at {at} when able({id}) and at({id}, {room}) {!said}.
 --- spoor

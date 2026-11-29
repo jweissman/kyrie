@@ -1,7 +1,8 @@
 import { AbilityParser } from './parse'; import type { DiscoveryDefinition } from './discovery';
 import type { Declared } from './module-source'; import * as ohm from 'ohm-js';
 import { Grammars } from './grammars'; import { ModuleActions } from './module-actions';
-import type { Call, Change, Module, Operator, Predicate } from './module';
+import type { Aspect, Call, Change, Module, Operator, Predicate } from './module';
+import { ObservationSense, type Sensed } from './observation-sense';
 import type { PassageSpec } from './world-constructs'; import { PersonParser } from './person-parser';
 import { ObjectParser } from './object-parser'; import { InformationParser } from './information-parser';
 import { VocabularyContext } from './vocabulary'; import { type Parts } from './declaration-parses';
@@ -321,13 +322,23 @@ export class ModuleParser {
   static Observation(_observe: Node, id: Node, anchor: Node, instead: Node, about: Node, aspect: Node, by: Node,
     _when: Node, predicate: Node, text: Node, teaches: Node, _dot: Node): Field {
     const where = ModuleParser.ast(anchor) as { kind: string; id: string; from?: string };
+    const told = ObservationSense.lowered(aspect.children.length ? ModuleParser.ast(aspect.children[0]!) as Aspect
+      : undefined, ModuleParser.ast(text) as string | Sensed[]);
     return { field: 'observation', value: { id: id.sourceString, place: where.id, ...where.from ? { from: where.from } : {},
-      ...(where.kind === 'at' ? {} : { anchor: where.kind }), when: ModuleParser.ast(predicate), text: ModuleParser.ast(text),
+      ...(where.kind === 'at' ? {} : { anchor: where.kind }), when: ModuleParser.ast(predicate), text: told.text,
       ...(about.children.length ? { about: about.children[0]!.children[1]!.sourceString } : {}),
-      ...(aspect.children.length ? { aspect: ModuleParser.ast(aspect.children[0]!) } : {}),
+      ...told.aspect ? { aspect: told.aspect } : {},
       ...(by.children.length ? { by: ModuleParser.ast(by.children[0]!) } : {}),
       ...(instead.children.length ? { instead: ModuleParser.ast(instead.children[0]!) } : {}),
-      ...(teaches.children.length ? { teaches: teaches.children[0]!.children[1]!.sourceString } : {}) } };
+      ...(teaches.children.length ? { teaches: teaches.children[0]!.children[1]!.sourceString } : {}),
+      ...told.sense ? { sense: told.sense } : {}, ...told.variants ? { variants: told.variants } : {} } };
+  }
+  // Its words in the senses they reach by, the first and each after `or` (ObservationSense).
+  static ObservationTelling_sensed(first: Node, _ors: Node, rest: Node): Sensed[] {
+    return [ModuleParser.ast(first) as Sensed, ...rest.children.map(r => ModuleParser.ast(r) as Sensed)];
+  }
+  static Sensed(_by: Node, sense: Node, text: Node): Sensed {
+    return { sense: sense.sourceString, text: ModuleParser.ast(text) as string };
   }
   // A relation's arguments may each be named for the part it plays (`Relation addressed(person: group, company:
   // group)`): two of one kind are told apart by their names, in the handbook and in what is refused (WPC-07: written

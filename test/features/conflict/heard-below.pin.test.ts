@@ -19,7 +19,7 @@ const world = `
   Passage arm "the far arm" is passage between court and top.
   Person dead "the restless dead" at foot { Role "two of the laid dead, who do not lie still". Species spirit. Numbers 2. Level 2. Temperament savage. Lair foot. }
   Initially Assert drawable(dead).
-  Observe dead_heard_foot_top at top as sound when able(dead) and at(dead, foot) "From {foot} comes a cold you can feel on your face, and a sound like a breath let out, and out, and never drawn in.".
+  Observe dead_heard_foot_top at top when able(dead) and at(dead, foot) by sound "From {foot} comes a cold you can feel on your face, and a sound like a breath let out, and out, and never drawn in.".
   Initially Assert established(gap_known). Initially Assert knows(party, gap_known).
   Company party "You" of 1 at top.
   Goal false.`;

@@ -6,7 +6,7 @@ Module larum "The Quiet in the Sky" {
   Observe pass_foot_scene at pass_foot when true "Above the last wall of the last field the path goes up between two shoulders of black rock, steep, through snow that is trodden in a line by sledge-runners. A little way above you it goes into the cloud, and the cloud is not grey, as cloud is, but white, bright, as if lit from inside. It does not move. A post stands at the edge of it with a bell on top and a board: LIVING, GO NO FURTHER WITHOUT THE GUIDE.".
   Observe white_scene at the_white when not knows(party, white_known) "White. White underfoot and white overhead and white in front of your face, so that you cannot tell how far off your own hand is. The cold has a smell, like iron. There is no sound at all. Somewhere there is a line of cairns, Jory says, each out of sight of the last. You cannot see a cairn. You cannot see anything.".
   Observe white_known_scene at the_white when knows(party, white_known) "White, and in the white, if you look for it, a darker shape a dozen yards on: a cairn, rimed thick, with a ram's skull on top. And beyond it, when you get there, the next.".
-  Observe white_sound at the_white as sound when skyLoud() "Somewhere above you in the white, iron on iron, a long way off and all around.".
+  Observe white_sound at the_white when skyLoud() by sound "Somewhere above you in the white, iron on iron, a long way off and all around.".
 
   Discovery white_known "The way through the White is a line of old cairns, each with a ram's skull on top and each out of sight of the last: keep the last at your back and walk until the next comes out of the white.".
   Action find_cairns "Search the White for the line of cairns" at the_white {

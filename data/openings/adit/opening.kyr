@@ -21,9 +21,9 @@ Module adit "Under the fall" {
   Place mouth "The drift's mouth" is room.
 
   // Darkness: the fall is black until the company makes a light, and the way on is not walked blind.
-  Observe fall_dark at fall as felt when benighted(party) "Black. Grit is still pattering down behind you where the roof came in. At first light, a mile above {town}, you heard a boy calling from the old adit by the drove road. You went in after the sound without a light, and the props gave behind you. Water drips somewhere ahead. The air moves a little on your face.".
+  Observe fall_dark at fall when benighted(party) by touch "Black. Grit is still pattering down behind you where the roof came in. At first light, a mile above {town}, you heard a boy calling from the old adit by the drove road. You went in after the sound without a light, and the props gave behind you. Water drips somewhere ahead. The air moves a little on your face.".
   Observe fall_lit at fall when not benighted(party) "In the light the fall is a slope of broken shale and split timber, packed to the roof. The adit runs on ahead into the hill, low and wet.".
-  Observe voice at fall as sound when able(dai) and not travelsWith(dai, party) and not willing(dai, party) "From further in comes a boy's voice, cracked with fright: 'Who's there? Is it still coming down?'".
+  Observe voice at fall when able(dai) and not travelsWith(dai, party) and not willing(dai, party) by sound "From further in comes a boy's voice, cracked with fright: 'Who's there? Is it still coming down?'".
   Passage adit_way "the adit" is passage between fall and gallery opening when not benighted(party) "It is black as a pocket. You cannot see where to put your feet.".
   Hazard dark_knock "A knock in the dark" means { Deal (1d4) physical damage to ally unless dexterity save against (11). }
   Action grope(actor: group, walker: member) "Feel along the wall in the dark; {walker} goes first" {
@@ -72,9 +72,9 @@ Module adit "Under the fall" {
   // sett. Met in the dark it is a fight to the end, struck at by sound (the dark's own cost, Environment.dark).
   Rule badger_seen when not benighted(party) and not yields(badger) { Assert yields(badger). }
   Rule badger_unseen when benighted(party) and yields(badger) { Retract yields(badger). }
-  Observe gallery_dark at gallery as felt when benighted(party) "The wall turns away under your hand. The floor is wet. Further in, something chatters and stamps.".
+  Observe gallery_dark at gallery when benighted(party) by touch "The wall turns away under your hand. The floor is wet. Further in, something chatters and stamps.".
   Observe gallery_lit at gallery when not benighted(party) "The gallery is wider, cut square, its roof held on black props. At its far end the old drift goes on into the hill, lower and narrower.".
-  Observe drift_dark at drift as felt when benighted(party) "The drift is low and close. Close by, something breathes.".
+  Observe drift_dark at drift when benighted(party) by touch "The drift is low and close. Close by, something breathes.".
   Observe drift_lit at drift when not benighted(party) "The old drift is low, its props grey with age. An old sett runs back under the wall, the earth at its mouth fresh-scraped.".
 
   // Consequence: where the badger stood, its scrapings turned up an old miner's bar, kept from then on, which shifts a

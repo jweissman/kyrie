@@ -86,8 +86,8 @@ Module tallow "Tallow Deep" {
   }
   Observe lc_convoy_at_portal at calx_portal when at(lc_convoy, calx_portal) and able(lc_convoy)
     "A pack with blue cord has come up the west road. Its two carriers have spears.".
-  Observe lc_convoy_at_road at gate_house as sound when at(lc_convoy, calx_way) and able(lc_convoy)
-    "Someone is carrying a pack along the road west of the gate.".
+  Observe lc_convoy_at_road at gate_house when at(lc_convoy, calx_way) and able(lc_convoy)
+    by sound "Someone is carrying a pack along the road west of the gate.".
   Observe lc_guard_supplied near lc_vanguard when lcGuardSupplied(party) and able(lc_vanguard)
     "The road guard's food has arrived from the west. The opened pack is tied with blue cord.".
   Observe lc_guard_waits_food at gate_house when at(lc_vanguard, gate_house) and able(lc_vanguard)

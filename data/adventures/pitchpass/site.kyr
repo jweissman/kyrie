@@ -53,9 +53,9 @@ Module pitchpass "The Pitch of the Glass" {
   Observe cut_scene at cut_mouth when true "The Cut goes forty yards into the rock, wide enough for two mules and a bad temper. Its floor is polished by hooves.".
   Observe ledge_scene at ledge when true "A ledge a mule wide, with the mountain on the left hand and nothing on the right.".
   Observe saddle_scene at saddle when true "A bare saddle between two peaks, with snow in its cracks. To the south the valley lies open as far as the sea-haze, and somewhere in the haze is the lower tower of Dun Rìerdan.".
-  Observe wind_sign at cairn as sound when windUp() "The Cut is playing: four notes at once, low, out of tune with each other in a way that has been kept on purpose.".
-  Observe wind_sign_ring at cairn as sound when windUp() and state(stops, tuned) "The Cut is playing one chord, wide as a church. The crate's hum has gone up into it and does not come back.".
-  Observe wind_quiet at cairn as sound when not windUp() "The pipes are still. Now and then one sighs, as a sleeper does.".
+  Observe wind_sign at cairn when windUp() by sound "The Cut is playing: four notes at once, low, out of tune with each other in a way that has been kept on purpose.".
+  Observe wind_sign_ring at cairn when windUp() and state(stops, tuned) by sound "The Cut is playing one chord, wide as a church. The crate's hum has gone up into it and does not come back.".
+  Observe wind_quiet at cairn when not windUp() by sound "The pipes are still. Now and then one sighs, as a sleeper does.".
 
   Observe fog_sign at cairn as sign when fogUp() and not state(stops, plugged) "Fog has come up the Stair and swallowed the turns. The Cut is playing out of it, a low, steady voice you could follow with your eyes shut.".
   Observe fog_dumb at cairn as sign when fogUp() and state(stops, plugged) "Fog has come up the Stair and swallowed the turns, and the Cut says nothing. Marta stands facing the dark crack with her arms folded. Nobody will take mules into a dumb Cut in a fog.".

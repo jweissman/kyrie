@@ -1,4 +1,5 @@
-import { ObservationText, type Anchor, type Predicate, type World, ModuleWriter, KeptPredicates, EntityIndex,
+import { ObservationText, ObservationSense, type Anchor, type Predicate, type World, ModuleWriter, KeptPredicates,
+  EntityIndex,
   Spatial, QueryIndex } from 'kyr-lang';
 import { Nearby } from './nearby';
 
@@ -83,19 +84,21 @@ export class LocalObservations {
   }
   // What the place itself is like comes first, then who and what is about in it. An observation near a variable is
   // one observation for each entity its condition binds that the company is near, known as id@entity. In the dark,
-  // only what is heard or felt (`as sound`, `as felt`: the Patient Star's 4 and the Road's F5, a shore with every light
-  // out told nothing, and a man waking in the same small vault).
+  // only what reaches by another sense than sight (`by sound`, `by touch`: the Patient Star's 4 and the Road's F5, a
+  // shore with every light out told nothing, and a man waking in the same small vault), in its words of that sense
+  // where it has several (ObservationSense).
   static read(world: World, actor: string, dark = false): { id: string; text: string; about?: string }[] {
     // Most observations are of a place: only this one's need a closer look.
     const here = world.one('at', actor), all = (world.module.observations ?? [])
-      .filter(o => !dark || ['sound', 'felt'].includes(o.aspect ?? ''));
+      .filter(o => !dark || ObservationSense.telling(o, true) !== undefined);
     const seen = all.filter(o => !o.place.startsWith('?') && ((o.anchor ?? 'at') !== 'at' || o.place === here)
       && (!o.from || o.from === here)
       && this.reached(world, actor, o.place, o.anchor)
       && world.test(o.when) && this.noticed(world, o.about ?? (o.anchor === 'near' ? o.place : undefined), actor)
       && this.brings(world, actor, o.by));
     const told = [...seen.filter(o => (o.anchor ?? 'at') === 'at'), ...seen.filter(o => (o.anchor ?? 'at') !== 'at')]
-      .map(o => ({ id: o.id, text: ObservationText.render(o.text, world, true, this.found(world, o)),
+      .map(o => ({ id: o.id, text: ObservationText.render(ObservationSense.telling(o, dark)!, world, true,
+        this.found(world, o)),
         ...o.about ? { about: o.about } : {} }))
       .concat(all.filter(o => o.place.startsWith('?') && this.brings(world, actor, o.by)).flatMap(o => this.each(world, actor, o)));
     // What two things say alike is said once: the follow-up review read "The Nûrrant runs knee-deep and clear over

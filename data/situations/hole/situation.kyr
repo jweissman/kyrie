@@ -28,7 +28,7 @@ Module hole "Hiding from the army" {
   Entity beyond: fact "the Muster Stone".
 
   // ── The dark: heard and felt under the hurdle, a light let in ─────────────────────────────────────────────────────
-  Observe dark_heard at hole as sound when benighted(party) "Overhead {army} goes over the hurdle like thunder, earth sifting down at every hoof, and close by in the black {fellow} holds his breath while a dog growls low in its throat.".
+  Observe dark_heard at hole when benighted(party) by sound "Overhead {army} goes over the hurdle like thunder, earth sifting down at every hoof, and close by in the black {fellow} holds his breath while a dog growls low in its throat.".
   Action eye_gap(actor: group, site: place) "Put your eye to the gap in the hurdle" {
     Description "A crack of the hurdle overhead, where the light would come in if anything were left of it.".
     Requires able(actor) and at(actor, hole) and at(actor, site) and unlit(hole) and benighted(actor).

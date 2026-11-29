@@ -24,8 +24,8 @@ const passage = (goblins: boolean) => `
   }
   Person goblins "goblins" ${goblins ? 'at guardroom' : 'nowhere'} {
     Role "a band of goblins at dice". Species goblin. Numbers 3. Temperament territorial. }
-  Observe door_voices near door as sound when tried(door, listening) and at(goblins, guardroom) "Through the oak, low voices, the rattle of dice, a laugh cut short.".
-  Observe door_silence near door as sound when tried(door, listening) and not at(goblins, guardroom) "Behind the oak, nothing: not a breath.".`;
+  Observe door_voices near door when tried(door, listening) and at(goblins, guardroom) by sound "Through the oak, low voices, the rattle of dice, a laugh cut short.".
+  Observe door_silence near door when tried(door, listening) and not at(goblins, guardroom) by sound "Behind the oak, nothing: not a breath.".`;
 describe('listening at a door', () => {
   it('in the dark, through the shut door, hears who is behind it, and silence where no one is', async () => {
     const heard = async (goblins: boolean) => {

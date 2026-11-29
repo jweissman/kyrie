@@ -55,7 +55,7 @@ Module bound_howe "The Bound Howe" {
     says "Cold daylight comes in at the far end of the hall through a hole that was not there, and every bell on every picket is ringing." { }
   Observe face_scene at face when true "The cutting runs out here against the howe's flank: a wall of dressed stone, the shoring stacked beside it, a barrow, a brazier going out. Behind you ten paces of ditch, and a strip of sky.".
   Observe face_chalk at face as sign when state(face_wall, sound) or state(face_wall, thin) "Tally-marks run down the stone in fives. A day is a stroke. The red ring is the day the foreman has told the reeve the face will open.".
-  Observe face_rings at face as sound when state(face_wall, thin) "Somewhere on the other side of the stone, very small, a bell turns over once and is still." teaches face_thin.
+  Observe face_rings at face when state(face_wall, thin) by sound "Somewhere on the other side of the stone, very small, a bell turns over once and is still." teaches face_thin.
   Discovery face_thin "The licence-men's cutting is a course or two from breaking into the howe's flank; beyond it the horse-hall, and its bells.".
   Observe face_ranger at face as sign noticed by woodcraft when crew_digging() "The spoil is a day old at the top and a week at the bottom, and the barrow-tracks have gone a little deeper every morning. Twelve men's boots, no more. They have not been resting.".
   Observe face_thief at face as sign noticed by trapwork when state(face_wall, thin) "The props at the face are set to take weight from the front. If they are pulled from the side the roof of the cutting will go, and it will go onto the face.".

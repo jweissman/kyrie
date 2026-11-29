@@ -28,7 +28,7 @@ Module ravine "Fallen into the ravine" {
   Entity count: fact "the Last Number".
 
   // ── The dark: heard and felt at the foot of the cut, a light made ─────────────────────────────────────────────────
-  Observe dark_heard at ravine as sound when benighted(party) "Somewhere below {water} drips, and close by in the black {fellow} draws a breath through her teeth, while something heavy in the rock turns over and over with a slow iron knock.".
+  Observe dark_heard at ravine when benighted(party) by sound "Somewhere below {water} drips, and close by in the black {fellow} draws a breath through her teeth, while something heavy in the rock turns over and over with a slow iron knock.".
   Action feel_lantern(actor: group, site: place) "Feel through the scree for the lantern" {
     Description "Hands in the loose stone where you landed, feeling for the lantern that came down with you.".
     Requires able(actor) and at(actor, ravine) and at(actor, site) and unlit(ravine) and benighted(actor).

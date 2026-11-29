@@ -357,7 +357,7 @@ Module bound_howe "The Bound Howe" {
   }
   Observe props_sign at trench as sign when state(props, loose) "A fresh tongue of spoil lies at the foot of the trench wall, and the timber above it has been slewed sideways. A spade stands upright in it, as if it were put there as a marker.".
   Observe shaft_scene at shaft_head when true "The shaft is a round hole as wide as a cart, timbered at the lip and fitted with a winch and a boom. The winch drum is wound with a hundred feet of rope. A bell hangs on a cord from the boom to the camp.".
-  Observe shaft_voices at shaft_head as sound when true "From the shaft, very faint, a voice calls up out of the dark: 'Rope! Drop the rope! Hob, are you there?' It calls again, always the same, and always a little higher in the throat.".
+  Observe shaft_voices at shaft_head when true by sound "From the shaft, very faint, a voice calls up out of the dark: 'Rope! Drop the rope! Hob, are you there?' It calls again, always the same, and always a little higher in the throat.".
   Topic sentry_down with sentry "Ask {sentry} to let the company down the shaft" when tolerates(foreman, actor) once {
     Says "'The foreman says to,' says {sentry}. He turns the winch-handle once, and the boom swings out. 'Mind the voice. Down there it calls for Hob. Hob was my brother. If you find a man who answers to Hob, that's not Hob.'".
     On discuss { Assert tolerates(sentry, actor). }
@@ -434,7 +434,7 @@ Module bound_howe "The Bound Howe" {
   // ---- The horse-hall, the harness-store, and the riders.
   Observe horses_scene at horses when true "A low hall to one side of the gallery, longer than the gallery, with a stone manger along the whole of one wall. The horses of the dead lie, or stand, in it: skeleton horses, in rows, in harness, their long heads bare, the bronze of their bits green as a pond.".
   Observe horses_empty at horses as sign when state(mounts, starved) "Every manger is clean and dry. A pattern of fine scratching runs along their rims, as if something had been licked at them for a very long time.".
-  Observe horses_bells at horses as sound when true "At each picket-post a small bronze bell hangs from a cord of plaited horsehair, stirring on the air from somewhere, almost silent, almost.".
+  Observe horses_bells at horses when true by sound "At each picket-post a small bronze bell hangs from a cord of plaited horsehair, stirring on the air from somewhere, almost silent, almost.".
   Observe store_scene at harness when true "A narrow room off the horse-hall where the harness is kept, hung in rows from pegs: bridles, saddle-trees, breast-collars of studded leather, all of it gone brown and stiff. Sacks are stacked against the far wall.".
   Relation sacks_taken().
   Action take_barley(actor: group, site: place) "Shoulder the old sacks of barley" {
@@ -457,7 +457,7 @@ Module bound_howe "The Bound Howe" {
 
   // ---- The chamber of flutes: sound as hazard, and a key.
   Observe flutes_scene at flutes when true "A round chamber whose walls are set with bones of the arm and the leg, cut and bored, hundreds of them: flutes. Air moves through the howe from somewhere, and they sound, faintly, all the time, too low to call a note. Three of them, set at the height of a hand, are larger than the rest.".
-  Observe flutes_dark at flutes as sound when true "In the black, a sound like many people breathing slowly together, from all sides, as if the walls were asleep.".
+  Observe flutes_dark at flutes when true by sound "In the black, a sound like many people breathing slowly together, from all sides, as if the walls were asleep.".
   Thing flute_low "the low flute" at flutes {
     State idle "The low flute is a long bone, set at hip height.".
     State sounded "The low flute is sounding.".
@@ -473,9 +473,9 @@ Module bound_howe "The Bound Howe" {
     State sounded "The high flute is sounding.".
     Change play_high "Play the high flute" from idle to sounded.
   }
-  Observe flutes_worn_low at flutes as felt when kinflute(flute_low) "Of the three larger flutes, two are rough with dust under the hand. The lowest is smooth as a handle, worn by hands that played it year on year.".
-  Observe flutes_worn_mid at flutes as felt when kinflute(flute_mid) "Of the three larger flutes, two are rough with dust under the hand. The middle is smooth as a handle, worn by hands that played it year on year.".
-  Observe flutes_worn_high at flutes as felt when kinflute(flute_high) "Of the three larger flutes, two are rough with dust under the hand. The highest is smooth as a handle, worn by hands that played it year on year.".
+  Observe flutes_worn_low at flutes when kinflute(flute_low) by touch "Of the three larger flutes, two are rough with dust under the hand. The lowest is smooth as a handle, worn by hands that played it year on year.".
+  Observe flutes_worn_mid at flutes when kinflute(flute_mid) by touch "Of the three larger flutes, two are rough with dust under the hand. The middle is smooth as a handle, worn by hands that played it year on year.".
+  Observe flutes_worn_high at flutes when kinflute(flute_high) by touch "Of the three larger flutes, two are rough with dust under the hand. The highest is smooth as a handle, worn by hands that played it year on year.".
   Rule low_right when state(flute_low, sounded) and kinflute(flute_low) { Assert state(flute_low, idle). Assert voice_answered(). }
   Rule mid_right when state(flute_mid, sounded) and kinflute(flute_mid) { Assert state(flute_mid, idle). Assert voice_answered(). }
   Rule high_right when state(flute_high, sounded) and kinflute(flute_high) { Assert state(flute_high, idle). Assert voice_answered(). }
@@ -553,7 +553,7 @@ Module bound_howe "The Bound Howe" {
     Tries looking.
   }
   Observe sump_scene at sump when true "The sump is a drowned working, a long low chamber half under black water, the roof sagging, the ribs of fallen props standing out of the surface like the bones of a boat. A ledge of dry rock runs along one wall.".
-  Observe sump_voices at sump as sound when true "Out of the black water, from somewhere ahead and below, a voice calls: 'Hob? Is that you, Hob? Drop the rope.' The voice is very tired. It calls again, exactly as before.".
+  Observe sump_voices at sump when true by sound "Out of the black water, from somewhere ahead and below, a voice calls: 'Hob? Is that you, Hob? Drop the rope.' The voice is very tired. It calls again, exactly as before.".
   Thing flood "the black water in the flooded passage" on sump_way {
     State deep dangerous "Black water fills the passage to within a hand of its roof. Whoever goes through goes under, in the dark, for as long as it takes.".
     State lined "A line runs through the black water from end to end, fixed to ring-bolts in the roof. Anyone can haul through on it now, holding their breath.".
@@ -575,7 +575,7 @@ Module bound_howe "The Bound Howe" {
   }
   Rule basin_lit when state(basin, alight) and unlit(ancient) { Retract unlit(ancient). Retract unlit(well). }
   Observe well_scene at well when true "The well is a shaft in the floor, rimmed in the same white stone, going down into water that has no bottom. The water is still. Steps run down into it, and under it.".
-  Observe well_voices at well as sound when not state(mouth, burned) "From the water, close, a voice says: 'Hob, drop the rope.' Then, in a different voice, a woman's, 'Mind the step.' Then your own, saying the last thing you said.".
+  Observe well_voices at well when not state(mouth, burned) by sound "From the water, close, a voice says: 'Hob, drop the rope.' Then, in a different voice, a woman's, 'Mind the step.' Then your own, saying the last thing you said.".
   Observe well_lip at well as sign when true "On the white stone round the well's lip, deep scratches run down into the water, from outside, as if things had tried to climb out and been taken back.".
   Rule mouth_voice when at(party, ancient) and dice(clock) <= 12 says "From the well comes a voice you have heard, calling for a rope." { Assert strikes(mouth_pull, party). }
   Rule mouth_sinks heard near mouth when state(mouth, burned) and not peaceable(mouth) says "The skin of fire on the water goes out. Nothing rises through it." { Assert peaceable(mouth). }

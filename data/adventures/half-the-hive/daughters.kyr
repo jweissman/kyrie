@@ -76,7 +76,7 @@ Module hume "Half the Hive" {
     Assert emerged(cell_breck). }
   Rule breck_wakes when emerged(cell_breck) and state(cell_breck, sealed) { Assert state(cell_breck, open). }
   Rule candlish_first when emerged(cell_breck) and breckPierced(brenna) and not emerged(cell_candlish) and state(cell_candlish, sealed) { Assert emerged(cell_candlish). Assert state(cell_candlish, open). }
-  Observe piping at royal_gallery as sound when leftNight() and emerged(cell_breck) and hour(clock) >= 23 "From the royal gallery a sound you have never heard: a thin high piping, like a tin whistle blown through a comb, toot, toot, toot-toot-toot, the new queen, out, calling. And from inside the other cells, muffled through the wax, the answers: quack, quack, quack, deeper, frightened, still shut in.".
+  Observe piping at royal_gallery when leftNight() and emerged(cell_breck) and hour(clock) >= 23 by sound "From the royal gallery a sound you have never heard: a thin high piping, like a tin whistle blown through a comb, toot, toot, toot-toot-toot, the new queen, out, calling. And from inside the other cells, muffled through the wax, the answers: quack, quack, quack, deeper, frightened, still shut in.".
   Rule daughters_told at royal_gallery when emerged(cell_breck) and leftNight() and within(party, comb) and not spread(daughters_told) says "All over the half-empty Comb people wake and sit up in the dark and listen to the piping, and nobody goes back to sleep." { Assert spread(daughters_told). }
   Entity daughters_told: fact "the piping".
   Relation stayedForDaughters(group).

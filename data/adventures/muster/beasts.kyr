@@ -60,8 +60,8 @@ Module muster "The Long Muster's Road" {
     Role "a colony of marmots on the scree, up on their haunches". Species pass_marmot. Numbers 6. Peaceable.
   }
   Discovery marmots_known "The marmots whistle once at a stranger and twice at the giant, and the whole colony dives into the ground at the second: when they are gone, he is awake.".
-  Observe marmot_once at pass_n as sound when dark() "A single whistle off the scree, thin as a kettle. Then nothing: the colony has gone to ground, and the notch is the giant's.".
-  Observe marmot_twice at pass_n as sound when not dark() "A whistle, and a second on its heels, and the whole slope empties. Every marmot has gone into the ground at once, and the scree is bare, and somewhere above the notch a large door is being opened." teaches marmots_known.
+  Observe marmot_once at pass_n when dark() by sound "A single whistle off the scree, thin as a kettle. Then nothing: the colony has gone to ground, and the notch is the giant's.".
+  Observe marmot_twice at pass_n when not dark() by sound "A whistle, and a second on its heels, and the whole slope empties. Every marmot has gone into the ground at once, and the scree is bare, and somewhere above the notch a large door is being opened." teaches marmots_known.
 
   // ── The wolves of the Old Causeway: dangerous, and three ways not to meet them ─────────────────────────────────
   Action hold_wolves_flame "Stand together with lit torches, and let the pack look at the flame" at causeway2 {
