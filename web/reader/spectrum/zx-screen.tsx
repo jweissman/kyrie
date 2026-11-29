@@ -8,6 +8,7 @@ import { ZxKeys, type ZxNow } from './zx-keys';
 import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
 import { ZxField, type ZxFieldParts } from './zx-field';
+import { ZxColour } from './zx-colour';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
 // image, narration and options"; 29 November: "make the image take up the entire background. No transparency or any
@@ -26,11 +27,14 @@ export type ZxKind = 'scene' | 'talk' | 'trade' | 'fight' | 'page' | 'book' | (s
 // A fighter, or a quality, as a line of its own: a name, a bar of blocks (0 to 1), a value.
 // short: the name said short, where a line is too narrow for it whole (a quality's, the engine's: STR).
 export interface ZxGauge { id: string; name: string; value: string; bar?: number; kind?: string; short?: string }
+export interface ZxPicture { src: string; focus?: number; across?: number; sitter?: boolean }
 export interface ZxParts {
   kind: ZxKind;
   // What the screen is: its light, its armed row and its page are let go when this changes.
   id: string;
-  picture?: { src: string; focus?: number };
+  // focus and across: where the face sits in it (percentages of its height and width); sitter: a likeness, held with
+  // its face in the middle of the cells the boxes leave (ZxGrids.clear), not the painting's middle.
+  picture?: ZxPicture;
   head?: string[]; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
   // What a template lays out under the words (a spread of cards, a table): its own, drawn in the box.
@@ -66,7 +70,8 @@ export class ZxScreen {
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
     const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, late = PageFrame.useUnanswered();
-    const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind);
+    const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
+    const tint = colour && ZxColour.tints(colour.mode, parts.kind) ? ZxColour.table(colour.mode, colour.at) : undefined;
     const text = <ZxScreen.Words parts={parts} grid={grid} />;
     const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, ...taken ? { taken } : {},
       said: late ? CommitHold.said : said ?? considered ?? '' }} />;
@@ -77,7 +82,9 @@ export class ZxScreen {
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
       data-page={parts.kind} data-template={parts.kind} aria-busy={parts.busy ? true : undefined} style={vars}>
       {parts.picture && <ZxPainting.View src={parts.picture.src} grid={grid} kind={parts.kind} {...air ? { air } : {}}
-        {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}} />}
+        {...tint ? { tint } : {}}
+        {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
+        {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.clear(grid, !!parts.field), grid) } : {}} />}
       <header className="zx-head" {...PageFrame.slot('header')}>
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}

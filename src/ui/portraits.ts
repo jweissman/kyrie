@@ -56,8 +56,9 @@ export class Portraits {
         ? party.find(x => x.id === creature) : undefined;
       if (!m) { return row; }
       const raceId = read.creatures.find(c => c.id === creature)?.raceId;
-      const face = this.member(m), at = face?.at?.[1] ?? 0.3;
-      const portrait = m.portrait ?? (face && { src: face.medium, large: face.src, focus: Math.round(at * 100) });
+      const face = this.member(m), at = face?.at ?? [0.5, 0.3];
+      const portrait = m.portrait ?? (face && { src: face.medium, large: face.src, focus: Math.round(at[1] * 100),
+        across: Math.round(at[0] * 100) });
       const rest = { ...row }; delete rest.portrait; delete rest.emblem;
       const emblem = raceId && emblemed(raceId) ? raceId : undefined;
       return { ...rest, member: m.id, ...portrait ? { portrait } : emblem ? { emblem } : {} };

@@ -15,6 +15,7 @@ import { ZxSound } from './zx-sound';
 import { ZxTemplates } from './zx-templates';
 import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
+import { ZxColour } from './zx-colour';
 import type { Atmosphere } from '../../../src/presentation/atmosphere';
 // Templates of their own, each registering itself (ZxTemplates): imported here.
 import './zx-cards';
@@ -48,11 +49,13 @@ export class Spectrum {
     const [booted, boot] = useState(ZxConsole.booted), done = useCallback(() => { ZxConsole.booted = true; boot(true); }, []);
     if (!booted && app.state.phase === 'title') { return <ZxConsole.Boot done={done} />; }
     const template = Spectrum.template(app);
-    const air = ZxSky.of(app);
-    return <div className="zx-app" data-render="spectrum" data-border={ZxConsole.border(app, template)}
-      data-weather={air?.weather} data-light={air?.light}>
+    const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
+    const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
+    return <div className="zx-app" data-render="spectrum" data-border={ZxConsole.border(app, template, mode)}
+      data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
       <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}><ZxSky.Air.Provider value={air}>
-        <Spectrum.Page app={app} /></ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
+        <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
+      </ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
   }
   // Which template draws the page now (its border and its status line say it).
   static template(app: ReaderApp): string {

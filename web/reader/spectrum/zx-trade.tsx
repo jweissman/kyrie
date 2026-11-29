@@ -5,6 +5,7 @@ import type { ZxLine, ZxParts } from './zx-screen';
 import type { ZxRow, Depths } from './zx-rows';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
+import { ZxPainting } from './zx-painting';
 
 // Trade in the Spectrum's template of its own (the owner, 29 November: "Trade broke the ZX spectrum view pretty badly"):
 // the engine's trade question (TalkQuestion, trading; TradeQuestion, OR-2551: what they would buy of the company's,
@@ -26,7 +27,7 @@ export class ZxTrade {
     return { kind: 'trade', paged: true, id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
       diamond: ZxPlay.head(app, frame).diamond, head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
       status: `${purse.coin} ${(purse.currency ?? 'coin').toUpperCase()}`, title: ZxPages.plain(who.name),
-      ...who.portrait ? { picture: { src: who.portrait.large, focus: who.portrait.focus } } : ZxPlay.picture(frame),
+      ...who.portrait ? { picture: ZxPainting.sitter(who.portrait.large, who.portrait) } : ZxPlay.picture(frame),
       lines: [...heard, ...ZxTrade.said(t.buys)], rows, lit: 0, back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }

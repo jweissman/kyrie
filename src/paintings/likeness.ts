@@ -232,14 +232,21 @@ export class Likeness {
     .portraits.map(p => [`pcs/${p.id}`, p]));
   static src(id: string): string { return this.pcs.get(id)?.file ?? `paintings/${id}.webp`; }
   // A painting as the page shows someone by it: small and large copies, where the face sits, and its credit.
-  static portrait(id: string): { src: string; large: string; focus: number; credit?: string } {
+  static portrait(id: string): { src: string; large: string; focus: number; across: number; credit?: string } {
     const credit = this.credits[id];
-    return { src: this.src(id), large: this.large(id), focus: this.focus(id), ...credit ? { credit } : {} };
+    return { src: this.src(id), large: this.large(id), focus: this.focus(id), across: this.across(id),
+      ...credit ? { credit } : {} };
   }
   static large(id: string): string { return this.pcs.get(id)?.medium ?? `paintings/large/${id}.webp`; }
   // Where to hold a painting when it is cropped: at the face, as a percentage of its height.
   static focus(id: string): number {
     const pc = this.pcs.get(id);
     return pc ? Math.round(pc.at[1]! * 100) : this.sitters.get(id)?.face ?? this.faces[id] ?? 30;
+  }
+  // Where the face sits across, as a percentage of the width: the player characters' sheets record it (pcs.json's at);
+  // an old master's portrait is held at its middle, where its sitter stands.
+  static across(id: string): number {
+    const pc = this.pcs.get(id);
+    return pc ? Math.round(pc.at[0]! * 100) : 50;
   }
 }

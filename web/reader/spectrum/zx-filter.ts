@@ -117,10 +117,15 @@ export class ZxFilter {
   private static readonly hist = new Uint32Array(768);
   private static readonly stretch = new Uint8Array(768);
   private static lifted(rgba: Uint8ClampedArray | Uint8Array, n: number, out: Uint8Array) {
-    const hist = ZxFilter.hist.fill(0), stretch = ZxFilter.stretch, tail = n * 0.01, s = ZxFilter.saturation;
+    // Its balance read from the painting's own pixels: none left clear by it (alpha 0: the screen a likeness does not
+    // reach, ZxPainting.crop), which are black and would hold its darks off the stretch.
+    const hist = ZxFilter.hist.fill(0), stretch = ZxFilter.stretch, s = ZxFilter.saturation;
+    let seen = 0;
     for (let i = 0; i < n; i++) {
-      hist[rgba[i * 4]!]!++; hist[256 + rgba[i * 4 + 1]!]!++; hist[512 + rgba[i * 4 + 2]!]!++;
+      if (rgba[i * 4 + 3] === 0) { continue; }
+      seen++; hist[rgba[i * 4]!]!++; hist[256 + rgba[i * 4 + 1]!]!++; hist[512 + rgba[i * 4 + 2]!]!++;
     }
+    const tail = Math.max(1, seen) * 0.01;
     for (let c = 0; c < 3; c++) {
       let lo = 0, hi = 255;
       for (let v = 0, acc = 0; v < 256; v++) { acc += hist[c * 256 + v]!; if (acc >= tail) { lo = v; break; } }

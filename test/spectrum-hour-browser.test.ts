@@ -40,6 +40,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum\'s first hour', () => 
       expect(rounds).toBeGreaterThan(0);
       // The fight's three regions fixed by the grid: no box moved as a row was lit or the log grew (ZxField).
       expect(hour.moved).toEqual([]);
+      // A likeness's face held in the cells the box of words leaves (talk, trade, the character), measured.
+      expect(census.filter(p => p.face && p.face !== 'held').map(p => `${p.at}: ${p.face}`)).toEqual([]);
+      expect(census.some(p => p.face === 'held')).toBe(true);
       expect(census.length).toBeGreaterThan(25);
       expect(errors).toEqual([]);
       await page.close();

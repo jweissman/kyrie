@@ -4,7 +4,8 @@ import type { World } from 'kyr-lang';
 import { Installed } from './installed';
 
 export interface Face { id: string; src: string; medium: string; at?: [number, number] }
-export interface Portrait { src: string; large: string; focus: number; credit?: string }
+// focus: where the face sits down, across: where it sits across, each a percentage of the painting's height or width.
+export interface Portrait { src: string; large: string; focus: number; across?: number; credit?: string }
 export interface EmblemSet { about?: string; paths: Record<string, string>; text?: Record<string, string> }
 export interface EmblemTable { sets: Record<string, EmblemSet> }
 export interface PaintingLook { shows?: string; light?: string; season?: string; weather?: string }

@@ -12,6 +12,9 @@ export interface ZxPage {
   at: string; template: string | null; where: string; fallback: boolean; blank: boolean; diamond: boolean;
   overflow: string[];
   rows: number;
+  // A likeness's face, where the page holds one (talk, trade, the book): where it stands by the box of words, measured
+  // (held: in the cells the box leaves, about their middle across at a desk; over the box on a phone).
+  face?: string;
 }
 export class ZxHour {
   static readonly world = 's0';
@@ -42,7 +45,18 @@ export class ZxHour {
       }).map(e => `cut: ${(e.textContent ?? '').slice(0, 40)}`);
       // One More… a screen at most (OR-2542).
       const mores = [...document.querySelectorAll('.zx-row')].filter(r => /^More…/.test((r.textContent ?? '').trim())).length;
-      return { template: zx?.dataset.template ?? null, where: document.querySelector('.zx-where')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
+      const canvas = document.querySelector<HTMLElement>('.zx-canvas[data-face]'), at = canvas?.dataset.face?.split(',').map(Number);
+      const told = document.querySelector('[data-region="box"]')?.getBoundingClientRect();
+      const face = ((): string | undefined => {
+        if (!canvas || !at || !told || !box) { return undefined; }
+        const r = canvas.getBoundingClientRect(), x = r.left + at[0]! * r.width, y = r.top + at[1]! * r.height;
+        if (x >= told.left && x <= told.right && y >= told.top && y <= told.bottom) { return `under the box at ${Math.round(x)},${Math.round(y)}`; }
+        const phone = told.width > box.width * 0.8;
+        if (phone) { return y < told.top && y > box.top ? 'held' : `off the clear cells at ${Math.round(x)},${Math.round(y)}`; }
+        const middle = (box.left + told.left) / 2;
+        return Math.abs(x - middle) <= (told.left - box.left) * 0.15 ? 'held' : `off centre: ${Math.round(x)} for ${Math.round(middle)}`;
+      })();
+      return { ...face ? { face } : {}, template: zx?.dataset.template ?? null, where: document.querySelector('.zx-where')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
         blank: !zx || (!words && !rows && !zx.getAttribute('aria-busy')), rows,
         diamond: !!(box && d && Math.abs(d.right - box.right) < 1 && Math.abs(d.bottom - box.bottom) < 1),
         overflow: [...wide, ...cut, ...mores > 1 ? [`${mores} More… rows`] : [],
