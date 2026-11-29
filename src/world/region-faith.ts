@@ -4,6 +4,8 @@ import { GenerationSetting } from '../generation-setting';
 import { RegionGeography } from './region-geography';
 import type { Region, Settlement } from './region-writer';
 import { RegionKey } from './region-key';
+import { KyrTemplates } from './kyr-template';
+import settlement from '../../data/generation/town/settlement.kyrt' with { type: 'text' };
 
 // A settlement's shrine: whose it is, what it is, how it is kept and how it came to be. Its form is Orsino's kind
 // (altar, fountain…); what it is called is what its seat shows ("a well-head with a carved lip" is the well-head of
@@ -25,6 +27,8 @@ interface Tables {
 // place, and Orsino's offering of a few coins for the god's favour.
 export class RegionFaith {
   static get tables(): Tables { return GenerationSetting.tables as unknown as Tables; }
+  // A town's faith in its author's words, in data/generation/town/settlement.kyrt (`holy`).
+  static readonly template = KyrTemplates.parse(settlement);
   static cults(region: Region): Cult[] {
     return region.settlements.map((s, i) => this.cult(region, s, i));
   }
@@ -81,16 +85,16 @@ export class RegionFaith {
   // What is seen first is what stands there, then whose it is; then how it is kept. Its story goes in the company's
   // notes on seeing it, not in the telling of it (doc/authoring/narratology.md).
   static lines(s: Settlement, cult: Cult, at = `${s.id}_shrine`, wayside?: string): string[] {
-    const q = JSON.stringify, altar = `${s.id}_altar`, seat = cult.seat.charAt(0).toUpperCase() + cult.seat.slice(1);
+    const seat = cult.seat.charAt(0).toUpperCase() + cult.seat.slice(1);
     const text = wayside ? `By the track stands ${wayside}, a small weathered ${cult.called}. Offerings of ${s.trade} lie before it.`
       : `${seat}: the ${cult.called} of ${cult.name}, ${cult.title}. ${cult.practice} `
         + `Offerings of ${s.trade} lie before it.`;
     const whose = `The ${cult.called} of ${cult.name} at ${s.name}`;
     const past = wayside || !cult.history ? '' : /^It /.test(cult.history) ? cult.history.replace(/^It /, `${whose} `)
       : `${whose}: ${cult.history}`;
-    return [`  Thing ${altar} ${q(wayside ?? `the ${cult.called} of ${cult.name}`)} at ${at} is shrine { }`,
-      `  Initially Assert shrineOf(${altar}, faith_${cult.domain}). Initially Set offering(${altar}) to ${cult.offering}.`,
-      ...past ? [`  Entity ${s.id}_holy_past: fact ${q(past)}.`] : [],
-      `  Observe ${s.id}_holy at ${at} when true ${q(text.replace(/\s+/g, ' ').trim())}${past ? ` teaches ${s.id}_holy_past` : ''}.`];
+    const values = { t: s.id, at, name: wayside ?? `the ${cult.called} of ${cult.name}`, domain: cult.domain,
+      offering: `${cult.offering}`, past, text: text.replace(/\s+/g, ' ').trim() };
+    return [...KyrTemplates.declaredWhere(this.template, 'holy', values, 'faith'),
+      ...KyrTemplates.declaredWhere(this.template, 'seen', values, 'faith')];
   }
 }
