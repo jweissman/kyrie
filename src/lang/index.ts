@@ -64,3 +64,4 @@ export { DeclaredReads } from './declared-reads';
 export * from './line-reads';
 export * from './asked-entities';
 export * from './mercy-commands';
+export * from './mercy-ontology';

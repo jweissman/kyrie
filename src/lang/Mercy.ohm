@@ -21,4 +21,26 @@ Mercy <: Kyr {
   commandWithin = "/" digit+ ":" commandLabel -- row
                 | "/" commandStep -- at
   commandLabel = (~("/" digit+ ":") any)+
+  // An ontology (OR-2461; doc/design/direction-2026-11-29-mercy.md), a prototype wired into nothing: forms of
+  // declaration with typed fields, then instances of them, each read by one production that names no form. A form's
+  // fields are typed by a word of the language (string, integer) or by another form; `?` makes one optional, `named`
+  // asks each instance its name in words, and `ordered` keeps the instances' order as meaning.
+  //   Ontology atlas "the Atlas" {
+  //     Form Tone(red: integer, green: integer, blue: integer). Form Aspect(tone: Tone?) named ordered. }
+  //   Tone gold red 242 green 189 blue 76.
+  //   Aspect undertaking "your aim" tone gold.
+  OntologyText = Ontology Instance*
+  Ontology = "Ontology" ident string OntologyForms
+  OntologyForms = "{" Form* "}"
+  Form = "Form" ident FormFields FormTail
+  FormFields = "(" ListOf<FormField, ","> ")"
+  FormTail = FormNamed? FormOrdered? "."
+  FormNamed = "named"
+  FormOrdered = "ordered"
+  FormField = ident ":" ident FieldOptional?
+  FieldOptional = "?"
+  Instance = InstanceHead InstanceField* "."
+  InstanceHead = ident ident string?
+  InstanceField = ident InstanceValue
+  InstanceValue = string | integer | ident
 }
