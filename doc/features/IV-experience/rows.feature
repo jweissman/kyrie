@@ -200,7 +200,8 @@ Feature: Rows, lenses and the frame
       EngineRepeat and the parity census reading the question
     Status: open (29 Nov), advanced (arch3-1129): (1) the marks are the question's (Question.marks, the resting
       scene's whatever the focus), every client drawing them from it (test/small/one-question;
-      test/small/client-decisions, kind marks: no web/ file reads them from frame.menu, 14 to 0)
+      test/small/client-decisions, kind marks: no web/ file reads them from frame.menu, 14 to 0); (2) the ways are the
+      question's (Question.ways, PlaceWays, whatever the focus), the page's Go… reading them there (kind ways, 1 to 0)
     When: M22-beta, Instruments
 
   @OR-149 @P1 @requirement

@@ -84,8 +84,8 @@ export class MenuTree {
   static question(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: Frame['combat'] }, focus: Focus,
     conversation?: Conversation, campaign?: Campaign): Question {
     const focused = this.ofFocus(frame, focus, conversation, campaign);
-    // The scene's marks, whatever the focus (OR-2803): read from the question by every client.
-    const question = frame.menu ? { ...focused, marks: frame.menu.marks } : focused;
+    // The scene's marks and its ways, whatever the focus (OR-2803): read from the question by every client.
+    const question = frame.menu ? { ...focused, marks: frame.menu.marks, ways: frame.menu.ways } : focused;
     const asked = frame.combat ? { ...question, fight: SheetTree.fight(frame.combat) } : question;
     // The grave act chosen once, where it is still offered (OR-2802).
     const armed = ArmedRow.of(focus.armed, { ...frame.menu ? { menu: frame.menu } : {},
