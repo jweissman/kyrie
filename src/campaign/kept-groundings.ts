@@ -34,7 +34,8 @@ export class KeptGroundings {
   // purse made fuller, a skill had, a step taken: CoinReading, SkillReading, AimLeads ask the schemas there). One slot
   // had been taken by each in turn, and a supposed world's grounding put out the world's own; and a schema found shut
   // had lost its grounding, to be grounded again by the next asker where it was open (OR-1700: with both, the golden
-  // walk's groundings asked again 4,443 -> 3,401).
+  // walk's groundings asked again 4,443 -> 3,401). Each held by what it read (see held): 3,495 -> 3,356 (perf2, 29
+  // November). Four would ask 3,197, but keep some 45 KB a turn more of the worlds they were read in (the gate's heap).
   static slots = 2;
   // The oracle: every schema passed over as kept grounded afresh as well, and any difference thrown (see Oracle).
   static oracle?: (world: World, given: Given) => void;
@@ -61,8 +62,11 @@ export class KeptGroundings {
     return { value, kept: made };
   }
   // The grounding kept that holds in this world: one none of whose names was written since, of either world; else the
-  // latest, if nothing written of what it picked was (KeptReading.holds, which reads what was written: asked of the
-  // latest alone, as one slot was, since a supposed world's is seldom what the world played in holds).
+  // first that holds, if nothing written of what it picked was (KeptReading.holds, which reads what was written), the
+  // latest first. A supposed world's (a skill had: SkillReading, a purse made fuller: CoinReading) is supposed again
+  // after every act, a fork of the world played in with the same fact asserted anew: asked of the latest alone, the
+  // world played in's, every schema that read what was supposed had been grounded again for it, every act (perf2, 29
+  // November: 238 of the golden walk's 3,036 asked again of a schema kept were the skill supposed).
   private held(world: World, slots: Grounding[]): Grounding | undefined {
     for (let i = 0; i < slots.length; i++) {
       const was = slots[i]!;
@@ -71,8 +75,13 @@ export class KeptGroundings {
       WorldReads.note(was.reads, was.picks);
       return was;
     }
-    const was = slots[0];
-    return was && was.module === world.module && KeptReading.holds(world, was) ? was : undefined;
+    for (let i = 0; i < slots.length; i++) {
+      const was = slots[i]!;
+      if (was.module !== world.module || !KeptReading.holds(world, was)) { continue; }
+      if (i) { slots.splice(i, 1); slots.unshift(was); }
+      return was;
+    }
+    return undefined;
   }
   // What the schemas ground to together, in their order: each as `of` has it. A schema the caller finds shut in this
   // world (closed: no one it needs is with the actor, see PresenceGate) grounds to nothing without a reading of its

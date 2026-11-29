@@ -17,7 +17,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // 29 November, a rule held to the clock woken when its reading comes to it (OR-2071, RuleTimers): rules solved
 // 5,575 -> 4,675, the same 600 holding; the groundings unchanged. The arcana (OR-2580): the black cards' prices and
 // the table's hand, rules 4,675 -> 4,796, held 601; groundings 3,448 -> 3,495 and 2,930 -> 2,977.
-const kept = { rules: 4796, held: 601, groundings: 3495, nothing: 2977 };
+// perf2 (29 November): a grounding kept for a supposed world held by what it read, as the world played in's is, in
+// either slot (KeptGroundings.held): groundings 3,495 -> 3,356 and 2,977 -> 2,866, the rules unchanged.
+const kept = { rules: 4796, held: 601, groundings: 3356, nothing: 2866 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
