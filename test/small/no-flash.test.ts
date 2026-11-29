@@ -4,6 +4,8 @@ import { Glob } from 'bun';
 import { Atmospheres } from '../../src/presentation/atmosphere';
 import { ZxFilter, type ZxScreen } from '../../web/reader/spectrum/zx-filter';
 import { ZxWeather } from '../../web/reader/spectrum/zx-weather';
+import { ZxEmbers } from '../../web/reader/spectrum/zx-embers';
+import { ZxGrids } from '../../web/reader/spectrum/zx-grid';
 
 // Nothing on the page flashes or blinks a colour, the Atlas's least of all (the owner, 23 November: "the only place we
 // should see that color is in explicit atlas indicators … and we should never use flashing colors in general"; and
@@ -236,5 +238,24 @@ describe('the Spectrum\'s weather flashes nothing', () => {
     const zx = Sheets.all().filter(s => /spectrum\.css$/.test(s.file));
     expect(zx.length).toBe(1);
     expect(zx.flatMap(s => [...s.text.matchAll(/@keyframes|animation\s*:\s*(?!none)/g)].map(m => m[0]))).toEqual([]);
+  });
+});
+
+// The Spectrum's embers (OR-4490) flash nothing: a spark keeps its BRIGHT for its whole life and its ink cools once,
+// yellow to red, never back; it is drawn on its canvas a tick at a time, the sheet animating nothing (above).
+describe('the Spectrum\'s embers flash nothing', () => {
+  it('keeps each spark\'s BRIGHT for its life, its ink only cooling', () => {
+    const grid = ZxGrids.of(1280, 800, 1), flips: string[] = [];
+    let last = new Map<number, ReturnType<typeof ZxEmbers.at>[number]>();
+    for (let t = 0; t < 400; t++) {
+      const now = new Map(ZxEmbers.at(grid, t).map(s => [s.id, s]));
+      for (const s of now.values()) {
+        const was = last.get(s.id);
+        if (!was || s.row !== was.row - 1) { continue; }
+        if (was.bright !== s.bright || (was.ink === 'red' && s.ink === 'yellow')) { flips.push(`${s.id} at ${t}`); }
+      }
+      last = now;
+    }
+    expect(flips).toEqual([]);
   });
 });

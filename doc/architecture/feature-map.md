@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 536 pins (505 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 846 live rows, 287 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 538 pins (507 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 846 live rows, 287 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1152,7 +1152,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 103 met · 8 wanted · 5 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 105 met · 8 wanted · 5 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1176,6 +1176,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws every other row held in the dim ink, its bar the normal colour, outweighing the painted page's fade
   - ✓ takes a held row by Enter again as a hold takes it, committed first
   - ✓ takes nothing while the screen is held for the engine's answer
+  - ✓ draws the backdrop it is hinted: the embers where the engine says embers, none elsewhere
+  - ✓ rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines
   - ✓ draws three regions, the foes at the top left, the actions at the top right, the log along the foot
   - ✓ fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
   - ✓ draws the foes, the actions and the log each from the engine's rows

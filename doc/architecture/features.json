@@ -54,6 +54,7 @@
    "interface/spectrum-filter": "page-ui",
    "interface/spectrum-option": "page-ui",
    "interface/spectrum-frame": "page-ui",
+   "interface/spectrum-embers": "page-ui",
    "interface/spectrum-colour": "page-ui",
    "interface/spectrum-juice": "page-ui",
    "interface/spectrum-foe-card": "page-ui",

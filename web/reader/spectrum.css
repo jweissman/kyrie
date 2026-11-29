@@ -200,6 +200,11 @@
 .zx-console { position: absolute; left: 0; right: 0; bottom: 0; height: var(--zx-cell); margin: 0; display: flex;
   align-items: center; padding: 0 var(--zx-cell) 0 1ch; box-sizing: border-box; background: var(--zx-paper);
   color: var(--zx-dim); white-space: nowrap; overflow: hidden; }
+/* The embers (OR-4490), the engine's backdrop hint in the machine's dress: a canvas of its pixels, each spark a fleck
+   in its cell in red or yellow ink on the black paper (ZxEmbers); under the box of words, the status line and the
+   console line. */
+.zx-embers { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+  image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-console-line { min-width: 0; flex: 1 1 auto; overflow: hidden; }
 /* The way out of play (OR-4480): the console line's right, by the diamond's cell, in its dim ink; the ink bright under
    the hand or the keys, nothing else. */

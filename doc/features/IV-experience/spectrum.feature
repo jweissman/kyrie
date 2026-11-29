@@ -668,3 +668,13 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-juice.pin.test.ts
     In: Interface › The Spectrum's creature and juice
     Test: moves no row and no words: the sheet animates nothing, the painting shakes a quarter of a cell at most
+
+  Scenario: draws the backdrop it is hinted: the embers where the engine says embers, none elsewhere
+    Spec: test/features/interface/spectrum-embers.pin.test.ts
+    In: Interface › The Spectrum's embers
+    Test: draws the backdrop it is hinted: the embers where the engine says embers, none elsewhere
+
+  Scenario: rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines
+    Spec: test/features/interface/spectrum-embers.pin.test.ts
+    In: Interface › The Spectrum's embers
+    Test: rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines

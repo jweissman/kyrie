@@ -30,7 +30,7 @@ export class ZxPages {
       go: PageActs.take(app, row) }));
     return { kind: 'page', id: 'title', title: named.game, lines: [{ text: page.line ?? '', kind: 'line' },
       ...page.told ? [{ text: page.told, kind: 'told' }] : []], rows, lit: 0,
-      head: [Identity.spoken(named.studio)], ...page.book ? { under: ZxPages.quiet(app, page.book) } : {} };
+      head: [Identity.spoken(named.studio)], ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {}, ...page.book ? { under: ZxPages.quiet(app, page.book) } : {} };
   }
   // The title's quiet book link (OpeningPages.book, OR-2514): the engine's row, under the rows and never one of them,
   // dim in the Spectrum's ink, sending its act.
@@ -69,6 +69,7 @@ export class ZxPages {
     // Back from the game's page is to the game as it stood (OR-4480); from the others, to the title.
     const back = page.id === 'game' ? () => app.setState({ phase: 'play' }) : app.opening.title;
     return { kind: 'page', id: page.id, title: ZxPages.plain(page.ask), rows, lit: 0, back,
+      ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {},
       lines: page.line ? [{ text: page.line }] : [] };
   }
   // Options: each setting a row saying what it is now, taken to go on to the next; a save file opened; the

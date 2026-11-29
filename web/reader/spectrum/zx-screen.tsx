@@ -10,6 +10,8 @@ import { ZxSky } from './zx-sky';
 import { ZxField, type ZxFieldParts } from './zx-field';
 import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
+import { ZxEmbers } from './zx-embers';
+import type { Backdrop } from '../../../src/creation/opening-pages';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
 // image, narration and options"; 29 November: "make the image take up the entire background. No transparency or any
@@ -52,6 +54,9 @@ export interface ZxParts {
   // drawn as they are and never paged again by the frame (OR-2542, OR-2844: two More… rows on one screen).
   paged?: boolean;
   back?: () => void;
+  // What the engine hints stands behind the page (PageHints.backdrop): the embers drawn in the Spectrum's dress where
+  // it is 'embers' (ZxEmbers, OR-4490); any other, the black paper.
+  backdrop?: Backdrop;
 }
 export class ZxScreen {
   static View({ parts }: { parts: ZxParts }) {
@@ -90,6 +95,7 @@ export class ZxScreen {
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.clear(grid, !!parts.field), grid) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
+      {parts.backdrop === 'embers' && <ZxEmbers.View grid={grid} />}
       <header className="zx-head" {...PageFrame.slot('header')}>
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
