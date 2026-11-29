@@ -4,6 +4,10 @@
 // integration's CI, 20 November: the notice's row had been company/1, then company/4 once the waits were each a row
 // of their own, and a capture or a spec replayed by id broke on a sibling added; MT-15: replays by meaning).
 export class ChoiceIds {
+  // A fold's id: the rest of a kind's acts under one choice, a tap away (ChoiceList.fold); a client that opens it in
+  // place asks the engine whether a row is one (folded), never reading the id itself.
+  static readonly fold = 'more:';
+  static folded(c: { id: string; command?: string }): boolean { return c.id.startsWith(this.fold) && !c.command; }
   // The key of a new sibling under that label, among those already there.
   static key(siblings: readonly { label: string }[], label: string): string {
     return `${siblings.filter(s => s.label === label).length}:${label}`;

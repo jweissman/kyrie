@@ -6,7 +6,7 @@ import type { Mark } from '../presentation/glance-types';
 import { ChoiceWords } from './choice-words';
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
-import { WayNames } from './way-names';
+import { WayNames } from './way-names'; import { ChoiceIds } from './choice-ids';
 
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
@@ -402,7 +402,7 @@ export class ChoiceList {
     const rest = list.filter(a => !best.has(a));
     const tone: Tone = id === 'spells' ? 'spell' : 'ability';
     return [...list.filter(a => best.has(a)).map(a => this.ability(a, c)),
-      { id: `more:${id}`, label: id === 'spells' ? 'Other spells' : 'Other abilities', tone,
+      { id: `${ChoiceIds.fold}${id}`, label: id === 'spells' ? 'Other spells' : 'Other abilities', tone,
         note: `${rest.length} more`, children: rest.map(a => this.ability(a, c)) }];
   }
   private static readonly last = ['defend', 'wait', 'flee'];
