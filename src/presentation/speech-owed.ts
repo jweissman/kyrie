@@ -26,7 +26,7 @@ export class SpeechOwed {
     if (fight) { return { lines }; }
     // Only in a word with someone: a telling come with arriving somewhere keeps its paragraphs as written.
     if (!who) { return { lines }; }
-    const parted = lines.flatMap(l => this.parted(l));
+    const parted = lines.flatMap(l => this.parted(l, who.name));
     const words = parted.some(l => l.kind === 'speech');
     const told = parted.filter(l => !(words && l.kind === 'telling' && this.reported(l.text, who.name)));
     const out: ExchangeLine[] = [], rest: string[] = [];
@@ -44,12 +44,13 @@ export class SpeechOwed {
     return { lines: out, owed: { with: who.id, by: who.name, turns: SpeechTurns.turns(rest.join(' ')),
       said: Words.echo(label) } };
   }
-  // What the narration says someone did, apart from what they then said.
-  private static parted(l: ExchangeLine): ExchangeLine[] {
+  // What the narration says someone did, apart from what they then said. The words after a doing that names the one
+  // spoken with first are theirs (OR-2501: "Aster puts the woundwort down. ‘My father …’" had said five sentences at
+  // once, its words never counted as hers).
+  private static parted(l: ExchangeLine, name: string): ExchangeLine[] {
     if (l.kind !== 'telling' && l.kind !== 'event') { return [l]; }
-    const apart = SpeechTurns.apart(l.text);
-    return apart ? [{ ...l, text: apart.doing }, { kind: 'speech', text: apart.words, ...l.by ? { by: l.by } : {} }]
-      : [l];
+    const apart = SpeechTurns.apart(l.text), by = l.by ?? (apart?.doing.startsWith(`${name} `) ? name : undefined);
+    return apart ? [{ ...l, text: apart.doing }, { kind: 'speech', text: apart.words, ...by ? { by } : {} }] : [l];
   }
   // Narration of the speaker that only reports what they said, with no words of its own.
   private static reported(text: string, by: string): boolean {
