@@ -59,9 +59,9 @@ Module lowwater "Low Water" {
   Passage breach_hole "the hole in the grey wall" is crawl between hall_throat and breach_gallery
     opening when breached(dig) "At the bottom of the throat a wall of fine grey stone closes the way. The diggers' hole in it is a hand deep and the stone is hard as glass.".
   // Breaking through by the company's own hands, where the diggers have not.
-  Action break_wall(actor: group, site: place) "Break through the grey wall at the bottom of the throat" {
+  Action break_wall "Break through the grey wall at the bottom of the throat" at hall_throat {
     Description "Days of work for the diggers; an hour's, with the right tools and the hole they began.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_throat) and not breached(dig) and capable(actor, digging) and not digClosed(dig).
+    Requires not breached(dig) and capable(actor, digging) and not digClosed(dig).
     Time 6.
     On success { Assert breached(dig). Assert breachedBy(dig, actor). }
     Result "You work at the diggers' hole for an hour with pick and bar, and the grey stone, which nothing could scratch, gives all at once along some old seam, and a slab of it falls inward into the dark.".

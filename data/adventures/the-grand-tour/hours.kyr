@@ -16,23 +16,23 @@ Module sennet "The Grand Tour" {
   Relation squareTalk(place). Measure inkDay(place).
 
   // 1. The reading. A line of Aenean capitals, cut in later, and under it a longer row of marks that are not Aenean.
-  Action read_by_lore(actor: group, site: place) "Read the line cut on the black square" {
+  Action read_by_lore "Read the line cut on the black square" at nexus {
     Description "Aenean capitals, much worn, and under them a row of marks older than the Aeneans' letters.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareRead(actor) and capable(actor, lore).
+    Requires state(black_square, sealed) and not squareRead(actor) and capable(actor, lore).
     Time 6.
     On success { Assert squareRead(actor). }
     Result "The Aenean is easy: HORARIUM, it says, and under it QUOD RESTAT CUSTODITUR. The hour-place. What remains is kept. It is an Aenean's gloss, a clerk's: it does not say who made the plate, only what the Aeneans thought it was for. The row beneath it is longer, and you cannot read it; you can only see that it is cut very evenly, by a hand that did not hurry.".
   }
-  Action read_by_rubbings(actor: group, site: place) "Lay a keeper's tally and a Prefect's table against the black square" {
+  Action read_by_rubbings "Lay a keeper's tally and a Prefect's table against the black square" at nexus {
     Description "Two rubbings of two notations. A bilingual is a bilingual wherever it is laid.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareRead(actor) and holding(actor, tally_rubbing) and holding(actor, pharos_rubbing).
+    Requires state(black_square, sealed) and not squareRead(actor) and holding(actor, tally_rubbing) and holding(actor, pharos_rubbing).
     Time 8.
     On success { Assert squareRead(actor). }
     Result "You spread them on the floor of the Nexus, one beside the other, the cloth from a stone bench on a headland and the paper from a bronze table on an island, and lay the black square's row of marks beside them. They are three copies of one thing. The keepers' strokes on the cloth are the marks on the square. The Prefect's numerals on the paper are the numerals the keepers used where they had them. Between them a person who has neither lore nor luck can read the square: HORARIUM, says the third notation; and what it says after is the number twelve, in a way you did not know a number could be said.".
   }
-  Action hire_scribes(actor: group, site: place) "Pay the Collegium of Measures' scribes to copy and read the square" {
+  Action hire_scribes "Pay the Collegium of Measures' scribes to copy and read the square" at nexus {
     Description "Thirty coin, a day, and the Collegium of Measures knowing that something in the Nexus floor can be read.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareRead(actor) and quantity(actor, gold) >= 30.
+    Requires state(black_square, sealed) and not squareRead(actor) and quantity(actor, gold) >= 30.
     Time 144.
     On success { Decrease quantity(actor, gold) by 30. Assert squareRead(actor). Assert squareTalk(sennet_bay). }
     Result "Two young Fellows with ink on their cuffs and a manner of enormous tact copy the plate on their knees for a day and a night, and read it out to you at dawn in a way that shows they have read it to each other all night. HORARIUM. They do not say what they think it is. They look at you as people look at the person who has just told them that a door in their own house leads somewhere.".
@@ -40,24 +40,24 @@ Module sennet "The Grand Tour" {
   Observe fellows_at_square at nexus when squareTalk(sennet_bay) and state(black_square, sealed) "Two Fellows of the Collegium of Measures are sitting on the floor of the Nexus a respectful distance from the black square, not touching it, and not leaving.".
 
   // 2. The measure. The square is cut with a scale along its edges: a unit the House has never used.
-  Action measure_by_rod(actor: group, site: place) "Lay the dyke-reeve's rod along the edge of the black square" {
+  Action measure_by_rod "Lay the dyke-reeve's rod along the edge of the black square" at nexus {
     Description "A rod of black wood shod in notched bronze, from a dale in the north.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareMeasured(actor) and holding(actor, sluice_rod).
+    Requires state(black_square, sealed) and not squareMeasured(actor) and holding(actor, sluice_rod).
     Time 2.
     On success { Assert squareMeasured(actor). }
     Result "The rod's bronze shoe fits the notches along the square's edge as a key fits a lock. You did not expect that it would, and what you feel is not triumph, it is a kind of vertigo: that a reeve's rod in a village with a lime tree and a lake behind it is a measure in use on this floor, in this room, two hundred miles from the dale. The notches match to the last. Whoever cut them did not stop at a dale.".
   }
-  Action measure_by_table(actor: group, site: place) "Read the black square's scale against the Prefect's table" {
+  Action measure_by_table "Read the black square's scale against the Prefect's table" at nexus {
     Description "The Aeneans wrote the unit down, in numerals, in a lamp-room on an island.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareMeasured(actor) and holding(actor, pharos_rubbing).
+    Requires state(black_square, sealed) and not squareMeasured(actor) and holding(actor, pharos_rubbing).
     Time 4.
     On success { Assert squareMeasured(actor). }
     Result "The Prefect's numerals are the unit's length in the Aeneans' own foot, to nine places, and you divide, carefully, by the notches along the square's edge, and the answer is a whole number, and the whole number is twelve. You check it twice. A measure like this exists for one reason: so that two people who have never met can build the same thing.".
   }
   Hazard plate_cold "The cold of the black square" means { Deal (1d6) cold damage to ally unless constitution save against (12). }
-  Action measure_by_pacing(actor: group, site: place) "Pace out the notches and trust your hands" {
+  Action measure_by_pacing "Pace out the notches and trust your hands" at nexus {
     Description "No rod, no table: only a patient eye and a steady hand, and a plate that is cold enough to bite.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareMeasured(actor).
+    Requires state(black_square, sealed) and not squareMeasured(actor).
     Time 36.
     Resolve check(actor, wayfinding, dc_hard).
     On success { Assert squareMeasured(actor). }
@@ -67,40 +67,40 @@ Module sennet "The Grand Tour" {
   }
 
   // 3. The standing. The square will open to a keeper, or to anyone a keeper's House vouches for. It does not care which House.
-  Action vouch_by_writ(actor: group, site: place) "Say the keeper's formula over the black square, from the Prefect's writ" {
+  Action vouch_by_writ "Say the keeper's formula over the black square, from the Prefect's writ" at nexus {
     Description "NON DOMINIUM SED CUSTODIA. A keeping is not an ownership; whoever claims one in the formula is heard.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareVouched(actor) and holding(actor, prefects_writ).
+    Requires state(black_square, sealed) and not squareVouched(actor) and holding(actor, prefects_writ).
     Time 3.
     On success { Assert squareVouched(actor). }
     Result "You read it aloud from the monk's copy, in the dead tongue, in the voice of someone who does not believe in what they are doing: NON DOMINIUM SED CUSTODIA. NE QUIS CUSTODEM IMPEDIAT. The black square hums on, and then the hum changes pitch, once, as if it had been addressed correctly by someone it had given up expecting.".
   }
-  Action vouch_by_mask(actor: group, site: place) "Hold a keeper's grey face to the black square" {
+  Action vouch_by_mask "Hold a keeper's grey face to the black square" at nexus {
     Description "A face of fired clay without eyes or mouth, which rings when it is struck.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareVouched(actor) and holding(actor, keeper_mask).
+    Requires state(black_square, sealed) and not squareVouched(actor) and holding(actor, keeper_mask).
     Time 2.
     On success { Assert squareVouched(actor). }
     Result "The grey face rings against the black metal like a bell struck underwater. The square answers it, a note lower, and then the two notes beat together and are one, and the note it sets up under your feet is the same note, a size larger.".
   }
-  Action vouch_by_letter(actor: group, site: place) "Show the black square a Fellow's letter of introduction" {
+  Action vouch_by_letter "Show the black square a Fellow's letter of introduction" at nexus {
     Description "A folded letter with a seal on it, from a man who believes it will open fewer doors than it does.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareVouched(actor) and holding(actor, collegium_letter).
+    Requires state(black_square, sealed) and not squareVouched(actor) and holding(actor, collegium_letter).
     Time 2.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert squareVouched(actor). }
     Result "It is a ridiculous thing to do, and you do it with a straight face: you unfold the letter and read it out to a plate of black metal. 'To all who keep working things,' it says, 'greeting.' The square listens with its whole cold weight, and the hum drops by a tone, and stays.".
     Otherwise "You read it out. The square does not care. Somewhere in the House a door slams.".
   }
-  Action vouch_by_perrin(actor: group, site: place) "Ask Perrin Halyard to speak for the House" {
+  Action vouch_by_perrin "Ask Perrin Halyard to speak for the House" at nexus {
     Description "A student of the House, who has read the Aenean plaque more often than anyone alive.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and not squareVouched(actor) and perrinHere().
+    Requires state(black_square, sealed) and not squareVouched(actor) and perrinHere().
     Time 3.
     On success { Assert squareVouched(actor). }
     Result "Perrin Halyard kneels by the black square on his one good knee and lays his hand flat on it, and says in the tone of someone introducing a friend: 'It's all right. They're with me.' The hum changes, so that for a moment you hear it as music. 'I've been saying that to the plaque in the Undercroft for a week,' Perrin says. 'I think it's the right grammar.'".
   }
 
-  Action open_the_square(actor: group, site: place) "Open the black square" {
+  Action open_the_square "Open the black square" at nexus {
     Description "A reading, a measure, and a standing. All three, and the plate will turn.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nexus) and state(black_square, sealed) and squareRead(actor) and squareMeasured(actor) and squareVouched(actor).
+    Requires state(black_square, sealed) and squareRead(actor) and squareMeasured(actor) and squareVouched(actor).
     Time 3.
     On success { Assert state(black_square, unsealed). Assert befell(slack_opened). }
     Result "You lay your hands on the square where the notches meet. It does not open as a door opens. It stops being a floor. A line of light runs round its four edges like the line round a page when the page is held up to a lamp, and the square swings down and away, and under it a black stair goes down into a pale and level light. The hum has stopped. In the quiet you can hear, from a very long way below, the sound of a ship's bell being struck, once, and then again, exactly eleven times.".

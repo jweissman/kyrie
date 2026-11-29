@@ -124,9 +124,9 @@ Module skeel "Fair Weather" {
   }
 
   // ── The offer taken ───────────────────────────────────────────────────────────────────────────────────────────────
-  Action drown_dog(actor: group, site: place) "Drown Admiral in the Gut, for the Reeve's shilling" {
+  Action drown_dog "Drown Admiral in the Gut, for the Reeve's shilling" at gut_lip {
     Grave "He trusts you. He will go into the water with you, and not come out.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gut_lip) and following(admiral, actor) and dogDeal(actor).
+    Requires following(admiral, actor) and dogDeal(actor).
     Time 3.
     On success { Retract following(admiral, actor). Assert dogDrowned(admiral). Assert dogDealt(admiral). Retract at(admiral, gut_lip). Assert at(admiral, limbo). Assert drownedDog(actor). }
     Result "It does not take long. That is the worst of it. Afterward you sit on the soft sand at the lip of the Gut with your arms wet to the shoulder, and a shilling owed you at the Wreck-House, and the sea comes over the Strand behind you, and you do not feel it for a while.".

@@ -32,9 +32,9 @@ Module hollins "Behind the Wainscot" {
   Relation belled(group). Relation bellTried(group).
   Kind sleigh_bell_kind "the sleigh bell" is gear worth 1 weighing 3 described "A giant child's silver sleigh bell, deep enough to bathe in, on a red silk ribbon as wide as a sash. It rings if you breathe on it, so you carry it with your hand over the clapper.".
   Item sleigh_bell "the sleigh bell" is sleigh_bell_kind at toy_box.
-  Action bell_cat(actor: group, site: place) "Tie the sleigh bell to the Bishop's collar while he sleeps" {
+  Action bell_cat "Tie the sleigh bell to the Bishop's collar while he sleeps" at counterpane {
     Grave "If he wakes, he wakes with you on his neck.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counterpane) and at(bishop, counterpane) and asleep(bishop) and carries(actor, sleigh_bell) and not belled(bishop) and not bellTried(party).
+    Requires at(bishop, counterpane) and asleep(bishop) and carries(actor, sleigh_bell) and not belled(bishop) and not bellTried(party).
     Time 2.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert belled(bishop). Spend sleigh_bell from actor. }
@@ -56,13 +56,13 @@ Module hollins "Behind the Wainscot" {
   Relation sovereignMissed(group).
   Rule sovereign_missed when sovereignSold(party) and dayN(hollins) >= 2 and not sovereignMissed(lady) and not ladyKnows(lady) { Assert sovereignMissed(lady). Assert poisonLaid(skirting). }
   Event sovereign_told within house when sovereignMissed(lady) "Word goes along the Skirting by noon, from the Court's maids who heard it through the floor: the Lady has counted her purse, and is one sovereign short, and said, quite quietly, 'Then they are real, Dorothea, and they are thieves'; and Mrs Pyecroft has gone down to the village for more poison.".
-  Action lay_letter_bedside(actor: group, site: place) "Lay the letter with the black seal against her candlestick, where she will see it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bedside) and carries(actor, c_letter) and not letterDelivered(party).
+  Action lay_letter_bedside "Lay the letter with the black seal against her candlestick, where she will see it" at bedside {
+    Requires carries(actor, c_letter) and not letterDelivered(party).
     On success { Spend c_letter from actor. Assert letterDelivered(party). Assert letterAt(bedside). }
     Result "You prop it against the foot of the candlestick, black seal outward, where she cannot reach for her glass without touching it. It stands there like a door. You think of Faith Penny's oath, and that it is kept.".
   }
-  Action lay_letter_chart(actor: group, site: place) "Lay the letter with the black seal on her chart, where she will find it at nine" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chart_table) and carries(actor, c_letter) and not letterDelivered(party).
+  Action lay_letter_chart "Lay the letter with the black seal on her chart, where she will find it at nine" at chart_table {
+    Requires carries(actor, c_letter) and not letterDelivered(party).
     On success { Spend c_letter from actor. Assert letterDelivered(party). Assert letterAt(chart_table). }
     Result "You lay it in the middle of the chart, on the Hall, black seal up. It covers most of the drawing room.".
   }
@@ -76,8 +76,8 @@ Module hollins "Behind the Wainscot" {
   Relation replyLaid(group). Relation stoneTurned(group). Measure laidOn(entity).
   Rule reply_written when letterRead(lady) and dayN(hollins) > letterReadOn(lady) and not ladyDead(lady) once { Assert at(reply, chart_table). }
   Observe reply_seen at chart_table as feature when at(reply, chart_table) "On the corner of the chart, held down by her glass, a folded sheet with a wafer seal, addressed in her hand.".
-  Action lay_reply(actor: group, site: place) "Lay the Lady's reply in the heather at the foot of the Waiting Stone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, waiting_stone) and carries(actor, reply) and not replyLaid(party).
+  Action lay_reply "Lay the Lady's reply in the heather at the foot of the Waiting Stone" at waiting_stone {
+    Requires carries(actor, reply) and not replyLaid(party).
     On success { Spend reply from actor. Assert replyLaid(party). Set laidOn(reply_kind) to dayN(hollins). }
     Result "You lay it in the heather at the stone's knees, and put a flint on it against the wind, and step back. Nothing happens. It is a stone. The wind goes over the moor and the paper lifts at its corners under the flint and settles. You stand a while anyway.".
   }
@@ -101,8 +101,8 @@ Module hollins "Behind the Wainscot" {
   }
   Discovery smoking_planned "Mrs Pyecroft means to smoke the house with sulphur candles from the drawing room to the kitchen, on a night when the Lady is abed upstairs: lit in a shut house, the smoke sinks, and fills the walls.".
   Relation pyeHasSulphur(group). Relation candlesGone(group).
-  Action take_sulphur(actor: group, site: place) "Take the sulphur candles from under Mrs Pyecroft's bed" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hatbox) and pyeHasSulphur(pye) and not candlesGone(pye) and not smokingOver(hollins) and not perceives(pye, actor).
+  Action take_sulphur "Take the sulphur candles from under Mrs Pyecroft's bed" at hatbox {
+    Requires pyeHasSulphur(pye) and not candlesGone(pye) and not smokingOver(hollins) and not perceives(pye, actor).
     On success { Assert candlesGone(pye). Give pye_sulphur to actor. }
     Result "They are heavier than they look, and smell of matches. You go out with them under your coat and down the ribbon, and nobody sees.".
   }

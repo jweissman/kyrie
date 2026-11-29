@@ -160,14 +160,14 @@ Module wrongboat "The Wrong Boat" {
   Rule bess_has_hamper when bessTook(party) and holding(party, hamper_kind) { Spend hamper_kind from party. }
 
   // Hiding, and what is done once she finds you.
-  Action hide_in_hold(actor: group, site: place) "Go down into the hold and pull the onion-sacks over you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hold) and not hiding(actor) and quantity(actor, rations) >= 1.
+  Action hide_in_hold "Go down into the hold and pull the onion-sacks over you" at hold {
+    Requires not hiding(actor) and quantity(actor, rations) >= 1.
     Time 1.
     On success { Assert hiding(actor). Decrease quantity(actor, rations) by 1. }
     Result "The sacks smell of earth and a kind of sweet rot, and you are all three under them, and it is hot. Above your face the planking has a knot-hole, and through the knot-hole there is a square of light the exact size of an eye.".
   }
-  Action hide_in_galley(actor: group, site: place) "Stand in the galley steam behind Mrs Brabant" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, galley) and teagueOpen(actor) and not liedToBess(actor) and not hiding(actor) and quantity(actor, rations) >= 1.
+  Action hide_in_galley "Stand in the galley steam behind Mrs Brabant" at galley {
+    Requires teagueOpen(actor) and not liedToBess(actor) and not hiding(actor) and quantity(actor, rations) >= 1.
     Time 1.
     On success { Assert hiding(actor). Decrease quantity(actor, rations) by 1. }
     Result "Mrs Brabant says nothing. She moves one step to the left, which puts the whole of her between the door and you, and goes on stirring, and crying, and nobody would look past her for a king.".

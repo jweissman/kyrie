@@ -153,9 +153,9 @@ Module hollins "Behind the Wainscot" {
     On discuss { Assert keysJumpers(party). }
   }
   Relation concertTried(group).
-  Action play_air(actor: group, site: place) "Lead the Keys through the First Air, to the end" {
+  Action play_air "Lead the Keys through the First Air, to the end" at piano_keys {
     Description "An hour of running, climbing and jumping on the keys in the dark, a note a minute, with the whole Guild and the colliers on the bass, while the Lady sleeps above.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, piano_keys) and at(ludovic, piano_keys) and pageGiven(ludovic) and keysJumpers(party) and night() and not concertPlayed(party) and not ladyDead(lady) and not concertTried(party).
+    Requires at(ludovic, piano_keys) and pageGiven(ludovic) and keysJumpers(party) and night() and not concertPlayed(party) and not ladyDead(lady) and not concertTried(party).
     Time 6.
     Resolve check(actor, performance, dc_fair).
     On success { Assert concertPlayed(party). Increase primed(lady) by 2. }

@@ -8,9 +8,8 @@ Module tallow "Tallow Deep" {
 
   Observe lc_measure_board at lc_ring when not knows(party, lc_measures_known) and not lcArenaStarted(party)
     "A bronze balance is set into the wall beside the arch. Five weights hang from it, each marked with dots.".
-  Action lc_read_measures(actor: group, site: place) "Examine the balance beside the arch" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_fencers, site) and able(lc_fencers) and not lcArenaStarted(actor) and not knows(actor, lc_measures_known).
+  Action lc_read_measures "Examine the balance beside the arch" at lc_ring {
+    Requires at(lc_fencers, site) and able(lc_fencers) and not lcArenaStarted(actor) and not knows(actor, lc_measures_known).
     Time 30 minutes.
     On success { Assert knows(actor, lc_measures_known). }
     Result "The weights bear one, two, three, four and five dots. The inscription says to place three different weights on the pan: nine dots in all opens the arch. A lower line is newer: a wrong total rings the fighters' bell.".
@@ -19,45 +18,40 @@ Module tallow "Tallow Deep" {
     and not lcMeasuresSolved(party) and not lcMeasuresFailed(party) and not lcArenaStarted(party)
     "The pan holds {lcMeasureCount(party)} weights, with {lcMeasureTotal(party)} dots between them.".
 
-  Action lc_measure_one(actor: group, site: place) "Place the one-dot weight" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
+  Action lc_measure_one "Place the one-dot weight" at lc_ring {
+    Requires at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
       and not lcArenaStarted(actor) and not lcMeasuresSolved(actor) and not lcMeasuresFailed(actor)
       and not lcMeasureOne(actor) and lcMeasureCount(actor) < 3.
     Time 10 minutes.
     On success { Assert lcMeasureOne(actor). Increase lcMeasureCount(actor) by 1. Increase lcMeasureTotal(actor) by 1. }
     Result "The smallest weight settles on the pan.".
   }
-  Action lc_measure_two(actor: group, site: place) "Place the two-dot weight" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
+  Action lc_measure_two "Place the two-dot weight" at lc_ring {
+    Requires at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
       and not lcArenaStarted(actor) and not lcMeasuresSolved(actor) and not lcMeasuresFailed(actor)
       and not lcMeasureTwo(actor) and lcMeasureCount(actor) < 3.
     Time 10 minutes.
     On success { Assert lcMeasureTwo(actor). Increase lcMeasureCount(actor) by 1. Increase lcMeasureTotal(actor) by 2. }
     Result "The two-dot weight goes onto the pan.".
   }
-  Action lc_measure_three(actor: group, site: place) "Place the three-dot weight" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
+  Action lc_measure_three "Place the three-dot weight" at lc_ring {
+    Requires at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
       and not lcArenaStarted(actor) and not lcMeasuresSolved(actor) and not lcMeasuresFailed(actor)
       and not lcMeasureThree(actor) and lcMeasureCount(actor) < 3.
     Time 10 minutes.
     On success { Assert lcMeasureThree(actor). Increase lcMeasureCount(actor) by 1. Increase lcMeasureTotal(actor) by 3. }
     Result "The three-dot weight rocks once on the pan and lies still.".
   }
-  Action lc_measure_four(actor: group, site: place) "Place the four-dot weight" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
+  Action lc_measure_four "Place the four-dot weight" at lc_ring {
+    Requires at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
       and not lcArenaStarted(actor) and not lcMeasuresSolved(actor) and not lcMeasuresFailed(actor)
       and not lcMeasureFour(actor) and lcMeasureCount(actor) < 3.
     Time 10 minutes.
     On success { Assert lcMeasureFour(actor). Increase lcMeasureCount(actor) by 1. Increase lcMeasureTotal(actor) by 4. }
     Result "The four-dot weight settles beside the others.".
   }
-  Action lc_measure_five(actor: group, site: place) "Place the five-dot weight" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
+  Action lc_measure_five "Place the five-dot weight" at lc_ring {
+    Requires at(lc_fencers, site) and able(lc_fencers) and knows(actor, lc_measures_known)
       and not lcArenaStarted(actor) and not lcMeasuresSolved(actor) and not lcMeasuresFailed(actor)
       and not lcMeasureFive(actor) and lcMeasureCount(actor) < 3.
     Time 10 minutes.
@@ -78,9 +72,8 @@ Module tallow "Tallow Deep" {
   Observe lc_measures_failed at lc_ring when lcMeasuresFailed(party)
     "The balance has locked with the wrong weight on the pan. Its bell is still quivering.".
 
-  Action lc_balance_gate(actor: group, site: place) "Rig a counterweight on the Calx Gate" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_house)
-      and knows(actor, lc_measures_known) and state(calx_gate, raised) and holding(actor, rope)
+  Action lc_balance_gate "Rig a counterweight on the Calx Gate" at gate_house {
+    Requires knows(actor, lc_measures_known) and state(calx_gate, raised) and holding(actor, rope)
       and not lcGateBalanced(actor) and not lcGateRigging(actor)
       and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)).
     Time 30 minutes.
@@ -97,9 +90,8 @@ Module tallow "Tallow Deep" {
     or (at(lc_vanguard, gate_house) and able(lc_vanguard))) {
     Retract lcGateRigging(party). Assert lcGateRigInterrupted(party).
   }
-  Action lc_lower_balanced_gate(actor: group, site: place) "Lower the balanced Calx Gate" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_house)
-      and lcGateBalanced(actor) and state(calx_gate, raised) and not lcGateLowering(actor)
+  Action lc_lower_balanced_gate "Lower the balanced Calx Gate" at gate_house {
+    Requires lcGateBalanced(actor) and state(calx_gate, raised) and not lcGateLowering(actor)
       and (not at(lc_vanguard, gate_house) or not able(lc_vanguard)).
     Time 10 minutes.
     On success { Assert lcGateLowering(actor). Set lcGateLowerDue(actor) to watch(clock) + 1. }

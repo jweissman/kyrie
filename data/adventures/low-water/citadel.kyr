@@ -67,9 +67,9 @@ Module lowwater "Low Water" {
   // It is the one thing in the hall the Assayers will not let pass.
   Observe receipts_annet at hall_receipts when knows(party, receipts_read) and drowned(diggers) and not annetFreed(party) "On a shelf at the height of your eyes, newer than the rest, a row of jars still clouded, as if the water in them had not yet quite settled. In the third of them is a girl of fifteen with her mouth open, calling somebody. Annet Kettle. She is still calling.".
   Relation annetFreed(group). Relation assayersRoused(place).
-  Action free_annet(actor: group, site: place) "Take down Annet Kettle's jar and break it" {
+  Action free_annet "Take down Annet Kettle's jar and break it" at hall_receipts {
     Description "She is not owed to anybody.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_receipts) and drowned(diggers) and knows(actor, receipts_read) and not annetFreed(actor).
+    Requires drowned(diggers) and knows(actor, receipts_read) and not annetFreed(actor).
     Time 1.
     On success { Assert annetFreed(actor). Assert assayersRoused(bowl). Set assayTurn(bowl) to watch(clock) + 2. Retract at(assayers, glass_gate). Assert at(assayers, hall_receipts). }
     Result "The jar breaks on the floor like any jar. The water in it does not run: it stands up a moment in the shape of a girl with a basket on her hip, the right way round, and looks at you, and is water, and runs away between the shelves toward the gate and down. Behind you, in the gate, three beams tip all at once with a sound like a struck glass.".
@@ -90,9 +90,9 @@ Module lowwater "Low Water" {
   Rule assay_cup when assayersRoused(bowl) and inside(?c, assay_pan) and itemKind(?c, still_cup)
     says "You set the cup of still water on the shelf where the jar stood. It is a cupful; it is exactly a cupful. The beams come level at once, all three, and the Assayers go back to the gate, and the cup stands on the shelf among the jars, and in a moment there is a face in it, looking down: yours." {
     Retract assayersRoused(bowl). Assert tolerates(assayers, party). Retract at(assayers, hall_receipts). Assert at(assayers, glass_gate). }
-  Action isaura_debit(actor: group, site: place) "Ask Isaura to enter the broken jar as a debit, in front of the Assayers" {
+  Action isaura_debit "Ask Isaura to enter the broken jar as a debit, in front of the Assayers" at hall_receipts {
     Description "Honestly. On the right side of the book.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_receipts) and assayersRoused(bowl) and travelsWith(isaura, actor).
+    Requires assayersRoused(bowl) and travelsWith(isaura, actor).
     Time 1.
     On success { Retract assayersRoused(bowl). Assert tolerates(assayers, party). Retract at(assayers, hall_receipts). Assert at(assayers, glass_gate). }
     Result "Isaura steps in front of the nearest Assayer with her book open, and writes, aloud, the way the Office reads out a judgement: 'One cupful, the Ward, Annet Kettle, aged fifteen. Released by the Independent Assessor, on the Office's account. Owed.' She holds the page up to where its face would be. The beam comes level. The three of them go back to the gate. Isaura closes the book. 'That's a real entry,' she says. 'I'll have to pay it. I don't know in what.'".
@@ -174,9 +174,9 @@ Module lowwater "Low Water" {
     On success { Retract keeps(reflected, ninth_heart). Assert at(ninth_heart, site). Assert heartRecovered(actor). Retract heartRising(bowl). Assert reflectedStilled(bowl). Increase approach(bowl) by 1. }
     Result "You ring it. The Reflected stop, all of them, mid-step, and the one with the cupped hands turns its clear face toward you with your own attentive look; and then its hands are only water, and the water falls, and the stone drops into it and lies on the ground, breathing, all the colours of deep water. Somewhere a long way below the Mere, in a voice that is no voice of yours, something says, quite quietly, as a clerk says it when a sum comes out wrong: 'Oh.'".
   }
-  Action climb_after_heart(actor: group, site: place) "Climb the stair after the light, ringing the Ear's bell" {
+  Action climb_after_heart "Climb the stair after the light, ringing the Ear's bell" at stair_foot {
     Description "It is a long stair, and they are very patient. You are not.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, stair_foot) and keeps(reflected, ninth_heart) and carries(actor, ear_bell).
+    Requires keeps(reflected, ninth_heart) and carries(actor, ear_bell).
     Time 6.
     On success { Retract keeps(reflected, ninth_heart). Assert at(ninth_heart, site). Assert heartRecovered(actor). Retract heartRising(bowl). Assert reflectedStilled(bowl). Increase approach(bowl) by 1. }
     Result "You climb with the bell held over your head, ringing it, high and deep, every tenth step, until your arm is numb and the stair has gone so far up that the copied city is a coin under you. The light comes down to meet you. It does not mean to; it is carried down, step by step, by a figure of water with your own face, which sets it down on the step at your feet as if it were returning something it had borrowed, and goes back down the stair into the water, and is the water.".
@@ -205,30 +205,30 @@ Module lowwater "Low Water" {
 
   // Five ways to end it at the top of the stair.
   Relation heartGiven(group). Relation auditSent(group). Relation longWatch(group).
-  Action give_heart(actor: group, site: place) "Give the Auditor its heart" {
+  Action give_heart "Give the Auditor its heart" at auditor_seat {
     Description "What is counted is given.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, auditor_seat) and carries(actor, ninth_heart).
+    Requires carries(actor, ninth_heart).
     Time 1.
     On success { Assert heartGiven(actor). }
     Result "You set it on the arm of the glass chair, and take your hand away, and the cold goes out of your fingers at once, as if it had only ever been borrowed.".
   }
-  Action send_upward(actor: group, site: place) "Let the heart go up through the opening in the dome, to those who settled the world" {
+  Action send_upward "Let the heart go up through the opening in the dome, to those who settled the world" at model_hall {
     Description "The account was addressed. Deliver it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, model_hall) and carries(actor, ninth_heart) and knows(actor, circles_read).
+    Requires carries(actor, ninth_heart) and knows(actor, circles_read).
     Time 1.
     On success { Assert auditSent(actor). }
     Result "You hold it up under the opening in the dome, and open your hand. It does not fall.".
   }
-  Action false_figure(actor: group, site: place) "Ask Isaura to write the false figure, in front of the Auditor" {
+  Action false_figure "Ask Isaura to write the false figure, in front of the Auditor" at auditor_seat {
     Description "One ninth that is not there. Whole, and short, and wrong.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, auditor_seat) and travelsWith(isaura, actor) and isauraWillWrite(isaura) and not countFalsified(reckoner).
+    Requires travelsWith(isaura, actor) and isauraWillWrite(isaura) and not countFalsified(reckoner).
     Time 1.
     On success { Assert countFalsified(reckoner). Set approach(bowl) to 0. }
     Result "Isaura kneels at the edge of the still water on the floor and writes in it, with one finger, slowly, in the machine's notation, a single figure. The water takes it. The rings round the chair stop, and the cold stops, and the voice says, after a long time, in the tone of the Office counter, the tone it learned from her grandmother's Office: 'Received. The account is closed. Nothing further is owed.' And then, as the room begins to empty of it, quieter, the voice not quite level: 'That is not what I counted.' Isaura stands up and wipes her finger on her coat, and does not look at anyone, and says: 'Noted.'".
   }
-  Action keep_watch(actor: group, site: place) "Stay at the door of the seat, and sing the Fourth Remainder, and go on singing it" {
+  Action keep_watch "Stay at the door of the seat, and sing the Fourth Remainder, and go on singing it" at auditor_seat {
     Description "High, and deep. For as long as it takes. Aun did forty nights.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, auditor_seat) and knows(actor, lector_words) and knows(actor, auditor_heard).
+    Requires knows(actor, lector_words) and knows(actor, auditor_heard).
     Time 2.
     On success { Assert longWatch(actor). }
     Result "You begin. High, and deep. The voice in the room does not interrupt. After a while it begins, very softly, to sing it with you, backward.".

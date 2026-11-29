@@ -23,8 +23,8 @@ Module sennet "The Grand Tour" {
   Discovery door_words "On the door of Lir's church, under the water, someone cut MERCY ON US with something sharp, in a hurry.".
   Observe dchurch_words at drowned_church when not knows(party, door_words) "The letters on the door are cut deep and badly, and the last one runs off down the grain, as if whoever cut it had not had time to finish." teaches door_words.
   Observe dchurch_bell at drowned_church when true "High in the tower, if you look up the shaft of it through the water, the bell hangs on its beam, green, with a rope going down from it that sways in the current like a weed.".
-  Action muffle_bell(actor: group, site: place) "Swim up the drowned tower and tie up the bell's clapper with your rope" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, belfry) and holding(actor, rope) and not bellMuffled(sennet_bay) and not bellStopped(sennet_bay).
+  Action muffle_bell "Swim up the drowned tower and tie up the bell's clapper with your rope" at belfry {
+    Requires holding(actor, rope) and not bellMuffled(sennet_bay) and not bellStopped(sennet_bay).
     Time 3.
     On success { Spend rope from actor. Assert bellMuffled(sennet_bay). }
     Result "The bell is green and enormous and nearer than you wanted, and its clapper as big as a man. You lash it to the frame with every turn of rope you have, and knot it, and it hangs there trussed like a ham. Below you, at the foot of the tower, three merfolk children are watching with their mouths open, and one of them, who has a sign over his house that says CASH ONLY, begins to cry.".
@@ -65,8 +65,8 @@ Module sennet "The Grand Tour" {
     Says "They come close, the both of them, and look at it with their gills going, and touch it with the ends of their spears. 'Dry,' one says, reverently. 'Dry, and down here.' They hand it back to you, which you did not expect. 'Gran will want to see you,' the other says, and breathes on you, which is how the Whelm says come in. 'Go up. Bring it.'".
     On discuss { Assert admitted(actor). Assert granted(actor, breath). Set grantedUntil(actor, breath) to 0. Set breathUntil(actor) to watch(clock) + 18. }
   }
-  Action table(actor: group, site: place) "Sit down at No Admittance's table, and eat what you are given" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, guildhall) and at(admittance, site) and admitted(actor) and not ateWith(actor) and hour(clock) >= 17 and hour(clock) < 22.
+  Action table "Sit down at No Admittance's table, and eat what you are given" at guildhall {
+    Requires at(admittance, site) and admitted(actor) and not ateWith(actor) and hour(clock) >= 17 and hour(clock) < 22.
     Time 6.
     On success { Assert ateWith(actor). }
     Result "Supper in the Whelm is laid on the old merchants' table, under the white lamps: raw things, in brine, on drowned plates with the arms of the Glovers' Company on them. Eels. Something with too many legs that is still deciding whether to be dead. Weed in long green ribbons. A soup of nothing you can name that tastes of the inside of a shell. The merfolk watch you eat it, every mouthful, in a silence like a theatre. No Admittance watches longest. When you have eaten it all she picks something off her own plate, a little white thing like a pearl, and holds it out to you on her palm. You eat that too. The Guildhall breathes out. 'Well,' says No Admittance. 'Well. That is how it is done.'".
@@ -252,14 +252,14 @@ Module sennet "The Grand Tour" {
     Says "She stares at you, and then she shrieks, a sound like a gull, and turns over in the water three times. 'In a butt! Like a herring!' She comes up again with her hair over her face. 'Perrin will say no. Perrin will say I'll be seen.' She pushes her hair back. 'I want to be seen. Let the sky-island see me. Let them see who caught their boy.' She looks at you. 'Tonight? The long night? You'll have to carry me up the stairs, and up the chain, and I'll need to be wet the whole time, and I'll want to see everything.'".
     On discuss { Assert mercyComing(mercy). }
   }
-  Action fetch_mercy(actor: group, site: place) "Bring the water-butt and the barrow down to the Fish Stairs, and help Mercy into it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, fish_stairs) and mercyComing(mercy) and buttGot(actor) and not following(mercy, party) and not mercySawLanterns(mercy) and day(clock) == 4.
+  Action fetch_mercy "Bring the water-butt and the barrow down to the Fish Stairs, and help Mercy into it" at fish_stairs {
+    Requires mercyComing(mercy) and buttGot(actor) and not following(mercy, party) and not mercySawLanterns(mercy) and day(clock) == 4.
     Time 2.
     On success { Assert following(mercy, party). Assert mercyUp(mercy). }
     Result "It takes four fishermen, the butt, the barrow, a great deal of advice from the Quay and a bucket chain of the harbour's children to fill it, and then Mercy comes up the Fish Stairs past the brass plate on your arm, flopping, laughing, and goes into the butt with a splash that soaks everybody in reach, and comes up with her chin on the rim. 'Go on,' she says. 'Go on, go on.' The Quay pushes the barrow.".
   }
-  Action ride_up_mercy(actor: group, site: place) "Wheel the barrow with Mercy in it onto the basket, and go up" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, winch_floor) and following(mercy, party) and basketRuns() and (gangFriend(actor) or quantity(actor, gold) >= 10).
+  Action ride_up_mercy "Wheel the barrow with Mercy in it onto the basket, and go up" at winch_floor {
+    Requires following(mercy, party) and basketRuns() and (gangFriend(actor) or quantity(actor, gold) >= 10).
     Time 3.
     On success { Assert at(actor, landing_stage). Assert mercyAloft(mercy). }
     Result "Mother Kittiwake looks at the barrow for a long time. Then she blows her whistle, and the gang, which has heard, puts its backs into the bars and sings, and you go up through the cloud with a mermaid in a water-butt with her chin on the rim, saying 'Oh. Oh. Oh,' all the way, at every turn of the chain, and when you come up out of the top of the cloud she stops saying anything at all.".

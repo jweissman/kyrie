@@ -190,16 +190,16 @@ Module calamy "A Parliament of Books" {
   // Good-aligned, as the Mount reckons it: by deeds, and by the lies one did not tell.
   Query worthy(a: group) means not liedTo(rhule) and not lexiconFreed(lexicon) and not haskFell(hask)
     and (cured(nance) or readToChildren(children) or bestiaryQuiet(bestiary) or ashReleased(cinders) or housebookGoesHome(housebook) or readKind(martha) or concordanceRestored(concordance)).
-  Action read_damned(actor: group, site: place) "Open the case and read the Book of the Damned to its last line" {
+  Action read_damned "Open the case and read the Book of the Damned to its last line" at hex_doors {
     Grave "The last line is a door, and it opens on the Bronze Citadel; whoever comes back from it comes back owing something.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hex_doors) and not benighted(actor).
+    Requires not benighted(actor).
     Time 6.
     On success { Assert at(actor, cthelll_gate). Assert wentDamned(actor). }
     Result "You read it to the end: the names, the struck-out names, the names written again, page after page, and they get heavier to turn, and warmer, and at the last page there is only one line, in red, and you read it aloud before you have quite understood it, and it is a door, and you are through it.".
   }
   Relation wentDamned(group).
-  Action read_exalted(actor: group, site: place) "Open the case and let the Book of the Exalted read you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hex_doors) and not benighted(actor) and worthy(actor).
+  Action read_exalted "Open the case and let the Book of the Exalted read you" at hex_doors {
+    Requires not benighted(actor) and worthy(actor).
     Time 6.
     On success { Assert at(actor, celestia_terrace). Assert wentExalted(actor). }
     Result "You open the case, and the white book reads you: the whole of your list, slowly, the way a careful reader reads a page twice. Then the page is all light, and you are standing in it.".
@@ -213,14 +213,14 @@ Module calamy "A Parliament of Books" {
     State gilt "A gilt inscription runs across the far mirror, backwards in every reflection.".
   }
   Discovery mirror_read "In the Hexagon of Mirrors, read over the shoulder, the inscription says: THE CENTRE IS WHERE THE READER STANDS. And a way on opens among the mirrors.".
-  Action read_over_shoulder(actor: group, site: place) "Turn your back on the inscription and read it over your shoulder, in the mirror" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mirror_hex) and knows(actor, mirror_trick) and not knows(actor, mirror_read).
+  Action read_over_shoulder "Turn your back on the inscription and read it over your shoulder, in the mirror" at mirror_hex {
+    Requires knows(actor, mirror_trick) and not knows(actor, mirror_read).
     Time 1.
     On success { Assert knows(actor, mirror_read). Assert strikes(mirror_gift, actor). }
     Result "You turn your back on it and look over your shoulder into the nearest mirror, and in the mirror the mirrored letters come right: THE CENTRE IS WHERE THE READER STANDS. For a moment all the reflections of you turn their heads at once, and look at you, and you see yourself from behind, from above, from every side, as a reader sees a page: and then one of the mirrors is not a mirror but a way on.".
   }
-  Action puzzle_mirrors(actor: group, site: place) "Work out the inscription from its reflections, letter by letter" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mirror_hex) and not knows(actor, mirror_read) and craft(actor, craft_learning).
+  Action puzzle_mirrors "Work out the inscription from its reflections, letter by letter" at mirror_hex {
+    Requires not knows(actor, mirror_read) and craft(actor, craft_learning).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, mirror_read). }
@@ -233,9 +233,9 @@ Module calamy "A Parliament of Books" {
     State waiting "At the far end of the Gallery of Lamps a lending desk stands with a slip on it, and beside the slip a pen, inked, as if somebody had only just put it down.".
   }
   Observe desk_read at gallery_lamps of lending_desk as reading when tried(lending_desk, looking) "LENDING SLIP. The Library lends itself to the reader for the period of one reading. The reader will be shown the shortest way to what they are looking for. Reader's name: and a line, and the pen beside it, wet. Under the line, very small, in a hand you will come to know: The shortest way is a real way. It is the name that will not hold. A.F.".
-  Action sign_slip(actor: group, site: place) "Sign the lending slip, for the shortest way to what you are looking for" {
+  Action sign_slip "Sign the lending slip, for the shortest way to what you are looking for" at gallery_lamps {
     Grave "What is written in the Stacks does not stay written: your name included.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gallery_lamps) and not misnamed(actor).
+    Requires not misnamed(actor).
     Time 1.
     On success { Assert misnamed(actor). }
     Result "You sign. The ink is still wet when you see that the name on the slip is not your name: it is in your hand, and it is very like your name, and it is somebody else's. The desk takes the slip into a drawer. At the end of the gallery, where there was a wall of lamps, there is a way, lit, short, going straight to wherever you meant to go. Somewhere behind you, in the Reading Room, a card in the Catalogue changes its mind about who you are.".

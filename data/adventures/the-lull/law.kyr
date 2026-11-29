@@ -22,8 +22,8 @@ Module lull "The Lull" {
     State scattered "On the Glossary step lie a few river stones, scattered, where a cairn stood.".
   }
   Initially Assert state(cairn, stacked).
-  Action stack_cairn(actor: group, site: place) "Stack a cairn of river stones on the Glossary step, for Aldith Mote's coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and aldithTesting(aldith) and lullOpen() and hour(clock) < 19 and at(cairn, limbo) and not knows(actor, wage_ravels).
+  Action stack_cairn "Stack a cairn of river stones on the Glossary step, for Aldith Mote's coin" at green {
+    Requires aldithTesting(aldith) and lullOpen() and hour(clock) < 19 and at(cairn, limbo) and not knows(actor, wage_ravels).
     Time 3.
     On success { Retract at(cairn, limbo). Assert at(cairn, green). Assert state(cairn, stacked). }
     Result "You fetch stones up from the Idle, flat ones, and stack them on the Glossary step to the height of your knee, carefully, because she is watching and because it is the kind of thing you find you want to do properly. It is the first thing you have done in the Lull for wages.".
@@ -81,9 +81,9 @@ Module lull "The Lull" {
   Kind keepsake_kind "a little limewood carving you made" is gear worth 0 weighing 0 described "A small thing of pale limewood, whittled at the Gift Hall bench from one of Piran Trewin's offcuts: not very good, and yours.".
   Item keepsake "a little limewood carving you made" is keepsake_kind at limbo.
   Observe bench_scene at gift_hall as feature when lullOpen() "Under the window at the end is a long bench with a box of limewood offcuts on it, and knives, and a card: FROM PIRAN, FOR ANYBODY.".
-  Action make_keepsake(actor: group, who: group, site: place) "Sit at the Gift Hall bench and carve something for {who}" {
+  Action make_keepsake(actor: group, who: group, site: place) "Sit at the Gift Hall bench and carve something for {who}" at gift_hall {
     Description "Whether it lasts the sunset depends on whether you meant it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gift_hall) and lullOpen() and hour(clock) < 19 and canMakeFor(who) and met(who, actor) and at(keepsake, limbo) and not benchUsed(actor).
+    Requires lullOpen() and hour(clock) < 19 and canMakeFor(who) and met(who, actor) and at(keepsake, limbo) and not benchUsed(actor).
     Time 12.
     On success { Retract at(keepsake, limbo). Give keepsake to actor. Assert madeFor(keepsake, who). Assert benchUsed(actor). }
     Result "You sit at the bench for two hours with a knife and a lump of limewood, and the light moves across the floor, and a child comes and watches and goes away again, and what comes out of the wood is small and lopsided and, you think, recognisably what you meant. You put it in your pack for sunset.".

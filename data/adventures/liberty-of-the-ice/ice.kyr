@@ -94,8 +94,8 @@ Module pellam "The Liberty of the Ice" {
   Relation benchTried(group). Relation benchWon(group). Relation benchTruth(group). Relation broomTold(group).
   Rule bench_resets when hour(clock) == 7 and benchTried(party) { Retract benchTried(party). }
   Query benchOpen() means hour(clock) >= 19 and hour(clock) < 23 and at(broom, lamb) and not iceGone().
-  Action tell_bench_lie(actor: group, site: place) "Stand on the bench and tell the Reeve the best lie you have" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamb) and benchOpen() and not benchTried(actor) and not benchWon(actor)
+  Action tell_bench_lie "Stand on the bench and tell the Reeve the best lie you have" at lamb {
+    Requires benchOpen() and not benchTried(actor) and not benchWon(actor)
       and not benchWon(ursel).
     Time 2.
     Resolve check(actor, deception, dc_hard).
@@ -106,8 +106,8 @@ Module pellam "The Liberty of the Ice" {
   }
   // A plain person's way to the Silver Tongue, and to the Reeve's ear: tell the Bench the truth about the hired, as if
   // it were a tall tale. Kemble, Harker's clerk, drinks at the Lamb, and hears it too.
-  Action tell_bench_truth(actor: group, site: place) "Stand on the bench and tell the Reeve, as if it were a tall tale, what Master Harker does with his hired" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamb) and benchOpen() and not benchTruth(actor)
+  Action tell_bench_truth "Stand on the bench and tell the Reeve, as if it were a tall tale, what Master Harker does with his hired" at lamb {
+    Requires benchOpen() and not benchTruth(actor)
       and knows(actor, hired_sold).
     Time 2.
     On success { Assert benchTruth(actor). Assert benchTried(actor). Assert broomTold(broom). Assert harkerWary(harker).

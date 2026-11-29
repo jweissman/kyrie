@@ -61,17 +61,17 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "Honoria goes up the hill with a sledgehammer over her shoulder and her bonnet on, and the whole of {town_b} hears it: a long morning of thunder from the King's Rest, as if the Progress were coming back with artillery. At noon she comes down for her dinner with stone-dust in her eyebrows. 'Six walls,' she says. 'Lovely old stone. It went like cake.'".
     On discuss { Assert densFit(wapshotts). Increase regard(billie) by 2. }
   }
-  Action knock_dens(actor: group, site: place) "Take a sledgehammer to the partition walls of the old dens yourself" {
+  Action knock_dens "Take a sledgehammer to the partition walls of the old dens yourself" at beast_yard {
     Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, beast_yard) and knows(actor, dens_wanted) and not densFit(wapshotts).
+    Requires knows(actor, dens_wanted) and not densFit(wapshotts).
     Resolve check(actor, brawn, dc_fair).
     On success { Assert densFit(wapshotts). Increase regard(billie) by 2. }
     Result "Two hours with a sledgehammer, and six partition walls come down in clouds of three-hundred-year-old dust, and the dens of the Beast Yard are suddenly rooms a lion could walk in. Billie comes and looks, and walks the length of one, slowly, and nods.".
     Otherwise "Two hours with a sledgehammer, and you have made a dent in one wall and several in yourself.".
   }
-  Action mend_cloud(actor: group, site: place) "Climb into the stage-rigging of the Revels Hall and mend the old cloud machine" {
+  Action mend_cloud "Climb into the stage-rigging of the Revels Hall and mend the old cloud machine" at revels_hall {
     Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, revels_hall) and knows(actor, revels_wants) and not cloudMended(wapshotts).
+    Requires knows(actor, revels_wants) and not cloudMended(wapshotts).
     Resolve check(actor, mending, dc_fair).
     On success { Assert cloudMended(wapshotts). }
     Result "You spend two hours in the rigging over the green stage, oiling three-hundred-year-old pulleys, replacing a chain, re-pegging the gilt sun to the back of the cloud; and when you let the windlass go, the great wooden cloud comes down out of the dark, slow and swaying and wonderful, and stops a foot above the stage. Jabez Orme, in the doorway, says 'Oh,' and has to sit down.".
@@ -97,15 +97,15 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule hench_goes at revels_hall when henchOffered(hench) and regard(hench) < 2 and not henchStays(hench) and not henchGoes(hench)
     says "Hench bows again, and this time does not straighten for a long moment. 'Your Serene Highness does me great honour,' he says. 'I accept.' Behind him in the wings the Quinceys look at each other. Nobody in the circus, it occurs to everyone at once, has ever asked Hench what he wanted." {
     Assert henchGoes(hench). }
-  Action bow_dowager(actor: group, site: place) "Bow to Her Serene Highness, as Hench taught you" {
+  Action bow_dowager "Bow to Her Serene Highness, as Hench taught you" at revels_hall {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, revels_hall) and revelsOn(wapshotts) and masque(wapshotts) <= 2 and courtTaught(actor) and not bowed(actor).
+    Requires revelsOn(wapshotts) and masque(wapshotts) <= 2 and courtTaught(actor) and not bowed(actor).
     On success { Assert bowed(actor). Increase revelsScore(wapshotts) by 1. }
     Result "You bow as if to a hatbox that owns a country, and the Dowager, who has been bowed to by experts for seventy years, raises one eyebrow by the width of a pearl, which Hench, in the wings, will later describe as an ovation.".
   }
-  Action bow_dowager_blind(actor: group, site: place) "Bow to Her Serene Highness as best you can" {
+  Action bow_dowager_blind "Bow to Her Serene Highness as best you can" at revels_hall {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, revels_hall) and revelsOn(wapshotts) and masque(wapshotts) <= 2 and not courtTaught(actor) and not bowed(actor).
+    Requires revelsOn(wapshotts) and masque(wapshotts) <= 2 and not courtTaught(actor) and not bowed(actor).
     Resolve check(actor, insight, dc_hard).
     On success { Assert bowed(actor). Increase revelsScore(wapshotts) by 1. }
     On failure { Assert bowed(actor). Decrease revelsScore(wapshotts) by 1 or to nothing. }
@@ -208,18 +208,18 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule m6_colonel at revels_hall when revelsOn(wapshotts) and masque(wapshotts) == 6 and not mishapOn(wapshotts) and not mishapDone(wapshotts) and regard(tom) >= 1 and cloudMended(wapshotts)
     says "The cloud comes down beautifully, and the Colonel steps off it as WONDER, in gold, and opens his mouth for the closing speech; and stops. He has forgotten it. All of it. He stands in front of the Household of the Progress with his mouth open and his crown on, and nothing whatsoever comes. The hall freezes. In the wings Ada has the speech in her hand and cannot reach him." {
     Assert mishapOn(wapshotts). Assert mishapColonel(wapshotts). }
-  Action improvise(actor: group, site: place) "Go out on the stage and make whatever has gone wrong part of the masque" {
+  Action improvise "Go out on the stage and make whatever has gone wrong part of the masque" at revels_hall {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, revels_hall) and mishapOn(wapshotts) and not mishapDone(wapshotts).
+    Requires mishapOn(wapshotts) and not mishapDone(wapshotts).
     Resolve check(actor, performance, dc_fair).
     On success { Assert mishapDone(wapshotts). Increase revelsScore(wapshotts) by 2. }
     On failure { Assert mishapDone(wapshotts). Decrease revelsScore(wapshotts) by 1 or to nothing. }
     Result "You walk out onto the stage as if it had all been rehearsed, and announce it, in a voice you did not know you had, as the Masque's last Virtue: SURPRISE. And because you said it, it is. The court, relieved beyond words to be told what it is looking at, applauds.".
     Otherwise "You walk out onto the stage and say something, and it is the wrong thing, and the silence after it is longer than the silence before.".
   }
-  Action give_it_back(actor: group, site: place) "Give it back: answer the mishap with the Echo or the mirror-door, as Pell and Fell would" {
+  Action give_it_back "Give it back: answer the mishap with the Echo or the mirror-door, as Pell and Fell would" at revels_hall {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, revels_hall) and mishapOn(wapshotts) and not mishapDone(wapshotts) and (echoLearned(actor) or reversalLearned(actor))
+    Requires mishapOn(wapshotts) and not mishapDone(wapshotts) and (echoLearned(actor) or reversalLearned(actor))
       and (mishapCloud(wapshotts) or mishapColonel(wapshotts)).
     Resolve check(actor, performance, dc_easy).
     On success { Assert mishapDone(wapshotts). Increase revelsScore(wapshotts) by 3. }
@@ -227,18 +227,18 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "You go out and stand under him, and become him: the Colonel stuck, the Colonel silent, the Colonel with his crown over one eye, exactly, his mirror; and then you move first, and he, without meaning to, follows you, and the mirror-door of Pell and Fell is suddenly happening in front of the Household with the Colonel as its other half. Mother Pell, in the gallery, shrieks. The Dowager laughs before anyone. It is, everyone afterwards agrees, the best thing in either masque.".
     Otherwise "You go out and give the moment back, and it is only you copying a man in trouble, and the court looks away, politely.".
   }
-  Action call_tom_down(actor: group, site: place) "Cup your hands and call, in Jabez's voice: 'Tom! Supper!'" {
+  Action call_tom_down "Cup your hands and call, in Jabez's voice: 'Tom! Supper!'" at revels_hall {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, revels_hall) and mishapRaven(wapshotts) and not mishapDone(wapshotts) and (echoLearned(actor) or knows(actor, tom_call)).
+    Requires mishapRaven(wapshotts) and not mishapDone(wapshotts) and (echoLearned(actor) or knows(actor, tom_call)).
     Resolve check(actor, performance, dc_easy).
     On success { Assert mishapDone(wapshotts). Increase revelsScore(wapshotts) by 3. }
     On failure { Assert mishapDone(wapshotts). Decrease revelsScore(wapshotts) by 1 or to nothing. }
     Result "You call him the old way, high and thin, 'Tom! Supper!', in a voice that is Jabez's near enough; and Old Tom comes down out of the rigging in a long black slant and lands on the arm of the Dowager's chair and gives her back her tiara, carefully, as a present, and waits for supper. The Dowager looks at the raven. The raven looks at the Dowager. 'MAKE WAY FOR THE KING,' he says to her, kindly. She laughs till she has to be held.".
     Otherwise "You call, and it is your voice, and in the rigging Old Tom says, in your voice, 'Tom! Supper!' and keeps the tiara.".
   }
-  Action carry_on(actor: group, site: place) "Carry on exactly as if nothing had happened, as the forms of a court require" {
+  Action carry_on "Carry on exactly as if nothing had happened, as the forms of a court require" at revels_hall {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, revels_hall) and mishapOn(wapshotts) and not mishapDone(wapshotts) and courtTaught(actor).
+    Requires mishapOn(wapshotts) and not mishapDone(wapshotts) and courtTaught(actor).
     On success { Assert mishapDone(wapshotts). Increase revelsScore(wapshotts) by 1. }
     Result "You step forward and carry on as Hench taught you: as if a court had never in its history seen anything amiss, which is what courts are for. You finish the Colonel's speech for him from memory, word for word, with a bow. The hall, which has been given permission to have seen nothing, gratefully sees nothing.".
   }

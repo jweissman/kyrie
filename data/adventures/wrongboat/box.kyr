@@ -50,18 +50,18 @@ Module wrongboat "The Wrong Boat" {
     Result "It goes in without a splash worth the name. For a long moment, from the green water, you can hear it play, a little, muffled, going down, and then you cannot.".
   }
   Relation dropped(group).
-  Action sell_dealer(actor: group, site: place) "Sell the music box to the horse-dealer for fifty coin, no questions" {
+  Action sell_dealer "Sell the music box to the horse-dealer for fifty coin, no questions" at horse_lines {
     Speaker dealer.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, horse_lines) and holding(actor, music_box) and not soldHonest(actor) and not bessAlly(actor).
+    Requires holding(actor, music_box) and not soldHonest(actor) and not bessAlly(actor).
     Time 0.
     On success { Spend music_box from actor. Increase quantity(actor, gold) by 50. Assert soldHonest(actor). }
     Result "The dealer winds it twice, listens, does not smile, and counts fifty out of a purse that has been heavy since morning. 'Very pretty,' he says. 'I shall give it to my wife.' He says it to the horse.".
   }
   Relation soldHonest(group).
   Relation gaveHob(group).
-  Action give_hob(actor: group, site: place) "Put the box in Hob Garrod's hands, though it is not his" {
+  Action give_hob "Put the box in Hob Garrod's hands, though it is not his" at lockup {
     Speaker hob.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lockup) and holding(actor, music_box) and not gaveHob(actor) and not bessAlly(actor).
+    Requires holding(actor, music_box) and not gaveHob(actor) and not bessAlly(actor).
     Time 0.
     On success { Spend music_box from actor. Assert gaveHob(actor). }
     Result "'Mine,' says Hob, taking it, as if he had been told a fact about the weather. He winds it, and it plays, and he lies down with it on his chest and his hat over his eyes. 'Bless you,' he says. 'Fosse will give me forty for it, and forty will get me out of here.'".

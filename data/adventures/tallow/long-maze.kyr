@@ -20,9 +20,8 @@ Module tallow "Tallow Deep" {
     Comes "The keeper lowers their head, the brass band bright against the horn, and comes forward with the axe.".
     Lair lc_maze_mouth.
   }
-  Action lc_maze_feed(actor: group, site: place) "Give the keeper two rations for passage" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_maze_mouth)
-      and at(lc_minotaur, site) and able(lc_minotaur) and not tolerates(lc_minotaur, actor)
+  Action lc_maze_feed "Give the keeper two rations for passage" at lc_maze_mouth {
+    Requires at(lc_minotaur, site) and able(lc_minotaur) and not tolerates(lc_minotaur, actor)
       and not assails(lc_minotaur, actor) and quantity(actor, rations) >= 2.
     Time 10 minutes.
     On success {
@@ -31,16 +30,14 @@ Module tallow "Tallow Deep" {
     }
     Result "The keeper takes the food and steps aside. 'The pointer opens the other door,' they say. 'Do not ask which side you are on until you have gone through.'".
   }
-  Action lc_maze_open(actor: group, site: place) "Turn the brass pointer away from the seam" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_maze_heart)
-      and not lcMazeDoorOpen(actor).
+  Action lc_maze_open "Turn the brass pointer away from the seam" at lc_maze_heart {
+    Requires not lcMazeDoorOpen(actor).
     Time 10 minutes.
     On success { Assert lcMazeDoorOpen(actor). }
     Result "The pointer turns. The door opens onto the Quiet Gallery, although its shadow still falls across this floor.".
   }
-  Action lc_sword_wake(actor: group, site: place) "Lay the sisters' sword across the brass pointer" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_maze_heart)
-      and carries(actor, lc_sisters_sword) and lcKinMet(actor) and lcMazeDoorOpen(actor)
+  Action lc_sword_wake "Lay the sisters' sword across the brass pointer" at lc_maze_heart {
+    Requires carries(actor, lc_sisters_sword) and lcKinMet(actor) and lcMazeDoorOpen(actor)
       and travelsWith(lc_gnoll_guide, actor) and joinedAs(?rill, lc_gnoll_guide) and awake(?rill)
       and not lcSwordAwakened(lc_sisters_sword).
     Time 10 minutes.

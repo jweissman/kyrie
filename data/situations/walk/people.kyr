@@ -91,29 +91,29 @@ Module walk "The Walk of the Milestones" {
   // The camp is struck when the Walk goes: those who are there when it happens are told, the rest find the chalk.
   Rule camp_struck_a heard at camp_a when at_leg(leader) >= 2 once says "The camp at the first town is struck before light: the fire-rings kicked out, the staves gone, a wheel with a wing in chalk on the gatepost and under it a number, 'Two'." { }
   Rule camp_struck_b heard at camp_b when at_leg(leader) >= 3 once says "The camp at the second town is struck: nothing left but fire-rings and a wheel with a wing on the gatepost." { }
-  Action keep_mile_a(actor: group, site: place) "Keep a mile with the walkers, barefoot, and chalk its number" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green_a) and at(band_a, site) and not kept_a(actor).
+  Action keep_mile_a "Keep a mile with the walkers, barefoot, and chalk its number" at green_a {
+    Requires at(band_a, site) and not kept_a(actor).
     Time 90 minutes.
     On success { Assert kept(actor). Assert kept_a(actor). Increase boost(walk_a) by 1. }
     Result "You take off your boots, because it is the rule, and walk the mile at the back of the band with a stave you were lent. The road is colder than you thought, and the song has more verses. At the stone someone puts a stub of chalk in your hand and you write the number, 'and mile', and a child hands you a heel-cloth without a word. It is, you find, a reasonable way to spend an hour.".
   }
   Relation kept_a(group).
-  Action keep_mile_b(actor: group, site: place) "Keep a mile with the walkers, barefoot, and chalk its number" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green_b) and at(band_b, site) and not kept_b(actor).
+  Action keep_mile_b "Keep a mile with the walkers, barefoot, and chalk its number" at green_b {
+    Requires at(band_b, site) and not kept_b(actor).
     Time 90 minutes.
     On success { Assert kept(actor). Assert kept_b(actor). Increase boost(walk_b) by 1. }
     Result "You take off your boots, because it is the rule, and walk the mile at the back of the band with a stave you were lent. The road is colder than you thought, and the song has more verses. At the stone someone puts a stub of chalk in your hand and you write the number, 'and mile', and a child hands you a heel-cloth without a word. It is, you find, a reasonable way to spend an hour.".
   }
   Relation kept_b(group).
-  Action keep_mile_c(actor: group, site: place) "Keep a mile with the walkers, barefoot, and chalk its number" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green_c) and at(band_c, site) and not kept_c(actor).
+  Action keep_mile_c "Keep a mile with the walkers, barefoot, and chalk its number" at green_c {
+    Requires at(band_c, site) and not kept_c(actor).
     Time 90 minutes.
     On success { Assert kept(actor). Assert kept_c(actor). Increase boost(walk_c) by 1. }
     Result "You take off your boots, because it is the rule, and walk the mile at the back of the band with a stave you were lent. The road is colder than you thought, and the song has more verses. At the stone someone puts a stub of chalk in your hand and you write the number, 'and mile', and a child hands you a heel-cloth without a word. It is, you find, a reasonable way to spend an hour.".
   }
   Relation kept_c(group).
-  Action keep_mile_d(actor: group, site: place) "Keep a mile with the walkers, barefoot, and chalk its number" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green_d) and at(band_d, site) and not kept_d(actor).
+  Action keep_mile_d "Keep a mile with the walkers, barefoot, and chalk its number" at green_d {
+    Requires at(band_d, site) and not kept_d(actor).
     Time 90 minutes.
     On success { Assert kept(actor). Assert kept_d(actor). Increase boost(walk_d) by 1. }
     Result "You take off your boots, because it is the rule, and walk the mile at the back of the band with a stave you were lent. The road is colder than you thought, and the song has more verses. At the stone someone puts a stub of chalk in your hand and you write the number, 'and mile', and a child hands you a heel-cloth without a word. It is, you find, a reasonable way to spend an hour.".

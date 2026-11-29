@@ -34,9 +34,9 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert abelKnows(abel). }
   }
   // Taking over his fasts: the complication. Joan, told her proxy is changed, thinks harder.
-  Action take_abels_fast(actor: group, site: place) "Take Abel Lumb's fast for Mistress Pickersgill on yourself, so he can eat" {
+  Action take_abels_fast "Take Abel Lumb's fast for Mistress Pickersgill on yourself, so he can eat" at the_stand {
     Description "Threepence a day, and her thoughts on your account.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_stand) and at(abel, the_stand) and knows(actor, abel_fasts) and not abelBearing(actor) and not abelFed(abel) and not fastToday(actor) and daytime().
+    Requires at(abel, the_stand) and knows(actor, abel_fasts) and not abelBearing(actor) and not abelFed(abel) and not fastToday(actor) and daytime().
     Time 2 minutes.
     On success { Assert abelBearing(actor). Assert abelFed(abel). Assert fastToday(actor). Set fastedOn(actor) to dayN(gaunt_town). Assert hungry(actor). Set nextMeal(actor) to watch(clock) + 144. Assert joanThinksHarder(joan). }
     Result "The clerk crosses out LUMB, A. and writes you in against PICKERSGILL, J., IMPURE THOUGHTS, and Abel is lifted out of his pen and taken off to the Fat Lamb by two proxies for a bowl of mutton, protesting, looking back at you over his shoulder like a dog being taken to a different house. By evening the clerk has news for you, with a straight face: Mistress Pickersgill came down to watch, and found her fasts being kept by a stranger, and went home, and has sent word that she will need fourteen this week.".
@@ -47,9 +47,9 @@ Module gaunt "A Winter in Carth" {
   }
   Discovery joan_misses "Mistress Pickersgill misses Abel Lumb.".
   // Fastens' Eve at the Fat Lamb, under masks: she says it.
-  Action bring_abel(actor: group, site: place) "Bring Abel Lumb to Mistress Pickersgill's table at the Fat Lamb" {
+  Action bring_abel "Bring Abel Lumb to Mistress Pickersgill's table at the Fat Lamb" at fat_lamb {
     Description "Masks on, licence until midnight, and everyone saying everything.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, fat_lamb) and licence() and at(joan, fat_lamb) and at(abel, fat_lamb)
+    Requires licence() and at(joan, fat_lamb) and at(abel, fat_lamb)
       and (joanKnows(joan) or abelKnows(abel) or knows(actor, joan_misses)) and not betrothed(joan).
     Time 3.
     On success { Assert betrothed(joan). Assert abelFed(abel). }

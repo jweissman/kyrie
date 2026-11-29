@@ -45,16 +45,16 @@ Module gaunt "A Winter in Carth" {
 
   // ── Delivering the accused ────────────────────────────────────────────────────────────────────────────────────────
   Relation delivered(group).
-  Action deliver_hern(actor: group, site: place) "Bring Ninian Hern up the Bearer's Steps and in at the Close Gate to the Consistory gaol" {
+  Action deliver_hern "Bring Ninian Hern up the Bearer's Steps and in at the Close Gate to the Consistory gaol" at close_gate_street {
     Description "The custodian is admitted to the Close for that errand, and paid eight shillings on delivery.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, close_gate_street) and following(hern, actor) and custody(actor) and not hernGaoled(hern) and not delivered(actor).
+    Requires following(hern, actor) and custody(actor) and not hernGaoled(hern) and not delivered(actor).
     Time 3.
     On success { Assert delivered(actor). Assert hernGaoled(hern). Retract following(hern, actor). Assert at(hern, gaol_cell). Increase quantity(actor, gold) by 8.
       Retract at(actor, site). Assert at(actor, close_green). }
     Result "The porter of the Close Gate looks at Hern for a long moment through the grille, and then opens it without a word. Inside, the Close is warm, swept, quiet, and smells of woodsmoke. Two serjeants in the Consistory's grey come across the lawn for him. Hern shakes your hand once more. 'Thank you for having me,' he says, as if leaving a dinner. 'Come and see me. They allow visitors. They're merciful.' The serjeants take him across the Close to a low door, and he goes in under it without ducking, being short, and the door shuts. A clerk counts eight shillings into your hand. You are standing in the Close of Gaunt, where nobody owes anything.".
   }
-  Action deliver_uncustodied(actor: group, site: place) "Walk Ninian Hern up the Bearer's Steps to the Close Gate, and leave him at it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, close_gate_street) and following(hern, actor) and not custody(actor) and not hernGaoled(hern).
+  Action deliver_uncustodied "Walk Ninian Hern up the Bearer's Steps to the Close Gate, and leave him at it" at close_gate_street {
+    Requires following(hern, actor) and not custody(actor) and not hernGaoled(hern).
     Time 2.
     On success { Assert hernGaoled(hern). Retract following(hern, actor). Assert at(hern, gaol_cell). }
     Result "At the top of the Bearer's Steps Hern knocks on the porter's grille himself. 'Ninian Hern,' he says, 'come in on his own feet, for the Consistory.' The gate opens a crack, and he goes in, and turns in the gap. 'Come and see me,' he says. 'They allow visitors.' The gate shuts.".
@@ -78,34 +78,34 @@ Module gaunt "A Winter in Carth" {
 
   // ── Paying: by doing it ───────────────────────────────────────────────────────────────────────────────────────────
   Relation fastToday(group). Measure fastedOn(group).
-  Action own_fast(actor: group, site: place) "Keep a day's fast at the Stand for two of your pains" {
+  Action own_fast "Keep a day's fast at the Stand for two of your pains" at the_stand {
     Description "Nothing to eat until tomorrow. A clerk notes it on your tally.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_stand) and daytime() and tallied(actor) and pains(actor) >= 1 and not fastToday(actor).
+    Requires daytime() and tallied(actor) and pains(actor) >= 1 and not fastToday(actor).
     Time 2 minutes.
     On success { Assert fastToday(actor). Set fastedOn(actor) to dayN(gaunt_town). Assert hungry(actor). Set nextMeal(actor) to watch(clock) + 144. Set pains(actor) to pains(actor) - 2. }
     Result "The Stand's clerk cuts a fast on your tally with a small curved mark like a crescent moon. 'Two,' he says. 'Don't eat. People will be watching. They always are, in the Fast; it's the main amusement.'".
   }
   Rule fast_ends when fastToday(party) and dayN(gaunt_town) > fastedOn(party) { Retract fastToday(party). }
   Hazard barefoot_mile "a mile barefoot on the frozen setts" means { Deal (1d2) physical damage to ally unless constitution save against (10). }
-  Action own_mile(actor: group, site: place) "Walk a barefoot mile round the walls for one of your pains" {
+  Action own_mile "Walk a barefoot mile round the walls for one of your pains" at the_stand {
     Description "Boots off, round the inside of the new wall, with a board on your back saying what for.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_stand) and daytime() and tallied(actor) and pains(actor) >= 1.
+    Requires daytime() and tallied(actor) and pains(actor) >= 1.
     Time 3.
     On success { Decrease pains(actor) by 1. Assert strikes(barefoot_mile, actor). Assert walkedBarefoot(actor). }
     Result "Boots off, a board on your back saying your own fault in your own name, which nobody in the Stand has seen in years and several of them come out to look at, and once round the inside of the new wall on the frozen setts, a mile, past the Row and the Fell Gate and the Gate of Ash and back. Your feet stop hurting after the first quarter, which is worse. Children follow you. At the end the clerk cuts a notch off your tally with a flourish.".
   }
   Relation walkedBarefoot(group).
   Hazard stripes "stripes at the Stand's post" means { Deal (1d3) physical damage to ally. }
-  Action own_stripes(actor: group, site: place) "Take stripes at the Stand's post for three of your pains" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_stand) and daytime() and tallied(actor) and pains(actor) >= 1.
+  Action own_stripes "Take stripes at the Stand's post for three of your pains" at the_stand {
+    Requires daytime() and tallied(actor) and pains(actor) >= 1.
     Time 1.
     On success { Set pains(actor) to pains(actor) - 3. Assert strikes(stripes, actor). }
     Result "The post is in the middle of the Stand and the man who lays them on is a proxy himself, between jobs, and apologises. Six with a leather strap, counted aloud by the clerk. It is over quicker than you expected and hurts for longer. 'Three,' says the clerk, and cuts.".
   }
   Hazard steps_cold "a night on the Bearer's Steps" means { Deal (1d4) physical damage to ally unless constitution save against (11). }
-  Action own_vigil(actor: group, site: place) "Kneel the night on the Bearer's Steps yourself, for six of your pains" {
+  Action own_vigil "Kneel the night on the Bearer's Steps yourself, for six of your pains" at close_gate_street {
     Description "From dusk to first light, on the stone, in the open.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, close_gate_street) and nightfall() and tallied(actor) and pains(actor) >= 1 and not licence().
+    Requires nightfall() and tallied(actor) and pains(actor) >= 1 and not licence().
     Time 36.
     On success { Set pains(actor) to pains(actor) - 6. Assert strikes(steps_cold, actor). Assert keptStepVigil(actor). }
     Result "You kneel on the Bearer's Steps all night with the Close Gate shut above you and the Shambles shut below. Twice the porter opens his grille and looks at you and shuts it. Once a woman from the Row brings you a hot stone wrapped in a rag and goes away again without a word. The Minster bells give you every hour, so that you know exactly how much of it there is. At first light the porter comes out with a knife and cuts six notches off your tally and gives it back. 'Six,' he says. 'You did it properly. Nobody does it properly.'".
@@ -114,17 +114,17 @@ Module gaunt "A Winter in Carth" {
 
   // ── Paying: by another ────────────────────────────────────────────────────────────────────────────────────────────
   // A shilling a pain at the Stand. The page says who takes the work.
-  Action hire_proxy(actor: group, site: place) "Hire a proxy at the Stand to bear your pains, a shilling a pain" {
+  Action hire_proxy "Hire a proxy at the Stand to bear your pains, a shilling a pain" at the_stand {
     Description "Your shrift paid, today, by somebody else's back.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_stand) and daytime() and tallied(actor) and pains(actor) >= 1 and pains(actor) < 10
+    Requires daytime() and tallied(actor) and pains(actor) >= 1 and pains(actor) < 10
       and quantity(actor, gold) >= pains(actor) and not struck(barefoot).
     Time 3 minutes.
     On success { Decrease quantity(actor, gold) by pains(actor). Set pains(actor) to 0. Assert hiredProxy(actor). }
     Result "The Stand's clerk takes your tally and your shillings, and calls a name, and a woman in a grey shawl comes out of a pen and takes the tally from him, and reads it, and nods, and puts on a board with your fault on it in your name, and goes off to do it. She does not look at you. Why would she? It is not personal. The clerk gives you back a clean tally. 'Shriven,' he says. 'Next.'".
   }
-  Action hire_proxy_heavy(actor: group, site: place) "Hire a proxy at the Stand to bear your pains, a shilling a pain" {
+  Action hire_proxy_heavy "Hire a proxy at the Stand to bear your pains, a shilling a pain" at the_stand {
     Description "Your shrift paid, today, by somebody else's back.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_stand) and daytime() and tallied(actor) and pains(actor) >= 10
+    Requires daytime() and tallied(actor) and pains(actor) >= 10
       and quantity(actor, gold) >= pains(actor) and not struck(barefoot).
     Time 3 minutes.
     On success { Decrease quantity(actor, gold) by pains(actor). Set pains(actor) to 0. Assert hiredProxy(actor). Assert tibBears(actor). }
@@ -138,9 +138,9 @@ Module gaunt "A Winter in Carth" {
     Greets "'Shut the door,' says the woman at the table. 'There. Now. You've a tally you don't like the look of.' She holds out her hand for it without looking. 'Everybody has. Show.'".
     Greets again "Heb pushes her spectacles up into her hair, and takes them down again, which is her way of indicating that she has read your face. 'Back again,' she says. 'Whatever the tally says today, do not tell me how it came to say it. I should have to enter it.'".
   }
-  Action buy_forgery(actor: group, site: place) "Buy a clean tally of Heb, four shillings" {
+  Action buy_forgery "Buy a clean tally of Heb, four shillings" at heb_cellar {
     Description "It will look like a clean one. Whether it passes for one depends on who looks.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, heb_cellar) and tallied(actor) and pains(actor) >= 1 and not forgedTally(actor) and quantity(actor, gold) >= 4.
+    Requires tallied(actor) and pains(actor) >= 1 and not forgedTally(actor) and quantity(actor, gold) >= 4.
     Time 2.
     On success { Decrease quantity(actor, gold) by 4. Assert forgedTally(actor). }
     Result "Heb turns your tally over in her fingers like a jeweller, splits a blank stick of the same willow from her bundle, ages it over the brazier, rubs it in ash and spit and her own sleeve, and cuts the Fell Gate's mark in the end with three flicks. 'There,' she says. 'Clean as a nun. It'll pass any porter that's been on the gate more than a year and less than ten; the new ones look too hard and the old ones know my hand.' She drops your real one in a drawer full of real ones. 'You still owe it, mind. That's between you and Saint Oswy.'".
@@ -149,8 +149,8 @@ Module gaunt "A Winter in Carth" {
     Says "'The law.' Heb snorts. 'I copied it out for thirty years, for him upstairs.' She means her husband, and the Penitentiary. 'It's all one sentence: every fault has a price, and anyone can pay it. All the rest is arithmetic.' She cuts a notch for emphasis. 'Putting-out's a penance too, did you know? The greatest. It's in the canons. So by the law anyone could be put out for anyone.' She looks at you over the spectacles. 'Nobody ever has. People with friends don't get put out.'".
     On discuss { Assert knows(actor, sentence_borne). }
   }
-  Action show_forgery(actor: group, site: place) "Show the porter of the Close Gate Heb's clean tally" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, close_gate_street) and forgedTally(actor) and not porterPassed(actor) and not porterCaught(actor) and not shriven().
+  Action show_forgery "Show the porter of the Close Gate Heb's clean tally" at close_gate_street {
+    Requires forgedTally(actor) and not porterPassed(actor) and not porterCaught(actor) and not shriven().
     Time 1 minute.
     Resolve check(actor, deception, dc_fair).
     On success { Assert porterPassed(actor). }

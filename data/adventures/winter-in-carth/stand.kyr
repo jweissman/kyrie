@@ -18,25 +18,25 @@ Module gaunt "A Winter in Carth" {
 
   // ── Bearing for others: proxy work, paid in coin ──────────────────────────────────────────────────────────────────
   Relation boreFor(group, group).
-  Action bear_dinsdale(actor: group, site: place) "Bear a day's fast for Mistress Dinsdale, the brewster, three shillings" {
+  Action bear_dinsdale "Bear a day's fast for Mistress Dinsdale, the brewster, three shillings" at the_stand {
     Description "Nothing to eat until tomorrow, for a brewster's sins, which are mostly in her measures.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_stand) and daytime() and not fastToday(actor) and not boreFor(actor, dinsdale) and not struck(barefoot).
+    Requires daytime() and not fastToday(actor) and not boreFor(actor, dinsdale) and not struck(barefoot).
     Time 2 minutes.
     On success { Assert boreFor(actor, dinsdale). Assert fastToday(actor). Set fastedOn(actor) to dayN(gaunt_town). Assert hungry(actor). Set nextMeal(actor) to watch(clock) + 144.
       Increase quantity(actor, gold) by 3. Assert knows(actor, dinsdale_hiring). }
     Result "The clerk writes you down against DINSDALE, G., BREWSTER, SHORT MEASURE (4 PAINS), and gives you three shillings and a little lead token stamped with a barrel to show anyone who offers you a pie. 'She's hiring,' he says. 'Hiring and hiring. She wants to be clean for the gilding, and to be cleaner than Sowerby. Between you and me there's not enough sin in that brewhouse to keep a dozen proxies busy, so she's started paying us to fast for things she means to do next week.'".
   }
   Discovery dinsdale_hiring "Mistress Grizel Dinsdale, the brewster, is hiring proxies by the dozen to be clean for the gilding of the Ladder on Ash Day, and cleaner than Master Sowerby; she is paying in advance for faults she has not yet done.".
-  Action bear_sowerby(actor: group, site: place) "Walk a barefoot mile round the walls for Master Sowerby, the draper, two shillings" {
+  Action bear_sowerby "Walk a barefoot mile round the walls for Master Sowerby, the draper, two shillings" at the_stand {
     Description "Boots off, and a board on your back with his fault on it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_stand) and daytime() and not boreFor(actor, sowerby) and not struck(barefoot).
+    Requires daytime() and not boreFor(actor, sowerby) and not struck(barefoot).
     Time 3.
     On success { Assert boreFor(actor, sowerby). Assert strikes(barefoot_mile, actor). Assert walkedBarefoot(actor). Increase quantity(actor, gold) by 2. }
     Result "The board says SOWERBY, P., DRAPER, A FALSE ELL (1 PAIN), and you carry it barefoot once round the inside of the new wall on the frozen setts, past the Row, where the people in the doorways with their feet in bowls watch you go by with the professional interest of carpenters watching a man saw. At the Gate of Ash an old woman calls out, 'Lift your feet, love, you're not ploughing,' and the whole Row laughs, kindly. Two shillings, at the end, and your feet are somebody else's.".
   }
-  Action bear_alderman(actor: group, site: place) "Kneel a night's vigil on the Bearer's Steps for an alderman's son, five shillings" {
+  Action bear_alderman "Kneel a night's vigil on the Bearer's Steps for an alderman's son, five shillings" at close_gate_street {
     Description "From dusk to first light, on the stone. The son was sick in the font at a christening.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, close_gate_street) and nightfall() and not licence() and not boreFor(actor, clerk) and not struck(barefoot).
+    Requires nightfall() and not licence() and not boreFor(actor, clerk) and not struck(barefoot).
     Time 36.
     On success { Assert boreFor(actor, clerk). Assert strikes(steps_cold, actor). Assert keptStepVigil(actor). Increase quantity(actor, gold) by 5. }
     Result "The board round your neck says ROPER, G. (THE YOUNGER), PROFANATION OF A FONT, and you kneel all night on the Bearer's Steps under it in the cold. At two in the morning a young man in a good cloak comes up the Shambles from the Fat Lamb, singing, and stops, and reads the board, and laughs until he has to hold the rail, and goes on up and in at the Close Gate, where the porter lets him through without a tally. At first light the clerk comes with five shillings. 'Gideon Roper's boy,' he says. 'Good family.'".

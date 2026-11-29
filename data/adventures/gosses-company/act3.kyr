@@ -66,8 +66,8 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert ysoltAsked(actor). Assert stopTried(actor). }
   }
   Relation stopTried(group). Relation ysoltDefiant(place). Relation ysoltBroken(place).
-  Action hold_ysolt(actor: group, site: place) "Keep Ysolt from the Field, by whatever can be said to her face" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bell_nave) and edictOn(rierdan) and stopTried(actor) and not ysoltStopped(actor) and not ysoltDefiant(rierdan) and not actIIIDone(rierdan).
+  Action hold_ysolt "Keep Ysolt from the Field, by whatever can be said to her face" at bell_nave {
+    Requires edictOn(rierdan) and stopTried(actor) and not ysoltStopped(actor) and not ysoltDefiant(rierdan) and not actIIIDone(rierdan).
     Time 10.
     Resolve check(actor, persuasion, dc_formidable).
     On success { Assert ysoltStopped(actor). Assert ysoltBroken(rierdan). }
@@ -119,8 +119,8 @@ Module pentrice "Gosse's Company" {
 
   // ── The six ways through ──────────────────────────────────────────────────────────────────────────────────
   // 1. Help her bury him on the second night (the tragic path, if no one else acts: she is caught, and sealed).
-  Action help_bury(actor: group, site: place) "Take a spade and help Ysolt Marrick lift the turf" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, field) and edictOn(rierdan) and not buriedNight(rierdan) and hour(clock) >= 23 and day(clock) >= exposeDay(rierdan) + 1 and ysoltBury(actor) and ysoltTrust(actor) >= 1 and not actIIIDone(rierdan).
+  Action help_bury "Take a spade and help Ysolt Marrick lift the turf" at field {
+    Requires edictOn(rierdan) and not buriedNight(rierdan) and hour(clock) >= 23 and day(clock) >= exposeDay(rierdan) + 1 and ysoltBury(actor) and ysoltTrust(actor) >= 1 and not actIIIDone(rierdan).
     Time 0.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert buriedNight(rierdan). Assert state(tarn_body, buried). Assert buriedUnseen(rierdan). Assert actIIIDone(rierdan). Assert lucanLives(rierdan). Assert verrallStays(rierdan). }
@@ -131,9 +131,9 @@ Module pentrice "Gosse's Company" {
   Relation caughtBurying(place). Relation buriedUnseen(place). Relation ysoltExiled(place). Relation verrallShamed(place). Relation gosseBanned(place).
   Relation ysoltStopped(group). Relation lucanHeldGate(group). Relation verrallHardened(group). Relation ambrosGrieves(group). Relation bodyRiver(place).
   // 2. Persuade the Warden himself, on the second night, at the Dust Gate. Needs the prophecy and a plea.
-  Action beg_verrall(actor: group, site: place) "Tell the Warden what the blind man said, and what his son said, at the Dust Gate" {
+  Action beg_verrall "Tell the Warden what the blind man said, and what his son said, at the Dust Gate" at dust_gate {
     Speaker dray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dust_gate) and at(dray, dust_gate) and edictOn(rierdan) and (prophecyHeard(actor) or bellsOffered(actor)) and (lucanPleaded(actor) or lucanLoved(actor) or ysoltBury(actor)) and wardenFact(actor) and not verrallSoftened(actor) and not verrallHardened(actor) and not verrallRefused(rierdan) and not actIIIDone(rierdan).
+    Requires at(dray, dust_gate) and edictOn(rierdan) and (prophecyHeard(actor) or bellsOffered(actor)) and (lucanPleaded(actor) or lucanLoved(actor) or ysoltBury(actor)) and wardenFact(actor) and not verrallSoftened(actor) and not verrallHardened(actor) and not verrallRefused(rierdan) and not actIIIDone(rierdan).
     Time 5.
     Resolve check(actor, persuasion, dc_formidable).
     On failure { Assert verrallRefused(rierdan). Retract at(lucan, dust_gate). Assert at(lucan, king_court). }
@@ -141,9 +141,9 @@ Module pentrice "Gosse's Company" {
     Result "Verrall hears it to the end, standing, in the lamp of the Gate. When you have finished he is silent for so long that Lucan, behind him, takes a step. 'I wrote it,' the Warden says. 'I wrote it as a just man.' He puts his hand into his coat and takes out the seal of the Warden of the Realm, and looks at it, and gives it to his son. 'You will take it to the King in the morning,' he says. 'And you will tell him I am an old man who has found the limit of what he can do. And then you will go and tell that girl she may bury her father.' He does not wait for an answer. He goes down the Dust Road, past the sextons, who stand aside, and sits on the wall of the Field in the dark with his back to the body, like a guard, until morning.".
     Otherwise "The Warden listens with his head bowed. 'I know,' he says. 'I know what it will cost. I would rather it cost my house than my word.' He sends Lucan off the Gate that night to the King's Court, under guard of a pretext. It is the first thing the refusal costs; there will be others.".
   }
-  Action beg_verrall_heard(actor: group, site: place) "Remind the Warden what he heard you say, and tell him what the blind man said, at the Dust Gate" {
+  Action beg_verrall_heard "Remind the Warden what he heard you say, and tell him what the blind man said, at the Dust Gate" at dust_gate {
     Speaker dray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dust_gate) and at(dray, dust_gate) and edictOn(rierdan) and (prophecyHeard(actor) or bellsOffered(actor)) and (lucanPleaded(actor) or lucanLoved(actor) or ysoltBury(actor)) and wardenFact(actor) and verrallSoftened(actor) and not verrallRefused(rierdan) and not actIIIDone(rierdan).
+    Requires at(dray, dust_gate) and edictOn(rierdan) and (prophecyHeard(actor) or bellsOffered(actor)) and (lucanPleaded(actor) or lucanLoved(actor) or ysoltBury(actor)) and wardenFact(actor) and verrallSoftened(actor) and not verrallRefused(rierdan) and not actIIIDone(rierdan).
     Time 5.
     Resolve check(actor, persuasion, dc_formidable).
     On failure { Assert verrallRefused(rierdan). Retract at(lucan, dust_gate). Assert at(lucan, king_court). }
@@ -152,18 +152,18 @@ Module pentrice "Gosse's Company" {
     Otherwise "The Warden listens with his head bowed. 'I know,' he says. 'I know what it will cost. I would rather it cost my house than my word.' He goes into the dark.".
   }
   // 3. Go over his head: the King, through the Prince.
-  Action ask_the_king(actor: group, site: place) "Ask the King for the Marshal's burial, in his own audience" {
+  Action ask_the_king "Ask the King for the Marshal's burial, in his own audience" at audience {
     Speaker casimir.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, audience) and edictOn(rierdan) and lothalTrust(actor) and (favour(rierdan) >= 2 or holding(actor, signet_kind)) and not actIIIDone(rierdan).
+    Requires edictOn(rierdan) and lothalTrust(actor) and (favour(rierdan) >= 2 or holding(actor, signet_kind)) and not actIIIDone(rierdan).
     Time 10.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert pardoned(rierdan). Assert ysoltFree(rierdan). Assert lucanLives(rierdan). Assert actIIIDone(rierdan). Assert verrallStays(rierdan). Assert verrallShamed(rierdan). Assert state(tarn_body, taken). Assert clemFurious(rierdan). }
     Result "The King listens to you, which he does not always do, and then to the Chamberlain, which he does. 'Edric taught the boy to ride,' he says. 'Bury him.' The Chamberlain writes it down. It will be done by noon. In the doorway, with the seal of the Realm in his hand, stands the Lord Warden, who has been sent for and told, in front of the Household, that his law has been overruled. He looks past you. Lucan, behind him, looks at his father's back. The Warden will keep his office, and every man in the Seven Seats will know what it was worth on this one day.".
     Otherwise "The King hears you out, and turns to the Chamberlain, who says that the Warden of the Realm has His Majesty's entire confidence in the matter of the Edict. The King says: 'Yes.' The Chamberlain writes it in the book.".
   }
-  Action ask_the_king_doubtful(actor: group, site: place) "Ask the King for the Marshal's burial, though the Prince has not trusted you" {
+  Action ask_the_king_doubtful "Ask the King for the Marshal's burial, though the Prince has not trusted you" at audience {
     Speaker casimir.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, audience) and edictOn(rierdan) and lothalDoubt(actor) and favour(rierdan) >= 3 and not actIIIDone(rierdan).
+    Requires edictOn(rierdan) and lothalDoubt(actor) and favour(rierdan) >= 3 and not actIIIDone(rierdan).
     Time 10.
     Resolve check(actor, persuasion, dc_formidable).
     On success { Assert pardoned(rierdan). Assert ysoltFree(rierdan). Assert lucanLives(rierdan). Assert actIIIDone(rierdan). Assert verrallStays(rierdan). Assert verrallShamed(rierdan). Assert state(tarn_body, taken). Assert clemFurious(rierdan). }
@@ -171,8 +171,8 @@ Module pentrice "Gosse's Company" {
     Otherwise "The Prince does not speak for you and the King does not remember who you are. The Chamberlain writes it in the book.".
   }
   // 4. Take the body in the night and give it to the water: the Salt-Wives' boat.
-  Action steal_body(actor: group, site: place) "Take the body from the Field in the Salt-Wives' handcart under the cloth, to the river" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, field) and edictOn(rierdan) and not actIIIDone(rierdan) and hour(clock) >= 23 and (saltGiven(actor) or holding(actor, herring_kind)) and day(clock) >= exposeDay(rierdan) + 1.
+  Action steal_body "Take the body from the Field in the Salt-Wives' handcart under the cloth, to the river" at field {
+    Requires edictOn(rierdan) and not actIIIDone(rierdan) and hour(clock) >= 23 and (saltGiven(actor) or holding(actor, herring_kind)) and day(clock) >= exposeDay(rierdan) + 1.
     Time 0.
     Resolve check(actor, deception, dc_hard).
     On success { Assert bodyTaken(rierdan). Assert state(tarn_body, taken). Assert ysoltFree(rierdan). Assert ysoltExiled(rierdan). Assert lucanLives(rierdan). Assert actIIIDone(rierdan). Assert verrallStays(rierdan). Assert clemFurious(rierdan). }
@@ -197,8 +197,8 @@ Module pentrice "Gosse's Company" {
     On discuss { Assert clemAsked(actor). }
   }
   Relation clemSoft(group). Relation clemHard(group).
-  Action stage_unburied(actor: group, site: place) "Play the Marshal's tragedy at the Field of Exposure, over the body, and name him" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, field) and edictOn(rierdan) and not actIIIDone(rierdan) and clemAsked(actor) and not clemHard(actor) and hour(clock) >= 19.
+  Action stage_unburied "Play the Marshal's tragedy at the Field of Exposure, over the body, and name him" at field {
+    Requires edictOn(rierdan) and not actIIIDone(rierdan) and clemAsked(actor) and not clemHard(actor) and hour(clock) >= 19.
     Time 0.
     Resolve check(actor, performance, dc_hard).
     On success { Assert bodyStaged(rierdan). Assert ysoltFree(rierdan). Assert lucanLives(rierdan). Assert actIIIDone(rierdan). Assert verrallStays(rierdan). Assert gosseBanned(rierdan). Assert state(tarn_body, taken). Assert clemSatisfied(rierdan). }
@@ -207,8 +207,8 @@ Module pentrice "Gosse's Company" {
     Otherwise "Gosse's voice is carried off by the wind. The sextons wait politely until the end, and then re-form their square.".
   }
   // 6. Take the Marshal's daughter and son out of the city that night, and let the Field be.
-  Action get_them_out(actor: group, site: place) "Get Ysolt and Lucan out of the city by the River Gate before the Field is closed" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, river_gate) and edictOn(rierdan) and lucanLoved(actor) and ysoltAsked(actor) and not outTried(rierdan) and not actIIIDone(rierdan).
+  Action get_them_out "Get Ysolt and Lucan out of the city by the River Gate before the Field is closed" at river_gate {
+    Requires edictOn(rierdan) and lucanLoved(actor) and ysoltAsked(actor) and not outTried(rierdan) and not actIIIDone(rierdan).
     Time 10.
     Resolve check(actor, deception, dc_hard).
     On failure { Assert outTried(rierdan). }

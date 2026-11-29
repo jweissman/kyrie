@@ -2,9 +2,8 @@ Module tallow "Tallow Deep" {
   Relation lcMusicPlaying(group). Relation lcMusicRound(group).
   Measure lcMusicGood(group). Measure lcMusicMissed(group). Measure lcMusicDue(group). Measure lcMusicRoundDue(group).
 
-  Action lc_music_start(actor: group, site: place) "Play a road tune with the travelling players" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end)
-      and at(lc_cell, site) and able(lc_cell) and lc_cell_kind(lc_musicians)
+  Action lc_music_start "Play a road tune with the travelling players" at west_end {
+    Requires at(lc_cell, site) and able(lc_cell) and lc_cell_kind(lc_musicians)
       and not lcCellSongTried(actor) and not lcCellDefied(actor) and not lcCellPaid(actor)
       and not lcCellLeft(actor) and not lcTruce(actor) and quantity(lc_cell, rations) >= 1
       and watch(clock) + 1 < lcCellWalkDue(actor).
@@ -17,9 +16,8 @@ Module tallow "Tallow Deep" {
   Observe lc_music_score at west_end when lcMusicPlaying(party)
     and at(lc_cell, west_end) and able(lc_cell)
     "The players have counted {lcMusicGood(party)} good turns and {lcMusicMissed(party)} missed.".
-  Action lc_music_melody(actor: group, site: place) "Carry the melody" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end)
-      and at(lc_cell, site) and able(lc_cell) and lcMusicPlaying(actor) and not lcMusicRound(actor)
+  Action lc_music_melody "Carry the melody" at west_end {
+    Requires at(lc_cell, site) and able(lc_cell) and lcMusicPlaying(actor) and not lcMusicRound(actor)
       and watch(clock) + 1 <= lcMusicDue(actor).
     Time 10 minutes.
     Resolve check(actor, performance, dc_fair).
@@ -28,9 +26,8 @@ Module tallow "Tallow Deep" {
     Result "You take the tune from the fiddle and carry it on.".
     Otherwise "The tune slips; the fiddler catches it before it reaches the ditch.".
   }
-  Action lc_music_listen(actor: group, site: place) "Listen for the fiddler's next turn" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end)
-      and at(lc_cell, site) and able(lc_cell) and lcMusicPlaying(actor) and not lcMusicRound(actor)
+  Action lc_music_listen "Listen for the fiddler's next turn" at west_end {
+    Requires at(lc_cell, site) and able(lc_cell) and lcMusicPlaying(actor) and not lcMusicRound(actor)
       and watch(clock) + 1 <= lcMusicDue(actor).
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).

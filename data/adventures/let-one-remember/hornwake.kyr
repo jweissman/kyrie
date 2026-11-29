@@ -229,9 +229,9 @@ Module corrow "Let One Remember" {
     Result "Jory pockets it without counting. 'Read away,' he says. 'Whatever it says, it's still my gatepost.'".
   }
   Discovery method_known "The anchor tally of the Drag, station 56, in the hand of the Concord Warden's engineers: how they would bring the mountain down if ever they had to. Not all at once. Let the mountain's own people come to know its place one at a time, and it will come down as slowly as they do. 'Let one remember at a time.'".
-  Action read_station(actor: group, site: place) "Ask Teshen to read the chain in the gatepost" {
+  Action read_station "Ask Teshen to read the chain in the gatepost" at askew_gate {
     Description "Link-script, read by touch. A Keld reads it as you read print.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, askew_gate) and travelsWith(teshen, actor)
+    Requires travelsWith(teshen, actor)
       and gatePaid(actor) and not knows(actor, method_known).
     Time 2.
     On success { Assert knows(actor, method_known). }
@@ -240,8 +240,8 @@ Module corrow "Let One Remember" {
 
   // The toppled stations: the Drag read where the horn knocked it down. The tow from the lake, day by day.
   Discovery origin_known "Hightown came out of the Socket. The lake at the Teskarn's foot is the hole the mountain left when it was lifted, and the mountain's underside is that hole's exact cast.".
-  Action read_toppled(actor: group, site: place) "Ask Teshen to read the chains of the toppled stations" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, toppled) and travelsWith(teshen, actor)
+  Action read_toppled "Ask Teshen to read the chains of the toppled stations" at toppled {
+    Requires travelsWith(teshen, actor)
       and not knows(actor, origin_known).
     Time 3.
     On success { Assert knows(actor, origin_known). }
@@ -308,8 +308,8 @@ Module corrow "Let One Remember" {
     Says "The grinding of iron on iron makes words, slowly. 'The star tore loose and went,' says Hask. 'We felt it go. Like a tooth. The horn broke and the whole of us went up, all of us, the mountain and all, up and up, until enough of us hung in the air to hold it.' A long grind. 'Since then they cut us off the bottom, one by one. Every one they cut, we go up a little, and the ones in it go quiet. One more, in this cold. One. Two, and we all go up and never stop. I told the Teake woman. She thinks I'm mad. Some of us are.'".
     On discuss { Assert knows(actor, cut_limit). }
   }
-  Action read_first_tally(actor: group, site: place) "Ask Teshen to read the tally inside the first link" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cable_cradles) and travelsWith(teshen, actor)
+  Action read_first_tally "Ask Teshen to read the tally inside the first link" at cable_cradles {
+    Requires travelsWith(teshen, actor)
       and not knows(actor, first_tally).
     Time 1.
     On success { Assert knows(actor, first_tally). }

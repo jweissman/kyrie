@@ -5,8 +5,8 @@ Module muster "The Long Muster's Road" {
 
   Observe mu_coin_hint at causeway2 when not muCoinFound(party)
     "Under the milestone marked XLI, the stone has a shallow square worn into it. A bronze edge shows below the lichen.".
-  Action mu_find_coin(actor: group, site: place) "Lift the loose stone under the XLI milestone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, causeway2) and not muCoinFound(actor).
+  Action mu_find_coin "Lift the loose stone under the XLI milestone" at causeway2 {
+    Requires not muCoinFound(actor).
     Time 10 minutes.
     On success { Assert muCoinFound(actor). Give count_coin to actor. }
     Result "A thin coin lies in the hollow. A man with a stylus looks down from its face. The road-menders struck it for the first cohort that crossed the causeway; the unnumbered mile was already their grave.".
@@ -30,14 +30,14 @@ Module muster "The Long Muster's Road" {
     Warns "Five soldiers leave the supply carts and spread across the green. Their shields are marked for the first cohort.".
   }
   Initially Assert serves(mu_column, mu_general).
-  Action mu_open_roads(actor: group, site: place) "Order Hask's column off the Kell road" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and able(mu_general) and not befell(general_broken).
+  Action mu_open_roads "Order Hask's column off the Kell road" at green {
+    Requires able(mu_general) and not befell(general_broken).
     Time 1 minute.
     On success { Assert assails(mu_general, actor). Assert assails(mu_column, actor). }
     Result "Hask gives a small nod. The column leaves the carts and comes on.".
   }
-  Action mu_find_order(actor: group, site: place) "Search the unnumbered mile for the cohort's sealed order" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, causeway2) and not knows(actor, mu_order_known).
+  Action mu_find_order "Search the unnumbered mile for the cohort's sealed order" at causeway2 {
+    Requires not knows(actor, mu_order_known).
     Time 20 minutes.
     On success { Assert knows(actor, mu_order_known). Assert muEvidence(actor). }
     Result "Under the road's chalk bed lies a lead tube. The order inside names every company sent to build the causeway, then leaves one line blank: the forty sappers who died here were not to be entered against a mile.".
@@ -46,8 +46,8 @@ Module muster "The Long Muster's Road" {
     Says "The reeve reads the empty line twice. 'They left their own dead out of the count,' he says. 'Hask wants to count my carts.' He calls the road wardens, who close the ford to the column. Hask takes his men east.".
     On discuss { Assert befell(general_broken). Retract at(mu_general, green). Retract at(mu_column, green). }
   }
-  Action mu_buy_hask(actor: group, site: place) "Pay Hask's column to leave the Cohort's old road alone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and able(mu_general) and quantity(actor, gold) >= 12 and not befell(general_broken).
+  Action mu_buy_hask "Pay Hask's column to leave the Cohort's old road alone" at green {
+    Requires able(mu_general) and quantity(actor, gold) >= 12 and not befell(general_broken).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 12. Assert befell(general_broken). Retract at(mu_general, green). Retract at(mu_column, green). }
     Result "Hask takes the money as a road toll. 'A road is a road,' he says, and leads his column east.".
@@ -56,8 +56,8 @@ Module muster "The Long Muster's Road" {
     says "The column breaks. Hask drops his spear and walks east alone, leaving the old road to the Cohort." {
     Assert befell(general_broken).
   }
-  Action mu_serve_hask(actor: group, site: place) "Swear Hask's column the old road through the ford" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and able(mu_general) and befell(company_sworn_ash) and not befell(general_served).
+  Action mu_serve_hask "Swear Hask's column the old road through the ford" at green {
+    Requires able(mu_general) and befell(company_sworn_ash) and not befell(general_served).
     Time 5 minutes.
     On success { Assert befell(general_served). Retract at(mu_general, green). Retract at(mu_column, green). Increase quantity(actor, gold) by 10. }
     Result "Hask gives you the column's sealed road warrant and ten gold. 'The west bank is counted,' he says, and turns south.".

@@ -60,9 +60,9 @@ Module pentrice "Gosse's Company" {
   }
 
   // The women: three tests, each an action at the cairns.
-  Action test_sincere(actor: group, site: place) "Watch the three women's hands while they talk, and listen for what is practised" {
+  Action test_sincere "Watch the three women's hands while they talk, and listen for what is practised" at moor_cairns {
     Speaker three.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moor_cairns) and e2On(rierdan) and not e2Tested1(actor) and not e2Done(rierdan).
+    Requires e2On(rierdan) and not e2Tested1(actor) and not e2Done(rierdan).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert e2Tested1(actor). Assert knows(actor, three_hands_known). }
@@ -71,9 +71,9 @@ Module pentrice "Gosse's Company" {
     Otherwise "They give you tea. You watch their hands. The hands are hands.".
   }
   Discovery three_hands_known "The three women speak as one voice in three; it is practised, and also old.".
-  Action test_question(actor: group, site: place) "Ask them something the steward has hidden, and see what they say" {
+  Action test_question "Ask them something the steward has hidden, and see what they say" at moor_cairns {
     Speaker three.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moor_cairns) and e2On(rierdan) and not e2Tested2(actor) and not e2Done(rierdan).
+    Requires e2On(rierdan) and not e2Tested2(actor) and not e2Done(rierdan).
     Time 2.
     Resolve check(actor, lore, dc_hard).
     On success { Assert e2Tested2(actor). Assert knows(actor, three_truth_known). }
@@ -82,8 +82,8 @@ Module pentrice "Gosse's Company" {
     Otherwise "'A pocket,' says the eldest, and pours the tea.".
   }
   Discovery three_truth_known "The women knew a thing the steward had hidden, which only the Lady could have told them, or the world.".
-  Action test_boots(actor: group, site: place) "Look for how they came to the cairns: tracks, a purse, a path" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moor_cairns) and e2On(rierdan) and not e2Tested3(actor) and not e2Done(rierdan).
+  Action test_boots "Look for how they came to the cairns: tracks, a purse, a path" at moor_cairns {
+    Requires e2On(rierdan) and not e2Tested3(actor) and not e2Done(rierdan).
     Time 3.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert e2Tested3(actor). Assert e2Boots(rierdan). Assert knows(actor, three_paid_known). }
@@ -124,14 +124,14 @@ Module pentrice "Gosse's Company" {
   Topic toon_guards with toon "Ask the steward where the guards are to stand on the feast night" when e2Reported(rierdan) and e2StroudComes(rierdan) and not e2GuardDoor(rierdan) and not e2GuardGate(rierdan) once {
     Says "'My Lord's instruction,' says Toon, 'is that the company's soldiers stand wherever the company thinks best. He says the Warden should see he is trusted. I should put two at the gate and none at the Warden's door, which is what my lady suggests, but it is a matter for you.'".
   }
-  Action guard_gate(actor: group, site: place) "Post the guards at the gate, and let the Warden's door alone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ck_yard) and e2StroudComes(rierdan) and not e2GuardDoor(rierdan) and not e2GuardGate(rierdan) and not e2Done(rierdan).
+  Action guard_gate "Post the guards at the gate, and let the Warden's door alone" at ck_yard {
+    Requires e2StroudComes(rierdan) and not e2GuardDoor(rierdan) and not e2GuardGate(rierdan) and not e2Done(rierdan).
     Time 1.
     On success { Assert e2GuardGate(rierdan). Increase c2(rierdan) by 1. }
     Result "The soldiers take the gate. The old man's stair is not watched, as the Lady suggested and the Lord assented, on the grounds that a Warden should not be treated like a prisoner.".
   }
-  Action guard_door(actor: group, site: place) "Post two soldiers at the Warden's door, and tell the Lord it is the company's rule" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ck_yard) and e2StroudComes(rierdan) and not e2GuardDoor(rierdan) and not e2GuardGate(rierdan) and not e2Done(rierdan) and not f_door(rierdan).
+  Action guard_door "Post two soldiers at the Warden's door, and tell the Lord it is the company's rule" at ck_yard {
+    Requires e2StroudComes(rierdan) and not e2GuardDoor(rierdan) and not e2GuardGate(rierdan) and not e2Done(rierdan) and not f_door(rierdan).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert e2GuardDoor(rierdan). }
@@ -143,9 +143,9 @@ Module pentrice "Gosse's Company" {
   Topic marit_asks with marit "Ask Lady Marit how the Warden is to be received" when e2StroudComes(rierdan) and not e2Done(rierdan) once {
     Says "'He is old,' says Lady Marit, ruling a line. 'He will want to be left alone and to be thought well of. I would put the guard on the gate, where they can be seen, and let him sleep without a soldier on his stair; he will take it as a courtesy. And someone he does not know should bring him the cup. It is a family cup, and spiced.'".
   }
-  Action carry_invitation(actor: group, site: place) "Take Lady Marit's covered cup up to the Warden's room, as she asks" {
+  Action carry_invitation "Take Lady Marit's covered cup up to the Warden's room, as she asks" at ck_hall {
     Speaker marit.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ck_hall) and at(marit, ck_hall) and e2StroudComes(rierdan) and not e2Carried(rierdan) and not e2CupRefused(rierdan) and not e2Done(rierdan).
+    Requires at(marit, ck_hall) and e2StroudComes(rierdan) and not e2Carried(rierdan) and not e2CupRefused(rierdan) and not e2Done(rierdan).
     Time 1.
     On success { Assert e2Carried(rierdan). Increase c2(rierdan) by 1. }
     Result "You carry it up the stair yourself. The cup is warm. Under the spice there is something you know from sick-rooms: poppy, and a bitterness behind it. The Warden thanks you and sets it by the bed. 'Tell the Lady,' he says, 'that it is a good cup.'".

@@ -14,8 +14,8 @@ Module larum "The Quiet in the Sky" {
     On discuss { Assert knows(actor, sitters_known). Assert knows(actor, sitters_rumour). }
   }
   Relation searchedStair(group).
-  Action search_stair(actor: group, site: place) "Search the back of the ice shelf" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ice_stair) and not knows(actor, sitters_known) and not searchedStair(actor).
+  Action search_stair "Search the back of the ice shelf" at ice_stair {
+    Requires not knows(actor, sitters_known) and not searchedStair(actor).
     Time 2.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, sitters_known). }

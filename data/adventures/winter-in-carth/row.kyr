@@ -24,9 +24,9 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert knows(actor, bess_view). }
   }
   // Work for the Hall: an unpaid vigil, for a proxy too sick to keep it, and the Hall remembers.
-  Action keep_hall_vigil(actor: group, site: place) "Keep tonight's vigil for a sick proxy of the Hall, unpaid" {
+  Action keep_hall_vigil "Keep tonight's vigil for a sick proxy of the Hall, unpaid" at barefoot_hall {
     Description "Old Nell Firth is booked for a night on the Bearer's Steps for a tallow-chandler, and she is coughing blood. Someone has to, or she loses the booking and the next one.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, barefoot_hall) and evening() and not licence() and not rowWorked(actor) and knows(actor, strike_threat).
+    Requires evening() and not licence() and not rowWorked(actor) and knows(actor, strike_threat).
     Time 36.
     On success { Assert rowWorked(actor). Assert strikes(steps_cold, actor). Assert keptStepVigil(actor). }
     Result "You kneel on the Bearer's Steps all night with Nell Firth's board round your neck and the chandler's fault on it, for no pay, and in the morning Bess Ackroyd comes up the Steps herself with a can of tea and stands while you drink it, and says nothing, and takes the board back, and cuts Nell's notch in the Hall's book with her own knife. 'Nell's kept her booking,' she says. 'That's next week's bread.' At the bottom of the Steps she turns. 'You've knees,' she says. It is the highest praise in the Row.".
@@ -36,9 +36,9 @@ Module gaunt "A Winter in Carth" {
     Says "Bess Ackroyd sits quite still. Then she laughs, which you have not heard her do; it is a short dry sound like a stick breaking. 'Every back,' she says. 'Paid in advance, I'll be bound; Grizel Dinsdale always pays in advance.' She shuts the ledger. 'So we're paid for Ash Day already, every one of us. And if we stay at home, there's not a proxy to be had in Gaunt for love nor money, and every burgess that wants to be clean for the gilding will have to—' She stops, and looks at the pegs. 'Will have to do it themselves,' she says. 'Barefoot. In the snow. In front of the Row.' She stands up. 'I'll call them out. They'll come, for that. They'd pay to see that.'".
     On discuss { Assert strikeCalled(barefoot). }
   }
-  Action persuade_strike(actor: group, site: place) "Tell Bess Ackroyd the Row should come out on Ash Day, and you will stand with it" {
+  Action persuade_strike "Tell Bess Ackroyd the Row should come out on Ash Day, and you will stand with it" at barefoot_hall {
     Description "Without the Stand bought out, the Row would lose the year's best wage. She will want a reason she can say to them.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, barefoot_hall) and at(bess, barefoot_hall) and knows(actor, strike_threat)
+    Requires at(bess, barefoot_hall) and knows(actor, strike_threat)
       and (rowWorked(actor) or broughtWood(actor)) and not strikeCalled(barefoot) and not woodOpened(thackray) and not triedStrike(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_fair).
@@ -61,8 +61,8 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert carryingBess(actor). }
   }
   // Met face to face, while he is still out and walking with the company.
-  Action hern_meets_bess(actor: group, site: place) "Bring Ninian Hern and Bess Ackroyd face to face" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, barefoot_hall) and following(hern, actor) and at(bess, barefoot_hall) and not hernHeardBess(hern) and not strikeCalled(barefoot).
+  Action hern_meets_bess "Bring Ninian Hern and Bess Ackroyd face to face" at barefoot_hall {
+    Requires following(hern, actor) and at(bess, barefoot_hall) and not hernHeardBess(hern) and not strikeCalled(barefoot).
     Time 3.
     On success { Assert hernHeardBess(hern). Increase hernReasons(hern) by 1. Assert knows(actor, bess_view). }
     Result "Hern stands in the doorway of the Barefoot Hall with his bare feet on the sill and looks at the pegs, and then at Bess. Neither says anything. Then he goes and puts his hand flat on Tobias Kell's peg, which is the newest. 'I passed him on the fell,' he says. 'Kneeling yet, for Roper.' Bess says, 'Did you.' 'I knelt down with him a while.' 'Did you.' He turns round. 'Bess.' 'You can be right in heaven, Ninian,' Bess says. 'Down here we eat.' And they argue then, for an hour, the way old friends argue, not to win, with the whole Hall listening; and at the end of it Hern sits down on the bench with his feet in somebody's bowl, and coughs, and says to you, not to her: 'She's right, too. That's the devil of it. She's always been right too.'".
@@ -90,9 +90,9 @@ Module gaunt "A Winter in Carth" {
   }
   Rule wolves_come when (hour(clock) >= 16 or hour(clock) < 7) and at(wolves, limbo) and able(wolves) and not routed(wolves) and not wolvesTurned(deadfall) { Assert at(wolves, deadfall). }
   Rule wolves_go when hour(clock) >= 7 and hour(clock) < 16 and at(wolves, deadfall) { Assert at(wolves, limbo). }
-  Action load_sledge(actor: group, site: place) "Cut and load a sledge with dead wood from the deadfall" {
+  Action load_sledge "Cut and load a sledge with dead wood from the deadfall" at deadfall {
     Description "Three hours' work with an axe borrowed from nobody, and a sledge made of two boughs and your belt.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deadfall) and not sledgeLoaded(actor) and not at(wolves, deadfall).
+    Requires not sledgeLoaded(actor) and not at(wolves, deadfall).
     Time 18. Interrupted when threatened(actor).
     On success { Assert sledgeLoaded(actor). Assert at(sledge, deadfall). }
     Result "Dead oak, dry as bone, grey; it breaks under a boot in lengths a child could carry, and you load it on a sledge of two boughs lashed with your belt until the sledge groans. It is enough to keep a household a fortnight, or an oven a week, or a cold farm till the thaw. It is the Row's, by right, and nobody in Gaunt can buy it this winter.".
@@ -113,9 +113,9 @@ Module gaunt "A Winter in Carth" {
   Item skates "Tib Ackroyd's skate-bones" is gaunt_skates at limbo.
   Relation skatesFound(group).
   Hazard ditch_water "the black water under the ditch ice" means { Deal (1d2) physical damage to ally unless constitution save against (10). }
-  Action find_skates(actor: group, site: place) "Break the black ice by the culvert grating and reach in for the boy's skate-bones" {
+  Action find_skates "Break the black ice by the culvert grating and reach in for the boy's skate-bones" at row_ditch {
     Description "The water under it is black, and the ice round the hole will not hold a man.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, row_ditch) and not nightfall() and not skatesFound(actor) and not tibBears(actor).
+    Requires not nightfall() and not skatesFound(actor) and not tibBears(actor).
     Time 2.
     On success { Assert skatesFound(actor). Assert at(skates, row_ditch). Assert strikes(ditch_water, actor). }
     Result "You lie flat on the ice with the whole slide watching, and break the black skin by the grating with your heel, and reach in to the shoulder. The cold of it is so complete that for a moment you cannot tell whether you have a hand at all. Then your fingers close on something knobbled, bone and thong, and you draw it out streaming, and roll back onto the bank, and the children cheer as if you had pulled out a drowned man alive.".

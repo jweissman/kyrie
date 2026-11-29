@@ -178,9 +178,9 @@ Module corrow "Let One Remember" {
     State open "The cell door stands open.".
   }
   Passage cell_door "the cell door" is door between gaol_ring and inner_cell.
-  Action read_lock(actor: group, site: place) "Ask Teshen to read the lock with her fingers and set the bar" {
+  Action read_lock "Ask Teshen to read the lock with her fingers and set the bar" at gaol_ring {
     Description "The locks are tally-chain, read by touch in the dark. A Keld reads link-script as you read print.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gaol_ring) and travelsWith(teshen, actor)
+    Requires travelsWith(teshen, actor)
       and state(cell_lock, locked).
     Time 2.
     On success { Assert state(cell_lock, open). }
@@ -235,8 +235,8 @@ Module corrow "Let One Remember" {
   Event ida_hums at diggings when state(swarm, gathering) and travelsWith(ida, party) and at(party, diggings) "In your light something glitters, and settles on the back of the hand that holds it: a sliver of glass the size of a thumbnail, milky, humming. Another lands beside it. They are warming themselves on your light. Ida Wishart takes the light out of your hand without asking and smothers it in her coat. In the dark the humming swells, a whole chord now, and you feel something touch your cheek, light and warm, and move toward your mouth. 'Don't breathe in,' she says. 'Walk. Toward my voice.' Then she begins to hum, one long note, and somewhere close to your face something cracks with a sound like ice on a pond. You walk. You keep your mouth shut. Behind you the chord goes on for a long time, searching the warm glass for whatever it was you took away." then {
     Assert shuttered(party). Assert state(swarm, shattered).
   }
-  Action shutter_and_walk(actor: group, site: place) "Shutter every light, hold your breath, and walk on through the dark" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, diggings) and state(swarm, gathering)
+  Action shutter_and_walk "Shutter every light, hold your breath, and walk on through the dark" at diggings {
+    Requires state(swarm, gathering)
       and not shuttered(actor).
     Time 1.
     On success { Assert shuttered(actor). }
@@ -309,9 +309,9 @@ Module corrow "Let One Remember" {
   Observe root_scene at root when true "The Root: the oldest galleries of the Commonplace, low and wet, their flowstone grown for ten thousand years. Water moves across the walls in patterns, slowly, and stops, and moves again, like a hand writing and rubbing out.".
   Observe bright_scene at bright_galleries when true "The bright galleries of the Commonplace, where six centuries of the March laid their weddings and wills in the wet stone. They are blank. You lay a hand on the wall and feel cold calcite and nothing else, gallery after gallery.".
   Discovery root_gift "In the Root the Commonplace gave you what it has: a cave bear's memory of a night when stars fell in the north-east, nine of them, burning, and things unfolded out of them; and one bright thing spinning away from the rest, down, into the ground.".
-  Action take_gift(actor: group, site: place) "Lay your hands on the wet wall where the water writes, and let it give you what it has" {
+  Action take_gift "Lay your hands on the wet wall where the water writes, and let it give you what it has" at root {
     Description "The Commonplace no longer speaks. It moves drip-water across the stone, and waits.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, root) and not knows(actor, root_gift).
+    Requires not knows(actor, root_gift).
     Time 6.
     On success { Assert knows(actor, root_gift). }
     Result "Cold, then not cold. You are something heavy and furred, in a cave mouth, in winter, and the sky is wrong. Stars are falling in the north-east, nine of them, slowly, burning, and things are unfolding out of them like hands. You are more afraid than you have ever been, and you are not you. One bright thing spins away from the others and comes down, down, into the ground under your feet, and the ground hums. Then you are on your knees in the Root with your hands on wet stone, and the water on the wall has stopped moving.".
@@ -320,9 +320,9 @@ Module corrow "Let One Remember" {
   // The Seam.
   Observe seam_scene at seam when true "A domed chamber thirty metres across, half filled with a still lake. A pillar of stone rises from the water, and on it sits a cup of calcite shaped around something that is not there: a hollow the size of a child's fist, with nine faces. The walls are flowstone, banded, every band laid by a keeper who stood here.".
   Relation lightsOut(group).
-  Action wait_dark(actor: group, site: place) "Put out every light and wait in the dark" {
+  Action wait_dark "Put out every light and wait in the dark" at seam {
     Description "The hospice says you can see the shore of the other place in the deepest cave, if you put your lamp out.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, seam) and not lightsOut(actor).
+    Requires not lightsOut(actor).
     Time 6.
     On success { Assert lightsOut(actor). Assert knows(actor, seam_syllable). }
     Result "With every light out, you wait. After a while the far wall of the chamber is not there. There is a shore instead, grey, closer than the wall was, with grey grass on it and nothing moving. It does not look far. Something has come up out of the water onto the foot of the pillar and is standing there in the dark, dripping, saying one syllable over and over under its breath. It is not a word in any language you know, and you know at once that it is not meant for you.".
@@ -332,9 +332,9 @@ Module corrow "Let One Remember" {
 
   // Do not say in the chamber what the fog said. The syllables a company has gathered can be said here, and are heard.
   Relation unsaidStirred(place).
-  Action say_syllables(actor: group, site: place) "Say aloud, in the chamber, the syllables the Strays and the fog have said" {
+  Action say_syllables "Say aloud, in the chamber, the syllables the Strays and the fog have said" at seam {
     Description "Each was a piece of something. Nobody has said them together.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, seam) and knows(actor, stray_syllables)
+    Requires knows(actor, stray_syllables)
       and (knows(actor, short_grey_syllable) or knows(actor, seam_syllable)) and not unsaidStirred(corrow).
     Time 0.
     On success { Assert unsaidStirred(corrow). }
@@ -344,9 +344,9 @@ Module corrow "Let One Remember" {
 
   // Wenna's band: the last laid memory on the wall.
   Discovery wenna_band "Wenna Coyle's band at the Seam: on the night of the Unfall she took the jewel from the cup, chose north-north-east and up, the road the star came down, knowing there would be fire on the rim; and laid one last thought for whoever came: 'If nobody follows, it ends with me.'".
-  Action read_band(actor: group, site: place) "Lay your hands on the newest band on the wall and read it" {
+  Action read_band "Lay your hands on the newest band on the wall and read it" at seam {
     Description "The newest band, pale and thin, laid over all the others.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, seam) and not knows(actor, wenna_band).
+    Requires not knows(actor, wenna_band).
     Time 6.
     On success { Assert knows(actor, wenna_band). }
     Result "You are an old woman in the dark with a cold weight in your two hands. Above you, a long way up, something enormous turns its attention toward you like a sleeper toward a sound. You choose: north-north-east, and up, the road the star came down. You think of the rim, the cisterns, the lodging-house where you left your coat; you think there will be fire, and you cannot help that. Then one thought, very clear, laid down for whoever comes: if nobody follows, it ends with me. Then you are yourself, on your knees, wet to the wrist.".
@@ -358,9 +358,9 @@ Module corrow "Let One Remember" {
   Thing seam_wall "the wet flowstone of the Seam" at seam is scenery {
     State dripping "The wall streams with water, cold and slow.".
   }
-  Action wake_deeds(actor: group, carrier: member, crate: item, site: place) "Lay {crate} on the wet wall of the Seam and wait" {
+  Action wake_deeds(actor: group, carrier: member, crate: item, site: place) "Lay {crate} on the wet wall of the Seam and wait" at seam {
     Description "Tobin Reach said a blank stone wakes here.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, seam) and memberOf(carrier, actor)
+    Requires memberOf(carrier, actor)
       and ownedItem(crate, carrier) and itemKind(crate, blank_deeds).
     Time 6.
     On success { Retract itemKind(crate, blank_deeds). Assert itemKind(crate, woken_deeds). }

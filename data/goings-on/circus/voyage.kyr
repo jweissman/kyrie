@@ -36,9 +36,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule aboard_mumchance when at(party, deck) and voyaged(wapshotts) and mumchanceAboard(wapshotts) and not away(mumchance) { Assert away(mumchance). Assert at(mumchance, deck). Assert following(mumchance, party). }
   Rule circus_lies_up when voyaged(wapshotts) and not backFromSarn(wapshotts) and moveDay(wapshotts) < day(clock) + 2 { Set moveDay(wapshotts) to day(clock) + 3. }
 
-  Action cast_off_out(actor: group, site: place) "Ask Mate Crewe to cast off for Sarn on the morning ebb" {
+  Action cast_off_out "Ask Mate Crewe to cast off for Sarn on the morning ebb" at deck {
     Speaker crewe.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and voyaged(wapshotts) and berthA(wapshotts) and not homeward(wapshotts) and not outward(wapshotts).
+    Requires voyaged(wapshotts) and berthA(wapshotts) and not homeward(wapshotts) and not outward(wapshotts).
     Time 0.
     On success { Retract berthA(wapshotts). Assert atSea(wapshotts). Assert outward(wapshotts). Set sailDay(wapshotts) to day(clock). }
     Result "'Let go for'ard,' says Crewe, in a voice you have not heard from him, and the quay slides away: Ada, the heap of rope, the gull, the fair town's roofs with the Hippodrome's flag at the far end of them, going down one by one behind the Sundial's wake. The Colonel does not wave. He stands with his hat on and his chin up, like a man going on in the ring.".
@@ -62,8 +62,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule storm_comes when atSea(wapshotts) and outward(wapshotts) and day(clock) >= sailDay(wapshotts) + 4 and hour(clock) >= 18 and not stormDone(wapshotts) and not stormOn(wapshotts) {
     Assert stormOn(wapshotts). Set stormAt(wapshotts) to watch(clock). }
   Observe storm_scene at deck when stormOn(wapshotts) "The sky to windward has come down to the sea. Crewe is on the quarterdeck with a speaking-trumpet: 'BELOW, OR LASH! BELOW, OR LASH!' The Sundial lies over until her yards are in the water. Rain like thrown gravel. In the dark, at the lee rail, the Colonel is singing the Galop from the Grand Entry at the top of his voice, with both hands clamped white on the wood.".
-  Action lash_down(actor: group, site: place) "Lash yourselves to the main-mast with a rope" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and stormOn(wapshotts) and holding(actor, rope) and not lashed(party).
+  Action lash_down "Lash yourselves to the main-mast with a rope" at deck {
+    Requires stormOn(wapshotts) and holding(actor, rope) and not lashed(party).
     Time 0.
     On success { Assert lashed(party). }
     Result "You pass the line round the mast and round each other, and the sea comes over the rail.".
@@ -72,8 +72,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Item hold_rope_b "a second coil of lashing" is rope at hold.
   Item hold_oil "a flask of the Sundial's lamp oil" is lamp_oil at hold.
   Item hold_oil_b "a second flask of lamp oil" is lamp_oil at hold.
-  Action go_below(actor: group, site: place) "Go below and wedge yourselves among the cages" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and stormOn(wapshotts) and not lashed(party).
+  Action go_below "Go below and wedge yourselves among the cages" at deck {
+    Requires stormOn(wapshotts) and not lashed(party).
     Time 0.
     On success { Assert lashed(party). }
     Result "The hatch slams over the storm. In the hold the cages bang like a bell-foundry, and Mr Mudge sings the whole time, and is quite wrong about the words.".
@@ -123,8 +123,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "'Mr Mudge,' says Aggie, and stirs. 'Mostly.'".
   }
   Rule hatchlings_back when backFromSarn(wapshotts) and hatchlingsPenned(wapshotts) and not hatchlingsHome(party) and not youngAshore(party) and at(hatchlings, hold) { Retract at(hatchlings, hold). Assert travels(hatchlings). Assert post(hatchlings, rk_beasts). }
-  Action carry_young_ashore(actor: group, site: place) "Take the young hook-claws ashore in a sack" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hold) and at(hatchlings, hold) and hatchlingsPenned(wapshotts) and not youngAshore(party) and not backFromSarn(wapshotts).
+  Action carry_young_ashore "Take the young hook-claws ashore in a sack" at hold {
+    Requires at(hatchlings, hold) and hatchlingsPenned(wapshotts) and not youngAshore(party) and not backFromSarn(wapshotts).
     Time 1.
     On success { Assert youngAshore(party). Retract at(hatchlings, hold). }
     Result "They go into the sack in a heap and a good deal of complaint. It is a sack that breathes.".

@@ -50,23 +50,23 @@ Module pentrice "Gosse's Company" {
     Says "'They are read to the Bench at supper,' says Tunstall, 'by the custom of the Orde house, which is older than the Office.' He looks at you. 'A tallyman carries the sticks. Even one who laid his down.' He gives you the bundle.".
     On discuss { Assert guest(actor). }
   }
-  Action take_barge(actor: group, site: place) "Go over the river with the Bench, in the Lord Mayor's barge" {
+  Action take_barge "Go over the river with the Bench, in the Lord Mayor's barge" at wheel {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheel) and guest(actor) and supperAhead() and tday(pentrice) == 4.
+    Requires guest(actor) and supperAhead() and tday(pentrice) == 4.
     On success { Retract at(actor, wheel). Assert at(actor, orde_parlour). }
     Result "The Bench crosses by charter in the Lord Mayor's barge: four oars, a lantern on a pole, the four of them in a row on the cushions just as they sat in the lords' room. It goes over the black river past the Water Stairs, where the watermen take off their red caps to it with great irony, and you go up Fish Lane and the Hill Steps behind them in a little procession, by no Book at all, to a lit door on Hill Street.".
   }
   // In by the kitchen: the area door, a borrowed apron.
-  Action wait_at_table(actor: group, site: place) "Go down the area steps and in at the kitchen, to wait at table" {
+  Action wait_at_table "Go down the area steps and in at the kitchen, to wait at table" at orde_area {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, orde_area) and sukeyYes(sukey) and supperOn(pentrice) and not guest(actor) and not servant(actor).
+    Requires sukeyYes(sukey) and supperOn(pentrice) and not guest(actor) and not servant(actor).
     On success { Assert servant(actor). Retract at(actor, orde_area). Assert at(actor, orde_parlour). }
     Result "The kitchen is hot and full of pie. Sukey Rowe, who is going to marry an ostler because of you, ties an apron round you without a word and puts a tureen in your hands. 'Don't spill,' she says, 'and don't talk, and if the old mistress asks who you are, say the Guildhall sent you, she'll know it's a lie and she'll like you for it.'".
   }
   Relation triedKitchen(group).
-  Action talk_kitchen(actor: group, site: place) "Tell the cook at the area door you are the extra waiter the Guildhall sent" {
+  Action talk_kitchen "Tell the cook at the area door you are the extra waiter the Guildhall sent" at orde_area {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, orde_area) and supperOn(pentrice) and not guest(actor) and not servant(actor) and not triedKitchen(actor).
+    Requires supperOn(pentrice) and not guest(actor) and not servant(actor) and not triedKitchen(actor).
     Resolve check(actor, deception, dc_fair).
     On success { Assert servant(actor). Retract at(actor, orde_area). Assert at(actor, orde_parlour). }
     On failure { Assert triedKitchen(actor). }

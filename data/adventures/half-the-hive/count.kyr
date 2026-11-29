@@ -4,8 +4,8 @@ Module hume "Half the Hive" {
 
   Observe hh_coin_hint at gallow_hollow when not hhCoinFound(party)
     "In the Gallowtree's hollow, a strip of wax has been pressed over a small round seam. A shepherd has cut three old swarm marks into the bark above it.".
-  Action hh_find_coin(actor: group, site: place) "Lift the wax seal in the Gallowtree's hollow" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gallow_hollow) and not hhCoinFound(actor).
+  Action hh_find_coin "Lift the wax seal in the Gallowtree's hollow" at gallow_hollow {
+    Requires not hhCoinFound(actor).
     Time 10 minutes.
     On success { Assert hhCoinFound(actor). Give count_coin to actor. }
     Result "A bronze disc drops into your hand. A man with a stylus is stamped on one face. The shepherds used it to mark a keeper who had counted the combs before the last swarm, when half the Wold went and half stayed.".
@@ -30,14 +30,14 @@ Module hume "Half the Hive" {
     Warns "Four grey-clad men take the yard's exits. Two carry sacks; two carry short spears.".
   }
   Initially Assert serves(hh_tithe, hh_factor).
-  Action hh_refuse(actor: group, site: place) "Refuse Duskfell's levy on the Leavers' Market" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, leavers_yard) and at(hh_factor, leavers_yard) and not hhSheltered(actor).
+  Action hh_refuse "Refuse Duskfell's levy on the Leavers' Market" at leavers_yard {
+    Requires at(hh_factor, leavers_yard) and not hhSheltered(actor).
     Time 1 minute.
     On success { Assert hhRefused(actor). Assert assails(hh_factor, actor). Assert assails(hh_tithe, actor). }
     Result "Duskfell puts down the candle. The candle-men lift their spears, and the Drewes draw their girls behind the moulds.".
   }
-  Action hh_drewes_hide(actor: group, site: place) "Ask the Drewes to hide you among the candle-moulds" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, leavers_yard) and at(drewes, leavers_yard) and at(hh_factor, leavers_yard) and drewesPaid(actor) and not hhSheltered(actor).
+  Action hh_drewes_hide "Ask the Drewes to hide you among the candle-moulds" at leavers_yard {
+    Requires at(drewes, leavers_yard) and at(hh_factor, leavers_yard) and drewesPaid(actor) and not hhSheltered(actor).
     Time 5 minutes.
     On success { Assert hhSheltered(actor). Retract at(hh_factor, leavers_yard). Retract at(hh_tithe, leavers_yard). }
     Result "The mother of the Drewes lifts the old shawl off her moulds. The girls move the candles to the front of the table, and the Ash's men count them twice, as ordered. By the time the count is right, the family and your company are gone through the yard's back gate.".

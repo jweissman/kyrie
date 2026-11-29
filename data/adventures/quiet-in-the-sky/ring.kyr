@@ -42,17 +42,17 @@ Module larum "The Quiet in the Sky" {
     Says "Torold considers you. 'You've a breather's eyes,' he says. 'Maybe you see different.' He jerks his head, and the watch step back from the bier. 'Look, then. Don't touch him.'".
     On discuss { Assert toroldLeave(torold). }
   }
-  Action look_wound(actor: group, site: place) "Look closely at the wound that killed Halvard Eld" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_ring) and toroldLeave(torold) and state(halvard, lying) and not lookedWound(actor).
+  Action look_wound "Look closely at the wound that killed Halvard Eld" at the_ring {
+    Requires toroldLeave(torold) and state(halvard, lying) and not lookedWound(actor).
     Time 1.
     On success { Assert lookedWound(actor). Assert knows(actor, halvard_wound). }
     Result "You go in among the spears. Close to, under the frost, his skin is smooth as a boy's: no scar anywhere on the face or the great forearms, though Torold says he fought every day for twelve years. The hole in his jack over the chest is only a tear, and there is nothing under it. Torold turns the head, gently, for you to see. At the back of the neck, at the top of the spine, there is a small wound, no wider than your thumb, clean, and its edges are exactly as they were the moment it was made. It is the only mark on him.".
   }
   Relation lookedWound(group).
   Discovery halvard_wound "Halvard Eld has no scar on him from twelve years of the Daily: every wound mended. The only mark on him is a small wound at the nape, no wider than a thumb, made by a short blade from behind, its edges exactly as they were the moment it was made.".
-  Action read_wound(actor: group, site: place) "Read the wound as the dead are read" {
+  Action read_wound "Read the wound as the dead are read" at the_ring {
     Description "What made it, and how, and what it did.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_ring) and lookedWound(actor) and not knows(actor, wound_read) and state(halvard, lying).
+    Requires lookedWound(actor) and not knows(actor, wound_read) and state(halvard, lying).
     Time 1.
     Resolve check(actor, rites, dc_fair).
     On success { Assert knows(actor, wound_read). }
@@ -61,8 +61,8 @@ Module larum "The Quiet in the Sky" {
   }
   Discovery wound_read "The wound that killed Halvard was made by a short broad blade like a fuller's knife, driven up from behind by someone small who stood close and waited; and it has not begun to close, as though it were not the Field that would not mend it, but the hand.".
   // Slipping in at night, past the watch.
-  Action creep_to_bier(actor: group, site: place) "Slip in among the spears in the dark, past the watch, and look at the body" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_ring) and dark() and state(halvard, lying) and not lookedWound(actor) and not toroldLeave(torold) and not caughtAtBier(actor).
+  Action creep_to_bier "Slip in among the spears in the dark, past the watch, and look at the body" at the_ring {
+    Requires dark() and state(halvard, lying) and not lookedWound(actor) and not toroldLeave(torold) and not caughtAtBier(actor).
     Time 1.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert lookedWound(actor). Assert knows(actor, halvard_wound). }

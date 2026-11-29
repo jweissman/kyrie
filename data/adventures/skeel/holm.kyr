@@ -41,9 +41,9 @@ Module skeel "Fair Weather" {
 
   // ── The lamp, kept with her ───────────────────────────────────────────────────────────────────────────────────────
   Relation helpedLight(group).
-  Action help_light(actor: group, site: place) "Help Loveday Kitto light the Lantern" {
+  Action help_light "Help Loveday Kitto light the Lantern" at lamp_room {
     Description "Sunset, on the Holm: eight wicks, trimmed and lit, and the reflector turned to the Reach.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_room) and at(loveday, lamp_room)
+    Requires at(loveday, lamp_room)
       and hour(clock) >= 18 and hour(clock) < 21 and not helpedLight(actor).
     Time 3.
     On success { Assert helpedLight(actor). Assert knows(actor, loveday_eyes). }
@@ -53,9 +53,9 @@ Module skeel "Fair Weather" {
     Says "She sits very still. 'Two winters,' she says at last. 'I can see the sun. I can see the lamp, a little, like a candle through a blanket. I can see the Craigs at sunset, a black line.' Her hands are folded. 'If I'd told anyone, they'd have given the Lantern to Jack Cawse, and he'd have let it go out the first night it rained. I thought: I'll keep it till I can't.' Then, very low: 'And then I couldn't. And eleven men.'".
   }
   Relation keptNight(group).
-  Action keep_night(actor: group, site: place) "Sit the night watch in the lamp-room with Loveday Kitto" {
+  Action keep_night "Sit the night watch in the lamp-room with Loveday Kitto" at lamp_room {
     Description "Trimming the wicks every two hours, and talking, or not.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_room) and at(loveday, lamp_room)
+    Requires at(loveday, lamp_room)
       and (hour(clock) >= 21 or hour(clock) < 2) and not keptNight(actor).
     Time 36.
     On success { Assert keptNight(actor). Assert knows(actor, leading_mark). Assert knows(actor, pilot_son). }

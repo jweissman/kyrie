@@ -17,27 +17,27 @@ Module larum "The Quiet in the Sky" {
   Item banner_one "a frozen banner" is banner_find at limbo.
   Item bronze_one "a bronze blade from the bottom of the Clear" is bronze_find at limbo.
   Relation pickedSouth(group). Relation pickedFord(group). Relation pickedEast(group).
-  Action pick_south(actor: group, site: place) "Pick over the southern Field for heaven-iron" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, field_south) and not pickedSouth(actor) and at(crossbow_one, limbo).
+  Action pick_south "Pick over the southern Field for heaven-iron" at field_south {
+    Requires not pickedSouth(actor) and at(crossbow_one, limbo).
     Time 3.
     On success { Assert pickedSouth(actor). Give crossbow_one to actor. }
     Result "You go along the ripples of snow kicking at things, and most of it is junk, rust and splinters, but under a drift there is a crossbow with a running fox carved on the stock and a row of notches, and you dig it out with numb fingers.".
   }
-  Action pick_ford(actor: group, site: place) "Pick over the banks of the ford for heaven-iron" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lathe_ford) and not pickedFord(actor) and at(mail_one, limbo).
+  Action pick_ford "Pick over the banks of the ford for heaven-iron" at lathe_ford {
+    Requires not pickedFord(actor) and at(mail_one, limbo).
     Time 3.
     On success { Assert pickedFord(actor). Give mail_one to actor. }
     Result "The banks of the ford are thick with the last day's iron, frozen in. You lever out a shirt of mail rusted into one stiff sheet, and stand holding it, and realise the last man who wore it took it off at the Hour and walked away.".
   }
-  Action pick_east(actor: group, site: place) "Pick along the marked line under the Morrow height" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, east_slope) and not pickedEast(actor) and at(banner_one, limbo).
+  Action pick_east "Pick along the marked line under the Morrow height" at east_slope {
+    Requires not pickedEast(actor) and at(banner_one, limbo).
     Time 3.
     On success { Assert pickedEast(actor). Give banner_one to actor. }
     Result "By one of the rag-hung spears you find a banner trodden into the snow, and pull it out stiff as a board: a black bird on what was once gold.".
   }
-  Action cut_clear(actor: group, site: place) "Cut down through the Clear to the bronze" {
+  Action cut_clear "Cut down through the Clear to the bronze" at the_clear {
     Description "A long day's work with whatever you have, down through the clear ice to the nearest green.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_clear) and at(bronze_one, limbo) and not cutToday(actor).
+    Requires at(bronze_one, limbo) and not cutToday(actor).
     Time 12.
     Resolve check(actor, digging, dc_hard).
     On success { Give bronze_one to actor. }
@@ -58,8 +58,8 @@ Module larum "The Quiet in the Sky" {
   Observe cairn_scene at high_cairn when true "On the highest Tooth a cairn cut all over with names, and past it, impossibly far down, as through glass, the living world. There is nothing else up here but the wind. Past the cairn, past the edge of the Field and the edge of Ysgard, impossibly far down and far off, as if through a thickness of glass, there is a green country with rivers in it, small and clear as a map: Imbar, the living world, with its roads and its smoke. The dead who come up here, Cleeve says, come to look at it. The cairn's stones are cut all over with names, hundreds of them, and some with a word or two after: a town, a woman's name, a child's.".
   Observe cairn_fresh at high_cairn as feature when not knows(party, halvard_cut) "On a stone near the top, newer than the rest, two letters, H. E., and after them a word cut deep and gone over more than once.".
   Discovery halvard_cut "On the cairn on the highest Tooth, where the dead come to look down at the living world, Halvard Eld cut his letters, H. E., and after them a word, deep, gone over more than once: WENDMERE.".
-  Action read_cairn(actor: group, site: place) "Read the newest name on the cairn" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, high_cairn) and not knows(actor, halvard_cut).
+  Action read_cairn "Read the newest name on the cairn" at high_cairn {
+    Requires not knows(actor, halvard_cut).
     Time 1 minute.
     On success { Assert knows(actor, halvard_cut). }
     Result "You brush the rime off with your sleeve. H. E., it says, and after it, cut deep with a knife and gone over again and again until the letters are worn into grooves: WENDMERE.".

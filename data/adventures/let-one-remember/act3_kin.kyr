@@ -143,9 +143,9 @@ Module corrow "The Road the Star Came Down" {
     Says "Bede takes the hammer off its hook and holds it a long time, the way you hold a sleeping child. 'She closed the last rivet with this,' he says. 'Two thousand six hundred years she held that Chain on a half-set rivet and her own grip.' He holds it out. 'It breaks a laid band in one blow, and it opens a rivet nothing else will open. Whatever you mean to break, be sure.'".
     On discuss { Assert lends(bede, hammer, actor). Assert at(hammer, bede_forge). }
   }
-  Action break_band(actor: group, site: place) "Break Wenna's band on the wall with Drevka's hammer" {
+  Action break_band "Break Wenna's band on the wall with Drevka's hammer" at seam {
     Description "It is the only record of where she went. Whatever reads it can follow her.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, seam) and carries(actor, hammer) and not bandBroken(corrow) and not bandRead(corrow).
+    Requires carries(actor, hammer) and not bandBroken(corrow) and not bandRead(corrow).
     Time 1.
     On success { Assert bandBroken(corrow). }
     Result "Three blows. The first rings like a bell, the whole chamber ringing; the second cracks the band from top to bottom; the third brings it down in pieces into the lake. Wherever Wenna Coyle went, nothing in Imbar can read it now but the horn.".

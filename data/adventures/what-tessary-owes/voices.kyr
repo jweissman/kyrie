@@ -74,9 +74,9 @@ Module tessary "What Tessary Owes" {
   // ── Quiet ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   // Supper at the Teazles', once, of an evening: eels, and the peg with the coat on it.
   Relation suppedWithTeazles(group).
-  Action sup_with_teazles(actor: group, site: place) "Stay for supper with the Teazles" {
+  Action sup_with_teazles "Stay for supper with the Teazles" at teazle_room {
     Speaker nan. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, teazle_room) and at(nan, teazle_room)
+    Requires at(nan, teazle_room)
       and hour(clock) >= 18 and hour(clock) < 22 and knows(actor, davy_went) and not suppedWithTeazles(actor).
     On success { Assert suppedWithTeazles(actor). Increase quantity(actor, rations) by 1. }
     Result "Nan does not ask you to stay; she puts a third bowl on the table and that is that. Eels, stewed with onions, and bread, and a jug of something brown. Wick talks the whole time, about the bell that rings under the basin on stormy nights (he has heard it; his nan has heard it; nobody believes either of them), about a coin he nearly found, about the clerk in grey, who he has decided is lonely. Nan says almost nothing. Once, without seeming to notice she is doing it, she reaches out and straightens the red coat on its peg. When you go she gives you the end of the loaf wrapped in a cloth, for tomorrow.".

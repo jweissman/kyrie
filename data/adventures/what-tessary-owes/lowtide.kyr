@@ -152,9 +152,9 @@ Module tessary "What Tessary Owes" {
   }
   Observe plum_crate near plum when at(plum, landing) and not plumLoose(ossel) "In a crate by the brazier a big white goose is hissing steadily at the ebb-runners, who are ignoring it. A ribbon round its neck says PLUM in gold thread.".
   Relation plumLoose(place). Measure distractedUntil(place).
-  Action release_plum(actor: group, site: place) "Knock the peg out of the goose's crate" {
+  Action release_plum "Knock the peg out of the goose's crate" at landing {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, landing) and at(plum, landing) and not plumLoose(ossel).
+    Requires at(plum, landing) and not plumLoose(ossel).
     On success { Assert plumLoose(ossel). Assert acceptsEscort(plum, actor). Assert unseen(actor, slake). Assert unseen(actor, runners).
       Assert tolerates(slake, actor). Assert tolerates(runners, actor). Retract assails(slake, actor). Retract assails(runners, actor).
       Set distractedUntil(ossel) to watch(clock) + 3. }
@@ -186,9 +186,9 @@ Module tessary "What Tessary Owes" {
 
   // ── The Hall of Oaths ─────────────────────────────────────────────────────────────────────────────────────────────
   Discovery compact_read "The inscription in the Hall of Oaths is the drowned city's compact with the keepers of the Balance: 'THE SEA SHALL NOT HAVE THIS CITY WHILE THE LEDGER KEEPS. WHO COMES TO THE LEDGER COMES TO BE WEIGHED.' The sea had the city all the same.".
-  Action read_compact(actor: group, site: place) "Puzzle out the Aenean inscription on the end wall" {
+  Action read_compact "Puzzle out the Aenean inscription on the end wall" at oath_court {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, oath_court) and not benighted(actor)
+    Requires not benighted(actor)
       and not knows(actor, compact_read) and not travelsWith(tally, actor).
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, compact_read). }
@@ -198,10 +198,10 @@ Module tessary "What Tessary Owes" {
   Observe tally_reads at oath_court when travelsWith(tally, party) and not knows(party, compact_read) and not benighted(party) "The Valuer stops in front of the end wall and reads it aloud, in a flat clear voice, as a clerk reads a clause. 'The sea shall not have this city while the ledger keeps. Who comes to the ledger comes to be weighed.' They are quiet a moment. 'That is the compact of the old city with the Balance. It is a famous text. I have never seen it.' Another pause. 'The sea had the city. I had not thought about that before.'" teaches compact_read.
   // The black wall: open to the Scruples, to the called, and to whoever says the words on it and means them.
   Relation weighedAt(group, place).
-  Action say_words(actor: group, site: place) "Put your hand on the black wall and say 'I come to the ledger to be weighed'" {
+  Action say_words "Put your hand on the black wall and say 'I come to the ledger to be weighed'" at oath_court {
     Grave "The words are written on a wall that hears them. Below, what you say is held to.".
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, oath_court) and knows(actor, compact_read)
+    Requires knows(actor, compact_read)
       and not weighedAt(actor, oath_court) and not barredBelow(actor).
     On success { Assert weighedAt(actor, oath_court). Assert registered(actor). }
     Result "The stone is warm under your hand, warm as a sleeping animal. You say the words, and for a moment you feel it: a weighing, as if you were standing in one pan of a scale with something enormous in the other, and the beam lifting, considering. Then the wall under your hand is not there.".

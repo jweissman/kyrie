@@ -7,8 +7,7 @@ Module sallowfield "Three Nights at Sallowfield" {
   Rule plan_owed when planned(party) and owedHeard(party) once { Decrease thrust(ford_stones) by 2 or to nothing. Decrease thrust(bridge) by 2 or to nothing. Decrease thrust(mill_yard) by 2 or to nothing.
     Decrease drillBonus(party) by 1 or to nothing. }
 
-  Action walk_on(actor: group, site: place) "Walk on south, and do not look back" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, south_road).
+  Action walk_on "Walk on south, and do not look back" at south_road {
     Time 0.
     On success { Assert walkedOn(party). }
     Result "You go. It is a road, and it goes on, and you go on it.".

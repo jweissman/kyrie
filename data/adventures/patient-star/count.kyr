@@ -8,8 +8,8 @@ Module season "The Patient Star" {
   Relation psFought(group). Relation psShowTried(group). Relation psSold(group). Relation psHoney(group).
   Relation psWendaShut(group). Relation psRunner(group).
 
-  Action ps_find_coin(actor: group, site: place) "Dig under the loose step in Old Quell" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, old_quell) and not psCoinFound(actor).
+  Action ps_find_coin "Dig under the loose step in Old Quell" at old_quell {
+    Requires not psCoinFound(actor).
     Time 20 minutes.
     Resolve check(actor, digging, dc_fair).
     On success { Assert psCoinFound(actor). Give count_coin to actor. }
@@ -45,8 +45,8 @@ Module season "The Patient Star" {
     Assert psFought(party). Assert assails(ps_cutters, party).
   }
 
-  Action ps_show_pike(actor: group, site: place) "Show Pike that every slip in Orrage's sheaf is in one hand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, weighing) and at(ps_factor, weighing) and at(pike, weighing) and not psShowTried(actor) and not psCrowded(actor).
+  Action ps_show_pike "Show Pike that every slip in Orrage's sheaf is in one hand" at weighing {
+    Requires at(ps_factor, weighing) and at(pike, weighing) and not psShowTried(actor) and not psCrowded(actor).
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert psShowTried(actor). Assert psExposed(actor). Assert psFactorGone(actor). Retract at(ps_factor, weighing). Retract at(ps_cutters, weighing). }
@@ -54,8 +54,8 @@ Module season "The Patient Star" {
     Result "You lay three slips side by side on the weighing table: the same loop on every d, the same hook on every g. Pike looks for a long time. Then he tips the drum out on the ground and begins, slowly, to sort it, and Orrage sighs and goes to find his horse.".
     Otherwise "'Clerks write alike,' says Pike. 'It is what we pay them for.' Orrage smiles and writes another slip.".
   }
-  Action ps_fight(actor: group, site: place) "Take Orrage's sheaf off him in the weighing yard" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, weighing) and at(ps_factor, weighing) and not psFought(actor) and not befell(company_sworn_ash).
+  Action ps_fight "Take Orrage's sheaf off him in the weighing yard" at weighing {
+    Requires at(ps_factor, weighing) and not psFought(actor) and not befell(company_sworn_ash).
     Time 1 minute.
     On success { Assert psFought(actor). Assert assails(ps_cutters, actor). Assert assails(ps_factor, actor). }
     Result "Orrage holds the sheaf above his head like a man keeping a letter from a dog. His cutters close round him with their long saws.".

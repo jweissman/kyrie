@@ -132,9 +132,9 @@ Module silent_lord "The silent lord" {
   }
 
   // ---- The feast. The whole household is in the hall, and so is the herald.
-  Action stand_and_tell(actor: group, site: place) "Rise at the high table and tell the hall the lord is dead" {
+  Action stand_and_tell "Rise at the high table and tell the hall the lord is dead" at hall {
     Grave "Said before the hall, it cannot be taken back.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall) and now(p_feast) and knows(actor, lord_dead) and not proclaimed(house) and hour(clock) >= 21.
+    Requires now(p_feast) and knows(actor, lord_dead) and not proclaimed(house) and hour(clock) >= 21.
     Time 2 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert proclaimed(house). }
@@ -142,16 +142,16 @@ Module silent_lord "The silent lord" {
     Result "The hall goes quiet in rings, as water does. You say it once and plainly. Nobody moves. Then the chaplain stands, and the castellan stands, and the room breathes out.".
     Otherwise "'A stranger,' says someone, loudly, and the hall takes it up. 'A stranger at the lord's table, calling him dead.' The doorward is already coming round the dais.".
   }
-  Action present_writ(actor: group, site: place) "Lay the king's own writ before the hall, beside the herald's" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall) and now(p_feast) and (holding(actor, true_writ_kind) or holding(actor, spring_kind))
+  Action present_writ "Lay the king's own writ before the hall, beside the herald's" at hall {
+    Requires now(p_feast) and (holding(actor, true_writ_kind) or holding(actor, spring_kind))
       and knows(actor, herald_false) and not unmasked(house) and hour(clock) >= 21.
     Time 2 minutes.
     On success { Assert unmasked(house). Assert herald_goes(house). }
     Result "The two seals lie side by side on the board in the torchlight, a crown and a crown between two ears of wheat, and the castellan leans over them and puts one finger on the plain one. 'This was struck before the coronation,' she says. 'Where did you have it from, sir?' The herald, who has been smiling, goes on smiling a moment longer than it can be done.".
   }
-  Action name_forgery(actor: group, site: place) "Name the herald's seal a forgery before the hall, with nothing to lay beside it" {
+  Action name_forgery "Name the herald's seal a forgery before the hall, with nothing to lay beside it" at hall {
     Grave "A man named a liar before a hall can only answer with the sword.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall) and now(p_feast) and knows(actor, herald_false) and not holding(actor, true_writ_kind) and not holding(actor, spring_kind)
+    Requires now(p_feast) and knows(actor, herald_false) and not holding(actor, true_writ_kind) and not holding(actor, spring_kind)
       and not unmasked(house) and hour(clock) >= 21.
     Time 2 minutes.
     Resolve check(actor, persuasion, dc_hard).

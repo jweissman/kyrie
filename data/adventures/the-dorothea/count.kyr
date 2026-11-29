@@ -34,8 +34,8 @@ Module dorothea "The Dorothea" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The sergeant marks the slate and lets the deckhands go.".
   }
-  Action dor_local_way(actor: group, site: place) "Lay Bascom’s netting across the booked gangway" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road_end) and at(dor_counting_party, road_end) and at(dor_counting_leader, road_end)
+  Action dor_local_way "Lay Bascom’s netting across the booked gangway" at road_end {
+    Requires at(dor_counting_party, road_end) and at(dor_counting_leader, road_end)
       and not dorDangerSettled(actor) and booked(actor) and holding(actor, dorothea_netting).
     Time 5 minutes.
     On success { Assert dorDangerSettled(actor). Retract at(dor_counting_party, road_end). Retract at(dor_counting_leader, road_end). }

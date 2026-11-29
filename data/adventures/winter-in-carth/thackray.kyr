@@ -45,8 +45,8 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert knows(actor, thackray_vigil). }
   }
   // Annis Scaife to his face, at her own gate.
-  Action fetch_annis(actor: group, site: place) "Fetch Annis Scaife out to the man at the gate" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, carth_yard) and onFell(thackray) and at(annis, house_place)
+  Action fetch_annis "Fetch Annis Scaife out to the man at the gate" at carth_yard {
+    Requires onFell(thackray) and at(annis, house_place)
       and (knows(actor, billet_coin) or knows(actor, thackray_vigil)) and not annisSaid(thackray).
     Time 2.
     On success { Assert annisSaid(thackray). Increase thackrayMoved(thackray) by 1. Assert knows(actor, thackray_vigil). Assert knows(actor, ellen_wray). }

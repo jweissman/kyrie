@@ -107,10 +107,10 @@ Module tessary "What Tessary Owes" {
   Rule durrance_wakes_again when durranceWoke(ossel) and heldNow(durrance) and at(party, ranks) and asleep(durrance) { Retract asleep(durrance). }
 
   // The deeds of the called, put into their hands before the Settlement: the city's promise, kept to every soldier.
-  Action deliver_deeds(actor: group, site: place) "Go down the files putting a sealed deed into every hand" {
+  Action deliver_deeds "Go down the files putting a sealed deed into every hand" at ranks {
     Description "A hundred and sixty-odd deeds, name by name. It will take a while.".
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ranks) and carries(actor, held_deeds)
+    Requires carries(actor, held_deeds)
       and not deedsDelivered(ossel) and not matured(ossel).
     On success { Assert deedsDelivered(ossel). }
     Result "You go down the files with the casket open, reading the names off the deeds, finding the faces. Pargeter. Haskett. Moll Bryer. The Lucey twins, side by side. Teazle, D. Every hand takes the paper as you put it there, the way a sleeping hand will close on whatever is put in it, and holds it. When you come to the end of the last file the casket is empty, and all down the Ranks, very faintly, there is a sound like a great many people breathing out.".

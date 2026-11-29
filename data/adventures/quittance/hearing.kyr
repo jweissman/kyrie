@@ -28,14 +28,14 @@ Module quittance "Quittance" {
   Rule hearing_over_unseen when watch(clock) >= 1230 and not hearingOver(city) { Assert hearingOver(city). Assert decided(h_motion). }
 
   // ── The Tables ──────────────────────────────────────────────────────────────────────────────────────────
-  Action stand_with_pettifer(actor: group, site: place) "Stand beside Cornelia Pettifer while she says the numbers" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_five) and matterOpen(h_tables) and travelsWith(pettifer, actor) and arc(pettifer) >= 1 and not pettiferSpoke(city).
+  Action stand_with_pettifer "Stand beside Cornelia Pettifer while she says the numbers" at hall_five {
+    Requires matterOpen(h_tables) and travelsWith(pettifer, actor) and arc(pettifer) >= 1 and not pettiferSpoke(city).
     Time 20 minutes.
     On success { Assert pettiferSpoke(city). Increase argued(city) by 2. Assert decided(h_tables). }
     Result "She has the page in both hands and it is shaking, and then she looks at the Phoenix's empty chair and, perhaps because it is empty, begins. 'Ninety-four years,' says Cornelia Pettifer. 'Four hundred and two fires in the marked wards in the last twelve. Eleven in the Bare Wards. The Wards are tinder and they burn eleven.' Her voice rises, and steadies, because it is only a number. She says them all. When she has said them she stops, and finds she is still standing, and that you are beside her, and that nobody has interrupted. 'That is all,' she says. 'Thank you.' The Chairman of the Providence begins, with great enthusiasm, to applaud, and is stopped.".
   }
-  Action read_the_curves(actor: group, site: place) "Read the two curves from the Tables yourself, as well as you can" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_five) and matterOpen(h_tables) and knows(actor, d_tables_paradox) and not tablesRead(city) and not pettiferSpoke(city).
+  Action read_the_curves "Read the two curves from the Tables yourself, as well as you can" at hall_five {
+    Requires matterOpen(h_tables) and knows(actor, d_tables_paradox) and not tablesRead(city) and not pettiferSpoke(city).
     Time 20 minutes.
     Resolve check(actor, lore, dc_hard).
     On success { Assert tablesRead(city). Increase argued(city) by 1. Assert decided(h_tables). }
@@ -47,8 +47,8 @@ Module quittance "Quittance" {
   // ── The Ordinance ───────────────────────────────────────────────────────────────────────────────────────
   Observe gaunt_speaks at hall_five when matterOpen(h_ordinance) and arc(gaunt) == 0 "Lord Gaunt-Halloran is on his feet, and so is his chandelier. 'The future is a gas,' he is saying, 'and a gas does not go out.' He pauses for the cheering, which does not come.".
   Observe gaunt_speaks_bought at hall_five when matterOpen(h_ordinance) and arc(gaunt) >= 1 "Lord Gaunt-Halloran is on his feet, and in a quite different voice than he began with. 'The Company,' he is saying, 'has always been sensible of the public interest, and it may be that the public interest is, on the night in question, a warm one.' He looks, over the top of the paper, at you.".
-  Action flatter_gaunt(actor: group, site: place) "Rise from the floor and propose that the Gas Company light the first hearth on Policy Row, in the Company's name" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_five) and matterOpen(h_ordinance) and not gauntSwayed(city) and arc(gaunt) < 2.
+  Action flatter_gaunt "Rise from the floor and propose that the Gas Company light the first hearth on Policy Row, in the Company's name" at hall_five {
+    Requires matterOpen(h_ordinance) and not gauntSwayed(city) and arc(gaunt) < 2.
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert gauntSwayed(city). Increase arc(gaunt) by 1. Assert decided(h_ordinance). }
@@ -56,8 +56,8 @@ Module quittance "Quittance" {
     Result "Lord Gaunt-Halloran stops mid-sentence. 'The first hearth,' he says. 'In the Company's name.' His eye goes distant. 'On Policy Row.' He has the look of a man being measured for a statue. 'I confess,' he says, 'that I had not thought the Ordinance admitted of ceremony.' He sits, with a look of enormous private satisfaction.".
     Otherwise "'The Company,' says Lord Gaunt-Halloran, 'takes the suggestion as a kindness, and declines it as a precedent.' He sits down. He has a look of someone who has been right on principle and wrong on the facts.".
   }
-  Action leave_ordinance(actor: group, site: place) "Let the Ordinance pass without a word from you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_five) and matterOpen(h_ordinance).
+  Action leave_ordinance "Let the Ordinance pass without a word from you" at hall_five {
+    Requires matterOpen(h_ordinance).
     Time 1.
     On success { Assert decided(h_ordinance). }
     Result "You let him finish. It does not take long, in the end; the chandelier has the best of it.".
@@ -73,20 +73,20 @@ Module quittance "Quittance" {
   Rule prewitt_denies when matterOpen(h_losses) and not prewittTurned(party) and not confessed(city) and not bellRung(city)
     says "'There is no such list,' says Sedley Prewitt, evenly. 'There is a prudent reserve against a catastrophe, of which the Five have been aware for six years and which I have audited myself.' And a mile away, under the Arch, the Honest Bell tolls once. Every head in the Hall turns toward the windows. The small bald gentleman of the Residuary writes something down. 'The Chairman asks,' he says mildly, 'whether the Bell may be entered as testimony.' 'The Bell,' says the Chairman of the Sovereign, waking, 'is not to be reasoned with.' 'No,' says the Residuary. 'But it is, I think, to be noted.'" {
     Assert bellRung(city). Increase argued(city) by 1. }
-  Action lay_the_book(actor: group, site: place) "Lay Skelter's rent-book before the Five" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_five) and matterOpen(h_losses) and holding(actor, skelter_book) and not bookLaid(city).
+  Action lay_the_book "Lay Skelter's rent-book before the Five" at hall_five {
+    Requires matterOpen(h_losses) and holding(actor, skelter_book) and not bookLaid(city).
     Time 10 minutes.
     On success { Assert bookLaid(city). Increase argued(city) by 2. }
     Result "You put the oilcloth book on the dais. The small bald gentleman of the Residuary turns it round, finds the margin, turns two pages, and puts on a second pair of spectacles. 'It is a fine thing,' he murmurs, 'a second column.' The Chairman of the Lamprey reads over his shoulder and is seen to go the colour of a boiled fish.".
   }
-  Action call_witnesses(actor: group, site: place) "Call everyone who will say what they saw" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_five) and matterOpen(h_losses) and witnessCount(city) >= 1 and not witnessesCalled(city).
+  Action call_witnesses "Call everyone who will say what they saw" at hall_five {
+    Requires matterOpen(h_losses) and witnessCount(city) >= 1 and not witnessesCalled(city).
     Time 30 minutes.
     On success { Assert witnessesCalled(city). Increase argued(city) by witnessCount(city). Assert decided(h_losses). }
     Result "They come in by ones and twos and are asked to stand at a rail, and they do. A clerk who has been taking things down for twenty years puts down his pen in the middle of a word; a woman says the name of a street; a child says nothing at all, with great force. By the time the last has sat down, the Hall has the look of a room in which a number has been said aloud and cannot be unsaid.".
   }
-  Action rest_the_case(actor: group, site: place) "Rest your case" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_five) and matterOpen(h_losses).
+  Action rest_the_case "Rest your case" at hall_five {
+    Requires matterOpen(h_losses).
     Time 1.
     On success { Assert decided(h_losses). }
     Result "'That is the case,' you say. The Chairman of the Residuary nods and writes it down.".

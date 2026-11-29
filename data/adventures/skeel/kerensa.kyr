@@ -22,9 +22,9 @@ Module skeel "Fair Weather" {
     On discuss { Increase kerensaTrust(kerensa) by 1. Assert knows(actor, pilot_son). }
   }
   Relation helpedGig(group).
-  Action help_gig(actor: group, site: place) "Help Kerensa Brask turn the gig and pay her seams" {
+  Action help_gig "Help Kerensa Brask turn the gig and pay her seams" at quay {
     Description "Hot pitch, a mallet, and a long hull to roll over on the slip without cracking her.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, quay) and at(kerensa, quay) and daylight() and not helpedGig(actor).
+    Requires at(kerensa, quay) and daylight() and not helpedGig(actor).
     Time 12.
     Resolve check(actor, mending, dc_fair).
     On success { Assert helpedGig(actor). Increase kerensaTrust(kerensa) by 1. }

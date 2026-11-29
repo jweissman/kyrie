@@ -9,9 +9,9 @@ Module larum "The Quiet in the Sky" {
   Observe white_sound at the_white as sound when skyLoud() "Somewhere above you in the white, iron on iron, a long way off and all around.".
 
   Discovery white_known "The way through the White is a line of old cairns, each with a ram's skull on top and each out of sight of the last: keep the last at your back and walk until the next comes out of the white.".
-  Action find_cairns(actor: group, site: place) "Search the White for the line of cairns" {
+  Action find_cairns "Search the White for the line of cairns" at the_white {
     Description "Alone in the white, by the feel of the ground and the set of the snow.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_white) and not knows(actor, white_known) and not lostInWhite(actor).
+    Requires not knows(actor, white_known) and not lostInWhite(actor).
     Time 3.
     Resolve check(actor, wayfinding, dc_hard).
     On success { Assert knows(actor, white_known). }

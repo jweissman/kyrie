@@ -49,8 +49,8 @@ Module skeel "Fair Weather" {
   Rule third_ebb_late when dayN(reach) >= 4 and not drownedIn(reach) { Assert drownedIn(reach). }
   Observe drowned_scene at slip when drownedIn(reach) and not acreFilled(reach) "Along the wrack line at the foot of the Slip, among the weed and the driftwood, the sea has laid out the Constancy's people: eleven men, side by side, almost in a row, as if somebody had arranged them. Lanterns stand on the sand by them, and Skeel stands round them in the dark, men with their hats off, women with their shawls over their heads, quiet. Parson Hosken is going from one to the next.".
   Relation matthewFound(group). Relation matthewHome(group). Relation crewNamed(place).
-  Action find_matthew(actor: group, site: place) "Look among the drowned for Matthew Ferrar" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, slip) and drownedIn(reach) and not matthewFound(actor)
+  Action find_matthew "Look among the drowned for Matthew Ferrar" at slip {
+    Requires drownedIn(reach) and not matthewFound(actor)
       and (knows(actor, matthew_named) or knows(actor, matthew_known)).
     Time 2.
     On success { Assert matthewFound(actor). }

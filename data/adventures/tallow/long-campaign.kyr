@@ -55,8 +55,8 @@ Module tallow "Tallow Deep" {
   }
   Item lc_entrances_drawing "a drawing of the entrances" is map at green hidden until lc_drawing_ready.
   Initially Set quantity(lc_buyer, gold) to 4.
-  Action lc_sell(actor: group, site: place) "Sell the buyer a drawing of the entrances" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and at(lc_buyer, site)
+  Action lc_sell "Sell the buyer a drawing of the entrances" at green {
+    Requires at(lc_buyer, site)
       and able(lc_buyer) and quantity(lc_buyer, gold) >= 4
       and knows(actor, lc_drawing_risk) and not lcStarted(actor).
     Time 10 minutes.
@@ -68,8 +68,8 @@ Module tallow "Tallow Deep" {
     }
     Result "He pays four coin and folds the drawing into his case. He does not say who will read it. Merren asked you to tell her what you decided.".
   }
-  Action lc_keep(actor: group, site: place) "Keep the drawing and send the buyer away" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and at(lc_buyer, site)
+  Action lc_keep "Keep the drawing and send the buyer away" at green {
+    Requires at(lc_buyer, site)
       and able(lc_buyer)
       and knows(actor, lc_drawing_risk) and not lcStarted(actor).
     Time 10 minutes.
@@ -83,9 +83,8 @@ Module tallow "Tallow Deep" {
     On success { Assert lcCrewSummoned(actor). Set lcCrewStart(actor) to watch(clock). }
     Result "Merren listens, then writes to the road crew. 'We had better see about food before they get here.'".
   }
-  Action lc_keep_without_buyer(actor: group, site: place) "Keep the drawing and ask Merren to send for the crew" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, taproom)
-      and (not at(lc_buyer, green) or not able(lc_buyer)) and at(lc_quartermaster, site) and able(lc_quartermaster)
+  Action lc_keep_without_buyer "Keep the drawing and ask Merren to send for the crew" at taproom {
+    Requires (not at(lc_buyer, green) or not able(lc_buyer)) and at(lc_quartermaster, site) and able(lc_quartermaster)
       and knows(actor, lc_drawing_risk) and not lcStarted(actor).
     Time 10 minutes.
     On success { Assert lcStarted(actor). Assert lcCrewSummoned(actor). Assert lcKept(actor). Set lcStart(actor) to watch(clock). Set lcCrewStart(actor) to watch(clock). Set lcRaidAt(actor) to watch(clock) + 120. Assert knows(actor, lc_drawing_ready). Give lc_entrances_drawing to actor. }
@@ -103,9 +102,8 @@ Module tallow "Tallow Deep" {
   Observe lc_buyer_meeting at west_end when lcBuyerWaiting(party) and at(lc_buyer, west_end) and able(lc_buyer)
     and at(lc_map_courier, west_end) and able(lc_map_courier) and carries(lc_buyer, lc_entrances_drawing)
     "The buyer has his leather case closed. A courier with a blue cord waits beside him.".
-  Action lc_rebuy_drawing(actor: group, site: place) "Buy back the drawing for five coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end)
-      and at(lc_buyer, site) and able(lc_buyer) and lcBuyerWaiting(actor)
+  Action lc_rebuy_drawing "Buy back the drawing for five coin" at west_end {
+    Requires at(lc_buyer, site) and able(lc_buyer) and lcBuyerWaiting(actor)
       and carries(lc_buyer, lc_entrances_drawing) and not lcDrawingRecovered(actor) and quantity(actor, gold) >= 5.
     Time 10 minutes.
     On success {
@@ -116,23 +114,20 @@ Module tallow "Tallow Deep" {
   }
   Observe lc_willow_at_road at west_end when true
     "An old willow leans over the road. Its roots have lifted one corner of the milestone.".
-  Action lc_listen_willow(actor: group, site: place) "Listen to the willow by the milestone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end)
-      and not knows(actor, lc_willow_known).
+  Action lc_listen_willow "Listen to the willow by the milestone" at west_end {
+    Requires not knows(actor, lc_willow_known).
     Time 10 minutes.
     On success { Assert knows(actor, lc_willow_known). }
     Result "You put a hand on the bark. After a while the leaves stir, though there is no wind. 'People stop here to count things,' the willow says. 'I listen.'".
   }
-  Action lc_ask_willow(actor: group, site: place) "Ask the willow who took the drawing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end)
-      and knows(actor, lc_willow_known) and lcWillowWitness(actor) and not knows(actor, lc_willow_drawing).
+  Action lc_ask_willow "Ask the willow who took the drawing" at west_end {
+    Requires knows(actor, lc_willow_known) and lcWillowWitness(actor) and not knows(actor, lc_willow_drawing).
     Time 10 minutes.
     On success { Assert knows(actor, lc_willow_drawing). }
     Result "'The one with the blue cord took the folded paper,' the willow says. 'She set out toward the lane. The other went away.'".
   }
-  Action lc_rebuy_courier_drawing(actor: group, site: place) "Buy the drawing back from the courier for five coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lane)
-      and at(lc_map_courier, site) and able(lc_map_courier) and lcMapLane(actor)
+  Action lc_rebuy_courier_drawing "Buy the drawing back from the courier for five coin" at lane {
+    Requires at(lc_map_courier, site) and able(lc_map_courier) and lcMapLane(actor)
       and carries(lc_map_courier, lc_entrances_drawing) and not lcDrawingRecovered(actor)
       and not lcMapDelivered(actor) and watch(clock) + 1 < lcMapDue(actor) and quantity(actor, gold) >= 5.
     Time 10 minutes.
@@ -258,8 +253,8 @@ Module tallow "Tallow Deep" {
   }
   Observe lc_rival_after at garden when lcRivalHelp(party) "Linnet has put the best of the nails aside in a neat row. There are fewer than before.".
   Observe lc_rival_alone at garden when lcRivalRefused(party) and at(lc_rival, garden) and able(lc_rival) "Linnet is still sorting the nails, with her back to the river.".
-  Action lc_prepare(actor: group, site: place) "Block the river path with loose stones" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bank) and lcStarted(actor)
+  Action lc_prepare "Block the river path with loose stones" at bank {
+    Requires lcStarted(actor)
       and not lcPrepared(actor) and not lcBankBlocking(actor) and not lcRaidArrived(actor)
       and watch(clock) + 6 < lcRaidAt(actor).
     Time 1 hour.
@@ -276,9 +271,8 @@ Module tallow "Tallow Deep" {
     Retract lcBankBlocking(party).
   }
   Hazard lc_bank_rockfall "The bank's falling stones" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
-  Action lc_rig_bank(actor: group, site: place) "Rig a basket of stones above the river path" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bank)
-      and lcStarted(actor) and not lcRaidArrived(actor) and watch(clock) + 6 < lcRaidAt(actor)
+  Action lc_rig_bank "Rig a basket of stones above the river path" at bank {
+    Requires lcStarted(actor) and not lcRaidArrived(actor) and watch(clock) + 6 < lcRaidAt(actor)
       and holding(actor, rope) and not lcBankRigging(actor) and not lcBankTrapReady(actor)
       and not lcBankTrapSpent(actor) and (not at(lc_raiders, bank) or not able(lc_raiders)).
     Time 1 hour.
@@ -299,9 +293,8 @@ Module tallow "Tallow Deep" {
     "A rope runs from the bank to a basket of stones above the narrow path.".
   Observe lc_bank_trap_interrupted at bank when lcBankRigInterrupted(party) and not lcBankTrapReady(party)
     "The unfinished rope and basket lie beside the path.".
-  Action lc_drop_bank_stones(actor: group, site: place) "Drop the stones on the raiders" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bank)
-      and lcBankTrapReady(actor) and not lcBankTrapSpent(actor)
+  Action lc_drop_bank_stones "Drop the stones on the raiders" at bank {
+    Requires lcBankTrapReady(actor) and not lcBankTrapSpent(actor)
       and at(lc_raiders, site) and able(lc_raiders) and not lcAccepted(actor).
     Time 0.
     On success {

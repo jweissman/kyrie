@@ -94,17 +94,17 @@ Module hhg "The House That Grows" {
   Relation gateForced(group). Relation gateAnswered(group). Relation gateStared(group).
   Rule gate_forced_known when state(gate_leaf, open) and not gateAnswered(party) and not gateStared(party) { Assert gateForced(party). }
   // The honest way: knock the eleven, and wait, and the twelfth comes from inside, because someone outside has answered.
-  Action knock_count(actor: group, site: place) "Knock the eleven at the gate, and wait the length of the twelfth" {
+  Action knock_count "Knock the eleven at the gate, and wait the length of the twelfth" at slope {
     Description "Eleven knocks and the wait. The gate is asked, not forced.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, slope) and state(gate_leaf, barred) and knows(actor, eleven_strokes).
+    Requires state(gate_leaf, barred) and knows(actor, eleven_strokes).
     Time 3.
     On success { Assert state(gate_leaf, open). Assert gateAnswered(party). }
     Result "You knock eleven, in her time, and wait in the gap. In the gap, from the other side of the glass, a twelfth knock comes: small, and a little late, and the glass sighs as the brass bar lifts itself clear. 'Oh,' says a voice behind the gate, in the voice of a girl who has been fourteen for two and a half thousand years. 'You waited.'".
   }
   // The monk's way (and the stare-trained's): look at the gate until it blinks. It is the one door that opens in front of its watcher.
-  Action stare_gate(actor: group, site: place, m: member) "Stare at the gate with {m} until the brass bar lets go" {
+  Action stare_gate(actor: group, site: place, m: member) "Stare at the gate with {m} until the brass bar lets go" at slope {
     Description "A Watch-trained eye can outhold a girl who has had longer than the Watch to practise. It takes an hour, and nobody must look away.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, slope) and state(gate_leaf, barred) and stareTrained(actor)
+    Requires state(gate_leaf, barred) and stareTrained(actor)
       and memberOf(m, actor) and hasCalling(m, calling_monk) and awake(m) and companyLooks(actor, site).
     Time 6. Interrupted when not companyLooks(actor, site).
     On success { Assert state(gate_leaf, open). Assert gateStared(party). }
@@ -152,24 +152,24 @@ Module hhg "The House That Grows" {
   // ---- The choice at the front door: three answers, each of which costs something ----
   Relation tobuChair(group).
   // 1. Open the door, with her, and take her out into the Strewnfield. The house, finished, stops growing; Kezu sleeps.
-  Action let_neme_out(actor: group, site: place) "Take Neme's hand, open the front door, and walk out by it with her" {
+  Action let_neme_out "Take Neme's hand, open the front door, and walk out by it with her" at front_hall {
     Description "No one has ever come into the house by its front door. This is the first to go out of it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, front_hall) and at(neme, front_hall) and state(gate_leaf, open) and nemeTrusts(party) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
+    Requires at(neme, front_hall) and state(gate_leaf, open) and nemeTrusts(party) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
     Time 2.
     On success { Assert nemeFree(party). Retract doorIn(kezu_bed). Retract sleepwalking(kezu). Assert at(neme, the_sill). Assert state(sill_wind, slack). Assert at(party, the_sill). }
     Result "The door opens outward, which it has never done. The wind comes in smelling of pond and barley, and Neme steps onto the sill in her torn coat with her chin up, and holds your hand a great deal harder than you expected. Below you, a very long way, a ring of houses faces a pond, and in every one a watcher in a loft turns, one after another, to look up. Behind you the house breathes out, and for the first time in its life stops growing.".
   }
   // 2. Ask Tobu to sit the chair for good, and leave the girl her house: the watcher's price.
-  Action tobu_takes_chair(actor: group, site: place) "Ask Tobu to go up and take the child's chair for good, and tell Neme she may go" {
+  Action tobu_takes_chair "Ask Tobu to go up and take the child's chair for good, and tell Neme she may go" at front_hall {
     Description "A watched house does not grow. A watcher in the chair is a watcher for good.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, front_hall) and at(neme, front_hall) and state(gate_leaf, open) and nemeTrusts(party) and following(tobu, actor) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
+    Requires at(neme, front_hall) and state(gate_leaf, open) and nemeTrusts(party) and following(tobu, actor) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
     Time 3.
     On success { Assert nemeSits(party). Assert tobuChair(party). Assert watcher(tobu). Retract following(tobu, actor). Assert at(tobu, long_hall). Assert sitting(tobu). Retract doorIn(kezu_bed). Retract sleepwalking(kezu). Assert at(neme, the_sill). Assert at(party, the_sill). }
     Result "Tobu hears out the whole of it with his hands in his coat, and says, 'Eleven coat-hooks. I counted them a hundred times.' He goes up the Slope without looking back, and in a little while the knocking stops, and the front door swings out on a morning it has never seen, and Neme goes down the stone steps with her hand in yours. Somewhere up in the Long Hall, in a chair the right size for someone small, a young man from Cobble Ring has begun to count doors.".
   }
   // 3. Shut the gate on her and go: the house stays as it was, and goes on.
-  Action leave_the_gate(actor: group, site: place) "Shut the gate again, and leave Neme to her knocking" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, front_hall) and at(neme, front_hall) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
+  Action leave_the_gate "Shut the gate again, and leave Neme to her knocking" at front_hall {
+    Requires at(neme, front_hall) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
     Time 1.
     On success { Assert nemeLeft(party). Assert state(gate_leaf, barred). Assert at(party, slope). }
     Result "You tell her you will come back. She says, quite kindly, 'They all say that,' and turns round to face her door. The gate closes behind you on its own, and the brass bar drops, and after a little while, from behind it, the knocking begins again: eleven, and the wait.".
@@ -195,14 +195,14 @@ Module hhg "The House That Grows" {
   Initially Set tribute(riggers) to 4.
   Rule riggers_come when knotBroken(rigging_foot) and at(party, rigging_foot) and at(riggers, nowhere) and not riggersSettled(party) { Retract at(riggers, nowhere). Assert at(riggers, rigging_foot). }
   Relation riggersSettled(group).
-  Action show_token(actor: group, site: place) "Show the riggers Sabe Orrel's knot, and say that Sabe sent you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rigging_foot) and at(riggers, rigging_foot) and holding(actor, hhg_netters_token) and not riggersSettled(party).
+  Action show_token "Show the riggers Sabe Orrel's knot, and say that Sabe sent you" at rigging_foot {
+    Requires at(riggers, rigging_foot) and holding(actor, hhg_netters_token) and not riggersSettled(party).
     Time 1 minutes.
     On success { Assert riggersSettled(party). Assert tolerates(riggers, actor). Assert at(riggers, nowhere). }
     Result "The one in front takes the tarred loop, turns it in the light, and swears, at length and without repeating herself. 'That's Sabe's,' she says. 'That's Sabe's own keeper's.' She gives it back as if it were hot. 'Isele will have a word anyway. It will be a different one.' They go back along the net with their pins hanging, and one of them looks over his shoulder at you the whole way.".
   }
-  Action pay_knot_fee(actor: group, site: place) "Pay the riggers four coin for the knot, to the Knot House's purse" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rigging_foot) and at(riggers, rigging_foot) and quantity(actor, gold) >= 4 and not riggersSettled(party).
+  Action pay_knot_fee "Pay the riggers four coin for the knot, to the Knot House's purse" at rigging_foot {
+    Requires at(riggers, rigging_foot) and quantity(actor, gold) >= 4 and not riggersSettled(party).
     Time 1 minutes.
     On success { Decrease quantity(actor, gold) by 4. Increase quantity(riggers, gold) by 4. Assert riggersSettled(party). Assert tolerates(riggers, actor). Assert at(riggers, nowhere). }
     Result "The tall rigger counts the coin twice, bites one, and hands it to the youngest, who puts it in a purse with a knot on it. 'Fee paid,' she says. 'That's the knot. The cutting's another matter, but Isele doesn't take cuttings from a fee-payer on a Monday.' They go back along the net, not hurrying.".

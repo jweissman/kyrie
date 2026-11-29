@@ -23,8 +23,8 @@ Module calamy "A Parliament of Books" {
   Observe carried_door_open at chamber when sealed(door_open) "Carried, of the Door: open doors.".
 
   // The chamber sits when a reader with standing asks the Speaker to call it. Whoever has walked out does not come.
-  Action call_session(actor: group, site: place) "Ask the Speaker to call the Parliament of the Bound to sit" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and standing(actor) and heardStance(roll)
+  Action call_session "Ask the Speaker to call the Parliament of the Bound to sit" at chamber {
+    Requires standing(actor) and heardStance(roll)
       and kindlingEve() and not sessionOpen(chamber) and not colophonSealed(chamber) and not sessionBroken(chamber).
     Time 1.
     On success { Assert sessionOpen(chamber). Set seated(chamber) to 0. }
@@ -58,8 +58,8 @@ Module calamy "A Parliament of Books" {
     Retract sessionOpen(chamber). Assert sessionBroken(chamber). }
 
   // A reading is put; the members are polled aloud, each in turn; four carry it, or three and the clerk.
-  Action put_reading(actor: group, motion: clause, art: article, site: place) "Put to the Parliament: {motion}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and sessionOpen(chamber) and standing(actor)
+  Action put_reading(actor: group, motion: clause, art: article, site: place) "Put to the Parliament: {motion}" at chamber {
+    Requires sessionOpen(chamber) and standing(actor)
       and articleOf(motion, art) and not decided(art) and not lost(motion) and not polling(chamber).
     Time 1.
     On success { Assert putting(motion). }
@@ -97,9 +97,9 @@ Module calamy "A Parliament of Books" {
 
   // The seal: everything settled, or what is settled and the rest on the old terms.
   Query allSettled() means decided(art_sleep) and decided(art_fire) and decided(art_reading) and decided(art_door).
-  Action seal_colophon(actor: group, site: place) "Ask the Speaker to seal the Colophon as it now stands" {
+  Action seal_colophon "Ask the Speaker to seal the Colophon as it now stands" at chamber {
     Grave "Sealed, the Colophon is the bargain until the next Kindling: what is not carried stands on the Speaker's motion.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chamber) and sessionOpen(chamber) and standing(actor) and not polling(chamber)
+    Requires sessionOpen(chamber) and standing(actor) and not polling(chamber)
       and (decided(art_sleep) or decided(art_fire) or decided(art_reading) or decided(art_door)).
     Time 1.
     On success { Assert colophonSealed(chamber). Retract sessionOpen(chamber). }

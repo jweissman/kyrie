@@ -184,9 +184,9 @@ Module pentrice "Gosse's Company" {
   Item gosse_bill "Gosse's old playbill" is riot_playbill in chest.
   Initially Assert lends(gosse, letters, party). Initially Assert lends(gosse, gosse_bill, party).
   Discovery letters_read "In the property chest are thirty-odd letters from Absalom Gosse to Hepzibah Dimmock, written over thirty years and never sent: love letters, mostly about the weather, the takings and the bear.".
-  Action read_letters(actor: group, site: place) "Read the letters in the property chest" {
+  Action read_letters "Read the letters in the property chest" at moon_loft {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and state(chest, open) and inside(letters, chest)
+    Requires state(chest, open) and inside(letters, chest)
       and not knows(actor, letters_read).
     On success { Assert knows(actor, letters_read). }
     Result "You should not, and you do. They are not long. 'My dear H., rain at Galt, the takings four coin and a ham. Patience is off her food. You were very good tonight in the second act.' 'My dearest H., I have bought you a shawl and given it to Dorcas because I could not think how to explain it.' 'H. — If I were a younger man.' 'H. — If I were a braver one.' The last is dated this year, and is only one line: 'H. — I can't hear you any more on the left side, and you know it, and I know you know.'".
@@ -265,9 +265,9 @@ Module pentrice "Gosse's Company" {
   }
   Event swale_reads near swale when keeps(swale, swale_letter) "Swale takes the letter as if it might be hot. He reads it at the window with his back to the room, twice, and then he stands there a long time with it in his hand. Then he crosses the loft, the whole length of it, to where Pudding is sitting on the floor, and says, in his ordinary voice, which you have never heard: 'The bishop and the goat. Tell it me again, Jem. I didn't hear the end.' Pudding tells it. Swale laughs until he has to sit down beside him." then {
     Assert reconciled(swale). }
-  Action lock_them_in(actor: group, site: place) "Lock Swale and Pudding in the loft together for the morning, with the Ghost's scenes" {
+  Action lock_them_in "Lock Swale and Pudding in the loft together for the morning, with the Ghost's scenes" at moon_loft {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and at(swale, moon_loft) and at(pudding, moon_loft)
+    Requires at(swale, moon_loft) and at(pudding, moon_loft)
       and not reconciled(swale) and not rehearsedGhost(swale) and daytime() and week() and not swaleGone(swale) and bookCome(pentrice).
     Resolve check(actor, lockwork, dc_easy).
     On success { Assert rehearsedGhost(swale). }
@@ -425,18 +425,18 @@ Module pentrice "Gosse's Company" {
   // An hour in the loft for each act, with the company that is in it. What a rehearsal shows (Gosse's ear, Swale's
   // innocence, Kit's voice) is seen there; what it makes is a scene the company knows.
   Relation rehearsedI(place). Relation rehearsedII(place). Relation rehearsedIII(place).
-  Action rehearse_one(actor: group, site: place) "Rehearse the first act in the loft: the Prologue, the funeral, the Widow's suitor" {
+  Action rehearse_one "Rehearse the first act in the loft: the Prologue, the funeral, the Widow's suitor" at moon_loft {
     Speaker hepzibah. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and at(hepzibah, moon_loft) and at(gosse, moon_loft)
+    Requires at(hepzibah, moon_loft) and at(gosse, moon_loft)
       and bookCome(pentrice) and daytime() and week() and not rehearsedI(pentrice) and not pensionTaken(gosse).
     On success { Assert rehearsedI(pentrice). Assert knows(actor, act_one_known). }
     Result "Gosse gives the Prologue to the hampers as if they were the City, and gets it word-perfect, and you see him do it. Then the funeral: mourners in a line, quarrelling about who walks first, until the coffin is left in the middle of the floor and the Ghost climbs out of it, which is a hamper and a great deal of dignity. Then the Widow and her suitor over the funeral meats. Twice, when Hepzibah throws a cue from the left, Gosse takes it a beat late, from Pudding, as if he had meant to.".
   }
   Observe deaf_rehearsal at moon_loft noticed by insight when rehearsedI(pentrice) and not knows(party, deaf_seen) "You saw it, in the first act: Hepzibah gave Gosse his line from the left, twice, and he did not hear it, and covered with a bit of business, and took it from Pudding on his right. He has been standing a little to the right of everyone since you came." teaches deaf_seen.
   Discovery act_one_known "You have rehearsed the first act of The Alderman's Ghost with the company.".
-  Action rehearse_two(actor: group, site: place) "Rehearse the second act in the loft: the Council, the lovers, the Ghost's complaint" {
+  Action rehearse_two "Rehearse the second act in the loft: the Council, the lovers, the Ghost's complaint" at moon_loft {
     Speaker hepzibah. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and at(hepzibah, moon_loft) and at(kit, moon_loft)
+    Requires at(hepzibah, moon_loft) and at(kit, moon_loft)
       and bookCome(pentrice) and daytime() and week() and not rehearsedII(pentrice) and not pensionTaken(gosse).
     On success { Assert rehearsedII(pentrice). Assert knows(actor, swale_innocent). }
     Result "The Council sits on hampers, and the Ghost rises to speak against the sale of his statue. Then the lovers in the garden, Bell and Tapwell under the moon, with Tam as the Tallyman counting their kisses on a notched stick. Then the Ghost's complaint, the long one, which is either the funniest thing in the play or the saddest, and nobody in the loft can tell which.".
@@ -454,9 +454,9 @@ Module pentrice "Gosse's Company" {
     says "Between scenes, cueing the lovers for Hepzibah, Kit reaches for the top of Bell's line about the moon and his voice goes straight up through the roof and comes down a man's. Nobody laughs. Kit sits down on the floor with his hands over his face. 'And I'm the Widow,' he says, through them. 'For now.'" teaches kit_fear { Assert kitCracked(kit). }
   Rule kit_holds at moon_loft when rehearsedII(pentrice) and plays(kit, part_bell) and kitVoiceHeld(kit) and not kitCracked(kit) once
     says "In the garden scene Kit takes Bell's line about the moon under his voice, as the Canon said, low and husky, and it holds; and Hepzibah, at the book, says 'Well,' very softly." { }
-  Action rehearse_three(actor: group, site: place) "Rehearse the third act in the loft: the Fountain, the bear, who walks first" {
+  Action rehearse_three "Rehearse the third act in the loft: the Fountain, the bear, who walks first" at moon_loft {
     Speaker hepzibah. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and at(hepzibah, moon_loft) and at(gosse, moon_loft)
+    Requires at(hepzibah, moon_loft) and at(gosse, moon_loft)
       and bookCome(pentrice) and daytime() and week() and not rehearsedIII(pentrice) and not pensionTaken(gosse).
     On success { Assert rehearsedIII(pentrice). }
     Result "The Fountain is a bucket and Tam Hautboy with a watering-can. The bear is Pudding on all fours. Who walks first: the whole company in a line round the loft, the Ghost at the head of it, then Pomfret, then everyone. At the end Gosse turns, as Pomfret, for the epilogue, and opens his mouth, and then says: 'I shall do the epilogue on the night. I know it.' Hepzibah, at the book, says nothing at all.".

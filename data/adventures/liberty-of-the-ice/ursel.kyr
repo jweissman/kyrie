@@ -136,15 +136,15 @@ Module pellam "The Liberty of the Ice" {
   Observe flashes_scene at flashes when not dusk() and not dark() "The Flashes: water-meadows above the city, flooded in the autumn and frozen flat as a table, a mile of grey ice between pollard willows. A few boys with skates of bone. A man selling skates of iron by the hour from a barrow.".
   Observe flashes_dusk at flashes when dusk() "The Flashes at dusk: the whole of Pellam that is young or rich or both, skating, under a sky going green and gold behind the willows, in long scarves, in pairs, in lines holding hands, very fast and very badly. Torches on poles along the bank. Somebody is playing a fiddle with gloves on. Everyone is looking at everyone else.".
   Observe flashes_dark at flashes when dark() "The Flashes at night, empty, the torches out, the ice grey under the stars.".
-  Action skate_alone(actor: group, site: place) "Hire skates by the hour and go out on the Flashes" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, flashes) and not dark() and quantity(actor, gold) >= 1 and not travelsWith(ursel, actor) and not skatedAlone(actor).
+  Action skate_alone "Hire skates by the hour and go out on the Flashes" at flashes {
+    Requires not dark() and quantity(actor, gold) >= 1 and not travelsWith(ursel, actor) and not skatedAlone(actor).
     Time 6.
     On success { Decrease quantity(actor, gold) by 1. Assert skatedAlone(actor). }
     Result "Iron skates, a size too big, strapped on over your boots. You fall down twice and then, for a little while, you do not, and the willows go by, and for the length of the Flashes there is nothing in the world but the sound of the blades.".
   }
   Relation skatedAlone(group).
-  Action skate_ursel(actor: group, site: place) "Hire two pairs of skates, and take Ursel out on the Flashes" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, flashes) and dusk() and travelsWith(ursel, actor) and quantity(actor, gold) >= 2 and not skated(actor).
+  Action skate_ursel "Hire two pairs of skates, and take Ursel out on the Flashes" at flashes {
+    Requires dusk() and travelsWith(ursel, actor) and quantity(actor, gold) >= 2 and not skated(actor).
     Time 6.
     On success { Decrease quantity(actor, gold) by 2. Assert skated(actor). Increase urselTrust(ursel) by 1. }
     Result "Ursel says she cannot skate, which is a lie, and then that she has not skated since she was a girl, which is true. For the first length of the Flashes she holds your arm as if it were a rail. By the third she has let go and is going backwards in front of you with her cape out like wings, laughing her door-banging laugh at the sky, and half the Flashes is watching. When the torches are lit she comes and stops in front of you, breathing hard, and for once has nothing to say.".

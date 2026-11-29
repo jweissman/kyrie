@@ -91,9 +91,9 @@ Module sallowfield "Three Nights at Sallowfield" {
     Says "Voll looks at the captain, who looks at nothing. 'Safe conduct,' says Voll. 'From you.' He gets down off his horse, which takes a while, and he walks beside you with his hand where you can see it. 'If it is a trap,' he says, 'I would like the lieutenant to know I said so.'".
     On discuss { Assert at(voll, granary). }
   }
-  Action let_voll_look(actor: group, site: place) "Let Sergeant Voll walk through the granary, and smell it" {
+  Action let_voll_look "Let Sergeant Voll walk through the granary, and smell it" at granary {
     Speaker voll.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, granary) and at(voll, granary) and grainSpoiled(party) and not vollLooked(party) and not vollTried(party).
+    Requires at(voll, granary) and grainSpoiled(party) and not vollLooked(party) and not vollTried(party).
     Time 0.
     Resolve check(actor, deception, dc_fair).
     On success { Assert vollLooked(party). Assert wyreKnowsSpoiled(party). }

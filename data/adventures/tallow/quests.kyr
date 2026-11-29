@@ -27,9 +27,9 @@ Module tallow "Tallow Deep" {
   }
 
   // Orpe tests the asker.
-  Action name_ore(actor: group, site: place) "Take the black lump from Mistress Orpe's counter and say what it is" {
+  Action name_ore "Take the black lump from Mistress Orpe's counter and say what it is" at counter {
     Speaker orpe.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counter) and at(orpe, counter) and not oreNamed(actor).
+    Requires at(orpe, counter) and not oreNamed(actor).
     Time 1.
     Resolve check(actor, lore, dc_fair).
     On success { Assert oreNamed(actor). Increase quantity(actor, gold) by 6. }
@@ -109,14 +109,14 @@ Module tallow "Tallow Deep" {
   }
 
   // Usk in the Gear-Hall: the makers' stone, and whether to take any.
-  Action osk_cut(actor: group, site: place) "Let Usk cut one sample from the grey wall" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gear_hall) and travelsWith(osk, actor) and not oskCutDone(actor) and not oskPromised(actor).
+  Action osk_cut "Let Usk cut one sample from the grey wall" at gear_hall {
+    Requires travelsWith(osk, actor) and not oskCutDone(actor) and not oskPromised(actor).
     Time 0.
     On success { Assert oskCutDone(actor). Give bell_teeth_sample to actor. }
     Result "Usk sets a chisel to the wall, once, and strikes it once. A crescent of grey comes away that rings like a struck cup. The wire above you misses a beat and takes it up again late. Usk looks at the chisel, then at his hand, and puts the chisel away.".
   }
-  Action osk_forbear(actor: group, site: place) "Ask Usk to leave the wall alone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gear_hall) and travelsWith(osk, actor) and not oskCutDone(actor) and not oskLeft(actor).
+  Action osk_forbear "Ask Usk to leave the wall alone" at gear_hall {
+    Requires travelsWith(osk, actor) and not oskCutDone(actor) and not oskLeft(actor).
     Time 0.
     On success { Assert oskLeft(actor). }
     Result "Usk puts the chisel back in his belt without a word. Then, 'Thank you,' he says. 'I did not want to be asked. I did not want not to be.'".

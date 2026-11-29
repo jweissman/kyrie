@@ -143,28 +143,28 @@ Module sennet "The Grand Tour" {
     Give fire_petal to party. Assert petalTaken(fire_petal). }
 
   // ── What a Monarch may do ─────────────────────────────────────────────────────────────────────────────────────────
-  Action decree_petal(actor: group, site: place) "Decree that the Fire petal goes home with the Monarch" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hour_court) and crowned(actor) and not petalTaken(fire_petal) and not rivalHas(fire_petal).
+  Action decree_petal "Decree that the Fire petal goes home with the Monarch" at hour_court {
+    Requires crowned(actor) and not petalTaken(fire_petal) and not rivalHas(fire_petal).
     Time 1 minute.
     On success { Give fire_petal to actor. Assert petalTaken(fire_petal). }
     Result "You stand up off the throne and say so, and the court of the ifrit is enchanted: nobody has ever decreed anything about the petal; it has always just lain there. An ifrit lifts it off the white fire in its bare hands and gives it to you, warm as a cup of tea. 'Decreed,' says the court, all at once, and forgets, and is watching you to see what you will do next.".
   }
-  Action decree_cool(actor: group, site: place) "Decree that nothing in the Hour Court shall burn anybody until the bell" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hour_court) and crowned(actor) and not heatSuspended(fire_land).
+  Action decree_cool "Decree that nothing in the Hour Court shall burn anybody until the bell" at hour_court {
+    Requires crowned(actor) and not heatSuspended(fire_land).
     Time 1 minute.
     On success { Assert heatSuspended(fire_land). }
     Result "The court looks at you as if you had asked the sea to be dry. Then, because it is a new thing to be asked, it does it: the whole Hour Court goes down to the heat of a warm bath, and stays there, sulkily, every flame in it holding itself in like a breath.".
   }
-  Action decree_holiday(actor: group, site: place) "Decree a holiday in the Hour Court, for the rest of the hour" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hour_court) and crowned(actor) and not holidayDecreed(actor).
+  Action decree_holiday "Decree a holiday in the Hour Court, for the rest of the hour" at hour_court {
+    Requires crowned(actor) and not holidayDecreed(actor).
     Time 1 minute.
     On success { Assert holidayDecreed(actor). Increase talk(actor) by 1. }
     Result "The court has never had a holiday, since it has never had anything but holidays. It is delighted to have a name for it. It dances. You will hear of this dance, later, in places you would not expect.".
   }
   Relation holidayDecreed(group).
   // A Tourist with nothing to show can reach into the white fire, which is not new.
-  Action snatch_petal(actor: group, site: place) "Reach into the brazier for the Fire petal while the court is looking the other way" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hour_court) and not crowned(actor) and not petalTaken(fire_petal) and not rivalHas(fire_petal) and not snatched(actor).
+  Action snatch_petal "Reach into the brazier for the Fire petal while the court is looking the other way" at hour_court {
+    Requires not crowned(actor) and not petalTaken(fire_petal) and not rivalHas(fire_petal) and not snatched(actor).
     Time 1 minute.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert snatched(actor). Give fire_petal to actor. Assert petalTaken(fire_petal). Assert strikes(heat, actor). }
@@ -180,8 +180,8 @@ Module sennet "The Grand Tour" {
     Pleads "The salamander rolls over on its back in the ring and goes dull red, and the court cheers you, a new thing, a Tourist who won.".
   }
   Relation challenged(group).
-  Action challenge(actor: group, site: place) "Step into the ring of fire against the champion of the Lists" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lists) and at(salamander, site) and able(salamander) and not challenged(actor).
+  Action challenge "Step into the ring of fire against the champion of the Lists" at lists {
+    Requires at(salamander, site) and able(salamander) and not challenged(actor).
     Time 1 minute.
     On success { Assert challenged(actor). Retract peaceable(salamander). Assert assails(salamander, actor). }
     Result "The court of the ifrit sees you step over the ring and goes quiet, and then goes mad. A Tourist! In the Lists! The champion turns its long head to you and opens its mouth, and inside it is white.".

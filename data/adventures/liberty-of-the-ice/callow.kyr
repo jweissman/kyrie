@@ -27,9 +27,9 @@ Module pellam "The Liberty of the Ice" {
     Assert callowCharged(callow). Assert at(callow, court). }
   Observe callow_in_court at court when callowCharged(callow) and firstDay() and hour(clock) >= 16 and hour(clock) < 17 and not callowHand(party) and not callowStocked(callow) "Magister Callow stands before the trestle, coughing, charged by the Watermen's Company with unswearing. 'There is no gaol on the ice,' says Justice Broom, through her trumpet, to the benches. 'Who'll be his hand? Who'll shake on bringing him here at the Landing?' Nobody moves. A man at the back laughs. Callow looks along the benches, mildly interested, as if it were a question in logic.".
   Entity callow_bargain: bargain "to bring Magister Callow to the Landing".
-  Action shake_callow(actor: group, site: place) "Stand up and shake the Reeve's hand, to be Callow's hand until the Landing" {
+  Action shake_callow "Stand up and shake the Reeve's hand, to be Callow's hand until the Landing" at court {
     Grave "A hand shaken on the ice binds: shake to be Callow's hand, and if he is not at the Landing, the Court will have it of you.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, court) and callowCharged(callow) and at(callow, court) and at(broom, court)
+    Requires callowCharged(callow) and at(callow, court) and at(broom, court)
       and not callowHand(actor) and not callowStocked(callow) and not iceGone().
     Time 2 minutes.
     On success { Assert callowHand(actor). Assert shook(actor, callow_bargain). Assert acceptsEscort(callow, actor). Assert following(callow, actor). }

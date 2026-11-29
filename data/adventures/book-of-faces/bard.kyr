@@ -143,9 +143,9 @@ Module ombra "The Book of Faces" {
     On success { Decrease quantity(actor, gold) by 24. Increase quantity(orme, gold) by 24. Assert bd_restored(wet_stage). Assert bd_fee_paid(wet_stage). }
     Result "Madame Orme takes the coin to the Warden's house herself, in her own face, which she has not worn into the Row in twelve years, and comes back with the licence in one hand and her hat in the other. 'Double,' she says, 'for impertinence. I told him it was the only kind I had.'".
   }
-  Action bd_read_footnote(actor: group, site: place) "Read the print under the licence's seal" {
+  Action bd_read_footnote "Read the print under the licence's seal" at stage_green_room {
     Time 20 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, stage_green_room) and not knows(actor, bd_footnote).
+    Requires not knows(actor, bd_footnote).
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, bd_footnote). }
     Result "The print is Aenean law-hand, the letters tied to each other like a string of washing, and you read it down with a finger. 'In the Novena, when the city's hands are full, the pleasure of the Warden is stayed.' It says more than that, and it is a good deal more particular. A house may not be shut for a play it has not yet played, nor for one it has, until the Nine Days are out. And the last line: the Reader to be the judge of what is a play.".
@@ -328,9 +328,9 @@ Module ombra "The Book of Faces" {
     Result "You look at his free hand. It is held a little out from his side, palm up, at the height of a small person's head. The Warden's matters do not require that. 'It is a rehearsal,' says Master Orlick, and his other hand, the one with the book, closes on a page on which, in the margin, you can see the words THE JOKE, and a stage direction: (wet; at the door). You have it. He is playing both parts.".
     Otherwise "He tells you it is a matter of the Warden's, and he is such a bad liar that you cannot see past the lie to anything at all.".
   }
-  Action bd_ludd_listen(actor: group, site: place) "Wait behind the slit in the prompt-corner, in the dark, and see who comes" {
+  Action bd_ludd_listen "Wait behind the slit in the prompt-corner, in the dark, and see who comes" at bd_prompt {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bd_prompt) and privateHours() and at(ludd, bd_stage) and not knows(actor, bd_ludd_scene) and not masked(actor).
+    Requires privateHours() and at(ludd, bd_stage) and not knows(actor, bd_ludd_scene) and not masked(actor).
     On success { Assert knows(actor, bd_ludd_scene). Assert bd_ludd_heard(actor). }
     Result "He comes on at ten, takes the domino off, hangs it on a nail, and puts the prompt-book on a stool. He plays two parts, turning on the heel between them. The Joke is small and wet and standing at a door. 'I was cut at eleven this morning.' The Reader says: 'Under the second head. Offices not to be named by implication.' The Joke: 'I named nobody. I said a man had a key for every door and a door for every key.' The Reader: 'That is why.' The Joke: 'Everyone in the pit knew whom I meant.' The Reader: 'Then it was a good joke. Sit down. You are dripping on my law.' The Joke: 'What happens to me now?' The Reader: 'You are struck. There is a form.' And then the Reader puts his hand flat on the empty air, and says, very quietly: 'After the form, in the margin, in a small hand, at the foot of the page where no one looks, there is a place for you. It is a very small place. I have a great many of you there. You are not cold. I keep it warm.' You do not breathe until he has put the Crow back on.".
   }
@@ -376,17 +376,17 @@ Module ombra "The Book of Faces" {
   // ── The leak in the flies ─────────────────────────────────────────────────────────────────────────────────────────
   // The poet cannot write because the page will not stay dry; the manager will say yes to a dry stage sooner than to a
   // good argument. Mended by hand (mending) or paid for (four coin to a rigger who drinks at the Weights quay).
-  Action bd_patch_flies(actor: group, site: place) "Patch the leak in the flies with a lashed square of tarred sailcloth" {
+  Action bd_patch_flies "Patch the leak in the flies with a lashed square of tarred sailcloth" at stage_flies {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, stage_flies) and not bd_flies_dry().
+    Requires not bd_flies_dry().
     Resolve check(actor, mending, dc_fair).
     On success { Assert bd_flies_mended_rel(stage_flies). Increase bd_orme_warm(actor) by 1. }
     Result "It takes an hour, a ladder and a good deal of bad language to the barge, which has heard worse. You cut the cloth to the seam, tar it, lash it, and stand back. The long grey thread stops. Under the deck, for the first time in nine winters, the flies are dry. Nobody tells Madame Orme. By morning she has moved a bucket.".
     Otherwise "You lash the cloth over the seam, and it holds until the first long gust, and then the barge settles a quarter-inch, and the thread of water comes back in a different place, as if it had been consulted.".
   }
-  Action bd_patch_pay(actor: group, site: place) "Hire the rigger from the Weights quay to patch the leak in the flies, four coin" {
+  Action bd_patch_pay "Hire the rigger from the Weights quay to patch the leak in the flies, four coin" at stage_flies {
     Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, stage_flies) and not bd_flies_dry() and quantity(actor, gold) >= 4.
+    Requires not bd_flies_dry() and quantity(actor, gold) >= 4.
     On success { Decrease quantity(actor, gold) by 4. Assert bd_flies_mended_rel(stage_flies). Increase bd_orme_warm(actor) by 1. }
     Result "The rigger comes in two hours with a ladder and a bucket of tar, and does it in an hour with an air of having done it in every playhouse in the Delta. 'Leaks are cheap,' he says. 'It is the buckets people can't give up.' You pay him; he spits on the coin, which is, you gather, the quay's receipt. By morning Madame Orme has moved a bucket.".
   }
@@ -452,9 +452,9 @@ Module ombra "The Book of Faces" {
     Says "'The Rain-Wives asked me for something for the thirtieth year of the Sluice. I wrote it in a month. It was the only thing I have written that was true.' He turns a page that has nothing on it. 'The Reader struck it under the second head. It named the Serene of that year, by implication, as the one who stood in the gallery in white and gold and said nothing. That is the only thing it says about anyone: that he said nothing.' He stops. 'My mother was at Cullet Reach. My sister. So I tore it into forty pieces, and found that there was no reason to write anything else.'".
     On discuss { Assert knows(actor, bd_finch_block). }
   }
-  Action bd_fit_scraps(actor: group, site: place) "Lay Tarrow's forty scraps out on the table and fit them together" {
+  Action bd_fit_scraps "Lay Tarrow's forty scraps out on the table and fit them together" at stage_flies {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, stage_flies) and bd_scraps_got(actor) and not bd_scraps_fit(actor) and carries(actor, bd_scraps).
+    Requires bd_scraps_got(actor) and not bd_scraps_fit(actor) and carries(actor, bd_scraps).
     Resolve check(actor, lore, dc_fair).
     On success { Assert bd_scraps_fit(actor). Assert knows(actor, bd_stanza_known). }
     Result "You lay them out on the dry foolscap like a game. It is a matter of the grain of the paper and the lie of a hand, and of verse, which is a kind of grain too. At the end of the hour you have the first stanza whole: 'They said the water would be kind to us / for the first time, as to the others. / The lamps were lit in the low islands / and the mothers counted the lamps.' Nothing after. The rest is the part he would have to write.".
@@ -790,34 +790,34 @@ Module ombra "The Book of Faces" {
   Query bd_great() means (bd_form(party, bd_f_farce) and bd_jest(party) + bd_craft(party) >= 20) or (bd_form(party, bd_f_elegy) and bd_sorrow(party) + bd_craft(party) >= 19)
     or (bd_form(party, bd_f_ballad) and bd_ire(party) + bd_sorrow(party) + bd_craft(party) >= 24).
 
-  Action bd_play_stage(actor: group, site: place) "Go on: play the Lampoon to the house" {
+  Action bd_play_stage "Go on: play the Lampoon to the house" at bd_stage {
     Time 6.
     Grave "It is played once on this stage. Whatever the house makes of it, it has made of it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bd_stage) and bd_lampoon_ready(actor) and not bd_played(actor) and bd_open() and bd_stage_night() and not bd_cast_self(actor).
+    Requires bd_lampoon_ready(actor) and not bd_played(actor) and bd_open() and bd_stage_night() and not bd_cast_self(actor).
     On success { Assert bd_played(actor). Set bd_venue(actor) to 1. Set bd_when(actor) to watch(clock). }
     Result "The lamps go down, a lamp at a time, and the Moths go on.".
   }
-  Action bd_play_stage_self(actor: group, site: place) "Go on yourself, in the principal part, and play the Lampoon to the house" {
+  Action bd_play_stage_self "Go on yourself, in the principal part, and play the Lampoon to the house" at bd_stage {
     Time 6.
     Grave "It is played once on this stage. Whatever the house makes of it, it has made of it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bd_stage) and bd_lampoon_ready(actor) and not bd_played(actor) and bd_open() and bd_stage_night() and bd_cast_self(actor).
+    Requires bd_lampoon_ready(actor) and not bd_played(actor) and bd_open() and bd_stage_night() and bd_cast_self(actor).
     Resolve check(actor, performance, dc_fair).
     On success { Assert bd_played(actor). Set bd_venue(actor) to 1. Set bd_when(actor) to watch(clock). Increase bd_craft(actor) by 2. Assert bd_nerve_good(actor). }
     On failure { Assert bd_played(actor). Set bd_venue(actor) to 1. Set bd_when(actor) to watch(clock). Decrease bd_craft(actor) by 2 or to nothing. Assert bd_nerve_bad(actor). }
     Result "You tie the half-mask on, and the lamps go down.".
     Otherwise "You tie the half-mask on, and the lamps go down.".
   }
-  Action bd_play_hall(actor: group, site: place) "Play the Lampoon to the Hall, before the Urn" {
+  Action bd_play_hall "Play the Lampoon to the Hall, before the Urn" at urn_hall {
     Time 6.
     Grave "The Hall is the whole city, and it will not be asked twice.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and bd_lampoon_ready(actor) and (not bd_played(actor) or bd_flopped(actor)) and not bd_cast_self(actor).
+    Requires drawingNight() and bd_lampoon_ready(actor) and (not bd_played(actor) or bd_flopped(actor)) and not bd_cast_self(actor).
     On success { Assert bd_played(actor). Set bd_venue(actor) to 2. Set bd_when(actor) to watch(clock). Retract bd_reacted(actor). Retract bd_flopped(actor). Retract bd_venue_told(actor). Assert handPlayed(party, hand_lampoon). Increase heat(actor) by 1. }
     Result "A Moth sets a lantern on the floor in front of the bronze jar, and the Hall, which was talking, finds that it has stopped.".
   }
-  Action bd_play_hall_self(actor: group, site: place) "Go on yourself before the Urn, and play the Lampoon to the Hall" {
+  Action bd_play_hall_self "Go on yourself before the Urn, and play the Lampoon to the Hall" at urn_hall {
     Time 6.
     Grave "The Hall is the whole city, and it will not be asked twice.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and bd_lampoon_ready(actor) and (not bd_played(actor) or bd_flopped(actor)) and bd_cast_self(actor).
+    Requires drawingNight() and bd_lampoon_ready(actor) and (not bd_played(actor) or bd_flopped(actor)) and bd_cast_self(actor).
     Resolve check(actor, performance, dc_hard).
     On success { Assert bd_played(actor). Set bd_venue(actor) to 2. Set bd_when(actor) to watch(clock). Retract bd_reacted(actor). Retract bd_flopped(actor). Retract bd_venue_told(actor). Retract bd_nerve_told(actor). Retract bd_nerve_bad(actor).
       Assert handPlayed(party, hand_lampoon). Increase heat(actor) by 1. Increase bd_craft(actor) by 2. Assert bd_nerve_good(actor). }

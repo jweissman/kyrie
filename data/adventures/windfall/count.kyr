@@ -28,8 +28,8 @@ Module windfall "Windfall" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate makes the tithe-men turn back toward the road.".
   }
-  Action wdf_local_way(actor: group, site: place) "Set Tamsin’s sack down as the orchard tithe" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(wdf_counting_party, road)
+  Action wdf_local_way "Set Tamsin’s sack down as the orchard tithe" at road {
+    Requires at(wdf_counting_party, road)
       and not wdfDangerSettled(actor) and holding(actor, wf_sack).
     Time 5 minutes.
     On success { Spend wf_sack from actor. Assert wdfDangerSettled(actor). Retract at(wdf_counting_party, road). }

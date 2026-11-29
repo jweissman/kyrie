@@ -30,8 +30,8 @@ Module ash_count "The Ash's count" {
 
   // ── The coin, hidden in the place's own old measure ─────────────────────────────────────────────────────────────
   Observe coin_hint at hiding when not found(party) "{hint}".
-  Action find_coin(actor: group, site: place) "{seek}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hiding) and not found(actor).
+  Action find_coin "{seek}" at hiding {
+    Requires not found(actor).
     Time 15 minutes.
     On success { Assert found(actor). Give count_coin to actor. }
     Result "{unearthed}".
@@ -48,8 +48,8 @@ Module ash_count "The Ash's count" {
   Rule arrive when befell(ash_count_begun) and not befell(ash_broken) and not befell(ash_triumphs) and not dealt_with(party) {
     Assert at(force, road). Assert at(leader, road).
   }
-  Action stand_against(actor: group, site: place) "{face_them}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(force, road) and at(leader, road)
+  Action stand_against "{face_them}" at road {
+    Requires at(force, road) and at(leader, road)
       and not dealt_with(actor).
     Time 1 minute.
     On success { Assert assails(force, actor). Assert assails(leader, actor). }
@@ -59,22 +59,22 @@ Module ash_count "The Ash's count" {
     and (not able(leader) or routed(leader)) and assails(force, party) and assails(leader, party) {
     Assert dealt_with(party). Retract at(force, road). Retract at(leader, road).
   }
-  Action coin_way(actor: group, site: place) "{offer_coin}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(force, road) and at(leader, road)
+  Action coin_way "{offer_coin}" at road {
+    Requires at(force, road) and at(leader, road)
       and not dealt_with(actor) and holding(actor, count_coin).
     Time 5 minutes.
     On success { Assert dealt_with(actor). Retract at(force, road). Retract at(leader, road). }
     Result "{coin_taken}".
   }
-  Action ash_way(actor: group, site: place) "{show_oath}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(force, road) and at(leader, road)
+  Action ash_way "{show_oath}" at road {
+    Requires at(force, road) and at(leader, road)
       and not dealt_with(actor) and befell(company_sworn_ash).
     Time 5 minutes.
     On success { Assert dealt_with(actor). Retract at(force, road). Retract at(leader, road). }
     Result "{oath_seen}".
   }
-  Action tally_way(actor: group, site: place) "{show_tally}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road) and at(force, road) and at(leader, road)
+  Action tally_way "{show_tally}" at road {
+    Requires at(force, road) and at(leader, road)
       and not dealt_with(actor) and holding(actor, ash_tally).
     Time 5 minutes.
     On success { Assert dealt_with(actor). Retract at(force, road). Retract at(leader, road). }

@@ -124,8 +124,8 @@ Module larum "The Quiet in the Sky" {
   Observe chapel_scene at larum_chapel when true "A cold whitewashed chapel with a bell-rope hanging down through a hole in the ceiling, and on the door-frame, cut deep and old: I. S. MADE THIS BELL. The stone floor is worn into hollows. Under it, newer, on a board in a parson's hand: THE BELL TO BE RUNG AT DUSK WHEN THE NOISE FROM THE PASS STOPS FOR THE DAY. FOUNDER'S WILL. NO QUESTIONS.".
   Observe chapel_known at larum_chapel as feature when knows(party, ithel_told) "I. S.: Ithel the Smith. He made the bell for the man he killed on the Field, and for his son, and asked Larum to ring it at the Hour, when the dead get up. Larum did, for three hundred years, without knowing for whom.".
   Relation rangToday(place).
-  Action ring_bell(actor: group, site: place) "Ring the Mending Bell" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, larum_chapel) and hour(clock) >= 17 and hour(clock) < 20 and not rangToday(larum_chapel).
+  Action ring_bell "Ring the Mending Bell" at larum_chapel {
+    Requires hour(clock) >= 17 and hour(clock) < 20 and not rangToday(larum_chapel).
     Time 2 minutes.
     On success { Assert rangToday(larum_chapel). }
     Result "You haul on the rope and the bell speaks over Larum, three times, a big plain iron note that goes up the Pass and into the cloud. In the street people stop with their heads on one side, the way they do. Nothing answers.".

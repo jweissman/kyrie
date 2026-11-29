@@ -102,9 +102,9 @@ Module season "The Patient Star" {
   Entity fourth_dane: scenery "the fourth Dane's reign".
   Relation reanchored(entity).
   Discovery dane_name "The fourth Dane's name, taken by touch from his own keystone in the Quarried Gallery.".
-  Action speak_name(actor: group, site: place) "Speak the fourth Dane's name at his tomb" {
+  Action speak_name "Speak the fourth Dane's name at his tomb" at dane_tomb {
     Description "A quarried moment re-anchored by its own name, spoken where it was kept.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dane_tomb) and knows(actor, dane_name)
+    Requires knows(actor, dane_name)
       and not reanchored(fourth_dane).
     Time 1 minute.
     On success { Assert reanchored(fourth_dane). }

@@ -106,8 +106,8 @@ Module pentrice "Gosse's Company" {
   Rule opening_ends when openingNight(rierdan) and hour(clock) >= 22 and not heistOver(rierdan) {
     Retract openingNight(rierdan). Retract holdingAct(rierdan). Assert heistOver(rierdan). }
   // The Wick opens even if no one steals anything. Dorcas keeps Mauger in the box, or doesn't.
-  Action charm_pomfret(actor: group, site: place) "Take Lord Rask's box for the evening, and a bottle, and Master Mauger's whole attention" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wick_box) and openingNight(rierdan) and not pomfretLocked(rierdan) and not pomfretBack(rierdan).
+  Action charm_pomfret "Take Lord Rask's box for the evening, and a bottle, and Master Mauger's whole attention" at wick_box {
+    Requires openingNight(rierdan) and not pomfretLocked(rierdan) and not pomfretBack(rierdan).
     Time 2.
     Resolve check(actor, performance, dc_fair).
     On success { Assert pomfretLocked(rierdan). Assert raskCharmed(actor). }
@@ -116,8 +116,8 @@ Module pentrice "Gosse's Company" {
     Otherwise "Mauger, who has been flattered by experts, says that he must see to a small matter at the Exchange before the third act. He is up out of the chair. You will have rather less than you thought.".
   }
   Relation pomfretLocked(place).
-  Action present_the_summons(actor: group, site: place) "Present the Chamberlain's sealed summons at the counting-room door, and send the chief clerk to the King's Court" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, exchange) and openingNight(rierdan) and planOriel(actor) and not inCounting(actor) and not clerkLured(rierdan).
+  Action present_the_summons "Present the Chamberlain's sealed summons at the counting-room door, and send the chief clerk to the King's Court" at exchange {
+    Requires openingNight(rierdan) and planOriel(actor) and not inCounting(actor) and not clerkLured(rierdan).
     Time 2.
     Resolve check(actor, deception, dc_fair).
     On success { Assert clerkLured(rierdan). Assert inCounting(actor). Assert sealUsed(rierdan). Assert at(pomfret_clerk, king_court). Assert at(party, crake_room). }
@@ -125,8 +125,8 @@ Module pentrice "Gosse's Company" {
     Result "Corbin Ashplant reads the summons through his spectacles. He reads the seal. He gets up, with cold fury, because he knows precisely what he is looking at and cannot refuse it. 'The Household,' he says. 'At this hour.' He goes out past you with his hat. The door is not locked behind him, and he has left the strong-box on the latch, as one who does who means to be back in a quarter of an hour.".
     Otherwise "The clerk reads it twice. 'A good seal,' he says. 'A bad hand.' He looks at you. 'I'll go and ask.' He does not go. He sits down at his desk where he can see you.".
   }
-  Action slip_in_while_dorcas_has_him(actor: group, site: place) "Slip in at the counting-room door while Dorcas has Master Mauger in the box, as the gentleman who is expected" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, exchange) and openingNight(rierdan) and planDorcas(actor) and raskCharmed(actor) and not pomfretBack(rierdan) and not inCounting(actor).
+  Action slip_in_while_dorcas_has_him "Slip in at the counting-room door while Dorcas has Master Mauger in the box, as the gentleman who is expected" at exchange {
+    Requires openingNight(rierdan) and planDorcas(actor) and raskCharmed(actor) and not pomfretBack(rierdan) and not inCounting(actor).
     Time 2.
     Resolve check(actor, deception, dc_fair).
     On success { Assert inCounting(actor). Assert at(party, crake_room). }
@@ -134,8 +134,8 @@ Module pentrice "Gosse's Company" {
     Result "The night porter has been told that Master Mauger expects a gentleman from the Wick about a private performance. You are the gentleman. He lights you up the stair himself and goes down again to the street door, whistling, and the chief clerk, at his desk, has been given a bottle by somebody and is not at all himself.".
     Otherwise "The porter asks which gentleman, and from where, and on whose word. You say the wrong theatre.".
   }
-  Action enter_by_roof(actor: group, site: place) "Go over the roof of the Tower of Coin on Tam's rope and in by the skylight" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, exchange) and openingNight(rierdan) and planTam(actor) and not inCounting(actor).
+  Action enter_by_roof "Go over the roof of the Tower of Coin on Tam's rope and in by the skylight" at exchange {
+    Requires openingNight(rierdan) and planTam(actor) and not inCounting(actor).
     Time 10.
     Resolve check(actor, climbing, dc_hard).
     On success { Assert inCounting(actor). Assert roofOut(rierdan). Assert at(party, crake_room). }
@@ -145,8 +145,8 @@ Module pentrice "Gosse's Company" {
   }
   Hazard roof_fall "The Tower of Coin's gutters" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
   Relation inCounting(group).
-  Action walk_in_as_clerk(actor: group, site: place) "Walk in at the counting-room door in the clerk's coat, as if you worked there" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, exchange) and openingNight(rierdan) and planPudding(actor) and disguiseHad(actor) and not inCounting(actor).
+  Action walk_in_as_clerk "Walk in at the counting-room door in the clerk's coat, as if you worked there" at exchange {
+    Requires openingNight(rierdan) and planPudding(actor) and disguiseHad(actor) and not inCounting(actor).
     Time 2.
     Resolve check(actor, deception, dc_fair).
     On success { Assert inCounting(actor). Assert coatSeen(rierdan). Assert at(party, crake_room). }
@@ -154,8 +154,8 @@ Module pentrice "Gosse's Company" {
     Result "You go in as Jem would, with a pen behind the ear and the expression of a man owed his supper. The night porter says, 'Evening, Mr Dunstable,' and you say, 'Evening,' in a voice that has nothing in it at all.".
     Otherwise "The porter looks at the darn in the cuff, and at your face, and makes a small interrogative noise.".
   }
-  Action open_the_box(actor: group, site: place) "Open Master Mauger's strong-box, with a key or without" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, crake_room) and inCounting(actor) and openingNight(rierdan) and not boxOpened(actor) and (holding(actor, key_kind) or capable(actor, lockwork) or clerkLured(rierdan) or forgeryClue(actor)).
+  Action open_the_box "Open Master Mauger's strong-box, with a key or without" at crake_room {
+    Requires inCounting(actor) and openingNight(rierdan) and not boxOpened(actor) and (holding(actor, key_kind) or capable(actor, lockwork) or clerkLured(rierdan) or forgeryClue(actor)).
     Time 3.
     Resolve check(actor, lockwork, dc_fair).
     On success { Assert boxOpened(actor). Assert noteTaken(actor). Give forged_note to actor. }
@@ -164,8 +164,8 @@ Module pentrice "Gosse's Company" {
     Otherwise "The tumbler turns and sticks. Somewhere in the Tower a floor creaks.".
   }
   Kind forged_note "the note for eighty crowns, in Gosse's hand" is document described "A note of hand for eighty crowns, in a beautiful, shaky copy of Absalom Gosse's signature. The forger has given the G a flourish Gosse never used.".
-  Action leave_unseen(actor: group, site: place) "Go out by the way you came, with the paper, before the third act ends" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, crake_room) and noteTaken(actor) and openingNight(rierdan) and ((alarm(rierdan) < 3) or (roofOut(rierdan) and alarm(rierdan) < 5)).
+  Action leave_unseen "Go out by the way you came, with the paper, before the third act ends" at crake_room {
+    Requires noteTaken(actor) and openingNight(rierdan) and ((alarm(rierdan) < 3) or (roofOut(rierdan) and alarm(rierdan) < 5)).
     Time 2.
     On success { Assert at(party, exchange). }
     Result "The porter says 'Goodnight, Mr Dunstable.' You say it back. The Exchange is empty under the lamps. A beggar on a stool counts three piles of coin and does not look up. The Wick's third-act bell is going down the Row, and you are in the pit, in your own coat, before the Alderman has finished dying.".
@@ -174,14 +174,14 @@ Module pentrice "Gosse's Company" {
     says "A bell begins to go in the Tower of Coin, a small, bright, officious bell. The night porter says, in a different voice, 'Mr Dunstable is in the Wick.' Boots on the stairs." {
     Assert caughtInCounting(party). }
   // The three endings of the night, and not one of them is a verdict.
-  Action burn_the_note(actor: group, site: place) "Burn the note in the Wick's ghost-light" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lant_stage) and holding(actor, forged_note) and not noteBurned(actor).
+  Action burn_the_note "Burn the note in the Wick's ghost-light" at lant_stage {
+    Requires holding(actor, forged_note) and not noteBurned(actor).
     Time 0.
     On success { Spend forged_note from actor. Assert noteBurned(actor). Assert noteGone(rierdan). }
     Result "The ghost-light has been out all evening. Gosse relights it himself, at the end, for tradition, and you hold the paper to the flame. It curls round the beautiful G. 'A wonderful forgery,' says Swale, behind you, hoarse. 'I thought so,' says Hepzibah.".
   }
-  Action return_note_to_pardew(actor: group, site: place) "Take the note to Mistress Pardew, as promised" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, draper) and holding(actor, forged_note) and disguiseHad(actor) and not noteReturned(actor) and keyCopied(actor).
+  Action return_note_to_pardew "Take the note to Mistress Pardew, as promised" at draper {
+    Requires holding(actor, forged_note) and disguiseHad(actor) and not noteReturned(actor) and keyCopied(actor).
     Time 0.
     On success { Spend forged_note from actor. Assert noteReturned(actor). Assert noteGone(rierdan). }
     Result "Mistress Pardew holds it over her candle with a pair of sugar-tongs and watches until the last of the G goes. Then she sweeps the ashes into her palm and puts them in the pocket where she keeps the pins. 'Thank you,' she says. It is the only time you will hear her say it.".
@@ -202,8 +202,8 @@ Module pentrice "Gosse's Company" {
   Observe dorcas_plan_note near dorcas when planDorcas(party) and openingNight(rierdan) "Dorcas has the gown on. She has the look of a woman who has been told she is the only plan, and has agreed to be.".
   Observe wick_clock at lant_ward when wickGranted(rierdan) and not openingNight(rierdan) and not heistOver(rierdan) "Hepzibah has chalked it on the wardrobe door, in the hard pencil's capitals: OPENING THE THIRD EVENING, AT SEVEN. MAUGER IN RASK'S BOX TILL NINE. DOORS SHUT AT TEN. Under it, smaller: Whoever is in the counting-room at nine is a burglar.".
   Observe box_hint at crake_room when inCounting(party) and not boxOpened(party) and not holding(party, key_kind) and not clerkLured(rierdan) "The strong-box is a good one, with a lock as big as a fist. It wants a key, or hands that know locks. Mistress Pardew, they say, keeps a mould for the truthful.".
-  Action try_the_box(actor: group, site: place) "Try the strong-box with what you have" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, crake_room) and inCounting(actor) and not boxOpened(actor) and openingNight(rierdan) and not (holding(actor, key_kind) or capable(actor, lockwork) or clerkLured(rierdan) or forgeryClue(actor)).
+  Action try_the_box "Try the strong-box with what you have" at crake_room {
+    Requires inCounting(actor) and not boxOpened(actor) and openingNight(rierdan) and not (holding(actor, key_kind) or capable(actor, lockwork) or clerkLured(rierdan) or forgeryClue(actor)).
     Time 1.
     On success { Increase alarm(rierdan) by 1. }
     Result "It does not open. It is a Coin-tower box with a lock the size of a man's fist, and you have neither Pardew's wax key nor the hands for it nor the clerk's own forgetfulness. The tumbler does not even turn. A floor creaks somewhere overhead, in the way of a house that has heard a lock tried.".

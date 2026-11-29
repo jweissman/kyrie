@@ -52,20 +52,20 @@ Module skeel "Fair Weather" {
     On success { Assert sounded(snd_scarth). Increase soundings(reach) by 1. }
     Result "You heave the lead into the channel beside the bank and let the line run: two fathoms, three, four and a half by the calico, and the tallow comes up with clean grey sand in it and a fleck of shell. Then you sound along the bank, a cast every few yards, and see where it shoals to nothing under you, and write it all down: here a ship can go; here she cannot.".
   }
-  Action sound_sill(actor: group, site: place) "Sound the Sill at slack water with the lead-line" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, sill) and slack() and holding(actor, lead_line) and not sounded(snd_sill).
+  Action sound_sill "Sound the Sill at slack water with the lead-line" at sill {
+    Requires slack() and holding(actor, lead_line) and not sounded(snd_sill).
     Time 2.
     On success { Assert sounded(snd_sill). Increase soundings(reach) by 1. }
     Result "Standing thigh-deep on the Sill in the stopped water, you cast up the Gut and down it. Upstream, nine fathoms and black mud; downstream it shelves away fast over stones. The tallow comes up with a tiny crab in it.".
   }
-  Action sound_holm(actor: group, site: place) "Sound the Holm channel from the Holm strand with the lead-line" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, holm_shore) and not lowWater() and holding(actor, lead_line) and not sounded(snd_holm).
+  Action sound_holm "Sound the Holm channel from the Holm strand with the lead-line" at holm_shore {
+    Requires not lowWater() and holding(actor, lead_line) and not sounded(snd_holm).
     Time 3.
     On success { Assert sounded(snd_holm). Increase soundings(reach) by 1. }
     Result "You walk the Holm's edge and cast into the channel that runs past it toward Skeel: five fathoms, six, steady, a good clean channel with a shell bottom, deep enough for anything. This is the way in. This is what a pilot would bring a ship up.".
   }
-  Action sound_mark(actor: group, site: place) "Take the bearing of the leading mark from the Pulpit" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pulpit) and knows(actor, leading_mark) and not sounded(snd_mark).
+  Action sound_mark "Take the bearing of the leading mark from the Pulpit" at pulpit {
+    Requires knows(actor, leading_mark) and not sounded(snd_mark).
     Time 2.
     On success { Assert sounded(snd_mark). Increase soundings(reach) by 1. }
     Result "You lay a straight edge along the line from the Pulpit's lip to the Lantern on the Holm, and past it to the church tower in Skeel, and note how the three stand, and what lies either side: the channel to the west, Scarth Bank close to the east. It is not a wide line. You see for yourself how little it would take to bring a ship onto the bank: a light a few yards from where it should be.".
@@ -78,9 +78,9 @@ Module skeel "Fair Weather" {
     On discuss { Assert sounded(snd_bar). Increase soundings(reach) by 1. }
   }
   Relation rutterWritten(place).
-  Action write_rutter(actor: group, site: place) "Sit with Malachy Sennen and write the Rutter up again" {
+  Action write_rutter "Sit with Malachy Sennen and write the Rutter up again" at pilot_house {
     Description "Two hours at his table, with the burned book open and your soundings beside it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pilot_house) and at(malachy, pilot_house) and soundings(reach) >= 4 and not rutterWritten(reach).
+    Requires at(malachy, pilot_house) and soundings(reach) >= 4 and not rutterWritten(reach).
     Time 12.
     On success { Assert rutterWritten(reach). Give rutter to actor. Assert knows(actor, rutter_known). }
     Result "You write it up with him through the afternoon. He dictates and you write, because his hand shakes; he argues with every figure and accepts every one; he draws the channel on the last clean page from memory and your soundings and gets it, he says, exactly right, and then draws it again because exactly right is not good enough. Toward the end the goat comes in and lies down by the stove. At the end he blots the page, and sits back, and looks at it. 'There,' he says. 'There's the Reach. All of her. Any fool could bring a ship in with that.' He closes the book and pushes it across the table to you. 'Somebody should.'".
@@ -90,8 +90,8 @@ Module skeel "Fair Weather" {
   Item rutter "the Pilots' Rutter" is rutter_kind at limbo.
   Discovery rutter_known "The Pilots' Rutter of the Gannet Reach has been written up again from new soundings: with it, anyone who can handle a boat could bring a ship safely up the channel to Skeel.".
   // Back across, in the gig nobody has rowed in forty years: Malachy will put the company over to the quay when there is water.
-  Action malachy_rows(actor: group, site: place) "Ask Old Malachy Sennen to put you across to Skeel" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, inish_strand) and boatsRun() and (rutterAsked(actor) or knows(actor, pilots_known)).
+  Action malachy_rows "Ask Old Malachy Sennen to put you across to Skeel" at inish_strand {
+    Requires boatsRun() and (rutterAsked(actor) or knows(actor, pilots_known)).
     Time 6.
     On success { Retract at(actor, inish_strand). Assert at(actor, quay). }
     Result "He has a little cockleshell of a boat under the stern of the blue gig, and he rows it as if it were a gig, upright, slow, every stroke the same, all the way across the Reach to the quay, and will not let you take an oar. At the harbour wall he holds on to a ring and looks up at the town for a long time. 'No,' he says, to nobody, and lets go, and rows home.".

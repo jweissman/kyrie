@@ -56,8 +56,8 @@ Module thrume "Thrume" {
   Topic weigher_col with weigher "Ask the Weigher the price of the boy in the end niche" when not freed(col) and state(col_niche, held) once {
     Says "The Weigher's long fingers move, and a thrall standing beside it speaks for it in a pleasant, empty voice. 'That one dreams of his father. Very rich. Ten coin.' The fingers move again. 'There are four hundred and twelve in the market. Do you want them all?'".
   }
-  Action buy_col(actor: group, site: place) "Pay the Weigher ten coin for Col Dunmore" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, thrall_market) and at(weigher, thrall_market) and quantity(actor, gold) >= 10 and not freed(col).
+  Action buy_col "Pay the Weigher ten coin for Col Dunmore" at thrall_market {
+    Requires at(weigher, thrall_market) and quantity(actor, gold) >= 10 and not freed(col).
     Time 1.
     On success { Decrease quantity(actor, gold) by 10. Increase quantity(weigher, gold) by 10. Assert freed(col). Assert state(col_niche, broken). Assert at(col, chandlery_shop). }
     Result "The Weigher takes the coins without looking at them. A thrall lifts Col out of the niche like a sack, and he wakes, and does not know you, and then he does. He walks up the long way out without speaking. 'His mother,' he says once, at the gate, and that is all. Behind you, someone else is put in his niche.".

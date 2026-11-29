@@ -141,8 +141,8 @@ Module leaving "The Leaving Supper" {
     Greets again "'You again,' says Spurrell. 'Prices on application.'".
   }
   Observe net_sign at camp as sign when not knows(party, net_seen) "Over the quartermaster's cart a long weir-net has been cut down to fit a wagon-bed. It is eel-mesh, tarred brown, with a T burned into the float.".
-  Action net_note(actor: group, site: place) "Look closer at the net on the quartermaster's cart" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, camp) and not knows(actor, net_seen).
+  Action net_note "Look closer at the net on the quartermaster's cart" at camp {
+    Requires not knows(actor, net_seen).
     Time 1 minute.
     On success { Assert knows(actor, net_seen). }
     Result "The T is not a maker's mark. A man burns his own letter into the floats of his own net, so that the other eel-men know it when it comes down the brook. This one has not come down the brook. It has been cut up, and lined with oilcloth, and a cask of salt sits in it.".

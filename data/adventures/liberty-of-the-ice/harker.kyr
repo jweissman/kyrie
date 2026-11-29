@@ -116,9 +116,9 @@ Module pellam "The Liberty of the Ice" {
   // the rest at noon, and landed at the Landing for a year at Gallowmoor, unless something is done.
   Entity hire_bargain: bargain "a year's service, with Master Harker".
   Relation hiredHand(group). Relation squireExposed(group).
-  Action stand_ring(actor: group, site: place) "Put a tuft of straw in your hat and stand in the Hiring Ring" {
+  Action stand_ring "Put a tuft of straw in your hat and stand in the Hiring Ring" at hiring_ring {
     Grave "A hand shaken on the ice binds: shake Harker's palm and you are his hired for a year, to be landed with the rest.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hiring_ring) and hiringOn() and at(harker, hiring_ring)
+    Requires hiringOn() and at(harker, hiring_ring)
       and not hiredHand(actor) and not posedSquire(actor) and not harkerWary(harker).
     Time 2.
     On success { Assert hiredHand(actor). Assert shook(actor, hire_bargain). Assert inBond(actor). }
@@ -179,8 +179,8 @@ Module pellam "The Liberty of the Ice" {
   }
   Relation tansyTold(group).
   // With the hired told, and on their feet, the bar comes off together, without anybody's strength in particular.
-  Action bar_together(actor: group, site: place) "Get the hired up, all together, to work the iced bar off the river door" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bond_floor) and tansyTold(tansy) and at(hired, bond_floor) and state(river_bar, barred).
+  Action bar_together "Get the hired up, all together, to work the iced bar off the river door" at bond_floor {
+    Requires tansyTold(tansy) and at(hired, bond_floor) and state(river_bar, barred).
     Time 3.
     On success { Assert state(river_bar, unbarred). }
     Result "Twenty pairs of hands on the baulk, and the big lad with the whip counting, and Tansy Hobb pouring hot water out of the brazier-kettle into the iron brackets a cupful at a time: the ice cracks, and the bar shifts, and on the third heave it comes up out of its brackets with a shriek of iron, and the river door swings a hand's breadth open on the dark and the ice.".

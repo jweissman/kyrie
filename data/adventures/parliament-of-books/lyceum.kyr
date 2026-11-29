@@ -70,15 +70,15 @@ Module calamy "A Parliament of Books" {
   Discovery catalogue_seen "The Catalogue of the Founders lies open in the Chained Room: every book Calamy has made, entered in Calam-ink from the Founders' entry at the head, nine hundred years of it, with blank leaves at the foot.".
   Observe catalogue_learned at chained_room when true "The Catalogue of the Founders: you could lie down on its open pages. At the head of the first leaf, in letters like iron, THE FOUNDERS; and then entry after entry, every book ever made in Calamy, in an ink so black it seems to sink into the page; and at the very end, hundreds of leaves on, blank pages waiting." teaches catalogue_seen.
   Relation entryWritten(group).
-  Action write_entry(actor: group, site: place) "Write your own entry at the foot of the Catalogue, in Calam-ink, small" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chained_room) and readingTaught(actor) and carries(actor, calam_bottle) and not entryWritten(actor) and not benighted(actor).
+  Action write_entry "Write your own entry at the foot of the Catalogue, in Calam-ink, small" at chained_room {
+    Requires readingTaught(actor) and carries(actor, calam_bottle) and not entryWritten(actor) and not benighted(actor).
     Time 1.
     On success { Assert entryWritten(actor). }
     Result "You find the first blank line at the foot of nine hundred years of entries and write, in Calam-ink, as small as you can: who you are; what you are; that you are a reader, come to read. The ink goes into the page and does not come back out. When you lift the pen your own entry looks as old as all the others.".
   }
-  Action read_inward(actor: group, site: place) "Read the Catalogue aloud from the Founders' entry down to your own, every line" {
+  Action read_inward "Read the Catalogue aloud from the Founders' entry down to your own, every line" at chained_room {
     Grave "The reading takes the night, and at the end of it you will not be in Calamy. You come back when you are called: at the Kindling, or by the way you came.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chained_room) and entryWritten(actor) and not benighted(actor) and not inCommonplace(actor).
+    Requires entryWritten(actor) and not benighted(actor) and not inCommonplace(actor).
     Time 24.
     On success { Assert arrivedByReading(actor). Assert at(actor, reading_room). }
     Result "You begin at THE FOUNDERS and read down. Entry after entry, aloud, every line, not skipping: the Pleas, the Life of Ambery, the Housebook of Dane, a Treatise of Tides. Your voice goes hoarse and steadies. The dripping stops, or you stop hearing it. Somewhere past the four-hundredth year you notice that the words are reading you as well, lightly, the way a hand runs down a list; and somewhere past the seven-hundredth that the room is very large and quiet and that the light is not the light of a lamp. You read the last entry before your own. You read your own. It reads you back.".
@@ -90,8 +90,8 @@ Module calamy "A Parliament of Books" {
     State opened "The Ambery Codex lies open on its stand, at its last leaf.".
   }
   Observe codex_tried at chained_room of codex when tried(codex, looking) and state(codex, clasped) "The brass clasps will not give. They are not locked: there is no keyhole. They simply do not open, the way a person's mouth does not, when they have decided not to speak to you. Inside the front board, where you can just see it past the clasp, someone has carved small: FOR THEM THAT TEACH.".
-  Action open_codex(actor: group, site: place) "Open the Ambery Codex" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chained_room) and state(codex, clasped) and readToSomeone(actor).
+  Action open_codex "Open the Ambery Codex" at chained_room {
+    Requires state(codex, clasped) and readToSomeone(actor).
     Time 2 minutes.
     On success { Assert state(codex, opened). }
     Result "You put your thumbs to the clasps without much hope, and they open under them as easily as a hand opening, and the codex falls open of itself at its last leaf.".
@@ -168,8 +168,8 @@ Module calamy "A Parliament of Books" {
   Observe disputation at schoolroom when disputing() "The schoolroom is packed. In one pulpit Doctor Wace, a Grammarian, small and fierce, is crying that a book is its text and nothing else: burn the paper, the poem lives in the next copy; burn every copy and it lives in the mind; the body is a coat. In the other Doctor Holloway, a Codicologist, large and calm, answers that a text is a ghost and a book is a thing: this binding, this hand, this coffee-stain, this one copy and no other. The students roar and bet.".
   Discovery reading_principle "A principle put in the Lyceum's disputation: a book is neither its text alone nor its body alone, but its readings. A work is one person in all its faithful copies; a copy altered is a child; and it lives by being read.".
   Relation disputed(group).
-  Action dispute(actor: group, site: place) "Stand up between the pulpits and say that a book is its readings" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, schoolroom) and disputing() and not disputed(actor).
+  Action dispute "Stand up between the pulpits and say that a book is its readings" at schoolroom {
+    Requires disputing() and not disputed(actor).
     Time 1.
     Resolve check(actor, lore, dc_fair).
     On success { Assert disputed(actor). Assert knows(actor, reading_principle). Increase quantity(actor, gold) by 3. }
@@ -177,8 +177,8 @@ Module calamy "A Parliament of Books" {
     Result "You stand up on a bench and say it: that both doctors are right and both wrong; that a work is one in all its faithful copies, as the Grammarians say, and each copy is a body, as the Codicologists say, and what makes it alive is neither, but being read; that a copy altered is not the same work but its child. There is an uproar. Doctor Wace calls you a Codicologist and Doctor Holloway calls you a Grammarian, and the students, who had money on neither, carry you to the buttery on their shoulders and give you three coin out of the wagers.".
     Otherwise "You stand up on a bench and try to say it, and it comes out tangled, and Doctor Wace dismantles you in four sentences while the students cheer. Doctor Holloway, however, catches your eye afterwards and nods, as if you had said something he would think about.".
   }
-  Action dispute_learned(actor: group, site: place) "Put to the disputation, as a scholar, that a book is its readings" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, schoolroom) and disputing() and craft(actor, craft_learning) and not disputed(actor).
+  Action dispute_learned "Put to the disputation, as a scholar, that a book is its readings" at schoolroom {
+    Requires disputing() and craft(actor, craft_learning) and not disputed(actor).
     Time 1.
     On success { Assert disputed(actor). Assert knows(actor, reading_principle). Increase quantity(actor, gold) by 3. }
     Result "You take the floor as one who has taken floors before, and lay it out in the form: the text one in all faithful copies; each copy a body; a copy altered, a child; and the life of it in being read, which neither pulpit has mentioned. You cite the Rounds, and the AND READ the students say every morning with nothing in their hands. The schoolroom goes quiet. Doctor Wace and Doctor Holloway look at each other across the room with the expression of two people who have just been told they are married. The students give you three coin out of the wagers and nobody wins the bet.".

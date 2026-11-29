@@ -103,9 +103,9 @@ Module wrongboat "The Wrong Boat" {
     On discuss { Assert teagueOffered(actor). }
   }
   Relation teagueOffered(group).
-  Action peel_quietly(actor: group, site: place) "Stay and peel beside Mrs Brabant without asking more" {
+  Action peel_quietly "Stay and peel beside Mrs Brabant without asking more" at galley {
     Speaker teague.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, galley) and at(teague, site) and able(teague) and teagueOffered(actor) and not teagueOpen(actor).
+    Requires at(teague, site) and able(teague) and teagueOffered(actor) and not teagueOpen(actor).
     Time 5.
     On success { Assert teagueOpen(actor). Increase quantity(actor, rations) by 1. }
     Result "You peel. She stirs. When the pot is ready she fills your bowl before the crew's. 'You can stand in my steam,' she says. 'If anybody comes asking.' She never tells you what she lost. You have not bought the right to ask.".

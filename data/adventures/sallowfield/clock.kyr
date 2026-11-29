@@ -89,8 +89,8 @@ Module sallowfield "Three Nights at Sallowfield" {
   Observe reeds_lights_greenhalgh near greenhalgh when watch(clock) >= 150 and watch(clock) < 214 and not heldScout(lowes) "'There's a lad comes down the reed track at night,' says Greenhalgh. 'Dog won't have him. Small. Boots in his hand.'".
   Relation lowesAlert(group).
   Rule lowes_alert_effect when planned(party) and lowesAlert(party) once { Increase thrust(ford_stones) by 1. Increase thrust(mill_yard) by 1. }
-  Action seize_scout(actor: group, site: place) "Take the boy in the reeds before he sees you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, reed_marsh) and at(lowes, reed_marsh) and not heldScout(lowes).
+  Action seize_scout "Take the boy in the reeds before he sees you" at reed_marsh {
+    Requires at(lowes, reed_marsh) and not heldScout(lowes).
     Time 0.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert heldScout(lowes). Retract at(lowes, reed_marsh). Assert at(lowes, taproom). }

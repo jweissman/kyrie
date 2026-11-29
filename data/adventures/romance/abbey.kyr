@@ -15,13 +15,13 @@ Module romance "The Rose of Orlane" {
     State barred blocking "An iron screen bars the stair. Its lock has no keyhole; two stone hands project from the wall beside it, one closed and one open.".
     State open "The iron screen stands open on a hinge hidden in the stone.".
   }
-  Action open_screen(actor: group, site: place) "Lay an open hand in Saint Arda's stone hand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nave) and state(iron_screen, barred) and knows(actor, arda_mercy). Time 1 minute.
+  Action open_screen "Lay an open hand in Saint Arda's stone hand" at nave {
+    Requires state(iron_screen, barred) and knows(actor, arda_mercy). Time 1 minute.
     On success { Assert state(iron_screen, open). }
     Result "Stone warms under your palm. The saint's fingers close very gently about yours, and the iron screen swings inward without a sound.".
   }
-  Action force_screen(actor: group, site: place) "Force the iron screen" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nave) and state(iron_screen, barred) and not knows(actor, arda_mercy).
+  Action force_screen "Force the iron screen" at nave {
+    Requires state(iron_screen, barred) and not knows(actor, arda_mercy).
     Resolve check(actor, brawn, dc_hard).
     On success { Assert state(iron_screen, open). } Result "Old iron screams in the stairwell. The screen tears free of its lower hinge.".
     Otherwise "The iron bows, groans, and holds. The closed stone hand seems almost to tighten.".

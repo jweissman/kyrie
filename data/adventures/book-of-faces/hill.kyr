@@ -162,8 +162,8 @@ Module ombra "The Book of Faces" {
   }
   Measure hl_try_day(group).
   // Three: the spoons themselves.
-  Action hl_swap_spoons(actor: group, site: place) "Change the spoons laid for Lord Vesper and Lady Corm" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tarn_dining) and day(clock) == 7 and hour(clock) >= 15 and hour(clock) < 19 and not hl_swapped(actor) and not hl_swap_caught(actor) and not hl_dinner_done(actor).
+  Action hl_swap_spoons "Change the spoons laid for Lord Vesper and Lady Corm" at tarn_dining {
+    Requires day(clock) == 7 and hour(clock) >= 15 and hour(clock) < 19 and not hl_swapped(actor) and not hl_swap_caught(actor) and not hl_dinner_done(actor).
     Time 5 minutes.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert hl_swapped(actor). Assert knows(actor, hl_swap_made). }
@@ -305,8 +305,8 @@ Module ombra "The Book of Faces" {
   Discovery hl_ladle_1103 "In 1103 the Dowager Venn ended a dinner-feud on the Hill by serving every guest from one ladle: whoever eats of one ladle sits equal, and is served in the order that he came in.".
   Discovery hl_ladle_repealed "The Ladle was struck from the Book of Spoons in 1104, but for one clause: it may be called only by a voice of the House of Venn.".
   // Reading it without his help: the lectern is in the gallery, in the open, and a lorekeeper can read a page.
-  Action hl_read_spoons(actor: group, site: place) "Read the Book of Spoons at its lectern, for the year of the Treaty" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, venn_gallery) and not knows(actor, hl_ladle_1103).
+  Action hl_read_spoons "Read the Book of Spoons at its lectern, for the year of the Treaty" at venn_gallery {
+    Requires not knows(actor, hl_ladle_1103).
     Time 30 minutes.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, hl_ladle_1103). Assert knows(actor, hl_ladle_repealed). }

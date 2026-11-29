@@ -135,8 +135,8 @@ Module lull "The Lull" {
   Entity tobias_came_told: fact "Tobias came down".
   // The company's own hands.
   Relation workedBridge(group).
-  Action work_bridge(actor: group, site: place) "Take off your coat and work on the Shift Bridge with them" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mill_bridge) and working() and not wardensBroke(club) and not workedBridge(actor) and hour(clock) < 18.
+  Action work_bridge "Take off your coat and work on the Shift Bridge with them" at mill_bridge {
+    Requires working() and not wardensBroke(club) and not workedBridge(actor) and hour(clock) < 18.
     Time 18.
     Interrupted when wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club) and not wardensWarned(party).
     On success { Assert workedBridge(actor). }

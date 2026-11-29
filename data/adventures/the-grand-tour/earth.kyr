@@ -26,8 +26,8 @@ Module sennet "The Grand Tour" {
     On discuss { Assert knows(actor, motion_known). }
   }
   Discovery motion_known "The Slow Assembly is reading the motion that it consider whether to consider the return of the petal to the House of Doors, a word a day; it has reached 'the petal to the House'. Two words are left. Whoever sits through them is the petitioner, and the Assembly will give them the Earth petal.".
-  Action sit_assembly(actor: group, site: place) "Sit through a day of the Slow Assembly" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, assembly) and not motionCarried(assembly) and not petalTaken(earth_petal) and knows(actor, motion_known).
+  Action sit_assembly "Sit through a day of the Slow Assembly" at assembly {
+    Requires not motionCarried(assembly) and not petalTaken(earth_petal) and knows(actor, motion_known).
     Time 144.
     Interrupted when threatened(actor).
     On success { Increase words(assembly) by 1. Assert sat(actor). }
@@ -37,8 +37,8 @@ Module sennet "The Grand Tour" {
     says "DOORS, says the Speaker, at last; and then, without a pause, which in the Assembly is like a shout, it puts the question. The Assembly answers. It answers all at once, a hundred voices of stone saying the same word, AYE, so low that you feel it in the floor rather than hear it, and the petal in the middle of the chamber floor rises out of the rock by itself, slowly, the way a stone comes up through a field in spring, and rolls to the feet of the petitioner." {
     Assert motionCarried(assembly). Give earth_petal to party. Assert petalTaken(earth_petal). }
   // Moved, in the old form, that the question be now put: it is a word less, and a day.
-  Action move_question(actor: group, site: place) "Move, in the old form, that the question be now put" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, assembly) and knows(actor, motion_known) and not motionCarried(assembly) and not petalTaken(earth_petal) and not moved(actor)
+  Action move_question "Move, in the old form, that the question be now put" at assembly {
+    Requires knows(actor, motion_known) and not motionCarried(assembly) and not petalTaken(earth_petal) and not moved(actor)
       and (capable(actor, lore) or craft(actor, craft_learning)).
     Time 1 minute.
     Resolve check(actor, lore, dc_fair).
@@ -71,8 +71,8 @@ Module sennet "The Grand Tour" {
     says "Chert, on your boot, sees the sky, and goes completely still, and stays still for so long that you think he has turned back into a stone. Then he says, very small, 'Oh.' And then, 'It doesn't hold up.' And then, 'Nothing holds it up.' And he does not say anything else for an hour." {
     Assert chertSaw(chert). }
   // Dug out with a pick, which the Assembly will consider.
-  Action dig_petal(actor: group, site: place) "Dig the Earth petal out of the chamber floor while the Assembly listens to the Speaker" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, assembly) and not petalTaken(earth_petal) and (capable(actor, digging) or craft(actor, craft_earth)).
+  Action dig_petal "Dig the Earth petal out of the chamber floor while the Assembly listens to the Speaker" at assembly {
+    Requires not petalTaken(earth_petal) and (capable(actor, digging) or craft(actor, craft_earth)).
     Time 6.
     On success { Assert dugOut(actor). Give earth_petal to actor. Assert petalTaken(earth_petal). }
     Result "You dig. The rock round the petal is hard, and old, and does not want to go, and you swear at it in a whisper because it seems wrong to swear aloud; and after an hour the petal comes out of the floor in your hands, heavy as a sleeping cat, and the Assembly does not move. Not a hair. You go up the tunnel with it with the back of your neck crawling. Behind you, very slowly, something has begun to turn its head.".

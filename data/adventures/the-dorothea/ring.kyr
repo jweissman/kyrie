@@ -28,8 +28,8 @@ Module dorothea "The Dorothea" {
   // The ring_coast's desk: the letter in the Principal's hand, which is the second way to the loft.
   Kind ring_letter "a letter under the key and ring" is document teaching principal_traced described "A letter on thick paper under a cut seal, key and ring: three lines, in a hand that has never raised its voice. The Principal will be at the Ness loft after the store, and R. is to keep the day-book square.".
   Item ring_letter_item "a letter under the key and ring" is ring_letter at nowhere.
-  Action search_desk(actor: group, site: place) "Go through the back-table's day-book and drawer" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bonded_store) and not deskLooked(actor) and (tolerates(ring_coast, actor) or routed(ring_coast) or dead(ring_coast) or not at(ring_coast, bonded_store)) and not storeSwept(party).
+  Action search_desk "Go through the back-table's day-book and drawer" at bonded_store {
+    Requires not deskLooked(actor) and (tolerates(ring_coast, actor) or routed(ring_coast) or dead(ring_coast) or not at(ring_coast, bonded_store)) and not storeSwept(party).
     Time 6.
     On success { Give ring_letter_item to actor. Assert deskLooked(actor). Assert knows(actor, seal_seen). }
     Result "The drawer sticks and then does not. A thick letter under a cut seal, key and ring, lies on the day-book: three lines. The Principal will be at the Ness loft after the store. R. is to keep the day-book square.".

@@ -196,8 +196,8 @@ Module sennet "The Grand Tour" {
   }
   // Brought up the stairs: by leave, or unseen while the Harbourmaster is at his dinner, or anyway, and fined.
   Query pumphreyWatching() means at(pumphrey, fish_stairs) or at(pumphrey, quay).
-  Action carry_hapenny(actor: group, site: place) "Lift Ha'penny into a fish-basket and carry her up the Fish Stairs to the Glass Market" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, fish_stairs) and at(hapenny, site) and hapennyWish(hapenny) and not hapennyShopped(hapenny) and not hapennyUp(hapenny).
+  Action carry_hapenny "Lift Ha'penny into a fish-basket and carry her up the Fish Stairs to the Glass Market" at fish_stairs {
+    Requires at(hapenny, site) and hapennyWish(hapenny) and not hapennyShopped(hapenny) and not hapennyUp(hapenny).
     Time 1.
     On success {
       Assert hapennyUp(hapenny). Assert following(hapenny, party). Retract at(actor, fish_stairs). Assert at(actor, glass_market).

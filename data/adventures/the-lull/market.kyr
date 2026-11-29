@@ -31,8 +31,8 @@ Module lull "The Lull" {
   Kind lull_ribbon_kind "one of Quick Nan's ribbons, bought in the Lull" is gear worth 1 weighing 0 described "A length of bright red ribbon off Quick Nan's tray, the kind a Lull child ties to the Strike Post; bought on the Green.".
   Item nan_ribbon "one of Quick Nan's ribbons, bought in the Lull" is lull_ribbon_kind at limbo.
   Initially Assert unmeant(nan_ribbon). Initially Assert ownRavel(nan_ribbon).
-  Action buy_lull_ribbon(actor: group, site: place) "Buy a ribbon off Quick Nan's tray for a coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and at(nan, green) and lullOpen() and quantity(actor, gold) >= 1 and at(nan_ribbon, limbo) and not ravelled(nan_ribbon).
+  Action buy_lull_ribbon "Buy a ribbon off Quick Nan's tray for a coin" at green {
+    Requires at(nan, green) and lullOpen() and quantity(actor, gold) >= 1 and at(nan_ribbon, limbo) and not ravelled(nan_ribbon).
     On success { Decrease quantity(actor, gold) by 1. Increase quantity(nan, gold) by 1. Retract at(nan_ribbon, limbo). Give nan_ribbon to actor. }
     Result "'Lovely choice,' says Nan, and the coin is gone into her apron before the ribbon is in your hand.".
   }
@@ -94,8 +94,8 @@ Module lull "The Lull" {
     On discuss { Assert nanPartner(nan). }
   }
   Relation nanCarried(group).
-  Action carry_tray(actor: group, site: place) "Carry Quick Nan's tray through the morning on the Green, for a third of the take" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and at(nan, green) and nanPartner(nan) and lullOpen() and hour(clock) < 14 and not nanCarried(actor).
+  Action carry_tray "Carry Quick Nan's tray through the morning on the Green, for a third of the take" at green {
+    Requires at(nan, green) and nanPartner(nan) and lullOpen() and hour(clock) < 14 and not nanCarried(actor).
     Time 24.
     On success { Increase quantity(actor, gold) by 4. Assert nanCarried(actor). }
     Result "You stand on the Green with the tray round your neck and smile, and the Lull women come, and buy, ribbons mostly, for babies; and at two Nan counts the take on the trestle and pushes your third across. Four coin. It stays in your hand, because you will be over the Tump with it before sunset. You find you do not look at the Post on your way out.".

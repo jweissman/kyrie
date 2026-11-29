@@ -85,8 +85,8 @@ Module wrayford "The Third Night" {
     Assert kitInformedOn(kit). Assert kitTaken(kit). Assert at(kit, guild_cellar). Set kitTrust(kit) to 0. }
   Relation kitInformedOn(group).
   Observe jennet_after_tell at hobday_room when jennetTold(jennet) and jennetTrust(jennet) >= 3 and not kitToldJennet(jennet) "Jennet Hobday sits by the bed with her hands in her lap. 'He lifted him in,' she says, not to you. 'He lifted him in like something precious and drove for the bone-setter.' She says it again, as if learning it. 'You've sat with me,' she says. 'I'll not hang a boy for this. I've had enough of hanging.'".
-  Action bring_jennet(actor: group, site: place) "Ask Jennet Hobday to come with you to Wain Row, and sit with Maudie Pardoe" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hobday_room) and at(jennet, hobday_room)
+  Action bring_jennet "Ask Jennet Hobday to come with you to Wain Row, and sit with Maudie Pardoe" at hobday_room {
+    Requires at(jennet, hobday_room)
       and jennetKnowsTruth(jennet) and jennetTrust(jennet) >= 3 and stillHanging() and not mothersMet(wray) and not captainCome().
     Time 6.
     On success { Assert mothersMet(wray). Set walkDay(wray) to dayN(wray) + 1. Assert at(actor, wain_row). Assert at(jennet, pardoe_kitchen). }

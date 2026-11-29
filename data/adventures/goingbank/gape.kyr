@@ -44,8 +44,8 @@ Module goingbank "The Going Bank" {
 
   // ── The kite ───────────────────────────────────────────────────────────────────────────────────────────────────
 
-  Action kite_east(actor: group, site: place) "Fly the Gape in Halloway's kite, west to east" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kite_barn) and at(bettony, kite_barn) and onScale(party) and knows(actor, kite_known) and hour(clock) >= 17 and hour(clock) < 20 and not state(walkway, parted).
+  Action kite_east "Fly the Gape in Halloway's kite, west to east" at kite_barn {
+    Requires at(bettony, kite_barn) and onScale(party) and knows(actor, kite_known) and hour(clock) >= 17 and hour(clock) < 20 and not state(walkway, parted).
     Resolve check(actor, climbing, dc_fair).
     Time 30 minutes.
     On success { Assert at(actor, landing). }
@@ -56,8 +56,8 @@ Module goingbank "The Going Bank" {
 
   // ── The drum ───────────────────────────────────────────────────────────────────────────────────────────────────
 
-  Action strike_stone(actor: group, site: place) "Strike the stone as Meggan taught you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, drum_ridge) and at(meggan, drum_ridge) and knows(actor, drum_known) and hour(clock) >= 17 and hour(clock) < 21 and not answered(party).
+  Action strike_stone "Strike the stone as Meggan taught you" at drum_ridge {
+    Requires at(meggan, drum_ridge) and knows(actor, drum_known) and hour(clock) >= 17 and hour(clock) < 21 and not answered(party).
     Resolve check(actor, performance, dc_fair).
     Time 20 minutes.
     On success { Assert answered(party). }
@@ -73,24 +73,24 @@ Module goingbank "The Going Bank" {
   }
   Observe knotting_scene at join when gathered(party) and not dawnCame(party) "A hundred people on the span in their best, and the rest on the banks. Tamsy Hendry stands at the middle with Fell Anstey. Sabra Yarrow holds one end of the green cord and Osbel Hendry the other. Every voice on the Plait is singing a little off the note, as it does when the song is the only floor.".
 
-  Action speak_proved(actor: group, site: place) "Say to both banks what you know, with the proof in your hand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, join) and gathered(party) and not truthPublic(party) and (knows(actor, walker_known) or (knows(actor, cord_known) and knows(actor, cairns_known))).
+  Action speak_proved "Say to both banks what you know, with the proof in your hand" at join {
+    Requires gathered(party) and not truthPublic(party) and (knows(actor, walker_known) or (knows(actor, cord_known) and knows(actor, cairns_known))).
     Resolve check(actor, persuasion, dc_fair).
     Time 10 minutes.
     On success { Assert truthPublic(party). Assert reeveTold(party). }
     Result "You say it, at the middle of the Gape, to both villages at once. The singing stops, verse by verse, from the middle outward. Someone laughs, once. Then Sabra Yarrow takes her cord out of her apron and holds it up, and nobody laughs. Osbel Hendry puts the green cord into his daughter's hand and walks, without hurry, toward the Ketter end, and says over his shoulder: 'We will count.'".
     Otherwise "You say it, and the Plait shifts underfoot and everybody looks at their feet and says it is the wind. 'The wet,' someone says on the Ketter side, and the singing begins again, a little too fast.".
   }
-  Action speak_bare(actor: group, site: place) "Say to both banks that the east bank is going" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, join) and gathered(party) and not truthPublic(party) and bankGoing() and not knows(actor, walker_known) and not (knows(actor, cord_known) and knows(actor, cairns_known)).
+  Action speak_bare "Say to both banks that the east bank is going" at join {
+    Requires gathered(party) and not truthPublic(party) and bankGoing() and not knows(actor, walker_known) and not (knows(actor, cord_known) and knows(actor, cairns_known)).
     Resolve check(actor, persuasion, dc_hard).
     Time 10 minutes.
     On success { Assert truthPublic(party). Assert reeveTold(party). }
     Result "You say it, with nothing in your hands but your word. For a moment the Plait is quiet. Then Osbel Hendry, at the Ketter end, says: 'My terrace runs downhill.' It is enough. He turns to count.".
     Otherwise "You say it. They are kind. They are also being married, and the wind is up, and they thank you and begin the second verse.".
   }
-  Action witness_vows(actor: group, site: place) "Stand witness for Tamsy and Fell on the Join" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, join) and gathered(party) and at(tamsy, join) and at(fell, join) and not wed(party) and not dawnCame(party).
+  Action witness_vows "Stand witness for Tamsy and Fell on the Join" at join {
+    Requires gathered(party) and at(tamsy, join) and at(fell, join) and not wed(party) and not dawnCame(party).
     Time 10 minutes.
     On success { Assert wed(party). }
     Result "'I take you,' says Fell, and his voice goes up, and he starts again. 'I take you, on the span, wherever the span goes.' 'I take you,' says Tamsy, 'on the span, and wherever Ketter is.' Pipit ties the green cord round their wrists, a knot Sabra has not taught her. On both banks, a long way off, a hundred people are saying it too. You are asked to say that you saw.".

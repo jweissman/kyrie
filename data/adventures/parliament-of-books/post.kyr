@@ -23,9 +23,9 @@ Module calamy "A Parliament of Books" {
 
   // ── The drowned ridge, read ────────────────────────────────────────────────────────────────────────────────────
   Discovery post_script "The letters on the drowned ridge in the Calamies are the courier script, and say HOUSE OF THE POSTS, and a stage-mark, and a word that is both FORD and CROSSING and also the verb for a thing changing hands. A glossary of the old measures can read them. The Collegium of Measures has one, and does not know what else it reads.".
-  Action read_ridge_glossary(actor: group, site: place) "Read the carved ridge with the Collegium's glossary of the old script" {
+  Action read_ridge_glossary "Read the carved ridge with the Collegium's glossary of the old script" at reed_heart {
     Description "A glossary of the old measures, made for the Aenean tables, carries a short list of the courier script's marks. Someone made it, once, from this road.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, reed_heart) and holding(actor, old_glossary) and not knows(actor, post_script).
+    Requires holding(actor, old_glossary) and not knows(actor, post_script).
     Time 3.
     On success { Assert knows(actor, post_script). }
     Result "The surveyor's glossary opens at the right page without being asked, which surprises you. The square flat letters on the ridge go into it line by line: HOUSE OF THE POSTS. STAGE ELEVEN. RECEIVED. And a last line cut a little deeper than the rest, which the glossary renders as: THE TWELFTH IS WHERE IT IS DELIVERED.".
@@ -61,16 +61,16 @@ Module calamy "A Parliament of Books" {
 
   // Four ways: a fight (costly: the tide is also in the room); the letter (an item, from the hook); the stage-chant (a bard
   // alone: the Kindling rhyme is the relay's rule, kept as a skipping song); or the hour, which the tide ends.
-  Action deliver_the_letter(actor: group, site: place) "Give the Undelivered the letter from the hook, by hand" {
+  Action deliver_the_letter "Give the Undelivered the letter from the hook, by hand" at post_house {
     Description "It has been on a nail for eighty years. The courier has been waiting nine hundred.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, post_house) and at(runner, post_house) and holding(actor, post_dead_letter) and not runnerEased(runner) and not dead(runner).
+    Requires at(runner, post_house) and holding(actor, post_dead_letter) and not runnerEased(runner) and not dead(runner).
     Time 2.
     On success { Spend post_dead_letter from actor. Assert runnerEased(runner). Assert tolerates(runner, actor). }
     Result "The courier takes the letter in both hands and turns it to read the direction, and its franked face tilts, and tilts again. 'By hand,' it says. 'At the Ford.' It sets down its staff. It breaks no seal; it presses the thumb of a wet glove to the wax, and the wax takes the print and holds it. 'Received,' says the courier, and the word has so much relief in it that the pigeon-holes whisper. It does not look at you again. It goes back to the peg, and hangs its satchel on it with great care, and stands beside it like a man who has been told he may sit down and cannot yet bring himself to.".
   }
-  Action chant_the_stages(actor: group, site: place, b: member) "Chant the stages of the Road to the Undelivered, in the beat of the Kindling rhyme" {
+  Action chant_the_stages(actor: group, site: place, b: member) "Chant the stages of the Road to the Undelivered, in the beat of the Kindling rhyme" at post_house {
     Description "{b} heard the children skip it on the bridge and knows a relay when {b} hears one. Sew it up (seal), send it home (pass), read it once (the stage reads the direction), leave alone (does not open).".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, post_house) and at(runner, post_house) and memberOf(b, actor) and hasCalling(b, calling_bard) and awake(b) and knows(actor, rhyme_heard) and not runnerEased(runner) and not dead(runner).
+    Requires at(runner, post_house) and memberOf(b, actor) and hasCalling(b, calling_bard) and awake(b) and knows(actor, rhyme_heard) and not runnerEased(runner) and not dead(runner).
     Time 3.
     On success { Assert runnerEased(runner). Assert tolerates(runner, actor). }
     Result "{b} says the beam of it first, low, under the breath, and then lets the words go out into the cold room in the old square stresses of the board on the wall: the Ford, the Eleventh Stone, the Black Stones, and the rest, a stage to a line, down to the blank. SEW it UP and SEND it ON, and then, because the board has nothing to put there, {b} stops, at the twelfth, in the place where the children say ONE FOR YOU. The courier has turned its head. It says the line back, in the voice of a page: 'Read it once and leave alone.' And then, in a voice that sounds suddenly very young: 'I know that one. Who taught it you?' It sets down its staff. It does not wait for an answer. 'The twelfth,' it says. 'I have always known it. Nobody would tell me it was theirs.'".
@@ -95,9 +95,9 @@ Module calamy "A Parliament of Books" {
   Topic almanack_post_ask with almanack "Ask the Almanack whether it would go to the Parliament by the Post, of its own leave" when knows(actor, post_known) and carriesAlmanack(actor) and not almanackPosted(almanack) once {
     Says "The almanack in your pocket is quiet for so long that you take it out and look. 'By post,' it says at last. 'To a Parliament. As a book, with a stamp on, in a pouch, to be delivered.' A rustle that is almost a laugh. 'I have been on three thousand nails, you know, and I have never been delivered anywhere. I have only ever been where I was hung.' It sags a little. 'I would be on the nails still. I'm every copy; I can't help that. This one would be in the Chamber, with the Roll, and the Housebook, and the others. And I would be a copy that had been somewhere.' It folds a corner down. 'It is a great deal to ask of a penny. I should like to be asked properly. But I would go.'".
   }
-  Action post_the_almanack(actor: group, site: place) "Give the Undelivered your almanack to carry to the Parliament, of its own leave" {
+  Action post_the_almanack "Give the Undelivered your almanack to carry to the Parliament, of its own leave" at post_house {
     Description "It asked to be asked properly. The courier will not take it otherwise.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, post_house) and runnerEased(runner) and knows(actor, post_known) and carriesAlmanack(actor) and not almanackPosted(almanack).
+    Requires runnerEased(runner) and knows(actor, post_known) and carriesAlmanack(actor) and not almanackPosted(almanack).
     Time 2.
     On success { Spend almanack_copy from actor. Assert almanackPosted(almanack). }
     Result "You hold it out in both hands, and say what you are doing, and why, and that it may say no. 'Yes,' says the Almanack, quite clearly, and then, very fast, before the courier has taken it: 'High water at the Ford, a quarter to seven. Fair, with showers toward evening, and a courier bringing news. I put that in at Candlemas, for somebody. It might as well be you.' The courier takes it in a grey glove and seals it, with the thumb, into the front of the satchel. 'Received,' it says. 'To be delivered.' The weight is gone from your pocket, and the pocket is a little colder, and on the nails of the Hithe, you are quite sure, three thousand almanacks go on reading the tides.".

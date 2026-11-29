@@ -111,9 +111,9 @@ Module lull "The Lull" {
 
   // The Long Table feeds anyone who sits at it.
   Relation fedToday(group).
-  Action sit_at_table(actor: group, site: place) "Sit down at the Long Table and eat" {
+  Action sit_at_table "Sit down at the Long Table and eat" at green {
     Description "Whatever comes down the table to you is given; take what you like and pass the rest on.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and not fedToday(actor).
+    Requires lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and not fedToday(actor).
     Time 3.
     On success { Assert fedToday(actor). Increase quantity(actor, rations) by 2. Retract hungry(actor). }
     Result "You sit where there is a space, which is anywhere, and the food comes down the table to you hand over hand: pease pottage, new bread, trout from the tarn, a plum duff with a face drawn in it, honey, a jug of something cold. The woman beside you puts two loaves in your pack without asking, 'for the road', and goes on talking to someone else. Nobody asks what you came for. Somebody asks your name, and repeats it down the table, and it comes back up to you twenty yards later, mispronounced, with a cup of cider.".
@@ -121,9 +121,9 @@ Module lull "The Lull" {
   // Sitting the Watching out on purpose: the sun's going is something to wait for.
   Measure untilDusk(clock).
   Rule dusk_counts when lullOpen() and hour(clock) < 20 and untilDusk(clock) != (20 - hour(clock)) * 6 { Set untilDusk(clock) to (20 - hour(clock)) * 6. }
-  Action keep_watching(actor: group, site: place) "Sit at the Long Table and watch the makings until the sun goes" {
+  Action keep_watching "Sit at the Long Table and watch the makings until the sun goes" at green {
     Description "Everyone does. It is the Lull's theatre, and its court, and its news.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and lawDay() and lullOpen() and hour(clock) >= 18 and hour(clock) < 20.
+    Requires lawDay() and lullOpen() and hour(clock) >= 18 and hour(clock) < 20.
     Time untilDusk(clock).
     Result "You find a place on a bench and watch, the way the town watches: not the makings, at first, but the light on the Tump, going up it.".
   }
@@ -195,9 +195,9 @@ Module lull "The Lull" {
     Says "'Holy day and never another,' says the old woman at once. 'Those were the words.' 'They were not,' says a man with one eye. 'It was Let it be the holy day, and the rest of the week can go hang. I was there.' 'We were all there, Amos.' 'Agnes Crane sang it,' says a third, 'and it was a hymn, and the words were the hymn's, Rest and be thankful.' They argue. It is clearly a very old argument, and a happy one. After a while the old woman leans to you and says, low: 'It was a child that said it, in the end. Little Nell Lumb, that's dead. She said, Can't it just stay Sunday? And it did.' She sits back. 'Don't tell them I said.'".
     On discuss { Assert knows(actor, words_disputed). }
   }
-  Action learn_hymn(actor: group, site: place) "Ask the Old Shift to teach you Agnes Crane's hymn, Rest and be thankful" {
+  Action learn_hymn "Ask the Old Shift to teach you Agnes Crane's hymn, Rest and be thankful" at almshouse {
     Description "An hour of singing with eleven old people who disagree about every word.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, almshouse) and at(old_shift, almshouse) and lullOpen() and knows(actor, words_disputed) and not granted(actor, performance).
+    Requires at(old_shift, almshouse) and lullOpen() and knows(actor, words_disputed) and not granted(actor, performance).
     Time 6.
     On success { Assert granted(actor, performance). Assert knows(actor, hymn_learned). }
     Result "They teach it you the way the old teach anything: all at once, in three keys, with the words in dispute. An old woman at the far end, who you gather is Agnes Crane, beats time on the arm of her chair with a shuttle and stops them every second line. It is not a good hymn. It goes up where you expect it to go down, and the last verse is only the first one again, slower, the way you would sing it to a child you were putting to sleep. By the end of the hour you have it, and so, somehow, does the cat.".

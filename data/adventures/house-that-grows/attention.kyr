@@ -117,8 +117,8 @@ Module hhg "The House That Grows" {
     On success { Assert abed(actor). }
     Result "You lie down where you are, and close your eyes, and do not open them again.".
   }
-  Action lie_down_kitchen(actor: group, site: place) "Lie down on Kezu's bench and sleep" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kezu_kitchen) and not abed(actor) and dark().
+  Action lie_down_kitchen "Lie down on Kezu's bench and sleep" at kezu_kitchen {
+    Requires not abed(actor) and dark().
     On success { Assert abed(actor). }
     Result "You lie down on the bench by the fire, and close your eyes.".
   }

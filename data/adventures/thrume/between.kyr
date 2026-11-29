@@ -29,16 +29,16 @@ Module thrume "Thrume" {
     State eating "The Mouth eats.".
     State refused "The Mouth is shut.".
   }
-  Action sing_song(actor: group, site: place) "Sing the keepers' song into the Mouth" {
+  Action sing_song "Sing the keepers' song into the Mouth" at mouth_edge {
     Description "Every name of the old ones, and Thrume's last. A song is a thing remembered by the living.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mouth_edge) and knows(actor, song_known) and not sungClean(fells) and not woken(fells).
+    Requires knows(actor, song_known) and not sungClean(fells) and not woken(fells).
     Time 6.
     On success { Assert sungClean(fells). Assert state(the_mouth, refused). Set stirring(fells) to 0. }
     Result "You sing. Your voices make no sound here, and you sing anyway: every name, the hills that walked, one by one, as the Rememberer sang them. The Mouth takes the first name, and cannot swallow it; somebody far away is still remembering it. It takes the second, and cannot. By Thrume's name the whole slope is shuddering. Then, very slowly, the Mouth closes. Far above you, up through the grey and the dream and the bone, you feel the Quiet Court go quiet for ever.".
   }
-  Action shout_awake(actor: group, site: place) "Shout Thrume awake, so his dream ends and the Mouth starves" {
+  Action shout_awake "Shout Thrume awake, so his dream ends and the Mouth starves" at mouth_edge {
     Description "If he wakes, there is no dream to eat. There is also no Saltgrave, and no Ebb.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mouth_edge) and not sungClean(fells) and not woken(fells).
+    Requires not sungClean(fells) and not woken(fells).
     Time 1.
     On success { Set stirring(fells) to 10. }
     Result "You turn your back on the Mouth and shout his name up into the grey, all of you, as loud as you can, and the grey shakes, and the dream above you tears like paper.".

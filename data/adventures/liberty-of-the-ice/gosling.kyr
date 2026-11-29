@@ -200,14 +200,14 @@ Module pellam "The Liberty of the Ice" {
   Rule wedding_plain_heard when happened(ev_wedding_plain) and inPellam() and not heardNews(ev_wedding_plain) says "At noon, at the Ice Chapel, Parson Doody marries Thessaly Harker to Alderman Hamnet Gosling for a shilling, sober, in front of half the Fair. The bride says her part in a clear dry voice as if she were reading a bill. The alderman says his as if someone had died. Master Harker kisses his daughter, and shakes his son-in-law's hand, and smiles all through the wedding-breakfast at the Frozen Lamb, where Bel Ashby serves it herself and does not look at anyone." { Assert heardNews(ev_wedding_plain). }
   // A squire believed is at the wedding, and is expected to give.
   Relation presentGiven(group).
-  Action give_share_present(actor: group, site: place) "Give the bride, as the Squire of Hawsfold's wedding present, a share in the Perpetual Frost Company" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapel) and weddingOn() and invited(actor) and carries(actor, share) and not presentGiven(actor) and not frostCrashed(lisk).
+  Action give_share_present "Give the bride, as the Squire of Hawsfold's wedding present, a share in the Perpetual Frost Company" at chapel {
+    Requires weddingOn() and invited(actor) and carries(actor, share) and not presentGiven(actor) and not frostCrashed(lisk).
     Time 1 minute.
     On success { Assert presentGiven(actor). Increase conviction(harker, squire_claim) by 1. }
     Result "Master Harker sees the engraving, and the smiling sun, and his face does something complicated. 'A share,' he says. 'In Quarle's Company. How very forward-looking.' He has two hundred of them himself. He shakes his head at you as at a fellow investor, almost fondly.".
   }
-  Action give_cream_present(actor: group, site: place) "Give the wedding Mr. Quarle's frost-cream, as the Squire of Hawsfold's present" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapel) and weddingOn() and invited(actor) and quarleCream(quarle) and not presentGiven(actor).
+  Action give_cream_present "Give the wedding Mr. Quarle's frost-cream, as the Squire of Hawsfold's present" at chapel {
+    Requires weddingOn() and invited(actor) and quarleCream(quarle) and not presentGiven(actor).
     Time 1 minute.
     On success { Assert presentGiven(actor). Increase conviction(harker, squire_claim) by 1. }
     Result "Mr. Quarle comes in through the flap with a pewter pot packed in salt and ice, and a basket of spoons, and the whole wedding eats frost-cream on the ice in the middle of the ceremony, and Parson Doody has three spoonfuls and forgets the vows. Everyone talks of the Squire of Hawsfold's present for a week.".
@@ -218,8 +218,8 @@ Module pellam "The Liberty of the Ice" {
   Entity ev_squire_missed: fact "the Squire missed the wedding".
   Rule squire_missed_heard when happened(ev_squire_missed) and inPellam() and not heardNews(ev_squire_missed) says "They are saying on the ice that the Squire of Hawsfold's chair at the Harker wedding stood empty right through it, with a card on it, and that Master Harker kept looking at it." { Assert heardNews(ev_squire_missed). }
   // Brought to the wedding, the bear comes in.
-  Action bear_to_wedding(actor: group, site: place) "Walk Absolute up Freezeland Street on his chain to the Ice Chapel, with Hester" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bear_stake) and bearCalmed(absolute) and at(hester, bear_stake) and thirdDay() and hour(clock) >= 11 and hour(clock) < 12 and not bearAtWedding(absolute).
+  Action bear_to_wedding "Walk Absolute up Freezeland Street on his chain to the Ice Chapel, with Hester" at bear_stake {
+    Requires bearCalmed(absolute) and at(hester, bear_stake) and thirdDay() and hour(clock) >= 11 and hour(clock) < 12 and not bearAtWedding(absolute).
     Time 2.
     On success { Assert bearAtWedding(absolute). Assert at(absolute, freezeland_low). Assert at(hester, freezeland_low). Assert at(actor, freezeland_low). }
     Result "Hester says it is the worst idea she has ever heard, and comes. Absolute walks up Freezeland Street between you on his chain, rolling, in his muzzle, sniffing at the gingerbread, while the Fair parts in front of him like water; and outside the Ice Chapel, where the wedding-cake is on a trestle under the ribbons, he stops, and lifts his nose, and stands up.".

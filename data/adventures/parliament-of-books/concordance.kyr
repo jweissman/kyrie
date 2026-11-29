@@ -67,8 +67,8 @@ Module calamy "A Parliament of Books" {
     Joins "'A pocket,' says Signature XVII. 'Fine. Not with anything written. I'll correct it.'".
     Leaves "'I'll be in the Market,' says the Signature, 'between A and the end of the alphabet.'".
   }
-  Action buy_quire(actor: group, site: place) "Pay the Remainderman an hour of your reading for the quire that will not stop talking" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, remainder_market) and readAloudHere(actor) and not lends(remainderman, quire_item, actor).
+  Action buy_quire "Pay the Remainderman an hour of your reading for the quire that will not stop talking" at remainder_market {
+    Requires readAloudHere(actor) and not lends(remainderman, quire_item, actor).
     Time 1.
     On success { Assert lends(remainderman, quire_item, actor). }
     Result "'Done,' says the Remainderman, 'and cheap, since you read so nicely.' He pushes the red quire across the trestle to you with one corner of himself. 'Take it. It complains.'".
@@ -176,8 +176,8 @@ Module calamy "A Parliament of Books" {
     On discuss { Assert haskFell(hask). Assert at(hask, sealed_stacks). Assert at(paperman, sealed_stacks). }
   }
   Relation quiresRecovered(group).
-  Action seize_quires(actor: group, site: place) "Take the Concordance's quires from Hask's feet" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rotunda) and at(hask, rotunda) and (dead(paperman) or routed(paperman)) and not quiresRecovered(concordance).
+  Action seize_quires "Take the Concordance's quires from Hask's feet" at rotunda {
+    Requires at(hask, rotunda) and (dead(paperman) or routed(paperman)) and not quiresRecovered(concordance).
     Time 1.
     On success { Assert quiresRecovered(concordance). Assert haskTaken(hask). Assert at(hask, reading_room). }
     Result "Hask does not fight you for them. He watches you gather the red quires off the floor with his big hands hanging, and when you have them all he says, 'He'll write it all again anyway. He's the Author,' and walks away up the gallery toward the Reading Room, and the Errata, who are waiting at the top of it, take him by the sleeves.".
@@ -189,15 +189,15 @@ Module calamy "A Parliament of Books" {
   }
   Observe hask_corrected at reading_room when haskTaken(hask) and at(hask, reading_room) "At the foot of the Catalogue, on a hard chair, sits Tobias Hask in his binder's apron with two of the Errata standing at his elbows like ushers, and in his lap a card with his own name on it, which he keeps reading, as if it might say something else.".
   // Sewn back: by the man who opened it, or by a binder's daughter.
-  Action hask_sews(actor: group, site: place) "Take Hask to the Concordance and let him Sew it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hex_concordance) and haskRelents(hask) and not concordanceRestored(concordance) and not haskSewing(hask).
+  Action hask_sews "Take Hask to the Concordance and let him Sew it" at hex_concordance {
+    Requires haskRelents(hask) and not concordanceRestored(concordance) and not haskSewing(hask).
     Time 1.
     On success { Assert haskSewing(hask). Assert at(hask, hex_concordance). Set sewingFrom(hask) to watch(clock). }
     Result "Hask kneels by the great book and lays the quires out in order, AUSPICE beside AUTUMN, and threads a needle with Stitchgate thread, and begins; and as he Sews he says the words, the right way round: go home, and come when you are called. He does not look up.".
   }
   Rule concordance_sewn when haskSewing(hask) and watch(clock) >= sewingFrom(hask) + 12 and not concordanceRestored(concordance) { Assert concordanceRestored(concordance). }
-  Action rhule_sews(actor: group, site: place) "Ask Hester Rhule to Sew the Concordance as her father would have" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hex_concordance) and travelsWith(rhule, actor) and quiresRecovered(concordance) and not concordanceRestored(concordance).
+  Action rhule_sews "Ask Hester Rhule to Sew the Concordance as her father would have" at hex_concordance {
+    Requires travelsWith(rhule, actor) and quiresRecovered(concordance) and not concordanceRestored(concordance).
     Time 12.
     On success { Assert concordanceRestored(concordance). Increase doubt(rhule) by 1. }
     Result "Hester Rhule takes off her grey coat and rolls up her sleeves over her square binder's hands and kneels by the great book. 'He taught me on a psalter,' she says, 'when they wouldn't let girls in the Company.' She Sews for six hours without looking up, AUSPICE to AUTUMN, and the other gaps, and says the words with every pull, the right way round. When she ties off, the red writing near the gaps stops running.".

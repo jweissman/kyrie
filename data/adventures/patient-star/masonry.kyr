@@ -101,9 +101,9 @@ Module season "The Patient Star" {
 
   // M4: the Nave of Sockets. Nine sockets, all empty; one beats.
   Observe nave_scene at nave when true "A nave so tall its roof cannot be seen, with nine sockets cut into its floor in a ring, each large enough for a hen's egg and each empty. One socket beats, faintly, like a pulse felt through stone.".
-  Action seat_ithmar(actor: group, carrier: member, site: place) "Set Ithmar in the beating socket" {
+  Action seat_ithmar(actor: group, carrier: member, site: place) "Set Ithmar in the beating socket" at nave {
     Description "The Patient is restored, and Imbar's past is quarried from the newest year backward, at the Masonry's own speed.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, nave) and memberOf(carrier, actor)
+    Requires memberOf(carrier, actor)
       and awake(carrier) and ownedItem(ithmar, carrier).
     Time 1 minute.
     Resolve drop(ithmar, carrier).
@@ -135,18 +135,18 @@ Module season "The Patient Star" {
     says "You have held an hour. The Patient is gone out past the planes, and the Masonry with it, and you with it, because you did not let go." {
     Assert exiled(corbel_site). Assert fellWith(party). }
   Relation fellWith(group).
-  Action touch_and_step(actor: group, carrier: member, site: place) "Touch the Heart and step away through the Keeping at once" {
+  Action touch_and_step(actor: group, carrier: member, site: place) "Touch the Heart and step away through the Keeping at once" at heart {
     Description "Only a wearer of Ithmar can: touch, and be gone at the speed of thought, at the jewel's own cost.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, heart) and memberOf(carrier, actor)
+    Requires memberOf(carrier, actor)
       and awake(carrier) and ownedItem(ithmar, carrier) and memories(actor) >= 3 and not exiled(corbel_site).
     Time 1 minute.
     On success { Decrease memories(actor) by 3. Assert exiled(corbel_site). Retract at(actor, heart). Assert at(actor, tideline). }
     Result "You touch the fall, and it falls, and you are gone through the jewel before it can take you: three of your own moments go into the setting as you step. Behind you, the Patient falls out past the planes, and the Masonry with it.".
   }
   // Saro, who has no past to lose, may offer to hold on.
-  Action saro_holds(actor: group, holder: member, site: place) "Let Saro hold on" {
+  Action saro_holds(actor: group, holder: member, site: place) "Let Saro hold on" at heart {
     Description "She will hold the Heart for as long as it takes, and fall with it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, heart) and travelsWith(saro, actor)
+    Requires travelsWith(saro, actor)
       and memberOf(holder, actor) and joinedAs(holder, saro) and not exiled(corbel_site).
     Time 10 minutes.
     Resolve inter(holder).
@@ -154,8 +154,8 @@ Module season "The Patient Star" {
     Result "'Go,' says Saro, with both hands on the fall. 'I know how to be still.' The last you see of her she is falling with it, out past the planes, and she is not afraid.".
   }
   // Bargain at the heart: terms better than the Corbel's. Name a line in history and hold the Masonry to it.
-  Action heart_bargain(actor: group, site: place) "Name a line in history to the Interlocutor, here, and hold the Masonry to it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, heart) and knows(actor, newest_backward)
+  Action heart_bargain "Name a line in history to the Interlocutor, here, and hold the Masonry to it" at heart {
+    Requires knows(actor, newest_backward)
       and carries(actor, ithmar) and not bargained(actor).
     Time 10 minutes.
     On success { Assert bargained(actor). Assert heldToLine(corbel_site). }

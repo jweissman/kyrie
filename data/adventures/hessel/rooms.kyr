@@ -38,16 +38,16 @@ Module hessel "The Banns at Hessel" {
     Says "'Peace!' Mrs Cherrett's stick comes down on the floor. 'With that pink-heeled dancing-master! I laughed because the old heron was funny, and so she was.' She glares at the stuffed pike. Then she looks at Ismay, at her ledger by the window, and something in her face gives. 'Oh, very well,' she says. 'Go and tell him I regret it. I don't. But you can tell him so. I'll not choke on the word myself, mind.'".
     On discuss { Assert knows(actor, cherrett_will_regret). }
   }
-  Action apologise_form(actor: group, site: place) "Express Mrs Cherrett's regret to Mr Twiss, in form, naming the Rule" {
+  Action apologise_form "Express Mrs Cherrett's regret to Mr Twiss, in form, naming the Rule" at twiss_parlour {
     Description "In his parlour, by one of her household, with the word regret and not the word sorry.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, twiss_parlour) and at(twiss, twiss_parlour)
+    Requires at(twiss, twiss_parlour)
       and legs(actor) and knows(actor, cherrett_will_regret) and knows(actor, twiss_form) and householdBarred(cherrett) and not twissOffended(actor).
     Time 2.
     On success { Assert householdAdmitted(cherrett). Increase twissFavour(twiss) by 1. }
     Result "You stand in the middle of Mr Twiss's carpet and say that Mrs Abigail Cherrett, of the Circus, has charged you to express her very great regret that she was so unhappy as to give offence, in the second figure of the Countess of Arne's minuet, against the spirit of the Rule that the Rooms are for the pleasure of all who keep them. Mr Twiss listens with his eyes shut. When you have done he opens them. 'Regret,' he says softly. 'Not sorry.' He takes a card from his desk and writes on it, in a hand like a garden in a frost. 'Mrs Cherrett and her household,' he says, 'are welcome at the Rooms. Tell her the Countess has asked after her ankle.'".
   }
-  Action apologise_plain(actor: group, site: place) "Tell Mr Twiss that Mrs Cherrett is sorry, and ask him to let her household in" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, twiss_parlour) and at(twiss, twiss_parlour)
+  Action apologise_plain "Tell Mr Twiss that Mrs Cherrett is sorry, and ask him to let her household in" at twiss_parlour {
+    Requires at(twiss, twiss_parlour)
       and legs(actor) and knows(actor, cherrett_will_regret) and not knows(actor, twiss_form) and householdBarred(cherrett) and not twissOffended(actor) and not triedPlain(actor).
     Time 2.
     Resolve check(actor, persuasion, dc_hard).
@@ -104,15 +104,15 @@ Module hessel "The Banns at Hessel" {
   Rule brocca_drinks when secondDay() and hour(clock) >= 17 and hour(clock) < 21 and not at(brocca, two_poles) and not broccaSober(brocca) and not broccaDone(brocca) and not following(brocca, party) and not travelsWith(brocca, party) { Assert at(brocca, two_poles). }
   Rule twiss_waits when secondDay() and hour(clock) >= 19 and hour(clock) < 21 and not broccaDone(brocca) and not twissFrantic(twiss) { Assert twissFrantic(twiss). Assert at(twiss, vestibule). }
   Observe twiss_frantic at vestibule when twissFrantic(twiss) and not broccaDone(brocca) "Mr Twiss is in the vestibule in his ballroom silks, walking up and down between the mirrors, so that there are a great many of him, all of them frantic. 'The first violin,' he is saying to Pocklington, to the ceiling, to anyone. 'Without a first violin there is no band. Without a band there is no assembly. I have opened these Rooms every night of the Season for twenty years.'".
-  Action sober_brocca(actor: group, site: place) "Walk Signor Brocca round the yard and put his head under the pump" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, two_poles) and at(brocca, two_poles) and not broccaSober(brocca).
+  Action sober_brocca "Walk Signor Brocca round the yard and put his head under the pump" at two_poles {
+    Requires at(brocca, two_poles) and not broccaSober(brocca).
     Time 3.
     On success { Assert broccaSober(brocca). Assert acceptsEscort(brocca, actor). Assert following(brocca, actor). }
     Result "Twice round the yard, once under the pump, and a pint of the landlord's black coffee that tastes of the pot. Signor Brocca comes up out of the pump-trough like a drowned cat and looks at you with sudden, terrible clarity. 'The Rooms,' he says. 'It is Saturday? It is the Rooms. Twiss will kill me.' He picks up his violin case and holds it to his chest. 'Take me. Take me up the hill.'".
   }
-  Action carry_brocca(actor: group, site: place) "Carry Signor Brocca up the Parade on your back, violin and all" {
+  Action carry_brocca "Carry Signor Brocca up the Parade on your back, violin and all" at abbey_yard {
     Description "He is not heavy. The Parade is.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbey_yard) and following(brocca, actor) and broccaSober(brocca) and not broccaDone(brocca).
+    Requires following(brocca, actor) and broccaSober(brocca) and not broccaDone(brocca).
     Time 2.
     Resolve check(actor, brawn, dc_easy).
     On success { Retract following(brocca, actor). Assert at(brocca, vestibule). Retract at(actor, abbey_yard). Assert at(actor, circus). }

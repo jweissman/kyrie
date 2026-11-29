@@ -14,9 +14,8 @@ Module tallow "Tallow Deep" {
     Says "'Three notes,' she says. 'Sing them back, and I will show you my old line. I cannot carry it any more.' She whistles a high note and a low one. 'Those are the two. I will not tell you twice in the same game.'".
     On discuss { Assert knows(actor, lc_raven_song_known). }
   }
-  Action lc_song_listen(actor: group, site: place) "Listen to the raven's three notes" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and at(lc_mirror_raven, site) and able(lc_mirror_raven) and knows(actor, lc_raven_song_known)
+  Action lc_song_listen "Listen to the raven's three notes" at lc_mirror_array {
+    Requires at(lc_mirror_raven, site) and able(lc_mirror_raven) and knows(actor, lc_raven_song_known)
       and not lcSongChoosing(actor) and not lcSongPlaying(actor) and not lcSongWon(actor)
       and watch(clock) >= lcSongAgain(actor).
     Time 10 minutes.
@@ -42,9 +41,8 @@ Module tallow "Tallow Deep" {
     "The raven waits for the next note.".
   // Each note answered as it is sung: the next of the three where it is the one she sang, and a miss where it is
   // not, with an hour to wait from when the note is done (it takes its ten minutes, a watch).
-  Action lc_song_high(actor: group, site: place) "Sing a high note" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and at(lc_mirror_raven, site) and able(lc_mirror_raven) and lcSongPlaying(actor) and lcSongStep(actor) < 3.
+  Action lc_song_high "Sing a high note" at lc_mirror_array {
+    Requires at(lc_mirror_raven, site) and able(lc_mirror_raven) and lcSongPlaying(actor) and lcSongStep(actor) < 3.
     Time 10 minutes.
     On success {
       If not lcSongHighExpected(actor), Retract lcSongPlaying(actor).
@@ -54,9 +52,8 @@ Module tallow "Tallow Deep" {
     }
     Result "You sing a high note.".
   }
-  Action lc_song_low(actor: group, site: place) "Sing a low note" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and at(lc_mirror_raven, site) and able(lc_mirror_raven) and lcSongPlaying(actor) and lcSongStep(actor) < 3.
+  Action lc_song_low "Sing a low note" at lc_mirror_array {
+    Requires at(lc_mirror_raven, site) and able(lc_mirror_raven) and lcSongPlaying(actor) and lcSongStep(actor) < 3.
     Time 10 minutes.
     On success {
       If lcSongHighExpected(actor), Retract lcSongPlaying(actor).
@@ -73,9 +70,8 @@ Module tallow "Tallow Deep" {
   }
   Observe lc_song_missed at lc_mirror_array when lcSongMissed(party) and at(lc_mirror_raven, lc_mirror_array)
     and able(lc_mirror_raven) "The raven makes a sound like a cough. 'That was not it. Give me an hour and we can try again.'".
-  Action lc_song_finish(actor: group, site: place) "Finish the song with the raven" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and at(lc_mirror_raven, site) and able(lc_mirror_raven) and lcSongPlaying(actor) and lcSongStep(actor) == 3.
+  Action lc_song_finish "Finish the song with the raven" at lc_mirror_array {
+    Requires at(lc_mirror_raven, site) and able(lc_mirror_raven) and lcSongPlaying(actor) and lcSongStep(actor) == 3.
     Time 10 minutes.
     On success { Retract lcSongPlaying(actor). Assert lcSongWon(actor). Assert knows(actor, lc_raven_line_known). }
     Result "The raven repeats the last note, very nearly in tune. She hops behind a pane and noses out a coil of line. 'You can have it. I used to tie things down when the water was moving.'".

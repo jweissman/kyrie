@@ -24,9 +24,9 @@ Module travelling_tinker "A tinker on the square" {
   }
   Observe at_work at market when state(bird, broken) and at(tinker, market) "A tinker has set his barrow down by the well, and is working through what the town has brought him: a kettle, a lock, a lantern with no hinge, and a tin bird with its spring out. 'One at a time,' he says to everyone, cheerfully. 'One at a time.'".
   // A try at the spring that goes wrong is a story, not a loss.
-  Action try_spring(actor: group, site: place) "Try the bird's spring, and see if it goes back" {
+  Action try_spring "Try the bird's spring, and see if it goes back" at market {
     Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, market) and state(bird, broken) and at(tinker, market) and not fumbled(actor).
+    Requires state(bird, broken) and at(tinker, market) and not fumbled(actor).
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state(bird, broken). Assert state(bird, mended). Assert helped(actor). }
     On failure { Assert fumbled(actor). }

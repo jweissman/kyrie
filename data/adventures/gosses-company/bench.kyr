@@ -189,9 +189,9 @@ Module pentrice "Gosse's Company" {
   }
   Discovery ned_wants "Ned Cherry, a treble of the Children of the Close, wants to be a player with Gosse's Company instead of an angel." { Known by ned. }
   Relation nedRuns(group). Relation nedLent(group). Relation nedStays(group).
-  Action help_ned(actor: group, site: place) "Help Ned Cherry over the choir school wall at dusk, and take him to the Moon" {
+  Action help_ned "Help Ned Cherry over the choir school wall at dusk, and take him to the Moon" at close {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, close) and knows(actor, ned_wants) and not nedRuns(ned) and not nedLent(ned)
+    Requires knows(actor, ned_wants) and not nedRuns(ned) and not nedLent(ned)
       and not nedStays(ned) and hour(clock) >= 19 and week() and not triedNed(actor).
     Resolve check(actor, stealth, dc_fair).
     On success { Assert nedRuns(ned). Retract at(ned, school_yard). Assert at(ned, moon_loft). Increase slight(mallory) by 2. }

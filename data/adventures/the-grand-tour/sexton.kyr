@@ -62,8 +62,8 @@ Module sennet "The Grand Tour" {
     Says "'Again?' She looks at you, and you see her decide not to ask why; she has heard the silence too. 'At the turn. All of us. Cash Only can hang on my tail.' She is gone down the stairs before you have finished.".
     On discuss { Retract bellStopped(sennet_bay). }
   }
-  Action cut_muffle(actor: group, site: place) "Cut the rope off the bell's clapper" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, belfry) and bellMuffled(sennet_bay).
+  Action cut_muffle "Cut the rope off the bell's clapper" at belfry {
+    Requires bellMuffled(sennet_bay).
     Time 1.
     On success { Retract bellMuffled(sennet_bay). }
     Result "You saw through your own knots with a knife, and the clapper swings free, and touches the bell, very lightly; and the whole tower hums.".

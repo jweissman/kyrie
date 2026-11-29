@@ -33,17 +33,17 @@ Module longman "The Long Man" {
   // Taking a side is a choice with a cost: the warrior's way buys a man, the cleric's way wakes a priest, and neither
   // does the other's work. One answer closes the other.
   Relation sidedWarrior(group). Relation sidedCleric(group).
-  Action side_warrior(actor: group, site: place, w: member, c: member) "Tell {c} that {w} is right about the forty crowns, and go to the foreman" {
+  Action side_warrior(actor: group, site: place, w: member, c: member) "Tell {c} that {w} is right about the forty crowns, and go to the foreman" at green {
     Description "Forty crowns and a man at the Hall who will not be paid. {w} will go in with the first of the money.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and quarrelled(party) and not sidedWarrior(party) and not sidedCleric(party)
+    Requires quarrelled(party) and not sidedWarrior(party) and not sidedCleric(party)
       and memberOf(w, actor) and hasCalling(w, calling_warrior) and memberOf(c, actor) and hasCalling(c, calling_cleric) and quantity(actor, gold) >= 3.
     Time 1.
     On success { Assert sidedWarrior(party). Decrease quantity(actor, gold) by 3. Increase quantity(dunnet, gold) by 3. Assert promisedDoor(dunnet). Retract serves(dunnet, venn). }
     Result "{c} says nothing, and goes on saying nothing all the way up the Hall lane. {w} finds Dunnet in the yard and puts three coin in his hand without a word of explanation, as a man pays a debt to his own trade. Dunnet counts them twice. 'The bar comes off the cellar door at dark,' he says, low. 'For you.' Behind you {c} has stopped at the gate and is looking at the hill with an expression you will remember at the wrong moment.".
   }
-  Action side_cleric(actor: group, site: place, w: member, c: member) "Tell {w} that {c} is right, and take the font to Mother Ysolt" {
+  Action side_cleric(actor: group, site: place, w: member, c: member) "Tell {w} that {c} is right, and take the font to Mother Ysolt" at green {
     Description "{c} will say what the notches are, in the chapel, before the parish; {w} will hold the door.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and quarrelled(party) and not sidedWarrior(party) and not sidedCleric(party)
+    Requires quarrelled(party) and not sidedWarrior(party) and not sidedCleric(party)
       and memberOf(w, actor) and hasCalling(w, calling_warrior) and memberOf(c, actor) and hasCalling(c, calling_cleric) and knows(actor, notches_known).
     Time 3.
     On success { Assert sidedCleric(party). Assert convinced(ysolt). }

@@ -31,9 +31,9 @@ Module gaunt "A Winter in Carth" {
   // letter, at the head of each new book, and not one has read. A cleric can read it. Nobody else in Gaunt can, and no
   // one will have asked.
   Discovery first_leaf "Under the first line of the Register, the original goes on for nine lines in the old rubric: In the year the Bishop went away, the Penitentiary took up his keys, to keep and not to have, until they be asked for. Thirty-two keys are named; thirty-one were received. The Minster is of two towers, whereof the one shall carry the bell and the other the light, when it is asked for. To the poor of Gaunt the fallen wood, for ever.".
-  Action read_first_leaf(actor: group, site: place, m: member) "Have {m} read the first leaf of the Register in the old rubric, under the clerks' copy" {
+  Action read_first_leaf(actor: group, site: place, m: member) "Have {m} read the first leaf of the Register in the old rubric, under the clerks' copy" at penitentiary {
     Description "The clerks copy it at the head of every new book and not one of them has read it. It is nine lines. It will take an hour at the lectern with the Lady Penitentiary looking up from her desk.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, penitentiary) and daytime() and memberOf(m, actor) and hasCalling(m, calling_cleric) and awake(m) and not knows(actor, first_leaf).
+    Requires daytime() and memberOf(m, actor) and hasCalling(m, calling_cleric) and awake(m) and not knows(actor, first_leaf).
     Time 6.
     On success { Assert knows(actor, first_leaf). }
     Result "{m} stands at the first lectern with a finger under the rubric, and reads it a line at a time, under the breath, the way one reads a thing one has been taught as a boy and never needed. At her desk by the fire Dame Hawise has stopped writing. Nine lines. The year the Bishop went away: the keys, taken up to keep and not to have, until they be asked for. Thirty-two named; thirty-one received. A Minster of two towers, the one to carry the bell and the other the light, when it is asked for. To the poor of Gaunt the fallen wood, for ever. {m} reads the last word aloud, and nobody in the room moves. 'It does not say where he went,' {m} says. 'It does not say who is to ask.'".
@@ -43,16 +43,16 @@ Module gaunt "A Winter in Carth" {
   // and the keys and the towers lost; the woodmen stand down for the winter, not for ever. The cleric's reading stays whole.
   Discovery first_leaf_ear "A bard's version of the first leaf, taken by ear from the clerks' muttering: the Bishop went away, the Penitentiary took up his keys, and to the poor of Gaunt the fallen wood, for a year and a day. The rest was lost in the sound of the pens.".
   Relation grantYear(group).
-  Action recite_first_leaf(actor: group, site: place, m: member) "Have {m} sit with the clerks and take the old rubric down by ear, as they mutter it" {
+  Action recite_first_leaf(actor: group, site: place, m: member) "Have {m} sit with the clerks and take the old rubric down by ear, as they mutter it" at penitentiary {
     Description "The clerks copy the first leaf at the head of every new book, mouthing as they go. It will take an hour of sitting where the Lady Penitentiary can see you, and what is got is a tune, not a text.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, penitentiary) and daytime() and memberOf(m, actor) and hasCalling(m, calling_bard) and awake(m) and not knows(actor, first_leaf) and not knows(actor, first_leaf_ear).
+    Requires daytime() and memberOf(m, actor) and hasCalling(m, calling_bard) and awake(m) and not knows(actor, first_leaf) and not knows(actor, first_leaf_ear).
     Time 6.
     On success { Assert knows(actor, first_leaf_ear). }
     Result "{m} takes a stool at the end of the long bench and shuts both eyes, and the clerks go on mouthing at their lecterns, a murmur like a mill-race. After an hour {m} has a run of sounds that scan and mean nothing, and under them, twice, three words that do: the keys, and the wood, and a year. 'For ever, or for a year and a day,' {m} says, quietly, at the door. 'It does not carry. I have the grant, as a song has a grant.' At her desk by the fire Dame Hawise has watched all of it, and has not looked down once.".
   }
-  Action grant_to_woodmen_ear(actor: group, site: place) "Sing the Wood-reeve's woodmen the grant as you took it down: the fallen wood to the poor of Gaunt, for a year and a day" {
+  Action grant_to_woodmen_ear "Sing the Wood-reeve's woodmen the grant as you took it down: the fallen wood to the poor of Gaunt, for a year and a day" at wood_edge {
     Description "It opens the wood by right, but a right you cannot swear to, and only as long as the winter. It tells the Lady Penitentiary nothing.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wood_edge) and at(woodmen, site) and able(woodmen) and knows(actor, first_leaf_ear) and not knows(actor, first_leaf) and not leafUsed(actor).
+    Requires at(woodmen, site) and able(woodmen) and knows(actor, first_leaf_ear) and not knows(actor, first_leaf) and not leafUsed(actor).
     Time 2.
     On success { Assert leafUsed(actor). Assert grantShown(actor). Assert grantYear(actor). Assert at(woodmen, limbo). }
     Result "You give them what you have, as it came to you, in the tune it came in. The biggest woodman listens with his billhook on his shoulder, and at 'a year and a day' he shakes his head. 'Ever, my father said,' he says. 'Not a year.' He looks at the board on its post for some time. 'But you've the right of it, near enough, and I'll not be the one to say the Reeve's is better.' The three go back into the holly. In the morning, you suppose, they will be cutting.".
@@ -63,16 +63,16 @@ Module gaunt "A Winter in Carth" {
   Relation leafUsed(group). Relation grantShown(group). Relation hawiseReadLeaf(group).
 
   // The choice. The cleric has read the leaf once. It can be used one way: it cannot be spent twice.
-  Action grant_to_woodmen(actor: group, site: place) "Show the Wood-reeve's woodmen the Bishop's grant, as read in the Register: to the poor of Gaunt the fallen wood, for ever" {
+  Action grant_to_woodmen "Show the Wood-reeve's woodmen the Bishop's grant, as read in the Register: to the poor of Gaunt the fallen wood, for ever" at wood_edge {
     Description "It opens the wood by right and not by leave. It tells the Lady Penitentiary nothing.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wood_edge) and at(woodmen, site) and able(woodmen) and knows(actor, first_leaf) and not leafUsed(actor).
+    Requires at(woodmen, site) and able(woodmen) and knows(actor, first_leaf) and not leafUsed(actor).
     Time 2.
     On success { Assert leafUsed(actor). Assert grantShown(actor). Assert at(woodmen, limbo). }
     Result "You give them the nine lines as you read them, the rubric and then the plain, standing in the snow before the board on its post. The biggest of the woodmen listens with his billhook on his shoulder, and when you have finished he goes to the post and puts his hand on the old cut letters under the Wood-reeve's board, TO THE POOR OF GAUNT, THE FALLEN WOOD, FOR EVER, as if they had just that moment appeared. 'I knew that,' he says, in an odd voice. 'My father said. I never knew it was wrote.' The three of them go back into the holly without another word, and do not come out. Thackray has not been told.".
   }
-  Action leaf_to_hawise(actor: group, site: place) "Lay the nine lines of the first leaf before Dame Hawise, as the Bishop wrote them" {
+  Action leaf_to_hawise "Lay the nine lines of the first leaf before Dame Hawise, as the Bishop wrote them" at penitentiary {
     Description "It tells the Lady Penitentiary what her keys are for. It opens nothing at the Wood.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, penitentiary) and at(hawise, penitentiary) and not masked(hawise) and knows(actor, first_leaf) and not leafUsed(actor) and not hawiseReadLeaf(hawise).
+    Requires at(hawise, penitentiary) and not masked(hawise) and knows(actor, first_leaf) and not leafUsed(actor) and not hawiseReadLeaf(hawise).
     Time 3.
     On success { Assert leafUsed(actor). Assert hawiseReadLeaf(hawise). Increase hawiseReasons(hawise) by 1. }
     Result "Dame Hawise listens with her pen laid across the page. When you have finished she gets up, and unhooks the billet of keys from her belt, and counts them aloud on the desk, one by one, in the voice of the Row, which she uses when she is frightened. 'Thirty-one,' she says. 'I have counted them every Michaelmas for eleven years, and never once asked why a Lady carries thirty-one of a thing whose first line is a number.' She puts them in your hand. 'Try them,' says the Lady Penitentiary, 'if you can think where.' You cannot. She takes them back. 'To keep and not to have,' she says. 'I have been had, by these, for eleven years.' She sits down.".
@@ -99,8 +99,8 @@ Module gaunt "A Winter in Carth" {
   Relation wolvesTurned(place).
   Rule wolves_rest when hour(clock) == 7 and wolvesTurned(deadfall) { Retract wolvesTurned(deadfall). }
   Relation wolvesRounded(group). Relation wolvesSung(group).
-  Action round_deadfall(actor: group, site: place) "Take the company and the sledge wide round the wolves, downwind, along the bank of the beck" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deadfall) and at(wolves, site) and able(wolves) and capable(actor, woodcraft) and not wolvesRounded(actor).
+  Action round_deadfall "Take the company and the sledge wide round the wolves, downwind, along the bank of the beck" at deadfall {
+    Requires at(wolves, site) and able(wolves) and capable(actor, woodcraft) and not wolvesRounded(actor).
     Time 3.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert wolvesRounded(actor). Assert wolvesTurned(deadfall). Assert at(wolves, limbo). Retract assails(wolves, actor). Retract warned(wolves, actor). }
@@ -108,9 +108,9 @@ Module gaunt "A Winter in Carth" {
     Result "You go off the woodmen's path onto the bank of the beck, where the hazel stands up through the snow, and keep the wind on your cheek so that it carries your smell away from them and not to them; theirs comes down on you, rank and warm. You go slowly. The biggest lifts her head as you pass, and holds it there, and you do not look at her. Half a mile on you come out on the track with the sledge and everyone you started with, and behind you in the dusk five grey shapes are going in single file along the other bank, in the same prints, toward Gaunt, and then not toward it.".
     Otherwise "Halfway round, the wind goes round, as it does in a wood at dusk, and the biggest lifts her head, and stands, and turns to look at you; and the rest stand up one after another, as if the snow had made them.".
   }
-  Action sing_the_wolves(actor: group, site: place) "Sing the Row's sliding rhyme at them, to the end: loud, slow, and walking out" {
+  Action sing_the_wolves "Sing the Row's sliding rhyme at them, to the end: loud, slow, and walking out" at deadfall {
     Description "The Row's children go into the Bishop's Wood singing, because their mothers told them wolves do not care for a tune that has an end.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deadfall) and at(wolves, site) and able(wolves) and knows(actor, second_verse) and not wolvesSung(actor).
+    Requires at(wolves, site) and able(wolves) and knows(actor, second_verse) and not wolvesSung(actor).
     Time 1.
     Resolve check(actor, performance, dc_fair).
     On success { Assert wolvesSung(actor). Assert wolvesTurned(deadfall). Assert at(wolves, limbo). Retract assails(wolves, actor). Retract warned(wolves, actor). }

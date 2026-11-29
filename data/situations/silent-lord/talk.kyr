@@ -3,8 +3,8 @@ Module silent_lord "The silent lord" {
   Topic porter_gate with porter "Ask {porter} about the gate" when true once {
     Says "'Shut at nine and open at six,' says {porter}, 'and I open it for nobody between, which the castellan said, and the marshal said, and the herald said he would be sorry to hear. There is the bell, if you must. I am a poor sort of porter if I cannot be woken. A person could ask me civilly.' He rubs his neck. 'Or pay me. I am not proud.' A glance at the north wall. 'Whatever you do, keep out of the ditch on that side. It floods foul and the dogs will not go near it.'".
   }
-  Action ring_bell(actor: group, site: place) "Ring the bell and ask the porter to open the wicket" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, outside) and (hour(clock) >= 21 or hour(clock) < 6)
+  Action ring_bell "Ring the bell and ask the porter to open the wicket" at outside {
+    Requires (hour(clock) >= 21 or hour(clock) < 6)
       and not night_open(house) and not hunted(house).
     Time 5 minutes.
     Resolve check(actor, persuasion, dc_fair).
@@ -12,15 +12,15 @@ Module silent_lord "The silent lord" {
     Result "The bell rings somewhere inside, and goes on ringing. After a while a lamp comes to the grating and a voice asks who comes at this hour. You tell it. The wicket opens a hand's breadth, and then enough.".
     Otherwise "The bell rings. The lamp comes to the grating, goes away again, and does not come back. The wicket stays as it was.".
   }
-  Action bribe_porter(actor: group, site: place) "Slip the porter three crowns through the grating" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, outside) and (hour(clock) >= 21 or hour(clock) < 6)
+  Action bribe_porter "Slip the porter three crowns through the grating" at outside {
+    Requires (hour(clock) >= 21 or hour(clock) < 6)
       and not night_open(house) and not hunted(house) and quantity(actor, gold) >= 3.
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(porter, gold) by 3. Assert night_open(house). }
     Result "The porter says nothing, and the three crowns go in through the grating and do not come back. The wicket opens. 'You were never here,' he says, 'but mind the dogs.'".
   }
-  Action ask_wicket(actor: group, site: place) "Ask the porter to let you out by the wicket" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gatehouse) and at(porter, gatehouse)
+  Action ask_wicket "Ask the porter to let you out by the wicket" at gatehouse {
+    Requires at(porter, gatehouse)
       and (hour(clock) >= 21 or hour(clock) < 6) and not night_open(house).
     Time 2 minutes.
     Resolve check(actor, persuasion, dc_easy).
@@ -35,8 +35,8 @@ Module silent_lord "The silent lord" {
     Says "'They are loosed in the ward at the bell,' says {houndsman}, 'and called in at dawn, and they do not know a stranger from a thief, and nor do I.' She jerks her chin at a brindled old dog lying across the end pen. 'That one was his lordship's. He has howled at the chapel nine nights. Nobody has thought to ask him why.' She takes a bone out of the pail, looks at it, puts it back. 'A marrow-bone would quiet the lot of them. The cook will give you one, if she likes you.'".
     On discuss { Assert knows(actor, hounds_bone). Assert knows(actor, dog_howls). }
   }
-  Action make_much(actor: group, site: place) "Sit with the lord's old dog in the straw" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kennels) and at(old_dog, kennels) and at(houndsman, kennels)
+  Action make_much "Sit with the lord's old dog in the straw" at kennels {
+    Requires at(old_dog, kennels) and at(houndsman, kennels)
       and not warms_to(houndsman, actor).
     Time 3.
     On success { Assert warms_to(houndsman, actor). }
@@ -81,8 +81,8 @@ Module silent_lord "The silent lord" {
     Says "'Monkshood,' says {cook}. 'For the rats. I count it every Saturday against the steward's chalk, and if one root goes it will be found in somebody's soup before it is found in the cellar.' A small hard smile. 'Do not touch it.'".
     On discuss { Assert knows(actor, poison_known). }
   }
-  Action peel_for_cook(actor: group, site: place) "Peel and chop for the feast, as the cook directs" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen) and at(cook, kitchen) and not befriended(cook, actor).
+  Action peel_for_cook "Peel and chop for the feast, as the cook directs" at kitchen {
+    Requires at(cook, kitchen) and not befriended(cook, actor).
     Time 12.
     On success { Assert befriended(cook, actor). }
     Result "Two hours of onions and then a goose. By the end the cook has stopped explaining things to you, which is how you know it went well. 'Sit,' she says, and puts something hot in front of you.".
@@ -91,8 +91,8 @@ Module silent_lord "The silent lord" {
     Says "{cook} looks at the shelf, and then at the ceiling, and then, with great care, at nothing at all. 'I have been wondering where that got to,' she says. 'I expect it fell behind the dresser.'".
     On discuss { Give monkshood_kind to actor. }
   }
-  Action take_jar(actor: group, site: place) "Slip the jar of monkshood off the shelf while the cook's back is turned" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen) and knows(actor, poison_known) and not holding(actor, monkshood_kind)
+  Action take_jar "Slip the jar of monkshood off the shelf while the cook's back is turned" at kitchen {
+    Requires knows(actor, poison_known) and not holding(actor, monkshood_kind)
       and not befriended(cook, actor).
     Time 1.
     Resolve check(actor, stealth, dc_hard).
@@ -101,8 +101,8 @@ Module silent_lord "The silent lord" {
     Result "The cook turns to the fire. The jar is in your coat before she has finished turning back.".
     Otherwise "The cook's hand closes on your wrist without her having looked round. 'Put it back,' she says, 'and get out of my kitchen, and do not think I will forget your face.'".
   }
-  Action dose_jug(actor: group, site: place) "Stir the monkshood into the herald's jug" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen) and holding(actor, monkshood_kind) and not dosed(house)
+  Action dose_jug "Stir the monkshood into the herald's jug" at kitchen {
+    Requires holding(actor, monkshood_kind) and not dosed(house)
       and day(clock) == feastDay(house) and hour(clock) < 21 and hour(clock) >= 12.
     Time 1.
     Resolve check(actor, stealth, dc_fair).

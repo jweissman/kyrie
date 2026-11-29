@@ -44,9 +44,9 @@ Module lowwater "Low Water" {
   }
   Relation measured(entity). Relation channelLicensed(group). Relation feederLicensed(group).
   Discovery channel_measured "The Fulling Channel takes twenty-two ells a day from the Ninefold. Isaura measured it twice, with the same result.".
-  Action measure_channel(actor: group, site: place) "Gauge the Fulling Channel's draw, with Isaura's rod" {
+  Action measure_channel "Gauge the Fulling Channel's draw, with Isaura's rod" at rim_gauge {
     Description "Isaura sounds the brick channel at three places with the brass ell-rod and works the sum.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rim_gauge) and travelsWith(isaura, actor) and not measured(channel_gate).
+    Requires travelsWith(isaura, actor) and not measured(channel_gate).
     Time 3.
     On success { Assert measured(channel_gate). }
     Result "Isaura goes down on one knee on the wet brick and puts the ell-rod into the Channel at its head, at its middle, and at the bend, and each time reads it, and each time writes. She works the sum on her knee with the graphite. 'Twenty-two,' she says. 'Twenty-two ells and a half, if I'm generous to them, which I'm not.' She does it again, from the beginning. 'Twenty-two.'".
@@ -54,24 +54,24 @@ Module lowwater "Low Water" {
   Rule channel_known when measured(channel_gate) and not knows(party, channel_measured) says "Isaura closes her ledger on the figure: twenty-two ells a day." teaches channel_measured { }
 
   // Turning the head: by right (the Guild's leave, or the Hearing's order), or by force.
-  Action restore_channel(actor: group, site: place) "Turn the channel head back into the Ninefold's course" {
+  Action restore_channel "Turn the channel head back into the Ninefold's course" at rim_gauge {
     Description "Send all of the Ninefold down the Stair to the Mere, as it went before the Guild.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rim_gauge) and not state(channel_gate, to_mere)
+    Requires not state(channel_gate, to_mere)
       and (state(guild_chain, cut) or state(guild_chain, unlocked)).
     Time 2.
     On success { Assert state(channel_gate, to_mere). Assert turnedBy(channel_gate, actor). }
     Result "The wheel is stiff, and then it is not. The brick channel to the mills chokes and empties, the Stair's white water thickens, and along the Rim the hammers of the mills go one by one out of time, and stop.".
   }
-  Action feed_deep(actor: group, site: place) "Break out the old third mouth and send the Channel's water down it" {
+  Action feed_deep "Break out the old third mouth and send the Channel's water down it" at rim_gauge {
     Description "The oldest course, toward the Ninth Lock and the Deep, past the Mere.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rim_gauge) and knows(actor, feeder_known)
+    Requires knows(actor, feeder_known)
       and not state(channel_gate, to_deep) and (state(guild_chain, cut) or state(guild_chain, unlocked)).
     Time 3.
     On success { Assert state(channel_gate, to_deep). Assert turnedBy(channel_gate, actor). }
     Result "The patch comes out brick by brick, soft with age, and behind it the old grey arch goes on into the Rim, dry as a throat. You turn the wheel. The Channel's water leaves the brick for the grey stone as if it had always been waiting to, and goes in under the Rim with a hollow roar, and somewhere far below you, in the floor of the Bowl, something answers it with a long deep note.".
   }
-  Action close_channel_head(actor: group, site: place) "Set the channel head back to the Guild's channel" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rim_gauge) and not state(channel_gate, to_mills)
+  Action close_channel_head "Set the channel head back to the Guild's channel" at rim_gauge {
+    Requires not state(channel_gate, to_mills)
       and (state(guild_chain, cut) or state(guild_chain, unlocked)).
     Time 2.
     On success { Assert state(channel_gate, to_mills). }

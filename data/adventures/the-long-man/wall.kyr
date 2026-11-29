@@ -35,9 +35,9 @@ Module longman "The Long Man" {
   Observe door_looked beside broken_wall as event when tried(cellar_door, looking) "New planks, hung in a hole knocked through grey stone that was never meant to be broken: the stone is cracked for a yard round the hole, the way ice cracks.".
   Initially Assert keyholder(venn, cellar_door).
   // Shut in behind a barred door, a company can always make itself heard: at a price.
-  Action hammer_door(actor: group, site: place) "Hammer on the door until someone in the cellar hears" {
+  Action hammer_door "Hammer on the door until someone in the cellar hears" at gallery {
     Description "Somebody will come in the end. Everybody at the Hall will know who it was.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gallery) and state(cellar_door, barred)
+    Requires state(cellar_door, barred)
       and knows(actor, cellar_known).
     Time 6.
     On success { Assert state(cellar_door, unbarred). Assert hostile(venn, actor). }

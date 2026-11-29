@@ -16,8 +16,8 @@ Module muster "The Long Muster's Road" {
     Role "grey, below the crag, watching the shale". Species ridge_goat. Numbers 1. Peaceable.
   }
   Observe goat_sign at track1 as sign when true "Where the path starts to climb the droppings are in a line, and every dropping is on a stone that does not move.".
-  Action follow_goat_steep(actor: group, site: place) "Follow the ridge-goat up the steep, setting your feet where it sets its hooves" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, track1) and at(goat_steep, track1).
+  Action follow_goat_steep "Follow the ridge-goat up the steep, setting your feet where it sets its hooves" at track1 {
+    Requires at(goat_steep, track1).
     Time 3.
     On success { Assert at(actor, track2). }
     Result "It goes up the face as if the face were a stair, looking back twice with an expression of faint contempt, and you go up where it went and nowhere else. Every foot it uses holds. When you come to the top it is already standing on the next rock, chewing.".
@@ -28,14 +28,14 @@ Module muster "The Long Muster's Road" {
     Hurts with ledge_gust when gusting then steady.
   }
   Hazard ledge_gust "The Ledge's gusts" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
-  Action walk_goat_line(actor: group, site: place) "Walk where the ridge-goat walks, on the inside, and wait when it waits" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ledge1) and at(goat_ledge, ledge1) and state(ledge_wind, gusting).
+  Action walk_goat_line "Walk where the ridge-goat walks, on the inside, and wait when it waits" at ledge1 {
+    Requires at(goat_ledge, ledge1) and state(ledge_wind, gusting).
     Time 1.
     On success { Assert state(ledge_wind, steady). }
     Result "The goat stands in the lee of every buttress and does not step out until the gust has gone by, and you learn to do the same. By the third buttress you can feel the next gust before it comes, as a goat does, and your back is to the rock when it arrives.".
   }
-  Action follow_goat_shale(actor: group, site: place) "Follow the ridge-goat up the shale, in its steps" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pass_n) and at(goat_shale, pass_n) and state(goat_slide, loose).
+  Action follow_goat_shale "Follow the ridge-goat up the shale, in its steps" at pass_n {
+    Requires at(goat_shale, pass_n) and state(goat_slide, loose).
     Time 1.
     On success { Assert state(goat_slide, trodden). }
     Result "It goes up the slope in a long, unhurried zigzag, a hoof here and a hoof there, never across the fall line. You put your boots in its prints. The shale slides under the goat's step and under yours, and settles, and holds.".
@@ -47,8 +47,8 @@ Module muster "The Long Muster's Road" {
   }
   Discovery kites_known "The bone-kites perch only on the parapet's sound blocks, and circle the fallen arch, where nothing will bear them.".
   Observe kite_sign at via_n as sign when true "Rust-backed birds sit along the broken edge of the Viaduct in a row, each on its own block, shifting their feet. Over the fallen arch below three more hang on the draught without a wingbeat, circling a slope of blocks that none of them will land on.".
-  Action read_kites(actor: group, site: place) "Watch where the kites settle, and where they will not" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, via_n) and not kitesRead(actor).
+  Action read_kites "Watch where the kites settle, and where they will not" at via_n {
+    Requires not kitesRead(actor).
     Time 3.
     On success { Assert kitesRead(actor). Assert state(parapet_wind, rigged). }
     Result "You watch them an hour. They settle on the parapet in the same places every time, like men taking their old seats, and not once on any block that has a crack in it. The blocks they use run in a line along the parapet's inner edge. You note the line.".
@@ -64,20 +64,20 @@ Module muster "The Long Muster's Road" {
   Observe marmot_twice at pass_n as sound when not dark() "A whistle, and a second on its heels, and the whole slope empties. Every marmot has gone into the ground at once, and the scree is bare, and somewhere above the notch a large door is being opened." teaches marmots_known.
 
   // ── The wolves of the Old Causeway: dangerous, and three ways not to meet them ─────────────────────────────────
-  Action hold_wolves_flame(actor: group, site: place) "Stand together with lit torches, and let the pack look at the flame" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, causeway2) and at(wolves, causeway2) and able(wolves) and capable(actor, flame) and not tolerates(wolves, actor).
+  Action hold_wolves_flame "Stand together with lit torches, and let the pack look at the flame" at causeway2 {
+    Requires at(wolves, causeway2) and able(wolves) and capable(actor, flame) and not tolerates(wolves, actor).
     Time 0.
     On success { Assert tolerates(wolves, actor). Retract warned(wolves, actor). Assert wolvesTolerated(actor). }
     Result "You close up back to back with the torches held out and high, and the pack sits at the edge of the light and watches. One wolf gets up, circles, and lies down. They do not like the fire. They like it better than you.".
   }
-  Action feed_wolves(actor: group, site: place) "Throw the pack three days' rations and walk on while they fight over it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, causeway2) and at(wolves, causeway2) and able(wolves) and quantity(actor, rations) >= 3 and not tolerates(wolves, actor).
+  Action feed_wolves "Throw the pack three days' rations and walk on while they fight over it" at causeway2 {
+    Requires at(wolves, causeway2) and able(wolves) and quantity(actor, rations) >= 3 and not tolerates(wolves, actor).
     Time 0.
     On success { Decrease quantity(actor, rations) by 3. Assert tolerates(wolves, actor). Retract warned(wolves, actor). Assert wolvesTolerated(actor). }
     Result "The meat goes out into the heather and the dark moves after it. You are, for as long as it takes, a thing that smells like less than dinner. You do not hurry, and you do not look back.".
   }
-  Action shelter_picket(actor: group, site: place) "Climb into the legion's picket-tower and pull the ladder up after you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, causeway3) and dark() and holding(actor, rope) and not wolvesTolerated(actor).
+  Action shelter_picket "Climb into the legion's picket-tower and pull the ladder up after you" at causeway3 {
+    Requires dark() and holding(actor, rope) and not wolvesTolerated(actor).
     Time 0.
     On success { Assert wolvesTolerated(actor). }
     Result "The picket-tower is one room, roofless, ten feet up a wall of squared stone, with a stone ladder-socket the legion's sentries used. A rope over the lip does the same. Below, in the heather, the pack walks round it twice, and sits down, and in the morning is gone.".
@@ -127,14 +127,14 @@ Module muster "The Long Muster's Road" {
     Role "who leads the men who left the Sending". Ancestry human. Calling ranger. Level 4. Pronouns he. Manner grim. Peaceable.
     Greets "A lean man in a red cloak gone brown sits on a boulder with a bow across his back and does not come down. 'Pay,' he says. 'Or don't tell the Prefect. Which are you?'".
   }
-  Action pay_deserters(actor: group, site: place) "Pay the deserters their ten coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pass_s) and at(deserters, pass_s) and able(deserters) and quantity(actor, gold) >= 10 and not tolerates(deserters, actor).
+  Action pay_deserters "Pay the deserters their ten coin" at pass_s {
+    Requires at(deserters, pass_s) and able(deserters) and quantity(actor, gold) >= 10 and not tolerates(deserters, actor).
     Time 0.
     On success { Decrease quantity(actor, gold) by 10. Assert tolerates(deserters, actor). Retract warned(deserters, actor). Assert paidDeserters(actor). }
     Result "The tall one counts the coin into a helmet. 'They paid,' he says over his shoulder. The spears go up.".
   }
-  Action show_aurel_letter(actor: group, site: place) "Hold up the pouch addressed to the Centurion Lucilla Merula" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pass_s) and at(deserters, pass_s) and able(deserters) and holding(actor, aurel_letter_kind) and not tolerates(deserters, actor).
+  Action show_aurel_letter "Hold up the pouch addressed to the Centurion Lucilla Merula" at pass_s {
+    Requires at(deserters, pass_s) and able(deserters) and holding(actor, aurel_letter_kind) and not tolerates(deserters, actor).
     Time 0.
     On success { Assert tolerates(deserters, actor). Retract warned(deserters, actor). Assert aurelMet(actor). }
     Result "Aurel Merula comes down off the boulder faster than he meant to. He reads the superscription, in his own hand, nine years old. 'Where was that?' he says. 'The Eagle. I left it on the stack the spring I went over.' He takes it. 'They never touch another man's. It was a rule.' The spears go up.".

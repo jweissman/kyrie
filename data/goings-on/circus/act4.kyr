@@ -157,16 +157,16 @@ Module circus "Wapshott's Peregrine Circus" {
     says "The Colonel has stopped being awed. You see it happen: his chest comes up, his hand goes into his coat, and out of it, with a fumbling flourish, comes the trumpet. It is nine inches of brass with a ribbon on it. He is looking at ten lantern-necks and a lake with an expression of terrible joy." {
     Assert trumpetPending(wapshotts). Set trumpetAt(wapshotts) to watch(clock). }
   Rule trumpet_pocketed when trumpetPending(wapshotts) and not at(party, lake_shore) says "Behind you on the shore the Colonel has put the trumpet away, unblown. It is not a thing he can do in front of nobody." { Retract trumpetPending(wapshotts). }
-  Action stop_colonel(actor: group, site: place) "Take the Colonel by the elbow before he blows" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lake_shore) and trumpetPending(wapshotts).
+  Action stop_colonel "Take the Colonel by the elbow before he blows" at lake_shore {
+    Requires trumpetPending(wapshotts).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Retract trumpetPending(wapshotts). Assert trumpetDone(wapshotts). Assert colonelStopped(wapshotts). }
     Result "'Colonel,' you say, and put your hand on his sleeve. He looks at you, and at the herd, and at his trumpet. After a time he lowers it. 'You are right,' he says, in a small voice. 'There are some audiences one does not play to.'".
     Otherwise "He shakes you off, kindly, and puts the trumpet to his lips.".
   }
-  Action still_colonel(actor: group, site: place) "Let Mumchance lay a hand on the Colonel's arm" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lake_shore) and trumpetPending(wapshotts) and mumchanceAboard(wapshotts).
+  Action still_colonel "Let Mumchance lay a hand on the Colonel's arm" at lake_shore {
+    Requires trumpetPending(wapshotts) and mumchanceAboard(wapshotts).
     Time 0.
     On success { Retract trumpetPending(wapshotts). Assert trumpetDone(wapshotts). Assert colonelStopped(wapshotts). }
     Result "Mumchance walks across the mud without a sound and stands beside him, and puts one white-gloved hand lightly on his sleeve. The Colonel does not look round. His breath goes out of him. He lowers the trumpet slowly, as a man lowers a flag, and after a moment he takes off his hat. The herd goes on drinking.".

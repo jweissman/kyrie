@@ -45,9 +45,9 @@ Module pellam "The Liberty of the Ice" {
     "{?m} walks the length of the rope-walk heel and toe, eyes down, and stops at the far end by a board that is no different from the rest. 'Boards,' {?m} says, very low, 'are nailed or they aren't. That one has a thumb-worn edge and the hemp swept off it. She has walked backward the length of this room twelve hundred times and never once across it.' {?m} straightens. 'There is a hatch. I could have it up before her wheel has turned twice.'") as voice_hatch.
   // The company is offered two doors to the same cellar. The thief's is quick, and it is a door nobody asked about.
   Relation safferyAffronted(group).
-  Action thief_lifts_hatch(actor: group, site: place, m: member) "Have {m} lift the loose board at the end of the rope-walk while Widow Saffery's wheel is turning" {
+  Action thief_lifts_hatch(actor: group, site: place, m: member) "Have {m} lift the loose board at the end of the rope-walk while Widow Saffery's wheel is turning" at saffery_shop {
     Description "A quick way to a cellar you were not shown. The widow has not been asked, and will know it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, saffery_shop) and at(saffery, saffery_shop) and memberOf(m, actor) and hasCalling(m, calling_thief) and awake(m)
+    Requires at(saffery, saffery_shop) and memberOf(m, actor) and hasCalling(m, calling_thief) and awake(m)
       and knows(actor, hatch_suspected) and not knows(actor, starling_known) and not safferyTrusts(saffery) and not safferyAffronted(saffery).
     Time 1.
     On success { Assert knows(actor, starling_known). Assert safferyAffronted(saffery). }
@@ -62,9 +62,9 @@ Module pellam "The Liberty of the Ice" {
   // hers. This is the grave scene of a farce.
   Relation officeRead(place).
   Discovery saffery_office "The office for the drowned has been said for Davy Saffery at the hole on the Black Reach, by someone with the right to say it, and the Lisk Wife has asked the company to walk with her.".
-  Action read_office(actor: group, site: place, m: member) "Have {m} say the office for the drowned at the black hole, for Davy Saffery, with his mother holding the lantern" {
+  Action read_office(actor: group, site: place, m: member) "Have {m} say the office for the drowned at the black hole, for Davy Saffery, with his mother holding the lantern" at black_reach {
     Description "Thirty-one winters, and nobody has said the words. They are not long. It will take an hour in the cold, and it cannot be hurried.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, black_reach) and at(saffery, black_reach) and dark() and knows(actor, saffery_davy)
+    Requires at(saffery, black_reach) and dark() and knows(actor, saffery_davy)
       and memberOf(m, actor) and hasCalling(m, calling_cleric) and awake(m) and not officeRead(lisk) and not safferyAffronted(saffery) and not safferyTaken(saffery) and not iceGone().
     Time 6.
     On success { Assert officeRead(lisk). Assert knows(actor, saffery_office). }
@@ -75,9 +75,9 @@ Module pellam "The Liberty of the Ice" {
   // pennies, and the widow, who knows what was and was not the office, does not speak to them again. The searchers stop at
   // her light all the same. No second light comes up; the skate is carried in and the hook is left empty.
   Relation officeSung(place).
-  Action sing_office(actor: group, site: place, m: member) "Have {m} sing a wake-song for Davy Saffery at the black hole, having no office to say, and lay three coin on the ice" {
+  Action sing_office(actor: group, site: place, m: member) "Have {m} sing a wake-song for Davy Saffery at the black hole, having no office to say, and lay three coin on the ice" at black_reach {
     Description "It is not the words. It is what a stranger has, and the Lisk Wife will know the difference.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, black_reach) and at(saffery, black_reach) and dark() and knows(actor, saffery_davy) and quantity(actor, gold) >= 3
+    Requires at(saffery, black_reach) and dark() and knows(actor, saffery_davy) and quantity(actor, gold) >= 3
       and memberOf(m, actor) and hasCalling(m, calling_bard) and awake(m) and not officeRead(lisk) and not safferyAffronted(saffery) and not safferyTaken(saffery) and not iceGone().
     Time 6.
     On success { Assert officeRead(lisk). Assert officeSung(lisk). Assert safferyAffronted(saffery). Decrease quantity(actor, gold) by 3. }

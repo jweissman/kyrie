@@ -111,9 +111,9 @@ Module dorothea "The Dorothea" {
     On success { Spend dorothea_netting from actor. Assert netted(actor). }
     Result "You hang it from your hats and tar the cuffs, and look like a company of bee-keepers going to a funeral. The hum drops half a note.".
   }
-  Action rest_on_pier(actor: group, site: place) "Sit out in the breeze at the end of the pier until your head clears" {
+  Action rest_on_pier "Sit out in the breeze at the end of the pier until your head clears" at mangrow_pier {
     Description "The sea air does what the green takes away. It takes the better part of an hour.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_pier) and swelter(actor) >= 1.
+    Requires swelter(actor) >= 1.
     Time 6.
     On success { Decrease swelter(actor) by 2 or to nothing. }
     Result "You sit with your feet over the water and the wind coming off the roads, and the ringing eases a note at a time, until it is the Dorothea's rigging and no more.".
@@ -126,9 +126,9 @@ Module dorothea "The Dorothea" {
     On success { Spend dorothea_bark from actor. Assert barked(actor). Set swelter(actor) to 0. Set barkEnds(actor) to watch(clock) + 90. }
     Result "The pannikin goes round. The one who has drunk worse in the army says they have not. By the second round the cane has gone quiet, and the ringing is a sound you remember from somewhere else.".
   }
-  Action brew_for_the_boy(actor: group, site: place) "Steep the Mangrow bark for the boy" {
+  Action brew_for_the_boy "Steep the Mangrow bark for the boy" at deck {
     Description "A fever on a ship is a fever on a ship. This one the bark was made for.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and fever(hull) and holding(actor, dorothea_bark).
+    Requires fever(hull) and holding(actor, dorothea_bark).
     Time 2.
     On success { Spend dorothea_bark from actor. Retract fever(hull). Retract troubled(hull). }
     Result "Mab holds the pannikin and Nipper holds his nose. It takes three tries and a promise about the biscuit. By the second watch the sweat has gone cold and honest, and he is asking whether there is any more of the cheese.".
@@ -174,15 +174,15 @@ Module dorothea "The Dorothea" {
     Says "He lifts the loop of fishing-line over his head, and his hand shakes with the weight of it. 'The big bales are the Tolleth physic's,' he says. 'There are twenty-two. Take what two can carry, and tell the physic what it cost.' He lets his hand fall on the sheet. 'Tell nobody in Orsett where I am. I am not hiding. I am waiting until I am well enough to be arrested.'".
     On discuss { Give dorothea_strong_key to actor. }
   }
-  Action use_the_key(actor: group, site: place) "Cut the roots from the lock and turn Osk's key" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_yard) and holding(actor, dorothea_strong_key) and not storeOpen(actor).
+  Action use_the_key "Cut the roots from the lock and turn Osk's key" at mangrow_yard {
+    Requires holding(actor, dorothea_strong_key) and not storeOpen(actor).
     Time 2.
     On success { Spend dorothea_strong_key from actor. Assert storeOpen(actor). }
     Result "The fig has fought for the lock, but the key was cut for it, and it turns. The door swings in on cloves and dry stone.".
   }
-  Action pick_the_strongroom(actor: group, site: place) "Work the strong-room lock free of the fig's roots" {
+  Action pick_the_strongroom "Work the strong-room lock free of the fig's roots" at mangrow_yard {
     Description "A thief's job, and a patient one. The roots have been at the wards for most of a year.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_yard) and capable(actor, lockwork) and not storeOpen(actor).
+    Requires capable(actor, lockwork) and not storeOpen(actor).
     Time 4.
     Resolve check(actor, lockwork, dc_hard).
     On success { Assert storeOpen(actor). }
@@ -190,35 +190,35 @@ Module dorothea "The Dorothea" {
     Result "You find the wards by feel, between the roots, and lift them one by one in the humming dark. The last one gives a click. The door comes open on cloves.".
     Otherwise "A tendril has taken the pick; you break it out with the lock, and your hand with it. The sweat runs into the cuts, and the insects arrive in a body.".
   }
-  Action burn_the_fig(actor: group, site: place) "Burn the fig off the strong-room door with a torch" {
+  Action burn_the_fig "Burn the fig off the strong-room door with a torch" at mangrow_yard {
     Description "It is quick, and it is dry stone behind. The bark behind it is not stone.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_yard) and holding(actor, torch) and not storeOpen(actor).
+    Requires holding(actor, torch) and not storeOpen(actor).
     Time 2.
     On success { Spend torch from actor. Assert storeOpen(actor). Assert burntOpen(actor). }
     Result "The fig goes up with a noise like a bolt of wet cloth being torn, and a smell of burnt sugar, and the veranda behind it takes a share. When the roots have shrivelled the door falls open. The inside stops short of burning, but the nearest tier is black and the air is full of cloves, roasted.".
   }
   Relation barkTaken2(group).
-  Action take_bark(actor: group, site: place) "Carry a bale out of the strong-room" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_store) and storeOpen(actor) and not burntOpen(actor) and not barkTaken(actor).
+  Action take_bark "Carry a bale out of the strong-room" at mangrow_store {
+    Requires storeOpen(actor) and not burntOpen(actor) and not barkTaken(actor).
     Time 3.
     On success { Give dorothea_bark to actor. Assert barkTaken(actor). }
     Result "You take the nearest, which weighs as much as a drowned man, and carry it out into the heat with your teeth set. Behind you twenty more tiers go on waiting, in order, as the House left them.".
   }
-  Action take_second_bark(actor: group, site: place) "Carry a second bale out" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_store) and storeOpen(actor) and not burntOpen(actor) and barkTaken(actor) and not barkTaken2(actor).
+  Action take_second_bark "Carry a second bale out" at mangrow_store {
+    Requires storeOpen(actor) and not burntOpen(actor) and barkTaken(actor) and not barkTaken2(actor).
     Time 3.
     On success { Give dorothea_bark to actor. Assert barkTaken2(actor). }
     Result "A second, because a company of three can carry two and a half. The stencil on it says HELD; you hold it.".
   }
-  Action take_scorched_bark(actor: group, site: place) "Carry out the one bale the fire spared" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_store) and burntOpen(actor) and not barkTaken(actor).
+  Action take_scorched_bark "Carry out the one bale the fire spared" at mangrow_store {
+    Requires burntOpen(actor) and not barkTaken(actor).
     Time 3.
     On success { Give dorothea_bark to actor. Assert barkTaken(actor). Assert barkTaken2(actor). }
     Result "The outer tiers are cinders. You find one bale in the back that the smoke has only browned, and carry it out under your arm, coughing, past the smouldering veranda.".
   }
-  Action cut_bark(actor: group, site: place) "Find the white fig-leaf tree and cut your own bark" {
+  Action cut_bark "Find the white fig-leaf tree and cut your own bark" at mangrow_creek {
     Description "Vail has said what it looks like. A tree that weeps red does not hide.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_creek) and capable(actor, woodcraft) and not barkCut(actor).
+    Requires capable(actor, woodcraft) and not barkCut(actor).
     Time 6.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Give dorothea_bark to actor. Assert barkCut(actor). }
@@ -248,8 +248,8 @@ Module dorothea "The Dorothea" {
   // ── Left behind ─────────────────────────────────────────────────────────────────────────────────────────────────
   Rule left_behind_mangrow when homeward(hull) and bound(hull) == 5 and not aboardNow(party) and onMangrow(party) and not strandedMangrow(party) { Assert strandedMangrow(party). }
   Observe mangrow_stranded at mangrow_pier when strandedMangrow(party) "The Dorothea is a brown sail going north, and Sula Weir is sitting on the last good bollard watching it go. 'Bascom does not wait for anyone,' she says. 'It is her most reliable quality. The bark-cutter Hesper takes passengers for nine, on the tide, when her master is sober.'".
-  Action sail_on_the_hesper(actor: group, site: place) "Pay nine coin to go home on the bark-cutter Hesper" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mangrow_pier) and strandedMangrow(actor) and quantity(actor, gold) >= 9.
+  Action sail_on_the_hesper "Pay nine coin to go home on the bark-cutter Hesper" at mangrow_pier {
+    Requires strandedMangrow(actor) and quantity(actor, gold) >= 9.
     Time 1.
     On success { Decrease quantity(actor, gold) by 9. Retract at(actor, mangrow_pier). Assert at(actor, quay). Retract strandedMangrow(actor). Set swelter(actor) to 0. }
     Result "The Hesper is a cutter with a hold full of nothing and a master with a hand like a ham, and she takes five days to do what the Dorothea did in five, with a good deal less conversation. At Tolleth she puts you on the quay without a word, and is gone before you have your feet.".

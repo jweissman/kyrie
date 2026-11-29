@@ -29,8 +29,8 @@ Module wrayford "The Third Night" {
     Says "'Find out whether Wrayford is in rebellion.' She does not slow her horse, or her voice. 'If it is, I have a warrant for ten for every rider hurt and the carters' row burned to the stones, and I will do it. If it is not, I will take the lord's toll money and go home, and be glad.' She looks at you for the first time. 'I would rather go home. People think a captain likes a burning. Nobody likes a burning.'".
     On discuss { Assert knows(actor, captain_question). Assert captainMet(actor). }
   }
-  Action meet_captain(actor: group, site: place) "Walk beside the captain's horse and tell her what Wrayford is, before the Bench does" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, south_road) and at(sefton, south_road) and captainMet(actor) and not triedCaptain(actor).
+  Action meet_captain "Walk beside the captain's horse and tell her what Wrayford is, before the Bench does" at south_road {
+    Requires at(sefton, south_road) and captainMet(actor) and not triedCaptain(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_fair).
     On success { Increase captainView(sefton) by 1. Assert triedCaptain(actor). }
@@ -39,15 +39,15 @@ Module wrayford "The Third Night" {
     Otherwise "She listens to the first sentence and then says, 'I'll see for myself,' and touches her horse, and you are walking alone.".
   }
   Relation triedCaptain(group).
-  Action tell_captain_fire(actor: group, site: place) "Tell the captain at supper that there was no rising: a riot, and a thief" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, guild_hall) and at(sefton, guild_hall) and knows(actor, fire_pinch)
+  Action tell_captain_fire "Tell the captain at supper that there was no rising: a riot, and a thief" at guild_hall {
+    Requires at(sefton, guild_hall) and knows(actor, fire_pinch)
       and (carries(actor, daybook) or pinchExposed(wray)) and not captainPinch(actor).
     Time 1.
     On success { Assert captainPinch(actor). Increase captainView(sefton) by 2. Assert pinchExposed(wray). }
     Result "You tell her about the flask in the ash, and the shirt, and the day-book, and what is in it, and when you have finished she turns, slowly, to look down the table at Alderman Gidley, who has gone the colour of the swan. 'So the carters broke a chain,' she says, 'and threw your board in the river, and your collector burned your toll-house to hide that he was robbing you.' She puts her bread down. 'That is not a rising, Alderman. That is a riot, and a thief.' Nobody at the table says anything at all.".
   }
-  Action tell_captain_funeral(actor: group, site: place) "Tell the captain that Wrayford will bury its dead, not burn" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, guild_hall) and at(sefton, guild_hall) and not captainFuneral(actor)
+  Action tell_captain_funeral "Tell the captain that Wrayford will bury its dead, not burn" at guild_hall {
+    Requires at(sefton, guild_hall) and not captainFuneral(actor)
       and (buried(wat_dead) or mothersMet(wray) or releaseUnderway(wray)).
     Time 1.
     On success { Assert captainFuneral(actor). Increase captainView(sefton) by 1. }

@@ -34,8 +34,8 @@ Module thrume "Thrume" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate settles the matter for the tithe-takers. They take their sacks east.".
   }
-  Action thm_local_way(actor: group, site: place) "Carry Hesper’s hush-stone through the salt watch" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, salt_road) and at(thm_counting_party, salt_road) and at(thm_counting_leader, salt_road)
+  Action thm_local_way "Carry Hesper’s hush-stone through the salt watch" at salt_road {
+    Requires at(thm_counting_party, salt_road) and at(thm_counting_leader, salt_road)
       and not thmDangerSettled(actor) and holding(actor, hush_stone).
     Time 5 minutes.
     On success { Assert thmDangerSettled(actor). Retract at(thm_counting_party, salt_road). Retract at(thm_counting_leader, salt_road). }

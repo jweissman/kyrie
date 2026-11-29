@@ -81,8 +81,8 @@ Module tallow "Tallow Deep" {
     On success { Assert lcCellDefied(actor). Retract peaceable(lc_cell). Assert assails(lc_cell, actor). }
     Result "The nearest of them puts the pack down. They draw together.".
   }
-  Action lc_question_account(actor: group, site: place) "Challenge the counting circle's account" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end) and at(lc_cell, site)
+  Action lc_question_account "Challenge the counting circle's account" at west_end {
+    Requires at(lc_cell, site)
       and able(lc_cell) and lc_cell_kind(lc_cult) and knows(actor, lc_cell_route) and not lcCellAccountTried(actor)
       and not lcCellDefied(actor) and not lcCellPaid(actor) and not lcCellDiverted(actor).
     Time 10 minutes.
@@ -96,32 +96,32 @@ Module tallow "Tallow Deep" {
     and knows(party, lc_cell_route) and not lcCellAccountTried(party) and not lcCellPaid(party)
     and not lcCellDiverted(party) and not lcCellDefied(party)
     "The circle's book lists Dym: two sacks, Nella: two, Teal: three. The tied receipts say Dym gave two, Nella one and Teal three. Nella's receipt has a folded copy beneath it.".
-  Action lc_account_nella(actor: group, site: place) "Question Nella's entry in the book" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end) and at(lc_cell, site)
+  Action lc_account_nella "Question Nella's entry in the book" at west_end {
+    Requires at(lc_cell, site)
       and able(lc_cell) and lc_cell_kind(lc_cult) and knows(actor, lc_cell_route) and not lcCellAccountTried(actor)
       and not lcCellDefied(actor) and not lcCellPaid(actor) and not lcCellDiverted(actor).
     Time 10 minutes.
     On success { Assert lcCellAccountTried(actor). Assert lcCellDiverted(actor). Assert knows(actor, lc_nella_croft_known). }
     Result "The bookkeeper unfolds the copy. 'I counted the paper twice.' They point out the path to Nella's croft through the thorn hedge. 'She will want her sack before she hears why.'".
   }
-  Action lc_account_dym(actor: group, site: place) "Question Dym's entry in the book" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end) and at(lc_cell, site)
+  Action lc_account_dym "Question Dym's entry in the book" at west_end {
+    Requires at(lc_cell, site)
       and able(lc_cell) and lc_cell_kind(lc_cult) and knows(actor, lc_cell_route) and not lcCellAccountTried(actor)
       and not lcCellDefied(actor) and not lcCellPaid(actor) and not lcCellDiverted(actor).
     Time 10 minutes.
     On success { Assert lcCellAccountTried(actor). }
     Result "The bookkeeper holds Dym's receipt against the entry. 'Two and two.' They close the book and shoulder the food.".
   }
-  Action lc_account_teal(actor: group, site: place) "Question Teal's entry in the book" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end) and at(lc_cell, site)
+  Action lc_account_teal "Question Teal's entry in the book" at west_end {
+    Requires at(lc_cell, site)
       and able(lc_cell) and lc_cell_kind(lc_cult) and knows(actor, lc_cell_route) and not lcCellAccountTried(actor)
       and not lcCellDefied(actor) and not lcCellPaid(actor) and not lcCellDiverted(actor).
     Time 10 minutes.
     On success { Assert lcCellAccountTried(actor). }
     Result "The bookkeeper holds Teal's receipt against the entry. 'Three and three.' They close the book and shoulder the food.".
   }
-  Action lc_trade_song(actor: group, site: place) "Offer the travelling players a song for their food" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end) and at(lc_cell, site)
+  Action lc_trade_song "Offer the travelling players a song for their food" at west_end {
+    Requires at(lc_cell, site)
       and able(lc_cell) and lc_cell_kind(lc_musicians) and not lcCellSongTried(actor) and not lcCellDefied(actor)
       and not lcCellPaid(actor) and quantity(lc_cell, rations) >= 1.
     Time 10 minutes.
@@ -134,8 +134,8 @@ Module tallow "Tallow Deep" {
     Result "They listen, then try the chorus themselves. One of them gets the last line wrong twice and likes it better that way. They hand over the food for the song and go back down the road, still arguing about the line.".
     Otherwise "The fiddler tries to find the tune behind your voice. At the end she shakes her head. 'I am sorry. We still have food to deliver.'".
   }
-  Action lc_band_reckoning(actor: group, site: place) "Call the west-road band to account for their robberies" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, west_end) and at(lc_cell, site)
+  Action lc_band_reckoning "Call the west-road band to account for their robberies" at west_end {
+    Requires at(lc_cell, site)
       and able(lc_cell) and lc_cell_kind(lc_marauders) and knows(actor, lc_cell_route) and not lcCellReckoningTried(actor)
       and not lcCellDefied(actor) and not lcCellPaid(actor) and not lcCellDiverted(actor).
     Time 10 minutes.

@@ -60,17 +60,17 @@ Module larum "The Quiet in the Sky" {
     says "{?w} says it first, because somebody must. 'Up. The Hour is up there; the Sitters are up there; it is the only grave in Ysgard, and he is a man of the Field. You bury a soldier in his own country.' {?c} does not raise a voice. 'He cut WENDMERE into a cairn for twelve years,' {?c} says. 'There is a bell down there that rings three and three. I would put him where somebody rings for him, and has ever since the founder, and did not know whom.' Neither of them looks at you, and Torold Hame, who is listening to both, is waiting to be told." {
     Assert quarrelledGrave(party).
   }
-  Action side_up(actor: group, site: place, w: member, c: member) "Tell {c} that {w} is right, and carry Halvard up to the Old Ice" {
+  Action side_up(actor: group, site: place, w: member, c: member) "Tell {c} that {w} is right, and carry Halvard up to the Old Ice" at the_ring {
     Description "Among his own, under the blue, beside the one grave there has ever been. {c} will say the office all the same.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_ring) and quarrelledGrave(party) and not sidedUp(party) and not sidedDown(party) and not iceChosen(torold) and not larumChosen(torold)
+    Requires quarrelledGrave(party) and not sidedUp(party) and not sidedDown(party) and not iceChosen(torold) and not larumChosen(torold)
       and memberOf(w, actor) and hasCalling(w, calling_warrior) and memberOf(c, actor) and hasCalling(c, calling_cleric).
     Time 1.
     On success { Assert sidedUp(party). Assert iceChosen(torold). Increase toroldTrust(torold) by 1. }
     Result "{c} says nothing for a long moment, and then inclines the head, and goes and stands at the foot of the bier with a hand on the shields. 'Then I will say it there,' {c} says. {w} lets out a breath and goes to take a pole. Torold looks from one to the other, and takes his hands from the sword at last, and says to the watch, not loudly, 'Up. We carry him up.'".
   }
-  Action side_down(actor: group, site: place, w: member, c: member) "Tell {w} that {c} is right, and carry Halvard down to Larum churchyard" {
+  Action side_down(actor: group, site: place, w: member, c: member) "Tell {w} that {c} is right, and carry Halvard down to Larum churchyard" at the_ring {
     Description "Under the bell, in ground with a name. {w} will take the front pole all the way down through the White.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, the_ring) and quarrelledGrave(party) and not sidedUp(party) and not sidedDown(party) and not iceChosen(torold) and not larumChosen(torold)
+    Requires quarrelledGrave(party) and not sidedUp(party) and not sidedDown(party) and not iceChosen(torold) and not larumChosen(torold)
       and memberOf(w, actor) and hasCalling(w, calling_warrior) and memberOf(c, actor) and hasCalling(c, calling_cleric).
     Time 1.
     On success { Assert sidedDown(party). Assert larumChosen(torold). Increase toroldTrust(torold) by 1. }

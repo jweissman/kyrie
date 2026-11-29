@@ -88,16 +88,16 @@ Module muster "The Long Muster's Road" {
   Topic hobbe_why with hobbe "Ask the man in the yard what he did" when true {
     Says "'Two hundred and fifteen,' says Hobbe, and then, between numbers, level and low: 'I kept back a tithe of barley. Eleven sacks. The Sending's.' 'Two hundred and sixteen.' 'We have the right to count our own.' 'Two hundred and seventeen.' 'My father kept back none and was a better man.'".
   }
-  Action count_with_hobbe(actor: group, site: place) "Stand beside him and count aloud with him, for an hour" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tally_yard) and at(hobbe, tally_yard) and not hobbeFreed(actor) and not hobbeShut(actor).
+  Action count_with_hobbe "Stand beside him and count aloud with him, for an hour" at tally_yard {
+    Requires at(hobbe, tally_yard) and not hobbeFreed(actor) and not hobbeShut(actor).
     Time 6.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert hobbeFreed(actor). Assert knows(actor, gold_known). }
     On failure { Assert hobbeShut(actor). }
     Result "You stand by him on the flag and say the numbers with him, an hour of them, and the clerk marks both of you. The words go flat. Somewhere in the second half-hour his voice breaks off on 'Two hundred and forty' and he says, still counting, low enough to be an accident: 'Under the vine-house floor. My father's father's father's. The Hearth never sold it, the Hearth saved it. Don't let the Eagles have it till they've learned to say sorry.' 'Two hundred and forty-one.'".
   }
-  Action pay_hobbe_fine(actor: group, site: place) "Pay the clerk Hobbe Quarry's fine, thirty coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tally_yard) and at(hobbe, tally_yard) and quantity(actor, gold) >= 30 and not hobbeFreed(actor).
+  Action pay_hobbe_fine "Pay the clerk Hobbe Quarry's fine, thirty coin" at tally_yard {
+    Requires at(hobbe, tally_yard) and quantity(actor, gold) >= 30 and not hobbeFreed(actor).
     Time 0.
     On success { Decrease quantity(actor, gold) by 30. Assert hobbeFreed(actor). Assert hearthOwes(actor). Retract at(hobbe, tally_yard). }
     Result "The clerk takes the coin, and weighs it, and strikes a line through a tablet, and says, 'Day two hundred and forty-one, and remitted.' Hobbe stops counting in the middle of a number and stands there, swaying, as though the floor had moved. 'Thank you,' he says, in the voice of a man who has been told he may stop and does not yet believe it. He goes out by the gate without looking round, and the clerk watches him go and writes nothing at all.".

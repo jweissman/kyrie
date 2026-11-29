@@ -24,9 +24,9 @@ Module corrow "Let One Remember" {
   // ── A thing only a ranger reads: the dry shelf ───────────────────────────────────────────────────────────────────
   // The Old Silver hunts the water. A company that has rations can feed it; a company with a ranger can go round it on the
   // shelf it does not feel, with no rations spent and nothing thrown. Anyone else may still fight, or pay with food.
-  Action round_the_silver(actor: group, site: place, r: member) "Have {r} lead the company along the dry shelf, round the Old Silver" {
+  Action round_the_silver(actor: group, site: place, r: member) "Have {r} lead the company along the dry shelf, round the Old Silver" at silver_sump {
     Description "It strikes where the water moves. The shelf on the far side has never been wet, and does not carry the sound of feet.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, silver_sump) and at(old_silver, site) and not fed(old_silver)
+    Requires at(old_silver, site) and not fed(old_silver)
       and memberOf(r, actor) and hasCalling(r, calling_ranger).
     Time 2.
     On success { Assert tolerates(old_silver, actor). }
@@ -47,17 +47,17 @@ Module corrow "Let One Remember" {
   // The choice. A cleric may say the office for the dead and close it; or trim the lamp and let it be. The Keld cannot forget
   // Corin, and so they cannot mourn him. Closing it lets them. It also ends the vigil the reeve's house is built on.
   Relation nicheClosed(place). Relation nicheKept(place).
-  Action close_the_niche(actor: group, site: place, c: member) "Have {c} say the office for the dead over the empty niche, and close it" {
+  Action close_the_niche(actor: group, site: place, c: member) "Have {c} say the office for the dead over the empty niche, and close it" at keld_chapel {
     Description "The Keld do not close a niche while anyone could still be looked for. {c} could close this one, and it would be an act of mercy and of ending.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, keld_chapel) and knows(actor, hollow_missing)
+    Requires knows(actor, hollow_missing)
       and memberOf(c, actor) and hasCalling(c, calling_cleric) and not nicheClosed(keld) and not nicheKept(keld) and not webbNamed(webb).
     Time 4.
     On success { Assert nicheClosed(keld). Set hire(teshen) to 0. }
     Result "{c} says it plainly, without the Keld's careful grammar, and when it is done puts out the lamp with a wetted finger. Nobody is in the chapel. By the time you are out on the green the whole of Keld knows, the way Keld knows things: every face that turns to you has been told. Mother Saska, at her door, does not speak. Teshen takes her hands out of her pockets and looks at them. 'Nobody is waiting,' she says. 'Nobody is waiting for anything. I do not know what I am for.' She says she will walk with you for nothing, and she looks, just then, nineteen.".
   }
-  Action keep_the_niche(actor: group, site: place, c: member) "Have {c} trim the lamp, lay a fresh sprig, and say nothing" {
+  Action keep_the_niche(actor: group, site: place, c: member) "Have {c} trim the lamp, lay a fresh sprig, and say nothing" at keld_chapel {
     Description "The lamp is not for the dead. It is for the chance that the mark is wrong.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, keld_chapel) and knows(actor, hollow_missing)
+    Requires knows(actor, hollow_missing)
       and memberOf(c, actor) and hasCalling(c, calling_cleric) and not nicheClosed(keld) and not nicheKept(keld) and not webbNamed(webb).
     Time 1.
     On success { Assert nicheKept(keld). }

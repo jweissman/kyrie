@@ -18,35 +18,35 @@ Module sennet "The Grand Tour" {
   Rule kittiwake_day when hour(clock) >= 5 and hour(clock) < 22 and not at(kittiwake, winch_floor) { Assert at(kittiwake, winch_floor). }
   Rule kittiwake_night when (hour(clock) >= 22 or hour(clock) < 5) and not at(kittiwake, offstage) { Assert at(kittiwake, offstage). }
   Query basketRuns() means (hour(clock) >= 5 and hour(clock) < 22 or lanternNight() or (day(clock) == 5 and hour(clock) < 1)) and not strike(sennet_bay) and not descending(sennet_bay) and not cloudgateFell(sennet_bay).
-  Action ride_up(actor: group, site: place) "Pay five coin and go up in the basket" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, winch_floor) and basketRuns() and not gangFriend(actor) and quantity(actor, gold) >= 5.
+  Action ride_up "Pay five coin and go up in the basket" at winch_floor {
+    Requires basketRuns() and not gangFriend(actor) and quantity(actor, gold) >= 5.
     Time 3.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(kittiwake, gold) by 5. Assert at(actor, landing_stage). }
     Result "You sit on the bench. Mother Kittiwake blows her whistle and the capstans start to walk, and the floor drops away, and the roof, and the winch-house is a box of noise under you, and the city a map, and the bay a plate, and then the cloud comes down over all of it, white, cold, wet, for a long time, nothing but the chain going up beside you link by link like a ladder in a dream. And then you come up out of it, and Cloudgate is over your head with its gardens hanging over the edge, and the basket comes up through a hole in the Landing Stage like a bucket out of milk.".
   }
-  Action ride_up_free(actor: group, site: place) "Go up in the basket, a friend of the gang" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, winch_floor) and basketRuns() and gangFriend(actor).
+  Action ride_up_free "Go up in the basket, a friend of the gang" at winch_floor {
+    Requires basketRuns() and gangFriend(actor).
     Time 3.
     On success { Assert at(actor, landing_stage). }
     Result "'Mind your heads,' says Mother Kittiwake, and blows the whistle, and the gang sings you up through the cloud.".
   }
   Query laundryHour() means hour(clock) >= 5 and hour(clock) < 8.
-  Action ride_laundry(actor: group, site: place) "Carry a hamper of Cloudgate's laundry up in the dawn basket" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, winch_floor) and laundryHour() and basketRuns().
+  Action ride_laundry "Carry a hamper of Cloudgate's laundry up in the dawn basket" at winch_floor {
+    Requires laundryHour() and basketRuns().
     Time 3.
     On success { Assert at(actor, landing_stage). Assert laundryHand(actor). }
     Result "Nobody asks who you are. A girl hands you a wicker hamper with HALYARD stencilled on the lid, smelling of starch, and you go up with nine laundresses and forty hampers through the cloud in the grey of the early morning, and at the top, in sudden gold light, a footman in a green coat is waiting on the Landing Stage with a list, and ticks off your hamper without looking at your face.".
   }
-  Action ride_down(actor: group, site: place) "Go down in the basket" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, landing_stage) and basketRuns().
+  Action ride_down "Go down in the basket" at landing_stage {
+    Requires basketRuns().
     Time 3.
     On success { Assert at(actor, winch_floor). }
     Result "Down through the cloud, and out of the bottom of the cloud into Sennet's weather, whatever it is, with the bay coming up at you and the capstans' thunder coming up through the floor of the basket, until you are set down on the winch-house floor and somebody unhooks you.".
   }
   // In the Halyards' laundry, by the back way: the servants' hall takes in its hampers, and nobody looks at whoever
   // carries one.
-  Action laundry_in(actor: group, site: place) "Carry the Halyards' hamper round to the servants' hall" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, landing_stage) and laundryHand(actor) and laundryHour().
+  Action laundry_in "Carry the Halyards' hamper round to the servants' hall" at landing_stage {
+    Requires laundryHand(actor) and laundryHour().
     Time 1.
     On success { Assert at(actor, servants_hall). Retract laundryHand(actor). }
     Result "Round the back of the Promenade, down an area, through a green door, into a stone-flagged hall with a long table and a fire, where a cook takes the hamper off you and gives you a cup of tea for your trouble without asking your name.".
@@ -54,8 +54,8 @@ Module sennet "The Grand Tour" {
   Rule laundry_done when laundryHand(party) and not laundryHour() { Retract laundryHand(party). }
 
   // ── The capstan ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Action work_capstan(actor: group, site: place) "Put your shoulder to a capstan bar for a shift" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, winch_floor) and at(kittiwake, site) and openHours() and not gangFriend(actor) and not strike(sennet_bay).
+  Action work_capstan "Put your shoulder to a capstan bar for a shift" at winch_floor {
+    Requires at(kittiwake, site) and openHours() and not gangFriend(actor) and not strike(sennet_bay).
     Time 18.
     On success { Assert gangFriend(actor). }
     Result "Mother Kittiwake looks at you as if you had offered to marry her, and then puts you on number three capstan between a boy of fourteen and a woman of seventy who walks you off your feet. You walk round. You walk round. The chain goes up and comes down; baskets of Tourists go up, baskets of laundry come down; the gang sings, the same song, which is about a girl in Cloudgate who dropped her garter and what became of the man it hit. At the end of the shift your legs have stopped belonging to you, and Mother Kittiwake slaps you on the back hard enough to loosen a tooth. 'You'll go up free,' she says. 'Whenever you like. You've earned it the hard way, which is the only way up that's honest.'".

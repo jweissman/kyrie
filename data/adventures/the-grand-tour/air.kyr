@@ -98,8 +98,8 @@ Module sennet "The Grand Tour" {
     Says "'For a glass-blower.' Something that might once have been a smile goes over the North Wind's face. 'To make another petal. To set in her hill in place of mine, so that mine can come home and her house stay up.' He considers the idea as if he had never met one before. 'That is the first new thing anybody has said to me since the jar.' He breathes into the jar. Frost grows inside the glass in ferns. He stops it himself, with one cold finger.".
     On discuss { Spend wind_jar_kind from actor. Give north_jar to actor. }
   }
-  Action catch_wind(actor: group, site: place) "Unstop the empty wind-jar and hold it up into the North Wind" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, eyrie) and holding(actor, wind_jar_kind) and at(north_jar, offstage).
+  Action catch_wind "Unstop the empty wind-jar and hold it up into the North Wind" at eyrie {
+    Requires holding(actor, wind_jar_kind) and at(north_jar, offstage).
     Time 1 minute.
     On success { Spend wind_jar_kind from actor. Give north_jar to actor. }
     Result "The North Wind gets into the jar the way it gets into everything, and you stop it, and the glass goes white with frost in your hands and pulls a little upward. The tall pale shape at the edge of the world does not turn round.".

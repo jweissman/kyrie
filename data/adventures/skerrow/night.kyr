@@ -94,8 +94,8 @@ Module skerrow "The Light on Scarth Holm" {
     Assert hettieTaken(party). Retract hettieWalking(party). Retract at(hettie, ?p).
   }
   // Calling Hettie back needs standing with her: the company must have sat with her and heard her out (love of two). One try.
-  Action stop_hettie(actor: group, site: place) "Take Hettie by both hands on the landing and say her name" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, landing) and at(hettie, landing) and hettieWalking(party) and not hettieKept(party) and love(tide) >= 2 and not stopTried(party).
+  Action stop_hettie "Take Hettie by both hands on the landing and say her name" at landing {
+    Requires at(hettie, landing) and hettieWalking(party) and not hettieKept(party) and love(tide) >= 2 and not stopTried(party).
     Time 0.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert hettieKept(party). Retract hettieWalking(party). Retract at(hettie, landing). Assert at(hettie, kitchen). }

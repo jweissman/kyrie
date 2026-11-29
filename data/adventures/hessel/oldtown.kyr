@@ -32,9 +32,9 @@ Module hessel "The Banns at Hessel" {
     Says "Big Lanyon looks at you, and at the rest of them on the bench, and something goes along the bench like a wind through barley. 'Are you, now,' he says. 'A stranger. Well.' He looks up the Parade, at the Circus roofs. 'Everybody in this town is carried by somebody. Mostly they don't look down to see who.' He puts out a hand like a spade and you shake it. 'Then here's what we'll do, for you and nobody else. If the poles are down on Ball night, and your old lady wants to go up to the Rooms, we'll carry her. For you. Nobody else in this town, but her.'".
     On discuss { Assert stoodWith(actor). Increase goodwill(chairmen) by 2. }
   }
-  Action break_strike(actor: group, site: place) "Take up a pair of poles and carry a lady up the Parade for the strike-breakers' rate, five coin" {
+  Action break_strike "Take up a pair of poles and carry a lady up the Parade for the strike-breakers' rate, five coin" at abbey_yard {
     Description "The gentry pay well to be carried while the chairmen sit. The chairmen will see you do it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, abbey_yard) and strike(chairmen) and not scab(actor) and not stoodWith(actor).
+    Requires strike(chairmen) and not scab(actor) and not stoodWith(actor).
     Time 3.
     Resolve check(actor, brawn, dc_fair).
     On success { Increase quantity(actor, gold) by 5. Assert scab(actor). Set goodwill(chairmen) to 0. }
@@ -50,8 +50,8 @@ Module hessel "The Banns at Hessel" {
     On success { Decrease quantity(actor, gold) by 2. Retract at(actor, site). Assert at(actor, circus). }
     Result "Two chairmen in blue lift you as if you were a basket of eggs, and up the Parade you go, swaying, past the ridges and the people walking, and are set down on the Circus lawn as gently as if you were going to hatch.".
   }
-  Action chair_down(actor: group, site: place) "Take a chair down the Parade to the Abbey Yard, two coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, circus) and not strike(chairmen)
+  Action chair_down "Take a chair down the Parade to the Abbey Yard, two coin" at circus {
+    Requires not strike(chairmen)
       and daytimeOrEvening() and quantity(actor, gold) >= 2 and not scabbed(actor).
     Time 2.
     On success { Decrease quantity(actor, gold) by 2. Retract at(actor, site). Assert at(actor, abbey_yard). }
@@ -196,9 +196,9 @@ Module hessel "The Banns at Hessel" {
   Rule hetty_ready when hettyChurch(hetty) and thirdDay() and hour(clock) == 10 and not acceptsEscort(hetty, party) { Assert acceptsEscort(hetty, party). }
   Observe hetty_dressed at hetty_shop when hettyChurch(hetty) and thirdDay() and hour(clock) == 10 "Hetty Quiney is ready in her best bonnet with Jack in his christening gown, sitting very upright on the counter, waiting to be fetched.".
   Relation grandsonShown(group).
-  Action family_scene(actor: group, site: place) "Stand beside Rupert while he tells his mother, and Hetty puts the baby in her arms" {
+  Action family_scene "Stand beside Rupert while he tells his mother, and Hetty puts the baby in her arms" at wenlock_room {
     Description "You will be in the room.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wenlock_room) and at(lady_wenlock, wenlock_room)
+    Requires at(lady_wenlock, wenlock_room)
       and (at(rupert, wenlock_room) or following(rupert, actor)) and (at(hetty, wenlock_room) or following(hetty, actor))
       and rupertBrave(rupert) and hettyWilling(hetty) and not bannsWithdrawn(ebbas).
     Time 3.
@@ -265,23 +265,23 @@ Module hessel "The Banns at Hessel" {
   Relation sawHouse(group).
   Event mopsa_in_house at no_four when following(mopsa, party) and not sawHouse(party) "Mopsa goes through the six rooms of Number Four without a word, touching things: the copper, the window-catch, the mantelpiece, the pear tree in the yard. In the empty front room she stands in the middle of the floor and turns round once, slowly, like a child. 'Mine,' she says, trying it. Then, to you, sharp: 'Don't look at me like that.'" then {
     Assert sawHouse(party). Increase courtship(mopsa) by 1. }
-  Action take_lease(actor: group, site: place) "Pay Mr Gilmour forty coin down on Number Four, for Mopsa Gedge" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, no_four) and at(gilmour, no_four) and mopsaCharacter(mopsa)
+  Action take_lease "Pay Mr Gilmour forty coin down on Number Four, for Mopsa Gedge" at no_four {
+    Requires at(gilmour, no_four) and mopsaCharacter(mopsa)
       and (at(mopsa, no_four) or following(mopsa, actor)) and not mopsaHouse(mopsa) and not mopsaFunded(mopsa) and quantity(actor, gold) >= 40.
     Time 3.
     On success { Decrease quantity(actor, gold) by 40. Increase quantity(gilmour, gold) by 40. Assert mopsaHouse(mopsa). Assert mopsaGiven(mopsa). }
     Result "Mr Gilmour counts the forty twice, reads the character twice, and gives Mopsa the keys. Mopsa looks at the keys, and then at you. 'That's a great deal of money,' she says. 'I shall pay you back. I shall pay you back at four in the hundred, quarterly, and I shall hate every penny of it.'".
   }
   Relation mopsaGiven(group).
-  Action take_lease_halves(actor: group, site: place) "Put twenty coin to Mopsa's twenty, and take Number Four as her partner" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, no_four) and at(gilmour, no_four) and mopsaCharacter(mopsa)
+  Action take_lease_halves "Put twenty coin to Mopsa's twenty, and take Number Four as her partner" at no_four {
+    Requires at(gilmour, no_four) and mopsaCharacter(mopsa)
       and (at(mopsa, no_four) or following(mopsa, actor)) and not mopsaHouse(mopsa) and not mopsaFunded(mopsa) and quantity(actor, gold) >= 20.
     Time 3.
     On success { Decrease quantity(actor, gold) by 20. Increase quantity(gilmour, gold) by 40. Assert mopsaHouse(mopsa). Assert mopsaPartner(mopsa). Increase courtship(mopsa) by 1. }
     Result "Mopsa takes twenty coin out of the lining of her stays, where they have been for six years, and puts them beside yours on Mr Gilmour's ledger. 'Halves,' she says. 'Partners. You'll have a room here whenever you're in Hessel, and you'll pay for your coals like anybody.' Mr Gilmour gives her the keys. She gives you one.".
   }
-  Action take_lease_funded(actor: group, site: place) "Take Mopsa down to Mr Gilmour with Mrs Cherrett's forty and a character" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, no_four) and at(gilmour, no_four) and mopsaCharacter(mopsa)
+  Action take_lease_funded "Take Mopsa down to Mr Gilmour with Mrs Cherrett's forty and a character" at no_four {
+    Requires at(gilmour, no_four) and mopsaCharacter(mopsa)
       and (at(mopsa, no_four) or following(mopsa, actor)) and not mopsaHouse(mopsa) and mopsaFunded(mopsa).
     Time 3.
     On success { Assert mopsaHouse(mopsa). }
@@ -302,8 +302,8 @@ Module hessel "The Banns at Hessel" {
   Topic mopsa_nineteen with mopsa "Ask Mopsa what happened when she was nineteen" when walkedWith(actor) once {
     Says "'Nineteen.' Mopsa walks on a few steps. 'My father died owing money to a wine merchant, a tailor and the Bishop of Orm, and I went to be companion to a lady at Upper Haddow who did not care for conversation. Eight years. She left me a garnet brooch and the advice to keep my opinions in a drawer.' She touches the brooch at her throat. 'At nineteen Mrs Cherrett went out of a window. At nineteen I went into a drawer.' She laughs, short. 'I've been thinking, lately, that I'd like the window.'".
   }
-  Action walk_beacon(actor: group, site: place) "Walk the Beacon with Mopsa, the way the Season walks it, slowly, in pairs" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, beacon) and at(mopsa, beacon) and mopsaRegard(mopsa) >= 1 and not walkedWith(actor).
+  Action walk_beacon "Walk the Beacon with Mopsa, the way the Season walks it, slowly, in pairs" at beacon {
+    Requires at(mopsa, beacon) and mopsaRegard(mopsa) >= 1 and not walkedWith(actor).
     Time 3.
     On success { Assert walkedWith(actor). Increase courtship(mopsa) by 1. Increase mopsaRegard(mopsa) by 1. }
     Result "You walk the Beacon with Mopsa, slowly, in a pair, the way the Season walks it, and the Season, which walks behind you, looks at the companion and the stranger and whispers. Mopsa does not care. She talks the whole way round, about the sheep, and the Sham Castle, and the people in the Crescent who own telescopes, and a book she read once about a woman who went to sea dressed as a man, and at the end of the walk she says, 'That's the longest I've talked to anybody since I was nineteen,' and looks annoyed about it.".

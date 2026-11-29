@@ -43,9 +43,9 @@ Module skeel "Fair Weather" {
 
   Observe parlour_scene at reeve_parlour when true "A narrow, very tidy parlour: two chairs by a grate, a clock, a shelf of ledgers in date order, and on the wall a framed chart of the Reach, old and foxed, with a pilot's soundings on it in faded ink. Under the chart, a blue-painted oar, very old, hung on two pegs like a sword.".
   Relation chartRead(group).
-  Action read_chart(actor: group, site: place) "Study the old chart of the Reach on the Reeve's wall" {
+  Action read_chart "Study the old chart of the Reach on the Reeve's wall" at reeve_parlour {
     Description "Faded soundings in a pilot's hand, and marks nobody in Skeel uses any more.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, reeve_parlour) and not chartRead(actor) and not benighted(actor).
+    Requires not chartRead(actor) and not benighted(actor).
     Time 2.
     Resolve check(actor, lore, dc_fair).
     On success { Assert chartRead(actor). Assert knows(actor, leading_mark). Assert knows(actor, chart_jacob). }
@@ -112,9 +112,9 @@ Module skeel "Fair Weather" {
     Says "'Sounding.' He holds one up: a bell of lead on a marked line. 'Heave it, let it run, read the depth off the marks as it goes slack. Tallow in the bottom. Brings you up sand, or shell, or mud.' He looks at it. 'Used to sell forty a year to the pilots. Now I sell one a year, to the Reeve's girl, and she doesn't think I know what she wants it for.'".
   }
   Relation turnedWheel(group). Measure wheelDays(group).
-  Action turn_wheel(actor: group, site: place) "Turn Bartle Tonkin's rope-wheel for the afternoon, for two coin" {
+  Action turn_wheel "Turn Bartle Tonkin's rope-wheel for the afternoon, for two coin" at ropewalk {
     Description "Hard work and no thinking. He pays at the end.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ropewalk) and at(bartle, ropewalk)
+    Requires at(bartle, ropewalk)
       and daylight() and wheelDays(actor) != dayN(reach).
     Time 18.
     On success { Increase quantity(actor, gold) by 2. Set wheelDays(actor) to dayN(reach). Assert turnedWheel(actor). }
@@ -135,9 +135,9 @@ Module skeel "Fair Weather" {
   Measure fareDay(group). Initially Set fareDay(party) to 0.
   Query passage(g: group) means fareDay(g) == dayN(reach) or rowsFor(kerensa, g).
   Relation rowsFor(group, group).
-  Action pay_jinny(actor: group, site: place) "Pay Jinny Rowse three coin for the day's sailing" {
+  Action pay_jinny "Pay Jinny Rowse three coin for the day's sailing" at quay {
     Description "Holm, Skerry or Inish Gall, as often as you like today, while there is water in the harbour.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, quay) and at(jinny, quay)
+    Requires at(jinny, quay)
       and quantity(actor, gold) >= 3 and not passage(actor) and not refusesJinny(actor).
     Time 0.
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(jinny, gold) by 3. Set fareDay(actor) to dayN(reach). }
@@ -159,9 +159,9 @@ Module skeel "Fair Weather" {
   }
   Rule cuddy_at_slip when lowWater() and daylight() and not at(cuddy, slip) { Retract at(cuddy, taproom). Assert at(cuddy, slip). }
   Rule cuddy_at_inn when not (lowWater() and daylight()) and not at(cuddy, taproom) { Retract at(cuddy, slip). Assert at(cuddy, taproom). }
-  Action hire_cuddy(actor: group, site: place) "Pay Cuddy Pascoe a coin to walk you over the sands" {
+  Action hire_cuddy "Pay Cuddy Pascoe a coin to walk you over the sands" at slip {
     Description "He knows every soft place on the Strand by its first name.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, slip) and at(cuddy, slip)
+    Requires at(cuddy, slip)
       and lowWater() and quantity(actor, gold) >= 1 and not guided(actor).
     Time 0.
     On success { Decrease quantity(actor, gold) by 1. Increase quantity(cuddy, gold) by 1. Assert guided(actor). Increase walkedWith(cuddy) by 1. }

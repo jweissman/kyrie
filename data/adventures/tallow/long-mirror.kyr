@@ -11,9 +11,8 @@ Module tallow "Tallow Deep" {
   Relation lcMirrorReleased(group).
   Relation lcRavenTravelling(group). Measure lcRavenDue(group).
 
-  Action lc_find_mirror(actor: group, site: place) "Examine the pool beneath the balanced weights" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_ring)
-      and lcMeasuresSolved(actor) and not knows(actor, lc_mirror_known).
+  Action lc_find_mirror "Examine the pool beneath the balanced weights" at lc_ring {
+    Requires lcMeasuresSolved(actor) and not knows(actor, lc_mirror_known).
     Time 10 minutes.
     On success { Assert knows(actor, lc_mirror_known). }
     Result "The arch has opened, but its reflection has not. In the pool the three weights hang level over a doorway that is not in the wall. The surface holds a hand pressed against it, then gives.".
@@ -45,9 +44,8 @@ Module tallow "Tallow Deep" {
     Says "'Watch the people who carry food,' she says. 'The armed ones must eat too.' She looks toward the pane of Swallet. 'Give me food and a message, and I can carry it to the woman in the inn. Two hours from the pool to her window.'".
     On discuss { Assert knows(actor, lc_raven_offer). }
   }
-  Action lc_send_raven(actor: group, site: place) "Give the raven a ration to carry news to Merren" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and at(lc_mirror_raven, site) and able(lc_mirror_raven) and knows(actor, lc_raven_offer)
+  Action lc_send_raven "Give the raven a ration to carry news to Merren" at lc_mirror_array {
+    Requires at(lc_mirror_raven, site) and able(lc_mirror_raven) and knows(actor, lc_raven_offer)
       and lcStarted(actor) and not lcCrewSummoned(actor) and not lcRavenTravelling(actor)
       and quantity(actor, rations) >= 1.
     Time 10 minutes.
@@ -75,9 +73,8 @@ Module tallow "Tallow Deep" {
     Comes "The water pulls against the hook and surges toward you.".
     Lair lc_mirror_landing.
   }
-  Action lc_release_mirror(actor: group, site: place) "Lift the hook out of the standing water" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_landing)
-      and at(lc_mirror_guard, site) and able(lc_mirror_guard) and not lcMirrorReleased(actor)
+  Action lc_release_mirror "Lift the hook out of the standing water" at lc_mirror_landing {
+    Requires at(lc_mirror_guard, site) and able(lc_mirror_guard) and not lcMirrorReleased(actor)
       and not assails(lc_mirror_guard, actor).
     Time 10 minutes.
     On success {
@@ -86,9 +83,8 @@ Module tallow "Tallow Deep" {
     }
     Result "The hook comes up heavy, then suddenly light. The standing water runs away across the still surface without wetting it. A hand rises once, open, before the water takes it back. Far off, water begins to climb toward a small house. A voice calls for help.".
   }
-  Action lc_read_mirror_city(actor: group, site: place) "Study the terraces in the panes" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lc_mirror_array)
-      and not knows(actor, lc_mirror_city).
+  Action lc_read_mirror_city "Study the terraces in the panes" at lc_mirror_array {
+    Requires not knows(actor, lc_mirror_city).
     Time 10 minutes.
     On success { Assert knows(actor, lc_mirror_city). }
     Result "Two panes show the same bowl of terraces, left for right. In one, boats float at the foot of a stair. In the other they lie on mud. There is no date on either pane, only a little mark beside each: a cup and a number.".

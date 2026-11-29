@@ -90,9 +90,9 @@ Module dorothea "The Dorothea" {
     Assert fog(hull). Assert troubled(hull). Set fogAt(hull) to watch(clock).
   }
   Observe fog_deck at deck when fog(hull) "Fog, thick as wool. The jib has gone. Somewhere ahead and to larboard a bell is tolling, slow, and nobody aboard can say whether it is a buoy or a ship.".
-  Action take_soundings(actor: group, site: place) "Take the lead-line forward and call the depth" {
+  Action take_soundings "Take the lead-line forward and call the depth" at deck {
     Description "A man in the bows with a weight on a cord can feel a shoaling before the bow does. It is not a thing that is done well by someone who has never done it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and fog(hull) and not heaved(hull).
+    Requires fog(hull) and not heaved(hull).
     Time 3.
     Resolve check(actor, wayfinding, dc_fair).
     On success { Retract fog(hull). Retract troubled(hull). }

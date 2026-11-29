@@ -79,8 +79,8 @@ Module lowwater "Low Water" {
   // The danger the diggers do not see: the bottom of the throat is below the Mere's water.
   Discovery dig_below "The bottom of the Hall's throat, where the diggers are breaking at the Undercroft wall, is below the level of the Mere standing a stone's throw off. Break through, and the Mere comes in after.".
   Relation gauged(entity).
-  Action gauge_dig(actor: group, site: place) "Gauge the bottom of the throat against the Mere, with Isaura's rod and level" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hall_throat) and travelsWith(isaura, actor) and not gauged(diggers).
+  Action gauge_dig "Gauge the bottom of the throat against the Mere, with Isaura's rod and level" at hall_throat {
+    Requires travelsWith(isaura, actor) and not gauged(diggers).
     Time 3.
     On success { Assert gauged(diggers). }
     Result "Isaura sights along the brass level from the throat's lip to the Mere, and back down into the hole, and does the sum twice. She does not say anything for a moment. 'The bottom of that hole is three spans under the water out there,' she says. 'The silt's holding it out. When they break the wall, the silt goes, and the Mere comes down the throat after it. All of it that can.'".
@@ -128,9 +128,9 @@ Module lowwater "Low Water" {
     Retract at(bailiffs, quill_outer). Retract at(bailiffs, rim_gauge). Assert at(bailiffs, dig). Set clashAt(dig) to watch(clock) + 3. }
   Measure clashAt(entity). Relation sentAway(group).
   Observe bailiffs_at_dig at dig when at(bailiffs, dig) and not clashed(dig) "Three Guild bailiffs in green coats stand on the lip of the dig with cudgels and a paper. Below them in the hole the diggers have stopped, shovels in their hands, and Dov Vant is coming up the ladder.".
-  Action stand_between(actor: group, site: place) "Stand between the bailiffs and the diggers, and talk them down" {
+  Action stand_between "Stand between the bailiffs and the diggers, and talk them down" at dig {
     Description "Talk to both sides at once, before anybody swings.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dig) and at(bailiffs, dig) and not clashed(dig) and not stoodBetween(actor).
+    Requires at(bailiffs, dig) and not clashed(dig) and not stoodBetween(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert stoodBetween(actor). Assert clashed(dig). Assert sentAway(bailiffs). Retract at(bailiffs, dig). Assert at(bailiffs, quill_outer). }
@@ -138,8 +138,8 @@ Module lowwater "Low Water" {
     Result "You get between them with your hands open and say the things you say, and keep saying them, until the biggest bailiff looks at the paper and at Dov and at you and decides it is not worth his wages. 'The Master'll hear of it,' he says, and they go. Dov lets out a breath that is almost a laugh.".
     Otherwise "You get between them and talk, and for a moment it holds, and then Dov says the wrong word and the biggest bailiff says a worse one, and it is not your argument any more.".
   }
-  Action show_warrant(actor: group, site: place) "Show the bailiffs the Office's warrant, and tell them the dig is under assessment" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dig) and at(bailiffs, dig) and not clashed(dig) and warranted(actor) and travelsWith(isaura, actor).
+  Action show_warrant "Show the bailiffs the Office's warrant, and tell them the dig is under assessment" at dig {
+    Requires at(bailiffs, dig) and not clashed(dig) and warranted(actor) and travelsWith(isaura, actor).
     Time 1.
     On success { Assert clashed(dig). Assert sentAway(bailiffs). Retract at(bailiffs, dig). Assert at(bailiffs, quill_outer). }
     Result "Isaura takes the warrant out of her coat and reads it aloud, all of it, in the voice of the Office, to the end, including the seal. The bailiffs listen. When she has finished the biggest of them says, 'Right,' and they go back up the Ward steps. Dov looks at his sister as if he had never seen her before.".

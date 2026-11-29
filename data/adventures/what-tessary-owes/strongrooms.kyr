@@ -93,10 +93,10 @@ Module tessary "What Tessary Owes" {
   // What is said on the Antechamber's floor is held. A company that comes down from Tessary, where people swear about
   // everything, may say something it will have to keep.
   Relation sworeToFind(group).
-  Action swear_find(actor: group, site: place) "Say, 'I'll find Davy Teazle if it kills me'" {
+  Action swear_find "Say, 'I'll find Davy Teazle if it kills me'" at antechamber {
     Description "It is the kind of thing anyone says.".
     Time 0.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, antechamber) and knows(actor, davy_went)
+    Requires knows(actor, davy_went)
       and not sworeToFind(actor) and heldNow(davy).
     On success { Assert sworeToFind(actor). Assert registered(actor). }
     Result "The ruled lines round the walls brighten all along their length, and hold, and fade. The floor under you dips a hair, and steadies. Somewhere far below, something has written it down.".
@@ -107,17 +107,17 @@ Module tessary "What Tessary Owes" {
   // The Valuer asked a promise of honesty at the Hall of Oaths; below, it is held.
   Relation askedEmployer(group). Relation keptFaith(group). Relation brokeFaith(group).
   Observe tally_asks at antechamber when travelsWith(tally, party) and at(party, antechamber) and hiredBySault(party) and not askedEmployer(party) "On the weighing floor the Valuer stops and turns to you. 'A question,' they say, 'which I should have asked above. Are you in anyone's employ in this matter?'".
-  Action tell_tally_truth(actor: group, site: place) "Tell the Valuer that Factor Sault hired you to find out who takes the veterans" {
+  Action tell_tally_truth "Tell the Valuer that Factor Sault hired you to find out who takes the veterans" at antechamber {
     Speaker tally. Time 0.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, antechamber) and travelsWith(tally, actor)
+    Requires travelsWith(tally, actor)
       and hiredBySault(actor) and not askedEmployer(actor).
     On success { Assert askedEmployer(actor). Assert keptFaith(actor). }
     Result "The lines on the walls brighten and fade. 'The Factor of the Salt Moiety,' says the Valuer. 'Who carried the silver.' They write it down. 'Thank you. That cannot have been comfortable to say. I will remember that you said it here.'".
   }
-  Action lie_to_tally(actor: group, site: place) "Tell the Valuer that you are in no one's employ" {
+  Action lie_to_tally "Tell the Valuer that you are in no one's employ" at antechamber {
     Speaker tally. Time 0.
     Grave "You promised the Valuer not to lie to them, and here what is said is held.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, antechamber) and travelsWith(tally, actor)
+    Requires travelsWith(tally, actor)
       and hiredBySault(actor) and not askedEmployer(actor).
     On success { Assert askedEmployer(actor). Assert brokeFaith(actor). Assert forswornParty(actor). }
     Result "The ruled lines round the walls go dark, all of them at once, and the floor under you drops a finger's breadth and does not come up. The Valuer looks at the walls, and at you. They do not say anything. They write something down, and close the ledger, and do not open it again for a long while.".
@@ -129,9 +129,9 @@ Module tessary "What Tessary Owes" {
     State open "The iron door of the Room of Defaults stands open.".
     Change pick "Pick the lock of the iron door" from locked to open needing lockwork at archive.
   }
-  Action tally_opens(actor: group, site: place) "Ask the Valuer to open the Room of Defaults in the course of the inventory" {
+  Action tally_opens "Ask the Valuer to open the Room of Defaults in the course of the inventory" at archive {
     Speaker tally. Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, archive) and travelsWith(tally, actor)
+    Requires travelsWith(tally, actor)
       and knows(actor, compact_read) and state(defaults_lock, locked) and not brokeFaith(actor).
     On success { Assert state(defaults_lock, open). }
     Result "The Valuer looks at the iron door for some time. 'The compact of the old city is not on my inventory,' they say. 'But the city of Tessary claims the old city's oaths as its heir, and so its defaults are the city's defaults, and so they bear on the collateral.' They lay a ruled hand flat on the iron, and the lock turns over inside the door with a sound like a slow bell. 'I find that I want to see it,' they say. 'I note that I want to.'".

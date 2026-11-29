@@ -22,8 +22,8 @@ Module hollins "Behind the Wainscot" {
   Relation catmintCarried(group).
   Kind catmint_kind "an armful of catmint" is gear worth 0 weighing 1 described "An armful of grey-green catmint out of the kitchen garden, bruised, smelling sharp and minty; to a cat, irresistible.".
   Item catmint "an armful of catmint" is catmint_kind at nowhere.
-  Action gather_catmint(actor: group, site: place) "Gather an armful of catmint" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen_garden) and not carries(actor, catmint).
+  Action gather_catmint "Gather an armful of catmint" at kitchen_garden {
+    Requires not carries(actor, catmint).
     On success { Give catmint to actor. }
     Result "You pull an armful of it, and the bees go up round you in a cloud and come down again. Your hands smell of it for an hour.".
   }
@@ -77,8 +77,8 @@ Module hollins "Behind the Wainscot" {
   Rule eel_down when (dead(eel) or routed(eel)) and not eelGone(eel) { Assert eelGone(eel). }
   Rule eel_quiet when annetHelps(annet) and not tolerates(eel, party) { Assert tolerates(eel, party). }
   Relation ledgeFell(group).
-  Action edge_ledge(actor: group, site: place) "Edge along the cistern ledge to the vault steps" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cistern) and not eelGone(eel) and not annetHelps(annet) and not ledgeFell(party).
+  Action edge_ledge "Edge along the cistern ledge to the vault steps" at cistern {
+    Requires not eelGone(eel) and not annetHelps(annet) and not ledgeFell(party).
     Time 2.
     Resolve check(actor, climbing, dc_fair).
     On success { Assert at(actor, vault). }

@@ -8,8 +8,8 @@ Module leaving "The Leaving Supper" {
   Observe waiting_square at square as sign when hour(clock) >= 17 and not served(party) "The Company sits down the long table in tens. At the head the Captain sits with her hands in her lap, looking at nothing. Sixty soldiers are not looking at you. Sergeant Ostrey is looking at you.".
   Observe waiting_kitchen at kitchen as sign when hour(clock) >= 17 and not served(party) and potReady(party) "Meggy has had the pot covered for an hour. 'They are waiting,' she says. 'I can hear them not talking.'".
 
-  Action carry_out(actor: group, site: place) "Have the pot carried out to the long table" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kitchen) and potReady(actor) and hour(clock) >= 17 and not served(actor).
+  Action carry_out "Have the pot carried out to the long table" at kitchen {
+    Requires potReady(actor) and hour(clock) >= 17 and not served(actor).
     Time 10 minutes.
     On success { Assert served(actor). Retract at(actor, kitchen). Assert at(actor, square). }
     Result "Two soldiers who volunteered carry the pot out between them on a pole. The Company goes quiet by tens, from the near end of the table to the far, as it comes.".
@@ -41,8 +41,8 @@ Module leaving "The Leaving Supper" {
     On discuss { Give lv_spoon to actor. Assert boonNothing(actor). Assert boonDone(actor). }
   }
 
-  Action stay(actor: group, site: place) "Stay at the table until the lamps burn down" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, square) and served(actor) and not suppered(actor).
+  Action stay "Stay at the table until the lamps burn down" at square {
+    Requires served(actor) and not suppered(actor).
     Time 2 hours.
     On success { Assert suppered(actor). }
     Result "The Company eats. The lamps are trimmed once, and then not. At some point Ostrey takes her boots off under the table, and nobody says a word about it.".

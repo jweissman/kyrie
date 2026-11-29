@@ -13,8 +13,8 @@ Module wrayford "The Third Night" {
     described "A long iron key on a loop of leather, warm from a sergeant's belt.".
   Item gate_key "the gate-ward's key" is gate_key_kind at limbo owned by gault.
   Rule door_relocks when hour(clock) == 8 and state(gate_door, open) and not takenDown(wray) { Assert state(gate_door, locked). }
-  Action lift_key(actor: group, recipient: member, site: place) "Lift the gate-ward's key off Gault's belt while he is at the jug" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wheels_taproom) and at(gault, wheels_taproom)
+  Action lift_key(actor: group, recipient: member, site: place) "Lift the gate-ward's key off Gault's belt while he is at the jug" at wheels_taproom {
+    Requires at(gault, wheels_taproom)
       and capable(actor, stealth) and memberOf(recipient, actor) and not keyLifted(actor) and not triedKey(actor) and gaultSat(actor).
     Time 1.
     Resolve check(actor, stealth, dc_hard).
@@ -29,16 +29,16 @@ Module wrayford "The Third Night" {
   Entity key_missed_fact: fact "Gault's key missed".
   // By day, a mourner may go up and look, with the sergeant's leave.
   Relation gaultLets(group).
-  Action ask_up(actor: group, site: place) "Ask Sergeant Gault to let you up on the leads to look at them" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_road) and not dark() and stillHanging()
+  Action ask_up "Ask Sergeant Gault to let you up on the leads to look at them" at gate_road {
+    Requires not dark() and stillHanging()
       and not gaultLets(actor) and not hostile(gault, actor).
     Time 2 minutes.
     On success { Assert gaultLets(actor). Retract at(actor, gate_road). Assert at(actor, gate_leads). }
     Result "Gault looks down at you over the parapet for a while. Then he comes down and unlocks the door himself. 'Look,' he says. 'Don't touch.' He stands at your shoulder the whole time.".
   }
   Rule gault_walks_down when gaultLets(party) and not at(party, gate_leads) { Retract gaultLets(party). }
-  Action go_down_leads(actor: group, site: place) "Go back down the stair with the sergeant" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_leads) and gaultLets(actor).
+  Action go_down_leads "Go back down the stair with the sergeant" at gate_leads {
+    Requires gaultLets(actor).
     Time 2 minutes.
     On success { Retract gaultLets(actor). Retract at(actor, gate_leads). Assert at(actor, gate_road). }
     Result "Gault walks you down and locks the door behind you.".
@@ -66,8 +66,8 @@ Module wrayford "The Third Night" {
   }
   // Lowered on a rope from the rail to the bank under the first arch: anyone with a rope can do it, and come down after
   // by the pier face.
-  Action lower_to_bank(actor: group, site: place) "Lower the three on a rope from the rail to the bank under the first arch" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_leads) and holding(actor, rope)
+  Action lower_to_bank "Lower the three on a rope from the rail to the bank under the first arch" at gate_leads {
+    Requires holding(actor, rope)
       and at(wat_dead, gate_leads) and at(dunstan_dead, gate_leads) and at(joss_dead, gate_leads)
       and not borne(wat_dead) and not borne(dunstan_dead) and not borne(joss_dead).
     Time 2.
@@ -78,8 +78,8 @@ Module wrayford "The Third Night" {
   Relation loweredBank(place).
   // Into Dorcas's boat under the arch, at the hour she named: the three, and the company after them on the rope, and
   // she pulls for the Acre steps.
-  Action lower_to_boat(actor: group, site: place) "Lower the three into Dorcas Mudd's boat, go down after them, and let her pull for the Acre steps" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_leads) and boatArranged(actor) and lowWater()
+  Action lower_to_boat "Lower the three into Dorcas Mudd's boat, go down after them, and let her pull for the Acre steps" at gate_leads {
+    Requires boatArranged(actor) and lowWater()
       and not boatGone(actor) and at(wat_dead, gate_leads) and at(dunstan_dead, gate_leads) and at(joss_dead, gate_leads)
       and not borne(wat_dead) and not borne(dunstan_dead) and not borne(joss_dead).
     Time 3.
@@ -92,9 +92,9 @@ Module wrayford "The Third Night" {
 
   // ── Burial ────────────────────────────────────────────────────────────────────────────────────────────────────────
   Relation buriedByNight(place). Relation buriedLawfully(place).
-  Action bury(actor: group, body: entity, site: place) "Lay {body} in the earth, and fill the grave" {
+  Action bury(actor: group, body: entity, site: place) "Lay {body} in the earth, and fill the grave" at wades_acre {
     Description "Half an hour, with the spade, when the grave is dug.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wades_acre) and deadBody(body) and at(body, wades_acre)
+    Requires deadBody(body) and at(body, wades_acre)
       and not borne(body) and not buried(body) and state(graves, dug).
     Time 3.
     On success { Assert buried(body). Retract at(body, wades_acre). Assert at(body, limbo). }
@@ -178,8 +178,8 @@ Module wrayford "The Third Night" {
 
   // ── The third night: Maudie ───────────────────────────────────────────────────────────────────────────────────────
   Relation maudieTaken(group). Relation maudieHeld(group). Relation maudieGone(group).
-  Action hold_maudie(actor: group, site: place) "Keep your mother at home tonight, whatever she says" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pardoe_kitchen) and at(maudie, pardoe_kitchen)
+  Action hold_maudie "Keep your mother at home tonight, whatever she says" at pardoe_kitchen {
+    Requires at(maudie, pardoe_kitchen)
       and homecomer(actor) and (thirdNight() or thirdDay() and hour(clock) >= 18) and stillHanging() and not maudieHeld(maudie).
     Time 1.
     On success { Assert maudieHeld(maudie). }

@@ -20,9 +20,9 @@ Module tinker_apprentice "An apprentice at the bench" {
   }
   Observe bench at market when state(gurdy, wrong) and at(tomos, market) "At a tinker's bench under an awning a boy is bent over an open hurdy-gurdy, turning its crank, listening to it grind, and turning it again as if it might come right on its own.".
   // Seen: the wheel glued crooked, which he has not seen.
-  Action see_wheel(actor: group, site: place) "Look at the hurdy-gurdy's wheel over Tomos's shoulder" {
+  Action see_wheel "Look at the hurdy-gurdy's wheel over Tomos's shoulder" at market {
     Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, market) and state(gurdy, wrong) and at(tomos, market) and not seen(actor).
+    Requires state(gurdy, wrong) and at(tomos, market) and not seen(actor).
     Resolve check(actor, insight, dc_fair).
     On success { Assert seen(actor). Assert trued(actor). }
     On failure { Assert seen(actor). }
@@ -30,9 +30,9 @@ Module tinker_apprentice "An apprentice at the bench" {
     Otherwise "You watch it go round and round and grind, and cannot for the life of you see why. Neither can Tomos. You agree that it is a very stupid instrument.".
   }
   // Steadied, he finds it and puts it right himself.
-  Action steady_tomos(actor: group, site: place) "Tell Tomos to warm the glue and take the wheel off again, slowly" {
+  Action steady_tomos "Tell Tomos to warm the glue and take the wheel off again, slowly" at market {
     Time 30 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, market) and state(gurdy, wrong) and at(tomos, market) and seen(actor).
+    Requires state(gurdy, wrong) and at(tomos, market) and seen(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Retract state(gurdy, wrong). Assert state(gurdy, true). Assert steadied(actor). }
     On failure { Assert steadied(actor). }
@@ -40,9 +40,9 @@ Module tinker_apprentice "An apprentice at the bench" {
     Otherwise "Tomos warms the glue and takes the wheel off, but his hands are shaking now, and he cannot get it to sit. 'She'll be back at five,' he says. 'She'll do it in a minute. She always does it in a minute.'".
   }
   // Or fetched: his mistress puts it right, and he is mortified.
-  Action fetch_eira(actor: group, site: place) "Go and fetch Tomos's mistress from across the town" {
+  Action fetch_eira "Go and fetch Tomos's mistress from across the town" at market {
     Time 30 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, market) and state(gurdy, wrong) and at(tomos, market) and not fetched(actor).
+    Requires state(gurdy, wrong) and at(tomos, market) and not fetched(actor).
     On success { Assert fetched(actor). Assert at(eira, market). Retract state(gurdy, wrong). Assert state(gurdy, true). }
     Result "You find Eira Ffowc soldering a kettle in a back kitchen, and she comes at once, wiping her hands. At the bench she looks at the wheel for the time it takes to breathe in, warms the glue, has it off and on and true while Tomos stands there scarlet. 'Round,' she says to him. 'It goes round. Things that go round have to be round.' To you she says nothing at all, which Tomos says afterwards is how you know she was pleased.".
   }

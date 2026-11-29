@@ -28,15 +28,14 @@ Module calamy "A Parliament of Books" {
   }
   Discovery last_index "The Clerks of the Bronze Citadel say Pardoe's Index corresponds with three censors of other cities that write, under their Commonplaces, and that between them they mean to make a Last Index: of everything.".
   Relation namedInCthelll(group).
-  Action sign_ledger(actor: group, site: place) "Sign your name in the Clerks' ledger, in exchange for the way back" {
+  Action sign_ledger "Sign your name in the Clerks' ledger, in exchange for the way back" at cthelll_gate {
     Grave "Your name will be written in the Bronze Citadel every night, and struck out, and written again; that is the price of the way back.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cthelll_gate).
     Time 1.
     On success { Assert namedInCthelll(actor). Assert strikes(damned_gift, actor). Assert at(actor, hex_doors). }
     Result "The first clerk turns the ledger round and holds out its lit pen. You sign. The second clerk blots it, strikes it out with one neat line, and writes it again underneath, in a hand exactly like yours. 'Receipt,' says the first, and gives you something that is not paper and not quite a thought: the way a corridor turns back on itself, so that whoever follows you will be a long time finding the end. Then the counter is a shelf, and the shelf is a glass case, and you are in the Hexagon of Doors with the black book shut behind its glass.".
   }
-  Action climb_red_stair(actor: group, site: place) "Find the red stair the clerks do not mention, and climb it saying the Lamp prayer" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cthelll_gate) and (capable(actor, rites) or craft(actor, craft_faith) or carries(actor, lamp_taper)).
+  Action climb_red_stair "Find the red stair the clerks do not mention, and climb it saying the Lamp prayer" at cthelll_gate {
+    Requires (capable(actor, rites) or craft(actor, craft_faith) or carries(actor, lamp_taper)).
     Time 12.
     On success { Assert at(actor, hex_doors). }
     Result "Behind the last counter, where no clerk looks, a stair goes up, red-hot, each step a line of red script; and you climb it saying the Lamp prayer at every step, we give the year to the fire as it gives itself, and the script cools under your feet where you say it. It takes a long time. Behind you, very faintly, a clerk says, 'That is irregular,' and writes something down. At the top the stair is a shelf, and the shelf is a glass case, and you are in the Hexagon of Doors.".
@@ -60,8 +59,7 @@ Module calamy "A Parliament of Books" {
     Says "The Librarian considers you the way a reader considers a margin. Then they touch your forehead, lightly, as one touches a page to keep one's place. 'Keep your place,' they say. 'That is all a blessing is.' Something stays where their finger was, warm, and does not go.".
     On discuss { Assert strikes(exalted_gift, actor). }
   }
-  Action descend_mount(actor: group, site: place) "Go back down, by the white book" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, celestia_terrace).
+  Action descend_mount "Go back down, by the white book" at celestia_terrace {
     Time 6.
     On success { Assert at(actor, hex_doors). }
     Result "The Librarian walks with you to the edge of the terrace, where the light is a page, and holds it open for you. 'Come back when you're tired,' they say. 'Everyone does.' You step down into the Hexagon of Doors, and the white book closes behind its glass.".

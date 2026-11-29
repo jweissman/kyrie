@@ -81,9 +81,9 @@ Module lowwater "Low Water" {
   Rule fill_resets when hour(clock) == 7 and filledToday(vat_yard) { Retract filledToday(vat_yard). }
   Relation filledToday(place).
   // Bailing, by hand, a mark at a time.
-  Action bail_basin(actor: group, site: place) "Bail the Dyers' Basin with the dyers' buckets" {
+  Action bail_basin "Bail the Dyers' Basin with the dyers' buckets" at basin_edge {
     Description "Two hours of buckets for a mark of water, tipped down the dyers' drain.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, basin_edge) and level(dyers) >= 1 and level(dyers) <= 2.
+    Requires level(dyers) >= 1 and level(dyers) <= 2.
     Time 12.
     On success { Decrease level(dyers) by 1. }
     Result "It is two hours of filling a leather bucket from the ladder, handing it up, and tipping it down the dyers' drain, and at the end your arms are blue to the elbow and the basin is a mark lower.".
@@ -96,8 +96,8 @@ Module lowwater "Low Water" {
     State carved "The arch's face is carved with four mouths in a row, each open wider than the last, each with a note-mark beside it, under a line of letters you cannot read.".
     Tries looking.
   }
-  Action rub_arch(actor: group, site: place) "Take a rubbing of the arch's face on a dyer's cloth" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, basin_floor) and not rubbed(arch).
+  Action rub_arch "Take a rubbing of the arch's face on a dyer's cloth" at basin_floor {
+    Requires not rubbed(arch).
     Time 2.
     On success { Assert rubbed(arch). }
     Result "You wet a dyer's cloth, lay it over the carving, and work charcoal over it until the mouths and their marks and the line of letters come up black. It will have to be someone else who reads it.".

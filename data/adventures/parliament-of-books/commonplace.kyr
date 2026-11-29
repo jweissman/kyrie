@@ -130,8 +130,8 @@ Module calamy "A Parliament of Books" {
     On discuss { Assert knows(actor, collection_emigrated). }
   }
   Relation readAloudHere(group).
-  Action read_for_stall(actor: group, site: place) "Read aloud for an hour to a remaindered book that has not been read in a century" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, remainder_market) and not readAloudHere(actor).
+  Action read_for_stall "Read aloud for an hour to a remaindered book that has not been read in a century" at remainder_market {
+    Requires not readAloudHere(actor).
     Time 6.
     On success { Assert readAloudHere(actor). Assert readToSomeone(actor). }
     Result "The Remainderman finds you a book called A History of the Fallow Campus, Volume the Seventh, which nobody has read since the Fallow campus went into the sea, and you sit on an upturned crate and read it aloud for an hour: the lecture halls, the salt in the library, the night the sea came in, the Provost who refused to leave. Stall-keepers stop to listen. When you finish, the book says, in a voice like wet sand drying, 'Thank you. I had forgotten how the eighth chapter went.' A beam of light comes down on it from nowhere, faint, and stays.".

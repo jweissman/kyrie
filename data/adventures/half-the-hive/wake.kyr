@@ -35,18 +35,18 @@ Module hume "Half the Hive" {
   // Capper's office over her, and must decide in what wax: the seventh Leaving's own white comb, or Brow wax. The white
   // is the only white in the Wold, and Eben Candlish's Stair wants it. Neither choice can be taken back.
   Relation merritCapped(group). Relation merritWhite(group). Relation merritBrow(group).
-  Action cap_merrit_white(actor: group, site: place, c: member) "Say the Capper's office over Merrit Coke, and cap her in the seventh Leaving's own white comb" {
+  Action cap_merrit_white(actor: group, site: place, c: member) "Say the Capper's office over Merrit Coke, and cap her in the seventh Leaving's own white comb" at gallow_hollow {
     Description "{c} knows the words. The white is the first wax they drew, and it is the only white in the Wold; Eben's Lantern Stair wants it too.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gallow_hollow) and knows(actor, merrit_found) and holding(actor, white_wax)
+    Requires knows(actor, merrit_found) and holding(actor, white_wax)
       and memberOf(c, actor) and hasCalling(c, calling_cleric) and not merritCapped(actor).
     Time 4.
     Grave "Once Merrit is capped in the white, the Lantern Stair cannot have it; and she cannot be uncapped.".
     On success { Spend white_wax from actor. Assert merritCapped(actor). Assert merritWhite(actor). }
     Result "{c} says it plainly, in the voice for the dead, standing by the door where the bones sit against the wall; and it is not an office you have heard, but it has a shape you know: a name, a place, a thanks. You warm the white comb in your hands until it takes the shape of a shell, and {c} sets it over her, and seals the edge with Merrit's own iron. She stands up. She stands with her hands folded, clear in the white, the colour of milk with the light behind it, with a little space left in the lap where something small was.".
   }
-  Action cap_merrit_brow(actor: group, site: place, c: member) "Say the Capper's office over Merrit Coke, and cap her in a cake of Brow wax" {
+  Action cap_merrit_brow(actor: group, site: place, c: member) "Say the Capper's office over Merrit Coke, and cap her in a cake of Brow wax" at gallow_hollow {
     Description "{c} knows the words. Brow wax is the Brow's: it will make her the Brow's, after eighty-one years of nobody's.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gallow_hollow) and knows(actor, merrit_found) and holding(actor, wax_cake)
+    Requires knows(actor, merrit_found) and holding(actor, wax_cake)
       and memberOf(c, actor) and hasCalling(c, calling_cleric) and not merritCapped(actor).
     Time 4.
     Grave "Brow wax closes her into the Brow's account; she cannot be uncapped.".
@@ -56,18 +56,18 @@ Module hume "Half the Hive" {
   // A company with no cleric in it can still cap her. It has no office to say, so it says nothing, and caps her with
   // its hands; Hannet will ask who spoke for her, and the account will say that nobody did.
   Relation merritUnsaid(group).
-  Action cap_merrit_white_unsaid(actor: group, site: place) "Cap Merrit Coke in the seventh Leaving's own white comb, with no office to say" {
+  Action cap_merrit_white_unsaid "Cap Merrit Coke in the seventh Leaving's own white comb, with no office to say" at gallow_hollow {
     Description "You have no words for the dead. You have a slab of white comb and your hands, and a girl by a door.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gallow_hollow) and knows(actor, merrit_found) and holding(actor, white_wax)
+    Requires knows(actor, merrit_found) and holding(actor, white_wax)
       and not companyHasCleric(actor) and not merritCapped(actor).
     Time 6.
     Grave "Once Merrit is capped in the white, the Lantern Stair cannot have it; and she cannot be uncapped.".
     On success { Spend white_wax from actor. Assert merritCapped(actor). Assert merritWhite(actor). Assert merritUnsaid(actor). }
     Result "You do not know the Capper's office, so you do not say it. You warm the white comb until it will take a shape and lay it over her a hand at a time, from the knees up, the way you have seen it done on the wall behind you, and you seal the edge with her own iron because it is lying there. It is not neat. The shoulders are thick and one hand has lost a finger to your thumb. When it sets she is clear as milk, and there is a little hollow in the lap where something small was.".
   }
-  Action cap_merrit_brow_unsaid(actor: group, site: place) "Cap Merrit Coke in a cake of Brow wax, with no office to say" {
+  Action cap_merrit_brow_unsaid "Cap Merrit Coke in a cake of Brow wax, with no office to say" at gallow_hollow {
     Description "You have no words for the dead. A cake of yellow wax is a thing you can carry, and she has waited eighty-one years.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gallow_hollow) and knows(actor, merrit_found) and holding(actor, wax_cake)
+    Requires knows(actor, merrit_found) and holding(actor, wax_cake)
       and not companyHasCleric(actor) and not merritCapped(actor).
     Time 6.
     Grave "Brow wax closes her into the Brow's account; she cannot be uncapped.".
@@ -94,10 +94,10 @@ Module hume "Half the Hive" {
   // Linnet's reason for refusing Agnes is that nobody ever wrote down that the dead may go, only that they stay. A
   // company that has a cleric knows the lowland office, which does write it, and which the Brow's keeper has never
   // heard said. Linnet can be moved by the watch (lovers.kyr); this is the other way, and no other calling has it.
-  Action say_carrying_office(actor: group, site: place, c: member) "Have {c} say the lowland office of the carrying, to Linnet, for Agnes Mellor" {
+  Action say_carrying_office(actor: group, site: place, c: member) "Have {c} say the lowland office of the carrying, to Linnet, for Agnes Mellor" at mothers_chamber {
     Speaker linnet.
     Description "In the lowland office the living say, over the bier, 'We take you.' The Brow has the custom of the dead staying; it has never had the words for the other.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mothers_chamber) and at(linnet, mothers_chamber) and wantsTobit(agnes)
+    Requires at(linnet, mothers_chamber) and wantsTobit(agnes)
       and memberOf(c, actor) and hasCalling(c, calling_cleric) and not linnetPermitsDead(linnet) and not leavingBegun().
     Time 2.
     On success { Assert linnetPermitsDead(linnet). }

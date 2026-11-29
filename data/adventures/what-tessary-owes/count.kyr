@@ -34,8 +34,8 @@ Module tessary "What Tessary Owes" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The tally-board gives the boardmen their answer. They leave the sleepers uncounted.".
   }
-  Action tso_local_way(actor: group, site: place) "Use Nan’s tide-table to cross below Wyle’s board" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, causeway_end) and at(tso_counting_party, causeway_end) and at(tso_counting_leader, causeway_end)
+  Action tso_local_way "Use Nan’s tide-table to cross below Wyle’s board" at causeway_end {
+    Requires at(tso_counting_party, causeway_end) and at(tso_counting_leader, causeway_end)
       and not tsoDangerSettled(actor) and holding(actor, tide_table).
     Time 5 minutes.
     On success { Assert tsoDangerSettled(actor). Retract at(tso_counting_party, causeway_end). Retract at(tso_counting_leader, causeway_end). }

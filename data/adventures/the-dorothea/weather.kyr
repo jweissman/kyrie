@@ -15,9 +15,9 @@ Module dorothea "The Dorothea" {
     Assert squall(hull). Assert squallDone(hull). Assert troubled(hull). Increase seaDrawn(hull) by 1.
   }
   Observe squall_deck at deck when squall(hull) "Rain comes across the deck in a sheet. The Dorothea lies over until the lee rail drinks, and every rope aboard has stopped humming and begun to scream.".
-  Action reef_down(actor: group, site: place) "Go aloft with Rune and take in the topsail" {
+  Action reef_down "Go aloft with Rune and take in the topsail" at deck {
     Description "A wet sail is a wet sail, and a wet sail in a squall is a hundred pounds of someone else's temper.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and squall(hull).
+    Requires squall(hull).
     Time 2.
     Resolve check(actor, wayfinding, dc_fair).
     On success { Retract squall(hull). Retract troubled(hull). }
@@ -25,9 +25,9 @@ Module dorothea "The Dorothea" {
     Result "You go up the shrouds on your hands and your hope, and the sail comes in in armfuls, and Rune's hand is at your belt the whole time as if you were a thing he had paid for. By the time you are down the worst of it has gone over, and Bascom, at the wheel, has the look of someone who has won an argument with the weather by refusing to have it.".
     Otherwise "The sail takes you for its own and, for a moment, you are not sure it is wrong. Rune gets it in, and you, and the Dorothea takes a sea over the beam that finds the seam by the mast-step. It is a small seam. It will not stay one.".
   }
-  Action run_before_it(actor: group, site: place) "Bear away and run before the squall" {
+  Action run_before_it "Bear away and run before the squall" at deck {
     Description "Nobody was ever hurt by running. It costs the watches that it costs.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and squall(hull).
+    Requires squall(hull).
     Time 6.
     On success { Retract squall(hull). Retract troubled(hull). Increase water(hull) by 3. Assert holed(hull). }
     Result "Bascom puts the wind on her quarter and lets the Dorothea go, and for an hour the sea goes under her like a road. When the sky lightens you are a long way to leeward of where you meant to be, and a little wetter, and the hold has a quarter-inch more in it than it had.".
@@ -38,16 +38,16 @@ Module dorothea "The Dorothea" {
     Assert raft(hull). Assert raftDone(hull). Assert troubled(hull). Increase seaDrawn(hull) by 1. Set seaAt(hull) to watch(clock).
   }
   Observe raft_deck at deck when raft(hull) "A raft of lashed casks, black with weed, with a stable lantern wired to a post at its middle. The lantern is lit, and has been filled this week, which is the odd part. On the post, in a hand a century out of fashion, is nailed a board with one word on it: HOLM.".
-  Action take_the_lantern(actor: group, site: place) "Fish the lantern off the raft with a boat-hook" {
+  Action take_the_lantern "Fish the lantern off the raft with a boat-hook" at deck {
     Description "It is warm and nearly full. Whoever lit it did not mean it for the ship.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and raft(hull).
+    Requires raft(hull).
     Time 2.
     On success { Give lantern to actor. Assert raftLantern(actor). Retract raft(hull). Retract troubled(hull). }
     Result "Rune gets the hook through the ring, and you bring it over the rail. Mab trims the wick, sniffs the oil, and says it is lamp-oil like any other, which she seems to find the worst of it. She sets it on a cask in the galley, where she can see it.".
   }
-  Action leave_the_raft(actor: group, site: place) "Sail on, and leave it burning" {
+  Action leave_the_raft "Sail on, and leave it burning" at deck {
     Description "There are lights in the world that are for someone else.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and raft(hull).
+    Requires raft(hull).
     Time 1.
     On success { Retract raft(hull). Retract troubled(hull). }
     Result "The raft draws astern, and the lantern is a spark, and then it is Bascom's pipe, as she lights it from the binnacle and looks the other way.".
@@ -58,9 +58,9 @@ Module dorothea "The Dorothea" {
     Assert fever(hull). Assert feverDone(hull). Assert troubled(hull). Increase seaDrawn(hull) by 1.
   }
   Observe fever_deck at deck when fever(hull) "Below, in the fo'c'sle, a boy sweats in a hammock, with a face the colour of tallow, and mutters in the voice of someone describing a house to a person who is not there.".
-  Action tend_the_boy(actor: group, site: place) "Sit with the boy through the worst of it" {
+  Action tend_the_boy "Sit with the boy through the worst of it" at deck {
     Description "It is an old fever and an old cure: water, a wet cloth, and someone to be awake.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and fever(hull).
+    Requires fever(hull).
     Time 4.
     Resolve check(actor, insight, dc_easy).
     On success { Retract fever(hull). Retract troubled(hull). }
@@ -68,9 +68,9 @@ Module dorothea "The Dorothea" {
     Result "You keep the cloth cold and the boy talking, and sometime before light his fever breaks like a plate. 'Mother,' he says, quite clearly, 'the Combs.' Then he sleeps.".
     Otherwise "You do what you can, and what you can is not quite it. He lives; but Mab spends two casks of the Pharos oil on a poultice, and does not say sorry, and does not look at the Captain.".
   }
-  Action say_the_office_for_the_sick(actor: group, site: place) "Say the office for the sick over the boy" {
+  Action say_the_office_for_the_sick "Say the office for the sick over the boy" at deck {
     Description "A short office, in the dialect of any harbour church. The words are less than the voice.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and fever(hull) and capable(actor, rites).
+    Requires fever(hull) and capable(actor, rites).
     Time 2.
     On success { Retract fever(hull). Retract troubled(hull). }
     Result "The office is short and has a gap in it for the sick person's name. You do not know the boy's second name and say 'Nipper', and Mab, at the door, nods as at a thing correctly entered. The fever lets go of him as a hand lets go of a rail.".
@@ -81,9 +81,9 @@ Module dorothea "The Dorothea" {
     Assert calm(hull). Assert calmDone(hull). Assert troubled(hull). Increase seaDrawn(hull) by 1. Set seaAt(hull) to watch(clock).
   }
   Observe calm_deck at deck when calm(hull) "Nothing moves. A gull sits on the water a cable off and does not trouble to be anywhere else. The only sound is the ship's own timbers settling, one at a time, like old people sitting down.".
-  Action sweeps_out(actor: group, site: place) "Man the sweeps and row her on" {
+  Action sweeps_out "Man the sweeps and row her on" at deck {
     Description "The Dorothea carries two long oars for harbours. Nobody built her to be rowed twelve miles.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, deck) and calm(hull) and capable(actor, brawn).
+    Requires calm(hull) and capable(actor, brawn).
     Time 6.
     On success { Retract calm(hull). Retract troubled(hull). }
     Result "You and Rune and the cook take a sweep apiece. It is slow, wet, and unlovely. By the time a breath of wind comes, you have moved the Dorothea half a mile and your hands will not close.".

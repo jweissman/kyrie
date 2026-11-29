@@ -65,8 +65,8 @@ Module sennet "The Grand Tour" {
   }
   Initially Assert keyholder(imogen, escritoire).
   // Picked only with nobody by: the footman keeps the drawing room by day, the Dowager receives in it till eleven.
-  Action pick_escritoire(actor: group, site: place) "Pick the lock of the escritoire, while the drawing room is empty" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, drawing_room) and state(escritoire, locked)
+  Action pick_escritoire "Pick the lock of the escritoire, while the drawing room is empty" at drawing_room {
+    Requires state(escritoire, locked)
       and capable(actor, lockwork) and not at(jem, drawing_room) and not at(imogen, drawing_room).
     Time 2.
     Resolve check(actor, lockwork, dc_fair).

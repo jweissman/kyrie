@@ -62,9 +62,9 @@ Module tessary "What Tessary Owes" {
     and inTessary() says "Word comes from the Legion Yard: the Factor's lightermen broke up the Muster at the Oath Stone with cudgels, and the Watch stood by, and Durrance was carried off the plinth with a broken head." { Assert spread(release_broken_known). }
   Discovery release_broken_known "The Factor's lightermen broke up the Muster's gathering at the Oath Stone on the Feast night.".
   Relation saultStopped(place).
-  Action stand_release(actor: group, site: place) "Stand with the Muster at the Oath Stone while they say it" {
+  Action stand_release "Stand with the Muster at the Oath Stone while they say it" at legion_yard {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, legion_yard) and releaseGathered(ossel)
+    Requires releaseGathered(ossel)
       and not released(ossel) and not releaseBroken(ossel) and night(ossel) == 14 and hour(clock) >= 23
       and not (at(lightermen, legion_yard) and able(lightermen)).
     On success { Assert released(ossel). }
@@ -81,16 +81,16 @@ Module tessary "What Tessary Owes" {
     Retract at(comptroller, comptroller_office). Assert at(comptroller, weighing_chamber). }
   Event assembly_comes at weighing_chamber when assemblySits(ossel) "At midnight they come down the Counting Stair, all of them: the Scruples in their grey coats, in silence, in rows, more of them than you have seen in all the halls together, and fill the floor of the nave under the Balance. The Comptroller comes last and stands alone. Then the Door of the Holding brightens, and something steps out of it that is made of fine ruled lines of light, as a drawing of a clerk is made of lines, and takes its place at the foot of the Balance. The Valuer steps forward with one folded sheet. Nobody has said a word.".
   Observe assembly_scene at weighing_chamber when assemblySits(ossel) and not noteVoid(ossel) "The Assembly of the Scruples is sitting. They stand in rows on the floor of the nave under the Balance, all of them, grey and pale and silent, with their ruled hands folded. At the foot of the Balance the Notary stands, come out of the Holding for the first time in five hundred years, a figure drawn in lines of light. The Comptroller stands alone before it. The Valuer stands alone before him, with one folded sheet.".
-  Action testify(actor: group, site: place) "Testify before the Assembly to what you read in the Room of Defaults" {
+  Action testify "Testify before the Assembly to what you read in the Room of Defaults" at weighing_chamber {
     Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, weighing_chamber) and assemblySits(ossel)
+    Requires assemblySits(ossel)
       and knows(actor, note_designed) and not assemblyHeard(ossel).
     On success { Assert assemblyHeard(ossel). }
     Result "You tell them what you read, and where, and when, and who was with you. The floor of the nave registers every word; the ruled lines along the walls brighten and hold. Nobody interrupts. When you have finished the Notary turns its face of lines to the Comptroller. He does not deny it. He cannot. 'I would draw it again,' he says, to the Assembly, to the Balance, to the Door with the white floor beyond it. 'There was no other way to close it. There is still none.'".
   }
-  Action ask_mercy(actor: group, site: place) "Ask the Assembly to put the Comptroller down from his office, and spare him unravelling" {
+  Action ask_mercy "Ask the Assembly to put the Comptroller down from his office, and spare him unravelling" at weighing_chamber {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, weighing_chamber) and assemblyHeard(ossel)
+    Requires assemblyHeard(ossel)
       and not mercyAsked(ossel) and not noteVoid(ossel).
     On success { Assert mercyAsked(ossel). }
     Result "There is a long silence in the nave. Then the Notary speaks. 'A promise made to be broken is no promise,' it says. 'That is the law. What becomes of the one who made it is the Assembly's.' It looks at the Valuer. The Valuer looks at the Comptroller for a long time. 'He has kept the ledger for eleven hundred years,' they say. 'Let him keep the archive. Under supervision. Without the black glass.' And the rows of grey figures bow, all together, which is apparently how the Scruples vote.".
@@ -133,10 +133,10 @@ Module tessary "What Tessary Owes" {
 
   // The Valuer's last resort: in the chamber at the Settlement, with nothing else left, they can take the black
   // glass out of the pan and break it. A Scruple who breaks the note breaks a promise held by the Balance.
-  Action ask_tear(actor: group, site: place) "Ask the Valuer to take the War Note out of the pan and break it" {
+  Action ask_tear "Ask the Valuer to take the War Note out of the pan and break it" at weighing_chamber {
     Speaker tally. Time 1 minute.
     Grave "The Valuer will be breaking a promise the Balance holds. You know what happens to a Scruple who does.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, weighing_chamber) and at(tally, weighing_chamber)
+    Requires at(tally, weighing_chamber)
       and tallySawDefaults(ossel) and not indictmentFiled(ossel) and not brokeFaith(actor) and night(ossel) == 14 and hour(clock) >= 0
       and hour(clock) < 2 and not released(ossel) and not deedsDelivered(ossel) and not noteTorn(ossel).
     On success { Assert noteTorn(ossel). Assert tallyUnravelled(ossel). Retract travelsWith(tally, actor). Retract willing(tally, actor). Assert tallyBelow(ossel). }

@@ -64,9 +64,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic harrow_young with harrow "Ask Captain Harrow about the hook-claw calf" when knows(actor, harrow_known) {
     Says "'Took it from a den in the forest,' says Harrow. 'The mother was out. I am told she has been looking for it since. I would not go into the forest, if I were you.' He is not joking. 'Forty coin, if you want it, and the cage.'".
   }
-  Action buy_calf(actor: group, site: place) "Buy the hook-claw calf from Captain Harrow, forty coin" {
+  Action buy_calf "Buy the hook-claw calf from Captain Harrow, forty coin" at harrow_camp {
     Speaker harrow.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, harrow_camp) and at(harrow, harrow_camp) and quantity(actor, gold) >= 40 and not calfBought(party) and not calfFreed(party).
+    Requires at(harrow, harrow_camp) and quantity(actor, gold) >= 40 and not calfBought(party) and not calfFreed(party).
     Time 0.
     On success { Decrease quantity(actor, gold) by 40. Assert calfBought(party). Assert harrowFriend(party). }
     Result "Harrow counts the coin twice, and nods at the least of the crates. 'You'll want the cage back,' he says. 'You will not get it.' Inside it a young hook-claw the size of a cat looks at you sidelong, with the whole of its face, and clicks once.".
@@ -82,9 +82,9 @@ Module circus "Wapshott's Peregrine Circus" {
     says "Harrow's men look up from their mugs at the sound, and do not move. The calf comes out of the crate in a single sideways flow, and is gone into the mangroves with its tail out straight." {
     Assert calfFreed(party). Assert tolerates(hook_claws, party). Assert hookTolerates(party). Assert harrowBeaten(party). Retract tolerates(harrow_men, party).
   }
-  Action parley_harrow(actor: group, site: place) "Argue with Captain Harrow that the island is not his to thin" {
+  Action parley_harrow "Argue with Captain Harrow that the island is not his to thin" at harrow_camp {
     Speaker harrow.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, harrow_camp) and at(harrow, harrow_camp) and not harrowFriend(party) and not harrowBeaten(party).
+    Requires at(harrow, harrow_camp) and not harrowFriend(party) and not harrowBeaten(party).
     Time 0.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert harrowFriend(party). }
@@ -105,24 +105,24 @@ Module circus "Wapshott's Peregrine Circus" {
     Assert nightPackCame(party). Assert strikes(pack_night, party).
   }
   Observe pack_night_told at landing when nightPackCame(party) "Something went through the camp in the night, in a silence of clicking, and took what it was looking for out of the dark, and left a long red line down someone's arm.".
-  Action return_egg(actor: group, site: place) "Set the egg back in the warm sand where it was found" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, egg_beds) and holding(actor, dragons_egg) and eggTaken(party) and not eggReturned(party).
+  Action return_egg "Set the egg back in the warm sand where it was found" at egg_beds {
+    Requires holding(actor, dragons_egg) and eggTaken(party) and not eggReturned(party).
     Time 0.
     On success { Spend dragons_egg from actor. Assert eggReturned(party). Retract eggTaken(party). }
     Result "You put it back in its ring, point down, in the warm. It is a small thing to have done. The mangrove, which has been holding its breath since you took it, lets it out.".
   }
 
   // ── The hook-claws and the hatchlings ────────────────────────────────────────────────────────────────────────
-  Action return_hatchlings(actor: group, site: place) "Set the young hook-claws down at the edge of the hollow and step back" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hook_den) and at(hook_claws, hook_den) and able(hook_claws)
+  Action return_hatchlings "Set the young hook-claws down at the edge of the hollow and step back" at hook_den {
+    Requires at(hook_claws, hook_den) and able(hook_claws)
       and youngAshore(party) and (not colonelNamed(wapshotts) or namedLetGo(wapshotts)) and not hookTolerates(party).
     Time 0.
     On success { Assert hookTolerates(party). Assert tolerates(hook_claws, party). Assert hatchlingsHome(party). Assert at(hatchlings, hook_den). Retract youngAshore(party). }
     Result "You open the sack and set them down in the bare earth, and step back, and nobody moves. One of the young goes forward in short, stopped runs, and the biggest of the pack lowers her head to it, and makes a sound you could not have told from a purr. The pack closes round them. When it opens, you are no longer in it, and no one has looked at you since.".
   }
   Observe hook_pack_soft at hook_den when hookTolerates(party) "The pack lies up in its hollow with the young in the middle, and takes no notice of you at all.".
-  Action throw_meat(actor: group, site: place) "Throw the pack a ration of meat and back off" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hook_den) and at(hook_claws, hook_den) and quantity(actor, rations) >= 2 and not tolerates(hook_claws, actor).
+  Action throw_meat "Throw the pack a ration of meat and back off" at hook_den {
+    Requires at(hook_claws, hook_den) and quantity(actor, rations) >= 2 and not tolerates(hook_claws, actor).
     Time 0.
     On success { Decrease quantity(actor, rations) by 2. Assert tolerates(hook_claws, actor). }
     Result "The meat lands among them and the pack falls on it in the old silence. You are not forgiven. You are, for as long as it takes to eat, a thing that is not worth the trouble.".
@@ -146,8 +146,8 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // ── The tyrant's hunting, and the herd's shadow ──────────────────────────────────────────────────────────────
-  Action stand_in_herd(actor: group, site: place) "Stand in the lee of the sleeping three-horns until the hunting is over" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plain_mid) and tolerates(three_horns, actor) and hour(clock) >= 15.
+  Action stand_in_herd "Stand in the lee of the sleeping three-horns until the hunting is over" at plain_mid {
+    Requires tolerates(three_horns, actor) and hour(clock) >= 15.
     Time 0.
     On success { Assert tolerates(tyrant, actor). Assert tyrantFled(party). }
     Result "The cows have drawn into a ring with the calf in the middle and you in with the calf, and not one of them objects. Something large goes past the ring in the dusk without turning its head, and the herd does not move a muscle. Afterwards the biggest cow looks at you, just once, like a landlady.".
@@ -157,8 +157,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Person tar_calf "the sunk three-horn" at tar_pits {
     Role "a young three-horn sunk to the shoulders in pitch". Species three_horn. Variant young. Numbers 1. Peaceable.
   }
-  Action free_tar_calf(actor: group, site: place) "Rope the three-horn and haul it out of the pitch" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tar_pits) and holding(actor, rope) and not tarFreed(party).
+  Action free_tar_calf "Rope the three-horn and haul it out of the pitch" at tar_pits {
+    Requires holding(actor, rope) and not tarFreed(party).
     Time 6.
     Resolve check(actor, brawn, dc_hard).
     On success { Assert tarFreed(party). Assert tolerates(three_horns, actor). Assert herdBlessed(party). Retract at(tar_calf, tar_pits). }
@@ -166,8 +166,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "It takes all of you, and a rope round its horns, and an hour. At the end of it, a great black-skinned calf comes out of the pitch with a sound like a boot out of a bog, and lies quite still on the sulphur crust, and then lurches to its feet and goes off over the ridge calling for something that answers.".
     Otherwise "The rope slips. The pitch takes your boots to the ankle, and the animal looks at you with one dark and patient eye.".
   }
-  Action end_tar_calf(actor: group, site: place) "Put the sunk animal out of its misery" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, tar_pits) and not tarFreed(party) and not tarEnded(party).
+  Action end_tar_calf "Put the sunk animal out of its misery" at tar_pits {
+    Requires not tarFreed(party) and not tarEnded(party).
     Time 1.
     On success { Assert tarEnded(party). Retract at(tar_calf, tar_pits). }
     Result "It takes only a moment, and you are not proud of it, and it was the kind thing.".

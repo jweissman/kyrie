@@ -71,8 +71,8 @@ Module raingourd "The Rain-Gourd" {
     Says "'Down the goat-track? On this?' Oyelle slaps her leg. Then she looks at the bay a while. 'With one either side of me,' she says. 'Not one alone. I am not a sack of yams.'".
     On discuss { Assert comesDown(actor). }
   }
-  Action help_down(actor: group, site: place) "Help Oyelle down the goat-track, with Tobi on her other side" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hilltop) and at(oyelle, hilltop)
+  Action help_down "Help Oyelle down the goat-track, with Tobi on her other side" at hilltop {
+    Requires at(oyelle, hilltop)
       and comesDown(actor) and following(tobi, actor).
     Time 30 minutes.
     On success { Assert at(oyelle, waterfront). Assert at(tobi, waterfront). Assert at(actor, waterfront). }
@@ -96,22 +96,21 @@ Module raingourd "The Rain-Gourd" {
 
   // ── The falls ───────────────────────────────────────────────────────────────────────────────────────────────────
   During holding(party, gourd_kind) {
-    Action fill_pool(actor: group, site: place) "Fill the gourd from the pool" {
-      Requires able(actor) and company(actor) and at(actor, site) and at(actor, pool).
+    Action fill_pool "Fill the gourd from the pool" at pool {
       Time 5 minutes.
       On success { Spend gourd_kind from actor. Give full_kind to actor. Assert pooled(actor). }
       Result "You kneel on the warm rock and hold the gourd under. It fills with a long gulp. A cloud of silt turns over where your hand was, and a goat on the far bank watches you do it.".
     }
-    Action fill_behind(actor: group, site: place) "Edge in along the ledge behind the falling water, and fill the gourd where it first comes over" {
-      Requires able(actor) and company(actor) and at(actor, site) and at(actor, pool) and not following(tobi, actor).
+    Action fill_behind "Edge in along the ledge behind the falling water, and fill the gourd where it first comes over" at pool {
+      Requires not following(tobi, actor).
       Time 15 minutes.
       Resolve check(actor, climbing, dc_fair).
       On success { Spend gourd_kind from actor. Give full_kind to actor. Assert firstWater(actor). }
       Result "Behind the fall the world is a white roar and a green dark. You go in sideways, cheek to the wet rock, until the water comes over the lip an arm's length above you, clean as glass. You hold the gourd up into it and it is torn half out of your hands, and full.".
       Otherwise "Two steps in, the moss goes out from under you and you sit down hard in the shallows, the gourd held up out of the water like a lamp. Nothing is broken but your dignity.".
     }
-    Action fill_ledge(actor: group, site: place) "Follow Tobi in along the ledge behind the falling water, and fill the gourd where it first comes over" {
-      Requires able(actor) and company(actor) and at(actor, site) and at(actor, pool) and following(tobi, actor).
+    Action fill_ledge "Follow Tobi in along the ledge behind the falling water, and fill the gourd where it first comes over" at pool {
+      Requires following(tobi, actor).
       Time 15 minutes.
       On success { Spend gourd_kind from actor. Give full_kind to actor. Assert firstWater(actor). }
       Result "Tobi goes in ahead of you without looking, his feet finding holds you cannot see. Behind the fall it is a white roar and a green dark. He stops, grinning, and points up: there the water comes over the lip an arm's length above you, clean as glass. You hold the gourd up into it, and it is torn half out of your hands, and full.".
@@ -120,14 +119,14 @@ Module raingourd "The Rain-Gourd" {
 
   // ── The pouring ─────────────────────────────────────────────────────────────────────────────────────────────────
   During holding(party, full_kind) and state(stone, dry) {
-    Action pour(actor: group, site: place) "Pour the gourd out on the rain-stone" {
-      Requires able(actor) and company(actor) and at(actor, site) and at(actor, waterfront) and not at(oyelle, waterfront).
+    Action pour "Pour the gourd out on the rain-stone" at waterfront {
+      Requires not at(oyelle, waterfront).
       Time 5 minutes.
       On success { Spend full_kind from actor. Assert state(stone, wet). Set pouredAt(stone) to watch(clock). }
       Result "You pull the stopper and tip the gourd over the stone. The water runs out cold, fills the hollow and spills over, and for a moment the whole black face of the stone shines. Across the waterfront nobody says anything at all.".
     }
-    Action pour_with(actor: group, site: place) "Hold the gourd for Oyelle while she pours it out on the rain-stone" {
-      Requires able(actor) and company(actor) and at(actor, site) and at(actor, waterfront) and at(oyelle, waterfront).
+    Action pour_with "Hold the gourd for Oyelle while she pours it out on the rain-stone" at waterfront {
+      Requires at(oyelle, waterfront).
       Time 5 minutes.
       On success { Spend full_kind from actor. Assert state(stone, wet). Assert hersPoured(actor). Set pouredAt(stone) to watch(clock). }
       Result "Oyelle gets up off the boat on her own, which nobody has seen her do in a month. She takes the gourd's neck and leaves its weight in your hands, and between you it goes over. The water fills the hollow and spills, and the stone shines. 'Fifty-one,' says Oyelle, and sits back down.".
@@ -148,8 +147,8 @@ Module raingourd "The Rain-Gourd" {
     Observe rain_beach at beach as ambience when true "The rain walks along the bay in grey curtains, and the sand has gone dark.".
     Observe rain_valley at valley as ambience when true "The stream is talking again, brown and quick between the stones.".
     Observe rain_ship at headland as ambience when true "Out at the anchorage the coaster's crew are on deck in the rain, shaking out her sails.".
-    Action watch_rain(actor: group, site: place) "Sit under the net-shed's eaves and watch the rain come down" {
-      Requires able(actor) and company(actor) and at(actor, site) and at(actor, waterfront) and not rainWatched(actor).
+    Action watch_rain "Sit under the net-shed's eaves and watch the rain come down" at waterfront {
+      Requires not rainWatched(actor).
       Time 1 hours.
       On success { Assert rainWatched(actor). }
       Result "Sanne Tamsel moves her bucket to make room. The rain comes down on Palla and the bay, steady as a held note. Somebody brings out a pot of something hot with fish in it, and bowls go round. Nobody talks much. The cane on the hills goes from brown to green while you watch.".

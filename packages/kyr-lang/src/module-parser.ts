@@ -8,7 +8,7 @@ import { VocabularyContext } from './vocabulary'; import { type Parts } from './
 import { ObjectiveParser } from './objective-parser';
 import { TemplatedPredicates } from './templated-predicates'; import { ModuleReads } from './module-reads';
 import { ReferenceSpans } from './reference-spans';
-import { Guards } from './guards';
+import { Guards } from './guards'; import { ActPlace } from './act-place';
 
 type Node = ohm.Node; type AstNode = ohm.Node & { ast(): unknown }; type Field = { field: string; value: unknown };
 interface UnmadeModule { id: string; name: string; fields: Field[]; starts: number[] }
@@ -364,12 +364,14 @@ export class ModuleParser {
     return { field: 'entity', value: { id: id.sourceString, type: type.sourceString, name: ModuleParser.ast(name),
       ...(binding.children.length ? { creatureId: ModuleParser.ast(binding.children[0]!) } : {}) } };
   }
-  static Action(_action: Node, id: Node, parameters: Node, name: Node, _open: Node, parts: Node, _close: Node): Field {
+  static Action(_action: Node, id: Node, parameters: Node, name: Node, place: Node, _open: Node, parts: Node,
+    _close: Node): Field {
     const action: Operator = { id: id.sourceString, name: ModuleParser.ast(name) as string, description: '',
       requires: { kind: 'boolean', value: true }, success: [], failure: [], cost: 1, time: 1 };
+    const at = place.children[0]?.children[1]?.sourceString;
     if (parameters.children.length) {
       action.parameters = ModuleParser.ast(parameters.children[0]!) as Operator['parameters'];
-    }
+    } else if (at) { action.parameters = ActPlace.parameters.map(p => ({ ...p })); }
     const seen = new Set<string>();
     for (const child of parts.children) {
       const { field, value, once } = ModuleParser.ast(child) as Field & { once?: true };
@@ -380,6 +382,7 @@ export class ModuleParser {
       // A resolve tried once (`… once.`) is latched on its action: WorldConstructs.tried.
       Object.assign(action, { [field]: value }, once ? { tried: true } : {});
     }
+    if (at) { ActPlace.lower(action, at, seen.has('requires')); }
     const bound = new Set((action.parameters ?? []).map(p => p.name));
     for (const c of [action.success, action.failure]) { Guards.read(`Action ${action.id}`, c, bound); }
     return { field: 'action', value: action };

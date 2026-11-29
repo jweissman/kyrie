@@ -54,8 +54,8 @@ Module sallowfield "Three Nights at Sallowfield" {
     Says "'Hal's,' she says at once, and then does not say anything for a while. 'It hangs in Greenhalgh's barn, where I lent it him at harvest-home for the crows. It is a good bow. It has not been drawn since.' She looks at her hands. 'It would be a mercy to hear it.'".
     On discuss { Assert knows(actor, cragg_bow_known). }
   }
-  Action fetch_bow(actor: group, site: place) "Take Hal Cragg's bow down from Greenhalgh's barn" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lower_farm) and knows(actor, cragg_bow_known) and not craggBow(actor) and not farmBurned(party).
+  Action fetch_bow "Take Hal Cragg's bow down from Greenhalgh's barn" at lower_farm {
+    Requires knows(actor, cragg_bow_known) and not craggBow(actor) and not farmBurned(party).
     Time 3.
     On success { Assert craggBow(actor). }
     Result "It is where she said, on two pegs, oiled, with the string slackened. It is lighter than it looks. It has her husband's initials burned into the stave, and a notch for every year of the crows.".
@@ -122,8 +122,8 @@ Module sallowfield "Three Nights at Sallowfield" {
     On discuss { Assert greenhalghAgreed(actor). }
   }
   Relation greenhalghAgreed(group).
-  Action drive_the_cows(actor: group, site: place) "Help Ned Greenhalgh drive the cows up to the fold" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lower_farm) and greenhalghAgreed(actor) and not evacuatedFarm(actor).
+  Action drive_the_cows "Help Ned Greenhalgh drive the cows up to the fold" at lower_farm {
+    Requires greenhalghAgreed(actor) and not evacuatedFarm(actor).
     Time 24.
     On success { Assert evacuatedFarm(actor). Assert greenhalghSaved(actor). }
     Result "Forty head, a dog that has views, and a track that was not made for them. It takes the afternoon. At the fold Crowther opens the wall and shuts it, and Greenhalgh does not look back at the barn.".
@@ -157,8 +157,8 @@ Module sallowfield "Three Nights at Sallowfield" {
     Says "'Two days,' says Kersey, and files. 'Didn't think you'd stay. Shouldn't.'".
     On discuss { Assert coachMended(actor). }
   }
-  Action work_the_forge(actor: group, site: place) "Work Peg Kersey's bellows for nine hours while she makes the spikes" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, forge) and ironForSpikes(actor) and not caltrops(party).
+  Action work_the_forge "Work Peg Kersey's bellows for nine hours while she makes the spikes" at forge {
+    Requires ironForSpikes(actor) and not caltrops(party).
     Time 54.
     On success { Assert caltrops(party). Increase defence(ford_stones) by 3. Increase defence(bridge) by 1. }
     Result "Nine hours of it. The bellows is a lung as big as a boy and it takes all of you in turn. By dusk the floor of the forge is a field of black points, and Peg Kersey is sweeping them into sacks with her hands, and not a drop of blood on her.".

@@ -353,25 +353,25 @@ Module ombra "The Book of Faces" {
     Says "He does not turn. 'You will do as you think right,' says Father Ansel to the Urn. 'I should rather you did it without me.' But he stands where he is, and does not leave, and after a moment he moves a little to one side, so that there is room.".
     On discuss { Assert cl_asked(actor). }
   }
-  Action cl_bless_lie(actor: group, site: place) "Bless the Draw, as it has been blessed forty years" {
+  Action cl_bless_lie "Bless the Draw, as it has been blessed forty years" at urn_hall {
     Speaker chaplain.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and cl_asked(actor) and hearer(actor) and not handPlayed(actor, hand_blessing).
+    Requires drawingNight() and cl_asked(actor) and hearer(actor) and not handPlayed(actor, hand_blessing).
     Grave "The Offices will be drawn on your word. If the Urn is empty, you will have blessed an empty Urn before the whole city.".
     Time 2 minutes.
     On success { Assert handPlayed(actor, hand_blessing). Assert cl_blessed_lie(actor). Set handWay(hand_blessing) to 1. }
     Result "You lift your hand over the Urn and say the old words, in the old order: that the lots are drawn by no hand, that the Offices are given and not chosen, that whoever is called is called by the Bare Face and nobody. Four hundred masks lower their heads. It is a beautiful form, and you say it well. Father Ansel does not look at you. When you have finished he says, quietly, 'Thank you,' which is not at all the same as 'Well done.'".
   }
-  Action cl_refuse_draw(actor: group, site: place) "Refuse to bless the Draw, in the Chapel's name" {
+  Action cl_refuse_draw "Refuse to bless the Draw, in the Chapel's name" at urn_hall {
     Speaker chaplain.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and cl_asked(actor) and hearer(actor) and not handPlayed(actor, hand_blessing).
+    Requires drawingNight() and cl_asked(actor) and hearer(actor) and not handPlayed(actor, hand_blessing).
     Grave "If the Hearer will not bless the Draw, the Draw cannot lawfully be held tonight. At midnight the Offices dissolve, and the sluices will go unwatched. You will have done it.".
     Time 2 minutes.
     On success { Assert handPlayed(actor, hand_blessing). Assert cl_refused(actor). Set handWay(hand_blessing) to 2. }
     Result "'I will not,' you say, in the Chapel's name, and the Hall, which has been murmuring, stops as a pond stops. 'I cannot bless what I am not allowed to say is blessed. If the Draw is to be held, it will be held without this Chapel.' A great many masks turn toward you. Father Ansel closes his eyes, and opens them, and for the first time in some days seems to see the Urn Hall with the care of a man who has been shown where he lives.".
   }
-  Action cl_bless_true(actor: group, site: place) "Bless the people of Ombra, and not the Urn" {
+  Action cl_bless_true "Bless the people of Ombra, and not the Urn" at urn_hall {
     Speaker chaplain.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, urn_hall) and drawingNight() and cl_asked(actor) and hearer(actor) and not handPlayed(actor, hand_blessing) and not cl_seal_broken(actor) and (knows(actor, urn_hollow) or knows(actor, cl_hobb_urn)).
+    Requires drawingNight() and cl_asked(actor) and hearer(actor) and not handPlayed(actor, hand_blessing) and not cl_seal_broken(actor) and (knows(actor, urn_hollow) or knows(actor, cl_hobb_urn)).
     Time 3.
     Resolve check(actor, rites, dc_fair).
     On success { Assert handPlayed(actor, hand_blessing). Assert cl_blessed_true(actor). Set handWay(hand_blessing) to 3. }

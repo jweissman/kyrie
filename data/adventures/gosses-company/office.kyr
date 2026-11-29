@@ -43,17 +43,17 @@ Module pentrice "Gosse's Company" {
     Otherwise "Merriman scratches the mare's neck. 'The riot,' he says, 'was forty years ago.' He goes back to his horse.".
   }
   Relation triedLie(group). Relation lieWorked(group).
-  Action take_parcel(actor: group, recipient: member, site: place) "Take the parcel in oilcloth" {
+  Action take_parcel(actor: group, recipient: member, site: place) "Take the parcel in oilcloth" at moon_yard {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_yard) and lieWorked(actor) and at(parcel, moon_yard)
+    Requires lieWorked(actor) and at(parcel, moon_yard)
       and memberOf(recipient, actor) and awake(recipient) and not bookCome(pentrice).
     Resolve acquire(parcel, parcel_kind, recipient).
     On success { Retract at(parcel, moon_yard). }
     Result "It is heavy, flat, done up in oilcloth and good paper, and addressed in a small upright hand.".
   }
-  Action lift_parcel(actor: group, recipient: member, site: place) "Lift the parcel out of the tack-room chest while Merriman is with the horses" {
+  Action lift_parcel(actor: group, recipient: member, site: place) "Lift the parcel out of the tack-room chest while Merriman is with the horses" at moon_yard {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_yard) and knows(actor, parcel_waiting)
+    Requires knows(actor, parcel_waiting)
       and not knows(actor, parcel_freed) and not bookCome(pentrice) and not triedLift(actor)
       and memberOf(recipient, actor) and awake(recipient).
     Resolve check(actor, stealth, dc_fair).
@@ -90,9 +90,9 @@ Module pentrice "Gosse's Company" {
 
   // ── The clues in the parcel ─────────────────────────────────────────────────────────────────────────────────────
   Discovery wm_seen "Held to the light, the good paper the parcel was wrapped in shows a watermark: a mouth with a padlock through its lips.".
-  Action hold_paper(actor: group, site: place) "Hold the parcel's wrapping paper up to the window" {
+  Action hold_paper "Hold the parcel's wrapping paper up to the window" at moon_loft {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, moon_loft) and bookCome(pentrice) and not knows(actor, wm_seen)
+    Requires bookCome(pentrice) and not knows(actor, wm_seen)
       and not dark().
     On success { Assert knows(actor, wm_seen). }
     Result "It is very good paper, too good to wrap a parcel in, heavy and white. Against the window a watermark comes up through it like a face through water: a mouth, with a padlock through its lips.".
@@ -186,9 +186,9 @@ Module pentrice "Gosse's Company" {
     Result "Tunstall reads it at his desk with the ruler, while you wait on a bench. It takes an hour. Every few minutes the ruler comes down and the pen goes through a line. Once, on the third act, he stops and reads a page twice, and his face does something you cannot read, and the pen goes through it. At the end he blots the book and turns it round. 'Forty-one lines,' he says. '“I rise” and its family, under the Fourth, of indecency. 'Concord', each time, under the Sixth, touching the City's works. Who walks first, under the Seventh, touching the Book of Precedence. The Tallyman's part entire, under the Ninth, touching this Office.' He closes it. 'Cut them, and it may be licensed. A woman may play in it, the Wheel being in the Soke: the charter reaches the words, not the mouths.' He hesitates. 'It is a very good play.'".
   }
   Discovery ordinance_dead "Ordinance the Eighth of Plain Speech, Of Epitaphs: words spoken in the person of the dead, as the dead, are the dead's and not the speaker's, and the Office may not strike them. (It was made for gravestones.)".
-  Action search_ordinances(actor: group, site: place) "Search the chained Ordinances for anything that would save the Ghost's lines" {
+  Action search_ordinances "Search the chained Ordinances for anything that would save the Ghost's lines" at office_hall {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, office_hall) and not knows(actor, ordinance_dead) and not triedOrdinance(actor)
+    Requires not knows(actor, ordinance_dead) and not triedOrdinance(actor)
       and bookCome(pentrice).
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, ordinance_dead). }

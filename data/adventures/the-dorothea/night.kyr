@@ -50,18 +50,18 @@ Module dorothea "The Dorothea" {
     says "At dusk two of Quillon's men go up Pharos Hill with a barrow and a bar. Marren Kestle is standing at the tower door with the trimming-knife in her hand, and has not used it, and does not look as if she will." {
     Assert menCame(party). Retract at(quillon_men, nowhere). Assert at(quillon_men, pharos_foot).
   }
-  Action bluff_the_men(actor: group, site: place) "Tell Quillon's men the plate is an Aenean antiquity under the Collegium of Measures' claim" {
+  Action bluff_the_men "Tell Quillon's men the plate is an Aenean antiquity under the Collegium of Measures' claim" at pharos_foot {
     Description "A man paid by the barrow does not read the paper he is carrying a plate for. He reads the face of whoever tells him it is not his to take.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pharos_foot) and at(quillon_men, site) and not voided(actor) and not plateTaken(actor).
+    Requires at(quillon_men, site) and not voided(actor) and not plateTaken(actor).
     Time 2.
     Resolve check(actor, deception, dc_fair).
     On success { Assert voided(actor). Retract at(quillon_men, pharos_foot). Assert at(quillon_men, green). }
     Result "You say it as one says a thing that is not a lie, and then one more thing, and the taller man's face does the sum. 'Collegium,' he says, to the other. 'Antiquity.' 'We were hired for scrap,' says the other. They look at the plate and the barrow and at you and at Marren Kestle's knife, which is now quite slightly higher. They put the bar down. 'We'll go and ask Mr Quillon,' says the taller man. 'He'll be wanting to know what a Collegium is.'".
     Otherwise "The taller man listens politely to the end. 'Is that so,' he says. 'And I'm the Prefect.'".
   }
-  Action call_the_island(actor: group, site: place) "Go down to the green, and call the island up the hill" {
+  Action call_the_island "Go down to the green, and call the island up the hill" at pharos_foot {
     Description "Forty-one people. Most of them would never lift a hand to a neighbour's hired man, and all of them have a view.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pharos_foot) and at(quillon_men, site) and not voided(actor) and not plateTaken(actor) and not islandCalled(actor).
+    Requires at(quillon_men, site) and not voided(actor) and not plateTaken(actor) and not islandCalled(actor).
     Time 6.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert islandCalled(actor). Assert voided(actor). Retract at(quillon_men, pharos_foot). Assert at(quillon_men, green). }
@@ -109,18 +109,18 @@ Module dorothea "The Dorothea" {
     says "A small black shape comes up out of the dark on the long road of the lamp: a boat, with a boy at the oars who is crying and laughing and has lost his cap. Jory Kestle wades out to his waist and takes the bow-line out of his son's hand. Marren Kestle has come down the hill in her oilskins, and she stands at the edge of the lantern-light and looks at the boy and does not say a word. After a time she says, to nobody, 'That is what it is for.'" {
     Assert wenSafe(party). Retract wenOut(party). Retract at(wen, off_skerrow). Assert at(wen, jetty).
   }
-  Action light_beacon(actor: group, site: place) "Build a beacon of the island's driftwood and oil on the hill" {
+  Action light_beacon "Build a beacon of the island's driftwood and oil on the hill" at hill_path {
     Description "A fire the weather cannot put out is a thing that takes wood, and oil, and a person who has built one before.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hill_path) and stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).
+    Requires stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).
     Time 6.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert beaconLit(actor). Assert wenSafe(actor). Retract wenOut(actor). Retract at(wen, off_skerrow). Assert at(wen, jetty). }
     Result "You pile the island's driftwood in the lee of the wall, the dry under the wet, and soak it with the lamp-oil from the tower store, and the third attempt takes. It goes up with a roar that is a kind of joy. A quarter-mile out on the black water a small light that had been going the wrong way turns, and comes in. Marren Kestle has watched you do it from the tower door with the trimming-knife hanging from her hand. 'It's not the lamp,' she says. 'But it's the right idea.'".
     Otherwise "The wood is wet, the wind is round the wrong side, and what you get is a column of smoke and a smell. You will have to try again with something that burns.".
   }
-  Action light_the_ship(actor: group, site: place) "Ask Captain Bascom to hang every lantern the Dorothea has from her yards, and fire her gun" {
+  Action light_the_ship "Ask Captain Bascom to hang every lantern the Dorothea has from her yards, and fire her gun" at helm {
     Description "The Captain's oil is the Captain's. A ship lit like a church can be seen a long way. It will cost her.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, helm) and at(bascom, helm) and stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).
+    Requires at(bascom, helm) and stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).
     Time 2.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert shipLit(actor). Assert wenSafe(actor). Retract wenOut(actor). Retract at(wen, off_skerrow). Assert at(wen, jetty). Decrease cargo(hull) by 3 or to nothing. }
@@ -128,9 +128,9 @@ Module dorothea "The Dorothea" {
     Otherwise "'My oil,' says Bascom, 'is the only thing between me and the Orsett man's attorney.' She looks at the water. She does not look at you.".
   }
   Hazard gale "The gale off Skerrow" means { Deal (2d6) physical damage to ally unless dexterity save against (14). }
-  Action row_out(actor: group, site: place) "Take the island's boat out into the weather with a lantern, and look for the boy" {
+  Action row_out "Take the island's boat out into the weather with a lantern, and look for the boy" at jetty {
     Description "In a gale, in the dark, off a rock. It is the thing most likely to drown a second person.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, jetty) and stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).
+    Requires stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).
     Time 12.
     Resolve check(actor, wayfinding, dc_hard).
     On success { Assert wenSafe(actor). Retract wenOut(actor). Retract at(wen, off_skerrow). Assert at(wen, jetty). }

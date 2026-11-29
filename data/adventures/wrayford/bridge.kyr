@@ -156,10 +156,10 @@ Module wrayford "The Third Night" {
 
   // Taking them down: the act the decree hangs a man for.
   Relation cutBy(group). Relation seenAtRail(group). Relation takenDown(place).
-  Action cut_down(actor: group, site: place) "Cut the three down from the rail" {
+  Action cut_down "Cut the three down from the rail" at gate_leads {
     Grave "The decree is on the gatehouse door: whoever touches them shall hang beside them. Cut down, they cannot be put back.".
     Description "A knife to each rope, and a hand under each, so they do not fall.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_leads) and state(rail, hanging) and not benighted(actor).
+    Requires state(rail, hanging) and not benighted(actor).
     Time 1.
     On success { Assert state(rail, cut). Assert cutBy(actor). Assert takenDown(wray).
       Retract at(wat_dead, limbo). Assert at(wat_dead, gate_leads). Retract at(dunstan_dead, limbo). Assert at(dunstan_dead, gate_leads).
@@ -213,17 +213,17 @@ Module wrayford "The Third Night" {
   Observe hobday_iced at hobday_room when jennetIced(jennet) "Under the bed, in a tin bath, a block of ice wrapped in sacking is sweating into the tin. The room is a little cooler. The smell is a little less.".
   Kind ice_kind "a block of ice in sacking" is gear worth 1 weighing 6
     described "A block of grey ice the size of a loaf, wrapped in wet sacking, dripping. It will not keep long out of the dark.".
-  Action bring_ice(actor: group, giver: member, cake: item, site: place) "Knock at Jennet Hobday's door, and say you have brought {cake}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bridge_street) and state(hobday_shut, kept_shut)
+  Action bring_ice(actor: group, giver: member, cake: item, site: place) "Knock at Jennet Hobday's door, and say you have brought {cake}" at bridge_street {
+    Requires state(hobday_shut, kept_shut)
       and memberOf(giver, actor) and ownedItem(cake, giver) and itemKind(cake, ice_kind).
     Time 2 minutes.
     Resolve drop(cake, giver).
     On success { Assert jennetOpen(jennet). Assert jennetIced(jennet). Increase jennetTrust(jennet) by 1. }
     Result "There is a long silence on the other side of the door. Then the bolt goes back. Jennet Hobday looks at the ice in your arms, and at you, and stands aside, and you carry it in and put it in the tin bath under the bed, where he is, and she watches you do it.".
   }
-  Action sit_jennet(actor: group, site: place) "Sit with Jennet Hobday by the bed, and say nothing" {
+  Action sit_jennet "Sit with Jennet Hobday by the bed, and say nothing" at hobday_room {
     Description "An hour. She does not want talking to.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hobday_room) and at(jennet, hobday_room) and not jennetSat(actor).
+    Requires at(jennet, hobday_room) and not jennetSat(actor).
     Time 6.
     On success { Assert jennetSat(actor). Increase jennetTrust(jennet) by 1. }
     Result "You sit. She does not tell you to go. After an hour she says, 'He took his father's place at the booth for the Company. A penny a day. He was proud of the penny.' That is all she says.".
@@ -240,16 +240,16 @@ Module wrayford "The Third Night" {
   Discovery corbin_strike "Corbin, sexton of Saint Wade's for forty years, will dig no grave in Wade's Acre while a Wrayford man hangs on the bridge. Nobody in the city can be buried until the carters come down: not the toll-keeper's boy, not Alderman Gidley's aunt.".
   // The truth, told by the one who drove, or by someone else.
   Relation kitToldJennet(group). Relation jennetTold(group). Relation jennetInformed(group).
-  Action kit_tells_jennet(actor: group, site: place) "Stand by Kit while he tells Jennet Hobday who was driving" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hobday_room) and at(jennet, hobday_room)
+  Action kit_tells_jennet "Stand by Kit while he tells Jennet Hobday who was driving" at hobday_room {
+    Requires at(jennet, hobday_room)
       and travelsWith(kit, actor) and kitConfessed(actor) and not kitToldJennet(jennet).
     Time 3.
     On success { Assert kitToldJennet(jennet). Increase jennetTrust(jennet) by 2. Assert knows(actor, jennet_knows). }
     Result "Kit stands in the doorway with his cap in his hands, and tells her. All of it: the horse, the press, the wheel, his father lifting Ned into the cart like something precious, the bone-setter at Scar Top, the riders on the fell road. He does not cry until he gets to the part where his father said get away home. Jennet Hobday listens without moving. When he has finished she sits a long time. Then she says, 'You used to fish with him. Off the starling.' Kit nods. She looks at the sheet on the bed. 'He said you were the only one of the carters' lot who wasn't a lout.' She does not forgive him. She does not tell him to go, either.".
   }
   Discovery jennet_knows "Jennet Hobday knows who was driving, and why Wat Pardoe said he was.".
-  Action tell_jennet(actor: group, site: place) "Tell Jennet Hobday that Kit Pardoe was driving, and Wat took the blame" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hobday_room) and at(jennet, hobday_room)
+  Action tell_jennet "Tell Jennet Hobday that Kit Pardoe was driving, and Wat took the blame" at hobday_room {
+    Requires at(jennet, hobday_room)
       and knows(actor, kit_driving) and not kitToldJennet(jennet) and not jennetTold(jennet).
     Time 2.
     On success { Assert jennetTold(jennet). Assert jennetInformed(jennet). }

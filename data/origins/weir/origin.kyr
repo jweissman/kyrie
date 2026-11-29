@@ -27,9 +27,9 @@ Module origin "Your aunt's weir" {
   Initially Assert handed(lease_scroll, party).
   Item creel "a creel of eels" is eel_kind at weir hidden until lifted_once.
   Entity lifted_once: fact "The weir's trap held a creel of eels this morning.".
-  Action lift_trap(actor: group, site: place) "Lift the weir's trap" {
+  Action lift_trap "Lift the weir's trap" at weir {
     Time 1 hours.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, weir) and not lifted(actor) and not dark().
+    Requires not lifted(actor) and not dark().
     Result "Waist-deep in the cold channel, you work the trap loose from its stake and haul it up streaming. Eels, a creelful, black and furious. You set the trap again, as Tegwen taught you a long time ago.".
     On success { Assert lifted(actor). Assert knows(actor, lifted_once). }
   }

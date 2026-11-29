@@ -68,8 +68,8 @@ Module hollins "Behind the Wainscot" {
   Observe bellwalk_scene at bell_walk when true "Inside the wall, a narrow walk along a run of iron wires, each as thick as a finger, going away into the dark on pulleys: the bell-wires, one from every room in the house to the board in the kitchen. They are labelled, where they pass, in faded giant's paint: DRAWING ROOM. NURSERY. MISS E.'S ROOM. Little scraps of paper are tied to the wires here and there, like leaves.".
   Observe bellwalk_note at bell_walk as feature when hearthBurned(hollins) and not noteRead(party) "On the NURSERY wire, just where it crosses the DRAWING ROOM wire on a pulley, a folded note is tied with blue thread.".
   Relation noteRead(group).
-  Action read_note(actor: group, site: place) "Untie the note on the Nursery wire and read it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bell_walk) and hearthBurned(hollins) and not noteRead(party).
+  Action read_note "Untie the note on the Nursery wire and read it" at bell_walk {
+    Requires hearthBurned(hollins) and not noteRead(party).
     Time 0.
     On success { Assert noteRead(party). Assert knows(actor, kit_nan). }
     Result "It is written in a careful, schooled hand, on paper cut from a giant's laundry list: N. — The fire was lit at nine. They say the Hearth is burned out. I have pulled the wire every hour since and you do not pull back. If you are alive, pull twice. If you are not, I shall know, and I shall come down, whatever my aunt says. — K. And under it, in pencil, in another hand, very large, as if written in a hurry or in the dark: TWICE. You tie it back.".

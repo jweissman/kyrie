@@ -101,8 +101,8 @@ Module quittance "Quittance" {
     Result "Keturah Trendle hears you out. 'A debt,' she says. 'Written. With a fire to be kept for the Night.' She considers it as she considers a shirt for stains, and finds none. 'Well. Strangers do not usually say it so that I can take it.' She counts the coin out on the table.".
     Otherwise "'The Mutual does not borrow from people it has not met,' says Keturah Trendle. 'It has a ledger, and the ledger is not for sale.' It is not unkind. It is not open to argument.".
   }
-  Action pm_leave_coin(actor: group, site: place) "Put fourteen coin into the empty box when no one is looking, and say nothing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, penny_hall) and quantity(actor, gold) >= 14 and not pm_fund_home(actor).
+  Action pm_leave_coin "Put fourteen coin into the empty box when no one is looking, and say nothing" at penny_hall {
+    Requires quantity(actor, gold) >= 14 and not pm_fund_home(actor).
     Time 6 minutes.
     On success { Decrease quantity(actor, gold) by 14. Assert pm_fund_home(actor). Assert pm_ashamed(actor). Assert pm_resolved(actor). Increase regard(wardsfolk) by 1. }
     Result "Mrs Trendle is looking at the ledger, and old Garrowby, who is not, is looking at you. You lift the lid of the box, and put the coin in a neat pile in the damp ring, and put the lid down. Nobody says anything. In the evening the physic-man comes, and does not ask, and by night the club has had the box open, and shut, and has not looked at you once, with great politeness. A club that has been given something is not quite a club.".
@@ -116,8 +116,8 @@ Module quittance "Quittance" {
   }
 
   // ── The trail, and the other ways to her ────────────────────────────────────────────────────────────────
-  Action pm_follow_trail(actor: group, site: place) "Follow the cart-grease and shoe-nail marks from the Mutual's door through Salt Lane" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, salt_lane) and knows(actor, pm_claim) and not knows(actor, pm_garret_known) and not pm_trail_cold(actor) and capable(actor, woodcraft).
+  Action pm_follow_trail "Follow the cart-grease and shoe-nail marks from the Mutual's door through Salt Lane" at salt_lane {
+    Requires knows(actor, pm_claim) and not knows(actor, pm_garret_known) and not pm_trail_cold(actor) and capable(actor, woodcraft).
     Time 30 minutes.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert knows(actor, pm_garret_known). }
@@ -263,8 +263,8 @@ Module quittance "Quittance" {
     Result "She is not a woman who is easily frightened, but she has been frightened for a week, and that has taken the practice out of it. The purse comes out of the bag. The grey paper comes off the back of the door. 'There,' says Prudence Ouseley, and does not look at you, and does not say anything else, and for a long time afterward does not look at the door.".
     Otherwise "'You do not frighten me,' says Prudence Ouseley. 'I have been frightened by experts.' She does not move from the bed. You find that you have been, in some way you cannot place, rather rude.".
   }
-  Action pm_ouseley_lift(actor: group, site: place) "While she is out on the stair with the kettle, take the purse and the paper" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pm_garret) and at(pm_ouseley, pm_garret) and not pm_found(actor) and not pm_purse(actor) and capable(actor, stealth).
+  Action pm_ouseley_lift "While she is out on the stair with the kettle, take the purse and the paper" at pm_garret {
+    Requires at(pm_ouseley, pm_garret) and not pm_found(actor) and not pm_purse(actor) and capable(actor, stealth).
     Time 5 minutes.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert pm_purse(actor). Assert pm_robbed(actor). Give pm_notice to actor. }

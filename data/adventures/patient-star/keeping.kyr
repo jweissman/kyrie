@@ -28,10 +28,9 @@ Module season "The Patient Star" {
   // In: a living hand on Ithmar, with whoever touches that person. Out: walk back to the shore and step through.
   // Without Ithmar, only where you came in; with it, anywhere.
   Relation cameInAt(group, place).
-  Action touch_ithmar(actor: group, site: place) "Lay a hand on Ithmar" {
+  Action touch_ithmar "Lay a hand on Ithmar" at arbiter_vault {
     Description "A living hand that touches Ithmar enters the Keeping, together with anyone touching that person, at the moment and place of the touch.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, arbiter_vault)
-      and (inside(ithmar, cage) or carries(actor, ithmar)).
+    Requires (inside(ithmar, cage) or carries(actor, ithmar)).
     Time 1 minute.
     On success { Retract at(actor, arbiter_vault). Assert at(actor, tideline). Assert cameInAt(actor, arbiter_vault). }
     Result "The jewel is not cold, or warm. The white room goes on being there and you are not in it: you stand on a shore where the present is setting like wet sand.".
@@ -76,9 +75,8 @@ Module season "The Patient Star" {
   Initially Assert keepingWay(to_murder). Initially Assert keepingWay(to_moons). Initially Assert keepingWay(walk_moons).
   Initially Assert keepingWay(to_hollows). Initially Assert keepingWay(to_descent). Initially Assert keepingWay(to_separation).
   Initially Assert keepingWay(to_absence). Initially Assert keepingWay(to_wall).
-  Action wander(actor: group, site: place) "Strike out into deep time without the Tally or a guide" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, kept_fall)
-      and not holding(actor, tally_kind) and not capable(actor, wayfinding).
+  Action wander "Strike out into deep time without the Tally or a guide" at kept_fall {
+    Requires not holding(actor, tally_kind) and not capable(actor, wayfinding).
     Time 144.
     On success { Assert strikes(archivore_bite, actor). }
     Result "There are no landmarks. You walk a day and do not know if it was a day or a century, and something like a page turning follows you, and bites.".
@@ -167,9 +165,9 @@ Module season "The Patient Star" {
   Rule blow_lands when touched(blows) says "You touch a blow that nearly unmade the world, and for a moment it goes on." { Retract touched(blows). Assert strikes(unmaking, party). }
   Discovery sigils_known "How the sigils on Ithmar are cut, and so how a binding is made: watched at the Separation, stroke by stroke, a hand setting a jewel into stone.".
   Relation watchedBinding(group).
-  Action watch_binding(actor: group, site: place) "Watch the hand in the ring cut the sigils, stroke by stroke" {
+  Action watch_binding "Watch the hand in the ring cut the sigils, stroke by stroke" at separation {
     Description "Walk slowly round the ring, letting the moment play, and do not touch anything.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, separation) and not watchedBinding(actor)
+    Requires not watchedBinding(actor)
       and not benighted(actor).
     Time 12.
     On success { Assert watchedBinding(actor). }

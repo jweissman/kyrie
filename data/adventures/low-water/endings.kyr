@@ -2,9 +2,9 @@ Module lowwater "Low Water" {
   Description "How the Assessor leaves the Bowl, and what is left behind.".
 
   Relation departed(group).
-  Action leave_bowl(actor: group, site: place) "Go up out of the Bowl by the north road" {
+  Action leave_bowl "Go up out of the Bowl by the north road" at rim_road {
     Description "Leave Ammerlin. What is done here stays done.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, rim_road) and been(actor, rim_head).
+    Requires been(actor, rim_head).
     Time 1.
     Grave "There is no coming back down: Ammerlin is left to whatever it comes to, and the story ends on the road north.".
     On success { Assert departed(actor). }

@@ -75,8 +75,8 @@ Module season "The Patient Star" {
   Observe stance_seen beside lintel_way when tried(lintel, looking) "Its weight is on the back foot, the weapon up over its right shoulder. Whatever it was guarding, the blow will come down on its left." teaches stance_read.
   Observe saro_syllable at lintel_room when travelsWith(saro, party) and not knows(party, first_syllable) "Saro says a sound before you can ask her: the first one. 'It is the door's,' she says." teaches first_syllable.
   Hazard lintel_blow "the Lintel's blow" means { Deal (4d8) physical damage to ally unless dexterity save against (15). }
-  Action rush_lintel(actor: group, site: place) "Rush past the Lintel" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lintel_room) and state(lintel, guarding).
+  Action rush_lintel "Rush past the Lintel" at lintel_room {
+    Requires state(lintel, guarding).
     Time 1 minute.
     On success { Assert strikes(lintel_blow, actor). Assert at(actor, weathers). }
     Result "The guard completes the blow it was stopped in. It is a real blow, from a world where guards were very large.".
@@ -161,9 +161,9 @@ Module season "The Patient Star" {
     On discuss { Assert knows(actor, held_feed). }
   }
   Relation bargained(group).
-  Action accept_terms(actor: group, site: place) "Accept the Interlocutor's terms" {
+  Action accept_terms "Accept the Interlocutor's terms" at interlocutor_room {
     Description "Some dead come back. The Masonry takes the past from the newest moment backward, as far as the line agreed.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, interlocutor_room) and wordsLaid(actor) >= 20
+    Requires wordsLaid(actor) >= 20
       and not veiled(actor) and not bargained(actor).
     Time 10 minutes.
     On success { Assert bargained(actor). }

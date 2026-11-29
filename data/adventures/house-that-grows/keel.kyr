@@ -61,9 +61,9 @@ Module hhg "The House That Grows" {
   }
   Observe tallies at long_hall as revelation when tried(neme_chair, looking) "The tallies run in rows of seven, a week to a row, and there are more rows than you can count before your eyes ache. Twelve years of nights, someone sat here and watched these doors." teaches neme_watched.
   Discovery neme_watched "Someone kept the Long Hall from growing for twelve years by sitting in a child's chair in its middle and watching forty doors.".
-  Action sit_watch(actor: group, site: place) "Sit in the child's chair and watch the doors" {
+  Action sit_watch "Sit in the child's chair and watch the doors" at long_hall {
     Description "From here one person can see forty doors at once. Watching them, you hold the rooms behind them.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, long_hall) and not sitting(actor) and companyLooks(actor, site).
+    Requires not sitting(actor) and companyLooks(actor, site).
     On success { Assert sitting(actor). }
     Result "The chair takes your weight. Forty doors: you count them, and hold the count.".
   }

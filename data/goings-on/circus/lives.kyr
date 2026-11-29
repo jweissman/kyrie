@@ -46,9 +46,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, ascension_plan). }
   }
   Entity ascension_plan: fact "Zéphyrine means to make her Ascension at the Revels on a wire from the gatehouse tower of the King's Rest across the Long Court, if Lusk anchors it and somebody takes the rope up the tower.".
-  Action rig_ascension(actor: group, site: place) "Take the end of the Sylph's wire up the gatehouse tower while Lusk anchors it at the mounting-block" {
+  Action rig_ascension "Take the end of the Sylph's wire up the gatehouse tower while Lusk anchors it at the mounting-block" at gate_tower {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gate_tower) and knows(actor, ascension_plan) and here(tober_r) and not ascensionRigged(wapshotts) and not triedRig(actor).
+    Requires knows(actor, ascension_plan) and here(tober_r) and not ascensionRigged(wapshotts) and not triedRig(actor).
     Resolve check(actor, climbing, dc_fair).
     On success { Assert ascensionRigged(wapshotts). Increase regard(zephyrine) by 2. Increase regard(lusk) by 1. }
     On failure { Assert triedRig(actor). }

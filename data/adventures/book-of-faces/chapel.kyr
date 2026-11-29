@@ -174,8 +174,8 @@ Module ombra "The Book of Faces" {
 
   // Seven readings, each by a different skill, each needing the thing to have been looked at first. Wrong or failed, a
   // reading is only a reading that has not come yet: it costs half an hour and may be tried again.
-  Action ch_read_tapers(actor: group, site: place) "Read the candle-stubs, and where each visitor stood" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_room) and tried(ch_tapers, looking) and not knows(actor, ch_order).
+  Action ch_read_tapers "Read the candle-stubs, and where each visitor stood" at lamp_room {
+    Requires tried(ch_tapers, looking) and not knows(actor, ch_order).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, ch_order). }
@@ -183,8 +183,8 @@ Module ombra "The Book of Faces" {
     Otherwise "You read the room as you would read a face and it gives you what it gives anyone: three candles, three visitors, a sense of weight. You cannot make it say which came when.".
   }
   Discovery ch_order "Three people came to the Registrar's lamp-room that evening, one after another: the first paced the floor for an hour while she sat; the second never came past the threshold and blew out his taper and fled; the third sat in the visitor's chair and stayed to do something with care.".
-  Action ch_read_glove(actor: group, site: place) "Read the scratch in the wax at the head of the table" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_room) and tried(lamp_table, looking) and not knows(actor, ch_glove).
+  Action ch_read_glove "Read the scratch in the wax at the head of the table" at lamp_room {
+    Requires tried(lamp_table, looking) and not knows(actor, ch_glove).
     Time 3.
     Resolve check(actor, trapwork, dc_fair).
     On success { Assert knows(actor, ch_glove). }
@@ -192,16 +192,16 @@ Module ombra "The Book of Faces" {
     Otherwise "A scratch in wax. You turn your head to it from each side and it is a scratch in wax.".
   }
   Discovery ch_glove "A Warden of Locks' ward-glove, with a stud-plate of four pins, scored the lamp-table's edge at the head, where the Registrar's own hand would lie: the Warden of Locks stood over her and leaned on her table.".
-  Action ch_read_flake(actor: group, site: place) "Read the thread on the second mask-hook" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_room) and tried(ch_hooks, looking) and not knows(actor, serene_saw).
+  Action ch_read_flake "Read the thread on the second mask-hook" at lamp_room {
+    Requires tried(ch_hooks, looking) and not knows(actor, serene_saw).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, serene_saw). }
     Result "Red-gold silk, a hair thick, with a fleck of gilt at the end of it like a scale: leaf-gold laid on lacquer, which breaks off when a mask is knocked against a post. Only one mask in Ombra is gilded, because only one is made to be looked at from across a square. The Serene's cord snapped on this hook; the Serene came into the Registrar's lamp-room that night, and did not stay to mend it.".
     Otherwise "A thread. It is very pretty, red and gold. You know that it is from a mask, and you do not know which.".
   }
-  Action ch_read_shavings(actor: group, site: place) "Read what the broom did not reach by the door" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_room) and tried(ch_floor, looking) and not knows(actor, ch_cooper).
+  Action ch_read_shavings "Read what the broom did not reach by the door" at lamp_room {
+    Requires tried(ch_floor, looking) and not knows(actor, ch_cooper).
     Time 3.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert knows(actor, ch_cooper). }
@@ -209,8 +209,8 @@ Module ombra "The Book of Faces" {
     Otherwise "Wood, you decide, and then, very sure of it, that it is a different wood from the floor's; and no more.".
   }
   Discovery ch_cooper "White oak shavings, seasoned in brine, lay at the lamp-room door: a cooper stood there in his work-coat, and did not go in.".
-  Action ch_read_hand(actor: group, site: place) "Read the mark in the wax under the table" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_room) and tried(ch_under, looking) and not knows(actor, ch_child).
+  Action ch_read_hand "Read the mark in the wax under the table" at lamp_room {
+    Requires tried(ch_under, looking) and not knows(actor, ch_child).
     Time 3.
     Resolve check(actor, mending, dc_fair).
     On success { Assert knows(actor, ch_child). }
@@ -218,8 +218,8 @@ Module ombra "The Book of Faces" {
     Otherwise "You cannot make it more than a smear. It is warm in the room, and you are tired, and a thing under a table is only a thing under a table.".
   }
   Discovery ch_child "A child of nine or ten, with the hands of a wick-trimmer, lay under the lamp-table through all three visits with a hand pressed into the wax to keep it still, and ran out by the lamp-stair afterward.".
-  Action ch_read_cord(actor: group, site: place) "Read the knot on the cut cord" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lamp_room) and tried(ch_cord, looking) and not knows(actor, ch_knot).
+  Action ch_read_cord "Read the knot on the cut cord" at lamp_room {
+    Requires tried(ch_cord, looking) and not knows(actor, ch_knot).
     Time 3.
     Resolve check(actor, mending, dc_fair).
     On success { Assert knows(actor, ch_knot). }
@@ -305,16 +305,16 @@ Module ombra "The Book of Faces" {
   Relation ch_leave(group).
   Discovery ch_heron_ground "Father Ansel says the Heronry's reeds hold nothing in the Rains, and that a grave should be dug where a heron stands, since a heron does not stand where the ground will go.".
   Relation ch_firm(group). Relation ch_floated(group).
-  Action ch_sound_ground(actor: group, site: place) "Find the firm ground in the reeds, where a heron would stand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, reed_path) and not ch_firm(actor).
+  Action ch_sound_ground "Find the firm ground in the reeds, where a heron would stand" at reed_path {
+    Requires not ch_firm(actor).
     Time 6.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert ch_firm(actor). }
     Result "You follow the herons. Not the birds: their places, a slope of tussock a hand above the water where six or seven reeds have stood for a hundred years, and the mud under them takes the pole and holds it. It will hold the Rains. It will hold, you think, the rest of the century.".
     Otherwise "Every tussock looks as firm as another, and each gives under the pole a little differently, and the water comes up in the hole you dig to try it. You cannot tell the ground that will hold from the ground that will not.".
   }
-  Action ch_bury_reeds(actor: group, site: place) "Bury the stranger in the reeds by night, and say nothing about it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, reed_path) and carries(actor, ch_body) and ch_leave(actor) and knows(actor, ch_stranger_name) and privateHours() and not ch_buried(actor).
+  Action ch_bury_reeds "Bury the stranger in the reeds by night, and say nothing about it" at reed_path {
+    Requires carries(actor, ch_body) and ch_leave(actor) and knows(actor, ch_stranger_name) and privateHours() and not ch_buried(actor).
     Grave "A Bare in the reeds is in the Heronry's ground, and the Heronry is under a writ; whatever the reeds do with him, they will have been the ones to do it.".
     Time 12.
     Resolve check(actor, digging, dc_fair).
@@ -340,8 +340,8 @@ Module ombra "The Book of Faces" {
   // company nothing if it comes as nobody; a masked company that names a name aloud is Named, and the Watch counts it,
   // since it cannot tell a dead man's name from a living one's.
   Relation ch_name_cried(group).
-  Action ch_cry_name(actor: group, site: place) "Cry the stranger's name aloud on the Chapel steps, as he asked" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, chapel_steps) and publicHours() and knows(actor, ch_stranger_name) and not ch_name_cried(actor).
+  Action ch_cry_name "Cry the stranger's name aloud on the Chapel steps, as he asked" at chapel_steps {
+    Requires publicHours() and knows(actor, ch_stranger_name) and not ch_name_cried(actor).
     Time 2 minutes.
     On success { Assert ch_name_cried(actor). Assert ch_ansel_trusts(actor). }
     Result "You go up three steps, to where you can be seen, and say it as loud as you can: EDRIC SALT, CHANDLER, OF WENNICK. It goes out over the steps like a coin dropped in a well and every masked head turns, because every one of them has been told since birth what is done to a name in a square, and has just heard one cried for nothing. A woman in a Cockle's domino puts her hand to her mouth. A Heron-cowled clerk sits down on the step where he is. Nobody does anything. After a moment the verger, inside, rings the one small bell he rings for the Novena, once. Then everyone goes on.".

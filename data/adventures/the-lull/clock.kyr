@@ -99,9 +99,9 @@ Module lull "The Lull" {
   Measure stoneMark(group).
   Rule stone_marks when at(party, fold_stone) and folded() and stoneMark(party) < untilLull(clock) { Set stoneMark(party) to untilLull(clock). }
   Rule stone_unmarks when not at(party, fold_stone) and stoneMark(party) > 0 { Set stoneMark(party) to 0. }
-  Action stone_wait(actor: group, site: place) "Sit down by the Fold-stone and wait for the Lull" {
+  Action stone_wait "Sit down by the Fold-stone and wait for the Lull" at fold_stone {
     Description "Until the road goes down into the valley, at six on its morning.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, fold_stone) and folded() and not inLull(actor).
+    Requires folded() and not inLull(actor).
     Time untilLull(clock).
     Interrupted when threatened(actor).
     On success { Increase lastSlept(actor) by stoneMark(actor). Retract weary(actor). Set stoneMark(actor) to 0. }

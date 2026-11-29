@@ -111,8 +111,8 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   Initially Assert offstage(dab).
   Rule dab_aboard when voyaged(wapshotts) and offstage(dab) { Retract offstage(dab). Assert at(dab, hold). }
-  Action listen_hold(actor: group, site: place) "Listen in the hold among the empty cages" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, hold) and voyaged(wapshotts) and not dabFound(wapshotts).
+  Action listen_hold "Listen in the hold among the empty cages" at hold {
+    Requires voyaged(wapshotts) and not dabFound(wapshotts).
     Time 0.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert dabFound(wapshotts). }
@@ -162,8 +162,8 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── The grave-garden: an unfinished epitaph ────────────────────────────────────────────────────────────────────
   Observe grave_seventh at cage_row when holding(party, preserve_key) "The seventh Warden has no stone. The plate in the earth is cut for a key, and below it, half-worked, an epitaph: WARDEN ANSEL THE YOUNGER, WHO KEPT THE DOORS FOR WHEN THEY WERE ASKED FOR, AND. The mason, whoever he was, stopped there.".
-  Action finish_epitaph(actor: group, site: place) "Set the Preserve's key in the seventh grave and read the last word" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, cage_row) and holding(actor, preserve_key) and not epitaphDone(party).
+  Action finish_epitaph "Set the Preserve's key in the seventh grave and read the last word" at cage_row {
+    Requires holding(actor, preserve_key) and not epitaphDone(party).
     Time 0.
     Resolve check(actor, lore, dc_fair).
     On success { Assert epitaphDone(party). Spend preserve_key from actor. }
@@ -176,8 +176,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Kind mary_bottle "a green glass bottle with a letter in it" is document teaching bottle_read described "A thick green bottle, stopped with wax and a wheel-seal, with a sheet of paper rolled inside.".
   Discovery bottle_read "The Hasty Mary's master wrote that the Great Beast refused to eat for nine days, sang to the stars all night, and would take his food only from the boy who sang back; that he put this bottle over the side to say so; that they were four days from the King's port.".
   Item bottle_item "a green glass bottle in the wrack" is mary_bottle at cliff_foot.
-  Action cast_bottle(actor: group, site: place) "Reseal the bottle and throw it back from the quay" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, landing) and holding(actor, mary_bottle) and not bottleCast(party).
+  Action cast_bottle "Reseal the bottle and throw it back from the quay" at landing {
+    Requires holding(actor, mary_bottle) and not bottleCast(party).
     Time 0.
     On success { Spend mary_bottle from actor. Assert bottleCast(party). }
     Result "It falls in a long arc and floats, green and bright, and the ebb takes it out of the bay. It will go where the Hasty Mary went, sooner or later, or nowhere.".
@@ -194,8 +194,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Discovery thorne_read "Dr Edmund Thorne of Coldharbour came to Sarn with two companions in the year of the old king's death; they took fever from the delta water; he drew the lantern-necks at the lake, and wrote that he had never been so happy.".
   Item thorne_item "Dr Thorne's field-book" is thorne_journal at wreck_camp.
   Item thorne_glass "a brass spyglass, green with age" is spyglass at wreck_camp.
-  Action bury_thorne(actor: group, site: place) "Bury the three dead of the Coldharbour camp" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, wreck_camp) and not thorneBuried(party).
+  Action bury_thorne "Bury the three dead of the Coldharbour camp" at wreck_camp {
+    Requires not thorneBuried(party).
     Time 0.
     Resolve check(actor, rites, dc_fair).
     On success { Assert thorneBuried(party). }

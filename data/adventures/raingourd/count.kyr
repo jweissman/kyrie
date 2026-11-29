@@ -7,8 +7,8 @@ Module raingourd "The Rain-Gourd" {
 
   Observe rg_coin_glint at pool when firstWater(party) and not rgCoinFound(party)
     "Up where the water first comes over, a green glint is caught in a crack of the lip.".
-  Action rg_find_coin(actor: group, site: place) "Reach back in behind the fall for the green glint in the lip" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, pool) and firstWater(actor) and not rgCoinFound(actor).
+  Action rg_find_coin "Reach back in behind the fall for the green glint in the lip" at pool {
+    Requires firstWater(actor) and not rgCoinFound(actor).
     Time 10 minutes.
     Resolve check(actor, climbing, dc_fair).
     On success { Assert rgCoinFound(actor). Give count_coin to actor. }
@@ -39,8 +39,8 @@ Module raingourd "The Rain-Gourd" {
     says "Coss gets off his cask. 'Water poured on a stone is water thrown away,' he says. 'The board buys it. Two coppers, since it is cold.' His hands come up the slipway either side of you." {
     Assert rgSeized(party). Assert assails(rg_hands, party).
   }
-  Action rg_fight(actor: group, site: place) "Keep the gourd out of Coss's casks" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, waterfront) and at(rg_factor, waterfront) and not rgSeized(actor).
+  Action rg_fight "Keep the gourd out of Coss's casks" at waterfront {
+    Requires at(rg_factor, waterfront) and not rgSeized(actor).
     Time 1 minute.
     On success { Assert rgSeized(actor). Assert assails(rg_factor, actor). Assert assails(rg_hands, actor). }
     Result "You put yourself between the casks and the women with the jugs. Coss sighs, puts his slate face down and takes out a short knife.".

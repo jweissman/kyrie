@@ -101,24 +101,24 @@ Module dorothea "The Dorothea" {
   // Five ways: pay the bond, fill the lamp with the Pharos's oil, lay the reckoning before the Factor, take the
   // bond out of the strongbox, or have the House's own book exposed on the Tolleth quay (house.kyr). Each puts
   // the Ness Light out of the House's keeping and lights it.
-  Action pay_skail_bond(actor: group, site: place) "Pay Kit Skail's eighteen coin at Pym's desk, and have the bond cancelled" {
+  Action pay_skail_bond "Pay Kit Skail's eighteen coin at Pym's desk, and have the bond cancelled" at counting_room {
     Description "The House does not forgive a debt. It does take it paid.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_room) and at(pym, site) and houseHolds(lamp_ness) and quantity(actor, gold) >= 18.
+    Requires at(pym, site) and houseHolds(lamp_ness) and quantity(actor, gold) >= 18.
     Time 2.
     On success { Decrease quantity(actor, gold) by 18. Increase quantity(pym, gold) by 18. Retract houseHolds(lamp_ness). Assert lampLit(lamp_ness). Increase freed(actor) by 1. Assert nessPaid(actor). }
     Result "Pym counts the coin with his lips moving, finds it right, and writes PAID in the margin of a page in the blue book. He opens the strongbox, takes out a stiff paper with a thumb-mark on it, and tears it across, once, and again, in a way he has not done before. 'I am not to do that without the Factor,' he says. 'I find I am doing it.'".
   }
   Relation nessPaid(group). Relation nessOiled(group). Relation nessBond(group).
-  Action oil_ness_light(actor: group, site: place) "Fill the Ness Light's lamp from a keg of the Pharos's oil" {
+  Action oil_ness_light "Fill the Ness Light's lamp from a keg of the Pharos's oil" at ness_lantern {
     Description "Marren Kestle trims a lamp that burns clean. A keg of what she burns would last the Ness Light a winter.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ness_lantern) and houseHolds(lamp_ness) and holding(actor, dorothea_oil_keg).
+    Requires houseHolds(lamp_ness) and holding(actor, dorothea_oil_keg).
     Time 3.
     On success { Spend dorothea_oil_keg from actor. Retract houseHolds(lamp_ness). Assert lampLit(lamp_ness). Increase freed(actor) by 1. Assert nessOiled(actor). }
     Result "Kit Skail takes the stopper out, and smells it, and shuts her eyes. 'That is not fish,' she says. You help her tip it into the reservoir, and she trims the wick with the nail-scissors, and strikes a light. The flame stands up white, and does not lean. 'There,' she says. 'Let the House send a man to say it is not on the book.'".
   }
-  Action lift_ness_bond(actor: group, site: place) "Take Kit Skail's bond out of the Factor's strongbox" {
+  Action lift_ness_bond "Take Kit Skail's bond out of the Factor's strongbox" at counting_room {
     Description "The Factor is on the step, and the clerk is at his desk. A strongbox is a strongbox. A bond is a piece of paper.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_room) and houseHolds(lamp_ness) and capable(actor, lockwork).
+    Requires houseHolds(lamp_ness) and capable(actor, lockwork).
     Time 4.
     Resolve check(actor, lockwork, dc_hard).
     On success { Retract houseHolds(lamp_ness). Assert lampLit(lamp_ness). Increase freed(actor) by 1. Assert nessBond(actor). Assert missingBond(actor). }
@@ -133,24 +133,24 @@ Module dorothea "The Dorothea" {
 
   // ── The way home, if left ───────────────────────────────────────────────────────────────────────────────────────
   Observe ness_stranded at ness_quay when strandedNess(party) "The Dorothea is a smudge going north. At the end of the pier a salt lighter lies with its lines doubled, and a man in the stern calls out that she goes to Tolleth on the next tide, and that four coin is four coin.".
-  Action take_the_lighter(actor: group, site: place) "Take a place on the salt lighter back to Tolleth, four coin" {
+  Action take_the_lighter "Take a place on the salt lighter back to Tolleth, four coin" at ness_quay {
     Description "A black flat barge loaded to the gunwale with white. You will be the third-worst-smelling thing on her.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ness_quay) and not at(hull, ness_quay) and quantity(actor, gold) >= 4.
+    Requires not at(hull, ness_quay) and quantity(actor, gold) >= 4.
     Time 24.
     On success { Decrease quantity(actor, gold) by 4. Retract at(actor, ness_quay). Assert at(actor, quay). Retract strandedNess(actor). }
     Result "The lighter goes out on the ebb and comes in on the flood, white to the gunwale and salt to the eyebrows. The Tolleth quay is exactly where you left it.".
   }
 
   // ── The Port Ness leaf: the Clerk's day-book ────────────────────────────────────────────────────────────────────
-  Action pay_pym_to_turn(actor: group, site: place) "Pay Ewart Pym three coin to find a reason to be at the stove" {
+  Action pay_pym_to_turn "Pay Ewart Pym three coin to find a reason to be at the stove" at counting_room {
     Description "A clerk's honesty is a thing of the price he is offered and the Factor he fears.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_room) and at(pym, site) and not leafNess(actor) and quantity(actor, gold) >= 3.
+    Requires at(pym, site) and not leafNess(actor) and quantity(actor, gold) >= 3.
     Time 2.
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(pym, gold) by 3. Assert leafNess(actor). Increase leaves(actor) by 1. Assert knows(actor, leaf_ness_d). }
     Result "He takes the coin as if it were hot, turns the blue book on its slope so that the light from the window falls on it, and walks to the stove and has a great deal to see to in it. You read: salt, and sacks, and a column headed LUM., and a column headed W.R. When you look up he is still poking the stove, and the back of his neck is red to the collar.".
   }
-  Action ask_pym_plainly(actor: group, site: place) "Tell Ewart Pym what a clerk's book is for, and ask to read it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, counting_room) and at(pym, site) and not leafNess(actor).
+  Action ask_pym_plainly "Tell Ewart Pym what a clerk's book is for, and ask to read it" at counting_room {
+    Requires at(pym, site) and not leafNess(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert leafNess(actor). Increase leaves(actor) by 1. Assert knows(actor, leaf_ness_d). }

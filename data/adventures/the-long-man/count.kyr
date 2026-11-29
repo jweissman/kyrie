@@ -34,8 +34,8 @@ Module longman "The Long Man" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate gives the counters a lawful excuse to leave the wheel alone.".
   }
-  Action lmn_local_way(actor: group, site: place) "Take Dunnet’s marked cart-way past the sluice" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, road_end) and at(lmn_counting_party, road_end) and at(lmn_counting_leader, road_end)
+  Action lmn_local_way "Take Dunnet’s marked cart-way past the sluice" at road_end {
+    Requires at(lmn_counting_party, road_end) and at(lmn_counting_leader, road_end)
       and not lmnDangerSettled(actor) and noticedCart(dunnet).
     Time 5 minutes.
     On success { Assert lmnDangerSettled(actor). Retract at(lmn_counting_party, road_end). Retract at(lmn_counting_leader, road_end). }

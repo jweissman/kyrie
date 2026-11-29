@@ -357,8 +357,8 @@ Module ombra "The Book of Faces" {
   Measure ps_corbinDay(group).
   Measure ps_shifts(group). Measure ps_shiftDay(group).
   // The Office pays a Crow by the shift to sort, and a Crow who sorts two shifts has the rhyme in her hands.
-  Action ps_work_shift(actor: group, site: place) "Take a shift at the sorting-tables, for the Office's four coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_sorting) and ps_sacks_at(dlo_sorting) and wears(actor, face_crow) and publicHours() and ps_shiftDay(actor) < day(clock).
+  Action ps_work_shift "Take a shift at the sorting-tables, for the Office's four coin" at dlo_sorting {
+    Requires ps_sacks_at(dlo_sorting) and wears(actor, face_crow) and publicHours() and ps_shiftDay(actor) < day(clock).
     Time 24.
     On success { Set ps_shiftDay(actor) to day(clock). Increase ps_shifts(actor) by 1. Increase quantity(actor, gold) by 4. Increase goodwill(face_crow) by 1. }
     Result "Four hours at a sorting-table in a Crow, among Crows, who do not talk. A clerk puts a stack in front of you and you do what they do: read the direction, find the line, flick. The Office does not ask who you are; it asks only that you are not slow. By the end the rhyme is going in your head to the movement of your wrist, and you are paid four coin out of a tin, in pennies, by a hand that does not look up.".
@@ -399,8 +399,8 @@ Module ombra "The Book of Faces" {
   Observe ps_hall_disturbed at dlo_sorting when ps_pell_moved_it(party) and ps_sacks_at(dlo_sorting) and (ps_dug(ps_rack_wanting) >= 3 or ps_pdone(ps_rack_wanting)) and not ps_book_found(party) "The third sack of the seventh line has been opened and retied since the first night. The knot is a Chapel knot, and the sack is lighter than it should be. Whoever sat beside it put something in another sack, and somebody has taken it for a place to hide.".
 
   // Reading the rhyme: heard from the clerks, understood by lore or insight, or read from the card in the drawer, or told by Mabel.
-  Action ps_read_rhyme(actor: group, site: place) "Work out what the clerks' rhyme is sorting by" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_sorting) and ps_sacks_at(dlo_sorting) and knows(actor, ps_rhyme_heard) and not knows(actor, ps_filing)
+  Action ps_read_rhyme "Work out what the clerks' rhyme is sorting by" at dlo_sorting {
+    Requires ps_sacks_at(dlo_sorting) and knows(actor, ps_rhyme_heard) and not knows(actor, ps_filing)
       and ps_rhymeDay(actor) < day(clock) and ps_may_search(actor).
     Time 3.
     Resolve check(actor, lore, dc_fair).
@@ -409,8 +409,8 @@ Module ombra "The Book of Faces" {
     Result "You stand in the aisle with your eyes on the sacks and your ears on the clerks, and it comes apart in your hands as a good riddle does: eight lines for eight ways of being lost, five sacks to a line, and a second verse that tells the clerk which sack by what the thing is. One for a letter, two for a card, three for a parcel. 'Nobody's own' is the last line because it is the bottom of the rhyme, and also, by the Office's lights, the bottom of the world.".
     Otherwise "You listen until the rhyme goes round and round in your head and means nothing but its own tune, as a nursery rhyme does. The hall has not told you what it is sorting by.".
   }
-  Action ps_read_rhyme_wit(actor: group, site: place) "Follow the clerks' hands, not the clerks' words, to see where each piece goes" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_sorting) and ps_sacks_at(dlo_sorting) and knows(actor, ps_rhyme_heard) and not knows(actor, ps_filing)
+  Action ps_read_rhyme_wit "Follow the clerks' hands, not the clerks' words, to see where each piece goes" at dlo_sorting {
+    Requires ps_sacks_at(dlo_sorting) and knows(actor, ps_rhyme_heard) and not knows(actor, ps_filing)
       and ps_rhymeDay(actor) < day(clock) and ps_may_search(actor).
     Time 6.
     Resolve check(actor, insight, dc_hard).
@@ -419,16 +419,16 @@ Module ombra "The Book of Faces" {
     Result "You give up the rhyme and watch the hands. A letter to a drowned man goes to the first line; a card with a Hill crest goes to the second; the clerk's wrist turns for a thing of a certain weight and the sack she takes is always the third on its hook. It is a system for hands, and the words are only how they hold it in their heads.".
     Otherwise "An hour of watching the clerks' wrists, and you are sure of one thing: they are very fast, and they are not thinking.".
   }
-  Action ps_pick_drawer(actor: group, site: place) "Pick the lock of the Postmaster's drawer" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_office) and not at(dunnage, dlo_office) and not ps_drawer_open(actor) and knows(actor, ps_drawer_known).
+  Action ps_pick_drawer "Pick the lock of the Postmaster's drawer" at dlo_office {
+    Requires not at(dunnage, dlo_office) and not ps_drawer_open(actor) and knows(actor, ps_drawer_known).
     Time 12.
     Resolve check(actor, lockwork, dc_fair).
     On success { Assert ps_drawer_open(actor). }
     Result "It is a good lock for its age, and an honest one: it expects to be asked politely. A little oil from the taper-stand and twenty minutes of patience, and the drawer comes out on its runners with the sound of a deep breath.".
     Otherwise "The lock keeps its own counsel. It has been picked by experts, you gather, and has outlasted them.".
   }
-  Action ps_read_card(actor: group, site: place) "Read the Filing, on its card in the Postmaster's drawer" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_office) and ps_drawer_open(actor) and not knows(actor, ps_filing).
+  Action ps_read_card "Read the Filing, on its card in the Postmaster's drawer" at dlo_office {
+    Requires ps_drawer_open(actor) and not knows(actor, ps_filing).
     Time 3 minutes.
     On success { Assert knows(actor, ps_filing). }
     Result "A card in the Postmaster's own hand, with the rhyme on it, a line to a line, and by every line, in a smaller hand, what it means: THE DROWNED AND THE DEAD. REFUSED BY THE HILL. NO NUMBER IN THE DRIP. SHIPPED. UNSIGNED. RETURNED UNCLAIMED. NO NAME AND NO DOOR. NOBODY AT A DOOR. Below it, the second verse, and at the foot, in a clerk's hand, much older than hers: Do not put it on a card. A rhyme learned off a card is learned wrong.".
@@ -467,8 +467,8 @@ Module ombra "The Book of Faces" {
     says "At five the boy comes in with a brazier on a pole, and stands it under the damper, and the Postmaster has the room cleared of everyone who is not a clerk. By six the flue has dried to a crackle. The Rule says dry, and the Rule says the Postmaster shall not hurry, and she has not hurried: she has only been very, very thorough." { }
 
   // ── Stopping the fire: a wet furnace, a choked one ────────────────────────────────────────────────────────────────
-  Action ps_turn_cowl(actor: group, site: place) "Turn the cowl of the furnace stack into the wind, so that the rain goes down it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_roof) and day(clock) == 9 and hour(clock) < 12 and not ps_flue_wet(actor) and ps_roofDay(actor) < day(clock).
+  Action ps_turn_cowl "Turn the cowl of the furnace stack into the wind, so that the rain goes down it" at dlo_roof {
+    Requires day(clock) == 9 and hour(clock) < 12 and not ps_flue_wet(actor) and ps_roofDay(actor) < day(clock).
     Time 12.
     Resolve check(actor, climbing, dc_fair).
     On success { Assert ps_flue_wet(actor). Assert ps_wet_done(actor). }
@@ -476,8 +476,8 @@ Module ombra "The Book of Faces" {
     Result "The cowl is iron, rusted on its pivot, and it takes both hands and your whole back to turn it a quarter, with the slates sliding and the pigeons going up round you in a clatter. It turns. The rain, which has been going past the stack all week, finds the open throat of it and goes in.".
     Otherwise "A slate goes out from under your boot and down the roof and off the edge and into the Cuff with a sound like a plate, and from the Post bridge a Crow stops, looks up at a bare face on the Office roof, and walks on very fast to find a Watch domino.".
   }
-  Action ps_choke_flue(actor: group, site: place) "Ram the sweeps' wet sacking down the furnace stack with their long brush" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_roof) and day(clock) == 9 and hour(clock) < 12 and not ps_flue_choked(actor).
+  Action ps_choke_flue "Ram the sweeps' wet sacking down the furnace stack with their long brush" at dlo_roof {
+    Requires day(clock) == 9 and hour(clock) < 12 and not ps_flue_choked(actor).
     Time 12.
     Resolve check(actor, trapwork, dc_hard).
     On success { Assert ps_flue_choked(actor). Assert ps_held(actor). Set ps_chokeAt(actor) to watch(clock). }
@@ -513,17 +513,17 @@ Module ombra "The Book of Faces" {
     Result "A Crow is passing a sack across the table to the next Crow; you are at the end of the line with your back to the room, and for the length of the sack's journey nobody is looking at you. It is a very long journey. When it is over the Book is under your cloak and the hall has not noticed.".
     Otherwise "A hand comes down on the sack as you lift the oilcloth, and a voice says, 'We do not take from the Nobodies.' You are walked out through the counter with the Book left in its sack and a Crow's hand under each elbow, and the Wet Post sees you go.".
   }
-  Action ps_burn_book(actor: group, site: place) "Put the Book into the furnace yourself" {
+  Action ps_burn_book "Put the Book into the furnace yourself" at dlo_furnace {
     Grave "The fire does not give things back. Whoever the Book has been kept for, it is gone when it is gone.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_furnace) and carries(actor, book_of_faces) and ps_sacksMoved() and not ps_burnt(post_office) and not ps_flue_wet(actor)
+    Requires carries(actor, book_of_faces) and ps_sacksMoved() and not ps_burnt(post_office) and not ps_flue_wet(actor)
       and not ps_flue_choked(actor) and not ps_book_burned(actor).
     Time 2 minutes.
     On success { Spend book_of_faces from actor. Assert ps_book_burned(actor). Assert ps_burned_by_choice(actor). }
     Result "You open the furnace door, and the heat takes the skin of your face like a hand. The Book goes in without a sound. The vellum curls first, then lifts, then goes up the flue as a bright fold that you watch until it is only air. Ninety years of who wore what, and the Lie that was kept by hand, and the proof of it: gone, as everything else posted to Nobody has gone. The Postmaster, who has seen you do it, does not say a word. It is not hers to say.".
   }
-  Action ps_snatch_brawn(actor: group, site: place) "Wrest the third sack of the seventh line from the line as it is carried to the fire" {
+  Action ps_snatch_brawn "Wrest the third sack of the seventh line from the line as it is carried to the fire" at dlo_furnace {
     Grave "A sack taken from the Burning is not a Nobody's any more. If it goes wrong, the sack goes in with the Book in it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_furnace) and ps_burning() and (ps_rack_known(actor) or ps_book_found(actor)) and not carries(actor, book_of_faces)
+    Requires ps_burning() and (ps_rack_known(actor) or ps_book_found(actor)) and not carries(actor, book_of_faces)
       and not ps_book_burned(actor) and masked(actor).
     Time 2 minutes.
     Resolve check(actor, brawn, dc_hard).
@@ -532,9 +532,9 @@ Module ombra "The Book of Faces" {
     Result "You go in between the Postmaster and the fire with a sack on your shoulder, and the Crows along the wall do not move, because the Rule does not tell them what to do about this. You tear the oilcloth open on the iron floor and the Book is in your arms, and somebody says, in a voice that is nothing to do with the Office, 'Thief,' and somebody else, 'It is not a Nobody's; it was only ever posted to one,' and you are through the door.".
     Otherwise "The sack is heavier than it looks and the Crow who has it does not let go; there is a brief and entirely silent tug of war, which the Rule wins. The sack goes into the fire in the Crow's hands, and the Book goes up with it, and Mistress Dunnage says its number, as she has said all the others.".
   }
-  Action ps_snatch_slip(actor: group, site: place) "Slip the third sack of the seventh line out of the line while Mabel spills a table of letters" {
+  Action ps_snatch_slip "Slip the third sack of the seventh line out of the line while Mabel spills a table of letters" at dlo_furnace {
     Grave "A sack taken from the Burning is not a Nobody's any more. If it goes wrong, the sack goes in with the Book in it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, dlo_furnace) and at(strake, dlo_furnace) and ps_mabel_trusts(actor) and ps_burning() and (ps_rack_known(actor) or ps_book_found(actor))
+    Requires at(strake, dlo_furnace) and ps_mabel_trusts(actor) and ps_burning() and (ps_rack_known(actor) or ps_book_found(actor))
       and not carries(actor, book_of_faces) and not ps_book_burned(actor) and masked(actor).
     Time 2 minutes.
     Resolve check(actor, stealth, dc_fair).
@@ -778,8 +778,8 @@ Module ombra "The Book of Faces" {
   }
 
   // Delivered, by night, on the stair, with a bare face and a bare knock.
-  Action ps_deliver_roke(actor: group, site: place) "Take the letter to the third door on the stair" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ps_stair) and carries(actor, ps_letter_roke) and not masked(actor) and privateHours().
+  Action ps_deliver_roke "Take the letter to the third door on the stair" at ps_stair {
+    Requires carries(actor, ps_letter_roke) and not masked(actor) and privateHours().
     Time 6 minutes.
     On success { Spend ps_letter_roke from actor. Assert ps_roke_delivered(actor). }
     Result "You knock three times on the third door, as a person knocks who has a thing to put in a hand. A woman of fifty opens it in a nightgown and a shawl with a kettle in her other hand, bare-faced, not at all surprised, because at night a knock is only a knock. You give her the letter. She reads it on her threshold in the lamp from the stair, and you watch her do the sum of nine years: the funeral, the boat, the quarrel about the oars. She does not cry. She says, to the letter, 'He kept the boat.' Then she says, to you, 'Whoever you are, come in and have the tea. I shall not be able to sit still.' You do not stay. When you go down she is reading it again.".
@@ -791,15 +791,15 @@ Module ombra "The Book of Faces" {
     On success { Spend ps_letter_wick from actor. Assert ps_wick_delivered(actor). }
     Result "Wick opens the second door in his shirt, with a candle, bare-faced and larger than he looks by day, and sees nothing he knows. You tell him the letter is for him, from the late Master Corley, and he takes it as a man takes a summons. He reads it with his lips moving. There is a long silence on the stair. 'Written off,' he says. 'He said at the christening that it was forgotten. He said it in front of everybody, and I took it for a thing to be remembered. I have gone round the Wet Post by the canal for three years to keep out of sight of his shop.' He turns the page. 'Boots,' he says, in a different voice. 'He remembered the boy.' You leave him sitting on his own threshold with the candle burning down.".
   }
-  Action ps_deliver_brandt(actor: group, site: place) "Slide the third letter under the door on the first landing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ps_stair) and carries(actor, ps_letter_brandt) and not masked(actor) and privateHours() and not ps_brandt_withheld(actor).
+  Action ps_deliver_brandt "Slide the third letter under the door on the first landing" at ps_stair {
+    Requires carries(actor, ps_letter_brandt) and not masked(actor) and privateHours() and not ps_brandt_withheld(actor).
     Time 4 minutes.
     On success { Spend ps_letter_brandt from actor. Assert ps_brandt_delivered(actor). Increase heat(actor) by 1. }
     Result "You slide it under the first door and knock twice and step back. The speech behind the door stops. It opens by the width of a chain, and a woman's eye looks at you and at the letter on the mat, and she picks it up. You go down a step. Behind you the chain comes off, and you hear her read it, and stop, and read it again, and say, quietly, with no one to say it to, 'He means it.' She does not thank you. She shuts the door; you hear the bolt, and a chair dragged against it, and then her feet crossing and recrossing the floor, which is the sound of a person making a plan.".
   }
-  Action ps_withhold_brandt(actor: group, site: place) "Tear up the third letter and give it to the Cuff" {
+  Action ps_withhold_brandt "Tear up the third letter and give it to the Cuff" at post_street {
     Grave "A letter not delivered is a thing not known. Whoever it threatens will not be warned, and whoever wrote it will wait for an answer.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, post_street) and carries(actor, ps_letter_brandt) and not ps_brandt_delivered(actor) and not ps_brandt_withheld(actor).
+    Requires carries(actor, ps_letter_brandt) and not ps_brandt_delivered(actor) and not ps_brandt_withheld(actor).
     Time 2 minutes.
     On success { Spend ps_letter_brandt from actor. Assert ps_brandt_withheld(actor). }
     Result "You tear it across, and across again, and the Cuff takes the pieces and the rain does the rest. It said a thing you were not asked to carry, and you have not carried it. Somewhere in Ombra a man will wait for an answer that will not come, and you do not know what he will do about it.".
@@ -934,8 +934,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, ps_odile_is_she). }
   }
   // Working a morning beside the trade, as a Cockle, and being told by the Cockles what the Cockles know.
-  Action ps_knead(actor: group, site: place) "Take a turn at the trough for the morning's dough" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, ps_bake_floor) and wears(actor, face_cockle) and publicHours() and not ps_kneaded(actor).
+  Action ps_knead "Take a turn at the trough for the morning's dough" at ps_bake_floor {
+    Requires wears(actor, face_cockle) and publicHours() and not ps_kneaded(actor).
     Time 12.
     On success { Assert ps_kneaded(actor). Increase goodwill(face_cockle) by 1. }
     Result "Nobody says a word. A journeyman moves down the bench to make room, and the apprentice puts a scraper by your hand, and for two hours you push your arms into a trough of warm dough in a long silence broken only by the oven door. It is a good silence. It is the kind that is the whole of what a trade gives you, and by the end of it the Cockles of the Wet Post have decided something about you without anyone saying it.".

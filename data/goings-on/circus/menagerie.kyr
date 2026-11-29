@@ -149,9 +149,9 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   Initially Assert offstage(glimmer).
   Relation foxSeen(group). Relation foxCaught(group). Relation foxPainted(concern). Relation foxFreed(group).
-  Action wait_fox(actor: group, site: place) "Lie in the reeds by the frost-line, and wait for the glimmer-fox" {
+  Action wait_fox "Lie in the reeds by the frost-line, and wait for the glimmer-fox" at meadow_c {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, meadow_c) and dark() and knows(actor, fox_trail) and not foxSeen(actor) and not exhibit(glimmer).
+    Requires dark() and knows(actor, fox_trail) and not foxSeen(actor) and not exhibit(glimmer).
     Resolve check(actor, stealth, dc_fair).
     On success { Assert foxSeen(actor). Retract offstage(glimmer). Assert at(glimmer, meadow_c). }
     Result "You lie in the wet reeds for an hour, not moving, until your legs are part of the meadow. Then, along the frost-line, a light: low, blue-white, cold. She comes out of the alders with her brush held high and burning, a small pale fox, and stops, and looks straight at you, and goes on; and where she steps the grass goes white. She is hunting moths. They come to her light and she takes them out of the air, delicately, like someone eating grapes.".
@@ -162,9 +162,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert giblets(actor). }
   }
   Relation giblets(group).
-  Action catch_fox(actor: group, site: place) "Lay Honoria's giblets on the frost-line, and throw a sack over the glimmer-fox when she comes" {
+  Action catch_fox "Lay Honoria's giblets on the frost-line, and throw a sack over the glimmer-fox when she comes" at meadow_c {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, meadow_c) and dark() and foxSeen(actor) and giblets(actor) and not exhibit(glimmer) and not foxFreed(actor).
+    Requires dark() and foxSeen(actor) and giblets(actor) and not exhibit(glimmer) and not foxFreed(actor).
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert foxCaught(actor). Assert exhibit(glimmer). Assert travels(glimmer). Assert post(glimmer, rk_beasts). Increase draw(wapshotts) by 3. Increase exhibits(wapshotts) by 1. Retract giblets(actor). Set foxDays(glimmer) to 0. }
     On failure { Retract giblets(actor). }
@@ -215,9 +215,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert cream(actor). }
   }
   Relation cream(group).
-  Action leave_cream(actor: group, site: place) "Set Honoria's bowl of cream on the hearth of the mill, and wait in the dark" {
+  Action leave_cream "Set Honoria's bowl of cream on the hearth of the mill, and wait in the dark" at mill_b {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, mill_b) and cream(actor) and dark() and not hobMet(actor).
+    Requires cream(actor) and dark() and not hobMet(actor).
     On success { Assert hobMet(actor). Retract cream(actor). Retract offstage(ninepence). Assert at(ninepence, mill_b). }
     Result "You set the bowl down on the swept hearth and sit back in the dark by the stocks. For a long time nothing. Then the bowl is being drunk from: you hear it, a small neat lapping. Then, very close to your ear, a voice like a dry leaf: 'Cream from the Ox,' it says. 'I know the Ox. I know her mother's slates.' And there he is, on the edge of the hearth, wiping his mouth: a little brown man as high as your knee, hairy as a burr, in a coat made of a fulling-cloth, with long clever hands and eyes like wet sloes.".
   }
@@ -447,9 +447,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Assert tortoiseHome(wapshotts). }
     Result "It takes five hours. You walk backwards up the street of {town_c} with a cabbage on a stick, and the tortoise follows it at the pace of a minute hand, and the whole town comes out to watch, and then goes in for dinner, and comes out again, and you are still there. Children walk beside him. A dog lies down in front of him and is pushed, gently, the length of the green. By the time you turn in at the field gate, a crowd of forty is walking behind you in a procession, and the Colonel comes running out of the big top, sees it, and starts selling them tickets.".
   }
-  Action sledge_tortoise(actor: group, site: place) "Build a sledge with Lusk out of a spare pole and a door, and have Bucephalus drag the tortoise up" {
+  Action sledge_tortoise "Build a sledge with Lusk out of a spare pole and a door, and have Bucephalus drag the tortoise up" at carrier_c {
     Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, carrier_c) and at(methuselah, site) and tortoiseBought(actor) and here(tober_c) and regard(lusk) >= 1 and regard(billie) >= 1
+    Requires at(methuselah, site) and tortoiseBought(actor) and here(tober_c) and regard(lusk) >= 1 and regard(billie) >= 1
       and not tortoiseHome(wapshotts) and not sledgeBuilt(actor).
     Resolve check(actor, mending, dc_fair).
     On success { Assert sledgeBuilt(actor). Assert tortoiseHome(wapshotts). }
@@ -457,9 +457,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "Lusk comes down with a spare quarter-pole and the carrier's back door off its hinges, and you lash them into a sledge, and Billie brings Bucephalus in his harness; and you get the tortoise onto it with a cabbage, and Bucephalus looks round at what he is being asked to pull, and sighs through his nose, and pulls it. Up the street, over the cobbles, in at the gate, in an hour, with Billie walking at his head saying 'Good lad' as if to a duke.".
     Otherwise "Lusk comes down with a spare pole and the carrier's door, and the sledge you lash together comes apart at the first cobble, and the tortoise walks off it in disgust toward the carrier's wife's last row of beans.".
   }
-  Action carry_tortoise(actor: group, site: place) "Ask Honoria to carry the tortoise up to the circus" {
+  Action carry_tortoise "Ask Honoria to carry the tortoise up to the circus" at carrier_c {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, carrier_c) and at(methuselah, site) and tortoiseBought(actor) and here(tober_c) and regard(honoria) >= 1 and not tortoiseHome(wapshotts) and not honoriaBack(wapshotts).
+    Requires at(methuselah, site) and tortoiseBought(actor) and here(tober_c) and regard(honoria) >= 1 and not tortoiseHome(wapshotts) and not honoriaBack(wapshotts).
     On success { Assert tortoiseHome(wapshotts). Assert honoriaBack(wapshotts). Set backDay(wapshotts) to day(clock). }
     Result "Honoria comes down with her sleeves rolled up and looks at the tortoise and says 'Well, my love,' and squats, and gets her arms under him, and stands up with forty stone of tortoise against her chest; and walks up the street with him, step by step, red as a brick, while the tortoise looks out over her shoulder at {town_c} with an expression of mild interest. At the field gate she puts him down very gently and straightens up and something in her back goes click. 'Oh,' she says. 'Oh, dear.'".
   }

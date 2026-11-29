@@ -80,8 +80,8 @@ Module pellam "The Liberty of the Ice" {
 
   // The skittle alley and the swing-boat, by the Glove Post, a penny a go.
   Relation bowled(group). Relation swung(group). Relation fortuned(group).
-  Action bowl_skittles(actor: group, site: place) "Bowl a frozen sheep's head down the skittle alley, a penny a go" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and not dark() and not iceGone()
+  Action bowl_skittles "Bowl a frozen sheep's head down the skittle alley, a penny a go" at freezeland {
+    Requires not dark() and not iceGone()
       and quantity(actor, gold) >= 1 and not bowled(actor).
     Time 5 minutes.
     Resolve check(actor, brawn, dc_fair).
@@ -90,16 +90,16 @@ Module pellam "The Liberty of the Ice" {
     Result "The sheep's head goes down the alley like a cannon-ball, frozen hard as one, and takes out all nine and the boy who was setting them up, who is not hurt and is delighted. The alley-man gives you two gingerbread pigs off Long Meg's tray, and Long Meg puts them on his account.".
     Otherwise "The sheep's head goes down the alley with a wobble, looking at you reproachfully all the way, and takes out two. 'Better than the alderman,' says the alley-man, kindly, and that is all you get.".
   }
-  Action ride_swing(actor: group, site: place) "Ride the swing-boat up over the Fair, a penny" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and not dark() and not iceGone()
+  Action ride_swing "Ride the swing-boat up over the Fair, a penny" at freezeland {
+    Requires not dark() and not iceGone()
       and quantity(actor, gold) >= 1 and not swung(actor).
     Time 10 minutes.
     On success { Decrease quantity(actor, gold) by 1. Assert swung(actor). Assert knows(actor, fair_known). Assert knows(actor, fair_from_above). }
     Result "Up, and down, and up, higher each time, until at the top of the swing you can see all of it: Freezeland Street running down the white river from the bridge, the Glove on its mast, the Court's patched tent beside it, the smoke of the ox at the bottom of the street, the Hiring Ring and a dark bulk at the stake past it that is the bear; on the Bankside shore two men in brown stamping at the head of Hay Stairs; and past the last booth, a long way down the grey Reach, a ship locked in the ice at a slant, with her masts gone. Then down, and the Fair closes over you again.".
   }
   Discovery fair_from_above "From the top of the swing-boat: two bailiffs in brown keep the head of Hay Stairs on the Bankside shore, as one keeps Swan Stairs; and far down the Reach past the last booth, a ship is locked in the ice at a slant, with her masts gone.".
-  Action buy_fortune(actor: group, site: place) "Pay the man selling the future a penny for yours" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, freezeland) and not iceGone()
+  Action buy_fortune "Pay the man selling the future a penny for yours" at freezeland {
+    Requires not iceGone()
       and quantity(actor, gold) >= 1 and not fortuned(actor).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 1. Assert fortuned(actor). }

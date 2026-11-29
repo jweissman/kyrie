@@ -48,17 +48,17 @@ Module tessary "What Tessary Owes" {
     On success { Assert knows(actor, weight_given). Retract at(kept_weight, chapel). }
     Result "Ancel stands on the altar-step and reaches up among the weights, turning the little paper tags to the light, and comes down with a lead one rubbed smooth as a pebble. 'Forty years,' he says. 'A sailor's wife. He came home. She died last winter, and he the winter before, and it has hung here kept all that while.' He puts it in your hand and closes your fingers over it. 'Bring the cord back, if you can. I like to know where they go.'".
   }
-  Action give_weight(actor: group, giver: member, site: place) "Hold out the weight of a kept promise to the Forsworn" {
+  Action give_weight(actor: group, giver: member, site: place) "Hold out the weight of a kept promise to the Forsworn" at plunge {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plunge) and at(forsworn, plunge) and able(forsworn)
+    Requires at(forsworn, plunge) and able(forsworn)
       and memberOf(giver, actor) and carries(actor, kept_weight) and not forswornAppeased(ossel) and not benighted(actor).
     Resolve drop(kept_weight, giver).
     On success { Assert forswornAppeased(ossel). Retract assails(forsworn, actor). Assert tolerates(forsworn, actor). Retract at(kept_weight, plunge). }
     Result "You hold it out on its cord, and they stop. All of them, all at once, the way the soldiers stopped on the Steps. The nearest puts out a hand that is not quite a hand and takes the weight, and holds it, and for a moment, in the torn dark where its face should be, something is almost there: a mouth, an old man's mouth, about to say a name. Then it is gone. They draw back against the walls of the plunge-room, all of them, with the weight passed from hand to hand among them like something warm, and leave the drain-mouth clear.".
   }
-  Action slip_forsworn(actor: group, site: place) "Slip along the pool's edge to the drain while the Forsworn face the arch" {
+  Action slip_forsworn "Slip along the pool's edge to the drain while the Forsworn face the arch" at plunge {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, plunge) and at(forsworn, plunge) and able(forsworn)
+    Requires at(forsworn, plunge) and able(forsworn)
       and not forswornAppeased(ossel) and not triedSlipping(actor) and state(forsworn_watch, standing).
     Resolve check(actor, stealth, dc_hard).
     On success { Assert state(forsworn_watch, parted). Assert unseen(actor, forsworn). }
@@ -71,9 +71,9 @@ Module tessary "What Tessary Owes" {
 
   // ── Other keys ────────────────────────────────────────────────────────────────────────────────────────────────────
   // A Scruple balances the weighing pans as a child of seven does.
-  Action tally_balances(actor: group, site: place) "Ask the Valuer to balance the pans" {
+  Action tally_balances "Ask the Valuer to balance the pans" at gallery {
     Speaker tally. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gallery) and travelsWith(tally, actor)
+    Requires travelsWith(tally, actor)
       and state(counter_door, shut) and not brokeFaith(actor).
     On success { Assert state(counter_door, open). Assert chamberOpened(ossel). }
     Result "The Valuer does not look at the brass on the rack. They step into the empty pan themselves, and stand quite still, and the pan sinks under them, a little, and stops a hair short; and they take a pen out of their coat and hold it out at arm's length, and the pointer creeps to its mark, and the white door opens. 'Every one of us does that at seven years old,' they say, stepping out. 'It is how we are taught what we weigh. A pen is about the weight of an untold lie.'".
@@ -141,9 +141,9 @@ Module tessary "What Tessary Owes" {
     On discuss { Assert knows(actor, eelmother_known). }
   }
   Relation eelmotherFed(place).
-  Action feed_eelmother(actor: group, giver: member, cone: item, site: place) "Throw {cone} into the channel" {
+  Action feed_eelmother(actor: group, giver: member, cone: item, site: place) "Throw {cone} into the channel" at throat_foot {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, throat_foot) and at(eelmother, throat_foot)
+    Requires at(eelmother, throat_foot)
       and able(eelmother) and dark() and lowWater() and memberOf(giver, actor) and ownedItem(cone, giver) and itemKind(cone, hot_eels)
       and not eelmotherFed(ossel).
     Resolve drop(cone, giver).
@@ -151,9 +151,9 @@ Module tessary "What Tessary Owes" {
     Result "The cone hits the black water and opens, and the smell of vinegar goes up, and the great head turns away from you toward it with something you would swear was pleasure. She takes the whole thing, paper and all, in one movement, and slides back down into the channel to see if there is any more. You go past the end of her while she looks.".
   }
   Rule eelmother_full when eelmotherFed(ossel) and not dark() { Retract eelmotherFed(ossel). Retract tolerates(eelmother, party). }
-  Action slip_eelmother(actor: group, site: place) "Wait for her to turn to the channel, and go by along the wall" {
+  Action slip_eelmother "Wait for her to turn to the channel, and go by along the wall" at throat_foot {
     Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, throat_foot) and at(eelmother, throat_foot)
+    Requires at(eelmother, throat_foot)
       and able(eelmother) and dark() and lowWater() and not tolerates(eelmother, actor) and not triedEel(actor).
     Resolve check(actor, stealth, dc_hard).
     On success { Assert tolerates(eelmother, actor). }

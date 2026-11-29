@@ -29,8 +29,8 @@ Module romance "The Rose of Orlane" {
     On discuss { Assert knows(actor, arda_mercy). }
   }
   Observe bridge_words at bridge as sign when not knows(party, arda_mercy) "Under the bridge's arch, old letters wait just above the waterline.".
-  Action read_bridge(actor: group, site: place) "Climb down and read the letters under the bridge" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, bridge) and not knows(actor, arda_mercy). Time 10 minutes.
+  Action read_bridge "Climb down and read the letters under the bridge" at bridge {
+    Requires not knows(actor, arda_mercy). Time 10 minutes.
     On success { Assert knows(actor, arda_mercy). }
     Result "Moss gives way under your hand. The letters beneath it read: STEEL FOR THE PROUD; THE OPEN HAND FOR THE BOUND.".
   }

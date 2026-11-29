@@ -145,8 +145,8 @@ Module pellam "The Liberty of the Ice" {
   Observe searchers_wharf_scene at hay_wharf when at(searchers, hay_wharf) "Three of Harker's wharf men lean on the bondhouse wall with cudgels, stamping their feet, and a lurcher lies on the snow between them.".
   // Seen going out to the hulk at night, the company is followed; going out unseen, it is not.
   Relation slippedPast(group).
-  Action slip_reach(actor: group, site: place) "Go out past the searchers' lanterns by the bank, in the dark, where they are not looking" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, black_reach) and at(searchers, black_reach) and dark() and not slippedPast(actor) and tolerates(searchers, actor).
+  Action slip_reach "Go out past the searchers' lanterns by the bank, in the dark, where they are not looking" at black_reach {
+    Requires at(searchers, black_reach) and dark() and not slippedPast(actor) and tolerates(searchers, actor).
     Time 2 minutes.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert slippedPast(actor). Assert unseen(actor, searchers). }

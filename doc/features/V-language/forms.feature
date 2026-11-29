@@ -356,6 +356,11 @@ Feature: Authoring forms and their lint
       production and the first setting word moved out of the grammar
     When: M22-beta, Instruments
 
+  Scenario: An act at a place says its guard once
+    Spec: test/small/act-place.test.ts
+    In: an act at a place
+    Test: is the act its guard written out makes
+
   @OR-2629 @P2 @requirement
   Scenario: The ability language cannot say a blow
     Wanted: The ability language cannot say a blow: a weapon's attack, or one with the body's own weapon at a bonus

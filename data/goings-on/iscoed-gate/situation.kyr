@@ -82,9 +82,9 @@ Module gate "The last sea-gate" {
     Says "'It will not shut,' says the reeve. 'It has not shut since the new moon. I have written to the Rì's engineers in Dun Rìerdan, and they will come in the summer, with a bill, and the fen will have been sea since the spring.' She looks at you as if measuring rope. 'Six days to the spring tide. Thirty crowns. Nobody in Gatesend will go into the gatehouse now, with the sea running under it like a mill-race.'".
     On discuss { Assert knows(actor, failing). Assert knows(actor, tide). Retract knows(actor, gate_posted). }
   }
-  Action wind_gate(actor: group, site: place) "Set the pawl in its socket and wind the sea-gate shut" {
+  Action wind_gate "Set the pawl in its socket and wind the sea-gate shut" at gatehouse {
     Time 1 hours.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gatehouse) and holding(actor, pawl_kind)
+    Requires holding(actor, pawl_kind)
       and not mended(actor) and not flooded(actor).
     Resolve check(actor, brawn, dc_fair).
     On success { Spend pawl_kind from actor. Assert mended(actor). Assert knows(actor, shut). Assert knows(actor, cutclear). }
@@ -97,9 +97,9 @@ Module gate "The last sea-gate" {
   }
   // The wardens' own way, for one without the arms for it: at low water the sea is off the gate, and it comes round
   // to anyone who knows the hour (the tide-table) and holds the pawl, as it came round for the wardens.
-  Action wind_at_ebb(actor: group, site: place) "Wind the sea-gate shut at low water, as the wardens' slate says" {
+  Action wind_at_ebb "Wind the sea-gate shut at low water, as the wardens' slate says" at gatehouse {
     Time 30 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, gatehouse) and holding(actor, pawl_kind)
+    Requires holding(actor, pawl_kind)
       and knows(actor, tides) and not mended(actor) and not flooded(actor)
       and ((hour(clock) >= 4 and hour(clock) < 7) or (hour(clock) >= 16 and hour(clock) < 19)).
     Result "With the sea gone out from under it, the drum comes round as easily as a well-winch. The pawl drops in with a sound like a bell, and clacks over the ratchet tooth by tooth, and below, something enormous seats itself in stone. The mill-race sound stops.".
@@ -257,9 +257,9 @@ Module gate "The last sea-gate" {
     Says "Gwil slaps the hull on the nearest trestle. 'Fen-boats. Flat as a door, draw a hand of water. The eel-men pole them up the cuts and over the meres, where there's no road and never will be. Thirty coin, and the pole with it.' He squints out over the levels. 'Since the sea-gate went, there's more water out there than there's been in my life.'".
     On discuss { Assert knows(actor, boat_offer). }
   }
-  Action buy_boat(actor: group, site: place) "Buy one of Gwil's fen-boats, thirty coin" {
+  Action buy_boat "Buy one of Gwil's fen-boats, thirty coin" at green {
     Speaker wright. Time 20 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, green) and quantity(actor, gold) >= 30 and not boated(actor).
+    Requires quantity(actor, gold) >= 30 and not boated(actor).
     Result "Gwil spits on his palm and shakes on it, and walks you down to the water to show you how she poles: stand at the stern, push off the bottom, never against the bank. 'She'll go anywhere there's a hand of water,' he says. 'The cuts, the meres. The old channel to the drowned mere, if you want to see the bell.'".
     On success { Decrease quantity(actor, gold) by 30. Assert boated(actor). }
   }
