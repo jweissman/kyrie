@@ -56,7 +56,10 @@ export class SceneTold {
   static first(text: string): string {
     return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;
   }
+  // A leaf of no place (the map open, a card of its own: no situation said) tells nothing here (OR-2413's mend: the
+  // map's card had been asked its place's telling, and thrown).
   static of(at: ToldOf, focus?: Focus): ToldPart[] {
+    if (!at.leaf.situation) { return []; }
     return at.leaf.glance ? this.glanced(at, focus) : this.placed(at);
   }
   // What someone here is doing is told with them, not again in the telling (an origin's greeting was told twice); so

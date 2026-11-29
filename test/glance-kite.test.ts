@@ -47,7 +47,7 @@ describe('kite at a glance', () => {
     expect(glance.arrival).toBe('first');
     expect(glance.sight?.id).toBe('region__s2_day');
     expect(Glanced.sentences(glance.sight!.text)).toBeLessThanOrEqual(2);
-    expect(glance.life).toMatchObject({ subject: 'drover__son', text: expect.stringMatching(/^Your brother is sitting on a rail/) });
+    expect(structuredClone(glance.life)).toMatchObject({ subject: 'drover__son', text: expect.stringMatching(/^Your brother is sitting on a rail/) });
     expect(glance.acts.map(a => [a.choice, a.why, a.note])).toEqual([
       // The aim's way first, gold (the owner, 18 November: a golden option first), then the brother.
       ['exit:region__s5_s2_way', 'named', 'your aim'],
@@ -110,7 +110,7 @@ describe('kite at a glance', () => {
   // their jaws and no rending bite beside them (the owner, 6 November), are a fight a warrior should win.
   it('meets the den with what can be done about it, and the attack weighed', async () => {
     const glance = await Kite.g.to('region__w11');
-    expect(glance.life).toMatchObject({ subject: 'den__beasts', danger: true });
+    expect(structuredClone(glance.life)).toMatchObject({ subject: 'den__beasts', danger: true });
     // Kite's den is led (Deem's richer dens: a leader among the beasts), and a led den is not smoked out: its pack and
     // its leader are each met, a fight weighed for each.
     // The pack, whose reckoned fights felled the lone warrior, is not led into (OR-412): its leader is, and the way
