@@ -100,9 +100,9 @@ export class Battle {
         const held = ([['weary', options.weary], ['ready', options.ready], ['in_the_dark', options.dark]] as const)
           .filter(([id, who]) => who?.includes(p.creatureId) && Conditions.exact(id)).map(([id]) => Battle.holding(id));
         // Each once: one carrying it already (a fighter set upon after a fight of its own) does not carry it twice.
-        const fresh = [...laws, ...held].filter(l => !f.statuses.some(s => s.id === l.id));
         // Where the place has a height, everyone in the fight may take it (the SRD's higher ground: OR-2630).
-        return { ...f, statuses: [...f.statuses, ...fresh], ...options.ground ? { abilities: [...f.abilities, 'take_high_ground'] } : {},
+        const fresh = [...laws, ...held].filter(l => !f.statuses.some(s => s.id === l.id));
+        return { ...f, statuses: [...f.statuses, ...fresh], abilities: CombatProjection.at(f.abilities, options.ground),
           ...options.environment ? { environment: options.environment } : {} };
       });
       return new Battle({ id: 'encounter', combatants, abilities: options.abilities ?? Content.abilities,

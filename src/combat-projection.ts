@@ -4,6 +4,11 @@ import type { Creature } from './creature';
 import type { BattleState, EncounterParticipant, Fighter, Team } from './model';
 
 export class CombatProjection {
+  // What a place gives everyone in a fight there, never learnt by it (the high ground's move: Battle.encounter).
+  static readonly placed: readonly string[] = ['take_high_ground'];
+  static at(abilities: string[], ground?: string): string[] {
+    return ground ? [...new Set([...abilities, ...this.placed])] : abilities;
+  }
   static creature(fighter: Fighter, original?: Creature): Creature {
     const companion = fighter.companion ?? original?.state.companion;
     return { ...(original?.generation ? { generation: structuredClone(original.generation) } : {}),
@@ -25,7 +30,8 @@ export class CombatProjection {
         ...(fighter.slots ? { slots: [...fighter.slots] } : {}),
         ...(fighter.prepared
           ? { prepared: structuredClone(fighter.prepared), ready: structuredClone(fighter.ready ?? []) } : {}),
-        learnedAbilities: fighter.abilities.filter(id => !(original?.base.abilities ?? fighter.abilities).includes(id)
+        learnedAbilities: fighter.abilities.filter(id => !CombatProjection.placed.includes(id)
+          && !(original?.base.abilities ?? fighter.abilities).includes(id)
           && (fighter.taught?.includes(id) || (!(original && fighter.abilitySources?.[id]
             && !original.state.learnedAbilities.includes(id)) && !fighter.stock?.[id]))),
         conditions: structuredClone(fighter.statuses),
