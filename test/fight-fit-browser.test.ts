@@ -1,0 +1,75 @@
+/// <reference lib="dom" />
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { SiteBuild } from '../src/cli/site-build';
+import { MonoBrowser } from './support/mono-browser';
+import { FightSave } from './support/fight-save';
+import { FightFit } from './support/fight-fit';
+
+// A fight fits its window (OR-4280, OR-4281, OR-4282; the owner, 29 November, at about 1744 by 887: "lots of things
+// being cut off on the right", a thief and an elf ranger against three zombies, the company's cards, the telling and
+// the rows run past the edge; and the foes' cards "should be 'the same' as the player card sizes … so we can pack more
+// in for larger fights"). Companies of one to four against one to six, as the page first draws them, at a laptop's
+// sizes and the owner's, at the Options' Size larger too, and on a phone: every word, card, bar, tag and row inside the
+// window and inside each box that clips it (words cut by a hiding box are a fault, as the window's edge is), every face
+// inside its card, one card's box for foe and friend, no card under the field's fold from 1366 by 650 up, and the
+// field beside the hand's column by the layout's gap, not an empty track.
+const wide = [[1366, 650], [1536, 730], [1744, 887], [1920, 960], [1280, 800]] as const;
+
+// Read in a browser only (KYRIE_BROWSER): each case says nothing where there is none.
+const asked = !!process.env.KYRIE_BROWSER;
+describe('a fight that fits its window', () => {
+  let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
+  beforeAll(async () => {
+    if (!asked) { return; }
+    site = await mkdtemp(join(tmpdir(), 'kyrie-fight-fit-'));
+    await SiteBuild.site(site, {});
+    browser = await MonoBrowser.launch();
+  }, 300000);
+  afterAll(async () => { await browser?.close(); if (site) { await rm(site, { recursive: true, force: true }); } });
+
+  // A company against a band, as first drawn, at every size (each shape a test of its own, named for the feature map).
+  const fits = async (company: number, foes: number) => {
+    if (!asked) { return; }
+    const text = await FightSave.text(company, foes);
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width: 1366, height: 650 }, { site, query: '' });
+    await page.waitForFunction(() => 'kyrieMono' in window);
+    await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(text)})`);
+    await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
+    await d.settle();
+    await d.pick(c => /^light:.*candle/.test(c.id), 'a candle');
+    await page.waitForTimeout(400);
+    if (!await page.locator('.fight').count()) { await d.pick(c => /:Attack$/.test(c.id) && !c.id.startsWith('exit:'), 'the attack'); }
+    await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
+    expect([await page.locator('.fight .ours .fighter').count(), await page.locator('.fight .foes .fighter').count()])
+      .toEqual([company, foes]);
+    const faults: string[] = [];
+    const look = async (width: number, height: number, size: string) => {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(s => { document.documentElement.dataset.size = s; }, size);
+      await d.settle(); await page.waitForTimeout(250);
+      const at = `${width}x${height}${size === 'normal' ? '' : ` ${size}`}`;
+      // On a phone the field scrolls: what is past its fold is not cut (its fade says it goes on).
+      faults.push(...(await FightFit.faults(page, width >= 900)).map(f => `${at}: ${f}`));
+      if (width < 900 || size !== 'normal') { return; }
+      faults.push(...(await FightFit.scrolled(page)).map(f => `${at}: ${f}`));
+      const sizes = await FightFit.sizes(page), gap = await FightFit.gap(page);
+      if (sizes.length !== 1) { faults.push(`${at}: cards of ${sizes.length} sizes (${sizes.join(' ')})`); }
+      if (gap > 72) { faults.push(`${at}: ${gap} px between the field's cards and the column`); }
+    };
+    for (const [width, height] of wide) { await look(width, height, 'normal'); }
+    await look(1744, 887, 'larger'); await look(1366, 650, 'larger');
+    await look(390, 844, 'normal');
+    expect(faults).toEqual([]);
+    expect(errors).toEqual([]);
+    await page.close();
+  };
+  it('a company of 1 against 1, at every size', () => fits(1, 1), 300000);
+  it('a company of 2 against 3, at every size', () => fits(2, 3), 300000);
+  it('a company of 3 against 5, at every size', () => fits(3, 5), 300000);
+  it('a company of 4 against 6, at every size', () => fits(4, 6), 300000);
+  it('a company of 1 against 6, at every size', () => fits(1, 6), 300000);
+  it('a company of 4 against 1, at every size', () => fits(4, 1), 300000);
+});
