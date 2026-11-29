@@ -24,8 +24,10 @@ export class Projection {
   private inputs = new Map<string, Input>();
   refresh(world: World, actors: readonly CampaignActor[], store: CreatureStore): World {
     if (world === this.seen && store === this.store && store.version === this.revision) { return world; }
-    const dirty = this.dirty(world, actors, store);
-    const projected = dirty.length ? CreatureFacts.project(world, dirty, store) : world;
+    const dirty = this.dirty(world, actors, store), player = dirty.find(a => this.partly.has(a));
+    const partly = player && { actor: player, ...this.partly.get(player)! };
+    const projected = dirty.length ? CreatureFacts.project(world, dirty, store, partly) : world;
+    this.partly.clear();
     this.seen = projected; this.store = store; this.revision = store.version;
     return projected;
   }
@@ -82,11 +84,22 @@ export class Projection {
     const environment = at.places || !kept || at.moved.has(actor.id) ? Environment.of(at.world, actor.id)
       : kept.environment;
     if (keep) { this.inputs.set(actor.id, { actor, members, environment }); }
-    return at.all || !kept || kept.environment !== environment || Projection.replaced(kept.members, members)
-      || at.touched.has(actor.id) || actor.members.some(id => at.touched.has(at.references.get(id) ?? id))
-      // The player's company come somewhere new may have earned a surface there (a library: see Earned).
-      || (!!actor.player && at.moved.has(actor.id));
+    if (at.all || !kept || Projection.replaced(kept.members, members)
+      || at.touched.has(actor.id) || actor.members.some(id => at.touched.has(at.references.get(id) ?? id))) {
+      return true;
+    }
+    // The player's company come somewhere new may have earned a surface there (a library: see Earned); and what it can
+    // do turns on the ground it stands on (its environment). Of the player's company, where nothing else of it has
+    // changed, only those are read again (CreatureFacts.project: a journey had projected the whole company again on
+    // every leg to find nothing changed, 28 times on the golden walk's 17 legs, 64 ms); under the oracle, all of it.
+    const moved = !!actor.player && at.moved.has(actor.id), ground = kept.environment !== environment;
+    if (keep && actor.player && (moved || ground) && !QuietWatches.afresh) {
+      this.partly.set(actor, { moved, environment: ground });
+    }
+    return moved || ground;
   }
+  // The player's company, where it is read again only for where it has come (see stale).
+  private readonly partly = new Map<CampaignActor, { moved: boolean; environment: boolean }>();
   // The actors last read whole, and by whom each is named (itself, its members, or who stands for them).
   private scanned: readonly CampaignActor[] = [];
   private index?: { references: Map<string, string>; named: Map<string, number[]> };

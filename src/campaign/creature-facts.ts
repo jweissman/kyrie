@@ -34,6 +34,8 @@ interface Declared {
 }
 // What the module declares, with the world the projection reads what holds now from (see `set`).
 interface Scope extends Declared { world: World; catalog: ItemCatalog; at?: PerkContext }
+// The player's company read again only for where it has come (see project).
+export interface Partly { actor: CampaignActor; moved: boolean; environment: boolean }
 // A materialized planning view. CreatureStore remains authoritative for health and personal currency.
 export class CreatureFacts {
   // Every relation or measure `project` writes.
@@ -46,8 +48,11 @@ export class CreatureFacts {
   // Every relation or measure a projection writes or reads besides the creatures (see Projection).
   static readonly reads = [...CreatureFacts.written, 'carried', 'capacity', 'peaceable', 'state', 'warning', 'onslaught',
     'flinch', 'granted', 'library'];
-  static project(world: World, actors: CampaignActor[], store: CreatureStore): World {
-    const different = this.changes(world, actors, store);
+  // partly: the player's company where only where it has come is read again (see Projection): the surfaces it earns
+  // there, where it has moved, and what it can do and who brings it, where its ground is other (its environment); of
+  // all its facts nothing else reads where it stands. Its changes are those the whole would make, in their order.
+  static project(world: World, actors: CampaignActor[], store: CreatureStore, partly?: Partly): World {
+    const different = this.changes(world, actors, store, partly);
     return different.length ? world.apply(different) : world;
   }
   // What a save from an earlier build may hold otherwise, its projection since corrected: needing care had held of a
@@ -62,11 +67,15 @@ export class CreatureFacts {
     if (different.every(c => this.revised.has(c.call.name))) { return 'stale'; }
     throw new Error('Inconsistent saved creature facts');
   }
-  private static changes(world: World, actors: CampaignActor[], store: CreatureStore): Change[] {
+  private static changes(world: World, actors: CampaignActor[], store: CreatureStore, partly?: Partly): Change[] {
     const scope = this.scope(world, store.catalog), changes: Change[] = [];
     for (const actor of actors) {
       const members = actor.members.map(id => store.peek(id)), environment = Environment.of(world, actor.id);
-      changes.push(...this.group(actor, members, { ...scope, ...environment ? { at: { environment } } : {} }));
+      const placed: Scope = { ...scope, ...environment ? { at: { environment } } : {} };
+      const part = actor === partly?.actor ? [...partly.environment ? this.capabilities(actor, members, placed) : [],
+        ...partly.moved ? this.earning(actor, members, scope) : []] : undefined;
+      if (part) { changes.push(...part); continue; }
+      changes.push(...this.group(actor, members, placed));
       if (scope.has.has('memberOf')) {
         for (const c of members) { changes.push(...this.member(c, actor.id, scope, !!actor.player)); }
       }
@@ -161,10 +170,36 @@ export class CreatureFacts {
     return made;
   }
   private static scope(world: World, catalog: ItemCatalog): Scope {
-    return { ...this.declared(world.module), world, catalog };
-  }
+    return { ...this.declared(world.module), world, catalog }; }
   // What the company as a whole can do and is: its skills, who brings each, whether it can act, and its coin.
   private static group(actor: CampaignActor, members: Creature[], scope: Scope): Change[] {
+    const changes: Change[] = this.capabilities(actor, members, scope), { has, references } = scope;
+    for (const c of has.has('improvable') ? members : []) {
+      const open = c.state.hp > 0 && (c.state.advances?.qualities ?? 0) > 0;
+      changes.push({ kind: open ? 'assert' : 'retract', call: ModuleWriter.call('improvable', references.get(c.id)!) });
+    }
+    if (has.has('company')) {
+      changes.push({ kind: actor.player ? 'assert' : 'retract', call: ModuleWriter.call('company', actor.id) });
+    }
+    // The kinds of work the company's people have done, for those who do the same work to know them by.
+    const done = this.done(members);
+    if (has.has('craft') && actor.player) {
+      for (const kind of CreatureFacts.crafts) {
+        changes.push({ kind: done.has(kind) ? 'assert' : 'retract', call: ModuleWriter.call('craft', actor.id, `craft_${kind}`) });
+      }
+    }
+    changes.push(...this.earning(actor, members, scope));
+    const alive = members.some(c => c.state.hp > 0);
+    const able = members.some(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
+    for (const [name, active] of [['able', able], ['dead', !alive]] as const) {
+      changes.push({ kind: active ? 'assert' : 'retract', call: ModuleWriter.call(name, actor.id) });
+    }
+    changes.push({ kind: 'set', call: ModuleWriter.call('quantity', actor.id, 'gold'),
+      value: ModuleWriter.number(members.reduce((sum, c) => sum + c.state.gold, 0)) });
+    return changes;
+  }
+  // Its skills, and who of it brings each: what it carries and is, on the ground it stands on (at).
+  private static capabilities(actor: CampaignActor, members: Creature[], scope: Scope): Change[] {
     const changes: Change[] = [], { has, capabilities, references, at, world, catalog } = scope;
     if (has.has('capable')) {
       // What it carries, or what it has been granted for a while (see core.kyr's granted).
@@ -181,35 +216,17 @@ export class CreatureFacts {
           call: ModuleWriter.call('brings', references.get(c.id)!, capability.id) });
       }
     }
-    for (const c of has.has('improvable') ? members : []) {
-      const open = c.state.hp > 0 && (c.state.advances?.qualities ?? 0) > 0;
-      changes.push({ kind: open ? 'assert' : 'retract', call: ModuleWriter.call('improvable', references.get(c.id)!) });
-    }
-    if (has.has('company')) {
-      changes.push({ kind: actor.player ? 'assert' : 'retract', call: ModuleWriter.call('company', actor.id) });
-    }
-    // The kinds of work the company's people have done, for those who do the same work to know them by.
-    const done = new Set(members.map(c => c.backgroundId && Canon.backgrounds[c.backgroundId]?.kind).filter(Boolean));
-    if (has.has('craft') && actor.player) {
-      for (const kind of CreatureFacts.crafts) {
-        changes.push({ kind: done.has(kind) ? 'assert' : 'retract', call: ModuleWriter.call('craft', actor.id, `craft_${kind}`) });
-      }
-    }
-    // The surfaces the player's company has earned (Earned): asserted once earned, never retracted.
-    if (has.has('earned') && actor.player) {
-      const mapped = members.some(c => (c.state.inventory ?? []).some(i => Earned.maps.has(i.definition)));
-      const level = Math.max(0, ...members.map(c => c.base.level)), perks = members.flatMap(c => c.traits ?? []);
-      changes.push(...Earned.now(world, actor.id, { learning: done.has('learning'), mapped, level, perks })
-        .map(s => ({ kind: 'assert' as const, call: ModuleWriter.call('earned', actor.id, s) })));
-    }
-    const alive = members.some(c => c.state.hp > 0);
-    const able = members.some(c => c.state.hp > 0 && !c.state.conditions.some(s => Effects.skips(s.id)));
-    for (const [name, active] of [['able', able], ['dead', !alive]] as const) {
-      changes.push({ kind: active ? 'assert' : 'retract', call: ModuleWriter.call(name, actor.id) });
-    }
-    changes.push({ kind: 'set', call: ModuleWriter.call('quantity', actor.id, 'gold'),
-      value: ModuleWriter.number(members.reduce((sum, c) => sum + c.state.gold, 0)) });
     return changes;
+  }
+  private static done(members: Creature[]): Set<unknown> {
+    return new Set(members.map(c => c.backgroundId && Canon.backgrounds[c.backgroundId]?.kind).filter(Boolean)); }
+  // The surfaces the player's company has earned (Earned): asserted once earned, never retracted.
+  private static earning(actor: CampaignActor, members: Creature[], { has, world }: Scope): Change[] {
+    if (!has.has('earned') || !actor.player) { return []; }
+    const mapped = members.some(c => (c.state.inventory ?? []).some(i => Earned.maps.has(i.definition)));
+    const level = Math.max(0, ...members.map(c => c.base.level)), perks = members.flatMap(c => c.traits ?? []);
+    return Earned.now(world, actor.id, { learning: this.done(members).has('learning'), mapped, level, perks })
+      .map(s => ({ kind: 'assert' as const, call: ModuleWriter.call('earned', actor.id, s) }));
   }
   // Who of the player's company is a companion: everyone but the one who plays (the first); one who has left is not.
   private static companions(world: World, members: Creature[], scope: Scope): Change[] {
