@@ -396,4 +396,5 @@
     height: clamp(110px, calc(var(--frame-h) * .24), 210px); border-bottom: 1px solid rgba(42, 33, 25, .3);
     border-radius: 0; }
 }
-:root .fight.theme-parchment .ours .fighter .face { aspect-ratio: 1; }
+/* The company's own faces stay round on the parchment, as everywhere (OR-504): only a foe's likeness is a plate. */
+:root .fight.theme-parchment .ours .fighter .face { aspect-ratio: 1; border-radius: 50%; }
