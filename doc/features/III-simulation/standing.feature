@@ -17,3 +17,13 @@ Feature: Reputation and standing
     How: 0 of 1 pins met; open: a settlement's or a person's standing changes their greeting, their prices and what
       they ask
     When: M22-beta, feature map
+
+  @OR-3989 @P3 @direction
+  Scenario: Standing as a progression framework
+    Wanted: Distinct starting circumstances in one world: commoner, adventurer, aristocrat, king, vizier and perhaps
+      Dark Lord, each a different combination of capabilities, possessions, standing, office, authority, knowledge and
+      reach, standing gained or lost through actual world events (taken up as a priority on 29 Nov: brief-standing, the
+      standing builder)
+    Status: open (29 Nov)
+    Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md), §3 (kept whole; filed by the asks audit of 29 Nov)
+    When: a direction kept whole

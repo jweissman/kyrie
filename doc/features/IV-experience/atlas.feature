@@ -149,3 +149,12 @@ Feature: The Atlas: marks and their witnesses
     How: acceptance: specificity read structurally (what a question names shared with the facts its answer teaches,
       the names the company knows those by), cheap enough for every glance, and the stoplist gone
     When: M22-beta, Instruments
+
+  @OR-3988 @P3 @direction
+  Scenario: An opportunity profile for scenarios
+    Wanted: A theory of opportunity density: a lightweight, source-grounded opportunity profile for scenarios and their
+      major dramatic segments (what invites involvement, the meaningful alternatives, the risks and costs, what can be
+      discovered), since counting places, actions, people or encounters is no evidence of a compelling adventure
+    Status: open (29 Nov)
+    Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md), §2 (kept whole; filed by the asks audit of 29 Nov)
+    When: a direction kept whole

@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 514 pins (483 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 805 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 514 pins (483 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 817 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -517,7 +517,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 15 met · 14 wanted · 2 defects
+- **Adventures and their endings** · represented · 15 met · 15 wanted · 2 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -547,6 +547,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction WB-06 P3: The report's premise laboratories and its six-work portfolio (a city, a romance, a wilderness…
   - requirement OR-2161 P3: The kits' seeding adventures are not yet stagings of their kits: The Eel Bell and A Voice for…
   - requirement OR-2165 P3: The Dun Rì line is said in each adventure's rumour, not once by the succession arc: "Word from Dun…
+  - direction OR-3987 P3: Five contrasting short situations, each judged by its emotional effect in play: a childhood…
 - **Wonders and traps** · represented · 9 met · 0 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
@@ -622,9 +623,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Pleasures taken without becoming an undertaking or a sale** · no representative · 0 met · 0 wanted · 0 defects
 - **Art that keeps the memory of people, places and events** · no representative · 0 met · 0 wanted · 0 defects
 - **A tune, a practice or a rite that returns changed in meaning** · no representative · 0 met · 0 wanted · 0 defects
-- **Differences between peoples that teach and trade, not only colour** · no representative · 0 met · 0 wanted · 0 defects
-- **Ordinary life with worth of its own, apart from danger and loot** · no representative · 0 met · 1 wanted · 0 defects
+- **Differences between peoples that teach and trade, not only colour** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-3985 P3: A few elementary professions carried across several generations, and two differently equipped…
+- **Ordinary life with worth of its own, apart from danger and loot** · no representative · 0 met · 2 wanted · 0 defects
   - direction OR-3168 P3: Ordinary life under a shadow: people keeping trade, talk and daily routines going while trouble…
+  - direction OR-3986 P3: Ordinary acts done for real and some of them delightful: pet the dog, milk a cow, cook a meal, set…
 
 ## III. Simulation: the world going on of itself: its things, land and seasons, living things, bodies, what people know and why they act (the owner's simulation list, 28 November)
 
@@ -639,9 +642,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ does what the world as it stands makes of one act, and says so in its own words
   - requirement OR-355 P2: Choices that change what follows: the capability as its pins hold it (tells a choice's outcome in…
   - direction WM-06 P2: One metropolis many adventures add to: Dun Rìerdan only an identity; the King's Players builds its…
-- **Reputation and standing** · no representative · 0 met · 2 wanted · 0 defects
+- **Reputation and standing** · no representative · 0 met · 3 wanted · 0 defects
   - ○ a settlement's or a person's standing changes their greeting, their prices and what they ask
   - requirement OR-356 P2: Reputation and standing: the capability as its pins hold it (a settlement's or a person's standing…
+  - direction OR-3989 P3: Distinct starting circumstances in one world: commoner, adventurer, aristocrat, king, vizier and…
 - **Bonds kept and come back to** · represented · 1 met · 1 wanted · 0 defects
   - ✓ holds, and is answered in what is offered
   - direction WM-05 P2: Return told through people: what others did reaches the company by witnesses and news; news heard…
@@ -747,10 +751,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Asking, telling, persuading, bargaining, deceiving, threatening, inspiring, apologising and promising** · represented · 1 met · 0 wanted · 0 defects
 - **A word said with its proposition, listener, grounds, manner and the resistance it meets** · no representative · 0 met · 0 wanted · 0 defects
 - **Listeners who understand only what their tongues, wits and knowledge allow** · no representative · 0 met · 0 wanted · 0 defects
-- **Lies and concealment that keep what is said, believed and true apart** · no representative · 0 met · 0 wanted · 0 defects
+- **Lies and concealment that keep what is said, believed and true apart** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-3982 P3: A direct question answered truthfully, falsely, by silence or by refusal, each kept apart in what…
 - **Promises, threats and agreements that leave expectations and obligations** · no representative · 0 met · 0 wanted · 0 defects
 - **Topics that come from what is known, never from the world's facts** · no representative · 0 met · 0 wanted · 0 defects
-- **Gesture, signs, writing and ritual as ways to speak** · no representative · 0 met · 0 wanted · 0 defects
+- **Gesture, signs, writing and ritual as ways to speak** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-3983 P3: Two companions exchanging meaning in silence (signs, a look, a gesture) where speech would be…
 - **Words that change bonds, chances and what is going on** · no representative · 0 met · 0 wanted · 0 defects
 
 ### Skills, tools, craft and mechanisms
@@ -835,7 +841,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Suspicion leading to searches, investigations, accusations, bounties, arrests and trials** · no representative · 0 met · 0 wanted · 0 defects
 - **Justice with degrees of authority, evidence, duty and punishment** · no representative · 0 met · 0 wanted · 0 defects
 - **Officials, rivals, criminals and ordinary folk each with their own ends** · no representative · 0 met · 0 wanted · 0 defects
-- **Towns and bodies in alliance, rivalry, tribute and claims to land** · no representative · 0 met · 0 wanted · 0 defects
+- **Towns and bodies in alliance, rivalry, tribute and claims to land** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-3991 P3: Strategy: the same world and action system supports every standing; a substantial overstory (the…
 - **Raids, sieges, defence, occupation, parley and surrender between groups** · represented · 1 met · 0 wanted · 0 defects
 - **Changes of rule that change the lives of those under it** · no representative · 0 met · 0 wanted · 0 defects
 
@@ -857,7 +864,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Situations, occasions and stories
 
-- **Situations of participants, circumstances, interests, tensions and ways on** · no representative · 0 met · 0 wanted · 0 defects
+- **Situations of participants, circumstances, interests, tensions and ways on** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-3980 P3: A situation with a bounded area and its exits, and an engagement inside it that ends while the…
 - **Participants who pursue their aims whether the company acts or not** · no representative · 0 met · 0 wanted · 0 defects
 - **Occasions that bring people and circumstance into a meaningful meeting** · no representative · 0 met · 0 wanted · 0 defects
 - **Events that change the world and the situations in it** · no representative · 0 met · 0 wanted · 0 defects
@@ -866,7 +874,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Intervention by body, word, wealth, wit or magic** · represented · 1 met · 0 wanted · 0 defects
 - **Neglect, delay, retreat and failure as developments in their own right** · represented · 2 met · 0 wanted · 0 defects
 - **Different ends leaving different histories, bonds, conditions and chances** · no representative · 0 met · 0 wanted · 0 defects
-- **Stories that keep their participants, stakes, pressures and continuations analysable** · no representative · 0 met · 0 wanted · 0 defects
+- **Stories that keep their participants, stakes, pressures and continuations analysable** · no representative · 0 met · 1 wanted · 0 defects
+  - direction OR-3981 P3: A missing-child incident whose meaning turns as it is understood: the same facts read first as one…
 - **Authored words and events kept specific and tied to the rules** · no representative · 0 met · 0 wanted · 0 defects
 - **A story done becoming the stuff of later stories, callings, institutions or Deeds** · no representative · 0 met · 0 wanted · 0 defects
 
@@ -985,7 +994,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2841 P3: The terminal shows a step's cards four at a time with the rest under more…
   - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
   - requirement OR-3193 P2: The sky's drift between constellations measured in a browser for its frames (dropped frames, the…
-- **Openings** · represented · 18 met · 2 wanted · 2 defects
+- **Openings** · represented · 18 met · 3 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
   - ✓ is begun only when asked: the country keeps its own start
@@ -1013,12 +1022,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ tells the pans and the weir on coming down to them, and teaches what their lives begin knowing
   - requirement OPR-06 P2: Names of the opening from mixed tongues
   - direction ST-09 P2: Clear opening beats, and the starting scenarios made variable: an origin's opening elaborated beat…
+  - direction OR-3984 P3: A formative childhood episode: three errands, the third goes wrong; the start confined, then…
 - **A life begun inside threads already in motion: a debt, a feud, a claim, a thing with a past** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-3162 P3: Borrowed stakes from another life or era, beyond the origins' debts: stepping into an unsettled…
 
 ### The page
 
-- **The Atlas: marks and their witnesses** · represented · 5 met · 13 wanted · 6 defects
+- **The Atlas: marks and their witnesses** · represented · 5 met · 14 wanted · 6 defects
   - ✓ draws blue on a likeness exactly where its drawer has a blue question
   - ✓ where ${kind} lies on the green
   - ✓ is broken where an act is drawn for what it does not bring
@@ -1037,6 +1047,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2037 P3: The one declared perception reach has no percept in the world: a possible companion one place off,…
   - requirement OR-2038 P3: The near-diamond explanation drawn on the page: what each colour of the diamond signifies here and…
   - requirement OR-2039 P3: A question's specificity is read by a heuristic: GroundWords stems a question's words (less a…
+  - direction OR-3988 P3: A theory of opportunity density: a lightweight, source-grounded opportunity profile for scenarios…
 - **What an act would teach** · represented · 2 met · 2 wanted · 4 defects
   - ✓ is blue where the company would know something after it, and what it said is what is learned
   - ✓ is typed by what it teaches, and drawn so among the replies
@@ -1361,7 +1372,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Generation that makes material and causal relations, not only random words** · no representative · 0 met · 0 wanted · 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** · no representative · 0 met · 0 wanted · 0 defects
 - **People with motives and bonds that matter to what was generated** · no representative · 0 met · 0 wanted · 0 defects
-- **Generated stories that play authored patterns with local people, places and facts** · represented · 1 met · 0 wanted · 0 defects
+- **Generated stories that play authored patterns with local people, places and facts** · represented · 1 met · 1 wanted · 0 defects
+  - direction OR-3990 P3: One bounded authorability experiment: a genuinely new reusable item kind and its properties…
 - **Generated clues pointing to evidence that exists** · no representative · 0 met · 0 wanted · 0 defects
 - **Places that are who they were whatever order they are found in** · represented · 1 met · 0 wanted · 0 defects
 - **Lasting histories and beings generated lazily, the world not all in memory** · represented · 1 met · 0 wanted · 0 defects
@@ -1598,9 +1610,9 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Pleasures taken without becoming an undertaking or a sale (Art, music and everyday pleasures) · 0 wanted · 0 defects
 - Art that keeps the memory of people, places and events (Art, music and everyday pleasures) · 0 wanted · 0 defects
 - A tune, a practice or a rite that returns changed in meaning (Art, music and everyday pleasures) · 0 wanted · 0 defects
-- Differences between peoples that teach and trade, not only colour (Art, music and everyday pleasures) · 0 wanted · 0 defects
-- Ordinary life with worth of its own, apart from danger and loot (Art, music and everyday pleasures) · 1 wanted · 0 defects
-- Reputation and standing (Consequence) · 2 wanted · 0 defects
+- Differences between peoples that teach and trade, not only colour (Art, music and everyday pleasures) · 1 wanted · 0 defects
+- Ordinary life with worth of its own, apart from danger and loot (Art, music and everyday pleasures) · 2 wanted · 0 defects
+- Reputation and standing (Consequence) · 3 wanted · 0 defects
 - Things that keep their identity through movement, ownership, repair and change (Things and their properties) · 0 wanted · 0 defects
 - Things measured: mass, size, volume and condition, where they matter (Things and their properties) · 0 wanted · 0 defects
 - Things holding things, with limits of room, weight and reach (Things and their properties) · 0 wanted · 0 defects
@@ -1646,10 +1658,10 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Relationships that outlive the situations that made them (People's motives, memory and bonds) · 0 wanted · 0 defects
 - A word said with its proposition, listener, grounds, manner and the resistance it meets (Speech and social action) · 0 wanted · 0 defects
 - Listeners who understand only what their tongues, wits and knowledge allow (Speech and social action) · 0 wanted · 0 defects
-- Lies and concealment that keep what is said, believed and true apart (Speech and social action) · 0 wanted · 0 defects
+- Lies and concealment that keep what is said, believed and true apart (Speech and social action) · 1 wanted · 0 defects
 - Promises, threats and agreements that leave expectations and obligations (Speech and social action) · 0 wanted · 0 defects
 - Topics that come from what is known, never from the world's facts (Speech and social action) · 0 wanted · 0 defects
-- Gesture, signs, writing and ritual as ways to speak (Speech and social action) · 0 wanted · 0 defects
+- Gesture, signs, writing and ritual as ways to speak (Speech and social action) · 1 wanted · 0 defects
 - Words that change bonds, chances and what is going on (Speech and social action) · 0 wanted · 0 defects
 - Tools that change what can be done, how well and how fast (Skills, tools, craft and mechanisms) · 1 wanted · 0 defects
 - Making that turns declared inputs into outputs, their materials traced (Skills, tools, craft and mechanisms) · 0 wanted · 0 defects
@@ -1701,7 +1713,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Suspicion leading to searches, investigations, accusations, bounties, arrests and trials (Law, crime and politics) · 0 wanted · 0 defects
 - Justice with degrees of authority, evidence, duty and punishment (Law, crime and politics) · 0 wanted · 0 defects
 - Officials, rivals, criminals and ordinary folk each with their own ends (Law, crime and politics) · 0 wanted · 0 defects
-- Towns and bodies in alliance, rivalry, tribute and claims to land (Law, crime and politics) · 0 wanted · 0 defects
+- Towns and bodies in alliance, rivalry, tribute and claims to land (Law, crime and politics) · 1 wanted · 0 defects
 - Changes of rule that change the lives of those under it (Law, crime and politics) · 0 wanted · 0 defects
 - Magic learnt, inherited, granted, held in things or got by wonder (Religion, magic and transformation) · 0 wanted · 0 defects
 - Magic that changes things, bodies, minds, bonds and places (Religion, magic and transformation) · 0 wanted · 0 defects
@@ -1711,14 +1723,14 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Uncanny beings with aims, alliances, homes and history (Religion, magic and transformation) · 0 wanted · 0 defects
 - Great magic that changes trade, rule, lands and institutions (Religion, magic and transformation) · 0 wanted · 0 defects
 - Wonders explained and kept by the common machinery of the world (Religion, magic and transformation) · 0 wanted · 0 defects
-- Situations of participants, circumstances, interests, tensions and ways on (Situations, occasions and stories) · 0 wanted · 0 defects
+- Situations of participants, circumstances, interests, tensions and ways on (Situations, occasions and stories) · 1 wanted · 0 defects
 - Participants who pursue their aims whether the company acts or not (Situations, occasions and stories) · 0 wanted · 0 defects
 - Occasions that bring people and circumstance into a meaningful meeting (Situations, occasions and stories) · 0 wanted · 0 defects
 - Events that change the world and the situations in it (Situations, occasions and stories) · 0 wanted · 0 defects
 - Undertakings begun by the company, not scripted (Situations, occasions and stories) · 0 wanted · 0 defects
 - Situations with several causes, rival explanations and many ways to an end (Situations, occasions and stories) · 0 wanted · 0 defects
 - Different ends leaving different histories, bonds, conditions and chances (Situations, occasions and stories) · 0 wanted · 0 defects
-- Stories that keep their participants, stakes, pressures and continuations analysable (Situations, occasions and stories) · 0 wanted · 0 defects
+- Stories that keep their participants, stakes, pressures and continuations analysable (Situations, occasions and stories) · 1 wanted · 0 defects
 - Authored words and events kept specific and tied to the rules (Situations, occasions and stories) · 0 wanted · 0 defects
 - A story done becoming the stuff of later stories, callings, institutions or Deeds (Situations, occasions and stories) · 0 wanted · 0 defects
 - Free-form input (The page) · 2 wanted · 0 defects
@@ -1730,7 +1742,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (157)
+### Capabilities neither built nor asked for (151)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
@@ -1767,7 +1779,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Pleasures taken without becoming an undertaking or a sale (Art, music and everyday pleasures)
 - Art that keeps the memory of people, places and events (Art, music and everyday pleasures)
 - A tune, a practice or a rite that returns changed in meaning (Art, music and everyday pleasures)
-- Differences between peoples that teach and trade, not only colour (Art, music and everyday pleasures)
 - Things that keep their identity through movement, ownership, repair and change (Things and their properties)
 - Things measured: mass, size, volume and condition, where they matter (Things and their properties)
 - Things holding things, with limits of room, weight and reach (Things and their properties)
@@ -1810,10 +1821,8 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Relationships that outlive the situations that made them (People's motives, memory and bonds)
 - A word said with its proposition, listener, grounds, manner and the resistance it meets (Speech and social action)
 - Listeners who understand only what their tongues, wits and knowledge allow (Speech and social action)
-- Lies and concealment that keep what is said, believed and true apart (Speech and social action)
 - Promises, threats and agreements that leave expectations and obligations (Speech and social action)
 - Topics that come from what is known, never from the world's facts (Speech and social action)
-- Gesture, signs, writing and ritual as ways to speak (Speech and social action)
 - Words that change bonds, chances and what is going on (Speech and social action)
 - Making that turns declared inputs into outputs, their materials traced (Skills, tools, craft and mechanisms)
 - Workshops with equipment, room, hands and access (Skills, tools, craft and mechanisms)
@@ -1862,7 +1871,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Suspicion leading to searches, investigations, accusations, bounties, arrests and trials (Law, crime and politics)
 - Justice with degrees of authority, evidence, duty and punishment (Law, crime and politics)
 - Officials, rivals, criminals and ordinary folk each with their own ends (Law, crime and politics)
-- Towns and bodies in alliance, rivalry, tribute and claims to land (Law, crime and politics)
 - Changes of rule that change the lives of those under it (Law, crime and politics)
 - Magic learnt, inherited, granted, held in things or got by wonder (Religion, magic and transformation)
 - Magic that changes things, bodies, minds, bonds and places (Religion, magic and transformation)
@@ -1872,14 +1880,12 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Uncanny beings with aims, alliances, homes and history (Religion, magic and transformation)
 - Great magic that changes trade, rule, lands and institutions (Religion, magic and transformation)
 - Wonders explained and kept by the common machinery of the world (Religion, magic and transformation)
-- Situations of participants, circumstances, interests, tensions and ways on (Situations, occasions and stories)
 - Participants who pursue their aims whether the company acts or not (Situations, occasions and stories)
 - Occasions that bring people and circumstance into a meaningful meeting (Situations, occasions and stories)
 - Events that change the world and the situations in it (Situations, occasions and stories)
 - Undertakings begun by the company, not scripted (Situations, occasions and stories)
 - Situations with several causes, rival explanations and many ways to an end (Situations, occasions and stories)
 - Different ends leaving different histories, bonds, conditions and chances (Situations, occasions and stories)
-- Stories that keep their participants, stakes, pressures and continuations analysable (Situations, occasions and stories)
 - Authored words and events kept specific and tied to the rules (Situations, occasions and stories)
 - A story done becoming the stuff of later stories, callings, institutions or Deeds (Situations, occasions and stories)
 - Generation that makes material and causal relations, not only random words (Generation and coherent worlds)
@@ -1890,21 +1896,27 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (14)
+### Capabilities asked for that no scenario proves (20)
 
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
 - **Learning: colleges, libraries, scholars** (Institutions): 1 wanted, 0 defects
 - **Wonders declared, discovered and afforded** (Places to explore): 1 wanted, 0 defects
 - **Preparation, light, supplies, wounds and retreat in how exploring goes** (Exploration and adventure sites): 0 wanted, 2 defects
-- **Ordinary life with worth of its own, apart from danger and loot** (Art, music and everyday pleasures): 1 wanted, 0 defects
-- **Reputation and standing** (Consequence): 2 wanted, 0 defects
+- **Differences between peoples that teach and trade, not only colour** (Art, music and everyday pleasures): 1 wanted, 0 defects
+- **Ordinary life with worth of its own, apart from danger and loot** (Art, music and everyday pleasures): 2 wanted, 0 defects
+- **Reputation and standing** (Consequence): 3 wanted, 0 defects
 - **Things that decay, rust, dry, freeze, burn and break** (Things and their properties): 1 wanted, 0 defects
 - **Near things simulated closely, far things advanced in aggregate** (Land, weather and the turning year): 1 wanted, 0 defects
 - **Strangers, friends, enemies, authorities and dependants met differently** (People's motives, memory and bonds): 1 wanted, 0 defects
+- **Lies and concealment that keep what is said, believed and true apart** (Speech and social action): 1 wanted, 0 defects
+- **Gesture, signs, writing and ritual as ways to speak** (Speech and social action): 1 wanted, 0 defects
 - **Tools that change what can be done, how well and how fast** (Skills, tools, craft and mechanisms): 1 wanted, 0 defects
 - **Groups with identities, members, roles, means and purposes that outlast their people** (Households, companies and institutions): 1 wanted, 0 defects
 - **Status won or lost by birth, service, appointment, purchase, recognition or strife** (Law, crime and politics): 1 wanted, 0 defects
+- **Towns and bodies in alliance, rivalry, tribute and claims to land** (Law, crime and politics): 1 wanted, 0 defects
+- **Situations of participants, circumstances, interests, tensions and ways on** (Situations, occasions and stories): 1 wanted, 0 defects
+- **Stories that keep their participants, stakes, pressures and continuations analysable** (Situations, occasions and stories): 1 wanted, 0 defects
 - **Free-form input** (The page): 2 wanted, 0 defects
 
 ### Proofs that do not hold (2)

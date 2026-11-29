@@ -266,3 +266,12 @@ Feature: Adventures and their endings
       those 13 local lines naming the contest in their own words, and test/encyclopedia's claim rewritten to that (the
       crisis carried once by the arc and in each adventure's own person), said why
     When: M22-beta, World
+
+  @OR-3987 @P3 @direction
+  Scenario: Five contrasting short situations
+    Wanted: Five contrasting short situations, each judged by its emotional effect in play: a childhood errand, a
+      physical predicament, a social confrontation, an encounter with wonder, a return home
+    Status: open (29 Nov)
+    Sources: the owner, 20 Nov (doc/design/directions-2026-11-20.md), §15, a proving experiment of the seven programs
+      (kept whole, not commissioned; filed by the asks audit of 29 Nov)
+    When: a direction kept whole

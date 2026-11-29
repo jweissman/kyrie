@@ -118,3 +118,12 @@ Feature: Openings
     Spec: test/features/world/the-ravine.pin.test.ts
     In: the ravine, staged
     Test: draws its water, its purse and what the count runs to by the country, the same for the same staging
+
+  @OR-3984 @P3 @direction
+  Scenario: A formative childhood episode
+    Wanted: A formative childhood episode: three errands, the third goes wrong; the start confined, then emerging onto
+      the world, and in a meaningful scene within fifteen seconds
+    Status: open (29 Nov)
+    Sources: the owner, 20 Nov (doc/design/directions-2026-11-20.md), §2, a proving experiment of the seven programs
+      (kept whole, not commissioned; filed by the asks audit of 29 Nov)
+    When: a direction kept whole

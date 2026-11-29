@@ -15,3 +15,12 @@ Feature: Ordinary life with worth of its own, apart from danger and loot
       Active Pressure: "Ordinary life under a shadow"
     Note: crosses II goings-on
     When: M22-beta, feature map
+
+  @OR-3986 @P3 @direction
+  Scenario: Ordinary acts done for real
+    Wanted: Ordinary acts done for real and some of them delightful: pet the dog, milk a cow, cook a meal, set a bone,
+      comfort the dying, write a song, build a wall
+    Status: open (29 Nov)
+    Sources: the owner, 20 Nov (doc/design/directions-2026-11-20.md), §10, a proving experiment of the seven programs
+      (kept whole, not commissioned; filed by the asks audit of 29 Nov)
+    When: a direction kept whole
