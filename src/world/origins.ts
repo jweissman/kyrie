@@ -13,6 +13,8 @@ import { RegionRumours } from './region-rumours';
 import { RegionGeography } from './region-geography';
 import tables from '../../data/origins/tables.json';
 import arrivals from '../../data/origins/wanderer/arrivals.json';
+import incidents from '../../data/origins/wanderer/incident.kyrt' with { type: 'text' };
+import { KyrTemplates } from './kyr-template';
 import { OriginPrologue } from './origin-prologue';
 import { SettlementWriter } from './settlement-writer';
 import { RegionUndertown } from './region-undertown';
@@ -55,6 +57,7 @@ interface Loaded { manifest: OriginManifest; source: string }
 
 export class Origins {
   static readonly library = 'data/origins/library.json';
+  static readonly incidents = KyrTemplates.parse(incidents);
   static async load(base: BundleSource): Promise<Loaded[]> {
     const index = base.resolve(this.library);
     const list = JSON.parse(await base.read(index)) as { origins: string[] };
@@ -223,9 +226,7 @@ export class Origins {
     // Told at the inn of the old places round about, the aim is the nearest of them, where there may be what pays.
     // Been to the nearest and still short, the next the innkeeper told of: the gold had led back to the first, spent,
     // again and again (the gold walk, 12 November).
-    const owing = 'owed(loan) > 0 and not called(party) and (spoke(party) or not at(party, shop)) and quantity(party, '
-      + 'gold) < owed(loan) and not worthSelling(party) and knows(party, told)';
-    const drawn = DebtShapes.of(region, s, owing, this.chain(owing, near));
+    const drawn = DebtShapes.of(region, s, this.chain(near));
     return { values: { ...this.approach(region, s), merchant: s.merchant, after: after.said, out: drawn.lines,
       lost: (tables.lost as Record<string, string>)[s.trade] ?? 'a cartload of goods', ...drawn.values },
     start: { place: `${s.id}_shop` }, imports: { shop: [`region.${s.id}_shop`, 'place'],
@@ -247,28 +248,10 @@ export class Origins {
   // The debt's aims over the old places the innkeeper told of, each in turn: the nearest; been to and come back to the
   // shop still short, the next; been to and left still short, the last (M21's PL-27: at Marsh Howe, searched, the aim
   // still named it, nothing was gold, and Palusporta, told of with the others, was never led).
-  private static chain(owing: string, near: Partial<Record<'near' | 'further' | 'furthest', unknown>>): string {
+  private static chain(near: Partial<Record<'near' | 'further' | 'furthest', unknown>>): string {
     if (!near.near) { return ''; }
-    const owe = 'You owe {creditor} {owed(loan)} coin by market day';
-    const lines = ['  Place near "the old place" is site.',
-      `  Objective owing_out when ${owing}${near.further ? ' and not nearSpent(party)' : ''} toward near "${owe}. `
-      + '{keeper} told of {near}, nearest of the old places round about: what is in such places could pay it.".'];
-    if (near.further) {
-      lines.push('  Place further "the next old place" is site.', '  Relation nearSpent(group).',
-        '  Rule near_spent when been(party, near) and at(party, shop) and owed(loan) > 0 and not nearSpent(party) '
-        + '{ Assert nearSpent(party). }',
-        `  Objective owing_further when ${owing} and nearSpent(party)${near.furthest ? ' and not furtherSpent(party)' : ''}`
-        + ` toward further "${owe}, and {near} has not paid it. {keeper} told of {further} as well: what is in such `
-        + 'places could pay it.".');
-    }
-    if (near.furthest) {
-      lines.push('  Place furthest "the last old place" is site.', '  Relation furtherSpent(group).',
-        '  Rule further_spent when nearSpent(party) and been(party, further) and not within(party, further) '
-        + 'and owed(loan) > 0 and not furtherSpent(party) { Assert furtherSpent(party). }',
-        `  Objective owing_furthest when ${owing} and furtherSpent(party) toward furthest "${owe}, and neither {near} `
-        + 'nor {further} has paid it. {keeper} told of {furthest} too: what is in such places could pay it.".');
-    }
-    return `${lines.join('\n')}\n`;
+    const told = near.furthest ? 'thrice' : near.further ? 'twice' : 'alone';
+    return DebtShapes.written('salvage', { [told]: '1' });
   }
   // What a debt paid leaves (the play-structure investigation's PT-01: a resolution had ended in "Nothing more is
   // asked of you"): the merchant, square, says where there is work for someone with nothing to lose, the makers' work
@@ -332,9 +315,8 @@ export class Origins {
     const met = arrivals.arrivals.map(a => ({ a, p: placements.find(p => p.scenario === a.scenario && p.rid === 'region'
       && p.bindings.town === s.id) })).find(x => x.p);
     if (!met) { return this.unhired(region, s, { values, start, imports: { approach } }); }
-    const text = JSON.stringify(this.fill(met.a.text, { home: s.name }));
-    return { values: { ...values, incident: `  Entity trouble: fact "What is the matter here". Initially Assert knows(party, trouble).\n`
-      + `  Observe incident at approach as feature when watch(clock) < 1 ${text}.` },
+    const said = JSON.stringify(this.fill(met.a.text, { home: s.name }));
+    return { values: { ...values, incident: this.incident('arrival', { said }) },
       start, imports: { approach, trouble: [this.fact(met.a.fact, met.p!), 'fact'] } };
   }
   // Come over the hills to no trouble in particular, the first aim is the inn, where work is heard of (the owner, 7
@@ -348,12 +330,11 @@ export class Origins {
     const told = RegionUndertown.noticed(region, s), keeper = this.said(s.innkeeper);
     return { ...bound, imports: { ...bound.imports, inn: this.inn(s),
       ...told ? { notice: [`region.${s.id}_u_notice`, 'fact'] as [string, string] } : {} }, values: { ...bound.values,
-      incident: '  Objective work when not been(party, inn) toward inn "Go to {inn} and ask after work: there is work in '
-        + '{home} for someone who will do what others will not.".'
-        + (told ? '\n  Entity notice: fact "What the notice on the well-post says".'
-          + `\n  Rule work_told when at(party, inn) and not knows(party, notice) says "‘Work?’ says ${keeper}. ‘The notice on`
-          + ' the well-post has jobs on it, every one of them still wanting a body. Ask after any of them in '
-          + 'here or round the town.’" teaches notice { }' : '') } };
+      incident: this.incident('unhired', { host: keeper, ...told ? { told: '1' } : {} }) } };
+  }
+  // What one come over the hills meets on the way in: the author's Kyr (data/origins/wanderer/incident.kyrt; OR-2560).
+  private static incident(group: string, values: Record<string, string>): string {
+    return KyrTemplates.written(this.incidents, group, values).replace(/\n$/, '');
   }
   // A life drawn to one of the makers' lesser works by something of its own there (a dead man's map, a sister who did
   // not come out of it): the nth nearest the first town, or the nearest, begun on the way into that town,

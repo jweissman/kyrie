@@ -1,0 +1,14 @@
+# incident: what one come over the hills meets on the way in, in the wanderer's module (data/origins/wanderer/origin.kyr's {incident})
+// src/world/origins.ts chooses: the first of the town's troubles that has an arrival (arrivals.json), seen on the way
+// in; having seen it, they know what the trouble is ({!said}, the arrival's words as a Kyr string).
+--- arrival
+  Entity trouble: fact "What is the matter here". Initially Assert knows(party, trouble).
+  Observe incident at approach as feature when watch(clock) < 1 {!said}.
+// Come over the hills to no trouble in particular, the first aim is the inn, where work is heard of; at the inn the
+// work is told, if the town has a notice: its keeper ({!host}) sends the company to it, and the company knows what is
+// on it.
+--- unhired
+  Objective work when not been(party, inn) toward inn "Go to {inn} and ask after work: there is work in {home} for one who will do what others will not.".
+--- unhired notice if told
+  Entity notice: fact "What the notice on the well-post says".
+  Rule work_told when at(party, inn) and not knows(party, notice) says "‘Work?’ says {!host}. ‘The notice on the well-post has jobs on it, every one of them still wanting a body. Ask after any of them in here or round the town.’" teaches notice { }
