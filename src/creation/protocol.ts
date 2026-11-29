@@ -172,6 +172,8 @@ export interface Frame {
   // The weather and the light of the moment, from the world's state (Atmospheres.of): the hint a client draws and
   // sounds them by, the same for every client.
   atmosphere?: Atmosphere;
+  // In an author's mode alone (Studio, OR-3820): where each row's and each told line's words were written.
+  provenance?: import('../frame/provenance').FrameProvenance;
 }
 
 export type Request =
