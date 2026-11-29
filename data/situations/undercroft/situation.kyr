@@ -115,8 +115,7 @@ Module undercroft "Shut in under the shrine" {
   // ── The fellow: in the dark with you, and out with you ──────────────────────────────────────────────────────────
   // Heard in the dark, seen by the light: whoever is shut in with you is not drawn until the light shows them.
   Initially Assert willing(fellow, party).
-  Relation fellowSeen(group).
-  Rule fellow_lit when not benighted(party) and not fellowSeen(party) { Assert fellowSeen(party). Assert at(fellow, cellar). }
+  Rule fellow_lit when not benighted(party) once { Assert at(fellow, cellar). }
   Observe companion_seen near fellow of fellow when not benighted(party) and not travelsWith(fellow, party) "{fellow} is pressed against the wall at the foot of the steps, white in the lamplight.".
 
   // ── The barrow: the old way, a fight that pays, and the gear's mark ──────────────────────────────────────────────────
