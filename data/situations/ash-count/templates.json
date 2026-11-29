@@ -23,7 +23,7 @@
     "face_them": "=defined('face_them') ? #face_them : 'Stand against {force}'",
     "faced": "=defined('faced') ? #faced : '{force} close on you across {road}.'",
     "offer_coin": "=defined('offer_coin') ? #offer_coin : 'Offer the green coin as an older count'",
-    "coin_taken": "=defined('coin_taken') ? #coin_taken : 'The coin bears an older mark than the board. The collectors take it, and go back up the road to have it counted.'",
+    "coin_taken": "=defined('coin_taken') ? #coin_taken : 'The coin bears an older mark than the board. The collectors take it, and go back the way they came to have it counted.'",
     "show_oath": "=defined('show_oath') ? #show_oath : 'Show the company’s place on the Ash board'",
     "oath_seen": "=defined('oath_seen') ? #oath_seen : 'The company’s place is on the board already. The collectors stand aside.'",
     "show_tally": "=defined('show_tally') ? #show_tally : 'Hold up the Ash’s grey tally-board'",

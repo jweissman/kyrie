@@ -32,8 +32,12 @@ export class SpeechProse {
   // Preference, not a hedge: "I'd rather", "would rather".
   private static readonly preferring = /(?:['’]d|would|had) rather$/i;
   // The words said in a line: what is between its marks, or, unmarked, the whole of it; as sentences.
+  // A template's placeholders ({road}) and bare identifiers (road_clear) are not words anyone says: each is read as a
+  // name (Ka), which no rule counts, where read as itself it had counted a kit's role names as overused (the Ash's
+  // Count kit, 29 November).
   static said(text: string): string[] {
-    const line = Typography.curl(text), quoted = SpeechTurns.spans(line).filter(s => s.quoted);
+    const line = Typography.curl(text).replace(/\{[^{}]*\}|\b\w+_\w+\b/g, 'Ka');
+    const quoted = SpeechTurns.spans(line).filter(s => s.quoted);
     const words = quoted.length ? quoted.map(s => line.slice(s.from + 1, s.to).trim()) : [line];
     return words.flatMap(w => Sentences.split(w)).map(s => s.replace(/[,;:—–\s]+$/, '').trim()).filter(Boolean);
   }
