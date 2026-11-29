@@ -41,7 +41,7 @@ export class PlaceStage {
         </header>
         <section className="scene" aria-label="The place">
           <div className="measure">{frame.leaf.glance ? <GlanceStage.View app={app} draw={draw} />
-            : <div className="telling"><Told.Place app={app} headed={false} here={<PlaceStage.Here app={app} draw={draw} />} /></div>}
+            : <div className="telling"><Told.Place app={app} here={<PlaceStage.Here app={app} draw={draw} />} /></div>}
           </div>
         </section>
       </article>

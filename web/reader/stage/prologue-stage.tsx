@@ -152,16 +152,13 @@ export class PrologueStage {
     } else { PrologueStage.done(app); }
   }
   // Straight on into play, whatever page it is at (Esc): the engine's focus:place, which tells the place without what
-  // came of the answer on the road (told on the opening's last page); the page keeps only what it has said of it.
+  // came of the answer on the road (told on the opening's last page).
   static done(app: ReaderApp) {
     PrologueStage.waited = false;
-    const frame = app.state.frame, asked = PrologueStage.asked(app), page = asked?.page;
+    const asked = PrologueStage.asked(app);
     if (!asked || app.state.pending) { return; }
-    // Whether the first goal was said: its last page reached with one on it (Esc had gone straight on past it, and
-    // a1's opening had none, and the place under it said none either: BL-04).
-    const said = (page?.kind === 'after' || (page?.kind === 'beat' && page.last))
-      && !!(frame?.screen.objectives[0] ?? asked.told.aim);
-    app.setState({ opened: asked.told.beats, goalSaid: said });
+    // What it told, and whether its last page said the first goal, the session keeps as it goes on (Focus.opened), the
+    // first place telling neither again (SceneTold, OR-2413).
     app.act(`${Focusing.prefix}place`, asked.told.on.label);
   }
   // The opening's keys: on, a digit for an answer, Esc straight on; nothing reaches the place's choices under it.

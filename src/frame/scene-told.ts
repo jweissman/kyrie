@@ -1,0 +1,179 @@
+import type { Exchange, ExchangeLine, Leaf } from '../presentation/narrator';
+import type { SceneSubject } from '../ui/scene';
+import type { Screen } from '../ui/screen-types';
+import type { Focus } from '../session/focus';
+import { Illumination } from '../ui/illumination';
+import { Typography } from '../presentation/typography';
+import { ToldLines } from '../presentation/told-lines';
+
+// What the scene tells, in the order it is told, composed once by the engine for every client (OR-2413: the painted
+// page had ordered it, recalled the place, added the dark's note and left out who is drawn beside it for itself, and
+// the Spectrum had composed a simpler third). Each part is words to be drawn as they are; a client chooses only how
+// (a paragraph, a block, a line), and how much of a long telling its room holds.
+// recap: where the company left off, taken up again; journey: the way here as it went (no glance); came: how the
+// company came, in a line (the glance), the words of the control opening its legs; dark: the dark's note, where a
+// light is had and the company has none to hand; happened: what came of what was done (its exchange, and the lines a
+// plain client says of it at the budget's room: ToldLines), said where it was done where the company stands, unsaid
+// what of it the glance leaves to the place; life: a sign of life now (a danger whole, else its first sentence);
+// setting: the place at rest (the glance's lines, who and what is about, what is held for a deliberate look); place
+// and presence: the place and who is about it where there is no glance, recalled by its first sentence while something
+// is done in it; goal: the first goal, unless the opening said it; changed: what has changed since the company was
+// last here; next: the one thing that pulls next (the glance's own).
+// rest: drawn only with no lens open (a lens's acts want the room); look: drawn only while the place is looked about
+// (the Look lens), something having been done where the company stands; travel: the journey just made, leg by leg,
+// is the frame's (Frame.travel), drawn as it went.
+export type ToldPart =
+  | { kind: 'recap'; aim?: string; last?: { said: string; told: string; at: string } }
+  | { kind: 'journey'; lines: string[]; travel?: true }
+  | { kind: 'came'; text: string; legs?: string }
+  | { kind: 'dark'; text: string }
+  | { kind: 'happened'; exchange: Exchange; lines: ExchangeLine[]; said?: true; unsaid?: string[]; struck?: true }
+  | { kind: 'life'; text: string; id?: string; subject?: string; danger?: true; reckoned?: true; rest?: true }
+  | { kind: 'setting'; lines: string[]; presence: string[]; held: string[]; look?: true }
+  | { kind: 'place'; lines: string[]; recall?: true }
+  | { kind: 'presence'; lines: string[]; quiet?: true }
+  | { kind: 'goal'; text: string; rest?: true }
+  | { kind: 'changed'; lines: string[] }
+  | { kind: 'next' };
+// What it is told of: the frame's screen and leaf, and the place's subjects as the resting scene holds them.
+export interface ToldOf { screen: Screen; leaf: Leaf; subjects: readonly SceneSubject[]; bound?: unknown;
+  travel?: unknown }
+export class SceneTold {
+  // In the dark with nothing to see by, said with what a light costs and where it is had: a dark room had not said
+  // that a light is cheap, nor where it is sold (the authors' AB-05).
+  static readonly unlit = 'It is dark here. You have no light to see by. A torch or a candle is a coin at a chandler’s or a general store.';
+  // The dark is the engine's to say (its own line, or what is heard and felt in it): the page's own "It is dark here."
+  // had stood in italic over the undercroft's one sentence heard (OR-2310). Said only where a light is had, to a
+  // company the engine says has none to hand (its need, "No light"), and none it can make.
+  static dark(screen: Pick<Screen, 'items' | 'party'>, need: readonly string[] | undefined): string | undefined {
+    return need?.includes('No light') && !Illumination.kindles(screen) ? this.unlit : undefined;
+  }
+  // Something that could be fought, among the place's subjects.
+  static danger(this: void, s: SceneSubject): boolean {
+    return s.kind !== 'companion' && s.state !== 'dead' && (s.kind === 'creature' || !!s.danger);
+  }
+  // A paragraph's first sentence: the place, recalled while something is done in it.
+  static first(text: string): string {
+    return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;
+  }
+  static of(at: ToldOf, focus?: Focus): ToldPart[] {
+    return at.leaf.glance ? this.glanced(at, focus) : this.placed(at);
+  }
+  // What someone here is doing is told with them, not again in the telling (an origin's greeting was told twice); so
+  // is what a danger is doing, in its own block (its first line).
+  private static beside(subjects: readonly SceneSubject[]): string[] {
+    return subjects.flatMap(x => SceneTold.danger(x) ? x.says?.slice(0, 1) ?? []
+      : x.kind === 'person' ? x.says ?? [] : []).map(t => Typography.curl(t));
+  }
+  // What came of what was done, where anything did.
+  private static exchange(leaf: Leaf): Exchange | undefined {
+    const ex = leaf.exchange;
+    return ex && (ex.lines.length || ex.notes.length) ? ex : undefined;
+  }
+  private static happened(exchange: Exchange, { said, unsaid, struck }: { said?: boolean; unsaid?: string[];
+    struck?: boolean } = {}): ToldPart {
+    // A fight held on its own page is not told over the place again, blow by blow (its log and the Story's).
+    const lines = ToldLines.said(exchange.lines, false).filter(l => l.kind !== 'fight' || !exchange.held);
+    return { kind: 'happened', exchange, lines, ...said ? { said: true } : {}, ...unsaid ? { unsaid } : {},
+      ...struck ? { struck: true } : {} };
+  }
+  // At rest in a place, as the glance has it (the owner, 4 and 5 November: a settled contract): how the company came,
+  // the dark's note, a danger before the place, the place whole unless something was done where the company stands,
+  // a sign of life, the first goal, what has changed, and what came of what was done under it; hurt on the way in, what
+  // happened before all of it (Exchange.struck; Narration.placeFirst).
+  private static glanced(at: ToldOf, focus?: Focus): ToldPart[] {
+    const { leaf, screen } = at, g = leaf.glance!, told = this.exchange(leaf), stayed = !!leaf.glanced?.stayed;
+    const struck = !!leaf.moved && !!told?.struck, dark = screen.dark ? this.dark(screen, g.need) : undefined;
+    const life = this.life(at), opened = focus?.kind === 'place' ? focus.opened : undefined;
+    const before = !!g.life?.danger;
+    return [
+      ...struck && told ? [this.happened(told, { struck })] : [],
+      ...g.came ? [{ kind: 'came' as const, text: g.came, ...g.legs ? { legs: g.legs } : {} }] : [],
+      ...dark ? [{ kind: 'dark' as const, text: dark }] : [],
+      // A danger before the place's telling: under it, its words had been below the fold (round 4, E 61).
+      ...life && before ? [life] : [],
+      { ...this.setting(at, opened?.beats ?? []), ...stayed ? { look: true as const } : {} },
+      ...life && !before && !stayed ? [{ ...life, rest: true as const }] : [],
+      // Said here unless the opening said it: an opening with no aim of its own on its last page (a1's) had left the
+      // first goal on no screen at all, only in the book (the second blind playtest, BL-04).
+      ...g.goal && !opened?.goal && !stayed ? [{ kind: 'goal' as const, text: g.goal, rest: true as const }] : [],
+      ...g.changed.length ? [{ kind: 'changed' as const, lines: g.changed }] : [],
+      ...told && !struck ? [this.happened(told, { said: !leaf.moved, ...leaf.moved && leaf.glanced
+        ? { unsaid: leaf.glanced.unsaid ?? [] } : {} })] : [],
+      ...g.next ? [{ kind: 'next' as const }] : [],
+    ];
+  }
+  // A sign of life now, unless the place has told it already (the Stormy Horn's hiring line, told with the place and
+  // again here): a danger whole, with whether how a fight would go is said on the attack led with; else its first
+  // sentence, the one the scene's budget counts (SceneBudget: three in all).
+  private static life({ leaf, subjects }: ToldOf): Extract<ToldPart, { kind: 'life' }> | undefined {
+    const g = leaf.glance!, life = g.life;
+    if (!life) { return undefined; }
+    const told = leaf.situation.map(t => Typography.curl(t));
+    if (!life.danger && told.includes(Typography.curl(life.text))) { return undefined; }
+    const subject = life.subject ? subjects.find(x => x.id === life.subject) : undefined;
+    const ids = { ...life.id ? { id: life.id } : {}, ...life.subject ? { subject: life.subject } : {} };
+    if (life.danger && subject) {
+      const reckoned = g.acts.some(a => a.marks.some(m => m.kind === 'fight'));
+      return { kind: 'life', text: life.text, ...ids, danger: true, ...reckoned ? { reckoned: true } : {} };
+    }
+    return { kind: 'life', text: this.first(life.text), ...ids };
+  }
+  // The place as it is, whole, wherever the company is at rest in it (the owner, 5 November, late: never folded away),
+  // within the scene's budget as the narrator tells it (Leaf.glanced): what is said of it, less what someone here is
+  // doing (told with them) and what the opening's pages have just told (Mission 20's amendment 1); who and what is
+  // about, less what is going on here (told whole in its own block); and what is held for a deliberate look.
+  private static setting(at: ToldOf, beats: readonly string[]): Extract<ToldPart, { kind: 'setting' }> {
+    const { leaf } = at, glanced = leaf.glanced ?? { situation: leaf.situation, presence: leaf.presence, held: [] };
+    const beside = new Set(this.beside(at.subjects));
+    const lines = glanced.situation.filter(p => !beside.has(Typography.curl(p)) && !this.opened(beats, p));
+    const life = leaf.glance?.life?.text, about = life && Typography.curl(life);
+    const presence = this.presence(at, glanced.presence
+      .filter(l => !about || !about.includes(this.first(Typography.curl(l)))));
+    return { kind: 'setting', lines, presence, held: glanced.held };
+  }
+  // Whether a line is one the opening's pages told, by its first sentence.
+  private static opened(beats: readonly string[], line: string): boolean {
+    const first = /^.*?[.!?’](?=\s|$)/.exec(Typography.curl(line))?.[0] ?? Typography.curl(line);
+    return beats.some(b => Typography.curl(b).includes(first));
+  }
+  // Who is about, as the narrator says it, less what is said beside them (a danger's first line, someone's doings),
+  // and less the roll of who is here, which their likenesses show (AR-05).
+  private static presence({ leaf, subjects }: ToldOf, lines: readonly string[]): string[] {
+    const beside = this.beside(subjects), roll = leaf.roll && Typography.curl(leaf.roll);
+    return lines.filter(l => Typography.curl(l) !== roll).map(l => beside.reduce((rest, said) => rest.replace(said, ''),
+      Typography.curl(l)).replace(/\s{2,}/g, ' ').trim()).filter(Boolean);
+  }
+  // With no glance: where the company left off, the dark's note, the way here, the place (recalled by its first
+  // sentence while something is done in it, what came of it first), who is about, and what has changed (M17-05: who
+  // and what is here after the place's first paragraph). What the place says already is not told again as what came
+  // of coming here (the hiring line at the Stormy Horn, told twice: the builder's browser walk, 8 November).
+  private static placed(at: ToldOf): ToldPart[] {
+    const { leaf, screen } = at, exchange = leaf.exchange;
+    const placed = new Set(leaf.situation.map(t => Typography.curl(t)));
+    const kept = exchange && { ...exchange, lines: exchange.lines.filter(l => !placed.has(Typography.curl(l.text))) };
+    const told = kept && (kept.lines.length || kept.notes.length) ? kept : undefined;
+    const stayed = !leaf.moved && !!told, struck = !stayed && !!told?.struck;
+    const beside = new Set(this.beside(at.subjects));
+    const situation = leaf.situation.filter(p => !beside.has(Typography.curl(p)));
+    // Taken up again, the aim is recalled only where the foot does not say it (on the road).
+    const recap = leaf.recap && { ...leaf.recap, aim: at.bound ? leaf.recap.aim : undefined };
+    const dark = screen.dark ? this.dark(screen, leaf.glance?.need) : undefined;
+    const presence = this.presence(at, leaf.presence);
+    return [
+      ...recap && (recap.aim || recap.last) ? [{ kind: 'recap' as const, ...recap.aim ? { aim: recap.aim } : {},
+        ...recap.last ? { last: recap.last } : {} }] : [],
+      ...dark ? [{ kind: 'dark' as const, text: dark }] : [],
+      ...at.travel || leaf.moved && leaf.journey?.length ? [{ kind: 'journey' as const,
+        lines: leaf.moved ? leaf.journey ?? [] : [], ...at.travel ? { travel: true as const } : {} }] : [],
+      ...told && (stayed || struck) ? [this.happened(told, { said: stayed, struck })] : [],
+      // Always, its lines or none: what is at hand is drawn under its first paragraph, or alone.
+      { kind: 'place' as const, lines: stayed && situation.length ? [this.first(situation[0]!)] : situation,
+        ...stayed && situation.length ? { recall: true as const } : {} },
+      ...presence.length ? [{ kind: 'presence' as const, lines: presence, ...stayed ? { quiet: true as const } : {} }]
+        : [],
+      ...leaf.changed.length ? [{ kind: 'changed' as const, lines: leaf.changed }] : [],
+      ...told && !stayed && !struck ? [this.happened(told)] : [],
+    ];
+  }
+}

@@ -37,6 +37,7 @@ import { FourWords, type FourAt } from '../../../src/frame/four-words';
 import type { Depth } from '../../../src/frame/row-depth';
 import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
+import type { ToldPart } from '../../../src/frame/scene-told';
 
 // A place at a glance (OWN-18, OWN-19), as the engine decides it (see Glance), under the place's head: what is told in
 // one column, and what can be done held in view beside it (under it on a screen held upright), never a scroll away.
@@ -48,11 +49,7 @@ import { SecondLook } from './second-look';
 export class GlanceStage {
   // apart: the ways are drawn by the stage, in a bar of their own across it (see WorldStage), not in this column.
   static View({ app, draw, apart }: { app: ReaderApp; draw: Draw; apart?: boolean }) {
-    const s = app.state, frame = s.frame!, leaf = frame.leaf, g = leaf.glance!, screen = frame.screen;
-    const exchange = leaf.exchange, told = exchange && (exchange.lines.length || exchange.notes.length) ? exchange : undefined;
-    // Hurt on the way in (a trap's blade: Exchange.struck), what happened comes before the place (see Told.Place).
-    const stayed = !leaf.moved && !!told, struck = !stayed && !!told?.struck;
-    const ready = Moments.ready(screen);
+    const frame = app.state.frame!, g = frame.leaf.glance!, screen = frame.screen;
     // Someone here with something for the company is led with as well as by their likeness (the owner, 12 November,
     // superseding 4 November's "talked to by their own plate"), and the lead says what it is for.
     // Opening the map is the rail's MAP, not a lead beside what is here (the owner, 4 November evening).
@@ -70,25 +67,8 @@ export class GlanceStage {
     return (
       <div className={`glance arrival-${g.arrival}${GlanceStage.sparse(app, acts, g) ? ' sparse' : ''}`} data-region="glance"
         data-arrival={g.arrival}>
-        {apart ? <GlanceStage.Rest app={app} glance={g} /> : <div className="told-col" data-region="told" {...PageFrame.slot('narrative')}>
-          {s.pending ? <Told.Working pending={{ ...s.pending, stage: s.stage }} />
-            : (stayed || struck) && <Told.Happened exchange={told!} said={stayed} ready={ready} app={app} />}
-          {g.came && <GlanceStage.Came app={app} came={g.came} {...g.legs ? { legs: g.legs } : {}} />}
-          {screen.dark && Told.dark(screen, g.need) && <p className="dark-note">{Told.dark(screen, g.need)}</p>}
-          {g.sight && <p className="sight" data-id={g.sight.id}><Told.Said text={g.sight.text} /></p>}
-          <GlanceStage.Life app={app} glance={g} />
-          {g.changed.length > 0 && <div className="changed">
-            <p className="label">Since you were last here</p>
-            {g.changed.map((l, i) => <p key={i}>{Typography.curl(l)}</p>)}
-          </div>}
-          {/* What came of coming here (the grey dog comes over to push her nose into your hand). */}
-          {!s.pending && told && !stayed && !struck && <Told.Happened exchange={told} ready={ready} app={app} />}
-          {/* What the act opened that the glance does not lead with (asking Alfric along, once he has said he will
-              go), said in a line under what came of it: the button stays where it is drawn (REV-05). */}
-          {/* Not on a place at rest, which names no act (the owner, 5 November): what it opened is in the explorer. */}
-          {!apart && !s.pending && told && g.after?.next && !g.after.next.choice && <p className="opened-now" data-id="next">
-            <span className="label">Now open</span>{` ${Typography.curl(g.after.next.label)}`}</p>}
-        </div>}
+        {/* What is told, as the engine composes it (Question.told: SceneTold, OR-2413), whichever way it is set. */}
+        <GlanceStage.Rest app={app} glance={g} />
         {/* What can be done here, held in view beside what is told (the owner, 4 November: never a scroll away). */}
         <div className="do-col" data-region="do">
           <div className="do-list">
@@ -151,41 +131,42 @@ export class GlanceStage {
       if (was.current) { el.style.height = `${was.current}px`; el.style.overflow = 'hidden'; }
     });
   }
+  // What came of what was just done is told here, a lens on or not: it had been the explorer's pane's to tell (kept),
+  // and with the lenses in the scene it was told nowhere (the grave spec's statue broken, and nothing said). Each
+  // part as the engine tells it, in its order (SceneTold): a lens on (Go, Look, Wait) has the room, so what is drawn
+  // at rest alone is not drawn under it, nor the place but by its first paragraph (Mission 21's scenes: the time lens
+  // had sat under five paragraphs at an iPad's height); something done here, the place is drawn only looked about.
   static Rest({ app, glance: g }: { app: ReaderApp; glance: Glance }) {
-    const s = app.state, leaf = s.frame!.leaf, exchange = leaf.exchange, screen = s.frame!.screen;
-    // What came of what was just done is told here, a lens on or not: it had been the explorer's pane's to tell (kept),
-    // and with the lenses in the scene it was told nowhere (the grave spec's statue broken, and nothing said).
-    const told = exchange && (exchange.lines.length || exchange.notes.length) ? exchange : undefined;
-    const struck = !!leaf.moved && !!told?.struck;
+    const s = app.state, screen = s.frame!.screen, ready = Moments.ready(screen);
     const col = useRef<HTMLDivElement>(null);
     Scrolled.useCue(col, s.frame);
     Scrolled.useEnd(col, s.frame);
     GlanceStage.useHeld(col, !!s.pending);
+    const shown = Told.parts(app).filter(p => !(s.exploring && 'rest' in p && p.rest)
+      && !(p.kind === 'setting' && p.look && s.exploring !== 'look'));
     return <div className="told-col" data-region="told" ref={col} {...PageFrame.slot('narrative')}>
       {s.pending && !s.exploring && <Told.Working pending={{ ...s.pending, stage: s.stage }} />}
-      {struck && told && <Told.Happened exchange={told} ready={Moments.ready(screen)} app={app} />}
-      {g.came && <GlanceStage.Came app={app} came={g.came} {...g.legs ? { legs: g.legs } : {}} />}
-      {screen.dark && Told.dark(screen, g.need) && <p className="dark-note">{Told.dark(screen, g.need)}</p>}
-      {/* A danger before the place's telling: under it, its words had been below the fold (round 4, E 61). */}
-      {g.life?.danger && <GlanceStage.Life app={app} glance={g} />}
-      {/* A lens on (Go, Look, Wait) has the room: the place by its first paragraph, nothing more of it until the lens
-          is put away (Mission 21's scenes: the time lens had sat under five paragraphs at an iPad's height). */}
-      {/* After something done here, the place is held below what came of it, not above (OR-69). */}
-      {(!leaf.glanced?.stayed || s.exploring === 'look') && <Told.Setting app={app} brief={!!s.exploring} />}
-      {!g.life?.danger && !s.exploring && !leaf.glanced?.stayed && <GlanceStage.Life app={app} glance={g} />}
-      {/* Said here unless the opening said it: an opening with no aim of its own on its last page (a1's) had left the
-          first goal on no screen at all, only in the book (the second blind playtest, BL-04). */}
-      {g.goal && (!s.opened || !s.goalSaid) && !s.exploring && !leaf.glanced?.stayed && <p className="first-goal" data-id="goal">
-        <span className="label">Your first goal</span>
-        {Typography.curl(Words.upper(g.goal))}</p>}
-      {g.changed.length > 0 && <div className="changed">
-        <p className="label">Since you were last here</p>
-        {g.changed.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}
-      </div>}
-      {!s.pending && told && !struck && <Told.Happened exchange={told} said={!leaf.moved} ready={Moments.ready(screen)}
-        app={app} {...leaf.moved && leaf.glanced ? { unsaid: leaf.glanced.unsaid ?? [] } : {}} />}
-      {!s.pending && g.next && <NextPull.View app={app} next={g.next} />}
+      {shown.map((p, i) => <GlanceStage.Part key={i} app={app} part={p} glance={g} ready={ready} />)}
     </div>;
+  }
+  // One part of what is told at rest, drawn as it is.
+  static Part({ app, part: p, glance: g, ready }: { app: ReaderApp; part: ToldPart; glance: Glance; ready?: string }) {
+    const s = app.state;
+    switch (p.kind) {
+      case 'happened': return s.pending && !p.struck ? null : <Told.Happened exchange={p.exchange} ready={ready} app={app}
+        {...p.said ? { said: true } : {}} {...p.unsaid ? { unsaid: p.unsaid } : {}} />;
+      case 'came': return <GlanceStage.Came app={app} came={p.text} {...p.legs ? { legs: p.legs } : {}} />;
+      case 'dark': return <p className="dark-note">{p.text}</p>;
+      case 'life': return <GlanceStage.Life app={app} life={p} />;
+      case 'setting': return <Told.Setting app={app} part={p} brief={!!s.exploring} />;
+      // Said in so many words (the owner's play of 7 November: the opening told the story of the father's cart, and
+      // nothing said that it was something to do).
+      case 'goal': return <p className="first-goal" data-id="goal"><span className="label">Your first goal</span>
+        {Typography.curl(Words.upper(p.text))}</p>;
+      case 'changed': return <Told.Changed lines={p.lines} />;
+      case 'next': return !s.pending && g.next ? <NextPull.View app={app} next={g.next} /> : null;
+      default: return null;
+    }
   }
   // And what can be done from it: one menu, from one source (the owner's playtest of 27 November, OR-1490: "one page,
   // one menu, strict four"; several menus and a block of ways set apart had looked unintegrated). The place's question
@@ -484,20 +465,15 @@ export class GlanceStage {
   // the place's passing life. In words alone: whoever it is about is on the picture by their likeness, and no
   // likeness stands in the telling (the owner's own play, 7 November: a brother's portrait had been set into the
   // market-place's prose).
-  static Life({ app, glance: g }: { app: ReaderApp; glance: Glance }) {
-    const life = g.life, subject = life?.subject ? app.menu.scene?.subjects.find(x => x.id === life.subject) : undefined;
-    if (!life) { return null; }
-    // Not a line the place has told already (the Stormy Horn's hiring line, told with the place and again here).
-    const told = (app.state.frame?.leaf.situation ?? []).map(t => Typography.curl(t));
-    if (!life.danger && told.includes(Typography.curl(life.text))) { return null; }
+  static Life({ app, life }: { app: ReaderApp; life: Extract<ToldPart, { kind: 'life' }> }) {
+    const subject = life.subject ? app.menu.scene?.subjects.find(x => x.id === life.subject) : undefined;
     // How a fight would go is said once, on the attack led with when it is (see Marks), and here when it is not.
-    const reckoned = g.acts.some(a => a.marks.some(m => m.kind === 'fight'));
-    if (life.danger && subject) { return <GlanceStage.Danger subject={subject} text={life.text} reckoned={reckoned} />; }
+    if (life.danger && subject) { return <GlanceStage.Danger subject={subject} text={life.text} reckoned={!!life.reckoned} />; }
     return (
       <p className="life" data-subject={life.subject} data-id={life.id}>
         {/* Its first sentence, the one the scene's budget counts (SceneBudget: three in all; the owner, 17 November:
             an arrival had told eight and scrolled); the rest is the place's, for a deliberate look. */}
-        <span className="said"><Told.Said text={Told.first(life.text)} /></span>
+        <span className="said"><Told.Said text={life.text} /></span>
       </p>
     );
   }

@@ -9,6 +9,7 @@ import { MenuModel, type Menu, type Sheets } from './menu-model';
 import { TalkQuestion, type Question } from './talk-question';
 import { PlaceQuestion } from './place-question';
 import { OpeningQuestion } from './opening-question';
+import { SceneTold } from './scene-told';
 import { RowDepths } from './row-depths';
 import { SheetTree, type Books } from './sheet-tree';
 import { ArmedRow } from './armed-row';
@@ -38,7 +39,7 @@ export interface MenuNode {
   books?: Books;
 }
 // What a question is asked of: the frame's screen and its leaf, the journey held and the fight, if any.
-export type Told = Pick<Frame, 'screen' | 'leaf'> & Partial<Pick<Frame, 'bound' | 'combat'>>;
+export type Told = Pick<Frame, 'screen' | 'leaf'> & Partial<Pick<Frame, 'bound' | 'combat' | 'travel'>>;
 // The resting scene's menu as the question holds it (Question.resting), less its marks, its ways and its books, which
 // the question holds apart.
 export type Resting = Omit<MenuNode, 'marks' | 'ways' | 'books'>;
@@ -112,7 +113,11 @@ export class MenuTree {
     // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk) } : asked; }
     const place = menu && PlaceQuestion.of({ ...frame, menu }, asked.focus.page ?? 0, asked.focus.owed);
-    return place && menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(menu, [])) } : asked;
+    // What the scene tells, in order (OR-2413: SceneTold), for every client alike.
+    const told = menu && !frame.combat
+      ? { told: SceneTold.of({ ...frame, subjects: menu.scene.subjects }, asked.focus) } : {};
+    return place && menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(menu, [])), ...told }
+      : { ...asked, ...told };
   }
   static of(frame: Told): MenuNode {
     const raw = SceneModel.build(frame.screen), found = Attending.place(raw);

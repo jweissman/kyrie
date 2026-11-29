@@ -1,9 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { AimSaid } from '../../../src/presentation/aim-said';
 import type { Exchange, Frame } from '../../../src/creation/protocol';
-import type { SceneSubject } from '../../../src/ui/scene';
-import type { Screen } from '../../../src/ui/screen-types';
-import { Illumination } from '../../../src/ui/illumination';
+import type { ToldPart } from '../../../src/frame/scene-told';
 import type { ReaderApp } from '../reader-app';
 import type { Travel } from '../../../src/frame/menu-model';
 import { Typography } from '../../../src/presentation/typography';
@@ -14,70 +12,57 @@ import { AimNear } from '../aim-near';
 import { MenuModel } from '../../../src/frame/menu-model';
 import { Moments } from './moments';
 import { Panorama } from './panorama';
-import { PlaceStage } from './place-stage';
 import { Stage } from './stage';
 import { Journey } from './journey';
 import { Check } from './check';
 import { Scrolled } from './scrolled';
 
-// What the place says and what just happened in it. Coming somewhere, the way there is told, then the place, then
-// who is about; doing something where the company stands, what came of it is told first, and the place, already
-// read, steps back to its first sentence.
+// What the place says and what just happened in it, as the engine composes it (Question.told: SceneTold, OR-2413):
+// coming somewhere, the way there is told, then the place, then who is about; doing something where the company
+// stands, what came of it is told first, and the place, already read, steps back to its first sentence. The page
+// draws each part as it is, choosing only how, and how much of a long telling its room holds.
 export class Told {
-  // In the dark with nothing to see by, said with what a light costs and where it is had: a dark room had not said
-  // that a light is cheap, nor where it is sold (the authors' AB-05).
-  static readonly unlit = 'It is dark here. You have no light to see by. A torch or a candle is a coin at a chandler\u2019s or a general store.';
-  // The dark is the engine's to say (its own line, or what is heard and felt in it), never the page's: the page's own
-  // "It is dark here." had stood in italic over the undercroft's one sentence heard (OR-2310). The page adds only where
-  // a light is had, to a company the engine says has none to hand (its need, "No light"), and none it can make.
-  static dark(screen: Screen, need: readonly string[] | undefined): string | undefined {
-    return need?.includes('No light') && !Illumination.kindles(screen) ? Told.unlit : undefined;
-  }
-  // With the journey (journey: false leaves the way here to the facing page, see Told.Travelled), and who and what is
-  // here after the place's first paragraph (M17-05: a town's people had been under the whole telling, a scroll away).
-  // Its heading (the chapter, the place's name, where and when) is the stage's own head where the stage draws one
-  // (headed: false). Whole: the place told in full and without what just happened, which the glance has told (Look
-  // about: see LookAbout).
-  static Place({ app, journey = true, here, headed = true, whole }: { app: ReaderApp; journey?: boolean;
-    here?: ReactNode; headed?: boolean; whole?: boolean }) {
-    const s = app.state, frame = s.frame!, leaf = frame.leaf, screen = frame.screen, exchange = leaf.exchange;
-    // What the place says already is not told again as what came of coming here (the hiring line at the Stormy Horn
-    // was told twice, once with the place and once, in italic, as the arrival: the builder's browser walk, 8 November).
-    const placed = new Set(leaf.situation.map(t => Typography.curl(t)));
-    const kept = exchange && { ...exchange, lines: exchange.lines.filter(l => !placed.has(Typography.curl(l.text))) };
-    const told = !whole && kept && (kept.lines.length || kept.notes.length) ? kept : undefined;
-    const stayed = !leaf.moved && !!told;
-    // Hurt on the way in, what happened comes before the place (Exchange.struck; see Narration.placeFirst).
-    const struck = !stayed && !!told?.struck;
-    const subjects = app.menu.scene?.subjects ?? [];
-    // What someone here is doing is told with them, not again in the telling (an origin's greeting was told twice);
-    // so is what a danger is doing, in its own block.
-    const beside = new Set(subjects.flatMap(x => PlaceStage.danger(x) ? x.says?.slice(0, 1) ?? []
-      : x.kind === 'person' ? x.says ?? [] : []).map(Typography.curl));
-    const situation = leaf.situation.filter(p => !beside.has(Typography.curl(p)));
-    // Taken up again, your aim is recalled only where the foot does not say it (on the road): said in both, a game
-    // continued said it twice on one page, "Your father … did not come home" over and under the place (the opening's
-    // critique).
-    const recap = leaf.recap && { ...leaf.recap, aim: frame.bound ? leaf.recap.aim : undefined };
+  // The scene's telling, part by part, as the engine asked it at the place.
+  static parts(app: ReaderApp): ToldPart[] { return app.state.frame?.question?.told ?? []; }
+  // With no glance: where the company left off, the dark's note, what is under way, the way here, the place and who is
+  // about, what has changed and what came of what was done, in the engine's order; what is at hand (here) under the
+  // place's first paragraph. Its heading (the chapter, the place's name, where and when) is the stage's own head.
+  static Place({ app, here }: { app: ReaderApp; here?: ReactNode }) {
+    const s = app.state, screen = s.frame!.screen, parts = Told.parts(app);
+    const lead = parts.findIndex(p => p.kind !== 'recap' && p.kind !== 'dark'), at = lead < 0 ? parts.length : lead;
+    const drawn = (p: ToldPart, i: number) => <Told.Part key={i} app={app} part={p} here={here} ready={Moments.ready(screen)} />;
     return <>
-      {headed && <Told.Heading frame={frame} app={app} />}
-      {recap && (recap.aim || recap.last) && <Told.Recap recap={recap} />}
-      {screen.dark && Told.dark(screen, leaf.glance?.need) && <p className="dark-note">{Told.dark(screen, leaf.glance?.need)}</p>}
-      {s.pending && !whole && <Told.Working pending={{ ...s.pending, stage: s.stage }} />}
-      {journey && <Told.Travelled app={app} />}
-      {!s.pending && (stayed || struck) && <Told.Happened exchange={told!} said={stayed} ready={Moments.ready(screen)}
-        app={app} />}
-      {situation.length > 0 ? stayed
-        ? <><p className="recall"><Told.Said text={Told.first(situation[0]!)} /></p>{here}</>
-        : <div className="establish"><p><Told.Said text={situation[0]!} /></p>{here}
-          {situation.slice(1).map((p, i) => <p key={i}><Told.Said text={p} /></p>)}</div> : here}
-      <Told.Presence app={app} lines={leaf.presence} subjects={subjects} quiet={stayed} />
-      {leaf.changed.length > 0 && <div className="changed">
-        <p className="label">Since you were last here</p>
-        {leaf.changed.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}
-      </div>}
-      {!s.pending && told && !stayed && !struck && <Told.Happened exchange={told} ready={Moments.ready(screen)} app={app} />}
+      {parts.slice(0, at).map(drawn)}
+      {s.pending && <Told.Working pending={{ ...s.pending, stage: s.stage }} />}
+      {parts.slice(at).map((p, i) => drawn(p, at + i))}
     </>;
+  }
+  // One part of the telling with no glance, drawn as it is.
+  static Part({ app, part: p, here, ready }: { app: ReaderApp; part: ToldPart; here?: ReactNode; ready?: string }) {
+    const s = app.state;
+    switch (p.kind) {
+      case 'recap': return <Told.Recap recap={p} />;
+      case 'dark': return <p className="dark-note">{p.text}</p>;
+      case 'journey': return s.pending ? null : p.travel && s.frame?.travel ? <Journey.View travel={s.frame.travel} />
+        : p.lines.length > 0 ? <div className="journey" aria-label="On the way">
+          {p.lines.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}</div> : null;
+      case 'happened': return s.pending ? null
+        : <Told.Happened exchange={p.exchange} {...p.said ? { said: true } : {}} ready={ready} app={app} />;
+      case 'place': return !p.lines.length ? <>{here}</> : p.recall
+        ? <><p className="recall"><Told.Said text={p.lines[0]!} /></p>{here}</>
+        : <div className="establish"><p><Told.Said text={p.lines[0]!} /></p>{here}
+          {p.lines.slice(1).map((l, i) => <p key={i}><Told.Said text={l} /></p>)}</div>;
+      case 'presence': return <Told.Presence lines={p.lines} quiet={!!p.quiet} />;
+      case 'changed': return <Told.Changed lines={p.lines} />;
+      default: return null;
+    }
+  }
+  // What has changed since the company was last here.
+  static Changed({ lines }: { lines: string[] }) {
+    return <div className="changed">
+      <p className="label">Since you were last here</p>
+      {lines.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}
+    </div>;
   }
   // Words as the author set them: curled, and a run marked *so* in italics (Typography.spans), its stars gone; a plain
   // client gives the words alone (Typography.plain).
@@ -97,14 +82,6 @@ export class Told {
       <Stage.Purse screen={frame.screen} />
     </>;
   }
-  // The way here, on arriving: a journey along known ways leg by leg, or what the way was like.
-  static Travelled({ app }: { app: ReaderApp }) {
-    const s = app.state, frame = s.frame!, leaf = frame.leaf;
-    if (s.pending) { return null; }
-    if (frame.travel) { return <Journey.View travel={frame.travel} />; }
-    return leaf.moved && leaf.journey && leaf.journey.length > 0 ? <div className="journey" aria-label="On the way">
-      {leaf.journey.map((l, i) => <p key={i}><Told.Said text={l} /></p>)}</div> : null;
-  }
   // Where the company left off, taken up again: what it is about, and the last thing it did.
   static Recap({ recap }: { recap: NonNullable<Frame['leaf']['recap']> }) {
     return (
@@ -116,17 +93,6 @@ export class Told {
       </div>
     );
   }
-  // A paragraph's first sentence: the place, recalled while something is done in it.
-  static first(text: string): string {
-    return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;
-  }
-  // Who is about, as the narrator says it, where it is not said beside them on the facing page: what someone here is
-  // doing is told once, with them, where they are turned to; the animals and the things stay in the telling (a town square named each of its people
-  // twice, once in the telling and once among the people here: the play-structure investigation's PT-09). A line
-  // that only names who is here ("Here are Fargrim, the innkeeper; and Thoradin.") is left to the names.
-  // The place as it is, whole, wherever the company is at rest in it (the owner, 5 November, late: a place's telling is
-  // never folded away, nor cut to its first sentence once something has been done there): what is said of it, then
-  // who and what is about it, what someone here is doing told with them, not again.
   // brief: a lens on (Go, Look, Wait), whose acts want the room: the place by its first paragraph alone, the rest of
   // it there again when the lens is put away.
   // How many sentences a turn tells here: the budget's three (ToldLines), two on a phone, where three stood over four
@@ -135,53 +101,24 @@ export class Told {
     const narrow = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 599px)').matches;
     return narrow ? ToldLines.sentences - 1 : ToldLines.sentences;
   }
-  static Setting({ app, brief }: { app: ReaderApp; brief?: boolean }) {
-    const leaf = app.state.frame!.leaf, subjects = app.menu.scene?.subjects ?? [];
-    const beside = new Set(subjects.flatMap(x => PlaceStage.danger(x) ? x.says?.slice(0, 1) ?? []
-      : x.kind === 'person' ? x.says ?? [] : []).map(Typography.curl));
-    // Nor what the opening's pages have just told (the road into the town, coming into sight), now that play begins on
-    // the place it left the company in (Mission 20's amendment 1).
-    const opened = Told.opened(app);
-    // Within the scene's budget, as the narrator tells it (Mission 21: three sentences at a glance, typed by what each
-    // observation is; see SceneBudget): what more the place has to tell unfolds here, at a touch, not in a panel.
-    const glanced = leaf.glanced ?? { situation: leaf.situation, presence: leaf.presence, held: [] };
-    const situation = glanced.situation.filter(p => !beside.has(Typography.curl(p)) && !opened(p));
-    // Nor what is going on here, told whole in its own block beneath (GlanceStage.Life): the cart in the ditch had
-    // been told by its first sentence here and again in full under it.
-    const life = app.state.frame!.leaf.glance?.life?.text, going = life && Typography.curl(life);
-    const presence = glanced.presence.filter(l => !going || !going.includes(Told.first(Typography.curl(l))));
+  // The place at rest, as the engine tells it (a setting part): its lines, who and what is about, and, looked about
+  // (the Look lens), the place whole, what its glance holds back the perception lens's, never a fold to open (the
+  // owner, 17 November: "a raw unfold details prompt … should be forbidden").
+  static Setting({ app, part: p, brief }: { app: ReaderApp; part: Extract<ToldPart, { kind: 'setting' }>;
+    brief?: boolean }) {
     const looking = app.state.exploring === 'look';
-    return <div className="setting" data-region="setting" data-held={glanced.held.length || undefined}>
-      {(brief && !looking || !looking && Told.room() < ToldLines.sentences ? situation.slice(0, 1) : situation).map((p, i) => <p key={i}
-        className={i ? undefined : 'lead'}>
-        <Told.Said text={p} /></p>)}
-      {!brief && <Told.Presence app={app} lines={presence} subjects={subjects} quiet={false} />}
-      {/* Looked about (the Look lens), the place whole: what its glance holds back is the perception lens's, never a
-          fold to open (the owner, 17 November: "a raw unfold details prompt … should be forbidden"). */}
-      {looking && glanced.held.map((h, i) => <p key={`h${i}`} className="held"><Told.Said text={h} /></p>)}
+    return <div className="setting" data-region="setting" data-held={p.held.length || undefined}>
+      {(brief && !looking || !looking && Told.room() < ToldLines.sentences ? p.lines.slice(0, 1) : p.lines).map((l, i) =>
+        <p key={i} className={i ? undefined : 'lead'}><Told.Said text={l} /></p>)}
+      {!brief && <Told.Presence lines={p.presence} quiet={false} />}
+      {looking && p.held.map((h, i) => <p key={`h${i}`} className="held"><Told.Said text={h} /></p>)}
     </div>;
   }
-  // Whether a line is one the opening's pages told, by its first sentence.
-  static opened(app: ReaderApp): (line: string) => boolean {
-    const beats = (app.state.opened ?? []).map(b => Typography.curl(b));
-    return line => {
-      const first = /^.*?[.!?’](?=\s|$)/.exec(Typography.curl(line))?.[0] ?? Typography.curl(line);
-      return beats.some(b => b.includes(first));
-    };
-  }
-  static Presence({ app, lines, subjects, quiet }: { app: ReaderApp; lines: string[]; subjects: SceneSubject[];
-    quiet: boolean }) {
-    // A danger's first line is told in its own block, with how a fight would go ("A boar has rooted up the low path"
-    // had been told there and again under it).
-    const beside = subjects.flatMap(s => PlaceStage.danger(s) ? s.says?.slice(0, 1) ?? []
-      : s.kind === 'person' ? s.says ?? [] : []).map(Typography.curl);
-    // Who is here is shown by their likenesses: the roll the narrator says apart is not told again (AR-05).
-    const roll = app.state.frame?.leaf.roll && Typography.curl(app.state.frame.leaf.roll);
-    const told = lines.filter(l => Typography.curl(l) !== roll).map(l => beside.reduce((rest, said) => rest.replace(said, ''),
-      Typography.curl(l)).replace(/\s{2,}/g, ' ').trim()).filter(Boolean);
-    if (!told.length) { return null; }
+  // Who is about, as the engine tells it (what is said beside them, and the roll their likenesses show, left out).
+  static Presence({ lines, quiet }: { lines: string[]; quiet: boolean }) {
+    if (!lines.length) { return null; }
     return <div className={`presence${quiet ? ' quiet' : ''}`}>
-      <p>{told.map((l, i) => <span key={i}>{i > 0 && ' '}<Told.Said text={l} /></span>)}</p>
+      <p>{lines.map((l, i) => <span key={i}>{i > 0 && ' '}<Told.Said text={l} /></span>)}</p>
     </div>;
   }
   // What came of something done: what the company did, when it did it where it stands, in its own words; then what

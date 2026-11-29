@@ -4,7 +4,7 @@ import type { Frame } from '../../../src/creation/protocol';
 import type { Leaf } from '../../../src/presentation/fold';
 import { Fold } from '../../../src/presentation/fold';
 import { Surfaces } from '../../../src/presentation/surfaces';
-import { ToldLines } from '../../../src/presentation/told-lines';
+import type { ToldPart } from '../../../src/frame/scene-told';
 import { Words } from '../../../src/presentation/words';
 import { Scenery } from '../../../src/ui/scenery';
 import { Depth } from '../../../src/ui/depth';
@@ -58,26 +58,33 @@ export class ZxPlay {
       lines: ZxPlay.told(app, frame), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   static busy(said: string): string { return `${ZxPages.plain(Words.echo(Words.lastSaid(said)))}…`; }
-  // What the scene tells: coming here, the way and then the place and who is about, then what came of it; doing
-  // something where the company stands, what came of it first, then the place by its first sentence. Within the
-  // budget's sentences (ToldLines), the dice behind a look the Spectrum does not draw.
+  // What the scene tells, as the engine composes it (Question.told: SceneTold, OR-2413), each part a line or a few, in
+  // its order: coming here, the way and then the place and who is about, then what came of it; doing something where
+  // the company stands, what came of it, the place only looked about. An act's telling within the budget's sentences
+  // (ToldLines), the dice behind a look the Spectrum does not draw.
   static told(app: ReaderApp, frame: Frame): ZxLine[] {
-    const leaf = frame.leaf, ex = leaf.exchange, glanced = leaf.glanced ?? { situation: leaf.situation,
-      presence: leaf.presence, held: [] };
-    const happened = (ex ? ToldLines.said(ex.lines, false) : []).filter(l => l.kind !== 'fight' || !ex?.held)
-      .map(l => ({ text: ZxPages.plain(l.text), kind: l.kind }));
-    const place = glanced.situation.map(t => ({ text: ZxPages.plain(t), kind: 'place' }));
-    const about = glanced.presence.map(t => ({ text: ZxPages.plain(t), kind: 'presence' }));
-    const goal = leaf.glance?.goal && !app.state.goalSaid ? [{ text: `Your first goal: ${ZxPages.plain(leaf.glance.goal)}`,
-      kind: 'goal' }] : [];
-    const dark = frame.screen.dark && ![...leaf.situation, ...ex?.lines.map(l => l.text) ?? []].some(t => /\bdark\b/i.test(t))
-      ? [{ text: 'It is dark here.', kind: 'dark' }] : [];
     const error = app.state.error ? [{ text: app.state.error, kind: 'error' }] : [];
-    if (leaf.moved || !happened.length) {
-      const way = (leaf.moved ? leaf.journey ?? [] : []).map(t => ({ text: ZxPages.plain(t), kind: 'journey' }));
-      return [...error, ...way, ...dark, ...place, ...about, ...goal, ...happened];
+    return [...error, ...(frame.question?.told ?? []).flatMap(p => ZxPlay.part(p))];
+  }
+  private static lines(this: void, kind: string, ls: readonly string[]): ZxLine[] {
+    return ls.map(t => ({ text: ZxPages.plain(t), kind }));
+  }
+  static part(p: ToldPart): ZxLine[] {
+    const lines = ZxPlay.lines;
+    switch (p.kind) {
+      case 'recap': return lines('recap', [...p.aim ? [p.aim] : [], ...p.last ? [`${p.last.at} ${p.last.told}`] : []]);
+      case 'journey': return lines('journey', p.lines);
+      case 'came': return lines('journey', [p.text]);
+      case 'dark': return lines('dark', [p.text]);
+      case 'happened': return p.lines.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind }));
+      case 'life': return lines('presence', [p.text]);
+      case 'setting': return p.look ? [] : [...lines('place', p.lines), ...lines('presence', p.presence)];
+      case 'place': return lines('place', p.lines);
+      case 'presence': return lines('presence', p.lines);
+      case 'goal': return [{ text: `Your first goal: ${ZxPages.plain(p.text)}`, kind: 'goal' }];
+      case 'changed': return lines('changed', p.lines);
+      default: return [];
     }
-    return [...error, ...happened, ...dark, ...place.slice(0, 1)];
   }
   // Someone talked with: their likeness where they have one, else the place's; the exchange's last lines; the
   // talk's question (TalkQuestion: an answer owed, what can be said, Trade, the leave).
