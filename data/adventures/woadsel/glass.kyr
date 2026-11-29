@@ -1,0 +1,92 @@
+Module woadsel "The Blue Hour at Woadsel" {
+  Entity f_flash: fact "From the roofs of Woadsel, a wink of light runs along the Glass Ridge nine times each clear dusk.".
+  Entity f_mirrors: fact "Nine mirrors on the Glass Ridge hand the Candle Ice's light to a slit in a hut's wall. Someone has the blue hour.".
+  Entity f_rags: fact "The plank over the Seam is bound in a dyer's red cloth. Someone from Woadsel climbs the ridge every week.".
+  Entity f_cough: fact "The painter in the hut has a deep dry cough.".
+  Entity f_isa_owns: fact "Isaure Teasel set the glasses, and does not deny it.".
+  Entity f_blind: fact "Isaure Teasel is going blind. Blue is her last colour, and it holds only in the hour's light.".
+  Entity f_empty: fact "All nine of Isaure's paintings are of the Ladder, with nobody on it.".
+  Entity f_faces: fact "What Isaure lacks is not blue but people in it: a crowd to look at in the hour.".
+  Entity f_barges: fact "The cloth barges come on the fourth morning. Hester will sign Fustian's grey if there is no blue.".
+  Entity f_halfglass: fact "A half-silvered pane in the glasses' line would send half the hour to the vale and half to the hut. Ursel needs quicksilver to make one.".
+  Entity f_west: fact "Lucan Fustian will pay forty crowns to have the glasses turned to the empty west.".
+  Entity f_hester_sold: fact "Three years ago Hester let Fustian's house boil grey in the lower vats, and the river ran ash. She thinks the hour is punishing it.".
+  Entity f_waiting: fact "Ludo says a vat waiting for its hour smells of nothing. A good blue vat smells like a stable at the thaw.".
+  Entity f_ludo_blue: fact "Ludo Greaves has never seen blue. To him it is cool on the inside of the wrist.".
+  Entity f_red_winter: fact "Under grey skies Aubrey Madder's red sells as never before.".
+  Entity f_denied: fact "Aubrey Madder denies the red on the plank is anything to him, and will not meet your eye.".
+  Entity f_grey_buyer: fact "Fustian's house buys grey for armies, ministries and widows, at a third of gloaming's price.".
+  Entity f_she_hears: fact "Isaure hears the town fall silent at every hour from her hut.".
+  Entity f_refused: fact "Isaure will not turn the glasses back for anyone who has not understood her.".
+
+  Relation wdSoftened(group). Relation wdBackYes(group). Relation wdFaceYes(group). Relation wdSplitYes(group).
+  Relation wdHesterHeard(group). Relation wdHesterYes(group). Relation wdAubreyOut(group). Relation wdAubreyYes(group).
+  Relation wdBribed(group). Relation wdPaneOrdered(group). Relation wdTownUp(group). Relation wdLudoAsked(group).
+  Relation wdHesterPaid(group). Relation wdGifted(group). Relation wdHesterSettled(group).
+  Measure paneAt(entity).
+
+  Kind pane_kind "a half-silvered pane" is gear worth 0 weighing 1 described "A palm-sized disc of glass, silvered so thin that it lets half the light through and throws half back.".
+  Kind cinnabar_kind "a twist of cinnabar" is gear worth 0 weighing 1 described "A twist of red paper holding a heavy dark-red powder: Aubrey Madder's vermilion before it is ground.".
+  Kind panel_kind "one of Isaure Teasel's panels" is gear worth 60 weighing 1 described "A hand-sized board: a ladder of poles and a slope of lemon cloth going blue. Nobody is on the ladder.".
+
+  Thing glasses "the nine glasses" at ridge {
+    State inward "Nine mirrors stand on posts along the ridge, the last pointing in at the hut's slit.".
+    State town "The nine glasses are turned down the vale, the last aimed at the Ladder.".
+    State split "A pale pane stands in the ninth glass. Half the light goes down the vale, half in at the slit.".
+    State west "The nine glasses face the empty scree to the west.".
+    State flood "The nine glasses stand open like a fan, to light the whole ridge.".
+    Change turn_hut "Turn the glasses back to the slit in the hut" from town to inward.
+    Change turn_hut_s "Turn the glasses back to the slit in the hut" from split to inward.
+    Change turn_hut_w "Turn the glasses back to the slit in the hut" from west to inward.
+    Change turn_hut_f "Turn the glasses back to the slit in the hut" from flood to inward.
+  }
+  Initially Assert state(glasses, inward).
+
+  Observe glasses_seen at ridge when state(glasses, inward) "Nine mirrors on iron posts pass the Candle Ice's light from one to the next. The ninth looks into the hut's slit. Every hinge is oiled." teaches f_mirrors.
+  Observe glasses_wink at ridge as sign when hour(clock) < 17 and state(glasses, inward) "The light coming down the ice grows more gold each minute.".
+  Observe hut_warns at ridge as sign when hour(clock) < 17 and not state(glasses, inward) and not wdBackYes(party) and not wdFaceYes(party) and not wdSplitYes(party) and at(isaure, hut) "From the hut comes a cough, then silence.".
+  // Mended at integration: the glasses open wide and the town agreed, the company elsewhere in the vale was told
+  // nothing, and the town stood at the Seam unseen. It waits for the company on the Ridge, and the town says so.
+  Observe town_waits at ladder as sign when state(glasses, flood) and wdHesterYes(party) and wdAubreyYes(party) and hour(clock) >= 15 and not wdTownUp(party) "The Ladder is bare. The town has gone up to the Seam with its cloth, and waits for you on the Ridge.".
+  Observe town_waits_stair at stair as sign when state(glasses, flood) and wdHesterYes(party) and wdAubreyYes(party) and hour(clock) >= 15 and not wdTownUp(party) "The Stair is empty. Everyone has gone up to the Seam, to wait for you on the Ridge.".
+
+  Action turn_town "Turn the glasses down the vale, to the Ladder" at ridge {
+    Requires not state(glasses, town) and knows(actor, f_mirrors).
+    Time 20 minutes.
+    On success { Assert state(glasses, town). }
+    Result "You turn each glass on its post. The ninth you aim at the stripe of the Ladder, far below.".
+  }
+  Action turn_west "Turn the glasses out to the empty west" at ridge {
+    Requires not state(glasses, west) and knows(actor, f_west).
+    Time 20 minutes.
+    On success { Assert state(glasses, west). }
+    Result "You turn all nine to face a mile of grey scree.".
+  }
+  Action turn_split "Set Ursel's pane in the ninth glass and turn the nine to share the hour" at ridge {
+    Requires not state(glasses, split) and holding(actor, pane_kind).
+    Time 30 minutes.
+    On success { Spend pane_kind from actor. Assert state(glasses, split). }
+    Result "The pane fits the ninth frame. You tilt the rest a hair, until a ghost of the light lies on the Ladder and the most of it still goes in at the slit.".
+  }
+  Action turn_wide "Open the nine glasses wide over the ridge, for the town" at ridge {
+    Requires not state(glasses, flood) and wdFaceYes(actor) and wdHesterYes(actor) and wdAubreyYes(actor).
+    Time 30 minutes.
+    On success { Assert state(glasses, flood). }
+    Result "You open them one by one, each a hair from the last. The light will fall on a bare slope the size of a market square.".
+  }
+
+  Rule town_climbs at ridge when at(party, ridge) and state(glasses, flood) and wdHesterYes(party) and wdAubreyYes(party) and hour(clock) >= 15 and hour(clock) < 17 and not wdTownUp(party)
+    says "Boots come up the ice, and the plank rings. Hester Brandreth crosses the Seam first, a bolt of cloth on her shoulder; behind her come three hundred. Aubrey Madder is last, with Ludo on a hurdle on his back." {
+    Assert wdTownUp(party).
+    Assert at(hester, ridge).
+    Assert at(ludo, ridge).
+    Assert at(aubrey, ridge).
+  }
+
+  Observe hour_ladder_1 at ladder as sign when hour(clock) == 17 and day(clock) == 1 and state(glasses, inward) "The light goes the colour of a pigeon, then of slate, then out. Three hundred people watch from the terraces. A child asks, 'Is that it?'".
+  Observe hour_ladder_2 at ladder as sign when hour(clock) == 17 and day(clock) == 2 and state(glasses, inward) "The grey comes faster than yesterday. Fewer come out to watch. Hester Brandreth is one.".
+  Observe hour_ladder_3 at ladder as sign when hour(clock) == 17 and day(clock) == 3 and state(glasses, inward) "Nobody comes out. The cloth hangs lemon-green in a light that does not turn it.".
+  Observe hour_stair at stair as sign when hour(clock) == 17 and state(glasses, inward) "The light on the Stair is mussel-grey. Up the hill, a woman is crying.".
+  Observe hour_ridge at ridge as sign when hour(clock) == 17 and state(glasses, inward) "The nine glasses blaze one after another, and all the light goes in at the hut's slit. Here, a blade of blue as bright as a sword.".
+  Observe hour_hut at hut as sign when hour(clock) == 17 and state(glasses, inward) "A blade of blue a hand wide lies across the table and Isaure Teasel's open palms. She watches it as if it might leave.".
+}

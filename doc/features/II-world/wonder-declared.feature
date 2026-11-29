@@ -12,3 +12,8 @@ Feature: Wonders declared, discovered and afforded
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
+
+  Scenario: declares its wonder, the Candle Ice's airless heart, unknown in the town and discovered on the Ridge
+    Spec: test/woadsel.test.ts
+    In: The Blue Hour at Woadsel
+    Test: declares its wonder, the Candle Ice's airless heart, unknown in the town and discovered on the Ridge

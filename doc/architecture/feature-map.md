@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 538 pins (507 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 854 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 151 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 538 pins (507 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 857 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -533,7 +533,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2160 P3: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the…
   - requirement OR-2163 P3: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the…
   - requirement OR-2590 P3: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census)…
-- **Adventures and their endings** · represented · 15 met · 15 wanted · 2 defects
+- **Adventures and their endings** · represented · 17 met · 17 wanted · 2 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -564,6 +564,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2161 P3: The kits' seeding adventures are not yet stagings of their kits: The Eel Bell and A Voice for…
   - requirement OR-2165 P3: The Dun Rì line is said in each adventure's rumour, not once by the succession arc: "Word from Dun…
   - direction OR-3987 P3: Five contrasting short situations, each judged by its emotional effect in play: a childhood…
+  - requirement OR-4140 P3: The Blue Hour at Woadsel's thin parts: no danger and no fight (the Ice Stair asks a rope or a…
+  - direction OR-4142 P3: A kit from the Blue Hour at Woadsel: a shared gift of the place (an hour's light, a spring, a…
 - **Wonders and traps** · represented · 9 met · 0 wanted · 0 defects
   - ✓ is the thing, whence it comes, how rare and what for, each a fact of its own
   - ✓ is discovered by meeting it in a light, known from then on, and the same on a return and in a replay
@@ -574,7 +576,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ puts a wonder within a work past its inner way
   - ✓ lets a trap be understood by looking closely, then sprung from a pole's length off, harming no one
   - ✓ says what hurt whoever risks a trap: what it did, and the wound
-- **Wonders declared, discovered and afforded** · no representative · 0 met · 1 wanted · 0 defects
+- **Wonders declared, discovered and afforded** · represented · 1 met · 1 wanted · 0 defects
   - direction OR-455 P3: Wonders contributed by every substantial adventure and by the generated settings (gamma G6): one…
 
 ### Creatures and peoples
@@ -1395,7 +1397,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement AU-09 P2: Structure, namespaces and diagnostics: state names share the module namespace; a module's kinds…
   - requirement AU-15 P2: About 200 legacy objectives without `toward` still rely on inference from their words
   - direction AU-16 P3: Calling and ancestry data: a dwarf thief refused only after load; halflings not playable; the…
-- **Generation and tables** · represented · 2 met · 24 wanted · 0 defects
+- **Generation and tables** · represented · 2 met · 25 wanted · 0 defects
   - direction AB-12 P2: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
   - direction AU-04 P2: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table…
   - direction AU-10 P2: Deem: module-local tables, weighted and conditional choice, generated families; draw order…
@@ -1420,6 +1422,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement AU-08 P2: Things and kinds: a lend lint; flame and chart kinds; `_gathered` naming; scenery initial state;…
   - requirement AU-02 P3: The Kyr/Deem shells review, as M21 input
   - direction OR-4004 P3: Step 7 (E): a bounded projection of generated social facts (person, home, trade, office, kin,…
+  - direction OR-4141 P3: The Blue Hour at Woadsel's Kyr and Deem proposals, with AU-10 and OR-1641: a daily form (`Daily at…
 
 ### Generation and coherent worlds
 
@@ -1621,7 +1624,7 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
 
-### Capabilities without a representative (171)
+### Capabilities without a representative (170)
 
 The first principle of housekeeping: every capability has a met scenario whose spec passes (the census:
 `bun scripts/features.ts census`, its ratchet doc/architecture/feature-census.json).
@@ -1639,7 +1642,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Cities of the canon, seated by rule (Settlements) · 1 wanted · 0 defects
 - Learning: colleges, libraries, scholars (Institutions) · 2 wanted · 0 defects
 - Orders, troupes and companies (Institutions) · 0 wanted · 0 defects
-- Wonders declared, discovered and afforded (Places to explore) · 1 wanted · 0 defects
 - A place searched again, finding more by conditions, skill, gear and time (Exploration and adventure sites) · 0 wanted · 0 defects
 - Exploration finding places, resources, ways, dangers, dwellers and old evidence (Exploration and adventure sites) · 0 wanted · 0 defects
 - Maps that tell known, inferred, reported and walked ground apart (Exploration and adventure sites) · 0 wanted · 0 defects
@@ -1945,12 +1947,11 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (27)
+### Capabilities asked for that no scenario proves (26)
 
 - **Every power given traced to its source and its terms** (Character development, charms and the Book): 1 wanted, 0 defects
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
 - **Learning: colleges, libraries, scholars** (Institutions): 2 wanted, 0 defects
-- **Wonders declared, discovered and afforded** (Places to explore): 1 wanted, 0 defects
 - **Preparation, light, supplies, wounds and retreat in how exploring goes** (Exploration and adventure sites): 0 wanted, 2 defects
 - **Differences between peoples that teach and trade, not only colour** (Art, music and everyday pleasures): 1 wanted, 0 defects
 - **Ordinary life with worth of its own, apart from danger and loot** (Art, music and everyday pleasures): 2 wanted, 0 defects
@@ -1975,9 +1976,11 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (5)
+### Proofs that do not hold (7)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
+- Adventures and their endings: "pays the rest of Hester's purse once there is blue to show for it": no describe "The Blue Hour at Woadsel mended at integration" in test/woadsel.test.ts
+- Adventures and their endings: "tells a company away from the Ridge that the town waits for it there": no describe "The Blue Hour at Woadsel mended at integration" in test/woadsel.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 1280 by 800 the foes' region holds two whole cards": no test "at 1280 by 800 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 1024 by 768 the foes' region holds two whole cards": no test "at 1024 by 768 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
 - The Spectrum: the player descaled, a rendering option: "at 820 by 1180 the foes' region holds two whole cards": no test "at 820 by 1180 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts

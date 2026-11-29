@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "source": [
+    "site.kyr",
+    "glass.kyr",
+    "people.kyr",
+    "endings.kyr",
+    "placed.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar",
+    "ash_count_begun",
+    "company_sworn_ri",
+    "company_sworn_ash",
+    "ash_broken",
+    "ash_triumphs"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  },
+  "imports": [
+    "party"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    }
+  }
+}

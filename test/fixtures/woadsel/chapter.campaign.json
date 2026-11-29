@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "The Blue Hour at Woadsel (a chapter: the world goes on after its ending)",
+  "modules": [
+    {
+      "id": "woadsel",
+      "bundle": "../../../data/adventures/woadsel/module.json",
+      "chapter": true
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ],
+  "calendar": {
+    "year": 1312,
+    "month": 9,
+    "day": 12
+  },
+  "night": {
+    "falls": 18,
+    "lifts": 6
+  }
+}

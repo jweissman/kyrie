@@ -366,6 +366,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | Brackmoor — Judith Sowden | Rejoins the detained surveyor Rusk has been seeking. Resolving a missed wedding visit supplies a corrected cloud-lane chart; it does not summon a whale that was driven off or killed. |
 | Summermark — Maelin Vale | Puts the omitted open hand beside the steel on the royal banner. Freed treasure-seekers can help at the wall; Arda's book and the returned bell contribute only if actually recovered. |
 | Cleave — Hesper Lunn | Opens the old royal birth register and insists the mother be named first. The entry concerns the dead Rì's own birth, not fresh proof of Aled: burning Seren's letters remains a real sacrifice. Her bridge and birth work inform a protected infirmary. |
+| Woadsel vale — Ludo Greaves | Lights the infirmary by what the blind can do in the dark, and asks that the claimants stand where the people can see them rather than send their light down from a balcony. If the painter's glasses were turned out to the west, he says so, and nobody is comforted. |
 
 ### The second bell: the offer that almost works
 

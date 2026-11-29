@@ -3944,6 +3944,15 @@ The worlds that ship with the game.
 
 > The Wardens' orchard on the Saltings has begun to walk inland toward Hythe's churchyard. The Reeve's axes come on the third night.
 
+### The Blue Hour at Woadsel
+
+*Kyr* · `campaign:woadsel`
+
+- Regions and sites: woadsel
+- Kits placed: —
+
+> For twelve days the hour of blue light that gives Woadsel's cloth its colour has come up grey. The barges come on the fourth morning, and a buyer who wants grey is waiting with a pen. Something is winking on the Glass Ridge at dusk.
+
 ### The Wrong Boat
 
 *Kyr* · `campaign:wrongboat`

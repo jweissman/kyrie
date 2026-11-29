@@ -1224,6 +1224,33 @@
    "heard": "North, where the carriers' road ends, lies Stairfoot under the Organ Stair. A mule train waits there to carry a humming mirror over the Cut to the Star-Readers. The Rì's succession is open as the Ash advances; Marta Vellacott will not carry for a king who spares people as he saves labour.",
    "skyline": "a mountain road in seven pale zigzags, and near the top a crack in the rock that sounds when the wind is up",
    "far": "a mule train waits to carry a humming mirror over a pass whose rock plays in the wind"
+  },
+  {
+   "id": "woadsel",
+   "province": true,
+   "bundle": "woadsel/placed.json",
+   "entry": "road",
+   "marker": "hester",
+   "side": "west",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fell",
+    "heath"
+   ],
+   "name": "the Woadsel vale",
+   "topic": "Woadsel, where the blue hour has come up grey",
+   "terrain": "mountain",
+   "rumour": "'West, up under the Candle Ice,' says {keeper}, 'the dyers at Woadsel live on one hour of blue light at dusk, and for twelve days it has come up grey. Ludo Greaves, their blind vatman, says the hour has not gone, only gone somewhere. Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "West, under the Candle Ice, the dyers' town of Woadsel has lost the blue hour that colours its cloth, and its barges come on the fourth morning. The Rì's succession is open as the Ash advances; Ludo Greaves, who has never seen blue, has a word for whoever takes the crown.",
+   "skyline": "a town in steaming terraces hung with lemon cloth, and west of it a long glacier shaped like a lens",
+   "far": "a town of dyers hangs its cloth to face a glacier, and waits for a colour that does not come"
   }
  ]
 }

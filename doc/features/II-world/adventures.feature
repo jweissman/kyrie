@@ -275,3 +275,43 @@ Feature: Adventures and their endings
     Sources: the owner, 20 Nov (doc/design/directions-2026-11-20.md), §15, a proving experiment of the seven programs
       (kept whole, not commissioned; filed by the asks audit of 29 Nov)
     When: a direction kept whole
+
+  Scenario: pays the rest of Hester's purse once there is blue to show for it
+    Spec: test/woadsel.test.ts
+    In: The Blue Hour at Woadsel mended at integration
+    Test: pays the rest of Hester's purse once there is blue to show for it
+
+  Scenario: tells a company away from the Ridge that the town waits for it there
+    Spec: test/woadsel.test.ts
+    In: The Blue Hour at Woadsel mended at integration
+    Test: tells a company away from the Ridge that the town waits for it there
+
+  @OR-4140 @P3 @requirement
+  Scenario: The Blue Hour at Woadsel's thin parts (doc/adventures/woadsel/friction.md)
+    Wanted: The Blue Hour at Woadsel's thin parts: no danger and no fight (the Ice Stair asks a rope or a climb, and
+      nothing else resists); no reward but experience and two purses; no beat reads the company's calling (a painter's
+      eye, a bard who can name the colour for Isaure, a ranger on the scree's prints is the one); its endings are told
+      wherever in the vale the company stands at the hour; the Ash only as Fustian's pennants; its author looked at no
+      page and nobody has played it (AU-23) | doc/adventures/woadsel/friction.md (adventure/woadsel), integrated 29
+      November
+    Status: open (29 Nov): mended at integration: it was in no country, and is a province now (west, the Woadsel vale,
+      on fell and heath, its marker Hester); seven talks whose words were all they did teach what they tell; the glasses
+      opened wide with the town agreed, a company elsewhere is told the town waits for it on the Ridge (it had stood
+      at the Seam unseen); Hester's "the rest when there is blue" is paid once an ending brings the blue back; its prose
+      cut to the axe's standard; a witness for the Empty Seat (Ludo Greaves)
+    How: a fight or a real danger on the Ice Stair or the Seam (a fall, the cold after dark); a calling's own beat at
+      the hut; endings that need the company at the Ladder or the Ridge where they say it is
+    When: M22-beta, World
+
+  @OR-4142 @P3 @direction
+  Scenario: A kit from the Blue Hour: the diverted gift
+    Wanted: A kit from the Blue Hour at Woadsel: a shared gift of the place (an hour's light, a spring, a wind) taken
+      by one person for a human reason; the town's loss told by a daily occasion that fails; the taker found by
+      evidence (a flash, a mended plank, a supply-carrier's silence); a buyer who profits by the loss; and five ends
+      drawn from what the company asked (restore with consent, restore over her, share, widen the room, sell it to
+      nobody, or nothing in time). Woadsel stays its own staging; the kit draws the gift, the taker's need and the
+      buyer by the country | the integration of the Blue Hour at Woadsel, 29 November
+    Status: open (29 Nov)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151): the spine (the failing occasion, the deadline,
+      the five ends) the kit's, the gift and its people drawn; Woadsel restaged on it once the kit holds
+    When: M22-beta, World

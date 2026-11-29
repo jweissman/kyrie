@@ -326,3 +326,17 @@ Feature: Generation and tables
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was MT-07
       (doc/architecture/register-archive.md)
     When: re-heard, 29 Nov
+
+  @OR-4141 @P3 @direction
+  Scenario: The Blue Hour at Woadsel's Kyr and Deem proposals
+    Wanted: The Blue Hour at Woadsel's Kyr and Deem proposals, with AU-10 and OR-1641: a daily form (`Daily at 17:00
+      { … }`, `Observe … on day N`; the hour is written `hour(clock) == 17` in each of eleven observations and
+      endings); a Change from several states (four near-copies of "Turn the glasses back"); a lint for a state that
+      moves a crowd (wdTownUp) with no ending or act reading where it was put; module-local Deem tables for the
+      hour's grey by day and the panels' titles (AU-10); `Says … again` for a topic that repeats unconditionally.
+      Checked on main, 29 Nov: a Thing's state named as a place is now refused saying the name names two things, and
+      where; `Journey.seen()` is a string by design (the told text joined) | doc/adventures/woadsel/friction.md
+      (adventure/woadsel), integrated 29 November
+    Status: open (29 Nov)
+    How: direction
+    When: M22-beta, Instruments
