@@ -7,6 +7,7 @@ import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
 import type { WayInfo } from './passage-model';
+import { Shunned } from './shunned';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
 export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }
@@ -77,8 +78,9 @@ export class KnownWays {
   // By its class, never this, so that it is handed on as it is (Glance hands it to LeadsOn).
   static unseen(campaign: Campaign, from: string): string[] {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), m = campaign.module;
+    // Never one the company was turned back from at its door (Shunned).
     const on = KnownWays.way(campaign, from, id => !been.has(id) && !LandModel.tract.test(id)
-      && !Passages.leaves(m, from, [id]), { able: true })?.legs.map(l => l.to) ?? [];
+      && !Passages.leaves(m, from, [id]) && !Shunned.has(campaign, id), { able: true })?.legs.map(l => l.to) ?? [];
     return Passages.leaves(m, from, on) ? [] : on;
   }
   // The places on the way from one place to another, the first first (both ends), or none.

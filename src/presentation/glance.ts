@@ -9,7 +9,7 @@ import { Affordances, type Reading } from '../ui/affordances';
 import { Knowing } from './knowing';
 import { Attending } from '../ui/attention';
 import { Itineraries } from '../ui/itinerary'; import { Headings } from '../ui/headings';
-import { KnownWays } from '../ui/known-ways'; import { LandModel } from '../ui/land-model';
+import { KnownWays } from '../ui/known-ways'; import { Shunned } from '../ui/shunned'; import { LandModel } from '../ui/land-model';
 import { Promotion, type Situation } from '../ui/promotion';
 import { SceneModel, type Scene } from '../ui/scene';
 import type { Act, Screen } from '../ui/screen-types';
@@ -416,7 +416,9 @@ export class Glance {
     if (inward.size) {
       for (const [id] of toward) { if (screen.exits.find(e => e.id === id)?.bearing) { toward.delete(id); } }
     }
-    // Where every way goes somewhere been, the one that leads on to the unseen (OR-1502).
+    // Where every way goes somewhere been, the one that leads on to the unseen (OR-1502), never toward a room the
+    // company was turned back from at its door (Shunned, OR-2833).
+    Shunned.seen(campaign, screen);
     const on = LeadsOn.of(campaign, screen, { ways: KnownWays.unseen, named: aims.named, inward });
     return { toward, inward, within, ...on };
   }

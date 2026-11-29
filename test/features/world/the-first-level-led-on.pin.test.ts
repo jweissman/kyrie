@@ -3,7 +3,7 @@ import { FirstHour, type Hour } from '../../support/first-hour';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The first level led on (OR-2096). On the
 // reference seed, a life come over the hills, made by the engine's own creation and followed by the page's leads alone
-// (the honest player), as a mage and as a monk: the barrow's first level seen whole, the page leads on from it, down
+// (the honest player), in every calling: the barrow's first level seen whole, the page leads on from it, down
 // to the halls under it or home to the town, and never twice between two rooms with nothing happened between. It had
 // led the mage from the forecourt to the back-stone and back, then out to the stair and in again, then between the
 // stair and the fallen stones four times over, an ear laid to the humming stone on each visit (its listening let go on
@@ -24,11 +24,13 @@ const led = (h: Hour) => {
   expect(seen).toBeGreaterThan(0);
   expect(after.some(p => halls(p) || town(p))).toBe(true);
 };
+// Every calling a life on the reference seed may take (OR-2833: the monk, standing longer once his Martial Arts were
+// the SRD's, had been led toward the halls' gallery again after being led back from it, and round the barrow after it
+// was seen whole, toward a recess whose way the company had been turned from).
 describe('World › The first level led on', () => {
-  it('as a mage: led on from the first level, never twice between two rooms with nothing changed', async () => {
-    led(await FirstHour.walk('mage', 80));
-  }, 120000);
-  it('as a monk: led on from the first level, never twice between two rooms with nothing changed', async () => {
-    led(await FirstHour.walk('monk', 80));
-  }, 120000);
+  for (const calling of ['mage', 'monk', 'warrior', 'thief', 'ranger', 'mystic']) {
+    it(`as a ${calling}: led on from the first level, never twice between two rooms with nothing changed`, async () => {
+      led(await FirstHour.walk(calling, 80));
+    }, 120000);
+  }
 });

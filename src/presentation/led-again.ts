@@ -31,7 +31,9 @@ import { VisitedPlaces } from './visited-places';
 // Each act led, by the command it was led as, with every reason it was led for (Done.whys).
 interface Done { mark: number; times: number; whys: Set<Why>; aim: string; aimed: boolean }
 interface Read { actor: string; read: number; last?: CampaignEvent; mark: number; at: Map<string, string>;
-  done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number> }
+  done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>;
+  // Where the company was led back from to a place by the page (a retreat: what waits there turned it back), by place.
+  back: Map<string, string> }
 export class LedAgain {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
   // What the page led with before each command, by the command's place in the log: each act and its reasons.
@@ -44,6 +46,9 @@ export class LedAgain {
     'hungry', 'weary', 'lastSlept']);
   // The reasons that are the aim's (see Why).
   static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help']);
+  // The reasons that are what the aim names, there: not a way on through toward it (toward) but where it is (whoever
+  // the aim names, still standing where the company was led back from: test/small/idle-aim).
+  private static readonly named = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'held', 'help']);
   // What is led for the time it takes (a wait for the day, a night's camp): its time is what changes.
   private static readonly timed = new Set(['wait', 'rest', 'camp', 'study']);
   // A command that lets time pass and does nothing else.
@@ -69,7 +74,8 @@ export class LedAgain {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
-      r = { actor, read: 0, mark: 0, at: new Map(), done: new Map(), seen: new Set(), came: new Map() };
+      r = { actor, read: 0, mark: 0, at: new Map(), done: new Map(), seen: new Set(), came: new Map(),
+        back: new Map() };
       for (const c of campaign.module.initial) {
         if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
       }
@@ -89,9 +95,14 @@ export class LedAgain {
   // Whether this was led and done here twice, come off or not, with nothing happened since, and no reason to lead it
   // now that it was not led for then.
   // A way, once, where the page led the company back here (see the mark), unless it was the aim's: once round is
-  // allowed the aim's way (fled back up from the rats, the way down to them: test/weir-route).
+  // allowed the aim's way (fled back up from the rats, the way down to them: test/weir-route). But never the way back
+  // into a place the page itself led the company back out of (a retreat), nothing happened since, where the way is
+  // only on through it toward the aim: what turned it back is there still (OR-2833: the monk led toward the halls'
+  // gallery, back from it, and toward it again). Where the aim names what is there, it is led as before.
   again(place: string, command: string, whys: readonly Why[]): boolean {
     const round = LedAgain.way(command) && this.r.came.get(place) === this.r.mark;
+    const through = whys.every(w => !LedAgain.named.has(w));
+    if (round && through && this.r.back.get(place) === /,([^,)]+)\)$/.exec(command)?.[1]) { return true; }
     return [...this.r.done.get(place) ?? []].some(([led, d]) => d.mark === this.r.mark
       && d.times >= (round && d.aim === this.aim && !d.aimed ? 1 : 2)
       && whys.every(w => d.whys.has(w)) && CompanyRecall.same(command, led));
@@ -141,6 +152,9 @@ export class LedAgain {
     // "Tell the man with the black candle the town knows what he has done", failed, led a second and a third time).
     // Where the company now stands, come to by a step the page led, as the story stood then.
     if (moved && to) { if (as) { r.came.set(to, r.mark); } else { r.came.delete(to); } }
+    if (moved && to) {
+      if (here && as?.[1].has('retreat')) { r.back.set(to, here); } else { r.back.delete(to); }
+    }
     if (!here || !as) { return; }
     const done = r.done.get(here) ?? r.done.set(here, new Map()).get(here)!, was = done.get(as[0]);
     const again = was?.mark === r.mark, whys = new Set([...again ? was.whys : [], ...as[1]]);
