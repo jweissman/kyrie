@@ -31,7 +31,7 @@ class Fight {
         targets: [{ id: 'rat1', name: 'the first rat', odds: 0.6 }, { id: 'rat2', name: 'the second rat', odds: 0.7 }] },
       { id: 'defend', name: 'Defend', text: 'Guard.', cost: 0, price: '', cooldown: 0, scope: 'self', targets: [] }],
       exchanges: Array.from({ length: exchanges }, (_, i) => ({ n: i + 1, text: `Exchange ${i + 1}: Wenna strikes.`,
-        detail: '', round: 1 })) };
+        detail: '', round: 1, actor: 'wenna' })) };
   }
   static app(combat: CombatScreen): ReaderApp {
     const frame = { combat, opening: ['Rats come at you from the dark.'], leaf: {},
@@ -95,10 +95,11 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect([...html.matchAll(/data-row="([^"]+)"/g)].map(m => m[1])).toEqual(rows.map(r => r.id));
     expect(html).toContain('<div class="zx-region-inner"><div class="zx-text"><h1 class="zx-title">Wenna&#x27;s turn'
       + '</h1></div><ol class="zx-rows"');
-    // The log: how the fight began, then each exchange in order, the newest last, then how the fight stands.
+    // The log: how the fight began, then each exchange in order, the newest last, each round said where it begins and
+    // what came since the company last acted the newest (RoundsTold), then how the fight stands.
     combat.grind = 'Your blows barely bite them.';
     expect(ZxSides.field(app.state.frame!).log.map(l => [l.text, l.kind])).toEqual([['Rats come at you from the dark.',
-      'began'], ['Exchange 1: Wenna strikes.', 'blow'], ['Exchange 2: Wenna strikes.', 'latest'],
+      'began'], ['Round 1', 'round'], ['Exchange 1: Wenna strikes.', 'blow'], ['Exchange 2: Wenna strikes.', 'latest'],
     ['Your blows barely bite them.', 'stands']]);
     expect(html).toMatch(/data-region="log"[^>]*><div class="zx-region-inner"><div class="zx-log" data-slot="narr/);
   });

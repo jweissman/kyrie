@@ -23,7 +23,7 @@ import { Battle } from '../battle';
 import { ActionTime } from '../campaign/action-time';
 import type { BattleState, Command } from '../model';
 import { Tactics } from '../tactics'; import { Foregone } from '../ui/foregone'; import { Pressing } from '../pressing';
-import { BandNames } from '../narrative/band-names'; import { FoeIntents } from '../foe-intents';
+import { BandNames } from '../narrative/band-names';
 import { CombatTelling } from '../ui/combat-telling';
 import { PlaySession } from '../session/play-session';
 import { RepeatGuard } from '../session/repeat-guard';
@@ -419,15 +419,13 @@ export class Terminal {
       const pressed = new Pressing();
       // What came of each exchange since the company's last turn, told before it chooses again, as the page's fight
       // tells it (CombatTelling): only the hurts had shown between turns, the blows told after the fight.
-      const told = new Map<Battle, number>();
+      const told = new Map<Battle, number>(), rounds = new Map<Battle, number>();
       const event = await session.leg(choice.id, async battle => {
         const press = pressed.next(battle, pressing, BandNames.of(session.campaign));
         if (press.command) { return press.command; }
         if (press.halted) { console.log(`${press.halted} Choose again.`); pressing = false; }
-        const events = battle.events;
-        CombatTelling.since(events, told.get(battle) ?? events.length, battle.state).forEach(t => console.log(t.text));
-        FoeIntents.lines(battle, BandNames.of(session.campaign)).forEach(l => console.log(l));
-        told.set(battle, events.length);
+        const called = BandNames.of(session.campaign);
+        told.set(battle, TerminalFight.told(battle, { from: told.get(battle), rounds, called }));
         const command = await Terminal.command(battle.state, battle.legalCommands(), input, () => {
           pressing = true;
         });
