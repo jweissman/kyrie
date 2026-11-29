@@ -34,7 +34,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // probing, the mage's on care and the canon).
 // 236 → 237: a portrait of one's own people (portraits-1129), a tiny world on its horizon.
 // 237 → 239: heard below and a ward before (barrow2-1129), each on its horizon.
-const kept = { horizon: 243, rules: 89 };
+// 242 → 244: a recruit's own arms (wield-1129) and the high ground's fragment (lizardfolk-1129), each on its horizon.
+const kept = { horizon: 244, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
