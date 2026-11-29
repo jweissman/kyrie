@@ -34,7 +34,8 @@ export class ZxCreation {
       rows.push({ id: e.id, label: e.label, ...e.say ? { say: e.say } : {}, go: () => app.opening.edge(e.act) });
     }
     const place = step.place ? [`Step ${step.place.at} of ${step.place.of}`] : [];
-    return { kind: 'page', id: `create:${step.id}:${n}`, head: place, title: ZxPages.plain(step.ask), rows,
+    // The engine's page of the step (CreationPages): drawn as it is, never paged again by the frame (OR-2542, OR-2844).
+    return { kind: 'page', id: `create:${step.id}:${n}`, head: place, title: ZxPages.plain(step.ask), rows, paged: true,
       lines: step.how ? [{ text: ZxPages.plain(step.how), kind: 'how' }] : [],
       lit: Math.max(0, shown.findIndex(c => c.id === step.chosen)), busy: app.state.waiting ? ' ' : undefined,
       back: app.state.creation?.back ? () => app.opening.move('back') : app.opening.title,

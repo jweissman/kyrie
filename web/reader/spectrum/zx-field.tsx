@@ -59,10 +59,10 @@ export class ZxField {
         {foe.marks.length > 0 && <span className="zx-foe-marks">{foe.marks.join(', ')}</span>}</span>
     </li>;
   }
-  // A bar of eight cells, whole blocks and the rest dotted.
-  static bar(part: number): string {
-    const n = Math.max(0, Math.min(8, Math.round(part * 8)));
-    return `${'█'.repeat(n)}${'░'.repeat(8 - n)}`;
+  // A bar of eight cells (or as many as given), whole blocks and the rest dotted.
+  static bar(part: number, cells = 8): string {
+    const n = Math.max(0, Math.min(cells, Math.round(part * cells)));
+    return `${'█'.repeat(n)}${'░'.repeat(cells - n)}`;
   }
   // The telling, in order, the newest last and in view: scrolled to its foot as the page comes and as a line is told.
   private static Log({ lines }: { lines: ZxFieldParts['log'] }) {

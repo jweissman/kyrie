@@ -7,7 +7,7 @@ import { ZxWalk, type ZxWalkRow } from './zx-walk';
 // trade (a ware bought, a thing sold), the character's page, the way to the barrow's stair and down it to the first
 // fight, fought through. Every page come to is read as it stands (looked), for the census: which template drew it,
 // whether the painted page stood in for it, whether it was blank (no words, no rows, nothing under way), where the
-// diamond stood, and whether anything ran past the screen's side.
+// diamond stood, and whether anything ran past the screen's side, was cut short or was paged twice (two More…).
 export interface ZxPage {
   at: string; template: string | null; where: string; fallback: boolean; blank: boolean; diamond: boolean;
   overflow: string[];
@@ -35,10 +35,18 @@ export class ZxHour {
           return r.width > 0 && (r.right > box.right + 0.5 || r.left < box.left - 0.5);
         })
         .map(e => (e.textContent ?? '').slice(0, 40)) : [];
+      // Nothing cut short: a statbox's name (OR-2544), the keys' line at its right or under its box's foot.
+      const cut = [...document.querySelectorAll<HTMLElement>('.zx-gauge-name, .zx-foot')].filter(e => {
+        const r = e.getBoundingClientRect(), region = e.closest('[data-region]')?.getBoundingClientRect();
+        return e.scrollWidth > e.clientWidth + 1 || (r.height > 0 && !!region && r.bottom > region.bottom + 0.5);
+      }).map(e => `cut: ${(e.textContent ?? '').slice(0, 40)}`);
+      // One More… a screen at most (OR-2542).
+      const mores = [...document.querySelectorAll('.zx-row')].filter(r => /^More…/.test((r.textContent ?? '').trim())).length;
       return { template: zx?.dataset.template ?? null, where: document.querySelector('.zx-where')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
         blank: !zx || (!words && !rows && !zx.getAttribute('aria-busy')), rows,
         diamond: !!(box && d && Math.abs(d.right - box.right) < 1 && Math.abs(d.bottom - box.bottom) < 1),
-        overflow: [...wide, ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : []] };
+        overflow: [...wide, ...cut, ...mores > 1 ? [`${mores} More… rows`] : [],
+          ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : []] };
     });
     const out = { at, ...read };
     if (process.env.KYRIE_ZX_SHOTS) {

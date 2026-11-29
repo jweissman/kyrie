@@ -58,7 +58,9 @@ export class ZxPlay {
       depths }));
     const armed = frame.question?.armed, lit = armed ? Math.max(0, (asked?.rows ?? app.menu.choices)
       .findIndex(c => c.command === armed.command)) : 0;
+    // The place's question a page at a time, the engine's (PlaceQuestion): drawn as it is, never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}`,
+      ...asked ? { paged: true } : {},
       ...ZxPlay.head(app, frame), ...ZxPlay.picture(frame), rows, lit,
       lines: ZxPlay.told(app, frame), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
@@ -94,7 +96,7 @@ export class ZxPlay {
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: { src: face.large, focus: face.focus } } : ZxPlay.picture(frame),
-      lines, rows: t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths })), lit: 0, back: app.back,
+      lines, rows: t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths })), paged: true, lit: 0, back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   static readonly heard = 6;

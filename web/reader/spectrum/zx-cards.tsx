@@ -47,7 +47,8 @@ export class ZxCards {
       { text: ZxCards.leaders(table), kind: 'leaders' }];
     const unpictured = { ...scene };
     delete unpictured.picture;
-    return <ZxScreen.View parts={{ ...unpictured, kind: 'cards', id: `cards:${frame.screen.elapsed}:${table.mine}:${table.hers}`,
+    // The hand's moves unfolded here, by the Spectrum: paged by the frame, as they are no page of the engine's.
+    return <ZxScreen.View parts={{ ...unpictured, paged: false, kind: 'cards', id: `cards:${frame.screen.elapsed}:${table.mine}:${table.hers}`,
       head: ['FOG', ...scene.head ?? []], rows, lit: 0,
       status: `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
       title: 'The window table', lines, body: <ZxCards.Spread cards={ZxCards.table(table)} label="the table" /> }} />;

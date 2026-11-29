@@ -11,7 +11,9 @@ import { PressHold } from './press-hold';
 // it, a press (PressGuard.once). The control is any element: a row, a card, a sign in the sky.
 export interface HeldEnds { read: () => void; take: () => void }
 export class HeldPress {
-  static use(press: Press | undefined, ends: HeldEnds): Record<string, unknown> {
+  // taken: a count that rises each time a client takes the control by a press of its own while it is armed (the
+  // Spectrum's Enter again, OR-2543): committed as a hold is, then taken.
+  static use(press: Press | undefined, ends: HeldEnds, taken = 0): Record<string, unknown> {
     const [holding, hold] = useState(false), [committed, commit] = useState(false), latest = useRef(ends);
     const ms = Presses.held(press) ? press.ms : 0, owner = useRef({});
     latest.current = ends;
@@ -24,6 +26,11 @@ export class HeldPress {
     }
     // Gone from the page, it lets go of anything it held, and of the page if it was the one taken.
     useEffect(() => () => { machine.current?.m.cancel(); CommitHold.free(owner.current); }, []);
+    useEffect(() => {
+      if (!taken || !Presses.held(press)) { return; }
+      HeldPress.commit(owner.current, hold, commit);
+      latest.current.take();
+    }, [taken]);
     if (!Presses.held(press)) { return PressGuard.once(() => latest.current.take()); }
     return HeldPress.props(machine.current.m, { holding, committed }, ms);
   }

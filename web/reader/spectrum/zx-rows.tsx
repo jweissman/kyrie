@@ -39,9 +39,10 @@ export class ZxRows {
   static held(row: ZxRow): boolean { return Presses.held(row.press); }
   // A row drawn: its bar's cell, its words and aside, its price; lit where the keys or the hand are on it (ink and
   // paper swapped, nothing moved), filling while held.
-  static Row({ row, n, lit, armed, onLight }: { row: ZxRow; n: number; lit: boolean; armed: boolean;
-    onLight: () => void }) {
-    const pressed = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go });
+  // taken: how many times the keys have taken it while armed (Enter again), committed as a hold is (HeldPress).
+  static Row({ row, n, lit, armed, taken = 0, onLight }: { row: ZxRow; n: number; lit: boolean; armed: boolean;
+    taken?: number; onLight: () => void }) {
+    const pressed = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go }, taken);
     const inside = <>
       <i className={`row-mark zx-bar${row.tone ? ` tone-${row.tone}` : ''}`} aria-hidden="true" />
       <span className="zx-words">{row.chosen ? '* ' : ''}{row.label}

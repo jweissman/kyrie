@@ -21,6 +21,8 @@ import { SettingPort } from '../setting-port';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;
+  // The name said short, as a stat block says it (STR, DEX): for a line too narrow for the whole (OR-2544).
+  short: string;
   // The score said as a graded word (QualityWords: mighty, nimble, brilliant).
   word: string;
   // What a fight reads (Orsino's rounding) and what a check reads (rounded down): the same score, two rules.
@@ -58,6 +60,8 @@ export interface Recruit {
 export class CharacterSheets {
   static readonly names: Record<Attribute, string> = { strength: 'Strength', dexterity: 'Dexterity',
     constitution: 'Constitution', intelligence: 'Intelligence', wisdom: 'Wisdom', charisma: 'Charisma' };
+  static readonly shorts: Record<Attribute, string> = { strength: 'STR', dexterity: 'DEX', constitution: 'CON',
+    intelligence: 'INT', wisdom: 'WIS', charisma: 'CHA' };
   static readonly rests: Record<Attribute, string> = {
     strength: 'blows struck with a weapon in hand, and what they do; lifting and climbing',
     dexterity: 'how hard you are to hit; shots from a bow or a sling; locks, traps and going unseen',
@@ -128,8 +132,8 @@ export class CharacterSheets {
   private static made(catalog: ItemCatalog, c: Creature): CharacterSheet {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
     return {
-      qualities: CreatureSchema.attributes.map(id => ({ id, name: this.names[id], score: scores[id], base: c.base[id],
-        word: QualityWords.of(id, scores[id]),
+      qualities: CreatureSchema.attributes.map(id => ({ id, name: this.names[id], short: this.shorts[id],
+        score: scores[id], base: c.base[id], word: QualityWords.of(id, scores[id]),
         fight: Fighting.statMod(scores[id]), check: Math.floor((c.base[id] - 10) / 2), rests: this.rests[id] })),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
         ...this.specialty(c), ...this.born(c) };

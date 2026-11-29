@@ -1,5 +1,6 @@
 import type { ZxParts } from './zx-screen';
 import { ZxRows, type ZxRow } from './zx-rows';
+import { CommitHold } from '../commit-hold';
 
 // The Spectrum's keys, on the window before anything under it, for as long as its screen is up: Q and A (or the
 // arrows) move the light, Enter or Space take the lit row (a held row's first press reads it and arms it, the second
@@ -9,6 +10,8 @@ import { ZxRows, type ZxRow } from './zx-rows';
 export interface ZxNow { parts: ZxParts; rows: ZxRow[]; lit: number; armed?: string; pages: number; page: number }
 export interface ZxSet {
   light: (n: number) => void; arm: (id?: string) => void; say: (s?: string) => void; turn: (page: number) => void;
+  // A held row taken by Enter again: committed as a hold commits it, then taken (ZxRows.Row, HeldPress).
+  take: (id: string) => void;
 }
 export class ZxKeys {
   constructor(private readonly latest: { current: ZxNow }, private readonly set: ZxSet) {}
@@ -44,13 +47,15 @@ export class ZxKeys {
     return /^[1-9]$/.test(key);
   }
   private static take(row: ZxRow | undefined, n: number, now: ZxNow, set: ZxSet): boolean {
-    if (!row || row.shut || now.parts.busy) { return true; }
+    // Nothing is taken while the screen waits on the engine, or is held for a long press's answer (CommitHold).
+    if (!row || row.shut || now.parts.busy || CommitHold.held) { return true; }
     if (ZxRows.held(row) && now.armed !== row.id) {
       set.light(n); set.arm(row.id); row.read?.();
       set.say(`${row.say ?? row.label} (ENTER again, or hold, to take it)`);
       return true;
     }
-    set.arm(undefined); set.light(n); row.go();
+    set.arm(undefined); set.light(n);
+    if (ZxRows.held(row)) { set.take(row.id); } else { row.go(); }
     return true;
   }
   // What the diamond holds, as the engine says it, in a line.

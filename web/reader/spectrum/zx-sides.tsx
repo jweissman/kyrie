@@ -92,6 +92,7 @@ export class ZxSides {
       ...m.maxMana ? [{ id: 'mana', name: 'MANA', bar: m.mana / m.maxMana, value: `${m.mana}/${m.maxMana}` }] : [],
       { id: 'level', name: 'LEVEL', value: String(m.level),
         ...m.toward ? { bar: Math.min(1, m.toward.have / Math.max(1, m.toward.need)) } : {} },
-      ...(m.sheet?.qualities ?? []).map(q => ({ id: q.id, name: q.name.toUpperCase(), bar: q.score / 20, value: `${q.word.toUpperCase()} ${q.score}` }))];
+      ...(m.sheet?.qualities ?? []).map(q => ({ id: q.id, name: q.name.toUpperCase(), short: q.short, bar: q.score / 20,
+        value: `${q.word.toUpperCase()} ${q.score}` }))];
   }
 }
