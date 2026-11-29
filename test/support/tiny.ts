@@ -16,6 +16,7 @@ import { Costs, type Tally } from '../../src/costs';
 import type { Screen } from '../../src/ui/screen-types';
 import { Earned } from '../../src/lang/index';
 import { Horizon } from './horizon';
+import { KyrOracle } from './kyr-oracle';
 
 // The smallest world a rule can be proved in (Mission 21, Phase 0): one Kyr module written in the spec (see
 // SingleModule), on the shared rules, started in a tenth of a second in a process that has started one (0.22 s warm
@@ -34,6 +35,7 @@ export class Tiny {
   // What its start crossed (see Costs): a tiny world draws no country and composes no world.
   costs: Tally = {};
   private horizon?: Horizon;
+  private oracle?: KyrOracle;
   private constructor(readonly journey: Journey) { this.look(); }
   // The module's body (or a whole `Module t "…" { … }`), the company's members, and any other rules it reads; and the
   // land of its place `region` where it has one drawn by hand, its open country as places t0, t1… (see LandModel).
@@ -58,6 +60,8 @@ export class Tiny {
     if (options.earned) { Earned.grant(session.campaign); }
     const tiny = new Tiny(Journey.of(session, true));
     tiny.costs = Costs.since(mark);
+    // Beside the reference interpreter, where KYR_ORACLE asks (OR-2561).
+    tiny.oracle = KyrOracle.begin(kyr, tiny.world);
     return tiny;
   }
   // What it does, a read beyond its horizon said as one (see Horizon).
@@ -76,6 +80,13 @@ export class Tiny {
   }
   // Steps by the labels a player sees (see Journey), then the page as it is drawn after them.
   async play(...steps: string[]): Promise<this> {
+    const oracle = this.oracle;
+    if (oracle) {
+      return this.within(async () => {
+        for (const step of steps) { await this.journey.play(step); oracle.step(step, this.world); }
+        return this.look();
+      });
+    }
     return this.within(async () => { await this.journey.play(...steps); return this.look(); });
   }
   // A command by its id, as the page sends it, told as the page tells it.
