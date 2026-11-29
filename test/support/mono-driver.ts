@@ -290,7 +290,7 @@ export class MonoDriver {
     if (!on && await this.page.locator(drawn).count()) {
       // Chosen again where it asks before it is done (a fight that could be lost: Grave), as pick does.
       await this.click(drawn);
-      if ((await this.inspect()).confirming === id) { await this.click(drawn); }
+      if (await this.asks(drawn, id)) { await this.click(drawn); }
       return 'page';
     }
     try { await this.pick(c => c.id === id, id); return 'page'; } catch (e) {
@@ -353,7 +353,8 @@ export class MonoDriver {
     const asked = index < 0 ? [...state.asked ?? [], ...await this.within()].find(test) : undefined;
     if (asked) {
       await this.pressAsked(asked.id);
-      if ((await this.inspect()).confirming === asked.id) { await this.pressAsked(asked.id); }
+      if (await this.asks(`.intentions [data-choice="${asked.id.replace(/["\\]/g, '\\$&')}"] >> visible=true >> nth=0`,
+        asked.id)) { await this.pressAsked(asked.id); }
       return;
     }
     if (index < 0) { throw new Error(`No choice ${what}: ${state.choices.map(c => `${c.id} "${c.label}"`).join(' | ')}`); }
@@ -374,6 +375,11 @@ export class MonoDriver {
     const ids = await this.page.locator('.intentions [data-choice]').evaluateAll(es =>
       es.map(e => (e as HTMLElement).dataset.choice ?? ''));
     return ids.filter(id => /\/\d+:/.test(id)).map(id => ({ id, label: id.replace(/^.*\/\d+:/, '') }));
+  }
+  // Whether a row pressed once is armed, asking before it is done (Grave: the session's, OR-2802): said so where it is
+  // drawn, or the menu's own choice armed.
+  private async asks(drawn: string, id: string): Promise<boolean> {
+    return (await this.inspect()).armed === id || (await this.page.locator(drawn).locator('.grave-said').count()) > 0;
   }
   // A row of the engine's question pressed where the page draws it, its pages turned by Something else… to it.
   private async pressAsked(id: string) {
