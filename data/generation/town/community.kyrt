@@ -1,0 +1,24 @@
+# community: a community's places, written as Kyr (src/world/community/community-writer.ts)
+// A Kyr template (see src/world/kyr-template.ts); the names and what is seen, made in the writer from the community's
+// tables, go in as Kyr strings ({!name}, {!way}, {!scene}...). For the town {t}: `houses` where its people are at night
+// ({!name}); `workplace` each workplace {w} off the green, at {x}, {y}{!indoors}, its {kind} from the green; and at a
+// founding's own place, `below` the stair down to what lies under it ({b}{!under}), and `view` the climb to its top
+// ({v}), to see the country from.
+--- houses
+  Place {t}_houses {!name} is room within {t} indoors.
+--- workplace
+  Place {w} {!name} is room within {t} at {x}, {y}{!indoors}.
+  Passage {w}_way {!way} is {kind} between {t}_green and {w}.
+  Observe {w}_scene at {w} as fixture when true {!scene}.
+--- below
+  Place {b} {!name} is room within {t}{!under}.
+  Passage {b}_way {!way} is stair between {w} and {b}.
+  Observe {b}_scene at {b} as fixture when true {!scene}.
+--- view
+  Thing {v} {!name} at {w} is scenery {
+    State below {!unseen}.
+    State above {!down}.
+    Change climb {!change} from below to above.
+  }
+  Observe {v}_seen at {w} as sign when state({v}, above) {!seen}.
+  Rule {v}_down when state({v}, above) and not at(party, {w}) { Assert state({v}, below). }

@@ -4,6 +4,7 @@ import { Canon } from '../../canon/canon';
 import { RegionGrowth } from '../region-growth';
 import trades from '../../../data/generation/scenes/occupations.json';
 import text from '../../../data/generation/town/errands.kyrt' with { type: 'text' };
+import community from '../../../data/generation/town/community.kyrt' with { type: 'text' };
 import { KyrTemplates } from '../kyr-template';
 import { RegionGeography } from '../region-geography';
 import { RegionNews } from '../region-news';
@@ -25,17 +26,22 @@ export class CommunityWriter {
     return KyrTemplates.declared(this.template.sections.filter(t => t.group === group).flatMap(t => t.lines), values,
       `errands ${group}`);
   }
+  // A community's places: the author's, in data/generation/town/community.kyrt.
+  static readonly places = KyrTemplates.parse(community);
+  private static placed(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.places, group, values, 'community');
+  }
   // Where the workplaces stand about the green: the spots of its grid the green, inn, shrine and shop leave free.
   static readonly spots: [number, number][] = [[0, 0], [2, 0], [0, 2], [1, 2], [2, 2]];
   static lines(region: Region, c: Community): string[] {
     const s = c.settlement, q = this.q;
     return [
-      `  Place ${s.id}_houses ${q(`the houses of ${s.name}`)} is room within ${s.id} indoors.`,
+      ...this.placed('houses', { t: s.id, name: q(`the houses of ${s.name}`) }),
       ...c.workplaces.flatMap((w, i) => {
         const [x, y] = this.spots[i] ?? [3, i];
-        return [`  Place ${w.id} ${q(w.name)} is room within ${s.id} at ${x}, ${y}${w.indoors ? ' indoors' : ''}.`,
-          `  Passage ${w.id}_way ${q(w.indoors ? `the door of ${w.name}` : `the way to ${w.name}`)} is ${w.indoors ? 'door' : 'path'} between ${s.id}_green and ${w.id}.`,
-          `  Observe ${w.id}_scene at ${w.id} as fixture when true ${q(w.scene)}.`, ...w.place ? this.depth(s.id, w) : []];
+        return [...this.placed('workplace', { t: s.id, w: w.id, name: q(w.name), x: `${x}`, y: `${y}`,
+          indoors: w.indoors ? ' indoors' : '', way: q(w.indoors ? `the door of ${w.name}` : `the way to ${w.name}`),
+          kind: w.indoors ? 'door' : 'path', scene: q(w.scene) }), ...w.place ? this.depth(s.id, w) : []];
       }),
       ...c.residents.flatMap(r => this.resident(region, c, r)),
       ...c.animals.filter(a => a.at).flatMap(a => this.animal(a)),
@@ -48,17 +54,14 @@ export class CommunityWriter {
   private static depth(town: string, w: Workplace): string[] {
     const p = w.place!, q = this.q, below = p.below && `${w.id}_${p.below.id}`, lines: string[] = [];
     if (p.below && below) {
-      lines.push(`  Place ${below} ${q(p.below.name)} is room within ${town}${p.below.underground ? ' underground' : ''}.`,
-        `  Passage ${below}_way ${q(p.below.way)} is stair between ${w.id} and ${below}.`,
-        `  Observe ${below}_scene at ${below} as fixture when true ${q(p.below.scene)}.`);
+      lines.push(...this.placed('below', { t: town, w: w.id, b: below, name: q(p.below.name),
+        under: p.below.underground ? ' underground' : '', way: q(p.below.way), scene: q(p.below.scene) }));
     }
     for (const t of p.things ?? []) { lines.push(...Features.lines(`${w.id}_${t.id}`, t.below && below ? below : w.id, t)); }
     if (p.view) {
       const v = `${w.id}_view`;
-      lines.push(`  Thing ${v} ${q(p.view.name)} at ${w.id} is scenery {`, `    State below ${q(p.view.unseen)}.`,
-        '    State above "The way down is the ladder you came up.".', `    Change climb ${q(p.view.change)} from below to above.`,
-        '  }', `  Observe ${v}_seen at ${w.id} as sign when state(${v}, above) ${q(p.view.seen)}.`,
-        `  Rule ${v}_down when state(${v}, above) and not at(party, ${w.id}) { Assert state(${v}, below). }`);
+      lines.push(...this.placed('view', { w: w.id, v, name: q(p.view.name), unseen: q(p.view.unseen),
+        down: q('The way down is the ladder you came up.'), change: q(p.view.change), seen: q(p.view.seen) }));
     }
     return lines;
   }
