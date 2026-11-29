@@ -2321,7 +2321,12 @@
   "OR-2832": "startup",
   "OR-2833": "fight",
   "OR-2834": "art",
-  "OR-2835": "creation"
+  "OR-2835": "creation",
+  "OR-3020": "travel",
+  "OR-3021": "travel",
+  "OR-3022": "travel",
+  "OR-3023": "travel",
+  "OR-3024": "creation"
  },
  "aspects": [
   {
