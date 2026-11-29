@@ -1,0 +1,28 @@
+# notice: the notice on the well-post that gathers what each of the town's troubles says of itself
+// A Kyr template (see src/world/kyr-template.ts), written for the town's undertown (src/world/region-undertown.ts),
+// which nails it up where the town has troubles: {t} is the town's id, {notice} the notice's; {!said} what it says, a
+// Kyr string of what each trouble says of itself (undertown.kyrt's ">>" lines); {!open} the troubles still open
+// (able(…) or …), {!told} each who gives a job on it told of, {!paid} every job on it paid. Read, a lead in the
+// Notes, and each job an aim only when the one who gives it is asked (HP-01).
+--- notice
+  Entity {notice}: fact {!said}.
+// The notice is a thing on the green, found among what is there to look at, not a line of the green's own
+// description (the owner, 7 November: the place had read as a list of objects).
+  Thing {notice}_post "the notice on the well-post" at {t}_green { }
+// A sign while unread: the first dungeon's invitation, led as soon as no held aim leads (the coordinator's call, 24
+// November, on OR-370 and the owner's "unmistakable" first dungeon).
+  Observe {notice}_up near {notice}_post of {notice}_post as sign when ({!open}) and not knows(party, {notice}) and not stale({notice}) "A notice is nailed to the post by the well, written over in several hands.".
+// Read, it has told the company what the matter is with each who gives a job on it: their troubles can be asked of
+// them (OR-423), as if they had said it themselves.
+  Action {notice}_read(actor: group, site: place) "Read the notice on the well-post" {
+    Requires able(actor) and at(actor, site) and at(actor, {t}_green) and not knows(actor, {notice}) and ({!open}) and not stale({notice}).
+    Time 1.
+    On success { Assert knows(actor, {notice}).{!told} }
+    Result {!said}.
+  }
+// The notice a lead asked of its givers, and spent (stale) once every job on it is paid, a lead let go from the Notes:
+// it had stayed among them after (FH-05). One "asked" for each who gives a job on it.
+--- asked
+  Initially Assert askedOf({notice}, {giver}).
+--- spent
+  Rule {notice}_spent when {!paid} and not stale({notice}) { Assert stale({notice}). }

@@ -1,7 +1,7 @@
 {
  "kinds": {
   "once": {
-   "all": 105,
+   "all": 106,
    "ready": 0
   },
   "double": {
@@ -75,6 +75,7 @@
   "data/generation/deep/carried.kyrt": 1,
   "data/generation/deep/mechanisms.kyrt": 1,
   "data/generation/town/undertown.kyrt": 7,
+  "data/generation/town/vault.kyrt": 1,
   "data/goings-on/circus/acts.kyr": 1,
   "data/goings-on/circus/progress.kyr": 1,
   "data/goings-on/iscoed-gate/situation.kyr": 2,
