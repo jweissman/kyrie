@@ -15,3 +15,14 @@ Feature: Cities of the canon, seated by rule
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
+
+  @OR-4043 @P2 @direction
+  Scenario: Each anchor's second institution has places, people and a route a rumour can reach
+    Wanted: Each canonical anchor needs a second working institution beyond its first defining office: an actual
+      place, holder or clerk, procedure, ordinary material evidence, and a route from another part of the country;
+      starting-story rumours may then name that institution without promising a place that the world has not seated
+    Status: open (29 Nov)
+    How: acceptance: a seated anchor exposes the second institution in its geography and one headless journey can use
+      a token, credential or hearsay to reach an executable service there
+    Sources: the owner's review of the 29 November starting-story links; OR-451
+    When: M22-gamma, World

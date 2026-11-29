@@ -47,7 +47,8 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(all(s).some(l => /ratsbane|Sleep over the rats|firebomb/.test(l))).toBe(false);
     s = await Store.walk(r, s, /^Wait until dark/, /^Wait in the dark of the cellar/);
     expect(said(s)).toMatch(/holding the lantern up, is the apprentice of Caw/);
-    // The escape route leaves a material answer as well as prose: a factor's tally and a named office beyond town.
+    // The escape route leaves a material token, not coin: its gear category determines the emblem and trade class.
+    expect(j.campaign.catalog.find('factor_tally')?.category).toBe('gear');
     s = await Store.walk(r, s, /^Collect a factor.s brass tally/);
     // Two words, two houses: kept, the lad stays and tells of the drain; marched up, he is turned out.
     const marched = Store.fork(j);

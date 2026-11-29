@@ -31,10 +31,11 @@ The generated undertown still has three familiar paying roles: merchant, priest,
 and still end in the same relation: kill or coax, receive coin and equipment, mark the giver grateful. Method-specific
 remarks help, but they do not yet give the next scene a different participant or obligation.
 
-The 29 November variation pass therefore leaves a usable remainder in the strongest branches: the corn-store's factor
-tally, the mill's child debt-chit, the burial chapter's copied books, the quarry's Road mark, and origin-specific links
-carried by the recruitable hand. These are starts, not a licence to replace every reward with lore. A further-author
-should ask what someone can do with the remainder in play.
+The 29 November variation pass leaves local evidence in the strongest branches: the corn-store's factor tally, the
+mill's child debt-chit, copied burial books, the quarry's Road mark, and claims carried by the recruitable hand. The
+tokens are real, but the larger offices and chapters are hearsay until the world seats them. OR-4043 owns that
+follow-through for canonical anchors. A further author must not turn the rumour into a reachable destination without
+first placing its person, office and route.
 
 ### 3. A final-fate ledger is standing in for an aftermath
 
@@ -66,9 +67,9 @@ not yet connecting to it.
 
 A real hook needs at least one of: a person who can be found, an object bearing authority, a route or place, a right the
 institution grants, an obligation it collects, or a practical act in which the player can use the connection. “This is
-known” is a journal atom, not a future scene. The strongest hook in the current pass is an item plus a topic plus a
-fact: the factor's tally can be shown, the debt-chit names a counting-house practice, and the copied burial book can be
-carried to another shrine.
+known” is a journal atom, not a future scene. The current pass has an item plus a local conversation: the factor's
+tally and debt-chit can be shown, and the burial books can be discussed. Their institutions remain explicitly rumour.
+Only a seated institution can turn those tokens into a journey with an answer at the end.
 
 ### 6. Static problems still wait politely forever
 
@@ -116,8 +117,9 @@ Before a new scene is accepted, answer these questions in order.
 5. **Aftermath.** Name one immediate material change, one remembered relation, and one future use. The last may be a
    route, person, object, claim, capability, process, or obligation. Coin alone is not enough.
 6. **World hook.** Give a larger institution a working edge: whom it employs, what it holds, where it can be reached,
-   what it charges, or what it can authorize. A bare fact is hearsay; an object, passage, person, or right makes the hook
-   playable.
+   what it charges, or what it can authorize. If those do not exist yet, attribute the claim to a person and say what
+   is unknown. File the missing institution as a wanted row. An object, passage, person or right makes the hook playable;
+   a bare fact remains hearsay and must not promise a route.
 7. **Shared semantics.** Write effects another independently authored module can read without importing the scene's
    private “final-fate” flags. If prose promises custody, passage, office, promise, report, capability, or transformation,
    settle that form of state.
