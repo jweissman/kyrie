@@ -33,6 +33,9 @@ export class ClientDecisions {
       at: new RegExp([/\bid\s*===\s*'(options|quit|back|title|load-file|continue|begin|build|set-out-now)'/.source,
         /\bas (Way|Paused|Beginning)\b/.source, /\bEndingPage\.(again|title)\b/.source, /\brow\.setting\b/.source]
         .join('|'), 'g') },
+    // OR-2802: which grave act has been chosen once, remembered by a client, not the session's (Question.armed).
+    armed: { why: 'which grave act was chosen once, a client\'s memory, not the session\'s (Question.armed, OR-2802)',
+      at: /\bconfirming\b/g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};

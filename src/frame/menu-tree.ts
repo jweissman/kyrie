@@ -10,6 +10,7 @@ import { TalkQuestion, type Question } from './talk-question';
 import { PlaceQuestion } from './place-question';
 import { RowDepths } from './row-depths';
 import { SheetTree, type Books } from './sheet-tree';
+import { ArmedRow } from './armed-row';
 import { PlaceWays, type WayNode } from './place-ways';
 import { PlaceFacets } from '../presentation/place-facets';
 import { PlayerRevision } from '../presentation/player-revision';
@@ -83,7 +84,12 @@ export class MenuTree {
   static question(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode; combat?: Frame['combat'] }, focus: Focus,
     conversation?: Conversation, campaign?: Campaign): Question {
     const question = this.ofFocus(frame, focus, conversation, campaign);
-    return frame.combat ? { ...question, fight: SheetTree.fight(frame.combat) } : question;
+    const asked = frame.combat ? { ...question, fight: SheetTree.fight(frame.combat) } : question;
+    // The grave act chosen once, where it is still offered (OR-2802).
+    const armed = ArmedRow.of(focus.armed, { ...frame.menu ? { menu: frame.menu } : {},
+      ...asked.place ? { place: asked.place.rows } : {}, ...asked.talk ? { talk: asked.talk.rows } : {},
+      ...asked.fight ? { fight: asked.fight } : {} });
+    return armed ? { ...asked, armed } : asked;
   }
   private static ofFocus(frame: Pick<Frame, 'screen' | 'leaf'> & { menu?: MenuNode }, focus: Focus,
     conversation?: Conversation, campaign?: Campaign): Question {

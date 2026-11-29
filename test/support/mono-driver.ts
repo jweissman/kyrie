@@ -16,7 +16,7 @@ export interface MonoInspection {
   glance?: { arrival: string; sight?: string; acts: { choice: string; why: string; marks: string[] }[];
     ways: string[] };
   sheets?: { look: string[]; ways: string[]; more: string[] };
-  confirming?: string;
+  armed?: string;
   // Every id the page can do now (the engine's offer as the page holds it), and the aims as the journal draws them.
   observed?: string[];
   aims?: { id: string; text: string; followed?: true; follow?: string }[];
@@ -340,7 +340,7 @@ export class MonoDriver {
     if (index < 0) { throw new Error(`No choice ${what}: ${state.choices.map(c => `${c.id} "${c.label}"`).join(' | ')}`); }
     for (let again = 0; again < 2; again++) {
       if (this.pointer || !await this.keyed(state, index)) { await this.tap(index); }
-      if ((await this.inspect()).confirming !== state.choices[index]!.id) { return; }
+      if ((await this.inspect()).armed !== state.choices[index]!.id) { return; }
     }
   }
   // A choice done by the keys, as a player at a keyboard does it: where the arrows reach it (on the page; at a place at

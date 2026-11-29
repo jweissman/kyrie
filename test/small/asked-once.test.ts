@@ -37,7 +37,8 @@ describe('what a client remembers', () => {
       grave: 'there is no climbing back out' };
     const said = Grave.said(c)!;
     expect(said).toBe('There is no climbing back out. It cannot be undone. Choose it again to do it.');
-    const app = { state: { confirming: c.id, frame: { screen: {}, leaf: {} } },
+    const app = { state: { frame: { screen: {}, leaf: {}, question: { focus: { kind: 'place' },
+      armed: { command: c.command, said } } } },
       props: { query: new URLSearchParams() } };
     expect(ZxPlay.row(app as unknown as ReaderApp, c, { depths: undefined }).say).toBe(said);
     const draw = { app, index: new Map<string, number>(), open: new Set<string>() } as never;

@@ -90,8 +90,7 @@ export class EngineHost {
     if (request.kind === 'about') { return Oracle.of(BuildStamp.about, this.session, this.screen, this.last); }
     this.danger.stop();
     switch (request.kind) {
-      case 'catalog': return Creation.catalog();
-      case 'setting': return this.creation.setting(request.campaign);
+      case 'catalog': return Creation.catalog(); case 'setting': return this.creation.setting(request.campaign);
       case 'world': case 'ahead': case 'seed': return this.foresight.asked(request);
       case 'beginning': return FirstChoice.step({ ...request.kept ? { kept: request.kept } : {} });
       case 'idle': await this.idle(); return null;
@@ -103,7 +102,9 @@ export class EngineHost {
       case 'begin': return this.begin(request);
       case 'ready': this.starts.prepare(request); return null;
       case 'resume': return this.resume(request.saved, { world: request.world, apart: request.apart });
-      case 'perform': return this.command(() => this.repeats.pressed(request) ?? this.perform(request.command));
+      // A grave move of a fight chosen once (OR-2802), within the battle's turn: armed, and the frame told again.
+      case 'perform': return this.turn && EngineAside.arms(this.session!, request.command) ? this.frame()
+        : this.command(() => this.repeats.pressed(request) ?? this.perform(request.command));
       case 'fight': this.pressing = !!request.through; this.fight(request.choice); return null;
       case 'travel': return this.command(() => this.travel(request.destination));
       case 'plan': return Itineraries.plan(this.session!.campaign, request.destination)?.legs.map(l => l.to) ?? null;
@@ -352,6 +353,7 @@ export class EngineHost {
     return said.length ? said : [''];
   }
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
+  // Whatever was armed in the turn is let go by it.
   private fight(choice?: string) {
     const turn = this.turn;
     if (!turn) { return; }
@@ -359,7 +361,7 @@ export class EngineHost {
     const chosen = choice ? legal.find(c => c.actor === battle.state.actor && c.ability === ability
       && (!target || c.target === target)) : Tactics.choose(battle.state, battle.plain(legal));
     if (!chosen) { throw new Error('That is no longer possible.'); }
-    this.turn = undefined; turn.resolve(chosen);
+    this.turn = undefined; this.session?.arm(undefined); turn.resolve(chosen);
   }
   // A frame once a command is done, with the game to keep in this browser sent after it.
   private settled(): Frame {

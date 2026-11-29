@@ -26,7 +26,10 @@ import type { SheetNode } from './sheet-tree';
 // is had to ask it of.
 // In a fight, its hand (SheetTree, OR-2062): its kinds of move and whom each is aimed at, every row and what it is
 // inside, a client choosing only which are open.
-export interface Question { focus: Focus; talk?: TalkAsked; place?: PlaceAsked; fight?: SheetNode }
+// armed: the grave act chosen once (OR-2802), by its command and what it says, which asks again before it is done: the
+// session's (Focus.armed), every client reading it here (Grave.press, Armed).
+export interface Question { focus: Focus; talk?: TalkAsked; place?: PlaceAsked; fight?: SheetNode; armed?: Armed }
+export interface Armed { command: string; said: string }
 // A conversation's question: whom, what has passed (its lines), and what can be said now, in the order it is drawn
 // (an answer owed, a page of what can be said with Trade among it, taking leave; or, trading, what they buy of the
 // company's, their wares and services, and Back); each row with its command, and the leaves each row's mark is the
