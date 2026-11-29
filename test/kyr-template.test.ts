@@ -29,9 +29,9 @@ describe('a Kyr template', () => {
     const said = (company: number) => KyrTemplates.fill(rats.lines, RegionUndertown.values('s1', 'Lowmouth', company,
       { merchant: 's1_shop', priest: 's1_shrine', innkeeper: 's1_taproom' })).join('\n');
     expect(said(1)).toContain('Numbers 2.');
-    expect(said(1)).toContain('Rats, a couple of them at the least, and bold with it.');
+    expect(said(1)).toContain('Rats, a couple of them at the least.');
     expect(said(3)).toContain('Numbers 5.');
-    expect(said(3)).toContain('Rats, a whole nest of them, and bold with it.');
+    expect(said(3)).toContain('Rats, a whole nest of them.');
   });
   // A group's option fixed, as a kit's author fixes a dimension (Iscoed's first town keeps the corn-store's rats):
   // written in place of the one drawn, and the groups after it drawn as they would have been.

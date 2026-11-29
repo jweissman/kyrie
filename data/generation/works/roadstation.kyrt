@@ -252,14 +252,14 @@
   }
   Observe {w}_scholar_seen at {w}_hall when able({w}_scholar) "At the end of the hall a young scholar sits cross-legged on the platform, wrapped in a blanket. A board lies across their knees, and they are copying the painted road onto paper. A lantern, a pot of ink, a heel of bread.".
   Topic {w}_scholar_talks with {w}_scholar "Ask {{w}_scholar} what they are doing here" when able({w}_scholar) once {
-    Says "'Copying,' says {{w}_scholar}, without looking up, then looks up. 'Oh. People. Good. I mean, hello. I am copying the road. The Posts put every stage on one painted road, in the same order, so that a rider could tell at a glance where he was. If I can copy all of them, I can tell where the road went, and how far, and where it did not — and then I can ask what the Empire thought it was for.' A breath. 'Do you read the old script? Does anyone? I have been reading it aloud to myself for three weeks and I am starting to enjoy my own voice.'".
+    Says "'Copying the road,' says {{w}_scholar}, looking up. 'The Posts painted every stage on one road, in order. Copy them all, and I can tell where the road went.'".
   }
   Topic {w}_scholar_reads with {w}_scholar "Ask {{w}_scholar} to read the day-book aloud" when able({w}_scholar) and state({w}_daybook, unread) once {
-    Says "'Yes! Oh, yes. Sit.' {{w}_scholar} puts down the board, wipes both hands on the blanket, and reads, in a voice that becomes quite different from the first, firm and light, sentence by sentence, with the stress where a clerk would put it. When {{w}_scholar} reaches the last line there is a pause. 'I should like to know,' {{w}_scholar} says at last, 'who he was writing it for.'".
+    Says "'Yes! Sit.' {{w}_scholar} reads it aloud, firm and light, with the stress where a clerk would put it. 'I should like to know who he was writing it for.'".
     On discuss { Assert knows(actor, {w}_posts). }
   }
   Topic {w}_scholar_joins with {w}_scholar "Ask {{w}_scholar} to come with you" when able({w}_scholar) once {
-    Says "{{w}_scholar} stares. 'To another stage? To the next one? With people who can fight?' A breath. 'Yes. Yes, I would. I have copied the same wall for three weeks and I am running out of road. I cannot pay you, and I will faint if anything bites. But I can read anything the Empire cut.'".
+    Says "{{w}_scholar} stares. 'To the next stage? Yes. I cannot pay you, but I can read anything the Empire cut.'".
     On discuss { Assert willing({w}_scholar, actor). Set hire({w}_scholar) to 0. }
   }
 --- present carters 2
@@ -288,7 +288,7 @@
   }
   Observe {w}_keeper_seen at {w}_shrine when able({w}_keeper) "The lamp in its bracket is lit. An old woman sits on the bench beside it, her hands in her lap, watching the figure.".
   Topic {w}_keeper_who with {w}_keeper "Ask {{w}_keeper} who the figure is" when able({w}_keeper) once {
-    Says "'The Lady,' says {{w}_keeper}. 'Of the Way. They waved her on, not down: she doesn't want anything, she only asks you to go well. My grandmother kept her lamp. Her grandmother, I expect. You'll want the office, and the hall, and not the baths, the floor's weak.' A look at your hands. 'You can leave a coin. You don't have to.'".
+    Says "'The Lady of the Way,' says {{w}_keeper}. 'They waved her on, not down: she only asks you to go well. My grandmother kept her lamp. Keep out of the baths: the floor's weak.' A look at your hands. 'You can leave a coin. You don't have to.'".
     On discuss { Assert knows(actor, {w}_wayfarer). }
   }
   Topic {w}_keeper_why with {w}_keeper "Ask {{w}_keeper} why she keeps the lamp" when able({w}_keeper) once {
