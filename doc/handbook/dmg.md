@@ -920,11 +920,11 @@ A lesson, for the proof of what the student has done (experience) and, where the
 
 ### Standing with people, and what each of them values
 
-Also kept, without comment: esteems, grade, standingWith.
+Also kept, without comment: esteems, grade, standingWith, rankIn, deedsFor, jobTier.
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 4 | 4 | 3 | 4 | 0 | 0 |
+| 5 | 4 | 6 | 4 | 0 | 0 |
 
 #### nature, socialrole, deed, feature
 
@@ -943,6 +943,12 @@ What a company may do for someone. A person's graded features (chancery's), each
 *Kyr · measure(place); relation(keeper: group, p: place)* · `rule:world_bonds.fabric`
 
 What has been spent on mending a place, in coin (a shrine's thatch); and who minds a place while its keeper is away.
+
+#### institution
+
+*Kyr · kind* · `rule:world_bonds.institution`
+
+An institution a company can belong to (a town's Company of delvers, its temple, its watch: doc/design/ direction-2026-11-29-anchors.md): its rank in it and the deeds it has recorded of it, measures of the world, never flags of prose (rank 0 is not a member). A job's tier is the rank it asks of whoever takes it.
 
 #### knowsYou
 

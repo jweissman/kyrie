@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'bun:test';
+import { TallyTown as T } from '../support/tally-town';
+import { TownTally } from '../../src/world/town-tally';
+
+// The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups;
+// doc/design/direction-2026-11-29-anchors.md;
+// the owner, 29 November, evening: "some kind of reliable quest-giver in town, some kind of institutions you can get
+// involved with"), in a fragment (TallyTown): the keeper always has work that pays, a job or the standing bounty; the
+// jobs are drawn, each a different kind on the first level and a level further on after; rank in the Company is a
+// measure of the world, had by a fee or a vouching and risen by the deeds it records; and a delver is called on, a
+// duty left a shirking the board holds against them until it is paid off.
+const work = '^Ask Finnan what work there is$';
+describe('the tally-board', () => {
+  it('draws three different kinds of job on the first level, then deeper, and varies them over twenty towns', () => {
+    const drawn = Array.from({ length: 20 }, (_, i) => TownTally.jobs(T.town(`town${i}`)));
+    for (const jobs of drawn) {
+      expect(new Set(jobs.slice(0, 3).map(j => j.kind)).size).toBe(3);
+      expect(jobs.map(j => j.level)).toEqual([0, 0, 0, 1, 1, 2, 2]);
+      // Each pays more the deeper it is.
+      expect(jobs.at(-1)!.pay).toBeGreaterThan(jobs[5]!.pay);
+      expect(jobs[5]!.pay).toBeGreaterThan(Math.max(...jobs.slice(0, 3).map(j => j.pay)));
+    }
+    const shapes = new Set(drawn.map(jobs => jobs.map(j => `${j.kind}@${j.room}`).join()));
+    expect(shapes.size).toBeGreaterThanOrEqual(12);
+    expect(new Set(drawn.flatMap(jobs => jobs.slice(0, 3).map(j => j.kind)))).toEqual(new Set(['lamp', 'mark', 'slay',
+      'lost']));
+    // What each job is, said: where in the deep, and its pay.
+    const offers = [...T.kyr().matchAll(/Topic oak_job\d_ask [^\n]*\n\s*Says "([^\n]*)"\./g)].map(m => m[1]!);
+    expect(offers.length).toBe(7);
+    for (const o of offers) { expect(o).toMatch(/\d+ coin/); }
+  });
+  it('always has work: a job chalked, then the next, and the standing bounty once they are done', async () => {
+    const t = await T.start();
+    const jobs = TownTally.jobs(T.town(T.quiet));
+    await t.play('^Ask Finnan about', '^Pay Finnan 10 coin to join');
+    await t.play(work);
+    expect(T.holds(t, 't__oak_taken', 't__oak_job1')).toBe(true);
+    // Asked again with the job in hand, the keeper names the standing bounty: never nothing.
+    await t.play(work);
+    expect(T.told(t)).toMatch(
+      /Nothing chalked\. The Stair Company pays for every band put down in the barrow: 2 coin a band/);
+    // Done (by whatever its kind asks), paid: the next is chalked and asked for.
+    for (let k = 1; k <= 3; k++) {
+      const job = jobs[k - 1]!;
+      if (k > 1) { await t.play(work); }
+      // By the way's row, as the page's player goes: "To the green", "Down to the stair under the fallen stones".
+      const go = async (...rooms: string[]) => {
+        for (const r of rooms) { await t.play(`^(To|Down to|Up to|Back to|Out to|In to|Back up to|On to) ${T.names[r]}$`); }
+      };
+      await go('oak_green', 'oak_ud');
+      if (job.kind === 'lamp') { await t.play("^Fill and light the Company's lamp"); }
+      else {
+        await t.play('?^a torch: Light');
+        await go(...['oak_ud_a', 'oak_ud_b', 'oak_ud_c'].slice(0, ['oak_ud_a', 'oak_ud_b', 'oak_ud_c'].indexOf(job.room) + 1));
+        await t.play(job.kind === 'mark' ? "^Chalk .*'s mark" : '^Search here', ...job.kind === 'lost' ? ['tally-stick'] : []);
+      }
+      expect([k, T.holds(t, 't__oak_done', `t__oak_job${k}`)]).toEqual([k, true]);
+      const coin = T.n(t, 'quantity', 'party', 'gold');
+      const back = { oak_ud_a: ['oak_ud'], oak_ud_b: ['oak_ud_a', 'oak_ud'], oak_ud_c: ['oak_ud_b', 'oak_ud_a', 'oak_ud'] };
+      await go(...(back as Record<string, string[]>)[t.where()!.replace('t__', '')] ?? [], 'oak_green', 'oak_taproom');
+      await t.play('^(Tell|Give) Finnan');
+      expect(T.n(t, 'quantity', 'party', 'gold')).toBe(coin + job.pay);
+    }
+    expect(T.n(t, 'deedsFor', 'party', 't__oak_co')).toBe(3);
+    // Three deeds recorded and the first level reached: a delver, chalked at the board, and the work a level down.
+    expect(T.n(t, 't__oak_deepest', 'party')).toBeGreaterThanOrEqual(1);
+    await t.play('^Wait a while');
+    expect(T.rank(t)).toBe(2);
+    await t.play('^Ask Finnan what lies below your tally');
+    expect(T.told(t)).toMatch(/Below the first level is the halls/);
+    await t.play(work);
+    expect(T.told(t)).toMatch(/in the halls/);
+    // A delver's duty: a day after the rank, a party of the Company's own overdue; left two days, a shirking that holds
+    // back the board's work until it is paid off.
+    for (let i = 0; i < 3 && !T.holds(t, 't__oak_duty', 'party'); i++) { await t.play('^Sleep in your own room'); }
+    expect(T.holds(t, 't__oak_duty', 'party')).toBe(true);
+    for (let i = 0; i < 4 && !T.holds(t, 't__oak_co_shirked', 'party'); i++) { await t.play('^Sleep in your own room'); }
+    expect(T.holds(t, 't__oak_co_shirked', 'party')).toBe(true);
+    await t.play(work);
+    expect(T.told(t)).toMatch(/Not while the duty you left stands on the board/);
+    await t.play('^Pay Finnan 5 coin for the duty you left');
+    expect(T.holds(t, 't__oak_co_shirked', 'party')).toBe(false);
+  });
+  it('lets the shrine-keeper speak for one she is warm to, for nothing', async () => {
+    const t = await T.start(undefined, 0, ['Initially Set standingWith(oak_priest, party) to 3.']);
+    await t.play('^Ask Finnan about', '^To the green', '^To the shrine', '^Ask Samwise to speak for you');
+    expect([T.rank(t), T.holds(t, 'keepsRoom', 'party', 't__oak_taproom')]).toEqual([1, true]);
+  });
+  it('makes rank a world fact: a fee or a vouching, a bed of one\'s own, and a rise on three deeds', async () => {
+    const t = await T.start();
+    await t.play('^Ask Finnan about', '^Pay Finnan 10 coin to join');
+    expect(T.rank(t)).toBe(1);
+    expect(T.holds(t, 'keepsRoom', 'party', 't__oak_taproom')).toBe(true);
+    expect(T.holds(t, 'grateful', 't__oak_merchant', 'party')).toBe(true);
+    expect(T.n(t, 'quantity', 'party', 'gold')).toBe(20);
+    // A job of the second tier is for the Company's own: closed to a stranger, open to a tally-hand.
+    const stranger = await T.start();
+    expect(T.holds(stranger, 't__oak_may', 'party', 't__oak_job4')).toBe(false);
+    expect(T.holds(t, 't__oak_may', 'party', 't__oak_job4')).toBe(true);
+  });
+  it('is never empty: asked with nothing chalked, the keeper names the standing bounty', async () => {
+    const lines = T.kyr().replace(/Initially Assert oak_posted\(oak_job1\)\./, '');
+    expect(lines).toContain('Topic oak_bounty_ask with oak_innkeeper "Ask {oak_innkeeper} what work there is" when not (oak_posted(?j) and not oak_taken(?j))');
+    expect(TownTally.bounty(4)).toBe('2 coin a band in the first level, 5 coin a band in the second, 10 coin a band in the third, 20 coin a band in anything below that');
+  });
+});

@@ -38,5 +38,9 @@ describe('the reference game\'s start', () => {
     // What it knows of the stones leads to the shrine-keeper, then down.
     expect(text).toContain(`Objective ${t}_wood_go `);
     expect(text).toContain(`Objective ${t}_wood_below `);
+    // And the tally-board at the herb-wife's: its first job and its Company, all of it down in the deep, the
+    // deep named in the keeper's words (doc/design/direction-2026-11-29-anchors.md).
+    expect(text).toMatch(new RegExp(`Topic ${t}_job1_ask with ${t}_innkeeper "Ask \\{${t}_innkeeper\\} what work there is"`));
+    expect(text).toMatch(new RegExp(`Entity ${t}_site_named: fact "[^"]+ goes down into (the barrow|the old workings|[a-z ]+) under [a-z ]+\\.`));
   });
 });
