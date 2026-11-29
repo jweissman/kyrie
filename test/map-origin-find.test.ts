@@ -20,7 +20,7 @@ describe('the dead man\'s map, its cross dug', () => {
     const xp = () => c.readout.creatures.find(x => c.readout.partyIds.includes(x.id))!.state.experience;
     const before = xp(), event = await s.leg(choose(/origin__cache/)!);
     const told = [...(event.perceptions ?? []).map(p => p.text), event.response ?? ''].join(' ');
-    expect(told).toMatch(/fold of paper with the drover's mark/);
+    expect(told).toMatch(/a fold of paper: the drover's mark/);
     expect(xp()).toBeGreaterThan(before);
   }, 120000);
 });

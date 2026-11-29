@@ -68,7 +68,7 @@ describe('what lies in wait can be read on the approach', () => {
   it('a sign is told next door, once; going on in, it springs', async () => {
     const s = await Covenant.start('lurk');
     const near = await s.leg('go(p__climb,p__mouth)');
-    expect(Covenant.said(near)).toMatch(/Something is lying in wait in the low gallery/);
+    expect(Covenant.said(near)).toMatch(/On the way into the low gallery the ground is scuffed/);
     expect(near.combat).toEqual([]);
     expect(Covenant.holds(s, 'betrayed', 'p__spider', 'party')).toBe(true);
     const again = await s.leg('wait_hour');

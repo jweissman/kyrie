@@ -28,8 +28,8 @@ export class TownMatters {
         + `skins,' says {${keeper}}. 'What comes out of the woods comes through here.'`),
       TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, `'Trade is slow,' says {${merchant}}. `
         + `'Folk buy rope and lamp-oil to go up the hill, and sell me what they bring down.'`),
-      TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'Births and burials, and now and then `
-        + `a sprain from the woods,' says {${priest}}.`)];
+      TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'Births and burials,' says {${priest}}. `
+        + `'Now and then a sprain from the woods.'`)];
   }
   private static topic(who: string, label: string, says: string): string {
     const q = TownMatters.q;

@@ -139,7 +139,7 @@
   // shrine-keeper asks before she says what lies under them (and so the place's name, which the old sayings of it and
   // her own grief at the king's door are asked by).
   Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the burners left the woods" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
-    Says "{{dealer}} puts the woundwort down. 'My father was the last of the burners. One night he took his lamp up to the old stones, and came down with it out, and never lit it again. There's a door cut on the stone, he said, drawn shut for a reason. His lamp's under the bench in the hut.'".
+    Says "{{dealer}} puts the woundwort down. 'My father, the last of the burners, took his lamp up to the old stones one night. He came down with it out, and never lit it again. There's a door cut on the stone, he said, drawn shut for a reason. His lamp's under the bench in the hut.'".
     On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
   }
   // The shrine-keeper tests what the company says it knows of the stones before telling what is under them (OR-851):

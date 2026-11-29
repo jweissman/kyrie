@@ -70,7 +70,7 @@ describe('a mage in the king-barrow', () => {
   it('hears its leader as someone, and says what was read as read', async () => {
     const s = await Barrow.start([Barrow.mage]);
     Barrow.put(s, 'w9_barrow_chamber');
-    expect(Barrow.seen(s).join(' ')).toContain('the scrape of a whetstone on steel');
+    expect(Barrow.seen(s).join(' ')).toContain('the slow scrape of a whetstone on steel');
     Barrow.put(s, 'w9_barrow_passage');
     await Barrow.take(s, /^Read the words on the passage stone$/);
     expect(Barrow.seen(s)).toContain('You have read the words cut on the passage stone.');
@@ -105,7 +105,7 @@ describe('a mage in the king-barrow', () => {
     const s = await Barrow.start([Barrow.mage]);
     Barrow.put(s, 's1_green');
     const event = await Barrow.take(s, /^Talk to the elders$/);
-    expect(event.voiced?.map(v => v.text)).toContain('The elders break off talking among themselves to hear what you want.');
+    expect(event.voiced?.map(v => v.text)).toContain('The elders break off talking to hear you.');
   }, 60000);
   // Against the barrow's dead, a fight a lone mage loses: the beetles had been that fight until she could cast what she
   // knows (OP-05, 15 November), and she now beats them.

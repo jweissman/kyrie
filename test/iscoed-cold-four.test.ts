@@ -58,7 +58,7 @@ describe('the golden route, after the fourth cold play', () => {
     // The barrow's first now the device set across the long passage (OR-1234's denser deep, iscoed's draw), and what
     // is in a room said by what it is: the cross-chamber's rats, as the ossuary's snakes were.
     expect(told.slice(barrow).find(s => s.moment === 'fight')?.scene.lines[0])
-      .toBe('A ticking charge stands across the way, and does not move: it was set there to keep it.');
+      .toBe('A ticking charge stands across the way, set there to keep it.');
     expect(text(at('region__w8_barrow_chamber'))).toContain('The rats are here, each a brown rat of the barns');
   });
   // Defect 19: the torch had gone out in the fight with no word, and the dark come on after it.
@@ -139,6 +139,6 @@ describe('the golden route, after the fourth cold play', () => {
   it('says what is heard along a way marked heard, on coming to it', () => {
     const chamber = at('region__w8_barrow_chamber')!;
     expect([...chamber.offer.primary, ...chamber.offer.rest].some(o => o.marks.includes('heard'))).toBe(true);
-    expect(text(at('region__w8_halls_stair_foot'))).toContain('From the hall of the bones comes a cold');
+    expect(text(at('region__w8_halls_stair_foot'))).toContain('A cold comes out of the hall of the bones');
   });
 });

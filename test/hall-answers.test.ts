@@ -34,7 +34,7 @@ describe('the Hall, after the music box', () => {
     const r = new Runner(BeforeRooms.set(journey.session)), c = journey.session.campaign;
     const tune = () => c.world.test({ kind: 'call', name: 'knows', args: ['party', 'region__s4_boy_tune'] } as never);
     const heard = await AsMeant.play(r, lines.slice(0, 67));
-    expect(text(heard.at(-1) as Said)).toContain("'There was a bell,' he says.");
+    expect(text(heard.at(-1) as Said)).toContain("'There was a bell under.");
     expect(tune()).toBe(false);
     const put = await AsMeant.play(r, lines.slice(67, 88));
     expect(text(put.at(-1) as Said)).toContain("'The steward says you are put out of the house. The steward does not come in my kitchen.'");

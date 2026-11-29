@@ -15,7 +15,7 @@ import { FirstQuarter } from '../../../scripts/first-quarter';
 // At the fourth level, as a company is that comes down so far: alone at the first, the barrow ghoul kills her, and at
 // the third it is an even fight (BestiaryTool.won: 5 of 12), lost on this walk's dice once the buck rat was the SRD's
 // (srd-proving-cases.md case 64).
-const awe = 'Those who dug the cellars of';
+const awe = 'The stair comes out on a ledge over a hall';
 describe('under the town, by the gold', () => {
   it('meets fewer and stranger things below, and is told the hall under the town once, at the bottom', async () => {
     const spec = { seed: 'iscoed', origin: 'debt', policy: 'gold' as const, steps: 90,

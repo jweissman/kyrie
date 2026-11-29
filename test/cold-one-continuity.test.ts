@@ -59,7 +59,7 @@ describe('the first cold play\'s continuity', () => {
     const j = await life();
     expect(labels(j, /coin on the cord/)[0]).toMatch(/round her neck/);
     await j.play('Ask Gek about the coin on the cord');
-    expect(j.latest).toMatch(/The coin turns in the light between her fingers/);
+    expect(j.latest).toMatch(/The coin turns between her fingers/);
     expect(j.latest).not.toMatch(/\bThey\b|\btheir\b/);
   }, 120000);
   it('notes Dreg as telling of Black Howe only in his own words (OR-254)', async () => {

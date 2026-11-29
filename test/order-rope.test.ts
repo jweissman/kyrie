@@ -24,6 +24,6 @@ describe('the brothers\' errand', () => {
       { origin: 'order', party: [{ name: 'Tobin', raceId: 'human', classId: 'thief' }] });
     const s = await PlaySession.start(w.path, 'oak', w.source);
     const told = PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ');
-    expect(told).toContain('shown the way to Moonpool');
+    expect(told).toContain('and the way to Moonpool');
   }, 60000);
 });

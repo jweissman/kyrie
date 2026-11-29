@@ -92,6 +92,6 @@ describe('inhabitants', () => {
   it('speaks of a band the place gives no words of its own as many', async () => {
     const c = await Den.load();
     const enter = Den.act(c, l => l.includes('low burrow'));
-    expect(Den.said(enter)).toContain('The rats stand their ground and watch you. They will not have you here for long.');
+    expect(Den.said(enter)).toContain('The rats stand their ground and watch you. They will not wait long.');
   }, 60000);
 });
