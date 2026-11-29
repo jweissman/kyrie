@@ -24,6 +24,10 @@ export interface Witness {
 }
 export interface Attested {
   readonly tone?: string; readonly icons: readonly Icon[]; readonly words: string; readonly companion: boolean;
+  // What it is chiefly (its colour's aspect), and the words said of it unasked where there is no colour (what was
+  // chosen or is so: the aim, a danger, a companion; Indicator.said): a client with no colour says these, and reckons
+  // none of its own (TB-09, OR-2061).
+  readonly aspect?: Aspect; readonly said: readonly string[];
   // Perceived only, off along a way: drawn faint.
   readonly faint: boolean;
   readonly witnesses: readonly Witness[];
@@ -142,8 +146,9 @@ export class Attest {
     if (!shown.tone && !companion) { return undefined; }
     // Faint only where all it stands on is perceived off along a way.
     const faint = !direct.length && ws.every(w => w.far !== undefined);
-    return { ...shown.tone ? { tone: shown.tone } : {}, icons: shown.icons, companion, faint, witnesses: ws,
-      words: Indicator.words(aspects, gilded).join(', ') } as unknown as Attested;
+    return { ...shown.tone ? { tone: shown.tone } : {}, ...shown.aspect ? { aspect: shown.aspect } : {},
+      icons: shown.icons, companion, faint, witnesses: ws, words: Indicator.words(aspects, gilded).join(', '),
+      said: Indicator.said(aspects, gilded) } as unknown as Attested;
   }
   // Why an id has no indicator, for development and the contracts' tests.
   static why(g: Projected | undefined, id: string): string {

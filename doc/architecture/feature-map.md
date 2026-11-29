@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 530 pins (499 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 849 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 516 pins (485 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 838 live rows, 287 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -262,7 +262,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2131 P2: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - direction OR-469 P3: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern…
-- **Jobs, debts and payoffs** · represented · 13 met · 3 wanted · 0 defects
+- **Jobs, debts and payoffs** · represented · 9 met · 2 wanted · 0 defects
   - ✓ leads to each part in turn under the gold, focus held, the Notes saying which parts are done
   - ✓ recognises what the company did unprompted, offers the undertaking after, and rewards each part once
   - ✓ is led from the proof to the sale, paid, and on to the road west, by the gold alone
@@ -273,15 +273,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ has the shrine-keeper read the brothers' copies for the jar of day
   - ✓ reveals the keep, the Walk and the career only after asking or searching
   - ✓ turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
-  - ✓ gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below
-  - ✓ draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
-  - ✓ always has work: a job chalked, then the next, and the standing bounty once they are done
-  - ✓ lets the shrine-keeper speak for one she is warm to, for nothing
-  - ✓ makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
-  - ✓ is never empty: asked with nothing chalked, the keeper names the standing bounty
-  - ✓ gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
-  - requirement OR-4041 P2: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried…
 - **Notes, journal and recap** · represented · 1 met · 5 wanted · 0 defects
   - ✓ holds the Notes to what still holds, the aims few, and far news to one question a person
   - ○ the notes hold the open threads and the decisions taken, and say what happened since a return
@@ -471,15 +463,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Learning: colleges, libraries, scholars** · no representative · 0 met · 2 wanted · 0 defects
   - direction OR-366 P3: Learning: colleges, libraries and scholars as institutions a company can use (study, a book to…
   - direction OR-4007 P3: Philosophical schools that argue in good faith, teach by dialectic (for a fee, improving speech…
-- **Guilds and crafts** · represented · 8 met · 2 wanted · 0 defects
+- **Guilds and crafts** · represented · 6 met · 0 wanted · 0 defects
   - ✓ Edderwick: a generated tinker, a child's bird, a pair of hands lent, and he goes on by evening
   - ✓ Edderwick: a fumbled try is a shared laugh, and the bird left unmended when he goes
   - ✓ Reedbridge: an apprentice's mistake seen and steadied, so that he mends it himself
   - ✓ Reedbridge: or his mistress fetched, who mends it in a breath, and he does not look up after
   - ✓ Porthalen and Wrackham: whoever lives there and mends things has the old pump apart, Hesper Lowe and Elfred alike
   - ✓ Gatesend: a master short of a part; a torch spoiled trying, or her salvage searched, and a trade offered
-  - requirement OR-4042 P2: The Company's delver privileges beyond the coin off and the bed: the old hand's lesson for coin…
-  - requirement OR-4043 P2: A second institution on the same measures (rankIn, deedsFor, jobTier), the temple or the watch as…
 - **Law, lordship and tolls** · represented · 1 met · 3 wanted · 0 defects
   - requirement AI-06 P3: R96 (rotating the altered-law provinces per world) and R97 (retiring `oldcoin` and `quarrel`,…
   - requirement OR-1233 P3: Authored dungeons deepened: the bound howe's lower level (the robbers' workings under the howe)…
@@ -582,10 +572,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1231 P3: Kinds of the bestiary no generated placement can field: 36 of 135, the tame (placed with people,…
   - requirement OR-1422 P3: The old orrery grants Astronomy to the company, where knowledge belongs to characters: the grant…
   - direction OR-526 P3: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at alpha's…
-- **Peoples and ancestries** · represented · 1 met · 7 wanted · 1 defects
+- **Peoples and ancestries** · represented · 2 met · 6 wanted · 1 defects
   - direction FH-19 P2: Ancestry and background barely register; no per-member ancestry or background fact; perception by…
   - requirement OR-124 P2: The ancestry glyphs and encyclopedia entries do not give enough meaningful information to choose…
-  - requirement OR-2063 P3: Creation's signature chooses the protagonist's likeness on the page…
   - direction OR-2447 P3: None of the world's people is a mystic: a calling drawn for one whose calling is not given never…
   - requirement OR-2449 P3: A mystic has no portrait: data/paintings/pcs.json paints every other playable calling of each…
   - direction OR-316 P3: Ancestry told as a people: an entry's demographic, social, cultural and physical information, not…
@@ -1019,20 +1008,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
   - requirement OR-3193 P2: The sky's drift between constellations measured in a browser for its frames (dropped frames, the…
   - direction OR-4003 P3: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
-- **A standing chosen at the start: commoner, hero, aristocrat, prince** · represented · 8 met · 5 wanted · 0 defects
-  - ✓ buys plate and wears it into the fights, is above hiring on, and meets the house's debt
-  - ✓ loses the house's name when the purse is spent past the debt, and can be taken on after
-  - ✓ asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold
-  - ✓ sets out with the standing chosen, the commoner with a knife and the life made saying so
-  - ✓ is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out
-  - ✓ earns a living by the day in the first town, spent and slept, until someone vouches for them
-  - ✓ does not offer the First Aims to a commoner who has done two of its parts
-  - ✓ sets out each of the four with its own purse, kit, name and clock
-  - requirement OR-3946 P1: The prince's clock proven in play: the claimant's letter on the first evening, and on the tenth…
-  - direction OR-3947 P2: The rest of 19 November's six (directions-2026-11-19.md §3, §5; OR-3989, OR-3991): a vizier…
-  - requirement OR-3948 P2: An aristocrat's steward and a prince's sworn man-at-arms set out with them (travelsWith from the…
-  - requirement OR-3949 P1: The town's reliable quest-giver and its institutions (anchors-1129) each ask `not lowly(party)` of…
-  - direction OR-3950 P2: The creation brief's rare draws (catfolk's, Omniscience, the Knight of faith) placed by the…
 - **Openings** · represented · 18 met · 4 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
@@ -1149,7 +1124,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 103 met · 8 wanted · 5 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 98 met · 8 wanted · 5 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1184,7 +1159,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ filters a screen in a few milliseconds once warm
   - ✓ fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
   - ✓ is warmed on a small screen of its own and gives the same screen after
-  - ✓ is half again as tall as it was, its sprite's canvas the shape of its box
   - ✓ puts the diamond in the screen's bottom right cell, in every template
   - ✓ draws no digit on a row, only a one-cell bar in its tone's ink, a plain row none
   - ✓ fills the screen with the painting, the words on a solid box of whole cells
@@ -1314,12 +1288,13 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The terminal
 
-- **Playing in the terminal** · represented · 1 met · 7 wanted · 3 defects
+- **Playing in the terminal** · represented · 2 met · 6 wanted · 2 defects
+  - ✓ on every page of the place, the aim followed and not, each row the same command and the same mark
+  - ✓ in a talk, each thing to say the same command and the same mark
   - requirement TB-03 P1: A taxonomy of 10–12 action types for ordinary scenes, at most one promoted of each; combat and…
   - requirement TB-04 P1: Blind terminal walks with the prose budget: fail a walk averaging over three sentences of…
   - requirement TB-06 P1: The corpus matrix across callings, backgrounds, fates, seeds and policies: available, promoted,…
   - requirement TB-11 P1: A headless intent runner (the owner, 17 November): intents at a player's level ("pursue the aim",…
-  - requirement OR-2061 P2: The terminal still draws its own emphasis (the sixth review's step 1, its remainder after…
   - requirement OR-747 P2: Beginning again as someone else after an ending, in the runner and the terminal (split from CL-53,…
   - requirement OR-2020 P3: The terminal reads no Press: a numbered line still takes a consequential choice of creation at…
 
@@ -1583,12 +1558,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ## Negative space
 
-### Common blockers (13)
+### Common blockers (12)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 16 (9 P0/P1) over 10 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2412 (Openings), OR-2980 (Acts offered in a scene)
 - **OR-743** :  · blocks 9 (1 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** :  · blocks 7 (5 P0/P1) over 7 capabilities
@@ -1968,13 +1941,10 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Free-form input** (The page): 2 wanted, 0 defects
 - **Places whose resources, dwellers, building and troubles come from one history** (Generation and coherent worlds): 1 wanted, 0 defects
 
-### Proofs that do not hold (5)
+### Proofs that do not hold (2)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 1280 by 800 the foes' region holds two whole cards": no test "at 1280 by 800 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 1024 by 768 the foes' region holds two whole cards": no test "at 1024 by 768 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 820 by 1180 the foes' region holds two whole cards": no test "at 820 by 1180 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
-- The Spectrum: the player descaled, a rendering option: "at 390 by 844 the foes' region holds two whole cards": no test "at 390 by 844 the foes' region holds two whole cards" in test/features/interface/spectrum-foe-card.pin.test.ts
+- The Spectrum: the player descaled, a rendering option: "moves no row and no words, flashes no hue, and stills every motion under reduced motion": no test "moves no row and no words, flashes no hue, and stills every motion under reduced motion" in test/features/interface/spectrum-juice.pin.test.ts
 
 ### Pins not yet met (31)
 

@@ -1,8 +1,4 @@
 {
  "about": "Marks a client derives for itself instead of reading the frame, by file (scripts/frame-marks.ts); each may only fall (test/small/frame-marks).",
- "counts": {
-  "src/cli/terminal-colour.ts": 3,
-  "src/cli/terminal-menus.ts": 2,
-  "src/cli/terminal.ts": 2
- }
+ "counts": {}
 }

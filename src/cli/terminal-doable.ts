@@ -1,5 +1,5 @@
 import type { Screen } from '../ui/screen-types';
-import type { Aspect, Glance, Promoted } from '../presentation/glance-types';
+import type { Glance } from '../presentation/glance-types';
 import type { ActType } from '../presentation/offer';
 import { Doable, type Row } from '../presentation/doable';
 import { Typography } from '../presentation/typography';
@@ -25,19 +25,16 @@ export class TerminalDoable {
   private static keying(glance: Glance | undefined, screen: Screen, o: { choice: string; command?: string }): string {
     return glance ? this.key(glance, screen, o.choice, o.command) : o.command ?? o.choice;
   }
-  // What each of the rest is to the company, as the glance's offer says it (Offers.scene): the rest unfolded carries
-  // the same indicator as the four (TP-02); and what kind of act each is (Offers' types), by which the human mode folds
-  // the rest. An act within an opener (the question a talk is led for) is of the opener's kind.
-  static kinds(glance: Glance | undefined, screen: Screen)
-    : { aspects: Map<string, Aspect[]>; types: Map<string, ActType> } {
+  // What kind of act each is (Offers' types), by which the human mode folds the rest; what each is to the company is
+  // the engine's question's (TerminalMarks). An act within an opener (the question a talk is led for) is of the
+  // opener's kind.
+  static kinds(glance: Glance | undefined, screen: Screen): { types: Map<string, ActType> } {
     const offer = glance?.offer, key = this.keyed(glance, screen);
-    // Each by what it bears (Doable.borne), as the page folds it: never the offer's words for it read apart.
-    const aspects = new Map((offer?.rest ?? []).map(o => [key(o), Doable.borne(glance!, screen, o.choice)]));
     const types = new Map([...offer?.primary ?? [], ...offer?.rest ?? []].map(o => [key(o), o.type]));
     for (const x of (glance?.acts ?? []).flatMap(a => (a.inside ?? []).map(i => [i.command, a.choice] as const))) {
       if (!types.has(x[0])) { types.set(x[0], types.get(x[1]) ?? 'talk'); }
     }
-    return { aspects, types };
+    return { types };
   }
   // The openers offered, each with the commands of its rows: what taking it lists.
   static openers(glance: Glance | undefined, screen: Screen)
@@ -52,16 +49,6 @@ export class TerminalDoable {
   static listed(glance: Glance | undefined, screen: Screen, types: Map<string, ActType>)
     : { id: string; name: string; opens: string[]; says?: string; time: number; type: ActType }[] {
     return this.openers(glance, screen).map(o => ({ ...o, time: 0, type: types.get(o.id) ?? 'act' }));
-  }
-  // The glance's acts, an opener's without the command its first row does: what the page draws on the opener is
-  // drawn on it, never on its first try (see Terminal.drawn).
-  static acts(glance: Glance | undefined, screen: Screen): Promoted[] {
-    const openers = new Set(this.openers(glance, screen).map(o => o.id));
-    return (glance?.acts ?? []).map(a => openers.has(a.choice) ? this.bare(a) : a);
-  }
-  private static bare(a: Promoted): Promoted {
-    const { command, ...rest } = a;
-    return command ? rest : a;
   }
   // An opener taken, its rows: the four first; one with a focus reads it out, and every row of it is among the first
   // (a riddle and all its answers: CL-34).

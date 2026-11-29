@@ -5,6 +5,8 @@ import emblems from '../../data/paintings/emblems.json';
 import { Signs } from '../../src/presentation/signs';
 import { Emblems } from '../../src/presentation/emblems';
 import { TerminalColour } from '../../src/cli/terminal-colour';
+import { TerminalMarks } from '../../src/cli/terminal-marks';
+import { Attested_ } from '../support/attested';
 import { BoardGlyphs } from '../../web/reader/board/board-glyphs';
 import { Creation } from '../../web/engine/creation';
 import { CreationFlow } from '../../src/creation/creation-flow';
@@ -36,17 +38,23 @@ describe('the signs both clients draw', () => {
   });
   it('are each drawn by the terminal, in colour and said without it', () => {
     // Nothing is held (OR-185): no row carries a sign of holding.
-    const row = { tags: [Signs.marks['one-way']], sensed: 'danger' as const };
-    const plain = TerminalColour.choice(1, 'Search the cellar', row, 'none');
+    // What is perceived off along a way is the frame's way's (PlaceWays): its words where they are said unasked, its
+    // leaves drawn faint where the way bears nothing of its own (TerminalMarks.mark).
+    const off = (a: 'danger' | 'payoff') => ({ ...a === 'danger' ? { said: Signs.sensed(a, 1) } : {},
+      leaves: Attested_.sensed([a]) });
+    const row = { tags: [Signs.marks['one-way']], perceived: off('danger') };
+    const plain = TerminalColour.choice(1, 'Search the cellar', { signed: row, mark: TerminalMarks.mark({ signed: row }) }, 'none');
     expect(plain).toBe('1. Search the cellar · no way back · danger, that way');
     // What is only to be gained that way is its colour, not said (the owner's headless review: no editorial words).
-    expect(TerminalColour.choice(1, 'Down the stair', { sensed: 'payoff' }, 'none')).toBe('1. Down the stair');
+    const payoff = { perceived: off('payoff') };
+    expect(TerminalColour.choice(1, 'Down the stair', { signed: payoff, mark: TerminalMarks.mark({ signed: payoff }) }, 'none'))
+      .toBe('1. Down the stair');
     // Perceived and not here, its tone faint: the green pip, dimmed.
-    expect(TerminalColour.choice(1, 'Down the stair', { sensed: 'payoff' }, 'true'))
+    expect(TerminalColour.choice(1, 'Down the stair', { signed: payoff, mark: TerminalMarks.mark({ signed: payoff }) }, 'true'))
       .toStartWith('\x1b[2m\x1b[38;2;95;211;182m▌');
     // A way with nothing new is dim, or said so.
-    expect(TerminalColour.choice(2, 'To the mill', { idle: true }, 'true')).toContain('\x1b[2m2. To the mill');
-    expect(TerminalColour.choice(2, 'To the mill', { idle: true }, 'none')).toBe(`2. To the mill · ${Signs.idle}`);
+    expect(TerminalColour.choice(2, 'To the mill', { signed: { idle: true } }, 'true')).toContain('\x1b[2m2. To the mill');
+    expect(TerminalColour.choice(2, 'To the mill', { signed: { idle: true } }, 'none')).toBe(`2. To the mill · ${Signs.idle}`);
   });
   it('carry each creation card\'s emblem, as the page draws it', () => {
     const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };

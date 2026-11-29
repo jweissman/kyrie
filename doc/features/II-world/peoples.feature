@@ -28,14 +28,13 @@ Feature: Peoples and ancestries
     When: M22, lead
 
   @OR-2063 @P3 @requirement
-  Scenario: Creation's signature chooses the protagonist's likeness on the page…
-    Wanted: Creation's signature chooses the protagonist's likeness on the page (web/reader/creation/signature.tsx:
-      CompanyPortraits.of by people, calling, presentation and name), the one client-side derivation of a mark left on
-      the page by scripts/frame-marks.ts; wanted: the creation step's likeness supplied by the engine's creation page
-      (EngineCreation) and drawn as it is; coordinated with the creation pages' own work (touch-1128) |
-      scripts/frame-marks.ts; tree-1128
-    Status: open (28 Nov)
-    When: M22-beta, Instruments
+  Scenario: Creation's likeness is the engine's
+    Spec: test/features/character/a-portrait-drawn-by-who-you-are.pin.test.ts
+    In: a portrait drawn by who you are
+    Test: sets out in the face creation showed
+    Status: closed (29 Nov, maturity-1129, on 054da1117's proof): the creation page's likeness is the engine's
+      (CreationPortrait.face, drawn as it is by web/reader/creation/signature.tsx); scripts/frame-marks.ts counts
+      nothing on the page
 
   @OR-2447 @P3 @direction
   Scenario: None of the world's people is a mystic

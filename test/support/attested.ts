@@ -13,8 +13,10 @@ export class Attested_ {
     return Fold.mark(this.leaves(aspects, id), gilded);
   }
   // Perceived only, off along a way (a glance's sensed): faint.
-  static faint(aspects: readonly Aspect[]): Attested | undefined {
+  static faint(aspects: readonly Aspect[]): Attested | undefined { return Fold.mark(this.sensed(aspects), true); }
+  // What is perceived off along a way, as its leaves (the frame's way's perceived, PlaceWays).
+  static sensed(aspects: readonly Aspect[]): Leaf[] {
     const g = { sensed: aspects.map(a => ({ to: 'there', aspect: a, far: 1 })) } as Projected;
-    return Fold.mark([Fold.step('sensed:there', [Attest.sensed(g, 'there')])], true);
+    return [Fold.step('sensed:there', [Attest.sensed(g, 'there')])];
   }
 }
