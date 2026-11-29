@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { LookbookRows } from '../../src/cli/lookbook-rows';
 import { LookbookSite } from '../../src/cli/lookbook-site';
 import { FrameCensus } from '../../src/cli/frame-census';
 import { Specimens } from '../../web/lookbook/specimens';
@@ -17,10 +16,11 @@ const root = join(import.meta.dir, '../..'), read = (path: string) => readFileSy
 const escaped = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
 describe('the lookbook', () => {
   it('builds: its rows are the engine\'s answers now, and its specimens what the components draw of them now', async () => {
-    const rows = await LookbookRows.make();
-    expect(LookbookRows.text(rows) === read(LookbookRows.file), 'the rows are stale: run bin/kyrie lookbook').toBe(true);
-    expect(LookbookSite.specimens(rows) === read(LookbookSite.snapshot), 'the specimens are stale: run bin/kyrie lookbook')
-      .toBe(true);
+    // In a process of its own: what another spec of the lane left drawn (a composition, a touch screen, the hour last
+    // said) is never drawn into the record.
+    const run = Bun.spawn(['bun', join(root, 'bin/kyrie'), 'lookbook', '--check'], { cwd: root, stdout: 'pipe' });
+    const said = await new Response(run.stdout).text();
+    expect(await run.exited, said).toBe(0);
     // Its page holds every specimen, each client's page or why the client draws none.
     const page = LookbookSite.page(LookbookSite.facts());
     for (const s of Specimens.all) {
