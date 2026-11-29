@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 764 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 473 pins (442 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 765 live rows, 303 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -13,10 +13,15 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 - **Acts offered in a scene** · represented · 1 met · 1 wanted · 2 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
-- **Looking, searching and reading a place** · represented · 1 met · 8 wanted · 3 defects
+- **Looking, searching and reading a place** · represented · 3 met · 9 wanted · 3 defects
+  - ✓ holds the ring's telling past three sentences, and offers Look about after the four to read it
+  - ✓ tells the ring whole as the session's own command, no time and nothing of the world changed, once
+  - ✓ offers none where the place is told within its three, nor where an act done there holds the place
+  - ✓ is listed by the terminal and the runner as the page draws it
   - ○ a second look or search at a place gives something its first look did not
   - ○ every layer (world, country, region, hex, building) has its icon, shown where it is named
   - ✓ says it found nothing where nothing is put away, and tells what it finds where something is
+  - requirement OR-2951 P2: The browser specs that had read a place's telling past its three sentences by the Look lens (Low…
   - requirement BO-05 P1: Walking back through rooms already seen: 100 of 474 moves dead, most in town rooms with one way…
   - requirement RI-02 P1: Look, Examine, Search and sustained Explore as distinct acts in the existing vocabulary; something…
   - requirement RI-03 P1: Two different characters (calling, background, knowledge) discovering somewhat different…
@@ -278,7 +283,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The company
 
-- **Companions and hirelings** · represented · 7 met · 8 wanted · 3 defects
+- **Companions and hirelings** · represented · 9 met · 7 wanted · 3 defects
+  - ✓ walks Orym of s1938 from first meeting to companion
   - ✓ walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
   - ✓ draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
   - ✓ a companion fights with the weapon she carries, never her fists
@@ -291,7 +297,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement PV-02 P2: **The Befriender:** bond with a recruitable animal, travel together, a consequential event,…
   - requirement PV-04 P2: **The Commander:** recruit a small group, issue an order, resolve a conflict by the rules,…
   - requirement OR-386 P3: The owner's "calculations on demand" (OR-307): the folio writes no modifier beside a value, and…
-  - requirement OR-2521 P2: A path to companionship with the dealer in what the woods give (Orym on s1938, Finnan on s0), as…
   - requirement OR-2522 P2: A shrine-keeper whose people the setting lets be no cleric (a halfling, as Samwise on s0) joins…
 - **Each calling with something of its own** · represented · 20 met · 0 wanted · 0 defects
   - ✓ as a warrior: down under the stones, sweeping and cleaving
@@ -715,7 +720,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Temperament in how a person acts and speaks, never in what an act means** · represented · 4 met · 1 wanted · 0 defects
   - direction OR-2524 P3: Natures, roles and graded features for every person a world draws (beyond the first town's three),…
 - **Mood and the moment apart from settled disposition** · no representative · 0 met · 0 wanted · 0 defects
-- **People who remember what was done to them and with them** · represented · 3 met · 0 wanted · 0 defects
+- **People who remember what was done to them and with them** · represented · 5 met · 0 wanted · 0 defects
 - **Trust, affection, rivalry, loyalty, resentment and fear grown by experience** · no representative · 0 met · 0 wanted · 0 defects
 - **Strangers, friends, enemies, authorities and dependants met differently** · no representative · 0 met · 0 wanted · 0 defects
 - **People who refuse, abandon an undertaking or change their minds, for reasons** · no representative · 0 met · 0 wanted · 0 defects
@@ -1128,7 +1133,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 1 met · 12 wanted · 18 defects
+- **Narration** · represented · 1 met · 12 wanted · 19 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)

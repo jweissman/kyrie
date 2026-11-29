@@ -107,9 +107,22 @@ Feature: Companions and hirelings
       keeper's is: her standing raised by what she values (woundwort brought, her father's story heard, the burners'
       bench), at six asked along by the recruit, someone else at the fire meanwhile | the owner's play, 29 November ("I
       wanted to ally/partner with Orym"); OR-2520 built the keeper's and Trader 1's
-    Status: open (29 Nov)
+    Status: closed (29 Nov, orym-1129): bond.kyrt's dealer group on bonds.kyr's standingWith, no new rules: what
+      fetches a price asked once the matter is told (a question), what grows wild sold her and a third (provision),
+      hung over the fire; the lead given once she knows the company (the old stones), followed and told back (an
+      errand), chalked by the door; a find out of the ground sold her rather than to Trader 1 (two), on top in the
+      chest; at six asked along, joining by the recruit for nothing, Trader 1 keeping the house (tendsFor). Each act
+      in a fragment with a break-and-restore (test/small/dealer-standing); the keeper says where her bell went
     How: acceptance: a pin on s1938 walking Orym from meeting to companion on bonds.kyr's standingWith, no new rules
     When: M22-beta, Game
+    Spec: test/features/character/a-bond-with-the-dealer.pin.test.ts
+    In: Character › A bond with the dealer
+    Test: walks Orym of s1938 from first meeting to companion
+
+  Scenario: offers no companionship with Trader 2 before trust, and at six she comes for nothing, Trader 1 keeping the house
+    Spec: test/small/dealer-standing.test.ts
+    In: the path to companionship with Trader 2
+    Test: offers no companionship before trust, and at six she comes for nothing, Trader 1 keeping the house
 
   @OR-2522 @P2 @requirement
   Scenario: A keeper whose people may not be clerics joins as a commoner

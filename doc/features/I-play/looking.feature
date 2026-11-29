@@ -9,6 +9,27 @@ Feature: Looking, searching and reading a place
     In: a search
     Test: says it found nothing where nothing is put away, and tells what it finds where something is
 
+  Scenario: tells the ring whole as the session's own command, no time and nothing of the world changed, once
+    Spec: test/features/interface/look-about.pin.test.ts
+    In: Interface › Looking about
+    Test: tells the ring whole as the session's own command, no time and nothing of the world changed, once
+
+  Scenario: holds the ring's telling past three sentences, and offers Look about after the four to read it
+    Spec: test/features/interface/look-about.pin.test.ts
+    In: Interface › Looking about
+    Test: holds the ring's telling past three sentences, and offers Look about after the four to read it
+
+  @OR-2951 @P2 @requirement
+  Scenario: The browser specs that read a place whole read it by Look about
+    Wanted: The browser specs that had read a place's telling past its three sentences by the Look lens (Low
+      Water's Rim, "the ring is mud"; Fair Weather's Wooden Saints on Fore Street: OR-2820's sources,
+      test/low-water-browser, test/skeel-browser and test/quiet-in-the-sky-browser) read it again by Look about, as a
+      player does, and assert it, where nightly-1129 had filed it and asserted nothing | OR-2820's acceptance, its
+      browser part
+    Status: open (29 Nov, orym-1129): Look about (PlaceLook) closed OR-2820's place part headlessly; the browser specs
+      are nightly-1129's, not yet on main
+    When: M22-beta, Instruments
+
   Scenario: a second look or search at a place gives something its first look did not
     Wanted: a second look or search at a place gives something its first look did not
     Toward: test/features/world/exploration.pin.test.ts (World › Locations that reward reading: it.todo)

@@ -18,3 +18,13 @@ Feature: People who remember what was done to them and with them
     Spec: test/small/town-standing.test.ts
     In: the path to companionship with the first town
     Test: falls by two when the bell is sold instead of given back, and she says so
+
+  Scenario: raises her by two for a find out of the ground sold to her, and not for one sold to Trader 1
+    Spec: test/small/dealer-standing.test.ts
+    In: the path to companionship with Trader 2
+    Test: raises her by two for a find out of the ground sold to her, and not for one sold to Trader 1
+
+  Scenario: gives the lead only once she knows the company, and is told it back once the stones are seen
+    Spec: test/small/dealer-standing.test.ts
+    In: the path to companionship with Trader 2
+    Test: gives the lead only once she knows the company, and is told it back once the stones are seen
