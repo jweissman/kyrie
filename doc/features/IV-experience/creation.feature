@@ -280,3 +280,33 @@ Feature: Character creation
       calls
     Status: open (24 Nov)
     When: M23, creation
+
+  Scenario: asks which black card came into the life's hands, each its face, its price and its gift said plainly
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: asks which black card came into the life's hands, each its face, its price and its gift said plainly
+
+  Scenario: is not asked where the setting offers no card
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: is not asked where the setting offers no card
+
+  Scenario: takes a card, or none, and the card taken is carried from the first
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: takes a card, or none, and the card taken is carried from the first
+
+  Scenario: sets out carrying the card chosen, worn
+    Spec: test/features/character/a-card-to-begin.pin.test.ts
+    In: Character › A card to begin with
+    Test: sets out carrying the card chosen, worn
+
+  @OR-2586 @P3 @direction
+  Scenario: The book does not grow
+    Wanted: The book does not grow: one slot to a tier, every tier open from the first, and only cards are charms; the
+      owner's notes would have the book grow with station (commoner, yeoman, landholder, hero), columns unlocked,
+      charms of every kind, micro-perks everywhere | the owner, 27 and 29 November (notes on the book and charms; the
+      arcana)
+    Status: open (29 Nov)
+    How: a direction for the book after its first proof
+    When: M22-beta, Game

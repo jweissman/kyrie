@@ -32,3 +32,43 @@ Feature: Belongings with a history
       OR-440, 24 Nov
     Status: open (24 Nov)
     When: M22-beta, Game
+
+  Scenario: raises a quality by one carried and by two worn, and lends its technique in a fight, once a day at a cost
+    Spec: test/features/character/the-black-cards.pin.test.ts
+    In: Character › The black cards
+    Test: raises a quality by one carried and by two worn, and lends its technique in a fight, once a day at a cost
+
+  Scenario: is learnt carried three days: what it raises is raised for good, once
+    Spec: test/features/character/the-black-cards.pin.test.ts
+    In: Character › The black cards
+    Test: is learnt carried three days: what it raises is raised for good, once
+
+  Scenario: the Masked Heart: a coin a day, none will follow, and no grudge outlasts the company's leaving
+    Spec: test/features/character/the-black-cards.pin.test.ts
+    In: Character › The black cards
+    Test: the Masked Heart: a coin a day, none will follow, and no grudge outlasts the company's leaving
+
+  Scenario: the Horned Bride: she eats twice, none who sees her yields, and she keeps the watch
+    Spec: test/features/character/the-black-cards.pin.test.ts
+    In: Character › The black cards
+    Test: the Horned Bride: she eats twice, none who sees her yields, and she keeps the watch
+
+  Scenario: the Bonfire: a fever, it will not be hidden, and it burns in the dark
+    Spec: test/features/character/the-black-cards.pin.test.ts
+    In: Character › The black cards
+    Test: the Bonfire: a fever, it will not be hidden, and it burns in the dark
+
+  Scenario: offers each card in each of the five tiers on its bearer's page, one card to a tier
+    Spec: test/features/character/the-book-tiers.pin.test.ts
+    In: Character › A card in the book
+    Test: offers each card in each of the five tiers on its bearer's page, one card to a tier
+
+  Scenario: in skills gives its skill, and in abilities its knack, for as long as it is set there
+    Spec: test/features/character/the-book-tiers.pin.test.ts
+    In: Character › A card in the book
+    Test: in skills gives its skill, and in abilities its knack, for as long as it is set there
+
+  Scenario: in spells and effects holds off its first price, and in legend turns its second to a name
+    Spec: test/features/character/the-book-tiers.pin.test.ts
+    In: Character › A card in the book
+    Test: in spells and effects holds off its first price, and in legend turns its second to a name

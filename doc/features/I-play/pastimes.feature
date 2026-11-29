@@ -93,3 +93,43 @@ Feature: Pastimes and pleasures
     Spec: test/features/pleasure/pleasures-in-town.pin.test.ts
     In: three pleasant things on Edderwick's green
     Test: are each played through, and remembered on coming back
+
+  Scenario: is dealt for a penny and played through the four to its stake, won or lost
+    Spec: test/features/pleasure/fog.pin.test.ts
+    In: Pleasure › Fog at the window table
+    Test: is dealt for a penny and played through the four to its stake, won or lost
+
+  Scenario: says shorter odds on its rows for every card of the arcana carried, to two
+    Spec: test/features/pleasure/fog.pin.test.ts
+    In: Pleasure › Fog at the window table
+    Test: says shorter odds on its rows for every card of the arcana carried, to two
+
+  Scenario: is led by the card worn: masked, she plays straight; with the Fool, a hand laid down is free
+    Spec: test/features/pleasure/fog.pin.test.ts
+    In: Pleasure › Fog at the window table
+    Test: is led by the card worn: masked, she plays straight; with the Fool, a hand laid down is free
+
+  Scenario: catches a black card won with, and takes it, unless it is pledged in the book's bonds
+    Spec: test/features/pleasure/fog.pin.test.ts
+    In: Pleasure › Fog at the window table
+    Test: catches a black card won with, and takes it, unless it is pledged in the book's bonds
+
+  Scenario: stakes her Fool against three pennies once beaten, and the Fool may be won
+    Spec: test/features/pleasure/fog.pin.test.ts
+    In: Pleasure › Fog at the window table
+    Test: stakes her Fool against three pennies once beaten, and the Fool may be won
+
+  Scenario: reads the old cards for a penny, once a day, to one who has sat a hand: three said, the last the omen
+    Spec: test/features/pleasure/fog.pin.test.ts
+    In: Pleasure › Fog at the window table
+    Test: reads the old cards for a penny, once a day, to one who has sat a hand: three said, the last the omen
+
+  Scenario: is dealt at the fire in the house where the woods' finds are sold, through the four
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: Pleasure › Fog in the first town
+    Test: is dealt at the fire in the house where the woods' finds are sold, through the four
+
+  Scenario: shifts the share won by each card carried within its band
+    Spec: test/features/pleasure/fog-odds.pin.test.ts
+    In: Pleasure › Fog's odds, by play
+    Test: shifts the share won by each card carried within its band

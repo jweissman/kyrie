@@ -210,17 +210,6 @@ Feature: Countries and regions
     Status: open (24 Nov)
     When: M22-beta, world, generation
 
-  @OR-2531 @P3 @direction
-  Scenario: The arcana: collectible cards, each learnt (a small permanent bonus) and carried (a larger…
-    Wanted: The arcana: collectible cards, each learnt (a small permanent bonus) and carried (a larger bonus among a
-      few carried, rotated before an expedition, shuffled out at a rest), a deck at ten, black cards only by theft or
-      gift, and a card game played wherever people sit (doc/design/direction-2026-11-29-arcana.md) | the owner, 29
-      November, evening
-    Status: open (29 Nov)
-    How: a direction kept whole; its first proof, one card in the barrow's first level and one table at the first
-      town's inn, played through the four, before the deck, shuffling out or the black cards
-    When: M22-beta, Game
-
   @OR-2536 @P3 @direction
   Scenario: Occupations are a flat list
     Wanted: Occupations are a flat list: the owner's Cartesia concept algebra (`A + B = C`: 356 rules over 288
@@ -241,3 +230,57 @@ Feature: Countries and regions
     Status: open (17 Nov)
     How: a finding for the slice (Iscoed's ridge)
     When: M22, world
+
+  @OR-2531 @P3 @direction
+  Scenario: The arcana: collectible cards, each learnt (a small permanent bonus) and carried (a larger…
+    Wanted: The arcana: collectible cards, each learnt (a small permanent bonus) and carried (a larger bonus among a
+      few carried, rotated before an expedition, shuffled out at a rest), a deck at ten, black cards only by theft or
+      gift, and a card game played wherever people sit (doc/design/direction-2026-11-29-arcana.md) | the owner, 29
+      November, evening
+    Status: open (29 Nov)
+    How: its first proof stands but for two: the owner's three black cards (OR-2580), a card to begin with, the book's
+      tiers (OR-2581), one table at the first town's fire played through the four (Fog, OR-2582: any card carried
+      shortening the odds, a leader, black cards caught, the Fool won, a reading), its odds held by play (OR-2533) and
+      the Spectrum's table (OR-2587); not yet a card found in the barrow's first level, nor the cold-play round asking
+      whether a player sits down a second time. The deck, shuffling out and rotation are OR-2589's
+    When: M22-beta, Game
+
+  @OR-2583 @P3 @requirement
+  Scenario: A charm cannot be grafted onto a weapon
+    Wanted: A charm cannot be grafted onto a weapon: the owner would have one grafted for a permanent bonus of about
+      +2, consumed into the weapon, the weapon named for it | the owner, 29 November, late
+    Status: open (29 Nov)
+    How: each charm's graft is in the catalog (charm.graft); the act wants a weapon's instance to carry a bonus and a
+      name of its own, which no item instance does yet
+    When: M22-beta, Game
+
+  @OR-2584 @P3 @requirement
+  Scenario: The arcana's faces have no game effect
+    Wanted: The arcana's faces have no game effect: the twenty-two major arcana, the rituals and the events
+      (data/arcana/faces.json) each state one, and three are built (the Fool, the Magician as Morwen Ashlock's leader,
+      I to XXI as a reading) | the owner, 29 November, late (the faces; rituals and events)
+    Status: open (29 Nov)
+    How: acceptance: each card's stated effect built as a leader or a played card at the table, a generated set
+      balanced by the runner (test/support/window-table.ts), as OR-2533 was; the further trumps the owner named (the
+      Riddlemaster, the Sphinx, Time, Vanity, the Gryphon and the rest) catalogued
+    When: M22-beta, Game
+
+  @OR-2585 @P3 @requirement
+  Scenario: The other pastimes with cards and stakes are not the one game
+    Wanted: The other pastimes with cards and stakes are not the one game: the doorstep hand (pleasures.kyrt), the
+      Tallymen's game (Tallow) and the wagers are each an act or a chain of their own | the arcana's survey of
+      pastimes, 29 November (doc/design/arcana-2026-11-29.md)
+    Status: open (29 Nov)
+    How: each to become Fog dealt by another dealer of another character, from neighbours.kyrt's table staged with its
+      dealer bound
+    When: M22-beta, World
+
+  @OR-2589 @P3 @direction
+  Scenario: The arcana as a deck
+    Wanted: The arcana as a deck: cards rotated among a few carried before an expedition, shuffled out at a rest, a
+      deck at ten that plays as a player, a leader chosen among those carried, rituals and events played as cards in
+      Fog, and combinations of cards held together found by holding them (the concept algebra's A + B = C) | the
+      owner, 29 November (the arcana, the tarot, the concept algebra)
+    Status: open (29 Nov)
+    How: a direction kept whole, after OR-2531's first proof
+    When: M22-beta, Game

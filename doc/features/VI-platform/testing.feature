@@ -224,17 +224,6 @@ Feature: Testing instruments
       before and after seconds
     When: M22-beta, Instruments
 
-  @OR-2533 @P3 @requirement
-  Scenario: A generated set is not checked by simulated play
-    Wanted: A generated set is not checked by simulated play: Verdigris generated a card set from a body table and
-      ranks and balanced it by simulated duels; the arcana's cards and charms want the same, a headless table game
-      played many times saying which card is too strong (doc/design/study-2026-11-29-procgen-lineage.md) | the owner,
-      29 November, late (verdigris/app/generates)
-    Status: open (29 Nov)
-    How: acceptance: the card game's headless runner plays each card many times and a spec holds every card's win-rate
-      shift within a stated band
-    When: M22-beta, Game
-
   @OR-384 @P3 @requirement
   Scenario: The ending's menu placed by the frame's tokens (book.css
     Wanted: The ending's menu placed by the frame's tokens (book.css: .ending-col) but measured by no spec: no browser

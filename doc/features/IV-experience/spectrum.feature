@@ -250,3 +250,18 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: open (29 Nov)
     How: a proposal for the Game stream
     When: M22-beta, Game
+
+  Scenario: is a template of its own, drawn while the engine says the company sits at a card table
+    Spec: test/features/interface/spectrum-cards.pin.test.ts
+    In: Interface › The cards in the Spectrum
+    Test: is a template of its own, drawn while the engine says the company sits at a card table
+
+  Scenario: lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
+    Spec: test/features/interface/spectrum-cards.pin.test.ts
+    In: Interface › The cards in the Spectrum
+    Test: lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
+
+  Scenario: lays out creation's three black cards, the one considered bright
+    Spec: test/features/interface/spectrum-cards.pin.test.ts
+    In: Interface › The cards in the Spectrum
+    Test: lays out creation's three black cards, the one considered bright
