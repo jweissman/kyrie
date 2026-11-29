@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 867 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 305 pins (274 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 868 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -369,7 +369,7 @@ page's colours and opportunities.)
 
 ### The land
 
-- **Countries and regions** · 0 pins · 8 defects · 29 asks
+- **Countries and regions** · 0 pins · 8 defects · 30 asks
   - requirement PV-03 P2: **The Landholder:** acquire a parcel, commission a change, leave, return, find it part of the…
   - direction OR-155 P3: Cards gathered in the world, a collectible game: cards found, won and traded, each granting a…
   - direction OR-156 P3: Charms: permanent improvements made to an object that are not "enchant" or "improve" but grafted…
@@ -382,6 +382,7 @@ page's colours and opportunities.)
   - direction OR-234 P3: In every drawn country the innkeepers' "Tell her you have been to …" (src/world/region-borders.ts…
   - direction OR-2531 P3: The arcana: collectible cards, each learnt (a small permanent bonus) and carried (a larger bonus…
   - requirement OR-2532 P2: The first dungeon's levels are placed, not budgeted: Orsino's module generator budgeted an…
+  - direction OR-2536 P3: Occupations are a flat list: the owner's Cartesia concept algebra (`A + B = C`: 356 rules over 288…
   - direction OR-312 P2: Several places and entrances within one hex, and eventually joined below or between: no code to…
   - requirement OR-640 P2: The reference game's settlement for a second terrain: only a forest country's first town is made…
   - requirement OR-642 P2: Others than the reference town's own still stand in it, written by country-level generators that…
@@ -1581,7 +1582,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 - **Passage arranged between cities** (Travel): OR-452
 - **First Aims, nested and optional** (Undertakings): HP-02, OR-457
 - **Markets and prices** (Trade): CP-07, PV-01, OR-678, OR-610, OR-1128, OR-1210, OR-1394, OR-1204, OR-1206, OR-1440, OR-1721, BO-12, WD-04, WD-07
-- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-173, OR-2106, OR-210, OR-221, OR-234, OR-2531, OR-2532, OR-312, OR-640, OR-642, OR-1393, OR-1208, OR-1106, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, IM-01, WB-01, WB-02, WB-03, WB-05
+- **Countries and regions** (The land): PV-03, OR-155, OR-156, OR-157, OR-158, OR-173, OR-2106, OR-210, OR-221, OR-234, OR-2531, OR-2532, OR-2536, OR-312, OR-640, OR-642, OR-1393, OR-1208, OR-1106, WD-01, WD-02, WD-03, WD-09, WD-16, SS-01, IM-01, WB-01, WB-02, WB-03, WB-05
 - **The planes** (The land): GT-01, GT-03
 - **Settlements by terrain and scale** (Settlements): OR-450
 - **Cities of the canon, seated by rule** (Settlements): OR-451
