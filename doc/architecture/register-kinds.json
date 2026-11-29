@@ -4794,6 +4794,12 @@
    "was": "defect",
    "pri": "P2",
    "why": "29 Nov: a performance obligation (the first frame of a new process), no contract broken"
+  },
+  "OR-2714": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: a measure wanted (the browser's Play to first act on a world made ahead), no contract broken"
   }
  },
  "blockedBy": {
