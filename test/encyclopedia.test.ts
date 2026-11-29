@@ -21,8 +21,9 @@ describe('the Encyclopedia of Imbar', () => {
     HandbookPublisher.tongues());
   const html = new EncyclopediaHtml(book);
   it('has its chapters, each with entries', () => {
-    expect(book.chapters.map(c => c.id)).toEqual(['peoples', 'lives', 'magic', 'arms', 'creatures', 'plants', 'conditions',
-      'history', 'gods', 'tongues', 'planes', 'lands']);
+    // The four it opens on first (OR-2514), then the rest.
+    expect(book.chapters.map(c => c.id)).toEqual(['wonders', 'peoples', 'callings', 'perks', 'lives', 'magic', 'arms',
+      'creatures', 'plants', 'conditions', 'history', 'gods', 'tongues', 'planes', 'lands']);
     for (const c of book.chapters) { expect(html.chapter(c)).toContain('class="item'); }
   });
   // Its history and its gods, from the data every country draws its past and its faith from (Mission 19's progress:

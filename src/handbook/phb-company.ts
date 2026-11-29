@@ -11,6 +11,8 @@ import { CanonValidation } from '../canon/canon-validation';
 import type { ItemKind } from '../rules/catalog-schema';
 import type { CanonItemReader } from './catalog';
 import sky from '../../data/imbar/sky.json';
+import { CallingPage } from './calling-page';
+import { ReferenceSettlement } from '../world/reference-settlement';
 
 // The Player's Handbook, first part: who can be in a company and what they bring. Every line is read from the
 // catalog the game plays from.
@@ -39,22 +41,24 @@ export class CompanyChapters {
       ['How they live', a.society], ['How they are seen', a.regard], ['A life begun as one', a.life]];
     return heads.filter((h): h is [string, string] => !!h[1]);
   }
-  // A calling's facts say no gold: Orsino's is paid to no one, and a life's coin is its origin's and its trade's
-  // (OR-257, OR-270: the bard's "Gold 25" had stood here against a purse of 13 coin).
+  // A calling's page (CallingPage, OR-2513): its statbox (its six as a stat block's row, then its lines), its levels
+  // and its ways; what it is in play in a sentence; its definition, then its place among folk under their heads. Its
+  // facts say no gold: Orsino's is paid to no one, and a life's coin is its origin's and its trade's (OR-257, OR-270:
+  // the bard's "Gold 25" had stood here against a purse of 13 coin).
   static callings(items: CanonItemReader): Section {
-    const entries = Object.entries(Canon.classes).filter(([, c]) => c.playable).map(([id, c]): Entry => ({
-      id: `class:${id}`, title: c.name, status: HandbookStatus.of(c), kind: c.spellcasting ? `calling; casts with ${c.spellcasting.attribute}` : 'calling',
-      facts: [['Hit die', `d${c.hitDie}`], ['Qualities', HandbookText.attributes(c.attributes)],
-        ['Weapons', HandbookText.proficiency(c.proficiencies.weapons)], ['Armour', HandbookText.proficiency(c.proficiencies.armor)],
-        ...c.startingGear?.length ? [['Carries from the start', c.startingGear.map(g => items.definition(g)?.name ?? g).join(', ')] as [string, string]] : [],
-        ...c.skills?.length ? [['Skills', c.skills.map(s => Canon.skills[s]?.name ?? s).join(', ')] as [string, string]] : [],
-        ...c.specializations?.length ? [['Specializations', c.specializations.map(s => Canon.traits[s]?.name ?? s).join(', ')] as [string, string]] : [],
-        ...c.features?.length ? [['Later', c.features.map(f => `${f.level}: ${[...(f.abilities ?? []).map(a => HandbookText.ability(a)),
-          ...(f.traits ?? []).map(t => Canon.traits[t]?.name ?? t)].join(', ')}`).join('; ')] as [string, string]] : []],
-      rules: [...c.practice ? [c.practice] : [], ...c.abilities.map(a => `Begins knowing ${HandbookText.ability(a)}.`)],
-      text: [c.description, ...c.life ? [c.life] : []], notes: HandbookStatus.notes(c),
-      refs: [...c.abilities.map(a => `ability:${a}`), ...(c.specializations ?? []).map(s => `trait:${s}`),
-        ...(c.features ?? []).flatMap(f => [...(f.abilities ?? []).map(a => `ability:${a}`), ...(f.traits ?? []).map(t => `trait:${t}`)])] }));
+    const entries = Object.entries(Canon.classes).filter(([, c]) => c.playable).map(([id, c]): Entry => {
+      const figure = ReferenceSettlement.figure(id);
+      return { id: `class:${id}`, title: c.name, status: HandbookStatus.of(c),
+        kind: c.spellcasting ? `calling; casts with ${c.spellcasting.attribute}` : 'calling',
+        abilities: c.attributes, facts: CallingPage.statbox(c, items), levels: CallingPage.levels(id, c),
+        ways: CallingPage.ways(c), rules: c.practice ? [c.practice] : [],
+        text: c.defined ? [c.defined] : [c.description, ...c.life ? [c.life] : []], parts: CallingPage.parts(c),
+        ...figure ? { figure } : {}, notes: HandbookStatus.notes(c),
+        // Not Defend, every calling's (OR-2513: what all have alike is not said on each).
+        refs: [...c.abilities.filter(a => a !== 'defend').map(a => `ability:${a}`), ...(c.specializations ?? []).map(s => `trait:${s}`),
+          ...(c.features ?? []).flatMap(f => [...(f.abilities ?? []).map(a => `ability:${a}`),
+            ...(f.traits ?? []).map(t => `trait:${t}`)])] };
+    });
     const specializations = Object.entries(Canon.traits).filter(([, t]) => t.category === 'specialization')
       .map(([id, t]) => this.trait(id, t.name, 'specialization'));
     return { id: 'callings', title: 'Callings', intro: ['A calling is what a companion does in a fight and on the road: '
@@ -184,16 +188,22 @@ export class CompanyChapters {
         rows: armor.map(([, i]) => [i.name, String(i.armor!.ac), i.armor!.weight, i.armor!.type,
           HandbookStatus.label(HandbookStatus.of(i))]),
         ids: armor.map(([id]) => `item:${id}`), statuses: armor.map(([, i]) => HandbookStatus.of(i)) } },
-      { id: 'gear', title: 'Gear, tools, consumables and treasure', entries: other.map(([id, i]): Entry => ({
-        id: `item:${id}`, title: i.name, status: HandbookStatus.of(i), kind: i.category,
-        facts: [...i.value ? [['Worth', `${i.value}`] as [string, string]] : [], ...i.slot ? [['Worn', i.slot] as [string, string]] : []],
-        rules: [...i.grants?.skill ? [`Brings ${Canon.skills[i.grants.skill]?.name ?? i.grants.skill} to whoever carries it equipped.`] : [],
-          ...i.tool ? [`A tool of ${CompanyChapters.named(i.tool)}: one trained in it does better at its checks (+${Checks.toolBonus}); it lends one who is not nothing.`] : [],
-          ...i.aids ? [`Used for ${CompanyChapters.named(i.aids)}: whoever carries it can do what needs it, and does a little better at its checks (+${Checks.toolBonus}), trained or not.`] : [],
-          ...i.grants?.ability ? [`Lets its bearer use ${HandbookText.ability(i.grants.ability)}.`] : [],
-          ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [], ...MechanicsText.modifiers(i.modifiers ?? {}).map(m => `${m}.`)],
-        ...CompanyChapters.plate(i), text: [i.description], notes: HandbookStatus.notes(i) })) },
+      { id: 'gear', title: 'Gear, tools, consumables and treasure', entries: other.map(([id, i]) => CompanyChapters.item(id, i)) },
       CompanyChapters.stones(stones)] };
+  }
+  // A thing carried as its entry: what it is worth and where it is worn, what it does, its plate and its words; a
+  // weapon's harm and an armour's class where it is one (a wonder: OR-2514).
+  static item(id: string, i: ItemKind): Entry {
+    return { id: `item:${id}`, title: i.name, status: HandbookStatus.of(i), kind: i.category,
+      facts: [...i.weapon ? [['Harm', `${i.weapon.damage} ${i.weapon.type}`] as [string, string]] : [],
+        ...i.armor ? [['Armour class', String(i.armor.ac)] as [string, string]] : [],
+        ...i.value ? [['Worth', `${i.value}`] as [string, string]] : [], ...i.slot ? [['Worn', i.slot] as [string, string]] : []],
+      rules: [...i.grants?.skill ? [`Brings ${Canon.skills[i.grants.skill]?.name ?? i.grants.skill} to whoever carries it equipped.`] : [],
+        ...i.tool ? [`A tool of ${CompanyChapters.named(i.tool)}: one trained in it does better at its checks (+${Checks.toolBonus}); it lends one who is not nothing.`] : [],
+        ...i.aids ? [`Used for ${CompanyChapters.named(i.aids)}: whoever carries it can do what needs it, and does a little better at its checks (+${Checks.toolBonus}), trained or not.`] : [],
+        ...i.grants?.ability ? [`Lets its bearer use ${HandbookText.ability(i.grants.ability)}.`] : [],
+        ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [], ...MechanicsText.modifiers(i.modifiers ?? {}).map(m => `${m}.`)],
+      ...CompanyChapters.plate(i), text: [i.description], notes: HandbookStatus.notes(i) };
   }
   private static named(skills: string[]): string {
     return skills.map(k => Canon.skills[k]?.name.toLowerCase() ?? k).join(' and ');
