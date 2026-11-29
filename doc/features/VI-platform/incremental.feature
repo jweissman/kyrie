@@ -218,3 +218,34 @@ Feature: Incremental computation
       held as the session's | OR-2060; platform-separation.md, the sixth review, step 3
     Status: open (28 Nov)
     When: M22-beta, architecture
+
+  @OR-2790 @P1 @requirement
+  Scenario: A still turn's presentation worked out again whole though little of it changed, its parts turning on…
+    Wanted: A still turn's presentation worked out again whole though little of it changed, its parts turning on
+      more than the world (perf2, 29 Nov: scripts/performance/stale-parts.ts over the golden walk's 53 still turns,
+      55 parts of the screen, the perception, the leaf, the menu and the act's feedback, each held to what it read and
+      gave at the turn before): reads held 22% of the parts' time, output the same 16%, both 5%. A frame kept by its
+      world reads alone would spare a twentieth; the rest turns on the clock (every act takes minutes), the log, the
+      creatures' records and the frame's rows (FightHelp.reckoning 72% held, 1% the same; MenuTree.framed 98% and 0%;
+      ScreenModel.target 88% and 16%), or reads everything (Glance.of: its reads are the whole world, its offer,
+      grounds and lenses new every turn), or is keyed too wide (the chart, the journeys, the services and the talk's
+      weight, the same half to seven tenths of the time, held one time in twenty: the services by where the town's
+      merchants and everyone in its rooms stand, the chart by 400 picks of what the company knows). Wanted: the parts
+      that turn on the clock, the log or the creatures split so that what does not is kept apart, first the glance
+      (keyed readings of its own in place of the whole world) and the act's feedback; and keys narrowed where the
+      output holds, measured by stale-parts | perf2-1129, 29 Nov
+    Status: open (29 Nov)
+    When: M22-beta, Instruments
+
+  @OR-2791 @P2 @requirement
+  Scenario: A schema's groundings asked again for a supposed world kept for two worlds only
+    Wanted: A schema's groundings asked again for a supposed world kept for two worlds only (KeptGroundings.slots):
+      with each slot held by what it read (perf2, 29 Nov), the golden walk's groundings asked again fell 3,495 ->
+      3,356; four slots ask 3,197 but keep some 45 KB a turn more of the worlds read (the gate's heap 888 -> 938 KB).
+      Wanted: a supposed world's groundings kept apart from the world played in's by what was supposed (a skill had, a
+      purse made fuller), so that they hold without holding the worlds; and of the 3,036 asked again of a schema kept,
+      1,578 are the company moved (the schemas bind the site from at(actor, site): nothing narrower to key) and the
+      walk comes back to a place it left within four moves 4 times of 21, so a grounding kept by the place would
+      spare little | perf2-1129, 29 Nov
+    Status: open (29 Nov)
+    When: M22-beta, Instruments
