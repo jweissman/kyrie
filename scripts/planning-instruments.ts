@@ -30,10 +30,13 @@ export class PlanningInstruments {
     if (kind === 'defect') { return 'defects'; }
     return kind === 'requirement' && this.platform.has(feature) ? 'roadmap' : 'atlas';
   }
-  static placed(register = RegisterTickets.text()): Placed[] {
+  // The live rows of the two registers (the buglist's defects, the feature files' wanted scenarios), or of a
+  // revision's register text (trend), each with its kind (its feature file's tag, else register-kinds.json).
+  static placed(register?: string): Placed[] {
     const kinds = RegisterKinds.read(), members = new Set(PlanningViews.planning().slice.members);
-    return RegisterTickets.rows(register).filter(r => RegisterTickets.live.includes(r.state)).map(r => {
-      const kind = RegisterKinds.kind(r.id, kinds);
+    const rows = register === undefined ? RegisterTickets.every() : RegisterTickets.rows(register);
+    return rows.filter(r => RegisterTickets.live.includes(r.state)).map(r => {
+      const kind = r.kind ?? RegisterKinds.kind(r.id, kinds);
       return { ...r, kind, instrument: this.instrument(kind, r.feature), slice: members.has(r.id) };
     });
   }
@@ -74,7 +77,8 @@ export class PlanningInstruments {
   }
   // The record at the last revision of each of the past days that touched it.
   static trend(days = 10): string[] {
-    const log = execSync('git log --format="%h %ad" --date=short -- doc/architecture/open-register.md',
+    const log = execSync('git log --format="%h %ad" --date=short -- doc/architecture/open-register.md '
+      + 'doc/architecture/bugs.md',
       { cwd: RegisterTickets.root }).toString().trim().split('\n').map(l => l.split(' '));
     const seen = new Set<string>();
     const at = log.filter(([, d]) => !seen.has(d!) && !!seen.add(d!)).slice(0, days).reverse();

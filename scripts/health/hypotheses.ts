@@ -101,7 +101,7 @@ export class Hypotheses {
   // What the ledger is judged by here: the register's states, the cold-play rounds, the gates' readings tonight (else
   // the experience gate's CI baseline, and the world gate's last verdicts kept), and git for the rounds' descent.
   static world(root: string, env = process.env): World {
-    const states = new Map(RegisterTickets.rows(RegisterTickets.text()).map(r => [r.id, r.state as string]));
+    const states = new Map(RegisterTickets.every().map(r => [r.id, r.state as string]));
     const tonight = Acceptance.json(env.QUALITY_READINGS) as Record<string, number | null> | null;
     const base = (Acceptance.json(join(root, Acceptance.quality)) as Record<string, Record<string, number>> | null)?.ci;
     const files = env.QUANTITY_READINGS ? env.QUANTITY_READINGS.split(',') : [join(root, Acceptance.kept)];

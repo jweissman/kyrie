@@ -1,3 +1,4 @@
+import { FeatureCoverage } from '../features/coverage';
 import { Tui } from '../tui';
 import { HealthReport } from './report';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
@@ -21,12 +22,22 @@ export class HealthCompact {
           + `snapshots ${[...previous.slice(-3), snapshot].map(p => this.n(p.components.headline)).join(' → ')}`, c)}`,
       ...trees.map(t => `  ${Tui.row(t.name, 16, this.n(t.value))}  ${Tui.meter(t.value, c)}  ${Tui.dim(this.parts(t),
         c)}`),
+      ...this.features(snapshot, c),
       ...this.performance(PerformanceSynthesis.rows(HealthRead.root), c),
       ...this.drivers('Drivers, for better', this.better(s).slice(0, 5), c),
       ...this.drivers('Drivers, for worse', this.worse(s).slice(0, 5), c),
       ...trees.some(t => t.raw < 0 || t.raw > 100) ? [Tui.dim('  (a tree is held between 0 and 100: its drivers are '
         + 'counted before that)', c)] : [],
       '', Tui.dim('The trees in full, every ratchet, the gains and the trend: --full. The evidence: --sources.', c)];
+  }
+  // The map's coverage, aspect by aspect, from the feature files (doc/architecture/registers.md).
+  static features(snapshot: Snapshot, c: boolean): string[] {
+    const by = snapshot.features ?? [], all = by.reduce((n, a) => n + a.capabilities, 0);
+    if (!by.length) { return []; }
+    return ['', `${Tui.bold('Features', c)}  ${Tui.dim(`${by.reduce((n, a) => n + a.represented, 0)} of ${all} `
+      + 'capabilities with a representative (bun scripts/features.ts census)', c)}`,
+    ...by.map(a => `  ${`${a.n} ${a.name}`.padEnd(16)} ${Tui.meter(100 * a.represented / Math.max(1, a.capabilities), c, 10)} `
+      + `${FeatureCoverage.said(a)}`)];
   }
   // A tree's parts in a line: each part's reading, then what it pays.
   static parts(t: TreeScore): string {
@@ -45,7 +56,7 @@ export class HealthCompact {
       }
       for (const a of t.aspects.filter(x => x.value)) {
         out.push({ points: w.feature * a.value! / asked / third, what: `${a.id} ${a.name}`, tree: t.name,
-          note: `${a.met} of ${a.eligible} capabilities proved` });
+          note: `${a.met} of ${a.eligible} capabilities represented` });
       }
       if (t.acceptance.value) {
         out.push({ points: w.acceptance * t.acceptance.value / third, what: 'acceptance', tree: t.name,

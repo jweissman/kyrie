@@ -1,5 +1,6 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { FeatureCoverage } from '../features/coverage';
 import { ColdPlay } from './cold-play';
 import { Hypotheses, type Judged } from './hypotheses';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
@@ -13,6 +14,15 @@ export class HealthReport {
     if (!existsSync(path)) { return []; }
     return readFileSync(path, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line) as Snapshot)
       .sort((a, b) => a.date.localeCompare(b.date));
+  }
+  // Each aspect's reading and its coverage in one line: represented of all, met, wanted, failing, bugs (an aspect
+  // with no capabilities at all reads nothing asked; a snapshot from before the feature files, its reading alone).
+  static features(snapshot: Snapshot): string[] {
+    return snapshot.components.feature.aspects.map(a => {
+      const k = snapshot.features?.find(f => f.n === a.id);
+      return `  ${a.id} ${a.name}: ${a.value === null ? 'nothing asked' : this.number(a.value)}`
+        + (k ? ` (${FeatureCoverage.said(k)})` : a.value === null ? '' : ` (${a.met}/${a.eligible})`);
+    });
   }
   static number(n: number): string { return n.toFixed(2).replace(/\.?0+$/, ''); }
   static sources(snapshot: Snapshot, paths: string[]): string {
@@ -130,15 +140,11 @@ export class HealthReport {
         ...s.cold.rounds.map(r => `${ColdPlay.directory}/${r.date}-${r.kind}.json`)])}`,
       `Feature health: ${s.feature.value === null ? 'no reading, nothing asked of any aspect'
         : this.number(s.feature.value)}`,
-      `  source: ${this.sources(snapshot, ['doc/architecture/feature-map.json', 'doc/architecture/features.json'])}`,
-      `  request history: ${snapshot.historyReferences.grace}; pin-file hashes below`,
-      '  Each aspect is the share of capabilities with all pins met among those asked for at least 7 days;',
-      '  those asked anything are equally weighted. An aspect with no mature requests reads nothing asked,',
-      '  outside the mean.',
-      '  Request age is established by its presence in the register at the seven-day cutoff;',
-      '  pin states are as declared by the feature map, not a fresh test run.',
-      ...s.feature.aspects.map(a => `  ${a.id} ${a.name}: `
-        + (a.value === null ? 'nothing asked' : `${this.number(a.value)} (${a.met}/${a.eligible})`)),
+      `  source: ${this.sources(snapshot, ['doc/architecture/feature-map.json', 'doc/architecture/feature-census.json'])}`,
+      '  Each aspect is the share of its capabilities with a representative: a met scenario of its feature file',
+      '  (doc/features) whose proof holds (its spec and test declared, in no quarantine, not failing on its last',
+      '  run here). Every capability is due; the aspects are weighed alike.',
+      ...this.features(snapshot),
       ...this.acceptance(s),
       `P1 age cost: −${s.p1.cost}`,
       `  source: ${this.sources(snapshot, ['doc/architecture/open-register.md',

@@ -10,7 +10,9 @@ import { RegisterTickets, type Row } from './register-tickets';
 //     blocker left at the gate), counted against every row declared in it, so it is not made zero by narrowing;
 //   the active queue: what is being worked on, at most ten blockers and three platform items; an urgent defect
 //     (a blank row, an act that lies, a softlock, lost state) displaces one, never waits.
-// Declared in doc/architecture/mission-22/planning.json; read from the register (RegisterTickets).
+// Declared in doc/architecture/mission-22/planning.json; read from the two registers (doc/architecture/registers.md):
+// the gate counts the buglist's defects; a member moved to a feature file as a wanted scenario is counted beside it,
+// never in it; a queued item is a defect of the buglist or a wanted scenario, each with an owner and an acceptance.
 //   bun scripts/planning-views.ts
 export interface Queued { id: string; owner: string; accept: string }
 export interface Urgent { id: string; why: string; displaced?: string }
@@ -25,14 +27,14 @@ export class PlanningViews {
     return JSON.parse(readFileSync(join(RegisterTickets.root, this.file), 'utf8')) as Planning;
   }
   static rows(): Map<string, Row> {
-    return new Map(RegisterTickets.rows(RegisterTickets.text()).map(r => [r.id, r]));
+    return new Map(RegisterTickets.every().map(r => [r.id, r]));
   }
   static live(r: Row | undefined): boolean { return !!r && RegisterTickets.live.includes(r.state); }
   // What is wrong with the views as declared: each a sentence; none means they hold.
   static faults(p: Planning = this.planning(), rows: Map<string, Row> = this.rows()): string[] {
     const members = new Set(p.slice.members), outside = p.slice.outside, out: string[] = [];
     for (const r of rows.values()) {
-      if (this.live(r) && this.gate.includes(r.pri) && !members.has(r.id) && !(r.id in outside)) {
+      if (this.live(r) && !r.wanted && this.gate.includes(r.pri) && !members.has(r.id) && !(r.id in outside)) {
         out.push(`${r.id} is a live ${r.pri} and neither in the slice nor said to be outside it`);
       }
     }
@@ -62,19 +64,24 @@ export class PlanningViews {
     }
     return out;
   }
-  // The views, said: the register's count, the slice's gate as live over declared, the queue against its limits.
+  // The views, said: the registers' counts, the slice's gate as the buglist's live over declared (its wanted
+  // scenarios beside it), the queue against its limits.
   static said(p: Planning = this.planning(), rows: Map<string, Row> = this.rows()): string[] {
-    const all = [...rows.values()], live = all.filter(r => this.live(r));
-    const gated = live.filter(r => this.gate.includes(r.pri));
-    const members = p.slice.members.map(id => rows.get(id));
+    const all = [...rows.values()], live = all.filter(r => this.live(r)), bugs = live.filter(r => !r.wanted);
+    const gated = bugs.filter(r => this.gate.includes(r.pri));
+    const declared = p.slice.members.map(id => rows.get(id)), wanted = declared.filter(r => r?.wanted);
+    const members = declared.filter(r => !r?.wanted);
     const open = members.filter(r => this.live(r) && this.gate.includes(r!.pri));
     const lowered = members.filter(r => this.live(r) && !this.gate.includes(r!.pri));
     return [
-      `The register: ${all.length} rows, ${live.length} live, ${gated.length} live P0/P1 (the record; not a target)`,
-      `${p.slice.name} (since ${p.slice.since}): ${open.length} / ${p.slice.members.length} P0/P1 rows live`,
+      `The buglist: ${bugs.length} live, ${gated.length} P0/P1; the feature files: ${live.length - bugs.length} wanted `
+        + `scenarios (${all.length} rows in all, the record's with them; not a target)`,
+      `${p.slice.name} (since ${p.slice.since}): ${open.length} / ${members.length} P0/P1 rows live`,
       `  scope: ${p.slice.scope}`,
       ...open.map(r => `  ${r!.id} ${r!.pri} ${r!.state}: ${r!.what.slice(0, 90)}`),
       ...lowered.length ? [`  live, no longer P0/P1: ${lowered.map(r => `${r!.id} ${r!.pri}`).join(', ')}`] : [],
+      `  wanted in the slice, beside the gate (feature files): ${wanted.filter(r => this.live(r)).length} live of `
+        + `${wanted.length}`,
       `  outside it, each with its reason: ${Object.keys(p.slice.outside).length}`,
       `The active queue: ${p.active.blockers.length} / ${p.active.limits.blockers} blockers, `
         + `${p.active.platform.length} / ${p.active.limits.platform} platform`,

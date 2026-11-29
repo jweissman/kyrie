@@ -45,6 +45,7 @@ export class RegisterArchive {
       return this.old(row.status, today) ? RegisterArchive.duplicate : 'stays: duplicate, lately';
     }
     if (row.state !== 'closed' || row.loose) { return `stays: ${row.state}`; }
+    if (ClosureLint.bankrupt(row.status)) { return RegisterArchive.bankrupt; }
     if (/^\W*\w+ in part/i.test(row.status)) { return 'stays: met in part'; }
     const specs = ClosureLint.cites(row.status).filter(c => c.spec && c.files.some(f => f.endsWith('.test.ts')));
     if (!specs.length) { return this.old(row.status, today) ? RegisterArchive.unproved : 'stays: no spec that exists'; }
@@ -69,9 +70,13 @@ export class RegisterArchive {
   // The two kinds of row archived apart from those proved: what each is said to be, and the heading it is kept under.
   static readonly duplicate = 'a duplicate, older than the fortnight';
   static readonly unproved = 'closed before a proof spec was asked for, older than the fortnight';
+  // The bankrupt batch of 29 November (doc/architecture/registers.md): closed with its reason, apart.
+  static readonly bankrupt = 'bankrupt: a requirement or direction no capability holds and no one champions';
   static apart(why: string): string | undefined {
     return why === this.duplicate ? '## Duplicates, archived (20 November)'
-      : why === this.unproved ? '## Closed before proof specs were asked for, archived (20 November)' : undefined;
+      : why === this.unproved ? '## Closed before proof specs were asked for, archived (20 November)'
+        : why === this.bankrupt ? '## Bankrupt (29 November): requirements and directions no capability holds and no '
+          + 'one champions' : undefined;
   }
   private static old(status: string, today: Date): boolean {
     const on = this.closedOn(status);
@@ -125,17 +130,21 @@ export class RegisterArchive {
   private static rank(order: string[], s: Section): number {
     return order.includes(s.heading) ? order.indexOf(s.heading) : order.length;
   }
+  // The record's and the buglist's closed rows that qualify, each moved from its own file.
   static main(argv: string[]): number {
     const at = argv.indexOf('--today'), today = at < 0 ? new Date() : new Date(`${argv[at + 1]}T00:00:00Z`);
-    const root = RegisterTickets.root, register = readFileSync(join(root, this.register), 'utf8');
-    const archived = existsSync(join(root, this.archive)) ? readFileSync(join(root, this.archive), 'utf8') : '';
-    const { moves, kept } = this.moves(register, today);
-    for (const m of moves) { console.log(`${m.id.padEnd(8)}${m.why}`); }
-    console.log(`${moves.length} closed rows would move; ${kept} stay`);
-    if (argv.includes('--apply') && moves.length) {
-      writeFileSync(join(root, this.archive), this.place(archived, moves, register));
-      writeFileSync(join(root, this.register), this.lift(register, moves));
-      console.log(`moved ${moves.length} to ${this.archive}`);
+    const root = RegisterTickets.root;
+    for (const file of [this.register, RegisterTickets.bugs]) {
+      const [register, archived] = [file, this.archive].map(f => existsSync(join(root, f))
+        ? readFileSync(join(root, f), 'utf8') : '') as [string, string];
+      const { moves, kept } = this.moves(register, today);
+      for (const m of moves) { console.log(`${m.id.padEnd(8)}${m.why}`); }
+      console.log(`${file}: ${moves.length} closed rows would move; ${kept} stay`);
+      if (argv.includes('--apply') && moves.length) {
+        writeFileSync(join(root, this.archive), this.place(archived, moves, register));
+        writeFileSync(join(root, file), this.lift(register, moves));
+        console.log(`moved ${moves.length} to ${this.archive}`);
+      }
     }
     return 0;
   }

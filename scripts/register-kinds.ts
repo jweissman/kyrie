@@ -33,9 +33,9 @@ export class RegisterKinds {
   // Every live row not deferred (open, partly, unverified: deferred rows wait on the owner's rulings and are counted
   // apart), its kind and what blocks it.
   static live(kinds: Kinds = this.read()): Live[] {
-    return RegisterTickets.rows(RegisterTickets.text())
+    return RegisterTickets.every()
       .filter(r => RegisterTickets.live.includes(r.state) && r.state !== 'deferred').map(r => ({ id: r.id, pri: r.pri,
-        what: r.what, kind: this.kind(r.id, kinds),
+        what: r.what, kind: r.kind ?? this.kind(r.id, kinds),
         ...kinds.blockedBy[r.id] ? { blockedBy: kinds.blockedBy[r.id] } : {} }));
   }
   static report(rows: Live[]): string[] {

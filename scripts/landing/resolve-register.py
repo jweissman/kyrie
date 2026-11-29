@@ -2,7 +2,8 @@
 # Resolve a rebase's conflicts in the register's files, three-way by row id against the merge base: a row takes the
 # side that changed it from the base (both changed: the commit being applied); rows only one side has are kept.
 #   open-register.md: by table row; register-kinds.json: semantically (written as json.dumps indent 1, its own form);
-#   features.json: its conflicted "ID": "feature" pairs. Exit 2 if any file is left unresolved.
+#   features.json and registers-migration.json: their conflicted "ID": "value" pairs; bugs.md by table row, as the
+#   register; a feature file (doc/features/*.feature): both sides' scenarios, ours first. Exit 2 if any is unresolved.
 import json, re, subprocess, sys
 def stage(n, p):
     r = subprocess.run(['git', 'show', f':{n}:{p}'], capture_output=True, text=True)
@@ -40,6 +41,10 @@ for p in sys.argv[1:]:
             open(p, 'w').write(json.dumps(m, indent=1, ensure_ascii=False) + '\n'); continue
         except Exception as e: print(f'unresolved {p}: {e}'); bad = 1; continue
     s = open(p).read()
+    if p.endswith('.feature'):
+        # Scenarios added at a file's end on both sides: both kept, ours first, a blank line between.
+        both = lambda m: m.group(1) + ('\n' if m.group(1).strip() and m.group(2).strip() and not m.group(1).endswith('\n\n') else '') + m.group(2)
+        open(p, 'w').write(HUNK.sub(both, s)); continue
     if p.endswith('.md'):
         base = {ROW(l): l for l in stage(1, p).split('\n') if l}
         def res(m):
