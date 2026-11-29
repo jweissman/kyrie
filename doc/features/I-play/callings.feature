@@ -84,6 +84,11 @@ Feature: Each calling with something of its own
     In: Character › The mystic
     Test: has the points of its level, to the third
 
+  Scenario: keeps the points a level gives in the company it is gained in
+    Spec: test/features/character/the-mystic.pin.test.ts
+    In: Character › The mystic
+    Test: keeps the points a level gives in the company it is gained in
+
   Scenario: reads what the trader keeps back, and has the ring at half its price
     Spec: test/features/character/the-mystic-first-hour.pin.test.ts
     In: Character › The mystic's first hour

@@ -5,6 +5,7 @@ import { ItemCatalog } from '../../../src/item-catalog';
 import { Advancement } from '../../../src/rules/advancement';
 import { Fighting } from '../../../src/rules/fighting';
 import { Callings } from '../../../src/ports/callings';
+import { CreatureStore } from '../../../src/creature-store';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The mystic (the owner, 29 November: six
 // calling figures, "psionic ('mystic')", the 3.5 SRD's Psion pasted; register OR-2440). A calling of the mind's arts, a
@@ -45,5 +46,18 @@ describe('Character › The mystic', () => {
     Advancement.train(m, 'mystic-levels');
     expect([m.base.level, m.base.maxMana, m.state.mana]).toEqual([2, points(2, m.base.intelligence),
       points(2, m.base.intelligence)]);
+  });
+  // And the store keeps it, as it keeps what any level brings: a mystic come to her second level at a rest on s0's
+  // first hour had thrown "Combat cannot replace generated characteristics", her points the one thing it refused
+  // (OR-3024).
+  it('keeps the points a level gives in the company it is gained in', () => {
+    const store = new CreatureStore(ItemCatalog.canon, [new Content('mystic-store').createCreature(ItemCatalog.canon,
+      'aud', { raceId: 'human', classId: 'mystic', traits: ['seer'] })]);
+    const lease = store.acquire(['aud']), next = lease.creatures[0]!;
+    next.state.experience = Advancement.threshold(2);
+    Advancement.train(next, 'mystic-store');
+    lease.commit([next], { advancement: true });
+    lease.release();
+    expect(store.get('aud').base.maxMana).toBe(points(2, next.base.intelligence));
   });
 });

@@ -123,7 +123,8 @@ export class CreatureStore {
   private static kept(base: Creature['base'], options: { advancement?: boolean }) {
     if (!options.advancement) { return base; }
     const qualities = Object.fromEntries(CreatureSchema.attributes.map(k => [k, 0]));
-    return { ...base, level: 0, maxHp: 0, maxSlots: [], abilities: [], ...qualities };
+    // A level's power points too (a mystic's: Advancement.train; OR-3024, a mystic trained at a rest had thrown).
+    return { ...base, level: 0, maxHp: 0, maxSlots: [], maxMana: 0, abilities: [], ...qualities };
   }
   // Qualities only rise, and by no more than the points of advance spent; feats are only added, one for each feat
   // spent; abilities and traits only by what those feats grant and the calling brings at the levels gained.
