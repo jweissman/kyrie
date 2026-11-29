@@ -1,0 +1,1083 @@
+{
+ "about": "The arcana's faces (the owner, 29 November; doc/design/arcana-2026-11-29.md): the twenty-two major arcana, each an old master's painting of the corpus (assets/portraits, assets/bg; the page reads web/reader/paintings/<painting>.webp) chosen by its subject, cropped as a card (crop: the fraction of the painting's width and height, a card of 128 by 200), with its meaning upright and reversed and its game effect stated; the further cards of rituals and of events, from paintings of rituals and events the owner named; and the black cards, the dark suit apart from the twenty-two (data/catalog/items/arcana.json, assets/cards.png). built: whether its game effect is built yet (data/generation/town/table.kyrt, data/rules/arcana.kyr); the rest are stated, to be built (OR-2584). elsewhere: the files that already show its painting, at the time it was chosen.",
+ "major": [
+  {
+   "n": 0,
+   "id": "fool",
+   "name": "the Fool",
+   "painting": "fool",
+   "crop": {
+    "x": 0.043,
+    "y": 0,
+    "w": 0.914,
+    "h": 1
+   },
+   "upright": "a step taken without looking, and the ground there after all",
+   "reversed": "a step taken without looking, and no ground",
+   "effect": "Carried, dexterity +1 (worn, +2). Leading at a table, a hand laid down costs nothing.",
+   "built": true,
+   "elsewhere": [
+    "the fool calling's likeness"
+   ]
+  },
+  {
+   "n": 1,
+   "id": "magician",
+   "name": "the Magician",
+   "painting": "magician",
+   "crop": {
+    "x": 0.203,
+    "y": 0,
+    "w": 0.594,
+    "h": 1
+   },
+   "upright": "everything on the table, and the hand quicker than the eye",
+   "reversed": "a trick seen for what it is",
+   "effect": "Morwen Ashlock's leader: she cheats until she is caught at it, and then plays straight.",
+   "built": true,
+   "elsewhere": [
+    "the magician calling's likeness"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "priestess",
+   "name": "the High Priestess",
+   "painting": "priestess",
+   "crop": {
+    "x": 0.066,
+    "y": 0,
+    "w": 0.869,
+    "h": 1
+   },
+   "upright": "what is known and not said",
+   "reversed": "a secret kept past its time",
+   "effect": "Leading, the opponent's first card is shown before the first trick.",
+   "built": false,
+   "elsewhere": [
+    "the priestess calling's likeness"
+   ]
+  },
+  {
+   "n": 3,
+   "id": "empress",
+   "name": "the Empress",
+   "painting": "empress",
+   "crop": {
+    "x": 0.07,
+    "y": 0,
+    "w": 0.861,
+    "h": 1
+   },
+   "upright": "plenty, and the patience to wait for it",
+   "reversed": "a harvest eaten green",
+   "effect": "Leading, a hand won pays the stake twice over; a hand lost costs it twice.",
+   "built": false,
+   "elsewhere": [
+    "the empress calling's likeness"
+   ]
+  },
+  {
+   "n": 4,
+   "id": "emperor",
+   "name": "the Emperor",
+   "painting": "emperor",
+   "crop": {
+    "x": 0.095,
+    "y": 0,
+    "w": 0.81,
+    "h": 1
+   },
+   "upright": "the rule of the table, kept",
+   "reversed": "a rule nobody keeps",
+   "effect": "Leading, no one at the table may cheat: neither side's cheat can be tried.",
+   "built": false,
+   "elsewhere": [
+    "the emperor calling's likeness"
+   ]
+  },
+  {
+   "n": 5,
+   "id": "hierophant",
+   "name": "the Hierophant",
+   "painting": "hierophant",
+   "crop": {
+    "x": 0.255,
+    "y": 0,
+    "w": 0.489,
+    "h": 1
+   },
+   "upright": "the old way, taught",
+   "reversed": "the form kept without the faith",
+   "effect": "Leading, the hand is played by the oldest rule: three tricks, no laying down.",
+   "built": false,
+   "elsewhere": [
+    "the hierophant calling's likeness"
+   ]
+  },
+  {
+   "n": 6,
+   "id": "lovers",
+   "name": "the Lovers",
+   "painting": "lovers",
+   "crop": {
+    "x": 0.092,
+    "y": 0,
+    "w": 0.815,
+    "h": 1
+   },
+   "upright": "a choice of two, and both wanted",
+   "reversed": "the wrong one of two chosen",
+   "effect": "Leading, each trick offers two plays of even odds where there would be one.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 7,
+   "id": "chariot",
+   "name": "the Chariot",
+   "painting": "chariot",
+   "crop": {
+    "x": 0.221,
+    "y": 0,
+    "w": 0.559,
+    "h": 1
+   },
+   "upright": "going on, through all that stands in the way",
+   "reversed": "the horses pulling two ways",
+   "effect": "Leading, a trick won makes the next one easier by two.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 8,
+   "id": "strength",
+   "name": "Strength",
+   "painting": "lion",
+   "crop": {
+    "x": 0.081,
+    "y": 0,
+    "w": 0.838,
+    "h": 1
+   },
+   "upright": "a lion held by the jaw, gently",
+   "reversed": "the lion loose",
+   "effect": "Leading, the opponent's leader is set aside for the first trick.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 9,
+   "id": "hermit",
+   "name": "the Hermit",
+   "painting": "hermit",
+   "crop": {
+    "x": 0.091,
+    "y": 0,
+    "w": 0.819,
+    "h": 1
+   },
+   "upright": "a lamp carried alone",
+   "reversed": "a lamp put out to be left alone",
+   "effect": "Leading, watching the opponent's hands never fails for want of light.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 10,
+   "id": "wheel",
+   "name": "the Wheel of Fortune",
+   "painting": "fortuna",
+   "crop": {
+    "x": 0.013,
+    "y": 0,
+    "w": 0.975,
+    "h": 1
+   },
+   "upright": "the turn of the wheel",
+   "reversed": "the wheel stuck where it stopped",
+   "effect": "Leading, the odds turn with each trick: easier by two, then harder by two, in turn.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 11,
+   "id": "justice",
+   "name": "Justice",
+   "painting": "justice",
+   "crop": {
+    "x": 0,
+    "y": 0.146,
+    "w": 1,
+    "h": 0.854
+   },
+   "upright": "the scales level",
+   "reversed": "a thumb on the scale",
+   "effect": "Leading, a cheat caught on either side costs that side the hand.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 12,
+   "id": "hanged",
+   "name": "the Hanged Man",
+   "painting": "martyr",
+   "crop": {
+    "x": 0.106,
+    "y": 0,
+    "w": 0.789,
+    "h": 1
+   },
+   "upright": "a life given up for a better one",
+   "reversed": "given up for nothing",
+   "effect": "Leading, the first trick is given away, and every trick after is easier by two.",
+   "built": false,
+   "elsewhere": [
+    "the martyr calling's likeness"
+   ]
+  },
+  {
+   "n": 13,
+   "id": "death",
+   "name": "Death",
+   "painting": "death",
+   "crop": {
+    "x": 0.23,
+    "y": 0,
+    "w": 0.541,
+    "h": 1
+   },
+   "upright": "an ending, and room after it",
+   "reversed": "an ending refused",
+   "effect": "Leading, the hand ends at the first trick: whoever takes it takes the stake.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "n": 14,
+   "id": "temperance",
+   "name": "Temperance",
+   "painting": "art",
+   "crop": {
+    "x": 0.136,
+    "y": 0,
+    "w": 0.729,
+    "h": 1
+   },
+   "upright": "two things mixed until they are one",
+   "reversed": "too much of one thing",
+   "effect": "Leading, the stake is split: a hand lost costs half, a hand won pays half.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 15,
+   "id": "devil",
+   "name": "the Devil",
+   "painting": "demon",
+   "crop": {
+    "x": 0.077,
+    "y": 0,
+    "w": 0.846,
+    "h": 1
+   },
+   "upright": "a chain worn by choice",
+   "reversed": "the chain seen, and slipped",
+   "effect": "Leading, a cheat is never called; but a hand won is a debt to the house.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 16,
+   "id": "tower",
+   "name": "the Tower",
+   "painting": "tower",
+   "crop": {
+    "x": 0.302,
+    "y": 0,
+    "w": 0.397,
+    "h": 1
+   },
+   "upright": "what was built wrong, struck down",
+   "reversed": "the stroke put off",
+   "effect": "Leading, the opponent's leader falls at the first trick won.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "n": 17,
+   "id": "star",
+   "name": "the Star",
+   "painting": "star",
+   "crop": {
+    "x": 0.287,
+    "y": 0,
+    "w": 0.426,
+    "h": 1
+   },
+   "upright": "a light to steer by after the storm",
+   "reversed": "cloud over the stars",
+   "effect": "Leading, a hand lost is played again once, the stake not taken.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 18,
+   "id": "moon",
+   "name": "the Moon",
+   "painting": "moon",
+   "crop": {
+    "x": 0.254,
+    "y": 0,
+    "w": 0.492,
+    "h": 1
+   },
+   "upright": "a road by night, and things on it",
+   "reversed": "the fog lifting",
+   "effect": "Leading, no card is seen: no black card is caught, and no cheat is seen by either side.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "n": 19,
+   "id": "sun",
+   "name": "the Sun",
+   "painting": "scene-harbor-dawn",
+   "crop": {
+    "x": 0.32,
+    "y": 0,
+    "w": 0.36,
+    "h": 1
+   },
+   "upright": "plain day",
+   "reversed": "a day overcast",
+   "effect": "Leading, every play's odds are shown exactly, and every card is played face up.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "n": 20,
+   "id": "judgment",
+   "name": "Judgement",
+   "painting": "judgment",
+   "crop": {
+    "x": 0.075,
+    "y": 0,
+    "w": 0.85,
+    "h": 1
+   },
+   "upright": "called up and answered for",
+   "reversed": "the call not heard",
+   "effect": "Leading, a cheat caught on either side is caught from the first hand on, every hand after.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "n": 21,
+   "id": "world",
+   "name": "the World",
+   "painting": "world",
+   "crop": {
+    "x": 0.292,
+    "y": 0,
+    "w": 0.415,
+    "h": 1
+   },
+   "upright": "the journey done, and the dance",
+   "reversed": "one step short of done",
+   "effect": "Leading, a hand won by every trick wins a card of the opponent's.",
+   "built": false,
+   "elsewhere": []
+  }
+ ],
+ "rituals": [
+  {
+   "id": "bolt",
+   "name": "the Bolt",
+   "painting": "bolt",
+   "crop": {
+    "x": 0.031,
+    "y": 0,
+    "w": 0.939,
+    "h": 1
+   },
+   "effect": "A trick taken at once, played before the first: the stake doubled.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "id": "judgment",
+   "name": "the Judgement",
+   "painting": "judgment",
+   "crop": {
+    "x": 0.075,
+    "y": 0,
+    "w": 0.85,
+    "h": 1
+   },
+   "effect": "Each side shows its leader; the weaker leader is set aside.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "heal",
+   "name": "the Healing",
+   "painting": "heal",
+   "crop": {
+    "x": 0.128,
+    "y": 0,
+    "w": 0.744,
+    "h": 1
+   },
+   "effect": "A trick lost is given back, once.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "gale",
+   "name": "the Gale",
+   "painting": "gale",
+   "crop": {
+    "x": 0.255,
+    "y": 0,
+    "w": 0.49,
+    "h": 1
+   },
+   "effect": "Every card on the table is dealt again.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "id": "call",
+   "name": "the Call",
+   "painting": "call",
+   "crop": {
+    "x": 0.003,
+    "y": 0,
+    "w": 0.995,
+    "h": 1
+   },
+   "effect": "A card is called for from the opponent's hand, and given.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "coronation",
+   "name": "the Crowning",
+   "painting": "coronation",
+   "crop": {
+    "x": 0.228,
+    "y": 0,
+    "w": 0.544,
+    "h": 1
+   },
+   "effect": "A carried card is made leader for the hand.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "fire",
+   "name": "the Burning",
+   "painting": "fire",
+   "crop": {
+    "x": 0.314,
+    "y": 0,
+    "w": 0.373,
+    "h": 1
+   },
+   "effect": "A carried card is burned: its odds doubled for the hand, and it is gone.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "harvest",
+   "name": "the Harvest",
+   "painting": "harvest",
+   "crop": {
+    "x": 0.269,
+    "y": 0,
+    "w": 0.462,
+    "h": 1
+   },
+   "effect": "Every card carried counts twice to the odds, this hand.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "trick",
+   "name": "the Trick",
+   "painting": "trick",
+   "crop": {
+    "x": 0.09,
+    "y": 0,
+    "w": 0.821,
+    "h": 1
+   },
+   "effect": "A cheat is tried with no chance of its being seen.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "id": "transformation",
+   "name": "the Change",
+   "painting": "transformation",
+   "crop": {
+    "x": 0.234,
+    "y": 0,
+    "w": 0.533,
+    "h": 1
+   },
+   "effect": "The leaders are changed over for the hand.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "singing-contest",
+   "name": "the Singing Contest",
+   "painting": "singing-contest",
+   "crop": {
+    "x": 0.166,
+    "y": 0,
+    "w": 0.669,
+    "h": 1
+   },
+   "effect": "The hand is played by performance, not insight.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "fight",
+   "name": "the Fight",
+   "painting": "fight",
+   "crop": {
+    "x": 0.268,
+    "y": 0,
+    "w": 0.465,
+    "h": 1
+   },
+   "effect": "The hand ends in a fight: whoever stands takes the stake.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "imprison",
+   "name": "the Prison",
+   "painting": "imprison",
+   "crop": {
+    "x": 0.107,
+    "y": 0,
+    "w": 0.787,
+    "h": 1
+   },
+   "effect": "The opponent's leader is held for the hand.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "lullabye",
+   "name": "the Lullaby",
+   "painting": "lullabye",
+   "crop": {
+    "x": 0.083,
+    "y": 0,
+    "w": 0.835,
+    "h": 1
+   },
+   "effect": "The opponent misses a trick, asleep.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "meditation",
+   "name": "the Stillness",
+   "painting": "meditation",
+   "crop": {
+    "x": 0.234,
+    "y": 0,
+    "w": 0.531,
+    "h": 1
+   },
+   "effect": "A trick may be waited out: neither side takes it.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "id": "threaten",
+   "name": "the Threat",
+   "painting": "threaten",
+   "crop": {
+    "x": 0.107,
+    "y": 0,
+    "w": 0.785,
+    "h": 1
+   },
+   "effect": "The hand is played by intimidation, not insight.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "blessing",
+   "name": "the Blessing",
+   "painting": "blessing",
+   "crop": {
+    "x": 0.231,
+    "y": 0,
+    "w": 0.538,
+    "h": 1
+   },
+   "effect": "The company's next trick is easier by four.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "the-number",
+   "name": "the Number",
+   "painting": "the-number",
+   "crop": {
+    "x": 0.104,
+    "y": 0,
+    "w": 0.792,
+    "h": 1
+   },
+   "effect": "The trick goes to whoever counts better: intelligence, not insight.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "hallucination",
+   "name": "the Vision",
+   "painting": "hallucination",
+   "crop": {
+    "x": 0.062,
+    "y": 0,
+    "w": 0.877,
+    "h": 1
+   },
+   "effect": "Every card is seen wrong for a trick: the odds hidden.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "quorum",
+   "name": "the Quorum",
+   "painting": "quorum",
+   "crop": {
+    "x": 0.264,
+    "y": 0,
+    "w": 0.473,
+    "h": 1
+   },
+   "effect": "Three tricks must be taken, not two.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "prayer",
+   "name": "the Prayer",
+   "painting": "prayer",
+   "crop": {
+    "x": 0.1,
+    "y": 0,
+    "w": 0.8,
+    "h": 1
+   },
+   "effect": "A trick lost is asked back of the god, at a coin to the shrine.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "dissection",
+   "name": "the Opening",
+   "painting": "dissection",
+   "crop": {
+    "x": 0.074,
+    "y": 0,
+    "w": 0.851,
+    "h": 1
+   },
+   "effect": "The opponent's whole hand is laid open.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "folly",
+   "name": "the Folly",
+   "painting": "folly",
+   "crop": {
+    "x": 0.041,
+    "y": 0,
+    "w": 0.919,
+    "h": 1
+   },
+   "effect": "The hand is played blind: every play an even chance.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "indolence",
+   "name": "the Idleness",
+   "painting": "indolence",
+   "crop": {
+    "x": 0.297,
+    "y": 0,
+    "w": 0.406,
+    "h": 1
+   },
+   "effect": "Nobody plays: the stake is returned.",
+   "built": false,
+   "elsewhere": [
+    "the indolence calling's likeness",
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "id": "party",
+   "name": "the Revel",
+   "painting": "party",
+   "crop": {
+    "x": 0.299,
+    "y": 0,
+    "w": 0.402,
+    "h": 1
+   },
+   "effect": "The stake is drunk: the winner buys the house a round.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "id": "flay",
+   "name": "the Flaying",
+   "painting": "flay",
+   "crop": {
+    "x": 0.32,
+    "y": 0,
+    "w": 0.359,
+    "h": 1
+   },
+   "effect": "A trick won costs the loser a card.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "contemplation",
+   "name": "the Contemplation",
+   "painting": "contemplation",
+   "crop": {
+    "x": 0,
+    "y": 0.0,
+    "w": 1,
+    "h": 0.904
+   },
+   "effect": "The odds of the next trick are said before it is played.",
+   "built": false,
+   "elsewhere": []
+  }
+ ],
+ "events": [
+  {
+   "id": "invasion",
+   "name": "the Invasion",
+   "painting": "invasion",
+   "crop": {
+    "x": 0.075,
+    "y": 0,
+    "w": 0.85,
+    "h": 1
+   },
+   "effect": "The table is overrun: the hand is abandoned and the stakes lost by both.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "crash",
+   "name": "the Crash",
+   "painting": "crash",
+   "crop": {
+    "x": 0.253,
+    "y": 0,
+    "w": 0.494,
+    "h": 1
+   },
+   "effect": "The table falls over: the hand is dealt again.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "conversion",
+   "name": "the Conversion",
+   "painting": "conversion",
+   "crop": {
+    "x": 0.25,
+    "y": 0,
+    "w": 0.499,
+    "h": 1
+   },
+   "effect": "The opponent's leader turns, and plays for the company for the hand.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "assassination",
+   "name": "the Assassination",
+   "painting": "assassination",
+   "crop": {
+    "x": 0.283,
+    "y": 0,
+    "w": 0.434,
+    "h": 1
+   },
+   "effect": "The opponent's leader is struck out of the game.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "coronation",
+   "name": "the Coronation",
+   "painting": "coronation",
+   "crop": {
+    "x": 0.228,
+    "y": 0,
+    "w": 0.544,
+    "h": 1
+   },
+   "effect": "The winner of the hand is crowned: the next stake is theirs to name.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "marriage",
+   "name": "the Marriage",
+   "painting": "marriage",
+   "crop": {
+    "x": 0.109,
+    "y": 0,
+    "w": 0.782,
+    "h": 1
+   },
+   "effect": "The two leaders are joined: both sides play with both.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "banquet",
+   "name": "the Banquet",
+   "painting": "banquet",
+   "crop": {
+    "x": 0.249,
+    "y": 0,
+    "w": 0.501,
+    "h": 1
+   },
+   "effect": "The feast comes in: no hand is played until it is eaten.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "accident",
+   "name": "the Accident",
+   "painting": "accident",
+   "crop": {
+    "x": 0.261,
+    "y": 0,
+    "w": 0.478,
+    "h": 1
+   },
+   "effect": "A card is lost on the floor from each hand.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "announcement",
+   "name": "the Announcement",
+   "painting": "announcement",
+   "crop": {
+    "x": 0.12,
+    "y": 0,
+    "w": 0.76,
+    "h": 1
+   },
+   "effect": "The next card played is said aloud before it is played.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "the-hunt",
+   "name": "the Hunt",
+   "painting": "the-hunt",
+   "crop": {
+    "x": 0.187,
+    "y": 0,
+    "w": 0.626,
+    "h": 1
+   },
+   "effect": "The company is hunted: it must win the hand, or flee the table.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "hallucination",
+   "name": "the Hallucination",
+   "painting": "hallucination",
+   "crop": {
+    "x": 0.062,
+    "y": 0,
+    "w": 0.877,
+    "h": 1
+   },
+   "effect": "A card that is not there is played, and counts.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "concert",
+   "name": "the Concert",
+   "painting": "concert",
+   "crop": {
+    "x": 0.276,
+    "y": 0,
+    "w": 0.447,
+    "h": 1
+   },
+   "effect": "Music: every check at the table is easier by one.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "wreck",
+   "name": "the Wreck",
+   "painting": "wreck",
+   "crop": {
+    "x": 0.274,
+    "y": 0,
+    "w": 0.451,
+    "h": 1
+   },
+   "effect": "The stake is lost to the sea: nobody wins it.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "id": "avalanche",
+   "name": "the Avalanche",
+   "painting": "avalanche",
+   "crop": {
+    "x": 0.259,
+    "y": 0,
+    "w": 0.481,
+    "h": 1
+   },
+   "effect": "Every trick from here falls to whoever took the last.",
+   "built": false,
+   "elsewhere": [
+    "a place's painting (data/paintings/scenery.json)"
+   ]
+  },
+  {
+   "id": "folly",
+   "name": "the Follies",
+   "painting": "folly",
+   "crop": {
+    "x": 0.041,
+    "y": 0,
+    "w": 0.919,
+    "h": 1
+   },
+   "effect": "Everyone at the table cheats this hand, and nobody is caught.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "bite",
+   "name": "the Bite",
+   "painting": "bite",
+   "crop": {
+    "x": 0.244,
+    "y": 0,
+    "w": 0.513,
+    "h": 1
+   },
+   "effect": "The loser of the hand is bitten: a hit point.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "victory",
+   "name": "the Victory",
+   "painting": "victory",
+   "crop": {
+    "x": 0.098,
+    "y": 0,
+    "w": 0.803,
+    "h": 1
+   },
+   "effect": "The hand is the company's, if it has won one before.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "cataclysm",
+   "name": "the Cataclysm",
+   "painting": "cataclysm",
+   "crop": {
+    "x": 0.18,
+    "y": 0,
+    "w": 0.64,
+    "h": 1
+   },
+   "effect": "Every card on the table is gone, both decks.",
+   "built": false,
+   "elsewhere": []
+  },
+  {
+   "id": "brawl",
+   "name": "the Brawl",
+   "painting": "brawl",
+   "crop": {
+    "x": 0.248,
+    "y": 0,
+    "w": 0.505,
+    "h": 1
+   },
+   "effect": "The table turns into a brawl: a fight begins.",
+   "built": false,
+   "elsewhere": []
+  }
+ ],
+ "black": [
+  {
+   "id": "masked_heart",
+   "name": "the Masked Heart",
+   "cell": 0
+  },
+  {
+   "id": "horned_bride",
+   "name": "the Horned Bride",
+   "cell": 1
+  },
+  {
+   "id": "bonfire",
+   "name": "the Bonfire",
+   "cell": 2
+  }
+ ]
+}
