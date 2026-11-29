@@ -367,7 +367,7 @@
   Action {t}_cards_sit(actor: group, site: place) "Sit down across from Morwen Ashlock and let her deal you in, a penny a hand" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and quantity(actor, gold) >= 1.
     Time 1.
-    On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 1. Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
+    On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 1. Set {t}_eye(actor) to dice({t}_morwen). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "She sweeps the patience up and deals three cards each, face down. 'A penny,' she says, and takes yours. 'Best of three tricks. I cheat. If you catch me at it, the trick is yours.' Then she looks at you a long while over her cards. 'I don't know that face,' she says, and her hands go still." when leads(actor, masked_heart).
     Result "She sweeps the patience up and deals three cards each, face down. 'A penny,' she says, and takes yours. 'Best of three tricks. I cheat. If you catch me at it, the trick is yours.' She looks at you over her cards. 'If I catch you, you can drink somewhere else.'".
   }
@@ -375,7 +375,7 @@
     Description "She has one card she does not play patience with: the Fool, soft as a rag, a traveller stepping off a cliff. Three pennies against it, best of three tricks.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and {t}_cards_won(actor) and not {t}_fool_won(actor) and quantity(actor, gold) >= 3.
     Time 1.
-    On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 3. Assert {t}_for_fool(actor). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
+    On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 3. Set {t}_eye(actor) to dice({t}_morwen). Assert {t}_for_fool(actor). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "Morwen Ashlock lays a card face up by the candle: the Fool. A traveller with a bundle steps off a cliff. 'Three pennies,' she says. 'It has been round the boats twice. It always comes back.'".
   }
   // Her leader is the Magician: she cheats until she is caught at it. Led by the Masked Heart (worn), she plays
@@ -445,59 +445,37 @@
     Says "'On the boats,' says Morwen Ashlock. 'Forty years of fog. You learn to cheat yourself or you learn to talk, and I never liked talking.' She turns a card. 'There. Out.'".
   }
   // A reading (the owner, 29 November, late: "a fortune teller deals you a small hand"): Morwen Ashlock reads the
-  // company three of the old cards, the major arcana but the Fool, which she keeps apart to stake (data/arcana/faces.json:
-  // the lines below are its names and meanings, held equal by test/features/pleasure/the-reading.pin). The first is
-  // drawn of I to VII, for what has been; the second of VIII to XIV, for what is; the last of XV to XXI, for what is
+  // company three of the old cards, the major arcana but the Fool, which she keeps apart to stake (the arcana's faces,
+  // data/rules/arcana.kyr, from data/arcana/faces.json), drawn as she lays them out (the dice then, never after). The
+  // first is of I to VII, for what has been; the second of VIII to XIV, for what is; the last of XV to XXI, for what is
   // coming, upright or turned. The last is the day's omen at her table: upright, her hand is a point easier to beat
   // until dawn; turned, a point harder. Once a day, a penny, to one who has sat a hand out at her table (the first
   // visit offers the hand alone, one row among the house's few).
   Relation {t}_reading(group). Relation {t}_read(group). Measure {t}_past(group). Measure {t}_now(group). Measure {t}_come(group).
-  Measure {t}_omen(group). Measure {t}_ill(group).
+  Measure {t}_turn(group). Relation {t}_told_past(group). Relation {t}_told_now(group). Relation {t}_told_come(group). Measure {t}_omen(group). Measure {t}_ill(group).
   Action {t}_cards_read(actor: group, site: place) "Ask Morwen Ashlock to read the old cards for you, a penny" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and not {t}_read(actor) and ({t}_cards_won(actor) or {t}_cards_lost(actor) or {t}_cards_laid(actor)) and quantity(actor, gold) >= 1.
     Time 1.
-    On success { Decrease quantity(actor, gold) by 1. Assert {t}_reading(actor). Assert {t}_read(actor). Set {t}_past(actor) to 0. Set {t}_now(actor) to 0. Set {t}_come(actor) to 0. }
+    On success { Decrease quantity(actor, gold) by 1. Assert {t}_reading(actor). Assert {t}_read(actor). Retract {t}_told_past(actor). Retract {t}_told_now(actor). Retract {t}_told_come(actor). Set {t}_past(actor) to (dice({t}_cards) - 1) * 7 / 100 + 1. Set {t}_now(actor) to (dice({t}_morwen) - 1) * 7 / 100 + 8. Set {t}_come(actor) to (dice({t}_hand) - 1) * 7 / 100 + 15. Set {t}_turn(actor) to dice({t}_hands). }
     Result "She puts the patience aside and takes another pack out of her apron, older, the cards gone brown. 'Not my cards,' she says. 'The old ones. They don't cheat.' She lays three in a row, face down, and turns them over one at a time.".
   }
-  Rule {t}_read_past_1 when {t}_reading(party) and {t}_past(party) < 1 and dice({t}_cards) > 0 and dice({t}_cards) <= 14 says "The first card, for what has been: the Magician. Everything on the table, and the hand quicker than the eye." { Set {t}_past(party) to 1. }
-  Rule {t}_read_past_2 when {t}_reading(party) and {t}_past(party) < 1 and dice({t}_cards) > 14 and dice({t}_cards) <= 28 says "The first card, for what has been: the High Priestess. What is known and not said." { Set {t}_past(party) to 2. }
-  Rule {t}_read_past_3 when {t}_reading(party) and {t}_past(party) < 1 and dice({t}_cards) > 28 and dice({t}_cards) <= 42 says "The first card, for what has been: the Empress. Plenty, and the patience to wait for it." { Set {t}_past(party) to 3. }
-  Rule {t}_read_past_4 when {t}_reading(party) and {t}_past(party) < 1 and dice({t}_cards) > 42 and dice({t}_cards) <= 57 says "The first card, for what has been: the Emperor. The rule of the table, kept." { Set {t}_past(party) to 4. }
-  Rule {t}_read_past_5 when {t}_reading(party) and {t}_past(party) < 1 and dice({t}_cards) > 57 and dice({t}_cards) <= 71 says "The first card, for what has been: the Hierophant. The old way, taught." { Set {t}_past(party) to 5. }
-  Rule {t}_read_past_6 when {t}_reading(party) and {t}_past(party) < 1 and dice({t}_cards) > 71 and dice({t}_cards) <= 85 says "The first card, for what has been: the Lovers. A choice of two, and both wanted." { Set {t}_past(party) to 6. }
-  Rule {t}_read_past_7 when {t}_reading(party) and {t}_past(party) < 1 and dice({t}_cards) > 85 and dice({t}_cards) <= 100 says "The first card, for what has been: the Chariot. Going on, through all that stands in the way." { Set {t}_past(party) to 7. }
-  Rule {t}_read_now_8 when {t}_reading(party) and {t}_now(party) < 1 and dice({t}_morwen) > 0 and dice({t}_morwen) <= 14 says "The second, for what is: Strength. A lion held by the jaw, gently." { Set {t}_now(party) to 8. }
-  Rule {t}_read_now_9 when {t}_reading(party) and {t}_now(party) < 1 and dice({t}_morwen) > 14 and dice({t}_morwen) <= 28 says "The second, for what is: the Hermit. A lamp carried alone." { Set {t}_now(party) to 9. }
-  Rule {t}_read_now_10 when {t}_reading(party) and {t}_now(party) < 1 and dice({t}_morwen) > 28 and dice({t}_morwen) <= 42 says "The second, for what is: the Wheel of Fortune. The turn of the wheel." { Set {t}_now(party) to 10. }
-  Rule {t}_read_now_11 when {t}_reading(party) and {t}_now(party) < 1 and dice({t}_morwen) > 42 and dice({t}_morwen) <= 57 says "The second, for what is: Justice. The scales level." { Set {t}_now(party) to 11. }
-  Rule {t}_read_now_12 when {t}_reading(party) and {t}_now(party) < 1 and dice({t}_morwen) > 57 and dice({t}_morwen) <= 71 says "The second, for what is: the Hanged Man. A life given up for a better one." { Set {t}_now(party) to 12. }
-  Rule {t}_read_now_13 when {t}_reading(party) and {t}_now(party) < 1 and dice({t}_morwen) > 71 and dice({t}_morwen) <= 85 says "The second, for what is: Death. An ending, and room after it." { Set {t}_now(party) to 13. }
-  Rule {t}_read_now_14 when {t}_reading(party) and {t}_now(party) < 1 and dice({t}_morwen) > 85 and dice({t}_morwen) <= 100 says "The second, for what is: Temperance. Two things mixed until they are one." { Set {t}_now(party) to 14. }
-  Rule {t}_read_come_15 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 0 and dice({t}_hand) <= 14 and dice({t}_hands) <= 50 says "The last, for what is coming: the Devil, upright. A chain worn by choice." { Set {t}_come(party) to 15. Set {t}_omen(party) to 1. }
-  Rule {t}_read_turned_15 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 0 and dice({t}_hand) <= 14 and dice({t}_hands) > 50 says "The last, for what is coming: the Devil, turned about. The chain seen, and slipped." { Set {t}_come(party) to 15. Set {t}_ill(party) to 1. }
-  Rule {t}_read_come_16 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 14 and dice({t}_hand) <= 28 and dice({t}_hands) <= 50 says "The last, for what is coming: the Tower, upright. What was built wrong, struck down." { Set {t}_come(party) to 16. Set {t}_omen(party) to 1. }
-  Rule {t}_read_turned_16 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 14 and dice({t}_hand) <= 28 and dice({t}_hands) > 50 says "The last, for what is coming: the Tower, turned about. The stroke put off." { Set {t}_come(party) to 16. Set {t}_ill(party) to 1. }
-  Rule {t}_read_come_17 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 28 and dice({t}_hand) <= 42 and dice({t}_hands) <= 50 says "The last, for what is coming: the Star, upright. A light to steer by after the storm." { Set {t}_come(party) to 17. Set {t}_omen(party) to 1. }
-  Rule {t}_read_turned_17 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 28 and dice({t}_hand) <= 42 and dice({t}_hands) > 50 says "The last, for what is coming: the Star, turned about. Cloud over the stars." { Set {t}_come(party) to 17. Set {t}_ill(party) to 1. }
-  Rule {t}_read_come_18 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 42 and dice({t}_hand) <= 57 and dice({t}_hands) <= 50 says "The last, for what is coming: the Moon, upright. A road by night, and things on it." { Set {t}_come(party) to 18. Set {t}_omen(party) to 1. }
-  Rule {t}_read_turned_18 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 42 and dice({t}_hand) <= 57 and dice({t}_hands) > 50 says "The last, for what is coming: the Moon, turned about. The fog lifting." { Set {t}_come(party) to 18. Set {t}_ill(party) to 1. }
-  Rule {t}_read_come_19 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 57 and dice({t}_hand) <= 71 and dice({t}_hands) <= 50 says "The last, for what is coming: the Sun, upright. Plain day." { Set {t}_come(party) to 19. Set {t}_omen(party) to 1. }
-  Rule {t}_read_turned_19 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 57 and dice({t}_hand) <= 71 and dice({t}_hands) > 50 says "The last, for what is coming: the Sun, turned about. A day overcast." { Set {t}_come(party) to 19. Set {t}_ill(party) to 1. }
-  Rule {t}_read_come_20 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 71 and dice({t}_hand) <= 85 and dice({t}_hands) <= 50 says "The last, for what is coming: Judgement, upright. Called up and answered for." { Set {t}_come(party) to 20. Set {t}_omen(party) to 1. }
-  Rule {t}_read_turned_20 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 71 and dice({t}_hand) <= 85 and dice({t}_hands) > 50 says "The last, for what is coming: Judgement, turned about. The call not heard." { Set {t}_come(party) to 20. Set {t}_ill(party) to 1. }
-  Rule {t}_read_come_21 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 85 and dice({t}_hand) <= 100 and dice({t}_hands) <= 50 says "The last, for what is coming: the World, upright. The journey done, and the dance." { Set {t}_come(party) to 21. Set {t}_omen(party) to 1. }
-  Rule {t}_read_turned_21 when {t}_reading(party) and {t}_come(party) < 1 and dice({t}_hand) > 85 and dice({t}_hand) <= 100 and dice({t}_hands) > 50 says "The last, for what is coming: the World, turned about. One step short of done." { Set {t}_come(party) to 21. Set {t}_ill(party) to 1. }
-  Rule {t}_read_done when {t}_reading(party) and {t}_past(party) >= 1 and {t}_now(party) >= 1 and {t}_come(party) >= 1 { Retract {t}_reading(party). }
-  Observe {t}_read_well at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_omen(party) >= 1 and {t}_come(party) >= 1 "Morwen Ashlock squares the old cards and puts them away. 'Upright,' she says. 'The cards like you today. Sit down after, if you want.'".
-  Observe {t}_read_ill at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_ill(party) >= 1 and {t}_come(party) >= 1 "Morwen Ashlock squares the old cards and puts them away. 'Turned,' she says. 'I'd not sit down at my own table today, if I were you.'".
-  Rule {t}_omen_fades when untilLight(clock) == 1 and {t}_read(party) { Retract {t}_read(party). Set {t}_omen(party) to 0. Set {t}_ill(party) to 0. Set {t}_come(party) to 0. }
+  // The three said in turn (the arcana's faces: data/rules/arcana.kyr), the last upright or turned, and the omen.
+  Rule {t}_read_past when {t}_reading(party) and not {t}_told_past(party) and faceMeans(?f, ?m) and faceNumber(?f) == {t}_past(party) says "The first card, for what has been: {?f}. {?m}" { Assert {t}_told_past(party). }
+  Rule {t}_read_now when {t}_reading(party) and not {t}_told_now(party) and faceMeans(?f, ?m) and faceNumber(?f) == {t}_now(party) says "The second, for what is: {?f}. {?m}" { Assert {t}_told_now(party). }
+  Rule {t}_read_come when {t}_reading(party) and not {t}_told_come(party) and {t}_turn(party) <= 50 and faceMeans(?f, ?m) and faceNumber(?f) == {t}_come(party) says "The last, for what is coming: {?f}, upright. {?m}" { Assert {t}_told_come(party). Set {t}_omen(party) to 1. }
+  Rule {t}_read_turned when {t}_reading(party) and not {t}_told_come(party) and {t}_turn(party) > 50 and faceTurned(?f, ?m) and faceNumber(?f) == {t}_come(party) says "The last, for what is coming: {?f}, turned about. {?m}" { Assert {t}_told_come(party). Set {t}_ill(party) to 1. }
+  Rule {t}_read_done when {t}_reading(party) and {t}_told_past(party) and {t}_told_now(party) and {t}_told_come(party) { Retract {t}_reading(party). }
+  Observe {t}_read_well at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_omen(party) >= 1 "Morwen Ashlock squares the old cards and puts them away. 'Upright,' she says. 'The cards like you today. Sit down after, if you want.'".
+  Observe {t}_read_ill at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_ill(party) >= 1 "Morwen Ashlock squares the old cards and puts them away. 'Turned,' she says. 'I'd not sit down at my own table today, if I were you.'".
+  Rule {t}_omen_fades when untilLight(clock) == 1 and {t}_read(party) { Retract {t}_read(party). Set {t}_omen(party) to 0. Set {t}_ill(party) to 0. }
   // The hand's end, two tricks either way; and a hand walked out on. A hand won, she looks at the last card.
   Rule {t}_cards_win when engaged_in(party, {t}_cards) and tricksMine({t}_cards) >= 2 { Assert {t}_cards_won(party). Assert {t}_looking(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }
   Rule {t}_cards_lose when engaged_in(party, {t}_cards) and tricksHers({t}_cards) >= 2 { Assert {t}_cards_lost(party). Retract {t}_for_fool(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }
   Rule {t}_cards_walk when engaged_in(party, {t}_cards) and not at(party, {t}_taproom) { Assert {t}_cards_walked(party). Retract {t}_for_fool(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }
   // Her look at the last card: a black card is not one of hers. The Bonfire will not be hidden; the Horned Bride is
-  // seen two times in five; the Masked Heart wears the face of one of her own. A card pledged in bonds she gives back.
-  Query {t}_seen(c: group) means (holding(c, bonfire) and not cardPledged(c, bonfire)) or (holding(c, horned_bride) and not cardPledged(c, horned_bride) and dice({t}_morwen) <= 40).
+  // seen two times in five (her eye, drawn as she deals); the Masked Heart wears the face of one of her own. A card pledged in bonds she gives back.
+  Measure {t}_eye(group).
+  Query {t}_seen(c: group) means (holding(c, bonfire) and not cardPledged(c, bonfire)) or (holding(c, horned_bride) and not cardPledged(c, horned_bride) and {t}_eye(c) <= 40).
   Rule {t}_cards_paid when {t}_looking(party) and not {t}_seen(party) and not {t}_for_fool(party) { Retract {t}_looking(party). Increase quantity(party, gold) by 2. }
   Rule {t}_cards_paid_fool when {t}_looking(party) and not {t}_seen(party) and {t}_for_fool(party) { Retract {t}_looking(party). Retract {t}_for_fool(party). Assert {t}_fool_won(party). Increase quantity(party, gold) by 3. Give the_fool to party. }
   Rule {t}_cards_bonfire when {t}_looking(party) and holding(party, bonfire) and not cardPledged(party, bonfire) { Retract {t}_looking(party). Retract {t}_for_fool(party). Assert {t}_cards_caught(party). Assert {t}_card_taken(party). Spend bonfire from party. }

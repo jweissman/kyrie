@@ -46,7 +46,8 @@ describe('Character › The core\'s making', () => {
   // evening: "just figure out four classes for now, not seven"); the other callings stay the world's.
   it('offers the same callings in every other country, its people and its perks whole', () => {
     const offers = ReferenceSettlement.offers({ settlements: [] } as unknown as Region) as Setting['offers'];
-    expect(offers).toEqual({ callings: making.callings, unasked: ['before', 'trade'] });
+    // The black cards too, in every drawn country (the arcana: OR-2580).
+    expect(offers).toEqual({ callings: making.callings, unasked: ['before', 'trade'], cards: making.cards });
     const steps = new CreationFlow({ ...wide, offers }, Creation.catalog()).steps();
     expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief', 'ranger']);
     expect(steps.map(s => s.id)).toContain('you');

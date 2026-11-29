@@ -10,10 +10,11 @@ import { FirstHour } from '../../support/first-hour';
 // sweeps and cleaves, and the monk strikes in flurries and kicks round; the mage is offered Light in the dark. What
 // each alone can do with the barrow's locks, traps and dark is pinned in a fragment beside this one (the thief's, the
 // monk's, the mage's and the warrior's first hours). The warrior and the mage are walked on through the robbers'
-// captain in a side recess (34 moves: the warrior fights him there). The thief and the monk, for whom the captain's
-// parley failed is a fight that could end them, are walked forty moves with any words to a band the page leads with
-// made to fail: the page had led them into her parley at an even chance, and failed, she killed either at one blow
-// (OR-2091). Now it leads the way back from her, the parley there to be chosen, said to be a fight if it fails
+// captain in a side recess (34 moves: the warrior fights him there; 40 for the warrior since the page also leads a hand
+// at the fire in Trader 2's house, the arcana's table, on the way: OR-2582). The thief and the monk, for whom the
+// captain's parley failed is a fight that could end them, are walked forty moves with any words to a band the page
+// leads with made to fail: the page had led them into her parley at an even chance, and failed, she killed either at
+// one blow (OR-2091). Now it leads the way back from her, the parley there to be chosen, said to be a fight if it fails
 // (Conflict › Words that could cost a life).
 const made = (calling: string, moves: number, failing = false) => FirstHour.walk(calling, moves, failing);
 // Never led into words to a band at odds below likely (the page's lead, by its words).
@@ -28,7 +29,7 @@ const begun = (h: Awaited<ReturnType<typeof made>>) => {
 };
 describe('Character › Each calling\'s first hour', () => {
   it('as a warrior: down under the stones, sweeping and cleaving', async () => {
-    const h = await made('warrior', 34);
+    const h = await made('warrior', 40);
     begun(h);
     expect(['sweep', 'cleave', 'second_wind'].some(a => h.used.has(a))).toBe(true);
   }, 60000);

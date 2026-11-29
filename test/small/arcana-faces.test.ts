@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import faces from '../../data/arcana/faces.json';
 import table from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
+import rules from '../../data/rules/arcana.kyr' with { type: 'text' };
 
 // The arcana's faces (data/arcana/faces.json; doc/design/arcana-2026-11-29.md): the twenty-two major arcana in their
 // order, each an old master's painting the page has (web/reader/paintings/<painting>.webp), cropped as a card within
@@ -21,11 +22,14 @@ describe('the arcana\'s faces', () => {
     expect(faces.black.map(b => b.id)).toEqual(['masked_heart', 'horned_bride', 'bonfire']);
   });
   it('are read at the window table by their own names and meanings, the Fool kept apart', () => {
+    const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
     for (const m of faces.major.filter(x => x.n >= 1)) {
-      expect({ card: m.name, read: table.includes(`: ${m.name}. `) || table.includes(`: ${m.name}, upright. `) })
-        .toEqual({ card: m.name, read: true });
+      const said = [`Entity face_${m.id}: arcanumface "${m.name}". Initially Set faceNumber(face_${m.id}) to ${m.n}.`,
+        `Entity means_${m.id}: fact "${cap(m.upright)}.".`, `Entity turned_${m.id}: fact "${cap(m.reversed)}.".`];
+      expect({ card: m.name, read: said.every(x => rules.includes(x)) }).toEqual({ card: m.name, read: true });
     }
-    expect(table).not.toMatch(/(has been|for what is|is coming): the Fool/);
+    expect(rules).not.toContain('face_fool');
+    expect(table).toContain('faceNumber(?f) == {t}_past(party)');
     expect(readFileSync('data/catalog/items/arcana.json', 'utf8')).toContain('"the_fool"');
   });
 });

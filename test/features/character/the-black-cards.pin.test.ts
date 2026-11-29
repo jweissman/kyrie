@@ -69,6 +69,7 @@ describe('Character › The black cards', () => {
   }, 30000);
   it('the Horned Bride: she eats twice, none who sees her yields, and she keeps the watch', async () => {
     const more = 'Person band "the Spicers" at yard { Role "a gang". Peaceable. } Initially Assert yields(band). '
+      + 'Initially Assert hostile(band, party). '
       + 'Initially Assert eats(party). Initially Set nextMeal(party) to 144. Initially Assert sleeps(party).';
     const t = await holding(['horned_bride'], more);
     await t.play('Wait an hour');

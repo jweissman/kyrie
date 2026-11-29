@@ -15,7 +15,51 @@ Module world_arcana "The arcana: cards that are charms" {
   // A table a card game is dealt at (data/generation/town/neighbours.kyrt's table): the tricks each side has taken of the hand
   // dealt, and the dealer's own leader, one of the major arcana (data/arcana/faces.json), for every client to draw
   // (Engagement: the engine's hint of a table).
-  Kind arcanumface. Entity face_magician: arcanumface "the Magician".
+  // The major arcana I to XXI as the world knows them (data/arcana/faces.json, held equal by test/small/arcana-faces):
+  // each its number and its meaning upright and turned, for a reading to say (the Fool, 0, is a thing: the_fool).
+  Kind arcanumface. Measure faceNumber(arcanumface). Relation faceMeans(arcanumface, fact). Relation faceTurned(arcanumface, fact).
+  Entity face_magician: arcanumface "the Magician". Initially Set faceNumber(face_magician) to 1.
+  Entity means_magician: fact "Everything on the table, and the hand quicker than the eye.". Entity turned_magician: fact "A trick seen for what it is.". Initially Assert faceMeans(face_magician, means_magician). Initially Assert faceTurned(face_magician, turned_magician).
+  Entity face_priestess: arcanumface "the High Priestess". Initially Set faceNumber(face_priestess) to 2.
+  Entity means_priestess: fact "What is known and not said.". Entity turned_priestess: fact "A secret kept past its time.". Initially Assert faceMeans(face_priestess, means_priestess). Initially Assert faceTurned(face_priestess, turned_priestess).
+  Entity face_empress: arcanumface "the Empress". Initially Set faceNumber(face_empress) to 3.
+  Entity means_empress: fact "Plenty, and the patience to wait for it.". Entity turned_empress: fact "A harvest eaten green.". Initially Assert faceMeans(face_empress, means_empress). Initially Assert faceTurned(face_empress, turned_empress).
+  Entity face_emperor: arcanumface "the Emperor". Initially Set faceNumber(face_emperor) to 4.
+  Entity means_emperor: fact "The rule of the table, kept.". Entity turned_emperor: fact "A rule nobody keeps.". Initially Assert faceMeans(face_emperor, means_emperor). Initially Assert faceTurned(face_emperor, turned_emperor).
+  Entity face_hierophant: arcanumface "the Hierophant". Initially Set faceNumber(face_hierophant) to 5.
+  Entity means_hierophant: fact "The old way, taught.". Entity turned_hierophant: fact "The form kept without the faith.". Initially Assert faceMeans(face_hierophant, means_hierophant). Initially Assert faceTurned(face_hierophant, turned_hierophant).
+  Entity face_lovers: arcanumface "the Lovers". Initially Set faceNumber(face_lovers) to 6.
+  Entity means_lovers: fact "A choice of two, and both wanted.". Entity turned_lovers: fact "The wrong one of two chosen.". Initially Assert faceMeans(face_lovers, means_lovers). Initially Assert faceTurned(face_lovers, turned_lovers).
+  Entity face_chariot: arcanumface "the Chariot". Initially Set faceNumber(face_chariot) to 7.
+  Entity means_chariot: fact "Going on, through all that stands in the way.". Entity turned_chariot: fact "The horses pulling two ways.". Initially Assert faceMeans(face_chariot, means_chariot). Initially Assert faceTurned(face_chariot, turned_chariot).
+  Entity face_strength: arcanumface "Strength". Initially Set faceNumber(face_strength) to 8.
+  Entity means_strength: fact "A lion held by the jaw, gently.". Entity turned_strength: fact "The lion loose.". Initially Assert faceMeans(face_strength, means_strength). Initially Assert faceTurned(face_strength, turned_strength).
+  Entity face_hermit: arcanumface "the Hermit". Initially Set faceNumber(face_hermit) to 9.
+  Entity means_hermit: fact "A lamp carried alone.". Entity turned_hermit: fact "A lamp put out to be left alone.". Initially Assert faceMeans(face_hermit, means_hermit). Initially Assert faceTurned(face_hermit, turned_hermit).
+  Entity face_wheel: arcanumface "the Wheel of Fortune". Initially Set faceNumber(face_wheel) to 10.
+  Entity means_wheel: fact "The turn of the wheel.". Entity turned_wheel: fact "The wheel stuck where it stopped.". Initially Assert faceMeans(face_wheel, means_wheel). Initially Assert faceTurned(face_wheel, turned_wheel).
+  Entity face_justice: arcanumface "Justice". Initially Set faceNumber(face_justice) to 11.
+  Entity means_justice: fact "The scales level.". Entity turned_justice: fact "A thumb on the scale.". Initially Assert faceMeans(face_justice, means_justice). Initially Assert faceTurned(face_justice, turned_justice).
+  Entity face_hanged: arcanumface "the Hanged Man". Initially Set faceNumber(face_hanged) to 12.
+  Entity means_hanged: fact "A life given up for a better one.". Entity turned_hanged: fact "Given up for nothing.". Initially Assert faceMeans(face_hanged, means_hanged). Initially Assert faceTurned(face_hanged, turned_hanged).
+  Entity face_death: arcanumface "Death". Initially Set faceNumber(face_death) to 13.
+  Entity means_death: fact "An ending, and room after it.". Entity turned_death: fact "An ending refused.". Initially Assert faceMeans(face_death, means_death). Initially Assert faceTurned(face_death, turned_death).
+  Entity face_temperance: arcanumface "Temperance". Initially Set faceNumber(face_temperance) to 14.
+  Entity means_temperance: fact "Two things mixed until they are one.". Entity turned_temperance: fact "Too much of one thing.". Initially Assert faceMeans(face_temperance, means_temperance). Initially Assert faceTurned(face_temperance, turned_temperance).
+  Entity face_devil: arcanumface "the Devil". Initially Set faceNumber(face_devil) to 15.
+  Entity means_devil: fact "A chain worn by choice.". Entity turned_devil: fact "The chain seen, and slipped.". Initially Assert faceMeans(face_devil, means_devil). Initially Assert faceTurned(face_devil, turned_devil).
+  Entity face_tower: arcanumface "the Tower". Initially Set faceNumber(face_tower) to 16.
+  Entity means_tower: fact "What was built wrong, struck down.". Entity turned_tower: fact "The stroke put off.". Initially Assert faceMeans(face_tower, means_tower). Initially Assert faceTurned(face_tower, turned_tower).
+  Entity face_star: arcanumface "the Star". Initially Set faceNumber(face_star) to 17.
+  Entity means_star: fact "A light to steer by after the storm.". Entity turned_star: fact "Cloud over the stars.". Initially Assert faceMeans(face_star, means_star). Initially Assert faceTurned(face_star, turned_star).
+  Entity face_moon: arcanumface "the Moon". Initially Set faceNumber(face_moon) to 18.
+  Entity means_moon: fact "A road by night, and things on it.". Entity turned_moon: fact "The fog lifting.". Initially Assert faceMeans(face_moon, means_moon). Initially Assert faceTurned(face_moon, turned_moon).
+  Entity face_sun: arcanumface "the Sun". Initially Set faceNumber(face_sun) to 19.
+  Entity means_sun: fact "Plain day.". Entity turned_sun: fact "A day overcast.". Initially Assert faceMeans(face_sun, means_sun). Initially Assert faceTurned(face_sun, turned_sun).
+  Entity face_judgment: arcanumface "Judgement". Initially Set faceNumber(face_judgment) to 20.
+  Entity means_judgment: fact "Called up and answered for.". Entity turned_judgment: fact "The call not heard.". Initially Assert faceMeans(face_judgment, means_judgment). Initially Assert faceTurned(face_judgment, turned_judgment).
+  Entity face_world: arcanumface "the World". Initially Set faceNumber(face_world) to 21.
+  Entity means_world: fact "The journey done, and the dance.". Entity turned_world: fact "One step short of done.". Initially Assert faceMeans(face_world, means_world). Initially Assert faceTurned(face_world, turned_world).
   Relation cardTable(entity). Measure tricksMine(entity). Measure tricksHers(entity).
   Relation dealerLeads(entity, arcanumface).
   // ---- Learnt: carried three days, what a card raises is its bearer's for good (the owner: "permanently improve a
@@ -94,13 +138,15 @@ Module world_arcana "The arcana: cards that are charms" {
   Query cardPledged(c: group, k: itemkind) means setIn(c, k, tier_bonds).
   // ---- The Masked Heart: a debt (a coin goes from the purse each day), and no one will follow a face they cannot
   // read (none joins the company while it is carried); its gift, that no grudge outlasts the company's leaving.
-  Measure maskedHeartDue(group).
-  Rule heart_due when company(?c) and holding(?c, masked_heart) and maskedHeartDue(?c) < 1 {
-    Set maskedHeartDue(?c) to watch(clock) + 144.
+  // Paid by the day (day(clock): a rule woken once a day, never each watch).
+  Measure maskedHeartPaid(group).
+  Rule heart_due when company(?c) and holding(?c, masked_heart) and maskedHeartPaid(?c) < 1 {
+    Set maskedHeartPaid(?c) to day(clock).
   }
-  Rule heart_toll when company(?c) and holding(?c, masked_heart) and maskedHeartDue(?c) >= 1 and watch(clock) >= maskedHeartDue(?c)
-    and not firstHeld(?c, masked_heart) says "A coin is gone from the purse. The Masked Heart takes its due each day." {
-    Decrease quantity(?c, gold) by 1 or to nothing. Set maskedHeartDue(?c) to watch(clock) + 144.
+  Rule heart_toll when company(?c) and holding(?c, masked_heart) and maskedHeartPaid(?c) >= 1
+    and day(clock) > maskedHeartPaid(?c) and not firstHeld(?c, masked_heart)
+    says "A coin is gone from the purse. The Masked Heart takes its due each day." {
+    Decrease quantity(?c, gold) by 1 or to nothing. Set maskedHeartPaid(?c) to day(clock).
   }
   Rule heart_unfollowed when company(?c) and holding(?c, masked_heart) and willing(?r, ?c) and not secondHeld(?c, masked_heart)
     says "{?r} looks at you as if at someone they have not met, and thinks better of going anywhere with you." {
@@ -108,11 +154,15 @@ Module world_arcana "The arcana: cards that are charms" {
   }
   Rule heart_forgets when company(?c) and holding(?c, masked_heart) and hostile(?o, ?c) and peaceable(?o)
     and not perceives(?o, ?c) { Retract hostile(?o, ?c). }
-  // ---- The Horned Bride: a hunger (the company eats twice as often), and no quarter (no band in her sight yields);
+  // ---- The Horned Bride: a hunger (the company eats twice as often), and no quarter (no band hostile to her bearer
+  // yields);
   // her gift, that she keeps the watch (the company never grows weary).
-  Rule bride_hunger when company(?c) and holding(?c, horned_bride) and eats(?c) and nextMeal(?c) > watch(clock) + 72
-    and not firstHeld(?c, horned_bride) { Set nextMeal(?c) to watch(clock) + 72. }
-  Rule bride_no_quarter when company(?c) and holding(?c, horned_bride) and yields(?b) and at(?b, ?p) and at(?c, ?p)
+  // Each meal set, the next is brought half as far off (woken by the meal, never by the clock; brideMeal is one past
+  // the meal brought in, so that an unset meal is seen as new).
+  Measure brideMeal(group).
+  Rule bride_hunger when company(?c) and holding(?c, horned_bride) and eats(?c) and nextMeal(?c) + 1 != brideMeal(?c)
+    and not firstHeld(?c, horned_bride) { Set brideMeal(?c) to nextMeal(?c) - 71. Set nextMeal(?c) to nextMeal(?c) - 72. }
+  Rule bride_no_quarter when company(?c) and holding(?c, horned_bride) and hostile(?b, ?c) and yields(?b)
     and not secondHeld(?c, horned_bride) says "They have seen what you carry. Nobody here will be asking for quarter." {
     Retract yields(?b).
   }
@@ -121,8 +171,11 @@ Module world_arcana "The arcana: cards that are charms" {
   }
   // ---- The Bonfire: a fever (the company grows weary after twelve hours awake, not eighteen), and it will not be
   // hidden (no one the company would go unseen by fails to see it); its gift, that it burns in the dark, a light.
-  Rule bonfire_fever when company(?c) and holding(?c, bonfire) and sleeps(?c) and watch(clock) >= lastSlept(?c) + 72
-    and not weary(?c) and not firstHeld(?c, bonfire) { Assert weary(?c). }
+  // Each sleep, the waking is counted half a day earlier: weary at twelve hours, by the needs' own rule (woken by the
+  // sleep, never by the clock; feverSlept one past the waking counted).
+  Measure feverSlept(group).
+  Rule bonfire_fever when company(?c) and holding(?c, bonfire) and sleeps(?c) and lastSlept(?c) + 1 != feverSlept(?c)
+    and not firstHeld(?c, bonfire) { Set feverSlept(?c) to lastSlept(?c) - 35. Set lastSlept(?c) to lastSlept(?c) - 36. }
   Rule bonfire_seen when company(?c) and holding(?c, bonfire) and unseen(?c, ?o) and not secondHeld(?c, bonfire) {
     Retract unseen(?c, ?o).
   }
