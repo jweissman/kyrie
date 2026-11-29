@@ -94,6 +94,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
+      # The company's portraits are checked by their cutter (test/pc-portraits-images: python3 scripts/pc-portraits.py
+      # --check), which reads the sheets with Pillow.
+      - run: python3 -m pip install --quiet --break-system-packages 'pillow>=10'
       - run: |
           files=$(bun scripts/test-lane.ts images | tr '\n' ' ')
           test -n "$files" || { echo "the images lane is empty"; exit 1; }
