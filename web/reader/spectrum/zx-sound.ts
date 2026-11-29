@@ -42,6 +42,10 @@ export class ZxSound {
   static want(song: { seed: string; mood: Mood } | null) {
     ZxSound.wanted = song;
     ZxSound.node?.port.postMessage({ play: song });
+    // Asked for after a press or a touch already came (Sound turned on in Options): begun now, not at the next one.
+    type Activated = { userActivation?: { hasBeenActive: boolean } } | undefined;
+    const active = (globalThis.navigator as Activated)?.userActivation;
+    if (song && !ZxSound.node && active?.hasBeenActive) { void ZxSound.start(); }
     if (ZxSound.context) { void (song ? ZxSound.context.resume() : ZxSound.context.suspend()).catch(() => undefined); }
   }
   // The worklet begun, at a press or a touch: its module added, its node joined to the speakers. Where it cannot be
