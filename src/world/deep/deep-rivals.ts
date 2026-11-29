@@ -1,3 +1,5 @@
+import text from '../../../data/generation/deep/rivals.kyrt' with { type: 'text' };
+import { KyrTemplates } from '../kyr-template';
 import { Canon } from '../../canon/canon';
 import { ItemNames } from '../../lang/item-names';
 import { Foundings } from '../founding';
@@ -57,48 +59,33 @@ export class DeepRivals {
   // while Aster, a factor of the Founders' Exchange, sat in the taproom, and were taken for one (cold play 4, CL-49).
   // Of the settlement's own people, and of the power's calling if that people has it (an elf is no cleric), else
   // their own.
+  static readonly template = KyrTemplates.parse(text);
+  private static kyr(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'deep rivals');
+  }
   private static head(r: Rivals, power: Power, purpose: DeepPurpose): string[] {
     const q = this.q, { id, head, seat, values } = r, w = values.w!, folk = seat.folk ?? 'human';
     const calling = power.calling && Canon.ancestries[folk]?.classes.includes(power.calling) ? power.calling : '';
-    const story = purpose.objective.goal ? ` Assert knows(actor, ${w}_story).` : '';
-    return [`  Entity ${id}: ambition ${q(this.fill(power.band, r))}.`,
-      `  Person ${head} ${q(this.fill(power.office, r))} at ${seat.id}_green { Role ${q(this.fill(power.role, r))}.`
-        + ` Ancestry ${folk}.${calling ? ` Calling ${calling}.` : ''} Peaceable.`
-        + ` Manner ${power.manner}. }`,
-      `  Initially Assert pursues(${head}, ${id}). Initially Set stageDue(${id}) to ${this.first}.`
-        + ` Initially Set pace(${id}) to ${this.pace}.`,
-      `  Initially Set quantity(${head}, gold) to ${r.raised + 100}. Initially Set pays(${head}, ${r.kind}) to ${r.price}.`,
-      `  Entity ${id}_offer: fact ${q(`${this.upper(this.fill(power.office, r))} at ${seat.name} wants ${r.prize}, and will pay for it.`)}.`,
-      // Asked only by one who has heard of the place or of the band (OR-1680: "Ask the prior about the king-barrow"
-      // had been offered a fresh life on the green, the barrow never heard of).
-      // Not asked, nor an advance to go down, with the prize in hand: the head had said "Bring me the crown" to one
-      // holding it, and offered "something to go down with" to one come up (cold play 4's 26, CL-46). Nor once the
-      // prize is theirs: sold to the agent, the crown was bid for again at 380 coin (S3-5).
-      `  Topic ${id}_asked with ${head} ${q(`Ask {${head}} about ${purpose.hook.topic}`)}`
-        + ` when (knows(actor, ${w}_named) or knows(actor, ${id}_out)) and not holding(actor, ${r.kind}) and not won(${id}) once {`,
-      `    Says ${q(this.fill(power.asked, r))}.`,
-      `    On discuss { Assert knows(actor, ${id}_offer). Assert knows(actor, ${w}_named). Assert knows(actor, ${w}_found).${story} }`,
-      '  }',
-      `  Topic ${id}_advance with ${head} ${q(`Ask {${head}} for something to go down with`)} when knows(actor, ${id}_offer)`
-        + ` and not won(${id}) and not holding(actor, ${r.kind}) once {`,
-      `    Says ${q(this.fill(power.advanced, r))}.`,
-      `    On discuss { Increase quantity(actor, gold) by ${power.advance}. Decrease quantity(${head}, gold) by ${power.advance}.`
-        + ` Decrease pays(${head}, ${r.kind}) by ${power.advance}. }`, '  }'];
+    const offer = `${this.upper(this.fill(power.office, r))} at ${seat.name} wants ${r.prize}, and will pay for it.`;
+    return this.kyr('head', { id, head, w, folk, green: `${seat.id}_green`, band: q(this.fill(power.band, r)),
+      office: q(this.fill(power.office, r)), role: q(this.fill(power.role, r)), manner: power.manner,
+      calling: calling ? ` Calling ${calling}.` : '', first: String(this.first), pace: String(this.pace),
+      purse: String(r.raised + 100), kind: r.kind, price: String(r.price), offer: q(offer),
+      ask: q(`Ask {${head}} about ${purpose.hook.topic}`), asked: q(this.fill(power.asked, r)),
+      story: purpose.objective.goal ? ` Assert knows(actor, ${w}_story).` : '',
+      advance: q(`Ask {${head}} for something to go down with`), advanced: q(this.fill(power.advanced, r)),
+      coin: String(power.advance) });
   }
   // Their setting out, as the talk near the innkeeper has it that day (heard, not seen: the cold playtest's Notes
   // filed it as seen with the company's own eyes), and as their head says it to whoever asks while they are below;
   // and their mark on every level they have reached, from the stage they go down it.
   private static delving(r: Rivals, power: Power, layout: DeepLayout): string[] {
     const q = this.q, { id, head, values } = r, out = this.fill(power.out, this.heard(r)), w = values.w!;
-    return [`  Entity ${id}_out: fact ${q(out)}.`,
-      `  Observe ${id}_out_told near ${values.keeper} as hearsay when stage(${id}) == 1 and not knows(party, ${id}_out)`
-        + ` ${q(this.says(out, values.keeper!))} teaches ${id}_out.`,
-      `  Topic ${id}_gone with ${head} ${q(`Ask {${head}} where ${this.fill(power.band, r)} have gone`)}`
-        + ` when stage(${id}) >= 1 and not foiled(${id}) and not won(${id}) once {`,
-      `    Says ${q(this.fill(power.gone, r))}. On discuss { Assert knows(actor, ${id}_out). Assert knows(actor, ${w}_named). }`,
-      '  }',
-      ...layout.levels.slice(0, -1).map((level, i) => `  Observe ${id}_trace${i} at ${level.rooms[0]!.id}`
-        + ` when stage(${id}) >= ${i + 1} ${q(this.fill(power.trace, r))}.`)];
+    return [...this.kyr('delving', { id, head, w, keeper: values.keeper!, out: q(out),
+      heard: q(this.says(out, values.keeper!)), ask: q(`Ask {${head}} where ${this.fill(power.band, r)} have gone`),
+      gone: q(this.fill(power.gone, r)) }),
+    ...layout.levels.slice(0, -1).flatMap((level, i) => this.kyr('trace', { id, n: String(i), room: level.rooms[0]!.id,
+      stage: String(i + 1), trace: q(this.fill(power.trace, r)) }))];
   }
   // At the bottom: broken by the keeper, bringing the prize up, or finding it gone; and the prize sold to the head.
   private static end(r: Rivals, power: Power, at: { layout: DeepLayout; raises: boolean }): string[] {
@@ -109,33 +96,16 @@ export class DeepRivals {
     const fate = this.fill(`${this.upper(power.band)} went down into {name}, and few of them came back.`, this.heard(r));
     const beaten = this.fill(`${this.upper(power.band)} came back from {name} with nothing: someone had been down to it`
       + ' before them, and they are telling everyone so.', this.heard(r));
-    return [`  Place ${packs} "where they keep their packs" is room within ${levels.at(-1)!.id}.`,
-      ...gear.map(({ g, n }) => `  Item ${id}_gear${n} ${q(this.called(g))} is ${g} at ${packs}.`),
-      `  Relation ${id}_broken(). Relation ${id}_bought(). Entity ${id}_fate: fact ${q(fate)}.`,
-      `  Rule ${id}_fell when ${due} and able(${keeper}) { Assert foiled(${id}). Assert ${id}_broken().`
-        + ` Increase pays(${head}, ${r.kind}) by ${r.raised - r.price}.`
-        + gear.map(({ n }) => ` Retract at(${id}_gear${n}, ${packs}). Assert at(${id}_gear${n}, ${entry}).`).join('') + ' }',
-      `  Observe ${id}_fallen at ${entry} when ${id}_broken() ${q(this.fill(power.fell, r))}.`,
-      `  Observe ${id}_fate_heard near ${values.keeper} as hearsay when ${id}_broken() and not knows(party, ${id}_fate)`
-        + ` ${q(this.says(fate, values.keeper!))} teaches ${id}_fate.`,
-      `  Topic ${id}_fate_told with ${head} ${q(`Ask {${head}} what became of ${this.fill(power.band, r)}`)}`
-        + ` when ${id}_broken() once {`,
-      `    Says ${q(this.fill(power.fate, { ...r, price: r.raised }))}.`
-        + ` On discuss { Assert knows(actor, ${id}_fate). Assert knows(actor, ${r.values.w!}_named). }`, '  }',
-      `  Rule ${id}_won when ${due} and not able(${keeper}) and at(${heart}, ${room}) { Retract at(${heart}, ${room}).`
-        + ` Assert at(${heart}, ${seat.id}_green). Assert keeps(${head}, ${heart}). Assert won(${id}).`
-        + `${at.raises ? ` Assert ${at.layout.site}_raised().` : ''} }`,
-      `  Observe ${id}_won_seen at ${seat.id}_green when won(${id}) and keeps(${head}, ${heart}) and not ${id}_bought()`
-        + ` ${q(this.fill(power.won, r))}.`,
-      // Beaten to it, they come back with nothing and are heard of so: the second cold play's five diggers went up and
-      // were never heard of again once the company had the crown (CL-09).
-      `  Rule ${id}_empty when ${due} and not able(${keeper}) and not at(${heart}, ${room}) { Assert foiled(${id}).`
-        + ` Assert ${id}_beaten(). }`,
-      `  Relation ${id}_beaten(). Entity ${id}_back: fact ${q(beaten)}.`,
-      `  Observe ${id}_back_heard near ${values.keeper} as hearsay when ${id}_beaten() and not knows(party, ${id}_back)`
-        + ` ${q(this.says(beaten, values.keeper!))} teaches ${id}_back.`,
-      `  Rule ${id}_sold at ${seat.id}_green when keeps(${head}, ${heart}) and not won(${id}) says ${q(this.fill(power.sold, r))}`
-        + ` { Assert won(${id}). Assert ${id}_bought(). }`];
+    const moved = gear.map(({ n }) => ` Retract at(${id}_gear${n}, ${packs}). Assert at(${id}_gear${n}, ${entry}).`);
+    return [...this.kyr('packs', { packs, level: levels.at(-1)!.id }),
+      ...gear.flatMap(({ g, n }) => this.kyr('gear', { id, n: String(n), name: q(this.called(g)), kind: g, packs })),
+      ...this.kyr('end', { id, head, keeper, heart, room, entry, w: values.w!, innkeeper: values.keeper!,
+        green: `${seat.id}_green`, kind: r.kind, due, rise: String(r.raised - r.price), moved: moved.join(''),
+        fate: q(fate), fell: q(this.fill(power.fell, r)), fateheard: q(this.says(fate, values.keeper!)),
+        fateask: q(`Ask {${head}} what became of ${this.fill(power.band, r)}`),
+        fatesays: q(this.fill(power.fate, { ...r, price: r.raised })),
+        raised: at.raises ? ` Assert ${at.layout.site}_raised().` : '', won: q(this.fill(power.won, r)),
+        beaten: q(beaten), backheard: q(this.says(beaten, values.keeper!)), sold: q(this.fill(power.sold, r)) })];
   }
   // News heard where the keeper keeps travellers is theirs to tell, in their voice, as the notes file it (OR-254: the
   // talk of the diggers had been told by nobody, and noted as told by the innkeeper).

@@ -1,0 +1,57 @@
+# rivals: a rival band that goes down into a deep site for its prize, their head at the nearest seat of their power.
+// A Kyr template (see src/world/kyr-template.ts), written for a deep site whose purpose draws rivals (see
+// src/world/deep/deep-rivals.ts, which draws the power, the seat, the prize and the price). {id} is the rivals' own
+// id, {head} their head, {w} the site's; each line's words come quoted, naming people as Kyr names them
+// ({head}); conditions, changes and figures as Kyr.
+--- head
+  // The head, at the settlement's heart, with the coin to pay for the prize: what they want, and an advance.
+  Entity {id}: ambition {!band}.
+  Person {head} {!office} at {green} { Role {!role}. Ancestry {folk}.{!calling} Peaceable. Manner {manner}. }
+  Initially Assert pursues({head}, {id}). Initially Set stageDue({id}) to {first}. Initially Set pace({id}) to {pace}.
+  Initially Set quantity({head}, gold) to {purse}. Initially Set pays({head}, {kind}) to {price}.
+  Entity {id}_offer: fact {!offer}.
+  // Asked only by one who has heard of the place or of the band (OR-1680: "Ask the prior about the king-barrow"
+  // had been offered a fresh life on the green, the barrow never heard of). Not asked, nor an advance to go down,
+  // with the prize in hand: the head had said "Bring me the crown" to one holding it, and offered "something to go
+  // down with" to one come up (cold play 4's 26, CL-46). Nor once the prize is theirs: sold to the agent, the crown
+  // was bid for again at 380 coin (S3-5).
+  Topic {id}_asked with {head} {!ask} when (knows(actor, {w}_named) or knows(actor, {id}_out)) and not holding(actor, {kind}) and not won({id}) once {
+    Says {!asked}.
+    On discuss { Assert knows(actor, {id}_offer). Assert knows(actor, {w}_named). Assert knows(actor, {w}_found).{!story} }
+  }
+  Topic {id}_advance with {head} {!advance} when knows(actor, {id}_offer) and not won({id}) and not holding(actor, {kind}) once {
+    Says {!advanced}.
+    On discuss { Increase quantity(actor, gold) by {coin}. Decrease quantity({head}, gold) by {coin}. Decrease pays({head}, {kind}) by {coin}. }
+  }
+--- delving
+  // Their setting out, as the talk near the innkeeper has it that day (heard, not seen), and as their head says it to
+  // whoever asks while they are below.
+  Entity {id}_out: fact {!out}.
+  Observe {id}_out_told near {keeper} as hearsay when stage({id}) == 1 and not knows(party, {id}_out) {!heard} teaches {id}_out.
+  Topic {id}_gone with {head} {!ask} when stage({id}) >= 1 and not foiled({id}) and not won({id}) once {
+    Says {!gone}. On discuss { Assert knows(actor, {id}_out). Assert knows(actor, {w}_named). }
+  }
+--- trace
+  // Their mark on every level they have reached, from the stage they go down it.
+  Observe {id}_trace{n} at {room} when stage({id}) >= {stage} {!trace}.
+--- packs
+  Place {packs} "where they keep their packs" is room within {level}.
+--- gear
+  Item {id}_gear{n} {!name} is {kind} at {packs}.
+--- end
+  // At the bottom: broken by the keeper, bringing the prize up, or finding it gone; and the prize sold to the head.
+  Relation {id}_broken(). Relation {id}_bought(). Entity {id}_fate: fact {!fate}.
+  Rule {id}_fell when {!due} and able({keeper}) { Assert foiled({id}). Assert {id}_broken(). Increase pays({head}, {kind}) by {rise}.{!moved} }
+  Observe {id}_fallen at {entry} when {id}_broken() {!fell}.
+  Observe {id}_fate_heard near {innkeeper} as hearsay when {id}_broken() and not knows(party, {id}_fate) {!fateheard} teaches {id}_fate.
+  Topic {id}_fate_told with {head} {!fateask} when {id}_broken() once {
+    Says {!fatesays}. On discuss { Assert knows(actor, {id}_fate). Assert knows(actor, {w}_named). }
+  }
+  Rule {id}_won when {!due} and not able({keeper}) and at({heart}, {room}) { Retract at({heart}, {room}). Assert at({heart}, {green}). Assert keeps({head}, {heart}). Assert won({id}).{!raised} }
+  Observe {id}_won_seen at {green} when won({id}) and keeps({head}, {heart}) and not {id}_bought() {!won}.
+  // Beaten to it, they come back with nothing and are heard of so: the second cold play's five diggers went up and
+  // were never heard of again once the company had the crown (CL-09).
+  Rule {id}_empty when {!due} and not able({keeper}) and not at({heart}, {room}) { Assert foiled({id}). Assert {id}_beaten(). }
+  Relation {id}_beaten(). Entity {id}_back: fact {!beaten}.
+  Observe {id}_back_heard near {innkeeper} as hearsay when {id}_beaten() and not knows(party, {id}_back) {!backheard} teaches {id}_back.
+  Rule {id}_sold at {green} when keeps({head}, {heart}) and not won({id}) says {!sold} { Assert won({id}). Assert {id}_bought(). }
