@@ -8,13 +8,13 @@ export type Options = Settings;
 
 export class ReaderOptions {
   static readonly key = 'kyr-options';
-  static readonly usual: Options = { size: 'usual', rolls: 'shown', render: 'spectrum', sound: 'off' };
+  static readonly usual: Options = { size: 'usual', rolls: 'shown', render: 'spectrum', sound: 'on' };
   static read(query?: URLSearchParams): Options {
     const asked = query?.get('render'), render = asked === 'spectrum' || asked === 'painted' ? asked : undefined;
     try {
       const kept = JSON.parse(localStorage.getItem(this.key) ?? '{}') as Partial<Options>;
       return { size: kept.size ?? this.usual.size, rolls: kept.rolls ?? this.usual.rolls,
-        render: render ?? kept.render ?? this.usual.render, sound: kept.sound === 'on' ? 'on' : 'off' };
+        render: render ?? kept.render ?? this.usual.render, sound: kept.sound === 'off' ? 'off' : 'on' };
     } catch { return { ...this.usual, ...render ? { render } : {} }; }
   }
   // Kept if the browser will keep it; worn for this visit either way.

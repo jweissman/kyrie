@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { Stage } from '../stage/stage';
+import { ZxMute } from './zx-mute';
 import { Moods, type Mood } from '../../../src/presentation/moods';
 
 // The Spectrum's sound (OR-2553; the owner, 29 November: "a tiny tracker and synthbox could really bring this
 // together"): the AY chip and its tracker in an audio worklet (ay.js, ay-worklet.ts), sounding only in the Spectrum's
-// dress, only where Options' Sound is on (off the first time), and only once the player has pressed or touched
+// dress, where Options' Sound is on (on unless turned off: the owner, 29 November, put on headphones for it; M mutes
+// it and turns it back on, kept), and only once the player has pressed or touched
 // something (the browser's rule, and the courteous one). What plays is drawn, never recorded: a piece from a seed and
 // the moment's mood, the engine's (Moods): the title's, the making of a life's, the opening's dark, and in play a
 // fight, its release, the inn, a rest; nothing where the place is quiet. The chip and the composer are fetched only
@@ -31,6 +33,8 @@ export class ZxSound {
       addEventListener('pointerdown', ZxSound.gesture, true); addEventListener('keydown', ZxSound.gesture, true);
       return ZxSound.stop;
     }, []);
+    // M: the sound off, or on again, kept with the other options (the owner: "make it easy to mute").
+    useEffect(() => ZxMute.on(app), [app]);
   }
   static stop(this: void) {
     removeEventListener('pointerdown', ZxSound.gesture, true); removeEventListener('keydown', ZxSound.gesture, true);
@@ -58,7 +62,7 @@ export class ZxSound {
         const node = new AudioWorkletNode(context, 'ay-3-8912', { outputChannelCount: [1] });
         node.connect(context.destination);
         ZxSound.context = context; ZxSound.node = node;
-        node.port.postMessage({ play: ZxSound.wanted, gain: 0.5 });
+        node.port.postMessage({ play: ZxSound.wanted, gain: 0.3 });
         await context.resume();
       } catch { ZxSound.context = undefined; ZxSound.node = undefined; }
     })();

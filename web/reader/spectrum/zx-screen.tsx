@@ -129,7 +129,7 @@ export class ZxScreen {
   static foot(parts: ZxParts, pages: number): string {
     const n = Math.min(parts.rows.length, ZxRows.most);
     return [n > 1 ? 'Q A move  ENTER take' : n ? 'ENTER takes' : '', pages > 1 ? 'O P page' : '',
-      parts.back ? 'ESC back' : '', 'D why'].filter(Boolean).join('  ');
+      parts.back ? 'ESC back' : '', 'D why', 'M sound'].filter(Boolean).join('  ');
   }
   // A long list a page at a time: per rows, then More… where there are more pages (O and P turn them too). The four
   // and the rest a page on (the owner's ruling: one menu, at most four promoted), never a fifth choice beside them.
