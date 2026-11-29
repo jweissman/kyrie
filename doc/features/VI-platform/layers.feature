@@ -540,6 +540,9 @@ Feature: Architecture and layers
       sky's turnings), and it now passes over a complaint that names a declaration and a text searched for one
       (`Error(…)`, `includes(…)`), which write none. 29 Nov, lang-32-1129: the sky's states and the road across a
       march (data/generation/scenes/weather.kyrt's sky and state, wild/march.kyrt; each country's weather, 247 states,
-      and each road module the same), 54 → 51 in 24 files. Left: community-writer.ts 10, region-writer.ts 7,
-      region-borders.ts 5 (the borders' rumour and notice), deep-loosed.ts 4, then twos and ones
+      and each road module the same), 54 → 51 in 24 files. 29 Nov, lang-37-1129: those a broken seal lets loose, 4
+      (data/generation/deep/mechanisms.kyrt's loosed, spread, loosedseen, loosedsign; every file seven assembled worlds
+      write byte for byte the same, nine seals loosed among them; text and values the same module and game on s0, a1),
+      51 → 47 in 23 files. Left: community-writer.ts 10, region-writer.ts 7, region-borders.ts 5 (the borders'
+      rumour and notice), then twos and ones
     When: M22-beta, Instruments

@@ -1,4 +1,6 @@
+import { KyrTemplates } from '../kyr-template';
 import { DeepKnown } from './deep-known';
+import { DeepMechanisms } from './deep-mechanisms';
 import type { DeepLayout } from './deep-layout';
 import type { DeepContent } from './deep-pacing';
 import type { MechanismWords } from './deep-purposes';
@@ -16,20 +18,19 @@ export class DeepLoosed {
       && layout.levels.some(l => l.rooms.includes(c.room) && l.rooms.some(r => r.id === door.b)));
     const upper = layout.levels.find(l => l.rooms.some(r => r.id === door.a));
     if (!below?.dwellers || !upper) { return []; }
-    const q = this.q, band = below.dwellers.id, from = below.room.id, wall = `${door.id}_wall`;
-    const off = `untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, ${upper.id}))`;
+    const q = this.q, band = below.dwellers.id, wall = `${door.id}_wall`, level = upper.id;
     // Each dawn after, while the door stands broken, a room further up the level toward its way in (OR-1460: the
     // longer it is left, the more of the level is theirs).
     const through = DeepKnown.through(layout, upper), up = through?.rooms.at(-1)?.id === door.a
       ? [...through.rooms].reverse() : [];
-    const entry = DeepKnown.entry(layout, upper)?.id;
-    return [`  Rule ${door.id}_loosed when state(${wall}, broken) and at(${band}, ${from}) and able(${band}) and ${off}`
-      + ` { Retract at(${band}, ${from}). Assert at(${band}, ${door.a}). Set deepMoved(${band}) to day(clock). }`,
-    ...up.slice(1).map((r, i) => `  Rule ${door.id}_spread${i} when state(${wall}, broken) and at(${band}, ${up[i]!.id})`
-      + ` and able(${band}) and deepMoved(${band}) < day(clock) and ${off}`
-      + ` { Retract at(${band}, ${up[i]!.id}). Assert at(${band}, ${r.id}). Set deepMoved(${band}) to day(clock). }`),
-    `  Observe ${door.id}_loosed at ${door.a} when at(${band}, ${door.a}) and able(${band}) ${q(loosed.scene)}.`,
-    ...entry && loosed.sign ? [`  Observe ${door.id}_sign at ${entry} as sign when at(${band}, ?p) and deepLevelOf(?p,`
-      + ` ${upper.id}) and able(${band}) ${q(loosed.sign)}.`] : []];
+    const entry = DeepKnown.entry(layout, upper)?.id, at = { door: door.id, wall, band, level };
+    return [...this.kyr('loosed', { ...at, from: below.room.id, to: door.a }),
+      ...up.slice(1).flatMap((r, i) => this.kyr('spread', { ...at, i: `${i}`, from: up[i]!.id, to: r.id })),
+      ...this.kyr('loosedseen', { ...at, to: door.a, scene: q(loosed.scene) }),
+      ...entry && loosed.sign ? this.kyr('loosedsign', { ...at, entry, sign: q(loosed.sign) }) : []];
+  }
+  // A group of the mechanisms' template (data/generation/deep/mechanisms.kyrt), declared.
+  private static kyr(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(DeepMechanisms.template, group, values, 'deep loosed');
   }
 }
