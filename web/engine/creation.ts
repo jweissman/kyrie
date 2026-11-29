@@ -104,13 +104,20 @@ export class Creation {
     const callingName = (Canon.classes[Canon.resolve('classes', calling)]?.name ?? calling).toLowerCase();
     const picks = access ? FirstSpells.picks(id, own) : [];
     const way = { name: domain || named, text: CardLines.sentences[id] ?? t?.description ?? '',
-      line: CardLines.line(id), of: access?.domain ?? access?.school ?? '',
-      rules: CardLines.plain(MechanicsText.modifiers(t?.modifiers ?? {})) };
+      line: CardLines.line(id), of: access?.domain ?? access?.school ?? t?.discipline ?? '',
+      rules: [...CardLines.plain(MechanicsText.modifiers(t?.modifiers ?? {})), ...this.powers(t)] };
     const who = domain ? { title: named, who: `${callingName} of ${domain}` }
-      : access ? { title: Creation.upper(id), who: id }
+      : access || t?.discipline ? { title: Creation.upper(id), who: id }
         : { who: `${callingName}, ${CardLines.manners[id] ?? named.toLowerCase()}` };
     return { id, ...way, ...who, entry: ReferenceCatalog.entry(`trait:${id}`),
       ...access ? { picks, spells: FirstSpells.shown(id, own, picks), first: FirstSpells.first(id, own) } : {} };
+  }
+  // A mind's art's power known, as the rules say it ("Empathy: The feeling under what someone says … Costs 1 power
+  // point."): a psion's discipline gives one (the 3.5 SRD's seer and telepath, OR-2440).
+  private static powers(t: Trait | undefined): string[] {
+    if (!t?.discipline) { return []; }
+    return (t.grants?.abilities ?? []).flatMap(id => Content.abilities.filter(a => a.id === id))
+      .map(a => `${a.name}: ${MechanicsText.full(a)}`);
   }
   // A gift of the sky as creation offers it: its name, its sentence, and its rule as the reference says it.
   private static skyGift(id: string): Catalog['signs'][number]['gifts'][number] {

@@ -138,7 +138,7 @@ export class CharacterPage {
         <p className="gauge"><span className="label">Hit points</span><b>{m.hp}</b><span className="of"> of {m.maxHp}</span>
           <span className="bar" aria-hidden="true"><i className={m.hp < m.maxHp ? 'hurt' : undefined}
             style={{ width: `${m.maxHp ? (m.hp / m.maxHp) * 100 : 0}%` }} /></span></p>
-        {m.maxMana > 0 && <p className="gauge"><span className="label">Mana</span><b>{m.mana}</b>
+        {m.maxMana > 0 && <p className="gauge"><span className="label">Power points</span><b>{m.mana}</b>
           <span className="of"> of {m.maxMana}</span><span className="bar" aria-hidden="true"><i className="mana"
             style={{ width: `${(m.mana / m.maxMana) * 100}%` }} /></span></p>}
         {of > 0 && <p className="gauge"><span className="label">To level {m.level + 1}</span><b>{got}</b>

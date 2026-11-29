@@ -84,6 +84,8 @@ export interface Trait {
   // Traits a creature holding this one may not also take (Orsino's incompatibleWith: a knight is no barbarian).
   excludes?: string[];
   spellAccess?: { tradition: 'arcane' | 'divine'; school?: string; domain?: string };
+  // The mind's art a psion's way is of (the seer's clairsentience, the telepath's telepathy), as a school is a mage's.
+  discipline?: string;
   grants?: { abilities?: string[] }; omits?: Omissions; unsupported?: Omissions; source: Source;
   // Skills its holder brings as one trained in them (a sign's gift: the Fox's stealth, OR-118), as a background's are.
   skills?: string[];
@@ -111,6 +113,9 @@ export interface Ability {
   // What gives its uses a day back (engine-pressure.md, section 5): any rest (as saying nothing does), only a night
   // (an inn's bed, a camp, not a six-hour rest or a healer's hour), or only the first night of a new day.
   recharges?: 'rest' | 'night' | 'day';
+  // Its doing is the world's (a power that works on what is around it: Empathy's feeling read): the Kyr act that
+  // invokes it says what it does, for its cost; it does nothing in a fight, and is not offered in one.
+  world?: true;
   unsupported?: Omissions; source?: Source;
 }
 export interface Ancestry {
@@ -234,6 +239,11 @@ export interface CharacterClass {
   // Spell slots by spell level for each character level (row 0 is level 1); a casting attribute of 14 or more adds a
   // first-level slot. Cantrips need no slot.
   spellcasting?: { attribute: Attribute; slots: number[][] };
+  // A psion's power points for each character level (row 0 is level 1), the attribute's modifier added: the one pool
+  // (mana) its powers spend, every point back on a long rest (the 3.5 SRD's Psion, OR-2440).
+  powers?: { attribute: Attribute; points: number[] };
+  // Never drawn for one of the world's people whose calling is not given (the mystic, few and new to the world).
+  drawn?: false;
   // Where it stands in a fight: in the rear, behind those who fight hand to hand (a mage), or in front (unstated).
   rank?: 'rear';
   omits?: Omissions; source: Source;

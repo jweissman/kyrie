@@ -125,7 +125,10 @@
     "meditate": "{Who} goes still, breathing slowly.",
     "roundhouse": "{Who} spins into a kick at all who stand near.",
     "riposte": "{Who} waits, blade ready to answer a blow.",
-    "earthquake": "{Who} raises both fists to shake the ground under the company."
+    "earthquake": "{Who} raises both fists to shake the ground under the company.",
+    "mind_thrust": "{Who} fixes {whom} with a stare that goes in like a nail.",
+    "inertial_armor": "{Who} goes still, and the air about {whom} thickens.",
+    "defensive_precognition": "{Who} half closes {its} eyes, watching the next moment come."
   },
   "types": {
     "undead": {

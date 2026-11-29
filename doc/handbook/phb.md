@@ -16,7 +16,7 @@ A companion's ancestry adds to their qualities, decides which callings are open 
 - Folk of: forest country, marsh country, mountain country, frost country and desert country
 - Tongue: Common; Westron in what the old kingdom named
 - Names: Agnes, Alys, Annis, Alfric, Aldred, Ambrose, Ash, Wren, Robin
-- Callings: Warrior, Mage, Thief, Cleric, Bard, Ranger, Monk
+- Callings: Warrior, Mage, Thief, Cleric, Bard, Ranger, Monk, Mystic
 - Born with: Humanoid Traits, Fast Learner, Jack of All Trades
 
 +1 against charms, +1 against fear.
@@ -789,6 +789,33 @@ Begins knowing Second Wind.
 > Monks are disciplined martial artists who harness their inner energy to perform extraordinary feats.
 
 > A monk is trained in a house of their order, by hard discipline, to fight with empty hands and to master the body. They leave the house to wander, to serve, or because they were sent.
+
+### Mystic
+
+*Kyr · calling* · `class:mystic`
+
+- Hit die: d6
+- Qualities: −1 strength, +1 dexterity, +3 intelligence, +1 wisdom
+- Weapons: club, staff, blade, spear, crossbow (light)
+- Armour: cloth (light)
+- Carries from the start: Candle, Chalk
+- Skills: Lore
+- Specializations: Seer, Telepath
+- Later: 2: A held mind; 5: Fleet; 9: Diamond body; 13: Slippery; 17: Veteran
+
+A thrust of the will, and a few points of it a day; no armour, but a ward of its own. Reads what others feel, or sees a blow before it falls.
+
+Begins knowing Defend.
+
+Begins knowing Mind Thrust.
+
+Begins knowing Inertial Armour.
+
+> Mystics are psions: their arts are of the mind alone, a thrust of the will that wounds, a feeling read under the words, a blow seen before it falls.
+
+> A mystic is taught by another, one to one, over years of stillness, in a hermitage or a back room or on the road. There are few of them, and they do not say much of what they do. People take them for diviners, or for mad, and are not wholly wrong either way.
+
+*Adapted: The 3.5 SRD's Psion (OR-2440), a proof slice of its first three levels in the game's 5e-shaped rules. A d6 hit die for the psion's d4, as the wizard's in 5e; Intelligence its key; power points 2, 6 and 11 at the first three levels with the Intelligence modifier added (the SRD's bonus points, simplified), all back on a long rest (camp_recovery), two on a night in the open, as a rough rest gives one slot; three powers known at first level, Mind Thrust and Inertial Armor and its discipline's own (the seer's Defensive Precognition, the telepath's Empathy), each spending its points as stated. The psion's weapons (club, dagger, crossbows, quarterstaff, shortspear) as the light of those kinds; no armour, and none hinders a power. Its saves are the game's by ability, as every calling's (none is proficient in a save), its Intelligence and Wisdom placed high, and at the second level a held mind (held_mind: better saves against magic and madness), the 5e psion's saves of the mind; Mind Thrust's DC is the SRD's 10 + the power's level + the Intelligence modifier. Past the third level it is not yet the SRD's: a level above keeps the third's points, and the calling traits it takes at the fifth, ninth, thirteenth and seventeenth (fleet, diamond_body, slippery, veteran: a mind a moment ahead, schooled against harm) stand for the psion's higher powers until they are built (OR-2445). Omitted: the other four disciplines, the psicrystal, powers known past the first level, and the world's people drawn to it (drawn: false).*
 
 ### Specializations
 
@@ -1981,7 +2008,7 @@ Moving unseen and unheard: slipping past a watcher, a guardian or a beast withou
 
 *Kyr* · `skill:lore`
 
-- Brought by: Mage, Bard, Learning backgrounds, The stage backgrounds, Glossary of the old script
+- Brought by: Mage, Bard, Mystic, Learning backgrounds, The stage backgrounds, Glossary of the old script
 - Tools of the trade: Spellbook
 
 Old histories, scripts and the workings of magic: reading what others only see.
@@ -2324,6 +2351,26 @@ Wisdom: +2 against madness, Wisdom +2, +3 to searching.
 
 *Left out — examineBonus: Kyr skill checks are deterministic.*
 
+#### Seer
+
+*Kyr · character trait* · `trait:seer`
+
+- Brings: Defensive Precognition
+
+Skilled in wayfinding.
+
+> Your mind runs a little ahead of you: a blow is seen before it falls, and the way is known.
+
+#### Telepath
+
+*Kyr · character trait* · `trait:telepath`
+
+- Brings: Empathy
+
+Skilled in insight and persuasion.
+
+> Other minds are open to you: what someone feels under what they say, and whether they mean it.
+
 ### Gifts of the sky
 
 #### Unturned
@@ -2547,6 +2594,14 @@ What a calling brings at later levels (Kyr's own progression).
 A telling blow on 19 or more.
 
 > Knows where a blow should land: a critical on 19 or 20.
+
+#### A held mind
+
+*Kyr · calling trait* · `trait:held_mind`
+
++2 against magic, +2 against madness.
+
+> A mind trained to stillness: 2 better at saves against magic and against madness.
 
 #### Veteran
 
@@ -9265,6 +9320,18 @@ You are defending for a turn. Defending: 2 harder to hit. Again after 4 turns.
 
 > Take a defensive stance.
 
+### Defensive Precognition
+
+*Kyr · technique* · `ability:defensive_precognition`
+
+- Cost: 1 mana
+
+One ally is forewarned for 1 hour. Forewarned: 1 harder to hit, +1 to every save. Costs 1 power point.
+
+> You or a companion see each blow a moment before it falls, for an hour: one harder to hit, and a point better at every save.
+
+*Adapted: The 3.5 SRD's Defensive Precognition (psion 1; the seer's power known here, OR-2440): +1 to Armor Class and saving throws (forewarned), a power point. An hour for the SRD's minute a level, and laid on a companion too, so that it is foreseen before a fight, between fights.*
+
 ### Detonation
 
 *Adapted · technique* · `ability:detonation`
@@ -9316,6 +9383,18 @@ You are dodging for 3 turns. Dodging: 2 harder to hit, +5 evasion. Again after 3
 Every enemy is distracted for a turn (a Wisdom save against 13 avoids it). Distracted: −1 to hit, −1 damage, −5 evasion. Again after 4 turns.
 
 > Give a foe back its own voice and bearing, a beat late, until it cannot tell which of you it is answering: the second degree of the Gentle Art.
+
+### Empathy
+
+*Kyr · technique* · `ability:empathy`
+
+- Cost: 1 mana
+
+The feeling under what someone says, read while they talk: what they keep back. Costs 1 power point.
+
+> The feeling under what someone says, read while they talk: what they keep back.
+
+*Adapted: The 3.5 SRD's Empathy (telepath 1, OR-2440): the surface emotions of one in reach. Its doing is the world's (world: true): the act that invokes it (data/rules/minds.kyr's read_feeling) gives the company what the one spoken with feels and keeps back (feels), for a power point, and what they would tell of it opens after. It does nothing in a fight, and is not offered in one.*
 
 ### Engulf
 
@@ -9413,6 +9492,18 @@ Every ally gains heroism for 3 turns. Heroism: +2 to hit, +2 damage, +3 to every
 
 > Sing a stirring hymn that bolsters your allies' courage.
 
+### Inertial Armour
+
+*Kyr · technique* · `ability:inertial_armor`
+
+- Cost: 1 mana
+
+One ally is armoured in will for 1 hour. Armoured in Will: A field of the will that turns blows as well as a mail coat, worn over nothing. Costs 1 power point.
+
+> A field of the will about you or a companion, as good as a mail coat, for an hour.
+
+*Adapted: The 3.5 SRD's Inertial Armor (psion 1, OR-2440): a +4 armour bonus of force (inertial_armored) for an hour, a power point. Laid on a companion too, not only the manifester, so that it is raised between fights as a ward is (as Comprehend Languages here).*
+
 ### Infect
 
 *Faithful · technique* · `ability:infect`
@@ -9458,6 +9549,18 @@ You are meditating for 3 turns. Meditating: +2 against magic, resists 25% of for
 Weapon attack against one enemy.
 
 > Use your primary weapon.
+
+### Mind Thrust
+
+*Kyr · technique* · `ability:mind_thrust`
+
+- Cost: 1 mana
+
+1d10 (1–10) psychic damage to one enemy (an Intelligence save against 11 + statMod(intelligence) avoids it). Costs 1 power point.
+
+> A thrust of the will into one foe's mind: 1d10 harm to it, unless its own mind turns it.
+
+*Adapted: The 3.5 SRD's Mind Thrust (psion 1, OR-2440): one creature, 1d10 harm, its Will save negating; the 5e translation's Intelligence save for Will, against 10 + the power's level + the manifester's Intelligence modifier. Its harm is the mind's alone: it sets off none of what psychic harm sets off (triggers: false), which the SRD's thrust does not. A power point, the psion's pool (mana, as the engine keeps it). Omitted: augmenting it with more points.*
 
 ### Overwatch
 
@@ -9742,7 +9845,7 @@ Hex, at no cost. Again after 3 turns.
 
 *Faithful · technique* · `ability:wait`
 
-.
+Wait and do nothing this turn.
 
 > Wait and do nothing this turn.
 
@@ -9963,6 +10066,31 @@ Kyr's experience table runs to level 20, as Orsino's does for feats.
 | 19 | 402200 | 11 | — |
 | 20 | 465400 | 10 | — |
 
+### Mystic
+
+| Level | Experience | THAC0 | New in kind |
+|---|---|---|---|
+| 1 | 0 | 20 | — |
+| 2 | 1000 | 19 | A held mind |
+| 3 | 3000 | 19 | — |
+| 4 | 6200 | 18 | — |
+| 5 | 10900 | 18 | Fleet |
+| 6 | 17400 | 17 | — |
+| 7 | 26000 | 17 | — |
+| 8 | 37000 | 16 | — |
+| 9 | 50700 | 16 | Diamond body |
+| 10 | 67400 | 15 | — |
+| 11 | 87400 | 15 | — |
+| 12 | 111000 | 14 | — |
+| 13 | 138500 | 14 | Slippery |
+| 14 | 170200 | 13 | — |
+| 15 | 206400 | 13 | — |
+| 16 | 247400 | 12 | — |
+| 17 | 293500 | 12 | Veteran |
+| 18 | 345000 | 11 | — |
+| 19 | 402200 | 11 | — |
+| 20 | 465400 | 10 | — |
+
 ## Feats
 
 Offered at levels 5, 10 and 15: a calling's feats of that level or below, not already held, and not ruled out by one held.
@@ -10174,6 +10302,12 @@ Spells 1 harder to resist.
 2 easier to hit.
 
 > Armor compromised and less effective.
+
+### Armoured in Will
+
+*Kyr · lasts beyond a fight* · `condition:inertial_armored`
+
+> A field of the will that turns blows as well as a mail coat, worn over nothing.
 
 ### Asleep
 
@@ -10876,6 +11010,14 @@ Tries only to get away.
 > Enhances concentration and spellcasting.
 
 *Not playable — bonusSpellSlots: Kyr does not execute this Orsino effect yet.*
+
+### Forewarned
+
+*Kyr · lasts beyond a fight* · `condition:forewarned`
+
+1 harder to hit, +1 to every save.
+
+> A blow is seen a moment before it falls: one harder to hit, and a point better at every save.
 
 ### Fox's Cunning
 

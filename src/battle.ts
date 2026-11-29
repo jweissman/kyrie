@@ -149,7 +149,8 @@ export class Battle {
   private actor(): Fighter { return this.fighters.find(f => f.id === this.order[this.cursor])!; }
   // What a creature may do: the abilities it knows plus melee or ranged from its weapon (Orsino's validActions),
   // except a spell or levelled skill above ⌈level / 2⌉, a spell without a slot or under noSpellcasting, an ability on
-  // cooldown, or one whose condition (a status, an intercepting weapon) is unmet. A compelled creature must use its
+  // cooldown, one whose condition (a status, an intercepting weapon) is unmet, or a power whose doing is the world's
+  // (Empathy: Ability.world), which does nothing in a fight. A compelled creature must use its
   // compelled ability; a taunted one must target its taunter.
   usable(actor: Fighter): ArenaAbility[] {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
@@ -159,7 +160,7 @@ export class Battle {
           this.catalog, this.fighters, this.departed.length, !!this.terms.yields,
         ) ? [Parley.id] : []] : []];
     const m = Effects.modifiers(actor);
-    const usable = this.abilities.filter(a => known.includes(a.id) && Spellcasting.affordable(actor, a)
+    const usable = this.abilities.filter(a => known.includes(a.id) && !a.world && Spellcasting.affordable(actor, a)
       && !(actor.cooldowns[a.id] ?? 0)
       && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
       && !(a.spell && m.noSpellcasting)

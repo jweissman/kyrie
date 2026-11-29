@@ -1,6 +1,7 @@
 import { ItemCatalog } from '../item-catalog';
 import { Content } from '../content';
 import { Canon } from '../canon/canon';
+import { Callings } from '../ports/callings';
 import { CreatureStore } from '../creature-store';
 import { CreatureSchema, type Creature } from '../creature';
 import { Battle } from '../battle';
@@ -34,7 +35,8 @@ export class EncounterLab {
     let company: Creature[] = [];
     try {
       company = Array.from({ length: 1 + Math.floor(draw.next() * 3) }, (_, i) => {
-        const raceId = draw.pick(this.peoples)!, classes = Canon.ancestries[raceId]!.classes.filter(c => c !== 'commoner');
+        const raceId = draw.pick(this.peoples)!, classes = Canon.ancestries[raceId]!.classes
+          .filter(c => c !== 'commoner' && Callings.of(c)?.drawn !== false);
         return content.createCreature(ItemCatalog.canon, `c${i}`, { raceId, classId: draw.pick(classes)! as 'warrior', level });
       });
       const groups = Array.from({ length: 2 + Math.floor(draw.next() * 2) }, (_, g) =>

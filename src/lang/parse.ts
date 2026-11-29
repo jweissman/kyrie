@@ -79,6 +79,8 @@ export interface ArenaAbility {
   uses?: number;
   // The shape of what it lets loose where it is aimed, catching friend and foe alike (see Positions).
   area?: Area;
+  // Its doing is the world's, said by the Kyr act that invokes it: never offered in a fight (Ability.world).
+  world?: true;
 }
 export type Area = 'burst' | 'cone' | 'line';
 

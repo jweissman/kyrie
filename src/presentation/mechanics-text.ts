@@ -39,7 +39,7 @@ export class MechanicsText {
     const level = ability.spell?.level ?? 0;
     const costs = [level ? `Takes ${level === 8 ? 'an' : 'a'} ${Spellcasting.ordinal(level)}-level slot.`
       : ability.spell ? `${/^[aeiou]/.test(ability.spell.tradition) ? 'An' : 'A'} ${ability.spell.tradition} cantrip, cast at will.`
-        : ability.cost ? `Costs ${ability.cost} mana.` : '',
+        : ability.cost ? `Costs ${MechanicsText.points(ability.cost)}.` : '',
     ability.cooldown ? `${this.capitalize(this.again(ability.cooldown))}.` : '',
     ability.uses ? `${ability.uses === 1 ? 'Once' : ability.uses === 2 ? 'Twice' : `${ability.uses} times`} a day, until a night's rest.` : '']
       .filter(Boolean);
@@ -48,8 +48,12 @@ export class MechanicsText {
     const kind = ability.spell?.tradition ?? '', an = /^[aeiou]/.test(kind) ? 'An' : 'A';
     const spell = !ability.spell ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
       : [];
-    return { summary: `${this.capitalize(parts.join('; '))}.`, details: [...details, ...spell, ...costs] };
+    // A power whose doing is the world's says what it is for (Empathy: "The feeling under what someone says").
+    const summary = parts.length ? `${this.capitalize(parts.join('; '))}.` : ability.description ?? ability.name;
+    return { summary, details: [...details, ...spell, ...costs] };
   }
+  // The pool an ability's cost is paid from, in the psion's word (the engine's mana: Spellcasting.points).
+  static points(n: number): string { return `${n} power ${n === 1 ? 'point' : 'points'}`; }
   // Whom an area catches where it is aimed (see Positions).
   static readonly areas: Record<Area, string> = {
     burst: 'everyone but you where it bursts, friend or foe',
@@ -66,11 +70,11 @@ export class MechanicsText {
       ? 'a killing blow carries on to another' : this.effect(e, actor, struck && e.target === 'enemy' ? 'it' : false));
     return [...parts, ability.cooldown ? this.again(ability.cooldown) : ''].filter(Boolean).join(' · ');
   }
-  // What using an ability spends, in a few words: "1st-level slot", "cantrip", "2 mana", or nothing.
+  // What using an ability spends, in a few words: "1st-level slot", "cantrip", "2 power points", or nothing.
   static price(ability: ArenaAbility): string {
     const level = ability.spell?.level ?? 0;
     return level ? `${['1st', '2nd', '3rd'][level - 1] ?? `${level}th`}-level slot` : ability.spell ? 'cantrip'
-      : ability.cost ? `${ability.cost} mana` : '';
+      : ability.cost ? MechanicsText.points(ability.cost) : '';
   }
   // The summary followed by what each condition it applies does.
   static full(ability: ArenaAbility, actor?: Record<string, number>): string {

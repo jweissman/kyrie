@@ -2184,6 +2184,34 @@ Two things steeped, ground or bound together to see what they do: the way, if th
 
 > Then: Assert knowsRecipe(actor, mk_recipe).
 
+### The mind's arts: a power that works on the world, not on a fight
+
+| Kinds | Relations | Measures | Queries | Rules | Actions |
+|---|---|---|---|---|---|
+| 0 | 1 | 0 | 0 | 0 | 1 |
+
+#### feels
+
+*Kyr · relation(group, fact)* · `rule:world_minds.feels`
+
+What someone keeps back under what they say, as it shows to one who reads feeling (a telepath's Empathy): a fact, known to whoever reads it, which what they would tell of it reads (a Topic … when knows(actor, the feeling)).
+
+#### read feeling
+
+*Kyr · action (group, member, group, fact, place)* · `rule:world_minds.read_feeling`
+
+- Shown as: Have {reader} reach for what {person} feels
+- Takes: 10 minutes
+- Costs: 1
+
+Empathy, while someone talks: their feeling read, for a power point and a minute's quiet, and known.
+
+Empathy: a power point, and a minute's quiet, for the feeling under what they say.
+
+> Needs: able(actor); at(actor, site); at(person, site); addressed(person, actor); memberOf(reader, actor); awake(reader); canCast(reader, empathy); feels(person, feeling); not (knows(actor, feeling))
+
+> Then: Assert knows(actor, feeling).
+
 ### Food and sleep
 
 Also kept, without comment: eats, hungry, nextMeal, lastSlept.

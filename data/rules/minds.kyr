@@ -1,0 +1,22 @@
+Module world_minds "The mind's arts: a power that works on the world, not on a fight" {
+  // The mystic's (the 3.5 SRD's psion, OR-2440): its powers are abilities of the catalog, each at a stated cost in
+  // power points (the one pool its calling fills: Spellcasting.points), and those that work on a fight are offered in
+  // one. A power whose doing is the world's (Ability.world) does nothing there; the act here invokes it, its cost paid
+  // (Resolve invoke), and says what it does.
+
+  // What someone keeps back under what they say, as it shows to one who reads feeling (a telepath's Empathy): a fact,
+  // known to whoever reads it, which what they would tell of it reads (a Topic … when knows(actor, the feeling)).
+  Relation feels(group, fact).
+  // Empathy, while someone talks: their feeling read, for a power point and a minute's quiet, and known.
+  Action read_feeling(actor: group, reader: member, person: group, feeling: fact, site: place) "Have {reader} reach for what {person} feels" {
+    Description "Empathy: a power point, and a minute's quiet, for the feeling under what they say.".
+    Requires able(actor) and at(actor, site) and at(person, site) and addressed(person, actor)
+      and memberOf(reader, actor) and awake(reader) and canCast(reader, empathy)
+      and feels(person, feeling) and not knows(actor, feeling).
+    Time 1 minute.
+    Resolve invoke(empathy, reader, reader).
+    On success { Assert knows(actor, feeling). }
+    Result "{reader} listens past the words. {feeling}".
+  }
+  Goal false.
+}

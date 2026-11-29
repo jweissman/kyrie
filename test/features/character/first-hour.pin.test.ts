@@ -16,7 +16,7 @@ import { FirstHour } from '../../support/first-hour';
 const made = (calling: string, moves: number) => FirstHour.walk(calling, moves);
 const begun = (h: Awaited<ReturnType<typeof made>>) => {
   expect(h.asked.filter(id => id === 'you' || id === 'perk')).toEqual([]);
-  expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'ranger', 'monk']);
+  expect(h.callings).toEqual(['warrior', 'mage', 'thief', 'ranger', 'monk', 'mystic']);
   expect(h.stair).not.toBeNull();
   expect(h.stair!).toBeLessThanOrEqual(12);
   expect(h.standing).toBe(true);
@@ -43,5 +43,13 @@ describe('Character › Each calling\'s first hour', () => {
   // The ranger, offered since the owner's six figures (29 November), to the recess's threshold as the thief.
   it('as a ranger: down under the stones, still standing', async () => {
     begun(await made('ranger', 24));
+  }, 60000);
+  // The mystic (OR-2440), its way drawn as a life set out at once draws it: down under the stones and still standing,
+  // its mind thrust in its fights, and its points never below none nor above their most (test/support/first-hour).
+  it('as a mystic: down under the stones, thrusting with the mind', async () => {
+    const h = await made('mystic', 34);
+    begun(h);
+    expect(h.used.has('mind_thrust')).toBe(true);
+    expect(h.points.every(([n, most]) => n >= 0 && n <= most)).toBe(true);
   }, 60000);
 });

@@ -44,6 +44,7 @@ export class CanonRuntime {
     const common = { cost: a.cost ?? 0, cooldown: this.recharge(id, a), ...a.spell ? { spell: a.spell } : {},
       ...a.level !== undefined ? { level: a.level } : {}, ...a.requires ? { requires: a.requires } : {},
       ...a.windup ? { windup: a.windup } : {}, ...a.uses !== undefined ? { uses: a.uses } : {},
+      ...a.world ? { world: a.world } : {},
       ...this.area(id, a) ? { area: this.area(id, a)! } : {},
       ...a.resist ? { resist: { kind: a.resist.kind, difficulty: this.amount(a.resist.difficulty) } } : {} };
     if (a.effects) { return { id, name: a.name, effects: a.effects, ...common, description: a.description ?? a.name }; }
@@ -66,10 +67,11 @@ export class CanonRuntime {
   }
   // An ability that does nothing Kyr can execute, in a fight or out of one (the SRD adaptation briefing, §14): its
   // record's effects are none, and it is no move the rules resolve themselves (waiting). It stays in the catalog, for
-  // the Encyclopedia to say it is not playable, and is never learned, prepared, granted or offered.
+  // the Encyclopedia to say it is not playable, and is never learned, prepared, granted or offered. A power whose doing
+  // is the world's (Ability.world) does nothing of its own either: the act that invokes it does.
   static referenceOnly(id: string): boolean {
     const a = Canon.abilities[Canon.resolve('abilities', id)];
-    if (!a || Canon.rules.combat.recharge.free.includes(id)) { return false; }
+    if (!a || Canon.rules.combat.recharge.free.includes(id) || a.world) { return false; }
     return a.effects ? a.effects.length === 0 : !a.effect?.trim();
   }
   // Whether an ability can be played: known, with nothing recorded it cannot run, and not reference only.

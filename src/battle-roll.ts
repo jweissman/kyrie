@@ -25,7 +25,8 @@ export class BattleRoll {
     // are a dozen fights: OR-114); a fight's own (what the company carries to use up) are looked at every time.
     if (BattleRoll.sound.get(abilities) === abilities.length) { return; }
     for (const ability of abilities) {
-      if (!ability.effects.length && ability.id !== 'wait' && ability.id !== Parley.id) {
+      // A power whose doing is the world's has none of its own, and is never a move here (Battle.usable).
+      if (!ability.effects.length && ability.id !== 'wait' && ability.id !== Parley.id && !ability.world) {
         throw new Error(`Empty ability ${ability.id}`);
       }
       for (const n of [ability.cost ?? 0, ability.cooldown ?? 0]) {

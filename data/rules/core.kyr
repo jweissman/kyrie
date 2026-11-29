@@ -150,7 +150,8 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Entity calling_warrior: callingkind "warrior". Entity calling_mage: callingkind "mage".
   Entity calling_thief: callingkind "thief". Entity calling_cleric: callingkind "cleric".
   Entity calling_bard: callingkind "bard". Entity calling_ranger: callingkind "ranger".
-  Entity calling_monk: callingkind "monk". Entity calling_commoner: callingkind "commoner".
+  Entity calling_monk: callingkind "monk". Entity calling_mystic: callingkind "mystic".
+  Entity calling_commoner: callingkind "commoner".
   // The people each of the company is of (their ancestry), for whoever would notice: an elf met by the elf factor had
   // been met as anyone (Mission 20's second round).
   Kind ancestrykind. Relation hasAncestry(member, ancestrykind).

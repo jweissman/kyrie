@@ -128,6 +128,21 @@
         "kyr": true
       }
     },
+    "held_mind": {
+      "name": "A held mind",
+      "category": "calling",
+      "description": "A mind trained to stillness: 2 better at saves against magic and against madness.",
+      "modifiers": {
+        "saves": {
+          "magic": 2,
+          "insanity": 2
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The mystic's at the second level (OR-2440): the 5e psion's proficient Intelligence and Wisdom saves, as the game keeps saves (by kind, no calling proficient in one): against what works on the mind, magic (a Wisdom save) and madness (an Intelligence save)."
+      }
+    },
     "veteran": {
       "name": "Veteran",
       "category": "calling",
@@ -637,6 +652,38 @@
       "source": {
         "kyr": true,
         "notes": "A perk chosen at creation, the violet family of the Atlas's five: the mathematical (the owner, 26 November: puzzles that want equations or computation, solved by proof and so guaranteed; the relics, devices and inscriptions of the Mathematical Age, each an ancient wonder to investigate; of intelligence more than wisdom, taking perception's deductions much further). A first spike: it gives what a trait already carries; the lens it earns comes with compactification's earned surfaces."
+      }
+    },
+    "seer": {
+      "name": "Seer",
+      "category": "character",
+      "description": "Your mind runs a little ahead of you: a blow is seen before it falls, and the way is known.",
+      "discipline": "clairsentience",
+      "requires": { "classes": ["mystic"] },
+      "grants": { "abilities": ["defensive_precognition"] },
+      "skills": ["wayfinding"],
+      "modifiers": {},
+      "source": {
+        "kyr": true,
+        "srd35": "class:psion",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The 3.5 SRD's seer, the psion's discipline of clairsentience (OR-2440), chosen at first level: its power known is Defensive Precognition, and its skill wayfinding (the seer's Know Direction and Location; the game has no Listen or Spot). The other four disciplines are not built (shaper, kineticist, egoist, nomad)."
+      }
+    },
+    "telepath": {
+      "name": "Telepath",
+      "category": "character",
+      "description": "Other minds are open to you: what someone feels under what they say, and whether they mean it.",
+      "discipline": "telepathy",
+      "requires": { "classes": ["mystic"] },
+      "grants": { "abilities": ["empathy"] },
+      "skills": ["insight", "persuasion"],
+      "modifiers": {},
+      "source": {
+        "kyr": true,
+        "srd35": "class:psion",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The 3.5 SRD's telepath, the psion's discipline of telepathy (OR-2440), chosen at first level: its power known is Empathy, and its skills the SRD's Sense Motive and Diplomacy as the game has them, insight and persuasion. Its Mindlink (a word with one who shares no tongue) waits for the world's tongues."
       }
     }
   }

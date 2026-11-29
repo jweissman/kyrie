@@ -320,7 +320,8 @@ export class CreationFlow {
     const m = this.member;
     return this.specialty().length ? CreationSpells.steps(m, this.catalog.callings.find(x => x.id === m.classId)) : [];
   }
-  static readonly asks: Record<string, string> = { mage: 'Which art did you learn?', cleric: 'What does your god keep?' };
+  static readonly asks: Record<string, string> = { mage: 'Which art did you learn?', cleric: 'What does your god keep?',
+    mystic: 'Where does your mind reach?' };
   // A way as the reference has it (the spells one who takes it sets out knowing listed under it: CreationSpells.shown).
   private static way(t: Catalog['callings'][number]['specializations'][number]): CreationEntry {
     return { facts: t.entry?.facts ?? [], rules: t.rules?.length ? t.rules : t.entry?.rules ?? [] };

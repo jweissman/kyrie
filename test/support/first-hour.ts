@@ -18,6 +18,8 @@ export interface Hour {
   offered: Set<string>; used: Map<string, number>; log: string[];
   // The one who plays as the walk ends: their hit points of their most, and whether the game still runs.
   hp: [number, number]; running: boolean;
+  // Their power points of their most after every move (a mystic's: none for a calling without them).
+  points: [number, number][];
 }
 export class FirstHour {
   static readonly seed = 's0';
@@ -31,7 +33,7 @@ export class FirstHour {
   }
   static async walk(calling: string, moves = 40): Promise<Hour> {
     const { s, state } = await this.made(calling), c = s.campaign, h = new HonestPlayer(s);
-    const offered = new Set<string>(), used = new Map<string, number>();
+    const offered = new Set<string>(), used = new Map<string, number>(), points: [number, number][] = [];
     const stones = c.module.entities.find(e => /_wood_stones$/.test(e.id))?.id ?? '';
     const stair = stones.replace(/_wood_stones$/, '_ud');
     let at: number | null = null;
@@ -45,13 +47,15 @@ export class FirstHour {
           used.set(x.command.ability, (used.get(x.command.ability) ?? 0) + 1);
         }
       }
+      const me = c.readout.creatures.find(x => x.id === c.readout.partyIds[0])!;
+      points.push([me.state.mana, me.base.maxMana]);
       if (!ok) { break; }
     }
     const you = c.fighters.find(f => f.id === c.readout.partyIds[0]);
     const callings = state.steps.find(x => x.id === 'calling')?.cards.map(x => x.id) ?? [];
     return { asked: state.steps.map(x => x.id), callings, life: state.life, stair: at,
       standing: c.running && (you?.hp ?? 0) > 0, offered, used, log: h.log, hp: [you?.hp ?? 0, you?.maxHp ?? 0],
-      running: c.running };
+      running: c.running, points };
   }
   // The spells among what was used.
   static spells(used: Map<string, number>): string[] {
