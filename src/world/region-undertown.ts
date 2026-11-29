@@ -23,6 +23,7 @@ import { ReferenceSettlement } from './reference-settlement';
 import { RegionWoods } from './region-woods';
 import { WoodsCounsel } from './deep/woods-counsel';
 import { RegionWeather } from './region-weather';
+import { TownTally } from './town-tally';
 
 // What lies under the town the company begins in: an adventure a step from its door, with no journey to make first
 // (the owner, 1 November: "we shouldn't have to explore to start an adventuring loop"). What it is, the rooms, the
@@ -191,7 +192,19 @@ export class RegionUndertown {
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, ModuleSource.text(deep), x => DeepSites.defenses(x))
         : [],
-      ...this.below(region, s, { w, site: site.name, deep: this.besideDeep(region, site, { purpose, wooded }) })];
+      ...this.below(region, s, { w, site: site.name, deep: this.besideDeep(region, site, { purpose, wooded }) }),
+      ...this.tally(region, s, { site, deep, purpose, wooded })];
+  }
+  // The town's tally-board and its Company: work that always pays, all of it down in the deep (TownTally).
+  private static tally(region: Region, s: Settlement,
+    at: { site: Site; deep: string[]; purpose: DeepPurpose; wooded: boolean }): string[] {
+    const t = s.id, key = `${RegionKey.of(region)}:${t}:tally`, { layout } = DeepSites.laid(region, at.site, at);
+    const lost = this.named(`${key}:lost`, StoryPeople.country(region));
+    return TownTally.lines({ t, town: s.name, key, site: at.site.name, wooded: at.wooded, keeper: `${t}_innkeeper`,
+      keeperName: s.innkeeper, house: at.wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper'),
+      priest: `${t}_priest`, priestName: s.priest, merchant: `${t}_merchant`, merchantName: s.merchant,
+      ledge: at.site.id, layout, bands: TownTally.bands(ModuleSource.text(at.deep), layout),
+      lost: new Draw(`${key}:lostas`).chance(0.5) ? [lost.handshe, lost.handhe] : [lost.handhe, lost.handshe] });
   }
   // The way down from the vault under the town, past its keeper (the undertown's own: see catacombs).
   // Its Kyr is the author's (data/generation/town/vault.kyrt; OR-2560).

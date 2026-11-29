@@ -1,4 +1,4 @@
-# notice: the notice on the well-post that gathers what each of the town's troubles says of itself
+# notice: the notice on the well-post that gathers what each of the town's troubles says of itself, and the tally-board of its standing work
 // A Kyr template (see src/world/kyr-template.ts), written for the town's undertown (src/world/region-undertown.ts),
 // which nails it up where the town has troubles: {t} is the town's id, {notice} the notice's; {!said} what it says, a
 // Kyr string of what each trouble says of itself (undertown.kyrt's ">>" lines); {!open} the troubles still open
@@ -26,3 +26,139 @@
   Initially Assert askedOf({notice}, {giver}).
 --- spent
   Rule {notice}_spent when {!paid} and not stale({notice}) { Assert stale({notice}). }
+// ---- The tally-board: a town's standing work, and its Company (the groups base to lost below).
+// A Kyr template (see src/world/kyr-template.ts), written for every first town with a deep under or beside it by
+// src/world/town-tally.ts (the owner, 29 November, evening: "some kind of reliable quest-giver in town, some kind of
+// institutions you can get involved with, a clearer idea of where you can go"; doc/design/
+// direction-2026-11-29-anchors.md). The board is the floor, never the ceiling: whoever keeps it always has work that
+// pays, a job chalked on it or the Company's standing bounty, and every job is somewhere in the deep, each a level on
+// from the last. The Company is the town's delvers: joined by a fee or a word from the shrine-keeper, ranked by the
+// deeds it records (rankIn and deedsFor, measures of the world: data/rules/bonds.kyr), its privileges a bed, a coin
+// off the store's wares and the better work, its duty a call when a party of its own is overdue below.
+// {t} the town's id, {town} its name; {keeper} who keeps the board and {house} the room it is in; {priest} the
+// shrine-keeper, {merchant} the store's; {co} the Company's name ({coup} as a sentence begins); {site} the deep's name; {first} its first level.
+// A job: {j} its id, {prev} the job before it (posted once that one is paid), {tier} the rank it asks, {pay} its coin,
+// {room} and {roomname} where it is, {levelname} its level's name, {fact} what it is, {offer} what the keeper says of
+// it, {aim} its aim, {told} the words that claim it, {paid} what the keeper says paying it.
+--- base
+  Entity {t}_co: institution "{co}".
+  Measure {t}_deepest(group). Measure {t}_owed(group). Measure {t}_co_since(group). Measure {t}_duty_by(group).
+  Relation {t}_posted(entity). Relation {t}_taken(entity). Relation {t}_done(entity). Relation {t}_paid(entity).
+  Relation {t}_co_told(group). Relation {t}_marked(place).
+  Relation {t}_duty(group). Relation {t}_duty_met(group). Relation {t}_duty_told(group). Relation {t}_co_shirked(group).
+  Relation {t}_ledge_lit().
+  // Who may take a job: one of the rank it asks. A standing (what a life's station lets it reach) is one more
+  // conjunct here, and nothing else.
+  Query {t}_may(a: group, j: entity) means rankIn(a, {t}_co) >= jobTier(j).
+  Entity {t}_site_named: fact "{coup} goes down into {site}. Its work is chalked on the board at {keepername}'s.".
+  // The board itself is the keeper's: whatever is chalked on it is said when they are asked what work there is.
+--- level
+  // How deep the company has been: set as each level is first entered, said on the board, and what lies below it
+  // asked of the keeper by the Company's own ({below}: what the old hands say of the next level, or that none has
+  // been chalked below this one).
+  Rule {t}_deep{n} when at(party, ?p) and deepLevelOf(?p, {level}) and {t}_deepest(party) < {n} { Set {t}_deepest(party) to {n}. }
+  Topic {t}_co_below{n} with {keeper} "Ask {{keeper}} what lies below your tally" when rankIn(actor, {t}_co) >= 1 and {t}_deepest(actor) == {n} {
+    Says "{below}".
+  }
+--- company
+  // The Company: asked about, joined by a fee or by the shrine-keeper's word.
+  Topic {t}_co_ask with {keeper} "Ask {{keeper}} about {co}" when rankIn(actor, {t}_co) == 0 and not {t}_co_told(actor) once {
+    Says "'{coup} is who goes down into {site} and comes up again,' says {{keeper}}. 'Ten to join, or a word from {{priest}}. Members get the loft and the better work.'".
+    On discuss { Assert {t}_co_told(actor). Assert knows(actor, {t}_site_named). }
+  }
+  Topic {t}_co_join with {keeper} "Pay {{keeper}} 10 coin to join {co}" when {t}_co_told(actor) and rankIn(actor, {t}_co) == 0 and quantity(actor, gold) >= 10 once {
+    Says "{{keeper}} chalks your name at the foot of the board. 'The loft is up the ladder.'".
+    On discuss { Decrease quantity(actor, gold) by 10. Increase quantity({keeper}, gold) by 10. Set rankIn(actor, {t}_co) to 1. Set {t}_co_since(actor) to watch(clock). Assert keepsRoom(actor, {house}). Assert grateful({merchant}, actor). }
+  }
+  Topic {t}_co_vouch with {priest} "Ask {{priest}} to speak for you to {co}" when {t}_co_told(actor) and rankIn(actor, {t}_co) == 0 and warmTo({priest}, actor) once {
+    Says "'I will,' says {{priest}}. 'Tell {{keeper}} I said so.'".
+    On discuss { Set rankIn(actor, {t}_co) to 1. Set {t}_co_since(actor) to watch(clock). Assert keepsRoom(actor, {house}). Assert grateful({merchant}, actor). }
+  }
+  // Ranks, by the deeds the Company has recorded and the depth reached; said at the board.
+  Rule {t}_co_delver heard at {house} when rankIn(party, {t}_co) == 1 and deedsFor(party, {t}_co) >= 3 and {t}_deepest(party) >= 1 and not {t}_co_shirked(party) says "{{keeper}} chalks 'delver' by your name." { Set rankIn(party, {t}_co) to 2. Set {t}_co_since(party) to watch(clock). }
+  Rule {t}_co_warden heard at {house} when rankIn(party, {t}_co) == 2 and deedsFor(party, {t}_co) >= 6 and {t}_deepest(party) >= 3 and not {t}_co_shirked(party) says "{{keeper}} chalks 'warden' by your name. 'The bounty pays you double now.'" { Set rankIn(party, {t}_co) to 3. }
+  // What the Company's own save for.
+  Topic {t}_co_dear with {keeper} "Ask {{keeper}} what the Company's own save for" when rankIn(actor, {t}_co) >= 1 once {
+    Says "'Plate at {{merchant}}'s is a hundred. The wardens wear it,' says {{keeper}}. 'And the ring in my chest, three hundred.'".
+  }
+--- duty
+  // The Company's duty: a delver is called on, a day after the rank, when a party of its own is overdue on the second
+  // level. Found (their chalk at {room}), it is a deed; left past two days, a shirking the board shows until paid off.
+  Rule {t}_duty_call heard at {house} when rankIn(party, {t}_co) >= 2 and watch(clock) >= {t}_co_since(party) + 144 and not {t}_duty(party) says "'A party of ours is two days overdue in {levelname},' says {{keeper}}. 'Go down to {roomname} and see.'" { Assert {t}_duty(party). Set {t}_duty_by(party) to watch(clock) + 288. }
+  Objective {t}_duty_aim when {t}_duty(party) and not {t}_duty_met(party) and not {t}_co_shirked(party) toward {room} "Go down to {{room}} in {levelname}, for the party overdue.".
+  Rule {t}_duty_found when {t}_duty(party) and at(party, {room}) and not {t}_duty_met(party) says "Fresh chalk on the wall: the overdue party's mark, and an arrow up the way out. They came up another way." { Assert {t}_duty_met(party). }
+  Topic {t}_duty_report with {keeper} "Tell {{keeper}} the overdue party came up another way" when {t}_duty_met(actor) and not {t}_duty_told(actor) once {
+    Says "'Then they owe you a drink,' says {{keeper}}, and chalks a mark by your name.".
+    On discuss { Assert {t}_duty_told(actor). Increase deedsFor(actor, {t}_co) by 1. Retract {t}_co_shirked(actor). }
+  }
+  Rule {t}_duty_shirked when {t}_duty(party) and not {t}_duty_met(party) and watch(clock) >= {t}_duty_by(party) and not {t}_co_shirked(party) { Assert {t}_co_shirked(party). }
+  Topic {t}_duty_fine with {keeper} "Pay {{keeper}} 5 coin for the duty you left" when {t}_co_shirked(actor) and quantity(actor, gold) >= 5 {
+    Says "'Paid, and rubbed out,' says {{keeper}}.".
+    On discuss { Decrease quantity(actor, gold) by 5. Increase quantity({keeper}, gold) by 5. Retract {t}_co_shirked(actor). Assert {t}_duty_met(actor). Assert {t}_duty_told(actor). }
+  }
+--- bounty
+  // The standing bounty: every band of the deep put down or driven off is tallied, by its depth; the Company's wardens paid double.
+  // Asked when nothing is chalked, the keeper says so: the board is never empty.
+  Topic {t}_bounty_ask with {keeper} "Ask {{keeper}} what work there is" when not ({t}_posted(?j) and not {t}_taken(?j)) and not {t}_co_shirked(actor) {
+    Says "'Nothing chalked. {coup} pays for every band put down in {site}: {bounty}.'".
+  }
+  Topic {t}_shirked_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_co_shirked(actor) {
+    Says "'Not while the duty you left stands on the board,' says {{keeper}}.".
+  }
+  Topic {t}_bounty_claim with {keeper} "Claim the bounty from {{keeper}}" when {t}_owed(actor) > 0 {
+    Says "{{keeper}} counts the bounty out of the Company's box.".
+    On discuss { If rankIn(actor, {t}_co) >= 3, Increase quantity(actor, gold) by {t}_owed(actor). Increase quantity(actor, gold) by {t}_owed(actor). Set {t}_owed(actor) to 0. }
+  }
+--- band
+  Rule {t}_tally_{b} when dead({b}) or routed({b}) once { Increase {t}_owed(party) by {fee}. }
+--- job
+  Entity {j}: fact "{fact}".
+  Initially Set jobTier({j}) to {tier}.
+  Topic {j}_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_posted({j}) and not {t}_taken({j}) and {t}_may(actor, {j}) and not {t}_co_shirked(actor) once {
+    Says "{offer}".
+    On discuss { Assert {t}_taken({j}). Assert knows(actor, {j}). Assert knows(actor, {t}_site_named).{!given} }
+  }
+  Topic {j}_closed with {keeper} "Ask {{keeper}} what work there is" when {t}_posted({j}) and not {t}_taken({j}) and not {t}_may(actor, {j}) and not {t}_co_shirked(actor) {
+    Says "'The work on the board is for {co}'s own,' says {{keeper}}. '{closed}'".
+  }
+  Objective {j}_aim when {t}_taken({j}) and not {t}_done({j}) toward {room} "{aim}".
+  Objective {j}_owed when {t}_taken({j}) and {t}_done({j}) and not {t}_paid({j}) toward {keeper} "{owed}".
+  Topic {j}_claim with {keeper} "{told}" when {t}_taken({j}) and {t}_done({j}) and not {t}_paid({j}) once {
+    Says "{paid}".
+    On discuss { Increase quantity(actor, gold) by {pay}. Assert {t}_paid({j}). Retract knows(actor, {j}). Increase deedsFor(actor, {t}_co) by 1. Increase standingWith({keeper}, actor) by 1.{!spent} }
+  }
+--- first
+  Initially Assert {t}_posted({j}).
+--- next
+  Rule {j}_post when {t}_paid({prev}) and not {t}_posted({j}) { Assert {t}_posted({j}). }
+// The kinds of job, each done by what the world records: a lamp lit, a mark chalked, a band dead, a thing found.
+--- lamp
+  // The ledge's lamp: oil carried down and the lamp on its hook lit, and the ledge lit from then on.
+  Action {j}_light(actor: group, site: place) "Fill and light the Company's lamp on the ledge" {
+    Requires able(actor) and at(actor, site) and at(actor, {room}) and {t}_taken({j}) and not {t}_ledge_lit() and holding(actor, lamp_oil).
+    Time 1.
+    On success { Spend lamp_oil from actor. Assert {t}_ledge_lit(). Retract unlit({room}). Assert {t}_done({j}). }
+    Result "The lamp on its hook takes, and the ledge is lit.".
+  }
+  Observe {j}_lamp_seen at {room} as fixture when {t}_ledge_lit() "The Company's lamp burns on its hook over the ledge.".
+--- mark
+  // The Company's mark chalked at a depth, as far as the Company's tally goes: seen there from then on.
+  Action {j}_chalk(actor: group, site: place) "Chalk {co}'s mark on the wall" {
+    Requires able(actor) and at(actor, site) and at(actor, {room}) and {t}_taken({j}) and not {t}_marked({room}) and holding(actor, chalk) and not benighted(actor).
+    Time 1.
+    On success { Assert {t}_marked({room}). Assert {t}_done({j}). }
+    Result "You chalk the Company's mark on the wall, and the date under it.".
+  }
+  Observe {j}_mark_seen at {room} as fixture when {t}_marked({room}) "{coup}'s mark is chalked on the wall here.".
+--- slay
+  // A bounty on one band, by name: done when it is dead or driven off (a band that flees the fight is routed).
+  Rule {j}_slain when (dead({band}) or routed({band})) and {t}_taken({j}) and not {t}_done({j}) { Assert {t}_done({j}). }
+  Rule {j}_slain_before when (dead({band}) or routed({band})) and not {t}_taken({j}) and not {t}_done({j}) { Assert {t}_done({j}). }
+--- lost
+  // A tally-hand who went down and did not come up: their tally-stick found where they fell, brought back to the board.
+  Kind {j}_stick_kind "{lostname}'s tally-stick" is gear worth 1 weighing 1 described "A hazel stick notched along one edge, {lostname}'s name cut in the other.".
+  Discovery {j}_found "In the dust lies a notched hazel stick: {lostname}'s tally." {
+    Found by searching {room} "Your hand closes on a stick in the dust.".
+  }
+  Item {j}_stick "{lostname}'s tally-stick" is {j}_stick_kind at {room} hidden until {j}_found.
+  Rule {j}_held when holding(party, {j}_stick_kind) and {t}_taken({j}) and not {t}_done({j}) { Assert {t}_done({j}). }

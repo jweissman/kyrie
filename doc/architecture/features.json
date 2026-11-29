@@ -119,6 +119,7 @@
    "world/the-ledge-below-the-vault": "adventures",
    "world/opening-dungeon": "adventures",
    "world/the-reference-loop": "adventures",
+   "world/the-tally-board": "undertakings",
    "world/the-deep-renewed": "adventures",
    "world/the-old-dark": "adventures",
    "world/the-start-is-the-dungeon": "adventures",
@@ -206,6 +207,7 @@
    "specs": {
     "test/aim-return": "undertakings",
     "test/small/barred-means": "undertakings",
+    "test/small/tally-board": "undertakings",
     "test/small/aim-lead": "undertakings",
     "test/small/frontier": "travel",
     "test/small/held-ways": "travel",

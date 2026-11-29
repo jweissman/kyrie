@@ -36,5 +36,5 @@
   Initially Assert established(heard). Initially Assert knows(party, heard).
   Initially Assert leadsTo(heard, inn). Initially Assert leadsVia(heard, indoor).
   Objective work when not been(party, inn) toward inn "Go to {inn} and ask after the work in {home} that others will not do.".
-  Rule work_told when at(party, inn) and not knows(party, stones) once says "‘Work?’ says {keeper}. ‘Nobody in {home} pays for work. What pays is what comes out of the woods, and what lies under them.’" { }
+  Rule work_told when at(party, inn) and not knows(party, stones) once says "‘Work?’ says {keeper}. ‘On the tally-board. All of it is under the woods.’" { }
   Objective work_woods when been(party, inn) and not knows(party, stones) toward inn "Ask {keeper} about the old woods: what pays in {home} comes out of them.".

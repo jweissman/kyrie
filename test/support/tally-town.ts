@@ -1,0 +1,83 @@
+import { ModuleWriter } from 'kyr-lang';
+import { Tiny } from './tiny';
+import { TownTally, type TallyTown as Town } from '../../src/world/town-tally';
+import type { DeepLayout } from '../../src/world/deep/deep-layout';
+
+// The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups) in a fragment: a town of
+// three (the
+// keeper of the board, the shrine-keeper, the store's), a ledge and a deep of three levels of a few rooms, one band on
+// each, and the board written for them as TownTally writes it for a drawn world, on the smallest horizon it reads: the
+// bonds (rank and deeds), the store's services (a bed of one's own, a coin off) and belongings (chalk and oil).
+const room = (id: string, level: number, x: number, name: string) => ({ id, level, role: id, x, y: 1, name, scene: '',
+  lit: false });
+export class TallyTown {
+  static readonly horizon = ['bonds', 'services', 'belongings', 'needs', 'care', 'probing'];
+  static readonly layout: DeepLayout = { site: 'oak_ud', links: [], levels: [
+    { id: 'oak_ud_one', index: 0, name: 'the first level', flooded: false, rooms: [room('oak_ud_a', 0, 0, 'the mouth'),
+      room('oak_ud_b', 0, 1, 'the passage'), room('oak_ud_c', 0, 2, 'the far room')] },
+    { id: 'oak_ud_two', index: 1, name: 'the halls', flooded: false, rooms: [room('oak_ud_d', 1, 0, 'the stair foot'),
+      room('oak_ud_e', 1, 1, 'the hall')] },
+    { id: 'oak_ud_three', index: 2, name: 'under the halls', flooded: false, rooms: [room('oak_ud_f', 2, 0, 'the den')] }] };
+  static readonly bands = [{ id: 'oak_rats', name: 'the rats', room: 'oak_ud_b', level: 0, rank: 12 },
+    { id: 'oak_ghouls', name: 'the ghouls', room: 'oak_ud_e', level: 1, rank: 22 },
+    { id: 'oak_shades', name: 'the shades', room: 'oak_ud_f', level: 2, rank: 32 },
+    { id: 'oak_wyrm', name: 'the wyrm', room: 'oak_ud_f', level: 2, rank: 81 }];
+  // The fragment's places by their names, for a way's row.
+  static readonly names: Record<string, string> = { oak_green: 'the green', oak_taproom: 'Finnan\'s house',
+    oak_ud: 'the stair under the fallen stones', ...Object.fromEntries(TallyTown.layout.levels.flatMap(l =>
+      l.rooms.map(r => [r.id, r.name]))) };
+  static town(key: string): Town {
+    return { t: 'oak', town: 'Oakhythe', key, site: 'the barrow', wooded: true, keeper: 'oak_innkeeper',
+      keeperName: 'Finnan', house: 'oak_taproom', priest: 'oak_priest', priestName: 'Samwise', merchant: 'oak_merchant',
+      merchantName: 'Levan', ledge: 'oak_ud', layout: this.layout, bands: this.bands, lost: ['Gervase', 'Jennet'] };
+  }
+  // A key whose first three jobs are those a fragment can do without a fight (a lamp, a mark, a stick), found by
+  // looking: the draw is the generator's, never set by hand.
+  static readonly quiet = Array.from({ length: 60 }, (_, i) => `k${i}`)
+    .find(k => !TownTally.jobs(TallyTown.town(k)).slice(0, 3).some(j => j.kind === 'slay'))!;
+  static kyr(key = TallyTown.quiet, coin = 30, extra: string[] = []): string {
+    const places = this.layout.levels.flatMap(l => l.rooms.map(r =>
+      `Place ${r.id} "${r.name}" is room within oak at ${r.x + 1}, ${l.index + 3} underground.\nInitially Assert deepLevelOf(${r.id}, ${l.id}).`));
+    const ways = this.layout.levels.flatMap(l => l.rooms.slice(1).map((r, i) =>
+      `Passage ${r.id}_way "the way on" is tunnel between ${l.rooms[i]!.id} and ${r.id}.`));
+    return [
+      'Place oak "Oakhythe" is settlement at 0, 0.',
+      'Place oak_green "the green" is room within oak at 1, 1 outdoors.',
+      'Place oak_taproom "Finnan\'s house" is room within oak at 1, 0 indoors.',
+      'Passage oak_tap_door "Finnan\'s door" is door between oak_taproom and oak_green.',
+      'Place oak_shrine "the shrine" is room within oak at 0, 1 indoors.',
+      'Passage oak_shrine_door "the shrine\'s doorway" is doorway between oak_shrine and oak_green.',
+      'Place oak_ud "the stair under the fallen stones" is room within oak at 1, 2 underground.',
+      'Initially Assert unlit(oak_ud).',
+      'Passage oak_down "the steps down" is steps between oak_green and oak_ud.',
+      ...this.layout.levels.map(l => `Place ${l.id} "${l.name}" is level within oak.`),
+      'Relation deepLevelOf(place, place).',
+      ...places, ...ways,
+      'Passage oak_in "the way in" is tunnel between oak_ud and oak_ud_a.',
+      'Passage oak_stair2 "the stair" is stair between oak_ud_c and oak_ud_d.',
+      'Passage oak_stair3 "the stair" is stair between oak_ud_e and oak_ud_f.',
+      // Each band out of the company's way, in its level's workings beyond (a band fought is CI's walk's:
+      // test/features/world/the-tally-board).
+      ...this.bands.map(b => `Place ${b.id}_den "the workings beyond" is room within ${this.layout.levels[b.level]!.id}.\n`
+        + `Person ${b.id} "${b.name}" at ${b.id}_den { Role "${b.name}". Species rat. Numbers 2. Level 1. }`),
+      'Person oak_innkeeper "Finnan" at oak_taproom { Role "herb-wife". Ancestry human. Peaceable. Pronouns she. }',
+      'Person oak_priest "Samwise" at oak_shrine { Role "priestess". Ancestry human. Peaceable. Pronouns she. }',
+      'Person oak_merchant "Levan" at oak_green { Role "keeper of the store". Ancestry human. Peaceable. Pronouns he. }',
+      ...TownTally.lines(this.town(key)),
+      ...extra, 'Company party "You" of 1 at oak_taproom.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
+    ].join('\n');
+  }
+  static async start(key?: string, coin?: number, extra?: string[]): Promise<Tiny> {
+    return Tiny.start(this.kyr(key, coin, extra), { horizon: this.horizon, seed: 'tally',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
+  }
+  static n(t: Tiny, name: string, ...args: string[]): number {
+    return t.world.number(ModuleWriter.call(name, ...args));
+  }
+  static holds(t: Tiny, name: string, ...args: string[]): boolean {
+    return t.world.test(ModuleWriter.call(name, ...args));
+  }
+  static rank(t: Tiny): number { return this.n(t, 'rankIn', 'party', 't__oak_co'); }
+  static labels(t: Tiny): string[] { return t.journey.choices().map(c => c.label); }
+  static told(t: Tiny): string { return t.journey.taken.at(-1)?.told ?? ''; }
+}

@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 516 pins (485 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 808 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 521 pins (490 met, 0 missing, 31 unwritten; 59 experience pins in 6 families); 808 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -272,6 +272,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ has the shrine-keeper read the brothers' copies for the jar of day
   - ✓ reveals the keep, the Walk and the career only after asking or searching
   - ✓ turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
+  - ✓ gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below
+  - ✓ draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
+  - ✓ always has work: a job chalked, then the next, and the standing bounty once they are done
+  - ✓ lets the shrine-keeper speak for one she is warm to, for nothing
+  - ✓ makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
+  - ✓ is never empty: asked with nothing chalked, the keeper names the standing bounty
   - requirement OR-310 P1: The starting situations too alike and too dull: across runs similar errands and fetches, hours of…
   - requirement OR-4041 P2: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried…
 - **Notes, journal and recap** · represented · 1 met · 5 wanted · 0 defects

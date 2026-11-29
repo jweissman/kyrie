@@ -66,3 +66,32 @@ Feature: Jobs, debts and payoffs
     Status: open (24 Nov)
     How: relates US-04 (handed-out aims kill or loot), FH-03 (origin errands lose momentum)
     When: M22-beta, World
+
+  Scenario: draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: draws three different kinds of job on the first level, then deeper, and varies them over twenty towns
+
+  Scenario: always has work: a job chalked, then the next, and the standing bounty once they are done
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: always has work: a job chalked, then the next, and the standing bounty once they are done
+
+  Scenario: is never empty: asked with nothing chalked, the keeper names the standing bounty
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: is never empty: asked with nothing chalked, the keeper names the standing bounty
+
+  Scenario: gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below
+    Spec: test/features/world/the-tally-board.pin.test.ts
+    In: World › The tally-board
+    Test: gives a warrior three jobs in a row down in the deep, a place in the Company and a rank, and the deep below
+
+  @OR-4041 @P2 @requirement
+  Scenario: The tally-board's jobs varied by the town's cares
+    Wanted: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried down for
+      the Company, a rival party's claim, an escort of a tally-hand), and their words varied by what the town lives by
+      and what its deep is (barrow, workings, waterworks), not only by the deep's rooms and bands | the anchors builder,
+      29 Nov (doc/design/direction-2026-11-29-anchors.md)
+    Status: open (29 Nov)
+    When: M22-beta, World
