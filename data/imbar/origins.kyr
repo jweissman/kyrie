@@ -103,6 +103,11 @@ Module canon "Imbar and the planes" {
   // fragment at a time (the bestiary's, in play).
   Relation loathes(ancestrykind, ancestrykind). Relation disregards(ancestrykind, ancestrykind).
   Initially Assert loathes(ancestry_fishfolk, ancestry_catfolk). Initially Assert disregards(ancestry_catfolk, ancestry_fishfolk).
+  // What a meeting asks of them (the bestiary's, in play: OR-3401): whether one people hates another, passes another
+  // over as it would an animal, or came from another time.
+  Query hatedBy(a: ancestrykind, b: ancestrykind) means loathes(b, a).
+  Query passedOverBy(a: ancestrykind, b: ancestrykind) means disregards(b, a).
+  Query fromElsewhen(a: ancestrykind) means fellFrom(a, ?w).
   Initially Assert established(comings_catfolk).
 
   // The satyrs and the dryads, out of Arcadia with the elves.
