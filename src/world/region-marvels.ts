@@ -12,6 +12,8 @@ import type { Region, Site } from './region-writer';
 import world from '../../data/generation/scenes/orsino-world.json';
 import met from '../../data/generation/scenes/wonders.json';
 import snares from '../../data/generation/scenes/snares.json';
+import marvels from '../../data/generation/scenes/marvels.kyrt' with { type: 'text' };
+import { KyrTemplates } from './kyr-template';
 import { RegionKey } from './region-key';
 import { MathematicalTraces } from './mathematical-traces';
 import { RegionBooks } from './region-books';
@@ -34,8 +36,10 @@ interface Snare {
 // Orsino's wonders and traps in a generated country (data/generation/scenes/orsino-world.json): a wonder or two deep
 // in its wild country, and within some of the makers' works, past their inner ways, things that do what Orsino says
 // they do to whoever meets them, once; and on a work's inner way, a mechanism that goes off on whoever crosses it
-// unless they see it and deal with it first. Only those whose effect Kyr can run are drawn.
+// unless they see it and deal with it first. Only those whose effect Kyr can run are drawn. How each stands is the
+// author's Kyr, in data/generation/scenes/marvels.kyrt (OR-2560); this draws them and fills it.
 export class RegionMarvels {
+  static readonly template = KyrTemplates.parse(marvels);
   static readonly wonders: Wonder[] = Object.entries((world as unknown as { wonders: Record<string, Piece> }).wonders)
     .filter(([key, w]) => w.effect && (met.wonders as Record<string, Met>)[key])
     .map(([key, w]) => [key, { ...w, ...(met.wonders as Record<string, Met>)[key]! }]);
@@ -91,32 +95,34 @@ export class RegionMarvels {
     // How it looks is told with the place, until it is met: a wonder is the first thing anyone would see there. One
     // whose power the game cannot yet bring about (Orsino's arcane symbols, whose focus also gives spell slots) is
     // met, and does nothing, rather than fail when it is touched.
-    return [...power ? [`  Hazard ${id}_power ${q(this.upper(w.name))} means ${q(w.effect!)}.`] : [],
-      `  Thing ${id} ${q(w.name)} at ${room} is scenery {`, '    Marvel.',
-      `    State unwoken ${q(w.seen)}.`,
-      `    State woken ${q(w.after)}.`,
-      `    Change meet ${q(`${w.verb} ${w.name}`)} from unwoken to woken.`, '  }',
-      `  Observe ${id}_seen at ${room} when state(${id}, unwoken) ${q(w.seen)}.`, ...this.fragment(id, room, fragment),
+    const said = { id, room, name: q(w.name), seen: q(w.seen), after: q(w.after), meet: q(`${w.verb} ${w.name}`) };
+    return [...power ? this.kyr('power', { id, name: q(this.upper(w.name)), effect: q(w.effect!) }) : [],
+      ...this.kyr('wonder', said), ...this.fragment(id, room, fragment),
       ...near && near !== room && w.sign ? this.sign(id, { near, room }, w.sign) : [],
-      ...power ? [`  Relation ${id}_given().`,
-        `  Rule ${id}_answers when state(${id}, woken) and not ${id}_given() says ${q(w.taken)} {`,
-        `    Assert strikes(${id}_power, party). Assert ${id}_given(). }`] : []];
+      ...power ? this.kyr('answers', { id, taken: q(w.taken) }) : []];
+  }
+  // A group of the template, filled as values: its lines, or the lines given in its place (a mechanism's, with a line
+  // for each of its ways written inside it).
+  private static kyr(group: string, values: Record<string, string>,
+    lines = this.section(group)): string[] {
+    return KyrTemplates.declared(lines, values, `marvels ${group}`);
+  }
+  // A group's lines as written.
+  private static section(group: string): string[] {
+    return this.template.sections.filter(s => s.group === group).flatMap(s => s.lines);
   }
   // How a wonder is noticed from the place before it, until it is met: told there, and known from then as heard of,
   // its place on the company's map. Nothing had pointed at one, and no unguided walk of the first hour met any (the
   // boredom census, BO-01: none of 9 in a1).
   private static sign(id: string, at: { near: string; room: string }, sign: string): string[] {
-    const q = JSON.stringify;
-    return [`  Discovery ${id}_heard ${q(sign)}.`, `  Initially Assert leadsTo(${id}_heard, ${at.room}).`,
-      `  Observe ${id}_sign at ${at.near} when state(${id}, unwoken) ${q(sign)} teaches ${id}_heard.`];
+    return this.kyr('sign', { id, room: at.room, near: at.near, sign: JSON.stringify(sign) });
   }
   // Met, a wonder within a work or a deep site shows how its makers ended, once, and the company keeps it (the sites
   // commission, item 3): the fact the great work's inference waits on. A company that never meets it never knows.
   private static fragment(id: string, room: string, f?: Fragment): string[] {
     if (!f) { return []; }
     const said = (met as unknown as { fragment: string }).fragment.replace('{fate}', f.fate);
-    return [`  Observe ${id}_fragment at ${room} when state(${id}, woken) and not knows(party, ${f.fact})`
-      + ` ${JSON.stringify(said)} teaches ${f.fact}.`];
+    return this.kyr('fragment', { id, room, fact: f.fact, said: JSON.stringify(said) });
   }
   // A work's makers' fate, for a wonder within it to carry: only a people of makers the country's history has (the
   // kingdom's keeps and abbeys were not theirs).
@@ -147,20 +153,12 @@ export class RegionMarvels {
   static snare(at: { id: string; way: string; trap: Trap; under?: boolean }): string[] {
     const q = JSON.stringify, { way, trap: t } = at, site = { id: at.id }, id = `${at.id}_snare`;
     const how = (snares.mechanisms as Record<string, Snare>)[t.mechanism]!;
-    return [`  Hazard ${site.id}_trap ${q(`the ${t.mechanism}`)} means ${q(t.effect!)}.`,
-      `  Discovery ${id}_known ${q(how.seen)}.`,
-      `  Thing ${id} ${q(`the ${t.mechanism}`)} on ${way} {`,
-      // Called by what is seen of it until it is known for what it is (UNT-109: "the hidden switch", unfound).
-      `    Known as ${q(how.called)} when not knows(party, ${id}_known).`,
-      `    State primed dangerous ${q(how.sign)}.`,
-      `    State sprung ${q(`The ${t.mechanism} has gone off, and is spent.`)}.`,
-      `    State made_safe ${q(`The ${t.mechanism} is made safe. Whoever goes by now goes by unharmed.`)}.`,
-      `    State drawn ${q(`The ${t.mechanism} has been set off from a pole's length away, and is spent.`)}.`,
-      ...how.ways.map(w => `    Change ${w.id} ${q(w.label)} from primed to ${w.to} needing ${w.needing} after learning ${id}_known.`),
-      `    Hurts with ${site.id}_trap when primed then sprung.`, '  }',
-      `  Event ${id}_goes beside ${way} when state(${id}, sprung) ${q(`${at.under ? t.text.replace(/^Vines erupt/, 'Roots burst out') : t.text}.`)}.`,
-      `  Event ${id}_drawn beside ${way} when state(${id}, drawn) ${q(`The ${t.mechanism} goes off at the pole's end: ${RegionMarvels.counted(t.name)}, spent on nothing.`)}.`,
-      `  Observe ${id}_read beside ${way} of ${id} when tried(${id}, looking) and state(${id}, primed) ${q(how.seen)} teaches ${id}_known.`,
+    const values = { id, site: site.id, way, mechanism: t.mechanism, effect: q(t.effect!), seen: q(how.seen),
+      called: q(how.called), sign: q(how.sign), counted: RegionMarvels.counted(t.name),
+      goes: q(`${at.under ? t.text.replace(/^Vines erupt/, 'Roots burst out') : t.text}.`) };
+    const ways = how.ways.flatMap(w => KyrTemplates.fill(this.section('way'), { id, change: w.id, label: q(w.label),
+      to: w.to, needing: w.needing }));
+    return [...this.kyr('snare', values, [...this.section('snare'), ...ways, ...this.section('sprung')]),
       ...this.knowing(id, way, how), ...this.beyond(id, way, how)];
   }
   // Looked at closely by a company that can take none of the ways of dealing with it: what would (snares.json's
@@ -170,16 +168,16 @@ export class RegionMarvels {
     const needs = [...new Set(how.ways.map(w => w.needing))];
     const said = needs.map(n => s.needs[n] ?? n), list = said.length < 2 ? said.join('')
       : `${said.slice(0, -1).join(', ')} or ${said.at(-1)}`;
-    return [`  Observe ${id}_beyond beside ${way} of ${id} when tried(${id}, looking) and state(${id}, primed) and `
-      + `${needs.map(n => `not meets(party, ${n})`).join(' and ')} ${JSON.stringify(s.beyond.replace('{needs}', list))}.`];
+    return this.kyr('beyond', { id, way, needs: needs.map(n => `not meets(party, ${n})`).join(' and '),
+      said: JSON.stringify(s.beyond.replace('{needs}', list)) });
   }
   // Whoever has a skill that both reads and deals with a mechanism knows it on sight (snares.json's reads).
   private static knowing(id: string, way: string, how: Snare): string[] {
     const reads = new Set((snares as { reads: string[] }).reads);
     const skills = [...new Set(how.ways.map(w => w.needing).filter(n => reads.has(n)))];
     if (!skills.length) { return []; }
-    return [`  Observe ${id}_knew beside ${way} of ${id} when state(${id}, primed) and not knows(party, ${id}_known) and (`
-      + `${skills.map(k => `capable(party, ${k})`).join(' or ')}) ${JSON.stringify(how.seen)} teaches ${id}_known.`];
+    return this.kyr('knew', { id, way, skills: skills.map(k => `capable(party, ${k})`).join(' or '),
+      seen: JSON.stringify(how.seen) });
   }
   // The harm an effect does on an average roll (see Harm).
   static harm(effect: string): number { return Harm.average(effect); }

@@ -15,7 +15,6 @@
   "src/world/region-borders.ts": 4,
   "src/world/region-fellows.ts": 4,
   "src/world/region-gates.ts": 1,
-  "src/world/region-marvels.ts": 10,
   "src/world/region-recruits.ts": 9,
   "src/world/region-renewal.ts": 8,
   "src/world/region-roads.ts": 4,
@@ -34,5 +33,5 @@
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 59
+ "templates": 60
 }
