@@ -24,8 +24,8 @@ import './zx-cards';
 // the same app, the same engine and the same state, drawn by five templates in one frame (ZxScreen) when the engine's
 // settings make the Spectrum the application's theme (OpeningPages.theme), which the frame applies to every page, the
 // title too. What the Spectrum cannot draw simply is drawn by the painted page as it is, and each such place is a
-// separation finding (draws): an authored campaign's company and the campaigns for testing (OR-2415), the world map
-// raised over the land (OR-2416), and the end of a life (OR-2417).
+// separation finding (draws): an authored campaign's company and the campaigns for testing (OR-2414), and the world
+// map raised over the land. The end of a life is the engine's page (EndingPage, OR-2416), drawn as a page.
 export class Spectrum {
   // Whether the frame dresses the page in the Spectrum: the engine's settings make it the application's theme, and
   // the Spectrum draws this page.
@@ -39,7 +39,7 @@ export class Spectrum {
     if (s.phase !== 'play' || !s.frame) { return true; }
     if (Stage.prologue(app)) { return true; }
     const mode = Stage.mode(app);
-    return mode !== 'fallen' && !(mode === 'explore' && Stage.overworld(app)) && !Stage.mapped(app);
+    return !(mode === 'explore' && Stage.overworld(app)) && !Stage.mapped(app);
   }
   static View({ app }: { app: ReaderApp }) {
     // The studio's mark drawn by the page before the script is the painted title's to put away; here, at once.
@@ -62,7 +62,7 @@ export class Spectrum {
     const registered = ZxTemplates.for(app);
     if (registered) { return registered.id; }
     const mode = Stage.mode(app), talk = s.frame.question?.talk;
-    return mode === 'combat' ? 'fight' : mode === 'book' ? 'book' : mode === 'talk' && talk ? talk.trading ? 'trade' : 'talk'
+    return mode === 'fallen' ? 'page' : mode === 'combat' ? 'fight' : mode === 'book' ? 'book' : mode === 'talk' && talk ? talk.trading ? 'trade' : 'talk'
       : 'scene';
   }
   private static Page({ app }: { app: ReaderApp }) {
@@ -82,6 +82,7 @@ export class Spectrum {
     const registered = ZxTemplates.for(app);
     if (registered) { return <registered.View app={app} />; }
     switch (Stage.mode(app)) {
+      case 'fallen': return <ZxScreen.View parts={ZxPages.ending(app)} />;
       case 'combat': return <ZxSides.Fight app={app} />;
       case 'book': return <ZxSides.Book app={app} />;
       case 'talk': return <ZxScreen.View parts={!app.state.frame.question?.talk ? ZxPlay.scene(app)

@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 752 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 751 live rows, 298 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1047,7 +1047,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 63 met · 8 wanted · 3 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 64 met · 8 wanted · 2 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1362,8 +1362,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 19 (9 P0/P1) over 13 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene), OR-2416 (The Spectrum: the player descaled, a rendering option)
+- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 18 (9 P0/P1) over 12 capabilities
+  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene)
 - **OR-743** :  · blocks 10 (2 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CO-19 (Narration), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** :  · blocks 7 (5 P0/P1) over 7 capabilities

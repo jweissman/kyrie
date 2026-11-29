@@ -1,3 +1,4 @@
+import { EndingPage } from '../../../src/presentation/ending-page';
 import { useState } from 'react';
 import { PlaceMark } from './place-mark';
 import type { ReaderApp } from '../reader-app';
@@ -50,16 +51,19 @@ export class BookStage {
   // character", its text grey on a blurred picture, and it did not use the menu): who they were (the name made at
   // creation, their people and calling, how far they had come), how it ended in plain bright words, what they did
   // there, who fell with them, and the two things that can be done, as the menu's own rows.
+  // The engine's page of it (EndingPage, OR-2416), as the Spectrum draws it too.
+  // What a row of the end does, by its id (OR-2410: a page's row before play carries no act of its own yet).
+  static ended(app: ReaderApp, id: string): () => void {
+    return id === EndingPage.again ? app.opening.again : app.opening.title;
+  }
   static Ending({ app }: { app: ReaderApp }) {
-    const frame = app.state.frame!, ending = frame.ending ?? { title: 'No one is left standing', lines: [] };
-    const screen = frame.screen, you = screen.party[0], others = screen.party.slice(1);
-    const did = [...screen.done ?? [], ...(screen.deeds ?? []).map(d => d.text)];
+    const frame = app.state.frame!, ending = EndingPage.of(frame), did = ending.did;
     return (
       <div className="ending-page" id="page">
         <header className="ending-head">
           <p className="eyebrow">{Typography.curl(ending.title)}</p>
-          <h1 className="who">{Typography.curl(you?.name ?? 'You')}</h1>
-          {you && <p className="what">{Typography.curl(`${you.line}, level ${you.level}`)}</p>}
+          <h1 className="who">{Typography.curl(ending.who)}</h1>
+          {ending.what && <p className="what">{Typography.curl(ending.what)}</p>}
           <Stage.When frame={frame} />
         </header>
         <div className="ending-col">
@@ -70,14 +74,10 @@ export class BookStage {
             <h2>What you did</h2>
             <ul>{did.map(d => <li key={d}>{Typography.curl(d)}</li>)}</ul>
           </section>}
-          {others.length > 0 && <p className="ending-fellows">
-            {Typography.curl(`With you: ${others.map(o => `${o.name}, ${o.line}`).join('; ')}.`)}</p>}
+          {ending.fellows && <p className="ending-fellows">{Typography.curl(ending.fellows)}</p>}
           <ol {...PageFrame.slot('menu')} className="led ending-menu" aria-label="What can be done now">
-            {frame.ending?.memorial && <li><ChoiceRow.Button className="led-act" data={{ action: 'again' }}
-              onClick={app.opening.again} plain="neutral"
-              label="Begin again in this country, from its first day" /></li>}
-            <li><ChoiceRow.Button className="led-act" data={{ action: 'new' }} onClick={app.opening.title}
-              plain="neutral" label="Back to the title" /></li>
+            {ending.rows.map(r => <li key={r.id}><ChoiceRow.Button className="led-act" data={{ action: r.id }}
+              onClick={BookStage.ended(app, r.id)} plain="neutral" label={r.label} /></li>)}
           </ol>
         </div>
       </div>

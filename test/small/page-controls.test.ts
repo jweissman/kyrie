@@ -81,7 +81,8 @@ const rows: Record<string, string[]> = {
   'web/reader/sheet.tsx': ['export', 'options', 'follow', 'aim-map'],
   'web/reader/stage/at-hand.tsx': ['pick'],
   'web/reader/stage/attention.tsx': ['pick', 'lens-page'],
-  'web/reader/stage/book-stage.tsx': ['again', 'new'],
+  // The end of a life: the engine's page, every row by its own id (EndingPage, OR-2416).
+  'web/reader/stage/book-stage.tsx': ['action'],
   'web/reader/stage/fight-moves.tsx': ['attack', 'words', 'panel', 'whom', 'move', 'more-moves', 'action'],
   'web/reader/stage/glance.tsx': ['choice', 'aim-map', 'choice', 'choice'],
   'web/reader/stage/lens-focused.tsx': ['defocus', 'lens-page', 'focus'],

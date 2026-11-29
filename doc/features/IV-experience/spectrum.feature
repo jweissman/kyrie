@@ -183,6 +183,11 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: closed (29 Nov, arch-1129): ZxPlay.head says Depth.said(place.depth), its own derivation deleted; held by
       test/small/client-decisions (kind depth: no web/ file says how deep in its own words, 1 to 0)
 
+  Scenario: is drawn by the Spectrum as a page of its own, its rows the engine's
+    Spec: test/small/ending-page.test.ts
+    In: the end of a life
+    Test: is drawn by the Spectrum as a page of its own, its rows the engine's
+
   @OR-2414 @P3 @requirement
   Scenario: The Spectrum leaves an authored campaign's company page and the campaigns for testing…
     Wanted: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=, ?dev)

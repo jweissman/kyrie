@@ -9,6 +9,8 @@ import { BeginMenu } from '../begin-menu';
 import { ReaderOptions } from '../reader-options';
 import { Shell } from '../shell';
 import { Build } from '../build';
+import { EndingPage } from '../../../src/presentation/ending-page';
+import { BookStage } from '../stage/book-stage';
 import { ZxConsole } from './zx-console';
 import type { ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
@@ -71,6 +73,17 @@ export class ZxPages {
   private static load(app: ReaderApp, e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (file) { void file.text().then(text => app.opening.resume(text)); }
+  }
+  // The end of a life (OR-2416): the engine's page of it (EndingPage), how it ended, who they were, what they did and
+  // who fell with them, and its two rows, done by their ids as the painted page does them (BookStage.ended).
+  static ending(app: ReaderApp): ZxParts {
+    const e = EndingPage.of(app.state.frame!);
+    const rows: ZxRow[] = e.rows.map(r => ({ id: r.id, label: r.label, go: BookStage.ended(app, r.id) }));
+    return { kind: 'page', id: 'ending', head: [ZxPages.plain(e.title.toUpperCase())], title: ZxPages.plain(e.who),
+      lines: [...e.what ? [{ text: ZxPages.plain(e.what), kind: 'line' }] : [],
+        ...e.lines.map(t => ({ text: ZxPages.plain(t), kind: 'told' })),
+        ...e.did.length ? [{ text: ZxPages.plain(`What you did: ${e.did.join(' ')}`) }] : [],
+        ...e.fellows ? [{ text: ZxPages.plain(e.fellows) }] : []], rows, lit: 0 };
   }
   // The wait while a country is drawn and its people placed: what is being done, and how far, in blocks; the way in's
   // painting once it is up.
