@@ -1,0 +1,32 @@
+// A room, a key and a door: Kyr's hello-world, read and run by the reference interpreter alone (bin/kyr check, run).
+Module door "A room, a key and a door" {
+  Place cell "the cell" is room at 0, 0 indoors.
+  Place yard "the yard" is room at 1, 0 outdoors.
+  Company party "You" of 1 at cell.
+  Kind thing.
+  Entity key: thing "an iron key".
+  Entity door: thing "the door".
+  Relation holding(group, thing). Relation locked(thing). Relation shut(thing). Relation free(group).
+  Initially Assert at(key, cell). Initially Assert locked(door). Initially Assert shut(door).
+  Action take(actor: group) "Pick up the key" {
+    Requires at(actor, cell) and at(key, cell).
+    On success { Retract at(key, cell). Assert holding(actor, key). }
+    Result "The key is cold, and heavier than it looks.".
+  }
+  Action unlock(actor: group) "Unlock the door" {
+    Requires at(actor, cell) and holding(actor, key) and locked(door).
+    On success { Retract locked(door). }
+    Result "The lock turns over with a clank.".
+  }
+  Action open(actor: group) "Open the door" {
+    Requires at(actor, cell) and shut(door) and not locked(door).
+    On success { Retract shut(door). }
+    Result "The door swings out onto daylight.".
+  }
+  Action leave(actor: group) "Go out into the yard" {
+    Requires at(actor, cell) and not shut(door).
+    On success { Assert at(actor, yard). }
+  }
+  Rule outside when at(party, yard) once says "You are out, under the open sky." { Assert free(party). }
+  Goal free(party).
+}

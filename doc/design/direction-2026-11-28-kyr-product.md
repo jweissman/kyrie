@@ -77,3 +77,24 @@ A tiny language product that stands without Kyrie:
 OR-2221 holds this direction, in the lead's block. Its first slice is the language's house: the kyr-lang package
 (src/lang has no outward imports; 276 files import deep into it) and the grammars base first (OR-2156). The reference
 interpreter, the door and the manual follow.
+
+## Re-scored, 29 November: the reference interpreter
+
+Kyr 0.1's first two items stand (OR-2221). The reference interpreter (src/lang/kyr-interpreter.ts, kyr-rest.ts and
+kyr-bound.ts) knows nothing of Kyrie. Given a module, a World and an act, it gives the next World and a trace of why:
+what each act changed, and each rule that fired after it, with its binding, its words, its changes and each test of
+its condition as it held. Its hello-world is a room, a key and a door (src/lang/examples/door.kyr). `bin/kyr check`
+reads it and says what is wrong at its line; `bin/kyr run` lists the legal acts, takes those given, and shows what
+changed and why. Its semantics are written down (doc/authoring/semantics.md), each example a file that
+test/small/kyr-reference runs. Kyrie's runtime is held to it act by act over both examples, the module's own facts and
+measures alike after every act.
+
+These scores count the lane's earlier branches as landed, as the scores above do. Only the scores this slice moves are
+shown.
+
+| Criterion | Was | Now | Why |
+|---|---|---|---|
+| **Ecosystem** | 2.5 | 3 | Kyr stands without Kyrie: a module checked and run by its own command line, on its own interpreter, from a one-file hello-world whose run is tested. Still no editor support, no formatter of its own, and no user outside Kyrie. |
+| Correctness and specification | pass | pass | The semantics of an act, a rule and a query are written down and tested, and the runtime is differential-tested against the reference. It is exemplary once the oracle covers the fragment corpus (OR-2561), not two examples. |
+| Code quality and architecture | pass | pass | The dynamics now have a reference of the language's own, in three small files, apart from any host. The runtime's own dynamics are still not Kyr's, and they move toward the reference as the oracle widens. |
+| Documentation | pass | pass | The semantics page, and the door to begin from. Still no generated reference or tutorial. |

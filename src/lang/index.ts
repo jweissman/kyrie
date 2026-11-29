@@ -64,3 +64,7 @@ export { Lesson } from './lesson';
 export { DeclaredReads } from './declared-reads';
 export * from './line-reads';
 export * from './asked-entities';
+export * from './kyr-bound';
+export * from './kyr-command';
+export * from './kyr-interpreter';
+export * from './kyr-rest';

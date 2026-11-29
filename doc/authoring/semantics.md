@@ -1,0 +1,64 @@
+# What a Kyr module does: the reference semantics
+
+Kyr's reference interpreter (src/lang/kyr-interpreter.ts, `KyrInterpreter`; OR-2221) says what a module does on the
+language alone, without Kyrie. A host's runtime (Kyrie's, today) may do more: time, dice, fighters, what a character
+perceives. Where the reference speaks, the host agrees with it, and test/small/kyr-reference holds it so, act by act,
+over the examples below. Every example on this page is a file in src/lang/examples and is run by that spec.
+
+```
+bin/kyr check src/lang/examples/door.kyr
+bin/kyr run src/lang/examples/door.kyr "Pick up the key" "unlock(party)"
+```
+
+`check` reads and checks a module: `ok`, or what is wrong at its line and column. `run` begins it, takes each act
+given (by its id, `unlock(party)`, or by its words, `Unlock the door`), shows what each changed and why, and then lists
+the acts offered, or says the goal is reached.
+
+## A world
+
+A world is a set of facts (`at(key, cell)`, `locked(door)`) and measures (`light(hall) = 2`). A module begins in the
+world its `Initially` changes make, and a `Place` and a `Company` write where things are (`at`). Then its rules are
+fired to rest (below). The only relation the reference knows of itself is `at(entity, place)`, which places and
+companies are written with; the only kinds it knows are theirs, `place` and `group`. Everything else a module
+declares.
+
+## An act
+
+An `Action` is offered once for each binding of its parameters to the module's entities of their types (a parameter
+of type `entity` takes any of them) for which its `Requires` holds, and whose changes the world admits: none takes a
+count below nothing. Taken, its `On success` changes are made, bound, as one moment: each `If` is read as the act
+begins, before any of its changes is made. The compiler refuses an `If` that reads what a change above it writes, said
+at the act's line, and that is the same rule. Its `Result` is what it says.
+
+In lamps.kyr, `Light the lamps` writes `If lit(tin), Increase light(hall) by 5.` above `Assert lit(tin).`. The tin lamp
+is not lit as the act begins, so the hall gets no five.
+
+An act resolved by a check (`Resolve check(…)`) is a host's: the reference never offers it, and `check` says so.
+
+## A rule
+
+After an act, the rules are fired to rest. Pass after pass, the rules are read in the order they are written. Each
+fires once for each binding of its `?variables` for which its `when` holds, in the world the firings before it left.
+A firing that changes nothing is no firing, and says nothing. The rules are at rest after a pass in which none
+fires. A module whose rules never come to rest (one rule undoes what another does) is refused, naming the rules still
+firing.
+
+In lamps.kyr, `glow` fires twice after the act, once for `?l` the brass lamp and once for the tin, and each says its
+own words. A rule written `once` keeps its own latch (`outside_once()` in door.kyr), and the trace shows it.
+
+Each firing is told with why: each test of its `when` as it held, bound (`at(party, yard) and not outside_once()`).
+
+Kyrie's runtime reads its rules a pass a watch, as time passes, where the reference reads them to rest. For a rule
+that latches what it does, which is how the corpus is written, the two agree.
+
+## A query and the goal
+
+A `Query` is a condition named, asked with its arguments (`bright(hall)`, `light(p) >= 2`). The `Goal` is a condition.
+It is reached when it holds, and `run` stops there.
+
+## Not yet
+
+- A rule's place and its anchors (`at`, `near`, `within`), what is heard and perceived, and observations are a host's.
+- A refusal from a change names no line (OR-1843).
+- `Kind thing.` is the door's own. A host that has its own `thing` (Kyrie's kernel) installs the door without that
+  line.
