@@ -449,11 +449,12 @@
   // the lines below are its names and meanings, held equal by test/features/pleasure/the-reading.pin). The first is
   // drawn of I to VII, for what has been; the second of VIII to XIV, for what is; the last of XV to XXI, for what is
   // coming, upright or turned. The last is the day's omen at her table: upright, her hand is a point easier to beat
-  // until dawn; turned, a point harder. Once a day, a penny.
+  // until dawn; turned, a point harder. Once a day, a penny, to one who has sat a hand out at her table (the first
+  // visit offers the hand alone, one row among the house's few).
   Relation {t}_reading(group). Relation {t}_read(group). Measure {t}_past(group). Measure {t}_now(group). Measure {t}_come(group).
   Measure {t}_omen(group). Measure {t}_ill(group).
   Action {t}_cards_read(actor: group, site: place) "Ask Morwen Ashlock to read the old cards for you, a penny" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and not {t}_read(actor) and quantity(actor, gold) >= 1.
+    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and not {t}_read(actor) and ({t}_cards_won(actor) or {t}_cards_lost(actor) or {t}_cards_laid(actor)) and quantity(actor, gold) >= 1.
     Time 1.
     On success { Decrease quantity(actor, gold) by 1. Assert {t}_reading(actor). Assert {t}_read(actor). Set {t}_past(actor) to 0. Set {t}_now(actor) to 0. Set {t}_come(actor) to 0. }
     Result "She puts the patience aside and takes another pack out of her apron, older, the cards gone brown. 'Not my cards,' she says. 'The old ones. They don't cheat.' She lays three in a row, face down, and turns them over one at a time.".

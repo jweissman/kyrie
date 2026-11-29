@@ -16,7 +16,8 @@ describe('Pleasure › Fog in the first town', () => {
     const r = new Runner(journey.session), c = journey.session.campaign;
     let s = await RunnerFind.act(r, r.said(), /^To Finnan's house/);
     expect(rows(s).some(l => /^Sit down across from Morwen Ashlock/.test(l))).toBe(true);
-    expect(rows(s).some(l => /^Ask Morwen Ashlock to read the old cards/.test(l))).toBe(true);
+    // The reading is offered once a hand has been sat out: the first visit offers the hand alone.
+    expect(rows(s).some(l => /^Ask Morwen Ashlock to read the old cards/.test(l))).toBe(false);
     s = await RunnerFind.act(r, s, /^Sit down across from Morwen Ashlock/);
     expect(ScreenModel.build(c).engaged?.table).toEqual({ mine: 0, hers: 0, theirs: 'magician', carried: [] });
     expect(rows(s).filter(l => /^(Play the trick|Watch her hands|Cheat back|Lay your cards)/.test(l))).toHaveLength(4);

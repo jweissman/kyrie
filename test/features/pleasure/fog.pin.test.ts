@@ -92,16 +92,18 @@ describe('Pleasure › Fog at the window table', () => {
     expect(said(t)).toContain('It goes off cliffs');
     expect(row(t, /^Play Morwen Ashlock for her Fool/)).toBeUndefined();
   });
-  it('reads the old cards for a penny, once a day: three said, the last the day\'s omen at her table', async () => {
+  it('reads the old cards for a penny, once a day, to one who has sat a hand: three said, the last the omen', async () => {
     const t = await WindowTable.sit([], { seed: 'r1' });
+    expect(row(t, /^Ask Morwen Ashlock to read/)).toBeUndefined();
+    await hand(t, 'fail');
     await t.play('Ask Morwen Ashlock to read the old cards for you, a penny');
     const lines = said(t);
     expect(lines).toMatch(/The first card, for what has been: [^.]+\./);
     expect(lines).toMatch(/The second, for what is: [^.]+\./);
     expect(lines).toMatch(/The last, for what is coming: [^,]+, (upright|turned about)\./);
     await t.play('Wait a while');
-    const upright = /upright/.test(lines), hand = t.world.number({ kind: 'call', name: 'toBeat', args: ['inn_hand'] });
-    expect(hand).toBe(upright ? 15 : 17);
+    const upright = /upright/.test(lines), odds = t.world.number({ kind: 'call', name: 'toBeat', args: ['inn_hand'] });
+    expect(odds).toBe(upright ? 15 : 17);
     expect(row(t, /^Ask Morwen Ashlock to read/)).toBeUndefined();
   });
 });
