@@ -79,6 +79,33 @@ class Sheets {
       return [...flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ selector: m[1]!.trim(), body: m[2]!, file }));
     });
   }
+  // The pages before play and the stabs (the owner's play, 29 November: "Still seeing weird highlighting/backlights on
+  // title and creation pages -- just the embers on darkness I think is fine"; OR-2516): by their rules' selectors.
+  static readonly dark =
+    /title|creation|composed|curtain|\.ident|observatory|obs-|sky-|stages-rail|figure-card|begin-|set-out/;
+  // What is let be: the Atlas's own marks, whose tones are the mark and no light (GRAMMAR.md); and the book's paper, a
+  // surface with its own grain and shading (folio.css), held to the page and lying behind nothing.
+  static readonly kept = /indicator|prism|row-mark|folio-sheet/;
+  // A light behind them: a gradient with a stop brighter than the near-black (a mean above 16 of 255) or a token's,
+  // or a glow (an outer shadow with a blur, in such a colour). A dark scrim, a hairline ring or a shadow below is none.
+  static backlit(body: string): string[] {
+    const bright = (c: string) => {
+      const m = /rgba?\(([^)]+)\)/.exec(c), h = /#([0-9a-f]{3,6})\b/i.exec(c);
+      const parts = m ? m[1]!.split(',').map(Number) : h ? Sheets.hex(h[1]!) : undefined;
+      if (!parts) { return /var\(--|white/.test(c); }
+      return parts.slice(0, 3).reduce((x, y) => x + y, 0) / 3 > 16 && (parts[3] ?? 1) > 0;
+    };
+    const colour = /(rgba?\([^)]+\)|#[0-9a-f]{3,6}\b|var\(--[\w-]+\))/gi;
+    const colours = (v: string) => [...v.matchAll(colour)].map(c => c[0]);
+    const out: string[] = [];
+    for (const m of body.matchAll(/(?:^|;)\s*(background(?:-image)?|box-shadow|text-shadow)\s*:([^;]+)/g)) {
+      const [, prop, value] = m as unknown as [string, string, string];
+      if (/^background/.test(prop) && /gradient\(/.test(value) && colours(value).some(bright)) { out.push(`${prop}: gradient`); }
+      if (/shadow/.test(prop) && value.split(/,(?![^(]*\))/).some(x => !/\binset\b/.test(x)
+        && /^\s*-?[\d.]+(px)?\s+-?[\d.]+(px)?\s+[1-9]/.test(x) && colours(x).some(bright))) { out.push(`${prop}: glow`); }
+    }
+    return out;
+  }
   static pale(colour: string): boolean {
     const m = /rgba?\(([^)]+)\)/.exec(colour), h = /#([0-9a-f]{3,6})\b/i.exec(colour);
     const rgb = m ? m[1]!.split(',').slice(0, 3).map(Number) : h ? Sheets.hex(h[1]!) : undefined;
@@ -117,6 +144,23 @@ describe('no light moves', () => {
     expect(Sheets.lit('box-shadow: 0 0 8px 1px rgba(236, 234, 230, .6)')).toHaveLength(1);
     expect(Sheets.lit('box-shadow: 0 12px 32px rgba(0, 0, 0, .5), inset 0 0 0 5px rgba(236, 230, 217, .2)')).toEqual([]);
     expect(Sheets.lit('background: linear-gradient(180deg, rgba(24, 25, 30, .96), rgba(13, 14, 18, .97))')).toEqual([]);
+  });
+});
+
+describe('no light behind the title, the stabs and creation', () => {
+  it('lights nothing behind them: only the embers on darkness', () => {
+    const lit = Sheets.rules().filter(r => Sheets.dark.test(r.selector) && !Sheets.embers.test(r.selector)
+      && !Sheets.kept.test(r.selector)).flatMap(r => Sheets.backlit(r.body).map(l => `${r.file} ${r.selector}: ${l}`));
+    expect(lit).toEqual([]);
+  });
+  it('reads a backlight where one is painted, and lets a dark scrim be', () => {
+    expect(Sheets.backlit('background: radial-gradient(ellipse at 50% 115%, rgba(236, 230, 217, .05), transparent 70%)'))
+      .toHaveLength(1);
+    expect(Sheets.backlit('background: radial-gradient(ellipse, #1b2134 0, #07080c 100%)')).toHaveLength(1);
+    expect(Sheets.backlit('background: radial-gradient(closest-side, rgba(7, 8, 12, .55), transparent)')).toEqual([]);
+    expect(Sheets.backlit('box-shadow: 0 0 26px -6px rgba(236, 234, 230, .42)')).toHaveLength(1);
+    expect(Sheets.backlit('box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .14), 0 12px 32px rgba(0, 0, 0, .5)'))
+      .toEqual([]);
   });
 });
 
