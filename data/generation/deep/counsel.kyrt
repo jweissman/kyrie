@@ -1,0 +1,8 @@
+# counsel: what the priest of a wooded town tells of each level below the first of the old place beneath it.
+// A Kyr template (see src/world/kyr-template.ts), written for each such level whose dwellers or ways want something
+// of whoever goes down (see src/world/deep/woods-counsel.ts, which reads what each wants). {id} is the topic, {priest}
+// who tells it, {above} the level above's name and {level} its id, {wants} what is said of what to take.
+--- counsel
+  Topic {id} with {priest} "Ask {{priest}} what lies past {above}" when been(party, ?p) and deepLevelOf(?p, {level}) once {
+    Says "'Past {above} it is worse,' says {{priest}}. '{wants}'".
+  }

@@ -1,0 +1,30 @@
+# history: what those who came after a deep site's makers left in its rooms: a scene, a writing, a barrier, a find.
+// A Kyr template (see src/world/kyr-template.ts), written for each alteration of a site's purpose whose room the site
+// has (see src/world/deep/deep-history.ts, which chooses the room and fills the words). {id} is the alteration's own
+// id and {room} its room; the rest are its words and kinds.
+--- scene
+  Observe {id} at {room} when true "{scene}".
+--- document
+  // Read, it says what they wrote, once, and the company knows of the kingdom that came after the makers. What it says
+  // is said whenever it is read, though the history it tells was known before (from a song); only what it teaches is
+  // not taught again.
+  Thing {id} "{name}" at {room} {
+    State unread "{shut}".
+    State read "{read}".
+    Change read "{label}" from unread to read.
+  }
+  Observe {id}_says at {room} of {id} as reading when state({id}, read) "{text}" teaches history_successors.
+--- barrier
+  Thing {id} "{name}" on {way} {
+    State standing blocking "{text}".
+    State down "{down}".
+    Change drag "{label}" from standing to down needing brawn or crowbar.
+  }
+--- find
+  Item {id}_find "{name}" is {kind} at {room}.
+--- hidden
+  // Something hidden, found by searching where it was hidden, and told there while it is still there: taken, the room
+  // no longer says the beads lie among the bones.
+  Discovery {id} "{found}".
+  Item {id}_find "{name}" is {kind} at {room} hidden until {id}.
+  Observe {id}_seen at {room} when searched(party, {room}) and at({id}_find, {room}) "{found}" teaches {id}.

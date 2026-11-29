@@ -1,0 +1,87 @@
+# mechanisms: a deep site's workings: what fire takes, a winch, a sealed way and its words, a drowned level, a vent.
+// A Kyr template (see src/world/kyr-template.ts), written for the mechanisms a site's purpose gives its rooms and
+// ways (see src/world/deep/deep-mechanisms.ts, which finds the room or way each serves). Each section's ids are made
+// from the room's, the way's or the level's ({id}); the rest are the purpose's words and the way's own.
+--- kindling
+  // What fire takes: answered by the try (tried(…, burning)), whatever put it to the flame, never by what did. Its
+  // light may show what the keeper cannot bear ({teaches}), where the site has a bane to teach.
+  Thing {id} "{thing}" at {room} {
+    State whole "{whole}".
+    State burnt "{burnt}".
+    Tries burning.
+  }
+  Event {id}_catches at {room} when tried({id}, burning) and state({id}, whole) "{catches}"{!teaches} then { Assert state({id}, burnt). Retract unlit({room}). }
+--- winch
+  Thing {gear} "{thing}" at {a} {
+    State seized "{seized}".
+    State turning "{turning}".
+    Change free "{free}" from seized to turning needing brawn or crowbar.
+  }
+  Passage {id} "{name}" is {kind} between {a} and {b} taking {minutes} minutes opening when state({gear}, turning) "{shut}".
+  Passage {id}_chain "{climb}" is climb between {a} and {b} taking 10 minutes needing climbing or rope.
+  // Set working, the gear secures the foot of its way: a staging point gone down to from above in one act
+  // (Descents), while it turns.
+  Initially Assert securedBy({gear}, {b}). Initially Assert secureWhen({gear}, turning).
+--- seal
+  Passage {id} "{name}" is {kind} between {a} and {b} taking {minutes} minutes.
+  Thing {wall} "{thing}" on {id} {
+    State standing blocking "{standing}".
+    State broken "{broken}".
+    // Broken by main force, unless the purpose says how else it opens (a door that opens to a note, for lore).
+    Change break "{breaks}" from standing to broken needing {!needs}.
+    // Built back up from above, as whoever promised it would: never from below, walling the builder in.
+    Change rebuild "{rebuild}" from broken to standing needing {!builds} at {a}.
+  }
+  Thing {cut} "{words}" at {a} {
+    State unread "{unread}".
+    State read "{read}".
+    Change read "{label}" from unread to read needing lore.
+  }
+--- sealtold
+  Observe {cut}_told at {a} when state({cut}, read) and not knows(party, {taught}) "{told}" teaches {taught}.
+--- drowned
+  // A drowned level: every way on it but the one into it is under water until the water is down; it goes down only
+  // while the water above is turned onto the wheel and the wheel's chain draws it, a watch at a time.
+  Initially Set deepWater({level}) to 12.
+  Relation {level}_dry().
+--- drownedway
+  Passage {id} "{name}" is {kind} between {a} and {b} taking {minutes} minutes opening when deepWater({level}) == 0 "{flooded}".
+--- drownedarrival
+  Observe {level}_deep at {arrival} when deepWater({level}) > 6 "{deep}".
+  Observe {level}_going at {arrival} when deepWater({level}) > 0 and deepWater({level}) <= 6 "{going}".
+--- outflow
+  // Where the springs run out of the site while they are not turned down the race, and do not once they are.
+  Observe {gate}_flowing_{at} at {at} when not state({gate}, open) "{flowing}".
+  Observe {gate}_diverted_{at} at {at} when state({gate}, open) "{diverted}".
+--- pumping
+  Thing {gate} "{gatething}" at {spring} {
+    State shut "{gateshut}".
+    State open "{gateopen}".
+    Change open "{open}" from shut to open.
+    Change shut "{shut}" from open to shut.
+  }
+  Thing {chain} "{chainthing}" at {pump} {
+    State slack "{slack}".
+    State engaged "{engaged}".
+    Change engage "{engage}" from slack to engaged.
+  }
+  // A watch's worth at a time, however much is done in the watch.
+  Rule {level}_pumping when state({gate}, open) and state({chain}, engaged) and deepWater({level}) > 0 and deepPumped({pump}) < watch(clock) { Decrease deepWater({level}) by 1. Set deepPumped({pump}) to watch(clock). }
+  // Heard at the wheel's pit, not on the fell an hour away.
+  Rule {level}_drained at {pump} when deepWater({level}) == 0 and not {level}_dry() says "{drained}" { Assert {level}_dry(). }
+  Observe {pump}_running at {pump} when state({gate}, open) and state({chain}, engaged) and deepWater({level}) > 0 "{running}".
+  // Drained, it goes on saying so to whoever comes by, not only to whoever was there when it emptied.
+  Observe {pump}_emptied at {pump} when deepWater({level}) == 0 "{drained}".
+  Observe {pump}_idle at {pump} when state({gate}, open) and state({chain}, slack) "{idle}".
+  Observe {pump}_dry at {pump} when state({gate}, shut) "{dry}".
+  Observe {pump}_heard at {spring} when state({gate}, open) "{heard}".
+--- vent
+  // A hidden way out off a room: hidden until what comes through it is followed, then a climb to the open air. A sign
+  // that is daylight (the barrow's light-box) is, by night, the night air.
+  Discovery {found} "{foundtext}" { Found by searching {from}. }
+  Observe {vent}_draft at {from} as sign when not knows(party, {found}){!byday} "{sign}".
+--- ventnight
+  Observe {vent}_night at {from} as sign when not knows(party, {found}) and dark() "{night}".
+--- ventways
+  Passage {way} "{crawl}" is crawl between {from} and {vent} taking 3 minutes hidden until {found}.
+  Passage {vent}_rungs "{rungs}" is climb between {vent} and {site} taking 6 minutes hidden until {found}.

@@ -1,4 +1,6 @@
+import text from '../../../data/generation/deep/known.kyrt' with { type: 'text' };
 import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
+import { KyrTemplates } from '../kyr-template';
 
 // A level's way through, once known (OR-1448, the economy review's routine, OR-1395): a company that has been in every
 // room between where it comes onto a level and where it goes down from it may cross that ground again in one act,
@@ -8,6 +10,7 @@ import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 export interface Through { level: DeepLevel; rooms: DeepRoom[]; ways: DeepLink[] }
 export class DeepKnown {
   static readonly q = JSON.stringify;
+  static readonly template = KyrTemplates.parse(text);
   static readonly said = {
     name: 'the way you know',
     known: 'You know this level now, from end to end. While nothing changes on it, you can cross it without stopping.',
@@ -51,13 +54,12 @@ export class DeepKnown {
     return level.index === 0 ? level.rooms[0] : level.rooms.find(r => r.id === into?.b);
   }
   private static level(t: Through): string[] {
-    const q = this.q, id = `${t.level.id}_through`, known = `${id}_known`, ends = [t.rooms[0]!, t.rooms.at(-1)!];
+    const id = `${t.level.id}_through`, known = `${id}_known`, ends = [t.rooms[0]!, t.rooms.at(-1)!];
     const been = t.rooms.map(r => `been(party, ${r.id})`).join(' and ');
     const clear = [...t.rooms.slice(1, -1).map(r => `not stirs(${r.id}, party)`), ...t.ways.map(w => `not armed(${w.id})`)];
     const minutes = t.ways.reduce((n, w) => n + w.minutes, 0);
-    return [`  Discovery ${known} ${q(this.said.known)}.`,
-      `  Rule ${id}_learned when ${been} and not knows(party, ${known}) says ${q(this.said.known)} teaches ${known} { }`,
-      `  Passage ${id} ${q(this.said.name)} is tunnel between ${ends[0]!.id} and ${ends[1]!.id} taking ${minutes} minutes`
-        + ` hidden until ${known} opening when ${clear.join(' and ')} ${q(this.said.shut)}.`];
+    return KyrTemplates.group(this.template, 'through', { id, known, been, from: ends[0]!.id, to: ends[1]!.id,
+      minutes: String(minutes), clear: clear.join(' and '), said: this.said.known, name: this.said.name,
+      shut: this.said.shut }, 'deep known');
   }
 }
