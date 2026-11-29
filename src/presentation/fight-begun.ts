@@ -12,7 +12,9 @@ export class FightBegun {
     const history = campaign.history, last = history.length > since ? history.at(-1) : undefined;
     const seen = [...(last?.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
       ...(last?.response ? [last.response] : [])];
-    if (seen.length) { return [...new Set(seen)]; }
+    // A line said within another is said once, in the other: a band drawn out came "at you without a sound" as the
+    // world's event, and again as the last words of the draw-out's result under it (OR-2965: cold rounds D1 and D2).
+    if (seen.length) { return [...new Set(seen)].filter((l, _, all) => !all.some(o => o !== l && o.includes(l))); }
     return doing && !/^(Attack|Fight)\b/.test(doing) ? [`You ${doing.charAt(0).toLowerCase()}${doing.slice(1)}.`] : [];
   }
 }
