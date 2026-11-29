@@ -58,7 +58,7 @@ describe('the landmarks of wild country', () => {
   it('mean something more to one with the knowledge for it', async () => {
     const ranger = await Wild.start('wren', 'ranger'), mage = await Wild.start('wren', 'mage');
     for (const s of [ranger, mage]) { await Wild.to(s, 'the burning-rings'); }
-    const reading = /longer than the oldest of these trees has stood/;
+    const reading = /longer than the oldest tree has stood/;
     expect((await Wild.act(ranger, /^Look closely at the burning-rings/)).some(l => reading.test(l))).toBe(true);
     expect((await Wild.act(mage, /^Look closely at the burning-rings/)).some(l => reading.test(l))).toBe(false);
   }, 120000);

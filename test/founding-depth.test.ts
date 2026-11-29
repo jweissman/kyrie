@@ -28,16 +28,14 @@ describe('a founding\'s own place', () => {
     expect(ScreenModel.build(s.campaign).exits.map(e => e.destination.name)).toContain('the foot of the makers\' well');
     await GeneratedWorld.travel(s, 's5_well_foot');
     const seen = await Town.act(s, /^Look closely at the words cut in the last step/);
-    expect(seen).toContain('The letters are the makers\': deep, square, every one the same height, cut by someone who meant'
-      + ' them to last as long as the well.');
+    expect(seen).toContain('The letters are the makers\': deep, square, every one the same height.');
     expect(seen.some(l => /WATER FOR THOSE AFTER US/.test(l))).toBe(true);
   }, 120000);
   it('climbs a fortress\'s gate-tower and sees the country from it', async () => {
     const s = await Town.start('wren', 'ranger');
     await GeneratedWorld.travel(s, 's1_gate');
     const seen = await Town.act(s, /^Climb to the top of the gate-tower/);
-    expect(seen).toContain('On the roof of the gate-tower the wind is cold, and the country lies open all round, the road'
-      + ' running out of it both ways.');
+    expect(seen).toContain('On the roof of the gate-tower the wind is cold. The country lies open all round, the road running out both ways.');
     // Its own neighbourhood, a hex or two about it, and nothing at the edge of sight (OR-1253).
     const sights = seen.filter(l => /^To the [a-z-]+, /.test(l));
     expect(sights.length).toBeGreaterThan(0);

@@ -27,7 +27,7 @@
     { "id": "journey-depart.underground.1", "when": { "shelter": "underground", "light": "carried" }, "text": "You go on from {from} in the dark, by the light you carry." },
     { "id": "journey-depart.underground.2", "when": { "shelter": "underground" }, "text": "Under the ground there is no daylight and no weather. Your footsteps echo off the stone." },
     { "id": "journey-depart.underground.3", "when": { "shelter": "underground", "light": "carried" }, "text": "You leave {from} by the light you carry. The air is still and cold, and smells of stone and old water." },
-    { "id": "journey-depart.underground.dark.1", "when": { "shelter": "underground", "light": "none" }, "text": "You go on from {from} in the dark, a hand on the wall." },
+    { "id": "journey-depart.underground.dark.1", "when": { "shelter": "underground", "light": "none" }, "text": "You go on from {from} in the dark with no light, a hand on the wall." },
 
     { "id": "journey-land.river.1", "when": { "land": "river", "crossing": "ford" }, "text": "Partway, the {way} goes down to the water and through it, and up the far bank with your boots full." },
     { "id": "journey-land.river.2", "when": { "land": "river", "crossing": "ford" }, "text": "The {way} follows the river a while, and crosses where it runs wide and shallow." },
