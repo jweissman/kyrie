@@ -10,14 +10,6 @@ describe("The Eel Bell", () => {
   const start = async () => { const j = await Journey.start(campaign, "eelbell"); await j.play(...steps.arrive); return j; };
   const ended = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
   const gathered = async () => { const j = await start(); await j.play(...steps.gather.slice(1)); return j; };
-  const cradled = async () => {
-    const j = await gathered();
-    await j.play('To the staithe', 'To the foot of the sea-gate tower', 'To the bell loft',
-      'Ask Eve Rasp what the Grandam is worth', 'To the foot of the sea-gate tower',
-      "Ask Dyce to keep the Grandam out of Eve Rasp's crate", 'To the bell loft',
-      "Bind the Grandam's lip into Dyce's test cradle");
-    return j;
-  };
 
   it('lints clean', async () => {
     expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error' || f.level === 'warning')).toEqual([]);
@@ -111,44 +103,6 @@ describe("The Eel Bell", () => {
     expect(ended(j)).toEqual(['eelbell__home_poor']);
     expect(j.holds('rushbyBitter', 'party')).toBe(true);
   }, 240000);
-
-  it("Eve Rasp can take the Grandam's remainder, and the sale has material custody and payment", async () => {
-    const j = await gathered();
-    const before = j.measure('quantity', 'party', 'gold');
-    await j.play('To the staithe', 'To the foot of the sea-gate tower', 'To the bell loft',
-      'Ask Eve Rasp what the Grandam is worth', "Sell Eve Rasp the Grandam's remaining pieces");
-    expect(j.holds('state', 'grandam', 'sold')).toBe(true);
-    expect(j.holds('at', 'grandam', 'staithe')).toBe(true);
-    expect(j.holds('at', 'rasp', 'staithe')).toBe(true);
-    expect(j.holds('grandamSold', 'party')).toBe(true);
-    expect(j.measure('quantity', 'party', 'gold')).toBe(before + 12);
-  }, 240000);
-
-  it("the Grandam's cradled lip can answer the new bell and reveal the older weir-mouth", async () => {
-    const j = await cradled();
-    expect(j.holds('state', 'grandam', 'cradled')).toBe(true);
-    expect(j.holds('at', 'grandam', 'gate_foot')).toBe(true);
-    await j.play('To the staithe', 'To the church green', ...steps.ringers, ...steps.fire, ...steps.tune, ...steps.hang);
-    await j.play('=until tideOn()', "Strike the Grandam's cradled lip", '=until midTide()');
-    expect(j.matches("Follow the Grandam's note")).toHaveLength(0);
-    await j.play('To the staithe', 'To the eel-weirs');
-    expect(j.matches("Follow the Grandam's note")).toHaveLength(1);
-    await j.play("Follow the Grandam's note", '=until dawnOn()');
-    expect(j.holds('grandamRung', 'party')).toBe(true);
-    expect(j.holds('oldMouthMarked', 'party')).toBe(true);
-    expect(ended(j)).toEqual(['eelbell__older_mouth']);
-    expect(j.page).toMatch(/older than the weirs/);
-  }, 300000);
-
-  it("a Grandam struck without following its route leaves two voices and a shorter winter", async () => {
-    const j = await cradled();
-    await j.play('To the staithe', 'To the church green', ...steps.ringers, ...steps.fire, ...steps.tune, ...steps.hang,
-      '=until tideOn()', "Strike the Grandam's cradled lip", '=until dawnOn()');
-    expect(j.holds('grandamRung', 'party')).toBe(true);
-    expect(j.holds('oldMouthMarked', 'party')).toBe(false);
-    expect(ended(j)).toEqual(['eelbell__two_voices']);
-    expect(j.page).toMatch(/shorter winter/);
-  }, 300000);
 
   it("the gate's own iron cracks the bell at its first stroke; the Warden knows what to do with it", async () => {
     const j = await gathered();

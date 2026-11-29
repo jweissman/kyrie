@@ -74,7 +74,7 @@ Module eelbell "The Eel Bell" {
   Action sell_grandam(actor: group, site: place) "Sell Eve Rasp the Grandam's remaining pieces" {
     Requires able(actor) and company(actor) and at(actor, site) and at(grandam, site) and at(rasp, site) and state(grandam, pieces) and eveOffered(actor).
     Time 6.
-    On success { Assert state(grandam, sold). Assert at(grandam, staithe). Assert at(rasp, staithe). Increase quantity(actor, gold) by 12. Assert grandamSold(actor). }
+    On success { Assert state(grandam, sold). Assert at(grandam, staithe). Assert at(rasp, staithe). Decrease quantity(rasp, gold) by 12. Increase quantity(actor, gold) by 12. Assert grandamSold(actor). }
     Result "Eve counts twelve coin into your palm, one for each hour nobody in Quillet agrees about. Her porters lift the pieces into the padded crate by the chalked marks. 'A failure kept in the open,' she says, and shuts the lid on the lip. Dyce does not help. He does not leave the tower.".
   }
   Action charge_clear(actor: group, site: place) "Add a plate that rings clear to the crucible" {
