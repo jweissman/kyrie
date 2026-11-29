@@ -205,3 +205,34 @@ Feature: Adventures and their endings
     Status: open (18 Nov)
     How: M23, the owner's to commission
     When: M22, lead
+
+  Scenario: hides the First Count's coin in the place, found by a search its country draws
+    Spec: test/features/world/ash-count-staged.pin.test.ts
+    In: the Ash's count, staged
+    Test: hides the First Count's coin in the place, found by a search its country draws
+
+  Scenario: brings the collectors down the road once the count begins, and sends them off by the coin, the oath or the board
+    Spec: test/features/world/ash-count-staged.pin.test.ts
+    In: the Ash's count, staged
+    Test: brings the collectors down the road once the count begins, and sends them off by the coin, the oath or the
+      board
+
+  Scenario: is settled by the place's own way past as by the kit's, and stays settled
+    Spec: test/features/world/ash-count-staged.pin.test.ts
+    In: the Ash's count, staged
+    Test: is settled by the place's own way past as by the kit's, and stays settled
+
+  Scenario: may be fought; a force with no captain binds both parts to itself
+    Spec: test/features/world/ash-count-staged.pin.test.ts
+    In: the Ash's count, staged
+    Test: may be fought; a force with no captain binds both parts to itself
+
+  Scenario: says what the staging gives in place of a draw, and draws the rest by the country given
+    Spec: test/features/world/ash-count-staged.pin.test.ts
+    In: the Ash's count, staged
+    Test: says what the staging gives in place of a draw, and draws the rest by the country given
+
+  Scenario: refuses a relation it is not given, and a line it does not say
+    Spec: test/features/world/ash-count-staged.pin.test.ts
+    In: the Ash's count, staged
+    Test: refuses a relation it is not given, and a line it does not say

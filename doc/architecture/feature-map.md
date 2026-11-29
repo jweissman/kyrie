@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 403 pins (372 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 742 live rows, 313 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 403 pins (372 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 738 live rows, 311 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -353,12 +353,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The land
 
-- **Countries and regions** · no representative · 0 met · 23 wanted · 8 defects
+- **Countries and regions** · no representative · 0 met · 22 wanted · 8 defects
   - requirement OR-173 P1: Activities fictionalized without participation: the Fun Friday pins say what is done and remember…
   - requirement WD-02 P1: The first country is composed by accretion: its own seed's land, then 27 authored provinces and 13…
   - requirement WD-09 P1: A country inherits one word from above, its terrain: nothing says what polity, livelihoods, roads,…
   - requirement OR-1393 P2: Generated trouble varies its enemy and its payer but not its crux (understand, influence,…
-  - requirement OR-158 P2: Creatures composed at generation: a table names the base kind and the overlay comes from context…
   - requirement OR-210 P2: The ladder under Porthalen for a mage: a first-life elf mage (four hit points) cannot come to the…
   - direction OR-2106 P2: The peoples' wheel: twelve folk on the twelve signs (the known peoples, the monstrous, the small…
   - requirement OR-2532 P2: The first dungeon's levels are placed, not budgeted: Orsino's module generator budgeted an…
@@ -466,7 +465,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-401 P3: The Weather Drove's east_fires, fires_sniff and letter_obs were never seen by reach (signs that…
   - requirement OR-422 P3: The Leaving Supper's pacing: the first right pot may come too easily (8:00 to 17:00 with a perfect…
   - requirement OR-672 P3: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md): Ketter's choice is one…
-- **Adventures and their endings** · represented · 9 met · 12 wanted · 6 defects
+- **Adventures and their endings** · represented · 15 met · 12 wanted · 4 defects
   - ○ an adventure reaches different endings by different deeds, each told as its own
   - ✓ lints clean
   - ✓ is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
@@ -900,7 +899,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2446 P3: The telepath's Mindlink (a word with one who shares no tongue) has nothing to answer: the world…
   - requirement OR-2448 P3: The character page's power points gauge (drawn where a member has points: a mystic's) and the…
   - direction OR-511 P3: Creation's choices given weight: the painting shifting with the choice, portraits as framed cameos…
-- **Openings** · represented · 11 met · 3 wanted · 2 defects
+- **Openings** · represented · 18 met · 2 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
   - ✓ is begun only when asked: the country keeps its own start
@@ -926,7 +925,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets a careless life out, without a light and without Dai, at a cost
   - ✓ is a bout by a light, a fight to the end in the dark
   - ✓ tells the pans and the weir on coming down to them, and teaches what their lives begin knowing
-  - requirement OR-2310 P1: Openings: several confined beginnings, each a staging (the undercroft beneath the shrine, the…
   - requirement OPR-06 P2: Names of the opening from mixed tongues
   - direction ST-09 P2: Clear opening beats, and the starting scenarios made variable: an origin's opening elaborated beat…
 
@@ -956,7 +954,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 10 met · 28 wanted · 30 defects
+- **Rows, lenses and the frame** · represented · 10 met · 29 wanted · 30 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -968,7 +966,6 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is drawn only where the engine names the physical place: the place's head, and the way back to it
   - ✓ along the drove road, after every act, and the landing's ways gathered by quarter
   - ✓ along the weir road, after every act
-  - requirement OR-2428 P3: The page still says one thing of the dark in its own words: to a company the engine says has no…
   - requirement OR-125 P1: The action row, M22's central object, given the precision of a larger composition (the owner, 19…
   - direction OR-1364 P1: A conversation, a thing examined, the map's selection and what has been asked are held by each…
   - requirement OR-139 P1: An Objective's authored short title in Kyr ("Find your father"), said where the aim is taken up in…
@@ -996,6 +993,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-383 P3: A fight's hand off the frame's menu column on a narrow or upright screen: its rows 11–19rem wide…
   - direction OR-385 P3: A game pad: the page reads no pad at all (no Gamepad API anywhere in web/reader), so the backstage…
   - direction OR-388 P3: The hint vocabulary's later uses (OR-382's remainder): a page read through an instrument (the…
+  - requirement OR-2428 P3: The page still says one thing of the dark in its own words: to a company the engine says has no…
 - **Free-form input** · no representative · 0 met · 2 wanted · 1 defects
   - ○ an act typed in the player's own words, outside the four, is understood or refused
   - requirement OR-361 P2: Free-form input: the capability as its pins hold it (an act typed in the player's own words,…
@@ -1323,7 +1321,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Letters, schooling, wealth and standing as different roads to more agency (Character development, charms and the Book) · 0 wanted · 0 defects
 - Epic growth that brings new kinds of identity or power, not bigger numbers (Character development, charms and the Book) · 0 wanted · 0 defects
 - Every power given traced to its source and its terms (Character development, charms and the Book) · 0 wanted · 0 defects
-- Countries and regions (The land) · 23 wanted · 8 defects
+- Countries and regions (The land) · 22 wanted · 8 defects
 - Settlements by terrain and scale (Settlements) · 1 wanted · 1 defects
 - Cities of the canon, seated by rule (Settlements) · 1 wanted · 0 defects
 - Learning: colleges, libraries, scholars (Institutions) · 1 wanted · 0 defects
@@ -1709,7 +1707,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 
 ### Capabilities asked for that no scenario proves (7)
 
-- **Countries and regions** (The land): 23 wanted, 8 defects
+- **Countries and regions** (The land): 22 wanted, 8 defects
 - **Settlements by terrain and scale** (Settlements): 1 wanted, 1 defects
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
 - **Learning: colleges, libraries, scholars** (Institutions): 1 wanted, 0 defects

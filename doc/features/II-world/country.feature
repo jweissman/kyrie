@@ -50,19 +50,6 @@ Feature: Countries and regions
     Status: open (27 Nov)
     When: M22-beta, Game
 
-  @OR-158 @P2 @requirement
-  Scenario: Creatures composed at generation
-    Wanted: Creatures composed at generation: a table names the base kind and the overlay comes from context (a
-      skeletal dog is a canid with the undead skeletal aspect; a frost wolf is the wolf with the winter variant), so
-      compound kinds are forbidden in Deem creature tables. On main the catalog already resolves 30 compound names to
-      base and variation (aliases.json: red_dragon to dragon/red_lineage), but the generation data still names 20 of
-      them 49 times (cave_spider 7, bone_hound 5, earth_elemental 5, frost_wolf in tables/ecology.json; some may be
-      prose). A lint over the tables, then the overlay chosen by habitat, region, haunt and season | the owner, 20
-      November, night (after the cards pin)
-    Status: open (20 Nov)
-    How: census taken; neither the lint nor generation-time overlays built
-    When: M23, generation
-
   @OR-210 @P2 @requirement
   Scenario: The ladder under Porthalen for a mage
     Wanted: The ladder under Porthalen for a mage: a first-life elf mage (four hit points) cannot come to the vault's

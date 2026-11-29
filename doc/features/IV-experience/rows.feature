@@ -324,3 +324,14 @@ Feature: Rows, lenses and the frame
       page's | split from OR-382, 24 Nov
     Status: open (24 Nov)
     When: M22-beta, Game
+
+  @OR-2428 @P3 @requirement
+  Scenario: The page still says one thing of the dark in its own words
+    Wanted: The page still says one thing of the dark in its own words: to a company the engine says has no light,
+      "You have no light to see by. A torch or a candle is a coin at a chandler's or a general store" (Told.unlit) is
+      the page's, not the engine's, against "the page invents no controls" and every screen an engine page | OR-2422's
+      fix, 29 November
+    Status: open (29 Nov)
+    How: acceptance: where a light is had said by the engine with its need (the glance's No light, with the nearest
+      seller as the threshold's needs say one), the page drawing it, Told.unlit gone
+    When: M22-beta, Game

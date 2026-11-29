@@ -59,18 +59,6 @@ Feature: Openings
     In: the undercroft, opened in the reference country
     Test: is begun only when asked: the country keeps its own start
 
-  @OR-2310 @P1 @requirement
-  Scenario: Openings: several confined beginnings, each a staging (the undercroft beneath the shrine, the…
-    Wanted: Openings: several confined beginnings, each a staging (the undercroft beneath the shrine, the ravine in
-      the arcology, the hole as an army passes over, caught below, the flood, the childhood errand), each beginning in
-      the dark, showing the five colours within seconds in one constrained place, giving a companion in the first
-      moments, and releasing onto an explorable place (never the town first) with the colour chain closed in the first
-      loop | the owner, 28 November, night (doc/design/direction-2026-11-28-openings.md)
-    Status: open (29 Nov)
-    How: the undercroft built (OR-2320, closed); the hole and the ravine to come. acceptance: the undercroft, the hole
-      and the ravine built as stagings, chosen by `--opening`, each held by a pin over its beats
-    When: M22-beta, Game
-
   @OPR-06 @P2 @requirement
   Scenario: Names of the opening from mixed tongues
     Wanted: Names of the opening from mixed tongues
@@ -94,3 +82,39 @@ Feature: Openings
     Status: open (18 Nov)
     How: a thread, not a commission; the assessment in mission-23/beginning-in-the-dark-assessment.md
     When: M22, lead
+
+  Scenario: begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light let in
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole, staged
+    Test: begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light let in
+
+  Scenario: goes out by the creep, and closes the chain: a fight that pays and marks, the head back, the old roads
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole, staged
+    Test: goes out by the creep, and closes the chain: a fight that pays and marks, the head back, the old roads
+
+  Scenario: leads a mage past the straggler by the drummer, who knows him, where the fight could fell her
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole, staged
+    Test: leads a mage past the straggler by the drummer, who knows him, where the fight could fell her
+
+  Scenario: talked round, the straggler gives up the tassel and where the head went, without the coins
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole, staged
+    Test: talked round, the straggler gives up the tassel and where the head went, without the coins
+
+  Scenario: draws its army, its crock and where the roads run by the country, the same for the same staging
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole, staged
+    Test: draws its army, its crock and where the roads run by the country, the same for the same staging
+
+  Scenario: climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine, staged
+    Test: climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the
+      count
+
+  Scenario: draws its water, its purse and what the count runs to by the country, the same for the same staging
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine, staged
+    Test: draws its water, its purse and what the count runs to by the country, the same for the same staging
