@@ -7,6 +7,7 @@ import type { LookbookRowSet } from './lookbook-app';
 import { Specimens } from './specimens';
 import type { Specimen } from './specimen';
 import { LookbookRegions } from './regions';
+import { ZxConsole } from '../reader/spectrum/zx-console';
 import rows from './rows.generated.json';
 
 // A specimen's page (specimen.html#<id>/<client>/<variant>[/outline]): the one thing drawn, by the game's component
@@ -16,8 +17,10 @@ class SpecimenMain {
   static start() {
     const el = document.getElementById('specimen'), at = Specimens.read(location.hash), s = Specimens.find(at.id);
     if (!el) { return; }
-    // The title as it stands once its studio's mark has played (TitlePage: seen this session).
+    // The title as it stands once its studio's mark has played (TitlePage: seen this session), and the Spectrum's once
+    // its console has booted.
     try { sessionStorage.setItem('kyrie.ident', '1'); } catch { /* no storage: the mark plays */ }
+    ZxConsole.booted = true;
     document.documentElement.dataset.specimen = at.id;
     document.documentElement.dataset.dress = at.dress;
     const draw = s?.draw[at.dress];

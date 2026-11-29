@@ -3,7 +3,7 @@ import '../paintings/presentation-install';
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createElement } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SiteBuild } from './site-build';
 import { FrameCensus } from './frame-census';
@@ -26,8 +26,8 @@ export class LookbookSite {
       for (const d of Specimens.dresses) {
         for (const v of Specimens.pages(s)) {
           const draw = s.draw[d], at = [s.id, d, v ?? '-'].join('/');
-          const html = draw ? renderToStaticMarkup(createElement('div', null,
-            draw(rows, { ...v ? { variant: v } : {}, told: LookbookSite.quiet }))) : `<p>${s.apart?.[d] ?? ''}</p>`;
+          const html = draw ? LookbookSite.drawn(() => draw(rows, { ...v ? { variant: v } : {}, told: LookbookSite.quiet }))
+            : `<p>${s.apart?.[d] ?? ''}</p>`;
           out.push(`<section data-specimen="${at}">`, html.replace(/></g, '>\n<'), '</section>');
         }
       }
@@ -35,6 +35,13 @@ export class LookbookSite {
     return `${out.join('\n')}\n`;
   }
   private static quiet(): void { /* drawn once */ }
+  // Drawn as a page already open draws it: once before, and kept as drawn the second time, so that what a page does
+  // only the first time it is drawn in a process (the title's studio mark, the Spectrum's console booting) is never the
+  // record's, whatever the process drew before it (the push lane draws many pages in one).
+  static drawn(draw: () => ReactNode): string {
+    renderToStaticMarkup(createElement('div', null, draw()));
+    return renderToStaticMarkup(createElement('div', null, draw()));
+  }
   static facts(): LookbookFacts {
     const foundations = readFileSync(join(SiteBuild.root, 'web/reader/foundations.css'), 'utf8');
     // Each token as it is first set (a narrower screen's own are set again below it).
