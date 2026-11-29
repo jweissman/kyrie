@@ -140,6 +140,9 @@ export interface Ancestry {
   size?: 'small' | 'large';
   // Its members' natural armour, their hide (a lizardfolk's scales: see Statistics.hide).
   hide?: number;
+  // Its members' own natural weapons, by the catalog's natural weapon and their damage (a lizardfolk's bite, 1d4),
+  // theirs beside any weapon they hold, struck by an ability that names one (Blade and bite).
+  natural?: Record<string, string>;
 }
 export type Homeland = 'plains' | 'coast' | 'desert' | 'valley' | 'waste' | 'sky' | 'mountain' | 'woodland' | 'marsh';
 export interface Statistics {

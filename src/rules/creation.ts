@@ -48,7 +48,8 @@ export class Creation {
       attributes[k as Attribute] = (attributes[k as Attribute] ?? 0) + v;
     }
     const features = this.features(classId, 0, level);
-    return { hitDie: c.hitDie, attributes, abilities: [...c.abilities, ...features.abilities],
+    // And what its people are born able to do (a lizardfolk's Blade and bite: Ancestry.techniques).
+    return { hitDie: c.hitDie, attributes, abilities: [...c.abilities, ...features.abilities, ...a.techniques ?? []],
       // A wielder fights with weapons of its own size (an ogre a great club: see Sizes).
       traits: [...a.traits, ...features.traits], weapons: c.weapons.map(w => CanonRuntime.wielded(raceId, w)),
       armor: c.armor };

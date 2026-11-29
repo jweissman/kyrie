@@ -124,7 +124,7 @@ export class AbilityUse {
     }
     let applied = 0, failed = 0;
     const touched = new Set<string>(), alive = new Set(context.fighters.filter(f => f.hp > 0).map(f => f.id));
-    for (const effect of effects) {
+    for (const [i, effect] of effects.entries()) {
       const targets = AbilityUse.targets(effect, targetId, expressions, context);
       let success = ['defend', 'flee', 'travel'].includes(effect.kind) && !targets.length;
       if (success) { Effects.apply(effect, actor!, 0, context); }
@@ -135,7 +135,10 @@ export class AbilityUse {
         if (took) { success = true; applied++; }
         if (took !== 'full') { failed++; }
       }
-      if (!success) { break; }
+      // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
+      // the SRD's full attack, each blow its own roll).
+      const next = effects[i + 1];
+      if (!success && !(next?.kind === 'attack' && next.with)) { break; }
     }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
     Reactions.cast(ability, actor, context);
@@ -179,7 +182,7 @@ export class AbilityUse {
       Reactions.provoke(actor, Reactions.keys(options.ability, effect), context);
       if (actor.hp === 0) { return false; }
     }
-    if (effect.kind === 'attack') { return AbilityUse.attack(actor!, target, context, effect.spillover === true) && 'full'; }
+    if (effect.kind === 'attack') { return AbilityUse.attack(actor!, target, context, effect) && 'full'; }
     // A touch spell falls only where its touch lands (see Touch).
     if (!Touch.lands(effect, actor, target, context)) { return false; }
     // A spell that allows spell resistance falls only on one whose resistance it gets past (see SpellResistance).
@@ -232,11 +235,14 @@ export class AbilityUse {
   // Fighting.attack and Commands.handleAttack: the attack roll with the actor's weapon, its damage, and the hooks of
   // attacking (onAttack), hitting (onAttackHit) and being missed (onMissReceived). A spillover attack that kills
   // carries its excess on to another living enemy, chosen from the seeded stream (Orsino uses Math.random).
-  static attack(actor: Fighter, target: Fighter, context: EffectContext, spillover: boolean): boolean {
+  static attack(actor: Fighter, target: Fighter, context: EffectContext,
+    effect: { spillover?: true; with?: string; toHit?: number } = {}): boolean {
+    const spillover = effect.spillover === true;
     const expressions = context.expressions!;
     AbilityUse.hooks(actor, 'onAttack', actor, context);
     if (actor.hp === 0 || target.hp === 0) { return false; }
-    const attacker = Effects.combatant(actor);
+    const attacker = AbilityUse.striking(Effects.combatant(actor), actor, effect);
+    if (!attacker) { return false; }
     if (Images.intercepted(actor, target, context, attacker.weapon.missile === true)) { return false; }
     const roll = Fighting.attack(attacker, Effects.combatant(target), () => expressions.number('1d20'),
       () => expressions.number('1d100'));
@@ -263,6 +269,15 @@ export class AbilityUse {
       AbilityUse.spill(actor, damage.amount - before, attacker.weapon.type, context);
     }
     return true;
+  }
+  // What a blow is struck with: the weapon in hand, or one of the body's own that the effect names (a bite), at what
+  // the effect adds to its roll (a lesser blow's -2); none, where the body has no such weapon.
+  private static striking(c: ReturnType<typeof Effects.combatant>, actor: Fighter,
+    effect: { with?: string; toHit?: number }): ReturnType<typeof Effects.combatant> | undefined {
+    if (!effect.with) { return c; }
+    const weapon = actor.equipment?.bodied?.find(w => w.id === effect.with);
+    const toHit = (c.modifiers.toHit ?? 0) + (effect.toHit ?? 0);
+    return weapon ? { ...c, weapon, modifiers: { ...c.modifiers, toHit } } : undefined;
   }
   static touchChance(effect: Effect, actor: Fighter, target: Fighter): number {
     return Touch.chance([effect], actor, target) ?? 1;

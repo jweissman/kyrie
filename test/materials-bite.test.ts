@@ -33,7 +33,7 @@ const struck = (material?: string) => {
     shade.hp = shade.maxHp = 99;
     const events: CombatEvent[] = [], context = { actor: hero, fighters: [hero, shade], turn: 1, events, content,
       abilities: [], retreat: false, location: null, expressions: new Expressions(`blade-${n}`) } as EffectContext;
-    if (AbilityUse.attack(hero, shade, context, false)) { return events.find(e => e.type === 'damage'); }
+    if (AbilityUse.attack(hero, shade, context, {})) { return events.find(e => e.type === 'damage'); }
   }
   throw new Error('never hit');
 };

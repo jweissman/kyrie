@@ -26,6 +26,8 @@ export interface Equipment {
   modifiers: Modifiers; hooks: Hooks; weapon: WeaponProfile; armorAc: number;
   // Its body's natural armour, its hide, beside what it wears (see Statistics.hide).
   hide?: number;
+  // A person's own natural weapons, beside what they hold (a lizardfolk's bite: Ancestry.natural).
+  bodied?: WeaponProfile[];
   // Resolved by the campaign's catalog; null explicitly means no species body.
   body: BodyStatistics | null;
   // A kind's natural attacks in a round, each its own weapon (a dragon's claw, claw and bite; see Species).
@@ -311,8 +313,14 @@ export class CatalogContext {
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,
       ...CatalogContext.hide(creature.raceId, natural) ? { hide: CatalogContext.hide(creature.raceId, natural) } : {},
+      ...this.bodied(creature.raceId),
       body: species ? this.bodyStats(species) : null,
       ...routine ? { routine } : {} };
+  }
+  // A person's own natural weapons, their people's (Ancestry.natural), each at its own damage.
+  private bodied(raceId: string): { bodied?: WeaponProfile[] } {
+    const own = Object.entries(CanonRuntime.natural(raceId) ?? {});
+    return own.length ? { bodied: own.map(([id, damage]) => ({ ...this.body(id), damage })) } : {};
   }
   // A body's own blow: the weapon, in its stat block's own damage where it says one (see StatExpressions), with what
   // it carries when it lands (its riders).

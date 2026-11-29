@@ -388,6 +388,8 @@
       "playable": true,
       "nameGroup": "hero",
       "hide": 2,
+      "natural": { "bite": "1d4", "claws": "1d4" },
+      "techniques": ["bite_and_blade"],
       "classes": [
         "warrior",
         "mage",
@@ -414,7 +416,7 @@
         "srd35": "monster:lizardfolk",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling). Its bite and claws are the SRD's (1d4 each), its own beside any weapon it holds; it bites after a weapon's blow, at -2 (Blade and bite, the SRD's Multiattack). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
       },
       "regard": "Dykers and fishers trade with a tribe they know, and keep clear of one they do not. Townsfolk lock up their geese when a lizardfolk comes in, and are slow to sell it a bed.",
       "life": "Strong and hardy, a lizardfolk is at home in the water. Its own tongue is Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter.",

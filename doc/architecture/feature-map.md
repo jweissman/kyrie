@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 319 pins (288 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 875 live rows, 294 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 319 pins (288 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 876 live rows, 295 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1102,7 +1102,7 @@ page's colours and opportunities.)
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · 0 pins · 18 defects · 51 asks
+- **Authoring forms and their lint** · 0 pins · 19 defects · 51 asks
   - requirement AU-01 P2: A bounded, current authoring trail: entry points, examples, the path to play, ownership,…
   - direction AU-03 P2: R8: authoring cost drift; cost lint for unbound parameters, weak conjunctions and broad queries;…
   - direction AU-07 P2: People, pursuit and inhabitants: pursuit re-planned each watch; hidden ways; a lasting rout;…

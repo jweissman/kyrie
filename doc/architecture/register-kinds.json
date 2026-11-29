@@ -4986,5 +4986,11 @@
   "was": "defect",
   "pri": "P2",
   "why": "A commission for a people the corpus lacks; the page draws none, as for any unpainted person"
+ },
+ "OR-2629": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P2",
+  "why": "A language capability wanted (a blow as a sentence); the behaviour runs as a typed effect, no contract broken"
  }
 }

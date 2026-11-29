@@ -303,7 +303,7 @@ Jack of All Trades: +1 to searching.
 
 > **A life begun as one.** Strong and hardy, a lizardfolk is at home in the water. Its own tongue is Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter.
 
-*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
+*Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling). Its bite and claws are the SRD's (1d4 each), its own beside any weapon it holds; it bites after a weapon's blow, at -2 (Blade and bite, the SRD's Multiattack). Its hide is the SRD's +5 natural armour halved and rounded down to +2, as its attributes were halved (srd35-westernesse-v1), so that a lizardfolk in a coat of mail is not as hard to hit as one in plate; it stands beside worn armour, and Barkskin's enhancement of it counts only where it is better. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
 
 ### Catfolk
 
@@ -9293,6 +9293,14 @@ End hidden on yourself; weapon attack against one enemy; 1d6 (1–6) piercing da
 You are summoning for 3 turns. Summoning: when it ends, Summon Lich, at no cost. Again after 3 turns.
 
 > A profane ritual summons a monstrous undead creature to serve you.
+
+### Blade and bite
+
+*Kyr · technique* · `ability:bite_and_blade`
+
+Weapon attack against one enemy; weapon attack against it.
+
+> A blow with what is in your hand, then a bite at the same foe: a lesser blow, two worse to land, for 1d4.
 
 ### Bleat
 

@@ -7,6 +7,8 @@ import { TongueNames } from '../../src/world/tongue-names';
 import { PlaceNames } from '../../src/world/place-names';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { Content } from '../../src/content';
+import { CombatProjection } from '../../src/combat-projection';
+import { ItemCatalog } from '../../src/item-catalog';
 import folk from '../../data/generation/scenes/folk.json';
 
 // A playable lizardfolk, named in Vyrmál (the owner, 29 November, night: "It would be nice to have a playable race
@@ -57,5 +59,13 @@ describe('a lizardfolk at home, named in Vyrmál', () => {
     // creation begins with the country's own (Creation.people).
     expect(ReferenceSettlement.offers(home).ancestries).toBeUndefined();
     expect(Content.playableRaces).toContain('lizardfolk');
+  });
+  it('fights as one of its people in its first fight: its hide on it, its bite beside the blade (OR-2627, OR-2628)', () => {
+    const made = new Content(seed).createCreature(ItemCatalog.canon, 'liz', { raceId: 'lizardfolk', classId: 'warrior',
+      name: TongueNames.people('lizardfolk')![0]! });
+    const f = CombatProjection.fighter(ItemCatalog.canon, made, 'fighters');
+    expect(f.name).toBe('Svartrklær');
+    expect(f.equipment.hide).toBe(2);
+    expect(f.abilities).toContain('bite_and_blade');
   });
 });

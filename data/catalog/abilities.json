@@ -88,6 +88,7 @@
         "notes": "GT-02: the kernel's typed travel effect, cast outside a fight by the act the canon offers (Have {caster} cast Plane Shift to {plane}, data/rules/canon.kyr), to the plane's threshold (thresholdOf, data/imbar); the company is set down there (Campaign.carry). Adapted: no forked rod, and the threshold rather than a place of the caster's choosing within the plane; Imbar has no threshold, so it does not carry a company home. In a fight it ends the fight as an escape (Battle: a travel sets the location)."
       }
     },
+    "bite_and_blade": {"name": "Blade and bite", "kind": "technique", "description": "A blow with what is in your hand, then a bite at the same foe: a lesser blow, two worse to land, for 1d4.", "effects": [{"kind": "attack", "target": "enemy"}, {"kind": "attack", "target": "enemy", "with": "bite", "toHit": -2}], "source": {"kyr": true, "srd35": "monster:lizardfolk", "conversion": "srd35-westernesse-v1", "notes": "The SRD 3.5 lizardfolk's full attack with a weapon: the weapon's blow and its bite (1d4) beside it, the bite a secondary attack at -2 for Multiattack (not the -5 of a secondary attack without it), kept at this scale, a point on a d20 this game's point. A lizardfolk is born to it (the ancestry's techniques). Struck in hand: it reaches no foe behind its side's front (Positions.screened)."}},
     "flee": {
       "name": "Flee",
       "kind": "technique",

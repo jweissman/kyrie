@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 649,
+    "kyr": 650,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -944,7 +944,7 @@
       "faithful": 52,
       "adapted": 4,
       "represented": 0,
-      "kyr": 5,
+      "kyr": 6,
       "unsupported": 3,
       "unreachable": 0,
       "data-only": 0
@@ -11681,6 +11681,13 @@
    "id": "ability:black_ritual",
    "title": "Black Ritual",
    "status": "faithful",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
+   "id": "ability:bite_and_blade",
+   "title": "Blade and bite",
+   "status": "kyr",
    "book": "phb",
    "section": "techniques"
   },

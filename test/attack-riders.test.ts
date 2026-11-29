@@ -29,7 +29,7 @@ describe('the barrow ghoul\'s paralysing blows', () => {
       const hero: Fighter = { ...content.character('warrior', 'h', 'fighters'), hp: 200, maxHp: 200 };
       const events: CombatEvent[] = [], context = { fighters: [ghoul, hero], turn: 1, events, content, abilities: [],
         retreat: false, location: null, expressions } as EffectContext;
-      const hit = AbilityUse.attack(ghoul, hero, context, false);
+      const hit = AbilityUse.attack(ghoul, hero, context, {});
       const saves = events.filter(e => e.type === 'save' && e.kind === 'fortitude');
       const paralysed = events.some(e => e.type === 'status' && e.detail === 'paralyzed');
       if (!hit) { seen.miss++; expect([saves.length, paralysed]).toEqual([0, false]); continue; }
