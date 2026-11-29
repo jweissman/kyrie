@@ -80,6 +80,24 @@ describe('Interface › The Spectrum\'s painting filter', () => {
       ZxFilter.screen(noise);
       return performance.now() - t;
     });
-    expect(times.sort((a, b) => a - b)[4]!).toBeLessThan(40);
+    // Noise is the worst case (every colour nearest a few pixels of every cell, so every pair is tried): about 12 ms
+    // a screen in Bun on a loaded machine (from about 15 before the palette's distances were tables and the likeliest
+    // pair tried first); a painting in Chromium about 5 ms (from about 7), measured in the report of OR-2419.
+    expect(times.sort((a, b) => a - b)[4]!).toBeLessThan(25);
+  });
+  it('fills a screen of any whole number of cells, as large as the page, and refuses one of part cells', () => {
+    const w = 152, h = 320, data = new Uint8ClampedArray(w * h * 4).fill(255);
+    const screen = ZxFilter.screen(data, { width: w, height: h, lift: false });
+    expect(screen.cells).toHaveLength((w / 8) * (h / 8));
+    expect([screen.width, screen.height]).toEqual([w, h]);
+    expect(screen.cells.every(c => c.ink === 7 || c.paper === 7)).toBe(true);
+    expect(ZxFilter.rgba(screen)).toHaveLength(w * h * 4);
+    expect(() => ZxFilter.screen(data, { width: 150, height: 320 })).toThrow(/whole cells/);
+  });
+  it('is warmed on a small screen of its own and gives the same screen after', () => {
+    const image = Known.image([60, 75, 100], (x, y) => (x + y) % 16 < 8 ? [200, 120, 40] : undefined);
+    const before = ZxFilter.screen(image);
+    ZxFilter.warm();
+    expect(ZxFilter.screen(image)).toEqual(before);
   });
 });
