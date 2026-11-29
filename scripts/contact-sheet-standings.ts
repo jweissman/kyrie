@@ -40,6 +40,8 @@ export class SheetStandings {
           await cam.shot(`standing-${other}`, `Creation: the ${other} read at a press`);
         }
       }
+      // The one asked read last, so that it is the card considered when it is held (a phone takes the considered one).
+      if (where === 'standing') { await page.click(`[data-option="${id}"]`); }
       const pick = where === 'standing' ? `[data-option="${id}"]`
         : '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
       await MonoDriver.enter(page, pick);
