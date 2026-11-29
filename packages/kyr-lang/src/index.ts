@@ -72,6 +72,7 @@ export * from './kyr-bound';
 export * from './kyr-command';
 export * from './grammar-page';
 export * from './grammar-forms';
+export * from './kyr-format';
 export * from './kyr-interpreter';
 export * from './kyr-rest';
 export * from './staging-roles';

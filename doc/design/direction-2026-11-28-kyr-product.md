@@ -166,3 +166,20 @@ example, and while an example is not its form. A form added to the grammar fails
 | Documentation | pass | pass | A tutorial chapter and a generated reference, each tested. Not exemplary until the tutorial goes on past one chapter and the semantics cover every form, not only acts, rules and queries. |
 
 **Next:** `kyr fmt` (a module read and written again, re-parsing to the same module, idempotent over the corpus).
+
+## Re-scored, 29 November: the formatter
+
+Kyr has its formatter (lang-40-1129): `KyrFormat` in the package, `bin/kyrie kyr fmt <file.kyr>` (`--write` formats
+files in place, `--check` names those not in the layout). It is a layout, not a reprint: printing the parsed module
+back (ModuleWriter) would lose the authors' comments and the order they wrote things in, so the formatter moves only
+where lines stand. A line is indented by the braces it stands within, one step further where it carries a declaration
+on, and a closing brace stands with what it closes. Space at a line's end goes, and blank lines are never more than
+one or before a closing brace. A text Kyr as written does not read (a generator's template, filled before it is read)
+is left as it is, and said so at its line. Over the whole corpus (`bun scripts/kyr-format.ts`), 52 of 866 modules are
+not yet in the layout; each formats to the same module among its folder's kinds, positions aside, and formatting it
+again changes nothing. The corpus is not formatted in this slice: that is a change to 52 authors' files, best made by
+the lead when no branch is touching them (`bin/kyrie kyr fmt --write` over the files `--check` names).
+
+| Criterion | Was | Now | Why |
+|---|---|---|---|
+| **Ecosystem** | 3 | 3.5 | Check, run, a generated reference and a formatter whose output is the same module: an author's own tools, outside the engine. Still no editor support and no user outside Kyrie; not 4 until a language server or an outside user. |

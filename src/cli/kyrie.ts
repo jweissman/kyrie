@@ -90,6 +90,7 @@ export class KyrieCli {
     '           bin/kyrie kyr check <file.kyr> | kyr run <file.kyr> [<act> ...]  (Kyr alone, on its reference interpreter:',
     '                packages/kyr-lang/src/examples/door.kyr; doc/authoring/semantics.md)',
     '           bin/kyrie kyr grammar [--write]  (the reference, doc/authoring/kyr-grammar.md, from the grammars)',
+    '           bin/kyrie kyr fmt <file.kyr> | kyr fmt --write|--check <file.kyr> ...  (Kyr\'s one layout, KyrFormat)',
     'Check:     bin/kyrie verify <adventure> [--steps n] [--played "who, when"]  (before handing in: compiled, lint, names,',
     '                repeats, tests, traces, reach, and what no play reached; doc/authoring/checklist.md)',
     '           bin/kyrie test [bun test arguments] | validate',
@@ -207,8 +208,11 @@ export class KyrieCli {
   }
   // A Kyr module as the engine reads it: the parsed module, as JSON, or the first error with its place.
   // Kyr's own command line (KyrCommand), given each file's text.
-  // `kyr grammar` reads the package's own grammars, and with --write keeps the reference (GrammarPage.page).
+  // `kyr grammar` reads the package's own grammars, and with --write keeps the reference (GrammarPage.page); `kyr fmt`
+  // prints a module formatted, or with --write formats each file given in place, or with --check names those that
+  // are not in Kyr's layout.
   private static kyr(args: string[]): number {
+    if (args[0] === 'fmt' && (args.includes('--write') || args.includes('--check'))) { return this.fmt(args); }
     const grammar = args[0] === 'grammar', write = grammar && args.includes('--write');
     const given = grammar ? ['grammar', 'packages/kyr-lang/src'] : args;
     const { lines, status } = KyrCommand.main(given, file => readFileSync(file, 'utf8'));
@@ -217,6 +221,20 @@ export class KyrieCli {
       console.log(`wrote ${GrammarPage.page}`);
     } else { for (const line of lines) { console.log(line); } }
     return status;
+  }
+  private static fmt(args: string[]): number {
+    const write = args.includes('--write'), files = args.slice(1).filter(a => !a.startsWith('--'));
+    let untidy = 0, refused = 0;
+    for (const file of files) {
+      const text = readFileSync(file, 'utf8'), { lines, status } = KyrCommand.fmt(file, text);
+      if (status) { refused++; console.error(lines[0]); continue; }
+      const made = `${lines.join('\n')}\n`;
+      if (made === text) { continue; }
+      untidy++;
+      if (write) { writeFileSync(file, made); }
+      console.log(`${write ? 'formatted' : 'not in Kyr\'s layout'}: ${file}`);
+    }
+    return write ? (refused ? 1 : 0) : (untidy || refused ? 1 : 0);
   }
   private static async compile(path: string): Promise<number> {
     if (!path) { console.error('usage: bin/kyrie compile <module.kyr>'); return 1; }

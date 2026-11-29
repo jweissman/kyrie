@@ -284,9 +284,12 @@ Feature: Generation and tables
       every piece and command of it tested and Kyrie's runtime held to it both ways; the rubric re-scored beside Mercy
       (no score moves). Advanced (29 Nov, lang-39-1129): the manual's reference (doc/authoring/kyr-grammar.md),
       written from the grammars and an example of every form (packages/kyr-lang/src/examples/forms.kyr) by
-      `bin/kyrie kyr grammar --write` (GrammarPage) and held fresh by test/small/kyr-grammar. Left: the setting's words
-      out of the grammar (OR-2156), the oracle over the fragment corpus (OR-2561), `kyr fmt` and the tutorial's later
-      chapters
+      `bin/kyrie kyr grammar --write` (GrammarPage) and held fresh by test/small/kyr-grammar. Advanced (29 Nov,
+      lang-40-1129): `kyr fmt` (KyrFormat; bin/kyrie kyr fmt, --write, --check), a layout that moves only where lines
+      stand, its own format and the same module over the whole corpus (scripts/kyr-format.ts: 52 of 866 modules not
+      yet in it, none read differently); the rubric re-scored (ecosystem 3 → 3.5). Left: the setting's words out of
+      the grammar (OR-2156), the oracle over the fragment corpus (OR-2561), the corpus formatted (52 files) and the
+      tutorial's later chapters
     When: M22-beta, Instruments
 
   Scenario: Kyr's manual begins with a chapter that grows the door into a small story, every piece of it tested
@@ -298,3 +301,8 @@ Feature: Generation and tables
     Spec: test/small/kyr-grammar.test.ts
     In: the grammar of Kyr, its reference
     Test: is what the grammars and their examples write now
+
+  Scenario: Kyr's formatter writes the same module in its one layout, and is its own format
+    Spec: test/small/kyr-format.test.ts
+    In: Kyr's formatter
+    Test: writes the corpus's smallest modules not yet in its layout as the same modules, and is its own format

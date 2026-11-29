@@ -81,6 +81,9 @@ oracle (scripts/kyr-oracle.ts).
 - Every form of declaration, its rules as the grammar writes them, its words and an example: the reference,
   [doc/authoring/kyr-grammar.md](../../doc/authoring/kyr-grammar.md), written from the grammars and
   `src/examples/forms.kyr` by `bin/kyrie kyr grammar --write` (`GrammarPage`; test/small/kyr-grammar holds it fresh).
+- Kyr's one layout: `KyrFormat.text(text)`, from Kyrie's checkout `bin/kyrie kyr fmt <file.kyr>` (or `--write`,
+  `--check` over files). It moves only where lines stand, so the module it writes is the same module, and it is its
+  own format (test/small/kyr-format; `bun scripts/kyr-format.ts` proves it over the whole corpus).
 - How to write Kyr: [doc/authoring](../../doc/authoring).
 - The three levels (Effect, World and Mercy): [doc/design/direction-2026-11-28-two-kyrs.md](../../doc/design/direction-2026-11-28-two-kyrs.md).
 - The package's place among Kyrie's: [platform-separation.md](../../doc/architecture/mission-22-beta/platform-separation.md).
