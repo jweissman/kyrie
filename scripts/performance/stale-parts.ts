@@ -2,7 +2,7 @@
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
 import { Travel } from '../../src/session/travel';
-import { KeptReading, WorldReads, type Kept, type Picks, type World } from '../../src/lang/index';
+import { KeptReading, WorldReads, type Kept, type Picks, type World } from 'kyr-lang';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 
@@ -33,8 +33,8 @@ export class StaleParts {
     '../../src/ui/quarters:Quarters:shown', '../../src/ui/exposure:Exposure:of', '../../src/ui/carriers:Carriers:worn',
     '../../src/ui/withheld:Withheld:rows', '../../src/ui/choice-grouping:ChoiceGrouping:group',
     '../../src/ui/chart-model:ChartModel:kept', '../../src/presentation/talk-weight:TalkWeight:shown',
-    '../../src/ui/town-plan:TownPlan:of', '../../src/ui/itinerary:Itineraries:shown', '../../src/lang/earned:Earned:of',
-    '../../src/ui/patience:Patience:of', '../../src/lang/observation-text:ObservationText:presented',
+    '../../src/ui/town-plan:TownPlan:of', '../../src/ui/itinerary:Itineraries:shown', '../../packages/kyr-lang/src/earned:Earned:of',
+    '../../src/ui/patience:Patience:of', '../../packages/kyr-lang/src/observation-text:ObservationText:presented',
     '../../src/presentation/player-view:PlayerView:perceive', '../../src/presentation/player-view:PlayerView:chronicle',
     '../../src/presentation/glance:Glance:of', '../../src/presentation/compass:Compass:of',
     '../../src/presentation/likenesses:Likenesses:with', '../../src/presentation/succession:Succession:next',

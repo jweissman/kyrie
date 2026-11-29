@@ -4,7 +4,7 @@ import { Runner } from '../src/cli/runner';
 import { PlayerRevision } from '../src/presentation/player-revision';
 import { KeptParts } from '../src/ui/kept-parts';
 import { Outcome } from '../src/presentation/outcome';
-import { WorldMemo } from '../src/lang/index';
+import { WorldMemo } from 'kyr-lang';
 import { CharacterSheets } from '../src/presentation/character-sheet';
 import { AbilityRows } from '../src/ui/ability-rows';
 import { ScreenModel } from '../src/ui/screen-model';
