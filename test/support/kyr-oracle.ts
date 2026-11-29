@@ -16,6 +16,9 @@ export class KyrOracle {
   private static count = 0;
   private steps = 0;
   private differs?: string;
+  // The host's own act this step (not the fragment's, and no walk), and whether it took the fragment outside.
+  private hosted = false;
+  private left = false;
   private constructor(private readonly at: { out: string; spec: string; n: number }, private readonly module: Module,
     private run: KyrInterpreter) {}
   // Begun beside a tiny world, where KYR_ORACLE names a file; outside the reference's semantics, said so and not
@@ -26,15 +29,23 @@ export class KyrOracle {
     const kyr = /^\s*(\/\/[^\n]*\n\s*)*Module\s/.test(text) ? text : `Module t "A world of one module" {\n${text}\n}`;
     const spec = this.spec(), n = ++this.count, verdict = (why: string, module = '?') =>
       appendFileSync(out, `${JSON.stringify({ n, spec, module, verdict: 'outside', why, steps: 0 } satisfies Verdict)}\n`);
-    let module: Module;
-    try { module = this.joined(ModuleParser.parse(kyr)); } catch (e) {
+    let parsed: Module;
+    try { parsed = this.joined(ModuleParser.parse(kyr)); } catch (e) {
       verdict(this.reason((e as Error).message)); return;
     }
-    const why = this.outside(module);
-    if (why) { verdict(why, module.id); return; }
-    try { new ModuleCompiler().validate(module); } catch (e) {
-      verdict(this.reason((e as Error).message), module.id); return;
+    const why = this.outside(this.withMembers(parsed, world));
+    if (why) { verdict(why, parsed.id); return; }
+    // A way of the fragment's is walked by the kernel's own act (data/rules/passages.kyr's go), which is Kyr, and a
+    // company has been where it stands (core's been_there).
+    const walked = !parsed.entities.some(e => e.type === 'passage') ? parsed : { ...parsed,
+      actions: [...parsed.actions, this.kernelPart('go').act],
+      rules: [...parsed.rules ?? [], this.kernelPart('been_there').rule] };
+    // Checked as the compiler checks a module, before the host's members are joined to it (the compiler binds a
+    // member to a creature, which the reference has none of).
+    try { new ModuleCompiler().validate(walked); } catch (e) {
+      verdict(this.reason((e as Error).message), parsed.id); return;
     }
+    const module = this.withMembers(walked, world);
     const oracle = new KyrOracle({ out, spec, n }, module, KyrInterpreter.start(module, this.state(module, world)));
     oracle.compare(world, 'the start');
     return oracle;
@@ -46,17 +57,79 @@ export class KyrOracle {
     const act = this.run.offered().find(a => a.label === label);
     try {
       if (act) { this.run = this.run.take(act.id).next; }
+      else if (this.module.actions.some(a => a.name === label && (a.topic || a.speaker))) {
+        // A topic is asked within the talk the host opens (who is spoken with), which the reference has not.
+        this.differs = 'talk the host opens'; this.left = true;
+      }
       else if (this.module.actions.some(a => a.name === label)) {
         this.differs = `${label}: offered by the host, not by the reference`;
       }
+      else { this.walk(world, label); }
     } catch (e) { this.differs = `${label}: ${KyrOracle.reason((e as Error).message)}`; }
     this.steps++;
     this.compare(world, label);
   }
+  // A command the host performed (as the page sends it): the fragment's act where it is one, by its id as the
+  // reference names it; else a walk, as a step's.
+  performed(command: string, world: World) {
+    if (this.differs) { return; }
+    const plain = command.replaceAll(`${this.module.id}__own_`, '').replaceAll(`${this.module.id}__`, '');
+    try {
+      // By its bound id, or by its name alone where the host grounds an act of one binding so (t__take_bell).
+      const offered = this.run.offered(), named = offered.filter(a => a.action === plain);
+      const act = offered.find(a => a.id.replaceAll(' ', '') === plain) ?? (named.length === 1 ? named[0] : undefined);
+      if (act) { this.run = this.run.take(act.id).next; } else { this.walk(world, command); }
+    } catch (e) { this.differs = `${command}: ${KyrOracle.reason((e as Error).message)}`; }
+    this.steps++;
+    this.compare(world, command);
+  }
+  // A step the host took that is not the fragment's act: where it moved one of the fragment's companies (a way, or
+  // several on one itinerary), the reference walks it there by the kernel's go, the fewest ways first; where none
+  // takes it there, the two differ. A step that moves nobody (the host's wait) is the host's alone.
+  private walk(world: World, label: string) {
+    this.hosted = true;
+    for (const g of this.module.entities.filter(e => e.type === 'group').map(e => e.id)) {
+      const there = this.where(this.own(world, `${this.module.id}__`), g), here = this.where(this.own(this.run.world), g);
+      if (!there || there === here) { continue; }
+      this.hosted = false;
+      const path = this.path(g, there);
+      if (!path) { this.differs = `${label}: the host took ${g} to ${there}, which no way of the reference reaches`; return; }
+      this.run = path;
+    }
+  }
+  private where(facts: string[], g: string): string | undefined {
+    return facts.find(f => f.startsWith(`at(${g}, `))?.slice(`at(${g}, `.length, -1);
+  }
+  // The reference walked by go, breadth first, to where a company is to be; none past eight ways.
+  private path(g: string, to: string): KyrInterpreter | undefined {
+    let frontier = [this.run];
+    const seen = new Set([this.where(this.own(this.run.world), g)]);
+    for (let depth = 0; depth < 8 && frontier.length; depth++) {
+      const next: KyrInterpreter[] = [];
+      for (const run of frontier) {
+        for (const act of run.offered().filter(a => a.action === 'go' && a.binding.actor === g)) {
+          const after = run.take(act.id).next, at = this.where(this.own(after.world), g);
+          if (at === to) { return after; }
+          if (!seen.has(at)) { seen.add(at); next.push(after); }
+        }
+      }
+      frontier = next;
+    }
+    return undefined;
+  }
+  // After a step, the two compared. Where the host's own act (a blow in a fight, a hand hired: no act of the
+  // fragment's, no way walked) changed the fragment's facts, the fragment is outside the reference from then on, which
+  // cannot say what a host's act does; any other difference is one.
   private compare(world: World, after: string) {
-    if (!this.differs) { this.differs = this.difference(world, after); }
-    const v: Verdict = { n: this.at.n, spec: this.at.spec, module: this.module.id, verdict: this.differs ? 'differ' : 'agree',
-      steps: this.steps, ...this.differs ? { why: this.differs } : {} };
+    const hosted = this.hosted;
+    this.hosted = false;
+    if (!this.differs) {
+      this.differs = this.difference(world, after);
+      if (this.differs && hosted) { this.differs = "the host's own act"; this.left = true; }
+    }
+    const verdict = this.left ? 'outside' : this.differs ? 'differ' : 'agree';
+    const v: Verdict = { n: this.at.n, spec: this.at.spec, module: this.module.id, verdict, steps: this.steps,
+      ...this.differs ? { why: this.differs } : {} };
     appendFileSync(this.at.out, `${JSON.stringify(v)}\n`);
   }
   private difference(world: World, after: string): string | undefined {
@@ -98,19 +171,47 @@ export class KyrOracle {
   // What the reference cannot say of a module: what only a host does.
   private static outside(m: Module): string | undefined {
     if (m.actions.some(a => a.resolve)) { return 'an act resolved by a check'; }
-    if (m.actions.some(a => a.topic || a.speaker)) { return 'talk'; }
+    // Talk is the fragment's acts (its topics), the host's opening of it a step of its own.
     if ((m.observations ?? []).some(o => o.teaches)) { return 'an observation that teaches'; }
-    if ((m.people ?? []).length) { return 'people'; }
+    // A person is an entity where it stands, its facts the module's; a staging (a situation of the library installed
+    // beside) is the host's.
+    // What the host's own acts do to them (a blow, a hire) takes the fragment outside where it does (see compare).
+    if ((m.stagings ?? []).length) { return 'a staging'; }
     if ((m.pursuits ?? []).length) { return 'pursuits'; }
-    if (m.entities.some(e => e.exit || e.type === 'passage')) { return 'ways'; }
+    // A way the kernel's go walks is the reference's; an exit (the host's own way out), and a way that needs
+    // something carried or known of the company's members, are the host's.
+    if (m.entities.some(e => e.exit)) { return 'an exit'; }
+    if (m.initial.some(c => c.kind === 'assert' && ['needs', 'needsInto'].includes(c.call.name))) {
+      return 'a way that needs something';
+    }
     // A parameter the host grounds in what it makes (the company's members, their things), which the module does not
     // declare.
     if (m.actions.some(a => (a.parameters ?? []).some(p => p.type !== 'entity'
       && !m.entities.some(e => e.type === p.type)))) { return 'a parameter only the host grounds'; }
     if ((m.rules ?? []).some(r => r.anchor || r.place || r.held || r.teaches)) { return 'a rule heard or placed'; }
+    // The company's members are the host's (made of its party, not declared): what reads them (memberOf, awake, a
+    // calling) is the host's to say.
     if (m.actions.some(a => a.duration || a.until || a.interrupt)
       || JSON.stringify([m.rules ?? [], m.actions.map(a => a.requires)]).includes('"clock"')) { return 'time'; }
     return undefined;
+  }
+  // The host's members of the fragment's companies, and what their facts name besides (a calling), as the reference's
+  // entities: the host makes them of its party, and the fragment's acts and rules read them (memberOf, awake,
+  // hasCalling, an act's member).
+  private static withMembers(m: Module, world: World): Module {
+    const prefix = `${m.id}__`, plain = (s: string) => s.startsWith(prefix) ? s.slice(prefix.length) : s;
+    const groups = new Set(m.entities.filter(e => e.type === 'group').map(e => e.id));
+    const facts = world.snapshot.relations;
+    const members = new Set(facts.filter(r => r.name === 'memberOf' && groups.has(plain(r.args[1]!))).map(r => plain(r.args[0]!)));
+    const types = new Map(m.relations.map(s => [s.name, s.types]));
+    const made = new Map<string, string>([...members].map(id => [id, 'member']));
+    for (const r of facts.filter(f => members.has(plain(f.args[0] ?? '')))) {
+      r.args.slice(1).forEach((a, i) => { const t = types.get(r.name)?.[i + 1];
+        if (t && t !== 'entity' && !m.entities.some(e => e.id === plain(a))) { made.set(plain(a), t); } });
+    }
+    const named = (id: string) => world.module.entities.find(e => e.id === id || plain(e.id) === id)?.name ?? id;
+    return { ...m, entities: [...m.entities, ...[...made].filter(([id]) => !m.entities.some(e => e.id === id))
+      .map(([id, type]) => ({ id, type, name: named(id) }))] };
   }
   private static reason(message: string): string {
     return message.split('\n')[0]!.replace(/Line \d+, col \d+: /, '').replace(/\b[a-z]\w*__\w+/g, '…').slice(0, 80);
@@ -124,6 +225,12 @@ export class KyrOracle {
       relations: pick(m.relations, k => k.relations), measures: pick(m.measures, k => k.measures),
       queries: pick(m.queries, k => k.queries),
       entities: [...m.entities, ...kernel.flatMap(k => k.entities).filter(e => !m.entities.some(x => x.id === e.id))] };
+  }
+  // A kernel act or rule by its id (passages.kyr's go: its words the reference's, its time the host's).
+  private static kernelPart(id: string) {
+    const k = this.kernelModules();
+    return { act: k.flatMap(m => m.actions).find(a => a.id === id)!,
+      rule: k.flatMap(m => m.rules ?? []).find(r => r.id === id)! };
   }
   private static kernelModules(): Module[] {
     const root = join(import.meta.dir, '../../data/rules');

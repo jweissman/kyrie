@@ -92,6 +92,7 @@ export class Tiny {
   // A command by its id, as the page sends it, told as the page tells it.
   async perform(command: string): Promise<this> {
     const c = this.campaign, before = PlayerView.observe(c), event = await this.within(() => this.session.leg(command));
+    this.oracle?.performed(command, this.world);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     // Charted, as the page's frame is (Itineraries.charted): the page draws the map from it.
     this.screen = Itineraries.charted(c, ScreenModel.build(c));
