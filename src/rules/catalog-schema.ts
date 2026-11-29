@@ -275,6 +275,9 @@ export interface CharacterClass {
   drawn?: false;
   // Where it stands in a fight: in the rear, behind those who fight hand to hand (a mage), or in front (unstated).
   rank?: 'rear';
+  // Its unarmed strike's damage from a character level on (the SRD's monk, Martial Arts: a d4 from the first, a d6
+  // from the fifth, a d8 from the eleventh, a d10 from the seventeenth), in place of the fist's 1d2.
+  unarmed?: Record<string, string>;
   omits?: Omissions; source: Source;
 }
 export interface CallingFeature { level: number; abilities?: string[]; traits?: string[] }

@@ -15,6 +15,8 @@ export interface WeaponProfile {
   tags?: string[];
   // false: its blow sets off nothing by its damage type (WeaponStats.triggers: an unarmed strike's).
   triggers?: false;
+  // Struck with Dexterity where it is the better score (the SRD's finesse; a monk's unarmed strike, Martial Arts).
+  finesse?: true;
   // What a blow of it carries when it lands (its kind's riders: a ghoul's bite paralyses).
   onHit?: Effect[];
   // A fixed routine's individual ascending attack bonus and signed damage bonus, not added to its scores.
@@ -53,6 +55,11 @@ export class Fighting {
     const hide = Math.max(defender.hide ?? 0, defender.modifiers.hide ?? 0);
     return 10 - armour - hide + (defender.modifiers.ac ?? 0) - this.statMod(defender.dexterity);
   }
+  // The score a blow is struck with: Dexterity for a missile, the better of the two for a finesse blow, else Strength.
+  private static score(attacker: Combatant, missile: boolean): number {
+    return missile ? attacker.dexterity : attacker.weapon.finesse ? Math.max(attacker.dexterity, attacker.strength)
+      : attacker.strength;
+  }
   // Fighting.attack: a d20 at or above THAC0 − AC − to-hit hits; a natural 1 always misses; 20 less the critical range
   // increase is a critical; a defender with evasion then rolls d20 at or above 20 − evasion to cancel the hit.
   // What a blow is struck at, one number for the roll, its forecast and the page: a fixed stat block's to-hit, or the
@@ -60,7 +67,7 @@ export class Fighting {
   static toHit(attacker: Combatant): number {
     const missile = attacker.weapon.missile === true;
     const fixed = attacker.weapon.attackBonus;
-    return (fixed === undefined ? attacker.fixedToHit ?? this.statMod(missile ? attacker.dexterity : attacker.strength)
+    return (fixed === undefined ? attacker.fixedToHit ?? this.statMod(this.score(attacker, missile))
       : this.thac0(attacker.level) - 21 + fixed)
       + (attacker.modifiers.toHit ?? 0);
   }
@@ -132,7 +139,7 @@ export class Fighting {
     const bonus = critical ? Math.max(1, Math.round(rolled * 0.2 * Math.max(1, Math.floor(attacker.level / 5)))) : 0;
     const missile = attacker.weapon.missile === true;
     const stat = attacker.weapon.damageBonus ?? (attacker.weapon.lesser ? 0
-      : Math.max(0, this.statMod(missile ? attacker.dexterity : attacker.strength)));
+      : Math.max(0, this.statMod(this.score(attacker, missile))));
     const melee = missile ? 0 : Math.max(0, meleeBonus);
     const amount = rolled + bonus + stat + melee;
     return { amount: attacker.weapon.damageBonus === undefined ? amount : Math.max(1, amount), critical: bonus };

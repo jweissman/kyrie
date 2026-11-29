@@ -43,7 +43,7 @@ export class LedAgain {
   static readonly passing = new Set(['at', 'stoodAt', 'tookWay', 'arrivedAt', 'lingered', 'warned', 'patience',
     'hungry', 'weary', 'lastSlept']);
   // The reasons that are the aim's (see Why).
-  private static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help']);
+  static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help']);
   // What is led for the time it takes (a wait for the day, a night's camp): its time is what changes.
   private static readonly timed = new Set(['wait', 'rest', 'camp', 'study']);
   // A command that lets time pass and does nothing else.

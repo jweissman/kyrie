@@ -48,15 +48,18 @@ export class FirstHour {
     const stones = c.module.entities.find(e => /_wood_stones$/.test(e.id))?.id ?? '';
     const stair = stones.replace(/_wood_stones$/, '_ud');
     let at: number | null = null;
-    const places: string[] = [], round: string[] = [], ways = new Set<string>();
+    const places: string[] = [], round: string[] = [], ways = new Map<string, number>();
     for (let i = 0; i < moves && c.running; i++) {
       for (const r of PlayerView.choices(c)) { offered.add(r.choice.name); }
       const here = c.world.one('at', 'party') ?? '', lead = h.glanced.glance.acts[0];
       places.push(here);
       if (lead?.command && LedAgain.way(lead.command)) {
-        const way = `${here}|${lead.command}|${lead.why}|${LedAgain.of(c).mark}`;
-        if (ways.has(way)) { round.push(`${here}: ${lead.label}`); }
-        ways.add(way);
+        // Round where led again with nothing happened since; but the aim's own way once more, as LedAgain allows it
+        // (led back from where it goes, the way on is still the aim's: test/weir-route), the monk turned back from
+        // the halls' gallery by what waits in it and led toward it again.
+        const way = `${here}|${lead.command}|${lead.why}|${LedAgain.of(c).mark}`, times = (ways.get(way) ?? 0) + 1;
+        if (times > (LedAgain.aimed.has(lead.why) ? 2 : 1)) { round.push(`${here}: ${lead.label}`); }
+        ways.set(way, times);
       }
       if (at === null && stair && (here === stair || here.startsWith(`${stair}_`))) { at = i; }
       const forced = failing && this.words.test(h.glanced.glance.acts[0]?.label ?? '');

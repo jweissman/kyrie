@@ -307,9 +307,13 @@ export class CatalogContext {
     }
 
     // A body's own blows carry its kind's riders (see Statistics.riders); a weapon in hand carries none of them.
+    // Bare-handed, a calling trained to fight so strikes as it is taught (the SRD's monk, Martial Arts: its die by
+    // level, struck with Dexterity where it is the better score).
+    const fist = this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural);
+    const unarmed = !wielded && fist.id === 'fist' ? CanonRuntime.unarmed(creature.classId, creature.base.level) : undefined;
     return { modifiers: ModifierSet.sum(this.held(creature)), hooks,
       weapon: wielded ? this.weapon(wielded.definition, undefined, wielded.material)
-        : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
+        : natural?.strikes ? routine![0]! : unarmed ? { ...fist, damage: unarmed, finesse: true } : fist,
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,
       ...CatalogContext.hide(creature.raceId, natural) ? { hide: CatalogContext.hide(creature.raceId, natural) } : {},

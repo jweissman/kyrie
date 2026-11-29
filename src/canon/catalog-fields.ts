@@ -33,7 +33,7 @@ const fields = {
   class: ['name', 'description', 'life', 'defined', 'becomes', 'regard', 'gather', 'paid', 'hitDie', 'attributes',
     'gold', 'abilities', 'playable', 'adventuring', 'skills', 'learns', 'practice', 'specializations', 'weapons', 'armor',
     'startingGear', 'features', 'proficiencies', 'slots',
-    'spellcasting', 'powers', 'drawn', 'rank', 'omits', 'source'],
+    'spellcasting', 'powers', 'drawn', 'rank', 'unarmed', 'omits', 'source'],
   skill: ['name', 'description', 'source', 'rests', 'means'],
   plant: ['name', 'looks', 'habitats', 'source', 'portrait', 'uses', 'abundance', 'stand', 'yields', 'gathered',
     'count', 'cut', 'grounds', 'climates'],

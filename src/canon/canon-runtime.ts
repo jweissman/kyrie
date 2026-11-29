@@ -27,6 +27,12 @@ export class CanonRuntime {
   static itemAliases(): Readonly<Record<string, string>> { return Canon.aliases.items ?? {}; }
   // A people's own natural weapons and their damage (a lizardfolk's bite, 1d4).
   static natural(raceId: string): Record<string, string> | undefined { return Canon.ancestries[raceId]?.natural; }
+  // A calling's unarmed strike at a level, where it strikes better than a fist (the SRD's monk, Martial Arts).
+  static unarmed(classId: string | undefined, level: number): string | undefined {
+    const by = classId ? Canon.classes[classId]?.unarmed : undefined;
+    return by && Object.entries(by).filter(([from]) => Number(from) <= level)
+      .sort((a, b) => Number(b[0]) - Number(a[0]))[0]?.[1];
+  }
   // A people's natural armour, its hide (a lizardfolk's scales).
   static hide(raceId: string): number | undefined { return Canon.ancestries[raceId]?.hide; }
   // The weapon a wielder of a people fights with, of its own size (the SRD's: an ogre's club is a great club, a
