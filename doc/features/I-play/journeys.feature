@@ -1,0 +1,93 @@
+# I. Play › Travel.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Journeys over known ways
+
+  Scenario: the land is revealed as a journey crosses it, hex by hex, not after it
+    Wanted: the land is revealed as a journey crosses it, hex by hex, not after it
+    Toward: test/features/world/exploration.pin.test.ts (World › Non-linear traversal: it.todo)
+
+  Scenario: exploring a region is an act of its own, rolled on the region's table of finds
+    Wanted: exploring a region is an act of its own, rolled on the region's table of finds
+    Toward: test/features/world/exploration.pin.test.ts (World › Non-linear traversal: it.todo)
+
+  Scenario: crossing into a new hex draws from what that hex may hold
+    Wanted: crossing into a new hex draws from what that hex may hold
+    Toward: test/features/world/exploration.pin.test.ts (World › Non-linear traversal: it.todo)
+
+  Scenario: revealing a hex earns experience
+    Wanted: revealing a hex earns experience
+    Toward: test/features/world/exploration.pin.test.ts (World › Non-linear traversal: it.todo)
+
+  Scenario: a Cartographers' guild pays for and honours what the company has mapped
+    Wanted: a Cartographers' guild pays for and honours what the company has mapped
+    Toward: test/features/world/exploration.pin.test.ts (World › Non-linear traversal: it.todo)
+
+  Scenario: is on the map alone, its aim leading there in gold, and the map sets out on it
+    Spec: test/features/world/map-crossing.pin.test.ts
+    In: a way to another hex
+    Test: is on the map alone, its aim leading there in gold, and the map sets out on it
+
+  Scenario: tells the frontier from the retreat underground, and sees an aim through
+    Spec: test/small/frontier.test.ts
+    In: the laboratory walked straight at its aim
+    Test: tells the frontier from the retreat underground, and sees an aim through
+
+  Scenario: never draws a way back as worth a look for another aim, and says which aim
+    Spec: test/small/held-ways.test.ts
+    In: the laboratory walked curious
+    Test: never draws a way back as worth a look for another aim, and says which aim
+
+  Scenario: takes a second expedition down to where the first made sure, in one act, by the same legs
+    Spec: test/features/world/the-way-made-sure.pin.test.ts
+    In: World › The way made sure
+    Test: takes a second expedition down to where the first made sure, in one act, by the same legs
+
+  @NM-01 @P1 @requirement
+  Scenario: No road junctions
+    Wanted: No road junctions: a road out goes into a town and back out (16–23 ways a seed, at most 2 hexes); tracks
+      are straight lines
+    Status: open (19 Nov, re-triaged from deferred)
+    How: no road junctions in the land's drawing yet (no junction, fork or crossroads in src/world; the owner asked
+      for credible rendered routes with junctions before M20's closure); a road out still enters a town and leaves it,
+      tracks straight. On the map, the first thing a player uses. Was: Left for M21 (11 Nov)
+    Sources: E126 (left), E132 (left), H §2.7, mem:m20-owner-before-closure §1
+    When: M21
+
+  @OR-344 @P2 @requirement
+  Scenario: Journeys over known ways
+    Wanted: Journeys over known ways: the capability as its pins hold it (the land is revealed as a journey crosses
+      it, hex by hex, not after it; exploring a region is an act of its own, rolled on the region's table of finds;
+      crossing into a new hex draws from what that hex may hold; revealing a hex earns experience; a Cartographers'
+      guild pays for and honours what the company has mapped; tells the frontier from the retreat underground, and
+      sees an aim through …) | the feature map, 24 Nov (doc/architecture/feature-map.md: a capability pinned that no
+      request asked for)
+    Status: open (24 Nov)
+    How: 2 of 7 pins met; open: the land is revealed as a journey crosses it, hex by hex, not after it; exploring a
+      region is an act of its own, rolled on the region's table of finds; crossing into a new hex draws from what that
+      hex may hold; revealing a hex earns experience
+    When: M22-beta, feature map
+
+  @OR-1540 @P3 @requirement
+  Scenario: What is left blank in the reference game's first level, after the way on was marked (OR-1502)
+    Wanted: What is left blank in the reference game's first level, after the way on was marked (OR-1502): beside the
+      robbers' captain, the recess's way back is the retreat, drawn plain, and the robbers' room shut by its own way
+      out leads only to the forecourt, plain; in the barrow's passage a way on led twice with nothing changed is held
+      (OR-417) and drawn bare (9, 6 and 5 moves over fifteen lives, median 1 a life) | scripts/quantity/leads.ts, 27
+      November (OR-1502's remainder)
+    Status: open (27 Nov)
+    How: a requirement; whether a way held for going round may still bear its mark is the call to make (OR-417 holds
+      the lead, not the mark), and the shut room is the world's to open or say
+    When: M22-beta, Game
+
+  @OR-1912 @P3 @direction
+  Scenario: In play only the barrow's counterweight makes a place below sure
+    Wanted: In play only the barrow's counterweight makes a place below sure. The ropes (the dead-shaft, the king's
+      chimney) need a rope, and the delver never carries one down: it buys torches, a ration and a firebomb. The
+      review's other staging points (a camp secured, a companion recruited below, a shaft opened) make no place sure |
+      the way down made sure (OR-1910), 28 November
+    Status: open (28 Nov)
+    How: a direction; acceptance: on a fragment spec, a camp made in a deep room, or a companion met below, secures
+      that room (securedBy, secureWhen); and the town gives a reason to carry a rope down
+    When: M22-beta, World

@@ -1,0 +1,109 @@
+# I. Play › Conflict.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Engagements and warnings
+
+  Scenario: in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
+    Spec: test/features/conflict/engaged.pin.test.ts
+    In: Conflict › An engagement answered
+    Test: in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
+
+  Scenario: at the drove's gate well, the conger warning: the same
+    Spec: test/features/conflict/engaged.pin.test.ts
+    In: Conflict › An engagement answered
+    Test: at the drove's gate well, the conger warning: the same
+
+  Scenario: before a fight the company is told what is at risk, as it reckons it, in words
+    Wanted: before a fight the company is told what is at risk, as it reckons it, in words
+    Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Transparent stakes: it.todo)
+
+  Scenario: hides the way she dug until she tells of it, or the ossuary is searched
+    Spec: test/features/conflict/parley.pin.test.ts
+    In: Conflict › A band answered more ways than one
+    Test: hides the way she dug until she tells of it, or the ossuary is searched
+
+  Scenario: talked round (seed p1), lets the company be, and tells of the tunnel when asked
+    Spec: test/features/conflict/parley.pin.test.ts
+    In: Conflict › A band answered more ways than one
+    Test: talked round (seed p1), lets the company be, and tells of the tunnel when asked
+
+  Scenario: lied to (seed p3), lets the tunnel slip, and after a night falls on the company when it comes back
+    Spec: test/features/conflict/parley.pin.test.ts
+    In: Conflict › A band answered more ways than one
+    Test: lied to (seed p3), lets the tunnel slip, and after a night falls on the company when it comes back
+
+  Scenario: lied to badly (seed p0), falls on the company at once
+    Spec: test/features/conflict/parley.pin.test.ts
+    In: Conflict › A band answered more ways than one
+    Test: lied to badly (seed p0), falls on the company at once
+
+  Scenario: warned off (seed p4), quits the den once the company has gone, and the den is found empty
+    Spec: test/features/conflict/parley.pin.test.ts
+    In: Conflict › A band answered more ways than one
+    Test: warned off (seed p4), quits the den once the company has gone, and the den is found empty
+
+  @CB-28 @P2 @requirement
+  Scenario: Two forecast cases unmeasured
+    Wanted: Two forecast cases unmeasured: hobs reckoned "hard" that never hit want a placed-band measurement (hobs
+      are not a catalogued kind, so the gauntlet cannot fight them); a lone level-one mage against one beetle is
+      called "grave" and won 85 times in 100, the forecast's one cautious over-call (split from CB-02, 20 November)
+    Status: open (20 Nov)
+    When: M22, rules
+
+  @OA-05 @P2 @requirement
+  Scenario: Review T1, a departure reckoning
+    Wanted: Review T1, a departure reckoning: before setting out, route and terrain, duration and arrival light,
+      rations and certain costs, known danger, what the company knows, route alternatives; preview, journey and
+      arrival agree
+    Status: open · progress (19 Nov, audit)
+    How: the map's card says the time and the arrival ("About 6½ hours, arrive 2:20 p.m."). Open: rations, light, what
+      the company knows and route alternatives before setting out
+    When: M22 (a new contract beyond M21's lines), playability
+
+  @OP-04 @P2 @requirement
+  Scenario: The owner asks whether foes should fall on a company that walks out of their ground
+    Wanted: The owner asks whether foes should fall on a company that walks out of their ground. As the rules stand: a
+      band that has warned the company lets it go when it leaves (obeying the warning; temper_let_go), a savage one
+      falls on whoever comes (BP-04), and a fight already begun is left only by its own flee (a chance, a failed try
+      costs the turn). Not yet: walking on past a band that warned the company off, into its ground, provoking it
+      (BP-04's general case); a parting blow on leaving a fight's place outside the fight. A rules decision for the
+      owner
+    Status: open (19 Nov, audit)
+    How: a rules decision for the owner, unchanged: walking on past a band that warned the company off, into its
+      ground; a parting blow on leaving a fight's place outside the fight
+    When: M21, rules (owner's decision)
+
+  @OR-1447 @P2 @requirement
+  Scenario: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
+    Wanted: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and thinking
+      inhabitants of the third; the king-barrow's own material puts them the other way about (the robbers' captain in
+      the passage-grave, the halls' territorial hounds, ghouls, mourners and corpse-lights, the king's door between
+      the halls and the grave), and the grammars were built where the barrow has them. The halls' hazard is answered
+      by what was there (warnings, listening at ways, the shrine-keeper's counsel of what lies past a level, a grave
+      way gone round, a band killed and its room taken by newcomers), with no pin of its own that a choice made there
+      is read later | the World builder's five expeditions, 27 November
+    Status: open (27 Nov)
+    How: a requirement; acceptance: a pin in which observing or preparing for the halls' hazard (listening, the
+      counsel, a light or a firebomb bought for it) changes what the company meets there, read on a later trip
+    When: M22-beta, World
+
+  @OR-2335 @P2 @direction
+  Scenario: Fights end only in death or flight
+    Wanted: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,
+      restraint, custody after), morale derived from wounds, odds, leadership, loyalty, escape and stakes, capture and
+      its prisoner situation | an external review shared by the owner, 28 November, night
+      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+    Status: open (29 Nov)
+    How: a direction, the first extension of combat after "fights that cost"
+    When: M22-gamma, Game
+
+  @OR-343 @P2 @requirement
+  Scenario: Engagements and warnings
+    Wanted: Engagements and warnings: the capability as its pins hold it (before a fight the company is told what is
+      at risk, as it reckons it, in words; in a1's corn-store runs, the rats warning: only the answers to them, and
+      the map put away; at the drove's gate well, the conger warning: the same) | the feature map, 24 Nov
+      (doc/architecture/feature-map.md: a capability pinned that no request asked for)
+    Status: open (24 Nov)
+    How: 2 of 3 pins met; open: before a fight the company is told what is at risk, as it reckons it, in words
+    When: M22-beta, feature map

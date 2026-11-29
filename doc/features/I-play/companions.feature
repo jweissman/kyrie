@@ -1,0 +1,82 @@
+# I. Play › The company.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Companions and hirelings
+
+  Scenario: lets the company work for its keep, and then sleep on the house
+    Spec: test/inn-work.test.ts
+    In: at the inn
+    Test: lets the company work for its keep, and then sleep on the house
+
+  Scenario: lets a bard sing for the supper, for coin, once an evening
+    Spec: test/inn-work.test.ts
+    In: at the inn
+    Test: lets a bard sing for the supper, for coin, once an evening
+
+  Scenario: draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
+    Spec: test/features/character/company-faces.pin.test.ts
+    In: Character › The company drawn by one face
+    Test: draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
+
+  @OR-1200 @P1 @requirement
+  Scenario: Fatigue as the engine's pacing
+    Wanted: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel for every
+      setting; enervating acts (economic, magical or otherwise transforming) declared so by the engine, held
+      (Choice.hold) and spending a point, their rows saying so; everything else open when the points are spent | the
+      owner, 26 November (doc/design/direction-2026-11-26-tethys.md)
+    Status: open (26 Nov)
+    How: a requirement; acceptance: the budget a kernel concept (no fantasy word in it), declared enervating acts held
+      and charged under a spec, the page and the terminal alike showing the cost on the row, a spent budget refusing
+      only those acts; the reference game's first enervating acts named
+    When: M22-beta, Game
+
+  @OR-281 @P1 @requirement
+  Scenario: People who anchor an undertaking still only what they are
+    Wanted: People who anchor an undertaking still only what they are: the surveyor's son of a town's tie, the woman
+      in black who puts a price on the raiders, the Guldríce agent; each wants a stable identity resolved from the
+      facts or drawn by their identity (a name or a chosen mystery, who they are to whom, why there), found by a
+      census of the consequential people of seeded countries (split from OR-304) | OR-304
+    Status: open (24 Nov)
+    When: M22-beta, World
+
+  @OR-1126 @P2 @requirement
+  Scenario: Pack animals and a carrying limit felt
+    Wanted: Pack animals and a carrying limit felt: a mule or pony bought or hired (rung 1) carries more home, and
+      what the company cannot carry stays below, to be come back for | the owner, 26 November ("an economy that can
+      only support 200 gold in purchases is not a serious adventuring economy")
+    Status: open (26 Nov)
+    How: acceptance: a pin where a deep run's take is left in part without the mule and brought up whole with it; the
+      carrying model (src/ui/carriers.ts) the engine's, every client alike; 27 Nov: carrying is not what holds the
+      take back: the five expeditions carried up all they took (OR-1520)
+    When: M22-beta, World
+
+  @PV-02 @P2 @requirement
+  Scenario: The Befriender
+    Wanted: **The Befriender:** bond with a recruitable animal, travel together, a consequential event, separate,
+      reunite with the bond intact. Exists: `pet` (tame animals tolerate and greet), a ranger's companion.
+      **Unknown:** an animal as a member that travels and stays where it is left; a `bonded` fact that outlasts
+      separation. A tiny-world probe first
+    Status: open · progress (15 Nov)
+    How: pinned, test/small/befriender (an animal as an escort, led, left and found again; the bond outlasts
+      separation); open: an animal as a member of the company
+    When: M21, rules (probe)
+
+  @PV-04 @P2 @requirement
+  Scenario: The Commander
+    Wanted: **The Commander:** recruit a small group, issue an order, resolve a conflict by the rules, preserve its
+      consequences. **Missing:** a verb for ordering a hired member or group and the rule that makes the order what
+      they then do: a design question for the owner
+    Status: open · progress (16 Nov ruling 4)
+    How: pinned engine side, test/small/commander (hold_here, call_on; orders grouped to the retainer); open: a
+      group's order resolved in a conflict
+    When: owner (design)
+
+  @OR-386 @P3 @requirement
+  Scenario: The owner's "calculations on demand" (OR-307)
+    Wanted: The owner's "calculations on demand" (OR-307): the folio writes no modifier beside a value, and nothing
+      yet says what a value adds when asked (the page keeps no hover text, OR-79). Wanted: one way to ask what a value
+      adds that a pointer, a touch, the keys and a reader reach alike (the reckoning of a quality, a skill's check, a
+      save), without putting a modifier back beside every value | split from OR-307, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Game

@@ -1,0 +1,252 @@
+# IV. Experience › The page.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: The Spectrum: the player descaled, a rendering option
+
+  Scenario: gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's painting filter
+    Test: gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
+
+  Scenario: mixes a cell's two colours by the 2×2 dither, the nearer of them flat
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's painting filter
+    Test: mixes a cell's two colours by the 2×2 dither, the nearer of them flat
+
+  Scenario: lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's painting filter
+    Test: lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
+
+  Scenario: keeps a dark warm painting's dark black, never a field of blue
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's painting filter
+    Test: keeps a dark warm painting's dark black, never a field of blue
+
+  Scenario: filters a screen in a few milliseconds once warm
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's painting filter
+    Test: filters a screen in a few milliseconds once warm
+
+  Scenario: fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's painting filter
+    Test: fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
+
+  Scenario: is warmed on a small screen of its own and gives the same screen after
+    Spec: test/features/interface/spectrum-filter.pin.test.ts
+    In: Interface › The Spectrum's painting filter
+    Test: is warmed on a small screen of its own and gives the same screen after
+
+  Scenario: is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
+    Spec: test/features/interface/spectrum-option.pin.test.ts
+    In: Interface › The Spectrum, a rendering of the main player
+    Test: is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
+
+  Scenario: is applied by the frame to every page, the title too, and asked for by the address
+    Spec: test/features/interface/spectrum-option.pin.test.ts
+    In: Interface › The Spectrum, a rendering of the main player
+    Test: is applied by the frame to every page, the title too, and asked for by the address
+
+  Scenario: puts the diamond in the screen's bottom right cell, in every template
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: puts the diamond in the screen's bottom right cell, in every template
+
+  Scenario: draws no digit on a row, only a one-cell bar in its tone's ink, a plain row none
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: draws no digit on a row, only a one-cell bar in its tone's ink, a plain row none
+
+  Scenario: fills the screen with the painting, the words on a solid box of whole cells
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: fills the screen with the painting, the words on a solid box of whole cells
+
+  Scenario: draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity
+
+  Scenario: is the KYR console: a steady border by the page's mood, its own status line and ROM, never Sinclair's
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: is the KYR console: a steady border by the page's mood, its own status line and ROM, never Sinclair's
+
+  Scenario: lets a template of its own be registered, drawn in the one frame with a body of its own
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: lets a template of its own be registered, drawn in the one frame with a body of its own
+
+  Scenario: is a template of its own, its rows the engine's trade question's in its order, a page at a time
+    Spec: test/features/interface/spectrum-trade.pin.test.ts
+    In: Interface › Trade in the Spectrum
+    Test: is a template of its own, its rows the engine's trade question's in its order, a page at a time
+
+  Scenario: puts the purse in the status line, each ware's price at its right and a sale's takings
+    Spec: test/features/interface/spectrum-trade.pin.test.ts
+    In: Interface › Trade in the Spectrum
+    Test: puts the purse in the status line, each ware's price at its right and a sale's takings
+
+  Scenario: says what the trader buys, cannot pay for, and has with no way to buy it, as lines, not rows
+    Spec: test/features/interface/spectrum-trade.pin.test.ts
+    In: Interface › Trade in the Spectrum
+    Test: says what the trader buys, cannot pay for, and has with no way to buy it, as lines, not rows
+
+  Scenario: wraps a row's longest aside inside its words' column, never beside it
+    Spec: test/features/interface/spectrum-trade.pin.test.ts
+    In: Interface › Trade in the Spectrum
+    Test: wraps a row's longest aside inside its words' column, never beside it
+
+  Scenario: gives a period its frequency, 1,773,400 / (16·P), and sounds it
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: gives a period its frequency, 1,773,400 / (16·P), and sounds it
+
+  Scenario: steps the envelope through its shapes as the data sheet draws them
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: steps the envelope through its shapes as the data sheet draws them
+
+  Scenario: has sixteen levels on a measured curve, not a line, and its mixer enables at 0
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: has sixteen levels on a measured curve, not a line, and its mixer enables at 0
+
+  Scenario: steps its noise by its own register at the chip's rate, the same each time it is run
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: steps its noise by its own register at the chip's rate, the same each time it is run
+
+  Scenario: tracks a pattern into the chip's registers, frame by frame
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: tracks a pattern into the chip's registers, frame by frame
+
+  Scenario: draws a piece from a seed and a mood: the same each time, another for another mood
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: draws a piece from a seed and a mood: the same each time, another for another mood
+
+  Scenario: takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet
+
+  Scenario: is a setting of Options in the Spectrum's dress alone, off the first time
+    Spec: test/features/interface/spectrum-sound.pin.test.ts
+    In: Interface › The Spectrum's sound
+    Test: is a setting of Options in the Spectrum's dress alone, off the first time
+
+  @OR-2222 @P3 @direction
+  Scenario: The Spectrum
+    Wanted: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five
+      templates: scene, talk, fight, page, book; paintings filtered on a canvas to 256×192, fifteen colours and the
+      attribute clash; an 8×8 face; keys 1 to 4), whose every gap is a separation finding | the owner, 28 November,
+      evening (doc/design/direction-2026-11-28-spectrum.md)
+    Status: open · progress (29 Nov, spectrum-1129)
+    How: a rough, playable Spectrum is a rendering option of the main player (the owner, 29 November: "even a rough
+      version of the zx spectrum client up and playable? Ideally just a rendering option in the main kyrie player"):
+      Options' Rendering row (Painted / Spectrum), the engine's setting, makes the Spectrum the application's theme
+      (OpeningPages.theme), which the frame applies to every page, the title too; ?render=spectrum for a visit. Five
+      templates in one frame (web/reader/spectrum/: page, scene, talk, fight, book); paintings filtered on a canvas
+      (ZxFilter: 256×192, fifteen colours, ink and paper a cell, a 2×2 dither, a pre-pass so warm paintings reach blue
+      and green; about 6 ms a screen once warm, 7 to 13 ms a painting in Chromium after the first); Unscii's 8×8 thin
+      face (public domain); keys 1 to 9 and touch, a hold where the engine asks one. Played from the title to the
+      barrow's stair at 1280 by the keys and 390 by touch (test/spectrum-browser;
+      test/features/interface/spectrum-filter.pin, spectrum-option.pin; scripts/spectrum-sheets.ts for its contact
+      sheets and the first minute's frames). Its separation findings: OR-2410 to OR-2418, and OR-1455 and OR-2062
+      told; its remainder a direction · progress (29 Nov, spectrum2-1129, the owner having played it): the frame as
+      the owner asked (OR-2554: the painting the whole screen, a solid box of words on whole cells, a status line,
+      rows a one-cell bar and no digits, the diamond the bottom right cell); rows hold still under the pointer
+      (OR-2550, P0); trade a template of its own (OR-2552; its separation finding OR-2551); the fight from a real one
+      at the barrow (the foes as gauges over the telling, the company's hurt in the status line, a grave act said and
+      taken when chosen again); the character a statbox in the 8×8 face; the painting filter about 5 ms (OR-2419);
+      sound, the AY chip and a tracker (OR-2553); the lessons for the painted page,
+      doc/design/spectrum-lessons-2026-11-29.md (OR-2555 to OR-2558). The first hour's census,
+      test/spectrum-hour-browser: every page from the title to the first fight's end, at 1280 and 390, drawn by the
+      Spectrum's six templates, none blank, none left to the painted page, the diamond on each, nothing past the
+      screen's side
+    When: M22-gamma, Game
+
+  @OR-2414 @P3 @requirement
+  Scenario: The Spectrum leaves an authored campaign's company page and the campaigns for testing…
+    Wanted: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=, ?dev)
+      to the painted page (Spectrum.draws): CompanyPage and CampaignPage are the page's own, with no engine page
+      behind them | the Spectrum's first run (OR-2222, spectrum-1129, 29 Nov)
+    Status: open (29 Nov)
+    When: M22-gamma, Game
+
+  @OR-2419 @P3 @requirement
+  Scenario: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold…
+    Wanted: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold JIT) and 6 to
+      13 ms for each after it in Chromium, about 6 ms a screen in Bun, against the target of a few milliseconds: the
+      pre-pass (1.6 ms) and the pair search (1.4 ms) are the most of it. Each painting is filtered once and kept; a
+      worker, or a lookup for the pre-pass, would take it off the act's path | the Spectrum's first run (OR-2222,
+      spectrum-1129, 29 Nov)
+    Status: open (29 Nov) · progress (29 Nov, spectrum2-1129)
+    How: the palette's distances are tables made once (each channel a whole number), the likeliest pair tried first so
+      its bound cuts the rest short, one working canvas reused, the arrays kept between screens, and the filter
+      compiled in the browser's idle time before the first painting (ZxFilter.warm). Measured in Chromium on twelve
+      paintings at 256×192, warm, medians: 6.6 to 7.9 ms before, 4.8 to 5.4 after (5.0 to 6.8 at the page's larger
+      grids, 320×200 and 152×320); the first painting of a visit 22 to 28 ms before, 10 to 12 after the warm (which
+      takes about 37 ms of idle time). In Bun, noise (every pair tried) about 12 ms a screen, the pin's bound 40 → 25
+      ms. What remains: a worker, off the act's path · 29 Nov, later (the lead's spike: the hierophant's and the
+      sphinx's dark brown grounds had come up solid blue, a thin blue channel stretched to its own percentiles): no
+      channel is stretched more than twice, and a cell darker than a fifth of the way up prefers black paper (another
+      paper's error counts 1.75 times), so a dark painting's dark stays black and its figures warm; pale skies
+      unchanged (test/features/interface/spectrum-filter.pin: a dark warm ground, no blue cell in it, nine in ten on
+      black paper, the figure red and yellow; it failed on the filter before)
+    When: M22-gamma, Instruments
+
+  @OR-2535 @P3 @requirement
+  Scenario: The game is silent
+    Wanted: The game is silent: the owner's arcadia tracks (28, untagged, likely their own) are unassigned to moments,
+      and the Spectrum's AY chip music is being built (spectrum2); the painted page has no sound at all
+      (doc/design/study-2026-11-29-procgen-lineage.md, a first assignment by title) | the owner, 29 November, late
+    Status: open (29 Nov)
+    How: the tracks are the owner's own, and their ruling is procgen first ("let's see how far we can go with procgen
+      music before bloating the startup any further"): an engine hint names a moment's mood, the music generated from
+      Deem tables (scales, progressions, figures, instruments) on the AY chip (spectrum2), the same seed and mood the
+      same piece, loaded after the first frame, muted until asked; no recording ships for now
+    When: M22-beta, Game
+
+  @OR-2555 @P3 @direction
+  Scenario: The painted page's rows draw their key numbers
+    Wanted: The painted page's rows draw their key numbers; the Spectrum's draw none and read better: one bar in the
+      Atlas's tone, the keys unseen (doc/design/spectrum-lessons-2026-11-29.md §1) | the Spectrum's lessons, 29
+      November (the owner: "see if there are lessons to bring back out to the main client")
+    Status: open (29 Nov)
+    How: a proposal for the Game stream
+    When: M22-beta, Game
+
+  @OR-2556 @P3 @direction
+  Scenario: The painted page's resting scene shares its painting with the words' ground
+    Wanted: The painted page's resting scene shares its painting with the words' ground; the Spectrum's painting fills
+      the screen behind one solid box of words on whole cells, and reads better (spectrum-lessons §2) | the Spectrum's
+      lessons, 29 November
+    Status: open (29 Nov)
+    How: a proposal for the Game stream
+    When: M22-beta, Game
+
+  @OR-2557 @P3 @direction
+  Scenario: The painted page says a considered row's second look in several places
+    Wanted: The painted page says a considered row's second look in several places; the Spectrum says it in one line
+      of fixed height under the rows, which never moves the menu (spectrum-lessons §3; OR-2550) | the Spectrum's
+      lessons, 29 November
+    Status: open (29 Nov)
+    How: a proposal for the Game stream; test/spectrum-browser's hover check to cover every page of the painted page
+      as it covers the Spectrum's
+    When: M22-beta, Game
+
+  @OR-2558 @P3 @direction
+  Scenario: The painted page draws trade, a fight and the character in pages of their own
+    Wanted: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws them in
+      one frame with a status line (the purse, the company's hurt), foes as gauges over the telling, and the character
+      as a statbox (spectrum-lessons §4); and it scrolls a trade's long list (the one exception to the four), which
+      with the trade paged by the engine (OR-2551) both clients would draw as the same pages, and the exception would
+      go (§5) | the Spectrum's lessons, 29 November
+    Status: open (29 Nov)
+    How: a proposal for the Game stream
+    When: M22-beta, Game

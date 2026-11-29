@@ -1,0 +1,215 @@
+# I. Play › Undertakings.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Aims and the gold thread
+
+  Scenario: goes down by the wheel on the gold alone, never twice in one place under one lead
+    Spec: test/features/world/aim-lead.pin.test.ts
+    In: World › The gold never goes round
+    Test: goes down by the wheel on the gold alone, never twice in one place under one lead
+
+  Scenario: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
+    Spec: test/features/world/gold-to-the-deep.pin.test.ts
+    In: World › Gold to the deep
+    Test: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
+
+  Scenario: is copied at the stair where it is read, and not offered further in
+    Spec: test/features/world/the-writing-copied-where-cut.pin.test.ts
+    In: World › The writing copied where it is cut
+    Test: is copied at the stair where it is read, and not offered further in
+
+  Scenario: says of what the makers feared below that it is found on the way down, after the way in
+    Spec: test/features/world/the-writing-copied-where-cut.pin.test.ts
+    In: World › The writing copied where it is cut
+    Test: says of what the makers feared below that it is found on the way down, after the way in
+
+  Scenario: goes room by room through a place the aim waits on having been in, and back through the hall
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: goes room by room through a place the aim waits on having been in, and back through the hall
+
+  Scenario: is the way on to the place the aim waits on having been in
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: is the way on to the place the aim waits on having been in
+
+  Scenario: is what bars the way to what the aim waits on, and then the place beyond
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: is what bars the way to what the aim waits on, and then the place beyond
+
+  Scenario: is the way its author says the aim is gone to by, until it is taken
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: is the way its author says the aim is gone to by, until it is taken
+
+  Scenario: at the gate-well, the pawl found: taking it (cold play 5's 6)
+    Spec: test/cl33-four.test.ts
+    In: the act that matters, among the four and gold (CL-33)
+    Test: at the gate-well, the pawl found: taking it (cold play 5's 6)
+
+  Scenario: at the windlass with Gesk hired, the wind gold among the four (its 10); and after a try that did not come off, and a wait, still the step
+    Spec: test/cl33-four.test.ts
+    In: the act that matters, among the four and gold (CL-33)
+    Test: at the windlass with Gesk hired, the wind gold among the four (its 10); and after a try that did not come
+      off, and a wait, still the step
+
+  Scenario: turned to Ianto at the staithe: poling his boat among what is had of him, first
+    Spec: test/cl33-four.test.ts
+    In: the act that matters, among the four and gold (CL-33)
+    Test: turned to Ianto at the staithe: poling his boat among what is had of him, first
+
+  Scenario: leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
+    Spec: test/features/world/aim-lead.pin.test.ts
+    In: World › An aim led from inside
+    Test: leads a step from the way out: from the taproom, out to the green toward the town holding the one it names
+
+  Scenario: leads no way out toward a town the company knows no journey to
+    Spec: test/features/world/aim-lead.pin.test.ts
+    In: World › An aim led from inside
+    Test: leads no way out toward a town the company knows no journey to
+
+  Scenario: leads no way out of its own town for one in a room of it not yet been to
+    Spec: test/features/world/aim-lead.pin.test.ts
+    In: World › An aim led from inside
+    Test: leads no way out of its own town for one in a room of it not yet been to
+
+  Scenario: leads out room by room to where it would, the crown in hand, and is done there
+    Spec: test/features/world/aim-lead.pin.test.ts
+    In: World › An aim that comes true outside
+    Test: leads out room by room to where it would, the crown in hand, and is done there
+
+  Scenario: waits for the day where only the night stands in its way
+    Spec: test/features/world/aim-lead.pin.test.ts
+    In: World › An aim that comes true outside
+    Test: waits for the day where only the night stands in its way
+
+  Scenario: leads back to the room the way down was seen from, not into a recess not yet seen
+    Spec: test/features/world/aim-lead.pin.test.ts
+    In: World › The step toward another level
+    Test: leads back to the room the way down was seen from, not into a recess not yet seen
+
+  Scenario: leads out of a shop over a landing passed twice doing nothing there
+    Spec: test/aim-return.test.ts
+    In: an aim left unmet
+    Test: leads out of a shop over a landing passed twice doing nothing there
+
+  Scenario: leads to the chandler for the rope it needs
+    Spec: test/small/barred-means.test.ts
+    In: a barred way on, with a chandler down the lane
+    Test: leads to the chandler for the rope it needs
+
+  @CR-01 @P1 @direction @deferred
+  Scenario: A hunter's career
+    Wanted: A hunter's career: royal posting → dragon venture → knighthood → royal game-warden → continuing bounties
+      and honors (doc/architecture/mission-22/career-brief.md, the owner's commission of 17 November)
+    Status: deferred (19 Nov, re-triaged)
+    How: M23 candidate: careers are out of M22's scope (planning-report §5); phases 1 and 2 held
+      (test/small/career-proof, test/career-world); left: forms of address, trophies with history, the Record of
+      Deeds, rewards against the economy. Was: deferred (19 Nov, audit): phases 1 and 2 done and held
+      (test/small/career-proof, test/career-world: the proclamation in a1's first town, one dragon a world, the warden
+      in the canon's Dun Rìerdan, no claim twice); the remainder to M23, careers being out of M22's scope
+      (planning-report §5): forms of address, trophies with history, the Record of Deeds page, rewards against the
+      economy (CB-22's placeholders)
+    When: M22
+
+  @HP-08 @P1 @requirement
+  Scenario: HP-01's acceptance walked
+    Wanted: HP-01's acceptance walked: after the road scene and one circuit of the square (every place on the green,
+      its talks), Notes holds nothing neither accepted nor kept, at most one principal aim, and all three jobs still
+      to be found, as a played spec (stories-apart acts on the notice and the green directly); and the deliberate keep
+      ruled (none today: one act keeping every job would make the glut again) (split from HP-01, 20 November)
+    Status: open (20 Nov, re-read, not small)
+    How: a played walk of the road scene and a circuit of Iscoed's square wants the generated golden world (minutes a
+      run), not a tiny one; left for a world-lane spec
+    When: M22 (first touch), lead
+
+  @OR-1390 @P1 @requirement
+  Scenario: The reference loop is not measured as a loop
+    Wanted: The reference loop is not measured as a loop: no five-expedition transcript classes each command
+      (decision, consequence, traversal, recovery, administration, exposition) or records what each return changed (an
+      option, the world, a fact learned, a risk, a durable memory); every expedition after the first should create one
+      new strategic option and one persistent change, and five trips with the same preparation and approach is the
+      cheapest disconfirming result | doc/reviews/conflict-economy-boredom-stimulation.md (27 November)
+    Status: open (27 Nov)
+    When: M22-beta, Game
+
+  @US-09 @P1 @requirement
+  Scenario: A dungeon to find and the full rendered route
+    Wanted: A dungeon to find and the full rendered route; journeys A–D, and journeys 2, 5 and 6 through the page; the
+      builder's descent never played by a person
+    Status: open (20 Nov, tribunal)
+    How: held by play, not by a spec: the barrow and the undertown found and played in cold plays 2-6
+      (mission-22/cold/); the barrow told of at the inn (test/deep-barrow.test.ts:53). Open: a spec that plays from
+      the first town to a dungeon found by its tellings, not placed; journeys A-D and 2, 5 and 6 through the page (a
+      browser lane unrun since 8 Nov); the builder's descent played by a person (Gate 2)
+    Sources: M19-155, M19-173, M19-158, BRF-92, stabilization review §10
+    When: M21, playability
+
+  @US-15 @P1 @requirement
+  Scenario: The rest of PD-08
+    Wanted: The rest of PD-08: heard (rumour) is not a record of its own; the page does not draw Screen.leads apart
+      (the Notes list leads as knowledge); an aim's places are not typed for "on the map"; who keeps a building is not
+      recorded (split from US-07, 20 November)
+    Status: open (20 Nov)
+    When: M22, lead
+
+  @OA-11 @P2 @requirement
+  Scenario: Review P1, provenance carried through presentation
+    Wanted: Review P1, provenance carried through presentation: a promoted or marked act names its source, target and
+      expected resolution, in a development view ("why is this gold?")
+    Status: open · progress (19 Nov, audit)
+    How: what an act advances is typed (AimAdvances, AimLeads); every semantic indicator made only of witnesses issued
+      from the glance (Attest, src/presentation/attest.ts, the trust contracts). Open: the development view ("why is
+      this gold?") that shows a row's witnesses; a census of them over reference worlds
+    When: M21, lead
+
+  @OR-2053 @P2 @requirement
+  Scenario: The reference loop is not modelled as transitions
+    Wanted: The reference loop is not modelled as transitions: nothing tests that each expedition's return changes the
+      decision topology of the next departure (preparation, route, inhabitants, knowledge, recovery), only that five
+      expeditions happen | the seventh review, 28 November
+      (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+    Status: open (28 Nov)
+    How: acceptance: a state-transition test over the five expeditions naming, for each return, at least one
+      preparation decision, route, relationship, capability, danger or interpretation that differs because of the last
+    When: M22-beta, Instruments
+
+  @OR-2131 @P2 @direction
+  Scenario: Nothing is gold until the player takes the aim up
+    Wanted: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to take up
+      as a plain row ("The brothers want the old writing", "Your sister went into the fallen stones", "50 coin by
+      market day"), and a player who never presses it sees no gold anywhere, however far the gold would lead once it
+      is pressed (OR-2130 counts that press as the first act). The owner's ruling of 12 November (E153, held by
+      test/gold-follow and test/small/first-goal-unfollowed) is that nothing is followed for the player; its likeliest
+      cost is the wandering of 28 November. Ways open, each a reversal or a reading of that ruling: draw the aim to
+      take up in gold (it begins the undertaking; grounded as memory, "an aim you hold"); follow the life's own errand
+      at the start, the player's to let go of; or fold the aim into its first step's act wherever the step is a way
+      here (OR-466 does it only where the act is said in the aim's words) | the walk of every origin for OR-2130, 28
+      November
+    Status: open (28 Nov)
+    How: the owner's call, a direction-level choice: which, if any; then the first frame of each origin has a gold
+      row, held by the pin World › Gold to the deep with no take-up counted
+    When: M22-beta, Game
+
+  @OR-650 @P2 @requirement
+  Scenario: A shut place with nothing found leads nowhere in its site
+    Wanted: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed, a mage,
+      the reeve's receipt held), the door locked and nothing in the company to open it, the need says it wants the old
+      press key, lockwork or a crowbar, and the cook who knows where the key hangs is never named, because the company
+      has not yet been in her kitchen (Shut.found: never anywhere not yet been, AR-21); the Hall's rooms not yet
+      looked into are not led either, and the gold-follower wandered off to Redkeep and Deepwater for forty acts. It
+      had come to the kitchen only by the dead man's tablet, read off the bar before OR-370. Wanted: with the aim's
+      place shut and nothing found, the site's rooms not yet been to are the frontier the page names, for every client
+      (test/press-key now looks into the kitchen first) | the red-spec work, 25 Nov
+    Status: open (25 Nov)
+    When: M22-beta, Game
+
+  @OR-469 @P3 @direction
+  Scenario: The First Aims' other horizons (the direction's §9
+    Wanted: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern continent,
+      shape the wider world), each nested as this one is, and executable only where the geography and travel that make
+      them real exist (gamma) | OR-443, 24 Nov
+    Status: open (24 Nov)
+    When: M22-gamma, World

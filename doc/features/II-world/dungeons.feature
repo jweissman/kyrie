@@ -1,0 +1,343 @@
+# II. World › Places to explore.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Dungeons and sites
+
+  Scenario: is walked by the offered rows alone, out and back twice, and the town answers
+    Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
+    In: the reference journey under Porthalen
+    Test: is walked by the offered rows alone, out and back twice, and the town answers
+
+  Scenario: fought at the first level, the vault's keeper kills
+    Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
+    In: the reference journey under Porthalen
+    Test: fought at the first level, the vault's keeper kills
+
+  Scenario: gone all three ways with care, grows to the second level, the dead's book opens the way past the keeper, and what is brought up out of the workings sends the company down again, another way and deeper
+    Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
+    In: the reference journey under Porthalen
+    Test: gone all three ways with care, grows to the second level, the dead's book opens the way past the keeper, and
+      what is brought up out of the workings sends the company down again, another way and deeper
+
+  Scenario: meets fewer and stranger things below, and is told the hall under the town once, at the bottom
+    Spec: test/features/world/under-the-town.pin.test.ts
+    In: under the town, by the gold
+    Test: meets fewer and stranger things below, and is told the hall under the town once, at the bottom
+
+  Scenario: is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
+    Spec: test/features/world/opening-dungeon.pin.test.ts
+    In: World › The opening dungeon, unmistakable
+    Test: is noticed from the first town, prepared for, recruited for, explored, fought, searched and returned from
+
+  Scenario: trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and descends again
+    Spec: test/features/world/the-reference-loop.pin.test.ts
+    In: World › The reference loop
+    Test: trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and
+      descends again
+
+  Scenario: is made from below with a rope, stays made, and is offered from the way in straight down to that depth
+    Spec: test/features/world/the-way-down.pin.test.ts
+    In: World › The way down
+    Test: is made from below with a rope, stays made, and is offered from the way in straight down to that depth
+
+  Scenario: in the mine is the cage, hooked to its chain with oil once the winding wheel above is free
+    Spec: test/features/world/the-way-down.pin.test.ts
+    In: World › The way down
+    Test: in the mine is the cage, hooked to its chain with oil once the winding wheel above is free
+
+  Scenario: is there for every level below the first of every kind of deep site, whatever its draw
+    Spec: test/features/world/the-way-down.pin.test.ts
+    In: World › The way down
+    Test: is there for every level below the first of every kind of deep site, whatever its draw
+
+  Scenario: leads a new life from the town to the stones and down into resistance, and nowhere else
+    Spec: test/features/world/the-start-is-the-dungeon.pin.test.ts
+    In: World › The start is the dungeon
+    Test: leads a new life from the town to the stones and down into resistance, and nowhere else
+
+  Scenario: shows the stones from the ride, and the way down between them, to one who has asked nobody
+    Spec: test/features/world/the-stones-in-sight.pin.test.ts
+    In: World › The stones in sight
+    Test: shows the stones from the ride, and the way down between them, to one who has asked nobody
+
+  Scenario: has a humming stone among them, whose cut door is the shrine-keeper's answer
+    Spec: test/features/world/the-stones-in-sight.pin.test.ts
+    In: World › The stones in sight
+    Test: has a humming stone among them, whose cut door is the shrine-keeper's answer
+
+  Scenario: leads the herb-wife's word straight to the stones and down, not round by the shrine
+    Spec: test/features/world/the-stones-in-sight.pin.test.ts
+    In: World › The stones in sight
+    Test: leads the herb-wife's word straight to the stones and down, not round by the shrine
+
+  Scenario: leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
+    Spec: test/features/world/every-origin-finds-the-deep.pin.test.ts
+    In: World › Every life finds the deep
+    Test: leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
+
+  Scenario: has someone to take on, and a lantern and food to be found by searching
+    Spec: test/features/world/the-ledge-below-the-vault.pin.test.ts
+    In: the ledge below the vault (OR-311)
+    Test: has someone to take on, and a lantern and food to be found by searching
+
+  Scenario: rolls what newcomers carry on Deem by their kind and depth, more deeper
+    Spec: test/features/world/the-deep-renewed.pin.test.ts
+    In: World › The deep renewed
+    Test: rolls what newcomers carry on Deem by their kind and depth, more deeper
+
+  Scenario: sends one band after another into the room emptied, each leaving what it carried where it fell
+    Spec: test/features/world/the-deep-renewed.pin.test.ts
+    In: World › The deep renewed
+    Test: sends one band after another into the room emptied, each leaving what it carried where it fell
+
+  Scenario: moves in where the dwellers were put to flight, as where they died, and so lets them lose heart
+    Spec: test/features/world/the-deep-renewed.pin.test.ts
+    In: World › The deep renewed
+    Test: moves in where the dwellers were put to flight, as where they died, and so lets them lose heart
+
+  Scenario: goes on one level below the grave, from the guard room, and leaves the levels above as they were
+    Spec: test/features/world/the-old-dark.pin.test.ts
+    In: World › The old dark below the makers' works
+    Test: goes on one level below the grave, from the guard room, and leaves the levels above as they were
+
+  Scenario: holds its depth's dwellers and treasure, its den kept for its warden and the hoard under it
+    Spec: test/features/world/the-old-dark.pin.test.ts
+    In: World › The old dark below the makers' works
+    Test: holds its depth's dwellers and treasure, its den kept for its warden and the hoard under it
+
+  @HP-03 @P1 @requirement
+  Scenario: One complete emotional expedition, in Gone under
+    Wanted: One complete emotional expedition, in Gone under: image, preparation with a person, a companion's
+      observation, complicating evidence, a choice between goods, return, interpretation, and a durable change at
+      home. Chiefly authored Kyr; runtime concepts (return context, open questions with evidence) only once the slice
+      repeats a need. **Acceptance:** a blind player completes it, returns of their own accord, says what changed at
+      home and what is unresolved, and a later visit still bears it; no unrelated successor aim replaces the return.
+      Joins BL-11 (what became of her)
+    Status: open (19 Nov, re-checked)
+    How: no slice of Gone under's emotional expedition built; no commit names it since the 15 Nov audit. Wants the
+      owner's choice of mission, as its home says
+    When: the next principal achievement (owner's choice of mission)
+
+  @OA-12 @P1 @requirement
+  Scenario: The compact, tense expedition (the M21 brief's Phase 2, "restore the dramatic core"
+    Wanted: The compact, tense expedition (the M21 brief's Phase 2, "restore the dramatic core"; the retrospective's
+      acceptance scenario; the review's one exemplary expedition): one light, one ration, one companion, a warned
+      danger, a retreat and a return the town remembers; two builds play it differently; recovery costs something
+    Status: open (19 Nov, re-checked)
+    How: not started; no document names this expedition since the M21 brief (grep of doc/architecture/mission-22:
+      none). Its nearest kin is HP-03 (Gone under's emotional expedition) and the golden route's barrow (S2-4,
+      test/barrow-forewarned), neither of which carries one light, one ration and a remembered retreat
+    When: M21, playability
+
+  @OR-280 @P1 @requirement
+  Scenario: The opening dungeon unmistakable in drawn countries, not only Iscoed
+    Wanted: The opening dungeon unmistakable in drawn countries, not only Iscoed: from the first town of a generated
+      world, over seeded countries, the Atlas leads to one substantial place in the town's hex or within two, plain by
+      scenery, rumour or approach, with someone to recruit near its entrance and light and provisions to be had, and
+      the loop (notice, prepare, recruit, explore, danger, discover, return) walked headless (split from OR-311) |
+      OR-311
+    Status: open (24 Nov)
+    When: M22-beta, World
+
+  @ST-03 @P1 @requirement
+  Scenario: The last sea-gate
+    Wanted: The last sea-gate: the saboteur's interest acting inside the six-day window (obstruction, blame, a seized
+      bank), the hamlet divided over what to do, the gate shutting settling a political claim, not only averting water
+    Status: open · progress (18 Nov)
+    How: the claim the sawn pin reveals has a maker: Ifan Rhys, an eel-man of the hamlet, whose family has run the
+      sluice-cut since before the Wardens shut it ("Ask Ifan who wanted the gate open": the reeve's gate the Rì's toll
+      by another name); his clock before the tide (the gatehouse prowled on the third day, the eel-men told the gate
+      is cursed on the fifth); and the crisis at the shut gate, his boat up the cut against it: let it through a tide
+      or turn it back, each leaving its own lane (test/sea-gate-claim). 19 Nov (burn-7): the crisis's two choices are
+      in the four where the boat comes, about the boat under the shut gate (a Thing come to the gatehouse with it,
+      each choice taking it away), not Ifan's beside his talk (test/sea-gate-claim: from the four, no talk). The
+      shared cause mended (19 Nov, burn-8, the lead's option a): a person's own deeds beside his talk are candidates
+      with the reason `own` (Affordances.deeds), one for each person still (Promotion.room), and not one the aim waits
+      on, which the talk is led for already (test/small/person-deed-led, failing before); on cold plays 4 to 7's lines
+      the four are as they were, turn for turn, and compat --quick against the parent is the same. CL-31's telling is
+      a topic inside the talk, not a deed, and still wants its reason (the atlas hold). The handoff to Mardle is
+      ST-04's (built). And the reeve at the gate: shown the sawn pin, she rides out herself and stands at the slot
+      when the boat comes; let through or turned back in front of her, she knows who ("So that is who"; Ifan named for
+      the toll since the new moon), and says so at Porthalen after (test/sea-gate-claim). Open: Nest at the gate
+    When: M22, lead
+
+  @T24-27 @P1 @requirement
+  Scenario: After two or three notice jobs, the next lead bent toward the region's own history (its works,…
+    Wanted: After two or three notice jobs, the next lead bent toward the region's own history (its works, its
+      makers), not only toward the nearest site something known leads to (src/presentation/succession.ts) (split from
+      T24-18, 20 November)
+    Status: open (20 Nov)
+    When: M22, playability
+
+  @OR-1500 @P2 @requirement
+  Scenario: Pointless wandering on the reference game was not measured
+    Wanted: Pointless wandering on the reference game was not measured: the owner's playtest of 27 November found
+      quests thin and fetching, few of the Atlas's colours met, and the first dungeon hard to find, circled for; the
+      five expeditions begin at the dungeon's mouth and say nothing of the first hour | the owner's playtest, 27
+      November
+    Status: open (27 Nov)
+    How: a requirement. The instrument is scripts/quantity/leads.ts (fifteen lives on s0, by the page's leads and by a
+      wanderer who never follows the gold), held in the world gate as five reports (the moves to the mouth, the
+      wanderers that never find it, the colours met above ground, the aims that open something, the moves with nothing
+      in reach); acceptance: each a ratchet once it moves
+    When: M22-beta, World
+
+  @OR-2220 @P2 @direction
+  Scenario: A pattern language for story shapes
+    Wanted: A pattern language for story shapes: threads (the macguffin, a person, a debt) bound once and carried
+      through every act, beats with a declared dramatic function (setup, rising, crisis, falling, resolution) checked
+      against what their situation does, situations that serve beats, shapes as grammars of beats over threads, and
+      sagas that fill beats from the library by need; authors told whether they are writing a story or rows for an
+      existing shape | the owner, 28 November, evening (doc/design/direction-2026-11-28-story-shapes.md)
+    Status: open (28 Nov)
+    How: a direction; its proving case the brothers' writing carried through five expeditions in the Barrow, after the
+      Barrow saga's first episode
+    When: M22-gamma, World
+
+  @OR-2334 @P2 @direction
+  Scenario: The stolen writing, the joint proving slice of the story shapes (OR-2220) and the middle…
+    Wanted: The stolen writing, the joint proving slice of the story shapes (OR-2220) and the middle architecture: the
+      brothers' writing a durable entity with a keeper and a claimant, taken by goblins who mean to sell it, evidenced
+      by tracks and witnesses, won back by buying, stealing, fighting or bargaining, a yielding goblin a prisoner or
+      guide, its history readable | an external review shared by the owner, 28 November, night
+      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+    Status: open (29 Nov)
+    How: a direction: the first proof of OR-2330 to OR-2333 in the reference game **29 Nov, the chronicle review:**
+      its acceptance gains the six accounts from one settled event graph, every factual sentence supported by state,
+      event or attributed belief, and the history leaving a present playable consequence
+      (doc/reviews/high-fantasy-chronicle-2026-11-28.md §7)
+    When: M22-gamma, Game
+
+  @OR-1214 @P3 @direction
+  Scenario: The Rose of Orlane under compactification
+    Wanted: The Rose of Orlane under compactification: its hoard is placed by hand (the briar crown), its people are
+      named by hand, its dragon is the eighth level against a new company, and it stands as a province away from the
+      start, where the map now hidden would lead; the owner's ruling asks treasure rolled on Deem tables, names drawn
+      by Markov chain, and an adventure's needs supplied within the one place | The Rose of Orlane's friction
+      (adventure/romance), integrated 26 November
+    Status: open (26 Nov)
+    How: kept as authored (welcome, ideally human) until generation over kits can overlay or repurpose it; noted for
+      the compactification exercise
+    When: M22-beta, World
+
+  @OR-1640 @P3 @requirement
+  Scenario: The Pitch of the Glass's thin parts (doc/adventures/pitchpass/friction.md)
+    Wanted: The Pitch of the Glass's thin parts (doc/adventures/pitchpass/friction.md): no beat reads the company's
+      calling (a musician who hears the glass's note without Nesta, a ranger who reads the fog); the eleven mules are
+      prose (Alidade in two lines, Gnomon one passage); Lathe never pursues, his consequence one fate line and an
+      ending; the chord is told, never heard; the dawn on the Saddle comes only of the camp's wait; the reach tool
+      stops at the fourth turn, its greedy player spending no ration on Gnomon, so the journeys are the only evidence
+      above it; its author looked at no page and no human has played it (AU-23). Mended at integration, 27 Nov: it was
+      in no country, and is a province now (north, the Organ Stair, its marker Gnomon); the pipe the glass matches was
+      drawn by the test company's file alone, so in a world it was none, Nesta said "pipe zero" and the chord could
+      never be set, and it is drawn with the site; a company over the Cut had no way back down the Stair (a softlock
+      once the ending lets the world go on), and the Cut is a way on foot once the train is over, the train waiting on
+      the far side; seven talks whose words were all they did teach what they tell, and Lathe's offer, refused, is
+      read at the Shelf | doc/adventures/pitchpass/friction.md (adventure/the-glass-mule-train, 83c929081), integrated
+      27 November
+    Status: open (27 Nov)
+    How: its author's thin parts, kept whole; the mends held by test/pitchpass (16) and test/pitchpass-placed
+    When: M22-beta, World
+
+  @OR-1720 @P3 @requirement
+  Scenario: The old dark below the reference dungeon is written with its site, not realised when first…
+    Wanted: The old dark below the reference dungeon is written with its site, not realised when first reached: its
+      rooms, bands and hoard are in every reference world from the start | the World builder's readings for OR-1622,
+      27 November
+    Status: open (27 Nov)
+    How: acceptance: the level below realised when its way down is first reached, by its own key, the same as written
+      eagerly (SP-02's proof against eager)
+    When: M22-beta, World
+
+  @OR-1788 @P3 @requirement
+  Scenario: The Venturing Guild is one safehouse with a finite survey (ES-F11)
+    Wanted: The Venturing Guild is one safehouse with a finite survey (ES-F11): reports of actual finds, exhausted
+      honestly, renewed only by new installations; the halls across the world, category commissions, requests for a
+      particular item and the comic commissions are not built | the Empty Seat branch's friction log, 27 Nov (beside
+      MT-22, which promises institutions, not these commissions)
+    Status: open (27 Nov). Wanted
+    How: real halls and their renewal first, then a commission with a generated situation and payoff, never a funny
+      name alone (test/small/venturing-surveys holds what is built)
+    When: M23, World
+
+  @OR-1789 @P3 @direction
+  Scenario: Generated prose is not generated plot (ES-F12)
+    Wanted: Generated prose is not generated plot (ES-F12): Act IV's 33 of 38 deliveries are drawn, but swapping
+      delivery text changes few dependencies, solutions or reversals | the Empty Seat branch's friction log, 27 Nov
+    Status: open (27 Nov), direction. Next experiment
+    How: two table-selected station situations with distinct needs and solutions, each ordinary Kyr, their profile,
+      acts and consequences shown to agree before structural variation is claimed
+    When: M23, World
+
+  @OR-1790 @P3 @requirement
+  Scenario: One permanent sense is not an instrument portfolio (ES-F16)
+    Wanted: One permanent sense is not an instrument portfolio (ES-F16): the counting glass earns structural sense and
+      the orrery Astronomy; a second glass gives no second faculty, and the twelve constellation drawings cannot
+      honestly yield a three-dimensional orrery or an eclipse forecast | the Empty Seat branch's friction log, 27 Nov
+      (data/goings-on/theemptyseat/MATHEMATICAL-WORLD.md)
+    Status: open (27 Nov). Wanted
+    How: one distinct second instrument with a new perception and a reason to revisit an old place; a forecast only
+      once a world model supports it
+    When: M23, World
+
+  @OR-1842 @P3 @direction
+  Scenario: The corpus's ladders written with `If`, where it reads better
+    Wanted: The corpus's ladders written with `If`, where it reads better: a census of 28 November finds 41 pairs of
+      rules answering a latch an act sets, split on one condition and its `not` (the Bound Howe's three flutes, the
+      drove's Bran paid, Carth's night cough), and some 40 pairs of acts that differ only by one condition (most
+      differ in their words or their roll too, which `If` does not vary). Two are written (the last sea-gate, the
+      raven's song: OR-1333); each further one is proved to reach what its ladder did | OR-1333's first slice (28 Nov,
+      if-1128)
+    Status: open (28 Nov)
+    How: direction; counted by the kyr-modern census since 28 Nov (OR-2260: 42 pairs of Rules the same but for one
+      test and its not, with the same words, anchor and lesson, held by test/small/kyr-modern), each waiting on
+      OR-1841 for `If` in a Rule's changes
+    When: M22-beta, World
+
+  @OR-2263 @P3 @requirement
+  Scenario: Nine Rules anchored at a place, that do not wait for the company there and do nothing to the…
+    Wanted: Nine Rules anchored at a place, that do not wait for the company there and do nothing to the company but
+      latch on it, are done wherever the company is and so may be used up unheard: the Dorothea's voice of the sky,
+      the combs, the lamp and the gull, Weatherdrove's pen, grave and glass, the Grand Tour's chest that bites and the
+      air-bell emptied. `bin/kyrie lint` advises of each (anchor), reading the latch as what the rule does to the
+      company; written `once`, the latch would reach no one and the advice fall silent, so the census leaves them
+      (kyr-modern). Each wants its author's choice: `heard at` (done wherever, heard there), `at(party, …)` in its
+      condition, or within an area; then `once`. And the anchor lint should read a rule whose only change is its own
+      latch as the BOF-27 shape it is | OR-2260's remainder (28 Nov, modern-1128)
+    Status: open (28 Nov)
+    When: M22-beta, World
+
+  @OR-401 @P3 @requirement
+  Scenario: The Weather Drove's east_fires, fires_sniff and letter_obs were never seen by reach (signs…
+    Wanted: The Weather Drove's east_fires, fires_sniff and letter_obs were never seen by reach (signs that want the
+      ridge before the fires go out): unverified in play | doc/adventures/weatherdrove/friction.md
+      (adventure/rain-drove, 827aeebcc), 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, adventures
+
+  @OR-422 @P3 @requirement
+  Scenario: The Leaving Supper's pacing
+    Wanted: The Leaving Supper's pacing: the first right pot may come too easily (8:00 to 17:00 with a perfect run of
+      about five hours, Imke found early), and its soldiers are scenery but for four; its author verified the journeys
+      headless and did not look at it in the browser; the ladle's telling teaches only what it is (integration, 24
+      Nov), where it could be what brings Imke to the Captain's table, the author's to weigh |
+      doc/adventures/leaving/friction.md
+    Status: open (24 Nov)
+    When: M22-beta, World
+
+  @OR-672 @P3 @requirement
+  Scenario: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md)
+    Wanted: The Going Bank's thin parts (doc/adventures/the-going-bank/friction.md): Ketter's choice is one question
+      to Osbel, and the folk the endings name (old Moll, the Pettifers' twins) are never met; the kite east at dusk is
+      a one-way flight with no ending of its own for Bettony; a ranger's pack holds rope already, so the hand-line is
+      not scarce for one; only the ranger was walked, the thief's, bard's and cleric's voices written and not played;
+      Varnish's noon crossing is said wherever the company is (lint: unheard); no paintings, no look in the browser,
+      no human play. Mended at integration, 25 Nov: the reeve greeted the company as Rudd, a surname given up for
+      Hendry; the placed form held only the site, so a world that reached the Gape met no one there (placed.json now
+      carries the folk, the Gape, the voices and the endings: test/goingbank-placed walks to it); twelve topics whose
+      words were all they did each teach what they tell (test/small/inert-acts), Bettony's winds now what her kite
+      waits on and Varnish's plan for the pins what asking him to the wall waits on (test/goingbank) |
+      doc/adventures/the-going-bank/friction.md
+    Status: open (25 Nov)
+    When: M22-beta, World

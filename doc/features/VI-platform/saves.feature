@@ -1,0 +1,29 @@
+# VI. Platform › Saves and start-up.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Saving and loading
+
+  Scenario: keeps where the company stands, the hour and what it has done, across a save
+    Spec: test/features/interface/persistence.pin.test.ts
+    In: Interface › Save and load
+    Test: keeps where the company stands, the hour and what it has done, across a save
+
+  @OR-525 @P1 @requirement
+  Scenario: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md
+    Wanted: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never filed:
+      a saved world resumed whole (knowledge, perception, the journey under way, the undertaking, the frame and the
+      next question equal to before the save), held across representative walks, page and terminal |
+      mission-22/closeout.md; trust-contracts.md; the lead's retro, 25 Nov
+    Status: open (25 Nov)
+    When: M22-beta, trust
+
+  @PR-02 @P2 @requirement
+  Scenario: R6: durable command aliases and step-scoped digests for kept transcripts
+    Wanted: R6: durable command aliases and step-scoped digests for kept transcripts
+    Status: open (26 Nov)
+    How: whole-world and creature digests move with catalog changes even when play comes to the same place, watch and
+      words; `scripts/redigest-trace.ts` verifies the kept outcome before accepting new digests. Remains: durable
+      command aliases and digests narrowed to what a step reads, without hiding meaningful changes
+    Sources: R6, H §2.10, UNT-217
+    When: M21, lead

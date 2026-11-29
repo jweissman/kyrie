@@ -1,0 +1,45 @@
+# II. World › Creatures and peoples.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Creatures with lore
+
+  Scenario: a creature met has an entry with its habits, its weakness and its place in the world
+    Wanted: a creature met has an entry with its habits, its weakness and its place in the world
+    Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Creatures with lore: it.todo)
+
+  @OR-1421 @P2 @requirement
+  Scenario: The skill catalogue is thin (22 skills), and most are used in only one of combat, exploration…
+    Wanted: The skill catalogue is thin (22 skills), and most are used in only one of combat, exploration and
+      conversation: each skill wants a use in each where it makes sense (lore read in a fight against a known kind,
+      intimidation in exploration, woodcraft in talk with a forester), held by a census of skills by where they are
+      used; new skills are taken in and given something to do, not removed | The owner, 27 November (the orrery spike)
+    Status: open (27 Nov)
+    When: M22-beta, World
+
+  @OR-1231 @P3 @requirement
+  Scenario: Kinds of the bestiary no generated placement can field
+    Wanted: Kinds of the bestiary no generated placement can field: 36 of 135, the tame (placed with people, rightly),
+      the celestials and giants (an angel, a titan: beyond every danger generation composes), and the kinds whose
+      records say nowhere they live (the three-horn, the fern-runner, the bone-kite and the other beasts of a lost
+      country; the marilith, the balor): each wants a habitat and an abundance in its record, or a site or setting of
+      its own | the bestiary deployment census (OR-1230), 26 November
+    Status: open (26 Nov)
+    How: a requirement; acceptance: the census's placed kinds rise past 99, each new one from its record's habitat, or
+      the kind is named as a setting's own with why
+    When: M22-beta, World
+
+  @OR-1422 @P3 @requirement
+  Scenario: The old orrery grants Astronomy to the company, where knowledge belongs to characters
+    Wanted: The old orrery grants Astronomy to the company, where knowledge belongs to characters: the grant should be
+      whoever turned it, or whoever has the learning to take it in, so that a company's members know differently | The
+      owner, 27 November (the orrery spike)
+    Status: open (27 Nov)
+    When: M22-beta, World
+
+  @OR-526 @P3 @direction
+  Scenario: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at…
+    Wanted: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at alpha's close
+      (handoff-beta.md) and never filed | mission-22/handoff-beta.md; srd-proving-cases.md
+    Status: open (25 Nov)
+    When: rules

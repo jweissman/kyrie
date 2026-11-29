@@ -1,0 +1,28 @@
+# IV. Experience › Words.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Voices and dialogue
+
+  Scenario: two people of different callings and peoples answer the same question in distinct registers
+    Wanted: two people of different callings and peoples answer the same question in distinct registers
+    Toward: test/features/prose/voice-and-lore.pin.test.ts (Prose › Character voice and dialogue: it.todo)
+
+  @OR-362 @P2 @requirement
+  Scenario: Voices and dialogue
+    Wanted: Voices and dialogue: the capability as its pins hold it (two people of different callings and peoples
+      answer the same question in distinct registers) | the feature map, 24 Nov (doc/architecture/feature-map.md: a
+      capability pinned that no request asked for)
+    Status: open (24 Nov)
+    How: 0 of 1 pins met; open: two people of different callings and peoples answer the same question in distinct
+      registers
+    When: M22-beta, feature map
+
+  @OR-2504 @P3 @requirement
+  Scenario: The corpus's dialogue beyond the first hour's speakers still carries what the prose rules find
+    Wanted: The corpus's dialogue beyond the first hour's speakers still carries what the prose rules find: 1,462
+      cluster words, 9,660 overused words, 3,426 run-ons, 1,358 lists and 942 clutter words said (the first hour's
+      tables 129, 717, 114, 50 and 34). Each should fall as the lines are edited, the ratchets lowered with them |
+      OR-2502's remainder, 29 November (scripts/speech-census.ts)
+    Status: open
+    When: M22-beta, World

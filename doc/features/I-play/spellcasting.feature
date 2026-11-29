@@ -1,0 +1,164 @@
+# I. Play › Conflict.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Spellcasting
+
+  Scenario: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
+    Wanted: a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
+    Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Spells and abilities with mechanics and
+      words: it.todo)
+
+  Scenario: reads the makers' marks under the woods by a scroll bought in the town, where the company has no lore
+    Spec: test/features/world/reading-by-art.pin.test.ts
+    In: World › Reading by art
+    Test: reads the makers' marks under the woods by a scroll bought in the town, where the company has no lore
+
+  Scenario: burns the embalmers' linen by a torch held to it
+    Spec: test/features/world/fire-meets-things.pin.test.ts
+    In: World › Fire meets things
+    Test: burns the embalmers' linen by a torch held to it
+
+  Scenario: burns it alike by Fire Bolt cast at it, from its own row
+    Spec: test/features/world/fire-meets-things.pin.test.ts
+    In: World › Fire meets things
+    Test: burns it alike by Fire Bolt cast at it, from its own row
+
+  Scenario: marks Fire Bolt at the linen to learn by what it would burn, and it teaches what it showed
+    Spec: test/features/world/the-spell-foreseen.pin.test.ts
+    In: World › The spell foreseen
+    Test: marks Fire Bolt at the linen to learn by what it would burn, and it teaches what it showed
+
+  @OR-1328 @P1 @requirement
+  Scenario: The effect language cannot refer back to what a sentence did
+    Wanted: The effect language cannot refer back to what a sentence did: "heal half the damage dealt" (vampiric
+      touch), "the one it struck", "whoever failed the save". Drain hard-codes one such reference; a statement should
+      bind what it did (the harm dealt, the ones touched, those who failed) for the next statement to read | The lead,
+      from the owner's question of 27 November (what keeps Kyr from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1332 @P1 @requirement
+  Scenario: Verbs are hard-coded in the ability grammar (Deal, Heal, Teach…)
+    Wanted: Verbs are hard-coded in the ability grammar (Deal, Heal, Teach…): a module should declare a verb, its
+      phrase and what it lowers to (Assert, Set, Increase, Retract), and the kernel should forecast and infer facets
+      by the lowered changes, never by the word (doc/design/direction-2026-11-26-ability-wishlist.md); with the typed
+      vocabulary (OR-744) | The lead, from the owner's question of 27 November (what keeps Kyr from describing more
+      abilities)
+    Status: open (28 Nov, verbs-1128)
+    How: `Try` is declared by the fantasy rules (data/rules/fantasy.kyr: `try_on`, `try_here`, lowered to `Assert
+      tried(target, verb)` with `entity` as the top kind a relation's operand may take), its grammar alternative
+      deleted; the forecast (Canon.lower) and the world (Exposure, FieldUse.looses) read the lowered change, its role
+      bound where it is read (EffectShadows.lowered: `it` the act's thing, `here` the place), never the word; the
+      census 329 of 414, none differing; parse 98 ms median before and after (329 sentences, 15 warm passes). `Kill`
+      is the fight's (data/rules/fantasy-fight.kyr, read by the fantasy verbs and installed in no world: `Measure
+      hp(member)`, `Kill {target}` lowered to `Set hp(target) to 0`), executed by the fight as the effect its
+      declaration binds and carrying no change for the world or the forecast; its alternative deleted, the census
+      unchanged (its five entries equal). `Heal` is the fight's too (`Heal {amount} health to {target}` lowered to
+      `Increase hp(target) by amount`, `number` a value type an operand may be: a figure or a Deem expression), its
+      alternative deleted, its 26 entries equal. `Grant` is the fight's (`Kind resource`, `Measure
+      resourceHeld(member, resource)`: `Grant {amount} {kind} to {target}` lowered to `Increase resourceHeld(target,
+      kind) by amount`, the five resources a choice), its alternative deleted; no catalog entry says it. `Deal` is the
+      fight's (`Kind damagekind`, `Measure damageTaken(member, damagekind)`: `Deal {amount} {kind} damage to {target}`
+      lowered to `Increase damageTaken(target, kind) by amount`, its defenses answering before its hit points), its
+      alternative deleted, its 115 printable entries equal; an element it lets loose is still read by its kind of
+      harm, the effect's. The census after all five: 329 of 414, none differing; parse dearer by about a tenth (the
+      census's 329 sentences 92–101 ms before, 102–111 after, the least of 41 passes; Deal's and Heal's match a third
+      dearer), filed as OR-2110. A sentence's place is told only when it cannot be read. Not moved, each with its
+      reason: `Apply` (its duration is the one clock's, OR-1331), `Remove` (`any of "a", "b"` wants a list operand),
+      `Drain` (two changes, the second a result reference: OR-1328), `Revive` (two changes: hit points set and death
+      lifted; and Orsino's percent), `Summon` and `Cast` (fight operations that change no store, kept in TypeScript as
+      Defend and Flee are), with `Travel`. The target resolver blocked none of these: Try's `it` and `here` are bound
+      by each reader as before, and the fight's verbs carry no world change. Earlier (27 Nov): the first `Teach` proof
+      slice is closed on `test/small/teach-persistence.test.ts` and `test/small/kyr-symbol-table.test.ts`; remaining
+      work is other verbs, conditional/save forecast context and one statement grammar under OR-1840 (OR-1333's rest)
+    When: M22-beta, Instruments
+
+  @OR-1324 @P2 @requirement
+  Scenario: The effect language cannot say a delivery
+    Wanted: The effect language cannot say a delivery: an attack rolled before it lands, a touch melee or ranged
+      (attack 14, touch 5) | The lead, from the owner's question of 27 November (what keeps Kyr from describing more
+      abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1325 @P2 @requirement
+  Scenario: The effect language cannot say what a summoning draws from (summon.from, by ancestry, an…
+    Wanted: The effect language cannot say what a summoning draws from (summon.from, by ancestry, an amount, a level):
+      13 entries | The lead, from the owner's question of 27 November (what keeps Kyr from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1326 @P2 @requirement
+  Scenario: The effect language cannot say durations and amounts on an applied state in every form…
+    Wanted: The effect language cannot say durations and amounts on an applied state in every form (apply.duration 6,
+      apply.amount 3: barkskin's +2 for an hour) | The lead, from the owner's question of 27 November (what keeps Kyr
+      from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1329 @P2 @requirement
+  Scenario: The effect language's sets and reaches are a fight's (enemies, allies), not the world's topology
+    Wanted: The effect language's sets and reaches are a fight's (enemies, allies), not the world's topology: "each
+      foe in the same place", "everyone in the room", "every door of this hall" should be said by the places and ways
+      Kyr already knows, never by geometry (the owner's ruling that Kyr needs only topology) | The lead, from the
+      owner's question of 27 November (what keeps Kyr from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1330 @P2 @requirement
+  Scenario: Triggers and reactions are runtime hooks, not sentences
+    Wanted: Triggers and reactions are runtime hooks, not sentences: "when an ally falls within sight, …", "the next
+      time it is struck, …" should be statements of the effect language, read by the same rules as an act's
+      consequence | The lead, from the owner's question of 27 November (what keeps Kyr from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1331 @P2 @requirement
+  Scenario: A fight's rounds and the world's hours are two clocks
+    Wanted: A fight's rounds and the world's hours are two clocks: a duration should be one notion ("for an hour",
+      "until dawn", "until it is struck") that the fight and the world both honour | The lead, from the owner's
+      question of 27 November (what keeps Kyr from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1420 @P2 @requirement
+  Scenario: Astronomy is a skill with one use, reading the sky
+    Wanted: Astronomy is a skill with one use, reading the sky: it wants more, in good faith. The spells where the
+      heavens are the point (divinations by the stars, moon and starlight, planar summonings) carry no tag to read (no
+      cosmic or astral spell in the catalog), so first a heavens tag on them, then a boost by the caster's Astronomy
+      (to the save's difficulty or the duration); and the rising sign known by the sky instrument should matter, as a
+      character born under it is strengthened on its nights (the sky gifts of creation), which only one who reads the
+      sky knows to use | The owner, 27 November (the orrery spike)
+    Status: open (27 Nov)
+    When: M22-beta, World
+
+  @OR-2154 @P2 @requirement
+  Scenario: Abilities are interpreted at each use
+    Wanted: Abilities are interpreted at each use: AbilityParser makes Effect records that the fight walks
+      (src/ability-use.ts), and the ability grammar inherits scenario Kyr's whole grammar (KyrAbilities <: Kyr). Each
+      catalog ability should be compiled once to a closure, as Deem's expressions were, the interpreter kept as the
+      oracle | the owner, 28 November ("two Kyrs"; doc/design/direction-2026-11-28-two-kyrs.md)
+    Status: open (28 Nov)
+    How: acceptance: every catalog ability a closure, differential-tested against the interpreter over sampled fights
+      (none differing), a fight round's time read before and after; the ability grammar its own superset; after
+      OR-1332
+    When: M22-beta, Instruments
+
+  @OR-1327 @P3 @requirement
+  Scenario: The effect language cannot say pools, counts and chains (hitDice 2
+    Wanted: The effect language cannot say pools, counts and chains (hitDice 2: Sleep's four Hit Dice; count 3: so
+      many random foes; chain 1; triggers 3; revive.percent 3) | The lead, from the owner's question of 27 November
+      (what keeps Kyr from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-2158 @P3 @direction
+  Scenario: Wish as a mode, Mercy's proving case
+    Wanted: Wish as a mode, Mercy's proving case: under a wish the four gain a variant of every act the ontology knows
+      ("… by wish", its guards lifted, the wish's own cost paid) and a composer of changes grounded against the world
+      (a thing made whole, a way opened, a form changed), all derived from Mercy's vocabulary, none authored | the
+      owner, 28 November, evening (doc/design/direction-2026-11-28-two-kyrs.md, Mercy's proving cases)
+    Status: open (28 Nov)
+    How: a direction, after the command census (OR-2157)
+    When: M22-gamma, Instruments

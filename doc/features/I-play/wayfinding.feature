@@ -1,0 +1,113 @@
+# I. Play › Travel.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Wayfinding and bearings
+
+  Scenario: a strategic map of countries above the hex map, and a hex view of the places within a hex
+    Wanted: a strategic map of countries above the hex map, and a hex view of the places within a hex
+    Toward: test/features/world/exploration.pin.test.ts (World › Navigation aid: it.todo)
+
+  Scenario: marks the way from the shrine that leads on to the woods not yet seen, the woods' edge walked
+    Spec: test/features/world/the-way-on.pin.test.ts
+    In: World › The way on
+    Test: marks the way from the shrine that leads on to the woods not yet seen, the woods' edge walked
+
+  Scenario: marks the way back out of a dead-end recess, toward the gallery not yet entered
+    Spec: test/features/world/the-way-on.pin.test.ts
+    In: World › The way on
+    Test: marks the way back out of a dead-end recess, toward the gallery not yet entered
+
+  Scenario: as a mage: led on from the first level, never twice between two rooms with nothing changed
+    Spec: test/features/world/the-first-level-led-on.pin.test.ts
+    In: World › The first level led on
+    Test: as a mage: led on from the first level, never twice between two rooms with nothing changed
+
+  Scenario: as a monk: led on from the first level, never twice between two rooms with nothing changed
+    Spec: test/features/world/the-first-level-led-on.pin.test.ts
+    In: World › The first level led on
+    Test: as a monk: led on from the first level, never twice between two rooms with nothing changed
+
+  Scenario: is said alike by the terminal and the page, by the way's own command
+    Spec: test/small/bearing-signs.test.ts
+    In: a way's bearing under the corn-store
+    Test: is said alike by the terminal and the page, by the way's own command
+
+  Scenario: goes down from the stones, up from its head, and out only from the adit mouth
+    Spec: test/features/world/the-stair-both-ways.pin.test.ts
+    In: World › The stair says which way it goes
+    Test: goes down from the stones, up from its head, and out only from the adit mouth
+
+  @CO-20 @P1 @requirement
+  Scenario: The map menu's verbs by cell asserted by no spec
+    Wanted: The map menu's verbs by cell asserted by no spec: View for a place not in view, Travel to the one in view,
+      Enter only for what stands on the company's own hex, Go on first; so the original defect (the primary button
+      "Enter" the town just left) could return unseen. Wants a headless page-object check over MenuModel on a hex just
+      left (split from CO-09, 20 November)
+    Status: open (20 Nov)
+    When: M22, lead (the act offered)
+
+  @NM-17 @P2 @requirement
+  Scenario: The map panel's hierarchy below its title unpinned
+    Wanted: The map panel's hierarchy below its title unpinned: no spec asserts the eyebrow (route-card.tsx:28,
+      RouteCard.eyebrow), the quiet context or the particulars; the panel's share of a phone screen not measured since
+      30d497f8 (split from NM-02, 20 November)
+    Status: open (20 Nov)
+    When: M22, aesthetic (map)
+
+  @OR-1251 @P2 @requirement
+  Scenario: A lookout's sights set as points of interest on the map, each a horizontal place-mark, rather…
+    Wanted: A lookout's sights set as points of interest on the map, each a horizontal place-mark, rather than
+      revealing the areas | the owner, 26 November
+    Status: open (26 Nov)
+    How: acceptance: the board marks each place a climb taught with a horizontal POI dash and reveals no hex beyond
+      the company's own and its neighbours; waits on the map's return from compactification to be seen
+    When: M22-beta, Game
+
+  @OR-345 @P2 @requirement
+  Scenario: Wayfinding and bearings
+    Wanted: Wayfinding and bearings: the capability as its pins hold it (a strategic map of countries above the hex
+      map, and a hex view of the places within a hex; is said alike by the terminal and the page, by the way's own
+      command) | the feature map, 24 Nov (doc/architecture/feature-map.md: a capability pinned that no request asked
+      for)
+    Status: open (24 Nov)
+    How: 1 of 2 pins met; open: a strategic map of countries above the hex map, and a hex view of the places within a
+      hex
+    When: M22-beta, feature map
+
+  @OR-679 @P2 @requirement
+  Scenario: Several hexes crossed without the map (the owner's playtest, 25 November
+    Wanted: Several hexes crossed without the map (the owner's playtest, 25 November: "I'm pretty sure I was able to
+      travel multiple hexes without using the world map"). The hex crawl is meant to be playable by the action menu
+      alone; travel is meant to unfold leg by leg. Awaiting the owner's answer whether it was one act: if one act
+      crossed several hexes untold, it breaks that trust contract and is a defect; if it was several acts, it is as
+      meant | doc/design/playtest-2026-11-25.md
+    Status: open (25 Nov)
+    How: awaiting the owner
+    When: M22-beta, Game
+
+  @TR-22 @P2 @direction
+  Scenario: A thing told in passing on a journey (a pedlar far off, a coach at a ford) leaves no mark on…
+    Wanted: A thing told in passing on a journey (a pedlar far off, a coach at a ford) leaves no mark on the map to
+      come back to; it has no place of its own, so a mark wants a place to tie it to and the atlas study's ruling
+      (split from TR-02, 20 November)
+    Status: open (20 Nov)
+    When: M22, lead
+
+  @OR-2415 @P3 @requirement
+  Scenario: The Spectrum leaves the world map raised over the land (Stage.overworld, Stage.mapped) to the…
+    Wanted: The Spectrum leaves the world map raised over the land (Stage.overworld, Stage.mapped) to the painted
+      page: the map is an instrument the page draws from the frame's land, with its own keys, and nothing of it is a
+      question a plain client can draw (TravelQuestion is asked of the map's client). Hidden under compactification;
+      once the map is earned again, the Spectrum needs its question, or a map of its own | the Spectrum's first run
+      (OR-2222, spectrum-1129, 29 Nov)
+    Status: open (29 Nov)
+    When: M22-gamma, Game
+
+  @OR-510 @P3 @direction
+  Scenario: The map as the character's own parchment
+    Wanted: The map as the character's own parchment: ink paths, small drawn marks for kinds of place, unknown country
+      as an ink-wash fog (the in-world-instrument ruling made visual) | the owner's second design opinion on the
+      contact sheets, 24 Nov ("take with a grain of salt"), the coordinator's calls
+    Status: open (24 Nov)
+    When: M23, map

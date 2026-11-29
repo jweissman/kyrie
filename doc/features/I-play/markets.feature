@@ -1,0 +1,143 @@
+# I. Play › Trade.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Markets and prices
+
+  @BO-12 @P1 @requirement
+  Scenario: A verb gained by a lesson in the first hour
+    Wanted: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over first
+      towns other than a1's, and the boredom census re-run to count verbs gained by a lesson (split from BO-04, 20
+      November)
+    Status: open (20 Nov)
+    When: M22 boredom
+
+  @OR-1440 @P1 @requirement
+  Scenario: Five expeditions on the reference seed prepare and go about much the same way (the economy…
+    Wanted: Five expeditions on the reference seed prepare and go about much the same way (the economy review's
+      disconfirming test, §8 Priority 0): a warrior with Thea and the wagoner, by an explicit policy, buys two torches
+      before the third and the fifth and nothing else (two distinct preparations of five; the firebomb never afforded
+      when it is wanted), goes round the robbers' captain every time (the reckoning says she could fall) and fights
+      one or two lesser bands, turns back hurt or after its steps, goes no deeper than the halls (levels 0, 0, 1, 2,
+      2), and comes home with coin it has nothing to spend on once it has any (1, 12, 3, 63, 75); traversal and
+      administration are 79% of the moves after the first expedition (160 of 203), against the review's first
+      threshold of a fifth | the World builder's five expeditions (scripts/quantity/expeditions.ts, OR-1390), 27
+      November
+    Status: open (27 Nov)
+    How: a requirement (the review's Priorities 1 to 4); acceptance: the quantity gate's distinct preparations rise
+      past two and its routine share falls toward a fifth, by the world (a reason to buy, a grammar that is not only
+      attack or avoid, a compressed way down), not by the policy
+    When: M22-beta, World
+
+  @OR-678 @P1 @direction
+  Scenario: Progression and economy (the owner's playtest, 25 November)
+    Wanted: Progression and economy (the owner's playtest, 25 November): little treasure, nothing to spend it on, and
+      no meaningful constraints, upgrades or new verbs, so "what's the point anyway?". The reference game's
+      five-colour economy is a hypothesis to prove on a tabletop first
+      (doc/design/direction-2026-11-25-reference-game.md): the tabletop deliverable, to be commissioned. With SI-07
+      (the economy flooded) and OR-610 (nothing to buy between a coat and a domain) |
+      doc/design/playtest-2026-11-25.md
+    Status: open (25 Nov)
+    How: direction, to be commissioned
+    When: M22-beta, Game
+
+  @WD-07 @P1 @requirement
+  Scenario: Expedition gains open no new way into the world
+    Wanted: Expedition gains open no new way into the world: home ÷ spend 4–5 (sites/economy-now.md); after a +500
+      trip only the glossary, a lantern and a hireling change what a company can do; nothing in a town turns gains
+      into a new place or verb
+    Status: open (17 Nov)
+    How: the slice's fen-boat (a tool that opens the fen's water ways, an alternate way into the site and the way to
+      the wonder) and the reeve's salt-licence
+    When: M22, trade
+
+  @OR-1128 @P2 @requirement
+  Scenario: Made to order
+    Wanted: Made to order: the smith takes a commission (a weapon or armour of a better make, rung 2), names the days
+      it takes, and the company comes back for it | the owner, 26 November ("an economy that can only support 200 gold
+      in purchases is not a serious adventuring economy")
+    Status: open (26 Nov)
+    How: acceptance: a pin of a commission paid, the days passed elsewhere, the thing collected
+    When: M22-beta, World
+
+  @OR-1204 @P2 @direction
+  Scenario: Life structured around small exchanges of resources aligned with the Atlas's colours (meat and…
+    Wanted: Life structured around small exchanges of resources aligned with the Atlas's colours (meat and herbs,
+      coin, and by extension information, which wants a simulation to render it), a certain number of exchanges a day
+      (the owner, 26 November): the economy's turns as transformations of colour, each charged to the day's fatigue
+      (OR-1200), climbing the ladder (OR-1124) | the owner, 26 November
+    Status: open (26 Nov)
+    How: a direction, kept whole; it follows OR-1200 (fatigue) and the abilities' world writes (OR-1097), the
+      exchanges being effects in Kyr's controlled English over the world's things
+    When: M22-beta, World
+
+  @OR-1206 @P2 @direction
+  Scenario: Five resources in a regular tournament (each beats two and is beaten by two), aligned with the…
+    Wanted: Five resources in a regular tournament (each beats two and is beaten by two), aligned with the Atlas's
+      five tones; transformations between them (junk refined into machines, most of the junk spent) charged to the
+      day's fatigue | the owner, 26 November (doc/design/direction-2026-11-26-transformations.md)
+    Status: open (26 Nov)
+    How: a direction, proved on a tabletop with OR-678 before it is built
+    When: M22-beta, World
+
+  @OR-1210 @P2 @requirement
+  Scenario: The first rung's other goods (split from OR-1127)
+    Wanted: The first rung's other goods (split from OR-1127): a mule or pony (with OR-1126's carrying limit),
+      scrolls, a tutor's skill (Resolve tutor) and a hireling's wage by the week, each a proof slice a player meets in
+      the first town or its neighbours | split from OR-1127, 26 November
+    Status: open (26 Nov)
+    How: acceptance as OR-1127's: each sold, used and read by later play
+    When: M22-beta, World
+
+  @OR-1394 @P2 @requirement
+  Scenario: A return buys continuity (rations, light) more than advantage (a firebomb, a hired arm) or…
+    Wanted: A return buys continuity (rations, light) more than advantage (a firebomb, a hired arm) or access (a
+      repair, a rope left, a licence, a relationship): every row of an expedition's gain should survive a save and
+      change a legal action, a risk or a relationship; an item-to-affordance census over the reference traders, each
+      stocked item with an intended consumer or marked trade-only. Seen in the five expeditions (the World builder, 27
+      November; OR-1445): the only things bought are torches (two before the second, fourth and fifth trips); the
+      firebomb is never afforded when it is wanted (coin 0 to 21 after the first three trips) and never wanted once it
+      is (52 and 62 after the fourth and fifth, with nothing else to buy); and a company home hurt and poor had no way
+      to mend but working the shrine's keep, without which it turned back at the mouth three trips running |
+      doc/reviews/conflict-economy-boredom-stimulation.md (27 November)
+    Status: open (27 Nov)
+    When: M22-beta, Game
+
+  @OR-1721 @P2 @requirement
+  Scenario: The deep's wonders sell nowhere in the reference town
+    Wanted: The deep's wonders sell nowhere in the reference town: Trader 2 buys no thing worth more than their purse
+      of 200, so the grave's wardstone, a ring of spell turning a band carries and most of the old dark's hoard (a
+      darkwood staff, a crown of insight) come home and stay unsold; the long haul (2,500) is reached by coin alone |
+      the World builder's readings for OR-1622, 27 November
+    Status: open (27 Nov)
+    How: acceptance: what the deep holds at the long haul's depth sells in the town at its worth, or the town names
+      who buys it
+    When: M22-beta, World
+
+  @OR-610 @P2 @direction
+  Scenario: A domain-tier buyer, and something to buy between the field and the domain
+    Wanted: A domain-tier buyer, and something to buy between the field and the domain: a deep site's prize bought by
+      its rivals' head for 375 at most, the first town's dearest ware a fine coat at 160 to 280, and nothing between a
+      coat and a domain to save a delve's coin for (a house, a boat, a share, a hire for a season) | SI-07's
+      remainder, 25 Nov
+    Status: open (25 Nov)
+    When: M22, world
+
+  @PV-01 @P2 @requirement
+  Scenario: The Alchemist
+    Wanted: **The Alchemist:** collect three plants, experiment, discover a preparation, reproduce it, use or sell it.
+      Exists: gather (growing.kyr), make_remedy/make_plain with a check that can spoil (making.kyr), trade. **Missing,
+      smallest generic:** `knowsRecipe(member, recipe)` and an `experiment` action that asserts it (a Kyr library
+      pattern; existing recipes start known)
+    Status: open · progress (15 Nov)
+    How: pinned, test/small/alchemist (`undiscovered` recipes, `knowsRecipe`, `experiment` in making.kyr;
+      mission-21/verb-pins.md); open: the walk through the page
+    When: M21, authoring
+
+  @WD-04 @P2 @direction
+  Scenario: No price follows a country's want
+    Wanted: No price follows a country's want: a merchant's stock and prices are by trade, the same wherever it is;
+      salt is as cheap where it is short as where it is boiled
+    Status: open (17 Nov)
+    How: a finding for the slice's salt road
+    When: M22, trade

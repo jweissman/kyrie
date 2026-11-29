@@ -1,0 +1,90 @@
+# II. World › Settlements.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Towns and their frames
+
+  Scenario: under the churchyard, the sexton's selling and the bone-pickers, laid by putting back what was taken
+    Spec: test/features/world/the-town-frame.pin.test.ts
+    In: the first town's frame
+    Test: under the churchyard, the sexton's selling and the bone-pickers, laid by putting back what was taken
+
+  Scenario: talks at the inn of the sexton found out, once the bone-pickers are laid by what he gave back
+    Spec: test/features/world/the-town-frame.pin.test.ts
+    In: the first town's frame
+    Test: talks at the inn of the sexton found out, once the bone-pickers are laid by what he gave back
+
+  Scenario: in the quarry, the she-bear's den and her wolves, a real fight, and the house pays
+    Spec: test/features/world/the-town-frame.pin.test.ts
+    In: the first town's frame
+    Test: in the quarry, the she-bear's den and her wolves, a real fight, and the house pays
+
+  Scenario: lays the bone-pickers by the rite of rest, said again where it fails
+    Spec: test/features/world/the-town-frame.pin.test.ts
+    In: the first town's frame
+    Test: lays the bone-pickers by the rite of rest, said again where it fails
+
+  Scenario: smokes the she-bear out with oil, a thief warned that she is beyond them
+    Spec: test/features/world/the-town-frame.pin.test.ts
+    In: the first town's frame
+    Test: smokes the she-bear out with oil, a thief warned that she is beyond them
+
+  Scenario: lets the she-bear by, her cub read by a ranger at the den's mouth
+    Spec: test/features/world/the-town-frame.pin.test.ts
+    In: the first town's frame
+    Test: lets the she-bear by, her cub read by a ranger at the den's mouth
+
+  Scenario: keeps Iscoed's first town as it was, and draws both causes of each among other towns
+    Spec: test/features/world/the-town-frame.pin.test.ts
+    In: the first town's frame
+    Test: keeps Iscoed's first town as it was, and draws both causes of each among other towns
+
+  @OR-370 @P1 @requirement
+  Scenario: The first town's jobs handed out, not uncovered
+    Wanted: The first town's jobs handed out, not uncovered: the owner, 24 November, "initial quests folded behind
+      investigation checks rather than just given out constantly". Wanted: the first town's handed-out jobs (the
+      undertown's jobs asked of the innkeeper and the salter by a question offered to anyone, errands.kyrt's "Ask X
+      what the matter is", the troubles) moved behind investigation in generation (data/generation/town: a check, a
+      search, or a question that only something learned first opens), so that they are uncovered by looking and
+      asking; at least one plainly visible lead to the first dungeon kept (the notice on the well-post, OR-311).
+      Acceptance: the quantity gate's ratchet "first-town aims handed out, not uncovered" falls from its first reading
+      | the owner, 24 Nov; the quantity gate (scripts/quantity/walks.ts, measure 8)
+    Status: open (24 Nov). Read again (24 Nov, after OR-412 to OR-414)
+    How: the measure counts the town itself, not the ground under it, where an aim taken up by coming on what it is
+      about (the rats come up into the working face) is uncovered by going there, and the town's rooms had held it as
+      handed out. Thorn's bear job is asked after only by one who has read the notice or seen the clawed gate
+      (data/generation/town/undertown.kyrt). Handed out: 60% (3 of 5: iscoed's sought, a1's bring, thorn's way on from
+      the paid job), the ratchet written at 60. Gating every undertown job the same way (the rats, the dead, the
+      spiders, the bone-pickers, the store's two causes) was built and taken back: fifteen specs ask those jobs
+      straight off, without the notice (test/notice-leads, test/outmatched's quarry, test/undertown-callings,
+      test/first-quarter, test/porthalen-hall, test/nest-aim, test/weir-route and others), and they are to be
+      re-recorded with it before it lands. Still handed: errands.kyrt's "Ask X what the matter is" (a1's bring) and
+      the job's way on said by its payer. First reading: 5 of 8 first-town aims on the gold-followers' walks handed
+      out (63%: iscoed's sought, a1's bring, thorn's bear job and the way on from it). On 26 Nov, three thorn
+      first-town aims now require discovery: career__dragon after a resolved search; keep__keep_rumoured after
+      noticing the crier and asking the keeper; walk__find_walk after seeing the Walk and asking the Mile-Keeper.
+      Pinned by test/features/world/first-town-aims-uncovered.pin.test.ts and production scenario specs. The remaining
+      count and 8b acceptance await quantity comparison
+    When: M22-beta, World
+
+  @OR-645 @P2 @requirement
+  Scenario: The forest worlds the repository's specs walk by name keep the generated first town (declared…
+    Wanted: The forest worlds the repository's specs walk by name keep the generated first town (declared in data, the
+      strategic atlas's kept worlds, data/imbar/atlas.json, read as StrategicAtlas.keepsFirstTown, and never set for a
+      new life's world: kite, kahitude, porthalen, bench-1, bench-2, and the gate's iscoed, a1, b2, thorn, wren):
+      thirteen walks of kite's and kahitude's first towns went red on main when the reference town came in (CI run
+      45703157365: the she-bear's den in the quarry, the notice's jobs, the merchant with the corn-store's key, going
+      about a town, a walk about the town, the way back in the quarry's workings, an aim's target and the place it
+      names, a chosen aim's next part, weariness, the frame at 820 by 1180), and each proves what it proves of the
+      generated town; until each is brought across to the reference town or given a world of its own, the reference
+      game is proved on s0 (Oakhythe) and kite's quantity bands stay where they are | the lead, 25 Nov
+    Status: open (25 Nov)
+    When: M22-beta, world
+
+  @MT-22 @P3 @direction
+  Scenario: An office nobody holds, and institutions beyond one office (split from MT-10)
+    Wanted: An office nobody holds, and institutions beyond one office (split from MT-10): a town with no reeve, no
+      headman or no priest said by the lint; a guild or a council as an institution with members and seats, not a
+      title on one person
+    Status: open (20 Nov)
+    When: M23

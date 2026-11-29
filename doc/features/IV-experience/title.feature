@@ -1,0 +1,306 @@
+# IV. Experience › Beginning.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: The title and Play
+
+  Scenario: offers New Game alone with nothing kept; New Game and Continue over a kept game
+    Spec: test/features/interface/play.pin.test.ts
+    In: Interface › Ways in
+    Test: offers New Game alone with nothing kept; New Game and Continue over a kept game
+
+  Scenario: then asks one thing: create a character, or a new life at once, never which map (OR-1271)
+    Spec: test/features/interface/play.pin.test.ts
+    In: Interface › Ways in
+    Test: then asks one thing: create a character, or a new life at once, never which map (OR-1271)
+
+  Scenario: pauses a game with two ways: back to it, or Return to title
+    Spec: test/features/interface/play.pin.test.ts
+    In: Interface › Ways in
+    Test: pauses a game with two ways: back to it, or Return to title
+
+  Scenario: knows the terminal's kept game, and refuses one it cannot open
+    Spec: test/features/interface/play.pin.test.ts
+    In: Interface › Ways in
+    Test: knows the terminal's kept game, and refuses one it cannot open
+
+  Scenario: offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
+    Spec: test/features/interface/title-four.pin.test.ts
+    In: Interface › The title's core four
+    Test: offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
+
+  Scenario: is drawn as those rows and nothing else to press
+    Spec: test/features/interface/title-four.pin.test.ts
+    In: Interface › The title's core four
+    Test: is drawn as those rows and nothing else to press
+
+  Scenario: takes Quit honestly: the game put away, kept, and a way back to the title
+    Spec: test/features/interface/title-four.pin.test.ts
+    In: Interface › The title's core four
+    Test: takes Quit honestly: the game put away, kept, and a way back to the title
+
+  Scenario: gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
+    Spec: test/features/interface/engine-pages.pin.test.ts
+    In: Interface › Pages the engine draws
+    Test: gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
+
+  Scenario: is drawn by the page as the engine gives it, no row of the page's own
+    Spec: test/features/interface/engine-pages.pin.test.ts
+    In: Interface › Pages the engine draws
+    Test: is drawn by the page as the engine gives it, no row of the page's own
+
+  Scenario: is asked in the terminal by the same rows, Options said to be the page's
+    Spec: test/features/interface/engine-pages.pin.test.ts
+    In: Interface › Pages the engine draws
+    Test: is asked in the terminal by the same rows, Options said to be the page's
+
+  Scenario: asks every page of the beginning with a row, or says that it waits
+    Spec: test/features/interface/the-beginning-says-how.pin.test.ts
+    In: Interface › The beginning says how to go on
+    Test: asks every page of the beginning with a row, or says that it waits
+
+  Scenario: draws them so on the page: the title's rows, and the wait's row and words
+    Spec: test/features/interface/the-beginning-says-how.pin.test.ts
+    In: Interface › The beginning says how to go on
+    Test: draws them so on the page: the title's rows, and the wait's row and words
+
+  Scenario: draws each page of the opening with its way on, or the answers to whoever is met
+    Spec: test/features/interface/the-beginning-says-how.pin.test.ts
+    In: Interface › The beginning says how to go on
+    Test: draws each page of the opening with its way on, or the answers to whoever is met
+
+  Scenario: is asked so in the terminal: the title's rows numbered, and the wait said
+    Spec: test/features/interface/the-beginning-says-how.pin.test.ts
+    In: Interface › The beginning says how to go on
+    Test: is asked so in the terminal: the title's rows numbered, and the wait said
+
+  Scenario: holds nothing on the title, how a game begins, creation's rows or the opening's Continue
+    Spec: test/features/interface/play.pin.test.ts
+    In: Interface › No long presses on the way in
+    Test: holds nothing on the title, how a game begins, creation's rows or the opening's Continue
+
+  Scenario: takes every press at once, a quick second tap on the page just drawn among them
+    Spec: test/features/interface/play.pin.test.ts
+    In: Interface › No long presses on the way in
+    Test: takes every press at once, a quick second tap on the page just drawn among them
+
+  Scenario: blows by one cycle of breath, gust and lull that crosses the dark from the left
+    Spec: test/features/interface/embers-wind.pin.test.ts
+    In: Interface › The title's embers in the wind
+    Test: blows by one cycle of breath, gust and lull that crosses the dark from the left
+
+  Scenario: carries the near sparks further than the far, and none at all for less motion
+    Spec: test/features/interface/embers-wind.pin.test.ts
+    In: Interface › The title's embers in the wind
+    Test: carries the near sparks further than the far, and none at all for less motion
+
+  Scenario: strikes sparks from the indicator's tip as it rises, each out before the mark goes
+    Spec: test/features/interface/studio-struck.pin.test.ts
+    In: Interface › The studio's mark, struck
+    Test: strikes sparks from the indicator's tip as it rises, each out before the mark goes
+
+  Scenario: draws them in no colour, once, by their light and place alone
+    Spec: test/features/interface/studio-struck.pin.test.ts
+    In: Interface › The studio's mark, struck
+    Test: draws them in no colour, once, by their light and place alone
+
+  Scenario: is played only while the engine is starting, once a session, never to less motion
+    Spec: test/features/interface/identity-stabs.pin.test.ts
+    In: Interface › The studio's stab and the game's
+    Test: is played only while the engine is starting, once a session, never to less motion
+
+  Scenario: is decided by the page's first words of script by the engine's rule itself, which begin the engine there
+    Spec: test/features/interface/identity-stabs.pin.test.ts
+    In: Interface › The studio's stab and the game's
+    Test: is decided by the page's first words of script by the engine's rule itself, which begin the engine there
+
+  Scenario: lights Kyr's console at the indicator's tip, facet by facet in the Atlas's tones, under the studio's name
+    Spec: test/features/interface/identity-stabs.pin.test.ts
+    In: Interface › The studio's stab and the game's
+    Test: lights Kyr's console at the indicator's tip, facet by facet in the Atlas's tones, under the studio's name
+
+  Scenario: then draws the mage's figure in the five tones, and the game's name under it
+    Spec: test/features/interface/identity-stabs.pin.test.ts
+    In: Interface › The studio's stab and the game's
+    Test: then draws the mage's figure in the five tones, and the game's name under it
+
+  Scenario: moves every part by its opacity and transform alone, which no script beneath it can hold
+    Spec: test/features/interface/identity-stabs.pin.test.ts
+    In: Interface › The studio's stab and the game's
+    Test: moves every part by its opacity and transform alone, which no script beneath it can hold
+
+  Scenario: hangs the curtain with no light at all: the embers on a flat dark
+    Spec: test/features/interface/embers-particles.pin.test.ts
+    In: Interface › The embers, a field with depth
+    Test: hangs the curtain with no light at all: the embers on a flat dark
+
+  Scenario: lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
+    Spec: test/features/interface/embers-particles.pin.test.ts
+    In: Interface › The embers, a field with depth
+    Test: lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
+
+  Scenario: gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
+    Spec: test/features/interface/embers-particles.pin.test.ts
+    In: Interface › The embers, a field with depth
+    Test: gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
+
+  Scenario: is the same every time, and cheap: a minute of a desk's field stepped in well under a frame a second
+    Spec: test/features/interface/embers-particles.pin.test.ts
+    In: Interface › The embers, a field with depth
+    Test: is the same every time, and cheap: a minute of a desk's field stepped in well under a frame a second
+
+  Scenario: stops while the page is put away and goes on where it was, never leaping
+    Spec: test/features/interface/embers-seen.pin.test.ts
+    In: Interface › The embers drawn only while seen
+    Test: stops while the page is put away and goes on where it was, never leaping
+
+  @OB-17 @P1 @requirement
+  Scenario: M22's first phase is done only when several cold-play reports in a row are positive (the…
+    Wanted: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17
+      November evening): a cold player has no code or register, plays a representative generated first hour, reports
+      boredom and why
+    Status: open (19 Nov, re-checked)
+    How: six cold-play reports since, none positive: 6, 6, 6.5, 6.5, 5, 6 out of 10 (mission-22/cold, cold plays 2–7);
+      the last two ended in sudden deaths (SI-01, CB-03)
+    When: M22, lead
+
+  @OR-133 @P1 @requirement
+  Scenario: Stories made plain on the page
+    Wanted: Stories made plain on the page: the brief's Story/Incident block for an authored title and problem line
+      (adventure-structure-brief.md); a story-begins marker on the page for the atlas review (split from OR-74, 20
+      November)
+    Status: open (20 Nov)
+    When: M22
+
+  @OR-2082 @P1 @requirement
+  Scenario: The owner's reading aloud of the roadside vignettes (FM-03's Gate 2)
+    Wanted: The owner's reading aloud of the roadside vignettes (FM-03's Gate 2): who, what is at risk and what the
+      offered act attempts, intelligible before the choice; "not yet" on 25 November ("I'm still being bounced off the
+      ui/experience/content with multiple issues every time I play") | FM-03, closeout.md
+    Status: open (28 Nov)
+    How: a requirement, the owner's acceptance; read again when play stops bouncing. The words themselves are pinned
+      (test/small/road-meeting-words)
+    When: M22
+
+  @OR-677 @P1 @requirement
+  Scenario: Every new life in the reference game (the owner's playtest, 25 November)
+    Wanted: Every new life in the reference game (the owner's playtest, 25 November): play still feels chaotic and
+      overburdened; once a world starts it is unclear how to reach the dungeon, if there is one; and a site reached
+      with a party is over in seconds, with one fight. Wanted: every new life begins in the reference game's
+      settlement (OR-640: only a forest country's first town is one), its dungeon plain from the town, and an
+      expedition there more than one fight | doc/design/playtest-2026-11-25.md
+    Status: open (25 Nov)
+    When: M22-beta, World
+
+  @TO-03 @P1 @direction
+  Scenario: The studio stab, the title and creation as one designed passage
+    Wanted: The studio stab, the title and creation as one designed passage: a few composed seconds of deliberate
+      timing, typography and image flowing into the title and the title into creation; skippable; reduced motion
+      respected **Partly:** studio mark, title and setting out as one passage under the title's sky with opacity fades
+      only (0e56d865, look-7, IG-12); creation still cards plus Continue: the interaction research's
+    Status: open (20 Nov, tribunal)
+    How: held, unpinned: studio mark, title and setting out as one passage under the title's sky with opacity fades
+      only (0e56d865, look-7, IG-12; test/steady-start-browser holds no slide, scroll or wipe, not the passage's
+      timing); the mark plays whole (test/studio-mark-browser.test.ts:52-71). 25 Nov (title-1125): the stab's lights
+      in the Atlas tones on neutral towers (OR-528), the title's emblem and line (OR-529), and the embers on one clock
+      from the title into creation's first page, going out as its painting comes up (OR-530; the sky's own stars
+      OR-535). Open: creation still cards plus Continue; the proof wanted is a CI browser recording with reduced
+      motion on and off, its sheets checked in (the S1-3 phone frames are only in /var/tmp/kyrie/m22/rec-s13/phone)
+    When: M21, aesthetic
+
+  @TO-06 @P1 @requirement
+  Scenario: Evaluated as one experience at desktop and tablet, by keyboard, touch and reduced motion, with…
+    Wanted: Evaluated as one experience at desktop and tablet, by keyboard, touch and reduced motion, with the
+      transitions watched in motion and not only screenshotted; beautiful at rest and in motion **Partly:** taken up
+      by the interaction research (timing, focus, touch, keyboard, reduced motion, repetition, recordings), whose
+      first find, key repeat sending three commands, is IG-17
+    Status: open (19 Nov, re-checked)
+    How: no evaluation of the whole as one experience at desktop and tablet, by keys, touch and reduced motion, is
+      recorded after the interaction research's first find (IG-17); mission-22/recordings/s1-3-opening.md covers the
+      opening by keys and touch only, without reduced motion. Wants the lead's browser lane or the owner's eye
+    When: M21, aesthetic
+
+  @FH-01 @P2 @requirement @deferred
+  Scenario: No person has accepted the first hour
+    Wanted: No person has accepted the first hour: PD-14's five cold players have never been run
+    Status: deferred (20 Nov, the owner's ruling)
+    How: no human player recruited while the experience breaks quickly ("it doesn't make sense to recruit human
+      players while the experience is still this miserable. It may be months or years before we're ready for that");
+      the owner plays meanwhile, and the work is burning down what the owner and the robot plays report until the
+      owner's own play stops meeting gamebreakers (Gate 1). A gate, not a defect: it returns when Gate 1 holds. Was:
+      P0, open (19 Nov): one independent human session after AT-07's steps 1 to 4
+    Sources: PD-14, BRF-01, BRF-14, BRF-40, opening-brief §5, opening-design.md, H status, M19 closure §1,
+      mem:m20-owner-before-closure §6
+    When: M21, owner
+
+  @IG-20 @P2 @requirement
+  Scenario: The buttons' feel unasserted
+    Wanted: The buttons' feel unasserted: the three states (rest, lit, pressed) differ on each surface (title,
+      creation, scene, talk, fight), the hit area is generous (at least 44 px), and the press shows at once, measured
+      in a browser spec rather than stills; then the owner's feel of them (Gate 2) (split from IG-16, 20 November)
+    Status: open (20 Nov) Awaiting the owner's feel (closeout.md); its engineering half split as OR-180 · **25 Nov,
+      the owner's reading: not yet** ("I'm still being bounced off the ui/experience/content with multiple issues
+      every time I play"); held open, read again when play stops bouncing
+    When: M22, aesthetic
+
+  @OR-1270 @P2 @requirement
+  Scenario: The studio's stab passes too quickly to carry weight
+    Wanted: The studio's stab passes too quickly to carry weight: drawn out, it would give the opening a moment, and
+      could cover the first frame's asynchronous loading, so that it ends when the game is ready rather than by a
+      clock | The owner's playtest, 26 November, night
+    Status: open (26 Nov)
+    When: M22-beta, Game
+
+  @OR-2255 @P2 @requirement
+  Scenario: The engine begun at the first paint, measured where it matters
+    Wanted: The engine begun at the first paint, measured where it matters: its 20 MB now come in beside the page's
+      own 5 MB from the first frame, where they had come after; on a slow connection the title might come later for
+      it, and on Pages neither the time to the title nor the time to the country drawn ahead has been measured since.
+      Measured here: idle sooner at full speed (13.7–14.1 s cold against 14.4–14.7) and warm at a quarter of it, but
+      later cold at a quarter of the speed (16.8–18.2 s against 15.9–16.6), the worker's reading contending with the
+      page's | OR-2252's making, 28 November
+    Status: open (28 Nov)
+    How: acceptance: on Pages, and under a throttled network (Chromium's Slow 4G), the time from the address to the
+      title's ways in and to the engine's idle, with the worker begun at the first paint and after the page's script,
+      written here; begun later again if the title comes later for it
+    When: M22-beta, Instruments
+
+  @OR-290 @P2 @requirement
+  Scenario: FM-01's remainder
+    Wanted: FM-01's remainder: record the way in frame by frame on the deployed build (remounts, opacity animations,
+      background loading, competing transitions) from the title through creation into the opening; then name the
+      title's remaining weaknesses, refined not redesigned, each a row of its own | FM-01, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, the page
+
+  @TO-05 @P2 @direction
+  Scenario: A vocabulary of exceptional responsive interactions with particular things (a lock's…
+    Wanted: A vocabulary of exceptional responsive interactions with particular things (a lock's mechanism, an
+      armillary sphere, an instrument, an architectural mechanism): read-only projections of engine state and the
+      player's focus, committed through the engine; rare moments in a painterly game, not 3D for every object
+    Status: open (19 Nov, re-checked)
+    How: the observatory (TO-04) is the one exceptional responsive interaction; none yet for a lock's mechanism, an
+      armillary sphere or an instrument
+    When: M22, aesthetic
+
+  @OR-2254 @P3 @direction
+  Scenario: Kyr's console lit by the start-up's own stages
+    Wanted: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a second
+      apart), not lit as the engine's worker is begun, its parsed texts opened, its rules read and the catalog
+      answered; lit by them, the stab would say what is being done, and a start slower than the stab would show its
+      console half lit | OR-2252's making, 28 November
+    Status: open (28 Nov)
+    How: a direction; acceptance: the worker says each stage as it is done, the page lights a facet for each that is
+      done while the stab plays (never holding the stab for one), and a spec over the order
+    When: M22-beta, Game
+
+  @OR-2442 @P3 @direction
+  Scenario: The embers on the title and in creation stand against a plain light
+    Wanted: The embers on the title and in creation stand against a plain light; a volumetric fog behind them would
+      set them off (the owner, 29 November: "Maybe some volumetric fog could set off the embers better than a simple
+      light") | the owner, 29 November
+    Status: open (29 Nov)
+    How: acceptance: the embers' field (press-1128's canvas particles) drawn before a slow fog, still where motion is
+      reduced, held under its frame budget (the embers' 0.2–0.3 ms a frame and the fog's together under 1 ms at 1280),
+      looked at on a contact sheet and a short frame sequence
+    When: M22-beta, Game

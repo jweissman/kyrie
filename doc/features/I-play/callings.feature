@@ -1,0 +1,95 @@
+# I. Play › The company.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Each calling with something of its own
+
+  Scenario: as a warrior: down under the stones, sweeping and cleaving
+    Spec: test/features/character/first-hour.pin.test.ts
+    In: Character › Each calling's first hour
+    Test: as a warrior: down under the stones, sweeping and cleaving
+
+  Scenario: as a mage: down under the stones, with Light to see by
+    Spec: test/features/character/first-hour.pin.test.ts
+    In: Character › Each calling's first hour
+    Test: as a mage: down under the stones, with Light to see by
+
+  Scenario: as a thief: down under the stones, still standing, never led into words that could cost her life
+    Spec: test/features/character/first-hour.pin.test.ts
+    In: Character › Each calling's first hour
+    Test: as a thief: down under the stones, still standing, never led into words that could cost her life
+
+  Scenario: as a monk: down under the stones, in flurries and kicks
+    Spec: test/features/character/first-hour.pin.test.ts
+    In: Character › Each calling's first hour
+    Test: as a monk: down under the stones, in flurries and kicks
+
+  Scenario: as a ranger: down under the stones, still standing
+    Spec: test/features/character/first-hour.pin.test.ts
+    In: Character › Each calling's first hour
+    Test: as a ranger: down under the stones, still standing
+
+  Scenario: as a mystic: down under the stones, thrusting with the mind
+    Spec: test/features/character/first-hour.pin.test.ts
+    In: Character › Each calling's first hour
+    Test: as a mystic: down under the stones, thrusting with the mind
+
+  Scenario: opens the barrow's riddle casket by its catch, a thief's one try, without the answer
+    Spec: test/features/character/the-thief-first-hour.pin.test.ts
+    In: Character › The thief's first hour
+    Test: opens the barrow's riddle casket by its catch, a thief's one try, without the answer
+
+  Scenario: is breathed on and may not try again when the catch will not turn; a warrior has no such try
+    Spec: test/features/character/the-thief-first-hour.pin.test.ts
+    In: Character › The thief's first hour
+    Test: is breathed on and may not try again when the catch will not turn; a warrior has no such try
+
+  Scenario: goes over the barrow's wire in one clean tumble, and the way is safe
+    Spec: test/features/character/the-monk-first-hour.pin.test.ts
+    In: Character › The monk's first hour
+    Test: goes over the barrow's wire in one clean tumble, and the way is safe
+
+  Scenario: offers a warrior no tumble over it
+    Spec: test/features/character/the-monk-first-hour.pin.test.ts
+    In: Character › The monk's first hour
+    Test: offers a warrior no tumble over it
+
+  Scenario: casts Light in the dark out of a fight, from a first-level slot, and the company sees
+    Spec: test/features/character/the-mage-first-hour.pin.test.ts
+    In: Character › The mage's first hour
+    Test: casts Light in the dark out of a fight, from a first-level slot, and the company sees
+
+  Scenario: offers a warrior no spell to see by
+    Spec: test/features/character/the-mage-first-hour.pin.test.ts
+    In: Character › The mage's first hour
+    Test: offers a warrior no spell to see by
+
+  Scenario: breaks the chest's lid off by main force, and what it held is crushed
+    Spec: test/features/character/the-warrior-first-hour.pin.test.ts
+    In: Character › The warrior's first hour
+    Test: breaks the chest's lid off by main force, and what it held is crushed
+
+  Scenario: offers a mage neither the force nor the catch, and a thief the catch
+    Spec: test/features/character/the-warrior-first-hour.pin.test.ts
+    In: Character › The warrior's first hour
+    Test: offers a mage neither the force nor the catch, and a thief the catch
+
+  Scenario: is made with power points, spends one on an act, and has them all back after a long rest
+    Spec: test/features/character/the-mystic.pin.test.ts
+    In: Character › The mystic
+    Test: is made with power points, spends one on an act, and has them all back after a long rest
+
+  Scenario: has the points of its level, to the third
+    Spec: test/features/character/the-mystic.pin.test.ts
+    In: Character › The mystic
+    Test: has the points of its level, to the third
+
+  Scenario: reads what the trader keeps back, and has the ring at half its price
+    Spec: test/features/character/the-mystic-first-hour.pin.test.ts
+    In: Character › The mystic's first hour
+    Test: reads what the trader keeps back, and has the ring at half its price
+
+  Scenario: offers a warrior at the same table no reading and no ring
+    Spec: test/features/character/the-mystic-first-hour.pin.test.ts
+    In: Character › The mystic's first hour
+    Test: offers a warrior at the same table no reading and no ring

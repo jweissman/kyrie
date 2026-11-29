@@ -1,0 +1,60 @@
+# III. Simulation › Consequence.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Choices that change what follows
+
+  Scenario: a dramatic choice (spare or kill) and a mundane one (which town first) each change what follows
+    Wanted: a dramatic choice (spare or kill) and a mundane one (which town first) each change what follows
+    Toward: test/features/choice/consequence.pin.test.ts (Choice & Consequence › Branching at multiple scales:
+      it.todo)
+
+  Scenario: a fluff choice lets the character say what they think, and it is remembered
+    Wanted: a fluff choice lets the character say what they think, and it is remembered
+    Toward: test/features/choice/consequence.pin.test.ts (Choice & Consequence › Branching at multiple scales:
+      it.todo)
+
+  Scenario: tells a choice's outcome in its own words, and the world and a save keep what came of it
+    Spec: test/features/choice/consequence.pin.test.ts
+    In: Choice & Consequence › Visible consequence tracking
+    Test: tells a choice's outcome in its own words, and the world and a save keep what came of it
+
+  Scenario: a spared enemy reappears later, as what being spared made of them
+    Wanted: a spared enemy reappears later, as what being spared made of them
+    Toward: test/features/choice/consequence.pin.test.ts (Choice & Consequence › Visible consequence tracking:
+      it.todo)
+
+  Scenario: a promise broken resurfaces in what someone says or will do
+    Wanted: a promise broken resurfaces in what someone says or will do
+    Toward: test/features/choice/consequence.pin.test.ts (Choice & Consequence › Visible consequence tracking:
+      it.todo)
+
+  Scenario: does what the world as it stands makes of one act, and says so in its own words
+    Spec: test/features/choice/watched-consequence.pin.test.ts
+    In: Choice & Consequence › A consequence that turns on the world
+    Test: does what the world as it stands makes of one act, and says so in its own words
+
+  @OR-355 @P2 @requirement
+  Scenario: Choices that change what follows
+    Wanted: Choices that change what follows: the capability as its pins hold it (tells a choice's outcome in its own
+      words, and the world and a save keep what came of it; a spared enemy reappears later, as what being spared made
+      of them; a promise broken resurfaces in what someone says or will do; a dramatic choice (spare or kill) and a
+      mundane one (which town first) each change what follows; a fluff choice lets the character say what they think,
+      and it is remembered) | the feature map, 24 Nov (doc/architecture/feature-map.md: a capability pinned that no
+      request asked for)
+    Status: open (24 Nov)
+    How: 1 of 5 pins met; open: a spared enemy reappears later, as what being spared made of them; a promise broken
+      resurfaces in what someone says or will do; a dramatic choice (spare or kill) and a mundane one (which town
+      first) each change what follows; a fluff choice lets the character say what they think, and it is remembered
+    When: M22-beta, feature map
+
+  @WM-06 @P2 @direction @deferred
+  Scenario: One metropolis many adventures add to
+    Wanted: One metropolis many adventures add to: Dun Rìerdan only an identity; the King's Players builds its own;
+      several adventures interleaved in one region; institutions as kits; modules coexisting in one Imbar
+    Status: deferred (19 Nov, re-triaged)
+    How: M23 candidate: one metropolis many adventures add to is the planes-and-metropolis breadth the M22 stop rule
+      keeps out; CR-02 holds the two Dun Rìerdans' part. Was: Deferred / unverified since 8 Nov
+    Sources: M19-77, M19-107, M19-123, BRF-42, BRF-54, BRF-79, BRF-107, capability-audit #10,
+      mem:m19-owner-experience-pass
+    When: later
