@@ -5022,6 +5022,48 @@
    "was": "defect",
    "pri": "P2",
    "why": "The brief's slice 9, not built: wanted surface, no contract broken"
+  },
+  "OR-2512": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov: the owner's ask that the calling figures be design-system elements, one size up; closed on its pins (callport-1129)"
+  },
+  "OR-2513": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov: the owner's ask for a calling's page a page deep; content wanted, closed on its pins (callport-1129)"
+  },
+  "OR-2514": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's ask that the encyclopedia come back subtly, a link and four cards; closed on its pins (callport-1129)"
+  },
+  "OR-2518": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: a look wanted at the ember field against the owner's no wavy lights; no contract seen broken"
+  },
+  "OR-2519": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: prose wanted for the mage's schools on its page; no contract broken"
+  },
+  "OR-2900": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the Spectrum's making wanted to read a calling's page as mono's book does; the page reached from the title in both"
+  },
+  "OR-2901": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the encyclopedia's other chapters as engine pages in the frame, as the callings are"
   }
  },
  "blockedBy": {

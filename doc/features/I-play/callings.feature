@@ -103,3 +103,12 @@ Feature: Each calling with something of its own
     Spec: test/features/character/ward-before.pin.test.ts
     In: Character › A ward raised before going on
     Test: leads no ward where nothing new lies on the way, nor for a calling without one
+
+  @OR-2519 @P3 @requirement
+  Scenario: The mage's ways read as the catalog's second-person blurbs on its page
+    Wanted: The mage's ways read as the catalog's second-person blurbs on its page ("You are skilled in protective
+      magics and wards"), the eight schools alike in shape; the other callings' ways read by their rules
+    Status: open (29 Nov)
+    How: say each school by what it opens and a line of what it is for, in the setting's voice
+    Sources: OR-2513's remainder, 29 November
+    When: M22-beta, World

@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 759 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 479 pins (448 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 763 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -293,7 +293,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-386 P3: The owner's "calculations on demand" (OR-307): the folio writes no modifier beside a value, and…
   - requirement OR-2521 P2: A path to companionship with the dealer in what the woods give (Orym on s1938, Finnan on s0), as…
   - requirement OR-2522 P2: A shrine-keeper whose people the setting lets be no cleric (a halfling, as Samwise on s0) joins…
-- **Each calling with something of its own** · represented · 20 met · 0 wanted · 0 defects
+- **Each calling with something of its own** · represented · 20 met · 1 wanted · 0 defects
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
   - ✓ as a thief: down under the stones, still standing, never led into words that could cost her life
@@ -314,6 +314,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ offers a mage neither the force nor the catch, and a thief the catch
   - ✓ leads a seer's ward before the way down into a level not seen, and the way once it is raised
   - ✓ leads no ward where nothing new lies on the way, nor for a calling without one
+  - requirement OR-2519 P3: The mage's ways read as the catalog's second-person blurbs on its page ("You are skilled in…
 - **Levels and growth** · represented · 1 met · 3 wanted · 0 defects
   - ○ a level gained opens a way to talk, climb, decipher or slip past that was shut before
   - requirement OR-1246 P2: Perks of the Atlas's tones earn lenses (a perception perk the look lens, a trade perk a trade…
@@ -851,7 +852,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Beginning
 
-- **The title and Play** · represented · 33 met · 14 wanted · 4 defects
+- **The title and Play** · represented · 37 met · 16 wanted · 4 defects
   - ✓ hangs the curtain with no light at all: the embers on a flat dark
   - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
   - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
@@ -859,6 +860,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ stops while the page is put away and goes on where it was, never leaping
   - ✓ blows by one cycle of breath, gust and lull that crosses the dark from the left
   - ✓ carries the near sparks further than the far, and none at all for less motion
+  - ✓ is a quiet book link on the title, the engine's row with its own act, beside the four and never one of them
+  - ✓ opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine's page in both clients
+  - ✓ gives each calling its page a page deep in the frame, drawn by both clients
+  - ✓ changes nothing in play: the encyclopedia stays unearned there until a library is stood in
   - ✓ gives the title its rows and hints: the ways in, Options and Quit, over the embers, its name heading
   - ✓ is drawn by the page as the engine gives it, no row of the page's own
   - ✓ is asked in the terminal by the same rows, Options said to be the page's
@@ -880,7 +885,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws each page of the opening with its way on, or the answers to whoever is met
   - ✓ is asked so in the terminal: the title's rows numbered, and the wait said
   - ✓ offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
-  - ✓ is drawn as those rows and nothing else to press
+  - ✓ is drawn as those rows and nothing else to press, but the encyclopedia's quiet book link
   - ✓ takes Quit honestly: the game put away, kept, and a way back to the title
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - requirement OR-133 P1: Stories made plain on the page: the brief's Story/Incident block for an authored title and problem…
@@ -896,7 +901,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction TO-05 P2: A vocabulary of exceptional responsive interactions with particular things (a lock's mechanism, an…
   - direction OR-2254 P3: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a…
   - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
-- **Character creation** · represented · 36 met · 13 wanted · 8 defects
+  - requirement OR-2518 P2: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as…
+  - direction OR-2901 P3: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the…
+- **Character creation** · represented · 43 met · 14 wanted · 8 defects
   - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
   - ✓ is not asked where the setting offers no card
   - ✓ takes a card, or none, and the card taken is carried from the first
@@ -905,11 +912,18 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
   - ✓ turns to the next and the last people while open, round again at the ends
+  - ✓ has three sizes, each a whole fraction of its cell, and its rules the same on the page and in the book
+  - ✓ stands at its icon size in the calling's row of figures, the one come forward whole
+  - ✓ stands at its icon size by the calling's name on its page in the book, in the life made and in the review
+  - ✓ stands at its icon size by each offered calling's name in the encyclopedia, and in a row on its card
   - ✓ gives each calling offered its cell of the sheet, the mage first, the mystic's its fifth
   - ✓ asks the calling as figures, each card its own, and the hold still takes it
   - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
   - ✓ stands the figures in a row, the one considered come forward and said in a line
-  - ✓ once taken, stands for the life tiny in the rail and in the life made, never large
+  - ✓ once taken, stands for the life tiny in the rail, and at its icon size in the life made
+  - ✓ gives every calling offered its statbox, levels, definition, place among folk and ways
+  - ✓ opens in creation's book as its page, read from its figure: statbox, levels, account and ways
+  - ✓ is the Callings chapter of the encyclopedia, each a page: its statbox, its levels, its account
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
   - ○ a calling, a people and a past each open a way through one problem the others do not
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
@@ -946,6 +960,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2448 P3: The character page's power points gauge (drawn where a member has points: a mystic's) and the…
   - direction OR-511 P3: Creation's choices given weight: the painting shifting with the choice, portraits as framed cameos…
   - direction OR-2586 P3: The book does not grow: one slot to a tier, every tier open from the first, and only cards are…
+  - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
 - **Openings** · represented · 18 met · 2 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds
@@ -1804,10 +1819,9 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - **Reputation and standing** (Consequence): 2 wanted, 0 defects
 - **Free-form input** (The page): 2 wanted, 0 defects
 
-### Proofs that do not hold (3)
+### Proofs that do not hold (2)
 
 - Engagements and warnings: "reckons the fight on the way down to it, says it is met going in, and does not lead it": no test "reckons the fight on the way down to it, says it is met going in, and does not lead it" in test/features/conflict/heard-below.pin.test.ts
-- Character creation: "once taken, stands for the life tiny in the rail and in the life made, never large": failed on its last run
 - The Spectrum: the player descaled, a rendering option: "takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet": no test "takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet" in test/features/interface/spectrum-sound.pin.test.ts
 
 ### Pins not yet met (31)

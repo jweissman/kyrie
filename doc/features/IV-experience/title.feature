@@ -29,10 +29,10 @@ Feature: The title and Play
     In: Interface › The title's core four
     Test: offers New Game, Continue, Options and Quit, in that order, Continue only with a life to continue
 
-  Scenario: is drawn as those rows and nothing else to press
+  Scenario: is drawn as those rows and nothing else to press, but the encyclopedia's quiet book link
     Spec: test/features/interface/title-four.pin.test.ts
     In: Interface › The title's core four
-    Test: is drawn as those rows and nothing else to press
+    Test: is drawn as those rows and nothing else to press, but the encyclopedia's quiet book link
 
   Scenario: takes Quit honestly: the game put away, kept, and a way back to the title
     Spec: test/features/interface/title-four.pin.test.ts
@@ -318,4 +318,45 @@ Feature: The title and Play
     How: acceptance: the embers' field (press-1128's canvas particles) drawn before a slow fog, still where motion is
       reduced, held under its frame budget (the embers' 0.2–0.3 ms a frame and the fog's together under 1 ms at 1280),
       looked at on a contact sheet and a short frame sequence
+    When: M22-beta, Game
+
+  Scenario: is a quiet book link on the title, the engine's row with its own act, beside the four and never one of them
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: is a quiet book link on the title, the engine's row with its own act, beside the four and never one of them
+
+  Scenario: opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine's page in both clients
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: opens on four big cards, Wonders, Ancestries, Callings and Perks, the engine's page in both clients
+
+  Scenario: gives each calling its page a page deep in the frame, drawn by both clients
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: gives each calling its page a page deep in the frame, drawn by both clients
+
+  Scenario: changes nothing in play: the encyclopedia stays unearned there until a library is stood in
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: changes nothing in play: the encyclopedia stays unearned there until a library is stood in
+
+  @OR-2518 @P2 @requirement
+  Scenario: press-1128's ember field looked at against the owner's no wavy lights
+    Wanted: press-1128's ember field (turbulence of a few slow waves, the wind's gusts, sparks thrown up as streaks)
+      looked at against the owner's "No wavey lights" of 29 November: OR-2510's ratchet exempts the embers as
+      particles, and the field's waves and streaks may read as the wavy lights the owner saw
+    Status: open (29 Nov)
+    How: look at the title and creation on a frame sequence and quieten the field's waves if they read as light moving
+    Sources: OR-2510's remainder, 29 November
+    When: M22-beta, Game
+
+  @OR-2901 @P3 @direction
+  Scenario: The encyclopedia's other three cards open pages in the frame, as the callings' does
+    Wanted: The encyclopedia's other three cards open pages in the frame, as the callings' does: from the title's
+      four, Wonders, Ancestries and Perks open their chapters of the static encyclopedia apart (a new tab), while
+      Callings opens the engine's pages in the one frame; a reader moves between two kinds of page
+    Status: open (29 Nov)
+    How: the peoples' pages from the catalog's entries as creation's book draws them (CreationEntries.people), the
+      perks' from the catalog's perks, the wonders' from the item catalog, each a BookPages leaf both clients draw
+    Sources: callport-1129, porting OR-2514 onto main (29 Nov)
     When: M22-beta, Game
