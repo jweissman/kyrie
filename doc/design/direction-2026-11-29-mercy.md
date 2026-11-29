@@ -136,9 +136,9 @@ the base's.
 
 ## The proving cases
 
-1. **A setting vocabulary out of TypeScript: the Atlas's aspects (prototyped).** Emphasis's tables (five tones and
+1. **A setting vocabulary out of TypeScript: the Atlas's aspects (wired).** Emphasis's tables (five tones and
    their colours, seven aspects and their words, the precedence) are declared as an ontology in
-   test/fixtures/mercy/atlas.mercy:
+   data/rules/atlas.mercy:
 
    ```kyr
    Ontology atlas "the Atlas" {
@@ -155,9 +155,23 @@ the base's.
    - **The spec:** test/small/mercy-ontology. The file makes exactly Emphasis.tones, words, precedence and rgb. Each
      instance is checked against its form at its line: a figure where words were wanted, a field missing or unknown, a
      name given none, a reference to no instance, a form not in the ontology, an instance written twice.
-   - **What is left:** wiring Emphasis to read the file is a later change, gated on the page's specs. The prototype
-     writes instances in Mercy beside their forms. The design above has them in World's generic production, which
-     comes with the first form a module writes.
+   - **Wired (29 November, lang-30-1129).** The setting gives the file's text to the player with its other
+     presentation (PresentationResources.atlas, from src/canon/setting-install.ts), and Emphasis reads it at its first
+     use (about 40 ms once a process, the Mercy grammar made). Emphasis keeps no word, tone or colour, and TypeScript no
+     type of an aspect or a tone: an aspect is the id of an instance (`Aspect = string`), a tone likewise, and an
+     aspect the Atlas does not declare is refused by name where it is first drawn (Emphasis.word, Signs.aspect). The
+     aspects with no tone are the icons (Indicator.iconed), in the file's order, a companion first. The engine still
+     names the aspects it infers (Aspects: the aim it gilds is `undertaking`); their meaning is its, their drawing the
+     Atlas's.
+   - **The proof.** Every reading a client draws by (Emphasis's ranked, drawn, of, prism, bar and said, Indicator's
+     marks and words, the diamond, the terminal's paint, pip and prism, at every depth) over every set of the seven
+     aspects in two orders, gilded or not, with each aspect sensed near and far: the same before and after, byte for
+     byte, but for the order of the tables' keys, which nothing reads. The leaves the golden walk's first 120 lines
+     draw: the same. The page's colours are its tokens (`var(--tone-…)`), unchanged.
+   - **What is left.** The signs (Signs.aspects) and a perception's reach are still TypeScript tables keyed by aspect;
+     either could be a field of the form. The design above has instances in World's generic production, which comes
+     with the first form a module writes.
+
 2. **A macro that removes a repeated shape: the calling voices (built, OR-2600).** The corpus was counted first, for
    the shapes the 41 adventures write again. The scene ladder of Gosse's act five is five rules in one file, and the
    Weather Drove's Chorus is one act. The calling voice is 155 rules in 23 adventures and two situations: a member of a
@@ -192,8 +206,7 @@ the base's.
      preamble (`Requires able(actor) and company(actor) and at(actor, site) and at(actor, <place>)`, written 1,275
      times). It is a question for the Action form, not a macro (OR-2601).
 
-The first case is built behind a spec and wired into nothing. The second is wired into play: the voices are read
-through it.
+Both are wired into play: every client draws by the first, and the voices are read through the second.
 
 ## Rows
 

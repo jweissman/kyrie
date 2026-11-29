@@ -1,4 +1,4 @@
-import { Emphasis, type Tone } from '../presentation/emphasis';
+import { Emphasis } from '../presentation/emphasis';
 import { Signs } from '../presentation/signs';
 import { Indicator, type Icon, type Indicated } from '../presentation/indicator';
 import type { Aspect } from '../presentation/glance-types';
@@ -28,8 +28,10 @@ export class TerminalColour {
   static shows(env: Record<string, string | undefined> = process.env, tty = !!process.stdout.isTTY): Shows {
     return { depth: this.depth(env, tty), unicode: this.unicode(env), prism: env.KYRIE_PRISM === '1' };
   }
-  static paint(tone: Tone, text: string, depth: Depth): string {
-    const [r, g, b] = Emphasis.rgb[tone];
+  static paint(tone: string, text: string, depth: Depth): string {
+    const rgb = Emphasis.rgb[tone];
+    if (!rgb) { throw new Error(`No tone ${tone} in the setting's Atlas`); }
+    const [r, g, b] = rgb;
     if (depth === 'true') { return `\x1b[38;2;${r};${g};${b}m${text}\x1b[0m`; }
     if (depth === '256') { return `\x1b[38;5;${this.cube(r, g, b)}m${text}\x1b[0m`; }
     return text;

@@ -21,19 +21,22 @@ import voiceFightHelp from '../../data/voice/fight-help.json';
 import voiceInstruments from '../../data/voice/instruments.json';
 import voiceOutmatched from '../../data/voice/outmatched.json';
 import voiceConditions from '../../data/voice/conditions.json';
+import atlas from '../../data/rules/atlas.mercy' with { type: 'text' };
 import { SettingPort, type SettingTelegraphs } from '../setting-port';
 import { PresentationResources, type EmblemTable, type PaintingFitTable } from '../ports/presentation-resources';
 import { Canon } from './canon';
 import { EffectsRead } from './effects-read';
 
 // Westernesse gives the runtime its parts (MT-16, S6; see SettingPort): Imbar's reckoning of days and its sky's
-// signs, and how its creatures and arms look as they come at the company (data/catalog/telegraphs.json). Imported for
-// what loading it does, at each composition root and by bunfig.toml's preload.
+// signs, and how its creatures and arms look as they come at the company (data/catalog/telegraphs.json); and the
+// player its presentation: its voices, emblems, how a painting fits, and its Atlas (data/rules/atlas.mercy). Imported
+// for what loading it does, at each composition root and by bunfig.toml's preload.
 export class SettingInstall {
   static install(): void {
     SettingPort.install({ reckoning, sky,
       telegraphs: { ...telegraphs as unknown as SettingTelegraphs, type: SettingInstall.type } });
     PresentationResources.provide({
+      atlas,
       voiceIds: SettingInstall.tableIds,
       voice: SettingInstall.voice,
       emblems: emblems as unknown as EmblemTable,

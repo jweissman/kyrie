@@ -2,7 +2,6 @@ import type { Screen } from '../ui/screen-types';
 import type { Aspect } from './glance-types';
 import { Attest, type Projected } from './attest';
 import { Emphasis } from './emphasis';
-import { Indicator } from './indicator';
 import { Fold, type Leaf } from './fold';
 
 // What each place the map shows is to the company, by what it knows from where it stands (the owner, 17 November:
@@ -14,7 +13,7 @@ import { Fold, type Leaf } from './fold';
 // Each is a fold of steps (Fold.step): a place is marked only through a way or a journey from here that goes toward
 // it, by a directional witness on that first step (AT-07 §4 I7), never by an aim's naming it alone.
 export class PlaceFacets {
-  static readonly order: readonly Aspect[] = [...Emphasis.precedence, ...Indicator.iconed];
+  static get order(): readonly Aspect[] { return Emphasis.order; }
   private static readonly read = new WeakMap<object, WeakMap<object, Map<string, Leaf[]>>>();
   // Each place's leaves: the first steps toward it, each with its directional witness, never a thing to do there.
   static of(screen: Screen, glance?: Projected): Map<string, Leaf[]> {

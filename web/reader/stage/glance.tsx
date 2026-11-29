@@ -594,7 +594,9 @@ export class GlanceStage {
   // ("an aim", "to learn", "worth a look", "for you") is its mark's to say, and said only to a reader of the page (the
   // blind playtest of 13 November, BP-08: the indicator and the composition carry it; the words had made the scene a
   // form's labels).
-  static readonly kinds = new Set(['an aim', 'another aim', 'your aim', 'for you', ...Object.values(Emphasis.words)]);
+  static get kinds(): ReadonlySet<string> {
+    return new Set(['an aim', 'another aim', 'your aim', 'for you', ...Object.values(Emphasis.words)]);
+  }
   static aside(note: string): ReactNode {
     return GlanceStage.kinds.has(note.toLowerCase()) ? <span className="sr-only">{note}</span> : Typography.curl(note);
   }

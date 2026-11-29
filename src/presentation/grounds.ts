@@ -6,7 +6,6 @@ import { GroundRules, type Claim, type GroundsAt } from './ground-rules';
 import { GroundWords } from './ground-words';
 import { Surfaces } from './surfaces';
 import { Emphasis } from './emphasis';
-import { Indicator } from './indicator';
 import type { Aspect, Glance, Ground, Lens, Lensed, Promoted, Rail, Unjustified } from './glance-types';
 
 // Why the company is justified in seeing each opportunity it is shown (the owner's commission, 28 November: "Can the
@@ -87,7 +86,7 @@ export class Grounds {
   }
   private static lens(k: Kept, l: Lensed): Lensed {
     const promoted = l.promoted.map(p => this.claim(k, p));
-    const aspects = [...Emphasis.precedence, ...Indicator.iconed]
+    const aspects = Emphasis.order
       .filter(a => promoted.some(p => p.aspects.includes(a)));
     return { ...l, promoted, aspects };
   }

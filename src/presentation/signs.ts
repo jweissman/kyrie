@@ -60,6 +60,12 @@ export class Signs {
   // act's indicator without colour), and for what an act is besides its colour (see Indicator). A companion is the
   // emblem the page draws beside such an act (acts.companion).
   static get aspects(): Record<Aspect, { sign: string; plain: string }> { return this.maps().aspects; }
+  // One aspect's signs; an aspect with none is refused by name.
+  static aspect(a: Aspect): { sign: string; plain: string } {
+    const signs = this.aspects[a];
+    if (!signs) { throw new Error(`No sign for the aspect ${a}`); }
+    return signs;
+  }
   // Each kind of act (Offers' types) as one character, drawn before its words in a list (the terminal's rows), the
   // emblems' own where they have one.
   static get acts(): Record<string, string> { return this.maps().acts; }

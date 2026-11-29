@@ -1,7 +1,7 @@
 import { Earned, type Surface } from 'kyr-lang';
 import type { Screen } from '../ui/screen-types';
 import type { Aspect, Keep, Lens, Lensed, Rail, RailLens, RailTool } from './glance-types';
-import { Emphasis, type Tone } from './emphasis';
+import { Emphasis } from './emphasis';
 import { Indicator } from './indicator';
 import type { Offer } from './offer';
 
@@ -16,7 +16,7 @@ export class Surfaces {
   static readonly drawn: Readonly<Record<RailLens, Lens>> = { talk: 'people', go: 'places', look: 'things',
     wait: 'time', search: 'things' };
   // What lights the diamond: a coloured opportunity, or someone who might join (an icon, never a colour).
-  static readonly lights: readonly Aspect[] = [...Emphasis.precedence, 'companionship'];
+  static get lights(): readonly Aspect[] { return [...Emphasis.precedence, 'companionship']; }
   static has(screen: Pick<Screen, 'surfaces'> | undefined, surface: Surface): boolean {
     return Earned.has(screen?.surfaces, surface);
   }
@@ -72,7 +72,7 @@ export class Surfaces {
   }
   // The diamond as every client draws it: the tones of what it holds, in the one precedence, the words for a reader,
   // and whether someone who might join is among it (an icon); the aim's gold only where the way is shown (gilded).
-  static diamond(rail: Rail | undefined, gilded = true): { tones: Tone[]; words: string[]; companion: boolean } {
+  static diamond(rail: Rail | undefined, gilded = true): { tones: string[]; words: string[]; companion: boolean } {
     const held = Emphasis.drawn(rail?.diamond, gilded);
     return { tones: Emphasis.ranked(held).flatMap(a => Emphasis.tones[a] ?? []), words: Indicator.words(held),
       companion: held.includes('companionship') };

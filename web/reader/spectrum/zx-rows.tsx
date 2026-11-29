@@ -1,6 +1,5 @@
 import type { Press } from '../../../src/presentation/press';
 import { Presses } from '../../../src/presentation/press';
-import type { Tone } from '../../../src/presentation/emphasis';
 import type { Attested } from '../../../src/presentation/attest';
 import { HeldPress } from '../held-press';
 
@@ -14,7 +13,7 @@ import { HeldPress } from '../held-press';
 // a press and taken by a hold or by Enter pressed again (Press). Nothing here decides what it does.
 export interface ZxRow {
   id: string; label: string; go: () => void;
-  tone?: Tone; press?: Press; read?: () => void; shut?: string; chosen?: boolean; href?: string;
+  tone?: string; press?: Press; read?: () => void; shut?: string; chosen?: boolean; href?: string;
   // What it is, said in the line under the rows when the keys or the hand are on it (its title where the words were
   // its intent, a card's sentence).
   say?: string;
@@ -36,7 +35,7 @@ export class ZxRows {
     return { label: d.intent, ...d.title !== d.intent ? { say: d.title } : {} };
   }
   // A mark's one colour: the first tone of what it bears (a cell has one ink).
-  static tone(mark: Attested | undefined): Tone | undefined { return mark?.tone ?? undefined; }
+  static tone(mark: Attested | undefined): string | undefined { return mark?.tone ?? undefined; }
   static held(row: ZxRow): boolean { return Presses.held(row.press); }
   // A row drawn: its bar's cell, its words and aside, its price; lit where the keys or the hand are on it (ink and
   // paper swapped, nothing moved), filling while held.

@@ -1,34 +1,42 @@
+import { PresentationResources } from '../ports/presentation-resources';
+import { AtlasRead, type Atlas } from './atlas-read';
 import type { Aspect, Promoted } from './glance-types';
 import type { Choice } from '../ui/choice-list';
 
-// How an opportunity's aspects are drawn (amendment 6, C): the page's one table of them. Meaning is the engine's
-// (see Aspects); this is presentation only, and the only place a colour stands for an aspect. Gold is the aim the
-// player follows and nothing else; green what is to be gained; blue what is to be learned or looked into; red a danger
-// seen (a fight); violet the mathematical (the owner, 26 November: a puzzle's answer the character has proved, which
-// is so guaranteed; a relic, device or inscription of the Mathematical Age, an ancient wonder to investigate for new
-// places, the meta-campaign, unusual abilities, other planes; blue's clues and machines hint at it) (the owner, 15
-// November: five colours and no more). Everything else (somewhere
-// worth a look, a way out, someone who could join the company, a clue about the age) is an icon and no colour. What has
-// none (a need, the way back, an ordinary control) is neutral. Every aspect has its word, so that colour is never the
-// only cue.
-export type Tone = 'gold' | 'green' | 'blue' | 'red' | 'violet';
+// How an opportunity's aspects are drawn (amendment 6, C): the page's one reading of them. Meaning is the engine's
+// (see Aspects); this is presentation only, and the only place a colour stands for an aspect. The aspects, their
+// words and their tones are the setting's, declared in its Atlas (data/rules/atlas.mercy) and given by it
+// (PresentationResources.atlas): an aspect and a tone are each the id of an instance there, and no table or type of
+// them is kept here. Every aspect has its word, so that colour is never the only cue; what has none (a need, the way
+// back, an ordinary control) is neutral.
 export class Emphasis {
-  static readonly tones: Partial<Record<Aspect, Tone>> = { undertaking: 'gold', payoff: 'green', knowledge: 'blue',
-    danger: 'red', wonder: 'violet' };
+  private static get atlas(): Atlas { return AtlasRead.of(PresentationResources.atlas()); }
+  // Each toned aspect's tone (the gold the aim's, and nothing else's).
+  static get tones(): Readonly<Record<Aspect, string>> { return this.atlas.tones; }
   // Each tone as the page's own tokens give it (web/reader/foundations.css, glance.css: --tone-*), for a client with
   // no stylesheet (the terminal's true colour); coral, given in OKLCH, is its sRGB. Held to the tokens by a spec.
-  static readonly rgb: Record<Tone, readonly [number, number, number]> = { gold: [242, 189, 76],
-    green: [95, 211, 182], blue: [121, 174, 247], red: [255, 107, 69], violet: [180, 156, 255] };
-  static readonly words: Record<Aspect, string> = { undertaking: 'your aim', exploration: 'worth a look',
-    payoff: 'to gain', knowledge: 'to learn', danger: 'danger', wonder: 'uncanny', companionship: 'a companion' };
+  static get rgb(): Readonly<Record<string, readonly [number, number, number]>> { return this.atlas.rgb; }
+  static get words(): Readonly<Record<Aspect, string>> { return this.atlas.words; }
+  // An aspect's words; one the Atlas does not declare is refused by name, so that a name the engine misspells is found
+  // where it is first drawn.
+  static word(a: Aspect): string {
+    const said = this.words[a];
+    if (said === undefined) { throw new Error(`No aspect ${a} in the setting's Atlas`); }
+    return said;
+  }
   // Which of an act's aspects is its one colour, where it has several (the owner, 14 November: TP-02, one dominant
-  // colour per act from one table that every client reads). The followed aim's gold strictly first, and only where it
-  // is drawn at all (see drawn); then a danger seen; then the atlas's other promises, the most particular first: what
-  // is to be gained, learned, or is uncanny, before what is only worth a look, the most general, which had hidden them
-  // (the terminal and aesthetic lines, reviewing it together). A companion is no colour at all but its icon (TP-03:
-  // in a1's camp a brother drawn silver turned rose once the aim was followed, his meaning unchanged). What an act is
-  // besides is said by at most two icons, or in its detail (see Indicator).
-  static readonly precedence: readonly Aspect[] = ['undertaking', 'danger', 'payoff', 'knowledge', 'wonder'];
+  // colour per act from one table that every client reads): the toned aspects in the order the Atlas writes them. The
+  // followed aim's gold strictly first, and only where it is drawn at all (see drawn); then a danger seen; then the
+  // atlas's other promises, the most particular first: what is to be gained, learned, or is uncanny, before what is
+  // only worth a look, the most general, which had hidden them (the terminal and aesthetic lines, reviewing it
+  // together). A companion is no colour at all but its icon (TP-03: in a1's camp a brother drawn silver turned rose
+  // once the aim was followed, his meaning unchanged). What an act is besides is said by at most two icons, or in its
+  // detail (see Indicator).
+  static get precedence(): readonly Aspect[] { return this.atlas.precedence; }
+  // The aspects with no tone, drawn as their icons, in the Atlas's order (a companion first: TP-03).
+  static get iconed(): readonly Aspect[] { return this.atlas.iconed; }
+  // Every aspect, the toned in their precedence and then the iconed: the order a lens or a place lists its aspects.
+  static get order(): readonly Aspect[] { return this.atlas.order; }
   // Its coloured aspects as drawn, in that order: the first is its colour.
   static ranked(aspects: readonly Aspect[] | undefined, gilded = true): Aspect[] {
     const drawn = this.drawn(aspects, gilded);
@@ -40,7 +48,7 @@ export class Emphasis {
     return (aspects ?? []).filter(a => a !== 'undertaking' || gilded);
   }
   // The tone it is chiefly drawn in, and the quieter cues of its other aspects.
-  static of(aspects: readonly Aspect[] | undefined, gilded = true): { tone?: Tone; also: Tone[] } {
+  static of(aspects: readonly Aspect[] | undefined, gilded = true): { tone?: string; also: string[] } {
     const [first, ...rest] = this.ranked(aspects, gilded);
     return { ...first ? { tone: this.tones[first]! } : {}, also: rest.flatMap(a => this.tones[a] ?? []) };
   }

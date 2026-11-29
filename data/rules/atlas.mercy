@@ -1,0 +1,28 @@
+// The Atlas's aspects as an ontology (OR-2461; doc/design/direction-2026-11-29-mercy.md, the first proving case): what
+// an opportunity is to the company, in words, and the colour of those that have one. The setting gives it to the
+// player (src/canon/setting-install.ts), and every client draws by it (src/presentation/emphasis.ts): TypeScript keeps
+// no table of the aspects, nor a type of them or of their tones. Meaning is the engine's (src/presentation/aspects.ts);
+// this is how the meaning is drawn. Gold is the aim the player follows and nothing else; green what is to be gained;
+// blue what is to be learned or looked into; red a danger seen (a fight); violet the mathematical (the owner, 15
+// November: five colours and no more). An aspect with no tone is drawn as its icon, in the order written here: a
+// companion first, then somewhere worth a look.
+Ontology atlas "the Atlas" {
+  // A colour of the page, as its sRGB (the terminal's true colour; the page's own tokens give it in OKLCH:
+  // web/reader/foundations.css, glance.css, --tone-*, held to these by test/small/terminal-colour).
+  Form Tone(red: integer, green: integer, blue: integer).
+  // What an opportunity is to the company, in words, and its colour where it has one. Ordered: the first toned aspect
+  // an act has is its colour (the followed aim's gold strictly first, then a danger seen, then the most particular).
+  Form Aspect(tone: Tone?) named ordered.
+}
+Tone gold red 242 green 189 blue 76.
+Tone green red 95 green 211 blue 182.
+Tone blue red 121 green 174 blue 247.
+Tone red red 255 green 107 blue 69.
+Tone violet red 180 green 156 blue 255.
+Aspect undertaking "your aim" tone gold.
+Aspect danger "danger" tone red.
+Aspect payoff "to gain" tone green.
+Aspect knowledge "to learn" tone blue.
+Aspect wonder "uncanny" tone violet.
+Aspect companionship "a companion".
+Aspect exploration "worth a look".

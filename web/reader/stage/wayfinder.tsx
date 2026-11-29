@@ -6,7 +6,6 @@ import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { Act, type Draw } from './act';
 import { GlanceStage } from './glance';
-import type { Tone } from '../../../src/presentation/emphasis';
 import { Pip } from './pip';
 import { Guidance } from '../guidance';
 import type { Attested } from '../../../src/presentation/attest';
@@ -163,7 +162,7 @@ export class Wayfinder {
   }
   // The way the aim followed goes by first, where one does (see Glance.aimed); another aim's is not offered unasked.
   // The tone of what the place leads with that goes by a way (its chief aspect, never the aim's: that is Wayfinder.aimed).
-  static tone(_app: ReaderApp, w: Way): Tone | undefined { return Fold.mark(w.marks.led, false)?.tone; }
+  static tone(_app: ReaderApp, w: Way): string | undefined { return Fold.mark(w.marks.led, false)?.tone; }
   // The leaves of what the place leads with that goes by a way (a door's words), its gold the next step's alone.
   static ledLeaves(_app: ReaderApp, w: Way): Leaf[] { return w.marks.led; }
   // What a way's row bears, and all Go… is lit by (the owner, 18 November: Go… gold and with a companion, and no row

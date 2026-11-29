@@ -1,11 +1,11 @@
 import * as ohm from 'ohm-js';
 import mercy from './Mercy.recipe.json';
 
-// An ontology as Mercy reads it (OR-2461; doc/design/direction-2026-11-29-mercy.md), a prototype wired into nothing:
-// a setting's forms of declaration, each with typed fields, and the instances a text writes of them, checked against
-// their forms at their lines. The language knows only the meta-model (a form, its fields, their types: a string, an
-// integer, or an instance of another form); every word of the setting is the ontology's. Its proving case is the
-// Atlas's aspects, declared where Emphasis has them as a table (test/small/mercy-ontology).
+// An ontology as Mercy reads it (OR-2461; doc/design/direction-2026-11-29-mercy.md): a setting's forms of
+// declaration, each with typed fields, and the instances a text writes of them, checked against their forms at their
+// lines. The language knows only the meta-model (a form, its fields, their types: a string, an integer, or an instance
+// of another form); every word of the setting is the ontology's. Its first reader is the Atlas (a setting's
+// data/rules/atlas.mercy), which the player's Emphasis draws by (test/small/mercy-ontology).
 export interface MercyField { name: string; type: string; optional: boolean }
 export interface MercyForm { name: string; fields: MercyField[]; named: boolean; ordered: boolean }
 export type MercyValue = string | number;

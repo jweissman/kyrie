@@ -39,7 +39,7 @@ export class RowDepth {
     string[] {
     return [...depth.title !== undefined && drawn !== undefined && drawn !== depth.title ? [depth.title] : [],
       ...(depth.why ?? []).filter(w => gilded || w.aspect !== 'undertaking')
-        .map(w => `${this.upper(Emphasis.words[w.aspect])}: ${w.said}`)];
+        .map(w => `${this.upper(Emphasis.word(w.aspect))}: ${w.said}`)];
   }
   // Each colour the row bears, in the one precedence (Emphasis), with the first ground that entitles it.
   static why(leaves: readonly Leaf[]): Why[] {
@@ -48,7 +48,7 @@ export class RowDepth {
     return [...Emphasis.ranked([...borne]), ...borne.has('companionship') ? ['companionship' as const] : []]
       .flatMap(a => {
         const g = grounds.find(x => x.aspect === a);
-        return g ? [{ aspect: a, means: Emphasis.words[a], said: g.said, source: g.source, signal: g.signal }] : [];
+        return g ? [{ aspect: a, means: Emphasis.word(a), said: g.said, source: g.source, signal: g.signal }] : [];
       });
   }
   // The title where it fits; else its words taken down, a step at a time, to what it is: the act before what is said
