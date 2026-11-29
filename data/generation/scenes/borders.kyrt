@@ -1,0 +1,10 @@
+# borders: where a country's road comes to its edge (src/world/region-borders.ts)
+// A Kyr template (see src/world/kyr-template.ts); the names and what is seen there, made in the writer from
+// borders.json and the country beyond, go in as Kyr strings ({!country}, {!called}, {!road}, {!seen}). `edge` the
+// march or the shore {id}: its stretch of country at {x}, {y}, the place itself, the old road out to it from {from}
+// taking {!time}, and its look.
+--- edge
+  Place {id}_land {!country} is wilderness within region at {x}, {y}.
+  Place {id} {!called} is room within {id}_land at 0, 0.
+  Passage {id}_road {!road} is road between {from}_green and {id} taking {!time}.
+  Observe {id}_scene at {id} when true {!seen}.

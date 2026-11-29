@@ -9,7 +9,7 @@
   "src/world/origins.ts": 1,
   "src/world/outfitters.ts": 1,
   "src/world/reference-settlement.ts": 1,
-  "src/world/region-borders.ts": 4,
+  "src/world/region-borders.ts": 2,
   "src/world/region-gates.ts": 1,
   "src/world/region-shops.ts": 1,
   "src/world/region-threads.ts": 1,
@@ -20,5 +20,5 @@
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 72
+ "templates": 73
 }

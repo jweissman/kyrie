@@ -10,6 +10,8 @@ import { SettlementWriter } from './settlement-writer';
 import { Provinces } from './provinces';
 import { RegionKey } from './region-key';
 import { ReferenceSettlement } from './reference-settlement';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/scenes/borders.kyrt' with { type: 'text' };
 
 // The roads out of a region: from the settlement nearest each side, an old road to the edge of the region, marked
 // as the kingdom after the makers marked its bounds, or as the land itself is marked (a cairn on a pass, a beacon on
@@ -18,6 +20,7 @@ import { ReferenceSettlement } from './reference-settlement';
 // company goes on (see Frontier).
 type Beyond = NonNullable<NonNullable<Region['beyond']>[Border['side']]>;
 export class RegionBorders {
+  static readonly template = KyrTemplates.parse(text);
   static lines(region: Region): string[] {
     const marks = this.marks(region), borders = RegionGeography.atlas(region).borders ?? [];
     return [...borders.flatMap((b, i) => this.border(b, region, marks[i % marks.length]!)), ...this.further(region)];
@@ -48,10 +51,8 @@ export class RegionBorders {
     // goes (a generated neighbour's had been "the eastern edge of Acornweald", and a lead to Thrume, by Highfells,
     // "Set out for the southern edge of Acornweald": the navigation review); the country's edge where none is known.
     const edge = beyond ? `the march-stone of ${beyond.name}` : `the ${b.side}ern edge of ${region.name}`;
-    return [`  Place ${id}_land ${q(`the ${b.side}ern marches of ${region.name}`)} is wilderness within region at ${x}, ${y}.`,
-      `  Place ${id} ${q(edge)} is room within ${id}_land at 0, 0.`,
-      `  Passage ${id}_road ${q(`the old road ${b.side}`)} is road between ${from.id}_green and ${id} taking ${RegionRoads.time(Math.max(60, b.road.hours * RegionRoads.minutesPerHour))}.`,
-      `  Observe ${id}_scene at ${id} when true ${q(`${mark}${there}`)}.`,
+    return [...this.edge(b, { id, x: `${x}`, y: `${y}`, from: from.id, country: q(`the ${b.side}ern marches of ${region.name}`),
+      called: q(edge), road: q(`the old road ${b.side}`), seen: q(`${mark}${there}`) }),
       ...this.rumour({ room: this.room(b), way: `the road ${b.side}`, seat: b.seat }, beyond, region)];
   }
   // Where the road comes down to a great sea (see WorldShape): the shore, named for the sea and seen from it, and no
@@ -59,10 +60,14 @@ export class RegionBorders {
   private static shore(b: Border, region: Region, sea: string): string[] {
     const q = JSON.stringify, id = this.room(b), [x, y] = RegionGeography.spot(region, b.cell), at = borders.shore;
     const from = this.from(region, b.seat, b.road), seen = new Draw(`${RegionKey.of(region)}:shore:${b.side}`).pick(at.seen);
-    return [`  Place ${id}_land ${q(`the ${b.side}ern shore of ${region.name}`)} is wilderness within region at ${x}, ${y}.`,
-      `  Place ${id} ${q(this.said(at.room, region, sea))} is room within ${id}_land at 0, 0.`,
-      `  Passage ${id}_road ${q(at.road.replaceAll('{side}', b.side))} is road between ${from.id}_green and ${id} taking ${RegionRoads.time(Math.max(60, b.road.hours * RegionRoads.minutesPerHour))}.`,
-      `  Observe ${id}_scene at ${id} when true ${q(this.said(seen, region, sea))}.`];
+    return this.edge(b, { id, x: `${x}`, y: `${y}`, from: from.id, country: q(`the ${b.side}ern shore of ${region.name}`),
+      called: q(this.said(at.room, region, sea)), road: q(at.road.replaceAll('{side}', b.side)),
+      seen: q(this.said(seen, region, sea)) });
+  }
+  // The march or the shore itself (data/generation/scenes/borders.kyrt), its road out taking the road's time.
+  private static edge(b: Border, values: Record<string, string>): string[] {
+    const time = RegionRoads.time(Math.max(60, b.road.hours * RegionRoads.minutesPerHour));
+    return KyrTemplates.group(this.template, 'edge', { ...values, time }, 'borders');
   }
   private static said(text: string, region: Region, sea: string): string {
     return text.replaceAll('{region}', region.name).replaceAll('{sea}', sea);
