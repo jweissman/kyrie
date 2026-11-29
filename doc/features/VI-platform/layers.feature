@@ -531,6 +531,8 @@ Feature: Architecture and layers
       parses to; text and values the same module and game on a1, kite, s0), 59 → 37 in 21 files. 29 Nov,
       lang-27-1129: a thing to look at closely 4, whoever goes along with a company 4, a road's edge 2 and a
       community's places 3 (data/generation/scenes/features.kyrt, fellows.kyrt, borders.kyrt, town/community.kyrt;
-      the same proofs), 37 → 24 in 18 files. Left: twos (frontier.ts, memorial.ts, region-borders.ts,
-      region-weather.ts, region-zones.ts, settlement-writer.ts), then ones
+      the same proofs), 37 → 24 in 18 files. 29 Nov, lang-28-1129: a wild country 2 and how the sky turns (the
+      census counts none of the sky's rules, named by a value's property) (data/generation/wild/zones.kyrt,
+      scenes/weather.kyrt; the same proofs), 24 → 22 in 17 files. Left: twos (frontier.ts, memorial.ts,
+      region-borders.ts, region-weather.ts's sky, settlement-writer.ts), then ones
     When: M22-beta, Instruments
