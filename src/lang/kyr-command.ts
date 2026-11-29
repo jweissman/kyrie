@@ -1,7 +1,7 @@
 import { KyrInterpreter, type KyrTrace } from './kyr-interpreter';
 
-// Kyr's own command line (bin/kyr), on the reference interpreter alone: what it reads is given it (the file's text),
-// so the language touches no file system.
+// Kyr's own command line (bin/kyrie kyr; the package's own `kyr` to come), on the reference interpreter alone: what it
+// reads is given it (the file's text), so the language touches no file system.
 //   kyr check <file.kyr>               read and check it: "ok", or what is wrong at its line
 //   kyr run <file.kyr> [<act> …]       begin it, take each act given (by its id or its words) and show what each
 //                                      changed and why, then the acts offered

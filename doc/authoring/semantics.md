@@ -6,8 +6,8 @@ perceives. Where the reference speaks, the host agrees with it, and test/small/k
 over the examples below. Every example on this page is a file in src/lang/examples and is run by that spec.
 
 ```
-bin/kyr check src/lang/examples/door.kyr
-bin/kyr run src/lang/examples/door.kyr "Pick up the key" "unlock(party)"
+bin/kyrie kyr check src/lang/examples/door.kyr
+bin/kyrie kyr run src/lang/examples/door.kyr "Pick up the key" "unlock(party)"
 ```
 
 `check` reads and checks a module: `ok`, or what is wrong at its line and column. `run` begins it, takes each act
