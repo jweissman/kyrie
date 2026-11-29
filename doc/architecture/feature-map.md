@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 426 pins (395 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 738 live rows, 311 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 426 pins (395 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 745 live rows, 312 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -46,6 +46,14 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ passes half an hour pleasantly in listening, the song itself in the telling
   - ✓ lets the company join in, stand a round, and be thanked for it, and the room warms
   - ✓ is remembered: Gwenllian knows the singer, and Hywel talks of his songs
+  - ✓ is dealt at the fire in the house where the woods' finds are sold, through the four
+  - ✓ shifts the share won by each card carried within its band
+  - ✓ is dealt for a penny and played through the four to its stake, won or lost
+  - ✓ says shorter odds on its rows for every card of the arcana carried, to two
+  - ✓ is led by the card worn: masked, she plays straight; with the Fool, a hand laid down is free
+  - ✓ catches a black card won with, and takes it, unless it is pledged in the book's bonds
+  - ✓ stakes her Fool against three pennies once beaten, and the Fool may be won
+  - ✓ reads the old cards for a penny, once a day, to one who has sat a hand: three said, the last the omen
   - ✓ are each played through, and remembered on coming back
   - ✓ is taken down, tuned, played badly then well, and its tune is whistled on the green after
   - ✓ is watched at dusk, until the vixen and her cubs come out, and the path remembers
@@ -306,6 +314,14 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1874 P2: In the dark, a light is offered once for each kind each of the company carries ("Odile: light a…
 - **Belongings with a history** · represented · 1 met · 3 wanted · 0 defects
   - ○ an item has its history and maker, said when it is looked at, and a use beyond its numbers
+  - ✓ raises a quality by one carried and by two worn, and lends its technique in a fight, once a day at a cost
+  - ✓ is learnt carried three days: what it raises is raised for good, once
+  - ✓ the Masked Heart: a coin a day, none will follow, and no grudge outlasts the company's leaving
+  - ✓ the Horned Bride: she eats twice, none who sees her yields, and she keeps the watch
+  - ✓ the Bonfire: a fever, it will not be hidden, and it burns in the dark
+  - ✓ offers each card in each of the five tiers on its bearer's page, one card to a tier
+  - ✓ in skills gives its skill, and in abilities its knack, for as long as it is set there
+  - ✓ in spells and effects holds off its first price, and in legend turns its second to a name
   - ✓ is taken from in the pack, not the scene, for every client
   - direction OR-1203 P2: Group configuration bonuses (Orsino's party formations and complementary roles) not carried into…
   - requirement OR-460 P3: The wonders met have no place in the Book: a wonder's discovery is known and kept, but the Notes…
@@ -354,6 +370,11 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 ### The land
 
 - **Countries and regions** · no representative · 0 met · 22 wanted · 8 defects
+  - direction OR-2531 P3: The arcana: collectible cards, each learnt (a small permanent bonus) and carried (a larger bonus…
+  - requirement OR-2583 P3: A charm cannot be grafted onto a weapon: the owner would have one grafted for a permanent bonus of…
+  - requirement OR-2584 P3: The arcana's faces have no game effect: the twenty-two major arcana, the rituals and the events…
+  - requirement OR-2585 P3: The other pastimes with cards and stakes are not the one game: the doorstep hand (pleasures.kyrt),…
+  - direction OR-2589 P3: The arcana as a deck: cards rotated among a few carried before an expedition, shuffled out at a…
   - requirement OR-173 P1: Activities fictionalized without participation: the Fun Friday pins say what is done and remember…
   - requirement WD-02 P1: The first country is composed by accretion: its own seed's land, then 27 authored provinces and 13…
   - requirement WD-09 P1: A country inherits one word from above, its terrain: nothing says what polity, livelihoods, roads,…
@@ -855,6 +876,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2254 P3: Kyr's console lit by the start-up's own stages: its four facets are timed (650 ms on, a tenth of a…
   - direction OR-2442 P3: The embers on the title and in creation stand against a plain light; a volumetric fog behind them…
 - **Character creation** · represented · 32 met · 12 wanted · 8 defects
+  - ✓ asks which black card came into the life's hands, each its face, its price and its gift said plainly
+  - ✓ is not asked where the setting offers no card
+  - ✓ takes a card, or none, and the card taken is carried from the first
+  - ✓ sets out carrying the card chosen, worn
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
@@ -888,6 +913,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws one night sky for every instrument that shows it: one catalogue, one projection, no glow
   - ✓ cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
   - ✓ each see acts the others do not
+  - direction OR-2586 P3: The book does not grow: one slot to a tier, every tier open from the first, and only cards are…
   - requirement OR-1211 P1: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate…
   - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
   - requirement OR-153 P1: Perk selection as the last stage of character creation: the owner, "I do think adding perk…
@@ -1003,7 +1029,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 27 met · 8 wanted · 3 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 27 met · 8 wanted · 4 defects
+  - ✓ is a template of its own, drawn while the engine says the company sits at a card table
+  - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
+  - ✓ lays out creation's three black cards, the one considered bright
   - ✓ gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
   - ✓ mixes a cell's two colours by the 2×2 dither, the nearer of them flat
   - ✓ lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white

@@ -78,7 +78,10 @@
         "the fox's earth below the hill-path",
         "the old woman's riddle",
         "the point beyond the sea-wall",
-        "three pleasant things on Edderwick's green"
+        "three pleasant things on Edderwick's green",
+        "Pleasure › Fog at the window table",
+        "Pleasure › Fog in the first town",
+        "Pleasure › Fog's odds, by play"
        ],
        "words": [
         "pleasure",
@@ -457,7 +460,9 @@
        "feature": "company",
        "pins": [
         "a fallen companion's pack",
-        "Character › Inventory with textual presence"
+        "Character › Inventory with textual presence",
+        "Character › The black cards",
+        "Character › A card in the book"
        ],
        "words": [
         "item",
@@ -2112,7 +2117,8 @@
         "Interface › Creation's stages and the life made",
         "Interface › The phases of creation",
         "Character › The calling as an instrument",
-        "Interface › The sky floats"
+        "Interface › The sky floats",
+        "Character › A card to begin with"
        ],
        "default": true
       },
@@ -2233,7 +2239,8 @@
         "Interface › The Spectrum, a rendering of the main player",
         "Interface › The Spectrum's frame",
         "Interface › Trade in the Spectrum",
-        "Interface › The Spectrum's sound"
+        "Interface › The Spectrum's sound",
+        "Interface › The cards in the Spectrum"
        ],
        "words": [
         "spectrum"

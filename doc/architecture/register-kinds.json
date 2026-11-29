@@ -4662,6 +4662,66 @@
    "was": "defect",
    "pri": "P3",
    "why": "the page's own words for where a light is had moved to the engine: an architecture ruling's remainder, no contract broken in play"
+  },
+  "OR-2580": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's black cards, asked for and built in their first proof"
+  },
+  "OR-2581": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's book tiers for charms, asked for and built in their first proof"
+  },
+  "OR-2582": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the arcana's first table, asked for by the owner"
+  },
+  "OR-2583": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: grafting a charm, a wanted act not yet built"
+  },
+  "OR-2584": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the faces' stated effects, wanted and not yet built"
+  },
+  "OR-2585": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the other pastimes to become the one game, a wanted change"
+  },
+  "OR-2586": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the book's growth by station, a direction kept"
+  },
+  "OR-2587": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the arcana in the Spectrum, asked for by the owner"
+  },
+  "OR-2588": {
+   "kind": "defect",
+   "was": "requirement",
+   "pri": "P3",
+   "why": "29 Nov: the Spectrum's filter breaks its own contract of reading a painting at a card's size"
+  },
+  "OR-2589": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the arcana as a deck, the owner's direction kept whole"
   }
  },
  "blockedBy": {
