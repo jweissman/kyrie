@@ -356,7 +356,8 @@ export class ChoiceList {
       ...(m.acts.length ? { children: this.flatten(m.acts, m.id, 'member') } : {}) })) }];
   }
   // The acting companion's options in the order a player reaches for them: strike, abilities, spells, then defend,
-  // wait or withdraw. Targeted options open the list of eligible targets.
+  // wait or withdraw. Targeted options open the list of eligible targets, each naming whom it is aimed at (targets: the
+  // fighter's id), so that a client lights the one aimed at without reading the command.
   static combat(c: CombatScreen): Section[] {
     // A fight that has ended is held on its page, how it ended and what it was worth, until the player goes on.
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: [this.onward] }]; }
@@ -430,13 +431,13 @@ export class ChoiceList {
     // With only one possible target there is nothing to choose: the choice names it and acts at once.
     if (a.targets.length === 1) {
       const t = a.targets[0]!, joined = [this.odds(t.odds), base.note, t.against].filter(Boolean).join(' · ');
-      return { ...base, label: `${a.name} → ${t.name}`, command: `${a.id}>${t.id}`, ...joined ? { note: joined } : {} };
+      return { ...base, label: `${a.name} → ${t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
     return { ...base, children: a.targets.map(t => {
       const f = fighters.find(x => x.id === t.id);
       const note = [this.odds(t.odds), f && `${f.hp}/${f.maxHp}`, ...new Set(f?.statuses ?? []), t.against]
         .filter(Boolean).join(' · ');
-      return { id: `ability:${a.id}/${t.id}`, label: t.name, tone, command: `${a.id}>${t.id}`, ...note ? { note } : {} };
+      return { id: `ability:${a.id}/${t.id}`, label: t.name, tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {} };
     }) };
   }
   // A blow's chance as people put it: "1 in 4", "2 in 3", "almost always".
