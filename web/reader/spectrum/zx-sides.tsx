@@ -65,12 +65,13 @@ export class ZxSides {
       ...sheet?.skills.some(k => !k.means) ? [{ text: ZxPages.plain(`Knows ${sheet.skills.filter(k => !k.means)
         .map(k => k.name.toLowerCase()).join(', ')}.`), kind: 'line' }] : []];
   }
-  // The statbox: hurt and spells as bars, then each quality as a bar (out of twenty) and its score.
+  // The statbox: hurt and spells as bars, then each quality as a bar (out of twenty), its word and its score (the owner's
+  // chancery ratings).
   static stats(m: MemberRow): ZxGauge[] {
     return [{ id: 'hurt', name: 'HEALTH', bar: m.hp / Math.max(1, m.maxHp), value: `${m.hp}/${m.maxHp}` },
       ...m.maxMana ? [{ id: 'mana', name: 'MANA', bar: m.mana / m.maxMana, value: `${m.mana}/${m.maxMana}` }] : [],
       { id: 'level', name: 'LEVEL', value: String(m.level),
         ...m.toward ? { bar: Math.min(1, m.toward.have / Math.max(1, m.toward.need)) } : {} },
-      ...(m.sheet?.qualities ?? []).map(q => ({ id: q.id, name: q.name.toUpperCase(), bar: q.score / 20, value: String(q.score) }))];
+      ...(m.sheet?.qualities ?? []).map(q => ({ id: q.id, name: q.name.toUpperCase(), bar: q.score / 20, value: `${q.word.toUpperCase()} ${q.score}` }))];
   }
 }
