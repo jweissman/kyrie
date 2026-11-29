@@ -2,7 +2,6 @@
  "files": {
   "src/campaign/campaign-tick.ts": 1,
   "src/campaign/put-questions.ts": 1,
-  "src/world/career.ts": 30,
   "src/world/community/community-writer.ts": 3,
   "src/world/debt-shapes.ts": 3,
   "src/world/features.ts": 4,
@@ -39,5 +38,5 @@
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 52
+ "templates": 53
 }

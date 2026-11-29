@@ -1,0 +1,69 @@
+# career: the hunter's career in a generated world (CR-01; src/world/career.ts places it): three modules, written whole
+// The Rì's commission, beneath the first town's notice; the world's one named dragon in its den; the royal game-warden
+// at Dun Rìerdan. {name} is the dragon's, {bearing} where its high country lies, {price} the Rì's price, {said} the
+// proclamation; {hunt} and {city} the marches toward the dragon and the city, where the first country has them.
+--- commission
+Module career "The Rì's commission" {
+  Entity party: group "You".
+  Place green "the green" is room.
+  Entity notice: fact "The town's notice".
+--- commission hunt 1 if hunt
+  Place hunt "the march" is room.
+--- commission city 1 if city
+  Place city "the march" is room.
+--- commission facts
+  Entity commission: fact "{said}".
+  Entity slain: fact "{name}, the dragon of the high country, slain by your company in a fight.".
+  Entity knighted: fact "You are a knight of the Rì's, dubbed at the Llys of Dun Rìerdan for slaying {name}.".
+  Entity paid: fact "The royal game-warden has paid the Rì's price for {name}.".
+  // Seen under the notices when the company is next on the green after reading them: never what reading the town's own
+  // jobs opens, which leads with them (test/decision-frame).
+  Relation passed(group).
+  Rule passed_by when knows(party, notice) and not at(party, green) and not passed(party) { Assert passed(party). }
+  Action read_commission(actor: group, site: place) "Search under the notices for the Rì's commission" {
+    Requires able(actor) and at(actor, site) and at(actor, green) and knows(actor, notice) and passed(actor) and not knows(actor, commission).
+    Time 1. Resolve rummage(actor). On success { Assert knows(actor, commission). }
+    Result "Under the town's notices, a sheet under the Rì's seal. {said}".
+    Otherwise "You search beneath the town's notices, but find only the papers already posted.".
+  }
+  // The aim, toward the first step the company knows of each half of it (MT-12): the march on the dragon's side until
+  // it is slain, then the march toward Dun Rìerdan; the lair and the warden are in countries not yet drawn.
+  Objective dragon when knows(party, commission) and not knows(party, slain) and not knows(party, paid){!huntward} "Slay {name}, the dragon of the high country {bearing} of here, and bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
+  Objective dragon_told when knows(party, slain) and not knows(party, paid){!cityward} "{name} is dead. Bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
+  Goal false.
+}
+--- lair
+Module career_lair "The Rì's dragon" {
+  Entity party: group "You".
+  Place den "the den" is room.
+  Entity slain: fact "The dragon slain".
+  Relation felled(group, group). Measure taken(group). Measure lastRaid(group).
+  Person dragon "{name}" at den { Role "the dragon the Rì has put a price on". Species dragon. Temperament territorial. Lair den. }
+  Rule raids when able(dragon) and day(clock) > lastRaid(dragon) {
+    Increase taken(dragon) by 1. Set lastRaid(dragon) to day(clock).
+  }
+  Observe raided at den as feature when taken(dragon) > 0 and able(dragon) "{raid}".
+  Rule slain_told when felled(party, dragon) and not knows(party, slain) says "{name} lies dead across the den, and does not move again." teaches slain { }
+  Goal false.
+}
+--- warden
+Module career_warden "The royal game-warden" {
+  Entity party: group "You".
+  Place city "the city" is settlement. Place heart "the heart of the city" is room.
+  Place office "the royal game-warden's office, under the Tower of the Teulu" is room within city at 9, 9 indoors.
+  Passage office_door "the game-warden's door" is door between heart and office.
+  Entity commission: fact "The commission". Entity slain: fact "The dragon slain".
+  Entity knighted: fact "Knighted". Entity paid: fact "Paid".
+  Person warden "Master Cadell" at office { Role "the royal game-warden, keeper of the register of quarry". Ancestry human. Peaceable. Pronouns he. }
+  Topic commission_asked with warden "Ask Master Cadell about the Rì's commission" when knows(actor, commission) and not knows(actor, slain) {
+    Says "'The register has it,' says Cadell, and turns it to face you. 'Bring me word the beast is dead by your hand, and the Rì keeps the price: knighthood, and {price} crowns.'".
+  }
+  Topic commission_claimed with warden "Tell Master Cadell the dragon is dead" when knows(actor, slain) and not knows(actor, paid) once {
+    Says "Cadell finds the entry, and reads what the world has of it, and writes under it a long time. At the Llys the next morning you kneel, and stand up a knight of the Rì's, with {price} crowns.".
+    On discuss { Increase quantity(actor, gold) by {price}. Assert knows(actor, paid). Assert knows(actor, knighted). }
+  }
+  Topic register with warden "Ask Master Cadell what else the register holds" when knows(actor, knighted) {
+    Says "'For a knight of the Rì's,' says Cadell, and opens the register at a ribbon. 'What troubles the roads and the folds, and what the Crown will pay for it.'".
+  }
+  Goal false.
+}
