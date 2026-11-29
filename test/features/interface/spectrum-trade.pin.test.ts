@@ -64,7 +64,7 @@ describe('Interface › Trade in the Spectrum', () => {
     // A desk's page: seven of the question's rows and More…; every row reached on the pages after it, Back last.
     expect(drawn).toEqual([...engine.slice(0, 7), 'zx-more']);
     const pages = Array.from({ length: 2 },
-      (_, page) => ZxScreen.paged(parts.rows, { per: 8, page }).rows.map(r => r.id));
+      (_, page) => ZxScreen.paged(parts.rows, { per: 7, page }).rows.map(r => r.id));
     expect(pages.flat().filter(id => id !== 'zx-more')).toEqual(engine);
     expect(pages[1]!.at(-2)).toBe('talk:back');
   });

@@ -54,5 +54,8 @@ export class ZxGrids {
     return { left: Math.floor((cols - width) / 2), width, most, top: Math.max(2, Math.floor((grid.rows - 1 - h) / 2)) };
   }
   // How many rows a page of a long list shows: the rest a page at a time (O and P, or More…).
-  static per(grid: ZxGrid): number { return grid.phone ? 6 : Math.max(4, Math.min(9, Math.floor(grid.rows / 3))); }
+  // The four at a time on every screen (the owner, 29 November: "I'm sometimes seeing more than 4 options").
+  static per(_grid: ZxGrid): number { return 4; }
+  // A store's list, the one long list there is (AGENTS.md: long lists only in a store), as many as the screen holds.
+  static list(grid: ZxGrid): number { return grid.phone ? 6 : Math.max(4, Math.min(9, Math.floor(grid.rows / 3))); }
 }

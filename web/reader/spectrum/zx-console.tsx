@@ -10,9 +10,8 @@ import { Stage } from '../stage/stage';
 // flashes); and its bottom row is its status line: the machine, the page, the hour.
 export type ZxBorder = 'black' | 'blue' | 'red' | 'magenta' | 'green' | 'cyan' | 'yellow' | 'white';
 export class ZxConsole {
-  static readonly name = 'KYR-1';
   static readonly maker = 'KYR STUDIOS';
-  static readonly rom = 'KYR-1 ROM 1.0  © 2026 KYR STUDIOS';
+  static readonly rom = '© 2026 KYR STUDIOS';
   // The status line's words for the screen drawn under it (Spectrum.View provides them).
   static readonly Line = createContext('');
   // Booted this visit (never in a page drawn as markup alone, a spec's).
@@ -29,12 +28,13 @@ export class ZxConsole {
     const place = s.frame.screen.place;
     return s.frame.screen.dark || place.underground || place.depth ? 'black' : place.indoors ? 'blue' : 'green';
   }
-  // The status line's words: the machine, the page, the hour where play has one.
+  // The status line's words: the page, and the hour where play has one (the machine's name was dropped for the room:
+  // the owner, 29 November).
   static status(app: ReaderApp, template: string): string {
     const s = app.state, clock = s.phase === 'play' ? s.frame?.screen.clock : undefined;
     const page = s.phase === 'play' ? s.frame && Stage.prologue(app) ? 'OPENING' : template.toUpperCase()
       : ZxConsole.pages[s.phase] ?? s.phase.toUpperCase();
-    return [ZxConsole.name, page, ...clock ? [clock.toUpperCase()] : []].join('  ');
+    return [page, ...clock ? [clock.toUpperCase()] : []].join('  ');
   }
   static readonly pages: Record<string, string> = { title: 'READY', begin: 'NEW GAME', options: 'OPTIONS',
     company: 'A NEW LIFE', loading: 'LOADING', closed: 'STOPPED' };

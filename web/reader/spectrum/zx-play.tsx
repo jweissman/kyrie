@@ -33,9 +33,13 @@ export class ZxPlay {
   }
   // Where, and the diamond: what the folded lenses hold, as the engine says it (Surfaces.diamond), one ink.
   static head(app: ReaderApp, frame: Frame): Pick<ZxParts, 'head' | 'diamond'> {
-    const held = Surfaces.diamond(frame.leaf.glance?.rail, Guidance.shown(app)), place = frame.screen.place;
-    return { head: [ZxPages.plain(Words.upper(place.name)), ...place.depth ? [`${place.depth} down`] : []],
-      diamond: { words: held.words, ...held.tones[0] ? { tone: held.tones[0] } : {} } };
+    const rail = frame.leaf.glance?.rail, held = Surfaces.diamond(rail, Guidance.shown(app)), place = frame.screen.place;
+    // Lit only where a lens it holds would add a row to the menu (rail.drawn, as the painted page's Folded.holds: the
+    // owner, 29 November, "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge
+    // checks you can do"); else empty.
+    const lit = !!rail?.drawn && held.tones.length > 0;
+    return { head: [ZxPages.plain(Words.upper(place.name)), ...place.depth ? [`${place.depth} ${place.depth === 1 ? 'level' : 'levels'} down`] : []],
+      diamond: lit ? { words: held.words, tone: held.tones[0]! } : { words: [] } };
   }
   static picture(frame: Frame): Pick<ZxParts, 'picture'> {
     const plate = frame.screen.dark ? undefined : Scenery.seen(frame.screen);

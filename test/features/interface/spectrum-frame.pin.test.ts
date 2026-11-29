@@ -95,15 +95,15 @@ describe('Interface › The Spectrum\'s frame', () => {
       props: { query: new URLSearchParams() } }) as unknown as ReaderApp;
     expect(['title', 'options', 'company', 'loading'].map(p => ZxConsole.border(app(p), 'page')))
       .toEqual(['blue', 'blue', 'magenta', 'black']);
-    expect(ZxConsole.rom).toMatch(/^KYR-1 ROM/);
+    expect(ZxConsole.rom).not.toMatch(/KYR-1|Sinclair/);
     expect(`${ZxConsole.rom} ${ZxConsole.maker}`).not.toMatch(/sinclair|research ltd|amstrad/i);
     const borders = Frame.css.match(/\.zx-app\[data-border="\w+"\] \{[^}]*\}/g) ?? [];
     expect(borders).toHaveLength(8);
     expect(borders.every(b => /^[^{]+\{ background: #[0-9A-F]{6}; \}$/.test(b))).toBe(true);
     expect(Frame.css).not.toMatch(/@keyframes|animation:/);
-    const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'KYR-1  SCENE  9:40 A.M.' },
+    const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'SCENE  9:40 A.M.' },
       createElement(ZxScreen.View, { parts: Frame.parts('scene') })));
-    expect(html).toContain('<p class="zx-console" data-region="console">KYR-1  SCENE  9:40 A.M.</p>');
+    expect(html).toContain('<p class="zx-console" data-region="console">SCENE  9:40 A.M.</p>');
     expect(Frame.rule('.zx-console')).toContain('bottom: 0');
   });
   // A template of its own, registered by its file (the tarot's table: the owner, 29 November, "Let's get cards in

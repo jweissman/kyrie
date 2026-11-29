@@ -41,7 +41,7 @@ export class ZxScreen {
     return <ZxScreen.Keyed key={parts.id} parts={parts} />;
   }
   private static Keyed({ parts }: { parts: ZxParts }) {
-    const grid = ZxGrids.use(), per = ZxGrids.per(grid);
+    const grid = ZxGrids.use(), per = parts.kind === 'trade' ? ZxGrids.list(grid) - 1 : ZxGrids.per(grid);
     const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say] = useState<string>();
     const [page, turn] = useState(() => Math.max(0, Math.floor((parts.lit ?? 0) / per)));
     const paged = ZxScreen.paged(parts.rows, { per, page });
@@ -124,17 +124,18 @@ export class ZxScreen {
     const d = parts.diamond;
     return <button type="button" className={`rail-mark zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
       aria-label={d?.words.length ? `What stands out here: ${d.words.join('; ')}` : 'Nothing stands out here'}
-      onClick={() => say(ZxKeys.why(parts))}>{'◆'}</button>;
+      {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.why(parts))}>{d?.tone ? '◆' : ''}</button>;
   }
   static foot(parts: ZxParts, pages: number): string {
     const n = Math.min(parts.rows.length, ZxRows.most);
     return [n > 1 ? 'Q A move  ENTER take' : n ? 'ENTER takes' : '', pages > 1 ? 'O P page' : '',
       parts.back ? 'ESC back' : '', 'D why'].filter(Boolean).join('  ');
   }
-  // A long list a page at a time: per rows, the last of them More… where there are more pages (O and P turn them too).
+  // A long list a page at a time: per rows, then More… where there are more pages (O and P turn them too). The four
+  // and the rest a page on (the owner's ruling: one menu, at most four promoted), never a fifth choice beside them.
   static paged(rows: ZxRow[], at: { per: number; page: number }): { rows: ZxRow[]; pages: number; page: number } {
     if (rows.length <= at.per) { return { rows, pages: 1, page: 0 }; }
-    const each = at.per - 1, pages = Math.ceil(rows.length / each), page = ((at.page % pages) + pages) % pages;
+    const each = at.per, pages = Math.ceil(rows.length / each), page = ((at.page % pages) + pages) % pages;
     const more: ZxRow = { id: 'zx-more', label: `More… (${page + 1} of ${pages})`, go: () => undefined };
     return { rows: [...rows.slice(page * each, page * each + each), more], pages, page };
   }
