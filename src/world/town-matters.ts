@@ -11,14 +11,12 @@ export class TownMatters {
   static lines(s: Settlement): string[] {
     const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
     return [
-      TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, `'Where do I start?' says {${keeper}}, `
-        + `leaning on the counter. 'Who owes the house, who lodges upstairs, and what is under the town that nobody goes `
-        + `near now. Ask me.'`),
+      TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, `'Who owes the house, who lodges `
+        + `upstairs, and what is under the town that nobody goes near,' says {${keeper}}. 'Ask me.'`),
       TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, `'Trade is poor,' says `
-        + `{${merchant}}. 'Folk would rather talk about the old places out in the country than buy. There is trouble `
-        + `under the town too, if you have the stomach for it.'`),
+        + `{${merchant}}. 'Folk talk of the old places out in the country, and of trouble under the town.'`),
       TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'The dead do not all lie quiet here,' `
-        + `says {${priest}}, 'and the living bring me their quarrels. Ask, and I will tell you what I can.'`)];
+        + `says {${priest}}, 'and the living bring me their quarrels.'`)];
   }
   // In the reference game's town, thin and mundane (the owner, 26 November: "extremely simple and mostly mundane, and
   // very thin for the first town, so that plot hooks stand out as you uncover them"): there is no lodger, debt or
@@ -26,12 +24,12 @@ export class TownMatters {
   static plain(s: Settlement): string[] {
     const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
     return [
-      TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, `'In ${town}?' says {${keeper}}. 'Rain on `
-        + `the thatch, and the price of skins. What comes out of the woods comes through here.'`),
+      TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, `'Rain on the thatch, and the price of `
+        + `skins,' says {${keeper}}. 'What comes out of the woods comes through here.'`),
       TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, `'Trade is slow,' says {${merchant}}. `
-        + `'Folk buy rope and lamp-oil when they mean to go up the hill, and sell me what they bring down.'`),
-      TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'Births and burials,' says `
-        + `{${priest}}. 'Now and then a sprain from the woods. Sit by the fire if you are tired.'`)];
+        + `'Folk buy rope and lamp-oil to go up the hill, and sell me what they bring down.'`),
+      TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'Births and burials, and now and then `
+        + `a sprain from the woods,' says {${priest}}.`)];
   }
   private static topic(who: string, label: string, says: string): string {
     const q = TownMatters.q;
