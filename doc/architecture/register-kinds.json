@@ -4045,6 +4045,12 @@
    "pri": "P2",
    "why": "the owner's direction of 28 November: Kyr as a language in its own right, no contract broken"
   },
+  "OR-2561": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "OR-2221's oracle: the runtime held to the language's reference over the fragment corpus, no contract yet claimed"
+  },
   "OR-2220": {
    "kind": "direction",
    "was": "defect",
