@@ -251,6 +251,26 @@ Feature: The Spectrum: the player descaled, a rendering option
     How: a proposal for the Game stream
     When: M22-beta, Game
 
+  Scenario: draws three regions, the foes at the top left, the actions at the top right, the log along the foot
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: draws three regions, the foes at the top left, the actions at the top right, the log along the foot
+
+  Scenario: fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
+
+  Scenario: draws the foes, the actions and the log each from the engine's rows
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: draws the foes, the actions and the log each from the engine's rows
+
+  Scenario: lights the foe the lit row is aimed at, as the engine's row names it
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: lights the foe the lit row is aimed at, as the engine's row names it
+
   Scenario: is a template of its own, drawn while the engine says the company sits at a card table
     Spec: test/features/interface/spectrum-cards.pin.test.ts
     In: Interface › The cards in the Spectrum

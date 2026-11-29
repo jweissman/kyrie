@@ -37,7 +37,12 @@ export class ZxTree {
       ? () => app.choose(under[0]!) : () => walk.go([...walk.path, c.id]);
     // A grave one is said first and done when chosen again, as the engine asks it (Act.asks; the painted page's own).
     const asks = app.state.confirming === c.id ? Act.asks(c) : undefined;
-    return { id: c.id, label: `${ZxPages.plain(c.label)}${under.length > 1 ? '…' : ''}`, go,
+    // Whom it is aimed at, as the engine's row names it (the one under it where it is done at once).
+    const aims = c.targets?.[0] ?? (under.length === 1 ? under[0]!.targets?.[0] : undefined);
+    // The act just done, offered again: held to be done again, as the engine asks (Frame.repeat, OR-2226).
+    const repeat = c.command && app.state.frame?.repeat?.command === c.command ? app.state.frame.repeat : undefined;
+    return { id: c.id, label: `${ZxPages.plain(c.label)}${under.length > 1 ? '…' : ''}`,
+      go: repeat ? () => app.choose(c, true) : go, ...repeat ? { press: repeat.press } : {}, ...aims ? { aims } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
       ...asks ? { say: ZxPages.plain(`${asks} Choose it again to do it.`) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }

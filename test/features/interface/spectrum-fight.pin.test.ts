@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { ReaderApp } from '../../../web/reader/reader-app';
+import type { CombatScreen, CombatantRow } from '../../../src/ui/screen-types';
+import { ChoiceList } from '../../../src/ui/choice-list';
+import { ZxSides } from '../../../web/reader/spectrum/zx-sides';
+import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
+import { ZxTree } from '../../../web/reader/spectrum/zx-tree';
+import { ZxScreen } from '../../../web/reader/spectrum/zx-screen';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The fight in the Spectrum, broken apart
+// (the owner, 29 November: "Certainly combat is the least interesting page in it so far. The combat window needs to be
+// completely broken apart (enemies at top left, actions at top right, history at wide log along the bottom)";
+// OR-2720): three regions on whole cells, each placed and sized by the grid alone, never by its words; the foes, the
+// actions and the log each drawn from the engine's rows (the fight's CombatScreen and the menu it projects,
+// ChoiceList.combat); the foe a lit row is aimed at lit, as the engine's row names it. Their boxes held still in a real
+// fight as rows are lit and the log grows: test/spectrum-hour-browser, at 1280 and 390.
+class Fight {
+  static fighter(id: string, name: string, hp: number, extra: Partial<CombatantRow> = {}): CombatantRow {
+    return { id, name, line: name, hp, maxHp: 7, mana: 0, maxMana: 0, statuses: [], acting: false, down: false,
+      ...extra };
+  }
+  static screen(exchanges = 2): CombatScreen {
+    const foes = [Fight.fighter('rat1', 'the first rat', 7), Fight.fighter('rat2', 'the second rat', 3,
+      { statuses: ['Prone'], boons: ['Guarded'] }), Fight.fighter('rat3', 'the third rat', 0, { down: true })];
+    return { turn: 4, actor: 'wenna', actorName: 'Wenna', ours: true, outcome: null, round: 2, foes,
+      allies: [Fight.fighter('wenna', 'Wenna Holt', 12, { maxHp: 14 })], order: ['wenna'], log: [],
+      coming: ['The first rat means to bite Wenna.'],
+      abilities: [{ id: 'melee', name: 'Strike', text: 'A blow.', cost: 0, price: '', cooldown: 0, scope: 'enemy',
+        targets: [{ id: 'rat1', name: 'the first rat', odds: 0.6 }, { id: 'rat2', name: 'the second rat', odds: 0.7 }] },
+      { id: 'defend', name: 'Defend', text: 'Guard.', cost: 0, price: '', cooldown: 0, scope: 'self', targets: [] }],
+      exchanges: Array.from({ length: exchanges }, (_, i) => ({ n: i + 1, text: `Exchange ${i + 1}: Wenna strikes.`,
+        detail: '', round: 1 })) };
+  }
+  static app(combat: CombatScreen): ReaderApp {
+    const frame = { combat, opening: ['Rats come at you from the dark.'], leaf: {},
+      screen: { dark: true, place: { id: 'stair', name: 'The stair under the fallen stones' }, party: [] } };
+    return { state: { phase: 'play', frame }, menu: { sections: ChoiceList.combat(combat) },
+      props: { query: new URLSearchParams() }, back: () => undefined, choose: () => undefined } as unknown as ReaderApp;
+  }
+  static html(combat = Fight.screen(), size: [number, number, number] = [1280, 800, 1]): string {
+    const was = ZxGrids.now;
+    ZxGrids.now = () => ZxGrids.of(...size);
+    try { return renderToStaticMarkup(createElement(ZxSides.Fight, { app: Fight.app(combat) })); }
+    finally { ZxGrids.now = was; }
+  }
+  // Each region's box as drawn: its name and its left, top, width and height.
+  static regions(html: string): string[] {
+    return [...html.matchAll(/data-region="(foes|actions|log)" style="([^"]+?);--zx-h/g)].map(m => `${m[1]} ${m[2]}`);
+  }
+}
+
+describe('Interface › The fight in the Spectrum, broken apart', () => {
+  it('draws three regions, the foes at the top left, the actions at the top right, the log along the foot', () => {
+    // A desk's 1280 by 800, thirty-nine cells by twenty-four: the foes and the actions side by side under the status
+    // line, the log the whole width under them; a phone's 390 by 844, seventeen by thirty-eight: the three stacked.
+    // The actions the wider (their rows and keys the longer words).
+    expect(ZxGrids.field(ZxGrids.of(1280, 800, 1))).toEqual({ foes: { left: 1, top: 2, width: 14, height: 11 },
+      actions: { left: 18, top: 2, width: 20, height: 11 }, log: { left: 1, top: 15, width: 37, height: 7 } });
+    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 8 },
+      actions: { left: 0, top: 10, width: 17, height: 13 }, log: { left: 0, top: 24, width: 17, height: 13 } });
+    const html = Fight.html();
+    expect(Fight.regions(html)).toEqual(['foes left:32px;top:64px;width:448px;height:352px',
+      'actions left:576px;top:64px;width:640px;height:352px', 'log left:32px;top:480px;width:1184px;height:224px']);
+    // No box of words besides them; the status line keeps the round and the company's hurt; the diamond its cell.
+    expect(html).not.toContain('data-region="box"');
+    expect(html).toMatch(/<span class="zx-where">ROUND 2 · The stair under the fallen stones<\/span>/);
+    expect(html).toContain('<span class="zx-status" data-region="status">WENNA HOLT 12/14</span>');
+    expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
+  });
+  it('fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box', () => {
+    for (const size of [[1280, 800, 1], [390, 844, 3]] as [number, number, number][]) {
+      const few = Fight.regions(Fight.html(Fight.screen(1), size));
+      const many = Fight.screen(30);
+      many.foes = [...many.foes, ...Array.from({ length: 9 }, (_, i) => Fight.fighter(`r${i}`, `a rat ${i}`, 7))];
+      many.grind = 'Your blows barely bite. It may be time to go.';
+      expect(Fight.regions(Fight.html(many, size))).toEqual(few);
+      expect(few).toHaveLength(3);
+    }
+  });
+  it('draws the foes, the actions and the log each from the engine\'s rows', () => {
+    const combat = Fight.screen(), html = Fight.html(combat), app = Fight.app(combat);
+    // The foes: the fight's own, in its order, each a name, its numbers, its bar and its conditions; down said so.
+    expect([...html.matchAll(/data-foe="([^"]+)"/g)].map(m => m[1])).toEqual(combat.foes.map(f => f.id));
+    expect(ZxSides.field(app.state.frame!).foes.map(f => [f.name, f.value, f.marks]))
+      .toEqual([['The first rat', '7/7', []], ['The second rat', '3/7', ['prone', 'guarded']], ['The third rat', 'down', []]]);
+    expect(html).toContain('<span class="zx-gauge-bar" aria-hidden="true">███░░░░░</span>'
+      + '<span class="zx-foe-marks">prone, guarded</span>');
+    // Under them, what the other side means to do.
+    expect(html).toContain('</ul><p class="zx-line zx-k-coming">The first rat means to bite Wenna.</p></div></section>');
+    // The actions: the menu the engine projects for the fight, walked a level at a time, under whose turn it is.
+    const rows = ZxTree.rows(app, app.menu.sections, { path: [], go: () => undefined });
+    expect([...html.matchAll(/data-row="([^"]+)"/g)].map(m => m[1])).toEqual(rows.map(r => r.id));
+    expect(html).toContain('<div class="zx-region-inner"><div class="zx-text"><h1 class="zx-title">Wenna&#x27;s turn'
+      + '</h1></div><ol class="zx-rows"');
+    // The log: how the fight began, then each exchange in order, the newest last, then how the fight stands.
+    combat.grind = 'Your blows barely bite them.';
+    expect(ZxSides.field(app.state.frame!).log.map(l => [l.text, l.kind])).toEqual([['Rats come at you from the dark.',
+      'began'], ['Exchange 1: Wenna strikes.', 'blow'], ['Exchange 2: Wenna strikes.', 'latest'],
+    ['Your blows barely bite them.', 'stands']]);
+    expect(html).toMatch(/data-region="log"[^>]*><div class="zx-region-inner"><div class="zx-log" data-slot="narr/);
+  });
+  it('lights the foe the lit row is aimed at, as the engine\'s row names it', () => {
+    const combat = Fight.screen(), app = Fight.app(combat);
+    // Strike opened: whom, each target row naming the foe it is aimed at (Choice.targets, the engine's).
+    const top = ZxTree.rows(app, app.menu.sections, { path: [], go: () => undefined });
+    expect(top.map(r => r.label)).toContain('Strike…');
+    const whom = ZxTree.rows(app, app.menu.sections, { path: [top.find(r => r.label === 'Strike…')!.id], go: () => undefined });
+    expect(whom.map(r => [r.label, r.aims])).toEqual([['the first rat', 'rat1'], ['the second rat', 'rat2'],
+      ['Back', undefined]]);
+    // The first row lit as the screen comes: aimed at the first rat, which is lit; the others not.
+    const parts = { kind: 'fight', id: 'f', lines: [], rows: whom, lit: 0, field: ZxSides.field(app.state.frame!) };
+    const html = renderToStaticMarkup(createElement(ZxScreen.View, { parts }));
+    expect(html).toContain('<li class="zx-foe lit" data-foe="rat1" aria-current="true">');
+    expect(html).toContain('<li class="zx-foe" data-foe="rat2">');
+  });
+});

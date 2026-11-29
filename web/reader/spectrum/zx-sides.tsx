@@ -1,47 +1,60 @@
 import type { ReaderApp } from '../reader-app';
 import type { CombatantRow, MemberRow } from '../../../src/ui/screen-types';
 import { Words } from '../../../src/presentation/words';
+import type { Frame } from '../../../src/creation/protocol';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
+import type { ZxFieldParts, ZxFoe } from './zx-field';
 import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
 
-// The fight and the book in the Spectrum's templates (OR-2222). The fight: the place's painting behind it; the round
-// and where in the status line, with the company's state (each of them and their hurt); whose turn; each foe a line of
-// its own with its hurt as a bar and as numbers (down said so); how the fight stands where the engine says it (it
-// barely bites, it was handed back, it is more than you can take); the last blows told and what is coming; and what
-// the one whose turn it is can do, the kinds and whom to aim at walked one level at a time (ZxTree), a grave one said
-// first and taken when chosen again, as the engine asks. The book: the character as a Spectrum's screen, a statbox in
-// the 8×8 face (who and what they are; their hurt, their level and how far to the next; each quality as a bar and a
-// score; what they know), the purse in the status line, and the sheet's and the pack's acts as rows; Options and the
-// way back as rows of their own, as the painted Book has them.
+// The fight and the book in the Spectrum's templates (OR-2222). The fight, broken apart into three regions on whole
+// cells (the owner, 29 November: "enemies at top left, actions at top right, history at wide log along the bottom";
+// ZxField): the place's painting behind them; the round and where in the status line, with the company's state (each
+// of them and their hurt). The foes at the top left, each a name and its numbers over its bar and its conditions, the
+// one acting marked, the one the lit row is aimed at lit, and under them what is coming. The actions at the top right:
+// whose turn, then what the one whose turn it is can do, the kinds and whom to aim at walked one level at a time
+// (ZxTree), a grave one said first and taken when chosen again, the act just done held to be done again, as the
+// engine asks. The log the whole width along the foot: how the fight began, each exchange in order, the newest last,
+// how the fight stands where the engine says it, and how it ended.
+// The book: the character as a Spectrum's screen, a statbox in the 8×8 face (who and what they are; their hurt, their
+// level and how far to the next; each quality as a bar and a score; what they know), the purse in the status line,
+// and the sheet's and the pack's acts as rows; Options and the way back as rows of their own, as the painted Book has
+// them.
 export class ZxSides {
-  static readonly told = 3;
   static Fight({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, combat = frame.combat!, [path, go] = ZxTree.usePath(frame);
-    const turn = combat.outcome ? Words.upper(combat.outcome) : combat.ours ? `${combat.actorName}'s turn`
-      : `${combat.actorName} acts`;
-    const stands = [combat.reckoned, combat.grind, combat.halted].filter((t): t is string => !!t)
-      .map(t => ({ text: ZxPages.plain(t), kind: 'stands' }));
-    const lines: ZxLine[] = [...stands,
-      ...(combat.exchanges.length ? combat.exchanges.slice(-ZxSides.told).map(e => ({ text: ZxPages.plain(e.text), kind: 'blow' }))
-        : frame.opening.filter(Boolean).map(t => ({ text: ZxPages.plain(t), kind: 'began' }))),
-      ...combat.ours && !combat.outcome ? (combat.coming ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'coming' })) : [],
-      ...(combat.after ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'after' }))];
+    // A fight ended has no turn to name (its outcome is the winning side's id, "fighters", never words to show: the
+    // painted page names none either); the log says how it ended.
+    const turn = combat.outcome ? '' : combat.ours ? `${combat.actorName}'s turn` : `${combat.actorName} acts`;
     const rows = s.pending ? [] : ZxTree.rows(app, app.menu.sections, { path, go });
     return <ZxScreen.View parts={{ kind: 'fight', id: `fight:${combat.turn}:${combat.exchanges.length}:${path.join('/')}`,
       // The round first: the border's red already says a fight, and on a phone the head is clipped from its end.
       head: [`ROUND ${Math.max(1, combat.round)}`, ZxPages.plain(frame.screen.place.name)],
       status: combat.allies.map(a => `${ZxPages.plain(Words.short(a.name)).toUpperCase()} ${a.down ? 'DOWN' : `${a.hp}/${a.maxHp}`}`).join('  '),
-      ...ZxPlay.picture(frame), diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(turn),
-      gauges: combat.foes.map(f => ZxSides.fighter(f)), lines, rows, lit: 0,
+      ...ZxPlay.picture(frame), diamond: ZxPlay.head(app, frame).diamond, ...turn ? { title: ZxPages.plain(turn) } : {},
+      lines: [], rows, lit: 0, field: ZxSides.field(frame),
       ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
-  static fighter(f: CombatantRow): ZxGauge {
+  // The foes and the telling, from the engine's rows: each foe as the fight's own row of it, and under them what the
+  // other side means to do (while the company's turn waits); how the fight began, each exchange as the company saw it,
+  // in order, then how it stands now (it barely bites, it was handed back, it is more than you can take), and what
+  // came of its end.
+  static field(frame: Frame): ZxFieldParts {
+    const combat = frame.combat!, told = (kind: string) => (t: string) => ({ text: ZxPages.plain(t), kind });
+    const stands = [combat.reckoned, combat.grind, combat.halted].filter((t): t is string => !!t);
+    return { foes: combat.foes.map(f => ZxSides.foe(f)),
+      coming: combat.ours && !combat.outcome ? (combat.coming ?? []).map(told('coming')) : [],
+      log: [...frame.opening.filter(Boolean).map(told('began')),
+        ...combat.exchanges.map((e, i, all) => told(i === all.length - 1 ? 'latest' : 'blow')(e.text)),
+        ...stands.map(told('stands')), ...(combat.after ?? []).map(told('after'))] };
+  }
+  static foe(f: CombatantRow): ZxFoe {
     const down = f.down || f.hp <= 0;
     return { id: f.id, name: ZxPages.plain(Words.upper(f.name)), bar: down ? 0 : f.hp / Math.max(1, f.maxHp),
-      value: down ? 'down' : `${f.hp}/${f.maxHp}`, kind: down ? 'down' : f.acting ? 'acting' : 'foe' };
+      value: down ? 'down' : `${f.hp}/${f.maxHp}`, marks: [...new Set([...f.statuses, ...f.boons ?? []])]
+        .map(m => ZxPages.plain(m).toLowerCase()), ...down ? { down } : {}, ...f.acting ? { acting: true } : {} };
   }
   static Book({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, [path, go] = ZxTree.usePath(`${s.view}:${s.member}:${frame.screen.elapsed}`);

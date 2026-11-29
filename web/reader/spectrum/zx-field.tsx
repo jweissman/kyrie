@@ -1,0 +1,74 @@
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { PageFrame } from '../page-frame';
+import { ZxGrids, type ZxGrid, type ZxRect } from './zx-grid';
+
+// The fight broken apart into three regions on whole cells (the owner, 29 November: "the spectrum forces us to make
+// some useful decisions about placement of information ... The combat window needs to be completely broken apart
+// (enemies at top left, actions at top right, history at wide log along the bottom)"): the foes, each a name and its
+// numbers over its bar and its conditions, the one the lit row is aimed at lit, the one acting marked, and under them
+// what they mean to do; the actions, whose turn, its rows, the line that says the lit row and the keys (the frame's
+// own, drawn in this region); and the log the whole width along the foot, the fight's telling in order, the newest
+// last, then how the fight stands, scrolling within its height by whole lines. Where each region stands is the grid's (ZxGrids.field), never its words': lighting a
+// row or telling a line moves no box. The painting shows only in the cells outside them.
+export interface ZxFoe {
+  id: string; name: string; value: string; bar: number;
+  // Its conditions as the engine names them (those that hurt and those that help), in a line under its name.
+  marks: string[];
+  down?: boolean; acting?: boolean;
+}
+export interface ZxFieldParts {
+  foes: ZxFoe[]; log: { text: string; kind?: string }[];
+  // What the other side means to do, said under the foes.
+  coming?: { text: string; kind?: string }[];
+}
+export class ZxField {
+  // aimed: the fighter the lit row is aimed at, as the engine's row says it; children: the actions' own.
+  static View({ grid, field, aimed, children }: { grid: ZxGrid; field: ZxFieldParts; aimed?: string;
+    children: ReactNode }) {
+    const at = ZxGrids.field(grid);
+    return <>
+      <ZxField.Region name="foes" rect={at.foes} grid={grid}>
+        <ul className="zx-foes" aria-label="Whom you face">{field.foes.map(f => <ZxField.Foe key={f.id} foe={f}
+          aimed={aimed === f.id} />)}</ul>
+        {(field.coming ?? []).map((l, i) => <p key={i} className="zx-line zx-k-coming">{l.text}</p>)}
+      </ZxField.Region>
+      <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
+      <ZxField.Region name="log" rect={at.log} grid={grid}><ZxField.Log lines={field.log} /></ZxField.Region>
+    </>;
+  }
+  // A region: solid paper on whole cells, its place and size the grid's.
+  private static Region({ name, rect, grid, children }: { name: string; rect: ZxRect; grid: ZxGrid;
+    children: ReactNode }) {
+    const style = { left: `${rect.left * grid.cell}px`, top: `${rect.top * grid.cell}px`,
+      width: `${rect.width * grid.cell}px`, height: `${rect.height * grid.cell}px`,
+      '--zx-h': `${rect.height * grid.cell}px` } as CSSProperties;
+    return <section className={`zx-region zx-${name}-region`} data-region={name} style={style}>
+      <div className="zx-region-inner">{children}</div></section>;
+  }
+  // A foe: the cell that says it acts, its name and numbers; under them its bar and its conditions. Lit (ink and paper
+  // swapped, nothing moved) where the lit row is aimed at it.
+  private static Foe({ foe, aimed }: { foe: ZxFoe; aimed: boolean }) {
+    const ref = useRef<HTMLLIElement>(null);
+    useLayoutEffect(() => { if (aimed) { ref.current?.scrollIntoView?.({ block: 'nearest' }); } }, [aimed]);
+    return <li ref={ref} className={`zx-foe${aimed ? ' lit' : ''}${foe.down ? ' down' : ''}${foe.acting ? ' acting' : ''}`}
+      data-foe={foe.id} {...aimed ? { 'aria-current': true } : {}}>
+      <span className="zx-foe-turn" aria-hidden="true">{foe.acting ? '>' : ''}</span>
+      <span className="zx-gauge-name">{foe.name}</span><span className="zx-gauge-value">{foe.value}</span>
+      <span />
+      <span className="zx-foe-state"><span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(foe.bar)}</span>
+        {foe.marks.length > 0 && <span className="zx-foe-marks">{foe.marks.join(', ')}</span>}</span>
+    </li>;
+  }
+  // A bar of eight cells, whole blocks and the rest dotted.
+  static bar(part: number): string {
+    const n = Math.max(0, Math.min(8, Math.round(part * 8)));
+    return `${'█'.repeat(n)}${'░'.repeat(8 - n)}`;
+  }
+  // The telling, in order, the newest last and in view: scrolled to its foot as the page comes and as a line is told.
+  private static Log({ lines }: { lines: ZxFieldParts['log'] }) {
+    const ref = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => { const el = ref.current; if (el) { el.scrollTop = el.scrollHeight; } }, [lines.length]);
+    return <div className="zx-log" ref={ref} {...PageFrame.slot('narrative')} aria-live="polite">
+      {lines.map((l, i) => <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>{l.text}</p>)}</div>;
+  }
+}

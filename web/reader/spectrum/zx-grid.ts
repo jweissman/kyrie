@@ -10,6 +10,9 @@ import { useEffect, useState } from 'react';
 export interface ZxGrid { k: number; cell: number; cols: number; rows: number; phone: boolean }
 // Where the box of words stands, in cells: its left column and width, its top row, and the most rows it may take.
 export interface ZxPlace { left: number; width: number; top: number; most: number }
+// A region of a template that divides the screen (the fight's foes, actions and log), in cells: fixed by the grid.
+export interface ZxRect { left: number; top: number; width: number; height: number }
+export interface ZxField { foes: ZxRect; actions: ZxRect; log: ZxRect }
 export class ZxGrids {
   static of(width: number, height: number, dpr: number): ZxGrid {
     const narrow = width <= 900, k = !narrow ? 2 : dpr >= 3 ? 4 / 3 : 1.5, cell = 16 * k;
@@ -52,6 +55,29 @@ export class ZxGrids {
     }
     const width = Math.min(cols - 2, 32);
     return { left: Math.floor((cols - width) / 2), width, most, top: Math.max(2, Math.floor((grid.rows - 1 - h) / 2)) };
+  }
+  // The fight broken apart (the owner, 29 November: "enemies at top left, actions at top right, history at wide log
+  // along the bottom"): three regions on whole cells, each fixed by the grid and never by its words, so that nothing
+  // moves when a row is lit or a line told. On a desk the foes and the actions side by side under the status line, a
+  // cell in and three apart (the actions the wider, two fifths to three, their rows and keys the longer words), and
+  // the log the whole width under them, a cell above the console's line; on a phone the
+  // three stacked the whole width, foes, actions, log, a row of the painting between each. The painting shows only in
+  // the cells outside them.
+  static field(grid: ZxGrid): ZxField {
+    const { cols, rows } = grid;
+    if (grid.phone) {
+      const foes = Math.max(4, Math.round(rows * 0.2)), actions = Math.max(6, Math.round(rows * 0.35));
+      const logTop = 1 + foes + 1 + actions + 1;
+      return { foes: { left: 0, top: 1, width: cols, height: foes },
+        actions: { left: 0, top: 1 + foes + 1, width: cols, height: actions },
+        log: { left: 0, top: logTop, width: cols, height: Math.max(3, rows - 1 - logTop) } };
+    }
+    // Rows 2 to rows - 3 for the regions, two between the top two and the log; the log about three tenths of it.
+    const log = Math.max(5, Math.round(rows * 0.3)), top = Math.max(5, rows - 6 - log);
+    const foes = Math.floor((cols - 5) * 0.42), actions = cols - 5 - foes;
+    return { foes: { left: 1, top: 2, width: foes, height: top },
+      actions: { left: cols - 1 - actions, top: 2, width: actions, height: top },
+      log: { left: 1, top: 2 + top + 2, width: cols - 2, height: log } };
   }
   // How many rows a page of a long list shows: the rest a page at a time (O and P, or More…).
   // The four at a time on every screen (the owner, 29 November: "I'm sometimes seeing more than 4 options").

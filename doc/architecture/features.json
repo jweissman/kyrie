@@ -53,6 +53,7 @@
    "interface/spectrum-audio": "page-ui",
    "interface/spectrum-audio-places": "page-ui",
    "interface/spectrum-weather": "page-ui",
+   "interface/spectrum-fight": "page-ui",
    "interface/creation-curtain": "creation",
    "interface/embers-wind": "opening",
    "interface/embers-particles": "opening",

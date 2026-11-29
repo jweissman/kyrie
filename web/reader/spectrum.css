@@ -50,6 +50,33 @@
 .zx-gauge-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
 .zx-gauge-value { text-align: right; color: var(--zx-bright); }
 .zx-g-down .zx-gauge-name, .zx-g-down .zx-gauge-value { color: var(--zx-dim); }
+/* The fight broken apart (ZxField): three regions of solid paper on whole cells, each placed and sized by the grid
+   (ZxGrids.field), never by its words; each scrolls within itself. The foes: a name and its numbers over its bar and
+   its conditions, the one acting marked, the one aimed at in inverse video. The log: the telling in order, the newest
+   last and bright. */
+.zx-region { position: absolute; background: var(--zx-paper); overflow: hidden; }
+.zx-region-inner { height: 100%; display: flex; flex-direction: column; gap: 1em; box-sizing: border-box;
+  padding: calc(var(--zx-cell) / 2) 1ch; }
+.zx-foes, .zx-log { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: none; }
+.zx-foes::-webkit-scrollbar, .zx-log::-webkit-scrollbar { display: none; }
+.zx-foes { list-style: none; display: flex; flex-direction: column; gap: 0.5em; }
+.zx-foe { flex: none; display: grid; grid-template-columns: 1ch minmax(0, 1fr) auto; column-gap: 1ch; line-height: 1.25;
+  background: var(--zx-paper); }
+.zx-foe-state { grid-column: 2 / 4; display: flex; gap: 1ch; min-width: 0; }
+.zx-foe-marks { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; color: var(--zx-dim); }
+.zx-foe.acting .zx-gauge-name, .zx-foe-turn { color: var(--zx-bright); }
+.zx-foe.down .zx-gauge-name, .zx-foe.down .zx-gauge-value, .zx-foe.down .zx-gauge-bar { color: var(--zx-dim); }
+.zx-foe.lit, .zx-foe.lit .zx-gauge-name, .zx-foe.lit .zx-gauge-value, .zx-foe.lit .zx-gauge-bar, .zx-foe.lit .zx-foe-marks,
+.zx-foe.lit .zx-foe-turn { background: var(--zx-ink); color: var(--zx-paper); }
+/* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
+   thing hanging from its first line. */
+.zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell)), calc(var(--zx-font) * 1.5)); }
+.zx-log .zx-line { margin: 0; line-height: 1.5; padding-left: 1ch; text-indent: -1ch; }
+.zx-foes-region .zx-line { margin: 0; line-height: 1.25; }
+.zx-region .zx-title { margin-bottom: 0; }
+.zx-region .zx-foot { padding-right: 0; }
+.zx-line.zx-k-began, .zx-line.zx-k-coming { color: var(--zx-dim); }
+.zx-line.zx-k-latest, .zx-line.zx-k-after, .zx-line.zx-k-stands { color: var(--zx-bright); }
 .zx-rows { flex: none; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25em; }
 /* A row: its bar's cell, its words (and under them its aside), its price; nothing in it runs sideways (the owner,
    29 November: a long subtitle had flexed a row of trade off the page). */

@@ -20,6 +20,8 @@ export interface ZxRow {
   say?: string;
   // Under its words, quieter; and its price, at the right (dear: more than the purse holds).
   aside?: string; price?: string; dear?: boolean;
+  // Whom it is aimed at (a fighter's id), as the engine's row says it: lit among the foes while the row is lit.
+  aims?: string;
 }
 // The question's depths, as the engine carries them where it does (OR-2223: RowDepths, by row id), read where they are
 // and the label where they are not: typed here by what is read of them, so the Spectrum stands with or without them.

@@ -7,6 +7,7 @@ import { ZxGrids, type ZxGrid } from './zx-grid';
 import { ZxKeys, type ZxNow } from './zx-keys';
 import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
+import { ZxField, type ZxFieldParts } from './zx-field';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
 // image, narration and options"; 29 November: "make the image take up the entire background. No transparency or any
@@ -16,7 +17,9 @@ import { ZxSky } from './zx-sky';
 // keys), and the diamond in the cell at the bottom right, in the engine's colour, on every page. Every template (scene,
 // talk, trade, fight, page, book) is these parts filled from the engine's rows; the frame lays them out the same way
 // at every size and keeps nothing but which row is lit, which held row is armed, and which page of a long list is up.
-// Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved, two lines high.
+// Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved, two lines high. A template
+// that divides the screen (the fight: ZxField) gives its regions in place of the one box, the rows and the lines under
+// them drawn in its actions' region, each region fixed by the grid.
 export interface ZxLine { text: string; kind?: string }
 // Its own six, and a registered template's id (ZxTemplates).
 export type ZxKind = 'scene' | 'talk' | 'trade' | 'fight' | 'page' | 'book' | (string & {});
@@ -33,6 +36,8 @@ export interface ZxParts {
   body?: ReactNode;
   // Lines of names and bars (the fighters, the character's qualities), drawn under the words.
   gauges?: ZxGauge[];
+  // The screen divided (the fight): the foes and the log in regions of their own, the words and rows in the actions'.
+  field?: ZxFieldParts;
   // The row lit as the screen comes, if any; something under way; what stands under the rows (a name being written).
   lit?: number; busy?: string; under?: ReactNode;
   back?: () => void;
@@ -52,10 +57,13 @@ export class ZxScreen {
     latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn }), []);
     useEffect(() => ZxPainting.warm(), []);
-    const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, gauges = parts.gauges ?? [];
+    const considered = lit >= 0 ? shown.rows[lit]?.say : undefined;
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind);
-    // A fight's foes stand over its telling, what is faced read before what was done; a statbox under who it is.
-    const first = parts.kind === 'fight' && gauges.length > 0;
+    const text = <ZxScreen.Words parts={parts} />;
+    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light,
+      said: said ?? considered ?? '' }} />;
+    // The fighter the lit row is aimed at, as its row says it: lit among the foes.
+    const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
     const vars = { '--zx-font': `${8 * grid.k}px`, '--zx-cell': `${grid.cell}px`,
       width: `${grid.cols * grid.cell}px`, height: `${grid.rows * grid.cell}px` } as CSSProperties;
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
@@ -66,26 +74,36 @@ export class ZxScreen {
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
       </header>
-      <ZxScreen.Box grid={grid} pictured={!!parts.picture}>
-        <div className="zx-text" {...PageFrame.slot('narrative')}>
-          {parts.title && <h1 className="zx-title">{parts.title}</h1>}
-          {first && <ZxScreen.Gauges gauges={gauges} />}
-          {parts.lines.map((l, i) => <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>{l.text}</p>)}
-          {!first && gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} />}
-          {parts.body}
-          {parts.busy && <p className="zx-busy" role="status">{parts.busy}</p>}
-        </div>
-        <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do">
-          {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={lit === i}
-            armed={armed === row.id} onLight={() => light(i)} /></li>)}
-        </ol>
-        {parts.under}
-        <p className="zx-said" aria-live="polite">{said ?? considered ?? ''}</p>
-        <p className="zx-foot">{grid.phone ? '' : ZxScreen.foot(parts, shown.pages)}</p>
-      </ZxScreen.Box>
+      {parts.field
+        ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
+        : <ZxScreen.Box grid={grid} pictured={!!parts.picture}>{text}{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console">{useContext(ZxConsole.Line)}</p>
       <ZxScreen.Diamond parts={parts} say={say} />
     </div>;
+  }
+  // The words: the title, the lines, the gauges and what the template lays out, and what is under way.
+  private static Words({ parts }: { parts: ZxParts }) {
+    const gauges = parts.gauges ?? [];
+    return <div className="zx-text" {...parts.field ? {} : PageFrame.slot('narrative')}>
+      {parts.title && <h1 className="zx-title">{parts.title}</h1>}
+      {parts.lines.map((l, i) => <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>{l.text}</p>)}
+      {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} />}
+      {parts.body}
+      {parts.busy && <p className="zx-busy" role="status">{parts.busy}</p>}
+    </div>;
+  }
+  // The rows of the page shown, what stands under them, the line that says the lit row, and the keys.
+  private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
+    at: { lit: number; armed?: string; said: string; light: (n: number) => void } }) {
+    return <>
+      <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do">
+        {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
+          armed={at.armed === row.id} onLight={() => at.light(i)} /></li>)}
+      </ol>
+      {parts.under}
+      <p className="zx-said" aria-live="polite">{at.said}</p>
+      <p className="zx-foot">{grid.phone ? '' : ZxScreen.foot(parts, shown.pages)}</p>
+    </>;
   }
   // The box of words, on whole cells: its width and place by the grid, its height its words' in cells (measured as
   // they are laid out, before they are painted), no more than the grid allows; its words scroll inside it past that.
@@ -112,13 +130,8 @@ export class ZxScreen {
     return <div className="zx-gauges" data-region="gauges">{gauges.map(g => <p key={g.id}
       className={`zx-gauge${g.kind ? ` zx-g-${g.kind}` : ''}`} data-gauge={g.id}>
       <span className="zx-gauge-name">{g.name}</span>
-      {g.bar !== undefined && <span className="zx-gauge-bar" aria-hidden="true">{ZxScreen.bar(g.bar)}</span>}
+      {g.bar !== undefined && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar)}</span>}
       <span className="zx-gauge-value">{g.value}</span></p>)}</div>;
-  }
-  // A bar of eight cells, whole blocks and the rest dotted.
-  static bar(part: number): string {
-    const n = Math.max(0, Math.min(8, Math.round(part * 8)));
-    return `${'█'.repeat(n)}${'░'.repeat(8 - n)}`;
   }
   // The diamond: one character cell at the bottom right, its ink the first colour of what the folded lenses hold as
   // the engine says it; dim where nothing does (and before play, where there is no engine of play to say).
