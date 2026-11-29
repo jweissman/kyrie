@@ -37,7 +37,11 @@
           "__weight": 3,
           "__value": "human"
         },
-        "elf"
+        "elf",
+        {
+          "__weight": 2,
+          "__value": "lizardfolk"
+        }
       ],
       "mountain": [
         {

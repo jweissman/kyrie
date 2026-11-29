@@ -330,7 +330,11 @@ export class ReaderOpening {
   }
   private ahead(seed: string) { return this.app.engine.request({ kind: 'ahead', seed }).catch(() => undefined); }
   // A new life's seed, the engine's (FreshSeeds): a world whose first town is the reference game's.
-  private fresh(): Promise<string> { return this.app.engine.request<string>({ kind: 'seed' }); }
+  // A people asked in the address (?people=lizardfolk: a quick way in for testing a people) begins at its home.
+  private fresh(): Promise<string> {
+    const people = new URLSearchParams(globalThis.location?.search ?? '').get('people');
+    return this.app.engine.request<string>({ kind: 'seed', ...people ? { people } : {} });
+  }
   // How the new game begins, as chosen (see FirstChoice): a life built step by step in the country drawn for it, or
   // set out at once.
   beginAs(how: Beginning) {

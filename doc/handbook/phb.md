@@ -277,13 +277,14 @@ Jack of All Trades: +1 to searching.
 
 ### Lizardfolk
 
-*Adapted · not chosen by players* · `ancestry:lizardfolk`
+*Adapted · playable ancestry* · `ancestry:lizardfolk`
 
 - STR +1 · DEX 0 · CON +1 · INT 0 · WIS 0 · CHA 0
 - Build: Of human height and heavier, with a thick tail.
 - Ages: Grown at fourteen; old at sixty.
-- Lives among others in: marsh country
-- Callings: Warrior, Ranger, Thief, Commoner
+- Folk of: marsh country
+- Tongue: Vyrmál
+- Callings: Warrior, Mage, Ranger, Thief
 - Born with: Humanoid Traits, Small and Quick, Inquisitive Mind
 
 +1 against charms, +1 against fear.
@@ -297,6 +298,10 @@ Jack of All Trades: +1 to searching.
 > **Where they live.** A tribe is fifty to a hundred, on islands and causeways of the marsh. Lizardfolk live among the dykers and in the reed country, and are seldom seen a day from water.
 
 > **How they live.** Lizardfolk hold to one end above every other: the survival of the group as a healthy and complete unit. Tribes differ in how far they have come. Many make weapons and shields and build shelters; most live in swamps or caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary. Fishers and dykers trade with a tribe they know and keep clear of one they do not. A lizardfolk bargain is kept to the letter; so is a lizardfolk hunt.
+
+> **How they are seen.** Dykers and fishers trade with a tribe they know, and keep clear of one they do not. Townsfolk lock up their geese when a lizardfolk comes in, and are slow to sell it a bed.
+
+> **A life begun as one.** Strong and hardy, a lizardfolk is at home in the water. Its own tongue is Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter.
 
 *Adapted: Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there.*
 
@@ -497,6 +502,7 @@ Enduring: +2 hit points each level.
 - STR 0 · DEX +1 · CON +1 · INT 0 · WIS 0 · CHA +1
 - Build: Of human length from crown to tail-fin, and light in the water.
 - Ages: Grown at eighteen; old at a hundred and twenty.
+- Tongue: Vyrmál
 - Callings: Bard, Ranger, Thief, Mage, Commoner
 - Born with: Humanoid Traits, Graceful, Faerie Charm
 
@@ -523,6 +529,7 @@ Faerie Charm: what they cast lasts 1 turn longer.
 - STR 0 · DEX +1 · CON 0 · INT +1 · WIS +1 · CHA 0
 - Build: Of human height, lean and finned.
 - Ages: Grown at twelve; old at fifty.
+- Tongue: Vyrmál
 - Callings: Warrior, Ranger, Cleric, Commoner
 - Born with: Humanoid Traits, Stout Constitution, Keen Senses
 
@@ -549,6 +556,7 @@ Keen Senses: +4 to searching.
 - STR −2 · DEX +1 · CON −1 · INT 0 · WIS 0 · CHA 0
 - Build: About eight hands tall, light and wiry.
 - Ages: Grown at six; old at a hundred and twenty.
+- Tongue: Vyrmál
 - Callings: Warrior, Thief, Ranger, Commoner
 - Born with: Humanoid Traits, Tinker, Small
 

@@ -44,7 +44,8 @@ export class PlayTool {
   static parse(args: string[]) {
     const flags = new Map<string, string[]>(), rest: string[] = [];
     for (let i = 0; i < args.length; i++) {
-      const a = args[i]!, flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening)$/.exec(a);
+      const a = args[i]!;
+      const flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening|people)$/.exec(a);
       if (flag) { flags.set(flag[1]!, [...flags.get(flag[1]!) ?? [], args[++i] ?? '']); }
       else if (['--choices', '--profile', '--earned', '--strict-atlas', '--whole'].includes(a)) { flags.set(a.slice(2), ['yes']); }
       else { rest.push(a); }
@@ -54,7 +55,7 @@ export class PlayTool {
       context: flags.get('context')?.[0] } : undefined;
     return { campaign: world || part ? undefined : rest[0], steps: world ? rest : rest.slice(part ? 2 : 1), world, part,
       origin: flags.get('origin')?.[0], as: flags.get('as')?.[0], chain: flags.get('chain')?.[0],
-      opening: flags.get('opening')?.[0],
+      opening: flags.get('opening')?.[0], people: flags.get('people')?.[0],
       seed: flags.get('seed')?.[0] ?? 'journey', file: flags.get('steps')?.[0], probes: flags.get('probe') ?? [],
       choices: flags.has('choices'), keep: flags.get('keep')?.[0], profile: flags.has('profile'), earned: flags.has('earned'),
       strict: flags.has('strict-atlas'), whole: flags.has('whole'),

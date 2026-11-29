@@ -44,7 +44,8 @@
       ],
       "dwarf": [
         "warrior"
-      ]
+      ],
+      "lizardfolk": ["warrior", "ranger"]
     }
   },
   "howeFate": {
@@ -140,7 +141,8 @@
       ],
       "dwarf": [
         "warrior"
-      ]
+      ],
+      "lizardfolk": ["warrior", "thief", "ranger"]
     }
   }
 }

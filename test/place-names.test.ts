@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { TongueNames } from '../src/world/tongue-names';
 import { RegionKey } from '../src/world/region-key';
 import { PlaceNames } from '../src/world/place-names';
 import { RegionWriter, type Region } from '../src/world/region-writer';
@@ -105,12 +106,13 @@ describe('generated places are named in their folk\'s tongue', () => {
       ['Ísenburg', 'human', 'Westron'], ['Harmizela', 'dwarf', 'Khuzdul'], ['Hawkmill', 'half_orc', 'Common'],
       ['Broadhurst', 'human', 'Common']]);
     expect(Foundings.of(d4, 1).kind).toBe('ancient');
-    // Across the heartland, a name not in Common is elves' or dwarves', or as old as the makers' work it is built
-    // round.
+    // Across the heartland, a name not in Common is elves', dwarves' or a people's of a tongue of its own (the
+    // lizardfolk's Vyrmál: TongueNames), or as old as the makers' work it is built round.
     for (const region of Regions.heartland()) {
       const foreign = region.settlements.map((s, i) => ({ s, kind: Foundings.of(region, i).kind }))
         .filter(x => x.s.tongue);
-      expect(foreign.filter(x => !['elf', 'dwarf'].includes(x.s.folk!) && x.kind !== 'ancient')).toEqual([]);
+      expect(foreign.filter(x => !['elf', 'dwarf', ...Object.keys(TongueNames.peoples)].includes(x.s.folk!)
+        && x.kind !== 'ancient')).toEqual([]);
     }
     // A dwarf country is named as it was, its birdfolk hamlet too.
     const b2 = WorldAssembler.region('b2', [0, 0]);

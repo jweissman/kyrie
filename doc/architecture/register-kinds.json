@@ -4974,5 +4974,17 @@
   "was": "defect",
   "pri": "P2",
   "why": "OR-2622's remainder: sizes for creatures and the screening weighed, wanted surface, no contract broken"
+ },
+ "OR-2625": {
+  "kind": "direction",
+  "was": "defect",
+  "pri": "P2",
+  "why": "The owner's observation, a census and recommendations: names in Common for heartland sites and the chain for other tongues are wanted, no contract broken"
+ },
+ "OR-2626": {
+  "kind": "requirement",
+  "was": "defect",
+  "pri": "P2",
+  "why": "A commission for a people the corpus lacks; the page draws none, as for any unpainted person"
  }
 }

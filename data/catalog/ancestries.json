@@ -38,7 +38,7 @@
       "source": {
         "orsino": "ancestry:human",
         "fidelity": "faithful",
-        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry."
+        "notes": "Orsino racialModifier attributes, occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry, and the mage, for the marsh's seers (Kyrie's own, 29 November: a lizardfolk country's necromancer, in the unquiet tower, has a caster's calling)."
       },
       "demography": "The most numerous of the peoples, and the greater part of most countries. Most humans live in villages of thirty to a hundred households, a day's walk from a market town; a town of two thousand souls is a great place.",
       "regard": "Other peoples find them hasty and short-lived, always building and always moving the boundary stones. Their coin and their law are the ones most others deal in, so a human is seldom a stranger anywhere.",
@@ -385,9 +385,11 @@
       "society": "Lizardfolk hold to one end above every other: the survival of the group as a healthy and complete unit. Tribes differ in how far they have come. Many make weapons and shields and build shelters; most live in swamps or caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary. Fishers and dykers trade with a tribe they know and keep clear of one they do not. A lizardfolk bargain is kept to the letter; so is a lizardfolk hunt.",
       "build": "Of human height and heavier, with a thick tail.",
       "ages": "Grown at fourteen; old at sixty.",
+      "playable": true,
       "nameGroup": "hero",
       "classes": [
         "warrior",
+        "mage",
         "ranger",
         "thief",
         "commoner"
@@ -413,6 +415,8 @@
         "conversion": "srd35-westernesse-v1",
         "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD lizardfolk's +4 Strength and +4 Constitution, halved to this scale, without the SRD's −2 Intelligence: the owner, 28 November, 'primitive in some respects but in no way unintelligent'. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there."
       },
+      "regard": "Dykers and fishers trade with a tribe they know, and keep clear of one they do not. Townsfolk lock up their geese when a lizardfolk comes in, and are slow to sell it a bed.",
+      "life": "Strong and hardy, a lizardfolk is at home in the water. Its own tongue is Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter.",
       "demography": "A tribe is fifty to a hundred, on islands and causeways of the marsh. Lizardfolk live among the dykers and in the reed country, and are seldom seen a day from water."
     },
     "catfolk": {

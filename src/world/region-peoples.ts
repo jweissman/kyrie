@@ -3,6 +3,7 @@ import { GenerationSetting } from '../generation-setting';
 import folk from '../../data/generation/scenes/folk.json';
 import type { Region, Settlement } from './region-writer';
 import { RegionKey } from './region-key';
+import { TongueNames } from './tongue-names';
 
 interface Mix { _key: string; __weight?: number; majority: string; others: string[] }
 interface Tables {
@@ -80,7 +81,9 @@ export class RegionPeoples {
   }
   private static pick<T>(list: T[], rng: Expressions): T { return list[rng.number(`1d${list.length}`) - 1]!; }
   private static name(ancestry: string, used: Set<string>, rng: Expressions): string {
-    const list = this.tables.townsfolkName.groups[ancestry] ?? this.tables.townsfolkName.groups.human!;
+    // A people of a tongue of its own is named in it (TongueNames: the lizardfolk in Vyrmál).
+    const list = TongueNames.people(ancestry) ?? this.tables.townsfolkName.groups[ancestry]
+      ?? this.tables.townsfolkName.groups.human!;
     const free = list.filter(n => !used.has(n));
     const name = this.pick(free.length ? free : list, rng);
     used.add(name);

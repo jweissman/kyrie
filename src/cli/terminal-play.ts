@@ -3,6 +3,8 @@ import { CheckpointStore } from '../session/checkpoint-store';
 import { PlaySession, type SessionCheckpoint } from '../session/play-session';
 import type { CampaignSave } from '../campaign/campaign';
 import { Frontier } from '../world/frontier';
+import { FreshSeeds } from '../world/fresh-seeds';
+import { FirstChoice } from '../creation/first-choice';
 import { DrawnWorld } from '../world/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { Kept } from '../creation/first-choice';
@@ -33,7 +35,7 @@ export class TerminalPlay {
         return 0;
       }
       try {
-        begun = await creation.begin(host, undefined, kept?.seed);
+        begun = await creation.begin(host, TerminalPlay.people(all), kept?.seed);
       } catch (error) {
         if (error instanceof Error && error.message === TerminalCreation.left) { input.close(); return 0; }
         throw error;
@@ -45,6 +47,11 @@ export class TerminalPlay {
     await host.handle({ kind: 'set-out', ...begun.rolled ? { rolled: true } : {} });
     await Terminal.play(host.played!, { input, ...played });
     return 0;
+  }
+  // The seed of a new life of the people asked (--people lizardfolk), begun at its own home; none where none is asked.
+  static people(all: string[]): string | undefined {
+    const i = all.indexOf('--people'), people = i >= 0 ? all[i + 1] : undefined;
+    return people ? FreshSeeds.seed(FirstChoice.seed, people) : undefined;
   }
   // While the world is made, the page that waits says so (OpeningPages.waiting, OR-2104): on standard error, as the
   // start's phases are, so that a pipe's output is only the game's.

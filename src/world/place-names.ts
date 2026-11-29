@@ -3,6 +3,8 @@ import { Expressions } from '../expressions';
 import { GenerationSetting } from '../generation-setting';
 import { RegionLand, type Landmark } from './region-land';
 import { CommonNames } from './common-names';
+import { TongueNames } from './tongue-names';
+import { NameChain } from './name-chain';
 import { OldPlaces } from './old-places';
 import { Foundings } from './founding';
 import { WorldShape } from './world-shape';
@@ -29,7 +31,10 @@ interface Tables {
 // and are named in Aenean, the old tongue. The settlements of the human heartland are named in plain Common, for what
 // they lie by (see CommonNames), and need no meaning told.
 export class PlaceNames {
-  static readonly tongues: Record<string, string> = { human: 'westron', elf: 'quenya', dwarf: 'khuzdul' };
+  // The tongue each people names its places in: and the peoples of a tongue of their own (TongueNames: the lizardfolk
+  // and the kobolds in Vyrmál, the elder wyrm-speech, as the SRD has them speak Draconic).
+  static readonly tongues: Record<string, string> = { human: 'westron', elf: 'quenya', dwarf: 'khuzdul',
+    ...TongueNames.peoples };
   // The tongue a region and its land are named in: plain Common in the human heartland, else its folk's.
   static landTongue(region: Region): string {
     return CommonNames.heartland(region) ? 'common' : this.tongues[region.ancestry] ?? 'westron';
@@ -55,7 +60,8 @@ export class PlaceNames {
     const kinds = CommonNames.heartland(region) && region.atlas ? Foundings.kinds(named) : undefined;
     const said = this.settled(named, tongue, kinds);
     const settlements = region.settlements.map((s, i) => ({ ...s, ...said[i] === 'common'
-      ? this.common(named, i, { ...at, seed, founding: kinds?.[i] }) : this.distinct(s, said[i]!, at) }))
+      ? this.common(named, i, { ...at, seed, founding: kinds?.[i] }) : this.chained(s, said[i]!, { ...at, seed })
+        ?? this.distinct(s, said[i]!, at) }))
       .map((s, i) => i === 0 && region.seat ? this.city(s, region.seat, taken) : s);
     // A work keeps the name the folk wore it down to (see Histories); any other site is named here.
     taken.push(...region.sites.filter(s => s.work).map(s => s.name));
@@ -135,6 +141,22 @@ export class PlaceNames {
       .map(c => ({ ...c, name: at.english(c.feature, c.affix), ...this.named(c, tongue, !!at.kind) }))
       .find(c => this.free(c, at)) ?? own, at);
   }
+  // A settlement of a tongue whose place names are chained (TongueNames.placed: Vyrmál's, one in three) may take a
+  // name in the manner of the tongue's place names, drawn by the chain that learnt them, apart from every name given
+  // in the country: new, and no compound of what it means. Drawn on a stream of the settlement's own, so that a
+  // country with none of the tongue's is named as ever.
+  private static chained(s: Settlement, tongue: string, at: Distinction & { seed: string }):
+    Partial<Named> | undefined {
+    const once = TongueNames.placed(tongue), rng = new Expressions(`${at.seed}:${s.id}:chained`);
+    if (!once || rng.number(`1d${once}`) !== 1) { return undefined; }
+    const drawn = TongueNames.places(tongue).draw(12, NameChain.random(`${at.seed}:${s.id}:chain`),
+      new Set(at.taken.map(t => t.toLowerCase())), TongueNames.english());
+    const free = drawn.filter(n => at.taken.every(t => !RegionLand.confusable(n, t)));
+    if (!free.length) { return undefined; }
+    const name = free[rng.number(`1d${free.length}`) - 1]!;
+    at.taken.push(name);
+    return { name, tongue: tongues.getDictionary(tongue).name };
+  }
   // The name chosen, taken: no later place may be named like it or say what it says.
   private static take(chosen: Partial<Named>, at: Distinction): Partial<Named> {
     const prefix = this.prefix(at);
@@ -171,7 +193,7 @@ export class PlaceNames {
       return { name, feature: parts[0], affix: parts.at(-1) };
     }
     try {
-      return { name: this.say(dictionary, parts as string[]),
+      return { name: this.say(dictionary, parts.map(p => TongueNames.word(tongue, p!))),
         gloss: parts.join(' '), tongue: dictionary.name, feature: parts[0], affix: parts.at(-1) };
     } catch { return {}; }
   }

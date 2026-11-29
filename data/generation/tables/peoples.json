@@ -63,6 +63,14 @@
             "lizardfolk",
             "undine"
           ]
+        },
+        {
+          "_key": "causeways",
+          "majority": "lizardfolk",
+          "others": [
+            "human",
+            "undine"
+          ]
         }
       ],
       "mountain": [

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { NameChain } from '../../src/cli/name-chain';
+import { NameChain } from '../../src/world/name-chain';
 import { SuggestNames } from '../../src/cli/suggest-names';
 import { SuggestPaintings } from '../../src/cli/suggest-paintings';
 import { SuggestAdventures } from '../../src/cli/suggest-adventures';

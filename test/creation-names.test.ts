@@ -1,6 +1,7 @@
 /// <reference lib="dom" />
 /// <reference lib="dom.iterable" />
 import { describe, expect, it } from 'bun:test';
+import { TongueNames } from '../src/world/tongue-names';
 import { Creation } from '../web/engine/creation';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -39,8 +40,12 @@ describe('a protagonist\'s name', () => {
     async () => {
       const world = await WorldAssembler.assemble('thorn', NodeBundleSource.shared, {});
       const names = ProtagonistNames.drawn(world.report.region, 'thorn'), taken = Outfitters.everyone(world.report.region);
-      expect(Object.keys(names).sort()).toEqual(['birdfolk', 'catfolk', 'dwarf', 'elf', 'human']);
-      for (const [people, lists] of Object.entries(names)) {
+      expect(Object.keys(names).sort()).toEqual(['birdfolk', 'catfolk', 'dwarf', 'elf', 'human', 'lizardfolk']);
+      // A people of a tongue of its own is offered its names in it (TongueNames: the lizardfolk's Vyrmál).
+      const tongued = TongueNames.people('lizardfolk')!;
+      expect([...names.lizardfolk!.she, ...names.lizardfolk!.he, ...names.lizardfolk!.they]
+        .filter(n => !tongued.includes(n) || taken.has(n))).toEqual([]);
+      for (const [people, lists] of Object.entries(names).filter(([p]) => !TongueNames.of(p))) {
         const own = given[people]!;
         // Their people's names, its folk's first, then the deeper names of naming.json (PA-03: a dwarf in wren's dwarf
         // country had been offered one).

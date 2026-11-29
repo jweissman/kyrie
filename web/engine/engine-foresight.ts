@@ -23,7 +23,7 @@ export class EngineForesight {
   // on its answer: the page's own ahead came a message later, so that the engine said it was idle with nothing yet
   // drawn, and Set out now pressed then waited the whole drawing (ten seconds; OR-872).
   asked(request: Extract<Request, { kind: 'world' | 'ahead' | 'seed' }>): Promise<Setting | string> | null {
-    if (request.kind === 'seed') { return this.fresh(); }
+    if (request.kind === 'seed') { return this.fresh(request.people); }
     if (request.kind === 'ahead') { this.ahead(request.seed); return null; }
     return this.drawn(request.seed, request.terrain);
   }
@@ -40,11 +40,12 @@ export class EngineForesight {
     if (!drawing.foreseen) { this.starts.readying(this.made.starting(), 'read'); }
     return setting;
   }
-  // A new life's seed: one made ahead where the site has them (EngineAhead: its world taken up, not drawn), else drawn.
-  private async fresh(): Promise<string> {
-    const pool = await EngineAhead.seeds(), at = new Uint32Array(1);
+  // A new life's seed: one made ahead where the site has them (EngineAhead: its world taken up, not drawn), else drawn;
+  // a people asked for (`?people=lizardfolk`) is always drawn, its first country that people's own.
+  private async fresh(people?: string): Promise<string> {
+    const pool = people ? [] : await EngineAhead.seeds(), at = new Uint32Array(1);
     crypto.getRandomValues(at);
-    const seed = pool.length ? pool[at[0]! % pool.length]! : FreshSeeds.seed(FirstChoice.seed);
+    const seed = pool.length ? pool[at[0]! % pool.length]! : FreshSeeds.seed(FirstChoice.seed, people);
     this.ahead(seed);
     return seed;
   }

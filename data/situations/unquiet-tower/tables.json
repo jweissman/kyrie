@@ -30,7 +30,8 @@
       ],
       "dwarf": [
         "cleric"
-      ]
+      ],
+      "lizardfolk": ["mage"]
     }
   }
 }

@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import folk from '../../data/generation/scenes/folk.json';
 import naming from '../../data/generation/scenes/naming.json';
 import { AdventureNames } from './adventure-names';
-import { NameChain } from './name-chain';
+import { NameChain } from '../world/name-chain';
 
 type ByPeople = Record<string, Record<string, string[]> | string[]>;
 export interface NameAsk { kind: 'given' | 'family' | 'place'; people: string; sex?: string; like?: string }

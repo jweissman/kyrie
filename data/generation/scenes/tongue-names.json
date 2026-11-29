@@ -1,0 +1,57 @@
+{
+  "about": "The peoples named in a tongue of the languages project (the owner, 29 November, night: \"a mix of generative and then Markov from the corpus\"). A person of one is named as the tongue makes names, by meaning: a modifier and a head (black and claws, Svartrklær), compounded by the tongue's own rules, then by the name chain (NameChain) learning from those compounds and drawing new names in their manner, apart from every name already given. peoples: the tongue each people's own names are in; the same tongue names their places (PlaceNames.tongues). modifiers and heads: the concepts a person's name is made of, by the tongue's dictionary; one the tongue lacks is passed over. chained: how many names in each the chain draws beside the compounds, so that a people is not only its compounds. places: the tongues whose settlements, beside the names that say what they mean, take a name in the manner of the tongue's own place names one time in so many (the rest named by meaning, as every tongue's are). stands: a word the tongue's dictionary lacks, said by the nearest it has (a carr, a wooded fen, is said as a fen in Vyrmál), until the languages project gives it its own.",
+  "peoples": {
+    "lizardfolk": "vyrmal",
+    "kobold": "vyrmal",
+    "merfolk": "vyrmal",
+    "fishfolk": "vyrmal"
+  },
+  "tongues": {
+    "vyrmal": {
+      "modifiers": [
+        "black",
+        "fire",
+        "gold",
+        "cold",
+        "dark",
+        "deep",
+        "frost",
+        "ember",
+        "great",
+        "bold",
+        "fell",
+        "gray",
+        "green",
+        "high",
+        "blood",
+        "fen",
+        "dragons",
+        "ever-",
+        "copper",
+        "dusk"
+      ],
+      "heads": [
+        "claws",
+        "crest",
+        "eye",
+        "fangs",
+        "heart",
+        "hand",
+        "flint",
+        "battle",
+        "song",
+        "water",
+        "mire",
+        "fate",
+        "dream",
+        "frost",
+        "ember"
+      ],
+      "chained": 40,
+      "places": 3,
+      "stands": {
+        "carr": "fen"
+      }
+    }
+  }
+}

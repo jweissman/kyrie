@@ -17,7 +17,8 @@ export class NameChain {
   private readonly longest: number;
   // order: how many letters a letter is drawn by (two reads as names do; three keeps close to the names learnt).
   constructor(names: readonly string[], private readonly order = 2) {
-    const clean = [...new Set(names.filter(n => /^[A-Za-z'’-]{2,}$/.test(n)).map(n => n.toLowerCase()))];
+    // Letters of any script (Vyrmál's á, ö and þ), so that a tongue's own names are learnt as they are spelt.
+    const clean = [...new Set(names.filter(n => /^[\p{L}'’-]{2,}$/u.test(n)).map(n => n.toLowerCase()))];
     if (!clean.length) { throw new Error('A chain of names needs names to learn from'); }
     this.learnt = new Set(clean);
     // As long as most of them are: the longest tenth of a few dozen names had drawn names of a dozen letters.
@@ -53,7 +54,7 @@ export class NameChain {
       if (!words.has(key) && !/(.)\1\1/.test(key) && this.apart(key, against)) { pool.add(name); }
     }
     return [...pool].map(n => [n, this.score(n)] as [string, number])
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count);
+      .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, count);
   }
   // Apart from every name given: not one, not a beginning or a part of one, and (of four letters or more) none is its
   // beginning or a part of it.
@@ -70,7 +71,7 @@ export class NameChain {
       const total = counts ? [...counts.values()].reduce((a, b) => a + b, 0) : 0;
       sum += Math.log(((counts?.get(padded[i]!) ?? 0) + 0.1) / (total + 1));
     }
-    const runs = name.toLowerCase().match(/[^aeiouy]{3,}|[aeiouy]{3,}/g)?.length ?? 0;
+    const runs = name.toLowerCase().match(/[^aeiouyáéíóúýæöøå]{3,}|[aeiouyáéíóúýæöøå]{3,}/g)?.length ?? 0;
     return sum / (padded.length - this.order) - 0.25 * Math.max(0, name.length - 5) - runs;
   }
   private one(random: () => number): string {

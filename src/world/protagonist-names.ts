@@ -1,6 +1,7 @@
 import { Draw } from './land/draw';
 import { Outfitters } from './outfitters';
 import { Content } from '../content';
+import { TongueNames } from './tongue-names';
 import type { Region } from './region-writer';
 import folk from '../../data/generation/scenes/folk.json';
 import naming from '../../data/generation/scenes/naming.json';
@@ -21,8 +22,10 @@ export class ProtagonistNames {
     const given = folk.given as Record<string, Partial<Record<Pronouns, string[]>>>;
     const more = naming.more as Record<string, Partial<Record<Pronouns, string[]>>>;
     return Object.fromEntries((Content.playableRaces as string[]).map(people => {
-      const own = given[people] ?? given.human!, key = `${seed}:protagonist:name:${people}`;
-      const deeper = more[given[people] ? people : 'human'] ?? {};
+      // A people of a tongue of its own is offered its names in it, to any way of presenting (TongueNames).
+      const tongued = TongueNames.people(people), key = `${seed}:protagonist:name:${people}`;
+      const own = tongued ? { she: tongued, he: tongued, they: tongued } : given[people] ?? given.human!;
+      const deeper = tongued ? {} : more[given[people] ? people : 'human'] ?? {};
       const [she, he, anyone] = this.said.map(as => this.draw(`${key}:${as}`, [own[as] ?? [], deeper[as] ?? []],
         taken));
       const rest = this.draw(`${key}:rest`, [this.both(own), this.both(deeper)], taken);
