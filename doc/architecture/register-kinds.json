@@ -4770,6 +4770,30 @@
    "was": "defect",
    "pri": "P2",
    "why": "OR-2221's oracle: the runtime held to the language's reference over the fragment corpus, no contract yet claimed"
+  },
+  "OR-2710": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: a committed performance obligation (the start, AGENTS.md) met by a cache, not a broken contract"
+  },
+  "OR-2711": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: OR-2710's remainder for the page, a performance obligation unmet, no contract broken"
+  },
+  "OR-2712": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: a cheaper start for a life made in creation wanted; its world is drawn correctly"
+  },
+  "OR-2713": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: a performance obligation (the first frame of a new process), no contract broken"
   }
  },
  "blockedBy": {
