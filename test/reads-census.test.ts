@@ -15,8 +15,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // nothing to the warrior, who has no stealth: 29 groundings each way, 3,417 -> 3,446 and 2,899 -> 2,928. The mystic
 // (OR-2440): Empathy's reading of a feeling, a schema more, asked and giving nothing there: 3,448 and 2,930.
 // 29 November, a rule held to the clock woken when its reading comes to it (OR-2071, RuleTimers): rules solved
-// 5,575 -> 4,675, the same 600 holding; the groundings unchanged.
-const kept = { rules: 4675, held: 600, groundings: 3448, nothing: 2930 };
+// 5,575 -> 4,675, the same 600 holding; the groundings unchanged. The arcana (OR-2580): the black cards' prices and
+// the table's hand, rules 4,675 -> 4,796, held 601; groundings 3,448 -> 3,495 and 2,930 -> 2,977.
+const kept = { rules: 4796, held: 601, groundings: 3495, nothing: 2977 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
