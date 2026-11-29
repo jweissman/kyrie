@@ -1,4 +1,3 @@
-import { ModuleSource, ModuleWriter, type Predicate } from './kyr-values';
 import borders from '../../data/generation/scenes/borders.json';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
@@ -82,25 +81,28 @@ export class RegionBorders {
     if (!beyond?.rumour || !beyond.heard) { return []; }
     const q = JSON.stringify, id = `${b.room}_beyond`, seat = region.settlements[b.seat]!;
     // Once the country marks what is said of it old news (seen through), it is not passed on as news.
-    const fresh = this.remembers(beyond) ? ` and not stale(${id})` : '';
-    const lines = [`  Discovery ${id} ${q(beyond.heard)}.`, `  Initially Assert leadsTo(${id}, ${b.room}).`,
-      ...this.ways(id, beyond),
+    const fresh = this.remembers(beyond) ? 'fresh' : '';
+    const lines = [...this.kyr('heard', { id, heard: q(beyond.heard), room: b.room }), ...this.ways(id, beyond),
       ...beyond.notice ? this.notice(b, beyond, region) : []];
     // Not asked of in the reference game's town, which hears of nothing out in the country but its old woods (the
     // owner, 26 November: no "incredibly specific questions about the world" before anything grounds them).
     for (const s of ReferenceSettlement.others(region)) {
       const keeper = `${s.id}_innkeeper`, about = beyond.topic ?? b.way;
       const directions = s === seat ? '' : ` '${seat.name} is where ${b.way} goes out from,' {${keeper}} adds.`;
-      // Declared as a value (ModuleSource: AX-04, by bytes a drawn country's largest construct), its Kyr beside.
-      const title = `Ask {${keeper}} about ${about}`, when = `not knows(actor, ${id})${fresh}`;
       const says = beyond.rumour.replaceAll('{keeper}', `{${keeper}}`) + directions;
-      lines.push(...ModuleSource.topic({ id: `${id}_told_${s.id}`, keeper, title, when, says, knows: [id] }, [
-        `  Topic ${id}_told_${s.id} with ${keeper} ${q(title)} when ${when} {`, `    Says ${q(says)}.`,
-        `    On discuss { Assert knows(actor, ${id}). }`, '  }'], { generator: 'region-borders', construct: 'Topic' }),
-      ...this.back(b, beyond, { sid: s.id,
+      lines.push(...this.kyr('told', { id, sid: s.id, title: q(`Ask {${keeper}} about ${about}`), says: q(says), fresh }),
+        ...this.back(b, beyond, { sid: s.id,
           place: SettlementWriter.standing(region, s, 'innkeeper'), posted: this.posted(region, beyond!).includes(s) }));
     }
     return lines;
+  }
+  // A group of the borders' template, declared (its declarations made as values where they can be).
+  private static kyr(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.declaredWhere(this.template, group, values, 'borders');
+  }
+  // A group of the borders' template, filled as text: a part of a declaration another group begins or ends.
+  private static part(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.fill(KyrTemplates.met(this.template, group, values), values);
   }
   // What the folk of every town have heard of the authored countries further off, beyond the countries next to
   // theirs, asked about what lies beyond each: whoever keeps travellers tells it, and each is known from then as
@@ -111,15 +113,16 @@ export class RegionBorders {
       const heard = region.further!.filter(f => f.side === side), via = heard[0]!.via, id = `edge_${side}_further`;
       for (const f of heard) {
         const where = f.then === side ? `further ${f.then}` : `${f.then} of it`;
-        lines.push(`  Discovery ${id}_${f.id} ${q(`${this.cap(f.name)} lies beyond ${via}, ${where}: ${RegionGeography.terrain(f.terrain)} country, where ${f.far}. The road ${side} goes to ${via}.`)}.`,
-          `  Initially Assert leadsTo(${id}_${f.id}, ${this.room({ side } as Border)}).`);
+        lines.push(...this.kyr('far', { id: `${id}_${f.id}`, room: this.room({ side } as Border),
+          text: q(`${this.cap(f.name)} lies beyond ${via}, ${where}: ${RegionGeography.terrain(f.terrain)} country, where ${f.far}. The road ${side} goes to ${via}.`) }));
       }
       const told = heard.map(f => `${f.then === side ? `On ${f.then} beyond it` : `${this.cap(f.then)} of it`} there is ${f.name}, ${RegionGeography.terrain(f.terrain)} country, they say, where ${f.far}.`);
       for (const s of ReferenceSettlement.others(region)) {
         const keeper = `${s.id}_innkeeper`;
-        lines.push(`  Topic ${id}_told_${s.id} with ${keeper} ${q(`Ask {${keeper}} about what lies beyond ${via}`)} when not knows(actor, ${id}_${heard[0]!.id}) {`,
-          `    Says ${q(`'Beyond ${via}?' says {${keeper}}. '${told.join(' ')} Folk in ${via} would know more of it than I do.'`)}.`,
-          `    On discuss { ${heard.map(f => `Assert knows(actor, ${id}_${f.id}).`).join(' ')} }`, '  }');
+        lines.push(...this.part('farTold', { id, sid: s.id, first: `${id}_${heard[0]!.id}`,
+          title: q(`Ask {${keeper}} about what lies beyond ${via}`),
+          says: q(`'Beyond ${via}?' says {${keeper}}. '${told.join(' ')} Folk in ${via} would know more of it than I do.'`) }),
+        ...heard.flatMap(f => this.part('farKnown', { id: `${id}_${f.id}` })), ...this.part('farEnd', {}));
       }
     }
     return lines;
@@ -153,35 +156,28 @@ export class RegionBorders {
     const q = JSON.stringify, id = `${b.room}_beyond`, notice = `${b.room}_notice`, after = beyond.after;
     const at = this.posted(region, beyond).map(s => [s.id, SettlementWriter.standing(region, s, 'innkeeper')] as const);
     if (!at.length) { return []; }
-    return [`  Discovery ${notice} ${q(beyond.notice!.text)} {`, ...at.map(([sid, place]) =>
-      `    Source ${notice}_${sid} ${q(beyond.notice!.name)} at ${place} readable by party.`),
-    '  }', `  Initially Assert leadsTo(${notice}, ${b.room}).`,
+    return [...this.part('notice', { notice, text: q(beyond.notice!.text) }), ...at.flatMap(([sid, place]) =>
+      this.part('source', { notice, sid, place, name: q(beyond.notice!.name) })),
+    ...this.part('noticed', { notice, room: b.room }),
     // The notice is nailed up where travellers are kept, to be read, and not talked of in the room's own words: five
     // of them, every evening, had been the description of an inn (the owner, 7 November: "an enormous paragraph
     // enumerating quest notices or leads instead of a restrained, evocative description of an actual room").
-    ...this.remembers(beyond) ? this.afters(id, after!).flatMap(a => at.map(([sid, place]) =>
-      `  Observe ${notice}_${sid}_after${a.key} at ${place} when stale(${id})${a.when}`
-      + ` and intact(${notice}_${sid}) ${q(a.talk)}.`)) : []];
+    ...this.remembers(beyond) ? this.afters(id, after!).flatMap(a => at.flatMap(([sid, place]) =>
+      this.kyr('after', { notice, sid, key: a.key, place, id, when: a.when, talk: q(a.talk) }))) : []];
   }
   // What came down of a country seen through: by which way it went there, where the country says which (each way's
   // word marked stale by it, the first that is), and else its one word (The Quiet in the Sky's friction 4, QIS-02).
-  // must: what else holds of it besides its being stale, as made (the when's own conditions).
-  private static afters(id: string, after: After)
-    : { key: string; when: string; must: Predicate[]; talk: string; told: string }[] {
+  private static afters(id: string, after: After): { key: string; when: string; talk: string; told: string }[] {
     const ways = Object.keys(after.by ?? {});
-    return [{ key: '', when: this.none(id, ways), must: this.unworn(id, ways), talk: after.talk, told: after.told },
+    return [{ key: '', when: this.none(id, ways), talk: after.talk, told: after.told },
       ...ways.map((k, i) => ({ key: `_${k}`, when: ` and stale(${id}_${k})${this.none(id, ways.slice(0, i))}`,
-        must: [this.stale(`${id}_${k}`), ...this.unworn(id, ways.slice(0, i))],
         talk: after.by![k]!.talk ?? after.talk, told: after.by![k]!.told ?? after.told }))];
   }
   private static none(id: string, ways: string[]): string { return ways.map(k => ` and not stale(${id}_${k})`).join(''); }
-  private static unworn(id: string, ways: string[]): Predicate[] {
-    return ways.map(k => ({ kind: 'not', value: this.stale(`${id}_${k}`) }));
-  }
-  private static stale(id: string): Predicate { return ModuleWriter.call('stale', id); }
   // Each way's word, a fact of its own for the country to mark.
   private static ways(id: string, beyond: NonNullable<Region['beyond']>[Border['side']]): string[] {
-    return Object.keys(beyond?.after?.by ?? {}).map(k => `  Entity ${id}_${k}: fact ${JSON.stringify(`${id}, ${k}`)}.`);
+    return Object.keys(beyond?.after?.by ?? {}).flatMap(k => this.kyr('way', { id, way: k,
+      fact: JSON.stringify(`${id}, ${k}`) }));
   }
   // What is said of a country, and of each way it may go there, for the country to mark (exported to it).
   static words(id: string, after: After | undefined): string[] {
@@ -193,19 +189,9 @@ export class RegionBorders {
     { sid, place, posted }: { sid: string; place: string; posted: boolean }) {
     if (!this.remembers(beyond)) { return []; }
     const q = JSON.stringify, id = `${b.room}_beyond`, keeper = `${sid}_innkeeper`;
-    const notice = beyond.notice && posted ? `${b.room}_notice_${sid}` : undefined;
-    const title = `Tell {${keeper}} you have been to ${beyond!.name}`;
-    const then = notice ? [ModuleSource.change('retract', 'intact', notice),
-      ModuleSource.change('retract', 'at', notice, place)] : [];
-    // Declared as a value (ModuleSource: AX-04, by bytes the largest of what the grammar still read on a fresh
-    // world), its Kyr beside.
-    return this.afters(id, beyond!.after!).flatMap(a => {
-      const says = a.told.replaceAll('{keeper}', `{${keeper}}`), topic = `${id}_back_${sid}${a.key}`;
-      return ModuleSource.topic({ id: topic, keeper, title, when: ModuleSource.all(this.stale(id), ...a.must), says,
-        knows: [], once: true, then }, [`  Topic ${topic} with ${keeper} ${q(title)} when stale(${id})${a.when} once {`,
-        `    Says ${q(says)}.`,
-        ...notice ? [`    On discuss { Retract intact(${notice}). Retract at(${notice}, ${place}). }`] : [], '  }'],
-      { generator: 'region-borders', construct: 'Topic' });
-    });
+    const notice = beyond.notice && posted ? `${b.room}_notice_${sid}` : '';
+    const title = q(`Tell {${keeper}} you have been to ${beyond!.name}`);
+    return this.afters(id, beyond!.after!).flatMap(a => this.kyr('back', { topic: `${id}_back_${sid}${a.key}`, sid,
+      title, id, when: a.when, says: q(a.told.replaceAll('{keeper}', `{${keeper}}`)), notice, place }));
   }
 }

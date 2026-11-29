@@ -8,3 +8,62 @@
   Place {id} {!called} is room within {id}_land at 0, 0.
   Passage {id}_road {!road} is road between {from}_green and {id} taking {!time}.
   Observe {id}_scene at {id} when true {!seen}.
+// What the folk say of an authored country beyond (src/world/region-borders.ts: rumour), and of a province at its way
+// in (RegionGates): `heard` what is known of it {id}, once told, putting the road's end {room} on the company's map;
+// `way` each way it may go there {id}_{way}, a fact for the country to mark ({!fact} its words). `told` whoever keeps
+// travellers in a town {sid} telling it, asked in {!title}, saying {!says}; not passed on as news once the country
+// marks it old ({fresh}: what the country says when it is seen through).
+--- heard
+  Discovery {id} {!heard}.
+  Initially Assert leadsTo({id}, {room}).
+--- way
+  Entity {id}_{way}: fact {!fact}.
+--- told unless fresh
+  Topic {id}_told_{sid} with {sid}_innkeeper {!title} when not knows(actor, {id}) {
+    Says {!says}.
+    On discuss { Assert knows(actor, {id}). }
+  }
+--- told if fresh
+  Topic {id}_told_{sid} with {sid}_innkeeper {!title} when not knows(actor, {id}) and not stale({id}) {
+    Says {!says}.
+    On discuss { Assert knows(actor, {id}). }
+  }
+// `back` the company back from a country seen through, told what the road brought down of it ({!says}), by which way
+// it went ({key}, {!when}: not the other ways' words) before it says its own part; where its notice {notice} hangs at
+// {place}, the notice comes down.
+--- back
+  Topic {topic} with {sid}_innkeeper {!title} when stale({id}){!when} once {
+    Says {!says}.
+--- back if notice
+    On discuss { Retract intact({notice}). Retract at({notice}, {place}). }
+--- back
+  }
+// `notice` its notice {notice}, nailed up where travellers are kept in each town that posts it (`source`, {sid} at
+// {place}), read by the company and not talked of in the room's own words; `noticed` its end, and the road's end
+// {room} on the map. `after` the notice still hanging once the country is seen through ({!when}, by which way:
+// {key}), talked of as old news until it comes down.
+--- notice
+  Discovery {notice} {!text} {
+--- source
+    Source {notice}_{sid} {!name} at {place} readable by party.
+--- noticed
+  }
+  Initially Assert leadsTo({notice}, {room}).
+--- after
+  Observe {notice}_{sid}_after{key} at {place} when stale({id}){!when} and intact({notice}_{sid}) {!talk}.
+// What the folk of every town have heard of the authored countries further off (src/world/region-borders.ts:
+// further): `far` each {id}, known once told, with the road out toward it {room} on the map; `farTold` whoever keeps
+// travellers in a town {sid}, asked about what lies beyond {!title}, telling them all ({!says}), each of them then
+// known (`farKnown`, until `farEnd`).
+--- far
+  Discovery {id} {!text}.
+  Initially Assert leadsTo({id}, {room}).
+--- farTold
+  Topic {id}_told_{sid} with {sid}_innkeeper {!title} when not knows(actor, {first}) {
+    Says {!says}.
+    On discuss {
+--- farKnown
+      Assert knows(actor, {id}).
+--- farEnd
+    }
+  }
