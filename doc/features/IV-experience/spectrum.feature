@@ -214,6 +214,51 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's scene holds the act just done to be done again
     Test: is the fight's and the book's too, by the one derivation
 
+  Scenario: holds a likeness's face in the middle of the cells the box leaves, at a desk and on a phone
+    Spec: test/features/interface/spectrum-portrait.pin.test.ts
+    In: Interface › The Spectrum's likenesses
+    Test: holds a likeness's face in the middle of the cells the box leaves, at a desk and on a phone
+
+  Scenario: holds the face as near as the painting reaches where it sits at an edge, every clear cell still covered
+    Spec: test/features/interface/spectrum-portrait.pin.test.ts
+    In: Interface › The Spectrum's likenesses
+    Test: holds the face as near as the painting reaches where it sits at an edge, every clear cell still covered
+
+  Scenario: reads where the face sits from the engine: a player character's sheet by pcs.json, an old master's at its middle
+    Spec: test/features/interface/spectrum-portrait.pin.test.ts
+    In: Interface › The Spectrum's likenesses
+    Test: reads where the face sits from the engine: a player character's sheet by pcs.json, an old master's at its middle
+
+  Scenario: lays a screen's painting over the whole screen about its middle where it is no likeness, as it was
+    Spec: test/features/interface/spectrum-portrait.pin.test.ts
+    In: Interface › The Spectrum's likenesses
+    Test: lays a screen's painting over the whole screen about its middle where it is no likeness, as it was
+
+  Scenario: is a row of Options in the Spectrum's dress alone, its first value the default
+    Spec: test/features/interface/spectrum-colour.pin.test.ts
+    In: Interface › The Spectrum's colour
+    Test: is a row of Options in the Spectrum's dress alone, its first value the default
+
+  Scenario: draws a painting by the moment alone: the same moment the same table, every time
+    Spec: test/features/interface/spectrum-colour.pin.test.ts
+    In: Interface › The Spectrum's colour
+    Test: draws a painting by the moment alone: the same moment the same table, every time
+
+  Scenario: never makes a colour lighter by the light, and keeps every cell's BRIGHT
+    Spec: test/features/interface/spectrum-colour.pin.test.ts
+    In: Interface › The Spectrum's colour
+    Test: never makes a colour lighter by the light, and keeps every cell's BRIGHT
+
+  Scenario: gives each land its few colours, fewer the deeper below
+    Spec: test/features/interface/spectrum-colour.pin.test.ts
+    In: Interface › The Spectrum's colour
+    Test: gives each land its few colours, fewer the deeper below
+
+  Scenario: gives the words no hue under any mode: the stylesheet reads none of them
+    Spec: test/features/interface/spectrum-colour.pin.test.ts
+    In: Interface › The Spectrum's colour
+    Test: gives the words no hue under any mode: the stylesheet reads none of them
+
   @OR-2222 @P3 @direction
   Scenario: The Spectrum
     Wanted: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five

@@ -4,6 +4,7 @@ import { Shell } from '../shell';
 import type { ZxLine, ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
+import { ZxPainting } from './zx-painting';
 
 // A new game's opening in the Spectrum's page template (OR-2222): the way in's painting, filtered; the chapter at the
 // head; one paragraph at a time, the engine's one way on as its one row (Told.on); whoever is met on the road, their
@@ -24,7 +25,7 @@ export class ZxOpening {
     if (page.kind === 'meeting') {
       const met = told.meeting!, face = met.portrait;
       return { ...base, id: 'opening:meeting', title: ZxPages.plain(met.name), lines: [{ text: ZxPages.plain(met.text) }],
-        ...face ? { picture: { src: face.src, focus: face.focus } } : picture,
+        ...face ? { picture: ZxPainting.sitter(face.src, face) } : picture,
         rows: rows.map(c => ({ id: c.command!, label: ZxPages.plain(c.label), go: () => PrologueStage.answer(app, c) })) };
     }
     const exchange = s.pending ? undefined : s.frame?.leaf.exchange, lines = exchange?.lines ?? [];

@@ -56,6 +56,18 @@ export class ZxGrids {
     const width = Math.min(cols - 2, 32);
     return { left: Math.floor((cols - width) / 2), width, most, top: Math.max(2, Math.floor((grid.rows - 1 - h) / 2)) };
   }
+  // The cells a pictured screen's boxes leave to its painting, where a likeness's face is held (ZxPainting.held): on a
+  // desk the columns left of the box of words, under the status line and over the console's; on a phone the rows over
+  // the most the box at the foot may take (its words' height changes from screen to screen, and the painting is
+  // filtered once for a screen); in the fight, the cells over the log between the status line and the regions (none
+  // wide enough to hold a face, so the whole screen's middle).
+  static clear(grid: ZxGrid, field = false): ZxRect {
+    const { cols, rows } = grid;
+    if (field) { return { left: 0, top: 0, width: cols, height: rows }; }
+    const box = ZxGrids.place(grid, true, rows);
+    return grid.phone ? { left: 0, top: 1, width: cols, height: Math.max(1, box.top - 1) }
+      : { left: 0, top: 1, width: Math.max(1, box.left), height: rows - 2 };
+  }
   // The fight broken apart (the owner, 29 November: "enemies at top left, actions at top right, history at wide log
   // along the bottom"): three regions on whole cells, each fixed by the grid and never by its words, so that nothing
   // moves when a row is lit or a line told. On a desk the foes and the actions side by side under the status line, a

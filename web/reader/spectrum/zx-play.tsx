@@ -15,6 +15,7 @@ import { Presses } from '../../../src/presentation/press';
 import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
+import { ZxPainting } from './zx-painting';
 
 // Play in the Spectrum's templates (OR-2222): the scene (the place's painting, what came of the last act and the place
 // in a few sentences, the engine's four and Something else…: the place's question, PlaceQuestion), talk (the one
@@ -102,7 +103,7 @@ export class ZxPlay {
       kind: l.kind }));
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), title: ZxPages.plain(subject.name),
-      ...face ? { picture: { src: face.large, focus: face.focus } } : ZxPlay.picture(frame),
+      ...face ? { picture: ZxPainting.sitter(face.large, face) } : ZxPlay.picture(frame),
       lines, rows: t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths })), paged: true, lit: 0, back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }

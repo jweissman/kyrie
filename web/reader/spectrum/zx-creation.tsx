@@ -4,6 +4,7 @@ import { ZxScreen, type ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
 import { ZxCards } from './zx-cards';
+import { ZxPainting } from './zx-painting';
 
 // Making a life in the Spectrum's page template (OR-2222): the engine's step (CreationFlow, as EngineCreation holds
 // it), its question, its cards as rows the engine's page at a time (CreationPages, OR-2411: three and More… where
@@ -61,7 +62,7 @@ export class ZxCreation {
   // the engine's (CreationPortrait.face), through the Spectrum's filter, held at the face.
   static face(app: ReaderApp): Pick<ZxParts, 'picture'> {
     const face = app.state.creation?.portrait.face;
-    return face ? { picture: { src: face.medium, focus: Math.round((face.at?.[1] ?? 0.3) * 100) } } : {};
+    return face ? { picture: ZxPainting.faced(face) } : {};
   }
   // Setting out: the life in a few sentences, the row that sets out, and each step's choice a row back to it.
   static go(app: ReaderApp): ZxParts {

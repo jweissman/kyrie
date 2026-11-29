@@ -14,8 +14,14 @@ export class ReaderOptions {
     try {
       const kept = JSON.parse(localStorage.getItem(this.key) ?? '{}') as Partial<Options>;
       return { size: kept.size ?? this.usual.size, rolls: kept.rolls ?? this.usual.rolls,
-        render: render ?? kept.render ?? this.usual.render, sound: kept.sound === 'off' ? 'off' : 'on' };
-    } catch { return { ...this.usual, ...render ? { render } : {} }; }
+        render: render ?? kept.render ?? this.usual.render, sound: kept.sound === 'off' ? 'off' : 'on',
+        ...ReaderOptions.coloured(query, kept.colour) };
+    } catch { return { ...this.usual, ...render ? { render } : {}, ...ReaderOptions.coloured(query) }; }
+  }
+  // The Spectrum's colour kept, or asked by the address for the visit (?colour=light|land|border|plain: a sheet's).
+  static coloured(query?: URLSearchParams, kept?: string): Pick<Options, 'colour'> {
+    const asked = query?.get('colour') ?? kept;
+    return asked === 'light' || asked === 'land' || asked === 'border' || asked === 'plain' ? { colour: asked } : {};
   }
   // The client the address asks for the visit: by the setting's own values (?render=painted|spectrum) or by the
   // clients' names (?client=mono|spec), the render first where both are asked.

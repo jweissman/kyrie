@@ -7,6 +7,7 @@ import type { ZxFieldParts, ZxFoe } from './zx-field';
 import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
+import { ZxPainting } from './zx-painting';
 
 // The fight and the book in the Spectrum's templates (OR-2222). The fight, broken apart into three regions on whole
 // cells (the owner, 29 November: "enemies at top left, actions at top right, history at wide log along the bottom";
@@ -64,9 +65,8 @@ export class ZxSides {
         { id: 'zx-scene', label: 'Back to the scene', go: () => app.setState({ view: 'here', cursor: 0 }) }]];
     return <ZxScreen.View parts={{ kind: 'book', id: `book:${s.view}:${s.member}:${path.join('/')}:${frame.screen.elapsed}`,
       head: ['YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
-      ...m?.portrait ? { picture: { src: m.portrait.large, focus: m.portrait.focus } }
-        : m?.face ? { picture: { src: m.face.medium, focus: Math.round((m.face.at?.[1] ?? 0.3) * 100) } }
-          : ZxPlay.picture(frame),
+      ...m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) }
+        : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
       diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(m?.name ?? ''), lines: m ? [...ZxSides.who(m), ...ZxSides.bonds(frame.screen)] : [],
       gauges: m ? ZxSides.stats(m) : [], rows, lit: 0,
       back: path.length ? () => go(path.slice(0, -1)) : app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;

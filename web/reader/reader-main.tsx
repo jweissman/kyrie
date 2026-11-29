@@ -56,6 +56,9 @@ class ReaderMain {
       // A capture's weather and light held over the Spectrum's painting, its time run faster (the contact sheets).
       spectrumSky: (held: Parameters<typeof Spectrum.hold>[0], lapse?: number) => { Spectrum.hold(held, lapse);
         app()?.forceUpdate(); },
+      // A capture's colour for the Spectrum (ZxColour's modes, Options' Colour), for this visit alone.
+      spectrumColour: (colour: 'plain' | 'light' | 'land' | 'border') => {
+        const a = app(); if (a) { a.setState({ options: { ...a.state.options, colour } }); } },
       // A composition drawn over the same state, for captures (see Look).
       relook: (name: string) => { Look.set(name); app()?.forceUpdate(); } };
   }

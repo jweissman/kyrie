@@ -72,6 +72,8 @@ export interface Settings {
   size: 'smaller' | 'usual' | 'larger'; rolls: 'shown' | 'hidden'; render?: 'painted' | 'spectrum';
   // The Spectrum's sound (OR-2553): its chip's music, off until it is asked for, and only in its dress.
   sound?: 'off' | 'on';
+  // The Spectrum's colour (OR-3051): how its paintings' cells answer the moment, in its dress alone (ZxColour).
+  colour?: 'plain' | 'light' | 'land' | 'border';
 }
 type Value = { id: string; label: string; note: string };
 // only: shown under that rendering alone.
@@ -162,6 +164,14 @@ export class OpeningPages {
     // Its sound, in its dress alone (the owner, 29 November: "a tiny tracker and synthbox"), off the first time.
     { key: 'sound', label: 'Sound', values: [{ id: 'off', label: 'Off', note: '' },
       { id: 'on', label: 'On', note: 'the AY chip\'s music, in the Spectrum\'s dress' }],
+    only: 'spectrum' },
+    // Its colour (the owner, 29 November: "I wonder if we could experiment with some color effects"; OR-3051): the
+    // experiments, each looked at on a sheet (scripts/spectrum-colour-sheets.ts), the first the one that read best.
+    { key: 'colour', label: 'Colour', values: [
+      { id: 'light', label: 'By the light', note: 'the paintings warm at dusk and cool by night' },
+      { id: 'land', label: 'By the land', note: 'each land and depth its own few colours' },
+      { id: 'border', label: 'The border', note: 'the border answers the hour, the weather and the hurt' },
+      { id: 'plain', label: 'Plain', note: 'the paintings in their own colours' }],
     only: 'spectrum' }];
   // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame
   // applies to every page (OR-2222); else none, and each page's own hints stand.
