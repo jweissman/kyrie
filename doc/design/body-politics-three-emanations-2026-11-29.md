@@ -253,6 +253,130 @@ The end is not “cult defeated.” It is a changed city:
 - **Emptied:** the rites end, the actors leave their parts, the network's practical services are taken over by ordinary
   offices; the city loses colour and gains less secret power.
 
+## A week in which the city moves
+
+The four-turn play can stand alone. A fuller version runs seven days. Each body has a different pace and a different way
+of becoming dangerous.
+
+### The Low Lamp moves by household
+
+A household is changed when a name is spoken there, a relic is kept, and one member refuses the tower's burial service.
+That is enough for the Lamp to reproduce without a preacher or a central meeting.
+
+| Day | If no one intervenes |
+| --- | --- |
+| 1 | The first refused mourner carries one wick from the Field to a wash-house. |
+| 2 | Three neighbours sit with her. One repeats the rite for an unnamed sailor. |
+| 3 | The wash-house keeps a list on the inside of a cupboard. The Wickkeepers begin feeding two families. |
+| 4 | The Echoers borrow the Dead Child's funeral mask. A voice is heard through it, but the witness disagrees on which
+  name it said. |
+| 5 | The Snuffers chalk the low lamp beneath a royal notice and accuse the Keepers of stealing a body. |
+| 6 | Two streets keep separate lamps. One is tender, one punitive. Each believes the other has gone too far. |
+| 7 | A knight from outside the capital carries the rite north, unless a Bench service has taken its place. |
+
+The cult's true dark turn is not the mask speaking. It is the moment **a useful rite stops being voluntary**. A neighbour
+who wants to grieve in silence is treated as disloyal. A dead person's thing is taken from a reluctant kinship group.
+A mercy develops its own enforcement.
+
+The Inquisition can lance this by returning the omitted names, feeding the households, or separating the rite from the
+Echoers' possession claims. It cannot lance grief itself without making new grief.
+
+### The Pale Company moves by role debt
+
+An actor owes a role a line, a gesture, a secret and a public consequence. Once all four are repeated, other people begin
+to address the role instead of the player.
+
+| Day | Role debt in the city |
+| --- | --- |
+| 1 | The troupe's prompt-book is copied into the royal household's genealogy margins. |
+| 2 | The Patient Heir is petitioned by a widow the actor does not know. |
+| 3 | A Tower clerk pays the Bell Prince's fictional debt to test whether he remembers it. |
+| 4 | The Salt Princess is given a warehouse seal and a real decision: which famine lot receives a licence. |
+| 5 | The Lancet Queen must choose one Low Lamp witness for release. Her stage choice becomes the Bench's shorthand. |
+| 6 | The Dead Child is addressed by a courtier who speaks a name absent from the published genealogy. |
+| 7 | The Royal Night is announced. The city expects seven actors and one ruler to occupy the same parts. |
+
+The actors do not agree which part is ruining whom. The Patient Heir wants to keep hearing petitions. The Bell Prince
+wants to escape the debt. The Salt Princess has discovered that her invented law can keep someone alive. The Lancet Queen
+wants the Inquisition to admit that an actor is now doing the work it claims as its own.
+
+The quickest cure is not stripping a costume off. It is giving the actors' real names new public offices, witnesses and
+obligations. A role without a function can be broken. A role that has begun to keep the city fed cannot.
+
+### The Sevenfold moves by debt, then becomes plural
+
+The network has one capital method and seven local meanings. It begins to drift when chapters answer a common token with
+different services.
+
+| Day | Chapter movement |
+| --- | --- |
+| 1 | The Harp courier sends a pawned prop-mark to Eastwater. |
+| 2 | Eastwater answers with a grain price and names one ship by day, not by port. |
+| 3 | A Miller's counting-house reads the same mark as a request for twelve child-debt chits. |
+| 4 | A theatre in Aline treats the mark as a permission to stage a proscribed genealogy. |
+| 5 | A desert chapter sends a licensed lie: a false caravan destroyed so that a true witness may cross. |
+| 6 | Two chapters demand payment for the same favour. The capital denies that either debt exists. |
+| 7 | The chapters assemble no council. They simply stop forwarding each other's messages and begin forwarding their
+  enemies instead. |
+
+The Sevenfold does not need to become seven rival conspiracies. Its dynamism is more interesting than that: each chapter
+still performs the method, while interpreting the capital's right to own it differently.
+
+**Three foreign chapter enthusiasms:**
+
+- **The Eastwater chapter** wants the network to become a commercial mutual: no heroic cause, only favours that balance.
+- **The Aline chapter** wants the network to preserve forbidden memory and thinks the capital's secrecy is cowardice.
+- **The southern lodge** wants initiation, revelation and a doctrine the Sevenfold has never possessed; it mistakes the
+  method for a mystery.
+
+The capital can cut a courier and lose a route. It cannot cut the chapters' different reasons for being chapters.
+
+## The final public arrangement: Royal Night
+
+On the seventh night the Pale Company is to perform in the Concourse. The Low Lamp has been promised one name in the
+royal genealogy. The Inquisition intends to arrest one courier. The Sevenfold intends to use the arrest to test which
+chapters forward the warning.
+
+The Royal Night has four possible authors:
+
+- **The Court writes it:** the royal household claims the genealogy and names the actors as instruments, not people.
+- **The Troupe writes it:** the players preserve the characters but surrender the royal resemblance.
+- **The Lamp writes it:** the omitted dead occupy the seven roles, and the royal family attends its own funeral.
+- **The Sevenfold writes it:** every role carries a different sealed message, and the audience becomes a delivery system.
+
+The player cannot stop all four authors. The practical aim is to give the night one public meaning and prevent the other
+three from borrowing its witnesses.
+
+The last choice is concrete:
+
+1. Seat the royal family in the same gallery as the actors. Their public presence breaks the mistaken identities, but
+   confirms that every role and petition reached the court.
+2. Seat only the Court of Judges. The actors keep some ambiguity, but the petition process becomes law before the play
+   ends.
+3. Seat the omitted mourners in the royal places. The court is publicly shamed, the cult loses its private occult claim,
+   and the Sevenfold gains a crowd it can no longer fully control.
+4. Leave the gallery empty and print who should have sat there. The stage wins no legitimacy, but the names survive as
+   evidence and enter circulation beyond Dun Rì.
+
+Whatever the seating, one material fact leaves the night: a marked petition, the black lamp, a courier's tally, or the
+royal playbill. A later institution can read it. A proclamation cannot replace it.
+
+## Enthusiasm is not a meter
+
+Avoid one combined score for fervour, danger or belief. Track what each enthusiasm can do:
+
+- **tenderness:** a person will shelter, feed or sit with another;
+- **revelation:** a person will repeat a claim, possess a sign or test a rite;
+- **acquisition:** an office will buy, inherit or claim what the movement carries;
+- **punishment:** a body will exclude, expose, hurt or end a person or practice;
+- **flight:** a chapter will hide, migrate, change name or cross a border;
+- **theatre:** a crowd will repeat or misapply a visible act.
+
+These can coexist in one movement. The Wickkeepers are tender and increasingly punitive. The Sevenfold's Aline chapter
+is acquisitive and theatrical. The Pale Company alternates revelation and flight.
+
+An enthusiasm changes a capability or relation. It does not become a bar to fill.
+
 ## Measures that keep the play honest
 
 These bodies should be read by stateful measures, not faction approval:
