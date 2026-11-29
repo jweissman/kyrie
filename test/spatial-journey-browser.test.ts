@@ -69,7 +69,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a journey through the world, laid o
     // Into the corn-store and down: a picture of a dim room, the depth said, the way up among the ways.
     await w.to('region__s2_u_store');
     await w.to('region__s2_u_cellar');
-    expect(await page.locator('[data-id="depth"]').textContent()).toBe('One storey down');
+    expect(await page.locator('[data-id="depth"]').textContent()).toBe('1 level down');
     await driver.pick(c => /light|Light/.test(c.label), 'a light');
     expect(await page.locator('.scene-surface .scenery img').count()).toBe(1);
     // The way up among the places lens's acts, and the lens put away by its own mark.

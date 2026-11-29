@@ -13,6 +13,9 @@ export class Depth {
   // a name), which differ only in their names: reckoned again in the crypt for every act it learned anything (OR-91).
   private static readonly cache = new WeakMap<readonly Entity[], Map<string, number>>();
   private constructor(private readonly entities: Map<string, Entity>, private readonly world: World) {}
+  // How deep, as every client says it: in levels, by their number (the owner, 29 November: "4 levels down", where
+  // "4 storeys down" had been read as a building's: "down 4 what, stories?").
+  static said(depth: number): string { return `${depth} ${depth === 1 ? 'level' : 'levels'} down`; }
   static of(entities: Map<string, Entity>, world: World, id: string): number | undefined {
     if (entities.get(id)?.space?.shelter !== 'underground') { return undefined; }
     let depths = this.cache.get(world.module.entities);

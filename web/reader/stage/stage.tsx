@@ -14,6 +14,7 @@ import { FightStage } from './fight-stage';
 import { BookStage } from './book-stage';
 import { Held } from './held';
 import { PrologueStage } from './prologue-stage';
+import { Depth } from '../../../src/ui/depth';
 
 export type Mode = 'prologue' | 'explore' | 'talk' | 'examine' | 'combat' | 'book' | 'fallen';
 
@@ -105,9 +106,8 @@ export class Stage {
       <p className={`when light-${FictionalTime.part(frame.screen.elapsed)}${app ? ' marked' : ''}`} data-id="clock">
         {app && <PlaceMark.View app={app} />}
         <span className="at">{Typography.curl(where.join(', '))}</span>
-        {/* How deep under the ground the company is (the owner, 4 November). */}
-        {frame.screen.place.depth && <span className="depth" data-id="depth">
-          {frame.screen.place.depth === 1 ? 'One storey down' : Words.upper(`${Words.many(frame.screen.place.depth, 'storey')} down`)}</span>}
+        {/* How deep under the ground the company is (the owner, 4 November), in levels (Depth.said). */}
+        {frame.screen.place.depth && <span className="depth" data-id="depth">{Depth.said(frame.screen.place.depth)}</span>}
         {/* Said where it is news; after, it fades where it stood, its room kept, so the heading neither blinks nor
             moves (M22's third review, OR-53: the weather line appeared and then vanished). */}
         <span className={`hour${Stage.fresh(frame) ? '' : ' stale'}`} aria-hidden={!Stage.fresh(frame) || undefined}>
