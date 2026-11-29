@@ -320,9 +320,9 @@ export class CreationFlow {
       { id: CreationFlow.without, name: 'None of them', say: 'You set out with no card, and owe nothing for one.' }] }];
   }
   static readonly without = 'none';
-  // A card said plainly: what it gives, then its price and its gift.
+  // A card said plainly beside it: its price and its gift (what it gives carried is the entry's first fact).
   private static plainly(x: NonNullable<Catalog['cards']>[number]): string {
-    return `${x.gift} Its price: ${CreationFlow.low(x.price.join(' '))} Its gift: ${CreationFlow.low(x.perk)}`;
+    return `Its price: ${CreationFlow.low(x.price.join(' '))} Its gift: ${CreationFlow.low(x.perk)}`;
   }
   private static low(t: string): string { return t.charAt(0).toLowerCase() + t.slice(1); }
   // A caster's school or god's domain, asked as the life knows it (the owner, 18 November, OR-90: "I do feel like

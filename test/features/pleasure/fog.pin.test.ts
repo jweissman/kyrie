@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { WindowTable } from '../../support/window-table';
 import type { Tiny } from '../../support/tiny';
+import { ScreenModel } from '../../../src/ui/screen-model';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Pleasure › Fog at the window table (the owner, 29
 // November: cards "in the spectrum game particularly … think hard about this minigame. The possession of any card for
@@ -53,9 +54,12 @@ describe('Pleasure › Fog at the window table', () => {
     expect([await odds([]), await odds(['the_fool']), await odds(['the_fool', 'masked_heart'])]).toEqual([16, 14, 12]);
   });
   it('is led by the card worn: masked, she plays straight; with the Fool, a hand laid down is free', async () => {
-    const masked = await WindowTable.sit(['masked_heart']);
+    const masked = await WindowTable.sit(['masked_heart', 'the_fool']);
     await WindowTable.move(masked, sit);
     expect(said(masked)).toContain('I don\'t know that face');
+    // The engine says the hand as it stands, for every client to draw: the tricks, both leaders, the cards carried.
+    expect(ScreenModel.build(masked.campaign).engaged?.table).toEqual({ mine: 0, hers: 0, theirs: 'magician',
+      yours: 'masked_heart', carried: ['masked_heart', 'the_fool'] });
     expect(row(masked, /^Play the trick straight, now she has stopped cheating/)).toBeDefined();
     const fool = await WindowTable.sit(['the_fool']), coin = WindowTable.coin(fool);
     await WindowTable.move(fool, sit);

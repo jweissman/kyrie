@@ -38,7 +38,8 @@
   // hands); each two easier for each card of the arcana the company carries, to four.
   Entity {t}_hand: difficulty "her hand". Entity {t}_hands: difficulty "her hands". Entity {t}_plain: difficulty "her hand played straight".
   Rule {t}_odds when company(?c) and toBeat({t}_hand) != 16 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c) { Set toBeat({t}_hand) to 16 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_hands) to 13 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_plain) to 10 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). }
-  Measure {t}_mine(entity). Measure {t}_hers(entity).
+  // The tricks each side has taken (the arcana's, for every client to draw), her leader the Magician.
+  Initially Assert cardTable({t}_cards). Initially Assert dealerLeads({t}_cards, face_magician).
   Relation {t}_cards_watched(group). Relation {t}_cards_slipped(group).
   Relation {t}_cards_won(group). Relation {t}_cards_lost(group). Relation {t}_cards_laid(group).
   Relation {t}_cards_walked(group). Relation {t}_cards_caught(group). Relation {t}_cards_told(group).
@@ -48,7 +49,7 @@
   Action {t}_cards_sit(actor: group, site: place) "Sit down across from Morwen Ashlock and let her deal you in, a penny a hand" {
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and quantity(actor, gold) >= 1.
     Time 1.
-    On success { Assert state({t}_cards, dealt). Set {t}_mine({t}_cards) to 0. Set {t}_hers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 1. Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
+    On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 1. Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "She sweeps the patience up and deals three cards each, face down. 'A penny,' she says, and takes yours. 'Best of three tricks. I cheat. If you catch me at it, the trick is yours.' Then she looks at you a long while over her cards. 'I don't know that face,' she says, and her hands go still." when leads(actor, masked_heart).
     Result "She sweeps the patience up and deals three cards each, face down. 'A penny,' she says, and takes yours. 'Best of three tricks. I cheat. If you catch me at it, the trick is yours.' She looks at you over her cards. 'If I catch you, you can drink somewhere else.'".
   }
@@ -56,18 +57,18 @@
     Description "She has one card she does not play patience with: the Fool, soft as a rag, a traveller stepping off a cliff. Three pennies against it, best of three tricks.".
     Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and {t}_cards_won(actor) and not {t}_fool_won(actor) and quantity(actor, gold) >= 3.
     Time 1.
-    On success { Assert state({t}_cards, dealt). Set {t}_mine({t}_cards) to 0. Set {t}_hers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 3. Assert {t}_for_fool(actor). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
+    On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 3. Assert {t}_for_fool(actor). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "Morwen Ashlock lays a card face up by the candle: the Fool. A traveller with a bundle steps off a cliff. 'Three pennies,' she says. 'It has been round the boats twice. It always comes back.'".
   }
   // Her leader is the Magician: she cheats until she is caught at it. Led by the Masked Heart (worn), she plays
   // straight from the first card: what it does at the table, found by sitting down with it.
-  Rule {t}_face_unread when engaged_in(party, {t}_cards) and leads(party, masked_heart) and not {t}_cards_watched(party) and {t}_mine({t}_cards) + {t}_hers({t}_cards) == 0 { Assert {t}_cards_watched(party). }
+  Rule {t}_face_unread when engaged_in(party, {t}_cards) and leads(party, masked_heart) and not {t}_cards_watched(party) and tricksMine({t}_cards) + tricksHers({t}_cards) == 0 { Assert {t}_cards_watched(party). }
   Action {t}_cards_straight(actor: group, site: place) "Play the trick straight, and hope" {
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not {t}_cards_watched(actor).
     Time 1.
     Resolve check(actor, insight, {t}_hand).
-    On success { Increase {t}_mine({t}_cards) by 1. }
-    On failure { Increase {t}_hers({t}_cards) by 1. }
+    On success { Increase tricksMine({t}_cards) by 1. }
+    On failure { Increase tricksHers({t}_cards) by 1. }
     Result "You lead your best card and she has nothing over it. The trick is yours. She looks at it for a long moment, and then at you.".
     Otherwise "She takes it with a queen you would have sworn was played already.".
   }
@@ -75,8 +76,8 @@
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and {t}_cards_watched(actor).
     Time 1.
     Resolve check(actor, insight, {t}_plain).
-    On success { Increase {t}_mine({t}_cards) by 1. }
-    On failure { Increase {t}_hers({t}_cards) by 1. }
+    On success { Increase tricksMine({t}_cards) by 1. }
+    On failure { Increase tricksHers({t}_cards) by 1. }
     Result "Played straight, it is only cards, and you have the better of them. The trick is yours.".
     Otherwise "Played straight, she is still better at it than you. Her trick.".
   }
@@ -84,8 +85,8 @@
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not {t}_cards_watched(actor).
     Time 1.
     Resolve check(actor, insight, {t}_hands).
-    On success { Assert {t}_cards_watched(actor). Increase {t}_mine({t}_cards) by 1. }
-    On failure { Increase {t}_hers({t}_cards) by 1. }
+    On success { Assert {t}_cards_watched(actor). Increase tricksMine({t}_cards) by 1. }
+    On failure { Increase tricksHers({t}_cards) by 1. }
     Result "You watch her hands, not the cards, and see the queen come from the bottom of the pack. You put one finger on it. Morwen Ashlock lets go of it and pushes the trick to you. 'Fair,' she says, and plays the rest of the hand straight.".
     Otherwise "You watch her hands so hard you lose track of your own cards. She takes the trick, and you never saw from where.".
   }
@@ -93,7 +94,7 @@
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not leads(actor, horned_bride).
     Time 1.
     Resolve check(actor, deception, dc_hard).
-    On success { Assert {t}_cards_slipped(actor). Increase {t}_mine({t}_cards) by 1. }
+    On success { Assert {t}_cards_slipped(actor). Increase tricksMine({t}_cards) by 1. }
     On failure { Assert {t}_cards_caught(actor). Retract engaged_in(actor, {t}_cards). Retract engaged_in(actor, {t}_morwen). Retract {t}_for_fool(actor). Assert state({t}_cards, taken). }
     Result "The knave goes down from your sleeve without a sound. She watches it go and says nothing, and the trick is yours.".
     Otherwise "Morwen Ashlock puts one finger on the back of your hand, quite gently, and turns over the card under it. 'No,' she says. 'At my table, I cheat.' She sweeps your cards away with the penny under them.".
@@ -104,8 +105,8 @@
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and leads(actor, horned_bride).
     Time 1.
     Resolve check(actor, deception, dc_hard).
-    On success { Assert {t}_cards_slipped(actor). Increase {t}_mine({t}_cards) by 1. }
-    On failure { Increase {t}_hers({t}_cards) by 1. }
+    On success { Assert {t}_cards_slipped(actor). Increase tricksMine({t}_cards) by 1. }
+    On failure { Increase tricksHers({t}_cards) by 1. }
     Result "The knave goes down from your sleeve without a sound. She watches it go and says nothing, and the trick is yours.".
     Otherwise "Morwen Ashlock's finger comes down on the back of your hand, and stops. She is looking at the card at your throat, the Bride. She takes her finger away. She takes the trick instead, and says nothing.".
   }
@@ -172,8 +173,8 @@
   Observe {t}_read_ill at {t}_taproom as event when {t}_read(party) and not {t}_reading(party) and {t}_ill(party) >= 1 and {t}_come(party) >= 1 "Morwen Ashlock squares the old cards and puts them away. 'Turned,' she says. 'I'd not sit down at my own table today, if I were you.'".
   Rule {t}_omen_fades when untilLight(clock) == 1 and {t}_read(party) { Retract {t}_read(party). Set {t}_omen(party) to 0. Set {t}_ill(party) to 0. Set {t}_come(party) to 0. }
   // The hand's end, two tricks either way; and a hand walked out on. A hand won, she looks at the last card.
-  Rule {t}_cards_win when engaged_in(party, {t}_cards) and {t}_mine({t}_cards) >= 2 { Assert {t}_cards_won(party). Assert {t}_looking(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }
-  Rule {t}_cards_lose when engaged_in(party, {t}_cards) and {t}_hers({t}_cards) >= 2 { Assert {t}_cards_lost(party). Retract {t}_for_fool(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }
+  Rule {t}_cards_win when engaged_in(party, {t}_cards) and tricksMine({t}_cards) >= 2 { Assert {t}_cards_won(party). Assert {t}_looking(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }
+  Rule {t}_cards_lose when engaged_in(party, {t}_cards) and tricksHers({t}_cards) >= 2 { Assert {t}_cards_lost(party). Retract {t}_for_fool(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }
   Rule {t}_cards_walk when engaged_in(party, {t}_cards) and not at(party, {t}_taproom) { Assert {t}_cards_walked(party). Retract {t}_for_fool(party). Retract engaged_in(party, {t}_cards). Retract engaged_in(party, {t}_morwen). Assert state({t}_cards, taken). }
   // Her look at the last card: a black card is not one of hers. The Bonfire will not be hidden; the Horned Bride is
   // seen two times in five; the Masked Heart wears the face of one of her own. A card pledged in bonds she gives back.

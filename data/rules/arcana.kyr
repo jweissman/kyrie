@@ -12,6 +12,12 @@ Module world_arcana "The arcana: cards that are charms" {
   // from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
   Query leads(c: group, k: itemkind) means memberOf(?m, c) and ownedItem(?i, ?m) and wearing(?i, ?m) and itemKind(?i, k)
     and arcanum(k).
+  // A table a card game is dealt at (data/generation/town/table.kyrt): the tricks each side has taken of the hand
+  // dealt, and the dealer's own leader, one of the major arcana (data/arcana/faces.json), for every client to draw
+  // (Engagement: the engine's hint of a table).
+  Kind arcanumface. Entity face_magician: arcanumface "the Magician".
+  Relation cardTable(entity). Measure tricksMine(entity). Measure tricksHers(entity).
+  Relation dealerLeads(entity, arcanumface).
   // ---- Learnt: carried three days, what a card raises is its bearer's for good (the owner: "permanently improve a
   // stat just from carrying it"). The quality each teaches; when the company first carried it; and who has learnt it.
   Relation teachesQuality(itemkind, quality).

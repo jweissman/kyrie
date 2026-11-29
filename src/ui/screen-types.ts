@@ -187,6 +187,9 @@ export interface MemberRow {
   face?: Face;
   overlays?: { id: string; name: string; role: string; grants: string[] }[];
 }
+// A card table's hand as it stands (data/generation/town/table.kyrt): the tricks each side has taken, the dealer's
+// leader (one of the major arcana), the company's (the card it wears), and every card of the arcana it carries.
+export interface CardTable { mine: number; hers: number; theirs?: string; yours?: string; carried: string[] }
 export interface LogEntry { at: string; title: string; lines: string[]; tone: 'act' | 'fight' | 'note' | 'fail' }
 export interface Screen {
   title: string; clock: string; elapsed: number; running: boolean;
@@ -194,7 +197,8 @@ export interface Screen {
   // also: any others warning it off there too.
   warned?: { by: string; left: number; id?: string; also?: string[] };
   // What the company has entered into that is not a threat, and who or what is in it with it (see Engagement).
-  engaged?: { id: string; also?: string[] };
+  // table: where it is a card table (the arcana's Fog), the hand as it stands, for a client to draw (see Engagement).
+  engaged?: { id: string; also?: string[]; table?: CardTable };
   // The day as the calendar has it ("20 Leaffall", and in full with the season), and the weather, when known.
   date?: { short: string; long: string }; weather?: string;
   path: PlaceRef[]; place: PlaceRef; prose: string[];

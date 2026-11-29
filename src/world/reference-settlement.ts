@@ -14,6 +14,7 @@ import { StrategicAtlas } from './strategic-atlas';
 import { Communities } from './community/community';
 import type { Region, Settlement } from './region-writer';
 import making from '../../data/origins/making.json';
+import table from '../../data/generation/town/table.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
@@ -130,6 +131,9 @@ export class ReferenceSettlement {
         text: SettlementScenes.night(region, i) }),
       `  Entity ${t}_why: fact ${q(`${f.why} ${this.oldest(region, s)}`.trim())}.`,
       ...RegionFaith.lines(s, cult, `${t}_shrine`),
+      // And one table, at the fire in Trader 2's house: the arcana's card game (OR-2582; doc/design/
+      // arcana-2026-11-29.md).
+      ...ReferenceSettlement.table(t),
     ];
   }
   // What Trader 2 keeps back, for one who reads feeling (a telepath's Empathy: data/rules/minds.kyr's feels): unease
@@ -140,6 +144,11 @@ export class ReferenceSettlement {
       { s: s.id, innkeeper: s.innkeeper }, 'uneasy ring');
   }
   private static readonly ring = KyrTemplates.parse(uneasy);
+  // The window table (data/generation/town/table.kyrt), its game dealt where the town's people sit.
+  private static readonly dealt = KyrTemplates.parse(table);
+  static table(t: string): string[] {
+    return KyrTemplates.choose(ReferenceSettlement.dealt, `${t}:table`).flatMap(x => KyrTemplates.fill(x.lines, { t }));
+  }
   // The settlement's place on its country's atlas, as SettlementWriter writes it.
   private static cell(region: Region, i: number): string { return RegionGeography.town(region, i).join(', '); }
   // Trader 2's house, by what the place lives by.
