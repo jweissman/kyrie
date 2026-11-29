@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 538 pins (507 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 846 live rows, 287 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 538 pins (507 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 854 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -135,7 +135,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 18 met · 19 wanted · 18 defects
+- **Fights that cost** · represented · 21 met · 22 wanted · 22 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -173,6 +173,9 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement CB-06 P2: The Gaffer alone on his ledge dies in a round or without a choice
   - requirement CB-27 P2: The Bound Howe's camp is beyond a drawn company of four at the fourth level since the spell draw…
   - requirement CB-16 P3: Locks open with no visible roll or tension
+  - requirement OR-3304 P2: A wound-up blow answered: a foe winding up (Telegraph) is the clearest choice a round can offer,…
+  - requirement OR-3305 P2: Running is an honest choice: a careful novice who runs at half strength or when warned wins less…
+  - requirement OR-3306 P2: The choice-mattered share held by the world gate: whether the hand's best and the plain blow end a…
 - **Spellcasting** · represented · 4 met · 14 wanted · 5 defects
   - ○ a spell cast says what it does in the world's terms and does exactly that (casting-fiction)
   - ✓ burns the embalmers' linen by a torch held to it
@@ -262,7 +265,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2131 P2: Nothing is gold until the player takes the aim up: the first frame of every life draws the aim to…
   - requirement OR-650 P2: A shut place with nothing found leads nowhere in its site: at Porthalen Hall's press-door (iscoed,…
   - direction OR-469 P3: The First Aims' other horizons (the direction's §9: find Dun Rìerdan, explore the southern…
-- **Jobs, debts and payoffs** · represented · 13 met · 3 wanted · 0 defects
+- **Jobs, debts and payoffs** · represented · 16 met · 3 wanted · 0 defects
   - ✓ leads to each part in turn under the gold, focus held, the Notes saying which parts are done
   - ✓ recognises what the company did unprompted, offers the undertaking after, and rewards each part once
   - ✓ is led from the proof to the sale, paid, and on to the road west, by the gold alone
@@ -1096,7 +1099,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 23 met · 32 wanted · 30 defects
+- **Rows, lenses and the frame** · represented · 29 met · 32 wanted · 30 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1152,7 +1155,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 105 met · 8 wanted · 5 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 105 met · 8 wanted · 6 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1319,7 +1322,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### The terminal
 
-- **Playing in the terminal** · represented · 2 met · 6 wanted · 2 defects
+- **Playing in the terminal** · represented · 4 met · 6 wanted · 2 defects
   - ✓ on every page of the place, the aim followed and not, each row the same command and the same mark
   - ✓ in a talk, each thing to say the same command and the same mark
   - requirement TB-03 P1: A taxonomy of 10–12 action types for ordinary scenes, at most one promoted of each; combat and…
