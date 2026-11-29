@@ -284,3 +284,19 @@ Feature: Countries and regions
     Status: open (29 Nov)
     How: a direction kept whole, after OR-2531's first proof
     When: M22-beta, Game
+
+  @OR-2591 @P3 @direction
+  Scenario: A creature's overlay is chosen by its season and by the deep's haunt nowhere
+    Wanted: A creature's overlay is chosen by its season and by the deep's haunt nowhere: a den's beasts take the
+      variations of their country by habitat and climate (RegionEcology.varied, the variations' hints) and a barrow's
+      dead their undeath (RegionEcology.variant), but no variation answers the season (a winter coat in the cold
+      months, a hungry one at the year's end), and a deep's tables write each overlay into their rows (barrow.json's
+      hound/skeletal, deep.json's spider/great/cave and hound/cave beside it) where the haunt (the barrow, the cave,
+      the cistern) could lay it on a base kind, as Orsino's creatureTemplateOverlays lay one by type. Each changes
+      what a world draws, so is a direction for the deep's builder (OR-2532), held by the world gate's bands |
+      OR-158's closing, 29 November (tide-1129)
+    Status: open (29 Nov)
+    How: acceptance: a variation with a season's hint, laid on a den's beasts by the season it is met in; one deep's
+      rows naming base kinds and its haunt laying the overlay; the world gate's density and fairness within their
+      bands
+    When: M23, generation

@@ -327,3 +327,49 @@ Feature: Dungeons and sites
       doc/adventures/the-going-bank/friction.md
     Status: open (25 Nov)
     When: M22-beta, World
+
+  @OR-2160 @P3 @direction
+  Scenario: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask…
+    Wanted: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the library
+      for episodes by need, never by name, the library answering by what each situation does (its roles, acts and
+      consequences as Kyr shows them), episodes keyed by saga, act and place, their casts bound from people the world
+      has (doc/design/direction-2026-11-28-sagas.md) | the owner, 28 November ("a very narrow few true scripted
+      adventures … that call on all the richness available very naturally")
+    Status: open (28 Nov)
+    How: a direction for Gamma's content; its one proving case is Beta's, after the dungeon is findable (OR-2109): the
+      Barrow saga in miniature on s0, three returns each posing a different episode chosen by what the last expedition
+      did, from two kits and the barrow's levels, held by a transcript of five expeditions and a pin that the episode
+      after a return reads that expedition's facts. Its call is OR-2152's staging (a saga's request is a staging whose
+      bindings are drawn)
+    When: M22-gamma, World
+
+  @OR-2163 @P3 @requirement
+  Scenario: Three of the five kits the owner approved are not yet in the library
+    Wanted: Three of the five kits the owner approved are not yet in the library: the Rite That Failed (the largest
+      family: weatherdrove, raingourd, low-water, cleave, goingbank, the-lull, parliament-of-books, winter-in-carth,
+      wetdrusilla, leaving, windfall; with the old keeper and the child who knows the way), the Whale Out of Place
+      (tailrace, overexall, and nine kin), the Broken Crossing (goingbank, cleave, muster, and the tidal causeways) |
+      OR-2151's split (kits-1128)
+    Status: open (28 Nov)
+    How: acceptance: each a data/situations module with Deem tables swapping the object, the keeper, the terrain and
+      the people, staged from a module's Kyr and played to each end, its seeds named
+    When: M22-beta, World
+
+  @OR-2590 @P3 @requirement
+  Scenario: The other 27 of the Ash's counts are not the kit's template
+    Wanted: The other 27 of the Ash's counts are not the kit's template: their count.kyr (OR-2162's census) has the
+      coin and the board but other machinery about them. Seven (Eel Bell, Book of Faces, Cleave, Gosse's Company, Half
+      the Hive, Hessel, Hollins) are one second template, the collector arriving by its own `Arrives`, refused into a
+      fight or turned by a local trick, with no coin, oath or board way past; five (the Grand Tour, the House That
+      Grows, the Liberty of the Ice, the Lull, Leaving) a third, topics for a sworn company among the ways; fifteen
+      singular (Tallow's 151 lines, Hexworth, Romance, Raingourd, Overexall, Sallowfield, Quiet in the Sky, Low Water,
+      the Patient Star, Muster, Quittance, Goingbank, the Parliament of Books, Weatherdrove, Let One Remember). Staged
+      on the kit as it is, each would gain the ways past its author did not write (the coin's, the oath's, the
+      board's) and lose its own; the kit wants parts a staging may leave out (an if-section on a given or bound value,
+      OR-2134's construct), then the second template as the kit with its coin way left out, each replayed by its
+      digest as the thirteen were (test/ash-count-replay); patient-star's and tallow's count.kyr are in no manifest's
+      sources, so play nowhere | OR-2162's closing, 29 November (tide-1129)
+    Status: open (29 Nov)
+    How: acceptance: the second template's seven staged on the kit, each byte for byte by its digest; the rest staged
+      or said why not, one by one; the two unlisted files placed or deleted
+    When: M22-beta, World

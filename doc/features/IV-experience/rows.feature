@@ -335,3 +335,27 @@ Feature: Rows, lenses and the frame
     How: acceptance: where a light is had said by the engine with its need (the glance's No light, with the nearest
       seller as the threshold's needs say one), the page drawing it, Told.unlit gone
     When: M22-beta, Game
+
+  @OR-1884 @P2 @requirement
+  Scenario: The compass as an instrument of its own
+    Wanted: The compass as an instrument of its own: today it is the places lens's mark (its rows the ways out and
+      within the hex); the owner's compass marks the points of interest of the hex as part of the instrument, by where
+      they lie, what a climb or a find taught among them, and the way out of the structure the company is in | the
+      owner, 27 November, late (filed by rail-1128)
+    Status: open (28 Nov)
+    How: acceptance: the compass opens an engine page whose marks derive from the places lens's rows and the places
+      known in the hex (Vantage's sightings within it), each a horizontal place-mark by bearing, a press on one the
+      way there leg by leg; never a way into another hex (the map's, OR-1242); held by a fragment spec and seen on a
+      contact sheet
+    When: M22-beta, Game
+
+  @OR-1881 @P3 @requirement
+  Scenario: An illiterate character has no book, not even of themselves (the owner, 27 November, late)
+    Wanted: An illiterate character has no book, not even of themselves (the owner, 27 November, late): nothing in the
+      game says a character cannot read, so every character has the book | the owner, 27 November, late (filed by
+      rail-1128)
+    Status: open (28 Nov)
+    How: acceptance: a calling, people or background that cannot read is said so in the data, and the engine's rail
+      leaves the book out of its tools for them (Surfaces.tools, the one place it is decided), the company's page
+      reachable still from the place's one menu; held by a fragment spec
+    When: M22-beta, Game

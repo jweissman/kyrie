@@ -4806,6 +4806,78 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the generated start's remaining parse, a performance obligation for the language lane, no contract broken"
+  },
+  "OR-1494": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the other clients' reading of a question the page already draws; no contract broken"
+  },
+  "OR-1495": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "how the rest of a big place should be chosen, a design question beyond the contract"
+  },
+  "OR-1880": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "the owner's ruling on the diamond, the rail's folding and the character's tools, made true in engine and page"
+  },
+  "OR-1881": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "literacy is not modelled; a wanted behaviour the owner named, not a broken contract"
+  },
+  "OR-1884": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "the compass as the owner's instrument (points of interest marked on it), beyond the places lens it is today"
+  },
+  "OR-2180": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "28 Nov, filed and classified at once, split from OR-2060 at its closing: the remainder of an architecture step (the sixth review's step 3), a structural requirement of the one player model, not an observed violation"
+  },
+  "OR-2160": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "the owner's direction of 28 November for Gamma's content: sagas over the library, a future scope with one Beta proving case"
+  },
+  "OR-2161": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2151's remainder: a re-expression wanted, no contract broken"
+  },
+  "OR-2163": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2151's remainder: three approved kits not yet made"
+  },
+  "OR-2165": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2151's remainder: a prose economy wanted against a standing contract, no contract broken"
+  },
+  "OR-2590": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2162's remainder: a kit's reach wanted (optional parts), no contract broken"
+  },
+  "OR-2591": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-158's remainder: overlays by season and by the deep's haunt, a generation direction, no contract broken"
   }
  },
  "blockedBy": {
@@ -4890,114 +4962,5 @@
   "OR-2416": "TB-09",
   "OR-2551": "TB-09",
   "OR-2558": "OR-2551"
- },
- "OR-1490": {
-  "kind": "defect",
-  "pri": "P1",
-  "why": "an observed violation of the one-menu, strict-four contract (the owner's playtest)"
- },
- "OR-1494": {
-  "kind": "requirement",
-  "pri": "P2",
-  "why": "the other clients' reading of a question the page already draws; no contract broken"
- },
- "OR-1495": {
-  "kind": "direction",
-  "pri": "P2",
-  "why": "how the rest of a big place should be chosen, a design question beyond the contract"
- },
- "OR-1491": {
-  "kind": "defect",
-  "pri": "P1",
-  "why": "surfaces shown without being earned, against the owner's ruling"
- },
- "OR-1492": {
-  "kind": "defect",
-  "pri": "P1",
-  "why": "the backstage drawn as several pages against the owner's ruling"
- },
- "OR-1493": {
-  "kind": "defect",
-  "pri": "P2",
-  "why": "the owner's ruling against ovals, observed on the fight page"
- },
- "OR-1880": {
-  "kind": "requirement",
-  "pri": "P1",
-  "why": "the owner's ruling on the diamond, the rail's folding and the character's tools, made true in engine and page"
- },
- "OR-1881": {
-  "kind": "requirement",
-  "pri": "P3",
-  "why": "literacy is not modelled; a wanted behaviour the owner named, not a broken contract"
- },
- "OR-1882": {
-  "kind": "defect",
-  "pri": "P1",
-  "why": "a perk chosen at creation was lost before play: creation claims it is held as a trait"
- },
- "OR-1883": {
-  "kind": "defect",
-  "pri": "P1",
-  "why": "a fold-out drawn in the narration, against the ruling that text is just text and nothing floats over it"
- },
- "OR-1884": {
-  "kind": "requirement",
-  "pri": "P2",
-  "why": "the compass as the owner's instrument (points of interest marked on it), beyond the places lens it is today"
- },
- "OR-2180": {
-  "kind": "requirement",
-  "was": "defect",
-  "pri": "P2",
-  "why": "28 Nov, filed and classified at once, split from OR-2060 at its closing: the remainder of an architecture step (the sixth review's step 3), a structural requirement of the one player model, not an observed violation"
- },
- "OR-2160": {
-  "kind": "direction",
-  "was": "defect",
-  "pri": "P3",
-  "why": "the owner's direction of 28 November for Gamma's content: sagas over the library, a future scope with one Beta proving case"
- },
- "OR-2161": {
-  "kind": "requirement",
-  "was": "defect",
-  "pri": "P3",
-  "why": "OR-2151's remainder: a re-expression wanted, no contract broken"
- },
- "OR-2162": {
-  "kind": "requirement",
-  "was": "defect",
-  "pri": "P2",
-  "why": "the census's finding: text written forty times, a kit wanted, no contract broken"
- },
- "OR-2163": {
-  "kind": "requirement",
-  "was": "defect",
-  "pri": "P3",
-  "why": "OR-2151's remainder: three approved kits not yet made"
- },
- "OR-2164": {
-  "kind": "requirement",
-  "was": "defect",
-  "pri": "P3",
-  "why": "the staging construct's remainder: a language maturity step, no contract broken"
- },
- "OR-2165": {
-  "kind": "requirement",
-  "was": "defect",
-  "pri": "P3",
-  "why": "OR-2151's remainder: a prose economy wanted against a standing contract, no contract broken"
- },
- "OR-2590": {
-  "kind": "requirement",
-  "was": "defect",
-  "pri": "P3",
-  "why": "OR-2162's remainder: a kit's reach wanted (optional parts), no contract broken"
- },
- "OR-2591": {
-  "kind": "direction",
-  "was": "defect",
-  "pri": "P3",
-  "why": "OR-158's remainder: overlays by season and by the deep's haunt, a generation direction, no contract broken"
  }
 }

@@ -236,3 +236,33 @@ Feature: Adventures and their endings
     Spec: test/features/world/ash-count-staged.pin.test.ts
     In: the Ash's count, staged
     Test: refuses a relation it is not given, and a line it does not say
+
+  @OR-2161 @P3 @requirement
+  Scenario: The kits' seeding adventures are not yet stagings of their kits
+    Wanted: The kits' seeding adventures are not yet stagings of their kits: The Eel Bell and A Voice for Hexworth
+      keep their own bell (a temper and bulk read by colour in one, an alloy and a carry in the other, neither the
+      Silent Bell's metal count), and Wet Drusilla its own five-leg passage; re-expressed, their pins and journeys
+      would read the kit's installation's ids (eelbell__frame becomes eelbellbellnight__…) and their play would change
+      wherever their mechanics are not the kit's | OR-2151's split (kits-1128)
+    Status: open (28 Nov)
+    How: acceptance: a design call for each seed (the kit grows to hold the seed's mechanic as a drawn variant, or the
+      seed keeps it as its own beside a staging of the kit's shared spine: the clock, the fallback light, the ends),
+      then the seed's Kyr stages the kit with authored bindings, every replay that changes said exactly how and why
+    When: M22-beta, World
+
+  @OR-2165 @P3 @requirement
+  Scenario: The Dun Rì line is said in each adventure's rumour, not once by the succession arc
+    Wanted: The Dun Rì line is said in each adventure's rumour, not once by the succession arc: "Word from Dun Rì is
+      that the succession is open and the Ash is advancing." ends 37 of the 41 countries' rumours, and "The Rì's
+      succession is open as the Ash advances." 36 of their heard lines (prose economy); but test/encyclopedia holds
+      that every adventure carries the succession crisis and the Ash in its rumour and heard (the Empty Seat's pass,
+      36085797d), and in 13 of the 41 (thrume, wrayford, hessel, hume, lull, larum, hollins, ombra, tallow, hexworth,
+      leaving, raingourd, tailrace) only the formula names the contest, so striking it breaks that contract |
+      OR-2151's split (kits-1128; the whole suite on run 46174783214)
+    Status: open (28 Nov)
+    How: acceptance: the arc says it once where the company first hears of the far countries (the first rumour a
+      town's keeper tells carries the arc's line, the others not: a topic's words by what the company knows, as
+      ModuleSource.topic's values, without a second topic per country and town, its start cost read on the ratchet),
+      those 13 local lines naming the contest in their own words, and test/encyclopedia's claim rewritten to that (the
+      crisis carried once by the arc and in each adventure's own person), said why
+    When: M22-beta, World

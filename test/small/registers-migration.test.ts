@@ -28,7 +28,7 @@ describe('the registers\' migration', () => {
     const defects = manifest.runs.reduce((n, r) => n + r.defects, 0);
     const listed = Object.values(manifest.moved).filter(to => to === 'bugs').length;
     expect(listed).toBe(defects);
-    expect(manifest.runs[0]).toMatchObject({ date: '2026-11-29', defects: 304, wanted: 428, bankrupt: 175 });
+    expect(manifest.runs[0]).toMatchObject({ date: '2026-11-29', defects: 297, wanted: 435, bankrupt: 175 });
     const kinds = RegisterKinds.read();
     expect(bugs.filter(r => RegisterKinds.kind(r.id, kinds) !== 'defect').map(r => r.id)).toEqual([]);
     expect(bugs.filter(r => !r.capability).map(r => r.id)).toEqual([]);

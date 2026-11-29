@@ -19,6 +19,11 @@ describe('the register by kind', () => {
     expect(named.filter(([id, n]) => pri.get(id) !== n.pri).map(([id, n]) => `${id}: ${n.pri} → ${pri.get(id)}`))
       .toEqual([]);
   });
+  // A kind beside the rows, not among them, is read by nothing: twenty such had sent ten requirements and directions
+  // to the buglist as defects (the lizardfolk builder's finding, 29 November).
+  it('holds every kind among its rows, none beside them', () => {
+    expect(Object.keys(kinds).filter(k => !['about', 'rows', 'blockedBy'].includes(k))).toEqual([]);
+  });
   it('is blocked only by a row still to be done, and a blocked defect is still a defect', () => {
     expect(Object.entries(kinds.blockedBy).filter(([id, by]) => !pri.has(id) || !live.has(by))).toEqual([]);
     const blocked = RegisterKinds.live().filter(r => r.blockedBy && !(r.id in kinds.rows));

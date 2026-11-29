@@ -203,3 +203,18 @@ Feature: Incremental computation
       of doc/architecture/mission-22-beta/platform-separation.md's assembly | the owner's conversation, 24 Nov
     Status: open (24 Nov)
     When: M22-beta, maturity
+
+  @OR-2180 @P2 @requirement
+  Scenario: What was told and how the page dresses it are each client's, so that the narrator's leaf and…
+    Wanted: What was told and how the page dresses it are each client's, so that the narrator's leaf and the page's
+      tree are worked out per client and per frame, not once a revision (OR-2060's remainder): the command told from
+      (Told) is made by each client from its own view before it (EngineHost.told, Runner.told, the terminal's
+      turn.told, each ActionFeedbackView.read over its own PlayerView), so that the leaf is kept by each client's told
+      and two clients telling one command read two leaves; and the page's glance is dressed for each frame
+      (Glance.held: the journey held, a game taken up again; Likenesses.with) with the host's headings (the opening, a
+      country come into, the recap), so that its menu tree is worked out again for every frame the host sends, the
+      fight's frame sent again included. Wanted: what was told the session's (one Told a command, as PlaySession keeps
+      what was asked), the leaf a reading of the revision alone, and the held glance a reading of it with the journey
+      held as the session's | OR-2060; platform-separation.md, the sixth review, step 3
+    Status: open (28 Nov)
+    When: M22-beta, architecture
