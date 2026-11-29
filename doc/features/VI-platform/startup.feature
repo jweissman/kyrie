@@ -124,7 +124,15 @@ Feature: Start-up and loading
       outside the start hex, and every one is drawn and composed at a start: after stage 2, an s0 start is 3.8–4.1 s,
       of which drawing the country is about 1.6 s and composing it 2.0 s, against the owner's second |
       horizons-plan.md, stage 4; horizons2-1129, 29 Nov
-    Status: open (29 Nov). Wanted
+    Status: open (29 Nov). Wanted. 29 Nov (start-1129), its design note and census:
+      doc/architecture/mission-22-beta/hexes-on-approach.md, writer by writer, from scripts/performance/hex-census.ts
+      (each writer's declarations counted by the farthest hex they name): of the 3.0 MB s0's region writers write,
+      2.08 MB (69%) names places two hexes or more from the start (RegionGates 596 KB, RegionWorks 491, RegionTracts
+      291, RegionGrowth 161, the settlements 136), 0.6 MB the start's hex and the next, 0.28 MB no place. The unit held
+      back is a hex's part of the region module, as a placement's modules are (each declaration in the part of the
+      last hex it names; held only where nothing installed reads it, by the symbol table's declared reads), taken up
+      on approach and caught up as stage 2's. The world made ahead (OR-2710, OR-2711) now answers the default starts;
+      stage 4 is for the rest (OR-2712's creation lives, a seed named, the country beyond)
     How: the region writers emit per-hex modules (as values: AX-04, OR-1900), the start installs only the hexes within
       reach and holds the rest pending as placements are, each hex's needs read from the symbol table's declared reads
       (OR-1370, OR-1371); its own design note first, writer by writer, after AX-04's remaining phases (OR-1960).
@@ -159,4 +167,49 @@ Feature: Start-up and loading
     How: a catch-up that skips the watches in which none of its rules is woken and none of its people would choose
       anew (the clock's next reading that any of its conditions turns on; a planner's answer kept while what it reads
       is unwritten), equal to the watch-by-watch catch-up on test/lazy-placements-s0
+    When: M22-beta, Instruments
+
+  @OR-2713 @P2 @requirement
+  Scenario: A new process's first frame and first act cost what the world's size makes them, a world made…
+    Wanted: A new process's first frame and first act cost what the world's size makes them, a world made ahead or
+      not: the golden walk's first frame 230–290 ms (the screen 125–170, the glance 30, the leaf 35, observe 25: the
+      legal actions grounded, the observation texts lent, the chart planned) and its first act 240–260 ms, each as
+      much again as a warm process's (145–190 ms a frame). Wanted: the first frame's readings kept with the world made
+      ahead or made incrementally, so that a start taken up tells its first frame in tens of milliseconds |
+      start-1129, 29 Nov (the CPU profile of a snapshot start)
+    Status: open (29 Nov)
+    When: M22-beta, Instruments
+
+  @OR-2714 @P2 @requirement
+  Scenario: The page's Play to its first act on a world made ahead, in Chromium
+    Wanted: The page's Play to its first act on a world made ahead, in Chromium: the site served (a page from a file
+      fetches nothing beside it), Play pressed the moment it shows, A new life, at once at once; measured by
+      test/play-ahead-browser (the nightly's browser lane, KYRIE_BROWSER), not on the builder's machine (browser runs
+      are CI's). Its reading wanted in the register beside OR-23's (cold, a world drawn: 15–18 s) | start-1129, 29 Nov
+    Status: open (29 Nov)
+    How: the spec is written and waits on its first nightly
+    When: M22-beta, Instruments
+
+  @OR-2712 @P3 @requirement
+  Scenario: Creation's choices joined to a world made ahead
+    Wanted: Creation's choices joined to a world made ahead: a snapshot is of one start's whole ask, so a life made in
+      creation (another name, people or calling) draws its world again. What couples a world to its company: the names
+      its stories' people are drawn apart from (the protagonist's among them: every placement's request carries them),
+      an origin's protagonist (the letter home answered by their people, RegionLetters; a kin origin's household
+      names), and the company's creatures made at the campaign's load. Wanted: the world drawn apart from its company,
+      the company joined after, eager-equal | start-1129, 29 Nov (measured: s0's 125 files the same for Wenna, a human
+      warrior, and Brannoc, an elf mage, but for the campaign's manifest: its party and the names every request is
+      drawn apart from)
+    Status: open (29 Nov)
+    When: M22-beta, Instruments
+
+  @OR-2715 @P3 @requirement
+  Scenario: What a drawn start still parses as text, once the default starts are taken up from a world…
+    Wanted: What a drawn start still parses as text, once the default starts are taken up from a world made ahead
+      (OR-2710): a fresh s0 parses 52 texts, 903 KB, in 0.9 s of a 5.1–6.4 s start (fresh-start.ts), the grammar
+      matching some 1 750 declarations (210 KB) that no known shape filled: Place 282, Relation 209, Initially Assert
+      173 (leadsTo 115 of them), Person 153, Observe 137, Entity 115, Discovery 105, Passage 100, Item 94, Kind 88,
+      Rule 80, Topic 42 (--shapes). A start taken up parses none. For the language lane's writers (OR-2155, OR-2560),
+      in that order of what the grammar reads | start-1129, 29 Nov (the brief's third step)
+    Status: open (29 Nov)
     When: M22-beta, Instruments
