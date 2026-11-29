@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 494 pins (463 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 764 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 494 pins (463 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 768 live rows, 303 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -582,7 +582,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **Rooms holding what their history would leave** · no representative · 0 met · 0 wanted · 0 defects
 - **Clues that join places and sources** · no representative · 0 met · 0 wanted · 0 defects
 - **Deep places with dwellers, change, renewal and repeated expeditions** · represented · 1 met · 0 wanted · 0 defects
-- **Preparation, light, supplies, wounds and retreat in how exploring goes** · no representative · 0 met · 0 wanted · 0 defects
+- **Preparation, light, supplies, wounds and retreat in how exploring goes** · no representative · 0 met · 0 wanted · 2 defects
 - **New instruments and skills that make known places new** · no representative · 0 met · 0 wanted · 0 defects
 - **Rare ways into older, deeper or other-worldly places** · no representative · 0 met · 0 wanted · 0 defects
 
@@ -1157,7 +1157,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Words
 
-- **Narration** · represented · 1 met · 12 wanted · 18 defects
+- **Narration** · represented · 1 met · 12 wanted · 19 defects
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1296,7 +1296,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ keeps where the company stands, the hour and what it has done, across a save
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement PR-02 P2: R6: durable command aliases and step-scoped digests for kept transcripts
-- **Start-up and loading** · represented · 1 met · 15 wanted · 8 defects
+- **Start-up and loading** · represented · 1 met · 15 wanted · 9 defects
   - ✓ keeps the game once, however many legs it goes
   - requirement OR-126 P1: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a…
   - requirement OR-137 P1: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17…
@@ -1460,7 +1460,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Sites with purposes, use, abandonment, damage and later dwellers (Exploration and adventure sites) · 0 wanted · 0 defects
 - Rooms holding what their history would leave (Exploration and adventure sites) · 0 wanted · 0 defects
 - Clues that join places and sources (Exploration and adventure sites) · 0 wanted · 0 defects
-- Preparation, light, supplies, wounds and retreat in how exploring goes (Exploration and adventure sites) · 0 wanted · 0 defects
+- Preparation, light, supplies, wounds and retreat in how exploring goes (Exploration and adventure sites) · 0 wanted · 2 defects
 - New instruments and skills that make known places new (Exploration and adventure sites) · 0 wanted · 0 defects
 - Rare ways into older, deeper or other-worldly places (Exploration and adventure sites) · 0 wanted · 0 defects
 - Towns and peoples with histories before the company came (History, civilizations, artifacts and cosmology) · 0 wanted · 0 defects
@@ -1633,7 +1633,7 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds) · 0 wanted · 0 defects
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds) · 0 wanted · 0 defects
 
-### Capabilities neither built nor asked for (188)
+### Capabilities neither built nor asked for (187)
 
 - A life from level zero, little trained, to an exceptional figure (Character development, charms and the Book)
 - Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions (Character development, charms and the Book)
@@ -1653,7 +1653,6 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Sites with purposes, use, abandonment, damage and later dwellers (Exploration and adventure sites)
 - Rooms holding what their history would leave (Exploration and adventure sites)
 - Clues that join places and sources (Exploration and adventure sites)
-- Preparation, light, supplies, wounds and retreat in how exploring goes (Exploration and adventure sites)
 - New instruments and skills that make known places new (Exploration and adventure sites)
 - Rare ways into older, deeper or other-worldly places (Exploration and adventure sites)
 - Towns and peoples with histories before the company came (History, civilizations, artifacts and cosmology)
@@ -1824,13 +1823,14 @@ The first principle of housekeeping: every capability has a met scenario whose s
 - Identity, cause, knowledge, change, authority and intent shared across worlds (Generation and coherent worlds)
 - Player, author and procedural agent meeting one authoritative fiction (Generation and coherent worlds)
 
-### Capabilities asked for that no scenario proves (7)
+### Capabilities asked for that no scenario proves (8)
 
 - **Countries and regions** (The land): 28 wanted, 7 defects
 - **Settlements by terrain and scale** (Settlements): 1 wanted, 1 defects
 - **Cities of the canon, seated by rule** (Settlements): 1 wanted, 0 defects
 - **Learning: colleges, libraries, scholars** (Institutions): 1 wanted, 0 defects
 - **Wonders declared, discovered and afforded** (Places to explore): 1 wanted, 0 defects
+- **Preparation, light, supplies, wounds and retreat in how exploring goes** (Exploration and adventure sites): 0 wanted, 2 defects
 - **Reputation and standing** (Consequence): 2 wanted, 0 defects
 - **Free-form input** (The page): 2 wanted, 0 defects
 
