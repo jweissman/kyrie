@@ -105,6 +105,21 @@ Feature: Fights that cost
     In: Conflict › A bare hand's blow
     Test: lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
 
+  Scenario: tells the rounds in order, each said once where it begins, and what came since the company acted as new
+    Spec: test/small/fight-rounds-told.test.ts
+    In: a fight told round by round
+    Test: tells the rounds in order, each said once where it begins, and what came since the company acted as new
+
+  Scenario: say the onslaught once where the act that drew it out ends on it
+    Spec: test/small/fight-onslaught-once.test.ts
+    In: the fight's opening lines
+    Test: say the onslaught once where the act that drew it out ends on it
+
+  Scenario: is held on the frame that ended it, and not told again by a command of the focus
+    Spec: test/small/fight-over-stays-over.test.ts
+    In: a fight that is over
+    Test: is held on the frame that ended it, and not told again by a command of the focus
+
   @CP-19 @P1 @requirement
   Scenario: Split from CP-18
     Wanted: Split from CP-18: the first hour's fights on the representative route (the content thread's 3x to 10x,
@@ -290,3 +305,37 @@ Feature: Fights that cost
     Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a lock's roll and tension wanted in the
       templates: a design request, no contract broken
     When: M21, rules
+
+  @OR-3304 @P2 @requirement
+  Scenario: A wound-up blow answered
+    Wanted: A wound-up blow answered: a foe winding up (Telegraph) is the clearest choice a round can offer, and the
+      hand does not say what answers it; a guard taken against the one it is aimed at, a step back, or a blow that
+      lands first spoils or halves it, said on the row as its stake ("Defend: the ghoul's raking blow lands at half")
+      | the combat study, 29 November (doc/design/direction-2026-11-29-combat.md §4, §5)
+    Status: open (29 Nov)
+    How: acceptance: in a fight with a wound-up blow, a row of the hand names it and what it does to it, and taking it
+      changes the blow's harm, held by a fragment; the study's choice-mattered share in fair and hard fights rises above
+      the dice's spread
+    When: M22-beta, Game
+
+  @OR-3305 @P2 @requirement
+  Scenario: Running is an honest choice
+    Wanted: Running is an honest choice: a careful novice who runs at half strength or when warned wins less than one
+      who stands in most bands of the reference dungeon (the drinker: 0 of 12 against 11 of 12; the alpha render 0
+      against 7), since flight after the moment is an even chance and a failed one a free round for the foe | the
+      combat study, 29 November (§3)
+    Status: open (29 Nov)
+    How: acceptance: the study's careful way fares no worse than the standing one in fair and hard fights, and better
+      in grave ones (scripts/fight-study.ts), the odds said on the row as now
+    When: M22-beta, Game
+
+  @OR-3306 @P2 @requirement
+  Scenario: The choice-mattered share held by the world gate
+    Wanted: The choice-mattered share held by the world gate: whether the hand's best and the plain blow end a
+      fight differently beyond the dice's own spread (15% of fights against 24% by luck alone, 29 November), and
+      the company's hit points lost by encounter, read from the reference dungeon by scripts/fight-study.ts, held as
+      quantity measures | the combat study, 29 November
+    Status: open (29 Nov)
+    How: acceptance: two quantity measures (combat's choice-mattered share and lost-by-encounter quartiles) with
+      bands read from CI, the measure's soundness argued in doc/design/direction-2026-11-29-combat.md
+    When: M22-beta, Instruments
