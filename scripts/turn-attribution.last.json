@@ -1,33 +1,33 @@
 {
  "about": "Where a turn of the golden walk goes, by part (ms a turn, self time) and its journey legs (ms a leg): bun scripts/turn-attribution.ts",
- "at": "2026-11-28T21:29:49.901Z",
- "sha": "4c5702320",
+ "at": "2026-11-29T01:29:00.360Z",
+ "sha": "324971265",
  "reading": {
   "turns": 59,
-  "turn": 126.3,
+  "turn": 140.4,
   "parts": {
-   "screen": 35.8,
-   "act": 29.6,
-   "runner": 15.8,
-   "legal": 13.1,
-   "glance": 12,
-   "observe": 5.9,
-   "leaf": 3.6,
-   "plan": 3.5,
-   "frame": 2.8,
-   "itinerary": 2.1,
-   "stop": 2,
-   "tell": 0.7,
-   "digest": 0.6,
-   "resolve": 0.6,
-   "leg": 0.6,
-   "aims": 0.4,
+   "screen": 37.9,
+   "act": 28.5,
+   "runner": 20.1,
+   "glance": 15,
+   "legal": 13.8,
+   "observe": 7.3,
+   "plan": 5.2,
+   "frame": 4,
+   "leaf": 3.9,
+   "itinerary": 2.8,
+   "stop": 2.3,
+   "tell": 0.8,
+   "digest": 0.8,
+   "resolve": 0.7,
+   "leg": 0.7,
+   "aims": 0.5,
    "receipt": 0
   },
   "legs": {
    "n": 17,
-   "ms": 64.4,
-   "stop": 11.5
+   "ms": 59.4,
+   "stop": 15.3
   }
  }
 }
