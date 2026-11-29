@@ -561,5 +561,13 @@ Feature: Architecture and layers
       region-growth.ts, region-works.ts and region-writer.ts 4 each, deep-carried.ts, region-quarters.ts,
       region-stock.ts and stock-openings.ts 3 each, region-market.ts, region-zones.ts and town-natures.ts 2 each, and
       ones (deep-cache, deep-order, memorial, origins, region-shops, region-threads, renewal, town-matters,
-      town-standing)
+      town-standing). 29 Nov, lang-45-1129: the reference town whole 18 (its places, its three and their purses, why
+      it is there, its shrine a place to rest), a generated town's three 5, a province's way in 4, the country's
+      history 4, a town's quarters 3, what is the matter 1, the threads' count 1, a cairn 1, a renewal's talk 1 and
+      the origin's inn 1 (town/settlement.kyrt's person, hearth, rest, quarter, within and matter, with its town, shop,
+      why, shrine and trader purse; scenes/borders.kyrt's edge; deep/history.kyrt's makers, successors and revealed;
+      town/threads.kyrt's measure; scenes/features.kyrt's cairn; scenes/word.kyrt's talk; origins/prologue.kyrt's
+      inn; their words still made in code; 36 countries' text byte for byte the same, every file seven assembled
+      worlds write and five worlds' for six origins the same but for which of a country's parts a declaration falls
+      in; text and values the same module and game on s0 and a1), 79 → 40 in 14 files
     When: M22-beta, Instruments

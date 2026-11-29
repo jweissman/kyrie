@@ -112,22 +112,18 @@ export class ReferenceSettlement {
   }
   static lines(s: Settlement, i: number, region: Region): string[] {
     const q = JSON.stringify, t = s.id, cult = RegionFaith.cults(region)[i]!, f = Foundings.of(region, i);
+    const [x, y] = RegionGeography.town(region, i), g = this.group;
     return [
-      `  Place ${t} ${q(s.name)} is settlement within region at ${this.cell(region, i)}.`,
-      `  Initially Assert townSize(${t}, size_${s.size}).`,
-      `  Place ${t}_green ${q(f.heart)} is room within ${t} at 1, 1.`,
-      `  Place ${t}_shop ${q(`${s.merchant}'s store`)} is room within ${t} at 2, 1.`,
-      `  Passage ${t}_shop_door ${q(`${s.merchant}'s door`)} is door between ${t}_shop and ${t}_green.`,
+      ...g('town', { t, name: q(s.name), x: `${x}`, y: `${y}`, size: s.size, heart: q(f.heart) }),
+      ...g('shop', { t, name: q(`${s.merchant}'s store`), door: q(`${s.merchant}'s door`) }),
       SettlementWriter.observe(`${t}_shop_scene`, `${t}_shop`, { aspect: 'fixture', when: 'true',
         text: `A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.` }),
-      `  Place ${t}_taproom ${q(this.house(s))} is room within ${t} at 1, 0.`,
-      `  Passage ${t}_inn_door ${q(`${s.innkeeper}'s door`)} is door between ${t}_taproom and ${t}_green.`,
+      ...g('hearth', { t, house: q(this.house(s)), door: q(`${s.innkeeper}'s door`) }),
       SettlementWriter.observe(`${t}_tap`, `${t}_taproom`, { aspect: 'fixture', when: 'true',
         text: `A fire in the middle of the floor, and the smoke going up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench.` }),
-      `  Place ${t}_shrine ${q(`the shrine of ${cult.name}`)} is room within ${t} at 0, 1.`,
-      `  Passage ${t}_shrine_door ${q('the shrine\'s doorway')} is doorway between ${t}_shrine and ${t}_green.`,
-      `  Initially Assert restful(${t}_shrine).`,
-      this.trader(s, f, region), this.dealer(s, f, region), this.keeper(s, f, region),
+      ...g('shrine', { t, room: q(`the shrine of ${cult.name}`), door: q('the shrine\'s doorway') }),
+      ...g('rest', { t }),
+      ...this.trader(s, f, region), ...this.dealer(s, f, region), ...this.keeper(s, f, region),
       ...TownMatters.plain(s), ...this.uneasy(s),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
       ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
@@ -135,7 +131,7 @@ export class ReferenceSettlement {
         text: SettlementScenes.green(region, i, cult.name), teaches: `${t}_why` }),
       SettlementWriter.observe(`${t}_night`, `${t}_green`, { aspect: 'fixture', when: 'dark()',
         text: SettlementScenes.night(region, i) }),
-      `  Entity ${t}_why: fact ${q(`${f.why} ${this.oldest(region, s)}`.trim())}.`,
+      ...g('why', { t, why: q(`${f.why} ${this.oldest(region, s)}`.trim()) }),
       ...RegionFaith.lines(s, cult, `${t}_shrine`),
       // A path to companionship with the town's people, proved on its shrine's keeper (OR-2520).
       ...TownStanding.lines(region, s, f, cult),
@@ -157,8 +153,10 @@ export class ReferenceSettlement {
   static table(t: string): string[] {
     return ReferenceSettlement.dealt.flatMap(x => KyrTemplates.fill(x.lines, { t }));
   }
-  // The settlement's place on its country's atlas, as SettlementWriter writes it.
-  private static cell(region: Region, i: number): string { return RegionGeography.town(region, i).join(', '); }
+  // The town's places in the author's words (data/generation/town/settlement.kyrt), as a generated town's are.
+  private static group(this: void, group: string, values: Record<string, string>): string[] {
+    return SettlementWriter.group(group, values, 'reference');
+  }
   // Trader 2's house, by what the place lives by.
   static house(s: Settlement): string { return `${s.innkeeper}'s house`; }
   private static oldest(region: Region, s: Settlement): string {
@@ -170,43 +168,46 @@ export class ReferenceSettlement {
   }
   // Trader 1: provisions, equipment, buying and selling. They buy back what they sell (at half its worth: sell_ware),
   // and whatever of value comes up out of the ground, as far as their purse goes.
-  private static trader(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string {
-    const q = JSON.stringify, t = s.id;
-    return `  Person ${t}_merchant ${q(s.merchant)} at ${t}_shop { Role "keeper of the store at ${s.name}, who sells what the woods`
-      + ` ask for and buys what comes out of them". ${SettlementWriter.of(s, 'merchant', region)}`
-      + ` Peaceable.${SettlementWriter.pronoun(s, 'merchant', f)} ${this.sells([...this.provisions, ...this.arms, ...this.dearer])}`
-      + ` Buys grave_rings for 8 coin. Buys chapel_plate for 12 coin. }\n`
-      + `  Initially Assert buysValuables(${t}_merchant). Initially Set purse(${t}_merchant) to 600.`
-      + ` Initially Set quantity(${t}_merchant, gold) to 600.${RegionShops.dealsIn(`${t}_merchant`, 'general')}`
-      + `${RegionShops.dealsIn(`${t}_merchant`, 'arms')}`;
+  private static trader(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
+    const t = s.id, who = `${t}_merchant`;
+    return [...SettlementWriter.person({ who, name: s.merchant, at: `${t}_shop`,
+      role: `keeper of the store at ${s.name}, who sells what the woods ask for and buys what comes out of them`,
+      of: SettlementWriter.of(s, 'merchant', region), pronoun: SettlementWriter.pronoun(s, 'merchant', f) }, '',
+    ` ${this.sells([...this.provisions, ...this.arms, ...this.dearer])} Buys grave_rings for 8 coin. Buys chapel_plate for 12 coin.`,
+    'reference'),
+    ...SettlementWriter.purse(who, 600, `${RegionShops.dealsIn(who, 'general')}${RegionShops.dealsIn(who, 'arms')}`,
+      'reference')];
   }
   // Trader 2: what the country gives, and exchange; whatever is gathered or hunted in the woods is bought here, and
   // everything heard of them is told here (the rumours of the country are this one's, as an innkeeper's are). The
   // wonders that come up out of the old places are bought here too, at half their worth, for the chest (OR-1621: a
   // ring of protection carried up out of the grave had sold nowhere in the town).
-  private static dealer(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string {
-    const q = JSON.stringify, t = s.id, own = SettlementWriter.trade(s);
+  private static dealer(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
+    const t = s.id, own = SettlementWriter.trade(s), who = `${t}_innkeeper`;
     const have = new Set(this.remedies.map(([w]) => w));
     const local = own.stock.filter(([w]) => !have.has(w) && !this.provisions.some(([p]) => p === w));
     const buys = [...new Map([...own.buys, ...Herbals.buys()]).entries()]
       .map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ');
-    return `  Person ${t}_innkeeper ${q(s.innkeeper)} at ${t}_taproom { Role "${own.role} at ${s.name}, who trades in what`
-      + ` the woods give and hears what is seen in them". ${SettlementWriter.of(s, 'innkeeper', region)}`
-      + ` Profession herbalist. Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''} }\n`
-      + `  Initially Assert buysValuables(${t}_innkeeper). Initially Set purse(${t}_innkeeper) to 200.`
-      + ` Initially Set quantity(${t}_innkeeper, gold) to 200.${RegionShops.dealsIn(`${t}_innkeeper`, 'remedies')}`
-      + `${RegionShops.dealsIn(`${t}_innkeeper`, 'rare')}`;
+    return [...SettlementWriter.person({ who, name: s.innkeeper, at: `${t}_taproom`,
+      role: `${own.role} at ${s.name}, who trades in what the woods give and hears what is seen in them`,
+      of: SettlementWriter.of(s, 'innkeeper', region), pronoun: SettlementWriter.pronoun(s, 'innkeeper', f) },
+    'Profession herbalist. ', ` ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''}`,
+    'reference'),
+    ...SettlementWriter.purse(who, 200, `${RegionShops.dealsIn(who, 'remedies')}${RegionShops.dealsIn(who, 'rare')}`,
+      'reference')];
   }
   // The shrine: rest (a pallet by its fire for a coin, or a night on its floor for a ration), recovery (a dressing,
   // and the old learning of a restoration) and reflection, at its altar (RegionFaith).
-  private static keeper(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string {
-    const q = JSON.stringify, t = s.id;
+  private static keeper(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
+    const t = s.id;
     // A cleric, where their people may be one: one the company may come to ask along (TownStanding).
     const people = s.people?.priest ?? s.folk ?? region.ancestry;
     const calling = RegionRecruits.allows(people, 'cleric') ? ' Calling cleric.' : '';
-    return `  Person ${t}_priest ${q(s.priest)} at ${t}_shrine { Role ${q(SettlementWriter.called(region, s))}. ${SettlementWriter.of(s, 'priest', region)} Profession priest.${calling} Peaceable.${SettlementWriter.pronoun(s, 'priest', f)}`
-      + ` Offers lodging "a pallet by the shrine's fire, and a bowl of what is in the pot" for 1 coin.`
-      + ` Offers healing "a dressing, and a prayer said over it" for 2 coin.`
-      + ` Offers restoring "a restoration" for 100 coin. }`;
+    return SettlementWriter.person({ who: `${t}_priest`, name: s.priest, at: `${t}_shrine`,
+      role: SettlementWriter.called(region, s), of: SettlementWriter.of(s, 'priest', region),
+      pronoun: SettlementWriter.pronoun(s, 'priest', f) }, `Profession priest.${calling} `,
+    ' Offers lodging "a pallet by the shrine\'s fire, and a bowl of what is in the pot" for 1 coin.'
+      + ' Offers healing "a dressing, and a prayer said over it" for 2 coin.'
+      + ' Offers restoring "a restoration" for 100 coin.', 'reference');
   }
 }

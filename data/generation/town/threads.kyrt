@@ -7,7 +7,9 @@
 // threads (a wheel with a wing; the Fourth Stone; a grey blank on a map called the Works; the Office of the Road) so that
 // a company who has heard three of them may notice the pattern, and is not told it. None says why the Empire ended, whether
 // anything of it survives, who will be king, or what the Works is. Each teaches one fact (Entity ..: fact) so that what the
-// company has heard is kept in its Journal as hearsay.
+// company has heard is kept in its Journal as hearsay. `measure` how many of them the company has heard, once a country.
+--- measure
+  Measure heard_threads(group).
 --- thread coin 1
   Entity {t}_th_coin: fact "A trader in {town} keeps a coin that is too bright for its age: a thin Imperial piece, the wheel with a wing on one face and a regnal year on the other that is higher than any list of reigns allows. Either it is a forgery, or the Empire went on striking coin after its records stop.".
   Topic {t}_th_coin_ask with {t}_merchant "Ask {{t}_merchant} about the coin on the cord round {their {t}_merchant} neck" when not knows(actor, {t}_th_coin) once {

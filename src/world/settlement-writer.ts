@@ -41,8 +41,18 @@ export class SettlementWriter {
   static readonly q = JSON.stringify;
   // The town's own places: the author's, in data/generation/town/settlement.kyrt.
   static readonly template = KyrTemplates.parse(text);
-  private static group(group: string, values: Record<string, string>): string[] {
-    return KyrTemplates.group(this.template, group, values, 'settlement');
+  static group(group: string, values: Record<string, string>, generator = 'settlement'): string[] {
+    return KyrTemplates.group(this.template, group, values, generator);
+  }
+  // Someone of the town (the template's `person`): work, a clause or none, ending in a space; sells beginning with one.
+  static person(at: { who: string; name: string; at: string; role: string; of: string; pronoun: string },
+    work: string, sells: string, generator = 'settlement'): string[] {
+    return this.group('person', { ...at, name: this.q(at.name), role: this.q(at.role), work, sells }, generator);
+  }
+  // What a dealer buys with (the template's trader purse), and what they deal in.
+  static purse(keeper: string, purse: number, deals: string, generator = 'settlement'): string[] {
+    return KyrTemplates.declared(this.template.sections.find(x => x.group === 'trader' && x.option === 'purse')!.lines,
+      { keeper, purse: `${purse}`, deals }, `${generator} purse`);
   }
   // An Observe of the town, declared as a value (ModuleSource: AX-04, generated-ir.md's first step), its Kyr beside it
   // for inspection: what the parser would make of the line, made here, never parsed. when: one of the few conditions
@@ -90,9 +100,9 @@ export class SettlementWriter {
         ...this.trade(s).scene ? [this.observe(`${s.id}_shop_scene`, `${s.id}_shop`, { aspect: 'fixture', when: 'true',
           text: this.trade(s).scene! })] : []]
         : [],
-      this.keeper(s, f, region),
-      this.priest(s, f, region),
-      this.merchant(s, f, region),
+      ...this.keeper(s, f, region),
+      ...this.priest(s, f, region),
+      ...this.merchant(s, f, region),
       ...TownMatters.lines(s),
       ...RegionRecruits.traveller(s, i, region, has.taproom ? `${s.id}_taproom` : `${s.id}_green`),
       this.observe(`${s.id}_day`, `${s.id}_green`, { aspect: 'fixture', when: 'not dark()',
@@ -160,27 +170,29 @@ export class SettlementWriter {
   // Whoever keeps travellers: an innkeeper, or an alehouse-keeper, a guest-master, a sutler, or whoever speaks for a
   // hamlet and has a hayloft; each with what they ask for a night, the food they can spare, and a light for the road
   // (a ranger asked six of a country's people for a candle, and none sold one: the cold evaluation).
-  private static keeper(s: Settlement, f: Founding, region: Region): string {
+  private static keeper(s: Settlement, f: Founding, region: Region): string[] {
     const q = this.q, k = Foundings.table.keeping[f.keeping], stock = this.stock(s);
     const at = f.keeping === 'none' ? `${s.id}_green` : `${s.id}_taproom`;
     const work = f.keeping === 'inn' ? 'Profession innkeeper.'
       : `Background ${k.background}. Offers lodging ${q(k.lodging![0])} for ${k.lodging![1]} coin.`;
-    return `  Person ${s.id}_innkeeper ${q(s.innkeeper)} at ${at} { Role ${q(Foundings.fill(k.role, this.words(s)))}. ${this.of(s, 'innkeeper', region)} ${work} Peaceable.${this.pronoun(s, 'innkeeper', f)} `
-      + `Sells rations for ${stock.price} coin from ${f.keeping === 'none' ? Math.min(2, stock.stock) : stock.stock}. `
+    return this.person({ who: `${s.id}_innkeeper`, name: s.innkeeper, at, role: Foundings.fill(k.role, this.words(s)),
+      of: this.of(s, 'innkeeper', region), pronoun: this.pronoun(s, 'innkeeper', f) }, `${work} `,
+    ` Sells rations for ${stock.price} coin from ${f.keeping === 'none' ? Math.min(2, stock.stock) : stock.stock}. `
       + `Sells torch for 1 coin from ${f.keeping === 'none' ? 1 : 3}. Sells candle for 1 coin from ${f.keeping === 'none' ? 2 : 4}.`
-      + `${s.size === 'hamlet' ? Outfitters.hamlet.map(([what, fee, n]) => ` Sells ${what} for ${fee} coin from ${n}.`).join('') : ''} }`;
+      + `${s.size === 'hamlet' ? Outfitters.hamlet.map(([what, fee, n]) => ` Sells ${what} for ${fee} coin from ${n}.`).join('') : ''}`);
   }
   // Only a town's priest has the learning to call the dead back, and keeps a copy of the old orders' glossary of the
   // old script, for whoever would read the makers' stones.
-  private static priest(s: Settlement, f: Founding, region: Region): string {
-    const q = this.q;
+  private static priest(s: Settlement, f: Founding, region: Region): string[] {
     const where = f.holy === 'wayside' ? `${s.id}_green` : `${s.id}_shrine`;
-    return `  Person ${s.id}_priest ${q(s.priest)} at ${where} { Role ${q(this.called(region, s))}. ${this.of(s, 'priest', region)} Profession priest. Peaceable.${this.pronoun(s, 'priest', f)}${s.size === 'town' ? ' Offers raising "a raising of the dead" for 150 coin. Offers restoring "a restoration" for 100 coin. Sells old_glossary for 80 coin from 1.' : ''} }`;
+    return this.person({ who: `${s.id}_priest`, name: s.priest, at: where, role: this.called(region, s),
+      of: this.of(s, 'priest', region), pronoun: this.pronoun(s, 'priest', f) }, 'Profession priest. ',
+    s.size === 'town' ? ' Offers raising "a raising of the dead" for 150 coin. Offers restoring "a restoration" for 100 coin. Sells old_glossary for 80 coin from 1.' : '');
   }
   // The merchant a settlement's trade supports, with that kind of merchant's stock and what they will buy: in a shop,
   // or at their own door on the heart.
-  private static merchant(s: Settlement, f: Founding, region: Region): string {
-    const t = this.trade(s), q = this.q;
+  private static merchant(s: Settlement, f: Founding, region: Region): string[] {
+    const t = this.trade(s);
     const have = t.stock.map(([w]) => w);
     const wares = [...t.stock, ...RegionShops.wares(region, s, { trades: t.trades ?? [], have }),
       // A village's own chandler has its few ordinary things besides (see GeneralStores.village).
@@ -192,11 +204,10 @@ export class SettlementWriter {
     // Every merchant deals in valuables too, as far as their purse goes: a town's goes further than a hamlet's.
     const purse = ({ town: 600, village: 120 } as Record<string, number>)[s.size] ?? 60;
     const role = f.selling === 'shop' ? t.role : Foundings.fill(Foundings.table.selling.door.role, { role: t.role });
-    return `  Person ${s.id}_merchant ${q(s.merchant)} at ${s.id}_${f.selling === 'shop' ? 'shop' : 'green'} { Role ${q(role)}. ${this.of(s, 'merchant', region)}`
-      + `${t.profession ? ` Profession ${t.profession}.` : ''} Peaceable.${this.pronoun(s, 'merchant', f)} ${sells}${buys ? ` ${buys}` : ''} }\n`
-      + `  Initially Assert buysValuables(${s.id}_merchant). Initially Set purse(${s.id}_merchant) to ${purse}.`
-      + ` Initially Set quantity(${s.id}_merchant, gold) to ${purse}.`
-      + RegionShops.dealsIn(`${s.id}_merchant`, RegionShops.merchants[s.merchantType ?? 'chandler']);
+    return [...this.person({ who: `${s.id}_merchant`, name: s.merchant, at: `${s.id}_${f.selling === 'shop' ? 'shop' : 'green'}`,
+      role, of: this.of(s, 'merchant', region), pronoun: this.pronoun(s, 'merchant', f) },
+    t.profession ? `Profession ${t.profession}. ` : '', ` ${sells}${buys ? ` ${buys}` : ''}`),
+    ...this.purse(`${s.id}_merchant`, purse, RegionShops.dealsIn(`${s.id}_merchant`, RegionShops.merchants[s.merchantType ?? 'chandler']))];
   }
   // The merchant a settlement's trade supports.
   static trade(s: Settlement): MerchantType {

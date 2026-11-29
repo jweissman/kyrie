@@ -16,6 +16,13 @@
 // And `trade`, where roads come into it: while anyone tolls one ({!tolled}, any of them tolled) the inn's meal is
 // dearer ({dear}) and is not made good; when they are open ({!open}), and the farms have not been robbed, it is
 // {price} again and the inn restocks a sack a day up to {stock}; and they grumble at {at} while it is tolled.
+// Its quarters (src/world/region-quarters.ts): `quarter` {id} of the town, as the town calls it ({!name}), walked to at
+// its heart, the place {heart}; `within` each place {r} that lies in it. And what is the matter in it
+// (src/world/town-matters.ts): `matter` the asking of {who} ({!label}), and what they say ({!says}), once.
+// Its people (src/world/settlement-writer.ts, reference-settlement.ts): `person` {who}, {!name}, at {at}, what they
+// do ({!role}), who they are ({!of}), their work ({!work}), how they are spoken of ({!pronoun}) and what they sell or
+// offer ({!sells}); and in the reference game's town, `hearth` the house where travellers sleep ({!house}), a room of
+// the town itself, and its door onto the heart; `rest` its shrine a place to rest.
 --- town
   Place {t} {!name} is settlement within region at {x}, {y}.
   Initially Assert townSize({t}, size_{size}).
@@ -69,3 +76,20 @@
     Says "{{keeper}} counts them off on a hand. '{named}. Nobody goes to them that has any sense,' and {{keeper}} tells you how each is come to.".
     On discuss { {!known} Assert knows(actor, {t}_country_told). }
   }
+--- quarter
+  Entity {t}_q_{id}: quarter {!name}.
+  Initially Assert heartOf({t}_q_{id}, {t}_{heart}).
+--- within
+  Initially Assert inQuarter({t}_{r}, {t}_q_{id}).
+--- matter
+  Topic {who}_matter with {who} {!label} when not toldMatter({who}, actor) once {
+    Says {!says}.
+    On discuss { Assert toldMatter({who}, actor). }
+  }
+--- person
+  Person {who} {!name} at {at} { Role {!role}. {!of} {!work}Peaceable.{!pronoun}{!sells} }
+--- hearth
+  Place {t}_taproom {!house} is room within {t} at 1, 0.
+  Passage {t}_inn_door {!door} is door between {t}_taproom and {t}_green.
+--- rest
+  Initially Assert restful({t}_shrine).

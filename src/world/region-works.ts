@@ -15,6 +15,8 @@ import greatTower from '../../data/generation/works/great_watchtower.kyrt' with 
 import { Histories, type History, type Work } from './history/histories';
 import { DeepPurposes } from './deep/deep-purposes';
 import { DeepSites } from './deep/deep-sites';
+import { DeepHistory } from './deep/deep-history';
+import { KyrTemplates } from './kyr-template';
 import { WorkPlans } from './history/work-plans';
 import { RegionGeography } from './region-geography';
 import { RegionSites } from './region-sites';
@@ -163,19 +165,23 @@ export class RegionWorks {
     if (!fact) { throw new Error(`No history called ${part}`); }
     return fact;
   }
+  // The country's history in the author's words (data/generation/deep/history.kyrt's makers, successors, revealed).
+  private static told(this: void, group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(DeepHistory.template, group, values, 'works history');
+  }
   private static facts(region: Region): string[] {
     const history = region.history!, q = JSON.stringify, first = history.makers[0]!, s = history.successors;
     const lines = [...RegionRenewal.lines()];
-    lines.push(...history.makers.flatMap((m, i) => [`  Discovery history_${m.art} ${q(i ? `${m.epithet.replace(/^t/, 'T')} made things in this country too, before the folk. ${m.craft} ${m.belief}`
-      : `Before the folk came, ${m.epithet} held this country. ${m.craft} ${m.belief}`)}.`,
-    `  Discovery history_${m.art}_fate ${q(`How ${m.epithet} ended: ${m.fate}`)}.`]));
+    const told = this.told;
+    lines.push(...history.makers.flatMap((m, i) => told('makers', { art: m.art, told: q(i ? `${m.epithet.replace(/^t/, 'T')} made things in this country too, before the folk. ${m.craft} ${m.belief}`
+      : `Before the folk came, ${m.epithet} held this country. ${m.craft} ${m.belief}`), fate: q(`How ${m.epithet} ended: ${m.fate}`) })));
     // The kingdom came after all of them: cut in the Barrow-Kin's barrow, it did not follow the Water-Wardens alone.
     const before = history.makers.map(m => m.epithet).join(' and ');
-    lines.push(`  Discovery history_successors ${q(`After ${before} came the kingdom of ${s.name}, where the power lay with ${s.were}. It fell to ${s.fall}.`)}.`);
+    lines.push(...told('successors', { after: q(`After ${before} came the kingdom of ${s.name}, where the power lay with ${s.were}. It fell to ${s.fall}.`) }));
     const great = region.sites.find(x => x.work?.great);
     const seat = great && RegionGeography.seats(region).find(x => x.site === great);
     if (great && seat) {
-      lines.push(`  Observe ${great.id}_revealed near party when knows(party, history_${first.art}) and knows(party, history_${first.art}_fate) and not knows(party, ${great.id}_found) ${q(`Put together, what you have of ${first.epithet}, who they were and how they ended, points somewhere no single stone names: where they went at the end. If it is right, it was ${RegionSites.where(seat, region)}.`)} teaches ${great.id}_found.`);
+      lines.push(...told('revealed', { great: great.id, art: first.art, seen: q(`Put together, what you have of ${first.epithet}, who they were and how they ended, points somewhere no single stone names: where they went at the end. If it is right, it was ${RegionSites.where(seat, region)}.`) }));
     }
     return lines;
   }

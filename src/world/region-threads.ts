@@ -15,11 +15,12 @@ import { RegionKey } from './region-key';
 export class RegionThreads {
   static readonly template = KyrTemplates.parse(text);
   static lines(region: Region): string[] {
-    const options = new Draw(`${RegionKey.of(region)}:threads`).shuffle([...new Set(this.template.sections.map(s => s.option))]);
+    const options = new Draw(`${RegionKey.of(region)}:threads`).shuffle([...new Set(this.template.sections
+      .filter(s => s.group === 'thread').map(s => s.option))]);
     const seats = RegionGeography.seats(region).filter(x => x.site.cell !== undefined && !x.site.work?.great
       && !x.site.work?.deep && !x.site.work?.imperial);
     // None in the reference game's town, thin and mundane (the owner, 26 November): no thread is drawn for it.
-    return ['  Measure heard_threads(group).', ...region.settlements.flatMap((s, i) => ReferenceSettlement.is(region, s) ? [] : (() => {
+    return [...KyrTemplates.group(this.template, 'measure', {}, 'threads'), ...region.settlements.flatMap((s, i) => ReferenceSettlement.is(region, s) ? [] : (() => {
       const option = options[i % options.length]!, near = RegionRumours.nearest(region, s, seats)[0];
       const values = { t: s.id, town: s.name, kingdom: region.history?.successors.name ?? 'the old kingdom',
         deity: region.deity, ...near ? { site: near.site.id, sitename: near.site.name,

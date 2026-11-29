@@ -10,10 +10,12 @@ export class OriginPrologue {
   static readonly template = KyrTemplates.parse(text);
   // The lines for one country, and what they import (the inn's taproom, where whoever was met goes on to).
   static lines(key: string, values: { approach: string; inn: string; home: string; folk: string }): string[] {
-    const options = this.template.sections.filter(s => s.group !== 'base');
+    const options = this.template.sections.filter(s => s.group !== 'base' && s.group !== 'inn');
     if (!options.length) { return []; }
     const chosen = new Draw(`${key}:prologue`).weighted(options.map(o => [o, o.weight] as const));
     return KyrTemplates.fill([...this.template.sections.filter(s => s.group === 'base'), chosen].flatMap(s => s.lines),
       values);
   }
+  // The inn, declared once in the origin's module (the template's `inn`).
+  static inn(): string[] { return KyrTemplates.met(this.template, 'inn', {}); }
 }

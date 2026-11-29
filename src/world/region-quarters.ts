@@ -1,5 +1,7 @@
 import table from '../../data/generation/town/quarters.json';
 import type { Region } from './region-writer';
+import { KyrTemplates } from './kyr-template';
+import settlement from '../../data/generation/town/settlement.kyrt' with { type: 'text' };
 
 interface Quarter { name: string; heart: string; roles: string[] }
 interface Laid { quarter: Quarter; places: string[]; heart: string }
@@ -17,6 +19,8 @@ const quarters = table as unknown as { least: number; quarters: Record<string, Q
 // the town calls its heart ("the market-place"), not by the table's word for every town's ("the green"): standing on
 // the market-place of Reedford, the page had called where the company stood "the green", and the shops "the market".
 export class RegionQuarters {
+  // A quarter and what lies in it, in the author's words (data/generation/town/settlement.kyrt's `quarter`, `within`).
+  private static readonly template = KyrTemplates.parse(settlement);
   static lines(region: Region, written: string[]): string[] {
     const q = JSON.stringify, out: string[] = [];
     for (const s of region.settlements) {
@@ -24,9 +28,9 @@ export class RegionQuarters {
       if (roles.length < quarters.least) { continue; }
       const laid = this.laid(roles, this.open(s.id, written));
       for (const [id, { quarter, places, heart }] of Object.entries(laid)) {
-        out.push(`  Entity ${s.id}_q_${id}: quarter ${q(this.named(quarter.name, { town: s, heart, written }))}.`,
-          `  Initially Assert heartOf(${s.id}_q_${id}, ${s.id}_${heart}).`,
-          ...places.map(r => `  Initially Assert inQuarter(${s.id}_${r}, ${s.id}_q_${id}).`));
+        const values = { t: s.id, id, heart, name: q(this.named(quarter.name, { town: s, heart, written })) };
+        out.push(...KyrTemplates.group(this.template, 'quarter', values, 'quarters'),
+          ...places.flatMap(r => KyrTemplates.group(this.template, 'within', { ...values, r }, 'quarters')));
       }
     }
     return out;

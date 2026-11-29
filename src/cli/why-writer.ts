@@ -40,10 +40,10 @@ export class WhyWriter {
     }
     return this.templates = out;
   }
-  // A line of a Kyr template (data/generation: {t}, {town}, "{{t}_merchant}"), as a pattern; a template with no
-  // blank is no template, and is found where it is written.
+  // A line of a Kyr template (data/generation: {t}, {town}, "{{t}_merchant}", a piece put in as it is, {!name}), as a
+  // pattern; a template with no blank is no template, and is found where it is written.
   private static kyrt(line: string): RegExp | undefined {
-    const parts = line.trim().split(/\{\{[^}\s]*\}[^}\s]*\}|\{[a-z][\w.]*\}/);
+    const parts = line.trim().split(/\{\{[^}\s]*\}[^}\s]*\}|\{!?[a-z][\w.]*\}/);
     return parts.length > 1 ? this.joined(parts) : undefined;
   }
   private static joined(parts: string[]): RegExp | undefined {

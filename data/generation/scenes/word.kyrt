@@ -5,6 +5,8 @@
 // that says {!said} (`told`); a place a hook names is `place` ({local}). Heard from a carrier, `names` names the site
 // ({local} its name, {!first} none of the earlier tellers there, {!said} said in words of theirs); `leads` where the
 // fact leads, `by` and `via` the ways there. `searched` the way in found by looking about at {place}; `end` ends it.
+// And in a country begun again (src/world/renewal.ts), `talk`: each hook {h} talked of where travellers are kept, in
+// {room}, until it is heard ({!said}).
 --- head
 Module word_{instance} {!name} {
   Entity party: group "Your company".
@@ -44,3 +46,5 @@ Module word_{instance} {!name} {
 --- end
   Goal false.
 }
+--- talk
+  Observe {h}_talk_{room} at {room} as sign when not knows(party, {h}) {!said}.

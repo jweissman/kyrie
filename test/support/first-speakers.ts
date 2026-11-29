@@ -1,3 +1,4 @@
+import { ModuleSource } from '../../src/world/kyr-values';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 
@@ -8,7 +9,12 @@ export interface Spoken { seed: string; who: string; name: string; topic: string
 export class FirstSpeakers {
   static readonly roles = ['merchant', 'innkeeper', 'priest'];
   static async of(seed: string): Promise<Spoken[]> {
-    const world = await WorldAssembler.assemble(seed, new NodeBundleSource(), {});
+    // Read as its text (ModuleSource.asText): what the country's writers declare as values is in its words there too,
+    // the town's people and their topics among them (OR-2560: the reference town's are values).
+    ModuleSource.asText = true;
+    const world = await WorldAssembler.assemble(seed, new NodeBundleSource(), {}).finally(() => {
+      ModuleSource.asText = false;
+    });
     const files = [...(world.source as unknown as { files: Map<string, string> }).files]
       .filter(([p]) => p.endsWith('.kyr') && !p.includes('.ir.')).map(([, t]) => t);
     const names = new Map(files.flatMap(t => [...t.matchAll(/Person (\S+) "([^"]+)"/g)].map(m => [m[1]!, m[2]!])));

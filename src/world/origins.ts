@@ -135,7 +135,7 @@ export class Origins {
     // The inn, wherever whoever was met on the road goes on to or the origin's aim sends the company, is the origin's
     // once, however many ask for it.
     const more = at.opening ? StockOpenings.after(at.opening, o.manifest.id, values) : [];
-    const lines = [...bound.imports.inn ? ['  Place inn "the inn" is room.'] : [], ...prologue?.lines ?? [], ...more];
+    const lines = [...bound.imports.inn ? OriginPrologue.inn() : [], ...prologue?.lines ?? [], ...more];
     // A life begun elsewhere first knows nothing yet of what its origin begins knowing: it learns it as it is told
     // (an opening's after-template teaches it), not under the fallen roof of the opening.
     const filled = this.fill(o.source, values);

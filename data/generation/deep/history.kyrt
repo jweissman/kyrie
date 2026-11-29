@@ -2,6 +2,9 @@
 // A Kyr template (see src/world/kyr-template.ts), written for each alteration of a site's purpose whose room the site
 // has (see src/world/deep/deep-history.ts, which chooses the room and fills the words). {id} is the alteration's own
 // id and {room} its room; the rest are its words and kinds.
+// And the country's own history (src/world/region-works.ts): `makers` what is known of each who made things in it,
+// {art}, and how they ended ({!told}, {!fate}); `successors` the kingdom that came after them ({!after}); and `revealed`
+// where the first of them went at the end, the great work {great}, seen once both are known ({!seen}).
 --- scene
   Observe {id} at {room} when true "{scene}".
 --- document
@@ -28,3 +31,10 @@
   Discovery {id} "{found}".
   Item {id}_find "{name}" is {kind} at {room} hidden until {id}.
   Observe {id}_seen at {room} when searched(party, {room}) and at({id}_find, {room}) "{found}" teaches {id}.
+--- makers
+  Discovery history_{art} {!told}.
+  Discovery history_{art}_fate {!fate}.
+--- successors
+  Discovery history_successors {!after}.
+--- revealed
+  Observe {great}_revealed near party when knows(party, history_{art}) and knows(party, history_{art}_fate) and not knows(party, {great}_found) {!seen} teaches {great}_found.

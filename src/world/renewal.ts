@@ -58,9 +58,8 @@ export class Renewal {
     if (word) {
       // Talked of where travellers are kept, until it is heard.
       const talk = (entry.manifest.hooks ?? []).flatMap((hook, i) => Object.keys(word.imports)
-        .filter(k => /_taproom$/.test(k)).map(room => `  Observe h${i + 1}_talk_${room} at ${room} as sign when not`
-          + ` knows(party, h${i + 1}) ${JSON.stringify(`The talk here is all of ${ScenarioWord.plainly(hook.topic,
-            placement, region)}.`)}.`));
+        .filter(k => /_taproom$/.test(k)).flatMap(room => ScenarioWord.talk(`h${i + 1}`, room,
+          `The talk here is all of ${ScenarioWord.plainly(hook.topic, placement, region)}.`)));
       files[`${root}/module.json`] = JSON.stringify(word.manifest);
       files[`${root}/word.kyr`] = word.source.replace(/\}$/, `${talk.join('\n')}\n}`);
       requests.push({ id: this.id(n), bundle: `${root}/module.json`, imports: word.imports });

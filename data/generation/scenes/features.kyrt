@@ -4,7 +4,8 @@
 // custom ({marked}: {!custom}, and how it is after, {!done}), the custom kept once; where something is found there by
 // looking ({find}: {!found}, of the catalog's kind {kind}, told while it lies there by {!lying}), the find, a mark the
 // company keeps, not something learned to be told of in the journal; and where it means something to one with the
-// knowledge for it ({known}: {!known}, by {by}), what it means, known from then on.
+// knowledge for it ({known}: {!known}, by {by}), what it means, known from then on. And `cairn` where someone who came
+// before lies, at {place}: what is heaped over them ({!heaped}), kept in a country begun again (src/world/memorial.ts).
 --- thing unless marked
   Thing {id} {!name} at {at} {
     Tries looking.
@@ -28,3 +29,5 @@
 --- thing if known
   Discovery {id}_read {!known}.
   Observe {id}_reading near {id} when tried({id}, looking) and capable(party, {by}) and not knows(party, {id}_read) {!known} teaches {id}_read.
+--- cairn
+  Observe memorial at {place} as feature when true {!heaped}.

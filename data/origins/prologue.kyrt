@@ -8,6 +8,10 @@
 // The opening sets the meeting apart before the first place (see Prologue): the `meeting`, said near whoever is met,
 // and every act of theirs whose id begins with theirs (carter_…, poacher_…) as its answers, until `answered(party)`.
 // {home} is the town; {folk} its people. Add an option to add a meeting; nothing in the engine needs to change.
+// `inn` is the inn wherever whoever was met goes on to, or the origin's aim sends the company: the origin's once,
+// however many ask for it (src/world/origins.ts), and no meeting.
+--- inn
+  Place inn "the inn" is room.
 --- base
   // The town's inn, where whoever was met goes on to, is the origin's own (the region's taproom: see Origins.write).
   // What was done on the way in, once; and whether whoever was met there has been answered, one way or another.

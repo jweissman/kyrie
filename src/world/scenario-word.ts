@@ -17,6 +17,10 @@ export class ScenarioWord {
   private static word(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.fill(this.template.sections.filter(s => s.group === group).flatMap(s => s.lines), values);
   }
+  // A hook {h} talked of in {room}, where travellers are kept, until it is heard: the template's `talk`.
+  static talk(h: string, room: string, said: string): string[] {
+    return this.word('talk', { h, room, said: JSON.stringify(said) });
+  }
   // Word goes from the settlement nearest the trouble to its neighbour along the road: never to the reference game's
   // town, which hears of nothing out in the country but its old woods (the owner, 26 November, OR-1074).
   static towns(region: Region, home: Settlement): Settlement[] {
