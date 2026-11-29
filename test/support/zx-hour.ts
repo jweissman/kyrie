@@ -176,6 +176,31 @@ export class ZxHour {
     await this.find(/^Back to the scene/);
     return { bought, sold };
   }
+  // The tally-board (doc/design/direction-2026-11-29-anchors.md): from the store to the house where whoever keeps the
+  // board stands, its keeper asked what work there is, about the Company, and what work there is again.
+  async board(): Promise<boolean> {
+    // Out of whatever the town's walk left open (the character's own list) to the scene.
+    for (let i = 0; i < 4 && !(await this.rows()).some(r => /^To /.test(r.text)); i++) {
+      if (!await this.take(/^Back/, 2)) { await this.take(/^More/, 2); }
+    }
+    if (!await this.find(/^To [A-Z][\w-]*'s house$/)) {
+      await this.find(/^To the (landing|market|green|square|quay)/);
+      // Out of whatever the town's walk left open (the character's own list) to the scene.
+    for (let i = 0; i < 4 && !(await this.rows()).some(r => /^To /.test(r.text)); i++) {
+      if (!await this.take(/^Back/, 2)) { await this.take(/^More/, 2); }
+    }
+    if (!await this.find(/^To [A-Z][\w-]*'s house$/)) { await this.look('the board\'s house not found'); return false; }
+    }
+    await this.look('the board\'s house');
+    // (What the keeper asks unasked holds the talk until it is answered.)
+    await this.find(/^Talk to/);
+    await this.take(/^Say you are going up/, 3);
+    const asked = await this.find(/what work there is/);
+    await this.look('the board\'s first job');
+    if (await this.find(/^Ask .* about (the )?(Company|Lantern|Ropewardens|Chalk|Stair)/)) { await this.look('the Company'); }
+    await this.take(/^Take your leave|^Leave/);
+    return asked;
+  }
   // The stair, then down to the first fight, fought through by its first blow at its first foe.
   async fight(): Promise<number> {
     await this.walk.toTheStair(async i => { await this.look(`toward the stair, ${i + 1}`); });

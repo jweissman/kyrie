@@ -1,5 +1,6 @@
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from './tiny';
+import { PlayerView } from '../../src/presentation/player-view';
 import { TownTally, type TallyTown as Town } from '../../src/world/town-tally';
 import type { DeepLayout } from '../../src/world/deep/deep-layout';
 
@@ -11,7 +12,7 @@ import type { DeepLayout } from '../../src/world/deep/deep-layout';
 const room = (id: string, level: number, x: number, name: string) => ({ id, level, role: id, x, y: 1, name, scene: '',
   lit: false });
 export class TallyTown {
-  static readonly horizon = ['bonds', 'services', 'belongings', 'needs', 'care', 'probing'];
+  static readonly horizon = ['bonds', 'station', 'services', 'belongings', 'needs', 'care', 'probing'];
   static readonly layout: DeepLayout = { site: 'oak_ud', links: [], levels: [
     { id: 'oak_ud_one', index: 0, name: 'the first level', flooded: false, rooms: [room('oak_ud_a', 0, 0, 'the mouth'),
       room('oak_ud_b', 0, 1, 'the passage'), room('oak_ud_c', 0, 2, 'the far room')] },
@@ -78,6 +79,8 @@ export class TallyTown {
     return t.world.test(ModuleWriter.call(name, ...args));
   }
   static rank(t: Tiny): number { return this.n(t, 'rankIn', 'party', 't__oak_co'); }
+  // The aims held, as the page's Notes say them.
+  static aims(t: Tiny): string[] { return (PlayerView.observe(t.campaign).objectives ?? []).map(o => o.text); }
   static labels(t: Tiny): string[] { return t.journey.choices().map(c => c.label); }
   static told(t: Tiny): string { return t.journey.taken.at(-1)?.told ?? ''; }
 }

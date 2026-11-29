@@ -129,7 +129,9 @@ export class TownTally {
   // paid), and what its kind asks done.
   private static posted(shared: Record<string, string>, j: TallyJob, prev: TallyJob | undefined,
     said: Record<string, string>): string[] {
-    return [...this.put(shared, 'job', said),
+    // A job's station: heroic where it fights or goes deep, menial where it is a servant's errand (OR-3949).
+    const station = j.kind === 'lamp' ? 'menial' : j.kind === 'lost' ? undefined : 'heroic';
+    return [...this.put(shared, 'job', said), ...station ? this.put(shared, station, { j: j.id }) : [],
       ...prev ? this.put(shared, 'next', { j: j.id, prev: prev.id }) : this.put(shared, 'first', { j: j.id }),
       ...this.put(shared, j.kind === 'warden' ? 'slay' : j.kind, { j: j.id, room: j.room, band: j.band?.id ?? '',
         lostname: j.lost ?? '' })];
@@ -177,6 +179,8 @@ export class TownTally {
       owed: `Tell ${K} at the board: ${pay} coin are owed.`, told: w.told!,
       paid: `'${pay} coin,' says ${K}, and chalks a mark by your name.`,
       closed: j.tier === 1 ? 'Ten to join.' : j.tier === 2 ? 'A delver\'s work, that.' : 'A warden\'s work, that.',
-      given: w.given ?? '', spent: w.spent ?? '' };
+      given: w.given ?? '', spent: w.spent ?? '',
+      unfit: j.kind === 'lamp' ? `'Not work for one of your house,' says ${K}.`
+        : `'That is a delver's work, not a hireling's,' says ${K}.` };
   }
 }
