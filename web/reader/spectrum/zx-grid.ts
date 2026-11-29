@@ -37,24 +37,26 @@ export class ZxGrids {
     return typeof innerWidth === 'number' ? ZxGrids.of(innerWidth, innerHeight, devicePixelRatio || 1)
       : ZxGrids.of(1280, 800, 1);
   }
-  // The box of words: on a phone the whole width at the foot (the painting above it, at least a third of the page where
-  // there is one); on a desk beside the painting at the right, a cell in from the edges, or in the middle where
-  // there is none. Its height is its words', in whole cells (rows), no more than most.
+  // The box of words, in one place on every page (the owner, 29 November: "We shouldn't flip between full screen menus
+  // and side menus; let's choose one menu style and stick to it"; OR-3053): on a phone the whole width at the foot (the
+  // painting above it, at least a third of the page where there is one); on a desk at the right, a cell in from the
+  // edges, its foot on the console's line, whether or not a painting stands beside it (the title, Options and the
+  // making of a life too, which had stood in a box in the middle). The fight's actions stand in the same columns
+  // (ZxGrids.field). Its height is its words', in whole cells (rows), no more than most.
   static place(grid: ZxGrid, pictured: boolean, rows: number): ZxPlace {
     const { cols } = grid;
     if (grid.phone) {
       const most = pictured ? grid.rows - 2 - Math.ceil(grid.rows / 3) : grid.rows - 2, h = Math.min(rows, most);
-      const top = pictured ? grid.rows - 1 - h : Math.max(1, Math.floor((grid.rows - 1 - h) / 2));
-      return { left: 0, width: cols, most, top };
+      return { left: 0, width: cols, most, top: grid.rows - 1 - h };
     }
     // The status line across the top, the console's line across the foot.
-    const most = grid.rows - 3, h = Math.min(rows, most);
-    if (pictured) {
-      const width = Math.min(cols - 2, Math.max(20, Math.round(cols * 0.45)));
-      return { left: cols - width - 1, width, most, top: grid.rows - 1 - h };
-    }
-    const width = Math.min(cols - 2, 32);
-    return { left: Math.floor((cols - width) / 2), width, most, top: Math.max(2, Math.floor((grid.rows - 1 - h) / 2)) };
+    const most = grid.rows - 3, h = Math.min(rows, most), width = ZxGrids.column(grid);
+    return { left: cols - width - 1, width, most, top: grid.rows - 1 - h };
+  }
+  // The menu's column at a desk: its width in cells, the same on every page: about nine twentieths of the screen,
+  // twenty cells at the least where the screen leaves the fight's foes ten beside it.
+  static column(grid: ZxGrid): number {
+    return Math.min(grid.cols - 2, Math.max(Math.min(20, grid.cols - 15), Math.round(grid.cols * 0.45)));
   }
   // The cells a pictured screen's boxes leave to its painting, where a likeness's face is held (ZxPainting.held): on a
   // desk the columns left of the box of words, under the status line and over the console's; on a phone the rows over
@@ -86,7 +88,8 @@ export class ZxGrids {
     }
     // Rows 2 to rows - 3 for the regions, two between the top two and the log; the log about three tenths of it.
     const log = Math.max(5, Math.round(rows * 0.3)), top = Math.max(5, rows - 6 - log);
-    const foes = Math.floor((cols - 5) * 0.42), actions = cols - 5 - foes;
+    // The actions in the menu's own column (ZxGrids.column), the foes in what is left of the width.
+    const actions = ZxGrids.column(grid), foes = cols - 5 - actions;
     return { foes: { left: 1, top: 2, width: foes, height: top },
       actions: { left: cols - 1 - actions, top: 2, width: actions, height: top },
       log: { left: 1, top: 2 + top + 2, width: cols - 2, height: log } };

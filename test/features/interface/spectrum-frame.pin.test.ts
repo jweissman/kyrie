@@ -75,6 +75,25 @@ describe('Interface › The Spectrum\'s frame', () => {
     expect([phone.cols, phone.rows, phone.phone]).toEqual([17, 38, true]);
     expect(ZxGrids.place(phone, true, 10)).toEqual({ left: 0, width: 17, top: 27, most: 23 });
   });
+  it('stands the menu in one place on every page: the right column at a desk, the foot on a phone', () => {
+    // The owner, 29 November: "We shouldn't flip between full screen menus and side menus; let's choose one menu style
+    // and stick to it" (OR-3053). Pictured or not (the title, Options, the making of a life), and the fight's actions.
+    const sizes = [[1280, 800, 1], [1024, 768, 1], [1920, 1080, 1], [390, 844, 3], [360, 740, 2]] as const;
+    for (const [w, h, dpr] of sizes) {
+      const grid = ZxGrids.of(w, h, dpr), places = [ZxGrids.place(grid, true, 6), ZxGrids.place(grid, false, 6),
+        ZxGrids.place(grid, true, 30), ZxGrids.place(grid, false, 30)];
+      const columns = new Set(places.map(p => `${p.left}+${p.width}`));
+      expect(columns.size).toBe(1);
+      // Its foot on the console's line, whatever its height.
+      expect(places.every(p => p.top + Math.min(p.most, p === places[0] || p === places[1] ? 6 : 30) === grid.rows - 1))
+        .toBe(true);
+      if (!grid.phone) {
+        const actions = ZxGrids.field(grid).actions;
+        expect([...columns]).toEqual([`${actions.left}+${actions.width}`]);
+        expect(ZxGrids.field(grid).foes.width).toBeGreaterThanOrEqual(10);
+      } else { expect(places[0]!.width).toBe(grid.cols); }
+    }
+  });
   it('draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity', () => {
     const banned: [string, RegExp][] = [
       ['an alpha colour', /rgba\(|hsla\(|#[0-9a-f]{8}\b|#[0-9a-f]{4}\b/i],
@@ -100,7 +119,13 @@ describe('Interface › The Spectrum\'s frame', () => {
     const borders = Frame.css.match(/\.zx-app\[data-border="\w+"\] \{[^}]*\}/g) ?? [];
     expect(borders).toHaveLength(8);
     expect(borders.every(b => /^[^{]+\{ background: #[0-9A-F]{6}; \}$/.test(b))).toBe(true);
-    expect(Frame.css).not.toMatch(/@keyframes|animation:/);
+    // Nothing animates the border or a background: the juice's few moments (OR-3057) move a painting or a sprite's
+    // number, in the neutral inks, once.
+    expect(Frame.css).not.toMatch(/\.zx-app[^{]*\{[^}]*animation:/);
+    for (const k of Frame.css.matchAll(/@keyframes [\w-]+ \{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g)) {
+      expect(k[1]!).not.toMatch(/background|border|fill|outline/);
+      expect([...k[1]!.matchAll(/#([0-9A-F]{6})/gi)].every(m => /^(..)\1\1$/.test(m[1]!))).toBe(true);
+    }
     const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'SCENE  9:40 A.M.' },
       createElement(ZxScreen.View, { parts: Frame.parts('scene') })));
     expect(html).toContain('<p class="zx-console" data-region="console">SCENE  9:40 A.M.</p>');

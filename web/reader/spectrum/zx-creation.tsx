@@ -5,6 +5,7 @@ import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
 import { ZxCards } from './zx-cards';
 import { ZxPainting } from './zx-painting';
+import { FigureMark } from '../../../src/presentation/figure-mark';
 
 // Making a life in the Spectrum's page template (OR-2222): the engine's step (CreationFlow, as EngineCreation holds
 // it), its question, its cards as rows the engine's page at a time (CreationPages, OR-2411: three and More… where
@@ -27,7 +28,8 @@ export class ZxCreation {
     const rows: ZxRow[] = shown.map(c => ({ id: c.id, label: ZxPages.plain(c.name),
       ...c.aside ? { say: ZxPages.plain(`${c.name}: ${c.aside}. ${c.say ?? c.line ?? ''}`) }
         : c.say ?? c.line ? { say: ZxPages.plain(c.say ?? c.line ?? '') } : {},
-      ...c.shut ? { shut: c.shut } : {}, ...step.press ? { press: step.press } : {},
+      ...c.shut ? { shut: c.shut } : {}, ...step.press ? { press: step.press } : {}, 
+      ...c.figure && FigureMark.square(c.figure) ? { figure: c.figure } : {},
       chosen: step.chosen === c.id || !!step.picked?.includes(c.id), go: () => ZxCreation.choose(app, step, c.id) }));
     if (page?.more) { rows.push({ id: 'more', label: `${page.more.label} (${page.more.aside})`, go: () => app.opening.turn() }); }
     if (step.roll !== undefined) { rows.push({ id: 'roll', label: step.again ?? 'Other names…', go: () => app.opening.roll() }); }

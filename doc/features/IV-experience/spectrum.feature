@@ -259,6 +259,26 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's colour
     Test: gives the words no hue under any mode: the stylesheet reads none of them
 
+  Scenario: says HOLD at the right of a row the engine holds, and fills it a cell at a time while held
+    Spec: test/features/interface/spectrum-said.pin.test.ts
+    In: Interface › What the Spectrum says before it is pressed
+    Test: says HOLD at the right of a row the engine holds, and fills it a cell at a time while held
+
+  Scenario: draws a calling's figure beside its row, two cells square
+    Spec: test/features/interface/spectrum-said.pin.test.ts
+    In: Interface › What the Spectrum says before it is pressed
+    Test: draws a calling's figure beside its row, two cells square
+
+  Scenario: plays the studio's stab a whole step at a time: the indicator, the diamond, the name, then the game's
+    Spec: test/features/interface/spectrum-said.pin.test.ts
+    In: Interface › What the Spectrum says before it is pressed
+    Test: plays the studio's stab a whole step at a time: the indicator, the diamond, the name, then the game's
+
+  Scenario: stands the menu in one place on every page: the right column at a desk, the foot on a phone
+    Spec: test/features/interface/spectrum-frame.pin.test.ts
+    In: Interface › The Spectrum's frame
+    Test: stands the menu in one place on every page: the right column at a desk, the foot on a phone
+
   @OR-2222 @P3 @direction
   Scenario: The Spectrum
     Wanted: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five

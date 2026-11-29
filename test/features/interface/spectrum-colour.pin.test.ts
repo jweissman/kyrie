@@ -70,9 +70,11 @@ describe('Interface › The Spectrum\'s colour', () => {
   it('gives the words no hue under any mode: the stylesheet reads none of them', () => {
     const css = readFileSync(join(import.meta.dir, '../../../web/reader/spectrum.css'), 'utf8');
     expect(css).not.toMatch(/data-colour/);
-    // Nothing of it animated: no keyframes changes a colour (test/small/no-flash holds every sheet to it).
+    // Nothing of it animated: no keyframes changes a ground or a border, and any ink it steps is a grey
+    // (test/small/no-flash holds every sheet to it).
     for (const m of css.matchAll(/@keyframes[^{]*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g)) {
-      expect(m[1]!).not.toMatch(/(^|[;{\s])(color|background|border-color|fill)\s*:/);
+      expect(m[1]!).not.toMatch(/(^|[;{\s])(background|border-color|fill)\s*:/);
+      expect([...m[1]!.matchAll(/#([0-9A-F]{6})/gi)].every(c => /^(..)\1\1$/.test(c[1]!))).toBe(true);
     }
   });
 });

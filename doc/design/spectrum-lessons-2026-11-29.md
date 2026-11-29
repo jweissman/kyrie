@@ -165,6 +165,32 @@ regions instead. The company's hurt moves to a status line, as in §4. The cost 
 engine's `stage: 'portraits'` hint): they would stand in the foes' region as small plates or be dropped. That is the
 Game stream's call.
 
+## 7. One menu, in one place (OR-3053)
+
+**What the owner said.** After playing the Spectrum, 29 November: "We shouldn't flip between full screen menus and
+side menus; let's choose one menu style and stick to it."
+
+**What it had done.** A page with a painting (a scene, a talk, a trade, the book) stood its box of words at the right
+on a desk, its foot on the console's line. A page without one (the title, Options, the making of a life, the wait, an
+ending) stood a narrower box in the middle of the screen, and on a phone in the middle of the height. The fight's
+actions stood at the top right, in columns of their own. So the rows jumped from the middle to the right as a life was
+made and set out, and back again for Options.
+
+**The call: the side menu, everywhere.** At a desk the box stands at the right, a cell in, its foot on the console's
+line, on every page, pictured or not (ZxGrids.place). The fight's actions stand in the same columns (ZxGrids.column:
+about nine twentieths of the screen, twenty cells at the least where the foes keep ten beside it). On a phone the box
+is the whole width at the foot, on every page. Why the side and not the middle:
+
+- The pages that are played are pictured, and on those the painting needs the left of the screen. The middle box
+  would cover the subject, and the full-width box would cover the painting.
+- The pages before play are the fewest and the least visited. Moving their box to the right costs them nothing but an
+  empty left, which the title's quiet and Options' plainness can bear (the folio does as much).
+- The hand and the eye learn one column: the four, the reserved line and the keys are always in the same place, from
+  the title to a fight's last blow.
+
+It is pinned by test/features/interface/spectrum-frame.pin ("stands the menu in one place on every page") at 1280,
+1024, 1920, 390 and 360. The sheets before and after are in /var/tmp/kyrie/zxlook-1129-sheets (0-before, 4-menu-after).
+
 ## What is not proposed
 
 - **The 8×8 face and the attribute clash** are the Spectrum's dress. They are not lessons.

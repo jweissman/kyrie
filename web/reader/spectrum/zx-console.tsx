@@ -2,6 +2,9 @@ import { createContext, useEffect, useState } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { Stage } from '../stage/stage';
 import { ZxSky } from './zx-sky';
+import { ZxSprite } from './zx-sprite';
+import { FigureMark } from '../../../src/presentation/figure-mark';
+import { Identity } from '../../../src/presentation/identity';
 
 // The KYR console (the owner, 29 November, late: "I think maybe the spectrum is the default look and we start
 // thematizing the virtual console a bit more"): the machine the Spectrum's dress is drawn on, ours and never
@@ -60,21 +63,49 @@ export class ZxConsole {
   }
   static readonly pages: Record<string, string> = { title: 'READY', begin: 'NEW GAME', options: 'OPTIONS',
     company: 'A NEW LIFE', loading: 'LOADING', closed: 'STOPPED' };
-  // The boot: the screen dark a moment, then lit, the maker's name and the ROM's line; any key or touch, or its time,
-  // goes on to the title. Two steady states, never a flash.
+  // The boot, the studio's stab in the Spectrum's own (the owner, 29 November: "We should recreate the studio stabs";
+  // OR-3056): mono's stab (Ident) drawn as the machine would draw it, by whole cells and steady colours. The screen
+  // dark a moment; the Atlas's indicator rising from its foot a cell at a time, a band of each of the Atlas's five
+  // tones in the Spectrum's BRIGHT colours; at its tip the diamond, its facets lit one after another; the studio's
+  // name typed beneath, a letter a beat; then the studio's mark gone to black and the game's figure (Identity.figure,
+  // two colours: ZxSprite) and its name; then the title. Every step a whole state held, nothing flashing or blinking;
+  // any key or touch, or its time, goes on; never drawn under reduced motion (as mono's stab is never shown then).
+  static readonly beats = { dark: 300, band: 110, facet: 90, letter: 45, hold: 500, game: 1100 };
+  static readonly bands = ['gold', 'red', 'green', 'blue', 'violet'] as const;
+  // The stab's step at a time since it began (milliseconds): how many bands risen, facets lit and letters typed, and
+  // whether the game's own is up, or the stab done.
+  static step(ms: number): { bands: number; facets: number; letters: number; game: boolean; done: boolean } {
+    const b = ZxConsole.beats, risen = b.dark + ZxConsole.bands.length * b.band, lit = risen + 4 * b.facet;
+    const typed = lit + ZxConsole.maker.length * b.letter, gone = typed + b.hold;
+    return { bands: Math.max(0, Math.min(ZxConsole.bands.length, Math.floor((ms - b.dark) / b.band) + 1)),
+      facets: Math.max(0, Math.min(4, Math.floor((ms - risen) / b.facet) + 1)),
+      letters: Math.max(0, Math.min(ZxConsole.maker.length, Math.floor((ms - lit) / b.letter) + 1)),
+      game: ms >= gone, done: ms >= gone + b.game };
+  }
   static Boot({ done }: { done: () => void }) {
-    const [lit, light] = useState(false);
+    const [ms, tick] = useState(0);
     useEffect(() => {
-      const on = setTimeout(() => light(true), 400), off = setTimeout(done, 2200);
+      if (ZxSky.still()) { done(); return; }
+      const began = performance.now(), each = setInterval(() => tick(performance.now() - began), 40);
       addEventListener('keydown', done, { once: true }); addEventListener('pointerdown', done, { once: true });
-      return () => {
-        clearTimeout(on); clearTimeout(off); removeEventListener('keydown', done); removeEventListener('pointerdown', done);
-      };
+      return () => { clearInterval(each); removeEventListener('keydown', done); removeEventListener('pointerdown', done); };
     }, [done]);
-    return <div className="zx-app zx-boot" data-border={lit ? 'blue' : 'black'} data-render="spectrum">
-      <div className="zx" id="page" data-template="boot" data-page="boot">
-        {lit && <p className="zx-maker">{ZxConsole.maker}</p>}
-        {lit && <p className="zx-rom">{ZxConsole.rom}</p>}
+    const at = ZxConsole.step(ms);
+    useEffect(() => { if (at.done) { done(); } }, [at.done, done]);
+    return <div className="zx-app zx-boot" data-border={at.bands ? 'blue' : 'black'} data-render="spectrum">
+      <div className="zx" id="page" data-template="boot" data-page="boot" data-stab={at.game ? 'game' : 'studio'}>
+        {!at.game ? <div className="zx-stab">
+          <span className="zx-stab-tip" aria-hidden="true">{[0, 1, 2, 3].map(i => <i key={i}
+            className={`zx-facet${i < at.facets ? ` tone-${ZxConsole.bands[i]}` : ''}`}>{i < at.facets ? '◆' : ''}</i>)}</span>
+          <span className="zx-stab-upright" aria-hidden="true">{[...ZxConsole.bands].reverse().map((t, i) => <i key={t}
+            className={`zx-band${ZxConsole.bands.length - 1 - i < at.bands ? ` tone-${t}` : ''}`} />)}</span>
+          <p className="zx-maker">{ZxConsole.maker.slice(0, at.letters)}</p>
+        </div> : <div className="zx-stab">
+          <ZxSprite.View src={FigureMark.src(Identity.figure.sheet)} by="light" size={[32, 32]} className="zx-stab-figure"
+            cut={{ x: 0, y: FigureMark.cell * Identity.figure.at, w: FigureMark.cell, h: FigureMark.cell }} inverse={false} />
+          <p className="zx-maker">{Identity.game}</p>
+        </div>}
+        <p className="zx-rom">{ZxConsole.rom}</p>
       </div>
     </div>;
   }
