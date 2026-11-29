@@ -1,0 +1,496 @@
+# VI. Platform › The engine.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Architecture and layers
+
+  @AX-04 @P1 @requirement
+  Scenario: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing…
+    Wanted: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the 1.7 MB of
+      Kyr the generators just wrote: generate to the AST, or keep the parse
+    Status: open · 18 Nov (compile-1)
+    How: compiled modules are now kept by text (CompiledModules), which helps a country started again but not a new
+      world, whose texts are new: this row stands **24 Nov (the lead), a returning player measured:** one persistent
+      browser profile (its IndexedDB keeping every parse), Play pressed the moment it shows, We enter the world as we
+      are at once: first visit 12.2 s to the first act, returning 10.9 s, again 12.3 s (WSL laptop, headless Chromium,
+      the built page from file://). The engine's phases each time: the country's texts read 4.1–5.8 s, its people
+      placed 2.8–3.0 s, the screen 0.3 s. Every new life is a new country, so its texts are new and nothing kept
+      helps; headless the same parse is ~1.1 s warm, so most of the browser's is a worker begun cold with each page.
+      The levers, in order: generate the country to its AST instead of to text that is parsed again (AX-04's own
+      wording), then the placing of its people; or a next life rolled ahead in the last session's idle time and kept
+      (identity fresh, a seed of its own), for a returning player only **24 Nov later (the lead), kept by shape:** a
+      new seed's 1.5 MB of region Kyr is about 1 450 declaration shapes (strings and drawn ids masked), 94–98% of them
+      met in a world drawn before; a declaration is now filled from its known shape, not parsed (DeclarationShapes; a
+      shape known only where its filling is its first text's own parse), the shapes kept in the parse store. A new
+      seed's parse in a fresh process, store warm: 2.25 s → 0.81–0.91 s; in a process that drew a world before:
+      1.1–1.5 s → 0.6–0.75 s; start digests identical (start-cost-spike.md). This row stands: the text is still
+      written, and the people's placing (2.8–3.0 s in the browser) is next **25 Nov (start-1125, the owner's playtest:
+      "It still takes way too long to start up a new world"):** a new life drew its country twice, once for creation
+      to say what it holds and again, the same, to set out into; and the page made a new bundle source for each ask,
+      so nothing read for one was kept for the next. The country is now drawn once for its seed and ask and each world
+      given its own copy (WorldDrawings), creation reads only the drawing (nothing written for a company), and the
+      page keeps one source. The golden walk's start 4.56 → 3.84 s headless (median of five, a loaded machine); 21
+      worlds (seven seeds, three terrains) write every file the same and creation says the same of each, and the
+      golden walk's first 20 answers are the same (test/world-drawn-once). Then the people's facts: a world assembled
+      from forty modules projected each one's newcomers as it came in and everyone twice over at the end (42
+      projections, 0.5 s); now once as the first module is taken in and once as the last is, through the campaign's
+      own projection (2). The start 4.40 → 3.61 s against the build before both; five starts' facts (sorted),
+      creatures, observations and the golden walk's first 20 answers the same (test/assembly-projected-once) **28 Nov
+      (ir-1128), measured first:** a new instrument, scripts/performance/fresh-start.ts, has the parse store answer
+      only what worlds of other seeds asked, so a named seed parses as a new player's world does. On 2065bbb38 a fresh
+      s0 parsed 62 texts, 1 398 KB, in 1.45–1.53 s of a 5.95–6.04 s start; a1 parsed 1 660 KB in 1.81–1.95 s of
+      6.8–7.0 s. Of s0's, the grammar matched some 5 300 declarations (Initially Assert 1 683, Observe 1 126, Topic
+      483); the rest were filled from known shapes. Moved, a writer a commit, test/generated-ir unchanged (and s0 and
+      a1 besides, the same module and game): Initially as a value (ModuleSource.initially), RegionGrowth's first;
+      RegionBorders' Topic of a country seen through, put once, by bytes the largest of what the grammar read
+      (ModuleSource.field: the parser's field for its line, declared as the line's is); RegionWeather's Observe;
+      RegionTracts' Place and facts; RegionRovers' facts. The writers take these through one door
+      (src/world/kyr-values.ts), and Kyr's deep imports fall 1239 → 1237. Interleaved, three rounds, one process each
+      (medians): s0 parse 1 398 → 1 166 KB, 1 498 → 1 295 ms, start 6 018 → 5 619 ms, the parse 25 % → 23 % of it; a1
+      1 660 → 1 377 KB, 1 826 → 1 590 ms, start 7 009 → 6 768 ms, 26 % → 23 %. The grammar now matches 3 907 of s0's
+      declarations (767 KB). This row stands: what is left is spread over some thirty writers, most of it template
+      sections filled as text (OR-1900) **28 Nov later (tmpl-1128), the templates and the shapes:** every template
+      family whose lines go into a country's files (the works and deep places, the undertown and the ledge, the town's
+      people and talk, the wild's) is read once with its placeholders as holes and filled as values (TemplateShapes;
+      ModuleSource.filled), held to the text by test/generated-ir (every family named there, the same module and
+      game). That alone moved what the grammar matched by ~70 KB: the templates' shapes had mostly been filled
+      already. Measured (--shapes, each matched declaration's shape looked up), the rest was DeclarationShapes': a
+      declaration with a call in it (callSpans) was never filled, 2 318 declarations (510 KB) of s0's, and a shape met
+      once in a world was counted and let go with its process, 1 116 (219 KB). Both mended: a call's span moved by its
+      values' lengths, and the counts kept in the store. Interleaved, three rounds against 7d2b01ead, one process each
+      (medians): s0 parse 1 213 -> 970 KB, 1 233 -> 568 ms, start 5 409 -> 4 921 ms, the parse 23 % -> 12 % of it; a1
+      1 421 -> 1 109 KB, 1 435 -> 613 ms, start 6 012 -> 5 502 ms, 24 % -> 11 %. The grammar now matches some 1 100 of
+      s0's declarations (170 KB, from 3 907 and 767 KB). This row stands: the text is still written, and drawing the
+      country (1.6 s) and composing the world (3.1 s) are now the start's larger part (OR-1960)
+    When: M22, lead
+
+  @AX-07 @P1 @direction
+  Scenario: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs)
+    Wanted: Exploring changes what is drawn (a cell drawn first, or after its neighbour, differs): global commitments
+      from addresses, not from what has been realized (order-independent-generation.md)
+    Status: open (19 Nov, re-checked)
+    How: order-independent generation is designed (mission-21/order-independent-generation.md, steps from Experiment
+      B's step 4) and no commit since 15 Nov touches it; commitments are still made from what has been realized
+    When: M22, lead
+
+  @MT-16 @P1 @requirement
+  Scenario: The layers as logical units, mechanically held (the owner, 19 November, night
+    Wanted: The layers as logical units, mechanically held (the owner, 19 November, night: "force logical units we can
+      mechanically verify nothing imports inaccurately"; a `packages/kyr` the eventual shape, not now): Kyr the
+      language (src/lang), the runtime (campaign, rules), a generic player that knows no setting or scenario (session,
+      presentation, the creation model), and the setting's modules (Westernesse's canon, world and data; Tethys), each
+      importing only from those beneath it. An import lint with today's violations counted as a baseline and no new
+      one allowed; each fixed a maturity step with its reason (first: CreationFlow out of web/engine into the player
+      layer, src/cli importing it from there; the setting's months and signs given as data)
+    Status: open (20 Nov)
+    How: the ratchet built (19 Nov): scripts/layers.ts places every file of src and web/engine on its unit (Kyr the
+      language, the runtime, the generic player, the setting; the clients over them) and lists every import that goes
+      the wrong way, now an import made only for what loading it does too;
+      doc/architecture/mission-22/layers-baseline.json keeps them, and test/small/layers fails on a new one or on one
+      gone the baseline still lists. Fixed: Words, the player's own wording, out of web/reader into src/presentation
+      (three player-to-client edges); and the language imports nothing above it (20 Nov, branch mt-16a; all 15 edges,
+      lang to runtime 10 and lang to setting 5, and the compiler's uncounted load of the setting's vocabulary):
+      ParseCache counts through a hook the runtime's Costs fills; ItemNames, Spatial and Discovery, which import only
+      the language and shape what a module is read into, are the language's own (src/lang); the compiler is given its
+      dice (Dice, the runtime's Expressions given by ModuleAssembly); the language's Instance holds no campaign (the
+      runtime's CampaignInstance), and an ending reads its installations by id and chapter; a module's own kinds as
+      declared and as made (LocalKindSpec, LocalSpeciesSpec, KindsMade) are the language's, LocalCatalog extending
+      them, and an ability Kyr cannot run is asked of the vocabulary. 257 edges to 243 (one added: the content's load
+      of the vocabulary, now seen). Then (20 Nov, branch mt16-s1) each file placed on its unit, 243 to 190: the leaves
+      moved, 19 (Counted and RegionIds, which import nothing of a setting, and the Memorial record to the runtime,
+      Memorials.remember staying the world's; InformationView to the player, the runtime's one edge to the player
+      gone; LootTables, which reads the catalog's files for the setting's generation only, to the world); src/registry
+      the setting's, 27 (Orsino's corpus made into the setting's catalog; the runtime reads only the shape of a
+      variant, now its own in src/creature-variants.ts); src/autoplay a client, 7 (a robot driving the player,
+      imported only by src/cli/reach-tool.ts); and 190 to 172, the catalog's shapes the runtime's
+      (src/rules/catalog-schema.ts, and BackgroundCatalog, which reads only them and the tables it is given,
+      src/rules/background-catalog.ts) and CreationRules the player's (src/creation/creation-rules.ts, imported by the
+      engine's creation and the page alike). Then (20 Nov, branch mt16-s5) 172 to 160, the row's named first step: the
+      creation model the player's, git-moved out of web/engine into src/creation (CreationFlow, its entries, spells,
+      defaults, rules and card lines, the first choice and first spells, and the protocol the engine and the page
+      speak), src/cli and web/reader importing it from there; and the rest of web/engine a client, the browser's
+      composition root (the worker and its host, the starts, creation.ts composing a setting's companies, sky and
+      drawn world for the page, and what the browser keeps: kept-game, parse-keep, save-codec, transcript), imported
+      only by clients: its 12 edges gone (10 to the setting, 2 to web/scenarios). Then (20 Nov, branch mat-2, S6) 160
+      to 154, the setting's months and signs given, not read: a setting port in the runtime (src/setting-port.ts: the
+      reckoning of days and the sky's signs, nothing read as it loads, a part asked for before it is given named at
+      its first use) that the setting fills (src/canon/setting-install.ts) at each composition root, src/cli/kyrie.ts,
+      the worker and the pages (web/engine/engine-worker.ts, web/reader/reader-main.tsx, web/compositions) and every
+      bun run here by bunfig.toml's preload (the specs and the scripts, none of them changed for it); Calendar,
+      Creature's sign, SkyGifts, the company's choices, the character sheet and the instruments read it (their 6 edges
+      to data/imbar gone), and the sennight counted by the reckoning's own weekdays. Held by
+      test/small/setting-installed (given for every spec; the runtime's files loaded in a bare run with nothing given,
+      the calendar's first use naming what is missing) and test/small/sky-given (another setting's months, days and
+      signs given are the calendar's and the gifts', Imbar's again after). Open: the rest by kind (player to setting
+      76, of them src/creation's 5 to the canon and the handbook; runtime to setting 65; setting to player 13), each a
+      maturity step with its reason; and packages/kyr the eventual shape. The remainder waits on the owner's ruling on
+      the canon before it is split into rows of its own 20 Nov: the review's Finding B (the layers form cycles; ui and
+      presentation import each other) and its one player-frame boundary (Stage 3). The owner, 20 Nov: setting
+      independence: Tethys runs without Imbar or fantasy/SRD assumptions; engine, installable domain rules and
+      settings kept distinct before packaging.; unlanded start kept on branch mt16-domain (f436add56, 20 Nov, parked:
+      a seventh layer unit `domain` for src/canon, src/registry and the catalog; conflicts with main, to be redone,
+      not merged)
+    When: M22, lead
+
+  @OR-1071 @P1 @requirement
+  Scenario: Every mark the page draws is scanned from one engine tree per turn (the owner
+    Wanted: Every mark the page draws is scanned from one engine tree per turn (the owner: "we definitely need to move
+      everything to scanning one tree if we can"): the portraits of the company and of those present, the Atlas pips,
+      the gold, a lens's mark and the map row's lead, each from the frame's nodes, never from a parallel list in a
+      client | the owner's playtest of a40864ed5, 26 November
+    Status: open (26 Nov; progress the same day
+    How: the company's faces one per member, OR-1070, held at every step of every AutoplayRun walk, the gold-follower
+      and the wanderer among them, by Invariants.faces; a likeness's pip the engine's, OR-1001; the client's own
+      derivations counted by scripts/frame-marks.ts and held by test/small/frame-marks, 35 on main, 34 now, the rest
+      each a lens, way, place or talk mark folded by the page from its own menu lookups, and the terminal's own
+      Emphasis readings · 26 Nov, tree2-1126, the menu and lens tree's first increment: **the resting scene's menu is
+      the frame's** (src/frame/menu-tree.ts, MenuTree): MenuModel, Hours and Wares moved out of web/reader into
+      src/frame (the player's layer; a folder of its own so that it closes no cycle of ui and presentation), and the
+      host works out the resting menu once a frame (EngineHost.frame, and again where a journey's glance is redrawn),
+      every row with each opener's rows as though open and the opener each lies under, so that the page draws its open
+      folds by reading it (MenuTree.opened) and builds no resting menu of its own; its marks are the frame's too (the
+      place's, the way back from the map, the map's gold, each act led with), so PlaceMark, SceneRail.local and .map,
+      GlanceStage.marked and the town's entrance fold the frame's leaves and compose none: frame-marks 34 → 28. Held
+      by test/small/menu-tree (the atlas's grid of kinds and places, with and without an aim, each fold open and all)
+      and test/menu-tree (every turn of the census's three walks): the frame's menu equals MenuModel's with each fold
+      open, and its marks the page's old folds (MenuOracle). Left: a talk's, a thing's, the fight's, the pack's and
+      the company's menus still MenuModel's on the page; the lens rows, at-hand, the wayfinder, the talk drawer, the
+      map menu and the terminal's Emphasis readings (28) · the same day, its second: each row of the resting scene and
+      each lens's row marked by the frame's leaves (MenuMarks.rows, .within, .lensed): Look… and a thing's pane, a row
+      inside an opener (PlaceStage.Within) and every lens row (LensRows.leaves) read them, AtHand.carries gone:
+      frame-marks 28 → 22, held by the same MenuOracle; its third: each reply to someone here marked by the frame's
+      leaves (MenuMarks.replies: what the glance found in it, what it teaches and what pays, a reply asked again
+      bearing nothing), the talk drawer letting go only of those the player has asked: frame-marks 22 → 19): the
+      Maturity builder (tree-1126); acceptance: a setting-independent invariant that every mark is a node of the frame
+      tree, run at every turn of the gold-follower and the wanderer, and the count of parallel derivations in web/,
+      the terminal and the runner brought down, each deleted, not wrapped
+    When: M22-beta, Instruments
+
+  @OR-1097 @P1 @requirement
+  Scenario: Kyr does not bridge local and global effects
+    Wanted: Kyr does not bridge local and global effects: an ability's effects reach only fighters (the effect
+      language's targets are combatants, src/effects.ts runs over Fighter[]), while Kyr's own changes write the world;
+      84 of 335 playable abilities have any reading outside a fight and 2 change what the world lets the company do
+      (the owner: "a huge blind spot since the whole idea is that Kyr can bridge the gap between local and global
+      effects") | doc/design/research-abilities-and-the-world-2026-11-26.md, with the owner's answers, 26 November
+    Status: open (26 Nov)
+    How: the direction, carried by OR-1098 to OR-1106 in order; acceptance: abilities' world effects lowered to Kyr
+      changes that the forecast, the inferred facets (AP-03), the telling (OR-743) and lint all read, authored content
+      answering kinds of effect, never spell ids; the owner, the same evening: "articulating abilities and spell
+      effects in controlled English was the entire original vision for Kyr", resurrected and connected with the world
+      "might be the most powerful thing we can do immediately": the next maturity commission after the frame tree's
+      increments
+    When: M22-beta, Instruments
+
+  @OR-1580 @P1 @requirement
+  Scenario: The kernel still declares the two acts of conflict (split from BX-02)
+    Wanted: The kernel still declares the two acts of conflict (split from BX-02): core's attack and assail, which the
+      engine assumes in some fifty places, so a world of talk and votes is installed with a fight's acts it never
+      offers (the allotment society: core's attack and assail, and core reading passages' reaches for them). Wanted:
+      the acts of conflict in a package of their own, the engine asking whether a world declares them, the kernel then
+      declaring nothing of a fight | BX-02's remainder; test/small/boundary-allotment, test/small/rule-packages
+    Status: open (27 Nov)
+    When: M22-beta, maturity, separation
+
+  @OR-1840 @P1 @direction
+  Scenario: One statement grammar, the rest of OR-1333 after its `If` slice
+    Wanted: One statement grammar, the rest of OR-1333 after its `If` slice: world changes in ability sentences
+      (`Assert`, `Set`, `Bring` after an ability's verb: a light-the-room ability), one target resolver for role words
+      across both (`it`, `enemy`, `here`, with page, terminal and runner parity), duration as the one clock (OR-1331,
+      designed once at the installed domain's step 4), result references (OR-1328: "heal half the damage dealt"), and
+      topological sets over places and ways (OR-1329, a target notion, after the resolver). The spike's blockers
+      stand: a Deem amount in an act is settled once at compile, so a dice amount needs a draw keyed by the act, its
+      bindings and the turn (the Deem-owns-expressions work); and an ability's `Deal` runs over the creature store
+      while a world change runs over facts, so the target-resolver spike comes before slices 2 and 3
+      (doc/architecture/mission-22-beta/one-effect-sentence-spike.md, quad-1127) | OR-1333, split on its first slice
+      (28 Nov, if-1128)
+    Status: open (28 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-744 @P1 @requirement
+  Scenario: Generated typed vocabulary (split from MT-25, whose Stage 0 closed 25 Nov)
+    Wanted: Generated typed vocabulary (split from MT-25, whose Stage 0 closed 25 Nov): TypeScript still reads facts
+      by string (849 direct reads of shared-rule relations when filed); wanted, the relations and measures a module
+      declares generated as typed accessors, so that a misspelled or undeclared read fails at compile time, not only
+      in a spec that happens to make it | MT-25 (doc/architecture/reviews/architectural-review-2026-11-20.md, Finding
+      D); doc/architecture/defects-by-cause-2026-11-25.md §4
+    Status: open (25 Nov)
+    How: the ordered-signature proof slice is closed on `test/small/kyr-symbol-table.test.ts` and
+      `test/small/relation-exports.test.ts`; remaining work is generated accessors, stale-generation checks, the
+      current direct-read ratchet and migration
+    When: M22, maturity
+
+  @OR-1202 @P2 @direction
+  Scenario: Command points and declared budgets
+    Wanted: Command points and declared budgets: a setting may declare further daily budgets of its own kind on the
+      kernel's mechanism (Tethys's command points, spent on durable crew upgrades and feats), distinct from fatigue
+      and in addition to it | the owner, 26 November (doc/design/direction-2026-11-26-tethys.md)
+    Status: open (26 Nov)
+    How: a direction, with Tethys's next slice (doc/design/direction-2026-11-26-tethys.md)
+    When: M22-beta, Instruments
+
+  @OR-1205 @P2 @direction
+  Scenario: Form and identity held apart in the kernel
+    Wanted: Form and identity held apart in the kernel: a polymorph keeps identity and changes form, a disguise
+      changes only what is believed of form, a duplicate or clone is a new identity of a copied form, a hologram is a
+      form seen without a thing; the kernel holds the distinction, never an ontology of forms (the SRD's plug in as
+      installed data) | the owner, 26 November (doc/design/direction-2026-11-26-transformations.md)
+    Status: open (26 Nov)
+    How: a direction, designed with the typed vocabulary (the compilation review's slice 6)
+    When: M22-beta, Instruments
+
+  @OR-1250 @P2 @requirement
+  Scenario: SettingPort's reckoning and sky remain process-wide, so distinct installations still take…
+    Wanted: SettingPort's reckoning and sky remain process-wide, so distinct installations still take turns through
+      Installed.during (split from OR-531, 27 Nov); this is scheduling, not catalog leakage, and only one installation
+      ships. A second installation needs an explicit installation context in place of Installed.during |
+      compilation-context review, 26 Nov, §2–3
+    Status: open (27 Nov)
+    How: SettingPort.install remains the only process-wide catalog/setting install in the census
+      (test/small/process-wide.test.ts); no second installation ships, so the existing ordering is safe today but does
+      not prove coexistence
+    When: M22-beta, platform
+
+  @OR-1334 @P2 @direction
+  Scenario: Authors cannot declare a question
+    Wanted: Authors cannot declare a question: creation, a fight's plan and making camp are each the engine asking a
+      series of questions that fill in an act (TB-09), but a situation cannot pose its own many-step choice in Kyr |
+      The lead, from the owner's question of 27 November (what keeps Kyr from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1335 @P2 @direction
+  Scenario: A situation cannot take parameters
+    Wanted: A situation cannot take parameters: the best stories decomposed into situations with cast roles (a
+      ringleader, a victim, a witness) filled by whoever the world has, as Deem's placements would fill them (the
+      owner's abstraction tower, 25 November) | The lead, from the owner's question of 27 November (what keeps Kyr
+      from describing more abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1336 @P2 @direction
+  Scenario: Kyr has what a company knows but not what a character believes
+    Wanted: Kyr has what a company knows but not what a character believes: a belief that may be false, changed by a
+      deduction, a lie or an ability, apart from the world's truth (the ruling: knowledge belongs to characters, truth
+      to the world) | The lead, from the owner's question of 27 November (what keeps Kyr from describing more
+      abilities)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1581 @P2 @requirement
+  Scenario: Things and trade are installed with rule over places
+    Wanted: Things and trade are installed with rule over places: belongings (and with it services and making) reads
+      `keeps`, whose a thing given, sold or bought is, which dominion declares, so every package of things carries
+      dominion's holdings, tolls and byways (data/rules/packages.json: belongings reads dominion). keeps is what core
+      already says of a member's things (ownedItem), said of a group's, and belongs beside it in core. Moved there,
+      the full world's compiled relations are listed in another order (the same set), and every world's canonical
+      digest changes (ford-road and the march, probed 27 Nov), so the move waits on the lead's re-digest of the traces
+      and cold captures, and then belongings no longer reads dominion | the packages builder, 27 Nov
+    Status: open (27 Nov)
+    When: M22-beta, maturity, separation
+
+  @OR-2050 @P2 @requirement
+  Scenario: Retained state has no causal model
+    Wanted: Retained state has no causal model: the quality baseline records about 921 MB of heap a turn keeps, and no
+      map says which objects belong to the process, an installation, a campaign, a revision, a command or a request,
+      nor what bounds each cache, nor what stays after ten expeditions rather than one walk | the seventh review, 28
+      November (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+    Status: open (28 Nov)
+    How: acceptance: a retention map beside the performance map (each lifetime, its examples and its bound), and a
+      repeated-turn and repeated-expedition heap plateau held by a spec, with retained-object attribution when it
+      fails (OR-1740's FinalizationRegistry pin is the first, for one life)
+    When: M22-beta, Instruments
+
+  @OR-2055 @P2 @requirement
+  Scenario: The engine cannot say why nothing happened
+    Wanted: The engine cannot say why nothing happened: an absent act, a rule that did not wake, a journey that went
+      on, a mark not given, an undertaking that did not advance leave no evidence, though most of the game's failures
+      are absences | the seventh review, 28 November (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+    Status: open (28 Nov)
+    How: acceptance: bounded refusals recorded on demand at each boundary (a missing fact, unknown to the player, an
+      unmet capability, out of the question's scope, an unchanged dependency), read by the dev oracle and a spec;
+      nothing in normal play
+    When: M22-beta, Instruments
+
+  @OR-2056 @P2 @requirement
+  Scenario: Optional instruments are not subtractable
+    Wanted: Optional instruments are not subtractable: an absent map, journal, encyclopedia or lens can still be
+      computed and hidden, thread empty values or bring its dependencies | the seventh review, 28 November
+      (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+    Status: open (28 Nov)
+    How: acceptance: for each optional instrument, three properties held by a spec: it contributes no controls, its
+      projection is not computed, its dependencies need not be installed (the owner's ruling that a life begins with
+      nothing)
+    When: M22-beta, Instruments
+
+  @OR-2155 @P2 @requirement
+  Scenario: The engine writes scenario Kyr as text
+    Wanted: The engine writes scenario Kyr as text: 60 files of src emit Kyr declarations (55 in src/world, 14 in
+      src/world/deep) and 37 .kyrt templates, and a new world on s0 writes and parses about 970 KB of it at its start
+      (0.57 s). A generator should emit the silver form directly | the owner, 28 November ("two Kyrs";
+      doc/design/direction-2026-11-28-two-kyrs.md)
+    Status: open (29 Nov, lang-6-1129)
+    How: the census landed: scripts/kyr-writers.ts counts the engine's files that write World Kyr as text (src/lang
+      and src/cli's authoring tools aside) by the declarations each writes, 52 files and 292 declarations (35 files in
+      src/world, 14 in src/world/deep), and 39 templates, held by test/small/kyr-writers as a ratchet that may only
+      fall; its --start reads beside it what a new world on s0 parses as it begins, the parse store set aside (160
+      texts, 2 709 KB, 3.1 s, the shared rules with them). Acceptance left: the deep's 14 moved first to values
+      through ModuleSource (AX-04, OR-1900)
+    When: M22-beta, Instruments
+
+  @OR-2157 @P2 @requirement
+  Scenario: The engine's commands are strings no Kyr grammar reads (`field_spell(a,b,c)`,…
+    Wanted: The engine's commands are strings no Kyr grammar reads (`field_spell(a,b,c)`, `use_item(x,y)`), and the
+      four's rows are made from them by hand-written TypeScript: Mercy's first spike is the command census | the
+      owner, 28 November (doc/design/direction-2026-11-28-two-kyrs.md); the owner's Mercy idea of 28 November
+    Status: open (28 Nov)
+    How: acceptance: every command any client sends parses as a Mercy expression and prints back unchanged (a census
+      over the golden walk and the cold-play runners), and the four's rows read the same
+    When: M22-beta, Instruments
+
+  @OR-2241 @P2 @requirement
+  Scenario: The generic layers resolve ids by reaching for the canon
+    Wanted: The generic layers resolve ids by reaching for the canon: 35 reads of `Canon.resolve` (an id's canonical
+      form in its family: callings 8, conditions 5, traits 4, species 3, abilities 1, items 1) and of what kind of
+      body an id is (`isSpecies`, `isDevice`, `isAncestry`, `isBody`, `soul`), in the fight engine, the screen, the
+      voice and creation, so a setting with its own kinds of body or none of the canon's names cannot answer them |
+      the canon's reads classified, 28 November (doc/architecture/mission-22-beta/canon-ports.md, §2)
+    Status: open (28 Nov)
+    How: acceptance: resolution's count at zero in the generic layers (scripts/canon-ports.ts); each family's aliases
+      resolved by its own port (the conditions' resolve exists; abilities, traits and callings take the same optional
+      resolve); the kind of a body asked of the campaign's catalog in scope, its fallback a small bodies capability on
+      the installation the fantasy rules answer; the allotment society's own people resolved as persons with no canon
+      in its installation
+    When: M22-beta, maturity, separation
+
+  @OR-2242 @P2 @requirement
+  Scenario: The generic layers read what a character is made of from the canon
+    Wanted: The generic layers read what a character is made of from the canon: 60 reads of its ancestries (12),
+      traits (10), callings (9), skills (9), abilities (9), backgrounds (6) and conditions (5), 28 of them
+      presentation's, 13 creation's and 8 the screen's, so the kernel needs a fantasy character sheet where it should
+      need only a playable actor | the canon's reads classified, 28 November
+      (doc/architecture/mission-22-beta/canon-ports.md, §3)
+    Status: open (28 Nov)
+    How: acceptance: the ontology's count at zero in the generic layers (scripts/canon-ports.ts); the 33 reads of
+      callings, traits, abilities and conditions on the ports that exist (src/ports); peoples, pasts and skills on
+      small optional ports of their own; creation asking an installed creation capability; names that are only words
+      through the setting's presentation resources; the allotment society making its plot-holder with no calling, no
+      ancestry of the catalog's and no abilities, alternating with a Westernesse life in one process as before
+      (test/boundary-coexist)
+    When: M22-beta, maturity, separation
+
+  @OR-2330 @P2 @direction
+  Scenario: The middle architecture's ground
+    Wanted: The middle architecture's ground: no causal world-event ledger (cause, command or process, participants,
+      place and time, changes, witnesses, visibility) and no durable entity contract (identity, form, state,
+      provenance, causal history) that receipts, history, threads, news and institutional memory share | an external
+      review shared by the owner, 28 November, night (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+    Status: open (29 Nov)
+    How: a direction (Gamma's platform), the review's first step; invariant: every consequential change to identity,
+      form, custody, condition or rights attributable to one committed command or event and traceable after save and
+      restore
+    When: M22-gamma, Instruments
+
+  @OR-2331 @P2 @direction
+  Scenario: No epistemic model
+    Wanted: No epistemic model: assertions as a proposition plus provenance (holder, attitude, source, time, strength,
+      visibility), and recognition on the same model, so that rumour, testimony, lies, disguise and bounties do not
+      silently become true as plain knows facts | an external review shared by the owner, 28 November, night
+      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+    Status: open (29 Nov)
+    How: a direction, after OR-2330
+    When: M22-gamma, Instruments
+
+  @OR-2332 @P2 @direction
+  Scenario: No rights model
+    Wanted: No rights model: possession, control and custody, ownership, claims with grounds, permissions and
+      obligations apart, as installed vocabulary over a small typed graph, proved first through one artifact | an
+      external review shared by the owner, 28 November, night
+      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+    Status: open (29 Nov)
+    How: a direction, after OR-2330
+    When: M22-gamma, Instruments
+
+  @OR-2333 @P2 @direction
+  Scenario: No autonomous agency
+    Wanted: No autonomous agency: intentions (actor, condition, grounds, means, constraints, resources, next
+      reconsideration, step, status) and a bounded agenda woken by the keyed reads' change set, by time and by news,
+      budgeted, deterministic and explainable | an external review shared by the owner, 28 November, night
+      (doc/architecture/mission-22-beta/review-2026-11-28-middle.md)
+    Status: open (29 Nov)
+    How: a direction, after OR-2330; builds on OR-1436 and OR-2159
+    When: M22-gamma, Instruments
+
+  @OR-545 @P2 @requirement
+  Scenario: Command state still in four places after OpenCommand's transitions were enforced (25 November)
+    Wanted: Command state still in four places after OpenCommand's transitions were enforced (25 November): the
+      session's busy is derived from its open command, but the campaign keeps its own command, executing and fighting
+      flags, which the screen and saves consult; one lifecycle with derived predicates (may frame, may save, ended)
+      wanted, the campaign told by the session rather than keeping its own account | the fifth review, 25 Nov
+      (platform-separation.md)
+    Status: open (25 Nov)
+    When: M22-beta, platform
+
+  @OR-634 @P2 @requirement
+  Scenario: The page's host charts the map every frame (EngineHost.frame
+    Wanted: The page's host charts the map every frame (EngineHost.frame: Itineraries.charted), the map up or not, so
+      the page pays for every lead and road the company knows on every act; the runner and the terminal ask only as
+      they draw it. Wanted: the page asks for the map as it raises it (an engine request, the host charting while the
+      map is up and the frame's screen otherwise an ordinary turn's), the map standing as the place itself in the open
+      country included; looked at on the page at 1280 and 390 (no map drawn without its journeys) | OR-633's
+      remainder, 25 Nov
+    Status: open (25 Nov)
+    When: M22-beta, platform
+
+  @OR-742 @P2 @requirement
+  Scenario: ScreenModel pure over the projected inputs (the fifth review's step 7, the prerequisite of…
+    Wanted: ScreenModel pure over the projected inputs (the fifth review's step 7, the prerequisite of
+      `kyrie-player`): decomposed by authority, not by section, into projection, opportunity, situation and resources,
+      then a pure composition over those four that cannot read the campaign. Done when ScreenModel.build takes no
+      Campaign and a spec builds a screen from the four inputs alone, page and terminal output unchanged |
+      platform-separation.md, the fifth review, step 7; doc/architecture/defects-by-cause-2026-11-25.md §2
+    Status: open (25 Nov)
+    When: M22-beta, architecture
+
+  @MT-31 @P3 @direction
+  Scenario: A journey as one unit
+    Wanted: A journey as one unit: its legs are each a command of their own, committed with its receipt and step, so a
+      fault on a later leg keeps the legs before it (consistent per command, and an interrupted journey is a real
+      one). Whether a journey set out on should be undone whole on a fault, or resumed from its last leg, is a design
+      call; the save and replay hold either way | split from MT-24, 24 November
+    Status: open (24 Nov)
+    How: direction
+    When: M22-beta, maturity
+
+  @OR-2051 @P3 @direction
+  Scenario: Attention has no shared contract
+    Wanted: Attention has no shared contract: journey stopping, the four promoted rows, Atlas witnesses, what changed
+      after an act, journal pips and continuation after a talk each decide what matters by their own means | the
+      seventh review, 28 November (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+    Status: open (28 Nov)
+    How: an investigation; acceptance: witnessed attention claims (subject, reason, witness, urgency) read by at least
+      two of those consumers, each keeping its own simple policy, with no generic scoring
+    When: M22-beta, Instruments
+
+  @OR-2057 @P3 @requirement
+  Scenario: No type says what kind of data it is
+    Wanted: No type says what kind of data it is: compiled modules, projected facts, revisions, screens, charts,
+      groundings, narration and resources have no stated owner, lifetime, persistence, reconstruction, invalidation,
+      identity or sharing | the seventh review, 28 November
+      (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+    Status: open (28 Nov)
+    How: acceptance: each major type declares the seven, a census lists them, and its classification as durable
+      authority, historical evidence, reconstructible artifact, disposable projection or cache
+    When: M22-beta, Instruments
+
+  @OR-2285 @P3 @direction
+  Scenario: The strings a world keeps
+    Wanted: The strings a world keeps: after OR-2282, 230,000 string cells (22 MB) at an s0 start, 139,000 distinct;
+      repeats 91,000 (5.3 MB), of which ids (an entity's, relation's, measure's, kind's, act's or rule's name, or
+      namespaced a__b) 30,000 (1.1 MB). Interning ids alone is worth about 1 MB; symbol ids are separation's (the
+      packages' boundary), not a memory fix | the memory builder, 28 Nov (memory-1128: the lead's s0 measure, 20 → 225
+      MB, 2.8 million objects; probes clearing each cache and part in turn)
+    Status: open (28 Nov)
+    How: a reading for the symbol-table work, not a commission
+    When: M22-beta, Instruments

@@ -1,0 +1,229 @@
+# I. Play › Conflict.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Fights that cost
+
+  Scenario: meets a fight on the golden walk, and it costs the company something past its first round
+    Spec: test/features/conflict/fights-cost.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: meets a fight on the golden walk, and it costs the company something past its first round
+
+  Scenario: costs the company something in most fights that stand: hit in most trials, in nearly every band
+    Spec: test/features/conflict/fights-cost.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: costs the company something in most fights that stand: hit in most trials, in nearly every band
+
+  Scenario: can kill where the company's reckoning says grave or deadly, and is won where it says fair or slight
+    Spec: test/features/conflict/fights-cost.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: can kill where the company's reckoning says grave or deadly, and is won where it says fair or slight
+
+  Scenario: keeps a boss on its feet past the first round
+    Spec: test/features/conflict/fights-cost.pin.test.ts
+    In: Conflict › Fights that cost
+    Test: keeps a boss on its feet past the first round
+
+  Scenario: a fight won costs something kept after it (wounds, a spell spent) and changes what follows
+    Wanted: a fight won costs something kept after it (wounds, a spell spent) and changes what follows
+    Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Combat with outcomes, costs and
+      consequences: it.todo)
+
+  Scenario: says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less
+    Wanted: says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less
+    Toward: test/features/conflict/fights-foretold.pin.test.ts (Conflict › Fights foretold: it.todo)
+
+  Scenario: does not tell five rats as able to bring down a warrior they cannot bite through
+    Spec: test/features/conflict/small-fights.pin.test.ts
+    In: Conflict › Small fights said truly and settled quickly
+    Test: does not tell five rats as able to bring down a warrior they cannot bite through
+
+  Scenario: has a band of rats lose heart, and is over sooner for it
+    Spec: test/features/conflict/small-fights.pin.test.ts
+    In: Conflict › Small fights said truly and settled quickly
+    Test: has a band of rats lose heart, and is over sooner for it
+
+  Scenario: says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
+    Spec: test/features/conflict/fights-turn.pin.test.ts
+    In: Conflict › A fight blows cannot win has a turn in it
+    Test: says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
+
+  Scenario: counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)
+    Spec: test/features/conflict/fights-turn.pin.test.ts
+    In: Conflict › A fight blows cannot win has a turn in it
+    Test: counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)
+
+  Scenario: says nothing of it where the blows bite (zombies), nor before the third round
+    Spec: test/features/conflict/fights-turn.pin.test.ts
+    In: Conflict › A fight blows cannot win has a turn in it
+    Test: says nothing of it where the blows bite (zombies), nor before the third round
+
+  Scenario: says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
+    Spec: test/features/conflict/the-banshees-turn.pin.test.ts
+    In: Conflict › The banshees' fight turns
+    Test: says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
+
+  Scenario: stops pressing on at the turn, once, and goes on when pressed on again
+    Spec: test/features/conflict/the-banshees-turn.pin.test.ts
+    In: Conflict › The banshees' fight turns
+    Test: stops pressing on at the turn, once, and goes on when pressed on again
+
+  Scenario: offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at once
+    Spec: test/features/conflict/words-before-blows.pin.test.ts
+    In: Conflict › Words before blows
+    Test: offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at
+      once
+
+  Scenario: says a parley whose failure is a fight that could end a lone thief is one, asks, and leads the way back
+    Spec: test/features/conflict/words-at-a-cost.pin.test.ts
+    In: Conflict › Words that could cost a life
+    Test: says a parley whose failure is a fight that could end a lone thief is one, asks, and leads the way back
+
+  Scenario: tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in nor at it
+    Spec: test/features/conflict/words-at-a-cost.pin.test.ts
+    In: Conflict › Words that could cost a life
+    Test: tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in
+      nor at it
+
+  Scenario: lets a thief steal through the forecourt past the dead of the mound, and not a warrior
+    Spec: test/features/conflict/going-in-unseen.pin.test.ts
+    In: Conflict › Going in unseen
+    Test: lets a thief steal through the forecourt past the dead of the mound, and not a warrior
+
+  Scenario: unseen, comes out by the far way with no fight, the dead still where they stood
+    Spec: test/features/conflict/going-in-unseen.pin.test.ts
+    In: Conflict › Going in unseen
+    Test: unseen, comes out by the far way with no fight, the dead still where they stood
+
+  Scenario: seen, is in the forecourt, and the dead fall on it
+    Spec: test/features/conflict/going-in-unseen.pin.test.ts
+    In: Conflict › Going in unseen
+    Test: seen, is in the forecourt, and the dead fall on it
+
+  @CP-19 @P1 @requirement
+  Scenario: Split from CP-18
+    Wanted: Split from CP-18: the first hour's fights on the representative route (the content thread's 3x to 10x,
+      more combat in the first fifteen minutes): the warrior's route now has one, the gate-well's conger by night
+    Status: open (20 Nov)
+    When: M22, lead
+
+  @R10-01 @P1 @direction @deferred
+  Scenario: Combat as a mode of the scene (amendment 6 E, amendment 7 (1))
+    Wanted: Combat as a mode of the scene (amendment 6 E, amendment 7 (1)): the fight is still its own page; no
+      tactical foreground (attack, the abilities and spells that apply, a manoeuvre, a retreat), no passage from
+      exploration to threat, parley, fight and aftermath within the scene
+    Status: deferred (19 Nov, re-triaged)
+    How: M23 candidate: combat as a mode of the scene is a redesign of the fight (planning-report §5's visual
+      redesign); the owner's 18 Nov fight notes (OR-115, OR-116) work within its own page. Was: deferred (19 Nov,
+      audit): to M23: combat as a mode of the scene is a redesign the M22 plan keeps out (visual redesign,
+      planning-report §5); the owner's 18 Nov notes on the fight (OR-115's cards, OR-116's unfolding acts) work within
+      its own page
+    When: M21, aesthetic
+
+  @OR-1077 @P2 @direction
+  Scenario: The lenses' rail carries into a fight (the owner
+    Wanted: The lenses' rail carries into a fight (the owner: "we could retain some of our idioms into combat; we
+      could at least explore having the lenses rail carry over"): the map disabled in a fight, every other lens kept
+      where it bears on the fight; Move toward environmental interactions, movement in the space and, later,
+      formations, all abstract (no grid) | the owner, 26 November (on combat, after the playtest)
+    Status: open (26 Nov)
+    How: a direction for the combat stream; acceptance when commissioned: a fight's page shows the rail, the map's
+      lens unavailable, each other lens reading the fight
+    When: M22-beta, Game
+
+  @OR-1078 @P2 @direction
+  Scenario: Perception in a fight (the owner)
+    Wanted: Perception in a fight (the owner): a Scan of the foes and the ground, keensense, divination, ranked up out
+      of the spell and ability tree when a fight is on, so that what the company can learn about its foes is one
+      choice away | the owner, 26 November (on combat, after the playtest)
+    Status: open (26 Nov)
+    How: a direction for the combat stream; acceptance when commissioned: in a fight a perception act is among the
+      first choices where the company has one, and what it learns changes what the page tells of the foes (their
+      telegraphs, their weakness)
+    When: M22-beta, Game
+
+  @OR-1079 @P2 @direction
+  Scenario: A fight's choices ranked, and the gold its best move (the owner)
+    Wanted: A fight's choices ranked, and the gold its best move (the owner): the fixed tree becomes the secondary
+      instrument; the top four are ranked heuristically, and gold, if it can be solved for, is the best (or least bad)
+      tactical move by its outcomes over a short simulation (ten turns), which would push the rules toward purity |
+      the owner, 26 November (on combat, after the playtest)
+    Status: open (26 Nov)
+    How: a direction; first a measure of what a ten-turn rollout of each top choice costs under the rules as they are
+      (Battle's simulation, headless), then the ranking, then gold only if it is cheap and honest (a pip has a
+      witness: the simulation's outcome)
+    When: M22-beta, Instruments
+
+  @OR-1220 @P2 @requirement
+  Scenario: A thing thrown in a fight lets nothing loose
+    Wanted: A thing thrown in a fight lets nothing loose: Exposure reads the abilities used (Content.abilities), not a
+      thing's use (`item-oil_firebomb`, ItemCatalog.used), so an oil firebomb thrown among the wrapped dead puts
+      nothing there to the flame, where a torch held to it and a Fire Bolt do (OR-1100); reading it from
+      src/campaign/exposure.ts adds an import within the folders' cycle (src/campaign → src/item-catalog) | the
+      abilities builder, slice 2, 26 November
+    Status: open (26 Nov)
+    How: a thing's use read through a port or an edge outside the cycle; acceptance: a firebomb thrown in the
+      embalmers' room burns the linen
+    When: M22-beta, Instruments
+
+  @OR-1434 @P2 @requirement
+  Scenario: The fight's first frame says what was seen of the foe before, and offers the place's own means…
+    Wanted: The fight's first frame says what was seen of the foe before, and offers the place's own means and
+      preparation where the world allows them, as OR-1391 asks; the standing, the way out, what a skill tells and
+      words before blows are in (OR-1430 to OR-1433) | the Game builder, 27 November (split from OR-1433)
+    Status: open (27 Nov)
+    How: a requirement
+    When: M22-beta, Game
+
+  @OR-1780 @P2 @requirement
+  Scenario: A press on an enemy's card is no attack
+    Wanted: A press on an enemy's card is no attack: the fight's cards carry no engine row, so a player who presses
+      the foe they mean to strike is shown the foe, and must find Attack among the hand's rows and then the foe again
+      (split from OR-181) | OR-181, 21 Nov
+    Status: open (27 Nov)
+    How: wanted, an engine row the card carries (the page invents no controls), its act the plain attack on that foe;
+      acceptance: a pin that pressing a foe's card offers and takes that attack
+    When: M22-beta, Game
+
+  @OR-2432 @P2 @requirement
+  Scenario: Striking first from hiding, and stealth met on s0
+    Wanted: Striking first from hiding, and stealth met on s0: the barrow's one savage band in its first level, the
+      dead of the mound, keeps the robbers' camp, a dead end, so stealing through (OR-2095) comes up only where they
+      have wandered into a room with a way on; on the honest thief's sixty moves on s0 it was never offered. A company
+      with stealth has no way to come on a band unseen and strike first (the SRD's surprise: the surprised lose their
+      first turn) | OR-2095's remainder, 29 November
+    Status: open (29 Nov)
+    How: a requirement: a company with stealth may steal in on a band in a room beside it (Stealth against its watch,
+      as stealing through is), and fight it with the band surprised for the first round, held by a fragment on the
+      inhabitants' horizon; on s0 the honest thief meets the act in the barrow's first level
+    When: M22-beta, Game
+
+  @OR-1207 @P3 @direction
+  Scenario: Spells that share DNA
+    Wanted: Spells that share DNA: abilities as effect sentences are made of clauses, and knowing a spell's clauses
+      brings its neighbours within reach, so learning is a graph the world teaches | the owner, 26 November
+      (doc/design/direction-2026-11-26-transformations.md)
+    Status: open (26 Nov)
+    How: a direction, after OR-1105's round trip makes every ability a sentence
+    When: M22-beta, Game
+
+  @OR-1952 @P3 @requirement
+  Scenario: Two bands to draw out of one room, neither of them the deep's newcomers, would still be two…
+    Wanted: Two bands to draw out of one room, neither of them the deep's newcomers, would still be two acts of the
+      same words, and the page would refuse to draw (OR-1950's remainder): draw_out names the room, never who is drawn
+      | OR-1950
+    Status: open (28 Nov)
+    How: acceptance: one act draws out what is in a room whoever is there (all of it, or the first by a stated order),
+      held by a fragment with two such bands; or no world places two drawable bands in one room, held by a census
+    When: M22-beta, Instruments
+
+  @OR-2159 @P3 @direction
+  Scenario: Who chooses an act
+    Wanted: Who chooses an act: every act records its author (who chose it) and its actor (whose body performs it),
+      and persuasion, charm, domination, confusion (chance the author, keyed by identity), fear, raising the dead and
+      possession are changes to one vocabulary, chooses(author, body) and allegiance(body, side), which narration,
+      consequences, the Atlas and alignment read | the owner, 28 November, evening
+      (doc/design/direction-2026-11-28-two-kyrs.md, Mercy's proving cases)
+    Status: open (28 Nov)
+    How: a direction, after the command census (OR-2157)
+    When: M22-gamma, Instruments

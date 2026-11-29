@@ -1,0 +1,308 @@
+# V. Language › Kyr and Deem.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Authoring forms and their lint
+
+  @OR-1370 @P1 @requirement
+  Scenario: A reference in the symbol table has only its containing declaration's position, not the…
+    Wanted: A reference in the symbol table has only its containing declaration's position, not the identifier's own
+      source span; generated references also need source mapping or an explicit no-authored-span origin | split from
+      OR-700, 27 Nov: the first table records declaration spans while its reference walker is built from lowered IR
+    Status: open (27 Nov)
+    How: the first-slice relation, kind and verb lowering references now carry exact whole/chunked/cached source
+      spans; remaining acceptance is complete authored-reference provenance and explicit generator provenance
+    When: M22, maturity
+
+  @OR-1371 @P1 @requirement
+  Scenario: The symbol table's reference walker does not yet inventory every name-bearing field or bind…
+    Wanted: The symbol table's reference walker does not yet inventory every name-bearing field or bind every name to
+      a declaration identity: imports are absent, and catalog/language names are status-only external bindings | split
+      from OR-700, 27 Nov: prototype coverage is limited to common lowered calls, arguments, action uses and type
+      signatures
+    Status: open (27 Nov)
+    How: real manifest relation/measure imports and re-exports now bind identity and the slice rejects mismatched
+      identities; remaining acceptance is complete grammar/lowering inventory, external provenance and corpus parity
+    When: M22, maturity
+
+  @OR-700 @P1 @requirement
+  Scenario: Kyr's compiler as binding authority
+    Wanted: Kyr's compiler as binding authority: every declaration and reference has one identity, kind, declaring
+      module and source span; compiler, composition and lint consume it under a required explicit catalog context.
+      Lint findings retain parity and spans; no regex dependency discovery, ambient fallback or compile-time
+      regression. Research/prototype: doc/architecture/kyr-symbol-table-design.md | the owner, 26 Nov: commissioned
+      symbol-table spike; implementation follows compilation-context slices 0–3
+    Status: open (26 Nov)
+    When: M22, maturity
+
+  @ST-08 @P1 @requirement
+  Scenario: The adventure-structure brief (the owner, 17 November
+    Wanted: The adventure-structure brief (the owner, 17 November; mission-22/adventure-structure-brief.md): a
+      journey-review artifact (Phase A: a played opening read chronologically, each step's before scene, offer,
+      choice, event, after scene, state delta and source provenance), then a bounded Story/Incident/Beat block in Kyr
+      (Phase B) and DRAMA-01..05 as evidence findings; with ST-05's story form, one author-facing contract
+    Status: open · progress (18 Nov)
+    How: Phase A done. `bin/kyrie review` (record, replay, step, render) (src/cli/journey-review.ts) keeps
+      JourneyReviewV1, and the reference route is cold play 6's 43 lines recorded live at f4daf813
+      (mission-22/review/drove-opening). It keeps every scene, offer, choice, event and delta. Each world change is
+      put down to its act, rule, person, perception or the clock, and each line to its maker, known exactly from the
+      engine's own records or else unknown. Narration: 91% of words exact, 7% producer only, 2% unknown (four
+      ActionFeedback event lines). Choices: 72% exact, 28% producer only, none unknown. The §14 answers are in
+      mission-22/review/README.md (test/journey-review). Phase B (Story/Incident/Beat) not begun
+    When: M22, lead
+
+  @AU-57 @P2 @direction
+  Scenario: What an author of a craft could not say in Kyr (The Eel Bell, a bell cast, tuned and hung)
+    Wanted: What an author of a craft could not say in Kyr (The Eel Bell, a bell cast, tuned and hung): no effect that
+      depends on a condition (`If`/`When` in On success), so each outcome of the pour became a ladder of exclusive
+      rules over a measure; a `Result … when` chooses words only, never an effect; measures cannot go below nothing
+      (the alloy kept as 20 + 3·tin − copper); a fate that must fire before an ending needs a query hours earlier (no
+      `before ending`); a thing needing two of something needs three states; and no form for a craft batch
+      (ingredients, a test of the recipe, a result) that metal-working, brewing and baking could share (with PV-01's
+      recipes). Kyr's few strong concepts (AGENTS.md): each weighed against what it would replace, proved on The Eel
+      Bell, before any is added | The Eel Bell's friction (doc/adventures/the-eel-bell/friction.md,
+      adventure/the-eel-bell, 23 November), checked against main by the lead, 24 November
+    Status: open (24 Nov)
+    How: direction; its first ask, a change that depends on a condition (`If` in On success), is answered by OR-1333's
+      first slice (28 Nov: `If <condition>, <change>.`, test/small/if-in-consequences); the rest stand
+    When: M22-beta, authoring, Kyr
+
+  @OR-1105 @P2 @requirement
+  Scenario: Slice 7: the round trip
+    Wanted: Slice 7: the round trip: the effect language gains its missing modifiers (L4: half on a resisted save,
+      remove by pattern, a trait filter, a weapon attack, half on a save first: 339 of 411) and a printer, the hand
+      catalog written as sentences, the handbook and lint printing Kyr for every ability |
+      doc/design/research-abilities-and-the-world-2026-11-26.md, with the owner's answers, 26 November
+    Status: open (26 Nov)
+    How: language (L4)
+    When: M22-beta, Instruments
+
+  @OR-1841 @P2 @requirement
+  Scenario: `If` beyond an act's consequences
+    Wanted: `If` beyond an act's consequences: a guard in a Topic's `On discuss`, a Rule's effects (OR-781's `When … {
+      … }` in a rule's effects), an Event's `then` and a Promise's effects; and several changes under one condition
+      (`If <condition> { … }`) where each is now written with it. Each reader is ready (Change.when is bound by the
+      tick's binder and honoured by World.apply); what is wanted is the grammar and, for a rule, what its guard is
+      read against. With it, a guard on a change to a shared measure in a module installed late is moved by its own
+      watch (ClockShift passes such a change whole) | OR-1333's first slice (28 Nov, if-1128): what it left out
+    Status: open (28 Nov)
+    How: requirement
+    When: M22-beta, Instruments
+
+  @OR-2156 @P2 @requirement
+  Scenario: The levels interoperate through strings, and the smaller depends on the larger
+    Wanted: The levels interoperate through strings, and the smaller depends on the larger: a World item's ability is
+      a string literal (`using "Heal (2d4) health to ally."`) matched later by the other grammar, unchecked by World's
+      compiler, and Effect Kyr inherits World Kyr (KyrAbilities <: Kyr) | the owner, 28 November
+      (doc/design/direction-2026-11-28-two-kyrs.md)
+    Status: open (28 Nov)
+    How: acceptance: the grammars base first (KyrCore, Effect on it, World on Effect) with their recipes and
+      KyrQuick's parity, every module and catalog compiling to the same result as before; World's act slots (an item's
+      using, an On body, a rule's consequence) parse Effect in place, with one symbol table; lint fails an effect
+      string in a .kyr; the catalogs stay strings compiled at ingest
+    When: M22-beta, Instruments
+
+  @OR-2351 @P2 @requirement
+  Scenario: Learning and promising are not checked against what they write
+    Wanted: Learning and promising are not checked against what they write: a successful learn or teach that changes
+      no repertoire or knowledge, and an NPC's "I will" that makes no promise or intention, acts at once in the future
+      tense, or is not marked as talk | an external review shared by the owner, 29 November
+      (doc/architecture/mission-22-beta/review-2026-11-29-fiction.md)
+    Status: open (29 Nov)
+    How: acceptance: two lints in bin/kyrie lint, their counts over the corpus held as ratchets that only fall
+    When: M22-beta, World
+
+  @OR-2352 @P2 @requirement
+  Scenario: No consequence census
+    Wanted: No consequence census: the prose claims of an act are not compared with its settled writes. A strict mode,
+      like the Atlas census, over the reference country first, classifying each claimed change as represented, shared,
+      private, opaque or absent | an external review shared by the owner, 29 November
+      (doc/architecture/mission-22-beta/review-2026-11-29-fiction.md)
+    Status: open (29 Nov)
+    How: acceptance: the census over the reference country's acts, its counts by class held as a ratchet
+    When: M22-beta, World
+
+  @OR-1112 @P3 @direction
+  Scenario: A vessel that travels, for an author's voyage (Wet Drusilla's sand-ship
+    Wanted: A vessel that travels, for an author's voyage (Wet Drusilla's sand-ship; the Dorothea's three days;
+      NM-14's sea, with AU-04's named clocks and OR-781's repeating clock): a place whose rooms go with it, moving leg
+      by leg on a clock from one site to the next, its ways off opened and shut where it lies, its rules heard aboard.
+      Wet Drusilla wrote it as five states of a measure, four hand-set day-and-hour thresholds and a ladder on every
+      way off; the engine's own journeys unfold leg by leg (the travel trust contract) but no authored place can be
+      the thing that travels | doc/adventures/wetdrusilla/friction.md
+    Status: open (26 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-1113 @P3 @direction
+  Scenario: A hidden measure's stages told as a quiet note when one is crossed, declared once with the…
+    Wanted: A hidden measure's stages told as a quiet note when one is crossed, declared once with the measure (Wet
+      Drusilla's `warmth()`, five sources and two thresholds the endings read; Over Exall's `lifted()`, three lifts of
+      which two raise the whale; the same shape in Skerrow's love, Hessel's goodwill, Quittance's regard and
+      Sallowfield's nerve). Each author who wanted it showed had to write a rule with words of its own for every
+      threshold (both mended so at integration, 26 Nov), and one who did not leaves the player never told what the
+      ending reads | doc/adventures/wetdrusilla/friction.md, doc/adventures/over-exall/friction.md
+    Status: open (26 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-1116 @P3 @direction
+  Scenario: A way's own words told as it is crossed, written with the passage as a Thing's state is (Over…
+    Wanted: A way's own words told as it is crossed, written with the passage as a Thing's state is (Over Exall's kite
+      ride from the Windlass Field to the Lodger's back, the most wondrous way in the adventure, is told as "You leave
+      the Windlass Field"; a ladder in wind, a rope bridge, a gutter over roofs). Travel unfolds leg by leg (the trust
+      contract), and the words of a leg are the engine's, never the author's; an author who wants the crossing told
+      must hang an Observe on its far end, which is told on every arrival, by any way |
+      doc/adventures/over-exall/friction.md
+    Status: open (26 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-1212 @P3 @direction
+  Scenario: For the author
+    Wanted: For the author: a Rescue as one authored object: captivity, release and aftermath kept as one semantic
+      thing (the Rose of Orlane's prisoners need three relations and two rules to be found, freed and moved) | The
+      Rose of Orlane's friction (adventure/romance), integrated 26 November
+    Status: open (26 Nov)
+    How: a proposal for Kyr's semantic forms (with Occasion, Promise, Route), when the language's slices allow
+    When: M22-beta, Instruments
+
+  @OR-1213 @P3 @direction
+  Scenario: For the author
+    Wanted: For the author: which reader learned which spell: `Resolve teach` gives the spell to a caster and none to
+      a non-caster, but the prose cannot name who learned it without parallel state | The Rose of Orlane's friction
+      (adventure/romance), integrated 26 November
+    Status: open (26 Nov)
+    How: with OR-1097 (abilities as world writes) and the effect language's targets
+    When: M22-beta, Instruments
+
+  @OR-1215 @P3 @direction
+  Scenario: For the author
+    Wanted: For the author: endings that read who followed (Fate lines keyed by the company's companions and choices),
+      so Dov, Ned and Cassia can close; and endings anchored to where they fire, so none is told everywhere | The
+      Cradle Across the Cleave's friction (adventure/cleave; doc/adventures/cleave/friction.md), integrated 26
+      November
+    Status: open (26 Nov)
+    How: a Kyr proposal, with Ending's form
+    When: M22-beta, Instruments
+
+  @OR-1216 @P3 @direction
+  Scenario: For the author
+    Wanted: For the author: a Vigil form (stay, with named beats at hours, interrupted by a wind) and Action Results
+      that vary by the clock, so a night's sitting is not one text four times | The Cradle Across the Cleave's
+      friction (adventure/cleave; doc/adventures/cleave/friction.md), integrated 26 November
+    Status: open (26 Nov)
+    How: a Kyr proposal; relates to OR-1200's day and the conversation's beats
+    When: M22-beta, Instruments
+
+  @OR-1339 @P3 @direction
+  Scenario: A way looks the same from both its ends
+    Wanted: A way looks the same from both its ends: a state line or an `opening when P "…"` is told at either end, so
+      the Doorwarden "keeps the Fire Door… from his desk" on the far side, and the dust of the Room of Three Breaths
+      is said from the room past it; authors write words true from either side, or make the way one-way. Wanted: a
+      line `from <place>`, or told only at the near (or shut) end. Beside OR-1116 (a way's words as it is crossed) |
+      doc/adventures/the-grand-tour/friction.md 8; doc/adventures/thrume/friction.md F6; checked against main 27
+      November
+    Status: open (27 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-1340 @P3 @direction
+  Scenario: An observation's words cannot vary with the moment
+    Wanted: An observation's words cannot vary with the moment: ObservationText is deliberately no narration language,
+      so a place by day and by night, aloft and fallen, is a pair of gated Observes per place. The act's half of the
+      ask is built (`Result … when`, `Otherwise … when`: ActionParts); the observation's is not, and is weighed
+      against keeping Observe's text plain | doc/adventures/the-grand-tour/friction.md 6; checked against main 27
+      November
+    Status: open (27 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-1341 @P3 @direction
+  Scenario: No counted scene
+    Wanted: No counted scene: "this happens n times, and is told when the nth does" (the Warm Wall's hatch, a bucket
+      passed four times) is a counter and four rules each with its latch relation, about thirty lines and a class of
+      mistakes; wanted a Beat (n of m) inside an Occasion's matters. Beside OR-1334 (an authored question) and OR-1335
+      (situations with parameters) | doc/adventures/the-warm-wall/friction.md 3; checked against main 27 November
+    Status: open (27 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-1342 @P3 @direction
+  Scenario: A follower who has not joined cannot be put a `travelling` topic
+    Wanted: A follower who has not joined cannot be put a `travelling` topic: the topic asks travelsWith, not
+      following, so Mercy or Imogen, carried along by every move (Journey's followers, built since), still has to join
+      for the author's words on the road. Beside OR-1212 (a Rescue as one object) |
+      doc/adventures/the-grand-tour/friction.md 10 (its first half, followers left behind, built); checked against
+      main 27 November
+    Status: open (27 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-224 @P3 @direction
+  Scenario: A Situation that can be done without its core resolved is not found by the lint
+    Wanted: A Situation that can be done without its core resolved is not found by the lint: the adit's Done (at the
+      drift's mouth) cannot hold before the prop is raised only because the drift's passage opens on it, which the
+      lint does not read (AU-55's third check) | AU-55, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, authoring, Kyr
+
+  @OR-2262 @P3 @direction
+  Scenario: A Topic put `once` that also latches a flag of its own (some 270 Topics are `once` with a `not…
+    Wanted: A Topic put `once` that also latches a flag of its own (some 270 Topics are `once` with a `not …(party)`
+      in their condition) is not counted by the kyr-modern census: taken away, its latch could make the topic's "Ask …
+      again" copy offerable (WorldConstructs.recall makes one for a question that did nothing but teach), which
+      changes what is offered. The census should read a Topic with what recall would make of it and count those whose
+      latch changes nothing | OR-2260's remainder (28 Nov, modern-1128)
+    Status: open (28 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-230 @P3 @direction
+  Scenario: The Book of Faces' confessional (cleric.kyr) repeats its bookkeeping in its effects, which a…
+    Wanted: The Book of Faces' confessional (cleric.kyr) repeats its bookkeeping in its effects, which a During cannot
+      reach: each hearing's act writes "Increase cl_stage(p) by n. Set cl_lastnight(p) to day(clock). Retract
+      cl_open(p)." in its success and its failure (23 times), for three penitents heard one stage a night (27 stage
+      guards, in groups of two to five); a form for a hearing that advances a stage a night, lowered to those three
+      effects, would remove them (the contrast to OR-225) | OR-225, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, authoring, Kyr
+
+  @OR-2353 @P3 @requirement
+  Scenario: The planes' prose asserts laws of place (crushing weight, no ground, warmth as strength) that…
+    Wanted: The planes' prose asserts laws of place (crushing weight, no ground, warmth as strength) that hold only in
+      combat, and some endings narrate world-scale changes their aftermath does not write: each made real or reworded
+      as told | an external review shared by the owner, 29 November
+      (doc/architecture/mission-22-beta/review-2026-11-29-fiction.md)
+    Status: open (29 Nov)
+    How: acceptance: each plane's laws real or reworded; an endings lint reporting narrated changes not represented
+    When: M22-gamma, World
+
+  @OR-2364 @P3 @requirement
+  Scenario: No census counts the private flags that stand in for changes to the world (the fiction…
+    Wanted: No census counts the private flags that stand in for changes to the world (the fiction review's level 1):
+      `kyrie stats` says "no census yet" where it would show them | the stats-1128 builder, 29 November (the owner's
+      ask for `kyrie stats`'s derived figures)
+    Status: open (29 Nov)
+    How: acceptance: a census over the authored adventures of facts an act asserts that only its own work's later acts
+      read and that change nothing perceivable (no observation, place, person or rule reads them), counted per work
+      and read by `kyrie stats` beside the inert acts
+    When: M22-beta, World
+
+  @OR-2366 @P3 @requirement
+  Scenario: `kyrie stats` compiles every campaign before its cache is warm
+    Wanted: `kyrie stats` compiles every campaign before its cache is warm: 37 s and 1.6 GB resident for the 42
+      adventures on the WSL laptop (under a second after), where the counts it needs are the modules' own declarations
+      | the stats-1128 builder, 29 November
+    Status: open (29 Nov)
+    How: acceptance: a cold `bin/kyrie stats` under ten seconds and a few hundred MB, from the parsed declarations
+      (the parse store) rather than whole compiled campaigns, its counts unchanged (test/small/corpus-counts)
+    When: M22-beta, Instruments
+
+  @OR-522 @P3 @direction
+  Scenario: data/ has nineteen top-level folders, read by literal paths
+    Wanted: data/ has nineteen top-level folders, read by literal paths; for beta an inventory of each folder's
+      readers, logical identities and provenance in place of paths (mission-22-beta/data-layout.md), so that gamma's
+      move to settings/ and scenarios/ is mechanical | the owner, 24 and 25 Nov; the third review
+    Status: open (25 Nov)
+    When: M22-beta, data

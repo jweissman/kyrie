@@ -1,0 +1,207 @@
+# II. World › Places to explore.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Adventures and their endings
+
+  Scenario: an adventure reaches different endings by different deeds, each told as its own
+    Wanted: an adventure reaches different endings by different deeds, each told as its own
+    Toward: test/features/choice/consequence.pin.test.ts (Choice & Consequence › Multiple endings: it.todo)
+
+  Scenario: lints clean
+    Spec: test/features/pleasure/the-rain-gourd.pin.test.ts
+    In: the rain-gourd at Palla
+    Test: lints clean
+
+  Scenario: is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
+    Spec: test/features/pleasure/the-rain-gourd.pin.test.ts
+    In: the rain-gourd at Palla
+    Test: is carried up for Oyelle, filled behind the falls with Tobi, and poured with her, and the rain comes
+
+  Scenario: takes water from the goats' pool too, and the waterfront knows it
+    Spec: test/features/pleasure/the-rain-gourd.pin.test.ts
+    In: the rain-gourd at Palla
+    Test: takes water from the goats' pool too, and the waterfront knows it
+
+  Scenario: is the keeper's to tell, the town's to give, and rung before dark it calls them home
+    Spec: test/features/world/silent-bell-staged.pin.test.ts
+    In: the Silent Bell, staged
+    Test: is the keeper's to tell, the town's to give, and rung before dark it calls them home
+
+  Scenario: without a bell, a fire brings most of them home; with neither, the dark
+    Spec: test/features/world/silent-bell-staged.pin.test.ts
+    In: the Silent Bell, staged
+    Test: without a bell, a fire brings most of them home; with neither, the dark
+
+  Scenario: draws its bell, its people and its gifts by the country, the same for the same staging
+    Spec: test/features/world/silent-bell-staged.pin.test.ts
+    In: the Silent Bell, staged
+    Test: draws its bell, its people and its gifts by the country, the same for the same staging
+
+  Scenario: a hand aboard at the hour meets the trouble, and is paid at the far end
+    Spec: test/features/world/short-handed-staged.pin.test.ts
+    In: the Short-Handed Passage, staged
+    Test: a hand aboard at the hour meets the trouble, and is paid at the far end
+
+  Scenario: she does not wait, and a trouble not met costs her cargo
+    Spec: test/features/world/short-handed-staged.pin.test.ts
+    In: the Short-Handed Passage, staged
+    Test: she does not wait, and a trouble not met costs her cargo
+
+  Scenario: draws the vessel, the trouble and the pay by the country, the same for the same staging
+    Spec: test/features/world/short-handed-staged.pin.test.ts
+    In: the Short-Handed Passage, staged
+    Test: draws the vessel, the trouble and the pay by the country, the same for the same staging
+
+  @AI-07 @P1 @requirement
+  Scenario: Cold play on the branch
+    Wanted: Cold play on the branch: one of three blind players entered a new module; none played one to an ending or
+      fought its dangerous opponents
+    Status: open (19 Nov, re-checked)
+    How: cold plays 2–7 (mission-22/cold) all played Iscoed's golden route by bin/kyrie run; cold play 4 saw three of
+      its scenarios to their ends (the drove, the crown, the sea-gate). No cold player has entered The Lull, What
+      Tessary Owes or another adventure module and played it to an ending or fought its dangerous opponents
+    Sources: final report §3
+    When: M21, playability
+
+  @OR-1783 @P2 @requirement
+  Scenario: A returning name is not a returning person (ES-F02)
+    Wanted: A returning name is not a returning person (ES-F02): the Empty Seat's Gosse, Tallis, Bet or Agnes are
+      seeded standalone appearances, not the person the company met in their own adventure; death, employment, carried
+      objects and an estrangement do not survive convergence at Dun Rìerdan | the Empty Seat branch's friction log, 27
+      Nov
+    Status: open (27 Nov). Wanted
+    How: one reunion in the city that reads the actual instance (a witness's install), proved with a dead witness, a
+      hired witness and one whose local outcome was adverse; the provincial `seat_witness` facts are its hooks
+      (test/small/succession-witnesses)
+    When: M22-beta, World
+
+  @OR-2105 @P2 @direction
+  Scenario: The adventures are not yet consequential situations
+    Wanted: The adventures are not yet consequential situations: the owner's study, with the intervention matrix
+      (doc/design/direction-2026-11-28-intervention-matrix.md: physical, social, economic, intellectual and magical
+      intervention against the five Atlas promises), of two or three adventures in the compact start, their situation
+      maps, and one adventure improved from the findings | the owner, 28 November (a commission for Gamma's
+      preparation, never interrupting Beta)
+    Status: open (28 Nov)
+    How: acceptance: a one-page situation map for each of two or three compact-start adventures (participants,
+      material circumstances, motives, evidence, developments without the player, interventions marked on the matrix,
+      persistent consequences), naming missing opportunities, misleading Atlas promises and fictional acts Kyr cannot
+      express (each filed as a row); then ONE playable adventure improved from them, its play compared with the
+      current version by a cold round and the owner's eye
+    When: M22-beta, World
+
+  @CP-10 @P3 @requirement @deferred
+  Scenario: Unplayed content
+    Wanted: Unplayed content: the anthology's endings; Low Water never played Begin to ending; the circus played only
+      by its author; the library tour (every adventure entered); the principal adventure within a day; a second
+      adventure told of
+    Status: deferred (19 Nov, re-checked)
+    How: narrower than it reads: Low Water is played to its endings by spec (test/low-water.test.ts's census_ended,
+      test/low-water-beyond.test.ts's two endings) and the circus by its act-four and journey specs; what is unplayed
+      is by a cold player: the anthology's endings, the library tour (scripts/library-tour.ts, last changed 28 Oct), a
+      second adventure told of. M23 candidate: breadth past the golden route
+    Sources: M19-133, BRF-24, BRF-25, BRF-35, WPC-X08, NAV-10
+    When: later
+
+  @CP-11 @P3 @direction @deferred
+  Scenario: Grand Tour and planes
+    Wanted: Grand Tour and planes: the Rose, canonical locations, a premise for any protagonist, two adventures on one
+      plane, the Door of Doors, daily rounds, an accusation the player builds
+    Status: deferred (19 Nov, re-triaged)
+    How: M23 candidate: the Grand Tour's planes, the Rose and the Door of Doors are planes breadth. Was: Deferred,
+      unverified since 8 Nov
+    Sources: OWN-34, OWN-36, OWN-37, OWN-38, GTR-26, GTR-27, GTR-X20, GTR-X21
+    When: later
+
+  @OR-1110 @P3 @requirement
+  Scenario: Wet Drusilla's thin parts (doc/adventures/wetdrusilla/friction.md)
+    Wanted: Wet Drusilla's thin parts (doc/adventures/wetdrusilla/friction.md): the cleric and performance lines are
+      thin (one Observe for rites, nothing for a bard, who should lead the song); verses four and nine want a poet, by
+      its author's word; fighting the sledge-folk is written and never walked, and loses Jessamy's verse with no
+      remedy; it has no `after` entry in countries.json, so the Ebb's neighbours never say whether the sea came; casks
+      can be bought only before sailing; its author looked at no page and no human has played it (AU-23). Mended at
+      integration, 26 Nov: Bartle's question was put to every group in the world and offered nowhere (two lint
+      warnings), and is the company's to ask now; listening to the crust through the planks told the right-hand lane
+      in every world, whatever lane the world's dice chose (an act that lied), and tells the true one now; the lane
+      the goat or the ear showed is a note the Captain reads aloud; Captain Pomfret's hands' pay, three coin at the
+      Silver, promised on the quay and never paid, is paid; Sunniva's warmth, a hidden measure that only the endings
+      read, is told as a quiet note as it crosses one and two; Bartle's story of Drusilla's one grace can be said over
+      the rail, and warms her; A Hand's Depth, the one ending without a journey, has one; its pitch said the
+      template's words and says the story's (test/wetdrusilla, test/wetdrusilla-placed) |
+      doc/adventures/wetdrusilla/friction.md
+    Status: open (26 Nov)
+    How: the performance line, the raiders fought and the neighbours' after remain
+    When: M22-beta, World
+
+  @OR-1114 @P3 @requirement
+  Scenario: Over Exall's thin parts (doc/adventures/over-exall/friction.md)
+    Wanted: Over Exall's thin parts (doc/adventures/over-exall/friction.md): its rolls (arguing Saley, spiking the
+      gun, swaying the Alderman), the gust on the ladder, Judith's topics, the arithmetic endings with and without
+      Dorcas, and the fall with Dorcas aboard are written and never walked; the peat bought for fifteen coin is out of
+      reach of its own test company's ten; time is cheap (talk is free and the ways minutes long), so a competent
+      company finishes on the first afternoon and waits for a dawn; Sab and Judith have no stake; the kite ride, its
+      most wondrous way, is a bare passage (OR-1116); it overlaps the Going Bank in an iron in a living creature's
+      shoulder; its author looked at no page and no human has played it (AU-23). Mended at integration, 26 Nov: it was
+      in no country (test/small/every-adventure-placed), and is a province now, north on heath and fell, its marker
+      Dorcas; four of its names were another adventure's (Holle and Thord the Tail-Race's, Tolt the Tail-Race's
+      village, Brack Let One Remember's: test/adventure-names), and are Scarth, Sowden, Fother and the Brackmoor; six
+      talks whose words were all they did teach what they tell, Dorcas's word on the shoulder borne out there,
+      Perrin's crock and his refusal leading to Dorcas's story of it, Marta's, Letty's and the Alderman's refusals
+      saying what each wants; a single lift is felt as it comes, not counted unseen (OR-1113); the Lodger staying with
+      Dorcas on it, which no ending told, has an ending of its own (test/overexall, test/overexall-placed) |
+      doc/adventures/over-exall/friction.md
+    Status: open (26 Nov)
+    How: the rolls, Saley's price, the ladder's gust and time's slackness remain
+    When: M22-beta, World
+
+  @OR-2261 @P3 @direction
+  Scenario: 94 Rules latched by hand on a flag only they write and read, and 3 latches beside one the…
+    Wanted: 94 Rules latched by hand on a flag only they write and read, and 3 latches beside one the language keeps,
+      are left as written because something outside the corpus names the flag: an adventure's spec asserts or reads it
+      (kings-players-2, thrume-depth, gosses-company-voices, hollins, liberty-of-the-ice-small, quittance-voices,
+      skeel-company, the-third-night-small and others), a fixture under test/fixtures, a generator in src/world or a
+      baseline under doc/architecture. Each is written `once` with its spec reading what the flag stands for (the
+      words heard, the state that follows) rather than the latch's name, and the census's baseline lowered; `bun
+      scripts/kyr-modern.ts --left` lists them | OR-2260's remainder (28 Nov, modern-1128)
+    Status: open (28 Nov)
+    How: direction
+    When: M22-beta, World
+
+  @OR-670 @P3 @requirement
+  Scenario: Windfall's thin parts (doc/adventures/windfall/friction.md)
+    Wanted: Windfall's thin parts (doc/adventures/windfall/friction.md): every ending waits for seven on the fourth
+      morning, so a company that settles the orchard on the first day waits or rests three days for it (a
+      settled-then-dawn ending would answer, OR-671); the orchard walks by a measure, not from room to room, and the
+      map does not show it move; Harrowby's reprieve and Bryony's easing both lead to Midwinter Blossom, so the two
+      answers are not told apart; its author looked at no page in the browser, and no human has played it. Checked on
+      main, 25 Nov: its listening Wonder does fire (Listen at it, by the orchard, teaches the salt: test/windfall),
+      and reach only missed it | doc/adventures/windfall/friction.md
+    Status: open (25 Nov)
+    When: M22-beta, World
+
+  @OR-780 @P3 @requirement
+  Scenario: The Calf in the Tail-Race's thin parts (doc/adventures/tailrace/friction.md)
+    Wanted: The Calf in the Tail-Race's thin parts (doc/adventures/tailrace/friction.md): the Dam is a sound and a
+      shape, never met but by answering a horn; the tide is the clock in hand-set watch numbers (168, 276, 372, 408,
+      414), and "the tide is too low" a refusal, not a fact the sill is read against; Mabet's reading is a refrain
+      that does not change as the calf thrives or fails; Waric's oil deal is paid in a fate line, not a keg the
+      company can hold, and nothing checks the rape-oil after; Sixty Barrels costs the company nothing beyond its
+      prose; its author looked at no page and no human has played it (AU-23). Mended at integration, 25 Nov: six
+      topics whose words were all they did each teach what they tell (test/small/inert-acts), Mabet's offer to hold
+      the calf's head now what drawing the splinter waits on, her question what her answers ask after, the calf's name
+      and Ulkin's knocking sea heard again at the race and the sill, Waric's word on the Dam and his refusal of the
+      oil in the Notes; the finder's fifth Waric speaks of is paid (twelve coin), where it had been said and never
+      given; the knives route, written and never walked, has its journey; placed as a province of the first country
+      (test/tailrace-placed, set out for on the map) | doc/adventures/tailrace/friction.md
+    Status: open (25 Nov)
+    When: M22-beta, World
+
+  @WB-06 @P3 @direction
+  Scenario: The report's premise laboratories and its six-work portfolio (a city, a romance, a wilderness…
+    Wanted: The report's premise laboratories and its six-work portfolio (a city, a romance, a wilderness epic, a
+      religious adventure, a criminal adventure, a planar expedition), each sending a force into another, judged first
+      on imaginative distance
+    Status: open (18 Nov)
+    How: M23, the owner's to commission
+    When: M22, lead

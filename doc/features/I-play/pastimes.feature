@@ -1,0 +1,95 @@
+# I. Play › Scenes and their acts.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Pastimes and pleasures
+
+  Scenario: is sat down to for a penny, is the whole frame while dealt, and ends in two tricks, told and kept
+    Spec: test/features/pleasure/the-window-table.pin.test.ts
+    In: a hand at the window table
+    Test: is sat down to for a penny, is the whole frame while dealt, and ends in two tricks, told and kept
+
+  Scenario: is laid down for the penny, or walked out on and remembered
+    Spec: test/features/pleasure/the-window-table.pin.test.ts
+    In: a hand at the window table
+    Test: is laid down for the penny, or walked out on and remembered
+
+  Scenario: may be cheated at, hand after hand, and a cheat caught is never dealt in again
+    Spec: test/features/pleasure/the-window-table.pin.test.ts
+    In: a hand at the window table
+    Test: may be cheated at, hand after hand, and a cheat caught is never dealt in again
+
+  Scenario: is answered by the character's own people: the drover's and the weir's heir's differ
+    Spec: test/features/pleasure/a-letter-home.pin.test.ts
+    In: a letter home
+    Test: is answered by the character's own people: the drover's and the weir's heir's differ
+
+  Scenario: is written for a penny, and its answer is under the stone a day later, read for nothing
+    Spec: test/features/pleasure/a-letter-home.pin.test.ts
+    In: a letter home
+    Test: is written for a penny, and its answer is under the stone a day later, read for nothing
+
+  Scenario: has someone invite the company to sit before it asks anything
+    Spec: test/features/pleasure/evening-at-the-inn.pin.test.ts
+    In: an evening at the Stone Horn
+    Test: has someone invite the company to sit before it asks anything
+
+  Scenario: passes half an hour pleasantly in listening, the song itself in the telling
+    Spec: test/features/pleasure/evening-at-the-inn.pin.test.ts
+    In: an evening at the Stone Horn
+    Test: passes half an hour pleasantly in listening, the song itself in the telling
+
+  Scenario: lets the company join in, stand a round, and be thanked for it, and the room warms
+    Spec: test/features/pleasure/evening-at-the-inn.pin.test.ts
+    In: an evening at the Stone Horn
+    Test: lets the company join in, stand a round, and be thanked for it, and the room warms
+
+  Scenario: is remembered: Gwenllian knows the singer, and Hywel talks of his songs
+    Spec: test/features/pleasure/evening-at-the-inn.pin.test.ts
+    In: an evening at the Stone Horn
+    Test: is remembered: Gwenllian knows the singer, and Hywel talks of his songs
+
+  Scenario: is taken down, tuned, played badly then well, and its tune is whistled on the green after
+    Spec: test/features/pleasure/the-fiddle.pin.test.ts
+    In: the fiddle over the settle
+    Test: is taken down, tuned, played badly then well, and its tune is whistled on the green after
+
+  Scenario: is watched at dusk, until the vixen and her cubs come out, and the path remembers
+    Spec: test/features/pleasure/the-fox-earth.pin.test.ts
+    In: the fox's earth below the hill-path
+    Test: is watched at dusk, until the vixen and her cubs come out, and the path remembers
+
+  Scenario: is the whole frame once stopped for: its answers together, the ways off, and nothing else
+    Spec: test/features/pleasure/the-old-womans-riddle.pin.test.ts
+    In: the old woman's riddle
+    Test: is the whole frame once stopped for: its answers together, the ways off, and nothing else
+
+  Scenario: is drawn on the page as the runner offers it, her answers first
+    Spec: test/features/pleasure/the-old-womans-riddle.pin.test.ts
+    In: the old woman's riddle
+    Test: is drawn on the page as the runner offers it, her answers first
+
+  Scenario: is refused by walking off, and remembered
+    Spec: test/features/pleasure/the-old-womans-riddle.pin.test.ts
+    In: the old woman's riddle
+    Test: is refused by walking off, and remembered
+
+  Scenario: is a walk of a morning, its birds and its view
+    Spec: test/features/pleasure/the-point-and-the-seal.pin.test.ts
+    In: the point beyond the sea-wall
+    Test: is a walk of a morning, its birds and its view
+
+  Scenario: has a seal come up to look at whoever sits still, and nearer the next time
+    Spec: test/features/pleasure/the-point-and-the-seal.pin.test.ts
+    In: the point beyond the sea-wall
+    Test: has a seal come up to look at whoever sits still, and nearer the next time
+
+  Scenario: is the stars by night, and the point remembered from the green
+    Spec: test/features/pleasure/the-point-and-the-seal.pin.test.ts
+    In: the point beyond the sea-wall
+    Test: is the stars by night, and the point remembered from the green
+
+  Scenario: are each played through, and remembered on coming back
+    Spec: test/features/pleasure/pleasures-in-town.pin.test.ts
+    In: three pleasant things on Edderwick's green
+    Test: are each played through, and remembered on coming back

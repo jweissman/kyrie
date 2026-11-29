@@ -1,0 +1,162 @@
+# VI. Platform › Saves and start-up.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Start-up and loading
+
+  Scenario: keeps the game once, however many legs it goes
+    Spec: test/journey-kept-once.test.ts
+    In: a journey
+    Test: keeps the game once, however many legs it goes
+
+  @OR-126 @P1 @requirement
+  Scenario: The first fifteen seconds as four clicks in about 4 s
+    Wanted: The first fifteen seconds as four clicks in about 4 s: new game, accept the world, generate a character,
+      light a candle; the start one of a few constrained set-outs (an oubliette, a ravine, the depths of an arcology),
+      in the dark, a light the first act (the owner, 19 November, night; with OR-120 and OR-121: the world prepared
+      before the title, the character rolled)
+    Status: open (19 Nov)
+    How: after the Atlas P0 and the content beats
+    When: M22, lead
+
+  @OR-137 @P1 @requirement
+  Scenario: The start itself to about a second, and kept
+    Wanted: The start itself to about a second, and kept: restored across loads rather than drawn again (9-17 s
+      headless each load); the preparation finished for a fast hand (a press before ready waits on it); further
+      regions prepared incrementally; the shared texts' parse (some 2 s cold: a prebuilt parse artifact), the drawn
+      country's own (some 1.6 s), installing (4 s: SP-02's lazy materialization), the name in every placement's
+      context (OR-08: the install chain cannot start before the last choice, hold to first page 10.8 s on a laptop)
+      (split from OR-121, 20 November)
+    Status: open (20 Nov)
+    When: M22 reserve, M23
+
+  @OR-144 @P1 @requirement
+  Scenario: Set out now is still slow (the owner's playtest, 20 November
+    Wanted: Set out now is still slow (the owner's playtest, 20 November: "We should be able to set out now almost
+      immediately; still very slow"): the start to about a second (OR-137's target), measured on the deployed build |
+      the owner's playtest of the deployed build, 20 November (main 87a51dfe2)
+    Status: open (20 Nov) · 25 Nov, the owner's playtest
+    How: "A New Life, at Once" (the quick start) still "takes forever"; the start's path, named costs first (OR-521):
+      blocked by AX-04 (the re-parse of the generated Kyr) and AX-03
+    When: M22, perf
+
+  @SP-02 @P1 @direction
+  Scenario: Eager instantiation of distant content (130,826 facts, 30 modules, 23.8 MB checkpoint, ~500 MB…
+    Wanted: Eager instantiation of distant content (130,826 facts, 30 modules, 23.8 MB checkpoint, ~500 MB RSS):
+      deterministic lazy materialization, proven against eager
+    Status: open (19 Nov, re-checked)
+    How: a first country 230k → 33k facts and a kept start 28.5 → 14.2 MB (Experiment B, M21); no commit since 13 Nov
+      touches lazy materialization: distant content is still instantiated eagerly, its steps 4–5 (deterministic lazy
+      materialization proven against eager) not begun; re-measured 27 Nov (mission-22-beta/memory-2026-11-27.md):
+      provinces and countries beyond are already installed only when first reached, and what a start installs eagerly
+      is the first country's placed stories and their words, every one four or more hexes from an s0 start: held back,
+      the start falls 5.3 to 3.2 s, the heap kept 198 to 136 MB, the peak 625 to 457 MB. The design, a pending request
+      installed when first neared or revealed and proven against eager at each first touch, is
+      mission-22-beta/lazy-provinces.md; its precondition OR-418 is closed, OR-1745 closed. Its second slice built (27
+      Nov, behind KYRIE_LAZY_PLACEMENTS=1, off by default): PendingPlacements holds back a first-country placement and
+      its word that its scenario lets wait, two hexes or more from the start and imported by nothing installed, takes
+      it up within one hex (or when a country beyond, a renewal or a herald needs it) as at the world's start, and
+      catches it up through the watches it waited (CampaignTick.caughtUp). Proven by test/lazy-placements (a fragment
+      world, eager and lazy step by step, 64 hours waited and the fever taken up as the eager world holds it; kept and
+      replayed) and test/lazy-placements-s0 (s0's four held placements, thirty hours, each taken up equal). On s0,
+      interleaved: start 4.0–4.2 → 3.8–3.9 s, heap kept 198.3 → 194.7 MB, peak 625–630 → 608–615 MB; the large stories
+      cannot wait yet (OR-1821, OR-1822)
+    Sources: E121, headless §1.4, headless rec 2, headless §7 (M21)
+    When: M21, lead
+
+  @SP-05 @P1 @requirement
+  Scenario: No measurement on a real iPad or under Safari/WebKit
+    Wanted: No measurement on a real iPad or under Safari/WebKit; play never verified on a real tablet
+    Status: Open risk
+    How: still no tablet or WebKit figure (gb, 14 Nov: none is here); the only browser figure is a desktop Chromium's,
+      17–19.5 s from Start to play (SP-01), against Node's 5–6 s
+    Sources: UNT-118, BRF-16, E107 (owner's iPad report)
+    When: M21, owner
+
+  @OR-1746 @P2 @requirement
+  Scenario: Kept parses and compiled modules are still copied where they are kept and where a module's own…
+    Wanted: Kept parses and compiled modules are still copied where they are kept and where a module's own files are
+      read: ParseCache.set and CompiledModules.set clone what they keep (the lead's profile: 139 and 124 ms of two
+      starts), and ModuleBundle.parsed clones each of a module's own files as it is read; much of a start's garbage,
+      its peak three times what it keeps | the platform builder, 27 Nov, the remainder of OR-1744
+    Status: open (27 Nov). Wanted
+    How: copied on write only where the caller changes what it was given after keeping it (CompiledModules.set: the
+      module compiled is then sized and given the canon's entities, for which the owned copy loading already makes on
+      the kept path, ModuleBundle.owned, would serve in place of a whole clone; ParseCache.set, in the language, by
+      the same proof), and read uncopied wherever the reader writes nothing. Pinned by test/frozen-modules and the
+      peak of an s0 start (world-memory.ts) · **28 Nov (perf3-1128):** the shared rules are joined from each rule
+      file's parse uncopied (ModuleBundle.shared: joining makes its own arrays and writes nothing of a file's;
+      test/frozen-modules now clears the joined rules and joins them again from the frozen parses), 43 ms of an s0
+      start; what is left of an s0 start's 225 ms of structuredClone: Campaign.fork 55 ms, CreatureStore.insert 46,
+      ModuleReads.parse 17, ModuleBundle.parsed (a module's own files, at a compile) 19 · **28 Nov (memory-1128):**
+      given the disk's store, which copies (OR-2280, OR-2281), CompiledModules.set and ParseCache.set no longer clone
+      what they keep: the store's writing is the copy; the browser's store, which keeps what it is given, still has
+      them cloned
+    When: M22-beta, Instruments
+
+  @OR-1960 @P2 @requirement
+  Scenario: What a fresh world still parses and draws once its templates and shapes are filled (AX-04, 28…
+    Wanted: What a fresh world still parses and draws once its templates and shapes are filled (AX-04, 28 November):
+      the grammar still matches some 1 100 of a fresh s0's declarations (170 KB of 970): its Relations, which
+      DeclarationShapes never fills (209), and the shapes first met in that world (about 700 declarations, 137 KB);
+      and drawing the country (1.6 s) and composing the world (3.1 s) are now most of its 4.9 s start, the parse 0.57
+      s. The shapes kept for every world (2.3 MB in the store, written again every 512 declarations met unfilled) want
+      a measure in the browser, where IndexedDB keeps them | the tmpl-1128 builder's measure, 28 November
+      (scripts/performance/fresh-start.ts rounds and --shapes)
+    Status: open (28 Nov)
+    How: acceptance: a fresh s0's start measured by phase (drawing, composing, parse) by fresh-start.ts rounds, its
+      next lever named and taken by its own row; the shapes' store write measured in the browser's start · **28 Nov
+      (perf3-1128), the next levers taken:** from a CPU profile of an s0 start, four walks quadratic in what they
+      read: ModuleSource.whole (StoryPeople.held, 0.16 s: one pass), ModuleAssembly.references (each feat and ability
+      looked for among every entity, 0.1 s: a set), CreatureStore.insert (every record's things gathered again for
+      each of 631 creatures: an index), the shared rules joined from copies (43 ms: OR-1746). Three rounds interleaved
+      against 735ac1801 (world-memory.ts): the start 4.52-4.61 -> 3.87-4.00 s, drawing 1.17-1.29 -> 1.01-1.04 s,
+      composing 3.08-3.18 -> 2.63-2.75 s; the golden walk's answers and s0's canonical record the same. Named next, by
+      the same profile (inclusive, of 5.7 s profiled): the grammar's match 0.44 s (what is still parsed), the region's
+      files written 0.62 s (RegionWriter.files; its news 0.40), the joined module validated 0.48 s
+      (ModuleCompiler.validate, AX-03), compose 0.77 s, Campaign.refresh's first projection 0.39 s. Not measured here:
+      fresh-start.ts rounds (a new seed) and the shapes' store in the browser
+    When: M22-beta, maturity
+
+  @OR-2402 @P2 @requirement
+  Scenario: Horizons stage 4
+    Wanted: Horizons stage 4: a world's hexes generated on approach. 88–95% of a world's places and creatures lie
+      outside the start hex, and every one is drawn and composed at a start: after stage 2, an s0 start is 3.8–4.1 s,
+      of which drawing the country is about 1.6 s and composing it 2.0 s, against the owner's second |
+      horizons-plan.md, stage 4; horizons2-1129, 29 Nov
+    Status: open (29 Nov). Wanted
+    How: the region writers emit per-hex modules (as values: AX-04, OR-1900), the start installs only the hexes within
+      reach and holds the rest pending as placements are, each hex's needs read from the symbol table's declared reads
+      (OR-1370, OR-1371); its own design note first, writer by writer, after AX-04's remaining phases (OR-1960).
+      Acceptance: start ≤ 1.5 s on s0 and a1, peak resident set and heap kept halved, eager-equal at every hex
+      installed
+    When: M22-beta, Instruments
+
+  @OR-2122 @P3 @requirement
+  Scenario: CampaignTick.heardAnywhere lets a rule be that waits on the company in any way it reads (the…
+    Wanted: CampaignTick.heardAnywhere lets a rule be that waits on the company in any way it reads (the company's
+      key, or what it carries, knows or is with), wider than one that answers what the company did: a story's rule on
+      the company's gold, or on a shared fact the company learned elsewhere, is counted fit to wait, and in the world
+      installed whole would be heard far off; only the eager-equal proof would see it | horizons-1128, 28 Nov
+    Status: open (28 Nov). Wanted
+    How: waiting on the company read as reading what of the company the story itself writes (the symbol table's
+      declared reads, OR-1370, OR-1436), so that the census and unfit see what the proof sees
+    When: M22-beta, Instruments
+
+  @OR-2403 @P3 @requirement
+  Scenario: Catching up a placement taken up late costs what the watches it waited cost
+    Wanted: Catching up a placement taken up late costs what the watches it waited cost: every watch is run, its clock
+      set, its rules passed twice and its people's planner asked, whether or not anything of it is woken. On s0, taken
+      up after 100 hours the brood costs 1.3 s (Garth's planner 1.1 s of it: 600 watches at 1.6 ms), after 200 hours
+      1.4–1.8 s; all ten held placements taken up after 200 hours 7.4 s together. Over the golden walk, lazily, rules
+      solved 5,575 → 7,962 and the schemas' groundings asked again 3,417 → 3,949 (its two placements caught up and the
+      menu grounded again once each is joined); the reads census walks the country whole (PlayTool --whole), so that
+      it holds each turn's own work. In play it is a hitch: on the golden walk the turn that takes the second den up
+      costs 1.06–1.11 s lazily against 0.49–0.68 s eagerly, the one that takes the tower up 1.47–1.69 s against
+      0.58–0.80 s (the walk's p95 373–490 → 547–634 ms; the page prepares the parse ahead, the terminal does not) |
+      horizons2-1129, 29 Nov
+    Status: open (29 Nov). Wanted
+    How: a catch-up that skips the watches in which none of its rules is woken and none of its people would choose
+      anew (the clock's next reading that any of its conditions turns on; a planner's answer kept while what it reads
+      is unwritten), equal to the watch-by-watch catch-up on test/lazy-placements-s0
+    When: M22-beta, Instruments

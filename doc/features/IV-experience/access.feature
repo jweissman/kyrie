@@ -1,0 +1,47 @@
+# IV. Experience › The page.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Accessibility and readability
+
+  Scenario: the text can be made larger and higher in contrast, and motion reduced, from the options
+    Wanted: the text can be made larger and higher in contrast, and motion reduced, from the options
+    Toward: test/features/interface/persistence.pin.test.ts (Interface › Accessibility and readability: it.todo)
+
+  @OB-06 @P2 @requirement
+  Scenario: The owner's rulings of 16 Nov, their unverified remainders (owner-rulings-nov16.md's status)
+    Wanted: The owner's rulings of 16 Nov, their unverified remainders (owner-rulings-nov16.md's status): #3 the held
+      key and a screen reader's click untested; #4 the commander's orders not browser-checked; #5 bright and busy
+      paintings, and the talk and fight panels, not checked on a phone (OR-28 is the labels' half); #1's fight-log
+      roll as a hover title is BP-03; #6 the route end to end is CB-03
+    Status: open (19 Nov, audit)
+    How: implemented, unverified, the lead's browser lane: #3 the held key and a screen reader's click; #4 the
+      commander's orders in a browser; #5 bright and busy paintings and the talk and fight panels on a phone (OR-28
+      holds the labels' half). #1's roll as a hover title is BP-03; #6 the route end to end is CB-03
+    When: M22, lead
+
+  @OR-10 @P3 @requirement
+  Scenario: No commit sound by default
+    Wanted: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
+    Status: open (19 Nov, audit)
+    How: the tone now sounds under ?sound=1 (web/reader/instrument/tone.ts; ReaderApp's choose), the ?ix/?touch
+      pipelines gone. Whether it sounds by default or by an Options switch is a decision for the owner (step 3)
+    When: M22
+
+  @OR-315 @P3 @direction
+  Scenario: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the…
+    Wanted: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings' room,
+      keeping readability, touch targets and access: a hypothesis to measure, never a clipping | the owner's
+      playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md)
+    Status: open (24 Nov)
+    When: M22-beta, research
+
+  @UI-16 @P3 @direction @deferred
+  Scenario: A living interface
+    Wanted: A living interface: real time passing, motion and reaction
+    Status: deferred (19 Nov, re-triaged)
+    How: M23 candidate at most: real time passing and motion run against DOCTRINE's quiet page and ruling 3's honest
+      holds; a mission must choose it. Was: deferred (19 Nov, audit, kept): to a mission that chooses it: real time
+      passing and motion are against DOCTRINE's quiet page and ruling 3's honest holds
+    Sources: user-notes, design-opp 6
+    When: later, aesthetic

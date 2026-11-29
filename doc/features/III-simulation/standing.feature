@@ -1,0 +1,19 @@
+# III. Simulation › Consequence.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Reputation and standing
+
+  Scenario: a settlement's or a person's standing changes their greeting, their prices and what they ask
+    Wanted: a settlement's or a person's standing changes their greeting, their prices and what they ask
+    Toward: test/features/choice/consequence.pin.test.ts (Choice & Consequence › Reputation and relationship: it.todo)
+
+  @OR-356 @P2 @requirement
+  Scenario: Reputation and standing
+    Wanted: Reputation and standing: the capability as its pins hold it (a settlement's or a person's standing changes
+      their greeting, their prices and what they ask) | the feature map, 24 Nov (doc/architecture/feature-map.md: a
+      capability pinned that no request asked for)
+    Status: open (24 Nov)
+    How: 0 of 1 pins met; open: a settlement's or a person's standing changes their greeting, their prices and what
+      they ask
+    When: M22-beta, feature map

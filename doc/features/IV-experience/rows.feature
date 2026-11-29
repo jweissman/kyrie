@@ -1,0 +1,326 @@
+# IV. Experience › The page.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Rows, lenses and the frame
+
+  Scenario: along the drove road, after every act, and the landing's ways gathered by quarter
+    Spec: test/lens-rows-valid.test.ts
+    In: every row a lens draws has words and a target
+    Test: along the drove road, after every act, and the landing's ways gathered by quarter
+
+  Scenario: along the weir road, after every act
+    Spec: test/lens-rows-valid.test.ts
+    In: every row a lens draws has words and a target
+    Test: along the weir road, after every act
+
+  Scenario: every offered act says what it will do or risk before it is taken, in the voice
+    Wanted: every offered act says what it will do or risk before it is taken, in the voice
+    Toward: test/features/interface/persistence.pin.test.ts (Interface › Choices with clear feedback: it.todo)
+
+  Scenario: holds the page from the take until the engine's next screen, the keys' choosing kept from it
+    Spec: test/features/interface/committed-press.pin.test.ts
+    In: Interface › A long press that commits visibly
+    Test: holds the page from the take until the engine's next screen, the keys' choosing kept from it
+
+  Scenario: lets go when the control taken is gone, and not for another control gone
+    Spec: test/features/interface/committed-press.pin.test.ts
+    In: Interface › A long press that commits visibly
+    Test: lets go when the control taken is gone, and not for another control gone
+
+  Scenario: is never left held: with no answer it lets go at its time, and says so for a while
+    Spec: test/features/interface/committed-press.pin.test.ts
+    In: Interface › A long press that commits visibly
+    Test: is never left held: with no answer it lets go at its time, and says so for a while
+
+  Scenario: lets one take go as another is held, never two at once
+    Spec: test/features/interface/committed-press.pin.test.ts
+    In: Interface › A long press that commits visibly
+    Test: lets one take go as another is held, never two at once
+
+  Scenario: drops the click of a hand still down as the screen changes, as the making goes on to its next step
+    Spec: test/features/interface/committed-press.pin.test.ts
+    In: Interface › A long press that commits visibly
+    Test: drops the click of a hand still down as the screen changes, as the making goes on to its next step
+
+  Scenario: draws the taken full, at once, and the held page faded and taking no press
+    Spec: test/features/interface/committed-press.pin.test.ts
+    In: Interface › A long press that commits visibly
+    Test: draws the taken full, at once, and the held page faded and taking no press
+
+  Scenario: is drawn by the stages rail nowhere: each step a dot, by weight, in neutral ink
+    Spec: test/features/interface/place-mark-places.pin.test.ts
+    In: Interface › The place-mark is a place's
+    Test: is drawn by the stages rail nowhere: each step a dot, by weight, in neutral ink
+
+  Scenario: is drawn only where the engine names the physical place: the place's head, and the way back to it
+    Spec: test/features/interface/place-mark-places.pin.test.ts
+    In: Interface › The place-mark is a place's
+    Test: is drawn only where the engine names the physical place: the place's head, and the way back to it
+
+  @OR-125 @P1 @requirement
+  Scenario: The action row, M22's central object, given the precision of a larger composition (the owner,…
+    Wanted: The action row, M22's central object, given the precision of a larger composition (the owner, 19 November,
+      night: "if it is going to be how 99% of decisions in game-space work"): its face, lettering, spacing and
+      padding; the hover effect replaced by something subtler (the words faintly lit); a multi-aspect row's gradient
+      set gently moving; and, in the multi-option case only, a slight prismatic colouring of the words: a deliberate
+      exception to AT-03's neutral words, held to the indicator's witnesses
+    Status: open (19 Nov)
+    How: after the Atlas P0; a design pass with a specimen of the row in every state
+    When: M22, lead
+
+  @OR-1364 @P1 @direction
+  Scenario: A conversation, a thing examined, the map's selection and what has been asked are held by each…
+    Wanted: A conversation, a thing examined, the map's selection and what has been asked are held by each client
+      (ReaderApp's state, the Runner's own conversation), not by the engine: a session-owned focus, one Question on
+      the frame, so that page, terminal and runner cannot diverge (TB-09; the owner's question engine) |
+      doc/architecture/reviews/arch-insights.md (27 November)
+    Status: open (27 Nov; designed 27 Nov, doc/architecture/mission-22-beta/engine-focus.md, for review: a
+      session-owned Focus and Conversation, focus commands as transcript steps taking no watch, one Question on the
+      frame; its steps OR-1450 to OR-1455)
+    When: M22-beta, Instruments
+
+  @OR-139 @P1 @requirement
+  Scenario: An Objective's authored short title in Kyr ("Find your father"), said where the aim is taken…
+    Wanted: An Objective's authored short title in Kyr ("Find your father"), said where the aim is taken up in place
+      of AimSaid's cut; the lint failing a label wider than its row; on a phone the four as a 2x2 where every title
+      fits (split from OR-132, 20 November)
+    Status: open (20 Nov)
+    When: M22
+
+  @OR-140 @P1 @requirement
+  Scenario: Play still shallow at the glance
+    Wanted: Play still shallow at the glance: the glance's four never lead with an ordinary act (0 of a1's 91
+      first-town places, mission-22/onboarding-diagnosis.md; not re-counted since AT-01's reasoned four); kite's
+      notice only under a lens (split from OR-130, 20 November)
+    Status: open (20 Nov)
+    When: M22
+
+  @OR-1452 @P1 @requirement
+  Scenario: A thing examined is the page's (attention, focused, acted)
+    Wanted: A thing examined is the page's (attention, focused, acted): the thing looked at and the lens path into a
+      run of its acts should be the session's examine focus | the Game builder, 27 November (OR-1364's design,
+      engine-focus.md §6, step 2)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1453 @P1 @requirement
+  Scenario: The map's selection and paging are the clients' (outdoors, charted, mapPage
+    Wanted: The map's selection and paging are the clients' (outdoors, charted, mapPage; the runner's map: and
+      view:map): they should be the session's map focus, Put away the map its focus:place row | the Game builder, 27
+      November (OR-1364's design, engine-focus.md §6, step 3)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1454 @P1 @requirement
+  Scenario: The place at rest's parts and lenses, and the sheets, are the page's (exploring, kept,…
+    Wanted: The place at rest's parts and lenses, and the sheets, are the page's (exploring, kept, talking, rail,
+      view, member): they should be the session's place and sheet focus | the Game builder, 27 November (OR-1364's
+      design, engine-focus.md §6, step 4)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1455 @P1 @requirement
+  Scenario: The frame's menu is drawn differently by what each client remembers (MenuModel.build's…
+    Wanted: The frame's menu is drawn differently by what each client remembers (MenuModel.build's attention, asked,
+      heard, trading; the page's confirming): one Question on the frame, its menu, hints and confirmation the
+      engine's, Frame.menu retired for it | the Game builder, 27 November (OR-1364's design, engine-focus.md §6, step
+      5)
+    Status: open (27 Nov)
+    How: the Spectrum (29 Nov, OR-2222) asks it too: a grave act's second press is the page's (AppState.confirming,
+      Act.asks), which a second client can only take by calling the page's own choose.
+    When: M22-beta, Instruments
+
+  @OR-149 @P1 @requirement
+  Scenario: Conversation as talking to someone, not operating records (the owner's playtest)
+    Wanted: Conversation as talking to someone, not operating records (the owner's playtest): one scrolling page (no
+      nested scroll regions, no separate fixed menu of replies); an immersive conversation (the map, the Book and
+      unrelated controls receded); no little square indicators (typography and restrained semantic colour); the
+      exchange shown as dialogue ("You ask the castellan about the old workings", or direct speech), not an action
+      label as a transaction; speech short, natural, direct (one or two sentences, three plenty), no question-clauses,
+      inversions or inflated abstractions ("What lies at the bottom of Rock Gate was theirs, and whoever brings it up
+      holds the oldest claim there is to the country"); people who ask, interrupt, refuse and take initiative. One
+      genuinely excellent conversation screen first, judged by play and reading aloud | the owner's playtest of the
+      deployed build, 20 November, night
+    Status: open (20 Nov)
+    When: M22, page
+
+  @OR-1470 @P2 @requirement
+  Scenario: The focus-parity walk holds the talk on one page with no wares (the wagoner)
+    Wanted: The focus-parity walk holds the talk on one page with no wares (the wagoner): the talk's paging, Trade and
+      Back, and asked and heard across pages, are agreed across the three clients by construction (one question) but
+      not walked by the parity harness | the Game builder, 27 November (OR-1451's remainder)
+    Status: open (27 Nov)
+    When: M22-beta, Instruments
+
+  @OR-1471 @P2 @direction
+  Scenario: A conversation's lines (and what the place led with as the company turned) are told from the…
+    Wanted: A conversation's lines (and what the place led with as the company turned) are told from the frame each
+      client draws (QuestionAsked.settle): PlaySession.replay alone reaches the same focus, asked and heard, but not
+      the lines; the replay equals the saved copy only through a teller (test/focus-kept replays by the page's own
+      requests) | the Game builder, 27 November (OR-1451's remainder)
+    Status: open (27 Nov; the incremental frame's kept leaf, PR #12, would let the session tell them itself)
+    When: M22-beta, Instruments
+
+  @OR-1473 @P2 @direction
+  Scenario: The runner takes an act of the place asked for in a talk (its question offers only what is…
+    Wanted: The runner takes an act of the place asked for in a talk (its question offers only what is said to them,
+      as the page's does), so that kept cold-play lines run: one projection would refuse it, or leave the talk first,
+      as the page has no way to it | the Game builder, 27 November (OR-1451's remainder)
+    Status: open (27 Nov; a direction call, kept lenient for the immutable captures)
+    When: M22-beta, Instruments
+
+  @OR-2062 @P2 @requirement
+  Scenario: A fight's menu, the pack's and the character's are still built by the page (MenuModel.build
+    Wanted: A fight's menu, the pack's and the character's are still built by the page (MenuModel.build:
+      ChoiceList.combat, ChoiceList.pack, MenuModel.carried, each fold unfolded by the page's own open list), the
+      frame carrying the resting scene's menu alone (MenuTree.of), so that the engine's question is not complete where
+      a fight or a sheet is asked (the sixth review's step 1: talk, fights, the pack and the company assembling their
+      own presentation). Wanted: the fight's hand and the character's page as nodes of the frame's tree, each with its
+      rows, opened rows, marks and the command each leaf submits, the page choosing only which supplied node is open;
+      the terminal's fight (TerminalFight) and the runner's (RunnerFight) reading the same nodes | the sixth review
+      (platform-separation.md, 28 Nov), step 1; tree-1128
+    Status: open (28 Nov)
+    How: the Spectrum (29 Nov, OR-2222) walks the fight's sections and the character's itself, a level at a time
+      (ZxTree), as the painted page's FightMoves and Folds do: a third copy of the same steps.
+    When: M22-beta, Instruments
+
+  @OR-2530 @P2 @requirement
+  Scenario: The encyclopedia has no way in outside play
+    Wanted: The encyclopedia has no way in outside play: the owner would bring it back subtly, "no more than a book
+      link from the title page and nice entrypoint into it which gives you clear entrypoints. Four big cards: wonders,
+      ancestries, classes, perks." | the owner, 29 November, evening
+    Status: open (29 Nov)
+    How: acceptance: the title's one book link opens an entry page of four cards (wonders, ancestries, callings,
+      perks), each to its chapter, the calling chapters a page deep (callings-1129); in play, unearned until a library
+      is visited, as compactification says (AGENTS.md)
+    When: M22-beta, Game
+
+  @OR-2534 @P2 @requirement
+  Scenario: Items have no icon language
+    Wanted: Items have no icon language: the pack, the shops and the encyclopedia name a thing in words alone; the
+      owner would have "tiny/cute versions of things … a tiny language of icon-scale things … nice icons/glyphs for
+      each category of item" (the Oryx megapack's 8×8 one-bit and 16×16 sheets as the reference;
+      doc/design/study-2026-11-29-procgen-lineage.md) | the owner, 29 November, late
+    Status: open (29 Nov)
+    How: acceptance: a glyph per item category (weapon kinds, armour, potion, scroll, key, ring, gem, book, food,
+      tool, card, charm…), one-bit 8×8 for the Spectrum and 16×16 for the painted page, drawn where items are named;
+      whose glyphs (Oryx's, licence permitting and kept out of the public repository, or our own) is the owner's call
+    When: M22-beta, Game
+
+  @OR-309 @P2 @requirement
+  Scenario: One semantic presentation of the rules' things
+    Wanted: One semantic presentation of the rules' things: an ability, a condition, a fight's figures and a creature
+      drawn by the same primitives on the sheet, in the fight and in the Encyclopedia, none interpreting the rules for
+      itself | the owner's playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md)
+    Status: open (24 Nov)
+    When: M22-beta, Game
+
+  @OR-387 @P2 @requirement
+  Scenario: Screens not yet the engine's pages (OR-382's remainder)
+    Wanted: Screens not yet the engine's pages (OR-382's remainder): their rows are the engine's, but their
+      composition and hints are each page's own: the opening (PrologueStage: its beats, the meeting on the road), the
+      ending (BookStage.Ending), the Book's pages (the character, the notes, the pack, the story), a fight
+      (FightStage), the map's card; and creation's steps say their look by CreationStep.present (rows, list, sky), a
+      hint vocabulary of their own. Wanted: each an EnginePage with PageHints, the client's own compositions retired
+      one at a time, as OR-380 brought each page onto the frame | split from OR-382, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Game
+
+  @OR-535 @P2 @requirement
+  Scenario: The embers become the sky
+    Wanted: The embers become the sky: in creation the title's sparks go out on its first page (OR-530) and the
+      observatory's stars come two steps later (ancestry, how you present, then the sign), so the passage is two
+      images, not one. Wanted (the owner, 25 November): when the player builds a character, the cooled sparks drift
+      and settle into the observatory's own stars, by asking the sign first in a built life or by keeping the sparks
+      as creation's backdrop until the sky; and creation's backdrop given as an engine hint (OpeningPages' backdrop
+      for creation's steps), not chosen by the page | the owner's playtest, 25 Nov (OR-530's remainder)
+    Status: open (25 Nov)
+    When: M22-beta, page, title, creation
+
+  @OR-1247 @P3 @requirement
+  Scenario: The Pack beside the company's one page
+    Wanted: The Pack beside the company's one page: what is carried is used, worn and dropped there, so it stays a
+      second tab while the journal is unearned; folding it into the company's page would make the backstage one page
+      whole | the Game builder, 26 November (a call on OR-1244)
+    Status: open (26 Nov)
+    How: a requirement; acceptance: the company's page carries the pack's acts, the Pack tab gone until the journal
+    When: M22-beta, Game
+
+  @OR-1831 @P3 @requirement
+  Scenario: The handbooks (the player's handbook, the referee's guide, the bestiary) are still in their…
+    Wanted: The handbooks (the player's handbook, the referee's guide, the bestiary) are still in their own register
+      beside the game: a terminal face, a sticky bar of capitals on the paper, amber links and rose stat labels, the
+      folio at its own margins (HandbookStyle, Folio.css) | the contact sheet of 28 November (books: handbook-*)
+    Status: open (28 Nov)
+    How: they are the authors' audit instruments, not the player's; if they are to be read beside the game, laid by
+      Folio.book with the encyclopedia's head, the mono face kept for figures alone
+    When: M22-beta, page
+
+  @OR-2021 @P3 @direction
+  Scenario: A mechanism's own press, as a short cut past a menu chain (the owner's idea, 28 November
+    Wanted: A mechanism's own press, as a short cut past a menu chain (the owner's idea, 28 November: a triple tap on
+      a lamp, a contested press), declared by the engine as a Press of its own kind and drawn by every client that
+      can, a tap where it cannot | the owner, 28 November (the task's note, kept for later)
+    Status: open (28 Nov)
+    How: a direction, not commissioned: Press (src/presentation/press.ts) is open to further kinds
+    When: M22-beta, Instruments
+
+  @OR-2229 @P3 @direction
+  Scenario: Interaction design beyond the long press (M22's point)
+    Wanted: Interaction design beyond the long press (M22's point): a rare triple press for singularities (a puzzle,
+      knocking at a door, casting knock), and a contested long press whose hold lasts by a cat-and-mouse of stamina,
+      skill and attribute against the other's | the owner's play, 28 November, evening
+      (doc/playtests/2026-11-28-owner-evening.json)
+    Status: open (28 Nov)
+    How: a direction; the contested press first proved in one fight or one door
+    When: M22-gamma, Game
+
+  @OR-2291 @P3 @requirement
+  Scenario: OR-2225's and OR-2226's remainder
+    Wanted: OR-2225's and OR-2226's remainder. The keys' digit takes the act just done by a press, refused only within
+      the window, where the pointer must hold it for the whole frame (the page holds the repeat's row until the next
+      act, the engine only for 500 ms); the take row's press-twice take (one who cannot hold) is not drawn committed;
+      the terminal reads the repeat by refusing, not yet by saying the row is held | the press grammar's work of 28
+      November (OR-2225, OR-2226)
+    Status: open (28 Nov)
+    How: acceptance: one repeat grammar for the pointer, the keys and the terminal, read from Frame.repeat; the
+      press-twice take committed as the hold is; a pin over each
+    When: M22-beta, Game
+
+  @OR-314 @P3 @direction
+  Scenario: Reusable instruments for focused things (the constellation filling the view, its twelve in a…
+    Wanted: Reusable instruments for focused things (the constellation filling the view, its twelve in a fixed
+      right-hand menu unpaged on a large screen, its stars in three dimensions to turn or come close to; a lock's
+      mechanism; a crafted thing): each shows and changes the world's own state, never simulates for itself; one
+      bounded proof at most, after the page frame (cf. TO-05, OR-70) | the owner's playtests, 23–24 Nov
+      (doc/design/playtest-2026-11-24.md)
+    Status: open (24 Nov)
+    When: M22-beta, research
+
+  @OR-383 @P3 @requirement
+  Scenario: A fight's hand off the frame's menu column on a narrow or upright screen
+    Wanted: A fight's hand off the frame's menu column on a narrow or upright screen: its rows 11–19rem wide beside
+      what the move under the hand does (whom to choose), where the frame's column is the safe zone's width at the
+      foot. Bringing it on puts whom to choose over or under the rows, a recomposition of the fight's hand on a phone
+      (CN-06's stable geometry to be kept: nothing moves as a target is chosen) | split from OR-380, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Game
+
+  @OR-385 @P3 @direction
+  Scenario: A game pad: the page reads no pad at all (no Gamepad API anywhere in web/reader), so the…
+    Wanted: A game pad: the page reads no pad at all (no Gamepad API anywhere in web/reader), so the backstage tabs'
+      R1/R2 (OR-306) and every other press a pad would make wait on one input layer that maps a pad's buttons to the
+      keys' acts (the arrows, Enter, Escape, left and right through the tabs), for every page alike | split from
+      OR-306, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Game
+
+  @OR-388 @P3 @direction
+  Scenario: The hint vocabulary's later uses (OR-382's remainder)
+    Wanted: The hint vocabulary's later uses (OR-382's remainder): a page read through an instrument (the stars for an
+      astronomy activity, as creation's sign is drawn over the sky; the map; a lock's mechanism, OR-314), a backdrop
+      of a country's painting, each said by the engine's page and drawn by the client where it can, its rows as any
+      page's | split from OR-382, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Game

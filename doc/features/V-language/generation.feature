@@ -1,0 +1,284 @@
+# V. Language › Kyr and Deem.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Generation and tables
+
+  @AB-12 @P2 @direction
+  Scenario: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
+    Wanted: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
+    Status: open (19 Nov, re-checked)
+    How: no Deem template selects an authored Kyr section by a drawn fact; AU-10's Deem-to-Kyr pipeline is the same
+      gap
+    Sources: R75, R29, R55
+    When: M21 (authoring), lead
+
+  @AU-04 @P2 @direction
+  Scenario: Kyr time and state forms
+    Wanted: Kyr time and state forms: State … when / Retract; a die rolled once; Reset; named clocks and table draws;
+      cycles; computed measures; schedules; tick order and the Slay lag; Set … at the action's end; a change's
+      duration; windows missed by waits; rules a pass late; once-only rules, money, timers
+    Status: open (19 Nov, re-triaged from deferred)
+    How: a grab-bag of Kyr time and state forms, not one system; some exist since (Retract, a StatePart, Occasion and
+      Pursuit in src/lang/Kyr.ohm), the rest (Reset, named clocks and table draws, schedules, a change's duration,
+      once-only rules) not. Wants splitting into one row a form, each checked against Kyr.ohm and the first hour's
+      need; not split in this pass. Was: Deferred / open (8–10 Nov); seen again in A Voice for Hexworth's friction,
+      adventure/hexworth, 20 November, difficulty 2: a Query cannot return a number, so the pot's weight was
+      `potAtLeast(n)` and its sums repeated in each rule (a computed measure, an arithmetic Query)
+    Sources: M19-98, M19-128, M19-197, M19-240, M19-248, M19-249, ARV-M2, AUT-09, FWR-05, LOR-09, LOR-13, QTC-14,
+      QTC-A02, QTC-A20, BOF-08, UNT-235, UNT-236
+    When: M21
+
+  @AU-10 @P2 @direction
+  Scenario: Deem: module-local tables, weighted and conditional choice, generated families
+    Wanted: Deem: module-local tables, weighted and conditional choice, generated families; draw order re-rolls worlds
+      (undocumented); the Deem dossier → composition kit → Kyr role-binding pipeline
+    Status: open (19 Nov, re-checked)
+    How: the draw order now documented (DC-04, trail 05); module-local tables and the dossier-to-role pipeline not
+      built
+    Sources: AUT-25, BRF-18, M19-202, headless §6–7
+    When: M21, lead
+
+  @AU-51 @P2 @direction
+  Scenario: `verify` takes no seed, so a module's seeded branches (Marlin's tray pewter on some seeds, tin…
+    Wanted: `verify` takes no seed, so a module's seeded branches (Marlin's tray pewter on some seeds, tin on others)
+      are reached only by its journeys; and nothing summarises which Deem rolls a game rolled (A Voice for Hexworth's
+      friction, adventure/hexworth, 20 November, proposal 3)
+    Status: open (20 Nov)
+    When: M22, authoring
+
+  @KX-02 @P2 @direction
+  Scenario: Deem's lookupUnique ignores the seed (node_modules/deem/src/Template.ts
+    Wanted: Deem's lookupUnique ignores the seed (node_modules/deem/src/Template.ts: no randomFunc passed, so
+      Math.random): used only by the Orsino registry's sources today, not by world generation, but any template that
+      uses it is not deterministic (the KX-01 experiment, 19 November)
+    Status: open (19 Nov)
+    How: to be fixed in Deem itself, randomFunc passed as select does
+    When: M22, lead
+
+  @KX-04 @P2 @direction
+  Scenario: Kyr expressivity, what the lodestar experiment recorded for later (split from KX-01, 20 November
+    Wanted: Kyr expressivity, what the lodestar experiment recorded for later (split from KX-01, 20 November;
+      doc/architecture/reviews/kyr-authorability-2026-11-19.md §3): the item categories closed, a new category (an
+      instrument with its own trade and slot behaviour) needing TypeScript (F2); Deem fills only slots declared ahead
+      and cannot create instances, unbounded generation being the .kyrt route in TypeScript (F3); no unshipped home in
+      data/ for an experiment or a third-party module, everything under data/ the page's bundle (F5); placing a kind
+      across generated countries needing a new .kyrt template imported by name from TypeScript (F6)
+    Status: open (20 Nov)
+    When: M23
+
+  @OR-150 @P2 @requirement
+  Scenario: Narration grounded in perception, questions as semantic objects, generative minimalism (the…
+    Wanted: Narration grounded in perception, questions as semantic objects, generative minimalism (the owner, 20
+      November): each descriptive assertion with its source (sight, hearing, touch, smell, speech, memory, inference,
+      introspection, the supernatural), narrating only what the protagonist can perceive or know, the few facts that
+      matter now; an NPC's immediate question, a question the protagonist knows is open, and an investigative question
+      adopted as a self-directed blue focus (apart from the golden undertakings), with riddles, mysteries and
+      philosophical questions resolving differently; interrogative syntax kept for real questions. A small experiment
+      (several observations, a direct question, an investigative question, an illusion) to find whether Kyr needs new
+      concepts; studied in the authoring and projection models, not as another prose lint | the owner's playtest of
+      the deployed build, 20 November, night
+    Status: open (20 Nov)
+    How: a design investigation
+    When: M22, authoring
+
+  @OR-2134 @P2 @requirement
+  Scenario: A Kyr template written beside a generated deep place cannot name its rooms or be written only…
+    Wanted: A Kyr template written beside a generated deep place cannot name its rooms or be written only for its
+      purpose: the ledge's template (below.kyrt) is chosen without values, so no section can be "if barrow", and the
+      barrow's rooms (its light-box, its passage) have ids only the barrow's generator knows. What the brother's
+      situation (OR-2132) needed; it had to add a value in TS (RegionUndertown.below) and name {w}_barrow_vent by hand
+      | the intervention-matrix study, 28 November
+    Status: open (28 Nov)
+    How: acceptance: a template beside a deep place is chosen by the place's purpose and names its rooms by role,
+      proved by a fragment
+    When: M22-beta, Instruments
+
+  @OR-2153 @P2 @direction
+  Scenario: Three Kyrs in medallion layers
+    Wanted: Three Kyrs in medallion layers: Effect Kyr (abilities and item effects), World Kyr (scenes, conversations,
+      the world's declarations) and, to come, Mercy (Ontology Kyr: acts modelled in the world and issued as the
+      engine's commands, the rules engine written in it, reflection given the lower levels through its ontology). Base
+      first (KyrCore, Effect on it, World on Effect, Mercy on World), embedded by production never by string, one
+      symbol table, one silver form; bronze authored sources only, silver written by the compiler and by generators,
+      gold the closures, facts and views; nothing but an author and the compiler reads or writes Kyr text | the owner,
+      28 November (doc/design/direction-2026-11-28-two-kyrs.md)
+    Status: open (28 Nov)
+    How: a direction, taken up by OR-2154 to OR-2157 and the silver form's note
+    When: M22-beta, Instruments
+
+  @OR-2221 @P2 @direction
+  Scenario: Kyr as a product in its own right
+    Wanted: Kyr as a product in its own right: a workspace package of the statics (kyr-lang) and a small intrinsic
+      reference interpreter (a module, a World and an act to the next World and a trace of why), standing without
+      Kyrie, with a tiny static world as its hello-world (`kyr check`, `kyr run`), the setting's words out of the
+      grammar, a manual (a reference generated from the grammar, a tutorial, the semantics written down, every example
+      tested), and the owner's rubric re-scored at each milestone (28 November: expressiveness 3, type safety 2.5,
+      performance 2, ecosystem 2, maintainability 2.5) | the owner, 28 November, evening
+      (doc/design/direction-2026-11-28-kyr-product.md)
+    Status: open (28 Nov)
+    How: a direction; its first slice the kyr-lang package and the grammars base first (OR-2156), then the reference
+      interpreter differential-tested against Kyrie's runtime, the door and the manual
+    When: M22-beta, Instruments
+
+  @AU-11 @P3 @direction
+  Scenario: Missing authoring tools
+    Wanted: Missing authoring tools: `kyrie new table` and `new generator`, `kyrie stats` and `info`, a placement
+      report, a backgrounds lister, a simulate readout, author scaffolding with no engine edits
+    Status: open · progress (checked 17 Nov against bin/kyrie)
+    How: there are `new` (adventure, scene, item, chapter, character, site), listers for ancestries, species, classes
+      and abilities, `countries` (where each authored country lies: a placement report), `reach` and `forecast`; still
+      none: `new table`, `new generator`, `info`, a backgrounds lister (`stats` since 29 Nov: OR-2361)
+    Sources: UNT-120, UNT-122, UNT-205, UNT-223, BRF-56, BRF-57, BRF-60
+    When: M21, lead
+
+  @AU-34 @P3 @direction
+  Scenario: Deem was not used
+    Wanted: Deem was not used: the houses, guests and singers could have been cast from tables for variation, but the
+      author found no place where tables did not replace particular fiction with interchangeable text (doc: the
+      owner's 20 November direction, Deem as Kyr's procgen headers) (The Ninth Voice's friction,
+      adventure/the-ninth-voice, 20 November, item 17)
+    Status: open (20 Nov)
+    How: a direction
+    When: M23, authoring
+
+  @AU-58 @P3 @direction
+  Scenario: A Deem table of sounds and voices (hums, strikes, the words for pitch) so that craft prose is…
+    Wanted: A Deem table of sounds and voices (hums, strikes, the words for pitch) so that craft prose is not written
+      afresh by every author (The Eel Bell's founder reads a bell by ear) | The Eel Bell's friction
+      (doc/adventures/the-eel-bell/friction.md, adventure/the-eel-bell, 23 November), checked against main by the
+      lead, 24 November
+    Status: open (24 Nov)
+    How: direction
+    When: M22-beta, authoring, Deem
+
+  @AU-60 @P3 @direction
+  Scenario: The Eel Bell's own thin parts, as its author lists them, and its place in the world
+    Wanted: The Eel Bell's own thin parts, as its author lists them, and its place in the world: it plays standalone
+      from its campaign (data/campaigns/eelbell.campaign.json) and is in no country (countries.json, AU-33), because
+      placing it as a province changes every new world's generation, the golden walk's and the cold captures' with it,
+      which is for the golden walk's migration (OR-186) to take in one go; the eleventh hour's refrain never felt at
+      the rope; no re-melt after a bad pour; tuning a narrow three-choice loop; the ringers said to come, never
+      standing in the loft; the inscription never spoken; the tide's dusk relative to arrival. Not yet played by
+      anyone but its author's journeys | The Eel Bell's friction (doc/adventures/the-eel-bell/friction.md,
+      adventure/the-eel-bell, 23 November), checked against main by the lead, 24 November
+    Status: open (24 Nov)
+    How: the adventure on main, its journeys green (test/eelbell, 12)
+    When: later, content
+
+  @OR-1111 @P3 @direction
+  Scenario: Wet Drusilla's Kyr, Deem and tool proposals and authoring difficulties, with AU-10, AU-40,…
+    Wanted: Wet Drusilla's Kyr, Deem and tool proposals and authoring difficulties, with AU-10, AU-40, AU-59 and
+      OR-781: a thing silent in a state, or told at one end of its way only (every inactive ladder's state was told on
+      every visit to the deck, so its author cut each to a phrase); a module-local Deem table drawn once at install
+      and readable by facts (which verse each person remembers, one of several lines for the jar; `(1d3)` at install
+      was all its author found); `at(x, nowhere)` failing to load, where `nowhere` is a placement and not a place; a
+      Hazard bound to a place on a deck (the crust is a rule asserting `strikes`); `Result … when` shown in the guide
+      for an act, not only for rolls in text. Its `heard aboard` was already Kyr, unfound: a rule `heard within` the
+      ship's site (applied at integration to the voyage's twelve rules; the guide's anchors section), so the guide's
+      index should lead an author asking for it there | doc/adventures/wetdrusilla/friction.md
+    Status: open (26 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-1115 @P3 @direction
+  Scenario: Over Exall's Kyr, Deem and tool proposals and authoring difficulties, with AU-24, AU-31, AU-10…
+    Wanted: Over Exall's Kyr, Deem and tool proposals and authoring difficulties, with AU-24, AU-31, AU-10 and OR-781:
+      `inspect --why act "<label>"` saying which clause of a Change or an Action fails (needing, when, requires), as
+      `play --choices` gives no reason for an act not offered; `Observe … as sign when` read in the order written
+      (`when` before `as` failed with an unhelpful error); `barred`, a shared rules' state name, a trap for any door
+      an author writes; a passage named for its label ("Into St Ebba's by …") took two tries; a Change's `when`
+      message shown only until it holds; weight that halves the company's pace said before it eats a window (a cask
+      and a crock ate a three-hour calm); Manners a closed list (no "brave"); an ending's aftermath lines keyed to
+      relations and told with it, rather than each an unanchored rule (AU-24); a Deem table for "what the barbel takes
+      tonight" that a world could reuse (AU-10) | doc/adventures/over-exall/friction.md
+    Status: open (26 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-1641 @P3 @direction
+  Scenario: The Pitch of the Glass's Kyr, Deem and tool proposals and authoring difficulties, with AU-57,…
+    Wanted: The Pitch of the Glass's Kyr, Deem and tool proposals and authoring difficulties, with AU-57, AU-10 and
+      OR-781: a follower, a person or thing that goes with the company without joining it (eighteen rules say where
+      Marta, Nesta and the crate are); an action over a range (`Unstop pipe {n}`: four near-copies of one act, which
+      the repeats tool flags); a rule whose words are told each time it fires (the sour pipe's rule told only the
+      first, so its telling moved into `Result … when`); a `Result … when` with no plain one, which works and which
+      the guide's "Words for the moment" does not say (with OR-1111); conditional effects (AU-57: one crossing written
+      as three acts of exclusive conditions); module-local Deem tables for the mules' names, the day's weather and the
+      keeper's stops (AU-10); the reach tool's greedy player spending a ration where a mule bars the road; `verify`
+      counting the endings its journeys reach (OR-781's). Checked on main, 27 Nov: the shared rules' `shelf` and
+      `shut` are said by `kyrie names` (AU-35); a journey step is a pattern, so `$` ends it, and one that matches two
+      rows is kept as ambiguous and refused in strict mode | doc/adventures/pitchpass/friction.md
+      (adventure/the-glass-mule-train), integrated 27 November
+    Status: open (27 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-405 @P3 @direction
+  Scenario: The Weather Drove's proposals for Kyr and Deem
+    Wanted: The Weather Drove's proposals for Kyr and Deem: a Chorus (several named people each giving a part, one act
+      to invoke it); fates as an ending's conditions, not a hand-chained ladder of rules; a journey clock's label
+      ('dusk of day 3') and a `hold until` step; a Deem table of drove-songs, so a call's third part differs by seed |
+      doc/adventures/weatherdrove/friction.md (adventure/rain-drove, 827aeebcc), 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, adventures
+
+  @OR-421 @P3 @direction
+  Scenario: The Leaving Supper's Kyr and Deem proposals (doc/adventures/leaving/friction.md), with the…
+    Wanted: The Leaving Supper's Kyr and Deem proposals (doc/adventures/leaving/friction.md), with the Weather Drove's
+      (OR-405): a slot choice of kinds with right and wrong marked (eight actions and eight observations stood for one
+      slot); a `when` on an effect within an action (right and wrong split into paired actions); a topic's replies
+      branching by `when` (six taste topics for one); an ending's epilogue reading the player's choices, and fates
+      ordered by declaration not by luck; a per-play Deem draw, not only at install |
+      doc/adventures/leaving/friction.md
+    Status: open (24 Nov)
+    How: direction
+    When: M22-beta, authoring
+
+  @OR-671 @P3 @direction
+  Scenario: Windfall's Kyr and Deem proposals and authoring difficulties, with the Weather Drove's…
+    Wanted: Windfall's Kyr and Deem proposals and authoring difficulties, with the Weather Drove's (OR-405) and the
+      Leaving Supper's (OR-421): a Mover, an entity that steps through an ordered chain of rooms on a clock with the
+      map showing it (AB-06's and MT-05's Route, wanted a second time); an ending's settled-at time (`when
+      settledFor(1 night)`); a journey step that retries a seeded check in one line; `site == orchard` in a Requires
+      refused as "site is no number", where `at(actor, orchard)` was meant, and said no better; a topic in a journey
+      wanting its own `Talk to` step unless the talk is open, and the journey failing hard on the difference; a
+      standalone campaign's clock counted from midnight where a placed one counts from its first morning (ClockShift),
+      so a rule for day 2 reads a little differently in the two. Seen again: OR-402 (four names the shared rules own),
+      OR-403 and AU-59 (endings heard everywhere), AU-33 (not placed: placed at integration) |
+      doc/adventures/windfall/friction.md
+    Status: open (25 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-673 @P3 @direction
+  Scenario: The Going Bank's Kyr and Deem proposals and authoring difficulties, with OR-405, OR-421 and…
+    Wanted: The Going Bank's Kyr and Deem proposals and authoring difficulties, with OR-405, OR-421 and OR-671: a
+      Rule's `Assert knows(party, fact)` allowed where it `says`, as a shorthand for `teaches` (the error came only
+      after three such rules); a `Clock` or `Phase` form in place of repeated `day(clock) >= … and hour(clock) >= …`
+      (AU-04's schedules); a `Crossing`, a way whose states worsen on a schedule and whose repair is a Change;
+      `inspect --why` for an act, why a Change or Action is not offered now (AU-31's kin), as `Change … needing brawn`
+      offered a ranger nothing with no word of which callings carry it; a Deem table of folk who will not leave, so
+      that a village's choice names its people; `bin/kyrie names` checking one name at a time, where a draw of free
+      surnames would help (AU-21's kin). Seen again: OR-403 and AU-59 (endings, chapters and fates heard everywhere),
+      AU-23 (no screen to look at), AU-33 (placed at integration) | doc/adventures/the-going-bank/friction.md
+    Status: open (25 Nov)
+    How: direction
+    When: M22-beta, Instruments
+
+  @OR-781 @P3 @direction
+  Scenario: The Calf in the Tail-Race's Kyr, Deem and tool proposals and authoring difficulties, with…
+    Wanted: The Calf in the Tail-Race's Kyr, Deem and tool proposals and authoring difficulties, with AU-57, OR-405,
+      OR-671 and OR-673: conditional effects (`When … { … }` in a rule's or act's effects; a third disposition for
+      Maric meant editing four exclusive conditions), a `before ending` hook and fates ordered before an ending; a
+      lint for an observation or topic that is the only teacher of a discovery a `when` reads, written without its
+      `teaches` (a forgotten one hid a later topic silently); a Wonder's words told as discovery text, not an act's
+      result, a trap its pin does not show; a first-class tide or named repeating clock, so "the spring tide on the
+      third night" is not one watch number in five queries (AU-04's schedules, OR-673's Clock); a Deem hook for an
+      authored adventure to draw one of N lines per visit; `verify` playing named journeys and marking each ending
+      reached by a test. Seen again: Fair Weather's 5 (the tide as `hour + 24 - lag`, its lag stepped by hand; a
+      declared Cycle with named phases, usable in `opening when`), AU-59 (endings heard everywhere, six listed), AU-23
+      (no screen to look at), AU-33 (placed at integration) | doc/adventures/tailrace/friction.md
+    Status: open (25 Nov)
+    How: direction
+    When: M22-beta, Instruments

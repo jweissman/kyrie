@@ -1,0 +1,282 @@
+# IV. Experience › Beginning.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Character creation
+
+  Scenario: makes a mage with a school and spells, and a warrior with neither, from the same flow
+    Spec: test/features/character/creation-and-checks.pin.test.ts
+    In: Character › Creation with meaningful differentiation
+    Test: makes a mage with a school and spells, and a warrior with neither, from the same flow
+
+  Scenario: a calling, a people and a past each open a way through one problem the others do not
+    Wanted: a calling, a people and a past each open a way through one problem the others do not
+    Toward: test/features/character/creation-and-checks.pin.test.ts (Character › Creation with meaningful
+      differentiation: it.todo)
+
+  Scenario: each see acts the others do not
+    Spec: test/small/callings-differ.test.ts
+    In: three callings in the laboratory
+    Test: each see acts the others do not
+
+  Scenario: hints the curtain for every page of the making, and the stars where the sky is asked
+    Spec: test/features/interface/creation-curtain.pin.test.ts
+    In: Interface › Creation behind its curtain
+    Test: hints the curtain for every page of the making, and the stars where the sky is asked
+
+  Scenario: is drawn by the frame, the embers before it, and no painting behind it
+    Spec: test/features/interface/creation-curtain.pin.test.ts
+    In: Interface › Creation behind its curtain
+    Test: is drawn by the frame, the embers before it, and no painting behind it
+
+  Scenario: hints cards for the ancestry alone, one card to each of its rows, none of them a choice
+    Spec: test/features/character/ancestry-cards.pin.test.ts
+    In: Character › Ancestries as cards beside the menu, each a page of the book
+    Test: hints cards for the ancestry alone, one card to each of its rows, none of them a choice
+
+  Scenario: opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
+    Spec: test/features/character/ancestry-cards.pin.test.ts
+    In: Character › Ancestries as cards beside the menu, each a page of the book
+    Test: opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
+
+  Scenario: says first, on every people's page, what it gives in play, read from the rules, and its people after
+    Spec: test/features/character/ancestry-cards.pin.test.ts
+    In: Character › Ancestries as cards beside the menu, each a page of the book
+    Test: says first, on every people's page, what it gives in play, read from the rules, and its people after
+
+  Scenario: turns to the next and the last people while open, round again at the ends
+    Spec: test/features/character/ancestry-cards.pin.test.ts
+    In: Character › Ancestries as cards beside the menu, each a page of the book
+    Test: turns to the next and the last people while open, round again at the ends
+
+  Scenario: says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
+    Spec: test/features/character/peoples-told.pin.test.ts
+    In: Character › Each people told by where it lives, how it lives, and a life begun as one
+    Test: says of every people where it lives and how many, and of each a life may begin as how it is seen and what
+      that means
+
+  Scenario: says it tersely, in plain words
+    Spec: test/features/character/peoples-told.pin.test.ts
+    In: Character › Each people told by where it lives, how it lives, and a life begun as one
+    Test: says it tersely, in plain words
+
+  Scenario: is the page creation turns a card over to
+    Spec: test/features/character/peoples-told.pin.test.ts
+    In: Character › Each people told by where it lives, how it lives, and a life begun as one
+    Test: is the page creation turns a card over to
+
+  Scenario: asks no ancestry and no perk, and offers the callings
+    Spec: test/features/character/the-core.pin.test.ts
+    In: Character › The core's making
+    Test: asks no ancestry and no perk, and offers the callings
+
+  Scenario: makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk
+    Spec: test/features/character/the-core.pin.test.ts
+    In: Character › The core's making
+    Test: makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no
+      perk
+
+  Scenario: offers the same callings in every other country, its people and its perks whole
+    Spec: test/features/character/the-core.pin.test.ts
+    In: Character › The core's making
+    Test: offers the same callings in every other country, its people and its perks whole
+
+  Scenario: offers the whole catalog where the setting narrows nothing
+    Spec: test/features/character/the-core.pin.test.ts
+    In: Character › The core's making
+    Test: offers the whole catalog where the setting narrows nothing
+
+  Scenario: gives each calling offered its cell of the sheet, the mage first, the mystic's its fifth
+    Spec: test/features/character/calling-figures.pin.test.ts
+    In: Character › The callings' figures
+    Test: gives each calling offered its cell of the sheet, the mage first, the mystic's its fifth
+
+  Scenario: asks the calling as figures, each card its own, and the hold still takes it
+    Spec: test/features/character/calling-figures.pin.test.ts
+    In: Character › The callings' figures
+    Test: asks the calling as figures, each card its own, and the hold still takes it
+
+  Scenario: draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
+    Spec: test/features/character/calling-figures.pin.test.ts
+    In: Character › The callings' figures
+    Test: draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
+
+  Scenario: asks a press first, then holds, then the long hold that makes the life, never going back to a lighter
+    Spec: test/features/interface/commit-grammar.pin.test.ts
+    In: Interface › Creation teaches how a choice is committed
+    Test: asks a press first, then holds, then the long hold that makes the life, never going back to a lighter
+
+  Scenario: holds setting out three to five seconds, and says so
+    Spec: test/features/interface/commit-grammar.pin.test.ts
+    In: Interface › Creation teaches how a choice is committed
+    Test: holds setting out three to five seconds, and says so
+
+  Scenario: asks nowhere drawn what the life did before, nor its trade
+    Spec: test/features/interface/commit-grammar.pin.test.ts
+    In: Interface › Creation teaches how a choice is committed
+    Test: asks nowhere drawn what the life did before, nor its trade
+
+  Scenario: says the making's stages, setting out last, the done ones reached back to from the rail
+    Spec: test/features/interface/creation-stages.pin.test.ts
+    In: Interface › Creation's stages and the life made
+    Test: says the making's stages, setting out last, the done ones reached back to from the rail
+
+  Scenario: draws the life made as an instrument, the calling by its figure, and offers two acts at its end
+    Spec: test/features/interface/creation-stages.pin.test.ts
+    In: Interface › Creation's stages and the life made
+    Test: draws the life made as an instrument, the calling by its figure, and offers two acts at its end
+
+  Scenario: gathers the steps asked into phases, the steps not asked counted in none
+    Spec: test/features/interface/creation-phases.pin.test.ts
+    In: Interface › The phases of creation
+    Test: gathers the steps asked into phases, the steps not asked counted in none
+
+  Scenario: sets the calling's figure beside its phase once it is taken, and the rail draws it tiny
+    Spec: test/features/interface/creation-phases.pin.test.ts
+    In: Interface › The phases of creation
+    Test: sets the calling's figure beside its phase once it is taken, and the rail draws it tiny
+
+  Scenario: stands the figures in a row, the one considered come forward and said in a line
+    Spec: test/features/character/calling-instrument.pin.test.ts
+    In: Character › The calling as an instrument
+    Test: stands the figures in a row, the one considered come forward and said in a line
+
+  Scenario: once taken, stands for the life tiny in the rail and in the life made, never large
+    Spec: test/features/character/calling-instrument.pin.test.ts
+    In: Character › The calling as an instrument
+    Test: once taken, stands for the life tiny in the rail and in the life made, never large
+
+  Scenario: drifts for two seconds and more, eased in and out, never overshooting
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: drifts for two seconds and more, eased in and out, never overshooting
+
+  Scenario: takes the one drift for every move of the sky: the lens, the ring's layers, the signs falling back
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: takes the one drift for every move of the sky: the lens, the ring's layers, the signs falling back
+
+  Scenario: drifts the canvas's far field and a turn settling by the same time and ease, from wherever they stand
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: drifts the canvas's far field and a turn settling by the same time and ease, from wherever they stand
+
+  Scenario: draws one night sky for every instrument that shows it: one catalogue, one projection, no glow
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: draws one night sky for every instrument that shows it: one catalogue, one projection, no glow
+
+  Scenario: cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding
+
+  @OR-1211 @P1 @requirement
+  Scenario: One path to a protagonist (the owner, 26 November
+    Wanted: One path to a protagonist (the owner, 26 November: "the engine should be the only way to generate a
+      character, and it always steps through the phases and steps (or else just hits 'random character' button, _but_
+      notably that should produce a character the same way… and end up with a character who has eg perks")): the
+      runner's and the CLI's `--as`, fixtures and specs that build a member by hand, and saved companies make
+      protagonists outside CreationFlow, so they miss whatever the chain adds (a perk, today) | the owner, 26 November
+    Status: open (26 Nov)
+    How: acceptance: a census of the places that make a protagonist outside CreationFlow, held as a ratchet that only
+      falls; `--as people/calling/Name` read as choices given to the flow, its defaults the rest
+    When: M22-beta, Instruments
+
+  @OR-123 @P1 @requirement
+  Scenario: No Back in creation
+    Wanted: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November; OR-05's
+      'creation's Back / Set out now words' was about their idiom, this about the way back itself)
+    Status: open (19 Nov)
+    When: M22, lead
+
+  @OR-153 @P1 @requirement
+  Scenario: Perk selection as the last stage of character creation
+    Wanted: Perk selection as the last stage of character creation: the owner, "I do think adding perk selection
+      should be considered pretty important as a last stage in the character creation flow". What a perk is offered
+      from (calling, background, sign), how many, and where it is seen again; within creation's flat pages, no long
+      list (the owner's unfold ruling) | the owner, 20 November, night (after the cards pin)
+    Status: open (20 Nov)
+    How: a requirement of creation; filed at P1 on the owner's word · 26 Nov, a first spike (perk-1126): a perk step
+      last before the name, one of each of the Atlas's five families (far-seeing, keen-eyed, tactician, haggler,
+      pattern-sighted: CreationPerks), each a trait of the new perk category giving what traits already carry (a
+      skill, a modifier), held by the creature from creation (test/small/creation-perk); a life begun at once is given
+      one by its name. Still to come: perks offered by calling, background and sign, more than one family's depth, the
+      lens each earns (with OR-1240's earned surfaces), and where it is seen again
+    When: M22/M23, creation
+
+  @OR-1083 @P2 @direction
+  Scenario: A feat or perk chosen at every level (the owner
+    Wanted: A feat or perk chosen at every level (the owner: "you want to know feats and perks are chosen at every
+      level as an incentive to level up"): a house rule over the SRD's cadence | the owner, 26 November (composition
+      by contrast; doc/design/direction-2026-11-26-composition.md)
+    Status: open (26 Nov)
+    How: a direction, proved on a tabletop first like the economy (OR-678), then as a rules slice the player meets at
+      each level-up
+    When: M22-beta, Game
+
+  @OR-1273 @P2 @requirement
+  Scenario: The sky instrument (the stars at birth) is jerky and not majestic
+    Wanted: The sky instrument (the stars at birth) is jerky and not majestic: it wants slow, cool-blue movement of
+      the suns in the background, and better handling of the constellations themselves (how they are drawn, picked and
+      turned to) | The owner's playtest, 26 November, night
+    Status: open (26 Nov)
+    When: M22-beta, Game
+
+  @OR-2443 @P3 @direction
+  Scenario: The mystic's other four disciplines, the 3.5 SRD psion's shaper (metacreativity), kineticist…
+    Wanted: The mystic's other four disciplines, the 3.5 SRD psion's shaper (metacreativity), kineticist
+      (psychokinesis), egoist (psychometabolism) and nomad (psychoportation): only the seer and the telepath are built
+      | OR-2440's remainder, 29 November
+    Status: open (29 Nov)
+    How: acceptance: each a way at creation's specialty step with its power known and its skills, each power a catalog
+      ability at a stated cost and a consequence later play reads, each pinned on a fragment
+    When: M22-beta, Game
+
+  @OR-2444 @P3 @direction
+  Scenario: The psion's psicrystal, a feat that gives the mystic a crystal of its own mind (the 3.5 SRD's…
+    Wanted: The psion's psicrystal, a feat that gives the mystic a crystal of its own mind (the 3.5 SRD's Psicrystal
+      Affinity): not built | OR-2440's remainder, 29 November
+    Status: open (29 Nov)
+    How: acceptance: taken at a level's feat, a crystal carried that the rules read (a personality's bonus, a second
+      pair of eyes), pinned on a fragment
+    When: M22-beta, Game
+
+  @OR-2445 @P3 @requirement
+  Scenario: The mystic past the third level is not the SRD's
+    Wanted: The mystic past the third level is not the SRD's: its points keep the third level's 11 (the SRD's table
+      runs to 343), it knows no more powers than at the first, has no power of the second level or above, and the
+      calling traits it takes at the fifth, ninth, thirteenth and seventeenth (fleet, diamond_body, slippery, veteran)
+      only stand for the psion's higher powers | OR-2440's remainder, 29 November
+    Status: open (29 Nov)
+    How: acceptance: the SRD's power points and powers known by level to twenty in the game's rules, powers of the
+      second level and above built as acts at their cost, the placeholder traits replaced, the handbook's progression
+      and test/progression holding
+    When: M22-beta, Game
+
+  @OR-2446 @P3 @requirement
+  Scenario: The telepath's Mindlink (a word with one who shares no tongue) has nothing to answer
+    Wanted: The telepath's Mindlink (a word with one who shares no tongue) has nothing to answer: the world keeps no
+      tongues, so everyone met shares the company's | OR-2440's remainder, 29 November
+    Status: open (29 Nov)
+    How: acceptance: tongues kept for the peoples and the beasts that have them, one who shares none met and spoken
+      with through Mindlink for its point, pinned on a fragment; blocked on the world's tongues
+    When: M22-beta, Game
+
+  @OR-2448 @P3 @requirement
+  Scenario: The character page's power points gauge (drawn where a member has points
+    Wanted: The character page's power points gauge (drawn where a member has points: a mystic's) and the power rows'
+      "1 power point" have not been looked at on a contact sheet: the worktree that built them had no assets/ |
+      OR-2440's remainder, 29 November
+    Status: open (29 Nov)
+    How: acceptance: a contact sheet of a mystic's character page and a fight's hand at 1280 and 390, looked at page
+      by page, its contrast held by the ratchet
+    When: M22-beta, Game
+
+  @OR-511 @P3 @direction
+  Scenario: Creation's choices given weight
+    Wanted: Creation's choices given weight: the painting shifting with the choice, portraits as framed cameos | the
+      owner's second design opinion on the contact sheets, 24 Nov ("take with a grain of salt"), the coordinator's
+      calls
+    Status: open (24 Nov)
+    When: M23, creation

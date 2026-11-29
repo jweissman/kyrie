@@ -1,0 +1,28 @@
+# I. Play › The company.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Levels and growth
+
+  Scenario: a level gained opens a way to talk, climb, decipher or slip past that was shut before
+    Wanted: a level gained opens a way to talk, climb, decipher or slip past that was shut before
+    Toward: test/features/character/creation-and-checks.pin.test.ts (Character › Skill and attribute progression:
+      it.todo)
+
+  @OR-1246 @P2 @requirement
+  Scenario: Perks of the Atlas's tones earn lenses (a perception perk the look lens, a trade perk a trade…
+    Wanted: Perks of the Atlas's tones earn lenses (a perception perk the look lens, a trade perk a trade lens): a
+      perk trait naming the surfaces it earns (earns: ['lens_look']), folded into Earned.now beside the level | the
+      owner, 26 November
+    Status: open (26 Nov)
+    How: blocked on the perks (branch perk-1126) landing; the hook is documented in src/lang/earned.ts
+    When: M22-beta, Game
+
+  @OR-347 @P2 @requirement
+  Scenario: Levels and growth
+    Wanted: Levels and growth: the capability as its pins hold it (a level gained opens a way to talk, climb, decipher
+      or slip past that was shut before) | the feature map, 24 Nov (doc/architecture/feature-map.md: a capability
+      pinned that no request asked for)
+    Status: open (24 Nov)
+    How: 0 of 1 pins met; open: a level gained opens a way to talk, climb, decipher or slip past that was shut before
+    When: M22-beta, feature map

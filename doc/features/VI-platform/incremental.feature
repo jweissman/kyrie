@@ -1,0 +1,205 @@
+# VI. Platform › The engine.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Incremental computation
+
+  Scenario: keeps each record and the revision
+    Spec: test/small/store-unchanged.test.ts
+    In: a commit that changes nothing
+    Test: keeps each record and the revision
+
+  Scenario: replaces only the record that changed, and moves the revision
+    Spec: test/small/store-unchanged.test.ts
+    In: a commit that changes nothing
+    Test: replaces only the record that changed, and moves the revision
+
+  Scenario: holds nothing idle by itself
+    Spec: test/small/idle-held.test.ts
+    In: a part comparing a variable
+    Test: holds nothing idle by itself
+
+  Scenario: is not solved again while the clock moves, and fires once the part that failed holds
+    Spec: test/small/idle-held.test.ts
+    In: a rule held idle by its failing part
+    Test: is not solved again while the clock moves, and fires once the part that failed holds
+
+  Scenario: held by the clock where the clock is what fails, is asked as the hour moves
+    Spec: test/small/idle-held.test.ts
+    In: a rule held idle by its failing part
+    Test: held by the clock where the clock is what fails, is asked as the hour moves
+
+  @AX-03 @P1 @requirement
+  Scenario: The shared rules are recomposed and revalidated by each of 39 installs, 15–20 ms each
+    Wanted: The shared rules are recomposed and revalidated by each of 39 installs, 15–20 ms each: compile once per
+      edition, compose by reference · **Measured (15 Nov night, a1 started as a ranger, Costs and `bun
+      --cpu-prof-md`):** the 39 installs are 2.25 s of a 5.5 s start (41 %), about 58 ms each; within them
+      ModuleCompiler.validate 0.68 s and its check 0.46 s, ModuleInstallations.check 0.31 s, the bundle's loading 1.0
+      s (its ohm semantics the largest share of the whole start). Each install validates the whole composed module
+      again, the shared rules' every action, rule and query. A cache of declarations already validated is sound only
+      if validity is monotone in the module it is checked against (a shared declaration first checked beside one
+      module's relations must hold without them): prove that first, then validate by reference
+    Status: open · progress · 18 Nov (compile-1, compile-once-plan.md steps 2–3)
+    How: once per edition is unsound, test/shared-validity: a shared declaration's validity depends on the module
+      beside it both ways (a place named `site` refuses Lay to rest; alone the shared rules name a pole only
+      composition declares). What holds is done: each install checks its module once, not twice (its outcomes,
+      pressures and goals in instantiate's pass), about −0.2 s warm. The schema copies at naming are gone (−0.5 s).
+      Open: the shared rules' copy per install stays until `instantiate` lowers by copy-on-write 20 Nov: the review's
+      Finding G: compile the shared rules once and link overlays (Stage 4).
+    When: M21, lead
+
+  @AX-05 @P1 @requirement
+  Scenario: The screen costs more than the turn at full scale (63 % of 0.5 s), and `EngineHost.travel`…
+    Wanted: The screen costs more than the turn at full scale (63 % of 0.5 s), and `EngineHost.travel` builds a full
+      screen per leg of a journey · **Partly (the lead, 15 Nov night):** a journey kept the whole game after every leg
+      (four legs, five saves, each a whole game written out on the worker): EngineHost.travel now keeps it once, as
+      the journey ends or fails; test/journey-kept-once, mutation-checked. Still: each leg builds its screen and
+      narrated leaf (about 630 ms a leg on kite), which the page shows leg by leg
+    Status: open (24 Nov
+    How: its status had read "partly", which the register does not use; what is left is this row) · 25 Nov, arch-1125:
+      **a leg decides whether to stop without a page** (platform-separation.md's immediate queue, step 2): Travel had
+      built the screen and the narrator's leaf on every leg where something was said, to ask the glance whether
+      anything there asked the player (Travel.weighty); it now gives each leg the engine's one account of attention
+      (Travel.attention: requiresDecision, its reasons and its words), what here asks read from the frame's rows and
+      the projection (ArrivalAttention.asks, src/presentation/arrival-attention.ts), and carried by the glance
+      (Glance.asks), which keeps no verdict of its own (its old reading of its offers is the spec's oracle only); the
+      aim's step read from the page moves out of Travel (Undertakings.open), so Travel builds no page.
+      test/small/arrival-attention holds the two to one verdict over thirteen arrivals (a word in passing, a fellow's
+      aside, a warned threat with a word to be had of it, a tolerated creature, someone who would join, spoils, a
+      marvel, a sign of the place with idle talk, the aim followed's act, an answer owed on coming back); a thing not
+      yet looked at has no case yet (no door or mechanism entity can be declared in a single-file fixture) and counts
+      zero screens and leaves on a journey whose legs ask nothing. The golden walk's 17 legs: screens 3 → 0; deciding
+      whether to stop 38–58 → 27–30 ms a leg (now the next leg's frame, worked out once and read by its step) · 25
+      Nov, leg-1125: **a leg without the frame** (the trust thread's step 2): EngineHost.travel tells a leg passed
+      from its receipt (LegTold: where it came, when, how the way went, what came of it, the leaf's own exchange via
+      Narrator.passed) and builds the frame only where the journey ends, or whole for a leg whose telling would read
+      the screen (a warning's wait, anyone here who could be fought); test/journey-receipt plays fifteen wren journeys
+      both ways (EngineHost.wholeLegs, the oracle) through arrivals, a bar, word on the road, danger, night,
+      weariness, a fair, set upon and the journey held, every frame and digest equal, mutation-checked. Screens on 24
+      legs: kite 35 → 11, wren 25 → 9; the screen and leaf 4.1 s → 2.0 s (about 89 ms a leg). Left: the screen itself
+      (this row's first half) and the leg's act (AX-10) · 19 Nov, perf-p0: the screen within a leg is cheaper with the
+      rest (the ways kept from world to world): a journey of three legs on cold 6 669 → 521 ms headless on the page's
+      host; each leg still builds its screen and leaf for what the page tells of it
+    When: M21, lead
+
+  @AX-10 @P1 @requirement
+  Scenario: An uninterrupted journey leg in under 5 ms (BRIEF §4)
+    Wanted: An uninterrupted journey leg in under 5 ms (BRIEF §4): every watch of a leg is simulated whole, about 7 ms
+      a watch (the golden walk, 24 Nov, after the store fix in OR-145): the world's 1,047 rules asked each watch (3.4
+      ms: the idle check of every rule, 0.7; those that read the clock or `at` solved again every watch, 1.3,
+      temper_warns the dearest; about 2.5 firings a watch), the projection's pass over 279 actors (1.2), settling
+      (0.9), lasting conditions (0.9); a leg of a dozen watches, 81 ms at the median against 5
+    Status: open (24 Nov, the lead)
+    How: measured, not begun. The lever is not a cheaper watch but fewer asked: rules indexed by the names they read,
+      so that a watch asks only those whose reads were written (the idle check per rule is most of what a quiet watch
+      does), and a rule on the clock asked at the watch its threshold comes; then an uneventful leg advanced to the
+      next watch in which anything could happen. Every way an attack or interruption can reach a traveller must still
+      reach them (the brief: no shortcut may break simulation truth): proven by the incremental watch equal to the
+      full one on seeded journeys
+    When: M22, lead
+
+  @OR-183 @P1 @requirement
+  Scenario: The decision is checked whole after every act
+    Wanted: The decision is checked whole after every act: of the 1,211 action schemas grounded for the company each
+      turn of the warrior's golden walk, 1,189 are found stale by the names they read and each is asked again whether
+      its kept grounding holds, though only about 77 are re-grounded (median per turn; KeptGroundings.stale finds
+      staleness by name, and nearly every schema reads `at`, which nearly every act writes). The legal actions are 24
+      ms of a 128 ms turn. Wanted: staleness found by what of a name changed (the picks KeptReading already compares),
+      so a turn asks again only the schemas whose picks the act touched; the decision (act plus legal actions) under
+      15 ms at the median, held by a turn-cost ratchet over the golden walks | act-cost-profile.md; probe of 23 Nov
+      (KeptGroundings.stale and KeptReading.holds counted per turn)
+    Status: open (23 Nov; first repair 23 Nov)
+    How: the probe's premise corrected: the checks were ~5 ms, the re-grounding ~18; on a move ~1,150 schemas were
+      re-ground, not 77 (a word with someone elsewhere read where the company is), and on every act nine ways with
+      things each asked afresh what the company reaches (~1 ms each). Both repaired: what a query proposes found once
+      a world (Operators.proposed), and who is with the actor found once a world, a shut schema asked nothing
+      (PresenceGate.with); the legal actions 22 → 11 ms at the median, held by test/groundings-incremental
+      (incremental equals full on every turn of the census's three walks). The decision, read by `bun run quality`
+      (act and legal, one-act turns), is about 30 ms at the median: unmet. Left: the act itself (~15 ms: the world's
+      tick rules), the location-bound schemas re-ground on a move (~200, ~10 ms); staleness by picks is worth 1–3 ms
+      now and is deferred
+    When: beta, responsiveness, sprint 1
+
+  @OR-1582 @P2 @requirement
+  Scenario: The tiny-world specs still on the whole of the shared rules and the canon (split from OR-407)
+    Wanted: The tiny-world specs still on the whole of the shared rules and the canon (split from OR-407): 234 spec
+      files start a tiny world on everything (scripts/spec-horizons.ts). Of the 230 in test/small, each run on 27
+      November on the kernel and then on the packages its failures named: 76 pass on the kernel alone, 88 on a named
+      horizon (inhabitants 28, probing 20, belongings with services 11, the rest fewer), and 66 fail for want of more
+      than a package's read (the canon, or the whole set). Wanted: each moved to its horizon where its proof is not a
+      negative one a smaller horizon makes vacuous (a row not offered is not offered on a kernel that has no such
+      row), and the census's kept counts written back as they move | OR-407's remainder; the packages builder's probe,
+      27 Nov
+    Status: open (27 Nov)
+    When: M22-beta, maturity
+
+  @OR-2000 @P2 @requirement
+  Scenario: The experience gate's heap a turn keeps (about 1 MB, 921 KB the local baseline) reads the…
+    Wanted: The experience gate's heap a turn keeps (about 1 MB, 921 KB the local baseline) reads the process's
+      bounded caches filling over the golden walk's 58 turns and the JIT's code, not what a turn keeps: between the
+      walk's second turn and its last, of 64 MB gained, 15 MB was compiled code (FunctionCodeBlock) and the largest
+      caches filled toward their bounds (KeptParts.by 0.9 -> 13.7 MB, RelationViews.indexes 5.3 -> 12.5,
+      KeptPredicates 1.1 -> 6.2, by a peel of every class's static maps after each); no World or Campaign is among
+      what grew. A ratchet on a filling cache rewards a smaller cache, not a leaner turn: wanted, the heap read once
+      the caches are full (a longer walk, or the walk's last third), so that the number says what a turn keeps | the
+      perf3-1128 builder, 28 November (bun:jsc objectTypeCounts and a heap snapshot's classes after the second turn
+      and the last; the peel of every static cache)
+    Status: open (28 Nov)
+    When: M22-beta, Instruments
+
+  @OR-521 @P2 @requirement
+  Scenario: An ordinary turn's time a quarter unattributed (36 ms, above the whole 30 ms target), and a…
+    Wanted: An ordinary turn's time a quarter unattributed (36 ms, above the whole 30 ms target), and a journey leg
+      builds a full frame (some 14 times its 5 ms target): name the unattributed stages, a leg without a full frame
+      (the passage's grounding and what can interrupt it), itineraries only when asked, one set of rows and one frame
+      per revision, then measure again before the shared change set | the third review, adopted 25 Nov;
+      doc/architecture/performance-map.md
+    Status: open (25 Nov) · leg-1125
+    How: a leg without a full frame done (see AX-05: test/journey-receipt); left: the unattributed stages, itineraries
+      only when asked, then measure again
+    When: M22-beta, performance
+
+  @OR-720 @P2 @requirement
+  Scenario: Projection.refresh, a candidate for the act's cost (AX-10)
+    Wanted: Projection.refresh, a candidate for the act's cost (AX-10): each actor's facts projected again where its
+      part of the creatures, actors and world has changed, called after most steps of an act (settle, resolutions, the
+      watch's field use, membership). In an unwrapped CPU profile of the golden walk at 0b49f1c (25 November) it was
+      6.1 ms a turn inclusive, legs included, of Campaign.complete's 50; by the wrapped act attribution 4.1 ms an
+      ordinary act and 12.6 a leg. Wanted: refresh called once where several follow one another with nothing written
+      between, or its dirty check (Projection.dirty) made cheaper; measured base against branch, with a fresh
+      projection as the oracle | scripts/act-attribution.ts; doc/architecture/open-register.md
+    Status: open (25 Nov)
+    When: M22-beta, Instruments
+
+  @MT-08 @P3 @direction @deferred
+  Scenario: Step 8 (D): qualitative placement constraints realized deterministically, coordinates kept…
+    Wanted: Step 8 (D): qualitative placement constraints realized deterministically, coordinates kept where they are
+      the mechanism (R23; the sea-gate slice)
+    Status: deferred (20 Nov, the owner)
+    How: an M23 candidate, not an M23 commitment; its one first-hour row, OR-66, the owner's decision apart
+    When: M22, lead
+
+  @OR-2284 @P3 @direction
+  Scenario: A world's acts repeat their structure
+    Wanted: A world's acts repeat their structure: of an s0 start's 108,520 objects in its actions, 25,537 are
+      distinct (76% duplicates: `able(actor)` 2,137 times, the parameters `actor: group, site: place` 1,977, `not
+      awake(?m)` 1,717, each innkeeper's and seller's whole requirement 120 to 157 times). Hash-consed at install
+      (identical objects, arrays and strings made one) the actions would hold 5.9 MB less, and with the rules,
+      observations, initial facts and entities 9.5 MB, but a generic pass costs 0.5 to 1.1 s a start. Wanted: shared
+      where the acts are made (the templates that expand per keeper and per place), frozen and read uncopied as the
+      shared rules are (OR-1744) | the memory builder, 28 Nov (memory-1128: the lead's s0 measure, 20 → 225 MB, 2.8
+      million objects; probes clearing each cache and part in turn)
+    Status: open (28 Nov)
+    When: M22-beta, Instruments
+
+  @OR-408 @P3 @direction
+  Scenario: World assembly in medallion layers (the owner, 24 November)
+    Wanted: World assembly in medallion layers (the owner, 24 November): bronze, the raw sources (Kyr text, Deem
+      tables and templates, catalog JSON, the generators' output); silver, the compiled, namespaced, linted module
+      with declared relations and typed reads; gold, the world's facts and the views derived from them (indexes, kept
+      readings, the projection, the screen model, the quantity and feature-map analytics). Each boundary a contract:
+      generators emit silver, not text parsed again (AX-04); the runtime reads only silver and gold, never the raw
+      catalog (the setting port, Canon's 65 edges); the player reads only gold (TB-09, AR-05, AP-03). The vocabulary
+      of doc/architecture/mission-22-beta/platform-separation.md's assembly | the owner's conversation, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, maturity

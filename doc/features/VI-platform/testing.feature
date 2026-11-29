@@ -1,0 +1,260 @@
+# VI. Platform › The engine.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: Testing instruments
+
+  @OR-1151 @P1 @requirement
+  Scenario: An oracle in dev builds (the owner
+    Wanted: An oracle in dev builds (the owner: "an oracle ball somewhere in dev builds that shows the world seed, the
+      played commit, any other metadata that would help with a little copy button"): a quiet mark, under dev or
+      ?oracle only, opening the seed, the commit, the campaign, the life, the place and time, the last act with its
+      command and timings, the save's version and the viewport, with one Copy; the engine's report, every client alike
+      | the owner's playtest, 26 November
+    Status: open (26 Nov)
+    How: the Instruments builder (oracle-1126); acceptance: the engine's about request and its spec, the page's mark
+      under dev or ?oracle only, the terminal's same report, a contact sheet
+    When: M22-beta, Instruments
+
+  @OR-508 @P1 @requirement
+  Scenario: Standing rule
+    Wanted: Standing rule: every page change lands with a contact sheet at 1280 and 390 that its builder has looked at
+      page by page, the sheet's path in the report | the owner's playtest of main, 24 Nov ("still pretty intolerable";
+      "it doesn't feel spot-checked"), the coordinator's calls
+    Status: open (24 Nov)
+    When: M22-beta, page
+
+  @OR-1080 @P2 @direction
+  Scenario: Cold-testing a fragment alone (the owner)
+    Wanted: Cold-testing a fragment alone (the owner): a gauntlet scenario that elides everything but fighting and
+      resting, so that a cold play can judge combat by itself; the same frame for other fragments later | the owner,
+      26 November (on combat, after the playtest)
+    Status: open (26 Nov)
+    How: a direction; acceptance when commissioned: a gauntlet installed as its own scenario (fights in series, rest
+      between), played through the ordinary page by a cold-play agent of a stated kind, with its report filed
+    When: M22-beta, Instruments
+
+  @OR-1442 @P2 @requirement
+  Scenario: Not every expedition after the first opens an option and changes the loop
+    Wanted: Not every expedition after the first opens an option and changes the loop: three of four do, the fourth
+      (to the halls a second time) opened no new option where the company prepares or goes down, only changes in the
+      world (27 of them) | the World builder's five expeditions (OR-1390), 27 November
+    Status: open (27 Nov)
+    How: a requirement; the quantity gate says it (renewed, 3 of 4), and holds it as a ratchet once it reaches four;
+      acceptance: every expedition after the first opens an option (an option newly legal where the company prepares
+      or goes down, its own things and the hour aside) and changes the world of the loop (who is dead, a thing's
+      state, where a thing or band is, what is for sale, opened or searched, in the reference town and the dead place
+      under its woods)
+    When: M22-beta, World
+
+  @OR-1446 @P2 @requirement
+  Scenario: Of OR-1392's answers the five expeditions use only some
+    Wanted: Of OR-1392's answers the five expeditions use only some: the captain is talked round on the first trip and
+      lets the company be for good, so the lie (and its night), the warning (and the empty recess), the tunnel told
+      of, the seal set back and the king's men loosed are proved by their pins but met by no expedition; a player who
+      wants them must choose them, and the rung-3 player does not | the World builder's five expeditions, 27 November
+    Status: open (27 Nov)
+    How: a requirement; acceptance: a second policy (or seeds and callings) under which the expeditions use the lie,
+      the warning and the seal's repair, and the gate's answered reads 10
+    When: M22-beta, World
+
+  @OR-1461 @P2 @requirement
+  Scenario: The five expeditions' routine after the first trip is still 74% of their moves (138 of 186),…
+    Wanted: The five expeditions' routine after the first trip is still 74% of their moves (138 of 186), against the
+      review's fifth: 68 of the 138 are made above ground (the walk from the shrine to the shop to the old woods and
+      back), and the deep's remaining 70 are rooms walked for the first time or changed | the World builder's five
+      expeditions (OR-1390), 27 November
+    Status: open (27 Nov)
+    How: a requirement; the world gate holds routine as a ratchet (74) beside kept (295 watches, rooms known 7, 10,
+      15, 18 by each return); acceptance: routine at most a fifth with kept not falling. The above-ground part is
+      travel's (the Game builder's)
+    When: M22-beta, Game
+
+  @OR-1911 @P2 @requirement
+  Scenario: The routine share is still 73% on s0 after the way down made sure (OR-1910)
+    Wanted: The routine share is still 73% on s0 after the way down made sure (OR-1910). Of the 105 traversal presses
+      after the first trip, about 21 a trip are the delve's own walking from room to room below, and 4 to 8 are the
+      town's. The delver walks the town a door at a time where the page offers each walk about the town as one row
+      ("To Levan's store"), so the instrument counts presses that no player makes | the way down made sure (OR-1910),
+      28 November
+    Status: open (28 Nov)
+    How: acceptance: the delver takes the walks about the town that the page offers, one press each, and its share is
+      read again; the remaining presses below are said by kind (a way through that is known, a room not yet been in,
+      the walk back to the place made sure), so that the next compression is chosen by measure
+    When: M22-beta, Instruments
+
+  @OR-2052 @P2 @requirement
+  Scenario: Determinism is proved by seeded replay only, not by schedule independence
+    Wanted: Determinism is proved by seeded replay only, not by schedule independence: no suite proves that inspecting
+      an Outcome, a warm cache, running a campaign beside another or realising in the background leaves every later
+      observation unchanged | the seventh review, 28 November
+      (doc/architecture/mission-22-beta/review-2026-11-28-questions.md)
+    Status: open (28 Nov)
+    How: acceptance: a suite holding A then inspect then B equal to A then B, warm equal to cold, X interleaved with Y
+      equal to X alone (test/boundary-coexist is one), and background realisation equal to foreground (the horizons
+      plan's eager-equal installs)
+    When: M22-beta, Instruments
+
+  @OR-2190 @P2 @requirement
+  Scenario: The cold-play rubric's beginning criterion cannot show a better beginning
+    Wanted: The cold-play rubric's beginning criterion cannot show a better beginning: every round of 28 November
+      (careful reader, aim-follower, wanderer, impatient presser) scores it 4 of 4, so the talk, the beginning's pages
+      and the rail (OR-2103, OR-2104, OR-2108) have no instrument that could register them, and the hypotheses
+      ledger's H-04 is unclear from the day it was made | the meter2-1128 builder, 28 November
+      (doc/architecture/hypotheses.json, H-04; scripts/support health)
+    Status: open (28 Nov)
+    How: acceptance: the first-hour rubric's beginning read so that a round can score below its ceiling on what the
+      owner's playtests name (a page that does not say how to go on, a turn of speech too long, a mark lit with
+      nothing in it), a new rubric version, and H-04 restated on it as a new bet
+    When: M22-beta, Instruments
+
+  @OR-2191 @P2 @requirement
+  Scenario: Three performance readings are kept by hand
+    Wanted: Three performance readings are kept by hand: an act settled in the browser and Play to the first act are
+      logged by the browser specs and a lead's measure (24 November), and the fresh start and the walked lives'
+      plateau are printed by scripts/performance/fresh-start.ts and walked-lives.ts; the health meter's performance
+      synthesis reads them from scripts/performance/readings.json, copied from their runs, so they go stale unseen |
+      the meter2-1128 builder, 28 November (the performance synthesis, scripts/health/performance.ts)
+    Status: open (28 Nov)
+    How: acceptance: each instrument writes its own entry (its rounds' spread, the date, the sha) where the synthesis
+      reads it, the browser's from the nightly's browser specs, and a reading older than a week is said as stale. 29
+      Nov: `scripts/support stats` (OR-2360) says a timed reading older than a week stale; the instruments' own
+      entries remain
+    When: M22-beta, Instruments
+
+  @OR-2311 @P2 @requirement
+  Scenario: Which opening helps is not measured
+    Wanted: Which opening helps is not measured: a factorial cold-play experiment (each opening on the same seed,
+      played by each kind of cold agent, twice or more) with a table per opening and kind of the rubric's criteria and
+      the Experience measures, each mean with its spread, keeping what beats the current start and retiring the rest
+      with their reasons | the owner, 28 November, night (doc/design/direction-2026-11-28-openings.md)
+    Status: open (28 Nov)
+    How: acceptance: the runner's `--opening`; the first experiment over three openings and four kinds, its analysis
+      written
+    When: M22-beta, Instruments
+
+  @OR-2312 @P2 @requirement
+  Scenario: The first minutes are not measured by their beats
+    Wanted: The first minutes are not measured by their beats: seconds and acts to first light, to all five colours
+      seen, to a companion, to the release, to the first fight and to the colour chain's first close, read for every
+      opening and life in the Experience tree | the owner, 28 November, night
+      (doc/design/direction-2026-11-28-openings.md)
+    Status: open (28 Nov)
+    How: acceptance: the measures in the quality gate or the world gate and in the Experience tree, each read per
+      opening
+    When: M22-beta, Instruments
+
+  @OR-456 @P2 @direction @deferred
+  Scenario: Civilization assembled, censused and traversed (gamma G7)
+    Wanted: Civilization assembled, censused and traversed (gamma G7): Deem assembling anchors, pins and the matrix;
+      one deterministic census by seed reporting the missing and contradictory; automated and cold players reaching,
+      entering and using the principal settlements and pinned content with no developer shortcut | the owner's
+      direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
+    Status: deferred (24 Nov)
+    How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
+    When: M22-gamma, Instruments
+
+  @OR-465 @P2 @requirement
+  Scenario: The opening's comprehension and pace not yet measured by the ladder's higher rungs
+    Wanted: The opening's comprehension and pace not yet measured by the ladder's higher rungs: blind cold-play agents
+      of stated kinds on the rendered page (does each understand the sequence, does it take 15–30 s of active play),
+      and a browser timing of the whole of it | OR-441, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Instruments
+
+  @OR-2292 @P3 @requirement
+  Scenario: Timing the embers (OR-2224), the title at 1280 had one frame of 67 to 88 ms in most 10 s runs…
+    Wanted: Timing the embers (OR-2224), the title at 1280 had one frame of 67 to 88 ms in most 10 s runs (one in
+      390's), with no script in it (the long-animation-frame entry names none, its render 1 ms): something of the
+      page's own thread outside script, likely the engine's world message taken in; the CSS embers' runs had none,
+      which may be its timing | the frame timings of OR-2224, 28 November (Chromium, headless)
+    Status: open (28 Nov)
+    How: acceptance: the long frame named (a trace of the title's first fifteen seconds), and either gone or shown to
+      be the engine's message and moved off the frames the player sees
+    When: M22-beta, Instruments
+
+  @OR-2363 @P3 @requirement
+  Scenario: The instruments' tables still print their own plain text (split from OR-2101 at its closing)
+    Wanted: The instruments' tables still print their own plain text (split from OR-2101 at its closing): the planning
+      views, the experience and world gates' tables and the cold-play rounds' scores do not use scripts/tui.ts's
+      meters | OR-2101 (the owner, 28 November: "colorized meters for most percentage things … a tiny TUI system for
+      our instruments")
+    Status: open (29 Nov)
+    How: acceptance: the planning views, both gates' tables and the cold-play rounds' scores drawn with Tui's meters
+      on a terminal, plain when piped (NO_COLOR), their numbers unchanged
+    When: M22-beta, Instruments
+
+  @OR-2365 @P3 @requirement
+  Scenario: The screen's parts by part (scripts/screen-parts.ts, on screen-1128, not on main) keep no…
+    Wanted: The screen's parts by part (scripts/screen-parts.ts, on screen-1128, not on main) keep no reading: the
+      stats page reads scripts/screen-parts.last.json when there is one, as it reads the turn's attribution and
+      frame-parts' | the stats-1128 builder, 29 November
+    Status: open (29 Nov)
+    How: acceptance: screen-parts.ts, landed, keeps its parts' medians (`{ parts: { <part>: { median } } }`) through
+      LastReading when run as a command, and `scripts/support stats` shows them under a turn and its parts
+    When: M22-beta, Instruments
+
+  @OR-2390 @P3 @requirement
+  Scenario: The nightly's costliest green browser spec, test/play-first-act-browser (385 s on the nightly…
+    Wanted: The nightly's costliest green browser spec, test/play-first-act-browser (385 s on the nightly of 28
+      November, a sixth of the lane): Play to the first meaningful action measured in twenty fresh browser contexts
+      (warm and cold, at 1280 and 390, five runs each), each rolling a world. Not lowered: what it measures is the
+      page's own clock, and a merged life cannot be cold twice | the lowering of 29 November (lower-1129)
+    Status: open (29 Nov)
+    How: acceptance: its readings taken into the experience gate's nightly instrument (OR-2191) with the runs and
+      conditions it needs justified from repeated runs, or its runs cut where five tell no more than three; its
+      ceilings never widened
+    When: M22-beta, Instruments
+
+  @OR-2392 @P3 @requirement
+  Scenario: A browser spec pays a whole new life to reach a page
+    Wanted: A browser spec pays a whole new life to reach a page: creation, the roll and the first frame (15 to 20 s a
+      world on CI), most of the lane's cost once its stale waits are gone, where many specs test only what the page
+      draws of a place a life has reached. Wanted: a started life loaded into the page from a fixture (a kept game and
+      its world in the page's store, as Continue takes one up), so that a spec of the page skips creation where
+      creation is not what it tests | the lowering of 29 November (lower-1129): every merge here saved a world start
+      and nothing else
+    Status: open (29 Nov)
+    How: acceptance: a MonoBrowser helper that opens the page on a kept fixture life, proved on two specs with their
+      before and after seconds
+    When: M22-beta, Instruments
+
+  @OR-2533 @P3 @requirement
+  Scenario: A generated set is not checked by simulated play
+    Wanted: A generated set is not checked by simulated play: Verdigris generated a card set from a body table and
+      ranks and balanced it by simulated duels; the arcana's cards and charms want the same, a headless table game
+      played many times saying which card is too strong (doc/design/study-2026-11-29-procgen-lineage.md) | the owner,
+      29 November, late (verdigris/app/generates)
+    Status: open (29 Nov)
+    How: acceptance: the card game's headless runner plays each card many times and a spec holds every card's win-rate
+      shift within a stated band
+    When: M22-beta, Game
+
+  @OR-384 @P3 @requirement
+  Scenario: The ending's menu placed by the frame's tokens (book.css
+    Wanted: The ending's menu placed by the frame's tokens (book.css: .ending-col) but measured by no spec: no browser
+      walk reaches the end of a life. Wanted: test/menu-placement-browser's walk reaching an ending (a fixture where
+      the company falls, or a probe campaign that ends), its two rows in the frame's column at both sizes | split from
+      OR-380, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Instruments
+
+  @OR-389 @P3 @requirement
+  Scenario: The runner begins in a world past the title (bin/kyrie run --world …), so its agents never…
+    Wanted: The runner begins in a world past the title (bin/kyrie run --world …), so its agents never meet the
+      title's rows; the terminal asks them (TerminalPlay), the runner does not. Wanted: the runner's agents asking the
+      engine's pages before play as rows ({"page":"title"}, its rows taken by their ids), as the page and the terminal
+      draw them | split from OR-382, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Instruments
+
+  @OR-761 @P3 @requirement
+  Scenario: The world gate's distances count ways the company cannot yet take
+    Wanted: The world gate's distances count ways the company cannot yet take: NoviceCountry.distances
+      (scripts/novice-country.ts) walks every `connects`, hidden, unopened and needing alike, so the first dungeon's
+      "near the way in" (its found light, provisions and gear, its companion within 30 minutes) counts the barrow's
+      light-box rungs and now every delver's way down (OR-760) as if open from the start: rooms of the second level
+      read as near the entry. Wanted: distances over the ways a fresh company can take (not hidden until a fact
+      unknown, not unopened), the measure's reading made sound and its bands left as they are | OR-760's work, 25 Nov
+    Status: open (25 Nov)
+    When: M22-beta, World

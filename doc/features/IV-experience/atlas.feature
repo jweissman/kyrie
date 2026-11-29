@@ -1,0 +1,151 @@
+# IV. Experience › The page.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: The Atlas: marks and their witnesses
+
+  Scenario: draws blue on a likeness exactly where its drawer has a blue question
+    Spec: test/features/interface/drawer-truth.pin.test.ts
+    In: Interface › A likeness and its drawer agree
+    Test: draws blue on a likeness exactly where its drawer has a blue question
+
+  Scenario: marked green as having something for you, leads its talk with the reply that pays, marked
+    Spec: test/marks-kept.test.ts
+    In: a mark on the page
+    Test: marked green as having something for you, leads its talk with the reply that pays, marked
+
+  Scenario: tells one search for one place, with what is known of the place under it
+    Spec: test/marks-kept.test.ts
+    In: a mark on the page
+    Test: tells one search for one place, with what is known of the place under it
+
+  Scenario: where ${kind} lies on the green
+    Wanted: where ${kind} lies on the green
+    Toward: test/small/promises-kept.test.ts (a facet drawn is a promise the act keeps: it.todo)
+
+  Scenario: is broken where an act is drawn for what it does not bring
+    Spec: test/small/promises-kept.test.ts
+    In: a facet drawn is a promise the act keeps
+    Test: is broken where an act is drawn for what it does not bring
+
+  Scenario: for ${who}, its first ${turns} turns
+    Wanted: for ${who}, its first ${turns} turns
+    Toward: test/golden-promises.test.ts (the golden route keeps its promises: it.todo)
+
+  Scenario: are kept, every facet drawn on a thirty-turn walk
+    Spec: test/laboratory-promises.test.ts
+    In: the laboratory's promises
+    Test: are kept, every facet drawn on a thirty-turn walk
+
+  @AP-18 @P1 @requirement
+  Scenario: R9's false-promise corpus
+    Wanted: R9's false-promise corpus: the broken promises of cold plays 2-7 (mission-22/cold) replayed as fixtures,
+      each case as state, signal, act, result and contract, failing where the promise is broken again; and R10-03's
+      rendered check that silver, neutral and dim are told apart (contrast measured, not the builder's renders) (split
+      from AP-01, 20 November)
+    Status: open (20 Nov)
+    When: M22, playability
+
+  @AT-10 @P1 @direction
+  Scenario: The opportunity architecture's M23 part (AT-07 split, 19 November
+    Wanted: The opportunity architecture's M23 part (AT-07 split, 19 November;
+      doc/architecture/reviews/opportunity-architecture-2026-11-19.md §5 steps 5 to 7): the Offering tree in place of
+      Doable, paging and grouping in the engine, bounded reachability behind a Known facade, `kyrie inspect --why
+      indicator`
+    Status: open (19 Nov)
+    When: M23
+
+  @OR-534 @P1 @requirement
+  Scenario: Knowledge integrity across walks (split from OR-524, 25 Nov)
+    Wanted: Knowledge integrity across walks (split from OR-524, 25 Nov): the noninterference cases are fragments;
+      wanted, the same over representative and adversarial walks of a generated world (a hidden person, way or fact
+      flipped in one copy, frames compared turn by turn), so that no lens, card or map reveals what the company does
+      not know on the golden walk and a wanderer's. Perhaps the knowledge boundary's (OR-527) own |
+      test/small/knowledge-noninterference (OR-524's closing); trust-contracts.md
+    Status: open (25 Nov)
+    When: M22-beta, trust
+
+  @OR-560 @P1 @requirement
+  Scenario: The knowledge boundary's remaining moves (split from OR-527, 25 Nov)
+    Wanted: The knowledge boundary's remaining moves (split from OR-527, 25 Nov): the player layer still reads the
+      world as it is 736 times outside the door (test/small/knowledge-door, by file and kind), the most in the chart
+      and passage models, the screen's model, the aim's leads and the itinerary. Wanted, in the trust thread's order,
+      each behind Knowing with its noninterference case and the census falling: ways and destinations (KnownWays,
+      ChartModel and PassageModel read the world's ways; the glance's holding and inside read every connects, a hidden
+      way's too, for an aim's site; whereabouts reads where someone an aim names stands now), talk, danger and fights,
+      undertakings' guidance, the character and the pack; then the rest by the census | OR-527's closing;
+      platform-separation.md, the trust thread, point 3
+    Status: open (25 Nov)
+    When: M22-beta, platform, trust
+
+  @OR-292 @P2 @requirement
+  Scenario: OR-302's remainder
+    Wanted: OR-302's remainder: a place's mark on the Atlas (the map's place facets, a way's tile) held against what
+      is offered on arriving there, at every turn of iscoed's two routes, as test/mark-truth-walk holds a person's
+      against their drawer (no breach observed; the invariant not yet extended to places) | OR-302, 24 Nov
+    Status: open (24 Nov)
+    When: M22-beta, Game
+
+  @OR-313 @P2 @requirement
+  Scenario: Latent and immediate opportunities told apart
+    Wanted: Latent and immediate opportunities told apart: what the company knows may be had, quieter (pastel), and
+      what is reachable now, plainer, by what is known and genuinely reachable, never to excuse a mark that misleads
+      (OR-302) | the owner's playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md)
+    Status: open (24 Nov)
+    When: M22-beta, Game
+
+  @OR-741 @P2 @requirement
+  Scenario: The knowledge door as a capability boundary (the fifth review's step 6), slice by slice
+    Wanted: The knowledge door as a capability boundary (the fifth review's step 6), slice by slice: the door is
+      declarative (ScreenModel takes the campaign and hands it to dozens of helpers, Knowing worked out lazily during
+      presentation); each slice makes a downstream API stop accepting `Campaign` and take what the company knows, ways
+      and destinations first (travel's speed and hidden ways' correctness together), then talk, danger and fights,
+      undertakings' guidance, the character and the pack. Each slice done when its APIs take no Campaign, its
+      noninterference case passes and the door's census (test/small/knowledge-door) falls; OR-560 is the census's
+      count, this the boundary | platform-separation.md, the fifth review, step 6;
+      doc/architecture/defects-by-cause-2026-11-25.md §2 (cause M), §5
+    Status: open (25 Nov)
+    When: M22-beta, atlas, trust
+
+  @OR-1252 @P3 @requirement
+  Scenario: Place-marks on the places lens's tiles and in the terminal (a coloured dash before a place's…
+    Wanted: Place-marks on the places lens's tiles and in the terminal (a coloured dash before a place's name, every
+      client alike) | the Game builder, 26 November (split from OR-1248)
+    Status: open (26 Nov)
+    How: a requirement
+    When: M22-beta, Game
+
+  @OR-2037 @P3 @direction
+  Scenario: The one declared perception reach has no percept in the world
+    Wanted: The one declared perception reach has no percept in the world: a possible companion one place off, for
+      anyone (Perception.reach, the owner's 11 and 17 November), drawn on the way's row ("someone who might go with
+      you") and faint along it, though nothing the company sees or hears through a door says so; classed uncertain
+      ("perhaps"), and justified only where the company knows of them (Thea, by the inn's word known from the start) |
+      the Atlas epistemology census, 28 November
+    Status: open (28 Nov)
+    How: a direction for the owner: keep the reach as a declared sense (said as perhaps), or ground it in a percept
+      (voices through a door, a pack by the hearth, the keeper's word), or keep it for a Gregarious company alone
+    When: M22-beta, Game
+
+  @OR-2038 @P3 @requirement
+  Scenario: The near-diamond explanation drawn on the page
+    Wanted: The near-diamond explanation drawn on the page: what each colour of the diamond signifies here and how the
+      character knows it, from Rail.why alone (the engine's grounds of the folded lenses' rows), compact, beside the
+      diamond whatever it comes to hold (the owner, 28 November: the diamond absorbs the whole rail, and a life starts
+      with nothing) | the Atlas epistemology census, 28 November
+    Status: open (28 Nov)
+    How: the engine's data is built (Rail.why, test/small/atlas-grounds); not drawn: the stock life's diamond holds
+      nothing through act I, so the census's sequence never shows it, and its contact sheets at 1280 and 390 want a
+      full worktree. Acceptance: drawn on a long press or hover of a lit diamond, its words Rail.why's, with contact
+      sheets
+    When: M22-beta, Game
+
+  @OR-2039 @P3 @requirement
+  Scenario: A question's specificity is read by a heuristic
+    Wanted: A question's specificity is read by a heuristic: GroundWords stems a question's words (less a fixed list
+      of the words any question is framed in) against everything the company has met, in the census and strict modes
+      only; a production glance does not ask it | the Atlas epistemology census, 28 November
+    Status: open (28 Nov)
+    How: acceptance: specificity read structurally (what a question names shared with the facts its answer teaches,
+      the names the company knows those by), cheap enough for every glance, and the stoplist gone
+    When: M22-beta, Instruments
