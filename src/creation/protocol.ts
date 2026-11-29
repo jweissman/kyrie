@@ -67,8 +67,11 @@ export interface FirstSpell {
 
 // A reference entry as creation is given it: its facts and rules, and for a people its words under their heads and the
 // encyclopedia's section it is a page of (see CreationEntry).
+// A calling's carries its page (OR-2513): its statbox's lines, its levels and its ways (CallingPage).
 export interface CatalogEntry {
   facts: [string, string][]; rules: string[]; text?: { heading?: string; text: string }[]; book?: string;
+  statbox?: [string, string][]; levels?: { level: number; experience: number; casts?: string; gains: string[] }[];
+  ways?: { id: string; name: string; line: string }[];
 }
 
 // The choices a company is made from, read from the same catalogs the game runs on.

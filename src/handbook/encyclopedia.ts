@@ -32,12 +32,23 @@ export class Encyclopedia {
   constructor(handbooks: Handbooks, lands: Land[], planes: Plane[] = [], tongues: Tongue[] = []) {
     const phb = handbooks.books.find(b => b.id === 'phb')!, mm = handbooks.books.find(b => b.id === 'mm')!;
     this.chapters = [
-      { id: 'peoples', title: 'Peoples', sections: Encyclopedia.take(phb, ['ancestries']), lede: [
+      // The four the encyclopedia opens on (the owner, 29 November: "Four big cards: wonders, ancestries, classes,
+      // perks"; OR-2514), then the rest.
+      { id: 'wonders', title: 'Wonders', sections: EncyclopediaLore.wonders(handbooks.items), lede: [
+        'The things of power that are found in Imbar: rings and amulets, staves and blades, and the wands and scrolls '
+        + 'that are spent in the using. What each does, worn or wielded, and what it is worth to a dealer in rare things.'] },
+      { id: 'peoples', title: 'Ancestries', sections: Encyclopedia.take(phb, ['ancestries']), lede: [
         'Who lives in Imbar, and what each people is like to be born among: what they are good at, what they are slow '
         + 'to, and which lives they most often take up.'] },
-      { id: 'lives', title: 'Callings and lives', sections: Encyclopedia.take(phb, ['callings', 'backgrounds', 'skills', 'traits', 'feats',
-        'advancement']), lede: ['What a person does with a life: the calling they are trained to, what they did before '
-          + 'they set out, what they know how to do, and what comes to them as they go on.'] },
+      { id: 'callings', title: 'Callings', sections: Encyclopedia.take(phb, ['callings']), lede: [
+        'What a person is trained to: the calling they fight and travel by. Each is set out as the reference sets it, its '
+        + 'statbox and its levels, and then as Imbar knows it, who takes it up and what folk make of them.'] },
+      { id: 'perks', title: 'Perks', sections: Encyclopedia.take(phb, ['traits-perk', 'feats']), lede: [
+        'What sets a person apart: the gift a life begins with, and the feats a calling offers as it goes on. Each says '
+        + 'what it does in play.'] },
+      { id: 'lives', title: 'Lives and skills', sections: Encyclopedia.take(phb, ['backgrounds', 'skills', 'traits-lineage',
+        'traits-character', 'traits-sign', 'traits-calling', 'advancement']), lede: ['What a person did before they set '
+          + 'out, what they know how to do, what they are born with, and what comes to them as they go on.'] },
       { id: 'magic', title: 'Magic and prayer', sections: Encyclopedia.take(phb, ['magic', 'techniques']), lede: [
         'The spells learnt by study and the prayers granted by the gods, level by level, and the techniques of those '
         + 'who fight without them. Each says what it does when it is used.'] },
@@ -121,7 +132,9 @@ export class Encyclopedia {
       ...rules.length ? { rules } : {},
       ...e.text?.length ? { text: e.text.filter(p => !this.making.test(p)) } : {}, ...e.parts ? { parts: e.parts } : {},
       ...e.refs ? { refs: e.refs } : {},
-      ...e.painting ? { painting: e.painting } : {} };
+      ...e.painting ? { painting: e.painting } : {},
+      ...e.levels ? { levels: e.levels } : {}, ...e.ways?.length ? { ways: e.ways } : {},
+      ...e.figure ? { figure: e.figure } : {} };
   }
   private static tongues(tongues: Tongue[]): Section {
     return { id: 'tongues-all', title: 'The tongues', entries: tongues.map(t => ({ id: `tongue:${t.id}`, title: t.name,

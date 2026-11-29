@@ -9,6 +9,7 @@ import { Glyphs } from './glyphs';
 import { ComposedRow } from './composed-row';
 import { TakeRow } from './take-row';
 import type { Offer } from './composed-options';
+import { Figures } from './figures';
 
 // Whether a card's page is open (reading: the page of the card considered), the card turning over to it, and the
 // gestures that open it, turn it to another and go back to the cards.
@@ -32,6 +33,12 @@ export class CreationCards {
       return <CreationCards.View cards={step.cards} lit={lit} turning={book.turning} consider={look} open={book.open}
         choose={choose} press={step.press} />;
     }
+    return <CreationCards.Opened step={step} offer={offer} lit={lit} book={book} choose={choose} />;
+  }
+  // The page of the one considered, opened: a people's from its card, a calling's from its figure (OR-2513), with the
+  // row that takes it at its foot and the pages either side.
+  static Opened({ step, offer, lit, book, choose }: { step: CreationStep; offer: Offer; lit: string; book: Book;
+    choose: (id: string) => void }) {
     const card = step.cards.find(c => c.id === lit), option = offer.options.find(o => o.id === lit);
     if (!card || !option) { return null; }
     const take = Presses.held(step.press)
@@ -39,18 +46,21 @@ export class CreationCards {
       : <ComposedRow.View option={option} chosen={step.chosen === lit} onConsider={() => undefined} onChoose={choose} />;
     const at = step.cards.indexOf(card), n = step.cards.length;
     const leaf = (by: 1 | -1) => step.cards[(at + by + n) % n]!;
-    return <CreationCards.Book card={card} section={card.entry?.book ?? step.ask} back={book.back} choose={take}
-      before={leaf(-1)} after={leaf(1)} page={book.page} />;
+    const section = card.entry?.book ?? step.ask;
+    return <CreationCards.Book card={card} section={section} back={book.back} choose={take}
+      before={leaf(-1)} after={leaf(1)} page={book.page}
+      out={step.present === 'figures' ? `All the ${section.toLowerCase()}` : 'Back to the cards'} />;
   }
   // The book as a step holds it: shut when the step changes; a card opened turns over first, then its page is up; a
   // page turned to the next (or the last) while open, as a book's is (OR-1974).
-  static useBook(at: string | undefined, consider: (id: string) => void): Book {
+  // turns: whether a card turns over before its page is up (a figure has no back to turn: its page opens at once).
+  static useBook(at: string | undefined, consider: (id: string) => void, turns = true): Book {
     const [reading, read] = useState(false), [turning, turn] = useState<string>(), timer = useRef(0);
     useEffect(() => { read(false); turn(undefined); return () => window.clearTimeout(timer.current); }, [at]);
     const open = (id: string) => {
       consider(id);
       if (reading) { return; }
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { read(true); return; }
+      if (!turns || matchMedia('(prefers-reduced-motion: reduce)').matches) { read(true); return; }
       turn(id);
       timer.current = window.setTimeout(() => { turn(undefined); read(true); }, CreationCards.turn);
     };
@@ -92,8 +102,10 @@ export class CreationCards {
   // people, their words under their heads and the reference's facts of them. At its foot the row that takes it, the
   // pages either side (turned to by them, by the arrows and Page keys, or by a finger drawn across), and the way back to
   // the cards.
-  static Book({ card, section, choose, back, before, after, page }: { card: CreationCard; section: string;
-    choose: ReactNode; back: () => void; before: CreationCard; after: CreationCard; page: (id: string) => void }) {
+  // out: the words of the way back (to the cards, or to the callings' figures).
+  static Book({ card, section, choose, back, before, after, page, out = 'Back to the cards' }: { card: CreationCard;
+    section: string; choose: ReactNode; back: () => void; before: CreationCard; after: CreationCard;
+    page: (id: string) => void; out?: string }) {
     const entry = card.entry, from = useRef<[number, number]>(undefined), [went, go] = useState<1 | -1>(1);
     const turn = (by: 1 | -1) => { go(by); page((by > 0 ? after : before).id); };
     useEffect(() => {
@@ -120,15 +132,20 @@ export class CreationCards {
           onPointerDown={e => { from.current = [e.clientX, e.clientY]; }} onPointerUp={swiped}
           onPointerCancel={() => { from.current = undefined; }}>
           <header className="book-running"><span>The Encyclopedia of Imbar</span><span>{section}</span></header>
-          <h2 className="book-title">{Typography.curl(card.name)}</h2>
-          {entry && <CreationCards.Gives entry={entry} />}
-          <section className="book-people" aria-label="The people">
+          <h2 className="book-title">{card.figure && <Figures.View figure={card.figure} size="icon"
+            className="book-figure" apart="book" />}{Typography.curl(card.name)}</h2>
+          {entry?.statbox ? <CreationCards.Statbox entry={entry} /> : entry && <CreationCards.Gives entry={entry} />}
+          <section className="book-people" aria-label={entry?.statbox ? 'The calling' : 'The people'}>
             {(entry?.text ?? (card.text ? [{ text: card.text }] : [])).map((p, i) => <p key={i}
               className={i === 0 && !p.heading ? 'book-lede' : 'book-para'}>
               {p.heading && <b className="run-in">{Typography.curl(p.heading)}. </b>}{Typography.curl(p.text)}</p>)}
-            {entry && entry.facts.length > 0 && <dl className="book-facts">{entry.facts.map(([k, v]) =>
+            {entry && !entry.statbox && entry.facts.length > 0 && <dl className="book-facts">{entry.facts.map(([k, v]) =>
               <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
           </section>
+          {(entry?.ways?.length ?? 0) > 0 && <section className="book-ways" aria-label="Its ways" data-region="ways">
+            <h3>Its ways</h3>
+            <ul>{entry!.ways!.map(w => <li key={w.id} data-way={w.id}><b>{Typography.curl(w.name)}.</b> {Typography.curl(w.line)}
+            </li>)}</ul></section>}
         </div>
         <footer className="book-foot">{choose}
           {/* The way back to the cards between the two leaves, the pages either side, by their names. */}
@@ -137,11 +154,32 @@ export class CreationCards {
               className={`book-leaf ${by > 0 ? 'after' : 'before'}`} data-control="book-page" data-leaf={leaf.id}
               aria-label={`${by > 0 ? 'Next' : 'Before'}: ${leaf.name}`} {...PressGuard.once(() => turn(by))}>
               <Glyphs.View id="back" className="leaf-glyph" /><span>{Typography.curl(leaf.name)}</span></button>)}
-            <ChoiceRow.Button className="book-out" data={{ action: 'cards' }} label="Back to the cards" glyph="back"
+            <ChoiceRow.Button className="book-out" data={{ action: 'cards' }} label={out} glyph="back"
               plain="neutral" own={{ 'data-nav': true, ...PressGuard.once(back) }} />
           </nav></footer>
       </article>
     </aside>;
+  }
+  // A calling's statbox, first on its page as the SRD sets a class's (the owner, 29 November: "it should resemble an
+  // SRD statbox and definition"; OR-2513): its six as a stat block's row, its lines (hit die, the quality it leans on,
+  // saves, armour and weapons, gear and coin, what it casts with, skills), then its levels from the first, each by its
+  // experience, what it casts with and what it brings in kind. Read from the engine's catalog (CallingPage).
+  static Statbox({ entry }: { entry: NonNullable<CreationCard['entry']> }) {
+    const levels = entry.levels ?? [], casts = levels.some(l => l.casts);
+    return <section className="book-gives book-statbox" aria-label="Statbox" data-region="statbox">
+      <h3>In play</h3>
+      {entry.scores && <table className="book-scores"><tbody>
+        <tr>{entry.scores.map(([k]) => <th key={k} scope="col">{k}</th>)}</tr>
+        <tr>{entry.scores.map(([k, v]) => <td key={k}>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '—'}</td>)}</tr>
+      </tbody></table>}
+      <dl className="book-facts book-lines">{entry.statbox!.map(([k, v]) =>
+        <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>
+      <table className="book-levels" data-region="levels"><thead><tr><th scope="col">Level</th>
+        {casts && <th scope="col">{levels.some(l => /power/.test(l.casts ?? '')) ? 'Powers' : 'Slots'}</th>}
+        <th scope="col">Brings</th></tr></thead>
+      <tbody>{levels.map(l => <tr key={l.level} data-level={l.level}><td>{l.level}</td>
+        {casts && <td>{l.casts}</td>}<td>{Typography.curl(l.gains.join('; ') || '—')}</td></tr>)}</tbody></table>
+    </section>;
   }
   // What it gives in play, first on its page (OR-1973): its six qualities as a stat block's row, what it is born with,
   // each by its rule, and the callings open to it and the ways shut, each read from the rules (CreationEntries.people).

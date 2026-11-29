@@ -110,10 +110,11 @@ export class ComposedCreation {
     const look = (id: string) => { if (ComposedRow.moved()) { consider(id); } };
     const sky = step?.hints?.instrument === 'stars';
     const [zoom, row, out, draw] = ComposedCreation.useZoom(sky && !!step?.all, consider);
-    const book = CreationCards.useBook(step?.id, consider);
+    const book = CreationCards.useBook(step?.id, consider, step?.present !== 'figures');
     // Read at a press: the people's page opened, the sign drawn up, the entry opened (under the rows, on a phone).
     const read = (id: string) => {
-      if (step?.present === 'cards') { book.open(id); return; }
+      // A people's card, or a calling's figure, opens its page in the book (OR-1801, OR-2513).
+      if (step?.present === 'cards' || step?.present === 'figures') { book.open(id); return; }
       consider(id); open(id);
       if (sky && !narrow) { draw(id); }
       if (narrow) { ComposedCreation.reveal(); }
@@ -143,7 +144,9 @@ export class ComposedCreation {
         <h1 className="ask">{Typography.curl(step.ask)}</h1>
         {sky && narrow && <div className="sky-window" data-region="sky">{instrument(true)}</div>}{step.present === 'cards'
           ? <CreationCards.Beside step={step} offer={offer} lit={lit} book={book} look={look} choose={choose} />
-          : !under && !narrow && entry}</>}
+          : step.present === 'figures' && book.reading
+            ? <CreationCards.Opened step={step} offer={offer} lit={lit} book={book} choose={choose} />
+            : !under && !narrow && entry}</>}
       narrative={<p className="consider" aria-live="polite">{Typography.curl(offer.say(lit))}</p>}
       menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit}
         {...step.many ? { picked: step.picked ?? [], learn: step.cards.at(-1)?.id } : {}}

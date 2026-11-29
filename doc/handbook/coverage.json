@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 670,
+    "kyr": 675,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -879,7 +879,7 @@
       "faithful": 16,
       "adapted": 3,
       "represented": 0,
-      "kyr": 37,
+      "kyr": 42,
       "unsupported": 4,
       "unreachable": 0,
       "data-only": 0
@@ -6391,6 +6391,41 @@
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-calling"
+  },
+  {
+   "id": "trait:far_seeing",
+   "title": "Far-seeing",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:keen_eyed",
+   "title": "Keen-eyed",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:tactician",
+   "title": "Tactician",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:haggler",
+   "title": "Haggler",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
+  },
+  {
+   "id": "trait:mathematician",
+   "title": "Mathematician",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-perk"
   },
   {
    "id": "trait:academician",
