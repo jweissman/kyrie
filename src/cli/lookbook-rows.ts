@@ -1,6 +1,6 @@
 import { SingleModule } from '../campaign/single-module';
 import { PlaySession } from '../session/play-session';
-import { Earned } from '../lang/index';
+import { Earned } from 'kyr-lang';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Creation } from '../../web/engine/creation';
 import { EngineCreation } from '../../web/engine/engine-creation';
