@@ -75,13 +75,27 @@ export class QuantityLadder {
       + this.lives(l) };
   }
   // What the fifth expedition brought home, and its share of the best one's (OR-1622: the dungeon had been spent by the
-  // fourth, and the fifth brought 24).
+  // fourth, and the fifth brought 24). Read over several lives, it is the median of what each life's own fifth brought
+  // home, never the difference of two medians, which may be two lives' purses (29 November: the median purse after the
+  // fourth and the fifth was s4's both times, so the reading was s4's take alone, -3, beside s0's 55 and s7's 57).
   static fifth(l: Ladder | undefined): Reading {
     if (!l || l.coin.length < 5) { return { value: null, note: l ? `${l.coin.length} expeditions` : 'not read' }; }
-    const purses = [l.start, ...l.coin], takes = purses.slice(1).map((c, i) => c - purses[i]!);
-    const best = Math.max(...takes), fifth = takes[4]!;
-    return { value: fifth, note: `takes ${takes.join(', ')}; the fifth ${best > 0 ? Math.round((100 * fifth) / best) : 0}% `
+    const takes = this.takes(l.start, l.coin), best = Math.max(...takes);
+    const each = Object.entries(l.each ?? {}).map(([seed, coin]) => ({ seed,
+      fifth: this.takes(l.start, this.kept(l.start, coin))[4]! }));
+    const fifth = each.length ? this.mid(each.map(e => e.fifth)) : takes[4]!;
+    return { value: fifth, note: `takes ${takes.join(', ')}${each.length ? `; each life's fifth ${each.map(e =>
+      `${e.seed} ${e.fifth}`).join(', ')}` : ''}; the fifth ${best > 0 ? Math.round((100 * fifth) / best) : 0}% `
       + `of the best${this.lives(l)}` };
+  }
+  // A life's five purses, one that fell keeping what it last came home with (as the median purse reads it).
+  private static kept(start: number, coin: number[]): number[] {
+    return Array.from({ length: 5 }, (_, i) => coin[Math.min(i, coin.length - 1)] ?? start);
+  }
+  // What each expedition brought home: the purse at its return less the one before.
+  private static takes(start: number, coin: number[]): number[] {
+    const purses = [start, ...coin];
+    return purses.slice(1).map((c, i) => c - purses[i]!);
   }
   // Each life's purses, where the ladder is read over several.
   private static lives(l: Ladder): string {
