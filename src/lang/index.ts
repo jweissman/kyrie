@@ -65,5 +65,7 @@ export { Lesson } from './lesson';
 export { DeclaredReads } from './declared-reads';
 export * from './line-reads';
 export * from './asked-entities';
+export * from './macro-uses';
 export * from './mercy-commands';
+export * from './mercy-macros';
 export * from './mercy-ontology';

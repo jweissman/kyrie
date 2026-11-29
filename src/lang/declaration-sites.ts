@@ -111,6 +111,11 @@ export class DeclarationSites {
     return lo;
   }
   // A declaration's own name, where its field says one.
+  // A declaration's own name, where its lowering makes others beside it; a macro's use has none of its own (''): every
+  // name its expansion declares is lowered from it (MacroUses), its id the rule's it names included.
+  static primary(field: { field: string; value: unknown }): string | undefined {
+    return field.field === 'use' ? '' : this.named(field.value);
+  }
   static named(value: unknown): string | undefined {
     if (typeof value === 'string') { return value; }
     const v = value as { id?: unknown; name?: unknown } | undefined;

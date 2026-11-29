@@ -8,6 +8,7 @@ import { Occasions } from './occasions';
 import { Situations } from './situations';
 import { Stagings } from './stagings';
 import { Durings } from './during';
+import { MacroUses } from './macro-uses';
 import { EndingOrder } from './ending-order';
 
 type Node = ohm.Node;
@@ -27,7 +28,7 @@ export class Endings {
   // one does (see Promises).
   static readonly actions = { Ending: Endings.parse, EndingTail: Endings.tail, EndingOver: Endings.over,
     EndingWhen: Endings.when, ...Chapters.actions, ...Promises.actions, ...Occasions.actions,
-    ...Situations.actions, ...Stagings.actions, ...Durings.actions };
+    ...Situations.actions, ...Stagings.actions, ...Durings.actions, ...MacroUses.actions };
   static parse(_ending: Node, id: Node, title: Node, tail: Node) {
     return { field: 'ending', value: { id: id.sourceString, title: Endings.ast(title) as string,
       ...Endings.ast(tail) as { over?: string[]; when: Predicate; text: string } } };

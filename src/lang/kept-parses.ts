@@ -10,14 +10,15 @@ import { VocabularyContext } from './vocabulary';
 // gives, for callers that change it). Proved unwritten frozen (test/small/frozen-modules).
 export class KeptParses {
   // What a text's parses are kept by: the vocabulary, the text, and what was declared for it as values
-  // (ModuleSource), as ModuleParser.parse keeps them; each parse by what it read of the kinds (see ParseCache), its
-  // format the version's (6: a kept module has passed its verb vocabulary's validation).
+  // (ModuleSource), as ModuleParser.parse keeps them, and the macros it may expand (their library's key); each parse
+  // by what it read of the kinds (see ParseCache), its format the version's (6: a kept module has passed its verb
+  // vocabulary's validation).
   // The text and what was declared for it by their hashes (TextHash), not themselves: kept by its text, every parse
   // kept held its source again as its key, 3.7 million characters at an s0 start, most of them two bytes wide
   // (OR-1742), and the disk's store hashed the whole key again for its path.
   static readonly version = 6;
   static key(context: VocabularyContext, text: string, declared: readonly Declared[] = []): string {
-    return `\u0002${this.version}:${context.id}:${context.verbKey}\u0000${TextHash.of(text)}${declared.length
+    return `\u0002${this.version}:${context.id}:${context.verbKey}${context.macroKey ? `:${context.macroKey}` : ''}\u0000${TextHash.of(text)}${declared.length
       ? `\u0000${TextHash.of(JSON.stringify(declared))}` : ''}`;
   }
   // The kept parse, or the text parsed (ModuleParser.parse keeps a copy of its own).
