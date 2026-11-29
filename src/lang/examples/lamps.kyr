@@ -1,0 +1,27 @@
+// Two lamps in a hall: the reference interpreter's semantics in one small module (doc/authoring/semantics.md). An act's
+// If is read as the act begins, before any of its changes (the tin lamp is not yet lit, so no five); a rule fires once
+// for each binding of its ?variables (each lamp glows); a query is a condition named; the goal is a condition.
+Module lamps "Two lamps" {
+  Place hall "the hall" is room at 0, 0 indoors.
+  Company party "You" of 1 at hall.
+  Kind thing.
+  Entity brass: thing "the brass lamp".
+  Entity tin: thing "the tin lamp".
+  Relation lamp(thing). Relation lit(thing). Relation glowing(thing). Measure light(place).
+  Initially Assert lamp(brass). Initially Assert lamp(tin).
+  Query bright(p: place) means light(p) >= 2.
+  Action light(actor: group) "Light the lamps" {
+    Requires at(actor, hall) and not lit(brass).
+    On success {
+      If lit(tin), Increase light(hall) by 5.
+      Assert lit(brass). Assert lit(tin).
+    }
+    Result "The wicks take, one and then the other.".
+  }
+  Action snuff(actor: group) "Snuff the brass lamp" {
+    Requires at(actor, hall) and lit(brass) and not bright(hall).
+    On success { Retract lit(brass). }
+  }
+  Rule glow when lit(?l) and lamp(?l) and not glowing(?l) says "{?l} glows." { Assert glowing(?l). Increase light(hall) by 1. }
+  Goal bright(hall).
+}
