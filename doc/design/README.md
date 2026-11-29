@@ -67,6 +67,8 @@ in doc/architecture/bugs.md. A direction with no row is a direction not yet hear
   [spectrum-colour-2026-11-29.md](spectrum-colour-2026-11-29.md),
   [spectrum-atmosphere-2026-11-29.md](spectrum-atmosphere-2026-11-29.md): the Spectrum's calls.
 - [arcana-2026-11-29.md](arcana-2026-11-29.md): the arcana's first proof.
+- [institutions-careers-and-war-2026-11-29.md](institutions-careers-and-war-2026-11-29.md): institutions,
+  careers, arcana, signs and a strategic war, with the first Kyr/Deem proof slices.
 - [note-2026-11-29-world-names.md](note-2026-11-29-world-names.md): what a world's names come out as.
 - [study-2026-11-29-procgen-lineage.md](study-2026-11-29-procgen-lineage.md): procgen's lineage (Verdigris, Orsino).
 - [study-2026-11-28-situations.md](study-2026-11-28-situations.md): the compact start as situations.
