@@ -27,6 +27,8 @@
    "character/the-core": "creation", "character/first-hour": "creation", "character/the-thief-first-hour": "creation",
    "character/the-monk-first-hour": "creation", "character/the-mage-first-hour": "creation",
    "character/the-warrior-first-hour": "creation",
+   "character/standing-chosen": "creation", "character/standing-starts": "creation",
+   "character/standing-commoner": "creation", "character/standing-aristocrat": "creation",
    "world/silent-bell-staged": "adventures",
    "world/short-handed-staged": "adventures",
    "world/ash-count-staged": "adventures",

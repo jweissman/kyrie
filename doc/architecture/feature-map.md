@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 514 pins (483 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 805 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 522 pins (491 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 810 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -985,6 +985,20 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2841 P3: The terminal shows a step's cards four at a time with the rest under more…
   - requirement OR-2900 P3: The Spectrum's making reads a calling's page as the painted page's book does: on mono a calling…
   - requirement OR-3193 P2: The sky's drift between constellations measured in a browser for its frames (dropped frames, the…
+- **A standing chosen at the start: commoner, hero, aristocrat, prince** · represented · 8 met · 5 wanted · 0 defects
+  - ✓ buys plate and wears it into the fights, is above hiring on, and meets the house's debt
+  - ✓ loses the house's name when the purse is spent past the debt, and can be taken on after
+  - ✓ asks the standing in a phase of its own, its four by what each holds and owes, taken by a hold
+  - ✓ sets out with the standing chosen, the commoner with a knife and the life made saying so
+  - ✓ is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out
+  - ✓ earns a living by the day in the first town, spent and slept, until someone vouches for them
+  - ✓ does not offer the First Aims to a commoner who has done two of its parts
+  - ✓ sets out each of the four with its own purse, kit, name and clock
+  - requirement OR-3946 P1: The prince's clock proven in play: the claimant's letter on the first evening, and on the tenth…
+  - direction OR-3947 P2: The rest of 19 November's six (directions-2026-11-19.md §3, §5; OR-3989, OR-3991): a vizier…
+  - requirement OR-3948 P2: An aristocrat's steward and a prince's sworn man-at-arms set out with them (travelsWith from the…
+  - requirement OR-3949 P1: The town's reliable quest-giver and its institutions (anchors-1129) each ask `not lowly(party)` of…
+  - direction OR-3950 P2: The creation brief's rare draws (catfolk's, Omniscience, the Knight of faith) placed by the…
 - **Openings** · represented · 18 met · 2 wanted · 2 defects
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
   - ✓ holds its beats, by act, in the strict grounds

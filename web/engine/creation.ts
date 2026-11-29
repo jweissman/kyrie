@@ -16,6 +16,7 @@ import { Scenarios } from '../scenarios';
 import { Origins } from '../../src/world/origins';
 import type { Catalog, CompanyView, Member, Setting } from '../../src/creation/protocol';
 import { CreationPerks } from '../../src/creation/creation-perks';
+import { Standings } from '../../src/world/standings';
 import { Traits } from '../../src/ports/traits';
 import { CreatureSchema } from '../../src/creature';
 import { CharacterSheets } from '../../src/presentation/character-sheet';
@@ -71,6 +72,9 @@ export class Creation {
       perks: CreationPerks.offered.map(([id, family]) => ({ id, name: Traits.of(id)?.name ?? id,
         line: Traits.of(id)?.description ?? '', family, buys: Creation.buys(Traits.of(id)) })),
       cards: this.cards(),
+      // The standings a life may begin in (Standings), as the setting offers them.
+      standings: Standings.all.map(x => ({ id: x.id, name: x.name, line: x.line, say: x.say,
+        facts: x.facts.map(([h, v]) => [h, v] as [string, string]), ...x.carries ? { carries: x.carries } : {} })),
       campaigns: [...Scenarios.list.map(s => ({ id: s.manifest, title: s.title, note: s.note, detail: s.detail,
         seed: s.seed, ...s.recommended ? { recommended: true } : {} })),
       { id: this.generated, title: 'A generated region', seed: 'thorn',

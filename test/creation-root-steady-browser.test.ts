@@ -84,7 +84,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation keeps its page from step t
       passed.push(was);
       if (seen.lost || seen.least < 1) { faults.push(`${was}: root replaced in ${seen.lost} of ${seen.frames} frames, least opacity ${seen.least}`); }
     }
-    expect(passed.slice(0, 3)).toEqual(['presenting', 'sign', 'calling']);
+    // How one presents, the stars, then the standing, a phase of its own (doc/design/direction-2026-11-29-standing.md).
+    expect(passed.slice(0, 3)).toEqual(['presenting', 'sign', 'standing']);
     console.log(`  ${by}: ${passed.join(' → ')} → ${await Root.at(page)}`);
     expect(faults).toEqual([]);
     expect(errors).toEqual([]);

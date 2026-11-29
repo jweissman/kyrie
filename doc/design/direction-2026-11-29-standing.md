@@ -72,8 +72,8 @@ commoner's from that evening (its station, the town's regard, its reach). It may
 beneath it. Its purchases are used in play: armour worn changes a fight, a light carried changes the dark.
 
 **The prince starts richest, most watched.** Six hundred coin, a name the town already speaks warmly, and a succession:
-a claimant's letter on the first evening, and by the tenth day a deed must be done below ground (the workings under the
-town gone into as far as their second level) or the claim passes. A claim lost leaves an aristocrat: not ruin, a
+a claimant disputes the seat, and by the tenth day a deed must be done below ground (the deep under the town gone down
+into; its second level, once a deeper level can be bound) or the claim passes. A claim lost leaves an aristocrat: not ruin, a
 diminished reach.
 
 **Designed, not built.** The **vizier**: delegated authority, intelligence and intrigue, a principal whose orders come on
@@ -113,7 +113,7 @@ Each standing is a cheap, very different start: the testing value the owner name
   dearer shelf, wears what it bought, and the purchase changes a fight's numbers (armour class); and the debt's clock
   called on the fifth day, met by the purse or ending the house's name.
 - **The prince tests clocks and factions.** Test (wanted): the claimant's letter told on the first evening and the
-  succession decided on the tenth day by the world's facts (been two levels down), with a rival who acts on the clock.
+  succession decided on the tenth day by the world's facts (been down into the deep), with a rival who acts on the clock.
 - **The hero tests the heroic loop as it is today.** Test: the reference loop's existing walks, which set out as a hero.
 
 ## Adventure flows sculpted per standing
@@ -127,7 +127,7 @@ Small situation maps, each reusing the kits and situations the world has, never 
   day → paid from the deep's treasure, or the name lost. Situations reused: the dearer shelf and the house's chest, the
   undertown's levels and caches, the deep's treasure tables. A flow of falls: the aristocrat who loses the house plays on
   as a commoner, which is the commoner's flow.
-- **The prince: "the claim."** The claimant's letter → the workings' second level as the deed → the town told of it, or
+- **The prince: "the claim."** The claimant's letter → the deep under the town as the deed → the town told of it, or
   the claim gone to the claimant. Situations reused: First Aims' explored milestone rooms, the town's three as witnesses
   (bonds), the arcana's table for a wager of influence (designed).
 - **The hero: "the reference loop"** as it is (the fifth expedition).
@@ -143,7 +143,8 @@ start. Nothing of it lives in the page: the mono and the Spectrum clients draw t
 
 ## Proof, and what is built in this slice
 
-- the rule package (data/rules/station.kyr) and the standings' data and Kyr (data/generation/standing/);
+- the rule package (data/rules/station.kyr), and the standings' data and their Kyr, a module each bound to the
+  first town (data/standing/);
 - the creation step and phase, with each standing's start (purse, kit, name known, clocks) installed at setting out;
 - the commoner's earning loop in the first town, and the heroic aims shut while lowly;
 - the aristocrat's purchases used in play, and the house's debt.

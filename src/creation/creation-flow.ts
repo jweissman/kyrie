@@ -50,8 +50,8 @@ export interface CreationEntry {
 // rows over the sky they are signs of (the observatory), or as figures: borderless cards, each its small figure beside
 // its name, lit when considered and grey otherwise (the callings, where each has one: the owner, 28 November, evening).
 export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky' | 'figures';
-export type CreationStepId = 'you' | 'sign' | 'calling' | 'specialty' | 'before' | 'trade' | 'perk' | 'card'
-  | 'presenting' | 'name' | SpellStepId;
+export type CreationStepId = 'you' | 'sign' | 'standing' | 'calling' | 'specialty' | 'before' | 'trade' | 'perk'
+  | 'card' | 'presenting' | 'name' | SpellStepId;
 // What may be chosen besides a step's card, behind Details (the page's own rules once: workflow-parity's first rows):
 // a trade by name within the kind of life; the weapon in hand; two qualities' rolls changed over ("a:b"); the rolls
 // thrown again; and the first spells known ("a,b,c").
@@ -277,6 +277,7 @@ export class CreationFlow {
       { id: 'sign', ask: 'Under which stars were you born?', present: 'sky', all: true, ...this.mine('sign', m.sign), cards: c.signs.map(x => ({
         id: x.id, name: x.name.replace(/^the /, 'The '), line: `${x.month}: ${x.line}`, emblem: x.id, aside: x.month,
         say: x.line, ...CreationFlow.has(x.entry) })) },
+      ...this.standing(),
       // The calling as rows, each by its emblem: the cards are the ancestry's alone (the owner, 27 November: "use the
       // card very sparingly"; OR-1801). Where every calling offered has its small figure, as figures (the owner, 28
       // November, evening: "little icons in the game for selecting the class … simple cards (no borders, just a
@@ -312,6 +313,18 @@ export class CreationFlow {
           .map(name => ({ id: name, name, say: '' })), names: CreationDefaults.names(m, this.setting) },
     ];
   }
+  // The lot the life begins in, where the setting offers standings (the owner, 29 November, evening: "a phase of
+  // creation dedicated to picking this"; doc/design/direction-2026-11-29-standing.md): each by what it holds and owes
+  // in a line, and the reference's facts of it (its purse, its kit, who knows the name, what it owes and reaches),
+  // from the easiest; taken by a hold. Unchosen, a hero's: today's start, what a life set out at once is.
+  private standing(): CreationStep[] {
+    const all = this.catalog.standings ?? [];
+    if (!all.length) { return []; }
+    return [{ id: 'standing', ask: 'Choose your standing', present: 'rows', all: true,
+      ...this.mine('standing', this.member.standing ?? CreationFlow.unborn), cards: all.map(x => ({ id: x.id,
+        name: x.name, line: x.line, say: x.say, entry: { facts: x.facts, rules: [] } })) }];
+  }
+  static readonly unborn = 'hero';
   // A black card the life begins with, or none (the arcana: doc/design/arcana-2026-11-29.md; the owner, 29 November:
   // "Maybe you have to choose one to start and they offer two negatives along with an unusual perk"), where the
   // setting offers them: each drawn as its face, its gift, its price and its perk said plainly beside it, taken by a
@@ -396,8 +409,10 @@ export class CreationFlow {
       ...origin ? [`${Words.upper(origin.title.replace(/\.$/, ''))}.`] : [],
       ...life && !this.traded ? [`Before this, ${life.name.toLowerCase()}.`] : was
         ? [`Once ${Words.article(BackgroundCatalog.called(was, m.pronouns).toLowerCase())}.`] : [],
-      weapon ? `${Words.upper(Words.article(weapon.name.toLowerCase()))} in hand.` : 'Bare hands.'];
+      CreationFlow.hand(catalog.standings?.find(x => x.id === m.standing)?.carries ?? weapon?.name.toLowerCase())];
   }
+  // What is in hand as setting out tells it: the standing's own (a commoner's knife), else the calling's weapon.
+  private static hand(held?: string): string { return held ? `${Words.upper(Words.article(held))} in hand.` : 'Bare hands.'; }
   private kindOf(background?: string): string | undefined {
     return this.catalog.backgrounds.find(b => b.id === background)?.kind;
   }
@@ -444,6 +459,7 @@ export class CreationFlow {
     }
     if (step === 'sign') { m.sign = value; return; }
     if (step === 'perk') { m.perk = value; return; }
+    if (step === 'standing') { m.standing = value; return; }
     if (step === 'card') { if (value === CreationFlow.without) { delete m.charm; } else { m.charm = value; } return; }
     if (step === 'specialty') { m.traits = value ? [value] : []; delete m.spells; }
     else if (step === 'before') { m.backgroundId = this.trade(value) ?? m.backgroundId; this.past = true; this.dealt = 0; }
