@@ -5,10 +5,12 @@ import { MercyOntologies, type MercyOntology } from 'kyr-lang';
 import { Emphasis } from '../../src/presentation/emphasis';
 
 // Mercy as an ontology (OR-2461; doc/design/direction-2026-11-29-mercy.md), its first proving case: a setting's words
-// declared as forms and their instances, not as TypeScript. The Atlas's aspects (test/fixtures/mercy/atlas.mercy) make
-// exactly the tables Emphasis keeps (its tones, words, precedence and colours), so moving Emphasis onto them changes
-// nothing; and a form's instances are checked against it at their lines. A prototype: nothing in play reads it.
-const atlas = MercyOntologies.read(readFileSync(join(import.meta.dir, '../fixtures/mercy/atlas.mercy'), 'utf8'));
+// declared as forms and their instances, not as TypeScript. The Atlas's aspects (data/rules/atlas.mercy, given by the
+// setting: src/canon/setting-install.ts) are what Emphasis draws by: the tones, words, precedence and colours it had
+// kept as TypeScript tables until 29 November, held here as they were, so that the move changed nothing (and every
+// reading of them the same: the lane's probe over every set of aspects, and the frames of the golden walk); and a
+// form's instances are checked against it at their lines.
+const atlas = MercyOntologies.read(readFileSync(join(import.meta.dir, '../../data/rules/atlas.mercy'), 'utf8'));
 class Tables {
   static of(o: MercyOntology) {
     const aspects = o.instances.Aspect!, tones = o.instances.Tone!;
@@ -19,17 +21,41 @@ class Tables {
       rgb: Object.fromEntries(tones.map(t => [t.id, [t.fields.red, t.fields.green, t.fields.blue]])),
     };
   }
+  // Emphasis's tables as TypeScript had them (src/presentation/emphasis.ts, before OR-2461's first case was wired).
+  static readonly kept = {
+    tones: { undertaking: 'gold', payoff: 'green', knowledge: 'blue', danger: 'red', wonder: 'violet' },
+    words: { undertaking: 'your aim', exploration: 'worth a look', payoff: 'to gain', knowledge: 'to learn',
+      danger: 'danger', wonder: 'uncanny', companionship: 'a companion' },
+    precedence: ['undertaking', 'danger', 'payoff', 'knowledge', 'wonder'],
+    rgb: { gold: [242, 189, 76], green: [95, 211, 182], blue: [121, 174, 247], red: [255, 107, 69],
+      violet: [180, 156, 255] },
+  };
 }
 const form = `Ontology o "O" { Form Tone(red: integer). Form Aspect(tone: Tone?) named ordered. }\n`;
 const refused = (text: string) => {
   try { MercyOntologies.read(form + text); return ''; } catch (e) { return (e as Error).message; }
 };
 describe('an ontology in Mercy', () => {
-  it('declares the Atlas as Emphasis has it', () => {
+  it('declares the Atlas Emphasis draws by, as its tables had been', () => {
     const rgb = Object.fromEntries(Object.entries(Emphasis.rgb).map(([k, v]) => [k, [...v]]));
-    expect(Tables.of(atlas)).toEqual({ tones: Emphasis.tones, words: Emphasis.words,
-      precedence: [...Emphasis.precedence], rgb });
+    expect(Tables.of(atlas)).toEqual(Tables.kept);
+    expect({ tones: Emphasis.tones, words: Emphasis.words, precedence: [...Emphasis.precedence], rgb })
+      .toEqual(Tables.kept);
+    // The aspects with no tone are drawn as icons, a companion first (TP-03); every aspect in one order.
+    expect([[...Emphasis.iconed], [...Emphasis.order]]).toEqual([['companionship', 'exploration'],
+      ['undertaking', 'danger', 'payoff', 'knowledge', 'wonder', 'companionship', 'exploration']]);
     expect([atlas.id, atlas.name, Object.keys(atlas.forms)]).toEqual(['atlas', 'the Atlas', ['Tone', 'Aspect']]);
+  });
+  // An aspect's id is the engine's name for a meaning (Aspects: the aim it gilds is its undertaking); its words, its
+  // tone and the tone's colour are the Atlas's alone.
+  it('is the only place the Atlas is said: Emphasis keeps no word, tone or colour of its own', () => {
+    const code = readFileSync(join(import.meta.dir, '../../src/presentation/emphasis.ts'), 'utf8').split('\n')
+      .filter(l => !l.trim().startsWith('//')).join('\n');
+    const named = [...Object.values(Tables.kept.words), ...Object.keys(Tables.kept.rgb)]
+      .filter(w => new RegExp(`'${w}'|\\b${w}:`).test(code));
+    expect([named, /\btype (Aspect|Tone)\b/.test(code), /\b\d{2,3}, \d{2,3}, \d{2,3}\b/.test(code)])
+      .toEqual([[], false, false]);
+    expect(() => Emphasis.word('wanderlust')).toThrow("No aspect wanderlust in the setting's Atlas");
   });
   it('checks each instance against its form, at its line', () => {
     expect([

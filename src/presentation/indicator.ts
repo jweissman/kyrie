@@ -1,4 +1,4 @@
-import { Emphasis, type Tone } from './emphasis';
+import { Emphasis } from './emphasis';
 import { Signs } from './signs';
 import type { Aspect } from './glance-types';
 
@@ -6,7 +6,7 @@ import type { Aspect } from './glance-types';
 export interface Icon { sign: string; plain: string; said: string }
 // An act's one indicator: its colour (the aspect it is chiefly, by Emphasis.precedence), at most two icons for what it
 // is besides, and whatever else in its detail, in words.
-export interface Indicated { aspect?: Aspect; tone?: Tone; icons: Icon[]; detail: string[] }
+export interface Indicated { aspect?: Aspect; tone?: string; icons: Icon[]; detail: string[] }
 // How an opportunity stands, beside what kind it is (M22, doc/architecture/mission-22/indicator-appendix.md): the hue
 // says the kind; the condition is said by value and shape, never by another hue. From what the engine knows and the
 // company perceives, each a field it already gives: here and seen (present); perceived off along a way and not here
@@ -26,8 +26,8 @@ export interface Carrying { aspects?: readonly Aspect[]; gilded?: boolean;
 // alone: a client with none draws the colour's own sign in its place.
 export class Indicator {
   static readonly icons = 2;
-  // The aspects drawn as icons, never a colour.
-  static readonly iconed: readonly Aspect[] = ['companionship', 'exploration'];
+  // The aspects drawn as icons, never a colour: those the Atlas gives no tone (Emphasis.iconed).
+  static get iconed(): readonly Aspect[] { return Emphasis.iconed; }
   // A companion is always its icon, the first of them, and never the colour (TP-03). What is perceived off along a way
   // is its faint pip where the way has no colour of its own and it is no companion (see faint); else its icon, said by
   // how far off it is: a way drawn silver had lost the companion perceived along it (the atlas characterized).
@@ -47,7 +47,7 @@ export class Indicator {
   static words(aspects: readonly Aspect[] | undefined, gilded = true): string[] {
     const drawn = Emphasis.drawn(aspects, gilded);
     return [...Emphasis.ranked(drawn), ...drawn.includes('companionship') ? ['companionship' as const] : []]
-      .map(a => Emphasis.words[a]);
+      .map(a => Emphasis.word(a));
   }
   // The words said unasked where there is no colour: what the player chose (the aim) and what is so of the act (a
   // danger seen, someone who could join); never the editorial ones (worth a look, to learn, to gain, uncanny), which
@@ -71,5 +71,5 @@ export class Indicator {
     const condition: Condition = s.spent ? 'spent' : s.idle ? 'idle' : s.heard ? 'heard' : s.afar ? 'afar' : 'present';
     return { condition, fresh: !!s.fresh && condition === 'present' };
   }
-  static icon(a: Aspect): Icon { return { ...Signs.aspects[a], said: Emphasis.words[a] }; }
+  static icon(a: Aspect): Icon { return { ...Signs.aspect(a), said: Emphasis.word(a) }; }
 }

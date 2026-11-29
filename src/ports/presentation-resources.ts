@@ -32,6 +32,9 @@ export interface ItemPlateResources {
   kind(kind: string, catalog: ItemCatalog): Portrait | undefined;
 }
 export interface PresentationDomain {
+  // The setting's Atlas, as the Mercy text of its ontology (Emphasis reads it: data/rules/atlas.mercy); none, every
+  // act neutral and said by nothing.
+  atlas: string;
   voiceIds: readonly string[];
   voice<T>(id: string): T | undefined;
   emblems: EmblemTable;
@@ -64,6 +67,7 @@ export class PresentationResources {
   }
   static domain(): PresentationDomain { return this.current(); }
   static voice<T>(id: string): T | undefined { return this.current().voice(id); }
+  static readonly atlas = (): string => this.current().atlas;
   static readonly emblems = (): EmblemTable => this.current().emblems;
   static readonly paintingFit = (): PaintingFitTable => this.current().paintingFit;
   static readonly likeness = (): LikenessResources => this.current().likeness;
@@ -73,6 +77,7 @@ export class PresentationResources {
   static readonly itemPlates = (): ItemPlateResources => this.current().itemPlates;
   static defaults(): PresentationDomain {
     return {
+      atlas: '',
       voiceIds: [],
       voice: this.noVoice,
       emblems: { sets: {} },

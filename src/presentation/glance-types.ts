@@ -15,8 +15,9 @@ export type Arrival = 'opening' | 'first' | 'return' | 'stay' | 'resume';
 // before, nothing new about it) is never led with.
 export type Facet = 'here' | 'aimed' | 'urgent' | 'new' | 'known';
 // What an opportunity is to the company that sees it (see Aspects): the aim it follows, somewhere worth exploring,
-// something to gain, something to learn, a danger, a wonder. Meaning, not colour.
-export type Aspect = 'undertaking' | 'exploration' | 'payoff' | 'knowledge' | 'danger' | 'wonder' | 'companionship';
+// something to gain, something to learn, a danger, a wonder. Meaning, not colour. The id of an Aspect the setting's
+// Atlas declares (data/rules/atlas.mercy, read by Emphasis), not a type of its own here (OR-2461).
+export type Aspect = string;
 // Why a choice was led with, best first by tier (Promotion.tiers).
 export type Why =
   // Must: the company held where it is (asleep, stunned) with nothing to do but lie as it is, an answer to a question

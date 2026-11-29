@@ -101,7 +101,7 @@ export class TerminalMenus {
   }
   // The aims held, as the Notes list them: one followed by choosing it, the one followed let go by choosing it again.
   static aims(aims: { text: string; followed?: boolean }[]): Menu {
-    return { title: 'Aims', back: 'here', quiet: true, rows: aims.map((a, i) => ({ icon: Signs.aspects.undertaking.sign,
+    return { title: 'Aims', back: 'here', quiet: true, rows: aims.map((a, i) => ({ icon: Signs.aspect('undertaking').sign,
       id: a.followed ? 'unfollow' : `follow ${i + 1}`,
       label: Typography.plain(a.text), ...a.followed ? { aspects: ['undertaking' as const],
         note: 'Followed. Choose it to let it go.' } : { note: 'Choose it to follow it.' } })) };

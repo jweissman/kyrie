@@ -23,7 +23,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 // never draw one act two ways.
 // The terminal's own reading: its colour, and whether a companion's icon stands among its icons (TP-03).
 const terminal = (c: Carrying) => Indicator.of(c);
-const kin = (c: Carrying) => terminal(c).icons.some(i => i.sign === Signs.aspects.companionship.sign);
+const kin = (c: Carrying) => terminal(c).icons.some(i => i.sign === Signs.aspect('companionship').sign);
 const cases: { aspects: Aspect[]; gilded: boolean }[] = [
   { aspects: ['exploration', 'payoff'], gilded: false }, { aspects: ['wonder', 'knowledge'], gilded: false },
   { aspects: ['companionship', 'knowledge'], gilded: false }, { aspects: ['companionship'], gilded: false },

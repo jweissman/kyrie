@@ -4,7 +4,6 @@ import type { Choice } from './choice-list';
 import { Attending } from './attention';
 import { Aspects } from '../presentation/aspects';
 import { Emphasis } from '../presentation/emphasis';
-import { Indicator } from '../presentation/indicator';
 
 // What a choice is, as far as leading with it goes: talking to someone, an act on someone or something, an attack, a
 // way (a step across the open country apart), a journey about the town, lighting a light, waiting, studying (preparing
@@ -226,7 +225,7 @@ export class Promotion {
     // are the four's, and what of the lens's own it puts out of them goes first among the rest, drawn still.
     const kept = this.kept(at.led, [...four, ...others, ...Object.values(opened.leaves ?? {}).flat()]);
     const out = four.slice(0, this.all - kept.length), rest = [...four.slice(out.length), ...others];
-    const aspects = [...Emphasis.precedence, ...Indicator.iconed].filter(a => out.some(p => p.aspects.includes(a)));
+    const aspects = Emphasis.order.filter(a => out.some(p => p.aspects.includes(a)));
     return { promoted: out, rest, ...opened, aspects, ...kept.length ? { kept } : {} };
   }
   // Of the acts the resting scene led with, those a lens keeps in sight where it draws them nowhere: what will not wait

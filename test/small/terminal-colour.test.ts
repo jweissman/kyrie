@@ -32,8 +32,10 @@ describe('the terminal\'s colour', () => {
     const tokens = { gold: 'gold', green: 'verdigris', blue: 'azure', red: 'ember',
       violet: 'violet' } as const;
     for (const [tone, token] of Object.entries(tokens)) {
-      expect([tone, ...Emphasis.rgb[tone as keyof typeof tokens]]).toEqual([tone, ...rgb(hex(token)!)]);
+      expect([tone, ...Emphasis.rgb[tone] ?? []]).toEqual([tone, ...rgb(hex(token)!)]);
     }
+    // And the setting's Atlas declares those five (data/rules/atlas.mercy), and no other.
+    expect(Object.keys(Emphasis.rgb).sort()).toEqual(Object.keys(tokens).sort());
     // Exactly five semantic tones, in the tokens and in the classes: gold, green, blue, red, violet.
     const tones = new Set([...css.matchAll(/--tone-([a-z]+):/g)].map(m => m[1]).filter(t => t !== 'glow'));
     expect([...tones].sort()).toEqual(['blue', 'gold', 'green', 'red', 'violet']);

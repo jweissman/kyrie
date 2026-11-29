@@ -348,13 +348,19 @@ Feature: Authoring forms and their lint
       (the census chose the calling voices over Gosse's scene ladder: 155 uses against 5) | the owner, 29 November
       ("an ontology language (define new measures and kinds) but also macros"), lang-8-1129
     Status: open (29 Nov, lang-8-1129)
-    How: a direction; the first proving case prototyped, wired into nothing: the Atlas's tones, words and precedence
-      declared in test/fixtures/mercy/atlas.mercy (Mercy.ohm's OntologyText, MercyOntologies) make exactly Emphasis's
-      tables, each instance checked against its form at its line (test/small/mercy-ontology). The second built
+    How: a direction; the first proving case wired (lang-30-1129): the Atlas's tones, words and precedence declared
+      in data/rules/atlas.mercy (Mercy.ohm's OntologyText, MercyOntologies), given by the setting
+      (PresentationResources.atlas) and read by Emphasis, which keeps no table of them and TypeScript no type of an
+      aspect or a tone; every reading the same (test/small/mercy-ontology). The second built
       (lang-14-1129, OR-2600): the calling voices written once as Mercy macros (data/rules/voices.mercy) and used from
       World (`Use … as <id>.`), 134 of the corpus's 155, every module the same. Next: World's generic instance
       production and the first setting word moved out of the grammar
     When: M22-beta, Instruments
+
+  Scenario: The Atlas is the setting's, declared in Mercy, and every client draws by it
+    Spec: test/small/mercy-ontology.test.ts
+    In: an ontology in Mercy
+    Test: declares the Atlas Emphasis draws by, as its tables had been
 
   @OR-2629 @P2 @requirement
   Scenario: The ability language cannot say a blow

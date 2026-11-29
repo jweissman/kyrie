@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { Attested } from '../../../src/presentation/attest';
 import { Surfaces } from '../../../src/presentation/surfaces';
-import type { Tone } from '../../../src/presentation/emphasis';
 import { Glyphs } from '../creation/glyphs';
 import { Guidance } from '../guidance';
 import { SecondLook } from './second-look';
@@ -47,7 +46,7 @@ export class Folded {
   // What the diamond holds, as the engine says it (Surfaces.diamond), the aim's gold only where the way is shown.
   static held(app: ReaderApp) { return Surfaces.diamond(app.state.frame?.leaf.glance?.rail, Guidance.shown(app)); }
   // Its fill: none (dim), one tone, or a restrained OKLab gradient across several, in the precedence they come in.
-  static fill(tones: readonly Tone[]): string | undefined { return Folded.gradient([...tones]); }
+  static fill(tones: readonly string[]): string | undefined { return Folded.gradient([...tones]); }
   // A place-mark's fill, by the same rule, from its own leaves' marks (see PlaceMark).
   static glint(held: Attested[]): string | undefined {
     return Folded.gradient(held.flatMap(m => m.tone ?? []));

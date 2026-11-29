@@ -1,5 +1,4 @@
 import { Indicator, type Icon } from './indicator';
-import type { Tone } from './emphasis';
 import type { Aspect, Glance, Ground } from './glance-types';
 import type { Choice } from '../ui/choice-list';
 import { Emphasis } from './emphasis';
@@ -24,7 +23,7 @@ export interface Witness {
   readonly [issued]: true;
 }
 export interface Attested {
-  readonly tone?: Tone; readonly icons: readonly Icon[]; readonly words: string; readonly companion: boolean;
+  readonly tone?: string; readonly icons: readonly Icon[]; readonly words: string; readonly companion: boolean;
   // Perceived only, off along a way: drawn faint.
   readonly faint: boolean;
   readonly witnesses: readonly Witness[];

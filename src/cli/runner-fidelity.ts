@@ -36,7 +36,7 @@ export class RunnerFidelity {
     as: Partial<Record<Aspect, string[]>> = {}): Promise<Fidelity> {
     const broken: string[] = [], drawn = new Set<Aspect>(), traces: string[] = [], chance: string[] = [];
     for (const act of glance.acts.filter(a => a.command)) {
-      const aspects = [...act.aspects, ...Object.entries(as).filter(([, c]) => c.includes(act.command!))
+      const aspects = [...act.aspects, ...Object.entries(as).filter(([, c]) => c?.includes(act.command!))
         .map(([a]) => a as Aspect)];
       for (const aspect of aspects.filter(a => this.brings[a])) {
         drawn.add(aspect);

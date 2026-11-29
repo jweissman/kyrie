@@ -1,5 +1,4 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { Tone } from '../../../src/presentation/emphasis';
 import { PageFrame } from '../page-frame';
 import { ZxPainting } from './zx-painting';
 import { ZxRows, type ZxRow } from './zx-rows';
@@ -30,7 +29,7 @@ export interface ZxParts {
   // What the screen is: its light, its armed row and its page are let go when this changes.
   id: string;
   picture?: { src: string; focus?: number };
-  head?: string[]; status?: string; diamond?: { tone?: Tone; words: string[] };
+  head?: string[]; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
   // What a template lays out under the words (a spread of cards, a table): its own, drawn in the box.
   body?: ReactNode;
