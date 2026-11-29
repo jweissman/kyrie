@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 309 pins (278 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 863 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 312 pins (281 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 863 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -121,7 +121,7 @@ page's colours and opportunities.)
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
-- **Fights that cost** · 16 pins · 20 defects · 20 asks
+- **Fights that cost** · 19 pins · 20 defects · 20 asks
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
   - ✓ costs the company something in most fights that stand: hit in most trials, in nearly every band
@@ -131,6 +131,9 @@ page's colours and opportunities.)
   - ✓ says after three rounds that the blows barely bite the banshees, and offers the way out beside the blow
   - ✓ counts a blow missed where it was likelier to miss as one that does not bite (OR-1971: cold round F6)
   - ✓ says nothing of it where the blows bite (zombies), nor before the third round
+  - ✓ lets a thief steal through the forecourt past the dead of the mound, and not a warrior
+  - ✓ unseen, comes out by the far way with no fight, the dead still where they stood
+  - ✓ seen, is in the forecourt, and the dead fall on it
   - ✓ does not tell five rats as able to bring down a warrior they cannot bite through
   - ✓ has a band of rats lose heart, and is over sooner for it
   - ✓ says by the third round that the blows barely bite, with Flee under Get away, as the page frames it

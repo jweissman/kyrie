@@ -111,7 +111,8 @@ export class AutoplayRun {
     return choices.flatMap(c => c.children ? this.leaves(c.children) : [c]);
   }
   // The acts that go somewhere by a way (which may be into another hex: PlaySession.crosses).
-  private static readonly moving = /^(go|walk|climb|cross|slip_past|passage|risk_passage|cleared_passage|escort)\(/;
+  private static readonly moving =
+    /^(go|walk|climb|cross|slip_past|steal_by|passage|risk_passage|cleared_passage|escort)\(/;
   static situation(s: PlaySession, step: number, led = false, prefer?: Aspect): Situation {
     const c = s.campaign, engaged = this.engaged(s);
     // Never a way walked into another hex: that is set out on from the map, among the destinations (the owner, 25

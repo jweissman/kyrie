@@ -14,7 +14,8 @@ export class RuntimeCapabilities {
       { name: 'drop', types: ['item', 'member'] },
       { name: 'douse', types: ['member'] },
       { name: 'realize', types: ['item', 'member', 'group'] },
-      { name: 'check', types: ['group', 'capability', 'difficulty'] },
+      // How hard: a difficulty, or a place whose watch is to be beaten (Checks.watch: going through unseen, OR-2095).
+      { name: 'check', types: ['group', 'capability', 'difficulty|place'] },
     ].map(s => ({ ...s, exclusive: false })),
     { name: 'combat', types: ['group'], exclusive: false },
     { name: 'enlist', types: ['group', 'group'], exclusive: false },

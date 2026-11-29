@@ -1672,11 +1672,11 @@ Cut it, strip it or pick it, and carry it away: what grows wild is anyone's who 
 
 ### How creatures that live somewhere answer those who come into it
 
-Also kept, without comment: arrival, plea, greeting, greeted, petted, warned, yielded, warnsFirst.
+Also kept, without comment: arrival, plea, greeting, greeted, petted, warned, yielded, warnsFirst, tried_steal_by.
 
 | Kinds | Relations | Measures | Queries | Rules | Actions |
 |---|---|---|---|---|---|
-| 1 | 31 | 3 | 4 | 23 | 6 |
+| 1 | 32 | 3 | 4 | 23 | 7 |
 
 #### temperament
 
@@ -1897,6 +1897,22 @@ Says: "{?o}"
 > When: temperament(?g, temper_savage); company(?c); confronts(?g, ?c); onslaught(?g, ?o)
 
 > Then: Assert assails(?g, ?c).
+
+#### steal by
+
+*Kyr · action (group, place, place, place)* · `rule:inhabitants.steal_by`
+
+- Shown as: Steal through {thruroom} to {farside}
+- Takes: 10 minutes
+- Costs: 1
+
+Going in unseen (OR-2095): one who moves quietly takes the company through a room where a band stands that falls on whoever comes (a savage one), and out of it by another way, with no fight: a Stealth check against the room's watch, ten and the Perception of the keenest one standing there (the SRD's passive Perception: Checks.watch). Seen, the company is in the room, and the band falls on it there as on anyone. The band stays where it is, and is there on the way back. Said by the places alone, as what is drawn out is, never by what has not been seen; and one act for a room and the place beyond it, whoever stands there and by whichever ways (two had been two acts of the same words, and the engine refused to draw the page: the reference loop).
+
+One who moves quietly takes the company through, keeping to the dark, and on by the far way. Seen, there is a fight.
+
+> Needs: able(actor); company(actor); at(actor, origin); capable(actor, stealth); mobile(actor); connects(?in, origin, thruroom); passable(?in, actor); equippedInto(actor, ?in, thruroom); at(?b, thruroom); able(?b); temperament(?b, temper_savage); not (tolerates(?b, actor)); not (routed(?b)); connects(?out, thruroom, farside); distinct(farside, origin); passable(?out, actor); equippedInto(actor, ?out, farside); not (tried_steal_by(actor, origin, thruroom, farside))
+
+> Then: Assert at(actor, farside). Assert tried_steal_by(actor, origin, thruroom, farside).
 
 #### temper_betrayed
 

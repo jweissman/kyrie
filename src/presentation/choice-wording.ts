@@ -117,7 +117,8 @@ export class ChoiceWording {
   // None where its difficulty is the module's own and its rules have not yet set it (see Checks.known).
   private static odds(campaign: Campaign, check: Call): string | undefined {
     const read = campaign.readout, company = read.creatures.filter(c => read.partyIds.includes(c.id));
-    const hard = Checks.known(check.args[2]!, id => campaign.world.number(ModuleWriter.call('toBeat', id)));
+    const hard = Checks.known(check.args[2]!, id => Checks.measured(id,
+      { world: campaign.world, catalog: campaign.catalog, creatures: read.creatures, actors: campaign.actors }));
     const rests = Checks.rests(campaign.world, check.args[1]!);
     return hard === undefined ? undefined
       : this.chances[Checks.odds(campaign.catalog, company, Checks.skill(check.args[1]!), { difficulty: hard, rests })];
