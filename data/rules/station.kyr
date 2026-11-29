@@ -1,0 +1,18 @@
+Module world_station "Standing: the lot a life begins in" {
+  // A company's standing (the owner, 29 November, evening: "commoner, hero, aristocrat, prince … increasing difficulty
+  // levels"; doc/design/direction-2026-11-29-standing.md): a fact of the world about it, gained or lost by what
+  // happens (19 November: "standing is gained or lost through actual world events"), never a mode of the engine. Its
+  // word here is station, since standing is a person's regard for the company (bonds.kyr's standingWith).
+  // What gates by it asks one condition: a heroic undertaking `not lowly(party)`, an act beneath a house
+  // `not genteel(party)`. A world that asserts no station (an authored campaign, a spec's) is lowly and genteel
+  // nowhere, so every way stays open as it was.
+  Kind station.
+  Entity station_commoner: station "a commoner". Entity station_hero: station "a hero".
+  Entity station_aristocrat: station "an aristocrat". Entity station_prince: station "a prince".
+  Relation stationOf(group, station).
+  Query lowly(g: group) means stationOf(g, station_commoner).
+  Query genteel(g: group) means stationOf(g, station_aristocrat) or stationOf(g, station_prince).
+  // What the company has earned by its own work, in coin, all told (a commoner is vouched for on it).
+  Measure wages(group).
+  Goal false.
+}
