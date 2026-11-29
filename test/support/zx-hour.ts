@@ -187,8 +187,10 @@ export class ZxHour {
     if (!await this.find(/^To [A-Z][\w-]*'s house$/)) { await this.look('the board\'s house not found'); return false; }
     }
     await this.look('the board\'s house');
-    // (What the keeper asks unasked holds the talk until it is answered.)
-    await this.find(/^Talk to/);
+    // The keeper turned to, asked what the matter is (work is asked after once it is said: OR-423), what they ask
+    // unasked answered (it holds the talk until it is), then work.
+    await this.find(/^(Talk to|Ask) [A-Z][\w-]*$/);
+    await this.find(/what the matter is/);
     await this.take(/^Say you are going up/, 3);
     const asked = await this.find(/what work there is/);
     await this.look('the board\'s first job');

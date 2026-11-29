@@ -57,6 +57,10 @@ describe('World › The tally-board', () => {
     const co = c.module.entities.find(e => e.id === P('co'))!.name;
     const heart = c.module.entities.find(e => e.id === P('green'))!.name;
     const job = (k: number) => P(`job${k}`);
+    // What the keeper asks unasked, answered: a question put holds the talk until it is.
+    const answered = async () => {
+      for (let i = 0; i < 4 && await maybe('^Say you (have come for|do not know|would rather not)'); i++) { /* answered */ }
+    };
     // What to do next, at every point: an aim the job taken holds, or the coin it is owed.
     const next = () => c.world.related('knows').some(f => f.args[0] === 'party' && /_job\d$/.test(f.args[1]!))
       || [1, 2, 3, 4].some(k => holds('region__s1_done', job(k)) && !holds('region__s1_paid', job(k)));
@@ -84,6 +88,9 @@ describe('World › The tally-board', () => {
     expect(told()).toMatch(/The tally-board pays better, and all of it is under the woods/);
     // Someone at the fire who would come along, as the loop takes them on.
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
+    // What the matter is, asked first: a stranger asks after work once the keeper has said it (OR-423).
+    await act('what the matter is');
+    await answered();
     // The first job: whatever the board has chalked first, its kind as drawn for s0.
     const done: string[] = [];
     for (let k = 1; k <= 3; k++) {
@@ -110,7 +117,7 @@ describe('World › The tally-board', () => {
       // Paid, it joins the Company (the first time, ten coin), and the next job is posted.
       if (k === 1) {
         // (What the keeper asks unasked, answered first: a question put holds the talk until it is.)
-        for (let i = 0; i < 4 && await maybe('^Say you (have come for|do not know|would rather not)'); i++) { /* answered */ }
+        await answered();
         await act(`^Ask ${dealer} about ${co}`); await act(`^Pay ${dealer} 10 coin to join`);
         expect(n('rankIn', 'party', P('co'))).toBe(1);
       }
