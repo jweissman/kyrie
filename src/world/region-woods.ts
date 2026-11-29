@@ -17,7 +17,7 @@ export class RegionWoods {
       wet: this.weather(at.sky, ['rainy', 'stormy']), windy: this.weather(at.sky, ['windy', 'stormy', 'rainy']),
       named: q(`Under the fallen stones in the old woods above ${s.name} a stair goes down, into ${at.site}.`),
       found: q(`The way down into ${at.site} is between the fallen stones under the beeches, in the old woods.`),
-      awe: q(`The steps come out on a ledge, and your light goes out into nothing. Below you is a hall that could hold the whole of ${s.name}, its pillars going down further than the light does, and far down water lies still. Nobody in ${s.name} knows it is here.`) };
+      awe: q(`The steps come out on a ledge over a hall that could hold the whole of ${s.name}. Its pillars go down past your light, and far down water lies still.`) };
     return this.template.sections.flatMap(x => KyrTemplates.declared(x.lines, values, 'woods'));
   }
   // A condition on the weathers named that the country's sky has (RegionWeather.kinds), or one that never holds where

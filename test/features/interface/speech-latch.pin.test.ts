@@ -44,11 +44,12 @@ describe('Interface › A turn says three things or fills five lines, whichever 
     // Said whole, it is past both bounds.
     expect(SpeechTurns.said(line)).toBeGreaterThan(SpeechMeasure.things);
     expect(SpeechMeasure.drawn(Typography.curl(line))).toBeGreaterThan(SpeechMeasure.lines);
+    // Cut by the axe of 29 November to five sentences (from nine), still past a turn: said in two.
     const turns = await heard('orym', 'Orym', line);
-    expect(turns.length).toBeGreaterThan(2);
+    expect(turns.length).toBeGreaterThan(1);
     expect(turns.map(x => SpeechTurns.said(x)).every(n => n <= SpeechMeasure.things)).toBe(true);
     expect(turns.map(x => SpeechMeasure.drawn(x)).every(n => n <= SpeechMeasure.lines)).toBe(true);
-    expect(turns[0]).toStartWith('‘Have you been into the old woods?’ says Orym');
+    expect(turns[0]).toStartWith('‘Go up by the field path and keep to the old ride,’ says Orym');
     expect(bare(turns.join(' '))).toBe(bare(line));
   });
   it('has Aster tell where the woundwort grows in turns, each within the bounds', async () => {

@@ -112,7 +112,7 @@ describe('the Stone-Singers\' hall from the same generator as the mine', () => {
     Hall.enter(s, room('porch_listening'));
     const heard = await Hall.take(s, /^Listen at the bowl in the floor$/);
     expect(heard).toContain('the whole of the upper hall is in it');
-    expect(heard).toMatch(/as if at your shoulder: something that moves softly, and stops to listen, in the /);
+    expect(heard).toMatch(/as if at your shoulder: soft steps that stop to listen, in the /);
     Hall.clear(s, deep.id);
     expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).not.toContain('at your shoulder');
   }, 90000);

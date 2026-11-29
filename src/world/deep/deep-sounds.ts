@@ -9,26 +9,22 @@ import { DeepMechanisms } from './deep-mechanisms';
 export class DeepSounds {
   static readonly q = JSON.stringify;
   static readonly sounds: Record<string, string> = {
-    savage: 'From {room} comes a sound that stops when you stop: breathing, or something like it.',
+    savage: 'From {room} comes breathing that stops when you stop.',
     // Of what falls on whoever comes in, what kind of thing it is can be told from the sound of it (the follow-up
     // review met a banshee as a fight the moment its room was entered, with breathing for its warning).
-    'savage:undead': 'From {room} comes a cold you can feel on your face, and a sound like a breath let out, and out, '
-      + 'and never drawn in.',
-    'savage:elemental': 'Something in {room} moves as weather moves, and stops when you stop; the air that comes out '
-      + 'of it is wrong.',
-    'savage:aberration': 'From {room} comes a wet sound, slow and patient, that stops when you stop.',
-    'savage:construct': 'From {room} comes a sound like stone grinding on stone, once, and then nothing.',
-    territorial: 'Something is moving about in {room}, and goes still when you do.',
-    ambush: 'The stone at the mouth of the way to {room} is slick, and there is a sweetish smell from it, like '
-      + 'something left too long. Something lies in wait in there.',
+    'savage:undead': 'A cold comes out of {room}, and a breath let out and never drawn in.',
+    'savage:elemental': 'In {room} the air moves like weather, and stops when you stop.',
+    'savage:aberration': 'From {room} comes a slow wet sound that stops when you stop.',
+    'savage:construct': 'From {room} comes stone grinding on stone, once.',
+    territorial: 'Movement in {room} goes still when you do.',
+    ambush: 'The stone at the way to {room} is slick and smells of sweet rot: a lair, its keeper waiting in there.',
     // What anyone sees at the mouth of a way to where something lies in wait, read for what it is or not: a lone
     // first-level thief had walked into the barrow's ossuary spiders unwarned (PL-07, decision 4: every lethal band is
     // told before it is engaged; placements.md). The surprise is kept: it still springs.
-    'ambush:seen': 'The way to {room} is quieter than the rest, the quiet of something holding its breath, and the '
-      + 'dust at its mouth is scuffed and swept as if something had lain there.',
-    elite: 'From {room} comes a sound you do not like at all: something large, that is not in any hurry.',
+    'ambush:seen': 'The way to {room} is too quiet. The dust at its mouth is swept flat.',
+    elite: 'From {room} comes the sound of a large body moving, in no hurry.',
     // One of the worst who is someone, not something (a robbers' captain): heard as a man or a woman is.
-    leader: 'From {room} comes the scrape of a whetstone on steel, slow and even: whoever is in there is in no hurry.' };
+    leader: 'From {room} comes the slow scrape of a whetstone on steel.' };
   // What a band that falls on whoever comes in, or one of the deep's worst, leaves on the ways to it, by what it is: a
   // second sign of its own kind beside its sound, seen by a light (OR-1854: the owner's ruling of 27 November, that an
   // unwarned fight is only very occasionally lethal and the place forebodes it; the barrow's forecourt dead had come
@@ -39,15 +35,15 @@ export class DeepSounds {
     person: 'Fresh boot-marks go in and out of {room}, many of them.',
     aberration: 'A trail of slime, dried to a shine, goes in at the way to {room}.',
     construct: 'The floor at the way to {room} is scored with long, fresh scrapes.',
-    elemental: 'The stone at the way to {room} is cracked and stained, as if by great heat or cold.',
+    elemental: 'The stone at the way to {room} is cracked and stained by heat or frost.',
     any: 'Bones lie scattered at the way to {room}, picked clean.' };
   // What a band sounds like from far off, carried through the stone to a listening-room: anything that is about its
   // business there is heard, the wary too; what lies in wait is not.
-  static readonly far: Record<string, string> = { savage: 'something breathing',
-    'savage:undead': 'a breath let out, and out, and never drawn in', 'savage:elemental': 'a sound like wind where no '
+  static readonly far: Record<string, string> = { savage: 'breathing',
+    'savage:undead': 'a breath let out, and out, and never drawn in', 'savage:elemental': 'wind where no '
       + 'wind could be', 'savage:aberration': 'a wet sound, slow and patient', 'savage:construct': 'stone grinding on '
-      + 'stone', territorial: 'something moving about', wary: 'something that moves softly, and stops to listen',
-    person: 'voices, too low to make out', elite: 'something large, in no hurry',
+      + 'stone', territorial: 'movement', wary: 'soft steps that stop to listen',
+    person: 'voices, too low to make out', elite: 'a large body, in no hurry',
     leader: 'a whetstone going on steel, slow and even' };
   static readonly template = KyrTemplates.parse(text);
   private static kyr(group: string, values: Record<string, string>): string[] {

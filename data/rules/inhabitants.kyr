@@ -40,48 +40,48 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // begins and retracted as it ends; while it stands the frame offers only its own moves and the ways out (Engaged).
   Relation engaged_in(group, entity).
   // Plain words for a creature whose place gives it none, by temperament: temper_words_<temperament>_<what>.
-  Entity temper_words_territorial_warning: fact "{?g} stands its ground and watches you. It will not have you here for long.".
+  Entity temper_words_territorial_warning: fact "{?g} stands its ground and watches you. It will not wait long.".
   Entity temper_words_territorial_onslaught: fact "{?g} comes at you.".
   Entity temper_words_defensive_warning: fact "{?g} will not let you come any nearer.".
   Entity temper_words_defensive_onslaught: fact "{?g} comes at you to drive you off.".
   Entity temper_words_savage_onslaught: fact "{?g} comes at you without a sound.".
-  Entity temper_words_ambush_warning: fact "Something is waiting here, and you see it before it moves: {?g}.".
+  Entity temper_words_ambush_warning: fact "{?g} lies in wait here, and you see it before it moves.".
   Entity temper_words_ambush_onslaught: fact "{?g} springs out at you.".
-  Entity temper_words_ambush_sign: fact "Something is lying in wait in {?p}: on the way in the ground is scuffed where something has lain a long while, and nothing there makes a sound.".
-  Entity temper_words_obedient_warning: fact "{?g} stands across the way, and does not move: it was set there to keep it.".
+  Entity temper_words_ambush_sign: fact "On the way into {?p} the ground is scuffed where a body has lain a long while. Nothing there makes a sound.".
+  Entity temper_words_obedient_warning: fact "{?g} stands across the way, set there to keep it.".
   Entity temper_words_obedient_onslaught: fact "{?g} comes at you, as it was made to.".
   Entity temper_words_seizing_warning: fact "{?g} will not have you here. Go, or be taken.".
   Entity temper_words_seizing_onslaught: fact "{?g} takes hold of you, and there is no fighting it.".
   Entity temper_words_wary_flinch: fact "{?g} slips away from you.".
   Entity temper_words_wary_onslaught: fact "Cornered, {?g} turns on you.".
-  Entity temper_words_proud_warning: fact "{?g} looks at you as if you owed it something.".
+  Entity temper_words_proud_warning: fact "{?g} looks at you as if you owed it tribute.".
   Entity temper_words_territorial_withdraw: fact "{?g} gives ground, and goes back where it came from.".
   Entity temper_words_defensive_withdraw: fact "{?g} backs away from you, into its lair.".
   Entity temper_words_wary_withdraw: fact "{?g} slips away from you.".
   Entity temper_words_proud_withdraw: fact "{?g} turns its back on you, and stalks off.".
   // The same words for a band of more than one, where they differ.
-  Entity temper_words_territorial_warning_many: fact "{?g} stand their ground and watch you. They will not have you here for long.".
+  Entity temper_words_territorial_warning_many: fact "{?g} stand their ground and watch you. They will not wait long.".
   Entity temper_words_territorial_onslaught_many: fact "{?g} come at you.".
   Entity temper_words_defensive_onslaught_many: fact "{?g} come at you to drive you off.".
   Entity temper_words_savage_onslaught_many: fact "{?g} come at you without a sound.".
-  Entity temper_words_ambush_warning_many: fact "Something is waiting here, and you see them before they move: {?g}.".
+  Entity temper_words_ambush_warning_many: fact "{?g} lie in wait here, and you see them before they move.".
   Entity temper_words_ambush_onslaught_many: fact "{?g} spring out at you.".
-  Entity temper_words_obedient_warning_many: fact "{?g} stand across the way, and do not move: they were set there to keep it.".
+  Entity temper_words_obedient_warning_many: fact "{?g} stand across the way, set there to keep it.".
   Entity temper_words_obedient_onslaught_many: fact "{?g} come at you, as they were made to.".
   Entity temper_words_seizing_onslaught_many: fact "{?g} take hold of you, and there is no fighting them.".
   Entity temper_words_wary_flinch_many: fact "{?g} slip away from you.".
   Entity temper_words_wary_onslaught_many: fact "Cornered, {?g} turn on you.".
-  Entity temper_words_proud_warning_many: fact "{?g} look at you as if you owed them something.".
+  Entity temper_words_proud_warning_many: fact "{?g} look at you as if you owed them tribute.".
   Entity temper_words_territorial_withdraw_many: fact "{?g} give ground, and go back where they came from.".
   Entity temper_words_defensive_withdraw_many: fact "{?g} back away from you, into their lair.".
   Entity temper_words_wary_withdraw_many: fact "{?g} slip away from you.".
   Entity temper_words_proud_withdraw_many: fact "{?g} turn their backs on you, and stalk off.".
   // And for one who is someone, not something (a robbers' captain): not "it", and no he or she.
-  Entity temper_words_territorial_warning_person: fact "{?g} stands and watches you, and will not have you here for long.".
-  Entity temper_words_ambush_warning_person: fact "Someone is waiting here, and you see them before they move: {?g}.".
+  Entity temper_words_territorial_warning_person: fact "{?g} stands and watches you, and will not wait long.".
+  Entity temper_words_ambush_warning_person: fact "{?g} waits here, and you see them before they move.".
   Entity temper_words_obedient_warning_person: fact "{?g} stands across the way and tells you to go no further.".
   Entity temper_words_obedient_onslaught_person: fact "{?g} comes at you, as ordered.".
-  Entity temper_words_proud_warning_person: fact "{?g} looks you up and down, as if you owed something.".
+  Entity temper_words_proud_warning_person: fact "{?g} looks you up and down, as if you owed a toll.".
   Entity temper_words_territorial_withdraw_person: fact "{?g} gives ground, and goes back the way they came.".
   Entity temper_words_proud_withdraw_person: fact "{?g} turns their back on you, and stalks off.".
   // The watch it waits until, once it has warned, before it comes at whoever stays: the rest of this one, however

@@ -10,7 +10,7 @@
 // minutes): a vast old place under a small town, told once, the first time the company comes out on the stair, and
 // nothing to fight there.
   Relation {w}_beheld(group).
-  Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) says "The stair comes out on a ledge, and your light goes out into nothing. Below you is a hall that could hold the whole of {town}. Its pillars go down further than the light does, and far down water lies still. Those who dug the cellars of {town} did not know it was here." { Assert {w}_beheld(party). }
+  Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) says "The stair comes out on a ledge over a hall that could hold the whole of {town}. Its pillars go down past your light, and far down water lies still." { Assert {w}_beheld(party). }
 // What it is for comes before the way to it is known (the crown, heard of at the inn): the next thing to find is said,
 // and where, so that the aim leads somewhere (the product-design review's PD-03). Not "is under {town}" of a site named
 // under it, nor a chain of clauses (OR-248).

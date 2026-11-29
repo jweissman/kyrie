@@ -7,6 +7,6 @@
   Entity {s}_uneasy: fact "Under the talk of prices, {innkeeper} is uneasy about a ring in the iron-bound chest. It came up off a dead hand, and the house would sooner be rid of it.".
   Initially Assert feels({s}_innkeeper, {s}_uneasy).
   Topic {s}_ring with {s}_innkeeper "Ask {{s}_innkeeper} about the ring in the chest" when knows(actor, {s}_uneasy) once {
-    Says "{{s}_innkeeper} looks at you a long moment, then lifts the lid of the chest. 'A delver brought it up out of the barrows. He took it off a finger still in its glove.' The ring goes down on the bench between you. 'It turns a blow, they say. I have not slept well over it. A hundred and fifty, which is half what I asked.'".
+    Says "{{s}_innkeeper} lifts the lid of the chest. 'A delver took it off a finger in the barrows, still in its glove.' The ring goes down on the bench. 'It turns a blow, they say, and I have not slept well over it. A hundred and fifty: half what I asked.'".
     On discuss { Set price({s}_innkeeper_ring_of_protection_1) to 150. }
   }

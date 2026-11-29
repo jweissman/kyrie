@@ -20,7 +20,7 @@ describe('the brothers\' letter', () => {
       expect(SettlementWriter.called(region, s)).toBe(role);
       const source = files['x/origin/origin.kyr']!;
       expect(source).toContain(`to the ${role} at `);
-      expect(source).toContain(`points the way to the ${role}, `);
+      expect(source).toContain(`the way to the ${role}, `);
       expect(Origins.choices([order], region, [], CanonVocabulary.context())[0]!.choice)
         .toContain(`a letter for the ${role}.`);
       seen.add(role.split(' ')[0]!);

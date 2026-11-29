@@ -34,7 +34,7 @@ describe('what is heard from the next rooms', () => {
     const t = await Tiny.start(world, { horizon: ['inhabitants', 'canon'],
       party: [{ name: 'Devlin', raceId: 'human', classId: 'warrior' }] });
     const lines = new Runner(t.session).said().scene.lines.join(' ');
-    expect(lines).toContain('Something is moving about in the ossuary, and goes still when you do.');
-    expect(lines).toContain('From the embalmers’ room comes a sound you do not like at all');
+    expect(lines).toContain('Movement in the ossuary goes still when you do.');
+    expect(lines).toContain('From the embalmers’ room comes the sound of a large body moving');
   });
 });

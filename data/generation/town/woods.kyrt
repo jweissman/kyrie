@@ -22,19 +22,19 @@
   Passage {t}_wood_beeches "the deer-path up under the beeches" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the slope up to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
-  Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "Oak and holly come down to the last field of {town}, and the field wall stops at them. A track goes in under the trees, wide enough once for a cart and now for one walker.".
-  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The trees are a black wall above the field. Nothing of the track under them can be seen without a light.".
-  Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The old ride runs straight between the oaks, grassed over, with holly closing in on both sides. Old stumps along it were cut long ago, and the wood has grown back over them.".
+  Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "Oak and holly come down to the last field of {town}. A track goes in under the trees, once a cart's width, now a walker's.".
+  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The trees are a black wall above the field. The track under them is lost without a light.".
+  Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The old ride runs straight between the oaks, grassed over, holly closing in on both sides.".
   // The stones are in sight from the ride by day: grey shapes up the slope under the beeches, a deer-path going up.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Up the slope ahead the oaks give way to beeches. Grey stones lie in a broken row among them." teaches {t}_wood_stones_known.
   Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "Under the trees the dark is complete. A heavy beast moves off through the holly, unhurried.".
-  Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "Mist lies in the ride at the height of your knees. Three deer stand in it and watch you. Then they are gone.".
-  Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Where the ride is wet, cloven feet bigger than a pig's have churned the ground. A run goes off through the holly at the height of your hip. Its edges are rubbed with mud and bristle." teaches {t}_wood_tracks.
+  Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "Knee-deep mist lies in the ride. Three deer stand in it, watch you, and are gone.".
+  Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Where the ride is wet, cloven feet bigger than a pig's have churned the ground. A hip-high run, rubbed with mud and bristle, goes off through the holly." teaches {t}_wood_tracks.
   Entity {t}_wood_tracks: fact "A boar's runs go off the old ride through the holly, to wherever it wallows.".
-  Observe {t}_wood_burners_scene at {t}_wood_burners as fixture when true "A round clearing, black underfoot, with the rings of old charcoal-hearths in it and a hut of turf at the edge. Nobody has burned here for years. The hut's door hangs by one hinge.".
-  Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A sunk place among alders, all mud, the trees round it rubbed bare and caked to the height of your chest. It smells of rank animal.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "Under the beeches the ground rises to a long mound. Great stones lie fallen along it, grey and green with moss. They were set up in a row once, by {old}. Between two of them the earth has fallen in onto steps of dressed stone, going down into the dark. Cold air comes up them." teaches {t}_wood_door.
-  Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "On the inner face of one fallen stone is a mark cut in the way of {old}: a door, drawn shut. It is cut beside the steps, as a word is written over a door." teaches {t}_wood_mark.
+  Observe {t}_wood_burners_scene at {t}_wood_burners as fixture when true "A round clearing, black underfoot, ringed with old charcoal-hearths, a turf hut at its edge. Nobody has burned here for years.".
+  Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A sunk place of mud among alders, their trunks rubbed bare and caked chest-high. It smells rank.".
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by {old}. Between two of them, steps of dressed stone go down into the dark. Cold air comes up them." teaches {t}_wood_door.
+  Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "On one fallen stone beside the steps, {old} cut a mark: a door, drawn shut." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "On a fallen stone beside the steps, {old} cut a door drawn shut.".
   // The door-stone, the woods' one marvel (OR-1506: the Atlas's violet met above ground, where the first hour had met
   // only gold and blue): it hums under the ear like a struck bell, and the door cut in it is the shrine-keeper's answer.
@@ -43,7 +43,7 @@
     Tries listening.
     State still "One stone lies apart from the rest, on its back, and moss will not grow on its face.".
   }
-  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "You lay your ear to the stone. It is humming, very low, the note a bell keeps after it is struck. Under your cheek a door is cut in the face, drawn shut." teaches {t}_wood_mark.
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "Ear to the stone, you hear it hum, low, like a bell after it is struck. Under your cheek a door is cut in its face, drawn shut." teaches {t}_wood_mark.
   Discovery {t}_wood_door "Between two of the fallen stones a slot goes down into the dark, with steps in it.".
   // The burners' hut: what they left, and why they left (found by searching here, or told by the herb-wife once she
   // trusts the company): a lamp, and on the bench the mark the old ones cut on the stones, which the shrine-keeper asks.
@@ -66,12 +66,12 @@
   }
   Item {t}_wood_herbs "a stand of woundwort" is herbs at {t}_wood_ride hidden until {t}_wood_wort.
   Discovery {t}_wood_wort "Woundwort grows along the ride where the sun gets in." {
-    Found by searching {t}_wood_ride "In a gap where an oak came down, the light gets in, and woundwort stands thick in it. You pick what you can carry.".
+    Found by searching {t}_wood_ride "Woundwort stands thick in a gap where an oak came down. You pick what you can carry.".
   }
   // The beast of the woods: it fights for its wallow, and it is there again a season later.
   Person {t}_wood_boar "the old boar of the woods" at {t}_wood_wallow {
     Role "a boar the size of a pony, grey on the back, one tusk broken off short". Species boar. Numbers 1. Level 2. Temperament territorial. Lair {t}_wood_wallow.
-    Warns "The boar comes up out of the mud all at once. It stands and blows. It does not mean to go anywhere.".
+    Warns "The boar comes up out of the mud all at once, and stands, blowing.".
   }
   Initially Set encounterXp({t}_wood_boar) to 100.
   // Seen above the town from its green: the ground for asking after them (OR-1680; a fresh life had been offered the
@@ -80,7 +80,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last field the old woods come down, dark under the hill." teaches {t}_wood_seen.
   // Asked, the one who buys what the woods give asks back, and tells what they know of the woods.
   Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the old woods" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'Have you been into the old woods?' says {{dealer}}, and looks at your boots. 'Go up by the field path and keep to the old ride. Bring back woundwort. There's a price for it here. Keep away from the holly where the ground is churned. A boar in there has had two dogs this year. Up the ride, where the beeches start, are the old stones. Nobody goes there. The burners went, and didn't burn in the woods again.'".
+    Says "'Go up by the field path and keep to the old ride,' says {{dealer}}. 'Bring back woundwort: there's a price for it here. Keep out of the holly, where a boar has had two dogs this year. The old stones are up the ride, where the beeches start. Nobody goes there.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   // The one who buys what the woods give asks the company in turn (OR-850; src/campaign/put-questions.ts): what brings it
@@ -96,7 +96,7 @@
     On discuss { Assert knows(actor, {t}_wood_wort). }
   }
   Topic {t}_wood_why_stones with {dealer} "Say you are going up to the old stones" answering {t}_wood_why when true {
-    Says "{{dealer}} is quiet for a moment. 'Then keep to the ride. Where the beeches start, the slope goes up to them. And go to the shrine first. {{t}_priest} knows what is under the stones, and doesn't tell it to everyone.'".
+    Says "'Then keep to the ride,' says {{dealer}}. 'The slope goes up to them where the beeches start. Go to the shrine first: {{t}_priest} knows what is under the stones.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
@@ -106,8 +106,8 @@
     Resolve check(actor, deception, dc_fair).
     On success { Assert knows(actor, {t}_wood_tracks). }
     On failure { Assert knows(actor, {t}_wood_stones_known). }
-    Result "'Then keep to the ride and out of the holly,' says {{dealer}}. 'A boar runs through it. It has had two dogs this year. Where the ground is churned, that's its run.'".
-    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'You've the stones in your face. Keep to the ride, then. The slope goes up to them where the beeches start. And see the shrine first.'".
+    Result "'Then keep out of the holly,' says {{dealer}}. 'A boar has had two dogs in it this year. Where the ground is churned, that's its run.'".
+    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'You've the stones in your face. The slope goes up to them where the beeches start. See the shrine first.'".
   }
   Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
     Says "{{dealer}} has seen the green in your pack. 'Show me that. Do you know what you've got there?'".
@@ -119,11 +119,11 @@
     Time 1 minute.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Give yarrow_poultice to actor. }
-    Result "You turn a leaf over. Woundwort: the grey down under the leaf gives it away. {{dealer}} nods. 'Not many know it. Here. Yarrow, for the next one of you that bleeds.'".
-    Otherwise "You call it sorrel. {{dealer}} turns a leaf over. 'Woundwort. See the grey under it? You'd walk past a field of it. I could teach you to read the woods, if you want it. Five coin.'".
+    Result "Woundwort: the grey down under the leaf gives it away. {{dealer}} nods, and gives you yarrow. 'For the next one of you that bleeds.'".
+    Otherwise "You call it sorrel. 'Woundwort,' says {{dealer}}. 'See the grey under the leaf? I could teach you to read the woods. Five coin.'".
   }
   Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
-    Says "'Woundwort,' says {{dealer}}. 'For a wound that won't close. I could teach you to read the woods, if you want it. Five coin.'".
+    Says "'Woundwort,' says {{dealer}}. 'For a wound that won't close. I could teach you to read the woods. Five coin.'".
   }
   Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the woods" {
     Speaker {dealer}.
@@ -131,7 +131,7 @@
     Time 6.
     Resolve tutor(pupil, woodcraft).
     On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
-    Result "{{dealer}} takes {pupil} out past the field wall for an hour. A deer's slot beside a boar's. The place a fox lay up. A broken stem a day old. 'Now you'll see what's in my woods,' {{dealer}} says.".
+    Result "{{dealer}} takes {pupil} out past the field wall for an hour: a deer's slot beside a boar's, where a fox lay up, a stem broken a day ago.".
   }
   // The woundwort brought down is a fetch only until it is shown (OR-1503: an exchange, its crux understanding): shown
   // it, the herb-wife trusts the company with why the burners left the woods, which opens the hut in their clearing
@@ -139,7 +139,7 @@
   // shrine-keeper asks before she says what lies under them (and so the place's name, which the old sayings of it and
   // her own grief at the king's door are asked by).
   Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the burners left the woods" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
-    Says "{{dealer}} puts the woundwort down. 'My father was the last of the burners. One night he took his lamp up to the old stones, to see what the old ones had cut there. He came down with the lamp out, and never lit it again, nor a hearth. There's a door cut on the stone, he said. It's drawn shut for a reason. The lamp's under his bench in the hut still. Take it, if you're going up.'".
+    Says "{{dealer}} puts the woundwort down. 'My father was the last of the burners. One night he took his lamp up to the old stones, and came down with it out, and never lit it again. There's a door cut on the stone, he said, drawn shut for a reason. His lamp's under the bench in the hut.'".
     On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
   }
   // The shrine-keeper tests what the company says it knows of the stones before telling what is under them (OR-851):
@@ -161,7 +161,7 @@
     On discuss { Assert {t}_rite_doubted(actor). Assert knows(actor, {t}_rite_look). }
   }
   Topic {t}_rite_door with {t}_priest "Say a door, drawn shut" answering {t}_rite when true {
-    Says "{{t}_priest} lets out a breath. 'Then you've seen it. Between two of the stones a stair goes down, into {site}. The dead there are older than {town}. Take light, and more than you think you need.'".
+    Says "{{t}_priest} lets out a breath. 'Then you've seen it. Between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
     On discuss { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
   }
   Topic {t}_rite_hand with {t}_priest "Say an open hand" answering {t}_rite when true {
@@ -175,11 +175,11 @@
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
     On failure { Assert {t}_rite_doubted(actor). Assert knows(actor, {t}_rite_look). }
-    Result "The old makers marked a way down with a door drawn shut, to keep the living out. You say so. {{t}_priest} looks at you again. 'Then you know. Between two of the stones a stair goes down, into {site}. Take light, and more than you think you need.'".
+    Result "The old makers marked a way down with a door drawn shut, to keep the living out. You say so. 'Then you know,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
     Otherwise "You try to call it to mind, and it won't come. 'Then go up and look,' says {{t}_priest}. 'Come back when you have.'".
   }
   Topic {t}_rite_again with {t}_priest "Tell {{t}_priest} a shut door is cut on the stones" when (({t}_rite_doubted(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark)) and not knows(actor, {w}_named) once {
-    Says "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. The dead there are older than {town}. Take light, and more than you think you need.'".
+    Says "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
     On discuss { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
   }
   // Where what is heard of the stones leads (OR-1040, OR-1501): up the ride to the stones, where the way down is seen;
@@ -188,7 +188,7 @@
   // grief about the king's door are asked by), not the way down, which no one needs telling once they stand there.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie up the old ride, under the beeches. Nobody in {town} goes there.".
   Objective {t}_wood_answer when {t}_rite_put(party) and not {t}_rite_doubted(party) and not knows(party, {t}_wood_door) and not knows(party, {w}_named) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
-  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones in the old woods a stair goes down into the dark. Take light, and more than you think you need.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones in the old woods a stair goes down into the dark. Take more light than you think you need.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
   // days after it is picked, twice, and not in winter; some nights after the old boar is killed a young one takes its
   // wallow; rain shows the boar's runs to anyone; and once the company has been down under the stones, the next wind
@@ -210,12 +210,12 @@
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
   Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "The runs through the holly are churned fresh. A new boar has taken the old one's wallow.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is in the old woods now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
-    Says "'There's a young boar in the old one's wallow,' says {{dealer}}. 'Black as a coal, and no more sense than the last. Woundwort's come back on the ride, too, if you're going up.'".
+    Says "'There's a young boar in the old one's wallow,' says {{dealer}}. 'And woundwort's come back on the ride.'".
   }
   Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain has turned the ride to mud. The boar's runs show plain in it, going off through the holly." teaches {t}_wood_tracks.
   Item {t}_wood_windfall_ring "a ring of green bronze from the oak's roots" is grave_rings at elsewhere.
   Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
-  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "An oak has come down across the ride in the wind. Its roots stand up taller than you, and the torn earth under them is full of old stones.".
+  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "An oak has come down across the ride in the wind. The torn earth under its roots is full of old stones.".
 // What the deep place under the woods has from being placed (see RegionSites): that it is named ({!named}), and
 // found ({!found}); a discovery, so that a life can begin knowing it (ReferenceOrigins: a dead man's map, a sister's
 // letter). And the one sight of awe ({!awe}), the first time the company comes out on the stair, with nothing to
