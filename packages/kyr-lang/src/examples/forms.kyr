@@ -1,0 +1,154 @@
+// Every form of declaration Kyr reads, once each, in a hamlet by a river: the examples of the language's reference
+// (doc/authoring/kyr-grammar.md, written from the grammars and this file by `bin/kyrie kyr grammar`). Each comment
+// before a declaration is what the reference says of its form; the forms go in this file's order. Kyr as written reads
+// every one of them (test/small/kyr-grammar); a form the grammar gains and this file lacks fails there.
+Module forms "Every form, once" {
+  // The world, said once: what the module is about.
+  Description "A hamlet on a slow river, a ferry and a mill.".
+
+  // A place to stand in: its id, its name, its kind (a room, a settlement, a building), within another, and where on
+  // its grid; outdoors, indoors or underground.
+  Place hythe "Hythe" is settlement.
+  Place green "the green" is room within hythe at 0, 0 outdoors.
+  Place mill "the mill" is room within hythe at 1, 0 indoors.
+  Place bank "the far bank" is room within hythe at 0, 1 outdoors.
+
+  // A way between two places, of a kind (a path, a door, a road), and what it asks: how long it takes, what it needs,
+  // whether it is hidden until something is known.
+  Passage mill_door "the mill door" is door between green and mill.
+  Passage ford "the ford" is path between green and bank taking 20 minutes.
+
+  // A way known by name from one place to another, through a door, for one who knows it.
+  Exit mill_race "the mill race" from mill to bank by ford known by race_known.
+
+  // A thing in a place: its states, and the changes between them that someone can make.
+  Thing sluice "the sluice gate" at mill {
+    State shut "The sluice is shut; the wheel stands still.".
+    State open "Water runs under the wheel.".
+    Change lift "Lift the sluice" from shut to open.
+  }
+
+  // Something to be carried: its kind, where it lies, and whether it is hidden until found.
+  Item key "the mill key" is iron_key at green hidden until key_seen.
+
+  // The company: its name, how many, and where it begins.
+  Company party "You" of 1 at green.
+
+  // Someone: where they begin, and what they are (their role, people, manner, what they sell).
+  Person ada "Ada" at mill { Role "the miller". Ancestry human. Peaceable. Pronouns she. Sells flour for 2 coin from 6. }
+
+  // What can be asked of someone, and what they say; once, or again; what saying it changes.
+  Topic ada_race with ada "Ask Ada about the mill race" when true once {
+    Says "'It runs to the far bank, if you can stand the cold.'".
+    On discuss { Assert knows(actor, race_known). }
+  }
+
+  // A kind of thing named for the module alone, like an installed one: what it is worth and weighs.
+  Kind iron_key "an iron key" is treasure worth 1 weighing 1.
+
+  // A kind named without a body: an id the module's facts can be about.
+  Kind omen.
+
+  // A kind of creature for the module alone, like an installed one.
+  Species heron "a grey heron" like bird tame.
+
+  // A fact's shape: a name and what it is about.
+  Relation shut(entity).
+
+  // A number kept about something, at most so many.
+  Measure flour(entity) at most 12.
+
+  // A condition named once and asked by name.
+  Query milling() means state(sluice, open).
+
+  // A word for a change, with the words a page says for it.
+  Verb grind(who: person) "Grind for {who}" lowers to Increase flour(who) by 1.
+
+  // Something to know: a fact, a thing, a group.
+  Entity race_known: fact "The mill race runs to the far bank.".
+
+  // A fact true at the start.
+  Initially Assert shut(mill_door).
+
+  // When the game is won; false, never.
+  Goal false.
+
+  // A world's measure of effort.
+  Budget 10.
+
+  // An act of the company: where it is done, what it requires, what it changes, what it takes and what it says.
+  Action open_door "Open the mill door" at green {
+    Requires shut(mill_door).
+    On success { Retract shut(mill_door). }
+    Time 1 minute.
+    Result "The door scrapes open over the flour on the step.".
+  }
+
+  // Something told of a place while a condition holds.
+  Observe wheel at mill as ambience when milling() "The wheel turns, and the floor shakes with it.".
+
+  // What follows of itself whenever a condition holds: its words, and its changes.
+  Rule flood when milling() and not shut(mill_door) once says "Water comes in over the step." { Assert shut(mill_door). }
+
+  // Something that happens once, where, when a condition holds, and what it changes.
+  Event rise at bank when milling() "The river rises over the ford." then { Assert shut(ford). }
+
+  // Something to be found out: who knows it, and where it is found by searching.
+  Discovery key_seen "Where the mill key is" {
+    Found by searching green "The key is under the step.".
+  }
+
+  // Someone who goes after a thing while a condition holds.
+  Pursuit heron_fish for ada "going down to the water" priority 5 when milling() seeks at(ada, bank).
+
+  // A round on the clock: where someone goes, from which watch of the day.
+  Route ada_round for ada priority 10 {
+    morning "grinding" at mill from watch 42.
+    evening "on the bank" at bank from watch 108.
+  }
+
+  // An aim the company is given: when it holds, which way it leads, and its words.
+  Objective cross when not been(party, bank) toward bank "Cross to {bank}.".
+
+  // A step of the company's story, reached once, worth so much.
+  Milestone crossed "crossed the river" worth 10 when been(party, bank).
+
+  // A part of the story, begun when a condition holds.
+  Chapter flood_season "The flood" when milling() "The water is high.".
+
+  // How it ends: its name, when, and what is said.
+  Ending drowned "Drowned" when not able(party) "The river takes you.".
+
+  // Something said to someone, kept or broken by what is done, with what follows each.
+  Promise mill_promise "to mend the sluice" to ada
+    kept when state(sluice, open) "Ada nods at the wheel." { Increase quantity(party, gold) by 1. }
+    broken when shut(ford) "Ada does not look up." { }.
+
+  // A gathering of a time and a place: what is the matter in turn, for how long, until what, and how it closes.
+  Occasion supper "the mill supper" at mill when milling() {
+    Matter bread "Ada cuts the bread." for 30 minutes until been(party, mill).
+    Closes "The lamps are put out.".
+  }
+
+  // A trouble of several incidents, each resolved when its condition holds, and done when all are.
+  Situation flood_trouble "the flood" at mill {
+    Incident water "the water in the mill" resolved when shut(mill_door).
+    Done when shut(mill_door).
+  }
+
+  // A situation of the library staged here, its roles bound to the module's people and places.
+  Stage mill_fire "a fire at the mill" of fire at mill {
+    keeper bound to ada.
+  }
+
+  // A shape written once in Mercy (a macro), used by name with what fills its holes.
+  Use voice(mill, calling_bard, "{?m} hums with the wheel.") as mill_voice.
+
+  // Declarations that hold only while a condition holds.
+  During milling() {
+    Observe dust at mill when true "Flour hangs in the air.".
+  }
+
+  // A danger and what it does, in Effect Kyr.
+  Hazard cold "the cold of the river" means { Deal (1d4) cold damage to ally. }
+}

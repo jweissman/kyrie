@@ -70,6 +70,8 @@ export * from './mercy-macros';
 export * from './mercy-ontology';
 export * from './kyr-bound';
 export * from './kyr-command';
+export * from './grammar-page';
+export * from './grammar-forms';
 export * from './kyr-interpreter';
 export * from './kyr-rest';
 export * from './staging-roles';

@@ -16,7 +16,7 @@ import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { Canon } from '../canon/canon';
 import { batch } from '../arena';
 import { PlaySession, type Transcript } from '../session/play-session';
-import { ModuleParser, KyrCommand } from 'kyr-lang';
+import { ModuleParser, KyrCommand, GrammarPage } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { KyrLint } from './kyr-lint';
 import { Preview } from './preview';
@@ -50,7 +50,7 @@ import { JourneyRead } from './journey-read';
 import { ReviewTool } from './review-tool';
 import { DeemWorkbench } from './deem-workbench';
 import { StatsTool } from './stats-tool';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 export class KyrieCli {
   static readonly usage = [
@@ -89,6 +89,7 @@ export class KyrieCli {
     '                beside the corpus\'s median; counted from the compiled modules, nothing played)',
     '           bin/kyrie kyr check <file.kyr> | kyr run <file.kyr> [<act> ...]  (Kyr alone, on its reference interpreter:',
     '                packages/kyr-lang/src/examples/door.kyr; doc/authoring/semantics.md)',
+    '           bin/kyrie kyr grammar [--write]  (the reference, doc/authoring/kyr-grammar.md, from the grammars)',
     'Check:     bin/kyrie verify <adventure> [--steps n] [--played "who, when"]  (before handing in: compiled, lint, names,',
     '                repeats, tests, traces, reach, and what no play reached; doc/authoring/checklist.md)',
     '           bin/kyrie test [bun test arguments] | validate',
@@ -206,9 +207,15 @@ export class KyrieCli {
   }
   // A Kyr module as the engine reads it: the parsed module, as JSON, or the first error with its place.
   // Kyr's own command line (KyrCommand), given each file's text.
+  // `kyr grammar` reads the package's own grammars, and with --write keeps the reference (GrammarPage.page).
   private static kyr(args: string[]): number {
-    const { lines, status } = KyrCommand.main(args, file => readFileSync(file, 'utf8'));
-    for (const line of lines) { console.log(line); }
+    const grammar = args[0] === 'grammar', write = grammar && args.includes('--write');
+    const given = grammar ? ['grammar', 'packages/kyr-lang/src'] : args;
+    const { lines, status } = KyrCommand.main(given, file => readFileSync(file, 'utf8'));
+    if (write && status === 0) {
+      writeFileSync(GrammarPage.page, `${lines.join('\n')}\n`);
+      console.log(`wrote ${GrammarPage.page}`);
+    } else { for (const line of lines) { console.log(line); } }
     return status;
   }
   private static async compile(path: string): Promise<number> {

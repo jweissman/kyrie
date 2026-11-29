@@ -78,8 +78,11 @@ oracle (scripts/kyr-oracle.ts).
 
 - Kyr learnt by growing the door into a small story, the manual's first chapter:
   [doc/authoring/kyr-tutorial.md](../../doc/authoring/kyr-tutorial.md) (its example `src/examples/cell.kyr`).
+- Every form of declaration, its rules as the grammar writes them, its words and an example: the reference,
+  [doc/authoring/kyr-grammar.md](../../doc/authoring/kyr-grammar.md), written from the grammars and
+  `src/examples/forms.kyr` by `bin/kyrie kyr grammar --write` (`GrammarPage`; test/small/kyr-grammar holds it fresh).
 - How to write Kyr: [doc/authoring](../../doc/authoring).
 - The three levels (Effect, World and Mercy): [doc/design/direction-2026-11-28-two-kyrs.md](../../doc/design/direction-2026-11-28-two-kyrs.md).
 - The package's place among Kyrie's: [platform-separation.md](../../doc/architecture/mission-22-beta/platform-separation.md).
 
-The rest of the manual (a reference generated from the grammars, and the tutorial's later chapters) comes later.
+The rest of the manual (the tutorial's later chapters) comes later.

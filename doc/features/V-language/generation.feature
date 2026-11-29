@@ -282,11 +282,19 @@ Feature: Generation and tables
       re-scored (ecosystem 2.5 → 3). Advanced (29 Nov, lang-36-1129): the manual's first chapter
       (doc/authoring/kyr-tutorial.md), the door grown into a small story (packages/kyr-lang/src/examples/cell.kyr),
       every piece and command of it tested and Kyrie's runtime held to it both ways; the rubric re-scored beside Mercy
-      (no score moves). Left: the setting's words out of the grammar (OR-2156), the oracle over the fragment corpus
-      (OR-2561), the manual's generated reference and the tutorial's later chapters
+      (no score moves). Advanced (29 Nov, lang-39-1129): the manual's reference (doc/authoring/kyr-grammar.md),
+      written from the grammars and an example of every form (packages/kyr-lang/src/examples/forms.kyr) by
+      `bin/kyrie kyr grammar --write` (GrammarPage) and held fresh by test/small/kyr-grammar. Left: the setting's words
+      out of the grammar (OR-2156), the oracle over the fragment corpus (OR-2561), `kyr fmt` and the tutorial's later
+      chapters
     When: M22-beta, Instruments
 
   Scenario: Kyr's manual begins with a chapter that grows the door into a small story, every piece of it tested
     Spec: test/small/kyr-tutorial.test.ts
     In: the first chapter of Kyr's manual
     Test: shows only Kyr that is the cell's, as it is written there
+
+  Scenario: Kyr's reference is written from its grammars, an example of every form, and held fresh
+    Spec: test/small/kyr-grammar.test.ts
+    In: the grammar of Kyr, its reference
+    Test: is what the grammars and their examples write now

@@ -148,3 +148,21 @@ cell both ways, out and caught (test/small/kyr-reference).
 **Next, the cheapest after this:** the language reference generated from the grammars (an EBNF page from the Ohm
 sources, held fresh by a spec), then `kyr fmt` (ModuleWriter prints a module; a formatter is it read back and
 written).
+
+## Re-scored, 29 November: the reference
+
+The manual's reference is written from the grammars (lang-39-1129): doc/authoring/kyr-grammar.md, by `bin/kyrie kyr
+grammar --write` (GrammarPage, in the package). Each of the 38 forms of declaration World Kyr reads has its section in
+the order an author meets them: what it is for, its rules as the Ohm source writes them (with the grammar's own
+comments), the words it is written with, and an example. The examples are one module of the package's,
+packages/kyr-lang/src/examples/forms.kyr, a hamlet on a river with every form once; Kyr as written reads each as the
+form it stands for. Then come the rules the forms share (conditions, changes, values), and the base, Effect and Mercy
+grammars whole. test/small/kyr-grammar fails while the page differs from what the sources write, while a form has no
+example, and while an example is not its form. A form added to the grammar fails the reference until it has one.
+
+| Criterion | Was | Now | Why |
+|---|---|---|---|
+| **Ecosystem** | 3 | 3 | A reference an author outside Kyrie can read without the source. Still no editor support, no formatter, no user outside Kyrie. |
+| Documentation | pass | pass | A tutorial chapter and a generated reference, each tested. Not exemplary until the tutorial goes on past one chapter and the semantics cover every form, not only acts, rules and queries. |
+
+**Next:** `kyr fmt` (a module read and written again, re-parsing to the same module, idempotent over the corpus).
