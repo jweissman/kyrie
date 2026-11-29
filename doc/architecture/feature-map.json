@@ -2263,7 +2263,9 @@
         "Interface › The Spectrum's likenesses",
         "Interface › The Spectrum's colour",
         "Interface › What the Spectrum says before it is pressed",
-        "Interface › The Spectrum's creature and juice"
+        "Interface › The Spectrum's creature and juice",
+        "Interface › The Spectrum's cuts and sweeps",
+        "Interface › The menu's rows alike in both clients"
        ],
        "words": [
         "spectrum"

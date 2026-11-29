@@ -53,7 +53,8 @@ export class Spectrum {
     if (!booted && app.state.phase === 'title') { return <ZxConsole.Boot done={done} />; }
     const template = Spectrum.template(app);
     const air = ZxSky.of(app), mode = ZxColour.mode(app.state.options);
-    const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 } };
+    const colour = { mode, at: { ...air ? { air } : {}, depth: app.state.frame?.screen.place.depth ?? 0 },
+      motion: app.state.options.motion ?? 'swept' };
     return <div className="zx-app" data-render="spectrum" data-border={pulse ? 'white' : ZxConsole.border(app, template, mode)}
       data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>

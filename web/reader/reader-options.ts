@@ -15,8 +15,16 @@ export class ReaderOptions {
       const kept = JSON.parse(localStorage.getItem(this.key) ?? '{}') as Partial<Options>;
       return { size: kept.size ?? this.usual.size, rolls: kept.rolls ?? this.usual.rolls,
         render: render ?? kept.render ?? this.usual.render, sound: kept.sound === 'off' ? 'off' : 'on',
-        ...ReaderOptions.coloured(query, kept.colour) };
-    } catch { return { ...this.usual, ...render ? { render } : {}, ...ReaderOptions.coloured(query) }; }
+        ...ReaderOptions.coloured(query, kept.colour), ...ReaderOptions.moved(query, kept.motion) };
+    } catch {
+      return { ...this.usual, ...render ? { render } : {}, ...ReaderOptions.coloured(query),
+        ...ReaderOptions.moved(query) };
+    }
+  }
+  // The Spectrum's motion kept, or asked by the address for the visit (?motion=swept|cut|none: a frame sequence's).
+  static moved(query?: URLSearchParams, kept?: string): Pick<Options, 'motion'> {
+    const asked = query?.get('motion') ?? kept;
+    return asked === 'swept' || asked === 'cut' || asked === 'none' ? { motion: asked } : {};
   }
   // The Spectrum's colour kept, or asked by the address for the visit (?colour=light|land|border|plain: a sheet's).
   static coloured(query?: URLSearchParams, kept?: string): Pick<Options, 'colour'> {

@@ -87,3 +87,54 @@ animates nothing (test/small/no-flash).
 | a heavy blow taken | the painting alone shaken, a quarter of a cell and less, five steps of 70 ms, dying away; the boxes stand still |
 | a row pressed | one frame of BRIGHT inverse before it is taken |
 | a level gained | the border white once, for 420 ms |
+
+## Cuts and sweeps (OR-3058)
+
+The owner, later the same day: "We should experiment with some rather intense visual effects and motion design for the
+zx … slow color sweeps, dramatic cuts/fades with light and day and so on."
+
+A change that the engine's hint carries from one moment to the next is drawn once, on the place's painting alone
+(ZxTransits). The hint is `Frame.atmosphere`'s sky and light, read from the moment before and the moment now. Every
+step is a whole cell on the dark's ladder, never an alpha, a flash or a strobe. The words and rows stand still.
+
+| change | drawn | time |
+|---|---|---|
+| going under the ground | a hard cut to black, held a beat; then the painting opened from its middle outward, cell by cell | 1.4 s |
+| coming up out of it | the painting faded up from black, a whole step of the ladder at a time | 2.6 s |
+| through a door (a roof gone under or left) | a wipe from the left, a column of cells at a time, out of black | 0.64 s |
+| dawn | the light swept in from the east (the screen's right): a ragged band of cells stepping up the ladder, the night standing ahead of it | 4.2 s |
+| dusk, night falling | the dark drawn down from the top the same way; with Colour by the world, dusk's warmth drawn down with it, the old colours standing under the front | 4.2 s |
+
+Options › Motion:
+
+- **Swept** (the default): every change above;
+- **Cuts only**: going under and doors;
+- **None**.
+
+Reduced motion turns it all off. The frames are in `6-motion-swept/<size>/<change>/`, ten a second asked (about five
+landed, a screenshot taking its own time).
+
+**The call.** Swept is the default:
+
+- The cut to black going under is the most dramatic thing the Spectrum does, and it means something: the sky is gone.
+- The dawn sweep reads as the sun coming over.
+- The door's wipe is quick enough not to hold a player up.
+
+Cuts only remains for a player who wants the light to change at once.
+
+## The rows of the two clients, side by side (OR-3059)
+
+The lookbook draws both clients from the engine's own answers (`bin/kyrie lookbook`, its frames *scene* and
+*followed*). The census of their action rows:
+
+| what | mono | the Spectrum | closed |
+|---|---|---|---|
+| the rows, their order and words | the four, then Something else… | the same in play; the lookbook's specimen had paged the engine's page again, showing More… (1 of 2) where the engine said Something else… | the lookbook draws the Spectrum's rows as its screen does (ZxScreen.per) |
+| one indicator a row, the Atlas's tone on it alone | yes | yes, the same tones | (held by spectrum-parity.pin) |
+| digits | none (OR-2555) | none | |
+| a held row before it is pressed | its card says it; the take row says "Hold it, or press again" once armed | HOLD at its right | the Spectrum now says HOLD (OR-3054) |
+| a held row pressed once, by a tap | read and armed, "Hold it, or press again"; a second press takes it | a tap had lit and read it but never armed it, so a second tap read it again | a tap now arms it as Enter does, in mono's words (ZxKeys.take, ZxKeys.armed) |
+| a hold filling, then committed | a fill crossing the row, then held full | a band filling a cell at a time, then the row in BRIGHT inverse | |
+| a row's second look | under its words (row-aside), or a toast or card | the reserved line under the rows | open: mono's half is OR-2557, the lesson for the painted page |
+| a calling's figure | at icon size on its card | was not drawn | drawn two cells square on its row (OR-3055); the lookbook's census falls from 14 to 13 |
+| the keys | 1 to 9 unseen, arrows, Enter | the same, and Q/A, O/P | |

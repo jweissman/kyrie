@@ -196,19 +196,19 @@
 .zx-boot .zx { width: calc(100% - 32px); height: calc(100% - 32px); font-size: 16px; display: grid;
   grid-template-rows: 1fr auto; place-items: center; padding-bottom: 16px; box-sizing: border-box; }
 .zx-boot .zx-maker { margin: 0; color: var(--zx-bright); letter-spacing: 0; font-size: 32px; min-height: 32px; }
-/* The studio's stab (OR-3056), mono's ident in the machine's own (an instrument, as mono's is: its tones are the
+/* The studio's stab (OR-3056), mono's ident in the machine's own (an instrument, as mono's .ident is, in a class of its own: its tones are the
    Atlas's indicator's, never words'): the indicator a column of whole cells, a band of each tone risen a cell at a
    time, the diamond's four facets a row of cells at its tip lit one after another, the name typed under it; then the
    game's figure. Steady colours, whole steps. */
 .zx-stab { display: grid; justify-items: center; align-content: center; gap: 16px; }
 .zx-stab-upright { display: grid; grid-auto-rows: 32px; width: 32px; }
 .zx-stab-tip { display: grid; grid-template-columns: repeat(4, 16px); gap: 0 8px; height: 16px; }
-.ident .zx-band { display: block; width: 32px; height: 32px; background: #000000; }
-.ident .zx-facet { display: block; width: 16px; height: 16px; background: #000000; }
-.ident :is(.zx-band, .zx-facet).tone-gold { background: #FFFF00; }
-.ident :is(.zx-band, .zx-facet).tone-red { background: #FF0000; }
-.ident :is(.zx-band, .zx-facet).tone-green { background: #00FF00; }
-.ident :is(.zx-band, .zx-facet).tone-blue { background: #00FFFF; }
-.ident .zx-band.tone-violet { background: #FF00FF; }
+.ident-zx .zx-band { display: block; width: 32px; height: 32px; background: #000000; }
+.ident-zx .zx-facet { display: block; width: 16px; height: 16px; background: #000000; }
+.ident-zx :is(.zx-band, .zx-facet).tone-gold { background: #FFFF00; }
+.ident-zx :is(.zx-band, .zx-facet).tone-red { background: #FF0000; }
+.ident-zx :is(.zx-band, .zx-facet).tone-green { background: #00FF00; }
+.ident-zx :is(.zx-band, .zx-facet).tone-blue { background: #00FFFF; }
+.ident-zx .zx-band.tone-violet { background: #FF00FF; }
 .zx-stab-figure { width: 128px; height: 128px; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-boot .zx-rom { margin: 0; color: var(--zx-ink); }

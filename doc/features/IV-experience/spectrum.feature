@@ -304,6 +304,36 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's creature and juice
     Test: moves no row and no words, flashes no hue, and stills every motion under reduced motion
 
+  Scenario: reads the change from the engine's moments: under, up, a door, dawn, dusk, night
+    Spec: test/features/interface/spectrum-motion.pin.test.ts
+    In: Interface › The Spectrum's cuts and sweeps
+    Test: reads the change from the engine's moments: under, up, a door, dawn, dusk, night
+
+  Scenario: plays each change once, the first moment none, and keeps to Options' Motion
+    Spec: test/features/interface/spectrum-motion.pin.test.ts
+    In: Interface › The Spectrum's cuts and sweeps
+    Test: plays each change once, the first moment none, and keeps to Options' Motion
+
+  Scenario: begins in the old moment and ends in the new, slow for the light and quick for a place
+    Spec: test/features/interface/spectrum-motion.pin.test.ts
+    In: Interface › The Spectrum's cuts and sweeps
+    Test: begins in the old moment and ends in the new, slow for the light and quick for a place
+
+  Scenario: only ever steps a cell down the dark: nothing lighter than the painting, no colour mixed in
+    Spec: test/features/interface/spectrum-motion.pin.test.ts
+    In: Interface › The Spectrum's cuts and sweeps
+    Test: only ever steps a cell down the dark: nothing lighter than the painting, no colour mixed in
+
+  Scenario: draws the same rows in the same order, with the same words and tones, on the lookbook's frames
+    Spec: test/features/interface/spectrum-parity.pin.test.ts
+    In: Interface › The menu's rows alike in both clients
+    Test: draws the same rows in the same order, with the same words and tones, on the lookbook's frames
+
+  Scenario: says what mono says of a held row once a press has armed it
+    Spec: test/features/interface/spectrum-parity.pin.test.ts
+    In: Interface › The menu's rows alike in both clients
+    Test: says what mono says of a held row once a press has armed it
+
   @OR-2222 @P3 @direction
   Scenario: The Spectrum
     Wanted: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five
@@ -638,3 +668,25 @@ Feature: The Spectrum: the player descaled, a rendering option
     How: the engine should type a place's kind and its people for every client (a field on the place, not its words);
       Moods.place then reads the field
     When: M22-gamma, Game
+
+  @OR-3060 @P3 @requirement
+  Scenario: The Spectrum's studio stab is silent
+    Wanted: The Spectrum's studio stab is silent: an 8-bit sting under the soft and safe sound rules (AySafety) was
+      asked with the picture, but the browser plays nothing before a gesture and the stab comes before any | the
+      owner's play, 29 November
+    Status: open
+    How: sound the sting at the first gesture where the stab was seen within it (a key or a touch that ends the stab
+      plays its last bar), or at the title's first press; a tracker piece of its own (Moods.page('stab')) measured by
+      scripts/spectrum-audio.ts
+    When: M22-beta, Game
+
+  @OR-3061 @P3 @direction
+  Scenario: The change of a moment named by the engine
+    Wanted: The change of a moment named by the engine: the Spectrum reads going under, coming up, a door, dawn and
+      dusk from two of the engine's moments in a row (ZxTransits.kind); the engine could say the change itself
+      (Frame.atmosphere's came: under, up, door, dawn, dusk), so that every client cuts and sweeps on the same event,
+      a rest's hours passing among them | zxlook-1129, 29 November
+    Status: open
+    How: the session keeps the moment before and says the change in the frame's hint; ZxTransits reads it in place of
+      its own comparison
+    When: M22-gamma, Instruments

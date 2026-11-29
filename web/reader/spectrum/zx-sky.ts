@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import { Atmospheres, type AirLevels, type Atmosphere, type Sky } from '../../../src/presentation/atmosphere';
+import { Atmospheres, type AirLevels, type Atmosphere, type Light, type Sky } from '../../../src/presentation/atmosphere';
 import type { ReaderApp } from '../reader-app';
 import { Stage } from '../stage/stage';
 
@@ -10,7 +10,7 @@ import { Stage } from '../stage/stage';
 // paintings (a scene, a fight, a thing looked at) the weather and the light, a likeness (a talk, a trade) the light
 // alone, the book and the pages before play nothing. Under reduced motion it is still: the levels asked, at once, and
 // the weather a still texture, said in words on the console's line.
-export interface ZxAirAsked { levels: AirLevels; sky: Sky }
+export interface ZxAirAsked { levels: AirLevels; sky: Sky; light?: Light }
 export class ZxSky {
   static shown: AirLevels = Atmospheres.none;
   private static sky?: Sky;
@@ -33,7 +33,7 @@ export class ZxSky {
   // What a template's painting is asked to show of the moment's atmosphere, if anything.
   static asked(atmosphere: Atmosphere | undefined, kind: string): ZxAirAsked | undefined {
     if (!atmosphere || !(ZxSky.weathered.has(kind) || ZxSky.lit.has(kind))) { return undefined; }
-    return { levels: Atmospheres.levels(atmosphere), sky: atmosphere.sky };
+    return { levels: Atmospheres.levels(atmosphere), sky: atmosphere.sky, light: atmosphere.light };
   }
   // What of the shown air a template draws: the place's painting what is seen under its sky (Atmospheres.seen), a
   // likeness only the dark.

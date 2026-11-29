@@ -6,6 +6,7 @@ import { ZxSky, type ZxAirAsked } from './zx-sky';
 import { ZxWeather } from './zx-weather';
 import { ZxUnread } from './zx-unread';
 import { ZxColour } from './zx-colour';
+import { ZxTransits, type ZxMotion, type ZxTransit } from './zx-transit';
 
 // A painting in the Spectrum's colours and resolution (ZxFilter), filling the screen behind its boxes of words (the
 // owner, 29 November: "make the image take up the entire background"): cover-cropped to the grid's whole cells, about
@@ -32,8 +33,8 @@ export class ZxPainting {
   static readonly timings: ZxTiming[] = [];
   private static work?: CanvasRenderingContext2D | null;
   private static warmed = false;
-  static View({ src, focus, grid, air, kind, sitter, tint, shaken }: { src: string; focus?: number; grid: ZxGrid;
-    air?: ZxAirAsked; kind?: string; sitter?: ZxSitter; tint?: number[]; shaken?: [number, number] }) {
+  static View({ src, focus, grid, air, kind, sitter, tint, shaken, motion }: { src: string; focus?: number; grid: ZxGrid;
+    air?: ZxAirAsked; kind?: string; sitter?: ZxSitter; tint?: number[]; shaken?: [number, number]; motion?: ZxMotion }) {
     const canvas = useRef<HTMLCanvasElement>(null), [drawn, draw] = useState<string>(), [face, place] = useState<string>();
     const width = grid.cols * 8, height = grid.rows * 8, asked = air ? JSON.stringify(air) : '';
     const held = sitter ? `${sitter.across}:${sitter.down}:${sitter.clear.join()}` : '', tinted = tint?.join('') ?? '';
@@ -45,7 +46,13 @@ export class ZxPainting {
         const base = made instanceof HTMLCanvasElement ? made : ZxPainting.tinted(made, tint);
         if (base instanceof HTMLCanvasElement) { to.drawImage(base, 0, 0); }
         else if (!air) { to.putImageData(base.data, 0, 0); }
-        else { stop = ZxPainting.weather(to, base, { air, kind: kind ?? 'scene' }); }
+        else {
+          const transit = ZxPainting.transit(air, kind ?? 'scene', motion ?? 'swept');
+          const before = transit && tint && ZxTransits.darkens(transit) && !(made instanceof HTMLCanvasElement)
+            ? made.screen : undefined;
+          stop = ZxPainting.weather(to, base, { air, kind: kind ?? 'scene', ...transit ? { transit } : {},
+            ...before ? { before } : {} });
+        }
         draw(`${src}@${width}x${height}`);
         place(made instanceof HTMLCanvasElement || !made.face ? undefined : made.face.map(v => v.toFixed(3)).join(','));
       });
@@ -111,30 +118,52 @@ export class ZxPainting {
   static said(air: ZxAirAsked): string {
     return Object.entries(air.levels).filter(([, v]) => v > 0).map(([k, v]) => `${k}:${+v.toFixed(2)}`).join(' ') || 'none';
   }
+  // The change of the moment the place's painting is drawn after (ZxTransits), where it is one drawn: a place's
+  // paintings alone (a likeness keeps the last place's moment), none under reduced motion.
+  static transit(air: ZxAirAsked, kind: string, motion: ZxMotion): ZxTransit | undefined {
+    if (!ZxSky.weathered.has(kind) || ZxSky.still()) { return undefined; }
+    return ZxTransits.seen({ sky: air.sky, light: air.light ?? 'day', levels: air.levels }, motion, performance.now());
+  }
   // The air drawn on a painting: a tick at a time (25 a second) while anything of it moves or eases, once where it is
   // still (reduced motion, or the air come to rest with nothing falling); the loop let go when the screen goes.
   private static weather(to: CanvasRenderingContext2D, made: { data: ImageData; screen: ZxScreen },
-    at: { air: ZxAirAsked; kind: string }): () => void {
+    at: { air: ZxAirAsked; kind: string; transit?: ZxTransit; before?: ZxScreen }): () => void {
     const out = new ImageData(made.data.width, made.data.height), still = ZxSky.still();
-    let work: ZxScreen | undefined, frame = 0, last = -1;
+    let work: ZxScreen | undefined, old: ZxScreen | undefined, frame = 0, last = -1, passing = !!at.transit;
     const paint = (now: number) => {
-      const tick = still ? 0 : Math.floor(now / (1000 / ZxWeather.rate));
-      if (tick !== last) {
+      const tick = still ? 0 : Math.floor(now / (1000 / ZxWeather.rate)), t = at.transit;
+      const p = t && passing ? ZxTransits.part(t, now) : 1;
+      if (tick !== last || p < 1) {
         last = tick;
-        const started = performance.now(), shown = ZxSky.drawn(ZxSky.ease(at.air, now, still), { kind: at.kind, sky: at.air.sky });
-        if (!ZxWeather.drawn(shown)) { to.putImageData(made.data, 0, 0); }
+        const started = performance.now(), levels = ZxPainting.levels(at.air, t, { p, now, still });
+        if (p >= 1) { passing = false; }
+        const shown = ZxSky.drawn(levels, { kind: at.kind, sky: at.air.sky });
+        if (!ZxWeather.drawn(shown) && p >= 1) { to.putImageData(made.data, 0, 0); }
         else {
           work = ZxWeather.draw(made.screen, shown, tick, work);
+          if (t && p < 1) {
+            old = at.before ? ZxWeather.draw(at.before, shown, tick, old) : undefined;
+            ZxTransits.apply(work, t, p, old);
+          }
           ZxFilter.rgba(work, out.data); to.putImageData(out, 0, 0);
         }
         ZxSky.timed(performance.now() - started);
         const moving = shown.rain > 0 || shown.snow > 0 || shown.fog > 0;
-        if (still || (!moving && ZxSky.settled(at.air))) { return; }
+        if (still || (p >= 1 && !moving && ZxSky.settled(at.air))) { return; }
       }
       frame = requestAnimationFrame(paint);
     };
     paint(performance.now());
     return () => cancelAnimationFrame(frame);
+  }
+  // The levels the painting is drawn at: while a transit passes, the new moment's at once where it lightens (the old
+  // dark standing ahead of its front, ZxTransits.extra) and the old moment's where it darkens (the new dark drawn
+  // behind its front); once it has passed, the new moment's at once; else eased as ever (ZxSky.ease).
+  static levels(air: ZxAirAsked, t: ZxTransit | undefined, at: { p: number; now: number; still: boolean }) {
+    if (!t) { return ZxSky.ease(air, at.now, at.still); }
+    if (at.p >= 1) { return ZxSky.ease(air, at.now, true); }
+    ZxSky.shown = ZxTransits.darkens(t) ? t.from : t.to;
+    return ZxSky.shown;
   }
   // The filter compiled by the browser before the first painting is asked, in its idle time (ZxFilter.warm).
   static warm() {

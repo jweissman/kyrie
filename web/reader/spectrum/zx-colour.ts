@@ -29,7 +29,8 @@ export interface ZxColourAt { air?: Pick<Atmosphere, 'light' | 'sky' | 'terrain'
 export class ZxColour {
   static readonly modes: readonly ZxColourMode[] = ['world', 'plain', 'light', 'land', 'border'];
   // The moment's colour for the screens under it (Spectrum.View provides it in play): the mode, and what it reads.
-  static readonly Asked = createContext<{ mode: ZxColourMode; at: ZxColourAt } | undefined>(undefined);
+  static readonly Asked = createContext<{ mode: ZxColourMode; at: ZxColourAt; motion?: 'swept' | 'cut' | 'none' }
+    | undefined>(undefined);
   // The mode the settings make: the one Options sets, else the first of its values (the one that read best).
   static mode(now: Partial<Settings>): ZxColourMode {
     return now.colour ?? (OpeningPages.settings.find(s => s.key === 'colour')?.values[0]?.id as ZxColourMode | undefined)

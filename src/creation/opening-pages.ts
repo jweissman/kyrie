@@ -74,6 +74,8 @@ export interface Settings {
   sound?: 'off' | 'on';
   // The Spectrum's colour (OR-3051): how its paintings' cells answer the moment, in its dress alone (ZxColour).
   colour?: 'world' | 'plain' | 'light' | 'land' | 'border';
+  // Its cuts and sweeps (OR-3058): on a change of place, light or day, swept and cut, cut only, or none (ZxTransits).
+  motion?: 'swept' | 'cut' | 'none';
 }
 type Value = { id: string; label: string; note: string };
 // only: shown under that rendering alone.
@@ -173,6 +175,13 @@ export class OpeningPages {
       { id: 'land', label: 'By the land', note: 'each land and depth its own few colours' },
       { id: 'border', label: 'The border', note: 'the border answers the hour, the weather and the hurt' },
       { id: 'plain', label: 'Plain', note: 'the paintings in their own colours' }],
+    only: 'spectrum' },
+    // Its motion (the owner, 29 November: "slow color sweeps, dramatic cuts/fades with light and day"; OR-3058): the
+    // first the one that read best on the frames (scripts/spectrum-motion-frames.ts).
+    { key: 'motion', label: 'Motion', values: [
+      { id: 'swept', label: 'Swept', note: 'dawn swept in, dusk drawn down, a cut to black going under' },
+      { id: 'cut', label: 'Cuts only', note: 'a cut going under, a wipe through a door' },
+      { id: 'none', label: 'None', note: 'each painting at once' }],
     only: 'spectrum' }];
   // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame
   // applies to every page (OR-2222); else none, and each page's own hints stand.
