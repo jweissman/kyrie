@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
-import { ModuleParser } from '../../src/lang/module-parser';
-import { Routes } from '../../src/lang/routes';
-import type { Module, Pursuit } from '../../src/lang/module';
+import { ModuleParser, Routes, type Module, type Pursuit } from 'kyr-lang';
 
 // A pursuit that seeks the company wherever it stands (the requests' R54; the maturity track's step 5): `seeks the
 // company`, said again for each room of the module once its files are joined. The Wrong Boat's hunt had been sixty

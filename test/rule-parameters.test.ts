@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 
 // The rules every world shares name their actions' parameters as no adventure names a thing: a parameter that shadows

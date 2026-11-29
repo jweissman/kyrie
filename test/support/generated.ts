@@ -1,6 +1,6 @@
 import type { PlaySession } from '../../src/session/play-session';
 import type { Placement } from '../../src/world/world-assembler';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Journey } from '../../src/session/journey';
 import type { Battle } from '../../src/arena';

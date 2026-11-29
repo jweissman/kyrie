@@ -3,7 +3,7 @@ import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 
 // A scene's telling on arrival, held to a budget (the owner, 12 November: "a test that fails if average scene

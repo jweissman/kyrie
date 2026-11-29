@@ -1,4 +1,4 @@
-import { ParseCache } from './lang/parse-cache';
+import { ParseCache } from 'kyr-lang';
 
 // What an operation cost, stage by stage, so that a small one which draws in much of the setting is seen doing it (the
 // owner, 14 November: the cost of parsing Kyr, installing modules, invoking Deem, instantiating a world or starting a

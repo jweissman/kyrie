@@ -1,27 +1,20 @@
 import type { DeemValue } from 'deem';
 import { Costs } from '../costs'; import { Content } from '../content';
 import { RoleRequirements, type RoleContract } from './role-requirements';
-import { WorldConstructs } from '../lang/world-constructs';
+import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
+  type Module, Diagnostics, type SourceFile, Superseded, Bringing, ModuleSource, type FileSource, SemanticRecords,
+  Routes } from 'kyr-lang';
 import { LocalKinds } from '../canon/local-catalog';
 import { RandomStreams } from '../random-streams';
-import { ModuleParser } from '../lang/module-parser';
-import { KeptParses } from '../lang/kept-parses'; import { TextHash } from '../lang/text-hash';
-import type { VocabularyContext, ReadAmong, KindReads, Module } from '../lang';
-import { Diagnostics, type SourceFile } from '../lang/diagnostics';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
 import type { InstalledModule } from './definition';
 import type { BundleSource } from './bundle-source';
-import { Superseded } from '../lang/superseded';
-import { Bringing } from '../lang/bringing';
 import { ModuleShadow } from './module-shadow';
 import { CompiledModules, type Compiled } from './compiled-modules';
-import { ModuleSource, type FileSource } from '../lang/module-source';
-import { SemanticRecords } from '../lang/semantic-record';
 import { ModuleCanon } from './module-canon';
 import { FictionalTime } from './fictional-time';
 import { Composition, type Composed, type ManifestEntry } from '../world/compose/composition';
-import { Routes } from '../lang/routes';
 import { ModuleExports, type ExportEntry } from './module-exports';
 import { ModuleFiles } from './module-files';
 import { StandardRules } from './standard-rules';
@@ -87,7 +80,7 @@ export interface BundleManifest {
   // Why a going-on keeps no clock, when it keeps none: it waits on the company, and grows no worse for it (PT-29).
   unclocked?: string;
   // A region's land, for its map (see LandChart): its own ids, which installing it prefixes.
-  chart?: import('../lang/module').LandChart;
+  chart?: import('kyr-lang').LandChart;
 }
 export class ModuleBundle {
   // Rule modules named in a manifest resolve to data/rules; "world" is the standard set every world uses.

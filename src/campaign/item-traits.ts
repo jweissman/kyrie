@@ -1,6 +1,5 @@
 import type { ItemCatalog } from '../item-catalog';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Module } from '../lang/module';
+import { ModuleWriter, type Module } from 'kyr-lang';
 
 // What the rules need to know of each kind of thing a module holds: worn, used up, a light, a light's fuel, and what
 // burns what. Asserted once for every kind present, when the module is composed and again when a company's gear is

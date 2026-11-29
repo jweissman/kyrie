@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { FactLineage, KeptReading, ModuleParser, ModuleWriter, Stamps, World, type Change } from '../../src/lang/index';
+import { FactLineage, KeptReading, ModuleParser, ModuleWriter, Stamps, World, type Change } from 'kyr-lang';
 
 // A world's lists read off their lines (FactLineage) read as the whole lists do: the facts by an argument, in the
 // order the lists hold them; what an exclusive assert displaces; what differs between two worlds; and the change

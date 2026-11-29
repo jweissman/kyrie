@@ -3,7 +3,7 @@ import { Tiny } from '../../support/tiny';
 import { Grounds } from '../../../src/presentation/grounds';
 import { Surfaces } from '../../../src/presentation/surfaces';
 import { Undertakings } from '../../../src/presentation/undertakings';
-import { ModuleWriter } from '../../../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 
 // The second opening (OR-2310; doc/design/direction-2026-11-28-openings.md): "it began the morning an army appeared on
 // the hills", hiding in a farm's hole as the army rushes over, staged by a farm's own Kyr with its roles bound

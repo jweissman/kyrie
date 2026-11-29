@@ -1,4 +1,4 @@
-import type { ArenaAbility } from '../lang/parse';
+import type { ArenaAbility } from 'kyr-lang';
 import type { Creature } from '../creature';
 
 // A healing cantrip mends each member once between rests, out of a fight (R10-12, R11-05, the lead's ruling of 13

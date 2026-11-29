@@ -1,4 +1,4 @@
-import type { LandChart } from '../lang';
+import type { LandChart } from 'kyr-lang';
 import type { BundleManifest, BundleRequest } from './module-bundle';
 import type { ModuleDraft } from './module-namespace';
 import { ModuleCanon } from './module-canon';

@@ -6,7 +6,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Composition } from '../src/world/compose/composition';
 import { WorldAssembler } from '../src/world/world-assembler';
 import type { CreatureStore } from '../src/creature-store';

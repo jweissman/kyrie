@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 
 // What a trader would buy and has not the coin for is said, not left out (round 6: a dead man's box, a string of rings

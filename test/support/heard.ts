@@ -1,5 +1,5 @@
 import type { Campaign } from '../../src/campaign/campaign';
-import { EntityIndex, ModuleWriter } from '../../src/lang/index';
+import { EntityIndex, ModuleWriter } from 'kyr-lang';
 
 // The company told of every town of its country, as the milestones on its roads tell them (RegionRoads.unnamed): for a
 // spec whose matter is the journeys between towns, not how the company comes to hear of them. Since the map draws what

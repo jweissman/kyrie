@@ -1,4 +1,4 @@
-import type { Amount, ArenaAbility, Effect } from '../lang/parse';
+import type { Amount, ArenaAbility, Effect } from 'kyr-lang';
 import { MechanicsText } from './mechanics-text';
 import { Volley } from '../rules/volley';
 import { Expressions } from '../expressions';

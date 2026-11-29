@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
-import { ModuleWriter } from '../../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { HonestPlayer } from '../../support/honest-player';
 

@@ -3,7 +3,7 @@ import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 
 // What a journey gives a test that the adventures' authors asked for: a topic named by who is asked (Fair Weather's

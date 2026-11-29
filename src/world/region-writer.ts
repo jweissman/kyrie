@@ -1,4 +1,4 @@
-import { ModuleSource } from '../lang/module-source';
+import { ModuleSource, type VocabularyContext } from 'kyr-lang';
 import { RegionNews } from './region-news';
 import { RegionIds } from '../region-ids';
 import type { Landmark } from './region-land';
@@ -41,7 +41,6 @@ import { RegionAnimals } from './region-animals';
 import { RegionRovers } from './region-rovers';
 import { RegionQuarters } from './region-quarters';
 import { GeneralStores } from './general-stores';
-import type { VocabularyContext } from '../lang';
 import { StoryPeople } from './story-people';
 import { RegionMeetings } from './region-meetings';
 import { ModuleCanon } from '../campaign/module-canon';

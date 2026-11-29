@@ -9,7 +9,7 @@ import { Targeting } from './targeting'; import { Fighting } from './rules/fight
 import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { Positions } from './rules/positions'; import { HitDicePool } from './rules/hit-dice-pool';
-import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from './lang/parse';
+import { ItemCatalog } from './item-catalog'; import type { ArenaAbility } from 'kyr-lang';
 import { Telegraph } from './telegraph'; import { FighterBody } from './fighter-body';
 import type { BattleState, CombatEvent, Command, EncounterParticipant, Fighter, Moment, Outcome, Scenario, Team } from './model';
 

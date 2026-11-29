@@ -17,7 +17,7 @@ import { Runner } from '../src/cli/runner';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Itineraries } from '../src/ui/itinerary';
 import { JourneyCourse } from '../web/reader/journey-course';
 import type { Campaign, CampaignEvent } from '../src/campaign/campaign';

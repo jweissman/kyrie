@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex } from '../lang/entity-index';
+import { EntityIndex } from 'kyr-lang';
 import { Content } from '../content';
 
 // What a creature is called when its fight is told after it, as the company knew it: one of a band by its place in

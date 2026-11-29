@@ -6,7 +6,7 @@ import { EngineHost } from './engine-host';
 import { ParseKeep } from './parse-keep';
 import { EngineAhead } from './engine-ahead';
 import { SiteSnapshots } from './site-snapshots';
-import { ParseCache } from '../../src/lang/parse-cache';
+import { ParseCache } from 'kyr-lang';
 import type { Envelope, Message } from '../../src/creation/protocol';
 
 // The engine's worker: Kyrie runs here, away from the page, so the page answers at once whatever the engine is doing.

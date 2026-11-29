@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { World } from '../src/lang/world';
-import type { Change } from '../src/lang/module';
+import { ModuleParser, World, type Change } from 'kyr-lang';
 
 // A product before a sum, and parentheses that group (Low Water's and Tessary's friction, LW-7 and TS-W7, the
 // register's AUT-05): arithmetic ran left to right, so "watch(clock) * 10 - tallyWaitFrom(ossel)" worked only because

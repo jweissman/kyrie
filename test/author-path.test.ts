@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { NewTool } from '../src/cli/new-tool';
 import { VerifyTool } from '../src/cli/verify-tool';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 
 // The author's path (the owner, 20 November: an adventure-writing agent missed verify, reach, voice repeats and the

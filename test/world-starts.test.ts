@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Generated worlds that would not start, found by starting a hundred and ten of them (cov0 to cov109, by each
 // origin for the first thirty). In cov2 the town nearest the mine keeps its god at a cross by the way and has no

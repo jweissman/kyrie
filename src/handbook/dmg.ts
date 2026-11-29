@@ -4,7 +4,7 @@ import type { Book, Entry, Section } from './model';
 import { KyrDoc } from './kyr-doc';
 import { OrsinoAppendix, type Definition } from './orsino-appendix';
 import { HandbookText } from './text';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 
 interface Kit { id: string; name: string; about: string; slots?: Record<string, { is: string }>;
   proposals?: Record<string, { table: string; by?: string }>; provides?: string[]; modules?: unknown[] }

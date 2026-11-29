@@ -5,7 +5,7 @@ import { RegionShops } from './region-shops';
 import { RegionMarket } from './region-market';
 import { Outfitters } from './outfitters';
 import { SettlementWriter } from './settlement-writer';
-import { VoiceWords } from '../lang/index';
+import { VoiceWords } from 'kyr-lang';
 import { CommunityWriter } from './community/community-writer';
 import { RegionSites } from './region-sites';
 import { RegionNews } from './region-news';

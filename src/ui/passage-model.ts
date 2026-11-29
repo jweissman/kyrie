@@ -1,14 +1,7 @@
 import { Harm } from '../rules/harm';
-import { ModuleWriter } from '../lang/module-writer';
-import { KeptPredicates } from '../lang/kept-predicates';
-import { ObservationText } from '../lang/observation-text';
-import { ItemNames } from '../lang/item-names';
+import { ModuleWriter, KeptPredicates, ObservationText, ItemNames, type Entity, type Module, type Predicate,
+  WorldReads, KeptReading, type Kept, type World, QueryIndex } from 'kyr-lang';
 import { LocalObservations } from '../campaign/local-observations';
-import type { Entity, Module, Predicate } from '../lang/module';
-import { WorldReads } from '../lang/world-reads';
-import { KeptReading, type Kept } from '../lang/kept-reading';
-import type { World } from '../lang/world';
-import { QueryIndex } from '../lang/query-index';
 
 // The ways from a place as read, and what they read (nothing where they read everything: see WorldReads).
 type Read = Kept<readonly WayInfo[]>;

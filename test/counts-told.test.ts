@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ObservationText } from '../src/lang/observation-text';
+import { ModuleParser, ModuleCompiler, ObservationText, World } from 'kyr-lang';
 import { RuntimeCapabilities } from '../src/campaign/runtime-capabilities';
-import { World } from '../src/lang/world';
 
 // A count said in words where the author asks it: Garth said "I've lost 1 to them so far", and an aim "5 graves stand
 // open" (play 9). A reading stays a figure ("The dial reads 12."), as a price in a choice's words does ("— 3 coin").

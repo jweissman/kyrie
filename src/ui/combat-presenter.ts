@@ -4,7 +4,7 @@ import { Content } from '../content';
 import { Conditions } from '../ports/conditions';
 import type { BattleState, CombatEvent } from '../model';
 import { ItemCatalog } from '../item-catalog';
-import { ItemNames } from '../lang/item-names';
+import { ItemNames } from 'kyr-lang';
 import { Counted } from '../counted';
 import { Words } from '../presentation/words';
 import { DefenseTelling } from './defense-telling';

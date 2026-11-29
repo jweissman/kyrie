@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { OwnWords } from '../src/presentation/own-words';
-import type { Module, Operator } from '../src/lang/module';
+import type { Module, Operator } from 'kyr-lang';
 
 // Someone who tells of a thing in their own words is not also asked about it in the shared ones (the owner, 3
 // November: "Ask Cyril about Wapshott's Circus" beside Cyril's own "Ask Cyril about the circus").

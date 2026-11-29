@@ -1,8 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Objective, Predicate } from '../lang/module';
-import { EntityIndex } from '../lang/entity-index';
-import { ItemNames } from '../lang/item-names';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Objective, type Predicate, EntityIndex, ItemNames, ModuleWriter } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { Means } from './means';
 

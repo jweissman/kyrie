@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleCompiler, ModuleWriter, Reads, World } from 'kyr-lang';
 import { CampaignTick } from '../src/campaign/campaign-tick';
-import { Reads } from '../src/lang/reads';
-import { World } from '../src/lang/world';
 
 // What a world shares with the worlds forked from it, and how a reading of some names is held to a later world:
 // what lets a watch's work follow only what has changed (Mission 15).

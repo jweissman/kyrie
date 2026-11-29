@@ -1,5 +1,5 @@
 import type { PlaySession } from '../../src/session/play-session';
-import { ModuleWriter } from '../../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 
 // Wren's mine as its recorded descent knows it (test/fixtures/descent/wren.choices, re-recorded 27 November): the adit
 // level's goblins at the crossing, their chief at the spring, and the gnolls who come in when the crossing is cleared

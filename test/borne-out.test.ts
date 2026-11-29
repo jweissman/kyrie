@@ -3,7 +3,7 @@ import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
 import type { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Noted, type Note } from '../src/presentation/noted';

@@ -1,9 +1,7 @@
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CombatEvent } from '../model';
-import type { Change, Entity, Operator } from '../lang/module';
-import type { World } from '../lang/world';
-import { ObservationText } from '../lang/observation-text';
+import { type Change, type Entity, type Operator, type World, ObservationText } from 'kyr-lang';
 
 export interface CommandResolution {
   version: 1; id: string; actor?: string; source: string;

@@ -6,7 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { RegionGeography } from '../src/world/region-geography';
 import { GeneratedWorld } from './support/generated';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { Region } from '../src/world/region-writer';
 
 // Who is on the roads. Thorn's country has a traveller on each road, out from nine to three one way and the next day

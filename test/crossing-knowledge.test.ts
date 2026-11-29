@@ -4,9 +4,8 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
-import type { Change } from '../src/lang/module';
 
 // What the company has learned in play does not stop a later country being joined to the world (the independent
 // review's A1, and the owner's "invalid knowledge"): once it had learned a fact an observation teaches without its

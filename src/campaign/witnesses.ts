@@ -1,6 +1,4 @@
-import { World } from '../lang/world';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Operator } from '../lang/module';
+import { World, ModuleWriter, type Operator } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 
 // Bounded direct perception: present at the attempt, alive at commit, not a participant. No offscreen hearsay.

@@ -4,9 +4,8 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, type World } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
-import type { World } from '../src/lang/world';
 import { RegionRumours } from '../src/world/region-rumours';
 
 // An origin's ending leaves a successor (the play-structure investigation's PT-01: a resolution had ended in "Nothing

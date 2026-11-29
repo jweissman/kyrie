@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../../src/presentation/player-view';
 import { DeepOrder } from '../../src/world/deep/deep-order';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';

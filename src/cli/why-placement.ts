@@ -4,7 +4,7 @@ import { RandomStreams } from '../random-streams';
 import type { WorldReport } from '../world/world-assembler';
 import type { WhySources } from './why-sources';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
-import { ModuleParser } from '../lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 
 type Candidate = Extract<TraceEntry, { kind: 'candidate' }>;
 type Bound = Extract<TraceEntry, { kind: 'bound' }>;

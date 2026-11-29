@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ModuleCompiler, ModuleParser, ModuleWriter, type Module } from '../../src/lang';
+import { ModuleCompiler, ModuleParser, ModuleWriter, type Module } from 'kyr-lang';
 
 // `If` beyond an act's consequences (OR-1841, after OR-1333's first slice): a guard on a change in a Rule's changes,
 // an Event's `then`, a Promise's effects and a Topic's `On discuss`, read as the rule fires (the event comes, the

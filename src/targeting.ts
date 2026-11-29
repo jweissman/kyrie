@@ -1,5 +1,5 @@
 import type { Fighter } from './model';
-import type { ArenaAbility, Target } from './lang/parse';
+import type { ArenaAbility, Target } from 'kyr-lang';
 import { Effects } from './effects';
 import { FighterBody } from './fighter-body';
 

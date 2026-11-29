@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { RunnerFind } from './support/runner-find';
 
 // Fun Friday (20 November; doc/design/fun-fridays.md): working on machines and repairing things (#38, #217). Hesper

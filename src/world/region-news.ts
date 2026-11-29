@@ -1,7 +1,7 @@
 import { Draw } from './land/draw';
 import { Foundings } from './founding';
 import { SettlementScenes } from './settlement-scenes';
-import { VoiceWords } from '../lang/index';
+import { VoiceWords } from 'kyr-lang';
 import type { Region, Settlement } from './region-writer';
 import tables from '../../data/generation/scenes/traffic.json';
 

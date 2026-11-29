@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Journey } from '../src/session/journey';
-import { Endings } from '../src/lang/endings';
+import { Endings } from 'kyr-lang';
 import { Tiny } from './support/tiny';
 
 // The Grand Tour's friction 23 (GTR-23): what the company learned by seeing or reading something was known only after

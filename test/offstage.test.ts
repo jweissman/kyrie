@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 import { readFileSync } from 'node:fs';
 
 // Wapshott's Circus's 4 (WPC-04): those not yet in the story were parked in a real room and met there (Madame Sallow

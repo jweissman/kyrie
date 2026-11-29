@@ -1,7 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, mock, spyOn } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ParseCache } from '../src/lang/parse-cache';
+import { ModuleParser, ParseCache } from 'kyr-lang';
 import { LeanCaches } from './support/lean-caches';
 import type { Frame, Message } from '../src/creation/protocol';
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner } from '../../../src/cli/runner';
-import { ModuleWriter } from '../../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { CompanyKnowledge } from '../../../src/presentation/company-knowledge';
 import { Doable } from '../../../src/presentation/doable';
 import { PlayerView } from '../../../src/presentation/player-view';

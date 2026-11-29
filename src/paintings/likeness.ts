@@ -1,4 +1,4 @@
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 import likeness from '../../data/paintings/likeness.json';
 import unfit from '../../data/paintings/unfit.json';
 import pcs from '../../data/paintings/pcs.json';

@@ -1,4 +1,4 @@
-import type { Amount } from '../lang/parse';
+import type { Amount } from 'kyr-lang';
 import type { ConditionInstance } from '../creature';
 import type { Modifiers } from './modifiers';
 import type { Expressions } from '../expressions';

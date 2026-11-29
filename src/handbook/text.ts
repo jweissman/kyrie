@@ -1,5 +1,5 @@
 import { Canon } from '../canon/canon';
-import { parseAbility } from '../lang/parse';
+import { parseAbility } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 import { Content } from '../content';
 import { MechanicsText } from '../presentation/mechanics-text';

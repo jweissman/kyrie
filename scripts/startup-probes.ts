@@ -40,13 +40,13 @@ export class StartupProbes {
   }
   // Every probe laid on the code a start runs; imported here, after the scale's own import was measured.
   static async install(clones = true): Promise<void> {
-    const { ModuleCompiler } = await import('../src/lang/module-compiler');
+    const { ModuleCompiler } = await import('kyr-lang');
     const { ModuleAssembly } = await import('../src/campaign/module-assembly');
     const { ModuleInstallations } = await import('../src/campaign/module-installations');
     const { ModuleNamespace } = await import('../src/campaign/module-namespace');
     const { ModuleBundle } = await import('../src/campaign/module-bundle');
     const { CreatureFacts } = await import('../src/campaign/creature-facts');
-    const { Discovery } = await import('../src/lang/discovery');
+    const { Discovery } = await import('kyr-lang');
     const { RoleRequirements } = await import('../src/campaign/role-requirements');
     this.wrap(ModuleCompiler.prototype, 'validate', 'validate');
     this.wrap(ModuleCompiler.prototype, 'instantiate', 'instantiate');
@@ -61,7 +61,7 @@ export class StartupProbes {
     const { CanonInstall } = await import('../src/campaign/canon-install');
     const { Campaign } = await import('../src/campaign/campaign');
     const { CampaignTick } = await import('../src/campaign/campaign-tick');
-    const { ParseCache } = await import('../src/lang/parse-cache');
+    const { ParseCache } = await import('kyr-lang');
     this.wrap(CanonInstall, 'first', 'canon');
     this.wrap(Campaign.prototype, 'refresh', 'refresh');
     this.wrap(CampaignTick, 'settle', 'settle');

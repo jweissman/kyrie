@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 
 // A watch kept in the dark is broken off by what comes to it, told as it is heard there, not as a light giving out:
 // sitting with Agnes in the dark, the moth's coming was told "Your light gives out" (Half the Hive's friction 15).

@@ -3,7 +3,7 @@ import hand from '../../data/catalog/abilities.json';
 import orsino from '../../data/catalog/orsino/abilities.json';
 import { FieldUse } from '../../src/campaign/field-use';
 import { Content } from '../../src/content';
-import type { ArenaAbility, Effect } from '../../src/lang';
+import type { ArenaAbility, Effect } from 'kyr-lang';
 import { EffectSentences } from './effect-sentences';
 import { EffectShadows } from '../../src/ports/effects';
 

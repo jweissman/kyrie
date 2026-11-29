@@ -5,7 +5,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Under the town the company begins in, an adventure a step from its door: three ways down, each with a trouble and
 // someone in the town who pays to be rid of it, the three joined below in an undercroft, and under that a vault found

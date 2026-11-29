@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 

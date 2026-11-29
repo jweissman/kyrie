@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Undertakings } from '../src/presentation/undertakings';
 
 // Finished things leave (FH-05, HP-01): a job paid is gone from the aims, and the notice it was read on stays a lead

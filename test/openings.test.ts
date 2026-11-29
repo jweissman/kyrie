@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { World } from '../src/lang/world';
+import { ModuleParser, World } from 'kyr-lang';
 
 // A way that waits on more than one thing says why it is shut by the one that keeps it shut (Wapshott's Circus friction
 // 5: the big top's flap, laced for the show, said "The big top is not here; the circus has gone on").

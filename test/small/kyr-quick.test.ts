@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import type * as ohm from 'ohm-js';
-import { Grammars } from '../../src/lang/grammars';
-import { ModuleParser } from '../../src/lang/module-parser';
+import { Grammars, ModuleParser } from 'kyr-lang';
 
 // OR-121: the parser reads with KyrQuick, Kyr's string, comment, ident and identPart written as ranges of characters.
 // A text matches it exactly where it matches Kyr as written, and every node outside those rules is the same rule over

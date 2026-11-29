@@ -1,12 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ModuleParser } from '../lang/module-parser';
-import type { Entity } from '../lang/module';
+import { ModuleParser, type Entity, type VocabularyContext } from 'kyr-lang';
 import type { Handbooks } from './handbooks';
 import type { Book, Entry, Section, Status } from './model';
 import { EncyclopediaLore } from './encyclopedia-lore';
 import { Canon } from '../canon/canon';
-import type { VocabularyContext } from '../lang';
 
 export interface Chapter { id: string; title: string; lede: string[]; sections: Section[] }
 // A land an adventure lies in, as its own folk and its neighbours speak of it (countries.json): never what is found

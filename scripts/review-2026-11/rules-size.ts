@@ -6,10 +6,9 @@
 //   bun scripts/review-2026-11/rules-size.ts
 import { readFileSync } from 'node:fs';
 import { serialize } from 'node:v8';
-import { ModuleParser } from '../../src/lang/module-parser';
+import { ModuleParser, type Module } from 'kyr-lang';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { ModuleAssembly } from '../../src/campaign/module-assembly';
-import type { Module } from '../../src/lang/module';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 
 class Timing {

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ModuleParser } from '../../src/lang/module-parser';
-import { DeclarationParses } from '../../src/lang/declaration-parses';
+import { ModuleParser, DeclarationParses } from 'kyr-lang';
 
 // A text parsed a declaration at a time, each declaration's field kept by its text and the kinds it names, makes the
 // module its whole parse makes (AX-04: a new world's declarations, half of them written as a world before had them,

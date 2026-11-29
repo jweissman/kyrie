@@ -4,8 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 
 // The philosopher's capstone (Proof B): on the green at Harrehes (seed b2) a philosopher of the One and one of the

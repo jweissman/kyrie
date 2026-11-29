@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { Glanced } from './support/glanced';
-import type { Change } from '../src/lang/module';
 import type { CreatureStore } from '../src/creature-store';
 import type { PlaySession } from '../src/session/play-session';
 
@@ -49,7 +48,7 @@ describe('back in town with what was won', () => {
     // The cisterns heard of first, as asking after them needs (OR-1680: never asked on no grounds), as the innkeeper
     // tells of them.
     const { TopicGrounds } = await import('../src/ui/topic-grounds');
-    const { ModuleWriter } = await import('../src/lang/module-writer');
+    const { ModuleWriter } = await import('kyr-lang');
     const ask = s.campaign.module.actions.find(a => a.topic && /_rivals_asked$/.test(a.id))!;
     const heard = TopicGrounds.of(ask.requires).find(g => g.kind === 'knows')!.on;
     s.campaign.commitWorld(s.campaign.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', heard) }]));

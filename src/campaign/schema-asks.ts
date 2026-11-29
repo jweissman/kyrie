@@ -1,6 +1,5 @@
-import { ComputedRelations } from '../lang/computed-relations';
-import { WorldReads } from '../lang/world-reads';
-import type { Call, Module, Operator, Predicate, Value, World } from '../lang';
+import { ComputedRelations, WorldReads, type Call, type Module, type Operator, type Predicate, type Value,
+  type World } from 'kyr-lang';
 
 // What every act of a schema needs of the world, as it is asked: the parts of its precondition's top conjunction that
 // hold of any binding it grounds to, read from the compiled precondition (never declared): each part it asks of the

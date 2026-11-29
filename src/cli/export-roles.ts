@@ -6,7 +6,7 @@ import { ModuleExports, type ExportReading } from '../campaign/module-exports';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { ModuleCanon } from '../campaign/module-canon';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
-import type { Module } from '../lang/module';
+import type { Module } from 'kyr-lang';
 import type { ModuleDraft } from '../campaign/module-namespace';
 
 // `kyrie lint --exports`: every module's exports in data/, each with the role its entity plays (inferred from the

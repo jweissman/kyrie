@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Environment } from '../src/campaign/environment';
 
 // The shared world rules at work with nothing in a place's own rules naming them: a power takes a stronghold that

@@ -1,10 +1,9 @@
 import type { SessionCheckpoint } from '../../src/session/play-session';
 import type { CampaignSave } from '../../src/campaign/campaign-types';
-import type { Call, WorldState } from '../../src/lang/module';
+import type { Call, WorldState, World } from 'kyr-lang';
 import type { Entry, SaveSummary } from '../../src/creation/protocol';
 import type { Campaign } from '../../src/campaign/campaign';
 import { FictionalTime } from '../../src/campaign/fictional-time';
-import type { World } from '../../src/lang/world';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { SaveCodec } from './save-codec';
 

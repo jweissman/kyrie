@@ -8,7 +8,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import type { Successor } from '../src/presentation/glance-types';
 import { AimAdvances } from '../src/presentation/aim-advances';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
 // The thread of the gold, followed from the reason the company came (the owner's player report, 12 November: led

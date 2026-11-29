@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import ready from '../data/campaigns/companies.json';
 import type { CreatureGenerationContext } from '../src/content';
 

@@ -1,5 +1,5 @@
 import { Journey } from '../../src/session/journey';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { City, Q } from './quittance';
 
 // The Descent's helpers (test/quittance-descent*.test.ts): the company set down where a scene begins, facts written

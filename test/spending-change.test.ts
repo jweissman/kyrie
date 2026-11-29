@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ScreenModel } from '../src/ui/screen-model';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 
 // A change that uses up a thing of the adventure's own kind: Thrume's sockets, which take the keepers' ring, the

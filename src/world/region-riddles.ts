@@ -5,7 +5,7 @@ import { WrittenKyr } from './written-kyr';
 import world from '../../data/generation/scenes/orsino-world.json';
 import type { Region, Site } from './region-writer';
 import { RegionKey } from './region-key';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 
 interface Riddle { question: string; answer: string; kind: string; level: string; source: string }
 

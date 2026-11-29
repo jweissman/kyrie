@@ -8,7 +8,7 @@ import { RegionGeography } from '../../src/world/region-geography';
 import { RegionTracts } from '../../src/world/region-tracts';
 import { RegionZones } from '../../src/world/region-zones';
 import { RegionSites } from '../../src/world/region-sites';
-import { ModuleSource } from '../../src/lang';
+import { ModuleSource } from 'kyr-lang';
 
 // The map draws the character's knowledge, not the world's truth (OR-741's first slice, ways and destinations; the
 // owner's playtest, 25 November: "The world map is still quite chaotic; things were unfolding that were nowhere near

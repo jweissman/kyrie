@@ -2,8 +2,7 @@ import { expect, it } from 'bun:test';
 import { Campaign } from '../src/campaign/campaign';
 import { MemoryBundleSource } from '../src/campaign/memory-bundle-source';
 import { ModuleBundle } from '../src/campaign/module-bundle';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 import { ItemCatalog } from '../src/item-catalog';
 
 const site = `Module brood_site "A webbed cave" {

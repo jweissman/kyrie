@@ -10,7 +10,7 @@ import { CreaturePortraits } from '../src/paintings/creature-portraits';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 
 // One creature pipeline (the owner, 5 November; doc/history/missions/19/creatures.md): every creature is made from
 // its kind's one record (data/catalog/animals.json, monsters.json, Orsino's generated kinds), a kind named for what

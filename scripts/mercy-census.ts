@@ -11,7 +11,7 @@
 //   bun scripts/mercy-census.ts           the counts, and any command that does not read or print back
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { MercyCommands } from '../src/lang';
+import { MercyCommands } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Offered, type Said } from '../src/cli/runner';
 import { RunnerOffer } from '../src/cli/runner-offer';

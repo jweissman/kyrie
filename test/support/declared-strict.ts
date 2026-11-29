@@ -1,4 +1,4 @@
-import { DeclaredReads } from '../../src/lang/declared-reads';
+import { DeclaredReads } from 'kyr-lang';
 
 // Every read of a relation no module declares fails the spec that makes it (MT-25): preloaded for every run of the
 // specs (bunfig.toml). The small and quick lanes read none (21 November); a spec that means to read another module's

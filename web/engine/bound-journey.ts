@@ -2,7 +2,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Itineraries } from '../../src/ui/itinerary';
-import { ObservationText, Spatial } from '../../src/lang';
+import { ObservationText, Spatial } from 'kyr-lang';
 
 // The journey held, as the page shows it (see EngineHost.bound): where to, the way on from here leg by leg and how
 // long; or, come to it (by whatever way), none, and the journey let go.

@@ -1,7 +1,7 @@
 import { Content } from '../content';
 import { Formations } from './formations';
 import { Targeting } from '../targeting';
-import type { Area, ArenaAbility, Effect } from '../lang/parse';
+import type { Area, ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter, Team } from '../model';
 
 // Where each side's fighters stand: the press, where the two sides' fronts meet hand to hand, mixed together; or a

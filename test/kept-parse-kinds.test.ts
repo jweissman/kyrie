@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 
 // A kind declared in one file of a module is a kind of thing for the next, however the first came to be read. Found

@@ -7,8 +7,7 @@
 //   bun scripts/review-2026-11/phases.ts full|scenario|tiny [--twice] [--json]
 import { serialize } from 'node:v8';
 import { Costs } from '../../src/costs';
-import { ModuleParser } from '../../src/lang/module-parser';
-import { ModuleCompiler } from '../../src/lang/module-compiler';
+import { ModuleParser, ModuleCompiler, Discovery } from 'kyr-lang';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { StoryCasts } from '../../src/campaign/story-casts';
 import { ModuleAssembly } from '../../src/campaign/module-assembly';
@@ -19,7 +18,6 @@ import { Composition } from '../../src/world/compose/composition';
 import { Geography } from '../../src/world/compose/geography';
 import { CanonInstall } from '../../src/campaign/canon-install';
 import { EngineDeclarations } from '../../src/campaign/engine-declarations';
-import { Discovery } from '../../src/lang/discovery';
 import { Content } from '../../src/content';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionWriter } from '../../src/world/region-writer';

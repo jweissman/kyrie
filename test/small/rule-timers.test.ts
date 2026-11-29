@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 // The campaign's tick first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
 import { CampaignTick } from '../../src/campaign/campaign-tick';
-import { KeyedReads, ModuleParser, ModuleWriter, World, type Change } from '../../src/lang/index';
+import { KeyedReads, ModuleParser, ModuleWriter, World, type Change } from 'kyr-lang';
 import { RuleTimers } from '../../src/campaign/rule-timers';
 import { RuleWakes } from '../../src/campaign/rule-wakes';
 

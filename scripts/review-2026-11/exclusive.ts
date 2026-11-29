@@ -4,8 +4,7 @@
 // assert, to retract the one with the same leading arguments; so filling one (a world's initial `at`, thousands of
 // facts) is quadratic. N things each put at a place, N doubling, one apply each.
 //   bun scripts/review-2026-11/exclusive.ts
-import { World } from '../../src/lang/world';
-import type { Change, Module } from '../../src/lang/module';
+import { World, type Change, type Module } from 'kyr-lang';
 
 class Exclusive {
   static module(n: number): Module {

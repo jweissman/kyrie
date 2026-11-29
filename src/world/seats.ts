@@ -1,5 +1,4 @@
-import type { World } from '../lang/world';
-import { EntityIndex } from '../lang/entity-index';
+import { type World, EntityIndex } from 'kyr-lang';
 import { Canon } from '../canon/canon';
 import { WorldGrid } from './world-grid';
 import { WorldShape } from './world-shape';

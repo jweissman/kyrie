@@ -8,9 +8,8 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { Costs } from '../../src/costs';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import type { VocabularyContext } from '../../src/lang';
+import { type VocabularyContext, DeclarationParses, ModuleParser, ParseCache, type Module } from 'kyr-lang';
 // The language through its entry, after the runtime that loads its parser (OR-542).
-import { DeclarationParses, ModuleParser, ParseCache, type Module } from '../../src/lang';
 
 // Campaign isolation, at the caches (the compilation-context review of 26 November, §1): two campaigns give one local
 // kind's name, `token`, two meanings, worth 1 and worth 9, and a text of a third reads a kind `like token`. What the

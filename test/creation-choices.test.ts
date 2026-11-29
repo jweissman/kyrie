@@ -9,7 +9,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 
 // A protagonist's qualities are six rolls of three dice, placed by the player on the creation page, with what their

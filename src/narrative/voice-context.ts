@@ -1,5 +1,5 @@
 import { Canon } from '../canon/canon';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Narrator } from '../presentation/narrator';
 import { Owed } from '../ui/owed';
 import type { Campaign } from '../campaign/campaign';

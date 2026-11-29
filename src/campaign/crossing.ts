@@ -1,5 +1,4 @@
-import type { Module, Operator } from '../lang/module';
-import type { World } from '../lang/world';
+import type { Module, Operator, World } from 'kyr-lang';
 import type { Operators } from './operators';
 import { HexBoundary } from '../hex-boundary';
 import { CrossingRefused } from './crossing-refused';

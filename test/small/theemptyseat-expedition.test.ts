@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Tiny } from '../support/tiny';
-import { Consequence, ModuleWriter } from '../../src/lang/index';
+import { Consequence, ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import { Content } from '../../src/content';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { Canon } from '../src/canon/canon';
 
 // What a thing points toward is one of the canon's identities (the owner, 6 November: the Dun Rìerdan waystone points

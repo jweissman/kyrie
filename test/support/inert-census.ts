@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Campaign } from '../../src/campaign/campaign';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { Consequence } from '../../src/lang/consequence';
+import { Consequence } from 'kyr-lang';
 import '../../src/canon/setting-install';
 
 // The acts and topics of every authored adventure that change nothing anything else asks after (AU-56, see

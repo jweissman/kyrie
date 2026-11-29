@@ -1,6 +1,6 @@
 import { CampaignTick } from '../campaign/campaign-tick';
 import type { Journey, Taken } from '../session/journey';
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 import { WhySources, type SourceLine } from './why-sources';
 import { WhyWriter } from './why-writer';
 import { WhyUnheld } from './why-unheld';

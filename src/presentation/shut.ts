@@ -1,7 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex } from '../lang/entity-index';
-import { ItemNames } from '../lang/item-names';
-import { ModuleWriter } from '../lang/module-writer';
+import { EntityIndex, ItemNames, ModuleWriter } from 'kyr-lang';
 import { Means } from './means';
 import { VisitedPlaces } from './visited-places';
 import { Waits } from './waits';

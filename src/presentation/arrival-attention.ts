@@ -1,6 +1,6 @@
 // Layer: the generic player (presentation). Knows no setting; reads the frame's rows and the projection (Knowing).
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex } from '../lang/index';
+import { EntityIndex } from 'kyr-lang';
 import { PlayerFrame, type FrameRow } from './player-frame';
 import { AimLeads } from './aim-leads';
 import { Companions } from './companions';

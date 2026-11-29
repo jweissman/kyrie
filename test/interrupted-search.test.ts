@@ -5,11 +5,9 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Items } from '../src/campaign/items';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, World, type Change } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
-import { World } from '../src/lang/world';
-import type { Change } from '../src/lang/module';
 
 // What a search turns up comes when it has run its course, not before it is known whether it happened. Found by an
 // architecture review: the search's finds were handed over as it began, and kept though the light gave out in the

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
+import { ModuleParser, ModuleCompiler } from 'kyr-lang';
 
 // A rule writes only what its condition binds (the architecture review's A9, from its probe lang-compiler-gaps):
 // `Rule r1 when at(ann, hall) { Assert marked(?t). }` was accepted, and kept the fact marked(?t) for ever; so was a

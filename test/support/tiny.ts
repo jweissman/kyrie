@@ -3,7 +3,7 @@ import type { BundleSource } from '../../src/campaign/bundle-source';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import type { CreatureGenerationContext } from '../../src/content';
-import type { LandChart } from '../../src/lang/module';
+import { type LandChart, Earned } from 'kyr-lang';
 import type { CalendarStart } from '../../src/campaign/calendar';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
@@ -14,7 +14,6 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { Itineraries } from '../../src/ui/itinerary';
 import { Costs, type Tally } from '../../src/costs';
 import type { Screen } from '../../src/ui/screen-types';
-import { Earned } from '../../src/lang/index';
 import { Horizon } from './horizon';
 import { KyrOracle } from './kyr-oracle';
 

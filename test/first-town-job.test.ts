@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Success judged by ordinary play (the owner's OWN-55, the independent review's first-town acceptance): a fresh
 // warrior of a drawn country, come in by the causeway, reads the notice on the well-post, takes the corn-store job

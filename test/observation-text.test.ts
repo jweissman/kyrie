@@ -1,9 +1,5 @@
 import { expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ModuleWriter } from '../src/lang/module-writer';
-import { World } from '../src/lang/world';
-import { ObservationText } from '../src/lang/observation-text';
+import { ModuleParser, ModuleCompiler, ModuleWriter, World, ObservationText } from 'kyr-lang';
 
 it('type-checks, scopes and renders numeric observations from authoritative state', () => {
   const source = `Module clocks "Clocks" { Kind place. Kind clock. Measure watch(clock).

@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex } from '../lang/entity-index';
-import { ObservationText } from '../lang/observation-text';
+import { EntityIndex, ObservationText } from 'kyr-lang';
 import { PassageModel } from '../ui/passage-model';
 import type { Screen } from '../ui/screen-types';
 import type { Glance, Lens, Lensed } from './glance-types';

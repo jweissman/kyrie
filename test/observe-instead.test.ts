@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
-import { Superseded } from '../src/lang/superseded';
+import { ModuleParser, Superseded } from 'kyr-lang';
 
 // Quittance's ms 4 (QTC-A25): the bakehouse said the oven was 'banked and breathing', and once the coal was dead the
 // line that said so was told below it. A line written `instead of` another is told in its place while it holds, from

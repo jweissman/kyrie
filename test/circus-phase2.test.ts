@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { Kept } from './support/kept';
 
 // Wapshott's Peregrine Circus, Phase II: The Crowned Wheel (doc/adventures/wapshotts-circus/phase2.md). Played over

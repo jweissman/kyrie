@@ -2,10 +2,9 @@ import type { Campaign } from '../campaign/campaign'; import { Offers } from './
 import { Threshold } from './threshold'; import { HeldActs, type Host } from './held-acts';
 import { LedWords } from './led-words'; import { HeldLead } from './held-lead';
 export type { Host };
-import type { Call, Entity, Module, Objective, Predicate } from '../lang/module';
+import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter,
+  EntityIndex } from 'kyr-lang';
 import { AimAdvances } from './aim-advances'; import { AimLeads } from './aim-leads';
-import { Spatial } from '../lang/spatial'; import { ModuleWriter } from '../lang';
-import { EntityIndex } from '../lang/entity-index';
 import { Affordances, type Reading } from '../ui/affordances';
 import { Knowing } from './knowing';
 import { Attending } from '../ui/attention';

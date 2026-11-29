@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { Frontier } from '../src/world/frontier';
-import type { Predicate } from '../src/lang/module';
+import type { Predicate } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 
 // A country reached after the game began counts its days from a morning, as its author did (ClockShift). Merrowdale,

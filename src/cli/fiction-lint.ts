@@ -1,4 +1,4 @@
-import type { Operator } from '../lang/module';
+import type { Operator } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 
 // Fiction standing in for the rules (OR-147; the owner, 20 November, playing the pedlar on the road in: "if there is a

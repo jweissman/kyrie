@@ -1,7 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ObservationText } from '../lang/observation-text';
-import type { Entity } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { ObservationText, type Entity, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { KeptParts } from '../ui/kept-parts';
 

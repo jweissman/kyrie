@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { World } from '../src/lang/world';
-import { KeptReading } from '../src/lang/kept-reading';
-import { WorldMemo } from '../src/lang/world-memo';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { World, KeptReading, WorldMemo, ModuleWriter } from 'kyr-lang';
 import { Nearby } from '../src/campaign/nearby';
 import { LocalObservations } from '../src/campaign/local-observations';
 import { Tiny } from './support/tiny';

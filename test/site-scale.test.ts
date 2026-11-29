@@ -4,9 +4,7 @@ import { SiteScale } from '../src/ui/site-scale';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Entity } from '../src/lang/module';
-import { Spatial } from '../src/lang/spatial';
+import { ModuleWriter, type Entity, Spatial } from 'kyr-lang';
 
 // How big a place set out for is, said before the journey: one that goes down level under level (or up), a large
 // place or a small one (NAV-09: a minor cave could be taken for the reward of a long journey).

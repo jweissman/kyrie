@@ -1,5 +1,5 @@
 import { WorldAssembler } from '../../src/world/world-assembler';
-import { Earned } from '../../src/lang/index';
+import { Earned } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { PlaySession } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view';

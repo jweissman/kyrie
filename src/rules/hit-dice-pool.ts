@@ -1,6 +1,6 @@
 import { Effects } from '../effects';
 import { Positions } from './positions';
-import type { ArenaAbility, Effect } from '../lang/parse';
+import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
 
 // A pool of Hit Dice (the SRD's Sleep: "affects 4 Hit Dice of creatures"): of those an effect would fall on, the ones

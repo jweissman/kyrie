@@ -1,6 +1,5 @@
-import { KeyedReads, LineReads, type Module, type Operator, type World } from '../lang/index';
-import { KeptReading, type Kept } from '../lang/kept-reading';
-import { WorldReads } from '../lang/world-reads';
+import { KeyedReads, LineReads, type Module, type Operator, type World, KeptReading, type Kept,
+  WorldReads } from 'kyr-lang';
 
 type Grounding = Kept<Operator[]> & { module: Module };
 // Every schema an actor may ground, as last grounded together: the world line they were asked in (World.stamped),

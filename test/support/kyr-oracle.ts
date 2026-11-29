@@ -1,7 +1,7 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { KyrInterpreter, ModuleCompiler, ModuleParser, VocabularyContext, type Module, type World,
-  type WorldState } from '../../src/lang/index';
+  type WorldState } from 'kyr-lang';
 
 // Kyr's reference interpreter beside Kyrie's runtime over the fragment corpus (OR-2561): with KYR_ORACLE set to a
 // file, every tiny world a spec starts (Tiny) is begun on the reference too, among the kernel's declarations (its

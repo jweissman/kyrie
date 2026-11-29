@@ -1,12 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleSource } from '../src/lang/module-source';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
+import { ModuleSource, ModuleParser, ModuleCompiler, ModuleWriter, type Module } from 'kyr-lang';
 import { RuntimeCapabilities } from '../src/campaign/runtime-capabilities';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Module } from '../src/lang/module';
 
 // The settlement writer's Observe, the Topic each town's keeper is asked of a land beyond by (by bytes the largest
 // of a drawn country's constructs) and the stretches' ways and sights (RegionTracts' Passage and Observe, the next),

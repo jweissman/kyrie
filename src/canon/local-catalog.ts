@@ -1,8 +1,7 @@
 import { Canon } from './canon';
 import type { ItemKind, Species } from '../rules/catalog-schema';
-import { parseAbility } from '../lang/parse';
+import { parseAbility, type KindsMade, type LocalKindSpec, type LocalSpeciesSpec } from 'kyr-lang';
 import { FantasyVerbs } from './fantasy-verbs';
-import type { KindsMade, LocalKindSpec, LocalSpeciesSpec } from '../lang/vocabulary';
 
 export interface LocalCatalog extends KindsMade {
   items?: Record<string, ItemKind & { mass?: number }>;

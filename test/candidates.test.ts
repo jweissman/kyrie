@@ -1,12 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleCompiler, ModuleWriter, Candidates, World } from 'kyr-lang';
 import { ActionSchemas } from '../src/campaign/action-schemas';
 import { Planner } from '../src/campaign/planner';
 import { Operators } from '../src/campaign/operators';
-import { Candidates } from '../src/lang/candidates';
-import { World } from '../src/lang/world';
 
 // A query asked of what is not yet bound, with a negation in it over what it is asked of (as `reaches` is: what is
 // not revealed by something, or revealed and known), proposes candidates without deciding them: every true answer

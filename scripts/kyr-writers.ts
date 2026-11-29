@@ -33,7 +33,7 @@ export class KyrWriters {
     return { files, templates: [...new Glob('data/**/*.kyrt').scanSync(root)].length };
   }
   private static async started(): Promise<string> {
-    const { ParseCache } = await import('../src/lang');
+    const { ParseCache } = await import('kyr-lang');
     const { Costs } = await import('../src/costs');
     const { PlayTool } = await import('../src/cli/play-tool');
     ParseCache.store = undefined;

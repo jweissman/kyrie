@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { FantasyVerbs } from '../src/canon/fantasy-verbs';
-import { parseAbility } from '../src/lang/parse';
+import { parseAbility } from 'kyr-lang';
 import { ItemCatalog } from '../src/item-catalog';
 
 // An antidote given in a fight does its work: a bite lays the fight's poison (Orsino's, which ends with the fight),

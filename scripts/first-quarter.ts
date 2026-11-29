@@ -15,12 +15,10 @@ import { AimLeading } from '../src/presentation/aim-lead';
 import { Narrator } from '../src/presentation/narrator';
 import { Guarded } from '../src/presentation/guarded';
 import { AimContinuity } from '../src/presentation/aim-continuity';
-import { EntityIndex } from '../src/lang/entity-index';
-import { Spatial } from '../src/lang/spatial';
+import { EntityIndex, Spatial, type Objective } from 'kyr-lang';
 import { KnownWays } from '../src/ui/known-ways';
 import { Stakes } from '../src/ui/stakes';
 import { Itineraries } from '../src/ui/itinerary';
-import type { Objective } from '../src/lang/module';
 import type { PlaySession } from '../src/session/play-session';
 
 interface Step { step: number; command: string; place: string; minute: number; fight: boolean; taken: string[];

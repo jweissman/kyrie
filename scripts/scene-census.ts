@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PaintedSky, type Judged } from '../src/ui/painted-sky';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Scenery } from '../src/ui/scenery';

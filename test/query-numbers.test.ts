@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleCompiler, ModuleWriter } from 'kyr-lang';
 
 // A quest's own number, and a query given one (test/fixtures/probes/scalar): a measure of nothing at all, not hung on
 // an office (Quittance's bg 15, QTC-A12), and a query that compares against its own parameter, not the comparison

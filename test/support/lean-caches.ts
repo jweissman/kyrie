@@ -1,4 +1,4 @@
-import { ParseCache } from '../../src/lang/index';
+import { ParseCache } from 'kyr-lang';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
 
 // A spec worker starts many different worlds, and keeps little of one for the next: its caches are kept lean, so that

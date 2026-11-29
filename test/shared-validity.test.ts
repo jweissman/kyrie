@@ -5,8 +5,7 @@ import { join } from 'node:path';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleBundle } from '../src/campaign/module-bundle';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
+import { ModuleParser, ModuleCompiler } from 'kyr-lang';
 import { RuntimeCapabilities } from '../src/campaign/runtime-capabilities';
 
 // compile-once-plan.md step 2 (AX-03): the shared rules validated once for each edition, every install referring to

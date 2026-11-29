@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { Endings } from '../src/lang';
+import { Endings } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 
 const campaign = 'data/adventures/tallow/long-ford.campaign.json';

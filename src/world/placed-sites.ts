@@ -1,5 +1,5 @@
 import type { Composed } from './compose/composition';
-import { ModuleParser } from '../lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { Histories } from './history/histories';
 import { RegionWorks } from './region-works';
 import { RegionWriter } from './region-writer';

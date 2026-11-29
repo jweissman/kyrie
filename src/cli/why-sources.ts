@@ -1,7 +1,7 @@
 import { relative } from 'node:path';
 import type { BundleSource } from '../campaign/bundle-source';
 import { ModuleBundle, type BundleManifest, type CampaignManifest } from '../campaign/module-bundle';
-import { Diagnostics } from '../lang/diagnostics';
+import { Diagnostics } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 

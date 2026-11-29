@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Glanced } from './support/glanced';
 
 // The boundary stones, for a talker (Mission 20's fourth round, E 140–144): three accounts of the moved stones were

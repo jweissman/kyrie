@@ -1,4 +1,4 @@
-import type { Call, Operator, Predicate } from '../lang/index';
+import type { Call, Operator, Predicate } from 'kyr-lang';
 import type { PlayerSnapshot } from '../presentation/player-view';
 
 // How the company knows enough to ask it (the owner's play, 27 November, OR-1680: "Where did I get the information I

@@ -18,7 +18,7 @@ import { ScreenPrices } from '../../src/ui/screen-prices';
 import { Services } from '../../src/ui/services';
 import { TownPlan } from '../../src/ui/town-plan';
 import { Withheld } from '../../src/ui/withheld';
-import { KeptReading, World } from '../../src/lang';
+import { KeptReading, World } from 'kyr-lang';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 

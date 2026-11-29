@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Endings } from '../src/lang/endings';
+import { Endings } from 'kyr-lang';
 import { Tiny } from './support/tiny';
 
 // The names the language writes for its constructs (the architecture review's A16, from its probe lang-compiler-gaps

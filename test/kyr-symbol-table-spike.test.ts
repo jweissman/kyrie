@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { KyrLint } from '../src/cli/kyr-lint';
-import { ModuleParser } from '../src/lang/index';
+import { ModuleParser } from 'kyr-lang';
 import { SymbolTableSpike, type SourceModule } from './spikes/kyr-symbol-table';
 
 const paths = ['data/rules/people.kyr', 'data/rules/belongings.kyr', 'data/adventures/eelbell/night.kyr'];

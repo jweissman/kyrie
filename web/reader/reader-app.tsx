@@ -12,7 +12,7 @@ import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
 import { Focusing } from '../../src/session/focus';
 import type { Attention } from '../../src/ui/attention';
-import { Surfaces } from '../../src/presentation/surfaces'; import { Earned } from '../../src/lang/index';
+import { Surfaces } from '../../src/presentation/surfaces'; import { Earned } from 'kyr-lang';
 import type { Screen } from '../../src/ui/screen-types';
 import { ReaderStore, type SavedGame } from './reader-store';
 import { WorldVault } from './world-vault';

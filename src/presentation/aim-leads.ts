@@ -1,9 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { Knowing } from './knowing';
-import type { Entity, Operator } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
-import { EntityIndex } from '../lang/entity-index';
-import { Spatial } from '../lang/spatial';
+import { type Entity, type Operator, ModuleWriter, EntityIndex, Spatial } from 'kyr-lang';
 import { Stakes } from '../ui/stakes';
 import { Itineraries } from '../ui/itinerary';
 import { AimAdvances } from './aim-advances';

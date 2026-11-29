@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Change, Operator, Predicate } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Change, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { WhyDependents } from './why-dependents';
 import type { Asked } from './why-fact';
 

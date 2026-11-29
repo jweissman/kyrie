@@ -6,7 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import seen from '../data/paintings/seen.json';
 
 // The family of one come home, as play 10 met them: a human mage's brother had been an elf ranger, the town's folk;

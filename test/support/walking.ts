@@ -3,7 +3,7 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import { Placed } from './placed';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The Walk of the Milestones as a standing scenario (the line its integrator adds to
 // data/scenarios/standing.json): specs

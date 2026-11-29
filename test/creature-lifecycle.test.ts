@@ -5,7 +5,7 @@ import { CreatureSchema } from '../src/creature';
 import { CreatureStore } from '../src/creature-store';
 import { Battle } from '../src/battle';
 import { CombatProjection } from '../src/combat-projection';
-import { parseAbility } from '../src/lang/parse';
+import { parseAbility } from 'kyr-lang';
 import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { Campaign } from '../src/campaign/campaign';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';

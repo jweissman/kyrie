@@ -1,4 +1,4 @@
-import { Consequence, type Module, type Operator, type Predicate } from '../lang';
+import { Consequence, type Module, type Operator, type Predicate } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 import { LintSource } from './lint-source';
 

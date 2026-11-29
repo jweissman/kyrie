@@ -11,7 +11,7 @@ import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
 import { Images } from '../rules/images';
 import type { BattleState, CombatEvent, Fighter } from '../model';
-import type { ArenaAbility } from '../lang/parse';
+import { type ArenaAbility, ItemNames } from 'kyr-lang';
 import { CombatChoices } from './combat-choices';
 import { Unusable } from './unusable';
 import { CombatPresenter } from './combat-presenter';
@@ -21,7 +21,6 @@ import { Positions } from '../rules/positions';
 import { DangerSense } from '../presentation/danger-sense';
 import { FoeLore } from './foe-lore';
 import { ItemCatalog } from '../item-catalog';
-import { ItemNames } from '../lang/item-names';
 import type { CombatantRow, CombatScreen } from './screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
 

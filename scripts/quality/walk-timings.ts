@@ -14,7 +14,7 @@ import { RowDepths } from '../row-depths';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Earned } from '../../src/lang/index';
+import { Earned } from 'kyr-lang';
 import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { StartSnapshots } from '../../src/session/start-snapshots';
 import { StartSnapshotPlan } from '../start-snapshots';

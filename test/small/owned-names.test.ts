@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ItemNames } from '../../src/lang/item-names';
+import { ItemNames } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
 

@@ -1,5 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import type { Operator } from '../lang/index';
+import type { Operator } from 'kyr-lang';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Owed } from '../presentation/speech-turns';
 

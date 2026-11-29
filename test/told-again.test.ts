@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 
 // Something that happens again and again, a nightly show, was told in full every time unless its author kept a fact
 // of having seen it, and wrote two rules (Wapshott's Circus friction 26, WPC-26). A rule says it in full the first

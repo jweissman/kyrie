@@ -1,4 +1,4 @@
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 import { Knowing } from '../presentation/knowing';
 
 // Whether something is a treasure, and whose: the engine's reading, through the knowledge boundary's door (Knowing).

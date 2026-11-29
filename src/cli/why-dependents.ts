@@ -1,7 +1,7 @@
 import { Glob } from 'bun';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Change, Module } from '../lang/module';
+import type { Change, Module } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleManifest } from '../campaign/module-bundle';
 import { ModuleExports } from '../campaign/module-exports';

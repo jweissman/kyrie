@@ -1,5 +1,5 @@
 import type { PlaySession } from '../../src/session/play-session';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // A recorded play kept from before the rooms under the first town had what lives in them come at the company (19
 // November: the cellar's rats, the crypt's bats, the adit's beetles): replayed line for line, an assault nobody met

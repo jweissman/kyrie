@@ -1,7 +1,5 @@
 import { Costs } from '../costs';
-import { ParseCache } from '../lang/parse-cache';
-import { TextHash } from '../lang/text-hash';
-import type { VocabularyContext, ReadAmong, KindReads } from '../lang';
+import { ParseCache, TextHash, type VocabularyContext, type ReadAmong, type KindReads } from 'kyr-lang';
 
 // A module's own files compiled: read each among the kinds its files declare, joined, and its names that the shared
 // rules name too made its own (see ModuleBundle.loading). What that comes to depends on nothing but the texts, the

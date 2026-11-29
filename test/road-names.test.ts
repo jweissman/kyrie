@@ -6,7 +6,7 @@ import { RegionRoads } from '../src/world/region-roads';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ChoiceList } from '../src/ui/choice-list';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Play 10 (M17-100): two roads out of a town went to fords of one river, "To the ford of the Nûrnellë" and "… by
 // Merinael", and the aim said "the ford of the Nûrnellë", which was either. Roads that share a name are told apart,

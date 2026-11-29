@@ -1,5 +1,5 @@
 import type * as ohm from 'ohm-js';
-import { Grammars, type Module } from '../../src/lang/index';
+import { Grammars, type Module } from 'kyr-lang';
 import type { Finding } from '../../src/cli/kyr-lint';
 
 type Kind = 'module' | 'relation' | 'measure' | 'query' | 'action' | 'entity' | 'kind' | 'state'

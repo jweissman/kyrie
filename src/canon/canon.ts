@@ -1,7 +1,7 @@
 import abilities from '../../data/catalog/abilities.json';
 import { Installed, type InstalledDomain } from '../ports/installed';
 import { FantasyVerbs } from './fantasy-verbs';
-import type { Call, Change, Effect, World } from '../lang';
+import type { Call, Change, Effect, World } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 import type { RuleConstantsDomain } from '../ports/rule-constants';
 import aliases from '../../data/catalog/aliases.json';

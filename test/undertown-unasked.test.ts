@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 
 // Rats killed unasked are no job done: no pay is owed, nor "the rest" of one, nor a job said to have ended (round 6:

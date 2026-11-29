@@ -1,5 +1,4 @@
-import type { Module, WorldState } from '../lang/module';
-import type { World } from '../lang/world';
+import type { Module, WorldState, World } from 'kyr-lang';
 import type { CampaignDefinition, CampaignInstance } from './definition';
 
 // A campaign with an installation joined to it: the joined module, its world as it is (live), and that world's

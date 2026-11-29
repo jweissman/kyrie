@@ -13,7 +13,7 @@ import { Searching } from '../src/rules/searching';
 import { Fighting } from '../src/rules/fighting';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 
 // Orsino's party traits as one mechanism: the classes or ancestries of a company's members make a formation (three

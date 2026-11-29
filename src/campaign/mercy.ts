@@ -1,5 +1,4 @@
-import { ModuleWriter } from '../lang/module-writer';
-import type { World } from '../lang/world';
+import { ModuleWriter, type World } from 'kyr-lang';
 import type { CreatureStore } from '../creature-store';
 import type { CombatEvent } from '../model';
 

@@ -1,4 +1,4 @@
-import { Goers, type World } from '../lang/index';
+import { Goers, type World } from 'kyr-lang';
 import type { Act } from './screen-types';
 
 // What may find the company while an act takes its time, said beside it before it is chosen (OR-1857: "Lever the small

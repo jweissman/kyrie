@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleCompiler, ModuleParser } from 'kyr-lang';
 
 // What a module's pressures, outcomes and people's goals say is checked with the module in one pass (Mission 21,
 // world/construction.md §6: the module had been checked whole once for every one of them, a second of a generated

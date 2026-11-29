@@ -3,20 +3,18 @@ import { FantasyVerbs } from '../src/canon/fantasy-verbs';
 import { PlayerView } from '../src/presentation/player-view';
 import { Items } from '../src/campaign/items';
 import { CreatureFacts } from '../src/campaign/creature-facts';
-import { World } from '../src/lang/world';
+import { World, parseAbility, type ArenaAbility, ModuleWriter } from 'kyr-lang';
 import { expect, it } from 'bun:test';
 import { Battle } from '../src/battle';
 import { AbilityUse } from '../src/ability-use';
 import { Content } from '../src/content';
 import { Effects, type EffectContext } from '../src/effects';
 import { Expressions } from '../src/expressions';
-import { parseAbility, type ArenaAbility } from '../src/lang/parse';
 import { CombatProjection } from '../src/combat-projection';
 import { CreatureStore } from '../src/creature-store';
 import { FieldUse } from '../src/campaign/field-use';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
 
 class ContractProbe {
   static context(): EffectContext {

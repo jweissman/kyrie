@@ -3,7 +3,7 @@ import { FamilyNames } from './family-names';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { CreatureGenerationContext } from '../content';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 import type { Company, Region, Settlement } from './region-writer';
 import type { Placement } from './world-assembler';
 import { RegionFaith } from './region-faith';

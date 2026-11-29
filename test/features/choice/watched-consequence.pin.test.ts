@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
-import { ModuleWriter } from '../../../src/lang';
+import { ModuleWriter } from 'kyr-lang';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Choice & Consequence › A consequence that turns on
 // the world (OR-1333's first slice; AU-57): one act whose consequence is what the world makes of it, written in the

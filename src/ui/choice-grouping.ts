@@ -1,12 +1,10 @@
 import type { ItemCatalog } from '../item-catalog';
 import { NewsFold } from './news-fold';
-import type { Operator, Predicate } from '../lang/module';
+import { type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
 import { PurchaseCompare } from './purchase-compare';
 import { PronounWords } from './pronoun-words';
-import type { World } from '../lang/world';
 import { ActionTime } from '../campaign/action-time';
 import { FictionalTime } from '../campaign/fictional-time';
-import { ModuleWriter } from '../lang/module-writer';
 import { Provocation } from '../campaign/provocation';
 import { ChoiceFight, type Reckoned } from './choice-fight';
 import type { PublicChoice } from '../presentation/action-presentation';

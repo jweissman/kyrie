@@ -1,9 +1,5 @@
-import type { Entity, Objective } from '../lang/module';
-import type { World } from '../lang/world';
-import { EntityIndex } from '../lang/entity-index';
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
-import { Spatial } from '../lang/spatial';
+import { type Entity, type Objective, type World, EntityIndex, ModuleWriter, ObservationText,
+  Spatial } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 
 // An aim in words, naming no one the company cannot place. Someone an aim leads to (tell them, find them) whom the

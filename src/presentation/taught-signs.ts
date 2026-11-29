@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Observation } from '../lang/module';
+import type { Observation } from 'kyr-lang';
 import type { Screen } from '../ui/screen-types';
 import type { Told } from './narrator';
 import { FictionalTime } from '../campaign/fictional-time';

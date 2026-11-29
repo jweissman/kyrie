@@ -7,7 +7,7 @@ import { ItemCatalog } from '../../src/item-catalog';
 import type { Fighter } from '../../src/model';
 import { Telegraph } from '../../src/telegraph';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { ModuleParser } from '../../src/lang';
+import { ModuleParser } from 'kyr-lang';
 
 // What a foe means to do looks like what it is (Telegraph, data/catalog/telegraphs.json): wolves circle to flank, an
 // archer draws, a caster's hands kindle. Only the she-bear's maul had said so (its windup); every other intent read

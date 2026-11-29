@@ -1,9 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { ExitRow, Screen } from '../ui/screen-types';
-import type { Entity, Objective } from '../lang/module';
-import { EntityIndex } from '../lang/entity-index';
-import { Spatial } from '../lang/spatial';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Entity, type Objective, EntityIndex, Spatial, ModuleWriter } from 'kyr-lang';
 import { Stakes } from '../ui/stakes';
 import type { ResolvedTarget } from '../ui/objective-target';
 import { AimAdvances } from './aim-advances';

@@ -1,8 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { ModuleParser } from '../lang/module-parser';
+import { ModuleParser, EngineOwned } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
-import { EngineOwned } from '../lang/engine-owned';
 
 // The names an adventure must not give its own relations, measures and queries, and the names its rules and endings
 // must not share (AU-35, The Warm Wall's friction: `yields`, `trusts` and `arrivedAt` refused only at lint, a rule

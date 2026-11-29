@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Costs, type Tally } from '../../src/costs';
 import { Stopwatch } from '../../src/stopwatch';
-import { DeclarationShapes, ParseCache, type VocabularyContext } from '../../src/lang';
+import { DeclarationShapes, ParseCache, type VocabularyContext } from 'kyr-lang';
 import { CensusStore } from './census-store';
 
 interface Reading { seed: string; startMs: number; tally: Tally; phases: { label: string; ms: number }[] }

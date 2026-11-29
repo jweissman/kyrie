@@ -8,7 +8,7 @@ import { ModuleBundle } from './module-bundle';
 import { ModuleInstallations } from './module-installations';
 import { PendingPlacements } from './pending-placements';
 import { StoryCasts } from './story-casts';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 
 interface CampaignAssemblyRequest {
   path: string;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Content } from '../../src/content';
-import { ModuleParser, ModuleWriter, Situations, type Module } from '../../src/lang/index';
+import { ModuleParser, ModuleWriter, Situations, type Module } from 'kyr-lang';
 import { WhyProcess } from '../../src/cli/why-process';
 import { ScenarioTowns } from '../../src/world/scenario-towns';
 import { Tiny } from '../support/tiny';

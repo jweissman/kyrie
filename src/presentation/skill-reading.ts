@@ -1,10 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex } from '../lang/entity-index';
-import type { Operator, Predicate } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { EntityIndex, type Operator, type Predicate, ModuleWriter, ItemNames } from 'kyr-lang';
 import { PartyCapabilities } from '../campaign/party-capabilities';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
-import { ItemNames } from '../lang/item-names';
 import { SkillSources } from './skill-sources';
 import { PlayerRevision } from './player-revision';
 

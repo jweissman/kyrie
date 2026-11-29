@@ -1,7 +1,7 @@
 import { Effects, type EffectContext } from '../effects';
 import { Targeting } from '../targeting';
 import type { Expressions } from '../expressions';
-import type { Effect } from '../lang/parse';
+import type { Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
 
 // A chain (the SRD's Chain Lightning; Orsino's cascade): a harm aimed at one foe leaps from it to as many others as its

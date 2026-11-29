@@ -8,7 +8,7 @@ import { VisitedPlaces } from '../presentation/visited-places';
 import { Itineraries } from '../ui/itinerary';
 import { Travel } from '../session/travel';
 import { Focusing } from '../session/focus';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign';
 import { AutoPlayer, type Move, type PolicyName, type Situation } from './player';
 import { Draw } from './draw';

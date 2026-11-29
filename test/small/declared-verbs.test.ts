@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { FantasyVerbs } from '../../src/canon/fantasy-verbs';
-import { parseAbility } from '../../src/lang';
+import { parseAbility } from 'kyr-lang';
 
 // The effect language's verbs declared by the rules, not the grammar (OR-1332): each sentence reads as the effect it
 // read as when its verb was a grammar alternative, by the change its declaration lowers to; with no vocabulary it is

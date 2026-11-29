@@ -3,7 +3,7 @@ import senses from '../../data/situations/arcology/senses.kyr' with { type: 'tex
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
-import { Consequence } from '../../src/lang';
+import { Consequence } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 

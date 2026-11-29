@@ -4,8 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 
 // A lantern burns a flask of lamp oil at a time, and a company may carry more than one flask: each is offered by
 // name, and filling from one spends that one. (A second flask once made two choices of one name, and play stopped.)

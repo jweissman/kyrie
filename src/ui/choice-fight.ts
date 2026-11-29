@@ -1,4 +1,4 @@
-import type { Operator } from '../lang/index';
+import type { Operator } from 'kyr-lang';
 import type { Danger } from '../presentation/danger-sense';
 import type { Act } from './screen-types';
 

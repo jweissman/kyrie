@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Tiny } from './support/tiny';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { FictionalTime } from '../src/campaign/fictional-time';
 
 // What an action takes and tells by the clock (test/fixtures/probes/the-hour): hours said as hours (Quittance's bg 16,

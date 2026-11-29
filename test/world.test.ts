@@ -1,12 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleCompiler, ModuleWriter, World, type Change } from 'kyr-lang';
 import { ActionSchemas } from '../src/campaign/action-schemas';
 import { Planner } from '../src/campaign/planner';
 import { Operators } from '../src/campaign/operators';
-import { World } from '../src/lang/world';
-import type { Change } from '../src/lang/module';
 
 const module = new ModuleCompiler().instantiate(ModuleParser.parse(`Module roads "Roads" {
   Kind group. Kind place. Kind good. Relation at(group, place) exclusive. Relation route(place, place).

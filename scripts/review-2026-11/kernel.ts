@@ -7,11 +7,11 @@
 // creature-facts → canon, content, paintings). Each import is timed as it is first taken.
 //   bun scripts/review-2026-11/kernel.ts
 const t0 = performance.now();
-const { World } = await import('../../src/lang/world');
+const { World } = await import('kyr-lang');
 const t1 = performance.now();
-const { ModuleParser } = await import('../../src/lang/module-parser');
+const { ModuleParser } = await import('kyr-lang');
 const t2 = performance.now();
-import type { Change, Module, Operator } from '../../src/lang/module';
+import type { Change, Module, Operator } from 'kyr-lang';
 
 const roads = `Module roads "Roads" {
   Kind group. Kind place. Relation at(group, place) exclusive. Relation route(place, place).

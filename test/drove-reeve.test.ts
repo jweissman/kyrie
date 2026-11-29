@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The held drove's collision (Sprint 2, S2-5; ST-02, the owner's structural critique of 18 November): what was found
 // against Mardle said before the reeve on the green, with Mardle and the customs-man there, rather than delivered to

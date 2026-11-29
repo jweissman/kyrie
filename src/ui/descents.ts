@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex } from '../lang/index';
+import { EntityIndex } from 'kyr-lang';
 import type { Itinerary } from './itinerary';
 import type { KnownCountry } from './known-country';
 

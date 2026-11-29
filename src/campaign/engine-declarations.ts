@@ -1,4 +1,4 @@
-import type { Instance } from '../lang/module';
+import type { Instance } from 'kyr-lang';
 import { Overlays } from '../overlays';
 import { LookAnswers } from './look-answers';
 import { HerbRecipes } from './herb-recipes';

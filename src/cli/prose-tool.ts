@@ -4,7 +4,7 @@
 //   bin/kyrie prose <campaign.json>
 import { PlaySession } from '../session/play-session';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
-import type { Module } from '../lang/module';
+import type { Module } from 'kyr-lang';
 
 export class ProseTool {
   static readonly usage = 'usage: kyrie prose <campaign.json>';

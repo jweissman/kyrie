@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 import { Journey } from '../src/session/journey';
 
 // The Imbar author's friction 8 (M19-96): `Time <measure>.` waited as many watches as the measure held, but `Time

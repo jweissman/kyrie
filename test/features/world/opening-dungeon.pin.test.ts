@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
-import { ModuleWriter } from '../../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { AsMeant } from '../../support/as-meant';
 import { GoldenWalk } from '../../support/golden-walk';

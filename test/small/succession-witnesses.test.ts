@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { Countries } from '../../src/world/countries';
-import { ModuleParser, VocabularyContext } from '../../src/lang/index';
+import { ModuleParser, VocabularyContext } from 'kyr-lang';
 import { Knowing } from '../../src/presentation/knowing';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Tiny } from '../support/tiny';

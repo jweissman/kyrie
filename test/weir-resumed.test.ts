@@ -3,7 +3,7 @@ import { RunnerFind } from './support/runner-find';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Digest } from '../src/session/digest';
 import { PlaySession } from '../src/session/play-session';
 

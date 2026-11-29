@@ -4,7 +4,7 @@ import { Countries } from '../src/world/countries';
 import { RegionBorders } from '../src/world/region-borders';
 import type { Region } from '../src/world/region-writer';
 import { SettlementWriter } from '../src/world/settlement-writer';
-import { ModuleSource } from '../src/lang';
+import { ModuleSource } from 'kyr-lang';
 
 // The country next door says what came of a country by which way it went there, where the country says which: the
 // Quiet in the Sky's after said one thing whether the Daily came back or Halt was chosen, so it had been written to

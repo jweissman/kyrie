@@ -1,8 +1,5 @@
 import { LocalObservations } from './local-observations';
-import { ObservationText } from '../lang/observation-text';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Module } from '../lang/module';
-import type { World } from '../lang/world';
+import { ObservationText, ModuleWriter, type Module, type World } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 

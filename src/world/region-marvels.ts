@@ -1,8 +1,7 @@
 import { Harm } from '../rules/harm';
 import { WrittenKyr } from './written-kyr';
 import { Canon } from '../canon/canon';
-import type { VocabularyContext } from '../lang';
-import { parseAbility, type Effect } from '../lang/parse';
+import { type VocabularyContext, parseAbility, type Effect } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 import { Draw } from './land/draw';
 import { Atlases } from './land/atlas';

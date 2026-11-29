@@ -16,7 +16,7 @@ import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { Canon } from '../canon/canon';
 import { batch } from '../arena';
 import { PlaySession, type Transcript } from '../session/play-session';
-import { ModuleParser } from '../lang/module-parser';
+import { ModuleParser, KyrCommand } from 'kyr-lang';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { KyrLint } from './kyr-lint';
 import { Preview } from './preview';
@@ -49,7 +49,6 @@ import { JourneyRead } from './journey-read';
 import { ReviewTool } from './review-tool';
 import { DeemWorkbench } from './deem-workbench';
 import { StatsTool } from './stats-tool';
-import { KyrCommand } from '../lang/index';
 import { readFileSync } from 'node:fs';
 
 export class KyrieCli {

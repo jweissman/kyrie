@@ -9,7 +9,7 @@ import { PlayersHandbook } from './phb';
 import { MonsterManual } from './mm';
 import { DungeonMastersGuide } from './dmg';
 import { Progression } from './progression';
-import type { VocabularyContext } from '../lang';
+import type { VocabularyContext } from 'kyr-lang';
 import type { CanonItemReader } from './catalog';
 
 export interface Placed { id: string; title: string; status: Status; book: Book['id']; section: string }

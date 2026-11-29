@@ -7,7 +7,7 @@ import type { Attribute, Creature } from '../creature';
 import type { CombatEvent } from '../model';
 import { Traits } from '../ports/traits';
 import { Conditions } from '../ports/conditions';
-import { ModuleWriter, type Call } from '../lang/index';
+import { ModuleWriter, type Call } from 'kyr-lang';
 
 export type Check = Extract<CombatEvent, { type: 'check' }>;
 // What a difficulty of the world's own is read from (see Checks.measured).

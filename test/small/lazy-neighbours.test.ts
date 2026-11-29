@@ -5,7 +5,7 @@ import type { BundleSource } from '../../src/campaign/bundle-source';
 import type { Campaign } from '../../src/campaign/campaign';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Progressive commitment on the smallest bed (Mission 21's world-construction investigation, construction.md §4): a
 // country committed at the start, and two neighbours not yet realised, each installed the first time the company

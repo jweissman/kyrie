@@ -1,9 +1,6 @@
 import { expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleParser, ModuleCompiler, ModuleWriter, World } from 'kyr-lang';
 import { ActionSchemas } from '../src/campaign/action-schemas';
-import { World } from '../src/lang/world';
 
 it('joins static preconditions while preserving dynamic, rule-written and late-projected possibilities', () => {
   const m = new ModuleCompiler().instantiate(ModuleParser.parse(`Module roads "Roads" {

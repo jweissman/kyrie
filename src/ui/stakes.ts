@@ -1,9 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Objective, Predicate } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
-import { EntityIndex } from '../lang/entity-index';
-import { Spatial } from '../lang/spatial';
+import { type Objective, type Predicate, ModuleWriter, ObservationText, EntityIndex, Spatial } from 'kyr-lang';
 import { ObjectiveTarget, type ResolvedTarget } from './objective-target';
 
 // Whom and what the company has a stake in, met first wherever they are: its own family, and whoever and wherever an

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Alone } from '../support/alone';
-import { ObservationText } from '../../src/lang/observation-text';
+import { ObservationText } from 'kyr-lang';
 import type { Journey } from '../../src/session/journey';
 
 // The held drove's text against its state (ST-10, the AT-09 analysis of 19 November): Bran told as he is, held or let

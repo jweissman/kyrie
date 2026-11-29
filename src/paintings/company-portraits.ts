@@ -2,7 +2,7 @@ import portraits from '../../data/paintings/pcs.json';
 import folk from '../../data/generation/scenes/folk.json';
 import { Canon } from '../canon/canon';
 import { Likeness } from './likeness';
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 import type { Face } from '../ports/presentation-resources';
 export type { Face } from '../ports/presentation-resources';
 

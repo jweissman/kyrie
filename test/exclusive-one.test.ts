@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { World } from '../src/lang/world';
+import { ModuleParser, ModuleCompiler, World } from 'kyr-lang';
 
 // One thing at a time may hold it: `current(place) exclusive` (Wapshott's Circus friction 8 had to hang it on an entity
 // of its own, `current(wapshotts, ground)`, because one argument was refused).

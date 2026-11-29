@@ -1,6 +1,6 @@
 import type { Hooks, ItemKind, Omissions } from '../rules/catalog-schema';
 import type { Modifiers } from '../rules/modifiers';
-import type { Amount, Effect, Target } from '../lang/parse';
+import type { Amount, Effect, Target } from 'kyr-lang';
 import type { RegistryEntry } from './orsino-extract';
 
 type Raw = Record<string, unknown>;

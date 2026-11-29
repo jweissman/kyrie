@@ -1,4 +1,4 @@
-import type { Change, Module, Operator, Predicate, Value } from '../lang/module';
+import type { Change, Module, Operator, Predicate, Value } from 'kyr-lang';
 
 // What a choice commits the company to that it cannot take back is said before it is chosen (the audit's SLIP-09:
 // one-way and irreversible choices had been marked case by case, with no guarantee). A way that goes one way only

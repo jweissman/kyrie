@@ -1,5 +1,5 @@
 import { RuleConstants } from './ports/rule-constants';
-import type { Effect } from './lang/parse';
+import type { Effect } from 'kyr-lang';
 import type { EffectContext } from './effects';
 import type { Fighter } from './model';
 import { Canon } from './canon/canon';

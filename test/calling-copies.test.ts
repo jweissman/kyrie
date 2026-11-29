@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 
 // A member's calling in a campaign of several modules (the Imbar adventure author's calling-portability audit, 6

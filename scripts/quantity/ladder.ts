@@ -1,5 +1,5 @@
 import type { Campaign } from '../../src/campaign/campaign';
-import { ModuleWriter } from '../../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 import type { Reading } from './measures';
 import type { Trip } from './expeditions';
 

@@ -1,7 +1,6 @@
 import { Carriers } from '../ui/carriers';
 import type { Campaign } from '../campaign/campaign';
-import type { Call, Module, Objective, Operator, Predicate } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Call, type Module, type Objective, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
 

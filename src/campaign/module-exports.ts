@@ -1,4 +1,4 @@
-import type { Entity, Module } from '../lang/module';
+import type { Entity, Module } from 'kyr-lang';
 import type { RoleContract } from './role-requirements';
 import type { InstalledModule } from './definition';
 

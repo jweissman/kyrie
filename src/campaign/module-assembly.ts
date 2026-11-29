@@ -1,22 +1,17 @@
 import { LocalKinds } from '../canon/local-catalog';
-import { Spatial } from '../lang/spatial';
+import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, World, ModuleParser, ModuleCompiler,
+  ModuleWriter, type Instance, type Operator, type Module, type Person, type Predicate,
+  EngineOwned } from 'kyr-lang';
 import { Traits } from '../ports/traits';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { ItemCatalog } from '../item-catalog';
 import { FieldUse } from './field-use';
 import { Exposure } from './exposure';
-import { Discovery, type DiscoveryBinding, type DiscoveryDefinition } from '../lang/discovery';
 import { Content, type CreatureGenerationContext } from '../content';
-import { World } from '../lang/world';
-import { ModuleParser } from '../lang/module-parser';
-import { ModuleCompiler } from '../lang/module-compiler';
 import { Expressions } from '../expressions';
-import { ModuleWriter } from '../lang/module-writer';
 import { Cast } from './cast';
 import { ItemTraits } from './item-traits';
 import type { CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
-import type { Instance, Operator, Module, Person, Predicate } from '../lang/module';
-import { EngineOwned } from '../lang/engine-owned';
 import { PutQuestions } from './put-questions';
 
 interface GoalSource {
@@ -43,7 +38,7 @@ export type AdventureManifest = SituationManifest;
 // Combines declarative content and a reusable ruleset; contains no adventure-specific decisions.
 export class ModuleAssembly {
   static compose(situationSource: string | Module, rulesSource: string | Module, manifest: AdventureManifest,
-    at: { seed: string; kinds: Module['catalog']; vocabulary: import('../lang/vocabulary').VocabularyContext }): CampaignInstance {
+    at: { seed: string; kinds: Module['catalog']; vocabulary: import('kyr-lang').VocabularyContext }): CampaignInstance {
     const situation = typeof situationSource === 'string'
       ? ModuleParser.parseWithin(at.vocabulary, situationSource) : situationSource;
     const rules = typeof rulesSource === 'string' ? ModuleParser.parseWithin(at.vocabulary, rulesSource) : rulesSource;

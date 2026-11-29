@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { MercyCommands } from '../../src/lang';
+import { MercyCommands } from 'kyr-lang';
 import { MercyCensus } from '../../scripts/mercy-census';
 
 // The command language, Mercy's first spike (OR-2157; doc/design/direction-2026-11-28-two-kyrs.md): a command any

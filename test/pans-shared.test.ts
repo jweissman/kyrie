@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The cold pans given a second claim on the boat (Sprint 2, S2-7; mission-22/story-sheets.md, the cold pans' sheet):
 // Ffion Wyn's pans stand cold beside the salter's, and the boat has always gone to the bigger man. Told of her, the

@@ -1,7 +1,7 @@
 import { Effects, type EffectContext } from '../effects';
 import { Fighting } from './fighting';
 import { Images } from './images';
-import type { Effect } from '../lang/parse';
+import type { Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
 
 // A touch spell's attack (the SRD's melee and ranged touch; the migration strategy's attack.meleeTouch and

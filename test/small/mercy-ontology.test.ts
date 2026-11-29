@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { MercyOntologies, type MercyOntology } from '../../src/lang';
+import { MercyOntologies, type MercyOntology } from 'kyr-lang';
 import { Emphasis } from '../../src/presentation/emphasis';
 
 // Mercy as an ontology (OR-2461; doc/design/direction-2026-11-29-mercy.md), its first proving case: a setting's words

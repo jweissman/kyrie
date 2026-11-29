@@ -1,8 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Call, Change, Predicate } from '../lang/module';
+import { type Call, type Change, type Predicate, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { EngineWrites } from '../campaign/engine-writes';
-import { EntityIndex } from '../lang/entity-index';
-import { ModuleWriter } from '../lang/module-writer';
 import type { Placement } from './world-assembler';
 import { ExpeditionContract } from './expedition-contract';
 

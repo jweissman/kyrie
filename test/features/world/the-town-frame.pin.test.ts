@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
-import { ModuleWriter } from '../../../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { KyrTemplates } from '../../../src/world/kyr-template';
 import { RegionUndertown } from '../../../src/world/region-undertown';
 import { AsMeant } from '../../support/as-meant';

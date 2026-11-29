@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ModuleParser } from '../../src/lang/module-parser';
-import { ModuleWriter } from '../../src/lang/module-writer';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });

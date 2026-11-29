@@ -4,7 +4,7 @@ import { Amounts } from '../rules/amounts';
 import { Lasting } from '../rules/lasting';
 import { Canon } from '../canon/canon';
 import type { Ability } from '../rules/catalog-schema';
-import type { Effect } from '../lang/parse';
+import type { Effect } from 'kyr-lang';
 import { SpellResolution } from './srd-spell-resolution';
 
 // A catalog spell against its Revised 3.5 SRD entry (data/sources/srd35, the concordance names which), field by

@@ -5,7 +5,7 @@
 // place). Dialogue is what people say: a topic's answer, or an act said by someone (Speaker). Each text is a line, a
 // page as the player meets it, counted by its words and its sentences (Sentences, as the page splits them). Only the
 // work's own declarations count (its modules' ids), never the shared rules or the canon every world holds.
-import type { Module, Operator } from '../lang';
+import type { Module, Operator } from 'kyr-lang';
 import { Sentences } from '../presentation/sentences';
 
 export interface Texts { lines: number; words: number; sentences: number; worst: number }

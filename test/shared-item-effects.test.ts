@@ -11,7 +11,7 @@ import { CreatureStore } from '../src/creature-store';
 import { Items } from '../src/campaign/items';
 import { CombatProjection } from '../src/combat-projection';
 import { AbilityUse } from '../src/ability-use';
-import { parseAbility } from '../src/lang/parse';
+import { parseAbility } from 'kyr-lang';
 import { Expressions } from '../src/expressions';
 import type { EffectContext } from '../src/effects';
 

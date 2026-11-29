@@ -1,7 +1,6 @@
 import { Operators } from './operators';
 import type { CampaignActor } from './definition';
-import type { Module, Operator } from '../lang/module';
-import type { World } from '../lang/world';
+import type { Module, Operator, World } from 'kyr-lang';
 import { Crossing } from './crossing';
 
 // A campaign's actions grounded on demand: its operators, made again only when its module, its actions, its entities

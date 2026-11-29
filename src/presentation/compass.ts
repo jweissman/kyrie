@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ObservationText } from '../lang/observation-text';
+import { ObservationText } from 'kyr-lang';
 import { Itineraries } from '../ui/itinerary';
 import { KnownWays } from '../ui/known-ways';
 import type { Screen } from '../ui/screen-types';

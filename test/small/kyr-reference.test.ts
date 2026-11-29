@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { KyrCommand, KyrInterpreter, type Module, type World } from '../../src/lang/index';
+import { KyrCommand, KyrInterpreter, type Module, type World } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 // Kyr's reference interpreter (OR-2221; doc/design/direction-2026-11-28-kyr-product.md, doc/authoring/semantics.md):

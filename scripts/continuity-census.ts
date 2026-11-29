@@ -14,7 +14,7 @@ import { GoldenWalk } from '../test/support/golden-walk';
 import { DrawerTruth } from '../test/support/drawer-truth';
 import { TalkTruth } from '../test/support/talk-truth';
 import { Outcome } from '../src/presentation/outcome';
-import { EntityIndex } from '../src/lang/entity-index';
+import { EntityIndex } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { MenuModel } from '../src/frame/menu-model';

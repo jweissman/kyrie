@@ -1,5 +1,4 @@
-import { ModuleParser } from '../lang/module-parser';
-import type { VocabularyContext } from '../lang';
+import { ModuleParser, type VocabularyContext } from 'kyr-lang';
 
 // An origin's opening, as its own module tells it, before any world is read (OR-23: the prologue as the loading
 // screen): the chapter it names and its first beats, why the company came and how it came in, filled with the words

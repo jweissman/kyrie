@@ -1,4 +1,4 @@
-import type { Effect } from '../lang/parse';
+import type { Effect } from 'kyr-lang';
 import { Lasting } from './lasting';
 
 // What a success at a save does to what an effect would do: negates it (the default); halves it, for harm only; or,

@@ -1,10 +1,8 @@
 import type { ItemCatalog } from '../item-catalog';
 import { Overlays } from '../overlays';
-import { WorldConstructs } from '../lang/world-constructs';
-import { ModuleWriter } from '../lang/module-writer';
+import { WorldConstructs, ModuleWriter, type Module, type Person } from 'kyr-lang';
 import { Content, type CreatureGenerationContext } from '../content';
 import { Canon } from '../canon/canon';
-import type { Module, Person } from '../lang/module';
 
 export type Provenance = Record<string, 'authored' | 'generated' | 'default'>;
 export interface CastMember { id: string; context: CreatureGenerationContext; gold: number; provenance?: Provenance }

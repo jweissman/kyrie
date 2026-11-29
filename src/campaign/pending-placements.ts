@@ -5,7 +5,7 @@ import { ModuleBundle } from './module-bundle';
 import { OverlayBundleSource } from './overlay-bundle-source';
 import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
-import { EntityIndex, Spatial } from '../lang/index';
+import { EntityIndex, Spatial } from 'kyr-lang';
 
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
 // may wait: see unfit): the placement's modules and the word of it, in the world's order, and the files the world

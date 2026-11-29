@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { FictionLint } from '../src/cli/fiction-lint';
-import type { Operator } from '../src/lang/module';
+import type { Operator } from 'kyr-lang';
 
 // Fiction standing in for the rules (OR-147): an act whose telling lands a blow, a wound, a defeat or a spell, with
 // nothing of it in what the act does, is advice with the way to do it in Kyr; the same telling where the act begins

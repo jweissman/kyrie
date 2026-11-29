@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 // The parser first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
-import { ModuleParser } from '../../src/lang/module-parser';
-import { KeptReading, ModuleWriter, World } from '../../src/lang/index';
+import { ModuleParser, KeptReading, ModuleWriter, World } from 'kyr-lang';
 import { KeptParts } from '../../src/ui/kept-parts';
 
 // What a step of play keeps (25 November: a walk had kept some 1.5 MB a step, 195 → 347 MB over 100 steps of iscoed).

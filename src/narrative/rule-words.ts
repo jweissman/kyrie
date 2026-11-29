@@ -2,7 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Voiced } from './telling';
-import type { Module } from '../lang/index';
+import type { Module } from 'kyr-lang';
 
 type Line = { text: string; kind: 'event' | 'change' };
 

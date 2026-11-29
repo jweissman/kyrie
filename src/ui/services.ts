@@ -1,12 +1,9 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Entity } from '../lang/module';
-import { Spatial } from '../lang/spatial';
+import { type Entity, Spatial, type World, EntityIndex } from 'kyr-lang';
 import { TradeModel, type Counter } from './trade-model';
-import type { World } from '../lang/world';
 import type { Screen } from './screen-types';
 import type { Names } from './known-names';
 import { KeptParts } from './kept-parts';
-import { EntityIndex } from '../lang/entity-index';
 import type { ItemCatalog } from '../item-catalog';
 
 // Where in the settlement the company is in it can find what it needs (Mission 18, the owner's fifth priority:

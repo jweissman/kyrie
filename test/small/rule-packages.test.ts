@@ -5,7 +5,7 @@ import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { RulePackages, type RulePackageDeclaration } from '../../src/campaign/rule-packages';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { ModuleParser } from '../../src/lang/index';
+import { ModuleParser } from 'kyr-lang';
 
 // The shared rules as packages (BX-02): each file of data/rules declares, in data/rules/packages.json, the packages it
 // reads beyond the kernel (places and ways, people and talk, what is known), and each is installed with only what it

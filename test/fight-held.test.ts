@@ -5,10 +5,9 @@ import type { Frame, Message } from '../src/creation/protocol';
 import { ChoiceList } from '../src/ui/choice-list';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, World } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
-import { World } from '../src/lang/world';
 import { Held } from '../web/reader/stage/held';
 
 // A fight's page closed as the last blow landed, and the place came back at once with the fight told over again

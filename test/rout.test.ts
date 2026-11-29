@@ -2,7 +2,7 @@ import { expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { CombatPresenter } from '../src/ui/combat-presenter';
 import type { Battle } from '../src/battle';
 

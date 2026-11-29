@@ -1,4 +1,4 @@
-import type { ParseCache } from '../../src/lang';
+import type { ParseCache } from 'kyr-lang';
 
 type Store = NonNullable<typeof ParseCache.store>;
 type Module = Parameters<Store['set']>[1];

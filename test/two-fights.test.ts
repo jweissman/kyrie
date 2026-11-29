@@ -6,8 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
-import { ModuleWriter } from '../src/lang/module-writer';
-import type { Change } from '../src/lang/module';
+import { ModuleWriter, type Change } from 'kyr-lang';
 import { Narration } from '../src/presentation/narration';
 
 // A fight the company chose, then one that came at it straight after, told as one: found in cov2's mine, where the

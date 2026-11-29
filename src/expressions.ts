@@ -1,7 +1,7 @@
 import { Deem } from 'deem';
 import { FantasyRules } from './fantasy-rules';
 import { CastingLevel } from './rules/casting-level';
-import type { Amount } from './lang/parse';
+import type { Amount } from 'kyr-lang';
 
 export class Expressions {
   private runtime: Deem;

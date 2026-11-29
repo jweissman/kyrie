@@ -1,7 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../campaign/campaign-types';
-import type { LandChart } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type LandChart, ModuleWriter } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Calendar } from '../campaign/calendar';
 import { Voice } from './voice';

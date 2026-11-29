@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { World } from '../src/lang/world';
+import { ModuleParser, ModuleWriter, ModuleCompiler, World } from 'kyr-lang';
 
 class Source {
   static readonly vocabulary = `

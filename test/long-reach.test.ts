@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
-import { ModuleWriter } from '../src/lang';
+import { ModuleWriter } from 'kyr-lang';
 import { Placed } from './support/placed';
 import { campaign } from './support/long-road';
 

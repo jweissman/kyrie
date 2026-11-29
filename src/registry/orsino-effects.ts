@@ -1,4 +1,4 @@
-import type { Amount, Effect, Target } from '../lang/parse';
+import type { Amount, Effect, Target } from 'kyr-lang';
 import type { Periodic } from '../rules/modifiers';
 
 type Raw = Record<string, unknown>;

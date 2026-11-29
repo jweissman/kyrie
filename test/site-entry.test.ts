@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ChoiceList } from '../src/ui/choice-list';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The product-design review's PD-04: from outside Lunalac the way in was "Lunalac", the place's own name, and named
 // the site before it was known; a door's act said "toward Out to Lunalac". The way in is said by its own name, and an

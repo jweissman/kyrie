@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { KeptReading, ModuleParser, ModuleWriter, World } from '../../src/lang/index';
+import { KeptReading, ModuleParser, ModuleWriter, World } from 'kyr-lang';
 
 // A fact taken away and put back is listed after every fact its relation held all along, and so may change what a
 // reading of the relation in order found first. Only such a fact is held to have changed, as one written: a reading

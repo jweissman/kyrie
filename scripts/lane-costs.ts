@@ -29,8 +29,8 @@ export class LaneCosts {
   // One unit of a rung's work.
   static async unit(rung: string): Promise<void> {
     if (rung === 'parse' || rung === 'validate') {
-      const { ModuleParser } = await import('../src/lang/module-parser');
-      const { ModuleCompiler } = await import('../src/lang/module-compiler');
+      const { ModuleParser } = await import('kyr-lang');
+      const { ModuleCompiler } = await import('kyr-lang');
       const parsed = ModuleParser.parse(fragment);
       if (rung === 'validate') { new ModuleCompiler([], false).validate(structuredClone(parsed)); }
     } else if (rung === 'creature') {

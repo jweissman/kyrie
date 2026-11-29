@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { World } from '../src/lang/world';
-import type { Call, Change } from '../src/lang/module';
+import { ModuleParser, ModuleCompiler, World, type Call, type Change } from 'kyr-lang';
 
 // One rule for counts, which apply and admits keep alike (the architecture review's A18, from its probe
 // lang-runtime-semantics R2 and R3): a rule's Decrease stopped at nothing where an action's was refused, [-5, +5] gave

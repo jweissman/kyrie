@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { EffectSentences } from '../support/effect-sentences';
-import type { Effect } from '../../src/lang';
+import type { Effect } from 'kyr-lang';
 
 // The effect language's world forms (L1 and L2 of doc/design/research-abilities-and-the-world-2026-11-26.md §3.3, the
 // owner's leave of 26 November): an ability may aim at `it` (the thing, way or person its act names) and `here` (the

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Glanced } from './support/glanced';
 
 // The same place, two companies (amendment 6's addendum: different characters see different possibilities in the same

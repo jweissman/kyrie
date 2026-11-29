@@ -7,7 +7,7 @@ import { CompanyRecall } from '../../src/presentation/company-recall';
 import { Means } from '../../src/presentation/means';
 import { AimWords } from '../../src/presentation/aim-words';
 import { AimLeading } from '../../src/presentation/aim-lead';
-import { ModuleWriter } from '../../src/lang';
+import { ModuleWriter } from 'kyr-lang';
 
 // The gold's other parts read where the company knows someone to be, never where the world has them (OR-881, after
 // OR-880's main path; knowledge belongs to characters, truth to the world): an aim written toward a person, whoever

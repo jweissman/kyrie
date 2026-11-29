@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Tiny } from '../support/tiny';
-import { Consequence } from '../../src/lang/index';
+import { Consequence } from 'kyr-lang';
 
 const source = readFileSync('data/adventures/sallowfield/parley.kyr', 'utf8');
 const piece = (kind: 'Topic' | 'Action', id: string) => {

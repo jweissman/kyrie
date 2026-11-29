@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { CampaignTick } from '../src/campaign/campaign-tick';
-import type { World } from '../src/lang/index';
+import type { World } from 'kyr-lang';
 import { AsMeant } from './support/as-meant';
 import { GoldenWalk } from './support/golden-walk';
 import { HonestPlayer } from './support/honest-player';

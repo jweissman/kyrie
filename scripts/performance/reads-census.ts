@@ -6,7 +6,7 @@ import { CampaignTick } from '../../src/campaign/campaign-tick';
 import { KeptGroundings } from '../../src/campaign/kept-groundings';
 import { RuleHolds } from '../../src/campaign/rule-holds';
 import { RuleWakes } from '../../src/campaign/rule-wakes';
-import { KeyedReads, type Operator, type World, type WorldRule } from '../../src/lang';
+import { KeyedReads, type Operator, type World, type WorldRule } from 'kyr-lang';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 

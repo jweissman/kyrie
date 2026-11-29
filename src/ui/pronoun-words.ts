@@ -1,4 +1,4 @@
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 
 // What someone is called in a label beside them, by their pronouns (the Lull's 5: "Ask them to come with you", of a
 // man whose pronouns are he). Without any, they are "them".

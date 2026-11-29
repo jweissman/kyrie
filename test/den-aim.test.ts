@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { RegionGeography } from '../src/world/region-geography';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 
 // A den heard of is a den of something, until the company has been there: play 10 was told "Something has made its

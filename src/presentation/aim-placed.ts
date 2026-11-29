@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Module, Objective, WorldRule } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Module, type Objective, type WorldRule, ModuleWriter } from 'kyr-lang';
 import { KnownWays } from '../ui/known-ways';
 
 // Where what the aim followed waits on comes true by the company standing somewhere (CL-65: the barrow's crown, held,

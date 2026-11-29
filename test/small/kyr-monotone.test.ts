@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../../src/lang/module-parser';
-import { ModuleCompiler } from '../../src/lang/module-compiler';
-import type { Module } from '../../src/lang/module';
+import { ModuleParser, ModuleCompiler, type Module } from 'kyr-lang';
 
 // Is a Kyr declaration's validity monotone under composition? Every install of a world validates the shared rules
 // again beside the module it brings (AX-03); validating them once, by reference, is sound only if a declaration valid

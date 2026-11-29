@@ -1,4 +1,4 @@
-import type { ArenaAbility, Effect, Target } from '../lang/parse';
+import type { ArenaAbility, Effect, Target } from 'kyr-lang';
 
 export type SpellKind = typeof SpellKinds.kinds[number];
 export type SpellEmblem = typeof SpellKinds.emblems[number];

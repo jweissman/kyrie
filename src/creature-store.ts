@@ -6,7 +6,7 @@ import { CreatureLease } from './creature-lease';
 import { Equality } from './equality';
 import { SkyGifts } from './rules/sky-gifts';
 import { ItemCatalog } from './item-catalog';
-import type { KindsMade } from './lang';
+import type { KindsMade } from 'kyr-lang';
 export { CreatureLease } from './creature-lease';
 
 export class CreatureStore {

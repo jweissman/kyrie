@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
-import { ActionParts } from '../src/lang/action-parts';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ActionParts, ModuleWriter } from 'kyr-lang';
 
 // A failure is told as it is with whoever is there (cold play 5, CL-39's 11): with Gesk hauling on the bars beside
 // her, the sea-gate's failure still said "It wants more weight than yours", true of no one alone and no longer advice.

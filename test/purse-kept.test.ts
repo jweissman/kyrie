@@ -3,8 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { Membership } from '../src/campaign/membership';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
-import { ModuleParser } from '../src/lang/module-parser';
-import { World } from '../src/lang/world';
+import { ModuleParser, World } from 'kyr-lang';
 
 // What a recruit had of their own stays theirs (the architecture review's A22): enlisting set their coin to nothing,
 // though the comment beside it said it stayed theirs. It is put by while they are with the company, so the company

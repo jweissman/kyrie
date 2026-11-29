@@ -6,7 +6,7 @@ import { Frontier } from '../src/world/frontier';
 import { Countries } from '../src/world/countries';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The first of the adventures composed into one country (Mission 18's Gate B): the Strewnfield, where a room of glass
 // fell into a barley field by Cobble Ring, is a province of the world's first country, not a country beyond a march.

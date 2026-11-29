@@ -7,7 +7,7 @@ import { Narrator } from '../../src/presentation/narrator';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { ArrivalAttention, type AttentionReason } from '../../src/presentation/arrival-attention';
 import type { Glance } from '../../src/presentation/glance-types';
-import { ModuleWriter } from '../../src/lang';
+import { ModuleWriter } from 'kyr-lang';
 import type { PlaySession } from '../../src/session/play-session';
 
 // A track of places, each with one thing to meet on coming to it (test/fixtures/single/arrivals.kyr), and the page's

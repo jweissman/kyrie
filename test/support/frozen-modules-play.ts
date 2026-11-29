@@ -3,7 +3,7 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
 import { PlayerView } from '../../src/presentation/player-view';
-import { ParseCache } from '../../src/lang/parse-cache';
+import { ParseCache } from 'kyr-lang';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { PlaySession } from '../../src/session/play-session';
 import { Creation } from '../../web/engine/creation';

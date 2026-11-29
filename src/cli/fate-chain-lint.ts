@@ -1,6 +1,4 @@
-import type { Module, Predicate, WorldRule } from '../lang/module';
-import { EndingOrder } from '../lang/ending-order';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Module, type Predicate, type WorldRule, EndingOrder, ModuleWriter } from 'kyr-lang';
 import type { CampaignLint } from './campaign-lint';
 
 // A conjunct of a condition: an atom (its JSON) and whether it is to hold.

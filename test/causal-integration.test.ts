@@ -15,9 +15,8 @@ import { Battle } from '../src/battle';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, parseAbility, type Effect } from 'kyr-lang';
 import { Witnesses } from '../src/campaign/witnesses';
-import { parseAbility, type Effect } from '../src/lang/parse';
 
 class Causal {
   static async start() {

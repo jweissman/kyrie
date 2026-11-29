@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { KyrLint } from '../../src/cli/kyr-lint';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { KeptParses, ModuleCompiler, ModuleParser, ParseCache, parseAbility, SymbolTable, VerbIndex, VocabularyContext,
-  type SymbolSource } from '../../src/lang/index';
+import { KeptParses, ModuleCompiler, ModuleParser, ParseCache, parseAbility, SymbolTable, VerbIndex,
+  VocabularyContext, type SymbolSource } from 'kyr-lang';
 
 const parsed = (file: string, text: string): SymbolSource => ({
   file, module: ModuleParser.parseWithin(VocabularyContext.none.fork(), text),

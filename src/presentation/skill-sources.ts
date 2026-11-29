@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ItemNames } from '../lang/item-names';
-import { EntityIndex } from '../lang/entity-index';
+import { ItemNames, EntityIndex } from 'kyr-lang';
 
 // Where a skill the company lacks is to be had: someone who sells a thing that gives it to whoever carries it (a
 // glossary of the old script, for lore; a ladder, for a climb), and where they keep it (the first the world names).

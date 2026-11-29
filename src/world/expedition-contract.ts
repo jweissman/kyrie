@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex } from '../lang/entity-index';
-import type { Entity } from '../lang/module';
+import { EntityIndex, type Entity } from 'kyr-lang';
 import { WorldAudit, type PlacedSite } from './world-audit';
 
 // The links an expedition makes, for every site a placement sets apart (the cold review's REV-01: scenarios, works and

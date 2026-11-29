@@ -1,12 +1,9 @@
 import { ActionSchemas } from './action-schemas';
-import { ComputedRelations } from '../lang/computed-relations';
+import { ComputedRelations, type Call, type Module, type Operator, type Predicate, type World, Candidates,
+  EntityIndex, WorldMemo } from 'kyr-lang';
 import type { CampaignActor } from './definition';
-import type { Call, Module, Operator, Predicate, World } from '../lang';
-import { Candidates } from '../lang/candidates';
 import { PresenceGate } from './presence-gate';
-import { EntityIndex } from '../lang/entity-index';
 import { KeptGroundings } from './kept-groundings';
-import { WorldMemo } from '../lang/world-memo';
 import { SchemaAsks } from './schema-asks';
 
 type Actors = readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[];

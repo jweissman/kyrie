@@ -4,7 +4,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Journey } from '../src/session/journey';
 import { Career } from '../src/world/career';
-import { ModuleParser } from '../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { Frontier } from '../src/world/frontier';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { GeneratedWorld } from './support/generated';

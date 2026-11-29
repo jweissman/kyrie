@@ -4,7 +4,7 @@ import { PlaySession } from '../src/session/play-session';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
 import { ItemCatalog } from '../src/item-catalog';
-import { ModuleWriter, World } from '../src/lang';
+import { ModuleWriter, World } from 'kyr-lang';
 import { MonoBrowser } from '../test/support/mono-browser';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 

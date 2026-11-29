@@ -1,6 +1,6 @@
-import { VoiceWords, type Speaking } from '../lang/index';
+import { VoiceWords, type Speaking } from 'kyr-lang';
 import { PresentationResources } from '../ports/presentation-resources';
-export type { Speaking } from '../lang/index';
+export type { Speaking } from 'kyr-lang';
 
 // One line of a voice table: what is said or told, in which circumstances (each key of when must match the moment's
 // context: one value, or any of several), how often against the others, and where it came from.

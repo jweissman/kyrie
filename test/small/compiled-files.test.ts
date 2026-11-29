@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { CompiledModules, type Compiled } from '../../src/campaign/compiled-modules';
-import type { Module, SemanticRecord } from '../../src/lang';
+import type { Module, SemanticRecord } from 'kyr-lang';
 
 // A module compiled before is kept by its texts, not by where its files were: one loading names a country's files
 // absolutely, another from where it runs. Taken again, its semantic records say this loading's own files, and the one

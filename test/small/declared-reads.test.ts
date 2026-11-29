@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { DeclaredReads } from '../../src/lang/declared-reads';
+import { DeclaredReads } from 'kyr-lang';
 import { PlayerView } from '../../src/presentation/player-view';
 
 // Each probe on the kernel and the packages it reads (OR-407).

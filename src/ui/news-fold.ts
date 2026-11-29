@@ -1,6 +1,6 @@
 import type { Act } from './screen-types';
 import { ChoiceIds } from './choice-ids';
-import type { World } from '../lang/world';
+import type { World } from 'kyr-lang';
 
 // Someone who has heard a good deal is asked once, for news (the owner, 15 November: "I shouldn't open a topic to
 // find 30 rumors beneath it. Just sample one and have a 'Heard any news?' question"). Hearsay is the shared ask:

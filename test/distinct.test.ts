@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleCompiler } from '../src/lang/module-compiler';
-import { World } from '../src/lang/world';
+import { ModuleParser, ModuleCompiler, World } from 'kyr-lang';
 
 // "A place other than the Ranks" (What Tessary Owes' W5): `distinct(?p, ranks)` holds of whatever ?p is bound to that
 // is not the Ranks. It tests, and binds nothing, so what it tests is bound before it; one asked of nothing bound was

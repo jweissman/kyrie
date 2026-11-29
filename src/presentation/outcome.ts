@@ -1,8 +1,5 @@
-import type { Call, Change, Module, Operator, Predicate } from '../lang/module';
-import { World } from '../lang/world';
-import { ModuleWriter } from '../lang/module-writer';
-import { EntityIndex } from '../lang/entity-index';
-import { KeptReading, type Kept } from '../lang/kept-reading';
+import { type Call, type Change, type Module, type Operator, type Predicate, World, ModuleWriter, EntityIndex,
+  KeptReading, type Kept } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 
 // What an act would teach, carried to a later world of its line (see Outcome.carried).

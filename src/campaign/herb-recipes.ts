@@ -1,6 +1,5 @@
 import plants from '../../data/catalog/plants.json';
-import type { Instance } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Instance, ModuleWriter } from 'kyr-lang';
 import type { ItemCatalog } from '../item-catalog';
 
 // Remedies of what grows (the owner, 6 November: the plants' uses, so that what is gathered can be made into

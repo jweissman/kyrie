@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser } from '../src/lang/module-parser';
-import { World } from '../src/lang/world';
+import { ModuleParser, World } from 'kyr-lang';
 import { CampaignTick } from '../src/campaign/campaign-tick';
 
 // A rule found idle is asked again once its world is joined to more: an installation brings entities its condition

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerOffer } from '../src/cli/runner-offer';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { Instruments } from '../src/presentation/instruments';
 import { ScreenModel } from '../src/ui/screen-model';
 import { SettingPort } from '../src/setting-port';

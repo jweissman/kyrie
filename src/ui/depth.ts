@@ -1,6 +1,4 @@
-import type { Entity } from '../lang/module';
-import type { World } from '../lang/world';
-import { Spatial } from '../lang/spatial';
+import { type Entity, type World, Spatial } from 'kyr-lang';
 
 interface Way { passage: string; from: string; to: string }
 

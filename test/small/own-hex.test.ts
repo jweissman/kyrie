@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Spatial } from '../../src/lang/spatial';
-import { EntityIndex } from '../../src/lang/entity-index';
+import { Spatial, EntityIndex } from 'kyr-lang';
 import { MapView } from '../../web/reader/map-view';
 
 // Each probe on the kernel and the packages it reads (OR-407).

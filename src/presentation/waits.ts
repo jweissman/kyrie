@@ -1,6 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import type { Operator, Predicate } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 
 // What an act the company cannot do yet waits on, a step or two back: a fact of the company's it does not hold yet,
 // which another act asserts, that waits on someone still up (not able(…)) to be dealt with. Orla Pennick tells where

@@ -1,6 +1,5 @@
 import { CreatureFacts } from './creature-facts';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Change, Operator } from '../lang/module';
+import { ModuleWriter, type Change, type Operator } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import type { Moment } from '../model';
 import { CampaignTick, type TickHost } from './campaign-tick';

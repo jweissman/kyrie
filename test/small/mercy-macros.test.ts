@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { MercyMacros, ModuleParser, VocabularyContext, type Module } from '../../src/lang';
+import { MercyMacros, ModuleParser, VocabularyContext, type Module } from 'kyr-lang';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 
 // Mercy's macros (OR-2461's second proving case; doc/design/direction-2026-11-29-mercy.md): a shape of World Kyr

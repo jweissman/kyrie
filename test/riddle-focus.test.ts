@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Offered, type Said } from '../src/cli/runner';
 import { TerminalDoable } from '../src/cli/terminal-doable';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { RegionRiddles } from '../src/world/region-riddles';
 import type { PlaySession } from '../src/session/play-session';
 import { MenuModel } from '../src/frame/menu-model';

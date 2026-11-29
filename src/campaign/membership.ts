@@ -1,7 +1,5 @@
 import type { CreatureStore } from '../creature-store';
-import { ModuleWriter } from '../lang/module-writer';
-import type { Module } from '../lang/module';
-import type { World } from '../lang/world';
+import { ModuleWriter, type Module, type World } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 
 export interface LiveCache { base: CampaignActor[]; key: string; actors: CampaignActor[] }

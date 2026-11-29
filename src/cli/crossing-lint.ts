@@ -1,4 +1,4 @@
-import type { Operator, Predicate } from '../lang/module';
+import type { Operator, Predicate } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
 import type { CampaignLint } from './campaign-lint';
 

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, uti
   from 'node:fs';
 import { join, resolve } from 'node:path';
 import { deserialize, serialize } from 'node:v8';
-import type { Module } from '../lang/module';
+import type { Module } from 'kyr-lang';
 
 // Parsed Kyr kept on disk between processes (Mission 18's measure of the test suite: a session's start was nine to
 // eleven seconds, most of it parsing the same shared rules and adventures in every one of a suite's isolated workers).

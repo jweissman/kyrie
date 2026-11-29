@@ -1,8 +1,7 @@
 import type { ItemCatalog } from '../item-catalog';
-import { ModuleWriter } from '../lang/module-writer';
+import { ModuleWriter, type World } from 'kyr-lang';
 import { Burden } from '../rules/burden';
 import { ItemUses } from './item-uses';
-import type { World } from '../lang/world';
 import type { Filling, Row } from './choice-grouping';
 import type { Act } from './screen-types';
 import type { Campaign } from '../campaign/campaign';

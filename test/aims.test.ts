@@ -8,7 +8,7 @@ import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Aims } from '../web/reader/aims';
 import type { Screen } from '../src/ui/screen-types';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // Your own errand comes first among your aims, and an aim that arises is said when it does: the page's aim had wandered
 // to whatever was heard of last (the lone tower, then the cisterns) while the brothers' errand was under way, and the

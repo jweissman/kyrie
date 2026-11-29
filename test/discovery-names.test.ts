@@ -3,9 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ObservationText } from '../src/lang/observation-text';
-import { ModuleParser } from '../src/lang/module-parser';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ObservationText, ModuleParser, ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { RegionGeography } from '../src/world/region-geography';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ModuleParser } from '../../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { Journey } from '../../src/session/journey';
 
 // Counted conversation (the maturity track's step 5, MT-05; the requests' R57 and R60): a return greeting that reads

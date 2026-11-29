@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { Renewal } from '../src/world/renewal';
 import { GeneratedWorld } from './support/generated';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // A country goes on after its first troubles (the play-structure investigation's PT-29: a company that stayed a week
 // at the first inn of six countries was offered one new thing in all). What its towns did not have going on at the

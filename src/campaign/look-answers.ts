@@ -1,5 +1,4 @@
-import type { Instance } from '../lang/module';
-import { ModuleWriter } from '../lang/module-writer';
+import { type Instance, ModuleWriter } from 'kyr-lang';
 
 // What a close look can find (the owner, 6 November: "Look closely" offered where it could only say a thing is what
 // it seems, on a page of its own, broke the scene for nothing). A thing answers a look when anything in the world reads

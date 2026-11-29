@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Calamy, C } from './support/calamy';
 import type { Journey } from '../src/session/journey';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The Road and the company's voices (doc/imbar/adventures/parliament-of-books.md), played by the labels a player sees:
 // the dead-letter hook at the Hithe stairs, the post-house under the drowned ridge at dead low water, the Undelivered

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { join } from 'node:path';
-import { ModuleParser } from '../../src/lang/module-parser';
+import { ModuleParser } from 'kyr-lang';
 import { FateChainLint } from '../../src/cli/fate-chain-lint';
 import { ExportRoles } from '../../src/cli/export-roles';
 import { KyrLint } from '../../src/cli/kyr-lint';

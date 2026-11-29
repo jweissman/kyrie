@@ -6,7 +6,7 @@ import { Countries } from '../src/world/countries';
 import { Provinces } from '../src/world/provinces';
 import { Terrain } from '../src/world/land/terrain';
 import { RegionGeography } from '../src/world/region-geography';
-import { ModuleWriter } from '../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 import { MapPlay } from './support/map-play';
 
 // The Pitch of the Glass in a world that goes on: a province of the first country, as every adventure is

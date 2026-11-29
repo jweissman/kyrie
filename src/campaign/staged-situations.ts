@@ -1,6 +1,6 @@
 import type { BundleRequest, BundleManifest } from './module-bundle';
 import type { BundleSource } from './bundle-source';
-import { StagingRoles, type Module, type SituationRoles, type SourceFile, type StagingSpec } from '../lang/index';
+import { StagingRoles, type Module, type SituationRoles, type SourceFile, type StagingSpec } from 'kyr-lang';
 
 // A staging read with the manifest of the situation it stages, and where that manifest is.
 export interface Staged { spec: StagingSpec; path: string; manifest: BundleManifest }

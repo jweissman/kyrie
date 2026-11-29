@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { RegionRoom } from '../../../src/world/region-room';
-import { ModuleWriter } from '../../../src/lang/index';
+import { ModuleWriter } from 'kyr-lang';
 import type { Settlement } from '../../../src/world/region-writer';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The loft kept (OR-1130, the economy's long

@@ -5,13 +5,11 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter, World, type Change } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
-import { World } from '../src/lang/world';
 import { Narration } from '../src/presentation/narration';
 import { ScreenModel } from '../src/ui/screen-model';
-import type { Change } from '../src/lang/module';
 
 // What a place says is what is so. Found by an independent review of the deployed game, in a tin-miners' galleries
 // (data/generation/works/galleries.kyrt): the crowbar taken still lay where a miner left it, and winding the

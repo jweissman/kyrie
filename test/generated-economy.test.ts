@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { RegionGeography } from '../src/world/region-geography';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 

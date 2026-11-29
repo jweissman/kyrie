@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Campaign } from '../src/campaign/campaign';
 import { MemoryBundleSource } from '../src/campaign/memory-bundle-source';
 import { ModuleBundle } from '../src/campaign/module-bundle';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import type { CampaignEvent } from '../src/campaign/campaign-types';
 
 // Creatures that live somewhere answer those who come in by their temperament, through one shared rules module: a

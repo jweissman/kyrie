@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 
 // The forewarning, played (Sprint 3, S3-R3; the audit of 19 November found S2-4's pin carried the company past the
 // halls, and its unwarned company passed the king with the jar too, so what the forewarning changed was never

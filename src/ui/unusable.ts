@@ -1,6 +1,6 @@
 import type { Battle } from '../battle';
 import type { Fighter } from '../model';
-import type { ArenaAbility } from '../lang/parse';
+import type { ArenaAbility } from 'kyr-lang';
 import { Effects } from '../effects';
 import { Fighting } from '../rules/fighting';
 import { Spellcasting } from '../rules/spellcasting';

@@ -7,18 +7,14 @@ import { Agency } from './agency';
 import { ActionTime } from './action-time';
 import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
-import { ModuleWriter } from '../lang/module-writer';
-import { ObservationText } from '../lang/observation-text';
+import { ModuleWriter, ObservationText, World, KeyedReads, Reads, EndingOrder, type Call, type Change, type Module,
+  type Operator, type Predicate, type WorldRule, type WorldState } from 'kyr-lang';
 import { LocalObservations } from './local-observations';
-import { World } from '../lang/world';
-import { KeyedReads, Reads } from '../lang/index';
-import { EndingOrder } from '../lang/ending-order';
 import { Journey } from './journey';
 import { Consequences } from './consequences';
 import { RuleWakes } from './rule-wakes';
 import { RuleHolds, type Held } from './rule-holds';
 import { RuleTimers, type Timer } from './rule-timers';
-import type { Call, Change, Module, Operator, Predicate, WorldRule, WorldState } from '../lang/module';
 import type { CampaignDefinition } from './definition';
 import type { CreatureStore } from '../creature-store';
 

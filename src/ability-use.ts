@@ -13,7 +13,7 @@ import { Images } from './rules/images';
 import { ShakingOff } from './rules/shaking-off';
 import { Volley } from './rules/volley';
 import type { Expressions } from './expressions';
-import type { ArenaAbility, Effect, Save } from './lang/parse';
+import type { ArenaAbility, Effect, Save } from 'kyr-lang';
 import type { Fighter } from './model';
 import { Fighting } from './rules/fighting';
 import type { HookKey } from './rules/catalog-schema';

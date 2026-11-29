@@ -1,7 +1,5 @@
-import type { Operator, Predicate } from '../lang/module';
-import type { World } from '../lang/world';
+import { type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
 import { LocalObservations } from './local-observations';
-import { ModuleWriter } from '../lang/module-writer';
 
 export interface Watch {
   predicate?: Predicate; held: boolean; present: Set<string>; heard: number; started: number;

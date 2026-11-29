@@ -5,8 +5,7 @@ import { Tended } from '../rules/tended';
 import { Advancement } from '../rules/advancement';
 import { LevelDrain } from '../rules/level-drain';
 import type { CampaignActor } from './definition';
-import { ModuleWriter } from '../lang/module-writer';
-import type { World } from '../lang/world';
+import { ModuleWriter, type World, type ArenaAbility } from 'kyr-lang';
 import { Content } from '../content';
 import { EffectShadows } from '../ports/effects';
 import { Spellcasting } from '../rules/spellcasting';
@@ -20,7 +19,6 @@ import { QuietWatches } from './quiet-watches';
 import { Exposure } from './exposure';
 import type { CreatureStore } from '../creature-store';
 import type { CombatEvent, Fighter } from '../model';
-import type { ArenaAbility } from '../lang/parse';
 import type { Attribute, Creature } from '../creature';
 
 export class FieldUse {

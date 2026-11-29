@@ -1,25 +1,20 @@
 import { Crossing } from '../campaign/crossing';
 import { OwnWords } from './own-words';
-import { Spatial } from '../lang/spatial';
+import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, Discovery, ObservationText,
+  EntityIndex, QueryIndex } from 'kyr-lang';
 import { PartyCapabilities } from '../campaign/party-capabilities';
 import { LocalObservations } from '../campaign/local-observations';
 import type { Campaign } from '../campaign/campaign';
-import type { Call, Entity, MovementMode } from '../lang/module';
 import type { Operator } from '../campaign/planner';
-import { ModuleWriter } from '../lang/module-writer';
-import { World } from '../lang/world';
-import { Discovery } from '../lang/discovery';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
-import { ObservationText } from '../lang/observation-text';
 import { AimWords } from './aim-words';
 import { Agency } from '../campaign/agency';
 import { ActionTime } from '../campaign/action-time';
 import { ChoiceWording } from './choice-wording';
-import { Masked } from './masked'; import { EntityIndex } from '../lang/entity-index';
+import { Masked } from './masked';
 import { Frozen } from './frozen'; import { Costs } from '../costs'; import { Chronicle } from './chronicle';
 import { CompanyKnowledge } from './company-knowledge';
 import { CompanyMap } from './company-map'; import { Undertakings } from './undertakings';
-import { QueryIndex } from '../lang/query-index';
 import { ChoiceIds } from '../ui/choice-ids';
 import { PlayerFrame, type FrameRows } from './player-frame';
 import { PlayerRevision, type SessionHolder } from './player-revision';

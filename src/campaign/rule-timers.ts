@@ -1,4 +1,4 @@
-import { KeyedReads, Stamps, World, type Call, type Predicate, type Value, type WorldRule } from '../lang/index';
+import { KeyedReads, Stamps, World, type Call, type Predicate, type Value, type WorldRule } from 'kyr-lang';
 import type { Held } from './rule-holds';
 
 type Compare = Extract<Predicate, { kind: 'compare' }>;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 // Operators first: Kyr's entry loaded before it meets the language's parser cycle half-made (OR-542).
 import { Operators } from '../../src/campaign/operators';
-import { ModuleParser, ModuleWriter, World, WorldReads } from '../../src/lang';
+import { ModuleParser, ModuleWriter, World, WorldReads } from 'kyr-lang';
 import { LegalQueryPrototype } from '../../scripts/research/legal-query-prototype';
 
 const module = ModuleParser.parse(`Module m "m" {

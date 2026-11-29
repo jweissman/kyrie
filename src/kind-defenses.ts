@@ -5,7 +5,7 @@ import { Fighting } from './rules/fighting';
 import { FighterBody } from './fighter-body';
 import variations from '../data/catalog/variations.json';
 import type { Fighter } from './model';
-import type { Effect } from './lang/parse';
+import type { Effect } from 'kyr-lang';
 
 // What a kind is, as one who knows it would tell it (FoeLore, OR-1432): its type as it is met (one a variation makes of
 // the dead is of the dead), the harm it takes none of, takes half of, or is the worse for; whether every blow is halved

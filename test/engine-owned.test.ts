@@ -3,9 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { CampaignTick } from '../src/campaign/campaign-tick';
-import { EngineOwned } from '../src/lang/engine-owned';
-import { ModuleParser } from '../src/lang/module-parser';
-import { World } from '../src/lang/world';
+import { EngineOwned, ModuleParser, World } from 'kyr-lang';
 
 // No module may write what the engine keeps, by any construct (the architecture review's A8, from its probe
 // state-write-guard: a Topic made it dark at eight in the morning and set the watch's die; a Rule set the hours

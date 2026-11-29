@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleWriter } from '../src/lang/module-writer';
+import { ModuleWriter } from 'kyr-lang';
 import { FictionalTime } from '../src/campaign/fictional-time';
 import { Hours } from '../src/frame/hours';
 import { MapCard } from './support/map-card';

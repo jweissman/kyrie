@@ -1,4 +1,4 @@
-import { Earned, type Surface } from '../lang/index';
+import { Earned, type Surface } from 'kyr-lang';
 import type { Screen } from '../ui/screen-types';
 import type { Aspect, Keep, Lens, Lensed, Rail, RailLens, RailTool } from './glance-types';
 import { Emphasis, type Tone } from './emphasis';
