@@ -29,6 +29,9 @@
   // water is down, and only then).
   Place {room} {!name} is room within {level} at {x}, {y} {air}.
   Observe {room}_scene at {room} when {!seen} {!scene}.
+--- dark
+  // How an unlit room is told in the pitch dark, where its sight is not (doc/design/direction-2026-11-29-senses.md).
+  Observe {room}_felt at {room} as felt when benighted(party) {!dark}.
 --- unlit
   Initially Assert unlit({room}).
 --- in

@@ -226,4 +226,6 @@
   Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 4 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
-  Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) says {!awe} { Assert {w}_beheld(party). }
+  // Beheld only by a light: in the pitch dark the ledge is heard, not seen (the narration's senses, 29 November).
+  Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
+  Observe {w}_dark at {w} as sound when benighted(party) "Your foot finds the edge of a ledge. Far below, water drips into water.".
