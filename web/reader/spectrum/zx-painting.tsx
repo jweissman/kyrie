@@ -1,37 +1,74 @@
 import { useEffect, useRef, useState } from 'react';
-import { ZxFilter } from './zx-filter';
+import { ZxFilter, type ZxScreen } from './zx-filter';
 import type { ZxGrid } from './zx-grid';
+import { ZxSky, type ZxAirAsked } from './zx-sky';
+import { ZxWeather } from './zx-weather';
 
 // A painting in the Spectrum's colours and resolution (ZxFilter), filling the screen behind its boxes of words (the
 // owner, 29 November: "make the image take up the entire background"): cover-cropped to the grid's whole cells, about
 // its middle across and its focus down (a likeness's face), filtered once for each painting, focus and grid and kept
 // (the last few), and drawn on the screen's one canvas, scaled up by whole device pixels with no smoothing
 // (image-rendering: pixelated). One working canvas is reused for every filtering. How long each took is kept, for the
-// spec and the report (timings).
+// spec and the report (timings). The moment's air (ZxSky: the weather, the night) is drawn on the filtered screen's
+// own cells, tick by tick where it moves (ZxWeather), once where it is still.
 export interface ZxTiming { src: string; ms: number; filter: number }
-// What is kept of a painting: its filtered pixels, or where they could not be read, the painting itself at the size.
-export type ZxMade = ImageData | HTMLCanvasElement;
+// What is kept of a painting: its filtered pixels and the screen they were drawn from, or where they could not be
+// read, the painting itself at the size.
+export type ZxMade = { data: ImageData; screen: ZxScreen } | HTMLCanvasElement;
 export class ZxPainting {
   private static readonly cache = new Map<string, Promise<ZxMade | undefined>>();
   static readonly kept = 12;
   static readonly timings: ZxTiming[] = [];
   private static work?: CanvasRenderingContext2D | null;
   private static warmed = false;
-  static View({ src, focus, grid }: { src: string; focus?: number; grid: ZxGrid }) {
+  static View({ src, focus, grid, air, kind }: { src: string; focus?: number; grid: ZxGrid; air?: ZxAirAsked;
+    kind?: string }) {
     const canvas = useRef<HTMLCanvasElement>(null), [drawn, draw] = useState<string>();
-    const width = grid.cols * 8, height = grid.rows * 8;
+    const width = grid.cols * 8, height = grid.rows * 8, asked = air ? JSON.stringify(air) : '';
     useEffect(() => {
-      let live = true;
+      let live = true, stop = () => undefined as void;
       void ZxPainting.filtered(src, { focus, width, height }).then(made => {
         const to = canvas.current?.getContext('2d');
         if (!live || !made || !to) { return; }
-        if (made instanceof ImageData) { to.putImageData(made, 0, 0); } else { to.drawImage(made, 0, 0); }
+        if (made instanceof HTMLCanvasElement) { to.drawImage(made, 0, 0); }
+        else if (!air) { to.putImageData(made.data, 0, 0); }
+        else { stop = ZxPainting.weather(to, made, { air, kind: kind ?? 'scene' }); }
         draw(`${src}@${width}x${height}`);
       });
-      return () => { live = false; };
-    }, [src, focus, width, height]);
+      return () => { live = false; stop(); };
+    }, [src, focus, width, height, asked]);
     return <canvas ref={canvas} className="zx-canvas" width={width} height={height} data-region="painting"
-      data-painting={src} data-drawn={drawn === `${src}@${width}x${height}` || undefined} aria-hidden="true" />;
+      data-painting={src} data-drawn={drawn === `${src}@${width}x${height}` || undefined}
+      data-air={air ? ZxPainting.said(air) : undefined} aria-hidden="true" />;
+  }
+  // What the painting is asked to show of the air, for automation: the levels, by name.
+  static said(air: ZxAirAsked): string {
+    return Object.entries(air.levels).filter(([, v]) => v > 0).map(([k, v]) => `${k}:${+v.toFixed(2)}`).join(' ') || 'none';
+  }
+  // The air drawn on a painting: a tick at a time (25 a second) while anything of it moves or eases, once where it is
+  // still (reduced motion, or the air come to rest with nothing falling); the loop let go when the screen goes.
+  private static weather(to: CanvasRenderingContext2D, made: { data: ImageData; screen: ZxScreen },
+    at: { air: ZxAirAsked; kind: string }): () => void {
+    const out = new ImageData(made.data.width, made.data.height), still = ZxSky.still();
+    let work: ZxScreen | undefined, frame = 0, last = -1;
+    const paint = (now: number) => {
+      const tick = still ? 0 : Math.floor(now / (1000 / ZxWeather.rate));
+      if (tick !== last) {
+        last = tick;
+        const started = performance.now(), shown = ZxSky.drawn(ZxSky.ease(at.air, now, still), { kind: at.kind, sky: at.air.sky });
+        if (!ZxWeather.drawn(shown)) { to.putImageData(made.data, 0, 0); }
+        else {
+          work = ZxWeather.draw(made.screen, shown, tick, work);
+          ZxFilter.rgba(work, out.data); to.putImageData(out, 0, 0);
+        }
+        ZxSky.timed(performance.now() - started);
+        const moving = shown.rain > 0 || shown.snow > 0 || shown.fog > 0;
+        if (still || (!moving && ZxSky.settled(at.air))) { return; }
+      }
+      frame = requestAnimationFrame(paint);
+    };
+    paint(performance.now());
+    return () => cancelAnimationFrame(frame);
   }
   // The filter compiled by the browser before the first painting is asked, in its idle time (ZxFilter.warm).
   static warm() {
@@ -76,10 +113,11 @@ export class ZxPainting {
     let data: ImageData;
     try { data = ctx.getImageData(0, 0, width, height); } catch { return ZxPainting.unread(ctx, width, height); }
     const filtering = performance.now();
-    ZxFilter.rgba(ZxFilter.screen(data.data, { width, height }), data.data);
+    const screen = ZxFilter.screen(data.data, { width, height });
+    ZxFilter.rgba(screen, data.data);
     const filter = performance.now() - filtering;
     ZxPainting.timings.push({ src, ms: performance.now() - started, filter });
-    return data;
+    return { data, screen };
   }
   // A tainted canvas: its pixels cannot be read back, so the painting is kept as drawn, on a canvas of its own.
   private static unread(ctx: CanvasRenderingContext2D, width: number, height: number): HTMLCanvasElement {

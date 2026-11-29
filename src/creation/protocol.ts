@@ -1,6 +1,7 @@
 import type { CreatureGenerationContext } from '../content';
 import type { Transcript } from '../session/play-session';
 import type { Repeat } from '../presentation/press';
+import type { Atmosphere } from '../presentation/atmosphere';
 import type { CombatScreen, Screen } from '../ui/screen-types';
 import type { Exchange, Leaf } from '../presentation/narrator';
 import type { Memorial } from '../memorial';
@@ -167,6 +168,9 @@ export interface Frame {
   // The act just done, where it is offered again: held, it is done again ("Long-press again to repeat"); refused: a
   // hand's press of it back to back was not taken (RepeatGuard, OR-2226).
   repeat?: Repeat;
+  // The weather and the light of the moment, from the world's state (Atmospheres.of): the hint a client draws and
+  // sounds them by, the same for every client.
+  atmosphere?: Atmosphere;
 }
 
 export type Request =

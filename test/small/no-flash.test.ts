@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
+import { Atmospheres } from '../../src/presentation/atmosphere';
+import { ZxFilter, type ZxScreen } from '../../web/reader/spectrum/zx-filter';
+import { ZxWeather } from '../../web/reader/spectrum/zx-weather';
 
 // Nothing on the page flashes or blinks a colour, the Atlas's least of all (the owner, 23 November: "the only place we
 // should see that color is in explicit atlas indicators … and we should never use flashing colors in general"; and
@@ -127,6 +130,23 @@ class Sheets {
     }
     return out;
   }
+
+  // The Spectrum's weather drawn on a screen of its own (below): a screen of many colours, and its mean lightness.
+  static screen(): ZxScreen {
+    const cols = 16, rows = 12, width = cols * 8, height = rows * 8, pixels = new Uint8Array(width * height);
+    const cells = Array.from({ length: cols * rows }, (_, k) => ({ ink: (k * 5) % 8, paper: (k * 3) % 8,
+      bright: k % 3 === 0 }));
+    for (let i = 0; i < pixels.length; i++) {
+      const x = i % width, y = Math.floor(i / width), c = cells[(y >> 3) * cols + (x >> 3)]!;
+      pixels[i] = (x ^ y) & 1 ? c.ink : c.paper;
+    }
+    return { width, height, pixels, cells };
+  }
+  static mean(rgba: Uint8ClampedArray): number {
+    let sum = 0;
+    for (let i = 0; i < rgba.length; i += 4) { sum += 0.3 * rgba[i]! + 0.59 * rgba[i + 1]! + 0.11 * rgba[i + 2]!; }
+    return sum / (rgba.length / 4) / 255;
+  }
 }
 
 describe('no light moves', () => {
@@ -181,5 +201,40 @@ describe('nothing flashes or blinks a colour', () => {
   it('reads the page\'s animations (the census is not empty)', () => {
     expect(frames.length).toBeGreaterThan(20);
     expect(runs.length).toBeGreaterThan(20);
+  });
+});
+
+// The Spectrum's weather (the owner, 29 November, night: a storm come in, night overwhelming you) flashes nothing: no
+// lightning, ever; a storm's force is in the dark, the rain and the sound. Drawn on the painting's own cells
+// (ZxWeather), the storm and the night only step a cell's attributes down, and the screen as a whole is never lit
+// from one tick to the next: its mean lightness moves by less than a hundredth a tick, and never rises above the
+// painting's own by more than the rain's flecks.
+describe('the Spectrum\'s weather flashes nothing', () => {
+  it('never lights the screen from one tick to the next, in a storm by day or by night, or as night falls', () => {
+    const base = Sheets.screen(), painted = Sheets.mean(ZxFilter.rgba(base)), jumps: string[] = [];
+    const storm = { ...Atmospheres.none, rain: 1, storm: 1, wind: 1 };
+    for (const [id, air] of [['day', { ...storm, dark: 1 }], ['night', { ...storm, dark: 4 }]] as const) {
+      let last = Sheets.mean(ZxFilter.rgba(ZxWeather.draw(base, air, 0)));
+      for (let t = 1; t < 250; t++) {
+        const now = Sheets.mean(ZxFilter.rgba(ZxWeather.draw(base, air, t)));
+        if (Math.abs(now - last) > 0.01 || now > painted + 0.03) { jumps.push(`${id} at ${t}: ${last.toFixed(3)} to ${now.toFixed(3)}`); }
+        last = now;
+      }
+    }
+    // Night falling, a tick of the engine's easing at a time: only ever darker.
+    let shown = Atmospheres.none, last = painted;
+    const night = { ...Atmospheres.none, dark: 3 };
+    for (let t = 1; t < 25 * 20; t++) {
+      shown = Atmospheres.toward(shown, night, 1 / 25);
+      const now = Sheets.mean(ZxFilter.rgba(ZxWeather.draw(base, shown, 0)));
+      if (now > last + 1e-9) { jumps.push(`night falling at ${t}: ${last.toFixed(3)} to ${now.toFixed(3)}`); }
+      last = now;
+    }
+    expect(jumps).toEqual([]);
+  });
+  it('draws the Spectrum with no animation of its sheets: the weather is the canvas\'s, a tick at a time', () => {
+    const zx = Sheets.all().filter(s => /spectrum\.css$/.test(s.file));
+    expect(zx.length).toBe(1);
+    expect(zx.flatMap(s => [...s.text.matchAll(/@keyframes|animation\s*:\s*(?!none)/g)].map(m => m[0]))).toEqual([]);
   });
 });

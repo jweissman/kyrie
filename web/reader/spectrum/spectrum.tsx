@@ -14,6 +14,8 @@ import { ZxTrade } from './zx-trade';
 import { ZxSound } from './zx-sound';
 import { ZxTemplates } from './zx-templates';
 import { ZxConsole } from './zx-console';
+import { ZxSky } from './zx-sky';
+import type { Atmosphere } from '../../../src/presentation/atmosphere';
 // Templates of their own, each registering itself (ZxTemplates): imported here.
 import './zx-cards';
 
@@ -46,9 +48,11 @@ export class Spectrum {
     const [booted, boot] = useState(ZxConsole.booted), done = useCallback(() => { ZxConsole.booted = true; boot(true); }, []);
     if (!booted && app.state.phase === 'title') { return <ZxConsole.Boot done={done} />; }
     const template = Spectrum.template(app);
-    return <div className="zx-app" data-render="spectrum" data-border={ZxConsole.border(app, template)}>
-      <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}>
-        <Spectrum.Page app={app} /></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
+    const air = ZxSky.of(app);
+    return <div className="zx-app" data-render="spectrum" data-border={ZxConsole.border(app, template)}
+      data-weather={air?.weather} data-light={air?.light}>
+      <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}><ZxSky.Air.Provider value={air}>
+        <Spectrum.Page app={app} /></ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
   }
   // Which template draws the page now (its border and its status line say it).
   static template(app: ReaderApp): string {
@@ -86,6 +90,12 @@ export class Spectrum {
       default: return <ZxScreen.View parts={ZxPlay.scene(app)} />;
     }
   }
-  // What automation may read of it: each painting filtered, and how long it took (kyrieMono.spectrum).
-  static inspect() { return { timings: [...ZxPainting.timings], sound: ZxSound.inspect() }; }
+  // What automation may read of it: each painting filtered, and how long it took (kyrieMono.spectrum); the air drawn,
+  // and how long each drawing of it took.
+  static inspect() {
+    return { timings: [...ZxPainting.timings], sound: ZxSound.inspect(), air: { shown: ZxSky.shown,
+      timings: [...ZxSky.timings] } };
+  }
+  // A capture's (kyrieMono.spectrumSky): an atmosphere held over the engine's, or none to let go.
+  static hold(held: Atmosphere | null, lapse = 1) { ZxSky.held = held ?? undefined; ZxSky.lapse = lapse; }
 }

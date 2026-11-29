@@ -53,6 +53,9 @@ class ReaderMain {
       boardNow: () => BoardField.now(),
       // The Spectrum's paintings filtered, and how long each took (OR-2222).
       spectrum: () => Spectrum.inspect(),
+      // A capture's weather and light held over the Spectrum's painting, its time run faster (the contact sheets).
+      spectrumSky: (held: Parameters<typeof Spectrum.hold>[0], lapse?: number) => { Spectrum.hold(held, lapse);
+        app()?.forceUpdate(); },
       // A composition drawn over the same state, for captures (see Look).
       relook: (name: string) => { Look.set(name); app()?.forceUpdate(); } };
   }

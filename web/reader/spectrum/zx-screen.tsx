@@ -6,6 +6,7 @@ import { ZxRows, type ZxRow } from './zx-rows';
 import { ZxGrids, type ZxGrid } from './zx-grid';
 import { ZxKeys, type ZxNow } from './zx-keys';
 import { ZxConsole } from './zx-console';
+import { ZxSky } from './zx-sky';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
 // image, narration and options"; 29 November: "make the image take up the entire background. No transparency or any
@@ -52,13 +53,14 @@ export class ZxScreen {
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn }), []);
     useEffect(() => ZxPainting.warm(), []);
     const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, gauges = parts.gauges ?? [];
+    const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind);
     // A fight's foes stand over its telling, what is faced read before what was done; a statbox under who it is.
     const first = parts.kind === 'fight' && gauges.length > 0;
     const vars = { '--zx-font': `${8 * grid.k}px`, '--zx-cell': `${grid.cell}px`,
       width: `${grid.cols * grid.cell}px`, height: `${grid.rows * grid.cell}px` } as CSSProperties;
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
       data-page={parts.kind} data-template={parts.kind} aria-busy={parts.busy ? true : undefined} style={vars}>
-      {parts.picture && <ZxPainting.View src={parts.picture.src} grid={grid}
+      {parts.picture && <ZxPainting.View src={parts.picture.src} grid={grid} kind={parts.kind} {...air ? { air } : {}}
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}} />}
       <header className="zx-head" {...PageFrame.slot('header')}>
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>

@@ -1,6 +1,7 @@
 import { createContext, useEffect, useState } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { Stage } from '../stage/stage';
+import { ZxSky } from './zx-sky';
 
 // The KYR console (the owner, 29 November, late: "I think maybe the spectrum is the default look and we start
 // thematizing the virtual console a bit more"): the machine the Spectrum's dress is drawn on, ours and never
@@ -29,12 +30,15 @@ export class ZxConsole {
     return s.frame.screen.dark || place.underground || place.depth ? 'black' : place.indoors ? 'blue' : 'green';
   }
   // The status line's words: the page, and the hour where play has one (the machine's name was dropped for the room:
-  // the owner, 29 November).
+  // the owner, 29 November), and the weather and the light as the engine says them (Frame.atmosphere's words: RAIN,
+  // NIGHT), so that the air is said as well as drawn (and said alone where it is still, under reduced motion).
   static status(app: ReaderApp, template: string): string {
-    const s = app.state, clock = s.phase === 'play' ? s.frame?.screen.clock : undefined;
+    const s = app.state;
+    const clock = s.phase === 'play' ? s.frame?.screen.clock : undefined;
     const page = s.phase === 'play' ? s.frame && Stage.prologue(app) ? 'OPENING' : template.toUpperCase()
       : ZxConsole.pages[s.phase] ?? s.phase.toUpperCase();
-    return [page, ...clock ? [clock.toUpperCase()] : []].join('  ');
+    const air = ZxSky.of(app)?.words ?? [];
+    return [page, ...clock ? [clock.toUpperCase()] : [], ...air.length ? [air.join(' ').toUpperCase()] : []].join('  ');
   }
   static readonly pages: Record<string, string> = { title: 'READY', begin: 'NEW GAME', options: 'OPTIONS',
     company: 'A NEW LIFE', loading: 'LOADING', closed: 'STOPPED' };
