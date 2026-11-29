@@ -39,9 +39,12 @@ describe('the keys\' labels', () => {
       'web/reader/talk.css: .talk .replies .row-key, .talk .leave .row-key']);
     expect(readFileSync('web/reader/reader-app.tsx', 'utf8')).toContain('KeyLabels.attach()');
   });
-  it('are drawn for the eye alone, the row\'s words its own', () => {
+  // A row's number is not drawn (the Spectrum's lesson for the painted page, OR-2555: the numbers had been louder than
+  // the colour); its key stays an unseen shortcut, said in Help. A fight's T and Esc, letters, are still labelled.
+  it('draw no row\'s number, the row\'s words its own', () => {
     const row = renderToStaticMarkup(createElement(ChoiceRow.Parts, { label: 'Draw a bucket', number: 2 }));
-    expect(row).toContain('<kbd class="key row-key" aria-hidden="true">2</kbd>');
+    expect(row).not.toContain('row-key');
+    expect(row).not.toContain('>2<');
     expect(row).toContain('Draw a bucket');
   });
 });

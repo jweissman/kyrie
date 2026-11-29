@@ -8,9 +8,10 @@ import { RowAside } from './row-aside';
 
 // The one row every choice is drawn as (Mission 21's design system, proposal step 1: the M20 screens study's
 // proposal A): the scene's acts, a place's things that can change the world, a conversation's questions, its leave and
-// Trade, and a fight's moves. One indicator at the left in the tone of what it is (or none), its words, a quiet line
-// under them, and the number it is pressed by at the right. What it does stays the button's own: an engine choice is
-// drawn by Act.View (data-choice, data-index, its number), anything else by a plain button with its data-action.
+// Trade, and a fight's moves. One indicator at the left in the tone of what it is (or none), its words and a quiet line
+// under them; the number it is pressed by is not drawn (OR-2555). What it does stays the button's own: an engine
+// choice is drawn by Act.View (data-choice, data-index, its number), anything else by a plain button with its
+// data-action.
 // Its look is menu.css's alone; the pages lay rows out, they do not style them.
 // A row that is no opportunity is one of these, never a colour of its own: nothing in particular (a faint line), the
 // option chosen in creation or Options, a fight's blow, and the title's two ways in (the owner's).
@@ -40,7 +41,9 @@ export class ChoiceRow {
   // The inside, the same everywhere; the older classes kept beside the new so that what reads them still finds them.
   // Every row has its indicator: its tone's, its plain kind's, or the neutral line (the owner, 24 November, OR-188: a
   // row with none, an arrow at its left instead, had been drawn beside the menu).
-  static Parts({ indicator, plain, label, aside, number, extra, glyph, look, more }: RowParts) {
+  // No number is drawn (the Spectrum's lesson, OR-2555: the numbers had been the loudest thing in the menu, louder
+  // than the colour): the indicator is the row's one mark, and its key stays an unseen shortcut, said in Help.
+  static Parts({ indicator, plain, label, aside, extra, glyph, look, more }: RowParts) {
     const fill = indicator?.tone ? `var(--tone-${indicator.tone})` : ChoiceRow.plains[plain ?? 'neutral'];
     return <>
       <i className={`prism-bar row-mark${!indicator?.tone && (plain ?? 'neutral') === 'neutral' ? ' neutral' : ''}`}
@@ -52,7 +55,6 @@ export class ChoiceRow {
       {aside && <RowAside.View>{aside}</RowAside.View>}
       {extra}
       {more}
-      {number !== undefined && <kbd className="key row-key" aria-hidden="true">{number}</kbd>}
     </>;
   }
   // An engine choice as a row. number: the key it is pressed by where that is held apart from its place among the

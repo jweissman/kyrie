@@ -87,7 +87,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     // A press begun on a reply and let go once the leave (by its key) has ended the conversation: nothing more done.
     await Sent.over(page, '.talk .replies .choice-row'); await page.mouse.down();
     before = await Sent.count(page);
-    const key = (await page.locator(`${leave} .row-key`).first().textContent())!.trim();
+    const key = (await page.locator(leave).first().getAttribute('data-number'))!.trim();
     await page.keyboard.press(key); await Sent.idle(page); await page.waitForTimeout(200);
     await page.mouse.up(); await page.waitForTimeout(400); await Sent.idle(page);
     expect(await Sent.count(page) - before).toBe(1);
