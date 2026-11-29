@@ -21,15 +21,18 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   const talkRow = '[data-choice$="#talk"]';
-  const begun = async (width: number, height: number, touch: boolean) => {
+  // earned: the lenses taken up as a find earns them (OR-1245: there are none on the rail until then, the one menu
+  // alone), for the ways that go through them.
+  const begun = async (width: number, height: number, touch: boolean, earned = false) => {
     const opened = await MonoBrowser.page(browser, { width, height }, { site, pointer: touch, query: '?world=a1' });
     await opened.page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await opened.page.click('[data-action="start"]'); await opened.driver.settle();
+    if (earned) { await Rail.earn(opened.page); }
     return opened;
   };
   for (const [width, height, touch] of [[1280, 800, false], [390, 844, true]] as const) {
     it(`by the rail's talk lens and a likeness at ${width}`, async () => {
-      const { page, driver, errors } = await begun(width, height, touch);
+      const { page, driver, errors } = await begun(width, height, touch, true);
       expect(await page.locator(Rail.folded).count()).toBe(1);
       // Folded, the talk mark is not to be pressed unseen.
       expect(await page.locator('.rail-mark.opens-talk').evaluate(e => getComputedStyle(e).visibility)).toBe('hidden');
@@ -64,7 +67,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
       }
     }, 180000);
     it(`F takes the lenses up from the keys at ${width}`, async () => {
-      const { page, driver } = await begun(width, height, touch);
+      const { page, driver } = await begun(width, height, touch, true);
       await page.keyboard.press('f'); await driver.settle();
       expect(await page.locator('.scene-rail.unfolded .opens-talk').evaluate(e => getComputedStyle(e).visibility))
         .toBe('visible');

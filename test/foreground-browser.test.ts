@@ -47,14 +47,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the foreground, as a player meets i
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   for (const world of ['a1', 'b2']) {
   it(`holds at four items, with no fold and no name twice, through the first scenes, a talk and a fight: ${world}`, async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1180, height: 820 }, { site, pointer: true,
-      query: `?world=${world}&opening` });
+    const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1180, height: 820 }, { site,
+      pointer: true, query: `?world=${world}&opening` });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     const broke: string[] = [];
     let explored = 0;
+    // Each state read once the engine has answered (on CI's runner a world made and a journey walked had taken several
+    // of the walk's fixed 900 ms steps, and a1's walk had come to seven scenes in seventy).
     for (let n = 0; n < 70 && explored < 22; n++) {
-      await page.waitForTimeout(900);
+      await page.waitForTimeout(400);
+      await driver.settle().catch(() => undefined);
       const s = await Foreground.seen(page);
       if (s.mode === 'prologue') {
         // The opening's pages wait on a held Continue; a question on its numbers (GRAMMAR: the input contract).
