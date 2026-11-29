@@ -88,7 +88,7 @@ Feature: Narration
   @OR-293 @P2 @requirement
   Scenario: OR-301's remainder
     Wanted: OR-301's remainder: 57 engine-offered labels over forty characters on the warrior's walk
-      (test/small/label-length.test.ts prints them), by family: a question about an aim ("Ask Kynes about the sea-gate
+      (test/label-length-walk.test.ts prints them), by family: a question about an aim ("Ask Kynes about the sea-gate
       at Gatesend that will not shut"), a way named twice ("Into Porthalen Hall by the avenue up to Porthalen Hall"),
       a talk and its question ("Talk to the drover's lad — ask where his drove went"), and authored acts ("Sit down
       across from Morwen Ashlock and let her deal you in, a penny a hand"); each family made concise and literal at
