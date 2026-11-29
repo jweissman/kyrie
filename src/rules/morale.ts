@@ -18,16 +18,28 @@ export class Morale {
   // death and again at half (B/X's morale): five rats had fought to the last over ten turns of a fight a warrior and a
   // halfling won with ease (cold round A1, OR-1855). Each test once in a fight; none for a lone foe, nor once none of
   // it stands.
+  // And a band whose leader has fallen (the one of it plainly above the rest: B/X's morale, tried when the leader is
+  // slain), at once, whatever its number: focusing a band's leader is a way to end its fight (the combat builder's
+  // pacing, 29 November).
   static due(fighters: Fighter[], departed: Fighter[], at: { tested: Set<string>; beasts: boolean }): Fighter[] {
     const all = [...fighters, ...departed].filter(f => f.team !== 'fighters' && !f.summoner);
     const standing = all.filter(f => fighters.includes(f) && f.hp > 0);
     if (all.length < 2 || !standing.length) { return []; }
-    const test = standing.length * 2 <= all.length ? 'half' : at.beasts && standing.length < all.length ? 'first'
-      : undefined;
+    const leader = Morale.leader(all);
+    const test = standing.length * 2 <= all.length ? 'half' : leader && !standing.includes(leader) ? 'leader'
+      : at.beasts && standing.length < all.length ? 'first' : undefined;
     if (!test || at.tested.has(test)) { return []; }
     at.tested.add(test);
-    if (test === 'half') { at.tested.add('first'); }
+    if (test === 'half') { at.tested.add('first'); at.tested.add('leader'); }
+    if (test === 'leader') { at.tested.add('first'); }
     return standing;
+  }
+  // A band's leader: the one of it above every other by level, or of one level by twice the strength (hit points) of
+  // any other; none in a band of equals (the dice of hit points alone make none).
+  static leader(band: readonly Fighter[]): Fighter | undefined {
+    const [top, next] = [...band].sort((a, b) => b.level - a.level || b.maxHp - a.maxHp);
+    if (!top || !next) { return undefined; }
+    return top.level > next.level || (top.level === next.level && top.maxHp >= next.maxHp * 2) ? top : undefined;
   }
   // The SRD's morale (the DMG's optional rule, faithful to it): once half a band is down, each of it standing makes a
   // DC 10 Wisdom save, and whoever fails it flees; whoever makes it fights on. A band is tested once in a fight.

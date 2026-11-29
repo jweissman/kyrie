@@ -93,4 +93,21 @@ describe("a band's morale, told", () => {
     expect(told).toMatch(/loses heart\./);
     expect(told).toMatch(/holds firm\./);
   });
+  // A band whose leader falls tries its heart at once, whatever its number (B/X: the leader slain): a captain of the
+  // third level and three cutpurses of the first, the captain down, the three tested; three equals, one down, none.
+  it('tests a band whose leader has fallen, at once, and not a band of equals at its first fall', () => {
+    const led = (seed: string, captain: boolean) => {
+      const hero = new Content('w').character('warrior', 'w', 'fighters', 'human');
+      hero.hp = hero.maxHp = 200;
+      const foes = [0, 1, 2, 3].map(i => new Content(`f${i}`).character('commoner', `f${i}`, 'goblins', 'human'));
+      for (const f of foes) { f.maxHp = 6; }
+      if (captain) { foes[0]!.level = 3; }
+      foes[0]!.hp = 0;
+      return new Battle({ id: 'm', combatants: [hero, ...foes], abilities: Content.abilities, terms: { morale: true } }, seed);
+    };
+    for (const seed of ['l0', 'l1', 'l2']) {
+      expect(saves(led(seed, true)).map(e => e.actor).sort()).toEqual(['f1', 'f2', 'f3']);
+      expect(saves(led(seed, false))).toEqual([]);
+    }
+  });
 });
