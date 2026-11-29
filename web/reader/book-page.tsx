@@ -1,0 +1,75 @@
+import type { ReaderApp } from './reader-app';
+import { Identity } from '../../src/presentation/identity';
+import { Typography } from '../../src/presentation/typography';
+import { BookPages } from '../../src/creation/book-pages';
+import type { EnginePage, PageRow } from '../../src/creation/opening-pages';
+import { ChoiceRow } from './stage/choice-row';
+import { PageFrame } from './page-frame';
+import { PageActs } from './page-acts';
+import { PressGuard } from './press-guard';
+import { Figures } from './creation/figures';
+import { CreationCards } from './creation/creation-cards';
+
+// The encyclopedia's own pages in the frame (BookPages, OR-2514), opened from the title's quiet book link: a page of
+// the backstage's folio, as Options is, every part of it the engine's. Its four cards held up where the engine says its
+// grouped rows are cards (PageHints.present), each its words, what it is for, and the callings' their figures; the
+// callings each a row by its figure; a calling's page its leaf, a page deep (its statbox, its levels, its account and
+// its ways: the same parts creation's book draws, CreationCards), its rows the pages either side and the way back.
+// Every row sends its act (PageActs); Escape takes the row the engine names its way back.
+export class BookPage {
+  static View({ app }: { app: ReaderApp }) {
+    const page = BookPages.page(app.state.book ?? BookPages.four, app.state.catalog, app.state.options);
+    const named = Identity.named(app.props.query), leaf = page.leaf;
+    const cards = page.hints.present === 'cards' ? page.rows.filter(r => r.group) : [];
+    const rows = page.rows.filter(r => !cards.includes(r));
+    return <PageFrame.View kind="book" className="opening book-page" attrs={{ 'data-mode': 'book', 'data-book':
+      app.state.book ?? BookPages.four }} {...page.hints.theme === 'folio' ? { theme: page.hints.theme } : {}}
+      header={<p className="label folio-head">{Identity.spoken(named.game)}</p>}
+      narrative={<>
+        {page.ask !== BookPages.heading && <p className="book-running">{BookPages.heading}</p>}
+        <h1 className="book-heading">{leaf?.figure && <Figures.View figure={leaf.figure} size="icon"
+          className="book-figure" apart="leaf" />}{Typography.curl(page.ask)}</h1>
+        {page.line && <p className="book-line">{Typography.curl(page.line)}</p>}
+        {page.waits && <p className="book-line" role="status">{page.waits}</p>}
+        {leaf && <div className="creation-book book-sheet" data-region="leaf">
+          {leaf.entry.statbox && <CreationCards.Statbox entry={leaf.entry} />}
+          <CreationCards.Words entry={leaf.entry} />
+          <CreationCards.Ways entry={leaf.entry} />
+        </div>}
+      </>}
+      menu={<>
+        {cards.length > 0 && <nav className="book-cards" aria-label={cards[0]!.group}>
+          {cards.map(row => BookPage.card(app, row))}</nav>}
+        <ul className="rows">{rows.map(row => <li key={row.id}>{BookPage.row(app, page, row)}</li>)}</ul>
+      </>} />;
+  }
+  // A card of the four: its words, the figures it holds up, what it is for and how many (the callings'), sending its
+  // act; a chapter of the encyclopedia apart as a link that says so.
+  private static card(app: ReaderApp, row: PageRow) {
+    const inside = <>
+      <h2>{Typography.curl(row.label)}</h2>
+      {row.figures?.length ? <span className="book-card-figures" aria-hidden="true">{row.figures.map(f =>
+        <Figures.View key={f.at} figure={f} size="icon" apart="card" />)}</span> : null}
+      {row.say && <p>{Typography.curl(row.say)}</p>}
+      {row.aside && <span className="book-card-n">{row.aside}</span>}
+    </>;
+    const own = { 'data-nav': true, 'data-action': row.id, ...row.said ? { 'aria-label': row.said } : {} };
+    return row.act.kind === 'read'
+      ? <a key={row.id} className="book-card" href={row.act.href} target="_blank" rel="noopener" {...own}>{inside}</a>
+      : <button key={row.id} type="button" className="book-card" data-control="book-card" {...own}
+        {...PressGuard.once(PageActs.take(app, row))}>{inside}</button>;
+  }
+  // A row as the engine gives it: a calling's by its figure; one that opens apart a link saying so; the way back
+  // marked as Escape's.
+  private static row(app: ReaderApp, page: EnginePage, row: PageRow) {
+    const own = { 'data-nav': true, ...row.said ? { 'aria-label': row.said } : {},
+      ...page.back === row.id ? { 'data-back': true } : {} };
+    if (row.act.kind === 'read') {
+      return <ChoiceRow.Link data={{ action: row.id }} href={row.act.href} label={row.label} plain="neutral"
+        own={{ target: '_blank', rel: 'noopener', ...own }} />;
+    }
+    return <ChoiceRow.Button data={{ action: row.id }} label={row.label} plain="neutral"
+      {...row.figure ? { figure: row.figure } : row.glyph ? { glyph: row.glyph } : {}}
+      {...row.aside ? { aside: row.aside } : {}} own={{ ...own, ...PressGuard.once(PageActs.take(app, row)) }} />;
+  }
+}

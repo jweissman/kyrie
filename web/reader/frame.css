@@ -96,10 +96,12 @@ html, body { overflow: hidden; }
 /* A kept game that could not be opened, said plainly under the ways in (OR-300): words, neutral, never a row. */
 .title-menu .title-told { margin: 14px 0 0; font: 400 14px/1.5 var(--told); color: var(--dim); text-wrap: pretty; }
 /* The encyclopedia, a quiet book link under the ways in (OR-2514: the owner, 29 November, "no more than a book link
-   from the title page"): its small open book and its words, dim, the ivory under the hand; never a row, never a hue. */
+   from the title page"): the engine's row (OpeningPages.book), its small open book and its words, dim, the ivory under
+   the hand; never drawn as a row, never a hue. */
 .title-menu .title-book { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 0 30px;
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
   font: 400 13.5px/1.2 var(--do); letter-spacing: .04em; color: var(--dim); text-decoration: none; }
-.title-menu .title-book:is(:hover, :focus-visible) { color: var(--ivory); outline: none; }
+.title-menu .title-book:is(:hover, :focus-visible, [data-considered]) { color: var(--ivory); outline: none; }
 .title-menu .title-book-mark { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2;
   stroke-linejoin: round; }
 .beat-reveal .title-menu .title-book { animation: rise .8s 2.03s var(--ease) both; }

@@ -41,7 +41,11 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/stage/told.tsx': [['dice', 'book']],
   'web/reader/toast.tsx': [['dismiss', 'notice']],
   'web/reader/oracle-mark.tsx': [['oracle', 'developer'], ['oracle-copy', 'developer']],
-  'web/reader/title-page.tsx': [['skip', 'before play']],
+  // The encyclopedia's quiet book link under the title's four (OpeningPages.book, OR-2514): the engine's row with its
+  // own act, drawn as the owner asked, a link and not a fifth row.
+  'web/reader/title-page.tsx': [['skip', 'before play'], ['book-link', 'before play']],
+  // The encyclopedia's four cards in the frame (BookPages, OR-2514): the engine's rows its hint holds up as cards.
+  'web/reader/book-page.tsx': [['book-card', 'before play']],
   'web/reader/campaign-page.tsx': [['back-to-title', 'before play'], ['campaign', 'before play']],
   'web/reader/company-page.tsx': [['back-to-campaigns', 'before play'], ['preset', 'before play'],
     ['alone', 'before play'], ['start', 'before play'], ['campaigns', 'before play']],
@@ -58,6 +62,8 @@ const allowed: Record<string, [string, Why][]> = {
   // The Spectrum's (OR-2222): its one row, every engine row drawn by it, and its diamond, the lens's mark.
   'web/reader/spectrum/zx-rows.tsx': [['zx-row', 'row']],
   'web/reader/spectrum/zx-screen.tsx': [['diamond', 'lens']],
+  // The Spectrum's title's quiet book link (OpeningPages.book, OR-2514), under its rows and never one of them.
+  'web/reader/spectrum/zx-pages.tsx': [['zx-quiet', 'before play']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
 // file by file: the menu's turns (a page, a focus, out of one, a kind of move opened), a talk's Trade, the map's
@@ -75,6 +81,8 @@ const rows: Record<string, string[]> = {
   'web/reader/creation/set-out.tsx': ['option'],
   'web/reader/map-menu.tsx': ['go-on', 'enter', 'set-out', 'action', 'more-places', 'put-away-map'],
   'web/reader/notices.tsx': ['download'],
+  // The encyclopedia's own pages in the frame: the engine's, every row by its own id (BookPages, OR-2514).
+  'web/reader/book-page.tsx': ['action'],
   // Options: the engine's page, every row by its own id (OpeningPages.options, OR-382).
   'web/reader/options-page.tsx': ['action'],
   // Leaving: a save file, and Options (the game paused, Return to title there: OR-300).
@@ -147,9 +155,11 @@ describe('the page\'s own controls', () => {
   // with what they are)"), the engine's card drawn without the row's mark. 43 with the stages' rail (OR-2256: "phases
   // need to be distinct from actions you're taking within those phases"), the engine's stages, apart from the menu.
   // 45 with the Spectrum (OR-2222, 29 November): a second rendering of the same rows, its one row and its diamond.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 45 now', async () => {
+  // 48 with the encyclopedia brought back subtly (OR-2514): the engine's quiet book link on each client's title, and
+  // the four cards its page holds up.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 48 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(45);
+    expect(Object.values(drawn).flat().length).toBe(48);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

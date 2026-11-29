@@ -185,6 +185,10 @@ export class ReaderKeys {
     }
     if (key === 'Escape') {
       if (sheet) { sheet.querySelector<HTMLElement>('[data-action="close"]')?.click(); return true; }
+      // Back from a page of the encyclopedia is its way back, the row the engine names (EnginePage.back, OR-2514).
+      if (this.app.state.phase === 'book') {
+        document.querySelector<HTMLElement>('[data-page="book"] [data-back]')?.click(); return true;
+      }
       // Back from how a new game begins, or from the campaigns, is to the title.
       if (['campaigns', 'begin', 'closed'].includes(this.app.state.phase)) {
         this.app.opening.title(); return true;

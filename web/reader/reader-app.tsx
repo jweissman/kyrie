@@ -29,6 +29,7 @@ import { ComposedCreation } from './creation/composed-creation';
 import { LoadingPage } from './loading-page';
 import { PlayPage } from './play-page';
 import { OptionsPage } from './options-page';
+import { BookPage } from './book-page';
 import { ReaderOptions, type Options } from './reader-options';
 import { Shell } from './shell';
 import { Spectrum } from './spectrum/spectrum';
@@ -38,8 +39,8 @@ import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 
 // begin: how a new game begins, asked over the title (see FirstChoice); closed: the game put away by Quit
-// (OpeningPages.closed).
-export type Phase = 'title' | 'begin' | 'closed' | 'options' | 'campaigns' | 'company' | 'loading' | 'play';
+// (OpeningPages.closed); book: a page of the encyclopedia in the frame (BookPages, OR-2514).
+export type Phase = 'title' | 'begin' | 'closed' | 'options' | 'book' | 'campaigns' | 'company' | 'loading' | 'play';
 // Where the company last chose in a fight: how many exchanges had been told, and how each fighter then stood, so the
 // page can show what happened since and what each blow took; and how the company stood as it began, for what the fight
 // cost it (see FightStage.Aftermath).
@@ -61,6 +62,8 @@ export interface AppState {
   waiting?: string;
   // An encyclopedia entry open over the game, by its address (see EncyclopediaOverlay).
   entry?: string;
+  // Where in the encyclopedia's own pages the book phase stands, as the engine's act said (BookPages.page).
+  book?: string;
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.
   named?: boolean;
   // Someone who died in this country before, whom it will remember when it is begun again.
@@ -512,8 +515,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // Test and automation hook: the same semantic state the page draws.
   inspect() {
     const s = this.state, menu = this.menu, frame = s.frame;
-    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', options: 'options', campaigns: 'campaigns',
-      company: 'create', loading: 'create' }[s.phase]
+    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', options: 'options', book: 'book',
+      campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame?.combat ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', company: 'party', pack: 'pack',
           journal: 'journal', map: 'map', story: 'story' }[s.view];
@@ -547,6 +550,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     switch (this.state.phase) {
       case 'title': case 'begin': case 'closed': return <TitlePage.View app={this} />;
       case 'options': return <OptionsPage.View app={this} />;
+      case 'book': return <BookPage.View app={this} />;
       case 'campaigns': return <CampaignPage.View app={this} />;
       case 'company': return !this.state.setting?.generated ? <CompanyPage.View app={this} />
         : <ComposedCreation.View app={this} />;

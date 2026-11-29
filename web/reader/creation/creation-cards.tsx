@@ -135,17 +135,8 @@ export class CreationCards {
           <h2 className="book-title">{card.figure && <Figures.View figure={card.figure} size="icon"
             className="book-figure" apart="book" />}{Typography.curl(card.name)}</h2>
           {entry?.statbox ? <CreationCards.Statbox entry={entry} /> : entry && <CreationCards.Gives entry={entry} />}
-          <section className="book-people" aria-label={entry?.statbox ? 'The calling' : 'The people'}>
-            {(entry?.text ?? (card.text ? [{ text: card.text }] : [])).map((p, i) => <p key={i}
-              className={i === 0 && !p.heading ? 'book-lede' : 'book-para'}>
-              {p.heading && <b className="run-in">{Typography.curl(p.heading)}. </b>}{Typography.curl(p.text)}</p>)}
-            {entry && !entry.statbox && entry.facts.length > 0 && <dl className="book-facts">{entry.facts.map(([k, v]) =>
-              <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
-          </section>
-          {(entry?.ways?.length ?? 0) > 0 && <section className="book-ways" aria-label="Its ways" data-region="ways">
-            <h3>Its ways</h3>
-            <ul>{entry!.ways!.map(w => <li key={w.id} data-way={w.id}><b>{Typography.curl(w.name)}.</b> {Typography.curl(w.line)}
-            </li>)}</ul></section>}
+          <CreationCards.Words entry={entry} text={card.text} />
+          <CreationCards.Ways entry={entry} />
         </div>
         <footer className="book-foot">{choose}
           {/* The way back to the cards between the two leaves, the pages either side, by their names. */}
@@ -159,6 +150,24 @@ export class CreationCards {
           </nav></footer>
       </article>
     </aside>;
+  }
+  // A page's words: its lede and its paragraphs under their heads, and the reference's facts of a people beside them.
+  // The same on creation's book and on the encyclopedia's own pages in the frame (BookPage, OR-2514).
+  static Words({ entry, text }: { entry?: CreationCard['entry']; text?: string }) {
+    return <section className="book-people" aria-label={entry?.statbox ? 'The calling' : 'The people'}>
+      {(entry?.text ?? (text ? [{ text }] : [])).map((p, i) => <p key={i}
+        className={i === 0 && !p.heading ? 'book-lede' : 'book-para'}>
+        {p.heading && <b className="run-in">{Typography.curl(p.heading)}. </b>}{Typography.curl(p.text)}</p>)}
+      {entry && !entry.statbox && entry.facts.length > 0 && <dl className="book-facts">{entry.facts.map(([k, v]) =>
+        <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
+    </section>;
+  }
+  // A calling's ways, the small traits chosen at the making, each by its name and what it does (OR-2513).
+  static Ways({ entry }: { entry?: CreationCard['entry'] }) {
+    return (entry?.ways?.length ?? 0) > 0 && <section className="book-ways" aria-label="Its ways" data-region="ways">
+      <h3>Its ways</h3>
+      <ul>{entry!.ways!.map(w => <li key={w.id} data-way={w.id}><b>{Typography.curl(w.name)}.</b> {Typography.curl(w.line)}
+      </li>)}</ul></section>;
   }
   // A calling's statbox, first on its page as the SRD sets a class's (the owner, 29 November: "it should resemble an
   // SRD statbox and definition"; OR-2513): its six as a stat block's row, its lines (hit die, the quality it leans on,
