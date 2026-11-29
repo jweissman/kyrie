@@ -2409,6 +2409,12 @@ Skilled in insight and persuasion.
 
 > Other minds are open to you: what someone feels under what they say, and whether they mean it.
 
+#### Draconic
+
+*Kyr · character trait* · `trait:tongue_draconic`
+
+> Speaks Draconic, the wyrm-speech of the lizardfolk, the kobolds and the dragons: learnt from one of them, or from a book.
+
 ### Gifts of the sky
 
 #### Unturned

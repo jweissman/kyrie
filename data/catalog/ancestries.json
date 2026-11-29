@@ -388,6 +388,7 @@
       "ages": "Grown at fourteen; old at sixty.",
       "playable": true,
       "nameGroup": "hero",
+      "tongues": ["draconic", "common"],
       "hide": 2,
       "natural": { "bite": "1d4", "claws": "1d4" },
       "techniques": ["bite_and_blade"],
@@ -780,6 +781,7 @@
       "build": "About eight hands tall, light and wiry.",
       "ages": "Grown at six; old at a hundred and twenty.",
       "nameGroup": "hero",
+      "tongues": ["draconic"],
       "size": "small",
       "portrait": "pcs/warrior-kobold-neither-kobolds-i",
       "classes": [

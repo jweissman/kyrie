@@ -610,6 +610,7 @@
     },
     "dragon": {
       "name": "Dragon",
+      "tongues": ["draconic", "common"],
       "type": "dragon",
       "kind": "monster",
       "requires": "lineage",

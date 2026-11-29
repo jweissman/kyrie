@@ -96,6 +96,8 @@ export interface Trait {
   checks?: Record<string, number>;
   // Its holder's blow reaches over a side's front to its rear (the SRD's reach, a Large body's: see Reach).
   reach?: boolean;
+  // A tongue its holder has learnt, beside its people's (tongue_draconic: see Tongues).
+  tongue?: string;
 }
 export type AbilityKind = 'technique' | 'spell' | 'natural';
 export interface Ability {
@@ -146,6 +148,9 @@ export interface Ancestry {
   // The painting a band of them, or one of them met as a creature, is shown by: one of their own people's portraits
   // (pcs/<id>, data/paintings/pcs.json), for the peoples met as monsters (see CreaturePortraits).
   portrait?: string;
+  // The tongues its members speak (Common, where it says none): the kobolds Draconic alone, the lizardfolk Draconic
+  // and Common (see Tongues).
+  tongues?: string[];
 }
 export type Homeland = 'plains' | 'coast' | 'desert' | 'valley' | 'waste' | 'sky' | 'mountain' | 'woodland' | 'marsh';
 export interface Statistics {
@@ -212,6 +217,8 @@ export interface Species {
   name: string; description: string; variantOf?: string; type?: string; kind?: 'animal' | 'monster' | 'spirit' | 'device';
   // What it looks like, for whoever paints it; and what it is made of (data/catalog/materials.json), for a device.
   looks?: string; material?: string;
+  // The tongues a thinking kind speaks, where it is not Common alone (a dragon's Draconic): see Tongues.
+  tongues?: string[];
   // The axis of variation it is never made without (an elemental is always of an element): its kinds that name one
   // are what is called up and met, never it bare.
   requires?: string;

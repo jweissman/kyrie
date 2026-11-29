@@ -5004,6 +5004,12 @@
    "was": "defect",
    "pri": "P3",
    "why": "OR-2630's remainder: the other side taking the height, wanted surface, no contract broken"
+  },
+  "OR-2633": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "OR-2632's remainder: tongues read by inscriptions and the mindlink, wanted surface, no contract broken"
   }
  },
  "blockedBy": {

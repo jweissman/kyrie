@@ -365,3 +365,15 @@ Feature: Authoring forms and their lint
     How: acceptance: a verb for a blow (Strike {target} with {weapon} at {bonus}) that prints and parses back, Blade
       and bite written with it, the abilities' census one sentence the more
     When: M23, language
+
+  @OR-2633 @P2 @requirement
+  Scenario: A tongue read beyond words in a fight
+    Wanted: A tongue read beyond words in a fight: an inscription is read by one who knows its tongue (Comprehend
+      Languages maps to the lore capability, not to a tongue), the mystic's mindlink reads a tongue (OR-2446), talk
+      with someone of another tongue is curt, and the barrow has no kobolds to speak Draconic to | OR-2632's closing,
+      29 November (lizardfolk-1129)
+    Status: open (29 Nov)
+    How: acceptance: an inscription in Draconic read by a lizardfolk and not by a human; Comprehend Languages giving a
+      tongue for its hours; the mindlink reading the tongues it links; a kobold band in the barrow's deep, parleyed with
+      by a lizardfolk companion (pinned there, beside the fight-level pin)
+    When: M23, language
