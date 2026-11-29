@@ -459,7 +459,8 @@ export class CreationFlow {
     }
     if (step === 'sign') { m.sign = value; return; }
     if (step === 'perk') { m.perk = value; return; }
-    if (step === 'standing') { m.standing = value; return; }
+    // A hero's is today's start, said by none: a life that took it is the life that took nothing.
+    if (step === 'standing') { if (value === CreationFlow.unborn) { delete m.standing; } else { m.standing = value; } return; }
     if (step === 'card') { if (value === CreationFlow.without) { delete m.charm; } else { m.charm = value; } return; }
     if (step === 'specialty') { m.traits = value ? [value] : []; delete m.spells; }
     else if (step === 'before') { m.backgroundId = this.trade(value) ?? m.backgroundId; this.past = true; this.dealt = 0; }
