@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 311 pins (280 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 866 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 315 pins (284 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 866 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -882,7 +882,7 @@ page's colours and opportunities.)
   - requirement OB-17 P1: M22's first phase is done only when several cold-play reports in a row are positive (the owner, 17…
   - direction WD-14 P3: A module cannot begin the company in a place of its own: the company is declared in the region's…
   - requirement AT-08 P2: The first choices present in the first quarter hour (the owner's thought, 19 November): help…
-- **Character creation** · 24 pins · 7 defects · 15 asks
+- **Character creation** · 28 pins · 7 defects · 15 asks
   - ✓ hints cards for the ancestry alone, one card to each of its rows, none of them a choice
   - ✓ opens to the encyclopedia's page, the menu's own row at its foot and the way back to the cards
   - ✓ says first, on every people's page, what it gives in play, read from the rules, and its people after
@@ -890,6 +890,8 @@ page's colours and opportunities.)
   - ✓ gives each calling offered its cell of the sheet, the mage first, the mystic's its fifth
   - ✓ asks the calling as figures, each card its own, and the hold still takes it
   - ✓ draws a card as its figure beside its name: no mark, no border, the sheet read as a mask
+  - ✓ stands the figures in a row, the one considered come forward and said in a line
+  - ✓ once taken, stands for the life tiny in the rail and in the life made, never large
   - ✓ makes a mage with a school and spells, and a warrior with neither, from the same flow
   - ○ a calling, a people and a past each open a way through one problem the others do not
   - ✓ says of every people where it lives and how many, and of each a life may begin as how it is seen and what that means
@@ -904,6 +906,8 @@ page's colours and opportunities.)
   - ✓ asks nowhere drawn what the life did before, nor its trade
   - ✓ hints the curtain for every page of the making, and the stars where the sky is asked
   - ✓ is drawn by the frame, the embers before it, and no painting behind it
+  - ✓ gathers the steps asked into phases, the steps not asked counted in none
+  - ✓ sets the calling's figure beside its phase once it is taken, and the rail draws it tiny
   - ✓ says the making's stages, setting out last, the done ones reached back to from the rail
   - ✓ draws the life made as an instrument, the calling by its figure, and offers two acts at its end
   - ✓ each see acts the others do not
