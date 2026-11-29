@@ -37,7 +37,7 @@ describe('Interface › Speech said in turns', () => {
     await t.perform(topic(t, 'rudd_woods'));
     const said = t.leaf.exchange!.lines.filter(l => l.kind === 'speech');
     expect(said.map(l => SpeechTurns.said(l.text))).toEqual([3]);
-    expect(said.map(l => SpeechTurns.spoken(l.text))).toEqual([2]);
+    expect(said.map(l => SpeechTurns.spoken(l.text))).toEqual([3]);
     const asked = QuestionAsked.settle(t.session, framed(t)).talk!;
     expect(asked.rows[0]!.label).toBe('Ask Rudd to go on');
     expect(asked.lines.filter(l => l.kind === 'speech').map(l => l.text)).toEqual(said.map(l => l.text));
@@ -45,8 +45,8 @@ describe('Interface › Speech said in turns', () => {
     for (let i = 0; i < 4 && t.session.focus.owed; i++) {
       turns.push((await t.session.perform('focus:on')).response!);
     }
-    expect(turns.map(x => SpeechTurns.said(x))).toEqual([3, 3]);
-    expect(turns.at(-1)).toBe('‘Nobody goes there. The burners went, and didn’t burn in the woods again.’');
+    expect(turns.map(x => SpeechTurns.said(x))).toEqual([3, 1]);
+    expect(turns.at(-1)).toBe('‘The burners went, and didn’t burn in the woods again.’');
     // Each turn among the talk's lines, said back to his asking; and none left to ask for.
     const lines = t.session.conversation!.lines;
     expect(lines.filter(l => l.kind === 'you' && l.text === 'You ask Rudd to go on.').length).toBe(2);

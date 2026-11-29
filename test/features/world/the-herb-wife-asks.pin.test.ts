@@ -97,7 +97,7 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     await act(talk(priest)); await maybe('what lies under the fallen stones');
     expect(said()).toMatch(/Tell me what the old ones cut on them/);
     await act('^Say a sun, rising');
-    expect(said()).toMatch(/Go and look, and come back/);
+    expect(said()).toMatch(/Go up and look, then come back/);
     expect(knows('wood_door')).toBe(false);
     // Up to the stones, where the way down is seen, and back to say what is there.
     await maybe('^Take your leave'); await to('green'); await to('wood_edge'); await to('wood_ride');

@@ -132,9 +132,10 @@ prose rules … on the dialogue." Two parts, both said by the engine and the cen
 **The latch** (`src/presentation/speech-measure.ts`, `speech-turns.ts`; OR-2500). A speaker's turn says at most three
 things and fills at most five lines of the talk page on a phone (forty characters a line: 312 px of Newsreader at
 20 px), whichever comes first; the rest is owed, and asked for ("Ask Orym to go on"). A thing is a sentence, and each
-clause joined into one by a semicolon or by a comma and a conjunction, and each "and" of a chain of two or more:
+clause joined into one by a semicolon, and each "and" of a chain of two or more (one "and" joins one thing):
 
-> 'Go up by the field path, and keep to the old ride. Bring back woundwort.' — three things: one turn.
+> 'Have you been into the old woods? Go up by the field path; keep to the old ride. Bring back woundwort.' — four
+> things: the fourth, "Bring back woundwort", is the next turn.
 
 A turn is never cut inside a sentence, so a sentence that carries five things is said whole: write it as two.
 
