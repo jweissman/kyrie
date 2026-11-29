@@ -117,6 +117,54 @@ count ("2 of 6") says how much there is.
 **For the painted page.** The trade's scrolling list was "the one narrow exception to the four" (17 November). With
 the trade question paged by the engine (OR-2551), both clients draw the same pages, and the exception goes.
 
+## 6. A fight in three fixed regions: who is faced, what to do, what happened (OR-2721)
+
+**What the Spectrum does.** The owner, 29 November: "the spectrum forces us to make some useful decisions about
+placement of information. Certainly combat is the least interesting page in it so far. The combat window needs to be
+completely broken apart (enemies at top left, actions at top right, history at wide log along the bottom)". The fight
+is now three regions of solid cells (ZxField), each placed and sized by the grid alone (ZxGrids.field), never by its
+words:
+
+- **the foes, top left:** each foe is a name and its numbers, then its bar and its conditions in the engine's words.
+  The one acting is marked. The one the lit row is aimed at is lit in inverse video;
+- **the actions, top right:** whose turn it is, how the fight stands and what is coming. Under them are the engine's
+  rows a page at a time, the reserved line (§3) and the keys;
+- **the log, along the foot, the whole width:** how the fight began, then every exchange in order with the newest last
+  and bright. It scrolls within its own height.
+
+On a phone the three stack in that order, still fixed. The status line keeps the round and the company's hurt. Lighting
+a row, or a new line in the log, moves no box (test/spectrum-hour-browser checks the boxes before and after, at 1280
+and 390).
+
+**Why it reads better.**
+
+- Each kind of thing always appears in one place:
+  - who is faced, on the left;
+  - what can be done, on the right;
+  - what happened, below.
+
+  So the eye learns where to look. Before this, one box held the foes, the last three blows, what was coming and the
+  rows. Its height changed with every exchange, and the blows before the last three were gone.
+- The whole fight is in view as it is fought. The painted page keeps it behind a toggle ("the whole fight so far … at a
+  touch").
+- Aiming is shown on the foe itself. Lighting "the second rat" lights the second rat, so the reticle and the menu say
+  the same thing in one gesture. The engine now names whom each fight row is aimed at (Choice.targets, set by
+  ChoiceList.combat), so no client has to read the command to find out.
+- The regions are fixed, so nothing in the fight can move under the hand.
+
+**For the painted page.** FightStage draws cards for both sides, "what has just happened, large", the hand of cards
+beneath, and the whole log at a touch. It could take the same three places:
+
+- the foes as one compact column of gauges at the left, with no cards, lit as the menu's lit row aims;
+- the hand in the menu column at the right, where every page's rows stand;
+- the log as a band along the foot, always open and scrolled to its newest line, in place of the toggle and the large
+  latest blow.
+
+Its geometry pin (test/fight-geometry-browser) already holds the cards still while aiming. It would hold the three
+regions instead. The company's hurt moves to a status line, as in §4. The cost is the foes' painted likenesses (the
+engine's `stage: 'portraits'` hint): they would stand in the foes' region as small plates or be dropped. That is the
+Game stream's call.
+
 ## What is not proposed
 
 - **The 8×8 face and the attribute clash** are the Spectrum's dress. They are not lessons.

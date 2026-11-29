@@ -251,6 +251,19 @@ Feature: The Spectrum: the player descaled, a rendering option
     How: a proposal for the Game stream
     When: M22-beta, Game
 
+  @OR-2721 @P3 @direction
+  Scenario: The painted page's fight stacks its cards, the latest blow large and the whole fight behind a toggle
+    Wanted: The painted page's fight stacks both sides' cards, draws the latest blow large and keeps the whole fight
+      behind a toggle; the Spectrum's fight, broken apart into three regions fixed by the grid (the foes at the top
+      left, lit as the lit row aims; the actions at the top right; the whole log along the foot, the newest last),
+      reads better (spectrum-lessons §6) | the owner, 29 November: "The combat window needs to be completely broken
+      apart (enemies at top left, actions at top right, history at wide log along the bottom)", and "lessons to bring
+      back out to the main client"
+    Status: open (29 Nov)
+    How: a proposal for the Game stream: the foes as a column of gauges at the left, the hand in the menu column, the
+      log a band along the foot always open; test/fight-geometry-browser to hold the three regions
+    When: M22-beta, Game
+
   Scenario: draws three regions, the foes at the top left, the actions at the top right, the log along the foot
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart

@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 448 pins (417 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 751 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 91 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 452 pins (421 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 752 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1038,7 +1038,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 53 met · 10 wanted · 4 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 57 met · 11 wanted · 4 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1053,6 +1053,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is a template of its own, drawn while the engine says the company sits at a card table
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
   - ✓ lays out creation's three black cards, the one considered bright
+  - ✓ draws three regions, the foes at the top left, the actions at the top right, the log along the foot
+  - ✓ fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
+  - ✓ draws the foes, the actions and the log each from the engine's rows
+  - ✓ lights the foe the lit row is aimed at, as the engine's row names it
   - ✓ gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
   - ✓ mixes a cell's two colours by the 2×2 dither, the nearer of them flat
   - ✓ lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
@@ -1099,6 +1103,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - direction OR-2556 P3: The painted page's resting scene shares its painting with the words' ground; the Spectrum's…
   - direction OR-2557 P3: The painted page says a considered row's second look in several places; the Spectrum says it in…
   - direction OR-2558 P3: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws…
+  - direction OR-2721 P3: The painted page's fight stacks both sides' cards, draws the latest blow large and keeps the whole…
   - requirement OR-2695 P3: The Spectrum's sound not yet heard by a human after its softening and its places: its tables' next…
   - requirement OR-2696 P3: The music's place read by words and terrain alone: the inn, the shrine and the singing hall known…
 
