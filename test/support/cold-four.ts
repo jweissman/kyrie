@@ -7,7 +7,10 @@
 //   and fights them to the end; by then night has come, and the road to Holyking stops for it, so the company waits
 //   for first light and goes on by the play's own next line (28), arriving at Holyking as the play did.
 // - the ghouls' fight in the bone hall rolls otherwise after that fight and that night, and is still going after the
-//   play's last blow (line 54): it is pressed on to its end, as the play pressed it.
+//   play's last blow (line 54): it is pressed on to its end, as the play pressed it. Since initiative is rolled once
+//   a fight (the combat study, 29 November), pressing on stops at Carlin's turn, warned that she could fall: she
+//   stands on guard, as the warning asks, and the fight is pressed on again (pressed through, she had gone down, and
+//   Wenna alone had fallen to the ossuary's spiders).
 // - the robbers' tunnel out of the ossuary is hidden now until the robbers' captain tells of it or the ossuary is
 //   searched (OR-1443): the company searches the ossuary once its fight is over (line 82), and takes the tunnel by the
 //   play's own next line (83), as it did.
@@ -23,7 +26,7 @@ export class ColdFour {
     20: [act('region__s1_innkeeper_matter'), act('region__w8_rumour')],
     27: [act('region__wr173r/0:Ask two footpads to let you by · an even chance · one try'), act('fight:through'),
       act('travel:region__w8'), act('company/0:Wait until first light')],
-    54: [act('fight:through')],
+    54: [act('fight:through'), act('fight:defend:region__s1_traveller_person'), act('fight:through')],
     82: [act('search(region__w8_halls_ossuary)')],
   };
   static lines(): string[] { return readFileSync(this.path, 'utf8').split('\n').filter(Boolean); }
