@@ -13,7 +13,9 @@ import { ParseCache } from './parse-cache';
 // its filled text would have parsed to: test/generated-ir holds the two to one module and one game.
 // A hole stands for its value where the value goes into a string (any words: a brace escaped there is the brace the
 // string keeps, KyrText.brace), where it is a name or part of one (letters, digits and "_"), or where it is a whole
-// number; anything else is put in as its text, which the holed lines then hold as the filled ones do. A declaration
+// number; a piece of Kyr put in as it is that is one whole string ("{!ask}") stands for its words as a value in a
+// string does (where its declaration is then filled whole); anything else is put in as its text, which the holed
+// lines then hold as the filled ones do. A declaration
 // whose field does not hold every hole in its lines is written as its text, as is every declaration that is read
 // with the module's other fields rather than declared alone (a module's own kinds, a capability, an ending, a
 // relation's signature, a situation's place in its file).
@@ -37,8 +39,17 @@ export class TemplateShapes {
   private static readonly together = new Set(['localkind', 'localspecies', 'ending', 'situation', 'relation']);
   // The declarations of lines filled from a template with these values, each over its lines (from, to), with its
   // field where it is filled from its holes; none where the lines are not each a declaration's own.
+  // A piece put in as it is that is one whole string ("{!ask}") is read as a value in a string is, its words a hole;
+  // where a declaration so read is not filled whole (a hazard's effect is read from its words), as its text.
   static declared(lines: readonly string[], values: Record<string, string>): Held[] | undefined {
-    const holed = this.holed(lines, values);
+    const worded = this.made(lines, values, true), plain = worded?.every(h => h.field) ? undefined
+      : this.made(lines, values, false);
+    const held = worded && plain ? worded.map((h, i) => h.field ? h : plain[i]!) : plain ?? worded;
+    this.fills += held?.filter(h => h.field).length ?? 0;
+    return held;
+  }
+  private static made(lines: readonly string[], values: Record<string, string>, worded: boolean): Held[] | undefined {
+    const holed = this.holed(lines, values, worded);
     if (!holed) { return undefined; }
     const shape = this.shape(holed.lines);
     if (!shape) { return undefined; }
@@ -47,17 +58,16 @@ export class TemplateShapes {
       const used = new Set<number>(), field = this.walk(h.field, holed.marks, used) as Field;
       const wanted = new Set(holed.used.slice(h.from, h.to + 1).flatMap(u => [...u]));
       const whole = used.size === wanted.size && [...used].every(i => wanted.has(i));
-      if (whole) { this.fills++; }
       return whole ? { from: h.from, to: h.to, field } : { from: h.from, to: h.to };
     });
   }
   // The lines with their holes marked: a value as a mark (the same mark for the same value), or as its text.
-  private static holed(lines: readonly string[], values: Record<string, string>): Holed | undefined {
+  private static holed(lines: readonly string[], values: Record<string, string>, worded: boolean): Holed | undefined {
     const marks: Mark[] = [], index = new Map<string, number>(), used: Set<number>[] = [];
     const out: string[] = [];
     for (const line of lines) {
       if (/qz\d+zq|90909/.test(line)) { return undefined; }
-      const u = new Set<number>(), made = this.line(line, values, (fill, number) => {
+      const u = new Set<number>(), made = this.line({ line, values, worded }, (fill, number) => {
         const k = `${number ? '#' : '"'}${fill}`;
         let i = index.get(k);
         if (i === undefined) { i = marks.push({ fill, number }) - 1; index.set(k, i); }
@@ -70,7 +80,7 @@ export class TemplateShapes {
     return { lines: out, marks, used };
   }
   // One line with its placeholders as holes or text (KyrTemplates.fill's placeholders: "{name}", "{!name}" as it is).
-  private static line(line: string, values: Record<string, string>,
+  private static line({ line, values, worded }: { line: string; values: Record<string, string>; worded: boolean },
     hole: (fill: string, number: boolean) => string): string | undefined {
     let out = '', quoted = false, last = 0;
     const token = this.token;
@@ -97,6 +107,7 @@ export class TemplateShapes {
       const v = values[m[5]!];
       if (typeof v !== 'string') { out += t; continue; }
       if (/qz\d+zq|90909/.test(v)) { return undefined; }
+      if (m[4] && worded && !quoted && this.literal.test(v)) { out += `"${hole(JSON.parse(v) as string, false)}"`; continue; }
       if (m[4]) { out += v; quoted = this.quoting(v, quoted); continue; }
       out += this.put(v, quoted, [out.at(-1) ?? '', line[last] ?? ''], hole);
     }
@@ -117,6 +128,8 @@ export class TemplateShapes {
     return /^[A-Za-z_]\w*$/.test(v) ? hole(v, false) : /^\d{1,9}$/.test(v) ? hole(v, true) : this.escaped(v);
   }
   private static escaped(v: string): string { return v.replace(/["\\{}]/g, '\\$&'); }
+  // One Kyr string whose only escapes are a quote's and a backslash's, which Kyr reads as JSON does.
+  private static readonly literal = /^"(?:[^"\\\n\r]|\\["\\])*"$/;
   // Whether a string is open after a piece of Kyr put in as it is.
   private static quoting(piece: string, quoted: boolean): boolean {
     for (let i = 0; i < piece.length; i++) {
