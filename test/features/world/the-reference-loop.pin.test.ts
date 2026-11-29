@@ -45,16 +45,23 @@ describe('World › The reference loop', () => {
       }
     };
     const to = (place: string) => say(`exit:${P(place)}`);
+    // What someone of the company fights in or with is never sold by the walk: its sale is asked about first (OR-2660:
+    // Thea's battleaxe and scale mail had gone to the store for rope, and she fought the newcomers with her fists).
+    const kept = (o?: Row & { marks?: string[] }) => {
+      if (o && /^Sell /.test(o.label) && o.marks?.includes('grave')) { throw new Error(`${o.label}: someone would go without it`); }
+    };
     const act = async (words: string) => {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
       const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
       s = way.said;
+      kept(found);
       if (!found) { throw new Error(`${words} at ${at()} not among ways ${rows(s).filter(x => /^(exit|travel)/.test(x.id)).map(x => x.id).join(' ')}; ${rows(s).map(x => x.label).join(' | ')}`); }
       await say(found.id);
     };
     const maybe = async (words: string) => {
       const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
       s = way.said;
+      kept(found);
       if (found) { await say(found.id); }
       return !!found;
     };
@@ -126,8 +133,12 @@ describe('World › The reference loop', () => {
     expect(s.scene.lines.join(' ')).toContain('a club');
     expect(s.scene.lines.join(' ')).toContain('Take fire');
     await to('green'); await store(); await act('^Buy a club'); await act('^Buy an oil firebomb');
-    // And a coil of rope, for the way down (the club and the bomb spent the purse: a spare axe sold for it).
-    await maybe('^Buy a torch'); await maybe('^Sell a battleaxe'); await act('^Buy .*rope');
+    // And a coil of rope, for the way down (the club and the bomb spent the purse: a spare pole sold for it, the
+    // company carrying two and the rune wanting one). Thea's battleaxe is asked about first, and kept: she fights the
+    // newcomers with it (OR-2660).
+    await maybe('^Buy a torch'); await act('^Sell a ten-foot pole');
+    expect(rows(s).find(x => /^Sell a battleaxe/.test(x.label))).toMatchObject({ marks: ['grave'] });
+    await act('^Buy .*rope');
     // A night in the town, and down again: the ways found are still known, the bats lie dead where they fell, and
     // something from deeper has moved into the room they held (DeepTime: one band a level, the first dawn after the
     // company has gone off it).
@@ -154,8 +165,10 @@ describe('World › The reference loop', () => {
     await talk(priest); await act('what lies past the halls');
     expect(s.scene.lines.join(' ')).toMatch(/Take fire/);
     // The third trip: through the halls to the king's door, and down into the third level.
-    await to('green'); await store(); await maybe('^Buy a torch'); await maybe('^Buy an oil firebomb');
-    await maybe('^Sell scale mail'); await act('^Buy .*rope');
+    // The rope first, the purse all but empty (the halls bring nothing home to sell): the other pole pays for it, the
+    // rune long sprung, and Thea's scale mail is hers to fight in.
+    await to('green'); await store(); await maybe('^Sell a ten-foot pole'); await act('^Buy .*rope');
+    await maybe('^Buy a torch'); await maybe('^Buy an oil firebomb');
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
     // The third trip begins at the depth reached: from the way in, down the rope to the halls in one act, where the
     // first two had walked the whole first level (the mouth, the passage, the chamber, the back-stone, the stair).
