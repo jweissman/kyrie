@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { PageFrame } from '../reader/page-frame';
-import { Emphasis, type Tone } from '../../src/presentation/emphasis';
+import { Emphasis } from '../../src/presentation/emphasis';
 import type { Aspect } from '../../src/presentation/glance-types';
 import { Specimens } from './specimens';
 import type { Specimen } from './specimen';
@@ -94,14 +94,14 @@ export class LookbookPage {
       </div>)}</article>;
   }
   static Palette({ grammar }: { grammar: string[] }) {
-    const aspects = Object.entries(Emphasis.tones) as [Aspect, Tone][];
+    const aspects = Object.entries(Emphasis.tones) as [Aspect, string][];
     return <section id="palette"><h2>The palette</h2>
       <p>The engine&apos;s one table of tones (src/presentation/emphasis.ts), each tone the page&apos;s own token
         (--tone-*), its meaning and its word.</p>
       <table className="lb-tones"><thead><tr><th>Tone</th><th>Means</th><th>Said</th><th>sRGB</th></tr></thead>
         <tbody>{aspects.map(([aspect, tone]) => <tr key={tone}>
           <td><i className="lb-swatch" style={{ background: `var(--tone-${tone})` }} /> {tone}</td>
-          <td>{aspect}</td><td>{Emphasis.words[aspect]}</td><td><code>{Emphasis.rgb[tone].join(', ')}</code></td></tr>)}
+          <td>{aspect}</td><td>{Emphasis.words[aspect]}</td><td><code>{Emphasis.rgb[tone]?.join(', ')}</code></td></tr>)}
         </tbody></table>
       <p>A gradient through several, in OKLab: <i className="lb-swatch lb-wide" style={{ background:
         'linear-gradient(90deg in oklab, var(--tone-gold), var(--tone-red), var(--tone-blue), var(--tone-green), var(--tone-violet))' }} /></p>
