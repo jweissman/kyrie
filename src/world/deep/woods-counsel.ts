@@ -5,16 +5,16 @@
 // creatures, … strategic preparation"; register OR-646). Read from what the deep place's generator wrote, never
 // declared: bones that turn an edge want something blunt (a reduction unless bludgeoning), the wrapped dead that
 // shrug off iron burn (a resistance to physical harm, a weakness to fire), and words written on the ways (an arcane
-// glyph, a magical rune) want a long pole or someone who knows the old letters. Each depth so gives a different reason
-// to prepare in the town before going down, and the keeper says only what is so of that depth.
+// glyph, a magical rune) want a long pole or a companion who can read the old letters. Each depth so gives a
+// different reason to prepare in the town before going down, and the keeper says only what is so of that depth.
 interface Depth { id: string; name: string; wants: Set<Want> }
 type Want = 'blunt' | 'fire' | 'pole';
 export interface Defense { kind: string; unless?: string[]; to?: string[]; amount?: number }
 export class WoodsCounsel {
   static readonly said: Record<Want, string> = {
-    blunt: 'Bones turn a blade down there. Take something that breaks them: a club, or a mace.',
+    blunt: 'Bones turn a blade down there. Take a club or a mace to break them.',
     fire: 'The wrapped dead hardly feel iron. They burn, though. Take fire.',
-    pole: 'The ways down there are written on, and a word on a wall is read by whoever passes it. Carry a long pole, or take someone who knows the old letters.',
+    pole: 'The ways down there are written on. A word on a wall is read by whoever passes it. Carry a long pole, or take a companion who can read the old letters.',
   };
   // defenses: a kind of creature's defenses, as the catalog has them (DeepSites.defenses).
   static lines(at: { t: string; w: string; priest: string }, written: string[],

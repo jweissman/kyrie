@@ -218,7 +218,7 @@ export class DeepSites {
     // barrow and the undertown's both given with the innkeeper's first answer).
     const saying = baned && purpose.bane ? [
       `  Topic ${w}_saying with ${values.keeper} ${q(`Ask {${values.keeper}} what the old folk say of ${values.name}`)} when knows(actor, ${w}_named) and not knows(actor, ${w}_bane) once {`,
-      `    Says ${q(`{${values.keeper}} lowers {their ${values.keeper}} voice. 'My grandmother used to say it: ${DeepSites.lower(purpose.bane.fact)}'`)}.`,
+      `    Says ${q(`{${values.keeper}} lowers {their ${values.keeper}} voice. 'My grandmother used to say it. ${purpose.bane.fact}'`)}.`,
       `    On discuss { Assert knows(actor, ${w}_bane). }`, '  }'] : [];
     // Under the reference game's woods, told of only to a company that knows the way down (values.heard): what is
     // under the stones is the shrine-keeper's to tell first (the woods' riddle), and told before it, the gold had led
@@ -272,7 +272,6 @@ export class DeepSites {
     return text.replaceAll('{merchant}', `{${values.merchant!}}`).replaceAll('{keeper}', `{${values.keeper!}}`)
       .replaceAll('{name}', values.name ?? '');
   }
-  private static lower(text: string): string { return text.charAt(0).toLowerCase() + text.slice(1); }
   // Where the innkeeper says it is: out in the country, or under the town ("It is out in under Lowmouth" was said).
   private static lies(where: string): string {
     return /^under /.test(where) ? `It is ${where}, below the vault.` : `It is out in ${where}.`;
@@ -285,7 +284,7 @@ export class DeepSites {
     if (!home || !purpose.objective.goal) { return []; }
     const tell = q(`Tell {${k}} what you brought up out of ${values.name}`), told = `not ${w}_home_told()`;
     const gone = `{${k}} hears it all out, and asks where it is now, and is told. 'Well. Tonight you eat and sleep on`
-      + ` the house all the same, and I will be telling this in the taproom for a year.'`;
+      + ` the house all the same. I will be telling this in the taproom for a year.'`;
     return [`  Relation ${w}_home_told().`,
       `  Topic ${w}_home with ${k} ${tell} when ${w}_raised() and holding(actor, ${kind}) and ${told} once {`,
       `    Says ${q(home.replaceAll('{keeper}', `{${k}}`).replaceAll('{name}', values.name!))}.`,

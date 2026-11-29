@@ -141,7 +141,7 @@
     "role": "embalmers",
     "seen": "In one niche, behind the sealed jars, stands a jar of thick old glass stoppered with clay, and it is full of light: not lamplight, but daylight.",
     "cut": "HE CANNOT ABIDE THE DAY. THE EMBALMERS KEPT THE DAY IN A JAR.",
-    "fact": "What sleeps in the king's grave cannot abide the light of day; the embalmers of the Barrow-Kin kept day in a jar against it.",
+    "fact": "What sleeps in the king's grave cannot abide the light of day. The embalmers of the Barrow-Kin kept day in a jar against it.",
     "aim": "Find the jar of day the embalmers kept, on the way down to the king."
   },
   "objective": {
@@ -154,8 +154,8 @@
     "raised": "In the daylight the crown of the first king, out from under {name} at last, is only a crown, a ring of soft gold, very old, and the day is the same day it was."
   },
   "rumours": [
-    "'The king-barrow at {name}? The old folk's first king is under it, they say, with his crown on, and all his people round him. Robbers go in every few years. Some come out.'",
-    "'There was a man went into {name} after the king's gold and came out with a pocket of amber and his hair gone white. Grave-goods, gold, jet, amber: I buy them and I do not ask whose they were.'"
+    "'The king-barrow at {name}? The old folk's first king is under it, they say. He has his crown on, and his people lie round him. Robbers go in every few years. Some come out.'",
+    "'A man went into {name} after the king's gold. He came out with a pocket of amber, and his hair gone white. I buy grave-goods, and I do not ask whose they were.'"
   ],
   "land": {
     "blight": "No bird sits on the mound. The grass on it grows long and pale and nothing grazes it, though the sheep crop the field round it to the stones.",

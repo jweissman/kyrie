@@ -80,7 +80,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last field the old woods come down, dark under the hill." teaches {t}_wood_seen.
   // Asked, the one who buys what the woods give asks back, and tells what they know of the woods.
   Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the old woods" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'Have you been into the old woods?' says {{dealer}}, and looks at your boots. 'Go up by the field path, and keep to the old ride. Bring back woundwort, there's a price for it here. Keep away from the holly where the ground is churned, there's a boar that has had two dogs this year. And up the ride, where the beeches start, are the old stones. Nobody goes there. The burners went, and didn't burn in the woods again.'".
+    Says "'Have you been into the old woods?' says {{dealer}}, and looks at your boots. 'Go up by the field path and keep to the old ride. Bring back woundwort. There's a price for it here. Keep away from the holly where the ground is churned. A boar in there has had two dogs this year. Up the ride, where the beeches start, are the old stones. Nobody goes there. The burners went, and didn't burn in the woods again.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   // The one who buys what the woods give asks the company in turn (OR-850; src/campaign/put-questions.ts): what brings it
@@ -96,7 +96,7 @@
     On discuss { Assert knows(actor, {t}_wood_wort). }
   }
   Topic {t}_wood_why_stones with {dealer} "Say you are going up to the old stones" answering {t}_wood_why when true {
-    Says "{{dealer}} is quiet for a moment. 'Then keep to the ride. Where the beeches start, the slope goes up to them. And go to the shrine first. {{t}_priest} knows what is under the stones, and doesn't tell just anyone.'".
+    Says "{{dealer}} is quiet for a moment. 'Then keep to the ride. Where the beeches start, the slope goes up to them. And go to the shrine first. {{t}_priest} knows what is under the stones, and doesn't tell it to everyone.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {

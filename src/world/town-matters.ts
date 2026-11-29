@@ -31,7 +31,7 @@ export class TownMatters {
       TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, `'Trade is slow,' says {${merchant}}. `
         + `'Folk buy rope and lamp-oil when they mean to go up the hill, and sell me what they bring down.'`),
       TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'Births and burials,' says `
-        + `{${priest}}. 'A sprain, now and then, from the woods. Sit by the fire if you are tired.'`)];
+        + `{${priest}}. 'Now and then a sprain from the woods. Sit by the fire if you are tired.'`)];
   }
   private static topic(who: string, label: string, says: string): string {
     const q = TownMatters.q;
