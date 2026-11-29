@@ -1,0 +1,46 @@
+# word: the module that spreads word of a placed scenario (src/world/scenario-word.ts)
+// A Kyr template (see src/world/kyr-template.ts), filled as a module's text: `head` begins it ({instance}, its
+// {!name}), `route` names the way in, and each hook is a fact {fact} (`hook`, and `opens` where it reveals the way
+// in) known to each of its carriers {carrier} (`carrier`, `room` where they are first named) by a source {topic}
+// that says {!said} (`told`); a place a hook names is `place` ({local}). Heard from a carrier, `names` names the site
+// ({local} its name, {!first} none of the earlier tellers there, {!said} said in words of theirs); `leads` where the
+// fact leads, `by` and `via` the ways there. `searched` the way in found by looking about at {place}; `end` ends it.
+--- head
+Module word_{instance} {!name} {
+  Entity party: group "Your company".
+--- route
+  Entity route_in: passage "The way in".
+--- hook
+  Entity {fact}: fact "What people say".
+--- opens
+  Initially Assert revealedBy(route_in, {fact}).
+--- carrier
+  Entity {carrier}: group "Someone".
+--- room
+  Place {room} "Where they are" is room.
+--- told
+  Entity {topic}: source {!said}.
+  Initially Assert knows({carrier}, {fact}). Initially Assert testimony({carrier}, {topic}).
+  Initially Assert reveals({topic}, {fact}). Initially Assert noticeable({topic}).
+  Initially Assert at({topic}, {room}).
+--- place
+  Place {local} "Where it is" is room.
+--- named
+  Entity {local}: fact "Its name".
+--- names
+  Observe {fact}_names{i} near {carrier} as hearsay when knows(party, {fact}) and not knows(party, {local}){!first} {!said} teaches {local}.
+--- leads
+  Initially Assert leadsTo({fact}, {place}).
+--- by
+  Entity {local}: passage "The way".
+--- via
+  Initially Assert leadsVia({fact}, {local}).
+--- searched
+  Discovery way_found {!known} {
+    Found by searching {place} {!told}.
+  }
+  Initially Assert revealedBy(route_in, way_found).
+  Observe way_sign at {place} as sign when not knows(party, way_found) {!sign}.
+--- end
+  Goal false.
+}

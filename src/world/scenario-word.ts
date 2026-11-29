@@ -5,11 +5,18 @@ import { RegionWriter, type Contact, type Region, type Settlement } from './regi
 import { ReferenceSettlement } from './reference-settlement';
 import { SettlementWriter } from './settlement-writer';
 import { WorldAssembler, type Placement, type ScenarioManifest } from './world-assembler';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/scenes/word.kyrt' with { type: 'text' };
 
 // The module that spreads word of a placed scenario: each hook is an established fact, known to carriers in the
 // settlement nearest it and its neighbour along the road, offered as something to ask about; any of them reveals
 // the way in, and so does looking about where it starts, when the scenario says what is found there.
 export class ScenarioWord {
+  static readonly template = KyrTemplates.parse(text);
+  // A group of the template's lines, filled: lines of the module's own text (it is read whole).
+  private static word(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.fill(this.template.sections.filter(s => s.group === group).flatMap(s => s.lines), values);
+  }
   // Word goes from the settlement nearest the trouble to its neighbour along the road: never to the reference game's
   // town, which hears of nothing out in the country but its old woods (the owner, 26 November, OR-1074).
   static towns(region: Region, home: Settlement): Settlement[] {
@@ -31,15 +38,15 @@ export class ScenarioWord {
       : region.settlements.find(t => Object.values(placement.bindings).includes(t.id)) ?? region.settlements[0]!;
     const towns = this.towns(region, home);
     const imports: Record<string, string> = { party: `${RegionWriter.id}.party` }, lines: string[] = [];
-    lines.push(`Module word_${placement.instance} ${q(`Word of ${s.name}`)} {`, '  Entity party: group "Your company".');
+    lines.push(...this.word('head', { instance: placement.instance, name: q(`Word of ${s.name}`) }));
     // Local names are prefixed so they cannot shadow a rule's parameter names (site, way…).
-    if (s.route) { lines.push('  Entity route_in: passage "The way in".'); imports.route_in = WorldAssembler.ref(s.route, placement); }
+    if (s.route) { lines.push(...this.word('route', {})); imports.route_in = WorldAssembler.ref(s.route, placement); }
     const carriers = new Set<string>();
     if (s.route && s.found && site) { this.searched(s.found, `{${firstSite}}`, { placement, lines, imports, declared: carriers }); }
     for (const [index, hook] of hooks.entries()) {
       const fact = `h${index + 1}`;
-      lines.push(`  Entity ${fact}: fact "What people say".`); imports[fact] = WorldAssembler.ref(hook.fact, placement);
-      if (s.route && hook.opens !== false) { lines.push(`  Initially Assert revealedBy(route_in, ${fact}).`); }
+      lines.push(...this.word('hook', { fact })); imports[fact] = WorldAssembler.ref(hook.fact, placement);
+      if (s.route && hook.opens !== false) { lines.push(...this.word('opens', { fact })); }
       // Carriers in the towns nearest the scenario, and members' contacts anywhere who hear that kind of news.
       const tellers = new Map<string, string>();
       for (const town of new Set(towns)) {
@@ -55,20 +62,18 @@ export class ScenarioWord {
       for (const [carrier, room] of tellers) {
         const topic = `${fact}_${carrier}`;
         if (!carriers.has(carrier)) {
-          lines.push(`  Entity ${carrier}: group "Someone".`); carriers.add(carrier);
-          if (!carriers.has(room)) { lines.push(`  Place ${room} "Where they are" is room.`); carriers.add(room); }
+          lines.push(...this.word('carrier', { carrier })); carriers.add(carrier);
+          if (!carriers.has(room)) { lines.push(...this.word('room', { room })); carriers.add(room); }
         }
         imports[carrier] = `${placement.rid}.${carrier}`; imports[room] = `${placement.rid}.${room}`;
-        lines.push(`  Entity ${topic}: source ${q(this.named(hook.topic, placement, { lines, imports, declared: carriers }))}.`,
-          `  Initially Assert knows(${carrier}, ${fact}). Initially Assert testimony(${carrier}, ${topic}).`,
-          `  Initially Assert reveals(${topic}, ${fact}). Initially Assert noticeable(${topic}).`,
-          `  Initially Assert at(${topic}, ${room}).`);
+        const said = q(this.named(hook.topic, placement, { lines, imports, declared: carriers }));
+        lines.push(...this.word('told', { topic, said, carrier, fact, room }));
         (placement.carriers[hook.fact] ??= []).push(carrier);
       }
       this.leads(fact, firstSite, { placement, lines, imports, declared: carriers, region,
         tellers: [...tellers.keys()] });
     }
-    lines.push('  Goal false.', '}');
+    lines.push(...this.word('end', {}));
     const names = Object.keys(imports);
     const types = Object.fromEntries(names.map(n => [n, { type: n === 'party' ? 'group' : /^route_in$|^by_/.test(n)
       ? 'passage' : /^h\d+$|^named_/.test(n) ? 'fact' : /_(taproom|shrine|shop|green)$|^at_/.test(n) ? 'place' : 'group' }]));
@@ -91,7 +96,7 @@ export class ScenarioWord {
       if (!id) { return whole; }
       const local = `at_${role}`;
       if (!at.declared.has(local)) {
-        at.lines.push(`  Place ${local} "Where it is" is room.`);
+        at.lines.push(...this.word('place', { local }));
         at.imports[local] = `${placement.rid}.${id}`; at.declared.add(local);
       }
       return `{${local}}`;
@@ -107,7 +112,7 @@ export class ScenarioWord {
     if (!site || !seat) { return; }
     const local = `named_${site.id}`, q = JSON.stringify, seen = RegionSites.seenAs(seat, at.region);
     if (!at.declared.has(local)) {
-      at.lines.push(`  Entity ${local}: fact "Its name".`);
+      at.lines.push(...this.word('named', { local }));
       at.imports[local] = `${at.placement.rid}.${site.id}_named`; at.declared.add(local);
     }
     // Said by whoever tells it, in words that are theirs, so that the notes' "Dreg told you" is so (OR-254: "Black Howe
@@ -118,8 +123,7 @@ export class ScenarioWord {
     for (const [i, carrier] of at.tellers.entries()) {
       const said = `{${carrier}} has a name for the ${seen.replace(/^(an?|the) /i, '')} you heard of: ${site.name}.`;
       const first = at.tellers.slice(0, i).map(t => ` and not together(${t}, party)`).join('');
-      at.lines.push(`  Observe ${fact}_names${i} near ${carrier} as hearsay when knows(party, ${fact})`
-        + ` and not knows(party, ${local})${first} ${q(said)} teaches ${local}.`);
+      at.lines.push(...this.word('names', { fact, i: `${i}`, carrier, local, first, said: q(said) }));
     }
   }
   // What people say of it says where it is, and the way there as the place's own way is told (RegionSites): the
@@ -131,15 +135,15 @@ export class ScenarioWord {
     const id = role && at.placement.bindings[role], site = at.region.sites.find(s => s.id === id);
     if (!id) { return; }
     this.names(fact, site, at);
-    at.lines.push(`  Initially Assert leadsTo(${fact}, ${this.named(`{${role}}`, at.placement, at).slice(1, -1)}).`);
+    at.lines.push(...this.word('leads', { fact, place: this.named(`{${role}}`, at.placement, at).slice(1, -1) }));
     const zone = RegionGeography.atlas(at.region).zones.find(z => z.id === site?.zone);
     for (const way of [...zone ? RegionZones.told(at.region, zone, site!.part ?? 0) : [], ...site ? [`${id}_track`] : []]) {
       const local = `by_${way}`;
       if (!at.declared.has(local)) {
-        at.lines.push(`  Entity ${local}: passage "The way".`); at.imports[local] = `${at.placement.rid}.${way}`;
+        at.lines.push(...this.word('by', { local })); at.imports[local] = `${at.placement.rid}.${way}`;
         at.declared.add(local);
       }
-      at.lines.push(`  Initially Assert leadsVia(${fact}, ${local}).`);
+      at.lines.push(...this.word('via', { fact, local }));
     }
   }
   // The way in is found by looking about where it starts, as well as by hearing of the trouble: a company that came
@@ -148,10 +152,8 @@ export class ScenarioWord {
   private static searched(found: { known: string; told: string }, role: string,
     at: { placement: Placement; lines: string[]; imports: Record<string, string>; declared: Set<string> }) {
     const place = this.named(role, at.placement, at).slice(1, -1), q = JSON.stringify;
-    at.lines.push(`  Discovery way_found ${q(found.known)} {`, `    Found by searching ${place} ${q(found.told)}.`, '  }',
-      '  Initially Assert revealedBy(route_in, way_found).',
-      // Said where the way starts, so that a company come there without the word is told the place bears searching:
-      // the mouth of Silkholme sink had stood with no way in and nothing said of one (the owner, 10 November).
-      `  Observe way_sign at ${place} as sign when not knows(party, way_found) ${q(ScenarioWord.sign)}.`);
+    // Said where the way starts, so that a company come there without the word is told the place bears searching:
+    // the mouth of Silkholme sink had stood with no way in and nothing said of one (the owner, 10 November).
+    at.lines.push(...this.word('searched', { known: q(found.known), place, told: q(found.told), sign: q(ScenarioWord.sign) }));
   }
 }

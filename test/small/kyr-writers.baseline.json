@@ -23,10 +23,9 @@
   "src/world/region-woods.ts": 4,
   "src/world/region-writer.ts": 1,
   "src/world/region-zones.ts": 2,
-  "src/world/scenario-word.ts": 12,
   "src/world/settlement-writer.ts": 2,
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 66
+ "templates": 67
 }
