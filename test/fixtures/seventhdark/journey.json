@@ -1,0 +1,57 @@
+{
+  "arrive": [
+    "To Selve Row"
+  ],
+  "cressida": [
+    ">seventhdark__yard",
+    "Ask Cressida what the lamps",
+    "Ask Cressida why she has come",
+    "Ask Cressida whether she has ever sat",
+    "Tell Cressida you will sit"
+  ],
+  "nan": [
+    ">seventhdark__nan_door",
+    "Ask Nan about the lilies",
+    "Ask Nan what the spent lilies"
+  ],
+  "notler": [
+    ">seventhdark__taproom",
+    "Ask Notler about the cutters",
+    "Ask Notler about the Rì"
+  ],
+  "ilsabet": [
+    ">seventhdark__kitchen",
+    "Ask Ilsabet what the Dimming is",
+    "Ask Ilsabet what she wants",
+    "Ask Ilsabet which Dimmings",
+    "Ask Ilsabet whether a stranger"
+  ],
+  "promise": [
+    ">seventhdark__taproom",
+    "Tell Notler the Warden will let him glean"
+  ],
+  "mother": [
+    ">seventhdark__stile",
+    "Ask Mattock about his mother",
+    ">seventhdark__ib_kitchen",
+    "Tell Bet that Mattock says"
+  ],
+  "dim": [
+    "=day 1 21:10",
+    ">seventhdark__taproom",
+    "Pinch out the cellar",
+    "Ask Notler to put out his candle"
+  ],
+  "drown": [
+    ">seventhdark__yard",
+    "Carry the lamps"
+  ],
+  "cart": [
+    ">seventhdark__yard",
+    "Send the wagon"
+  ],
+  "lead": [
+    ">seventhdark__stile",
+    "Put a hand on Mattock's shoulder"
+  ]
+}

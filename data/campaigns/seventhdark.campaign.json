@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Seventh Dark",
+  "pitch": {
+    "heading": "The Seventh Dark",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "seventhdark",
+      "bundle": "../adventures/seventhdark/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

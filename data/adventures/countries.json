@@ -1224,6 +1224,33 @@
    "heard": "North, where the carriers' road ends, lies Stairfoot under the Organ Stair. A mule train waits there to carry a humming mirror over the Cut to the Star-Readers. The Rì's succession is open as the Ash advances; Marta Vellacott will not carry for a king who spares people as he saves labour.",
    "skyline": "a mountain road in seven pale zigzags, and near the top a crack in the rock that sounds when the wind is up",
    "far": "a mule train waits to carry a humming mirror over a pass whose rock plays in the wind"
+  },
+  {
+   "id": "seventhdark",
+   "province": true,
+   "bundle": "seventhdark/placed.json",
+   "entry": "road",
+   "marker": "ilsabet",
+   "side": "west",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "fen"
+   ],
+   "name": "the Selve country",
+   "topic": "Selve, where every light is put out for the moths",
+   "terrain": "marsh",
+   "rumour": "'West, beside a black mere,' says {keeper}, 'there's a village called Selve that puts out every light once in seven years, so the moths can rise from its meadow. Tonight is the night. Strangers pay to sit in it, and the blind lead them. Word from Dun Rì is that the succession is open and the Ash is advancing; Ilsabet Quard says the Ash does not hate the dark, it counts what is left in it.'",
+   "heard": "West, beside a black mere, Selve puts out every light once in seven years so that the moths can rise from its meadow, and sells strangers a place at it. The Rì's succession is open as the Ash advances. Ilsabet Quard, the Warden of the Dark, says the Ash does not hate the dark; it counts what is left in it.",
+   "skyline": "thirty chimneys beside a black mere, and behind them a pale green meadow with a bare hump in its middle",
+   "far": "a village beside a mere puts out every light for a night, and the blind lead the sighted through its meadow"
   }
  ]
 }

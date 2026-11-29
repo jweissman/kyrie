@@ -1,0 +1,170 @@
+Module seventhdark "The Seventh Dark" {
+  Relation wardenTold(group). Relation cressidaOpen(group). Relation cressidaMoved(group). Relation notlerWaits(group).
+  Relation gleaningOpen(group). Relation cuttersLost(group). Relation led(group). Relation described(group).
+  Relation gleaned(group). Relation betEased(group). Relation mattockHeard(group). Relation cressidaSat(group).
+  Measure temper().
+
+  // The night's temper, drawn once: 1 still, 2 a wind off the Row, 3 mist, 4 dew.
+  Initially Set temper() to (1d4).
+
+  Kind sd_felt "a roll of wet felt" is treasure worth 1 weighing 2 described "A roll of black felt, soaked in the trough. It smells of horse and cold iron.".
+
+  // ── The hours ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Query dimmed() means (day(clock) == 1 and hour(clock) >= 21) or day(clock) >= 2.
+  Query opening_hour() means (day(clock) == 1 and (hour(clock) >= 23 or (temper() == 4 and hour(clock) >= 22))) or day(clock) >= 2.
+  Query glows() means state(bloom, open) or state(bloom, lifted).
+  Query dark_broken() means state(bloom, scattered) or state(bloom, cut).
+  Query lightBurns() means state(lamps, blazing) or state(lantern, lit) or state(candle, lit) or state(horn_lamp, lit) or (capable(party, light) and (at(party, row) or at(party, yard) or at(party, shore))).
+  Query dawn() means day(clock) >= 2 and hour(clock) >= 6.
+
+  Chapter dimming "The Dimming" when dimmed() and day(clock) == 1 and been(party, row)
+    "At nine, someone in the Row begins to hum. It is a single low note, taken up door by door, and where it comes the lamps go out. You feel it in the breastbone before you see the window die. By the end of the Row the note is in the road, in the mere, in the soles of your boots.".
+
+  // ── The lilies ───────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing bloom "the wake-lilies" at rise {
+    Wonder natural unique for aesthetic, spiritual "A hundred tight buds the size of a child's fist, standing on stems as tall as a man, packed so close that the meadow looks like a green sea at a standstill. They hold their breath. They are warm.".
+    State bud "The wake-lilies stand shut. A hundred buds, a cold smell of honey, and no sound at all.".
+    State unfurling "The buds are loosening. The sound is a thousand people unfastening their coats, slowly, one hook at a time.".
+    State open "The lilies are open. Every one is a cup of silver light, and the whole meadow stands up out of the dark as pale as frost on a plate. You can see your own hands.".
+    State lifted "The lilies are open and empty. The light is going out of them from the edges in, like a lamp trimmed down.".
+    State faded "The lilies have shut and slumped on their stems, brown at the lip, wet with honey. They smell of a bakery.".
+    State scattered "The lilies stand in the dark, open and pale, and nothing comes. The sky is full of moths, going the wrong way.".
+    State cut "The meadow is stubble. The stems lie in rows, and the light has gone out of it.".
+    Tries listening.
+  }
+  Initially Assert state(bloom, bud).
+
+  Rule bloom_opens when opening_hour() and state(bloom, bud) { Assert state(bloom, unfurling). }
+  Rule bloom_opened when day(clock) >= 2 and state(bloom, unfurling) { Assert state(bloom, open). }
+  Rule bloom_lifts when day(clock) >= 2 and hour(clock) >= 3 and state(bloom, open) { Assert state(bloom, lifted). }
+  Rule bloom_spends when day(clock) >= 2 and hour(clock) >= 4 and state(bloom, lifted) { Assert state(bloom, faded). }
+  Rule bloom_scatters when state(bloom, open) and lightBurns() { Assert state(bloom, scattered). }
+  Rule bloom_cut when state(bloom, open) and at(cutters, stile) { Assert state(bloom, cut). }
+  Rule everbright_leaks when state(bloom, open) and state(lamps, muffled) and temper() != 2 and dice(clock) <= 8 { Assert state(bloom, scattered). }
+  Rule everbright_leaks_wind when state(bloom, open) and state(lamps, muffled) and temper() == 2 and dice(clock) <= 20 { Assert state(bloom, scattered). }
+
+  Observe bloom_listened near bloom when tried(bloom, listening) and state(bloom, bud) "You kneel and hold your breath. Inside every bud there is a small ticking, as of a hundred wristwatches wound for the first time.".
+  Observe bud_sound at stones as sound when state(bloom, unfurling) "All round the Stones the buds are unfastening, a long soft sound like a crowd taking off its coats.".
+  Observe bud_smell at reedbed as felt when state(bloom, bud) and dimmed() "The air smells of cold honey. The reeds are wet against your hand.".
+  Observe open_scene at stones when glows() "The Stones stand in a ring of silver, and the lilies lean in over them like a congregation. Every face is lit from below.".
+  Observe open_rise at rise when state(bloom, open) "The Rise is a hill of light. Over the lip of the hump, the first lampwings are crawling up the stems.".
+  Observe lifted_rise at rise when state(bloom, lifted) "The lampwings have gone up in a rope. From the Rise it runs a mile into the sky and out over the water, and the dust of them falls on your sleeves.".
+  Observe spent_rise at rise when state(bloom, faded) "The meadow is grey. Nan Brisley's gleaners are coming up from the Row in a line, barefoot, with their baskets.".
+
+  Observe still_night at stile as sound when temper() == 1 and dimmed() and not dark_broken() "Not a breath of wind. You can hear a cart on the downs a mile off.".
+  Observe wind_night at stile as sound when temper() == 2 and dimmed() and not dark_broken() "A small warm wind from the Row, smelling of the inn's chimney. It lifts the hair on your arms.".
+  Observe mist_night at stile as sound when temper() == 3 and dimmed() and not dark_broken() "A white mist off the mere has come up through the reeds. Your own voice sounds cut off at the edges.".
+  Observe dew_night at stile as sound when temper() == 4 and dimmed() and not dark_broken() "The dew is falling so thick that you can hear it, a fine continuous ticking on the leaves.".
+
+  Chapter the_opening "The Opening" when day(clock) >= 2 and state(bloom, open) and at(party, meadow)
+    "The first lily lets go. Then the whole meadow does, in a rush, from the ground up. The dark comes apart into silver. You can see your own hands. You can see each other's faces. A hundred feet off, a woman stands with her head turned toward the light as a plant turns, and she is blind, and she is perfectly sure where she is.".
+  Chapter the_lift "The Lift" when state(bloom, lifted) and at(party, meadow)
+    "They come up from under the lilies: the lampwings, each as big as a hand, so many that the sound is one long breath drawn in. They go up the Rise in a rope of light, and out over the mere, and stay there a long time. Something soft and warm settles on your sleeves, and does not weigh anything.".
+
+  // ── The lights of Selve ──────────────────────────────────────────────────────────────────────────────────────────
+  Discovery lights_known "Four lights still burn in Selve after the Dimming: the cellar lantern at the Snuffed Candle, Master Notler's candle, the Everbright lamps in the inn yard, and a horn lamp in the Ibbotsons' window.".
+  Observe row_lit at row when dimmed() and (state(lantern, lit) or state(candle, lit) or state(lamps, blazing) or state(horn_lamp, lit)) "Selve Row is not quite dark: a seam of yellow at the inn's cellar hatch, a candle behind the taproom shutters, a white glare over the inn yard wall like frost in the sky. And in one low window, behind a pane of scraped horn, a small brown glow that is very easy to miss." teaches lights_known.
+
+  Thing lantern "the cellar lantern" at taproom {
+    State lit "A hurricane lantern burns in the cellar below the hatch, its light coming up between the boards in a yellow seam.".
+    State out "The cellar hatch is dark.".
+    Change pinch "Pinch out the cellar lantern" from lit to out.
+  }
+  Initially Assert state(lantern, lit).
+  Thing candle "Master Notler's candle" at taproom {
+    State lit "A tallow candle burns at the end of the long table, beside a green seal.".
+    State out "A candle-end smokes, out, at the end of the long table.".
+  }
+  Initially Assert state(candle, lit).
+
+  Thing horn_lamp "the lamp behind the horn" at ib_kitchen {
+    State lit "An oil lamp burns in the window behind a pane of scraped horn, turned so that it shows nowhere but the room.".
+    State out "The window is dark. The shelf of clay dogs faces the door.".
+  }
+  Initially Assert state(horn_lamp, lit).
+  Thing lamps "the Everbright lamps" at yard {
+    State blazing "Forty glass lamps stand in straw in the wagon, and the tarpaulin is bright with them. One has a bucket over it, and light comes out of every seam of the bucket in thin white lines.".
+    State muffled "The lamps are wrapped in wet felt, forty bundles in straw. A thread of white still shows at the seams, here and there, when you look for it.".
+    State carted "The yard is empty and the wagon gone, and the straw is still bright where it lay.".
+    State drowned "The lamps are gone from the yard. The straw holds their shape.".
+    Change muffle "Wrap the Everbright lamps in wet felt" from blazing to muffled needing sd_felt.
+    Change cart "Send the wagon up the downs road, out of sight" from blazing to carted when cressidaOpen(party) .
+    Change drown "Carry the lamps to the Selve Water and lower them in" from blazing to drowned when cressidaMoved(party) .
+    Marvel.
+  }
+  Initially Assert state(lamps, blazing).
+
+  Rule felt_spent when state(lamps, muffled) and holding(party, sd_felt) { Spend sd_felt from party. }
+  Rule lamps_gone when state(lamps, carted) { Retract at(cressida, yard). Assert at(cressida, road). }
+
+  // ── The Ditch ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Hazard ditch_fall "The Ditch below the Rise" means "Deal (1d6) physical damage to ally unless dexterity save against (12).".
+  Thing ditch "the drainage ditch" on rise_path {
+    State plain "A drainage ditch crosses the path, a stride wide, with a plank across it.".
+    State black dangerous "In the dark the ditch is a thing you find with a foot. It is a stride wide, and deep, and the plank is somewhere to the left.".
+    Hurts with ditch_fall when black then black.
+  }
+  Initially Assert state(ditch, plain).
+  Rule ditch_black when dimmed() and not glows() and not led(party) { Assert state(ditch, black). }
+  Rule ditch_plain when not dimmed() or glows() or led(party) { Assert state(ditch, plain). }
+
+  // ── The cutters ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Person cutters "two cutters from Dun Rì" nowhere {
+    Role "Master Notler's hired hands, with shuttered lanterns and long hooks". Ancestry human. Calling warrior. Numbers 2. Peaceable.
+    Arrives at stile when day(clock) == 1 and hour(clock) >= 23 and not notlerWaits(party) and not cuttersLost(party).
+    Arrives "Two men come down the downs road in the dark, quietly, with long hooks over their shoulders. They stop at the stile and wait for the hour.".
+  }
+  Rule cutters_called_off when notlerWaits(party) { Retract at(cutters, stile). }
+  Rule cutters_led_off when cuttersLost(party) { Retract at(cutters, stile). }
+  Observe cutters_heard at row as sound when day(clock) == 1 and hour(clock) >= 22 and not notlerWaits(party) and temper() != 3 "Out on the downs road, far off, two sets of boots, keeping step.".
+
+  // ── What can be done ─────────────────────────────────────────────────────────────────────────────────────────────
+  Action lead_on(actor: group, site: place) "Put a hand on Mattock's shoulder, and be led through the reeds to the Sitting Stones" {
+    Speaker mattock.
+    Requires able(actor) and at(actor, site) and at(actor, stile) and at(mattock, stile) and dimmed() and not glows().
+    Time 20 minutes.
+    On success { Retract at(actor, stile). Assert at(actor, stones). Assert led(actor). }
+    Result "'Left hand on my shoulder. No, my left. Yes, that is a shoulder.' Mattock walks as a man walks across his own kitchen. 'Now we are two people who know where the other is. That is all love is, past a certain hour.' He counts you through the reeds: forty paces, a drop, a wide step. At the end of it your boots are on stone.".
+  }
+  Action lose_cutters(actor: group, site: place) "Ask Mattock to take the cutters for a walk" {
+    Speaker mattock.
+    Requires able(actor) and at(actor, site) and at(actor, stile) and at(mattock, stile) and at(cutters, stile) and not cuttersLost(party).
+    Time 5 minutes.
+    On success { Assert cuttersLost(actor). }
+    Result "Mattock puts a hand each on the cutters' sleeves. 'Gentlemen. A dark meadow is no place to cut in by yourselves. Come, I'll show you the way to the lilies.' He leads them off into the reeds at a pace they cannot match. From the dark, much later, you hear one of them say: 'Is this the same stile?'".
+  }
+  Action describe_open(actor: group, site: place) "Tell Mattock what the meadow looks like" {
+    Speaker mattock.
+    Requires able(actor) and at(actor, site) and at(actor, stile) and at(mattock, stile) and glows() and not mattockHeard(actor).
+    Time 5 minutes.
+    On success { Assert mattockHeard(actor). }
+    Result "You tell him. He listens with his whole head. 'No,' he says, 'filthier. Say it was like a church that had been left open for a thief.' You say that is closer. He nods and says it will do.".
+  }
+  Action describe_lamps(actor: group, site: place) "Tell Ilsabet what the drowned lamps look like" {
+    Speaker ilsabet.
+    Requires able(actor) and at(actor, site) and at(actor, shore) and at(ilsabet, shore) and state(lamps, drowned) and state(bloom, lifted) and not described(actor).
+    Time 20 minutes.
+    On success { Assert described(actor). }
+    Result "You say it. It takes a long time, and you say it badly, and she does not help. Forty lamps under black water, each one a sun that has been told to stay small. The moths down out of their rope to circle over them. Cressida, beside you, says: 'No, they don't circle. They keep stopping.' She says it better than you. Ilsabet does not say anything for a while, and then says: 'Again, from the beginning.'".
+  }
+
+  Rule ilsabet_to_shore when state(lamps, drowned) and state(bloom, lifted) and not at(ilsabet, shore) { Retract at(ilsabet, rise). Assert at(ilsabet, shore). Assert at(cressida, shore). }
+  Rule notler_to_rise when notlerWaits(party) and state(bloom, open) and not at(notler, rise) { Retract at(notler, taproom). Assert at(notler, rise). }
+
+  Action glean(actor: group, site: place) "Kneel in the line of gleaners, with Master Notler, and fill a basket" {
+    Speaker nan.
+    Requires able(actor) and at(actor, site) and at(actor, rise) and at(notler, rise) and state(bloom, faded) and gleaningOpen(party) and notlerWaits(party) and not gleaned(actor).
+    Time 60 minutes.
+    On success { Assert gleaned(actor). }
+    Result "Nan Brisley goes down the line with her hands, naming each of you by the weight of your basket. Master Notler kneels barefoot with the villagers and pulls the slumped heads from the stems as he is shown, last in the line. By full light he has forty pounds of wet petals and honey to the elbow. 'It will do,' says Nan, who has never said that to anyone from Dun Rì.".
+  }
+
+  Milestone sd_ms_lights "found the lights that still burned in Selve" worth 40 when knows(party, lights_known).
+  Milestone sd_ms_led "went through the dark on a leadsman's shoulder" worth 40 when led(party).
+  Milestone sd_ms_open "saw the lilies open" worth 80 when glows() and at(party, meadow).
+  Milestone sd_ms_lift "stood under the lampwings' rising" worth 120 when state(bloom, lifted) and at(party, meadow).
+  Milestone sd_ms_stopped "kept the cutters off the meadow" worth 100 when notlerWaits(party) or cuttersLost(party).
+  Milestone sd_ms_drowned "told Ilsabet what the drowned lamps looked like" worth 150 when described(party).
+  Milestone sd_ms_gleaned "gleaned the spent lilies with the herald of Dun Rì" worth 150 when gleaned(party).
+  Milestone sd_ms_mattock "described the open meadow to a man who cannot see it" worth 40 when mattockHeard(party).
+}
