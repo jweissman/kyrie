@@ -116,7 +116,7 @@ export class ReferenceSettlement {
       `  Passage ${t}_shrine_door ${q('the shrine\'s doorway')} is doorway between ${t}_shrine and ${t}_green.`,
       `  Initially Assert restful(${t}_shrine).`,
       this.trader(s, f, region), this.dealer(s, f, region), this.keeper(s, f, region),
-      ...TownMatters.plain(s),
+      ...TownMatters.plain(s), ...this.uneasy(s),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
       ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
       SettlementWriter.observe(`${t}_day`, `${t}_green`, { aspect: 'fixture', when: 'not dark()',
@@ -126,6 +126,20 @@ export class ReferenceSettlement {
       `  Entity ${t}_why: fact ${q(`${f.why} ${this.oldest(region, s)}`.trim())}.`,
       ...RegionFaith.lines(s, cult, `${t}_shrine`),
     ];
+  }
+  // What Trader 2 keeps back, for one who reads feeling (a telepath's Empathy: data/rules/minds.kyr's feels): unease
+  // over a ring in the chest, come up off a dead hand. Once it is read, it can be asked after, and the ring is let go
+  // at half its price (the mystic's first hour, OR-2440). Nobody else is told: the town stays thin to everyone else.
+  private static uneasy(s: Settlement): string[] {
+    const q = JSON.stringify, t = s.id, who = `${t}_innkeeper`;
+    return [`  Entity ${t}_uneasy: fact ${q(`Under the talk of prices, ${s.innkeeper} is uneasy about a ring in the`
+      + ` iron-bound chest. It came up off a dead hand, and the house would sooner be rid of it.`)}.`,
+    `  Initially Assert feels(${who}, ${t}_uneasy).`,
+    `  Topic ${t}_ring with ${who} ${q(`Ask {${who}} about the ring in the chest`)} when knows(actor, ${t}_uneasy) once {\n`
+      + `    Says ${q(`{${who}} looks at you a long moment, then lifts the lid of the chest. 'A man brought it up out of`
+      + ` the old places. He had it off a hand still in its glove.' The ring goes down on the bench between you. 'It`
+      + ` turns a blow, they say. I have not slept well over it. A hundred and fifty, which is half what I asked.'`)}.\n`
+      + `    On discuss { Set price(${who}_ring_of_protection_1) to 150. }\n  }`];
   }
   // The settlement's place on its country's atlas, as SettlementWriter writes it.
   private static cell(region: Region, i: number): string { return RegionGeography.town(region, i).join(', '); }

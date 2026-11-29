@@ -1127,6 +1127,72 @@
         "notes": "The SRD's Fireball (doc/architecture/mission-22/srd-proving-cases.md, case 12): third level, 1d6 fire a casting level to 10d6 at the tenth (by #castingLevel), a burst (the rules' areas: everyone in the place it bursts in), a Reflex save for half at the SRD's difficulty and half the casting level (case 7's conversion). Omitted: the bead's range and setting things alight. Before, Orsino's fourth level and 6d6, a magic save against 15. Spell resistance answers it (SpellResistance, srd-proving-cases.md case 43). Its fire sets off none of Orsino's burning (the SRD's harm lays nothing by its kind: triggers false, srd-proving-cases.md case 56)."
       }
     },
+    "mind_thrust": {
+      "name": "Mind Thrust",
+      "kind": "technique",
+      "description": "A thrust of the will into one foe's mind: 1d10 harm to it, unless its own mind turns it.",
+      "effects": [
+        {
+          "kind": "damage",
+          "amount": { "kind": "deem", "expression": "1d10" },
+          "damageType": "psychic",
+          "target": "enemy",
+          "save": { "stat": "intelligence", "difficulty": { "kind": "deem", "expression": "11 + statMod(#intelligence)" } },
+          "triggers": false
+        }
+      ],
+      "cost": 1,
+      "source": {
+        "kyr": true,
+        "srd35": "power:mind-thrust",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The 3.5 SRD's Mind Thrust (psion 1, OR-2440): one creature, 1d10 harm, its Will save negating; the 5e translation's Intelligence save for Will, against 10 + the power's level + the manifester's Intelligence modifier. Its harm is the mind's alone: it sets off none of what psychic harm sets off (triggers: false), which the SRD's thrust does not. A power point, the psion's pool (mana, as the engine keeps it). Omitted: augmenting it with more points."
+      }
+    },
+    "inertial_armor": {
+      "name": "Inertial Armour",
+      "kind": "technique",
+      "description": "A field of the will about you or a companion, as good as a mail coat, for an hour.",
+      "effect": "Apply inertial_armored to ally for 1 hour.",
+      "cost": 1,
+      "source": {
+        "kyr": true,
+        "srd35": "power:inertial-armor",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The 3.5 SRD's Inertial Armor (psion 1, OR-2440): a +4 armour bonus of force (inertial_armored) for an hour, a power point. Laid on a companion too, not only the manifester, so that it is raised between fights as a ward is (as Comprehend Languages here)."
+      }
+    },
+    "defensive_precognition": {
+      "name": "Defensive Precognition",
+      "kind": "technique",
+      "description": "You or a companion see each blow a moment before it falls, for an hour: one harder to hit, and a point better at every save.",
+      "effect": "Apply forewarned to ally for 1 hour.",
+      "cost": 1,
+      "source": {
+        "kyr": true,
+        "srd35": "power:precognition-defensive",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The 3.5 SRD's Defensive Precognition (psion 1; the seer's power known here, OR-2440): +1 to Armor Class and saving throws (forewarned), a power point. An hour for the SRD's minute a level, and laid on a companion too, so that it is foreseen before a fight, between fights."
+      }
+    },
+    "empathy": {
+      "name": "Empathy",
+      "kind": "technique",
+      "description": "The feeling under what someone says, read while they talk: what they keep back.",
+      "effects": [],
+      "world": true,
+      "cost": 1,
+      "source": {
+        "kyr": true,
+        "srd35": "power:empathy",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The 3.5 SRD's Empathy (telepath 1, OR-2440): the surface emotions of one in reach. Its doing is the world's (world: true): the act that invokes it (data/rules/minds.kyr's read_feeling) gives the company what the one spoken with feels and keeps back (feels), for a power point, and what they would tell of it opens after. It does nothing in a fight, and is not offered in one."
+      }
+    },
     "conjure_light": {
       "name": "Light",
       "kind": "spell",

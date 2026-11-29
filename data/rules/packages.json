@@ -38,6 +38,9 @@
       "belongings": "learned: what Teach lowers to, a lesson learned",
       "care": "ability: what Teach teaches"
     },
+    "minds": {
+      "care": "ability, canCast: a power known and its points there to pay"
+    },
     "elements": {
       "care": "ability, canCast: a spell that looses an element",
       "probing": "burning: fire's try"

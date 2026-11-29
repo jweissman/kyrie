@@ -182,7 +182,8 @@ export class Content {
     if (species && context.classId !== undefined) { throw new Error(`${id}: ${Creation.a(raceId)} is a species and takes no class`); }
     const ancestry = Canon.ancestries[raceId];
     const classId = species ? undefined : Creation.classId(context.classId
-      ?? stream('class').pick(ancestry!.classes.filter(c => Callings.of(c)?.adventuring !== false)));
+      ?? stream('class').pick(ancestry!.classes.filter(c => Callings.of(c)?.adventuring !== false
+        && Callings.of(c)?.drawn !== false)));
     if (ancestry && !ancestry.classes.includes(classId!)) { throw new Error(`${id}: ${Creation.a(raceId)} cannot be ${Creation.a(classId!)}`); }
     const kind = ancestry?.nameGroup ?? (Object.hasOwn(tables.forename.groups, raceId) ? raceId : 'hero');
     const generated = { ...stream('attributes').generate('attributes'),
@@ -218,8 +219,8 @@ export class Content {
     const thrown = rolled ? stream('hitPoints').roll(chassis.hitDice!, making) : undefined;
     creature.base.maxHp = creature.state.hp = Creation.health(chassis, level, creature.base.constitution,
       { thrown, company: making.company });
-    // Spells spend slots by level; the general pool is only for techniques that cost something, and none does yet.
-    creature.base.maxMana = creature.state.mana = 0;
+    // Spells spend slots by level; the general pool is a psion's power points, which its powers spend (a mystic's).
+    creature.base.maxMana = creature.state.mana = Spellcasting.points(classId, level, creature.base);
     Spellcasting.equip(creature);
     return this.finish(catalog, creature, chassis, {
       context, randomIdentity: random, classId, raceId, species,

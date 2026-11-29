@@ -3237,7 +3237,7 @@ Engines, wards, barriers, charges and vessels: things that take part in a fight 
 - Temperament: obedient
 - Worth: 200 experience a level
 
-Wait: .
+Wait: Wait and do nothing this turn.
 
 Dispel Magic (not playable): no mechanics
 
@@ -3268,7 +3268,7 @@ Defender: 2 harder to hit, resists 20% of bludgeoning, resists 20% of piercing, 
 - Temperament: obedient
 - Worth: 200 experience a level
 
-Wait: .
+Wait: Wait and do nothing this turn.
 
 Defend: You are defending for a turn. Defending: 2 harder to hit. Again after 4 turns.
 
@@ -3291,7 +3291,7 @@ Defender: 2 harder to hit, resists 20% of bludgeoning, resists 20% of piercing, 
 - Temperament: obedient
 - Worth: 200 experience a level
 
-Wait: .
+Wait: Wait and do nothing this turn.
 
 Countdown: You are ticking for 3 turns. Ticking: when it ends, Detonation, at no cost. Again after 3 turns.
 
@@ -3313,7 +3313,7 @@ Inanimate Nature: Immune to charm, immune to fear, immune to stun, immune to sle
 - Temperament: obedient
 - Worth: 200 experience a level
 
-Wait: .
+Wait: Wait and do nothing this turn.
 
 Animate Dead: Raise a fallen ally with 40% of their health, undead nature now. An arcane spell of the third level. Takes a third-level slot.
 
@@ -3340,7 +3340,7 @@ Fiendish Resilience: Resists 50% of fire, resists 50% of poison, immune to charm
 - Temperament: obedient
 - Worth: 200 experience a level
 
-Wait: .
+Wait: Wait and do nothing this turn.
 
 Arrow Volley: 3d4 (3–12) piercing damage to every enemy (halved if resisted; may leave whoever it hurts bleeding: a Constitution save against 15 avoids it). Bleeding: takes 1d2 (1–2) bleed damage each turn. Again after 3 turns.
 

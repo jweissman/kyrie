@@ -684,6 +684,39 @@
         "notes": "The SRD's Mage Armor (srd-proving-cases.md, case 22): a +4 armour bonus of force, worn armour's equal, not added to it (Fighting.armorClass); no temporary hit points. Before, Orsino's four harder to hit added to worn armour and twenty temporary hit points."
       }
     },
+    "inertial_armored": {
+      "name": "Armoured in Will",
+      "description": "A field of the will that turns blows as well as a mail coat, worn over nothing.",
+      "lifetime": "persistent",
+      "modifiers": {
+        "force": 4
+      },
+      "begins": "The air about {target} thickens, and turns aside what comes at it.",
+      "ends": "The field about {target} thins, and is gone.",
+      "source": {
+        "kyr": true,
+        "srd35": "power:inertial-armor",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The 3.5 SRD's Inertial Armor (psion 1, OR-2440): a +4 armour bonus of force, as Mage Armor's (mage_armored), not added to worn armour; an hour a level in the SRD, an hour here, and kept beyond a fight (persistent), so that it is raised before one."
+      }
+    },
+    "forewarned": {
+      "name": "Forewarned",
+      "description": "A blow is seen a moment before it falls: one harder to hit, and a point better at every save.",
+      "lifetime": "persistent",
+      "modifiers": {
+        "ac": -1,
+        "saveVersusAll": 1
+      },
+      "begins": "{target} sees the next moment a little before it comes.",
+      "ends": "{target} sees no further ahead than anyone.",
+      "source": {
+        "kyr": true,
+        "srd35": "power:precognition-defensive",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The 3.5 SRD's Defensive Precognition (psion 1, the seer's here: OR-2440): a +1 insight bonus to Armor Class and to saving throws. A minute a level in the SRD; an hour here, and kept beyond a fight (persistent), so that it is foreseen before one."
+      }
+    },
     "shield_of_faith": {
       "name": "Shield of Faith",
       "description": "A shimmer of faith turns blows aside: two harder to hit, whatever armour is worn.",

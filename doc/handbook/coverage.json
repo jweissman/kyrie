@@ -801,7 +801,7 @@
     "faithful": 718,
     "adapted": 432,
     "represented": 4,
-    "kyr": 645,
+    "kyr": 655,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -827,7 +827,7 @@
       "faithful": 3,
       "adapted": 25,
       "represented": 0,
-      "kyr": 0,
+      "kyr": 1,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -879,7 +879,7 @@
       "faithful": 16,
       "adapted": 3,
       "represented": 0,
-      "kyr": 31,
+      "kyr": 34,
       "unsupported": 4,
       "unreachable": 0,
       "data-only": 0
@@ -944,7 +944,7 @@
       "faithful": 52,
       "adapted": 4,
       "represented": 0,
-      "kyr": 5,
+      "kyr": 9,
       "unsupported": 3,
       "unreachable": 0,
       "data-only": 0
@@ -983,7 +983,7 @@
       "faithful": 121,
       "adapted": 31,
       "represented": 0,
-      "kyr": 58,
+      "kyr": 60,
       "unsupported": 18,
       "unreachable": 0,
       "data-only": 0
@@ -1010,7 +1010,7 @@
     "faithful": 230,
     "adapted": 37,
     "represented": 28,
-    "kyr": 380,
+    "kyr": 381,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 332,
+      "kyr": 333,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -1377,6 +1377,13 @@
    "id": "class:monk",
    "title": "Monk",
    "status": "faithful",
+   "book": "phb",
+   "section": "callings"
+  },
+  {
+   "id": "class:mystic",
+   "title": "Mystic",
+   "status": "kyr",
    "book": "phb",
    "section": "callings"
   },
@@ -6127,6 +6134,20 @@
    "section": "traits/traits-character"
   },
   {
+   "id": "trait:seer",
+   "title": "Seer",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-character"
+  },
+  {
+   "id": "trait:telepath",
+   "title": "Telepath",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-character"
+  },
+  {
    "id": "trait:star_unturned",
    "title": "Unturned",
    "status": "kyr",
@@ -6297,6 +6318,13 @@
   {
    "id": "trait:weapon_master",
    "title": "Weapon master",
+   "status": "kyr",
+   "book": "phb",
+   "section": "traits/traits-calling"
+  },
+  {
+   "id": "trait:held_mind",
+   "title": "A held mind",
    "status": "kyr",
    "book": "phb",
    "section": "traits/traits-calling"
@@ -11748,6 +11776,13 @@
    "section": "techniques"
   },
   {
+   "id": "ability:defensive_precognition",
+   "title": "Defensive Precognition",
+   "status": "kyr",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
    "id": "ability:detonation",
    "title": "Detonation",
    "status": "adapted",
@@ -11778,6 +11813,13 @@
   {
    "id": "ability:echo",
    "title": "Echo",
+   "status": "kyr",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
+   "id": "ability:empathy",
+   "title": "Empathy",
    "status": "kyr",
    "book": "phb",
    "section": "techniques"
@@ -11853,6 +11895,13 @@
    "section": "techniques"
   },
   {
+   "id": "ability:inertial_armor",
+   "title": "Inertial Armour",
+   "status": "kyr",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
    "id": "ability:infect",
    "title": "Infect",
    "status": "faithful",
@@ -11884,6 +11933,13 @@
    "id": "ability:melee",
    "title": "Melee Attack",
    "status": "faithful",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
+   "id": "ability:mind_thrust",
+   "title": "Mind Thrust",
+   "status": "kyr",
    "book": "phb",
    "section": "techniques"
   },
@@ -12220,6 +12276,13 @@
    "id": "condition:shred",
    "title": "Armor Shred",
    "status": "faithful",
+   "book": "phb",
+   "section": "conditions"
+  },
+  {
+   "id": "condition:inertial_armored",
+   "title": "Armoured in Will",
+   "status": "kyr",
    "book": "phb",
    "section": "conditions"
   },
@@ -12787,6 +12850,13 @@
    "id": "condition:focus",
    "title": "Focus",
    "status": "unsupported",
+   "book": "phb",
+   "section": "conditions"
+  },
+  {
+   "id": "condition:forewarned",
+   "title": "Forewarned",
+   "status": "kyr",
    "book": "phb",
    "section": "conditions"
   },
@@ -15766,13 +15836,6 @@
    "section": "world-rules/rules-inhabitants"
   },
   {
-   "id": "rule:inhabitants.steal_by",
-   "title": "steal by",
-   "status": "kyr",
-   "book": "dmg",
-   "section": "world-rules/rules-inhabitants"
-  },
-  {
    "id": "rule:inhabitants.temper_betrayed",
    "title": "temper_betrayed",
    "status": "kyr",
@@ -15974,6 +16037,20 @@
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-making"
+  },
+  {
+   "id": "rule:world_minds.feels",
+   "title": "feels",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-minds"
+  },
+  {
+   "id": "rule:world_minds.read_feeling",
+   "title": "read feeling",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-minds"
   },
   {
    "id": "rule:world_needs.sleeps",

@@ -24,6 +24,14 @@ export class Spellcasting {
     const bonus = Fighting.statMod(scores[casting.attribute] ?? 10) >= 2 ? 1 : 0;
     return row.map((n, i) => (i === 0 ? n + bonus : n));
   }
+  // A psion's power points (the calling's powers): the table's at its level, its key attribute's modifier added, never
+  // less than the table's; none for a calling without powers. The one pool (mana) its powers spend (see spend).
+  static points(classId: string | undefined, level: number, scores: Partial<Record<Attribute, number>>): number {
+    const powers = Creation.classOf(classId)?.powers;
+    if (!powers) { return 0; }
+    const row = powers.points[Math.min(Math.max(level, 1), powers.points.length) - 1] ?? 0;
+    return row + Math.max(0, Fighting.statMod(scores[powers.attribute] ?? 10));
+  }
   static levelOf(id: string): number { return Content.abilities.find(a => a.id === id)?.spell?.level ?? 0; }
   // The levelled spells a creature knows, in the order it learned them.
   static known(creature: { base: { abilities: string[] }; state: { learnedAbilities?: string[] } }): string[] {

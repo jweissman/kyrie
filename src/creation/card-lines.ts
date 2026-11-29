@@ -9,7 +9,8 @@ export class CardLines {
     catfolk: 'Soft of foot, lucky in a fall', birdfolk: 'Light of bone, far of sight',
     warrior: 'Arms and any armour', mage: 'Spells by study; frail alone', thief: 'Locks, traps, a quick blade',
     cleric: 'A god’s prayers, in armour', bard: 'Songs, lore, a few spells', ranger: 'Bow, spear and woodcraft',
-    monk: 'Bare hands, a quick step',
+    monk: 'Bare hands, a quick step', mystic: 'The mind’s arts; no armour',
+    seer: 'A blow seen before it falls', telepath: 'What others feel',
     abjurer: 'Wards and shields', conjurer: 'Acid, cold, called things', diviner: 'Omens and insight',
     enchanter: 'Charms and distraction', evoker: 'Fire, frost, lightning', illusionist: 'Blurs and dancing lights',
     necromancer: 'Hexes and drained life', transmuter: 'Drenching, slowing, opening',
@@ -26,12 +27,15 @@ export class CardLines {
     wise: 'You see what others miss, and keep your head when they lose theirs.',
     compassion: 'Your care mends more than others’ does, and fear moves you less.',
     discipline: 'A trained stillness steadies everything you do.',
+    seer: 'Your mind runs a little ahead of you: you see a blow before it falls, and know the way.',
+    telepath: 'Other minds are open to you: you read what someone feels under what they say.',
   };
   static readonly manners: Record<string, string> = { toughness: 'tough as old boots', brave: 'afraid of nothing',
     strong_willed: 'of an iron will', wise: 'wise beyond their years', compassion: 'kind of heart',
     discipline: 'of a disciplined mind' };
   static readonly trades: Record<string, string> = { warrior: 'soldier', mage: 'apprentice', thief: 'cutpurse',
-    cleric: 'acolyte', bard: 'minstrel', ranger: 'hunter', monk: 'mendicant' };
+    cleric: 'acolyte', bard: 'minstrel', ranger: 'hunter', monk: 'mendicant',
+    mystic: 'hedge-seer' };
   static line(id: string): string { return this.lines[id] ?? ''; }
   // A way's rules in plain words, from what MechanicsText says of its modifiers ("1 harder to hit" is "Foes need 1
   // more to hit you"), each a sentence.

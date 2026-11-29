@@ -17,7 +17,7 @@ const called = (f: { id: string; name: string }) => f.id === 'w' ? 'Wenna' : `th
 const hero = () => new Content('w').character('warrior', 'w', 'fighters', 'human');
 const held = (f: Fighter) => [...new Set(['melee', ...f.abilities, ...f.innate ?? [], ...(f.prepared ?? []).flat()])]
   .filter(id => repertoire.has(id));
-const classes = ['warrior', 'mage', 'thief', 'cleric', 'bard', 'ranger', 'monk', 'commoner'] as const;
+const classes = ['warrior', 'mage', 'thief', 'cleric', 'bard', 'ranger', 'monk', 'mystic', 'commoner'] as const;
 const foes = (): Fighter[] => [
   ...Canon.catalogued.filter(id => Canon.isSpecies(id)).flatMap(kind => [1, 5].map(level =>
     new Content(`${kind}${level}`).creature(kind, `${kind}${level}`, 'goblins', level))),

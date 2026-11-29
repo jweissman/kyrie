@@ -52,6 +52,9 @@ export class Advancement {
         creature.state.ready = creature.state.prepared!.map(p => [...p]);
         creature.state.slots = creature.state.ready.map(r => r.length);
       }
+      // And every power point, as many more as the level gives (a psion's: see Spellcasting.points).
+      const points = Spellcasting.points(creature.classId, level, creature.base);
+      if (points) { creature.base.maxMana = creature.state.mana = points; }
       events.push(...this.features(creature, level));
       // A level's development, spent on a point of any quality or a skill the calling teaches; and for a specialist
       // caster a new spell.

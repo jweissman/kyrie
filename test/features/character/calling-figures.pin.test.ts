@@ -21,10 +21,10 @@ const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: ''
   party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }],
   offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks } };
 describe('Character › The callings\' figures', () => {
-  it('gives each calling offered its cell of the sheet, the mage first, the mystic\'s kept for its calling', () => {
+  it('gives each calling offered its cell of the sheet, the mage first, the mystic\'s its fifth', () => {
     const figures = Object.fromEntries(Creation.catalog().callings.map(c => [c.id, c.figure]));
     expect(figures.mage).toEqual({ sheet: 'callings', at: 0, of: 6 });
-    expect(making.callings.map(id => figures[id]?.at)).toEqual([2, 0, 1, 3, 5]);
+    expect(making.callings.map(id => figures[id]?.at)).toEqual([2, 0, 1, 3, 5, 4]);
     // The callings not offered to a new life have no figure.
     expect([figures.cleric, figures.bard]).toEqual([undefined, undefined]);
   });

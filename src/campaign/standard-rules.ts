@@ -7,7 +7,8 @@ import { RulePackages } from './rule-packages';
 // and the files a manifest's rules resolve to, each installed with what it reads (RulePackages, BX-02).
 export class StandardRules {
   static readonly world = ['core', 'passages', 'people', 'needs', 'services', 'discovery', 'care', 'belongings',
-    'dominion', 'probing', 'inhabitants', 'growing', 'making', 'belief', 'ambitions', 'canon', 'fantasy'];
+    'dominion', 'probing', 'inhabitants', 'growing', 'making', 'belief', 'ambitions', 'canon', 'fantasy',
+    'minds'];
   static readonly names = [...StandardRules.world, 'elements', 'devotion', 'venturing'];
   // Its own sources and the shared rules it names, with what they read: "world" as it is listed.
   static async paths(manifest: BundleManifest, path: string, source: BundleSource, canonless = false) {

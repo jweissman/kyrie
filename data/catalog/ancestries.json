@@ -17,6 +17,7 @@
         "bard",
         "ranger",
         "monk",
+        "mystic",
         "commoner"
       ],
       "playable": true,
