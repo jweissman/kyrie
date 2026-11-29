@@ -6,6 +6,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
+import { SkyDrift } from '../web/reader/creation/sky-drift';
 
 // The sky of the signs drawn up to the sign whose row is gone to, and let go back to the whole wheel after a few
 // seconds over no row (the owner, 18 November, OR-78: "zoom in the sky to the constellation if we hover over the menu
@@ -44,7 +45,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the sky drawn up to a sign', () => 
       await rows.nth(n).hover();
       const id = (await rows.nth(n).getAttribute('data-option'))!;
       await settled(page, id);
-      await page.waitForTimeout(1400);
+      // Drawn up by the sky's one drift (SkyDrift.ms: 2.4 s since OR-2517, where the wait had been for its 1.6 s).
+      await page.waitForTimeout(SkyDrift.ms + 400);
       const box = (await page.locator(`.obs-sign[data-sign="${id}"]`).boundingBox())!;
       expect(box.width).toBeGreaterThan(200);
       expect([box.x >= 0, box.x + box.width <= 1280, box.y >= 0, box.y + box.height <= 800])

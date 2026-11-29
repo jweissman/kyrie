@@ -7,12 +7,13 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
-import { Rail } from './support/rail';
 
 // One foreground menu (the owner, 15 November: at most four items, every gameplay action through one of them; the
 // deployed play met compound menus, a fifth row, duplicate names). The first minutes of an ordinary player's journey,
 // by the page's own rows, with each state counted: the visible items that commit an act are never more than four, none
 // is a fold (aria-expanded), and no two are called the same. A state that breaks it is named, with what was drawn.
+// (Each of the rail's lenses had been walked too, one menu in place of the four; there are no lenses since the one
+// menu, the owner's playtest of 27 November, and the walk had stopped at a1's lens mark it could not press: OR-2395.)
 interface Seen { mode: string; n: number; rows: string[]; ids: string[]; folds: number }
 class Foreground {
   static async seen(page: Page): Promise<Seen> {
@@ -51,7 +52,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the foreground, as a player meets i
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     const broke: string[] = [];
-    let explored = 0, lensed = false;
+    let explored = 0;
     for (let n = 0; n < 70 && explored < 22; n++) {
       await page.waitForTimeout(900);
       const s = await Foreground.seen(page);
@@ -64,23 +65,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the foreground, as a player meets i
         continue;
       }
       if (s.mode === 'combat') { await page.keyboard.press('1'); continue; }
-      if (s.mode === 'explore' && !lensed) {
-        // Each lens of the rail is one menu in place of the four, never beside them: the one way is not drawn twice.
-        // The lenses are earned (OR-1245): the walk stands on the earned stage once it is in play.
-        lensed = true;
-        await Rail.earn(page);
-        await Rail.unfold(page);
-        const rail = page.locator('[data-action="explore"]:visible').first();
-        if (await rail.count()) {
-          await rail.click(); await page.waitForTimeout(800);
-          const inLens = await Foreground.seen(page);
-          broke.push(...Foreground.broken(inLens).map(b => `lens: ${b}`));
-          await rail.click().catch(() => undefined); await page.waitForTimeout(600);
-          continue;
-        }
-      }
       if (s.mode === 'talk' && Foreground.broken(s).length) {
-        console.log('TALKHTML', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('[data-act]')].filter(e => (e as HTMLElement).offsetParent !== null && !(e as HTMLElement).innerText.trim()).slice(0, 3).map(e => e.outerHTML.slice(0, 300)))));
+        console.log('TALKHTML', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('[data-act]')]
+          .filter(e => (e as HTMLElement).offsetParent !== null && !(e as HTMLElement).innerText.trim()).slice(0, 3)
+          .map(e => e.outerHTML.slice(0, 300)))));
       }
       if (s.mode === 'explore' || s.mode === 'talk') { explored++; broke.push(...Foreground.broken(s).map(b => `${s.mode}: ${b}`)); }
       // The first row, then now and then another (a talk, a notice, a way), so that more than one road is walked.

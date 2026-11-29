@@ -70,6 +70,9 @@ export class MenuPlacement {
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }); await d.settle();
     await at('scene');
+    // The surfaces a player earns (the lenses, the map, the book: OR-1245, hidden under compactification until found)
+    // taken up, so that each page of them is measured.
+    await Rail.earn(page);
     for (const part of ['talk', 'go']) {
       const mark = page.locator(`.rail-mark.opens-${part}`);
       if (!await mark.count() || !await mark.isEnabled()) { continue; }

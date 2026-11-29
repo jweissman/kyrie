@@ -34,8 +34,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         await driver.settle();
         await page.waitForTimeout(3000);
         const before = (await driver.inspect()).place?.id;
-        // The Book's Options: the game paused, its two ways the engine's.
-        await page.click('[data-action="book"]');
+        // Options at the foot of the character's page (the backstage is the character: OR-1492), the game paused, its
+        // two ways the engine's.
+        await driver.mode('c');
         await page.click('[data-action="options"]');
         await page.waitForSelector('[data-mode="options"]', { timeout: 5000 });
         expect(await page.$$eval('.options-page .rows.back [data-action]', els => els.map(e => e.textContent?.trim())))
