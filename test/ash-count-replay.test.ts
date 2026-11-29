@@ -8,7 +8,10 @@ import { Placed } from './support/placed';
 // (the coin found; the collectors met and sent off by the coin, the Ash's oath, its tally-board, the place's own way,
 // or fought; the board broken; the board triumphant), read as the player has it (the page told, every choice offered,
 // the scene's prose, what is seen, known and carried) and digested, is byte for byte the digest of the same walk on
-// main before the staging (29 November, 136599fc3). Ids are not read: the kit's are its installation's own.
+// main before the staging (29 November, 136599fc3). Ids are not read: the kit's are its installation's own. Since
+// initiative is rolled once a fight (the combat study, 29 November), the seven ways whose walk fights the collectors
+// (skerrow, the-dorothea, the-long-man, thrume, warmwall, windfall, wrongboat) roll their fights otherwise, and are
+// digested anew from that change, the staging's equivalence having been read before it.
 type Case = [adventure: string, campaign: string, module: string, coin: string, road: string, local: string,
   digest: string, acts: string[]];
 const cases: Case[] = [
@@ -21,7 +24,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    'edfdd0a7c70ea68c', [
+    '8ffb81e14a11e326', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -38,7 +41,7 @@ const cases: Case[] = [
       'Hold the sill against the deserters']],
   ['the-dorothea', 'the-dorothea', 'dorothea', 'pharos_lamp', 'road_end',
     'booked(actor) and holding(actor, dorothea_netting)',
-    '42941727fc253907', [
+    '33e516e1553c3f53', [
       'Prise out the freshly puttied pane',
       'Offer the old coin as passage through the road books',
       'Show the company’s place on the Ash board',
@@ -46,7 +49,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    '29fa626d60e3a688', [
+    'e7ccf815680f4b3b', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -54,7 +57,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    'be1884e9dd4c731b', [
+    'a6da46f2ddd506c5', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -62,7 +65,7 @@ const cases: Case[] = [
       'Carry Hesper’s hush-stone through the salt watch',
       'Break Deacon Lo’s watch at the salt road']],
   ['warmwall', 'warmwall', 'warmwall', 'cold_wheel', 'road', 'holding(actor, wm_maul)',
-    'f6cec1bd50ea1acf', [
+    'fde97ef296fa1307', [
       'Pull the old wedge from the cold wheelhouse door',
       'Offer the old bath coin as a place in the queue',
       'Show the company’s place on the Ash board',
@@ -86,7 +89,7 @@ const cases: Case[] = [
       'Use Nan’s tide-table to cross below Wyle’s board',
       'Keep Sergeant Wyle from closing the causeway']],
   ['windfall', 'windfall', 'windfall', 'sluice_house', 'road', 'holding(actor, wf_sack)',
-    '9e5c844d30abb0a3', [
+    '2fda8e729b04b742', [
       'Turn the stone beneath the sluice-house lintel',
       'Offer the blank coin as the old tide-gate toll',
       'Show the company’s place on the Ash board',
@@ -110,7 +113,7 @@ const cases: Case[] = [
       'Show Pinch’s bridge token at the bar',
       'Hold the bridge against Captain Latter']],
   ['wrongboat', 'wrongboat', 'wrongboat', 'hold', 'road', 'bessAlly(actor)',
-    'f6f3e6a38dfd7f68', [
+    '63f013d3e33f8f4a', [
       'Cut the red sailcloth from the onion sack in the Mary’s hold',
       'Offer the blank coin as the old ferrymen’s toll',
       'Show the company’s place on the Ash board',

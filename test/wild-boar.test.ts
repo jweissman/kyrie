@@ -27,6 +27,10 @@ const sheet = (k: Creature) => {
     saves: kinds.map(s => Fighting.statMod(scores[Canon.rules.saveKinds[s]!]!) + f.level
       + Effects.saveModifier(f, s)) };
 };
+// A rate read over a hundred seeded fights, not the challenge table's twelve: twelve had read a lone first-level
+// warrior's 40% against the wild boar as 17% before initiative was rolled once a fight and 58% after (the combat study,
+// 29 November); over a hundred the claims hold either side of it, the dice's spread under the margin.
+const rate = 100;
 describe('the wild boar by the SRD\'s numbers', () => {
   it('is the same boar whoever it is and at every rank: its own six scores, 25, AC 5, a gore of 1d8, +6, +3, +2', () => {
     const boars = [['a', 1], ['b', 1], ['c', 3], ['d', 6]] as const;
@@ -47,9 +51,9 @@ describe('the wild boar by the SRD\'s numbers', () => {
     }
   });
   it('is a fight a lone warrior of the first level mostly loses, and one of the second mostly wins', () => {
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 })).toBeLessThan(0.5);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 })).toBeGreaterThanOrEqual(0.5);
-    expect(BestiaryTool.won('boar', 1, { warrior: 1, foes: 1 })).toBeGreaterThanOrEqual(0.9);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 }, rate)).toBeLessThan(0.5);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, rate)).toBeGreaterThanOrEqual(0.5);
+    expect(BestiaryTool.won('boar', 1, { warrior: 1, foes: 1 }, rate)).toBeGreaterThanOrEqual(0.9);
   }, 60000);
   it('passes the census in structure and resolution; ferocity is the one special it lacks', () => {
     const row = CreatureFidelity.row('boar/wild');

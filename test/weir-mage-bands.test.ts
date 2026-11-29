@@ -17,13 +17,17 @@ import { FirstHourBands, type Banded } from '../scripts/first-hour-bands';
 const trials = 10, kills = (b: Banded) => b.fell * 10 >= b.trials * 3;
 const warned = (b: Banded) => b.meeting !== 'at once' || b.signed || b.heard;
 describe('the weir life\'s mage against every band of her first hour', () => {
-  let alone: Banded[] = [], hired: Banded[] = [];
+  let alone: Banded[] = [], hired: Banded[] = [], near: Banded[] = [];
   beforeAll(async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'elf/mage/Ilse/scholar']));
     const c = journey.session.campaign, ilse = c.readout.creatures.find(x => x.id === c.readout.partyIds[0])!;
     expect([ilse.raceId, ilse.classId, ilse.base.maxHp, !!ilse.traits?.includes('diviner')]).toEqual(['elf', 'mage', 4, true]);
     alone = FirstHourBands.bands(c, trials, { who: 'alone', towns: true });
     hired = FirstHourBands.bands(c, trials, { towns: true });
+    // How many of the undertown's she wins alone is a rate near its line, read over forty fights a band, not ten:
+    // ten had read a great centipede she beats 29 times in 40 as 7 in 10 before initiative was rolled once a fight and
+    // 8 in 10 after (the combat study, 29 November), crossing the line by the dice alone.
+    near = FirstHourBands.bands(c, 40, { who: 'alone', towns: true, reach: 61 });
   }, 600000);
 
   it('reckons the undertown, the road and the howe, alike alone and with Gesk', () => {
@@ -53,7 +57,7 @@ describe('the weir life\'s mage against every band of her first hour', () => {
   it('wins the undertown with Gesk that she loses alone, and is still beyond the howe\'s worst', () => {
     const won = (xs: Banded[]) => xs.filter(b => b.won * 10 >= b.trials * 8).length;
     const under = (xs: Banded[]) => xs.filter(b => b.minutes <= 61);
-    expect(won(under(alone))).toBeLessThanOrEqual(2);
+    expect(won(under(near))).toBeLessThanOrEqual(2);
     expect(won(under(hired))).toBeGreaterThanOrEqual(15);
     for (const n of ['Wulfric Reed-Walker', 'the king\'s sworn', 'the household of the king']) {
       expect([n, hired.find(b => b.name === n)?.said]).toEqual([n, 'deadly']);

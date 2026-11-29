@@ -44,7 +44,12 @@ describe('Calm Emotions, by the SRD\'s numbers', () => {
       // The warrior strikes the calmed foe, and the calm on it breaks.
       for (let i = 0; i < 20 && b.state.actor !== 'warrior'; i++) {
         const events = b.step(b.legalCommands().find(x => x.ability === 'wait') ?? b.chosen());
-        if (events.some(e => e.type === 'skip' && e.actor === foe)) { expect(calmed(b)).toContain(foe); }
+        // Its turn skipped while calmed: still calmed, or its three turns of calm running out as that turn ends (with
+        // initiative rolled once a fight, the last of them can fall before the warrior's turn comes round).
+        const skip = events.findIndex(e => e.type === 'skip' && e.actor === foe);
+        const ended = events.findIndex(e => (e.type === 'expire' || e.type === 'remove') && e.target === foe
+          && e.detail === 'calmed');
+        if (skip >= 0) { expect(calmed(b).includes(foe) || ended > skip).toBe(true); }
       }
       if (b.state.actor !== friend.id || !calmed(b).includes(foe)) { continue; }
       b.step({ actor: 'warrior', ability: 'melee', target: foe });

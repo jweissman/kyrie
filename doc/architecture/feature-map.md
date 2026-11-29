@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 532 pins (501 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 854 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 321 capabilities, 150 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 532 pins (501 met, 0 missing, 31 unwritten; 60 experience pins in 6 families); 853 live rows, 291 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -135,7 +135,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-1447 P2: OR-1392 asks a territorial hazard of the first level, a maintained mechanism of the second and…
   - direction OR-2335 P2: Fights end only in death or flight: surrender as an agreement and a situation transition (terms,…
   - requirement OR-343 P2: Engagements and warnings: the capability as its pins hold it (before a fight the company is told…
-- **Fights that cost** · represented · 21 met · 22 wanted · 22 defects
+- **Fights that cost** · represented · 21 met · 22 wanted · 21 defects
   - ✓ lands within the fist's 1d2 and the Strength behind it, and stuns no one by its kind
   - ○ a fight won costs something kept after it (wounds, a spell spent) and changes what follows
   - ✓ meets a fight on the golden walk, and it costs the company something past its first round
@@ -1586,7 +1586,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ## Negative space
 
-### Common blockers (13)
+### Common blockers (12)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
@@ -1614,8 +1614,6 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1720 (Dungeons and sites)
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 1 (0 P0/P1) over 1 capabilities
-  - OR-3303 (Fights that cost)
 
 ### Capabilities without a representative (171)
 

@@ -30,6 +30,14 @@ class Walk {
     walk.s = walk.r.said('look');
     return walk;
   }
+  // The wolves that hold the quarry's gallery set aside, for a case that is the she-bear's, not theirs: the wolves are
+  // the fought way's own fight (above). Since initiative is rolled once a fight (the combat study, 29 November), a
+  // lone thief or ranger meets one of them as before (a thief beats one of the kind 133 times in 200, as 129 on main;
+  // a ranger 178, as 179), and on bench-2's dice now loses.
+  wolvesGone(): void {
+    const k = this.session.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+    k.commit(k.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'region__s1_u_dogs', 'region__s1_u_gallery') }]));
+  }
   holds(name: string, ...args: string[]): boolean {
     return this.session.campaign.world.test(ModuleWriter.call(name, ...args));
   }
@@ -101,12 +109,13 @@ describe('the first town\'s frame', () => {
     expect(walk.holds('at', 'region__s1_u_pickers', 'region__s1_u_ossuary')).toBe(false);
   }, 300000);
   const quarry = ['^To the landing', '^Read the notice', '^Into the Fierce Dragon', ': the old quarry$'];
-  const down = ['old quarry pit', '^Down to the quarry adit$', 'light a (torch|candle)', 'cut gallery|old cutting',
-    '^Attack the wol', 'through'];
+  const down = ['old quarry pit', '^Down to the quarry adit$', 'light a (torch|candle)'];
   it('smokes the she-bear out with oil, a thief warned that she is beyond them', async () => {
     const walk = await Walk.begun('bench-2', 'human/thief/Ned');
     await walk.play([...quarry, '^(To the landing|Out to the landing)', "To Mildred's chandlery", 'Mildred', 'Buy a flask of lamp oil', 'leave',
-      '^To the landing|Out to the landing', ...down, '^To the den']);
+      '^To the landing|Out to the landing', ...down]);
+    walk.wolvesGone();
+    await walk.play(['cut gallery|old cutting', '^To the den']);
     expect(rows(walk.s).find(x => /^Attack the she-bear/.test(x.label))?.aside).toMatch(/^Beyond you/);
     await walk.play(['^To the cut gallery', 'Pour lamp oil on wet bracken']);
     expect(walk.holds('region__s1_u_bear_gone')).toBe(true);
@@ -118,6 +127,8 @@ describe('the first town\'s frame', () => {
   it('lets the she-bear by, her cub read by a ranger at the den\'s mouth', async () => {
     const walk = await Walk.begun('bench-2', 'elf/ranger/Aud');
     await walk.play([...quarry, '^(To the landing|Out to the landing)', ...down]);
+    walk.wolvesGone();
+    await walk.play(['cut gallery|old cutting']);
     expect(walk.holds('knows', 'party', 'region__s1_u_bear_cub')).toBe(true);
     await walk.play(['^To the den', 'Stand aside from the crack']);
     expect(walk.holds('region__s1_u_bear_gone')).toBe(true);

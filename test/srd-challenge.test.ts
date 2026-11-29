@@ -14,6 +14,10 @@ import { Challenge } from '../src/world/challenge';
 // Measured for the fell owlbear by the SRD's numbers (20 November, case 62): 8, the SRD's challenge 4 for a company of
 // four met by one warrior alone. The long centipede (21 November, case 63): a third, as the SRD's challenge 1/2; the
 // midden rat (case 64): a third, as the SRD's 1/3; the wild boar (case 65): 2, the SRD's 2.
+// A rate read over a hundred seeded fights, not the challenge table's twelve: twelve had read a lone first-level
+// warrior's 40% against the wild boar as 17% before initiative was rolled once a fight and 58% after (the combat study,
+// 29 November); over a hundred the claims hold either side of it, the dice's spread under the margin.
+const rate = 100;
 describe('the challenge of the SRD kinds', () => {
   it('measures each of them, and none by its base', () => {
     for (const kind of ['unicorn', 'ghoul/barrow', 'golem/flesh', 'owlbear/fell',
@@ -25,19 +29,19 @@ describe('the challenge of the SRD kinds', () => {
     expect(Challenge.of('ghoul/barrow', 5)).toBe(1);
   }, 60000);
   it('measures the ghoul as a first-level match, but not a pair as one', () => {
-    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 1 })).toBeGreaterThanOrEqual(0.5);
-    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 2 })).toBeLessThan(0.5);
+    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 1 }, rate)).toBeGreaterThanOrEqual(0.5);
+    expect(BestiaryTool.won('ghoul/barrow', 1, { warrior: 1, foes: 2 }, rate)).toBeLessThan(0.5);
   }, 60000);
   it('feels a level apart: the wild boar beats a first-level warrior, not a second-level one', () => {
     expect(Challenge.of('boar/wild')).toBe(2);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 })).toBeLessThan(0.5);
-    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 })).toBeGreaterThanOrEqual(0.5);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 }, rate)).toBeLessThan(0.5);
+    expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, rate)).toBeGreaterThanOrEqual(0.5);
   }, 60000);
   // Their 10/magic and 5/adamantine: no blade of the catalog's passes either. A warrior of the twentieth level gets
   // enough past ten to beat the unicorn; the flesh golem no one beats.
   it('finds only a twentieth-level warrior who beats the unicorn, and none who beats the flesh golem', () => {
     expect([Challenge.of('unicorn'), Challenge.of('golem/flesh')]).toEqual([20, 24]);
-    expect(BestiaryTool.won('unicorn', 1, { warrior: 20, foes: 1 })).toBeGreaterThanOrEqual(0.5);
-    expect(BestiaryTool.won('unicorn', 1, { warrior: 18, foes: 1 })).toBeLessThan(0.5);
+    expect(BestiaryTool.won('unicorn', 1, { warrior: 20, foes: 1 }, rate)).toBeGreaterThanOrEqual(0.5);
+    expect(BestiaryTool.won('unicorn', 1, { warrior: 18, foes: 1 }, rate)).toBeLessThan(0.5);
   }, 60000);
 });

@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Undertakings } from '../src/presentation/undertakings';
+import { DangerSense } from '../src/presentation/danger-sense';
 import type { PlaySession } from '../src/session/play-session';
 
 // The aim's gold where the aim is (round 7, both players): in the rats' nest, with the nest's aim followed and the
@@ -42,7 +43,13 @@ describe('the rats\' nest', () => {
     await choose(s, /nest_way/);
     await choose(s, /^light_item\(/);
     const before = glance(s), gold = before.acts.find(a => a.continues);
-    expect(gold?.command).toBe('attack(region__s1_u_buck)');
+    // At the buck when it is a fight the page leads to: since initiative is rolled once a fight (the combat study, 29
+    // November) the rats' fight leaves Ralf as it did not, and the buck fells him in 8 of the reckoning's 36 trials
+    // (none of 12 before; a lone warrior whole against one of its kind wins 293 of 300 on main and after), and a fight
+    // that could end a lone life is never led to (OR-322). Either way nothing leads past it toward the drain, the
+    // round-7 defect.
+    const mortal = !!DangerSense.reckon(s.campaign, 'region__s1_u_buck')?.mortal;
+    expect(gold?.command).toBe(mortal ? undefined : 'attack(region__s1_u_buck)');
     expect(before.acts.filter(a => a.why === 'toward')).toEqual([]);
     await s.perform('attack(region__s1_u_buck)');
     expect(glance(s).acts.find(a => a.continues)?.exit).toBe('exit:region__s1_u_warren');

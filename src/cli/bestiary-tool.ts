@@ -60,9 +60,12 @@ export class BestiaryTool {
     return this.levels.find(l => this.won(kind, level, { warrior: l, foes: 1 }) >= 0.5) ?? 24;
   }
   // How often a warrior of a level beats so many of the kind.
-  static won(kind: string, level: number, at: { warrior: number; foes: number }): number {
+  // trials: how many fights the share is read over (twelve for the challenge table; a claim about a rate reads more,
+  // since twelve read a lone warrior's 40% against the wild boar as 17% one day and 58% the next: the combat study,
+  // 29 November).
+  static won(kind: string, level: number, at: { warrior: number; foes: number }, trials = this.trials): number {
     let wins = 0;
-    for (let t = 0; t < this.trials; t++) {
+    for (let t = 0; t < trials; t++) {
       const seed = `${kind}:${level}:${at.warrior}:${at.foes}:${t}`;
       const hero = this.made('hero', { classId: 'warrior', raceId: 'human', level: at.warrior }, 'fighters', seed);
       const foes = Array.from({ length: at.foes }, (_, i) => this.made(`foe${i}`, { raceId: kind, level }, 'goblins', seed));
@@ -73,7 +76,7 @@ export class BestiaryTool {
       const fled = battle.events.findLast(e => e.type === 'end');
       if (battle.state.outcome === 'fighters' || (fled?.type === 'end' && fled.fled?.team === 'goblins')) { wins++; }
     }
-    return wins / this.trials;
+    return wins / trials;
   }
   private static made(id: string, context: Record<string, unknown>, team: Fighter['team'], seed: string): Fighter {
     return CombatProjection.fighter(ItemCatalog.canon,

@@ -1,3 +1,4 @@
+import { DangerSense } from '../../../src/presentation/danger-sense';
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { Grounds } from '../../../src/presentation/grounds';
@@ -65,7 +66,11 @@ ${given}  }
     expect(t.gold.length).toBe(1);
     expect(['talk_to(t__mab)', 'search(t__floor)']).toContain(t.gold[0]!.command!);
     await t.play('Ask Mab to join');
-    expect(t.gold.length).toBe(1);
+    // The way out gold, while nothing in the cut could end the one who plays: since initiative is rolled once a fight
+    // (the combat study, 29 November), the spider fells Ama in 3 of the reckoning's 24 trials with Mab beside her (none
+    // of 15 before), and the page leads past nothing that could end a life (OR-322).
+    const mortal = !!DangerSense.reckon(t.campaign, id('spider'))?.mortal;
+    expect(t.gold.length).toBe(mortal ? 0 : 1);
   }, 10000);
 
   it('climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count', async () => {

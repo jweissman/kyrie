@@ -8,14 +8,16 @@ import { FirstHourBands, type Banded } from '../../../scripts/first-hour-bands';
 // band in it fought by a first-level company alone, a warrior, a mage and a thief (the fragile), ten seeded trials a
 // band. What the company's reckoning said before it began is never kinder than the fight: one it loses seven times in
 // ten or more is said grave or deadly, and asks before it is joined; one said fair or slight is lost at most once in
-// ten. Measured 27 November: of 42 bands, every one held.
+// ten. Measured 27 November: of 42 bands, every one held. Read over forty seeded trials a band, not ten (the combat
+// study, 29 November): ten had read the phylactery under the narrows, reckoned fair for a lone thief once initiative
+// was rolled once a fight, as felling her twice in ten, where over forty it fells her four times (OR-4290).
 const callings = ['human/warrior/Wenna', 'elf/mage/Ilse', 'human/thief/Tam'];
 describe('Conflict › Fights foretold', () => {
   const fought = new Map<string, Banded[]>();
   beforeAll(async () => {
     for (const as of callings) {
       const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 's0', '--as', as, '--opening', 'none']));
-      fought.set(as, FirstHourBands.within(journey.session.campaign, 'region__s1_ud_', 10));
+      fought.set(as, FirstHourBands.within(journey.session.campaign, 'region__s1_ud_', 40));
     }
   }, 600000);
   for (const as of callings) {

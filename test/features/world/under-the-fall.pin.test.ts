@@ -70,7 +70,11 @@ describe('a new life begun under the fall in the old adit', () => {
     acts++;
     s = await fight(r, s);
     expect(holds('yielded', 'adit__badger', 'party')).toBe(true);
-    expect(s.scene.lines.join(' ')).toMatch(/Dai Probert/);
+    // Dai fights beside Wenna and comes through it with her (with initiative rolled once a fight, the combat study of
+    // 29 November, Wenna's first blow beats the badger before his turn comes on this seed, so the fight's telling no
+    // longer names him: that he was in it, and is still with the company, is the world's).
+    expect(holds('travelsWith', 'adit__dai', 'party')).toBe(true);
+    expect(s.scene.lines.join(' ')).toMatch(/The fight is won/);
     // What lasts: the old bar its scrapings turned up, led with among the four (OR-461), and kept.
     expect(holds('knows', 'party', 'adit__sett_bared')).toBe(true);
     expect(s.offer!.primary.some(x => /^Collect an old miner's pinch-bar/.test(x.label))).toBe(true);
