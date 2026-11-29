@@ -30,15 +30,16 @@ export class ZxConsole {
     return s.frame.screen.dark || place.underground || place.depth ? 'black' : place.indoors ? 'blue' : 'green';
   }
   // The status line's words: the page, and the hour where play has one (the machine's name was dropped for the room:
-  // the owner, 29 November), and the weather and the light as the engine says them (Frame.atmosphere's words: RAIN,
-  // NIGHT), so that the air is said as well as drawn (and said alone where it is still, under reduced motion).
+  // the owner, 29 November), and the air's first word as the engine says it (Frame.atmosphere's words: the weather,
+  // else the light: RAIN, NIGHT), so that what moves is said as well as drawn (and said alone where it is still, under
+  // reduced motion); one word, so that the line keeps to a phone's width (STORM NIGHT had run past it at 390).
   static status(app: ReaderApp, template: string): string {
     const s = app.state;
     const clock = s.phase === 'play' ? s.frame?.screen.clock : undefined;
     const page = s.phase === 'play' ? s.frame && Stage.prologue(app) ? 'OPENING' : template.toUpperCase()
       : ZxConsole.pages[s.phase] ?? s.phase.toUpperCase();
-    const air = ZxSky.of(app)?.words ?? [];
-    return [page, ...clock ? [clock.toUpperCase()] : [], ...air.length ? [air.join(' ').toUpperCase()] : []].join('  ');
+    const air = ZxSky.of(app)?.words[0];
+    return [page, ...clock ? [clock.toUpperCase()] : [], ...air ? [air.toUpperCase()] : []].join('  ');
   }
   static readonly pages: Record<string, string> = { title: 'READY', begin: 'NEW GAME', options: 'OPTIONS',
     company: 'A NEW LIFE', loading: 'LOADING', closed: 'STOPPED' };
