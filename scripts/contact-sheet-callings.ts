@@ -33,7 +33,7 @@ export class SheetCallings {
       seen.add(where);
       if (presses > 0) { await cam.shot(where, `Creation: ${where}`); }
       if (where === 'calling') { await SheetCallings.read(cam, page); }
-      const pick = where === 'calling' ? '[data-option="ranger"]'
+      const pick = where === 'calling' ? '[data-option="ranger"]' : where === 'standing' ? '[data-option="hero"]'
         : '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
       await MonoDriver.enter(page, pick);
       await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, where,
