@@ -79,7 +79,7 @@
 .field-tools button:is(:hover, :focus-visible) { background: rgba(236, 230, 217, .12); color: var(--ivory); }
 .field-shut:hover, .field-shut:focus-visible, .field-tools button:hover, .field-tools button:focus-visible {
   color: var(--accent); border-color: var(--accent-line); outline: none; }
-.field-map .plan { position: absolute; left: 20px; bottom: 20px; z-index: 3; width: min(340px, calc(100vw - 40px));
+.field-map .plan { position: absolute; left: 20px; bottom: 20px; z-index: 3; width: min(340px, calc(var(--vw) - 40px));
   padding: 14px 16px 16px; background: rgba(12, 13, 16, .88); border: 1px solid var(--edge-strong); backdrop-filter: blur(8px); }
 .field-map .plan .label { color: var(--accent); }
 /* What the pointer is over, told as a place chosen is, a little quieter, with that a touch sets out for it. */
@@ -156,7 +156,7 @@
   fill: rgba(236, 230, 217, .45); }
 /* What is said over the map (something gone wrong, the keys) is said at its top, under where you are, clear of the
    Plan at its foot and of Go. */
-.field-map .toast { top: 96px; bottom: auto; max-width: calc(100vw - 160px); }
+.field-map .toast { top: 96px; bottom: auto; max-width: calc(var(--vw) - 160px); }
 .field-map .help { top: 96px; right: 68px; bottom: auto; max-height: calc(100% - 300px); overflow: auto; }
 @media (max-width: 699px) {
   .field-head { left: 14px; right: 64px; }

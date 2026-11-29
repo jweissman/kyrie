@@ -3,9 +3,9 @@
    tablet, none on a phone, where the stage is the screen inside its safe areas. The page itself never scrolls; what is long scrolls inside its own region. ---- */
 html, body { overflow: hidden; }
 .shell { --gx: clamp(16px, 5vw, 140px); --gy: clamp(12px, 3.5vh, 48px);
-  --frame-w: min(calc(100vw - 2 * var(--gx)), 1320px); --frame-h: min(calc(100dvh - 2 * var(--gy)), 940px);
+  --frame-w: min(calc(var(--vw) - 2 * var(--gx)), 1320px); --frame-h: min(calc(var(--vh) - 2 * var(--gy)), 940px);
   position: fixed; inset: 0; display: grid; place-items: center; background: var(--ground); overflow: clip; }
-@media (orientation: portrait) { .shell { --frame-h: min(calc(100dvh - 2 * var(--gy)), 1240px); } }
+@media (orientation: portrait) { .shell { --frame-h: min(calc(var(--vh) - 2 * var(--gy)), 1240px); } }
 .shell.hour-morning { --hour: rgba(246, 205, 140, .12); }
 .shell.hour-afternoon { --hour: rgba(242, 189, 76, .10); }
 .shell.hour-evening { --hour: rgba(233, 120, 74, .16); }
@@ -36,7 +36,7 @@ html, body { overflow: hidden; }
     var(--g) 100% 100% / var(--c) var(--w) no-repeat, var(--g) 100% 100% / var(--w) var(--c) no-repeat; }
 /* The title is the one page that is the whole screen, and the drawing of a country after it, under its sky. */
 /* New Game and Quit's page are the title's, asked where its rows stood (BeginMenu), over the same whole screen. */
-:is(.shell.phase-title, .shell.phase-begin, .shell.phase-closed), .shell.phase-loading:has(.sky-page) { --frame-w: 100vw; --frame-h: 100dvh; }
+:is(.shell.phase-title, .shell.phase-begin, .shell.phase-closed), .shell.phase-loading:has(.sky-page) { --frame-w: var(--vw); --frame-h: var(--vh); }
 :is(.shell.phase-title, .shell.phase-begin, .shell.phase-closed, .shell.phase-loading:has(.sky-page)) .frame { background: transparent; border: 0; box-shadow: none; }
 :is(.shell.phase-title, .shell.phase-begin, .shell.phase-closed, .shell.phase-loading:has(.sky-page)) .frame::after { display: none; }
 :is(.shell.phase-title, .shell.phase-begin, .shell.phase-closed) .ambient { display: none; }
@@ -50,12 +50,12 @@ html, body { overflow: hidden; }
 /* What a page inside the stage places its rows by (OR-380): how far in from the stage's right edge the rows end
    (--menu-edge: the column's place on the screen less the stage's margin, which the title's whole-screen stage has none
    of), and how wide they are (--menu-rows). On a narrow or upright screen, the safe zone's width. */
-.shell { --menu-edge: calc(var(--menu-r) + var(--menu-inset) - (100vw - var(--frame-w)) / 2);
+.shell { --menu-edge: calc(var(--menu-r) + var(--menu-inset) - (var(--vw) - var(--frame-w)) / 2);
   --menu-rows: calc(var(--menu-w) - 2 * var(--menu-inset));
-  --menu-x: calc(100vw - var(--menu-r) - var(--menu-inset) - var(--menu-rows)); }
+  --menu-x: calc(var(--vw) - var(--menu-r) - var(--menu-inset) - var(--menu-rows)); }
 @media (max-width: 899px), (orientation: portrait) {
-  .shell { --menu-edge: calc(var(--safe-r) - (100vw - var(--frame-w)) / 2);
-    --menu-rows: calc(100vw - var(--safe-l) - var(--safe-r)); --menu-x: var(--safe-l); }
+  .shell { --menu-edge: calc(var(--safe-r) - (var(--vw) - var(--frame-w)) / 2);
+    --menu-rows: calc(var(--vw) - var(--safe-l) - var(--safe-r)); --menu-x: var(--safe-l); }
 }
 /* And a page centred on the screen (the Book's) puts its rows there by --menu-x, where they begin on the screen:
    margin-left: calc(50% - 50vw + var(--menu-x)). */
@@ -76,7 +76,7 @@ html, body { overflow: hidden; }
 .frame > .creation.composed { animation: none; }
 
 /* ---- The title: the whole screen, dark; the painting comes up behind the name; the ways in, centred. ---- */
-.title-page { position: relative; height: 100dvh; display: grid; place-items: center; padding: 0 20px; max-width: none;
+.title-page { position: relative; height: var(--vh); display: grid; place-items: center; padding: 0 20px; max-width: none;
   min-height: 0; }
 .title-main { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
   width: min(980px, 100%); }
@@ -228,7 +228,7 @@ html, body { overflow: hidden; }
    it; its cards centred beneath, all of one proportion; the chosen card's sentence, Details and Continue; Back and Set
    out now quiet words in the corners. What is longer than the screen scrolls, downward, with Continue kept in sight
    at the foot. ---- */
-.shell.creating { --frame-w: 100vw; --frame-h: 100dvh; }
+.shell.creating { --frame-w: var(--vw); --frame-h: var(--vh); }
 .shell.creating .frame { background: transparent; border: 0; box-shadow: none; }
 .shell.creating .frame::after { display: none; }
 .creation { position: relative; height: var(--frame-h); }
@@ -408,7 +408,7 @@ html, body { overflow: hidden; }
 .oracle-mark { display: block; width: 14px; height: 14px; padding: 0; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--edge-strong); background: radial-gradient(circle at 35% 35%, var(--lift), var(--deep)); }
 .oracle-mark:hover, .oracle-mark:focus-visible, .oracle-mark[aria-expanded="true"] { border-color: var(--dim); outline: none; }
-.oracle-panel { position: absolute; left: 0; bottom: 22px; width: min(30rem, calc(100vw - 16px)); max-height: 70dvh;
+.oracle-panel { position: absolute; left: 0; bottom: 22px; width: min(30rem, calc(var(--vw) - 16px)); max-height: 70dvh;
   overflow: auto; padding: 12px 14px; background: var(--raised); border: 1px solid var(--edge-strong);
   box-shadow: var(--shadow-lift); }
 .oracle-panel pre { margin: 0 0 10px; white-space: pre-wrap; word-break: break-word; color: var(--ivory);

@@ -33,7 +33,7 @@
   /* With who is here shown under the heading, the panel stands under them (two rows of a crowd at most, about 76 px
      from under the heading's foot), never over them: what it tells had run under a crowd of sixteen. */
   .shell.scene-full .world-page.scale-scene.talking .world-body > .focus {
-    max-height: calc(100dvh - var(--bar-h, 200px) - 48px); }
+    max-height: calc(var(--vh) - var(--bar-h, 200px) - 48px); }
 }
 
 /* Narration a size larger wherever it is read (the third review: 10 to 15%). */

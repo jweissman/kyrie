@@ -6,7 +6,7 @@
 /* The reference's entry for the option considered, in the room beside the question (PA-05): its words, a few facts, its
    rules, quiet under the question; on an upright screen, none (the question and the four have the room). */
 .composed .creation-entry { position: absolute; left: 10%; top: calc(max(72px, 9vh) + 84px); width: 34%; max-width: 480px;
-  max-height: calc(100dvh - max(72px, 9vh) - 84px - var(--safe-b)); overflow: hidden; z-index: 1; color: var(--ivory); }
+  max-height: calc(var(--vh) - max(72px, 9vh) - 84px - var(--safe-b)); overflow: hidden; z-index: 1; color: var(--ivory); }
 .composed .creation-entry h2 { margin: 0 0 8px; font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase;
   color: var(--accent); }
 .composed .creation-entry dl { margin: 0 0 12px; display: grid; gap: 6px; }
@@ -324,7 +324,7 @@
 }
 @media (max-width: 760px) {
   .composed .creation-cards { position: relative; inset: auto; width: auto; margin: 0 var(--safe-r) 16px var(--safe-l); }
-  .composed .creation-book { position: relative; inset: auto; width: auto; height: max(320px, calc(100dvh - 380px));
+  .composed .creation-book { position: relative; inset: auto; width: auto; height: max(320px, calc(var(--vh) - 380px));
     margin: 0 var(--safe-r) 14px var(--safe-l); }
   .creation-book .book-running { font-size: 9.5px; letter-spacing: .14em; }
   .creation-book .book-running > span { white-space: nowrap; }

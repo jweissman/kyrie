@@ -16,7 +16,7 @@ html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 :is(input, textarea, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 body { background: var(--ground); color: var(--ivory); font: 19px/1.6 var(--told); font-kerning: normal;
   text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
-#mono { min-height: 100dvh; }
+#mono { min-height: var(--vh); }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
@@ -135,12 +135,18 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .loading h1 { font: 400 clamp(36px, 4.6vw, 56px)/1.05 var(--told); margin: 0 0 22px; }
 /* Options and the encyclopedia's own pages: the whole screen, as the title is, for the backstage's folio to lie on
    (folio.css, OR-1073; BookPage, OR-2514). */
-:is(.shell.phase-options, .shell.phase-book) { --frame-w: 100vw; --frame-h: 100dvh; }
+:is(.shell.phase-options, .shell.phase-book) { --frame-w: var(--vw); --frame-h: var(--vh); }
 :is(.shell.phase-options, .shell.phase-book) .frame { background: transparent; border: 0; box-shadow: none; }
 :is(.shell.phase-options, .shell.phase-book) .frame::after, :is(.shell.phase-options, .shell.phase-book) .ambient {
   display: none; }
-:root[data-size="smaller"] #mono { zoom: .9; }
-:root[data-size="larger"] #mono { zoom: 1.15; }
+/* The page's size (Options): a zoom of the whole page, its window units divided by it, so that what is sized to the
+   window is the window once zoomed (the owner, 29 November: at "Larger" the frame had stood 15% past the window on
+   every page, the fight's company and rows, the title's and the Spectrum's alike, cut off at its right and foot;
+   zoom scales 100vw with everything else). */
+:root { --z: 1; --vw: calc(100vw / var(--z)); --vh: calc(100dvh / var(--z)); }
+:root[data-size="smaller"] { --z: .9; }
+:root[data-size="larger"] { --z: 1.15; }
+:root[data-size] #mono { zoom: var(--z); }
 .roll, .line.roll { color: var(--grey); font: 400 14.5px/1.45 var(--do); }
 :root[data-rolls="hidden"] .roll { display: none; }
 .dev { margin-top: 28px; font: 400 14px var(--do); }
@@ -158,7 +164,7 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .set-out { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; }
 .loading .stage { font: 400 20px var(--do); color: var(--grey); }
 .toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
-  font: 450 15px var(--do); padding: 10px 16px; max-width: calc(100vw - 32px); z-index: 10; }
+  font: 450 15px var(--do); padding: 10px 16px; max-width: calc(var(--vw) - 32px); z-index: 10; }
 .toast button { all: unset; cursor: pointer; margin-left: 12px; text-decoration: underline; }
 .help { position: absolute; right: 20px; bottom: 20px; background: var(--paper); border: 1px solid var(--ink); padding: 16px 20px;
   font: 400 14px var(--do); z-index: 9; }

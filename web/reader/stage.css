@@ -104,7 +104,7 @@
 /* ---- A new game's opening (OWN-17): the way in painted over the whole screen, out of the stage, and on it only the
    chapter, small and gold, and one paragraph at a time, centred low in the light; a touch goes on, and under the last,
    Go on. No book in the corner and nothing of yourself. ---- */
-.shell.prologue { --frame-w: 100vw; --frame-h: 100dvh; }
+.shell.prologue { --frame-w: var(--vw); --frame-h: var(--vh); }
 .shell.prologue .frame { background: transparent; border: 0; box-shadow: none; }
 .shell.prologue .frame::after { display: none; }
 /* The words in the middle of the picture, a little above it, not at its foot (the owner's play of 10 November). */

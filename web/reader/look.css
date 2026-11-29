@@ -39,7 +39,7 @@
   background: radial-gradient(ellipse 60% 70% at 18% 82%, rgba(8, 9, 12, .55), transparent 70%); }
 :root[data-look="veil"] .shell.scene-full .world-page.scale-scene .world-body > .focus.scene-panel {
   top: auto; right: auto; left: var(--safe-l); bottom: var(--safe-b); width: min(30rem, 40vw);
-  max-height: calc(100dvh - var(--safe-t) - var(--safe-b)); display: flex; flex-direction: column;
+  max-height: calc(var(--vh) - var(--safe-t) - var(--safe-b)); display: flex; flex-direction: column;
   padding: var(--s5) var(--s5) var(--s2); background: var(--panel-ground); backdrop-filter: var(--panel-blur);
   border: 1px solid var(--panel-edge); border-radius: var(--panel-radius); box-shadow: var(--panel-shadow); }
 :root[data-look="veil"] .scene-panel > .panel-head { flex: none; padding: 0 0 var(--s3); }
@@ -57,7 +57,7 @@
 /* Who is here, and a lens's tiles: on the picture, at the card's other side, along the foot of the zone. */
 :root[data-look="veil"] .shell.scene-full .world-page.scale-scene .surface :is(.portraits, .lens-strip) {
   left: auto; top: auto; right: var(--safe-r); bottom: var(--safe-b); justify-content: flex-end;
-  max-width: calc(100vw - var(--safe-l) - var(--safe-r) - min(30rem, 40vw) - var(--s5)); }
+  max-width: calc(var(--vw) - var(--safe-l) - var(--safe-r) - min(30rem, 40vw) - var(--s5)); }
 /* A likeness drawn for someone the company can turn to, or whose face is known: an emblem with nothing to open is
    told in the place's life, not drawn as a disc (a departure from 7 November's "everyone on the picture": see the
    proposal; the People lens and Look still name them). */
@@ -65,7 +65,7 @@
 @media (max-width: 899px), (orientation: portrait) {
   :root[data-look="veil"] .shell.scene-full .world-page.scale-scene .world-body > .focus.scene-panel {
     left: var(--safe-l); right: var(--safe-r); width: auto; border-radius: var(--panel-radius);
-    max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 124px); padding: var(--s4) var(--s4) var(--s1); }
+    max-height: calc(var(--vh) - var(--safe-t) - var(--safe-b) - 124px); padding: var(--s4) var(--s4) var(--s1); }
   :root[data-look="veil"] .shell.scene-full .world-page.scale-scene .surface :is(.portraits, .lens-strip) {
     top: var(--safe-t); bottom: auto; left: var(--safe-l); right: var(--safe-r); max-width: none; justify-content: flex-start; }
   :root[data-look="veil"] .shell.scene-full .world-page.scale-scene.talking .focus .told-col :is(.setting, .life, .changed, .first-goal, .sight) {
@@ -152,7 +152,7 @@
   :root[data-look="attend"] .shell.scene-full .world-page.scale-scene.talking .focus .told-col :is(.setting, .life, .changed, .first-goal, .sight) {
     display: revert; }
   :root[data-look="attend"] .shell.scene-full .world-page.scale-scene.talking .world-body > .focus {
-    max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 64px - 150px); }
+    max-height: calc(var(--vh) - var(--safe-t) - var(--safe-b) - 64px - 150px); }
   :root[data-look="attend"] .shell.scene-full .world-page.scale-scene .world-body > .focus > .glance { display: flex;
     flex-direction: column; min-height: 0; max-height: inherit; }
   :root[data-look="attend"] .shell.scene-full .world-page.scale-scene .world-body > .focus > .glance > .told-col {

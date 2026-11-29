@@ -12,7 +12,7 @@
 .shell:has([data-theme="folio"]) .ambient { display: none; }
 .shell:has([data-theme="folio"]) { background: #0A0B0E; }
 :root .shell .frame > [data-theme="folio"], :root .shell.scene-full .book-frame[data-theme="folio"] {
-  box-sizing: border-box; width: 100vw; max-width: none; height: 100dvh; margin: 0; padding: 0;
+  box-sizing: border-box; width: var(--vw); max-width: none; height: var(--vh); margin: 0; padding: 0;
   display: grid; grid-template-rows: auto minmax(0, 1fr); place-items: stretch; overflow: hidden;
   background: #0A0B0E; backdrop-filter: none; border: 0; box-shadow: none; --book-in: 0px; }
 /* The leaf ends at the safe zone's foot, the table under it as above it, so that nothing that can be touched is drawn

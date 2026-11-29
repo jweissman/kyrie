@@ -133,7 +133,7 @@
 /* The world map: the whole screen, edge to edge, with no frame about it (the owner, 5 November); where and when, the
    books, the board's own keys and what is chosen on it all float over it. A town chosen is travelled to from its
    card, and entered from it once the company is there. */
-.shell.overworld { --gx: 0px; --gy: 0px; --frame-w: 100vw; --frame-h: 100dvh; }
+.shell.overworld { --gx: 0px; --gy: 0px; --frame-w: var(--vw); --frame-h: var(--vh); }
 .shell.overworld .frame { border: 0; box-shadow: none; background: var(--ground); }
 .shell.overworld .frame::after { display: none; }
 .world-page.scale-board { grid-template-rows: minmax(0, 1fr); }
