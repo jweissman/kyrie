@@ -158,12 +158,42 @@ the base's.
    - **What is left:** wiring Emphasis to read the file is a later change, gated on the page's specs. The prototype
      writes instances in Mercy beside their forms. The design above has them in World's generic production, which
      comes with the first form a module writes.
-2. **A macro that removes a repeated shape.** The scene that passes, or costs the evening chaos when it is let run
-   (act five of Gosse's company, five rules of one shape after OR-1842), written as one macro and five uses. Proved when
-   the expanded module is the same as the authored one (the corpus digest's comparison, as OR-1842's proof did), and the
-   expanded rules' ids and spans name their uses.
+2. **A macro that removes a repeated shape: the calling voices (built, OR-2600).** The corpus was counted first, for
+   the shapes the 41 adventures write again. The scene ladder of Gosse's act five is five rules in one file, and the
+   Weather Drove's Chorus is one act. The calling voice is 155 rules in 23 adventures and two situations: a member of a
+   calling, awake, where the company stands, says what the calling sees there, once, or latched by what it asserts.
+   data/rules/voices.mercy writes it once as two macros, voice and voice_kept, and 134 of the 155 are now uses:
 
-The first is built behind a spec and wired into nothing; the second is its next slice.
+   ```kyr
+   Use voice_kept(candlewick, calling_ranger, qv_hCourt,
+     "{?m} goes along the foot of the houses on one knee…") as qv_voice_court.
+   Use voice(cinder_ward, calling_ranger, also: day(clock) >= 7,
+     "{?m} licks a finger and holds it up…") as qv_voice_ward.
+   ```
+
+   - **World's side.** One declaration, `Use <macro>(<arguments>) as <id>.`, which names no macro. Each argument is
+     read as words, a condition, or a name or figure. The setting's library says which macro it is and checks each
+     argument against its hole. The vocabulary context gives the library, as it gives the setting's verbs.
+   - **Mercy's side.** MercyMacros reads a macro's name, its typed holes and its body. A hole marked `?` is optional
+     and is given by name at the use; a bracketed part of the body that names it is written only where it is given.
+     The body is World's: once filled, World reads it as any declaration. It is checked where it is defined, filled
+     with a value of each hole's type, its optional parts both written and left out.
+   - **Hygiene and the trace.** `$` is the use's id, and `$x` is a name made from it (`<id>_x`). A condition is filled
+     in parentheses, so it binds as it was written. What a use makes is declared at the use: its names are lowered from
+     it, and a complaint is said at its line. A semantic record (kind `expansion`) keeps the macro, its definition's
+     line and the names that filled it.
+   - **The proof.** Every changed file's module, read in its folder among the canon's kinds, is the same as before,
+     apart from where its names were written and the new expansion records (23 files). `bin/kyrie lint` says the same
+     as before. test/small/mercy-macros holds the fragment, the refusals at the use's line and the definition's, and
+     the corpus: 134 uses, and no voice of their shape written out again.
+   - **The cost.** The page's engine now carries Mercy's recipe (about 140 KB of its 20 MB), which is made at the
+     first use a module makes.
+   - **What is left.** 21 voices of other shapes (OR-2602). The largest repeated shape in the corpus is an act's
+     preamble (`Requires able(actor) and company(actor) and at(actor, site) and at(actor, <place>)`, written 1,275
+     times). It is a question for the Action form, not a macro (OR-2601).
+
+The first case is built behind a spec and wired into nothing. The second is wired into play: the voices are read
+through it.
 
 ## Rows
 

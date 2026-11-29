@@ -3979,6 +3979,24 @@
    "pri": "P2",
    "why": "the owner's direction of 29 November: Mercy as an ontology and macro language, no contract broken"
   },
+  "OR-2600": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "an authoring maturity wanted (a repeated shape written once), no contract broken"
+  },
+  "OR-2601": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "an authoring maturity wanted (an act's place said as where it is), no contract broken"
+  },
+  "OR-2602": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2600's remainder: the voices of other shapes, no contract broken"
+  },
   "OR-2220": {
    "kind": "direction",
    "was": "defect",
