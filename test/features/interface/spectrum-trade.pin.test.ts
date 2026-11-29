@@ -41,7 +41,7 @@ class Store {
   static app(): ReaderApp {
     const { rows, wares } = Store.rows();
     const talk = { talk: { subject: { id: 'levan', name: 'Levan', portrait: { large: 'paintings/large/levan.webp', focus: 30 } } },
-      trading: true, rows, marks: {}, lines: [{ kind: 'you', text: 'Buy a lantern' }, { kind: 'telling', text: 'Levan is paid.' }],
+      trading: true, rows, sales: rows.slice(0, 2), marks: {}, lines: [{ kind: 'you', text: 'Buy a lantern' }, { kind: 'telling', text: 'Levan is paid.' }],
       wares, buys: [{ name: 'Chapel plate', price: 12 }, { name: 'Grave rings', price: 8 }],
       short: [{ name: 'A string of rings', pays: 30 }] };
     return { state: { frame: { screen: { purse: { coin: 12, rations: 2, other: [] }, place: { id: 'store', name: 'Levan\'s store' },

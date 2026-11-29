@@ -37,8 +37,8 @@ export class AyTracker {
     horn5: { levels: [15, 14, 13, 12, 12, 11], release: 3, transpose: 7 },
   };
   // A note's MIDI number from its name: A4 is 69.
-  static midi(name: string): number | undefined {
-    const m = /^([A-G])(#?)(-?\d)$/.exec(name);
+  static midi(token: string): number | undefined {
+    const m = /^([A-G])(#?)(-?\d)$/.exec(token);
     if (!m) { return undefined; }
     return ({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]!]! + (m[2] ? 1 : 0)) + (Number(m[3]) + 1) * 12;
   }
