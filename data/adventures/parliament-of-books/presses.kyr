@@ -108,7 +108,9 @@ Module calamy "A Parliament of Books" {
   Rule awls_break when at(awls, press_yard) and not pressGuarded(doble) and not at(party, press_yard) and watch(clock) >= awlsAt(awls) + 3 and not awlsStopped(saul)
     says "In the small hours there is a noise from Newmarket like a ship breaking up on rocks. By morning everyone in the city knows: the Awls broke Doble's press." {
     Assert pressBroken(doble). Assert at(awls, hall_floor). Assert peaceable(awls). Assert awlsStopped(saul). }
-  Rule awls_routed when at(awls, press_yard) and (routed(awls) or dead(awls)) and not awlsStopped(saul) { Assert awlsStopped(saul). }
+  // Beaten off however they go: killed, or put to flight (routed, and gone off over the wall: Aftermath.rout scatters a
+  // band broken by its morale, so it is no longer in the yard when this is read).
+  Rule awls_routed when (routed(awls) or dead(awls)) and not awlsStopped(saul) { Assert awlsStopped(saul). }
   Rule awls_home when awlsStopped(saul) and at(awls, press_yard) and not threatened(party) and hour(clock) >= 4 and hour(clock) < 6 { Assert at(awls, hall_floor). Assert peaceable(awls). }
   Topic doble_warn with doble "Warn Ambrose Doble that the Binders' lads mean to break his press on the fourth night" when knows(actor, awls_plan) and not awlsStopped(saul) and not pressGuarded(doble) once {
     Says "Doble stops smiling. 'Mott's lads?' He looks through the window at his presses. 'No. Not Mott. Mott would sooner cut off his hand.' He thinks. 'Vetch. That journeyman of his with the face.' He calls through the window: 'Hob! I want six men in the yard tomorrow night, with lanterns and the dogs, and a jug for them, and nobody to touch a Binder unless a Binder touches the press.' He turns back to you and shakes your hand again, harder. 'I owe you a press.'".
