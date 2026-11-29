@@ -991,7 +991,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 14 met · 32 wanted · 28 defects
+- **Rows, lenses and the frame** · represented · 17 met · 32 wanted · 28 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while

@@ -396,3 +396,18 @@ Feature: Rows, lenses and the frame
       leaves the book out of its tools for them (Surfaces.tools, the one place it is decided), the company's page
       reachable still from the place's one menu; held by a fragment spec
     When: M22-beta, Game
+
+  Scenario: draws one indicator to a row and no number, its keys unseen shortcuts said in Help
+    Spec: test/features/interface/mono-lessons.pin.test.ts
+    In: Interface › The Spectrum's lessons on the painted page
+    Test: draws one indicator to a row and no number, its keys unseen shortcuts said in Help
+
+  Scenario: lays the place at rest on its whole painting, its words on solid ground
+    Spec: test/features/interface/mono-lessons.pin.test.ts
+    In: Interface › The Spectrum's lessons on the painted page
+    Test: lays the place at rest on its whole painting, its words on solid ground
+
+  Scenario: says a considered row's second look in one reserved line of fixed height, never under the row
+    Spec: test/features/interface/mono-lessons.pin.test.ts
+    In: Interface › The Spectrum's lessons on the painted page
+    Test: says a considered row's second look in one reserved line of fixed height, never under the row
