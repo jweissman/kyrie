@@ -5629,7 +5629,7 @@
      "lines": [
       {
        "kind": "telling",
-       "text": "You set your mind to it: Go up to the barrow on the hill."
+       "text": "You set your mind to it."
       }
      ],
      "notes": [],
@@ -5930,7 +5930,7 @@
        "lines": [
         {
          "kind": "telling",
-         "text": "You set your mind to it: Go up to the barrow on the hill."
+         "text": "You set your mind to it."
         }
        ],
        "notes": [],
@@ -5939,7 +5939,7 @@
       "lines": [
        {
         "kind": "telling",
-        "text": "You set your mind to it: Go up to the barrow on the hill."
+        "text": "You set your mind to it."
        }
       ],
       "said": true

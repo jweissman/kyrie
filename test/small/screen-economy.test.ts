@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'bun:test';
+import { TalkLines } from '../../src/frame/talk-lines';
+import { ToldLines } from '../../src/presentation/told-lines';
+import { ScreenEconomy } from '../../src/presentation/screen-economy';
+import type { Exchange, ExchangeLine } from '../../src/presentation/narrator';
+import type { Frame } from '../../src/creation/protocol';
+import type { Choice } from '../../src/ui/choice-list';
+import { Act } from '../../web/reader/stage/act';
+import type { ReaderApp } from '../../web/reader/reader-app';
+
+// A screen gives little at once (the owner, 29 November, after playing mono: "Most of the 'you know now' and 'an aim
+// to take up' should be optional … If we're letting you take up that aim, and it's in the recommended action list, why
+// also mention it in narration? … a separate 'engine log' where you can see game history"). The brothers' letter
+// given: the reply, the way drawn, the rope taken, then "You know now", "An aim to take up" and "A new aim" had put the
+// rows under a laptop window's foot (scripts/quality/screen-census holds the first hours' counts).
+const given = (lines: ExchangeLine[], noted: Exchange['noted'] = [], aims: Exchange['aims'] = []) =>
+  ({ leaf: { exchange: { lines, notes: [], noted, aims, tone: 'act' } } }) as unknown as Frame;
+const letter: ExchangeLine[] = [{ kind: 'telling', text: 'Samwise reads it twice by the door.' },
+  { kind: 'speech', text: '‘The old Prior’s hand. There is a bed in the back.’' },
+  { kind: 'event', text: 'You take the shrine’s coil of rope.' }];
+const notes: Exchange['noted'] = [{ kind: 'learned', text: 'A slot goes down between the stones' },
+  { kind: 'offered', text: 'A stair goes down into the dark' }, { kind: 'tally', text: '+1 coil of rope' }];
+const aims = [{ id: 'errand', text: 'The brothers want the old writing read' }];
+
+describe('the screen\'s economy', () => {
+  it('says nothing known now nor any aim under an answer, the Book\'s news and the menu\'s offer', () => {
+    const lines = TalkLines.lines(given(letter, notes, aims), { id: 'samwise#talk' } as Choice, '');
+    expect(lines.map(l => l.kind)).toEqual(['telling', 'speech', 'event']);
+  });
+  it('says one of them where the answer is a sentence at most, and never what was got', () => {
+    const lines = TalkLines.lines(given([{ kind: 'speech', text: '‘Well?’' }], notes), { id: 'samwise#talk' } as Choice, '');
+    expect(lines.map(l => [l.kind, l.text])).toEqual([['speech', '‘Well?’'], ['learned', notes![0]!.text]]);
+  });
+  it('leaves an engine update out of the flow, in every client', () => {
+    const update = { kind: 'event' as const, text: 'Oswy gains 300 experience: the brothers’ errand, seen through.' };
+    expect(ScreenEconomy.update(update.text)).toBe(true);
+    const tagged = { ...update, update: true as const };
+    expect(ToldLines.said([letter[0]!, tagged]).map(l => l.text)).toEqual([letter[0]!.text]);
+    expect(ToldLines.said([letter[0]!, tagged], true).map(l => l.text)).toEqual([letter[0]!.text]);
+    expect(TalkLines.lines(given([letter[0]!, tagged]), { id: 'samwise#talk' } as Choice, '').map(l => l.text))
+      .toEqual([letter[0]!.text]);
+    expect(['Oswy and Thea each gain 422 experience.', 'Elen reaches level 2 (+6 HP).', '−1 coin (21 now)',
+      'You know this level now. Until it changes, you can cross it without stopping.'].every(t => ScreenEconomy.update(t)))
+      .toBe(true);
+    expect(['You take the shrine’s coil of rope.', 'The first spirit falls.'].some(t => ScreenEconomy.update(t))).toBe(false);
+  });
+  it('keeps the log, where the engine\'s updates are, within the Book beside the notes', () => {
+    const app = { state: { frame: { screen: { surfaces: ['the_journal'], party: [] } } } } as unknown as ReaderApp;
+    expect(Act.named(app).story![0]).toBe('Log');
+  });
+  it('counts a sentence\'s clauses and its senses', () => {
+    expect(ScreenEconomy.clauses('Haze’s dart kills the first rat.')).toBe(1);
+    expect(ScreenEconomy.clauses('Gulls sit along it in a row, facing the wind, over the slap of water on stone.')).toBe(3);
+    expect(ScreenEconomy.senses('Far below, water drips into water.')).toEqual(['sound']);
+    expect(ScreenEconomy.senses('‘Well?’')).toEqual(['sound']);
+    expect(ScreenEconomy.senses('A cold draught, and the slap of water.')).toEqual(['sound', 'touch']);
+  });
+});

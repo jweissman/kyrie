@@ -14,8 +14,10 @@ export class ToldLines {
   // Said whole: what came of it, what someone says (a warning to a lone mage, OR-64, is no description to cut), and a
   // fight's blows. What the budget trims is description: the telling, an opening's lines.
   static readonly kept: readonly ExchangeLine['kind'][] = ['event', 'change', 'revelation', 'fight', 'speech'];
-  static said(lines: readonly ExchangeLine[], looked = false, room = ToldLines.sentences): ExchangeLine[] {
-    if (looked) { return [...lines]; }
+  // An engine update (ExchangeLine.update) is never said, looked at or not: the log keeps it (the owner, 29 November).
+  static said(all: readonly ExchangeLine[], looked = false, room = ToldLines.sentences): ExchangeLine[] {
+    const lines = all.filter(l => !l.update);
+    if (looked) { return lines; }
     const shown = lines.filter(l => l.kind !== 'roll');
     const counted = shown.filter(l => l.kind !== 'fight' && l.kind !== 'speech' && ToldLines.kept.includes(l.kind))
       .reduce((n, l) => n + Sentences.split(l.text).length, 0);
@@ -32,7 +34,7 @@ export class ToldLines {
   }
   // Whether a deliberate look would tell more than is said: the dice, or what the budget held back.
   static more(lines: readonly ExchangeLine[], room = ToldLines.sentences): boolean {
-    const said = ToldLines.said(lines, false, room);
-    return said.length !== lines.length || said.some((l, i) => l.text !== lines[i]!.text);
+    const said = ToldLines.said(lines, false, room), all = lines.filter(l => !l.update);
+    return said.length !== all.length || said.some((l, i) => l.text !== all[i]!.text);
   }
 }

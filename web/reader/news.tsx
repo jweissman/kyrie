@@ -2,6 +2,7 @@ import type { Frame } from '../../src/creation/protocol';
 import type { ReaderApp } from './reader-app';
 import { Typography } from '../../src/presentation/typography';
 import { Noted } from '../../src/presentation/noted';
+import { Words } from '../../src/presentation/words';
 
 // What the company has come to know, and the aims it has taken up, kept for the Book rather than told over the place
 // (the owner, 17 November: "true system level info (details about new aims) like the toasts … could go in a 'news'
@@ -24,7 +25,11 @@ export class News {
     const levels: Item[] = exchange.lines.flatMap(l => l.levelled ? [{ label: 'A level gained',
       text: `${l.levelled.who}, level ${l.levelled.level}: ${l.levelled.hp} more hit points, and a development to spend.` }]
       : []);
-    return [...aims, ...notes, ...levels].filter(i => !seen.has(i.text) && (seen.add(i.text), true));
+    // Something seen through, and the experience it was worth: the log's and the Book's, no longer told over the place
+    // (the owner, 29 November: engine updates leave the flow).
+    const ended: Item[] = exchange.lines.flatMap(l => l.ended ? [{ label: 'Seen through',
+      text: `${Words.upper(l.ended.what)}: ${l.ended.who} ${l.ended.gain} ${l.ended.amount} experience.` }] : []);
+    return [...aims, ...notes, ...ended, ...levels].filter(i => !seen.has(i.text) && (seen.add(i.text), true));
   }
   // What the Book's mark carries while anything is unread: a pip in ivory, or none; never a count, never a pip of the
   // Atlas's tones (the owner, 25 November, OR-513: "just a pip or not, no counter"). What is written down is no

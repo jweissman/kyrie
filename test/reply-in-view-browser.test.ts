@@ -8,7 +8,8 @@ import { MonoBrowser } from './support/mono-browser';
 
 // What someone answers is read from its first words, whatever it brings with it (M22's second review, OR-40: Fox's
 // reply to the letter had been pushed off the top of the conversation, "You know now" and "A new aim" whole beneath
-// it). On a phone, Bask asked about the rats in the corn-store: her answer begins in view, its new aim under it.
+// it). On a phone, Bask asked about the rats in the corn-store: her answer begins in view, the four whole under it; the
+// aim it brings is the Book's news and the menu's to offer, not said under an answer (the owner, 29 November).
 describe.skipIf(!process.env.KYRIE_BROWSER)('an answer that brings an aim', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
@@ -42,7 +43,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('an answer that brings an aim', () =
         begins: !!answer && answer.getBoundingClientRect().top >= top + (box.scrollTop > 4 ? 47 : -1),
         whole: choosing.scrollHeight - choosing.clientHeight <= 1 };
     });
-    expect(seen).toEqual({ aim: true, answered: true, begins: true, whole: true });
+    expect(seen).toEqual({ aim: false, answered: true, begins: true, whole: true });
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

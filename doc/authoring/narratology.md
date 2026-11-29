@@ -18,6 +18,29 @@ been vivid.
 > table stand; the banned table is now enforced by the prose lint (`data/editorial/prose-lint.json`). The text below
 > is kept as written on 7 November.
 
+## What a screen says (29 November 2026)
+
+The owner, after playing mono: "a screen shouldn't give you that much at once … user text in the narrative flow but
+direct action or speech, or direct description of a sensory event." This governs every screen, before the rules of a
+place below.
+
+- **The flow holds three things:** what was done (an act, the company's or another's), what was said (speech), and
+  one sensed event (seen, heard, smelt, felt, tasted). Nothing else is narrated.
+- **What goes to the menu:** an aim. An aim the menu offers (to follow, or followed in gold) is never narrated as
+  well: following one is told as "You set your mind to it.", the row having said its words.
+- **What goes to the Book's notes:** what is known now, an aim taken up or to take up, something seen through. Under
+  an answer they are optional: one of them, only where the answer is a sentence at most (TalkLines.spare); otherwise
+  the Book's news alone, its pip on the Book's mark.
+- **What goes to the log** (the Book's Log, beside the notes): engine updates, the experience gained, a level, a thing
+  or coin got or spent, a level learned by heart (ScreenEconomy.update). They never stand in the flow; the log reports
+  what the world holds, and nothing consequential exists only there.
+- **One face:** speech, narration and a deed's line in the told face, roman; italics only for a stressed word.
+- **One sense a sentence:** a sentence reaches the company by one sense (ScreenEconomy.senses reads it from the words
+  until the language declares it: doc/design/direction-2026-11-29-senses.md).
+- **Few clauses a screen:** a screen past four lines or ten clauses is crowded. The experience gate holds the first
+  hours' crowded screens, the most lines and clauses on one, the doubled aims and the updates in the flow (both at
+  zero), and the unsensed and mixed sentences, each a count that only falls (scripts/quality/screen-census.ts).
+
 ## A place is told in three moves
 
 1. **The senses first.** What the eye meets on arriving, then what is heard or smelled. One or two sentences.

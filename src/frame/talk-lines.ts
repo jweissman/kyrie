@@ -5,6 +5,7 @@ import type { Frame } from '../creation/protocol';
 import { Words } from '../presentation/words';
 import { Noted } from '../presentation/noted';
 import type { Typed } from '../presentation/line-moments';
+import { Sentences } from '../presentation/sentences';
 
 // One line of a conversation as it is kept on the page: what the company said, what was said back or done, what it
 // came to know, and what it paid or was given.
@@ -59,11 +60,24 @@ export class TalkLines {
     // under "You know now" and again under "Noted, further off").
     const aims = exchange?.aims ?? [], aimed = new Set(aims.map(a => a.text));
     const before = new Set(heard.filter(l => l.kind === 'speech').map(l => l.text));
-    return [...you, ...(exchange?.lines ?? []).map(l => l.kind === 'speech' && before.has(l.text)
-      ? { kind: 'telling' as const, text: this.again } : { kind: l.kind, text: l.text, ...this.typed(l) }),
-      ...(exchange?.noted ?? []).filter(n => (!aims.length || !Noted.aim(n)) && !aimed.has(n.text))
-        .map(n => ({ kind: Noted.known(n) ? 'learned' as const : Noted.drawn(n) ? 'aim' as const : 'tally' as const,
-          text: n.text, ...Noted.labels[n.kind] ? { label: Noted.labels[n.kind] } : {} })),
-      ...aims.map(a => ({ kind: 'aim' as const, text: a.text, aim: a.id }))];
+    const told = (exchange?.lines ?? []).filter(l => !l.update).map(l => l.kind === 'speech' && before.has(l.text)
+      ? { kind: 'telling' as const, text: this.again } : { kind: l.kind, text: l.text, ...this.typed(l) });
+    const notes: TalkLine[] = [...(exchange?.noted ?? []).filter(n => n.kind !== 'tally'
+      && (!aims.length || !Noted.aim(n)) && !aimed.has(n.text))
+      .map(n => ({ kind: Noted.known(n) ? 'learned' as const : 'aim' as const,
+        text: n.text, ...Noted.labels[n.kind] ? { label: Noted.labels[n.kind] } : {} })),
+    ...aims.map(a => ({ kind: 'aim' as const, text: a.text, aim: a.id }))];
+    return [...you, ...told, ...this.spare(told, notes)];
+  }
+  // What came of a talk besides what was said and done (something known now, an aim taken up or to take up) is
+  // optional (the owner, 29 November: "Most of the 'you know now' and 'an aim to take up' should be optional, just in
+  // case there's not so much else on-screen"): one of it, the first, said only where what was said back is a sentence
+  // at most; otherwise it is the Book's news alone (News), and an aim the menu's to offer. What was spent or got (a
+  // tally) is never said here: the purse says it, and the Book's log keeps it. An answer, the brothers' letter given,
+  // had stood over "You know now", "An aim to take up" and "A new aim", the rows run off the foot of a laptop's window.
+  static readonly room = 1;
+  static spare(told: readonly TalkLine[], notes: readonly TalkLine[]): TalkLine[] {
+    const said = told.filter(l => l.kind !== 'roll').reduce((n, l) => n + Sentences.split(l.text).length, 0);
+    return said <= this.room ? notes.slice(0, 1) : [];
   }
 }
