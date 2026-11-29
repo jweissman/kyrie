@@ -28,8 +28,8 @@ export class StagesRail {
   static Mark({ stage }: { stage: Stage }) {
     return <>
       <b className="stage-ticks" aria-hidden="true">{(stage.steps ?? [stage]).map(t => <i key={t.id} data-step={t.state} />)}</b>
-      <span className="stage-name">{stage.figure && <Figures.View figure={stage.figure} className="figure stage-figure"
-        apart="stage" />}<span>{Typography.curl(stage.label)}</span></span>
+      <span className="stage-name">{stage.figure && <Figures.View figure={stage.figure} size="tiny"
+        className="stage-figure" apart="stage" />}<span>{Typography.curl(stage.label)}</span></span>
     </>;
   }
 }

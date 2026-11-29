@@ -52,7 +52,6 @@ html[data-specimen] .zx.lookbook-element { width: 100%; height: auto; padding: 1
 html[data-specimen] .zx .lookbook-box { position: static; width: auto; height: auto; }
 html[data-specimen] .lookbook-rail { position: static; display: flex; gap: 8px; }
 html[data-specimen] .lookbook-figures p { display: flex; align-items: end; gap: 18px; color: var(--ivory); }
-html[data-specimen] .lookbook-figures .figure { width: var(--figure); height: var(--figure); }
 html[data-specimen] .lookbook-figures small { font: var(--type-note); color: var(--dim); }
 /* The frame's regions, outlined over the page (LookbookRegions): a tool's dashed line and its name, neutral. */
 .lookbook-regions { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; }

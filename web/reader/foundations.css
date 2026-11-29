@@ -153,3 +153,17 @@
 :root.face-jost { --do: 'Jost', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; }
 :root.face-lato { --do: 'Lato', 'Helvetica Neue', Arial, sans-serif; }
 :root.face-play { --do: 'Play', 'Helvetica Neue', Arial, sans-serif; }
+/* ---- A calling's figure, the design system's element (FigureMark, doc/design/foundations.md; the owner, 29 November:
+   "they need to become design system elements"; OR-2512): one cell of the callings' sheet at one of three sizes, each a
+   whole fraction of its 64 px, tiny 16 (the making's rail), icon 32 (a row, an entry, the review, the encyclopedia)
+   and whole 64 (the one come forward), in the ink of the words beside it. Its pixels are never smoothed where they fall
+   on the screen's one for one; where the cell's are halved or quartered on a screen of fewer, an even mean of each two
+   by two, aligned to the cell (a nearest pick drops every other line of figures drawn a pixel wide). The encyclopedia
+   is given the same rules (FigureMark.css; held equal by test/features/character/calling-figure-mark.pin). ---- */
+.calling-figure { display: block; flex: none; overflow: visible; }
+.calling-figure.figure-tiny { width: 16px; height: 16px; }
+.calling-figure.figure-icon { width: 32px; height: 32px; }
+.calling-figure.figure-whole { width: 64px; height: 64px; }
+.calling-figure.figure-whole image { image-rendering: pixelated; }
+@media (min-resolution: 2dppx) { .calling-figure.figure-icon image { image-rendering: pixelated; } }
+@media (min-resolution: 4dppx) { .calling-figure.figure-tiny image { image-rendering: pixelated; } }

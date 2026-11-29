@@ -95,6 +95,14 @@ html, body { overflow: hidden; }
 .title-menu ul { display: grid; gap: 6px; }
 /* A kept game that could not be opened, said plainly under the ways in (OR-300): words, neutral, never a row. */
 .title-menu .title-told { margin: 14px 0 0; font: 400 14px/1.5 var(--told); color: var(--dim); text-wrap: pretty; }
+/* The encyclopedia, a quiet book link under the ways in (OR-2514: the owner, 29 November, "no more than a book link
+   from the title page"): its small open book and its words, dim, the ivory under the hand; never a row, never a hue. */
+.title-menu .title-book { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 0 30px;
+  font: 400 13.5px/1.2 var(--do); letter-spacing: .04em; color: var(--dim); text-decoration: none; }
+.title-menu .title-book:is(:hover, :focus-visible) { color: var(--ivory); outline: none; }
+.title-menu .title-book-mark { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2;
+  stroke-linejoin: round; }
+.beat-reveal .title-menu .title-book { animation: rise .8s 2.03s var(--ease) both; }
 /* The ways in are the game's own rows (ChoiceRow's grammar: a mark at the left, the words, a quiet line under them),
    centred under the name: a row's ground and edge at rest, so that each reads as a choice and not a link (IG-16). The
    one the hand or the keys are on is lit at once in the row's tint, its words full; pressed, deeper; nothing slides to
@@ -203,7 +211,7 @@ html, body { overflow: hidden; }
    in white. */
 .ident .stab-game { gap: clamp(12px, 1.8vh, 16px); }
 .ident .game-figure { display: block; width: 64px; height: 64px; opacity: 0; animation: game-figure .6s var(--ease) both; }
-.ident .game-figure .figure { display: block; width: 100%; height: 100%; }
+.ident .game-figure .figure { display: block; }
 @keyframes game-figure { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .ident .game { margin: 0; font: 400 clamp(11px, 1.05vw, 14px)/1 var(--do); letter-spacing: .5em; padding-left: .5em;
   color: #fff; white-space: nowrap; opacity: 0; animation: game-name .7s var(--ease) both; }

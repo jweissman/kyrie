@@ -36,19 +36,15 @@ describe('Character › The calling as an instrument', () => {
     // Its short line, the calling's own aside, under the row.
     expect(html).toContain('<p class="figure-said" data-figure-said="ranger" aria-live="polite">Bow, spear and woodcraft</p>');
   });
-  it('once taken, stands for the life tiny in the rail and in the life made, never large', async () => {
+  it('once taken, stands for the life tiny in the rail, and at its icon size in the life made', () => {
     const e = made();
     e.choose('presenting', 'he'); e.choose('sign', 'sign_fox'); e.choose('calling', 'monk');
     const s = e.state(), rail = renderToStaticMarkup(createElement(StagesRail.View, { stages: s.stages,
       label: 'stages', go: () => undefined }));
-    expect(rail).toContain('<svg class="figure stage-figure" viewBox="0 0 64 64"');
+    // The design system's figure (FigureMark, OR-2512): tiny in the rail, 16 px, a quarter of its cell (the 12 to 16
+    // asked); in the life made at its icon size, 32 px, half the cell (the owner, 29 November: "one tick higher").
+    expect(rail).toContain('<svg class="calling-figure figure-tiny stage-figure" width="16" height="16" viewBox="0 0 64 64"');
     const life = renderToStaticMarkup(createElement(LifeCard.View, { portrait: s.portrait }));
-    expect(life).toContain('<svg class="figure life-figure" viewBox="0 0 64 64"');
-    // Each drawn by its class's size in the stylesheet: 14 px, within the 12 to 16 asked.
-    const css = await Bun.file(`${import.meta.dir}/../../../web/reader/creation.css`).text();
-    for (const cls of ['.stages-rail .stage-figure', '.composed .creation-life .life-figure']) {
-      const rule = css.slice(css.indexOf(`${cls} {`)).split('}')[0]!;
-      expect([cls, /width: 14px; height: 14px/.test(rule)]).toEqual([cls, true]);
-    }
+    expect(life).toContain('<svg class="calling-figure figure-icon life-figure" width="32" height="32" viewBox="0 0 64 64"');
   });
 });

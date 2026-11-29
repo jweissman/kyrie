@@ -210,10 +210,9 @@
    horizontal dash: that is the place-mark's, a physical place's alone (the owner's play, 29 November: "it misused the
    'current place' horizontal indicator, which should really only be for physical places … never … for nonphysical
    places/concepts like 'a step in a form'"; OR-2515), and no Atlas colour, a step holding no opportunity. A phase
-   begun is a press back to it. The calling
-   taken stands beside its phase as its tiny figure (14 px; the owner, 29 November: "tiny icons, indicators in the rail
-   where the person is being built"). On a phone in the question's flow, only the phase it stands at named: the ticks
-   say how far remains. */
+   begun is a press back to it. The calling taken stands beside its phase as its tiny figure (the owner, 29 November:
+   "tiny icons, indicators in the rail where the person is being built"), the design system's figure at its tiny size, 16 px, a quarter of its cell
+   (OR-2512). On a phone in the question's flow, only the phase it stands at named: the ticks say how far remains. */
 .stages-rail { position: absolute; left: 10%; top: calc(max(72px, 9vh) - 30px); z-index: 1; }
 .stages-rail ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
 .stages-rail li > :is(button, .stage-mark) { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0;
@@ -224,8 +223,8 @@
   border: 1px solid var(--faint); background: none; }
 .stages-rail .stage-ticks i[data-step="done"] { border-color: var(--dim); background: var(--dim); }
 .stages-rail .stage-ticks i[data-step="here"] { width: 7px; height: 7px; border-color: var(--ivory); background: var(--ivory); }
-.stages-rail .stage-name { display: flex; align-items: center; gap: 6px; min-height: 14px; }
-.stages-rail .stage-figure { display: block; width: 14px; height: 14px; flex: none; color: inherit; }
+.stages-rail .stage-name { display: flex; align-items: center; gap: 6px; min-height: 16px; }
+.stages-rail .stage-figure { color: inherit; }
 .stages-rail li[data-stage="done"] > * { color: var(--dim); }
 .stages-rail li[data-stage="here"] > * { color: var(--ivory); }
 .stages-rail button { cursor: pointer; }
@@ -237,7 +236,8 @@
 }
 /* The life made, an instrument beside the making's last page (LifeCard, OR-2256), in the entry's room; on a phone over
    the two acts, in the question's flow. */
-.composed .creation-life .life-figure { display: inline-block; width: 14px; height: 14px; margin: 0 8px -2px 0; }
+/* Its calling by the design system's figure at its icon size (OR-2512), beside the calling's name. */
+.composed .creation-life dd:has(> .life-figure) { display: flex; align-items: center; gap: 10px; }
 @media (orientation: portrait), (max-width: 899px) {
   .composed .creation-life { display: block; position: static; width: auto; max-width: none; max-height: none;
     margin-top: 18px; padding: 0; }
@@ -424,21 +424,17 @@
    characters in gray, selecting brings one forward … simple cards (no borders, just a subtitle with what they are)";
    29 November, OR-2481): the figures stand in a row, each over its name in the label's capitals, no border and no mark,
    grey and a step back (three quarters of their size, drawn down, never up); the one the hand or the keys are on, or
-   taken, comes forward: white, at its own 64 px, a step lower and nearer, drawn pixel for pixel (and every figure so on a
-   dense screen, where its 64 px are drawn larger). Its short line under
-   the row. Held, a line fills under its name (the press's own fill: --hold). */
+   taken, comes forward: white, at its own 64 px, a step lower and nearer, drawn pixel for pixel. The others are the
+   design system's figure at its icon size, 32 px, half the cell (OR-2512: three quarters had been no whole fraction of
+   it, and smoothed). Its short line under the row. Held, a line fills under its name (the press's own fill: --hold). */
 .composed .composed-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 4px 6px;
   align-items: end; }
 .figure-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px;
   margin: 0; padding: 4px 0 10px; border: 0; border-radius: 0; background: none; color: var(--faint);
   font: var(--t-label); font-size: 11.5px; letter-spacing: var(--track-label); text-transform: uppercase; text-align: center;
   cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: color 160ms var(--ease); }
-.figure-card .figure-stand { display: block; width: 64px; height: 72px; }
-.figure-card .figure { display: block; width: 64px; height: 64px; transform: scale(.75); transform-origin: 50% 100%;
-  transition: transform 180ms var(--ease); }
-.figure-card:is([data-considered], [data-taken]) .figure { transform: translateY(8px); }
-.figure-card:is([data-considered], [data-taken]) .figure image { image-rendering: pixelated; }
-@media (min-resolution: 1.5dppx) { .figure-card .figure image { image-rendering: pixelated; } }
+.figure-card .figure-stand { display: flex; align-items: flex-end; justify-content: center; width: 64px; height: 72px; }
+.figure-card .figure.figure-icon { margin-bottom: 8px; }
 .figure-card .figure-name { white-space: nowrap; }
 /* A card's face (the black cards, 128 by 200: the arcana) drawn at its own shape, tall enough to be seen. */
 .figure-card .figure.tall { width: 48px; height: 75px; transform: none; }
@@ -450,13 +446,11 @@
 .figure-card[data-press="hold"][data-committed]::after { transform: scaleX(1); transition: none; }
 .composed .figure-said { min-height: 1.5em; margin: 6px 0 4px; font: italic 400 15px/1.5 var(--told); color: var(--dim);
   text-align: center; }
-@media (prefers-reduced-motion: reduce) { .figure-card .figure { transition: none; } }
 /* On a phone, five abreast in the column (at 64 px a cell the fifth had gone to a line of its own at 390): the one come
    forward still its whole 64 px, over the gap beside it. */
 @media (max-width: 599px) {
   .composed .composed-figures { grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 4px 2px; }
-  .figure-card .figure-stand { width: 54px; display: flex; justify-content: center; }
-  .figure-card .figure { flex: none; }
+  .figure-card .figure-stand { width: 54px; }
   .figure-card { font-size: 10.5px; letter-spacing: .1em; }
 }
 .composed-rows[data-committed] .figure-card:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }

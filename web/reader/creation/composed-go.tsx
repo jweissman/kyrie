@@ -23,7 +23,8 @@ export class ComposedGo {
     const [changing, change] = useState(false), c = app.state.creation, narrow = ComposedCreation.useNarrow();
     const name = app.state.party[0]?.name ?? '', country = app.state.setting?.title ?? 'the country';
     const rows = changing && c ? [...c.review.map(r => <ComposedRow.View key={r.step}
-      option={{ id: `change-${r.step}`, name: r.head, aside: r.name }} onConsider={ComposedGo.none}
+      option={{ id: `change-${r.step}`, name: r.head, aside: r.name, ...r.figure ? { figure: r.figure } : {} }}
+      onConsider={ComposedGo.none}
       onChoose={() => app.opening.to(r.step)} />),
       <ComposedRow.View key="keep" option={{ id: 'keep', name: c.change.keep }} onConsider={ComposedGo.none}
         onChoose={() => change(false)} />]

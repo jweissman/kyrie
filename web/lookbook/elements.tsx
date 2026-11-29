@@ -7,6 +7,7 @@ import { Folded } from '../reader/stage/folded-rail';
 import { Stage } from '../reader/stage/stage';
 import { StagesRail } from '../reader/stages-rail';
 import { CreationCards } from '../reader/creation/creation-cards';
+import { FigureMark } from '../../src/presentation/figure-mark';
 import { Figures } from '../reader/creation/figures';
 import { ZxPlay } from '../reader/spectrum/zx-play';
 import { ZxRows } from '../reader/spectrum/zx-rows';
@@ -117,10 +118,11 @@ export class Elements {
     return <div className="composed lookbook-element"><CreationCards.View cards={cards} lit={cards[0]?.id ?? ''}
       consider={Elements.still} open={Elements.still} choose={Elements.still} /></div>;
   }
+  // The callings' figures at the design system's three sizes (FigureMark, OR-2512), each a whole fraction of the cell.
   static figures(r: LookbookRowSet): ReactNode {
     const shown = Elements.calling(r).filter(c => c.figure);
-    return <div className="composed lookbook-element lookbook-figures">{[32, 64].map(px => <p key={px}
-      style={{ '--figure': `${px}px` } as CSSProperties}>{shown.map(c => <Figures.View key={c.id} figure={c.figure!}
-        label={c.name} />)}<small>{px} px</small></p>)}</div>;
+    return <div className="composed lookbook-element lookbook-figures">{(['tiny', 'icon', 'whole'] as const).map(size =>
+      <p key={size}>{shown.map(c => <Figures.View key={c.id} figure={c.figure!} size={size} label={c.name} />)}
+        <small>{FigureMark.px[size]} px</small></p>)}</div>;
   }
 }
