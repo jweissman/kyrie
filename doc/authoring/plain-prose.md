@@ -122,3 +122,34 @@ The editorial guidance was right more often than not. It was not what decided wh
   owner's word; the lint keeps their banned expressions out, and a change to one is said in its commit.
 - **Reviews read the journey.** The playthrough reader (a separate commission) lets an editor read the prose in the
   order the player met it; this page's census is its headless sibling.
+
+## What people say (29 November 2026)
+
+The owner's play, 29 November: "Orym told me five different things … if they say more than three things, it has to
+go into a separate turn. If visually it would produce more than five lines, a separate turn. We should also impose
+prose rules … on the dialogue." Two parts, both said by the engine and the census, never by the page.
+
+**The latch** (`src/presentation/speech-measure.ts`, `speech-turns.ts`; OR-2500). A speaker's turn says at most three
+things and fills at most five lines of the talk page on a phone (forty characters a line: 312 px of Newsreader at
+20 px), whichever comes first; the rest is owed, and asked for ("Ask Orym to go on"). A thing is a sentence, and each
+clause joined into one by a semicolon or by a comma and a conjunction, and each "and" of a chain of two or more:
+
+> 'Go up by the field path, and keep to the old ride. Bring back woundwort.' — three things: one turn.
+
+A turn is never cut inside a sentence, so a sentence that carries five things is said whole: write it as two.
+
+**The prose rules on dialogue** (`src/presentation/speech-prose.ts`; OR-2502). Read over the words between the marks,
+never the narration around them. Each is a census held by a ratchet (`test/small/speech-prose`), its worklist
+`bun scripts/speech-census.ts --rule=<rule>`, and each fault is advice at its line in `bin/kyrie lint --verbose`:
+
+| Rule | What it finds | Instead of | Write |
+| --- | --- | --- | --- |
+| cluster | the words that name nothing (whatever, something, someone…), the "as if" tic, the banned expressions | 'Take something that breaks them: a club, or a mace.' | 'Take a club or a mace to break them.' |
+| overused | the content words said most across the corpus, past ten in 10,000 words said (man, night, day, old, house, think…) | 'I think the old man went up at night.' | 'Hob went up after dark.' |
+| run-on | a sentence of more than 20 words, or more than four clauses | 'He said the stair at the bottom was walled up by the Delvers themselves, and there was writing on it, and he came back up without reading it.' | 'He said the Delvers walled up the stair at the bottom themselves. There was writing on it. He came back up without reading it.' |
+| list | three or more items coordinated in one sentence | 'Open it, and I will not pray for you, nor heal you, nor sit up with your dead.' | 'Open it, and I will not pray for you. I will not heal you, nor sit up with your dead.' |
+| clutter | hedges, filler and stacked adverbs (`src/presentation/speech-clutter.ts`, each word with why) | '… and doesn't tell just anyone.' | '… and doesn't tell it to everyone.' |
+
+A named character's own voice may break a rule on purpose; the census counts it, and the ratchet only asks that the
+count not rise. The first hour's speakers (the reference town's trader, its dealer in what the woods give and its
+shrine's keeper) are held to none (`test/first-hour-speakers`), overuse aside, since "the old woods" is a place's name.

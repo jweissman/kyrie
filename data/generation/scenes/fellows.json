@@ -32,7 +32,7 @@
     "label": "Ask {kinName} about {name}",
     "says": [
       "'{name}? Always the one who went first and asked afterwards.' {kinName} looks over at {name} a while. 'Bring {name} back to me, will you.'",
-      "'We were children here together.' {kinName} speaks more quietly. 'Something went out of {name} after the bad winter. It is good to see some of it come back.'"
+      "'We were children here together.' {kinName} speaks more quietly. 'The heart went out of {name} after the bad winter. It is good to see some of it come back.'"
     ]
   },
   "callings": {

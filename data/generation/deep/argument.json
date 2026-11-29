@@ -2,7 +2,7 @@
   "about": "What a town's shrine holds about a deep site's seal, and the ways a company may argue it out, each tried once (src/world/deep/deep-argument.ts binds it into each deep site that has a seal and a town with a priest). In what is said, {priest} is the priest, said by their name; {name} is the deep site's name; {noun} is what the seal is asked about (the walled stair), {opened} what it opens, {cut} what is cut on it, {carry} what the shrine would have the company take below. In a move, needs is what it asks besides the priest's having spoken, check the roll it is (a skill and how hard), won whether it wins the priest over, learn a fact it teaches ({grief}: the priest's grief), caught whether a failed try shuts the shrine to the company, always whether even a won try does; {bane} is the fact of the keeper's bane.",
   "grief": "{priest}'s brother went down into {name} and did not come back up. What {priest} says of {opened} is grief as much as doctrine.",
   "ask": "Ask {priest} about {noun} in {name}",
-  "stand": "'The makers shut {opened} themselves,' says {priest}, 'and they knew what they were doing. What they shut in, they shut in for all of us. Open it, and I will not pray for you, nor heal you, nor sit up with your dead.'",
+  "stand": "'The makers shut {opened} themselves,' says {priest}, 'and they knew what they were doing. What they shut in, they shut in for all of us. Open it, and I will not pray for you. I will not heal you, nor sit up with your dead.'",
   "again": "Ask {priest} again about {noun}",
   "careful": "'Go carefully,' says {priest}.",
   "carry": " 'And take {carry} with you, if you find it.'",
