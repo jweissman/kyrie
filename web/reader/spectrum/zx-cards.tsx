@@ -10,6 +10,7 @@ import { ZxTemplates } from './zx-templates';
 import { ZxFilter } from './zx-filter';
 import { ZxPlay } from './zx-play';
 import { ZxGrids } from './zx-grid';
+import type { Depths } from './zx-rows';
 
 // The arcana in the Spectrum (the owner, 29 November: "it would be nice to integrate these cards in the spectrum game
 // particularly"; doc/design/arcana-2026-11-29.md): the black cards are one-bit, the Spectrum's own art. Two things are
@@ -33,12 +34,22 @@ export class ZxCards {
   // Its colours by the Spectrum's attribute bits: white ink, black paper; a black card's border magenta.
   static readonly ink = { white: 7, magenta: 3, black: 0, cyan: 5, yellow: 6 };
   static draws(app: ReaderApp): boolean { return !!app.state.frame?.screen.engaged?.table; }
+  // The table drawn over the whole screen, the spread its picture: what was said last, the tricks and the leaders, the
+  // spread; and the rows the engine's, the hand's moves among them (under the cards it is played at), and the rest it
+  // offers while the hand is dealt (the way out, which walks out on it).
   static View({ app }: { app: ReaderApp }) {
-    const frame = app.state.frame!, table = frame.screen.engaged!.table!, scene = ZxPlay.scene(app);
-    const lines: ZxLine[] = [...scene.lines.slice(-2), { text: ZxCards.tricks(table), kind: 'tricks' },
+    const frame = app.state.frame!, engaged = frame.screen.engaged!, table = engaged.table!, scene = ZxPlay.scene(app);
+    const asked = frame.question?.place, depths = (asked as { depths?: Depths } | undefined)?.depths;
+    // Unfolded: the hand's moves are the engine's rows under the cards it is played at, drawn flat, a fold's own rows.
+    const rows = (asked?.rows ?? app.menu.choices).flatMap(c => c.children?.length ? c.children : [c])
+      .map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
+    const lines: ZxLine[] = [...scene.lines.slice(-1), { text: ZxCards.tricks(table), kind: 'tricks' },
       { text: ZxCards.leaders(table), kind: 'leaders' }];
-    return <ZxScreen.View parts={{ ...scene, kind: 'cards', id: `cards:${frame.screen.elapsed}:${table.mine}:${table.hers}`,
-      head: ['FOG', ...scene.head ?? []], status: `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
+    const unpictured = { ...scene };
+    delete unpictured.picture;
+    return <ZxScreen.View parts={{ ...unpictured, kind: 'cards', id: `cards:${frame.screen.elapsed}:${table.mine}:${table.hers}`,
+      head: ['FOG', ...scene.head ?? []], rows, lit: 0,
+      status: `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
       title: 'The window table', lines, body: <ZxCards.Spread cards={ZxCards.table(table)} label="the table" /> }} />;
   }
   // The tricks as pips: two to win, filled for each taken.
@@ -75,7 +86,8 @@ export class ZxCards {
     });
     return <ZxCards.Spread cards={cards} label="the black cards" />;
   }
-  // A spread of cards on one strip of the Spectrum's pixels, scaled up by whole cells with no smoothing.
+  // A spread of cards on one strip of the Spectrum's pixels, scaled up with no smoothing to the box's width at most
+  // (a Spectrum pixel to a pixel of the grid, where the box is wide enough).
   static Spread({ cards, label }: { cards: Laid[]; label: string }) {
     const canvas = useRef<HTMLCanvasElement>(null), grid = ZxGrids.use();
     const gap = 8, width = Math.max(8, cards.length * (ZxCards.w + gap) - gap), height = 104;
@@ -91,7 +103,7 @@ export class ZxCards {
     const k = grid.cell / 8;
     return <canvas ref={canvas} className="zx-cards" width={width} height={height} data-region="cards"
       data-cards={cards.length} role="img" aria-label={label}
-      style={{ width: `${width * k}px`, height: `${height * k}px`, imageRendering: 'pixelated' }} />;
+      style={{ width: '100%', maxWidth: `${width * k}px`, height: 'auto', imageRendering: 'pixelated' }} />;
   }
   // Every card drawn on one strip: a painted face cropped and filtered (ZxFilter) in its own cells; a black card's
   // cell read as ink and paper; a card's back a lattice in ink; each card's border a line of ink.

@@ -1,6 +1,8 @@
 import type { Act, Screen, TargetRow } from '../ui/screen-types';
 import type { Operator } from '../lang/module';
 import type { Row } from './doable';
+import type { Campaign } from '../campaign/campaign';
+import { CompanySenses } from './company-senses';
 
 // An engagement, as the engine's state (OR-163; the owner, 17 November and 20 November late: with a live threat the
 // company may only respond to it, not carry on as before). The threat is whoever is warning the company off where it
@@ -19,6 +21,11 @@ import type { Row } from './doable';
 // name it.
 interface At { threats: ReadonlySet<string>; here: ReadonlySet<string>; about: ReadonlySet<string> }
 export class Engaged {
+  // A card table the company is engaged at says its hand as it stands (CompanySenses.table), for a client to draw.
+  static tabled(campaign: Campaign, screen: Screen): Screen {
+    const table = screen.engaged && CompanySenses.table(campaign, screen.engaged.id);
+    return table ? { ...screen, engaged: { ...screen.engaged!, table } } : screen;
+  }
   // The one wait offered: standing where the company is, and letting the threat come on.
   static readonly stand = 'Stand your ground';
   static threat(screen: Pick<Screen, 'warned'>): string | undefined { return screen.warned?.id; }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import faces from '../../data/arcana/faces.json';
-import table from '../../data/generation/town/table.kyrt' with { type: 'text' };
+import table from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 
 // The arcana's faces (data/arcana/faces.json; doc/design/arcana-2026-11-29.md): the twenty-two major arcana in their
 // order, each an old master's painting the page has (web/reader/paintings/<painting>.webp), cropped as a card within
@@ -25,7 +25,7 @@ describe('the arcana\'s faces', () => {
       expect({ card: m.name, read: table.includes(`: ${m.name}. `) || table.includes(`: ${m.name}, upright. `) })
         .toEqual({ card: m.name, read: true });
     }
-    expect(table).not.toContain(': the Fool.');
+    expect(table).not.toMatch(/(has been|for what is|is coming): the Fool/);
     expect(readFileSync('data/catalog/items/arcana.json', 'utf8')).toContain('"the_fool"');
   });
 });

@@ -94,7 +94,7 @@ export class Creation {
   private static cards(): NonNullable<Catalog['cards']> {
     const { sheet, cells, w, h } = making['card figures'];
     return cells.map((id, at) => {
-      const item = Canon.items[id]!, told = item.charm!.told!;
+      const item = ItemCatalog.canon.definition(id)!, told = item.charm!.told!;
       return { id, name: item.name, line: item.description, gift: told.gift,
         ...told.battle ? { battle: told.battle } : {}, price: [...told.price], perk: told.perk,
         figure: { sheet, at, of: cells.length, w, h } };

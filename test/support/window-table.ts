@@ -1,14 +1,14 @@
-import table from '../../data/generation/town/table.kyrt' with { type: 'text' };
+import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { Tiny } from './tiny';
 import type { CreatureGenerationContext } from '../../src/content';
 
-// The window table (data/generation/town/table.kyrt) alone, in the smallest world it can be dealt in: a taproom, the
-// green outside it, and a company of one with a purse, on the arcana's horizon (OR-2531, OR-2533). Its ids are the
-// fragment's own (t__inn_taproom, t__inn_cards).
+// The window table (data/generation/town/neighbours.kyrt's table) alone, in the smallest world it can be dealt in: a
+// taproom, the green outside it, and a company of one with a purse, on the arcana's horizon (OR-2531, OR-2533). Its
+// ids are the fragment's own (t__inn_taproom, t__inn_cards).
 export class WindowTable {
   static kyr(coin = 40): string {
-    const lines = KyrTemplates.choose(KyrTemplates.parse(table), 'spec:table').flatMap(s => s.lines);
+    const lines = KyrTemplates.parse(neighbours).sections.filter(s => s.group === 'table').flatMap(s => s.lines);
     return ['Place inn_green "the green" is room at 0, 0 outdoors.',
       'Place inn_taproom "the taproom" is room at 1, 0 indoors.',
       'Passage inn_door "the taproom door" is door between inn_green and inn_taproom.',
@@ -20,7 +20,8 @@ export class WindowTable {
     Promise<Tiny> {
     const party: CreatureGenerationContext[] = [{ name: 'Aud', raceId: 'human', classId: options.calling ?? 'thief',
       gear }];
-    return Tiny.start(this.kyr(options.coin), { horizon: ['arcana', 'inhabitants', 'belongings', 'probing'], party, seed: options.seed ?? 'table' });
+    return Tiny.start(this.kyr(options.coin), { horizon: ['arcana', 'inhabitants', 'belongings', 'probing'], party,
+      seed: options.seed ?? 'table' });
   }
   // One move by its words: the first row whose label begins so, or none where none is offered.
   static async move(t: Tiny, words: RegExp): Promise<boolean> {

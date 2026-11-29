@@ -12,7 +12,7 @@ Module world_arcana "The arcana: cards that are charms" {
   // from the first card dealt, shaping the whole game; what the others carry only shortens the odds.
   Query leads(c: group, k: itemkind) means memberOf(?m, c) and ownedItem(?i, ?m) and wearing(?i, ?m) and itemKind(?i, k)
     and arcanum(k).
-  // A table a card game is dealt at (data/generation/town/table.kyrt): the tricks each side has taken of the hand
+  // A table a card game is dealt at (data/generation/town/neighbours.kyrt's table): the tricks each side has taken of the hand
   // dealt, and the dealer's own leader, one of the major arcana (data/arcana/faces.json), for every client to draw
   // (Engagement: the engine's hint of a table).
   Kind arcanumface. Entity face_magician: arcanumface "the Magician".
@@ -90,17 +90,17 @@ Module world_arcana "The arcana: cards that are charms" {
     says "{?o} has heard of the one who stood in the fire, and comes a little closer." { Assert legendHeard(?o, ?c). }
   Rule legend_fool when setIn(?c, the_fool, tier_legend) and peaceable(?o) and perceives(?o, ?c) and not legendHeard(?o, ?c)
     says "{?o} has heard of someone who walked off a cliff and landed on their feet, and grins at you." { Assert legendHeard(?o, ?c). }
-  // Bonds: a card pledged, which no table can take (data/generation/town/table.kyrt).
-  Query pledged(c: group, k: itemkind) means setIn(c, k, tier_bonds).
+  // Bonds: a card pledged, which no table can take (data/generation/town/neighbours.kyrt's table).
+  Query cardPledged(c: group, k: itemkind) means setIn(c, k, tier_bonds).
   // ---- The Masked Heart: a debt (a coin goes from the purse each day), and no one will follow a face they cannot
   // read (none joins the company while it is carried); its gift, that no grudge outlasts the company's leaving.
-  Measure heartDue(group).
-  Rule heart_due when company(?c) and holding(?c, masked_heart) and heartDue(?c) < 1 {
-    Set heartDue(?c) to watch(clock) + 144.
+  Measure maskedHeartDue(group).
+  Rule heart_due when company(?c) and holding(?c, masked_heart) and maskedHeartDue(?c) < 1 {
+    Set maskedHeartDue(?c) to watch(clock) + 144.
   }
-  Rule heart_toll when company(?c) and holding(?c, masked_heart) and heartDue(?c) >= 1 and watch(clock) >= heartDue(?c)
+  Rule heart_toll when company(?c) and holding(?c, masked_heart) and maskedHeartDue(?c) >= 1 and watch(clock) >= maskedHeartDue(?c)
     and not firstHeld(?c, masked_heart) says "A coin is gone from the purse. The Masked Heart takes its due each day." {
-    Decrease quantity(?c, gold) by 1 or to nothing. Set heartDue(?c) to watch(clock) + 144.
+    Decrease quantity(?c, gold) by 1 or to nothing. Set maskedHeartDue(?c) to watch(clock) + 144.
   }
   Rule heart_unfollowed when company(?c) and holding(?c, masked_heart) and willing(?r, ?c) and not secondHeld(?c, masked_heart)
     says "{?r} looks at you as if at someone they have not met, and thinks better of going anywhere with you." {

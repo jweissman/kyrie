@@ -7,10 +7,11 @@ import { ScreenModel } from '../../../src/ui/screen-model';
 // November: cards "in the spectrum game particularly … think hard about this minigame. The possession of any card for
 // now improves your chances at play; certain cards trigger certain conditions -- we should try to discover the rest
 // ourselves"; register OR-155, OR-2531, OR-2582; doc/design/arcana-2026-11-29.md). The window table is the one card
-// game the others become (data/generation/town/table.kyrt), dealt here alone on the arcana's horizon: a penny a hand,
-// best of three tricks, through the four. Any card of the arcana carried shortens the odds the rows say; the card a
-// company wears leads, in play from the first card; a black card is caught when a hand is won with it; a pledged one is
-// given back; a hand won earns a hand for her Fool; and she reads the old cards, the last of them the day's omen.
+// game the others become (data/generation/town/neighbours.kyrt's table), dealt here alone on the arcana's horizon: a
+// penny a hand, best of three tricks, through the four. Any card of the arcana carried shortens the odds the rows
+// say; the card a company wears leads, in play from the first card; a black card is caught when a hand is won with
+// it; a pledged one is given back; a hand won earns a hand for her Fool; and she reads the old cards, the last of them
+// the day's omen.
 const sit = /^Sit down across from Morwen Ashlock/;
 const rows = (t: Tiny) => t.journey.choices().map(c => c.label);
 const row = (t: Tiny, words: RegExp) => rows(t).find(l => words.test(l));

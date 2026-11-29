@@ -77,7 +77,7 @@ export class CompanyChoices {
       // So is a sign one of Imbar's sky's (OR-13: chosen at creation, it had reached no creature).
       if (context.sign && !SettingPort.sky.signs.some(x => x.id === context.sign)) { throw new Error('Unknown sign'); }
       if (context.perk && Traits.of(context.perk)?.category !== 'perk') { throw new Error('Unknown perk'); }
-      const gear = CompanyChoices.gear(context);
+      const gear = CompanyChoices.gear(context, catalog);
       // Rolls placed at creation are six, one to each quality, each three dice.
       const rolled = context.rolled;
       if (rolled && (Object.keys(rolled).length !== 6
@@ -106,8 +106,8 @@ export class CompanyChoices {
   }
   // The gear a companion sets out with: what was given, and the black card chosen at creation, carried from the first
   // (worn, where the charm slot is free: the arcana).
-  private static gear(context: CreatureGenerationContext): string[] {
-    if (context.charm && !Canon.items[context.charm]?.charm?.black) { throw new Error('Unknown black card'); }
+  private static gear(context: CreatureGenerationContext, catalog: ItemCatalogReader): string[] {
+    if (context.charm && !catalog.has(catalog.itemId(context.charm))) { throw new Error('Unknown black card'); }
     return [...context.gear ?? [], ...context.charm ? [context.charm] : []];
   }
   // How the one who comes alone presents, as chosen at creation, is said of the company: "You" of one is them, and is

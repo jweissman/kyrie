@@ -187,8 +187,9 @@ export interface MemberRow {
   face?: Face;
   overlays?: { id: string; name: string; role: string; grants: string[] }[];
 }
-// A card table's hand as it stands (data/generation/town/table.kyrt): the tricks each side has taken, the dealer's
-// leader (one of the major arcana), the company's (the card it wears), and every card of the arcana it carries.
+// A card table's hand as it stands (data/generation/town/neighbours.kyrt's table): the tricks each side has taken,
+// the dealer's leader (one of the major arcana), the company's (the card it wears), and every card of the arcana it
+// carries.
 export interface CardTable { mine: number; hers: number; theirs?: string; yours?: string; carried: string[] }
 export interface LogEntry { at: string; title: string; lines: string[]; tone: 'act' | 'fight' | 'note' | 'fail' }
 export interface Screen {

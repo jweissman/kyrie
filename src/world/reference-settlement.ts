@@ -14,7 +14,7 @@ import { StrategicAtlas } from './strategic-atlas';
 import { Communities } from './community/community';
 import type { Region, Settlement } from './region-writer';
 import making from '../../data/origins/making.json';
-import table from '../../data/generation/town/table.kyrt' with { type: 'text' };
+import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
@@ -144,10 +144,10 @@ export class ReferenceSettlement {
       { s: s.id, innkeeper: s.innkeeper }, 'uneasy ring');
   }
   private static readonly ring = KyrTemplates.parse(uneasy);
-  // The window table (data/generation/town/table.kyrt), its game dealt where the town's people sit.
-  private static readonly dealt = KyrTemplates.parse(table);
+  // The window table (neighbours.kyrt's table section), its game dealt where the town's people sit.
+  private static readonly dealt = KyrTemplates.parse(neighbours).sections.filter(x => x.group === 'table');
   static table(t: string): string[] {
-    return KyrTemplates.choose(ReferenceSettlement.dealt, `${t}:table`).flatMap(x => KyrTemplates.fill(x.lines, { t }));
+    return ReferenceSettlement.dealt.flatMap(x => KyrTemplates.fill(x.lines, { t }));
   }
   // The settlement's place on its country's atlas, as SettlementWriter writes it.
   private static cell(region: Region, i: number): string { return RegionGeography.town(region, i).join(', '); }

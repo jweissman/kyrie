@@ -7,7 +7,8 @@ import type { Catalog, Member, Offers } from './protocol';
 // specs do.
 export class CreationOffers {
   static narrowed(catalog: Catalog, offers?: Offers): Catalog {
-    if (!offers) { return catalog; }
+    // The black cards only where the setting names them (none, unsaid: CreationFlow.card).
+    if (!offers) { return { ...catalog, cards: [] }; }
     const callings = this.kept(catalog.callings, offers.callings), open = new Set(callings.map(x => x.id));
     const ancestries = this.kept(catalog.ancestries, offers.ancestries)
       .map(a => ({ ...a, callings: a.callings.filter(c => open.has(c)) }));

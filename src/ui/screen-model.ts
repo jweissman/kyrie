@@ -111,8 +111,8 @@ export class ScreenModel {
     };
     // Engaged, only what answers the threat (OR-163).
     const recall = CompanyRecall.of(campaign), camp = this.camp(screen, world, here);
-    return Engaged.screen({ ...screen, people: FightHelp.on(campaign, screen), camp,
-      ...TownPlan.of(screen, entities, world, { visited, recall }) }, campaign.schemaList);
+    return Engaged.screen(Engaged.tabled(campaign, { ...screen, people: FightHelp.on(campaign, screen), camp,
+      ...TownPlan.of(screen, entities, world, { visited, recall }) }), campaign.schemaList);
   }
   // What the company's light will not last through, and what may find it meanwhile, said beside each act that takes
   // its time (LightLeft, Wandering).

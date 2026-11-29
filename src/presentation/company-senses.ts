@@ -2,6 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import { ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type World } from '../lang/index';
 import type { PassageModel } from '../ui/passage-model';
 import { AimWords } from './aim-words';
+import type { CardTable } from '../ui/screen-types';
 
 // What the company perceives of itself and of what is about it, for the narrator and the glance's perception (OR-741,
 // the knowledge door's slice of narration and perception): a part of the one door (see Knowing), read of the world
@@ -13,6 +14,18 @@ import { AimWords } from './aim-words';
 // - which things perceived are growing things;
 // - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it).
 export class CompanySenses {
+  // The hand at a card table the company sits at, as it sees it (the arcana's rules keep it: data/rules/arcana.kyr):
+  // the tricks each side has taken, the dealer's leader face up, the company's own, and the cards it carries.
+  static table(campaign: Campaign, id: string): CardTable | undefined {
+    const world = campaign.world, company = campaign.playerActor;
+    if (!company || !world.relates('cardTable') || !world.test(ModuleWriter.call('cardTable', id))) { return undefined; }
+    const carried = world.related('arcanum').map(r => r.args[0]!)
+      .filter(k => world.test(ModuleWriter.call('holding', company, k)));
+    const yours = carried.find(k => world.test(ModuleWriter.call('leads', company, k)));
+    const theirs = world.related('dealerLeads').find(r => r.args[0] === id)?.args[1]?.replace(/^.*__/, '');
+    return { mine: world.number(ModuleWriter.call('tricksMine', id)), hers: world.number(ModuleWriter.call('tricksHers', id)),
+      ...theirs ? { theirs: theirs.replace(/^face_/, '') } : {}, ...yours ? { yours } : {}, carried };
+  }
   // Whether someone is capable of something.
   static capable(campaign: Campaign, actor: string, capability: string): boolean {
     const w = campaign.world;
