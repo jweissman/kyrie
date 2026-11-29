@@ -49,7 +49,7 @@ describe('cold play 1, heard', () => {
       { creatureId: keeper, team: 'goblins' }], { seed: 'cold-one' });
     while (battle.state.actor !== 'ysolde') { battle.step(battle.legalCommands()[0]!); }
     const lines = await said(battle), moves = lines.filter(l => /^\d+\. /.test(l));
-    expect(lines.some(l => /^Turn \d+: /.test(l))).toBe(true);
+    expect(lines.some(l => /'s turn$/.test(l))).toBe(true);
     expect(moves[0]).toMatch(/^1\. Melee Attack/);
     expect(moves.some(m => !/^\d+\. (Melee Attack|Defend|Flee)\b/.test(m))).toBe(true);
     expect(lines.join('\n')).toMatch(/"hp":"\d+\/\d+"/);
