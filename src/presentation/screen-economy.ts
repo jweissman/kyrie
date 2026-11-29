@@ -18,6 +18,11 @@ export class ScreenEconomy {
     /[−-]\d+ coin\b/, /\+\d+ coin\b/, /\bcoin \(\d+ now\)/, /^You know this level now\b/,
   ];
   static update(text: string): boolean { return this.updates.some(r => r.test(text)); }
+  // A line of what happened that is an update: one of the above, or a blow's damage in a fight told after it (the
+  // fight's own page and log tell each blow; the flow tells who struck and who fell).
+  static updated(line: { text: string; kind: string }): boolean {
+    return this.update(line.text) || line.kind === 'fight' && /\btakes? \d+ [a-z]+ damage\b/.test(line.text);
+  }
   static clauses(sentence: string): number { return 1 + ClauseLoad.of(sentence).joints; }
   static clausesOf(lines: readonly string[]): number {
     return lines.flatMap(l => Sentences.split(l)).reduce((n, s) => n + this.clauses(s), 0);
