@@ -27,7 +27,9 @@ describe('Interface › Pages the engine draws', () => {
     expect(OpeningPages.title().rows.map(r => r.id)).toEqual(['begin', 'options', 'quit']);
     const page = OpeningPages.title(kept);
     expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue', 'options', 'quit']);
-    expect(page.hints).toEqual({ backdrop: 'embers', heading: 'name' });
+    // And the encyclopedia, a quiet book link (OR-2514), a hint and no row.
+    expect(page.hints).toEqual({ backdrop: 'embers', heading: 'name',
+      book: { label: 'The encyclopedia', href: 'encyclopedia/index.html' } });
     // Its line under the name, the engine's words (OR-529), drawn under the heading with the studio's emblem beside it.
     expect(page.line).toBe(Identity.line);
     const drawn = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));

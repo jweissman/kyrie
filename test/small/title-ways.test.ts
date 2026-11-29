@@ -27,6 +27,8 @@ describe("the title's ways in", () => {
     const row = /<a [^>]*data-action="encyclopedia"[^>]*>(.*?)<\/a>/.exec(options)?.[1] ?? '';
     expect(row).toMatch(/^<i class="prism-bar row-mark" style="--prism:var\(--tone-blue\)"/);
     expect(row).not.toContain('<svg');
-    expect(html).not.toContain('encyclopedia');
+    // On the title, only its quiet book link, a hint and never a row (OR-2514).
+    expect(html.match(/encyclopedia/g)).toEqual(['encyclopedia', 'encyclopedia', 'encyclopedia']);
+    expect(html).not.toContain('data-action="encyclopedia"');
   });
 });

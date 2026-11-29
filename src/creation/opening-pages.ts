@@ -16,9 +16,13 @@ export type Backdrop = 'embers' | 'curtain' | 'dark' | 'country';
 export type Instrument = 'stars';
 // theme: the backstage's one folio (Folio.theme, OR-1073), which the frame applies to a page read rather than lived:
 // the dark table, its head a quiet line on it, and one parchment leaf of one size; a page without it is the title's.
+// book: the encyclopedia, a quiet way into it beside the page's rows, never a row of its own (the owner, 29 November:
+// "We could bring back the encyclopedia _subtly_ -- no more than a book link from the title page"; OR-2514): its
+// words and where it opens.
 // sky: where the stars' instrument stands its signs, each round the ring in degrees from overhead, and the one overhead
 // as the page comes (CreationReview.sky, OR-1976): the page turns the ring from there and reads the sign overhead.
 export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: 'folio';
+  book?: { label: string; href: string };
   sky?: { signs: { id: string; at: number }[]; zenith?: string } }
 // A row: its id, its words, and as needed what it does said to a reader (said), what the row the keys are on means
 // (say), what it is now (aside), the group it stands under, the address it opens apart (href: the encyclopedia), its
@@ -66,10 +70,13 @@ export class OpeningPages {
   // Options and Quit, in that order (OR-1683: New Game at the top; test/features/interface/title-four.pin holds it).
   // What else it had offered has gone inside: the world a new life begins in is New Game's to ask, the encyclopedia
   // is Options' row, and the campaigns for testing are the address's alone (?campaign=). The game's name its heading
-  // and its line under it, the embers behind it.
+  // and its line under it, the embers behind it; and the encyclopedia, by a quiet book link under the rows, a hint and
+  // never a fifth row (OR-2514): in play it stays unearned until a library is stood in (compactification).
+  static readonly book = { label: 'The encyclopedia', href: 'encyclopedia/index.html' };
   static title(kept?: Kept): EnginePage {
     const step = FirstChoice.title(kept);
-    return { id: 'title', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', heading: 'name' },
+    return { id: 'title', ask: step.ask, chosen: step.chosen,
+      hints: { backdrop: 'embers', heading: 'name', book: OpeningPages.book },
       line: Identity.line,
       rows: [...step.cards.map(c => ({ id: c.id, label: c.name, said: c.said, ...c.id === 'begin' ? { every: true as const } : {} })),
         { id: 'options', label: 'Options' },

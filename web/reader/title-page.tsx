@@ -58,6 +58,9 @@ export class TitlePage {
         {page.line && <p className="title-line">{page.line}</p>}
         <ul>{page.rows.map(row => <li key={row.id}>{TitlePage.row(app, row, item)}</li>)}</ul>
         {page.told && <p className="title-told" data-id="refused" role="status">{page.told}</p>}
+        {/* The encyclopedia, a quiet book link under the rows where the engine hints it (OR-2514), never a row. */}
+        {page.hints.book && <a className="title-book" href={page.hints.book.href} data-id="encyclopedia">
+          <TitlePage.Book />{page.hints.book.label}</a>}
       </nav>}
       over={<>{beat === 'ident' && <TitlePage.Skip skip={skip} />}
         <Toast.View app={app} /></>} />;
@@ -70,6 +73,12 @@ export class TitlePage {
       : app.opening.way.bind(null, way);
     return <ChoiceRow.Button className="way-in" data={{ action: row.id }} label={row.label}
       plain={row.every ? 'every' : 'neutral'} own={{ ...PressGuard.once(go), ...own }} />;
+  }
+  // A small book, open, in the words' ink: the link's mark.
+  static Book() {
+    return <svg className="title-book-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M8 4.2C6.4 3 4.2 2.6 1.5 2.8v9.4c2.7-.2 4.9.2 6.5 1.4 1.6-1.2 3.8-1.6 6.5-1.4V2.8C11.8 2.6 9.6 3 8 4.2zM8 4.2v9.4" />
+    </svg>;
   }
   static focus(way: Way) {
     if (!document.activeElement || document.activeElement === document.body) {

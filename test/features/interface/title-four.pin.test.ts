@@ -21,7 +21,7 @@ describe('Interface › The title\'s core four', () => {
     expect(OpeningPages.title({ ...kept, refused: 'no such world' }).rows.map(r => r.id))
       .toEqual(['begin', 'options', 'quit']);
   });
-  it('is drawn as those rows and nothing else to press', () => {
+  it('is drawn as those rows and nothing else to press, but the encyclopedia\'s quiet book link', () => {
     for (const saved of [undefined, kept]) {
       const app = { state: { phase: 'title', options: {} }, props: { query: new URLSearchParams('dev') },
         opening: { way: () => undefined, kept: () => saved, quit: () => undefined } } as never;
@@ -29,7 +29,10 @@ describe('Interface › The title\'s core four', () => {
       // The studio's mark's Skip, drawn before the title comes up, is the mark's and goes with it.
       const pressed = [...html.matchAll(/<(?:button|a|input|select)\b[^>]*>/g)]
         .map(m => /data-action="([^"]+)"/.exec(m[0])?.[1] ?? '(unnamed)').filter(id => id !== 'skip');
-      expect(pressed).toEqual(OpeningPages.title(saved).rows.map(r => r.id));
+      // The encyclopedia is a hint's quiet link under them, never a row (OR-2514).
+      expect(pressed.filter(id => id !== '(unnamed)')).toEqual(OpeningPages.title(saved).rows.map(r => r.id));
+      expect([...html.matchAll(/<a\b[^>]*>/g)].map(m => m[0])).toEqual(
+        ['<a class="title-book" href="encyclopedia/index.html" data-id="encyclopedia">']);
     }
   });
   it('takes Quit honestly: the game put away, kept, and a way back to the title', () => {
