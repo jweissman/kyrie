@@ -163,7 +163,7 @@
   Relation {t}_u_apprentice_kept(entity). Relation {t}_u_apprentice_fled(entity).
   Measure {t}_u_store_given_at(group). Measure {t}_u_thanked_at(group).
   Topic {t}_u_apprentice_job_ask with {t}_merchant "Ask {{t}_merchant} about the rats in the corn-store" when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
-    Says "'Rats,' says {{t}_merchant}. 'A sack a night, and never a hole gnawed. Clever rats.' At the shelves the apprentice stops, then starts again. A key comes off a nail. 'There's a trapdoor in the floor. Find where they get in. Ten coin, and a lantern.'".
+    Says "'Rats,' says {{t}_merchant}. 'A sack a night, and never a hole gnawed.' At the shelves the apprentice stops, then starts again. A key comes off a nail. 'There's a trapdoor in the floor: find where they get in. Ten coin, and a lantern.'".
     On discuss { Assert knows(actor, {t}_u_apprentice_job). Assert {t}_u_given({t}_u_apprentice_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). Set {t}_u_store_given_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_apprentice_rats with {t}_u_apprentice "Ask the apprentice about the rats" when knows(actor, {t}_u_apprentice_job) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job) once {
@@ -374,7 +374,7 @@
   Entity {t}_u_rats_job: fact "Clear the rats out of the corn-store cellar, under the old corn-store at {town}.".
   Entity {t}_u_rats_source: fact "The rats come up into the cellar by a run of their own from their nest below, over the old drain.".
   Topic {t}_u_rats_job_ask with {t}_merchant "Ask {{t}_merchant} about the rats in the corn-store" when (toldMatter({t}_merchant, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_store)) and not {t}_u_given({t}_u_rats_job) and not {t}_u_done({t}_u_rats_job) once {
-    Says "'They've got into the old corn-store from underneath,' says {{t}_merchant}. 'Rats, {nestof}. I've lost a third of the grain.' A key comes off a nail. 'There's a trapdoor in the floor. Kill them and find where they get in. Ten coin, and a lantern.'{ratsbane}".
+    Says "'Rats, {nestof}, have got into the old corn-store from underneath,' says {{t}_merchant}. 'I've lost a third of the grain.' A key comes off a nail. 'There's a trapdoor in the floor. Kill them, and find where they get in. Ten coin, and a lantern.'{ratsbane}".
     On discuss { Assert knows(actor, {t}_u_rats_job). Assert {t}_u_given({t}_u_rats_job). Give corn_store_key to actor. Assert keyholder(actor, {t}_u_store_lock). }
   }
   Observe {t}_u_rats_run_seen at {t}_u_warren as sign when not knows(party, {t}_u_rats_source) "The rats have worn a path in the dirt along the back wall of the runs. It goes down through the old brickwork, toward the smell of the drain." teaches {t}_u_rats_source.
@@ -672,13 +672,13 @@
   Kind sexton_book "the sexton's book" is document described "The book of the bone-house, kept by every sexton in turn. It says who lies on which shelf, with the old rites for the place. The oldest pages are in another hand.".
   Entity {t}_u_pickers_job: fact "Find what is coming up out of the catacombs under the churchyard at {town}, and lay it.".
   Topic {t}_u_pickers_job_ask with {t}_priest "Ask {{t}_priest} about the bones in the churchyard" when (knows(actor, {t}_u_notice) or been(actor, {t}_u_yard)) and not {t}_u_given({t}_u_pickers_job) and not {t}_u_done({t}_u_pickers_job) once {
-    Says "{{t}_priest} looks at the floor. 'Every morning there are gnawed bones on the path, come up from the catacombs. Job Dunstall says foxes. It is not foxes.' The crypt key is unhooked from a belt. 'Fifteen coin, and the shrine's thanks.'".
+    Says "{{t}_priest} looks at the floor. 'Every morning there are gnawed bones on the path, come up from the catacombs. Job Dunstall says foxes. It is not foxes.' The crypt key is unhooked from a belt: fifteen coin, and the shrine's thanks.".
     On discuss { Assert knows(actor, {t}_u_pickers_job). Assert {t}_u_given({t}_u_pickers_job). Give crypt_key to actor. Assert keyholder(actor, {t}_u_crypt_lock). }
   }
   // The sexton, asked once the stripped shelves are seen, says what he did, and gives up what he has not yet sold, and
   // the bone-house book.
   Topic {t}_u_sexton_asked with {t}_u_sexton "Ask Job Dunstall who opened the old shelves in the ossuary" when knows(actor, {t}_u_pickers_why) and not knows(actor, {t}_u_sexton_sold) once {
-    Says "The sexton leans on his spade a long time. 'The dead don't want it. Bronze by the pound, lead by the hundredweight.' He brings out a sack, and a book on it. 'What's left. The book has the old words for the bone-house.'".
+    Says "The sexton leans on his spade a long time. 'The dead don't want it. Bronze by the pound, lead by the hundredweight.' He brings out a sack, with a book on it of the old words for the bone-house.".
     On discuss { Assert knows(actor, {t}_u_sexton_sold). Give grave_goods to actor. Give sexton_book to actor. }
   }
   Topic {t}_u_sexton_who with {t}_u_sexton "Ask Job Dunstall about the bones on the path" when not knows(actor, {t}_u_pickers_why) once {
@@ -747,7 +747,7 @@
   // With the key, a remedy for the bite: a cave spider's venom stays in the blood after the fight, and a lone first
   // company bitten once had died of it at full health (the builder's descent of 8 November).
   Topic {t}_u_spiders_job_ask with {t}_innkeeper "Ask {{t}_innkeeper} about the old quarry" when (toldMatter({t}_innkeeper, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_pit)) and not {t}_u_given({t}_u_spiders_job) and not {t}_u_done({t}_u_spiders_job) once {
-    Says "'Nobody goes in the old quarry now,' says {{t}_innkeeper}. 'Webs across the adit thick as sailcloth. The Hobb boy went in after a ferret and came out white.' A small key goes down on the counter, and a phial with a waxed cork. 'Twelve coin from the house to whoever burns them out, and the firemen's salve. The phial is for the bite: drink it the moment one has you. Talk to the boy first.'".
+    Says "'Nobody goes in the old quarry now,' says {{t}_innkeeper}. 'Webs across the adit thick as sailcloth, and the Hobb boy came out of it white.' A small key goes down on the counter, and a phial with a waxed cork. 'Twelve coin from the house to whoever burns them out, and the firemen's salve. Drink the phial the moment one has you. Talk to the boy first.'".
     On discuss { Assert knows(actor, {t}_u_spiders_job). Assert {t}_u_given({t}_u_spiders_job). Give quarry_key to actor. Give antidote to actor. Assert keyholder(actor, {t}_u_adit_lock). }
   }
   Topic {t}_u_hobb_told with {t}_u_hobb "Ask Dannel Hobb what he saw in the old quarry" when knows(actor, {t}_u_spiders_job) and not knows(actor, {t}_u_spiders_eggs) once {

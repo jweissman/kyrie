@@ -46,7 +46,7 @@
   }
   Initially Set encounterXp({t}_manor_rats) to 50.
   Topic {t}_manor_cook_rats with {t}_manor_cook "Ask {{t}_manor_cook} what is the matter with the cellar" when able({t}_manor_rats) once {
-    Says "'Rats,' says {{t}_manor_cook}, flatly. 'The steward says it's a matter for the cat, and the cat has handed in her notice.' She does not look at you. 'Eight coin, if someone went down. Take the lantern on the nail by the door and the oil under it: a torch will not see you to the bottom and back. Bring the lantern back.'".
+    Says "'Rats,' says {{t}_manor_cook}, flatly. 'The steward says it's a matter for the cat. Eight coin, if someone went down. Take the lantern on the nail by the door and the oil under it, and bring the lantern back.'".
   }
   Topic {t}_manor_cook_ratsdone with {t}_manor_cook "Tell {{t}_manor_cook} the cellar is clear" when not able({t}_manor_rats) and at(party, {t}_manor_kitchen) once {
     Says "'Well,' says {{t}_manor_cook}. She goes to the dresser and takes down a coin-dish, and counts out eight coin, and then stands there with a mutton pie she did not appear to be holding a moment ago. 'Sit. Eat. Nobody in this house has said thank you in nine years, so you may have the pie instead.'".
@@ -131,10 +131,10 @@
   Relation {t}_boy_well(group).
   Rule {t}_boy_mends when state({t}_stones_niche, restored) and not {t}_boy_well(party) says "Somewhere above, in the Hall, a boy stops humming." { Assert {t}_boy_well(party). }
   Topic {t}_manor_cook_tam with {t}_manor_cook "Ask {{t}_manor_cook} about the boy" when true once {
-    Says "'Wimble,' says {{t}_manor_cook}, and her voice changes. 'He went up the hill on a dare in the autumn, and came down a week after at the back door in his stockinged feet, and did not know me. He knows me now. He hums.' She puts a spoon in the pot. 'If you are going up there, bring me the hearing of it.'".
+    Says "'Wimble,' says {{t}_manor_cook}, and her voice changes. 'He went up the hill on a dare in the autumn. A week after he came down in his stockinged feet, not knowing me. Now he hums. If you are going up there, bring me the hearing of it.'".
   }
   Topic {t}_manor_boy_talk with {t}_manor_boy "Ask Wimble what he heard on the hill" when true once {
-    Says "{{t}_manor_boy} turns the potato over. 'There was a bell under. I went down to see it.' He stops, white. 'Does she know I took the cup? It was lying there on its own. I put it in my shirt and went up the stair, and then I don't know.'".
+    Says "{{t}_manor_boy} turns the potato over. 'There was a bell under. I went down to see it.' He goes white. 'Does she know I took the cup? I put it in my shirt and went up the stair, and then I don't know.'".
   }
   // What he said is only that there was a bell: that his humming is the chime is learned by striking it, having heard
   // him (stones_chime_learned), not here (cold play 5's 37: the company had it in its notes from "There was a bell").
@@ -147,22 +147,22 @@
   Relation {t}_roadwood_open(group). Relation {t}_roadwood_shared(group). Relation {t}_roadwood_hall(group).
   Entity {t}_roadwood_grant: fact "The Empire's grant of the road, in the Hall's muniments: fifty paces either side of the road belong to the road, not to the Hall or the town; whoever cuts there owes the road its keeping.".
   Topic {t}_reeve_chain with {t}_reeve "Ask {{t}_reeve} about the chain at the Hall" when true once {
-    Says "'The chain across the old road at the Hall's end went up six years ago,' says {{t}_reeve}, 'when the family stopped coming. The steward says the road-wood is the Hall's. The wardens have cut there since before there was a Hall, and my father was put out of that house for saying so.' He studies his boots. 'Find the paper. There is always one.'".
+    Says "'The chain went up across the old road six years ago,' says {{t}_reeve}, 'when the family stopped coming. The steward says the road-wood is the Hall's. My father was put out of that house for saying it was not. Find the paper. There is always one.'".
     On discuss { Assert {t}_roadwood_open(party). }
   }
   Topic {t}_manor_steward_chain with {t}_manor_steward "Ask {{t}_manor_steward} about the chain across the road" when {t}_roadwood_open(party) once {
-    Says "'The chain stays,' says {{t}_manor_steward}. 'The family's charter gives the road-wood to the Hall. The wardens cut there by sufferance, and have forgotten it was sufferance.' A pause a quarter-inch too long. 'There is an older paper, in the press in the library. I have not had the key since I was a girl, and I will not ask the cook.'".
+    Says "'The chain stays,' says {{t}_manor_steward}. 'The family's charter gives the road-wood to the Hall, and the wardens cut there by sufferance.' A pause a quarter-inch too long. 'There is an older paper, in the press in the library. I have not had its key since I was a girl.'".
   }
   Topic {t}_manor_keeper_chain with {t}_manor_keeper "Ask {{t}_manor_keeper} about the chain" when true once {
-    Says "'I stand here,' says {{t}_manor_keeper}. 'Six years. A man comes to cut, I say not today, and he goes. The reeve's father was my corporal.' He looks at the chain as at an old injury. 'I would very much like to be told it was somebody else's business.'".
+    Says "'I stand here,' says {{t}_manor_keeper}. 'Six years. A man comes to cut, I say not today. The reeve's father was my corporal. I would like to be told it was somebody else's business.'".
     On discuss { Assert {t}_roadwood_open(party). }
   }
   Topic {t}_steward_reads with {t}_manor_steward "Ask {{t}_manor_steward} to read the parchment in the press" when state({t}_manor_press, open) and not knows(party, {t}_roadwood_grant) once {
-    Says "{{t}_manor_steward} goes through the press-door as into cold water, and comes back holding a parchment out as if it might bite. She reads it with a finger under each line, going grey. 'That is the Emperor's hand. I was taught it as a girl, for the Hall's seals.' She reads it aloud to the end, and sits down on the nearest chest. 'Well.'".
+    Says "{{t}_manor_steward} goes through the press-door, and comes back with a parchment. She reads it with a finger under each line, going grey. 'That is the Emperor's hand. I was taught it as a girl, for the Hall's seals.' She reads it aloud to the end, and sits down. 'Well.'".
     On discuss { Assert knows(actor, {t}_roadwood_grant). }
   }
   Topic {t}_steward_reads_broken with {t}_manor_steward "Ask {{t}_manor_steward} to read the parchment in the press" when state({t}_manor_press, broken) and not knows(party, {t}_roadwood_grant) once {
-    Says "{{t}_manor_steward} looks at the cracked paint of the press-door and says nothing, which costs you more than words. She comes back holding a parchment out as if it might bite, and reads it with a finger under each line, going grey. 'That is the Emperor's hand. I was taught it as a girl, for the Hall's seals.' She reads it aloud to the end, and sits down on the nearest chest. 'Well.'".
+    Says "{{t}_manor_steward} looks at the cracked paint of the press-door and says nothing. She comes back with a parchment, and reads it with a finger under each line, going grey. 'That is the Emperor's hand. I was taught it as a girl, for the Hall's seals.' She reads it aloud to the end, and sits down. 'Well.'".
     On discuss { Assert knows(actor, {t}_roadwood_grant). }
   }
   Thing {t}_manor_deed "the road-grant in the press" at {t}_manor_muniments {
@@ -174,11 +174,11 @@
   Observe {t}_manor_deed_seen at {t}_manor_muniments when not state({t}_manor_deed, read) "A sheet of cream parchment with a lead seal lies in the fan of papers, and has been lying there since someone put it down and did not pick it up again.".
   // Settling it: shared between the two, on the condition both keep the road; or given to the Hall alone.
   Topic {t}_reeve_settled with {t}_reeve "Tell {{t}_reeve} what the grant says" when knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) once {
-    Says "{{t}_reeve} listens with his hat in his hand. 'Fifty paces either side belong to the road. Not to the Hall, not to the wardens.' A short rough laugh. 'The wardens will keep the road from the green to the Hall's gate. If the Hall keeps it from there to the ford, I will cut nothing without a licence.' He presses twelve coin on you, and will not take it back.".
+    Says "{{t}_reeve} listens with his hat in his hand. 'Fifty paces either side belong to the road. The wardens will keep it from the green to the Hall's gate. If the Hall keeps it from there to the ford, I will cut nothing without a licence.' He presses twelve coin on you, and will not take it back.".
     On discuss { Assert {t}_roadwood_shared(party). Increase quantity(actor, gold) by 12. }
   }
   Topic {t}_steward_settled with {t}_manor_steward "Show {{t}_manor_steward} the grant" when knows(party, {t}_roadwood_grant) and {t}_roadwood_shared(party) once {
-    Says "{{t}_manor_steward} reads it twice, at arm's length, and her shoulders let go. 'The Hall keeps its half of the road. Tell Hale he may take the chain down, and that the family was wrong. I will write it so to the family myself.' From the ring of keys she takes a small purse. 'The Hall is not ungrateful. It merely takes a long while to say so.'".
+    Says "{{t}_manor_steward} reads it twice, and her shoulders let go. 'The Hall keeps its half of the road. Tell Hale he may take the chain down, and that the family was wrong.' From the ring of keys she takes a small purse. 'The Hall is not ungrateful. It merely takes a long while to say so.'".
     On discuss { Give 10 gold to actor. Assert willing({t}_manor_keeper, actor). Set hire({t}_manor_keeper) to 0. }
   }
   Topic {t}_steward_hall_only with {t}_manor_steward "Give {{t}_manor_steward} the grant, and say nothing to the reeve" when knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) once {

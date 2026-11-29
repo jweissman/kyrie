@@ -121,7 +121,7 @@
     Change take "Press a strip of soft wax to the chime's lip, and draw it away" from plain to taken.
   }
   Topic {t}_hesper_wax with {t}_hesper "Show Hesper Lowe the wax from the chime" when state({t}_chime_wax, taken) and not {t}_bell_cast(party) once {
-    Says "Hesper Lowe holds the wax to the light a long time without breathing. 'Somebody *meant* this. It has been ringing longer than my town has had a name.' She gives you what money she has: twenty-five. 'I will cast it tonight. Tell nobody where it came from.'".
+    Says "Hesper Lowe holds the wax to the light without breathing. 'Somebody *meant* this.' She gives you what money she has: twenty-five. 'I will cast it tonight. Tell nobody where it came from.'".
     On discuss { Give 25 gold to actor. Assert {t}_bell_cast(party). }
   }
   // The new bell hangs over the well once Hesper has cast it, and is rung from the green; what answers is the way under the hill.
@@ -142,7 +142,7 @@
   Item {t}_spoon "a Hall spoon" is {t}_spoon_kind at {t}_stones_under hidden until {t}_spoon_found.
   Discovery {t}_spoon_found "Under the dust at the foot of the lowest niche, where the cup stood, lies a silver spoon with the Hall's arms on it." { Found by searching {t}_stones_under "In the ring of dust where the cup stood, a thumb's depth down, something silver.". }
   Topic {t}_steward_spoon with {t}_manor_steward "Show {{t}_manor_steward} the spoon from the undercroft" when holding(party, {t}_spoon_kind) and not {t}_spoon_told(party) once {
-    Says "{{t}_manor_steward} looks at the spoon a long time. 'Fifteen,' she says. 'There were *fifteen*.' She laughs once, a hand over it. 'Keep it. I find I prefer fourteen.'".
+    Says "'Fifteen,' says {{t}_manor_steward}, looking at the spoon a long time. 'There were *fifteen*.' She laughs once. 'Keep it. I find I prefer fourteen.'".
     On discuss { Assert {t}_spoon_told(party). }
   }
   // Papers in the muniments about the reeve's father: more than one reading.
@@ -168,7 +168,7 @@
   Entity {t}_fenn_wrote: fact "Fenn's father wrote to the family to say the grant made the chain theirs only to the road-wood's edge, and begged them not to be angry.".
   Entity {t}_fenn_lied_to: fact "The Hall's old steward told Fenn's father the paper was a forgery, knowing it was not, to keep his own place.".
   Topic {t}_fenn_truth_told with {t}_reeve "Tell {{t}_reeve} what the papers say of his father" when knows(party, {t}_fenn_dismissed) and knows(party, {t}_fenn_lied_to) and not {t}_fenn_truth(party) and not {t}_fenn_kind(party) once {
-    Says "{{t}_reeve} hears the three papers through. At the third he puts his hat over his face. 'He was right, and they told him he was not, and he believed them.' A while. 'Thank you. I did not want to know, and I am glad I do.'".
+    Says "{{t}_reeve} hears the three papers through, and puts his hat over his face. 'He was right. They told him he was not, and he believed them. I did not want to know, and I am glad I do.'".
     On discuss { Assert {t}_fenn_truth(party). Increase quantity(actor, gold) by 10. }
   }
   Topic {t}_fenn_kind_told with {t}_reeve "Tell {{t}_reeve} only that his father was an honest man" when knows(party, {t}_fenn_dismissed) and not {t}_fenn_truth(party) and not {t}_fenn_kind(party) once {
@@ -231,7 +231,7 @@
   Entity {t}_court_invite: fact "The Hall's family, at court, has asked who read the Empire's grant of the road, and would like to know the names: a door at court, left open for whoever can read what no one else can.".
   // ---- What the company has heard in several towns: the companions notice a pattern, and none says what it is.
   Topic {t}_iv_pattern with {t}_iv "Ask Isaure Venn whether the things you have heard belong together" when travelsWith({t}_iv, party) and heard_threads(party) >= 3 once {
-    Says "Isaure Venn counts on her fingers and runs out. 'A coin too bright. A wheel with a wing, a tablet, a sermon. A grey blank on a painted road called the Works. They all have the same shape.' She puts her pen down. 'I shall write them down and say nothing. That is what one does with a pattern before it is a theory.'".
+    Says "Isaure Venn counts on her fingers and runs out. 'A coin too bright. A wheel with a wing, a tablet, a sermon. A grey blank on a painted road called the Works. They all have the same shape, and I shall say nothing until it is a theory.'".
   }
   Topic {t}_an_pattern with {t}_anselm "Ask Brother Anselm what he makes of what you have heard" when travelsWith({t}_anselm, party) and heard_threads(party) >= 3 once {
     Says "'The house has a word for this,' says Brother Anselm Tarr. 'A *sign*. I have been careful with it all my life. But a road kept without being told to, and a coin, and a standard, and a preacher: I should say somebody is *keeping* something, and has been for a very long while.'".
@@ -252,7 +252,7 @@
     On discuss { Assert willing({t}_iv, actor). Set hire({t}_iv) to 0. }
   }
   Topic {t}_iv_grant with {t}_iv "Ask Isaure Venn what she makes of the grant" when travelsWith({t}_iv, party) and knows(party, {t}_roadwood_grant) once {
-    Says "'It is a *writ of keeping*,' says Isaure Venn, and has to sit down. 'They did not own the road. They *kept* it, for whoever comes next. If the Hall read it so, they would be proud of the chain coming down.' She stops. 'And that clause, as far as the Works. I would rather the Works were not a story.'".
+    Says "'It is a *writ of keeping*,' says Isaure Venn, and has to sit down. 'They did not own the road. They *kept* it, for whoever comes next. And that clause, as far as the Works: I would rather the Works were not a story.'".
   }
   Topic {t}_iv_crowbar with {t}_iv "Ask Isaure Venn what she thinks of forcing the press" when travelsWith({t}_iv, party) and state({t}_manor_press, broken) once {
     Says "Isaure Venn has the face of a person offered a cake with a hair in it. 'It is a thing,' she says carefully, 'that can be done. I would rather it had not been, and I would rather you did not do it twice. The paper is older than the door.'".
@@ -273,7 +273,7 @@
     Remarks at {t}_manor_kitchen "Isaure Venn is given a heel of bread by Orla Pennick, and a look that goes through her. 'You,' says Orla Pennick, 'read.' 'Yes,' says Isaure Venn. 'Good. The steward does not. She counts.'".
   }
   Topic {t}_iv_stay with {t}_iv "Ask Isaure Venn if she would rather stay and copy the stage" when travelsWith({t}_iv, party) and at(party, {station}_office) once {
-    Says "'Stay?' says Isaure Venn. 'Here, with the day-book and the map?' She has gone pale. 'I should like to more than anything. But I will not let it be the last of me. Come back. Bring me the Works.'".
+    Says "'Stay here?' says Isaure Venn, gone pale. 'I should like to more than anything. But I will not let it be the last of me. Come back, and bring me the Works.'".
     On discuss { Retract travelsWith({t}_iv, party). Assert {t}_iv_stays(party). }
   }
   Rule {t}_iv_settles when {t}_iv_stays(party) and at({t}_iv, {t}_taproom) {
@@ -299,11 +299,11 @@
   }
 --- anselm road 1 if station
   Topic {t}_anselm_lady with {t}_anselm "Tell {{t}_anselm} about the Lady of Wayfarers at the posting-house" when knows(party, {station}_wayfarer) once {
-    Says "{{t}_anselm} listens with his hands folded, and is silent a long time. 'Waved on. Not worshipped. Asked only that the road be kind. If that is the oldest thing this country does, I have a very large question about what the rest is *for*.' A breath. 'I shall go and see whether she waves at me.'".
+    Says "{{t}_anselm} is silent a long time. 'Waved on, not worshipped. Asked only that the road be kind. Then I have a very large question about what the rest of our faith is *for*. I shall go and see whether she waves at me.'".
     On discuss { Assert willing({t}_anselm, actor). Set hire({t}_anselm) to 0. }
   }
   Topic {t}_anselm_bowl with {t}_anselm "Ask {{t}_anselm} what he made of the Lady's bowl" when travelsWith({t}_anselm, party) and been(party, {station}_shrine) once {
-    Says "'I left a coin,' says {{t}_anselm}. 'I told myself it was courtesy. Then the lamp steadied, and a draught went by the back of my neck, and it did not feel like self-deception.' He is not smiling. 'It does not refute me. It does not refute *her* either.'".
+    Says "'I left a coin,' says {{t}_anselm}. 'Then the lamp steadied. A draught went by the back of my neck. It did not feel like self-deception.' He is not smiling.".
   }
 --- anselm plain 1 unless station
   Topic {t}_anselm_join with {t}_anselm "Ask {{t}_anselm} to come and see where the coins come from" when been(party, {t}_stones_under) once {

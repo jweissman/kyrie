@@ -35,26 +35,26 @@
     Greets "A very old woman has been set in a chair in the lee of the door with a blanket to her chin and a rosary of dried peas. 'Is it lit?' she says, not to you. 'It is lit, Mam,' somebody says from inside. 'Then I may sit,' she says.".
   }
   Topic {t}_tie_ask with {t}_innkeeper "Ask {{t}_innkeeper} why the lamp is kept in the window" when toldMatter({t}_innkeeper, actor) and not knows(actor, {site}_named) once {
-    Says "'For my brother, who went out to {sitename}, in {where}, and did not come back,' says {{t}_innkeeper}. 'Mam kept his bed. She will not see the week out: two days, the herb-wife says. She asks every morning if the lamp is lit. If I could put one thing in her hands from out there, whatever it was.'".
+    Says "'For my brother,' says {{t}_innkeeper}. 'He went out to {sitename}, in {where}, and did not come back. Mam kept his bed. She will not see the week out: two days, the herb-wife says. She asks every morning if the lamp is lit. If I could put one thing in her hands from out there, whatever it was.'".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). Assert {t}_tie_asked(party). }
   }
   Observe {t}_tie_seen at {site} when not holding(party, {t}_tie_kind) and not {t}_tie_done(party) "A cold fire-ring, a crushed bed of bracken, and under a stone a small grey pouch sewn with red letters. Someone slept here once, and meant to be back.".
   Entity {t}_tie_alive: fact "The one who slept at {sitename} got up in the morning and walked away down the water, on his own feet.".
   Observe {t}_tie_tracks at {site} as sign noticed by woodcraft when true "Under the bracken, where the bed was crushed, one set of heel-prints goes down to the stream and does not come back: even, unhurried, a man with a pack on and nothing wrong with him. Whoever slept here rose, and went on." teaches {t}_tie_alive.
   Topic {t}_tie_back with {t}_innkeeper "Show {{t}_innkeeper} the pouch from {sitename}" when holding(party, {t}_tie_kind) and not {t}_tie_lost(party) and not {t}_tie_done(party) once {
-    Says "{{t}_innkeeper} holds the pouch in both hands. 'My mother's stitching.' They take the lamp from the window, put it out, and bring it back lit. 'I shall tell her myself. Here. You have earned more than this.'".
+    Says "{{t}_innkeeper} holds the pouch in both hands. 'My mother's stitching.' They take the lamp from the window, put it out, and bring it back lit. 'Here. You have earned more than this.'".
     On discuss { Assert {t}_tie_done(party). Give 14 gold to actor. }
   }
   Topic {t}_tie_nan_pouch with {t}_tie_nan "Put the pouch in the old woman's hands" when holding(party, {t}_tie_kind) and not {t}_tie_lost(party) and not {t}_tie_done(party) once {
-    Says "The old woman finds the pouch with her thumbs, and is a long time at the corner where the thread is doubled. 'I ran out of red,' she says. 'I thought, he will not look at the corner.' She lays it flat in her lap. 'Tell my son I shall want my tea.' She presses coppers and a silver from her sleeve into your palm.".
+    Says "The old woman finds the pouch with her thumbs, and is a long time at the corner where the thread is doubled. 'I ran out of red. Tell my son I shall want my tea.' She presses coppers and a silver from her sleeve into your palm.".
     On discuss { Assert {t}_tie_done(party). Assert {t}_tie_nan_first(party). Give 8 gold to actor. }
   }
   Topic {t}_tie_nan_walked with {t}_tie_nan "Tell the old woman that whoever slept at {sitename} rose and walked away on his own feet" when knows(party, {t}_tie_alive) and not {t}_tie_lost(party) and not {t}_tie_hope(party) once {
-    Says "'Walked,' says the old woman. 'On his feet. Then he is somewhere.' You have not given her peace; you have given her a road. 'You are certain of the heel-prints?' You are. She asks the carters every morning after that.".
+    Says "'Walked,' says the old woman. 'On his feet. Then he is somewhere.' You have not given her peace; you have given her a road. She asks the carters every morning after that.".
     On discuss { Assert {t}_tie_hope(party). }
   }
   Topic {t}_tie_late with {t}_innkeeper "Show {{t}_innkeeper} the pouch from {sitename}, too late" when holding(party, {t}_tie_kind) and {t}_tie_lost(party) and not {t}_tie_done(party) once {
-    Says "{{t}_innkeeper} takes the pouch and holds it as if it were still warm. 'Two days. She asked about the lamp the morning she went, and it was lit.' They do not look at you. 'I will put it in with her. Take this.'".
+    Says "{{t}_innkeeper} holds the pouch as if it were still warm. 'Two days. She asked about the lamp the morning she went, and it was lit. I will put it in with her. Take this.'".
     On discuss { Assert {t}_tie_done(party). Give 4 gold to actor. }
   }
   Rule {t}_tie_dies_unasked heard at {t}_green when not {t}_tie_asked(party) and not {t}_tie_done(party) and not {t}_tie_lost(party) and watch(clock) >= 288 says "Somewhere in {town} a door is shut softly, and a cloth is tied round the lamp in the window of the inn." { Assert {t}_tie_lost(party). }
@@ -76,7 +76,7 @@
     Greets "A young man in a coat cut for a better year leans on the well-curb, watching the road. 'My father's measure,' he says, before you have asked. 'Given, not lent. There is nothing in writing, naturally. There never is, with a gift.'".
   }
   Topic {t}_tie_ask with {t}_merchant "Ask {{t}_merchant} what they have lent that was not returned" when toldMatter({t}_merchant, actor) and not knows(actor, {site}_named) once {
-    Says "'A brass-bound measure,' says {{t}_merchant}. 'Eight years since, I lent it to a surveyor who wanted to value what lay at {sitename}, in {where}. Every weight I sell is matched to it. His son is in the street saying it was a gift, and going to fetch it. Whoever has it by the market may set the weights. I should like it to be me.'".
+    Says "'A brass-bound measure,' says {{t}_merchant}. 'Eight years since, I lent it to a surveyor valuing what lay at {sitename}, in {where}. Every weight I sell is matched to it. His son is going to fetch it. Whoever has it by the market may set the weights.'".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). Assert {t}_tie_asked(party). }
   }
   Topic {t}_tie_heir_ask with {t}_tie_heir "Ask the surveyor's son what he wants with the measure" when not {t}_tie_back(party) once {
@@ -102,7 +102,7 @@
     On discuss { Decrease quantity(actor, gold) by 24. Give {t}_tie_kind to actor. }
   }
   Topic {t}_tie_shame with {t}_tie_heir "Tell the surveyor's son that you know the loan was never a gift" when {t}_tie_back(party) and not {t}_tie_done(party) and capable(party, insight) once {
-    Says "You say it quietly, as to a neighbour you share a well with, and watch it find its place in his face. 'My father wrote home that he had lost it,' says the surveyor's son, to the ground. 'It is easier to say it was given.' He sets the brass-bound measure in your hands. 'Say nothing at the stalls. I shall go quietly.'".
+    Says "You say it quietly, as to a neighbour you share a well with. 'My father wrote home that he had lost it,' says the surveyor's son, to the ground. He sets the brass-bound measure in your hands. 'Say nothing at the stalls. I shall go quietly.'".
     On discuss { Give {t}_tie_kind to actor. }
   }
   Topic {t}_tie_back_to with {t}_merchant "Give {{t}_merchant} back the measure from {sitename}" when holding(party, {t}_tie_kind) and not {t}_tie_lost(party) and not {t}_tie_done(party) once {
@@ -110,7 +110,7 @@
     On discuss { Assert {t}_tie_done(party). Give 12 gold to actor. }
   }
   Topic {t}_tie_late_to with {t}_merchant "Give {{t}_merchant} back the measure, now that the market has gone elsewhere" when holding(party, {t}_tie_kind) and {t}_tie_lost(party) and not {t}_tie_done(party) once {
-    Says "{{t}_merchant} takes the measure and does not fill it. 'Four days he has stood there, and half this market has taken home a false weight as honest. I may have it back. I may not have back what it was for.' They count out what they have. 'I should not call it a payment.'".
+    Says "{{t}_merchant} takes the measure and does not fill it. 'Four days he has stood there, and half this market has taken home a false weight as honest.' They count out what they have. 'I should not call it a payment.'".
     On discuss { Assert {t}_tie_done(party). Give 5 gold to actor. }
   }
   Rule {t}_tie_turns heard at {t}_green when {t}_tie_back(party) and not {t}_tie_done(party) and not {t}_tie_lost(party) and watch(clock) >= 260 says "In the market the merchant's weights are being weighed against the other measure by a woman with a basket and a hard face, and are found to be short, as they are, by a thimble; and nobody is laughing, but nobody is looking at the merchant either." { Assert {t}_tie_lost(party). }
@@ -146,7 +146,7 @@
     On discuss { Assert {t}_tie_done(party). Give 10 gold to actor. }
   }
   Topic {t}_tie_cattle_told with {t}_priest "Tell {{t}_priest} the cairn was broken by cattle, not by the boy" when knows(party, {t}_tie_cattle) and not {t}_tie_cleared(party) once {
-    Says "{{t}_priest} is silent for as long as a prayer, and does not say one. 'Cattle. So the drover has a fine to pay, and the boy may go. I shall have the drover carry the bread this spring, with his own herd behind him.' A pause. 'I should not have let them find a person, when they could have found a hoof.'".
+    Says "{{t}_priest} is silent as long as a prayer. 'Cattle. So the drover has a fine to pay, and the boy may go. The drover will carry the bread this spring, with his own herd behind him. I should not have let them find a person, when they could have found a hoof.'".
     On discuss { Assert {t}_tie_cleared(party). Assert {t}_tie_done(party). Give 6 gold to actor. }
   }
   Observe {t}_tie_cleared_after at {t}_green when {t}_tie_cleared(party) "The drover has been seen driving his beasts down the hill road on foot behind them, with a sack of loaves on his back and a face like a man who has been spoken to by a priest. The boy sits on the well-curb eating one.".
