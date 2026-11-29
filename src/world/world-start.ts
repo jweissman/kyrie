@@ -8,6 +8,7 @@ import { StockOpenings } from './stock-openings';
 import { Career } from './career';
 import { FirstAims } from './first-aims';
 import { RegionRecruits } from './region-recruits';
+import { Standings } from './standings';
 
 type Begun = NonNullable<ReturnType<typeof Origins.write>>;
 interface At { seed: string; region: Region; placements: Placement[]; party: CreatureGenerationContext[];
@@ -35,10 +36,19 @@ export class WorldStart {
     const career = Career.first(at.seed, at.region, { root: at.root, files: at.files, start: told?.start });
     const home = FirstAims.home(at.region, told?.start), aims = told && FirstAims.write(at.region, home,
       { root: at.root, files: at.files, career: career.length > 0 });
-    at.modules.push(...opened ? [opened.request] : [], ...told ? [told.request] : [], ...career, ...aims ? [aims] : []);
+    // The standing the life begins in, for one protagonist (Standings): its station, its work and its clocks.
+    const standing = told && at.party.length === 1 ? Standings.modules(at.region, home, { base, member: at.party[0] })
+      : [];
+    at.modules.push(...opened ? [opened.request] : [], ...told ? [told.request] : [], ...career, ...aims ? [aims] : [],
+      ...standing);
     if (!told || at.party.length === 1) { this.arrival(at.region, { size: at.party.length, contacts: at.contacts,
       start: told?.start.place }, at); }
     return told;
+  }
+  // The protagonist as their standing outfits them, and the coin the company sets out with (Standings).
+  static kit(member: CreatureGenerationContext): CreatureGenerationContext { return Standings.kit(member); }
+  static started(told: Begun | undefined, member: CreatureGenerationContext | undefined) {
+    return Standings.started(told, member);
   }
   // Why the company came, written as a module of its own (see RegionRecruits.arrival).
   private static arrival(region: Region, company: { size: number; contacts: Contact[]; start?: string },

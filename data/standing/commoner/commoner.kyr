@@ -1,0 +1,14 @@
+Module standing "A commoner" {
+  // Nobody's, with a living to make (doc/design/direction-2026-11-29-standing.md). The heroic undertakings are not
+  // offered while lowly (the First Aims, the Rì's commission, a quest-giver's heroic work: each asks
+  // `not lowly(party)`). Twenty coin of wages, and the store-keeper vouches for them: the station becomes a hero's,
+  // said once.
+  Entity party: group "You".
+  Place home "the town" is room. Place shop "the store" is room.
+  Entity storekeeper: group "the store-keeper".
+  Initially Assert stationOf(party, station_commoner).
+  Objective living when lowly(party) and wages(party) < 20 toward shop "Earn your living in {home}: hire on at the store, or split wood at the house.".
+  Rule vouched when lowly(party) and wages(party) >= 20 says "‘You're honest, and you don't shirk,’ says {storekeeper}. ‘I'll vouch for you to anyone.’ People in {home} know your name now. There is other work for you here." {
+    Retract stationOf(party, station_commoner). Assert stationOf(party, station_hero). Increase standingWith(storekeeper, party) by 1. }
+  Goal false.
+}

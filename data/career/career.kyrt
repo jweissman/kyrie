@@ -17,11 +17,13 @@ Module career "The Rì's commission" {
   Entity knighted: fact "You are a knight of the Rì's, dubbed at the Llys of Dun Rìerdan for slaying {name}.".
   Entity paid: fact "The royal game-warden has paid the Rì's price for {name}.".
   // Seen under the notices when the company is next on the green after reading them: never what reading the town's own
-  // jobs opens, which leads with them (test/decision-frame).
+  // jobs opens, which leads with them (test/decision-frame); and never by a commoner (station.kyr's lowly), who is not
+  // the Rì's to commission until vouched for.
   Relation passed(group).
   Rule passed_by when knows(party, notice) and not at(party, green) and not passed(party) { Assert passed(party). }
   Action read_commission(actor: group, site: place) "Search under the notices for the Rì's commission" {
-    Requires able(actor) and at(actor, site) and at(actor, green) and knows(actor, notice) and passed(actor) and not knows(actor, commission).
+    Requires able(actor) and at(actor, site) and at(actor, green) and knows(actor, notice) and passed(actor) and not knows(actor, commission)
+      and not lowly(actor).
     Time 1. Resolve rummage(actor). On success { Assert knows(actor, commission). }
     Result "Under the town's notices, a sheet under the Rì's seal. {said}".
     Otherwise "You search beneath the town's notices, but find only the papers already posted.".

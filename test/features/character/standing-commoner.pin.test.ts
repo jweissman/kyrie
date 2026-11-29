@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'bun:test';
+import { PlayTool } from '../../../src/cli/play-tool';
+import { Runner, type Said } from '../../../src/cli/runner';
+import { RunnerFight } from '../../../src/cli/runner-fight';
+import { Milestones, ModuleWriter } from 'kyr-lang';
+import { AsMeant } from '../../support/as-meant';
+import { GoldenWalk } from '../../support/golden-walk';
+import { TalkWay } from '../../support/talk-way';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The commoner lives in the engine (the
+// owner, 29 November, evening: "The commoner shouldn't have access to most heroic-level quests and engagements — they
+// should have to 'live' in the engine, make an earning, use their fatigue points wisely"; doc/design/
+// direction-2026-11-29-standing.md; the feature map's standing-start). On s0, the reference town, a commoner sets out
+// with three coin and a knife. They hire on at the store for the day and split wood for the house, each paying a little
+// and spending their strength, until they are weary and nobody will take them on; they sleep at the shrine for a coin,
+// eat, and go back to work, day after day, the purse never below nothing and no work taken weary. At twenty coin of
+// wages the store-keeper vouches for them: the station is a hero's, said once, and the commoner's own aim is gone. On
+// Iscoed, the golden walk's opening and the corn-store's cellar played as a commoner: two parts of the First Aims done,
+// and the undertaking not offered while lowly.
+const P = (x: string) => `region__s1_${x}`;
+describe('Character › The commoner lives in the engine', () => {
+  it('earns a living by the day in the first town, spent and slept, until someone vouches for them', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
+      '--opening', 'none', '--standing', 'commoner']));
+    const r = new Runner(journey.session), w = () => journey.session.campaign.world;
+    const n = (name: string, ...args: string[]) => w().number(ModuleWriter.call(name, ...args));
+    const holds = (name: string, ...args: string[]) => w().test(ModuleWriter.call(name, ...args));
+    let s = r.said('look');
+    const labels = () => TalkWay.rows(s).map(x => x.label);
+    // Every turn: the purse never below nothing, and no work taken weary.
+    const act = async (words: string) => {
+      const weary = holds('weary', 'party');
+      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label));
+      s = way.said;
+      if (!way.o) { throw new Error(`${words}: ${labels().join(' | ')}`); }
+      if (/^Hire on|^Split wood/.test(way.o.label)) { expect(weary).toBe(false); }
+      const next = await r.ask(JSON.stringify({ act: way.o.id }));
+      if ('error' in next) { throw new Error(`${words}: ${next.error}`); }
+      s = next as Said;
+      expect(n('quantity', 'party', 'gold')).toBeGreaterThanOrEqual(0);
+    };
+    const aims = () => (s.aims ?? []).map(a => a.id);
+    // Three coin and a knife; nobody's; the living to make the one aim of the standing.
+    expect([n('quantity', 'party', 'gold'), holds('stationOf', 'party', 'station_commoner')]).toEqual([3, true]);
+    await act('^To the landing');
+    expect(aims()).toContain('standing__living');
+    let days = 0;
+    while (n('wages', 'party') < 20 && days++ < 8) {
+      await act("^To Levan's store");
+      // A ration bought for the morrow where the purse runs to it.
+      if (n('quantity', 'party', 'rations') < 1 && n('quantity', 'party', 'gold') >= 2) { await act('^Buy › A ration'); }
+      await act('^Hire on');
+      await act('^To the landing'); await act("^To Finnan's house");
+      await act('^Split wood');
+      // Spent: nobody takes on a weary body.
+      expect(holds('weary', 'party')).toBe(true);
+      expect(labels().some(l => /^Split wood/.test(l))).toBe(false);
+      await act('^To the landing'); await act('^To the shrine');
+      await act('^Take .*pallet');
+      expect(holds('weary', 'party')).toBe(false);
+      await act('^To the landing');
+    }
+    // Four days of it, the wages all told; vouched for, a hero now, and the living no longer the aim.
+    expect(days).toBe(4);
+    expect(n('wages', 'party')).toBe(20);
+    expect([holds('stationOf', 'party', 'station_commoner'), holds('stationOf', 'party', 'station_hero')])
+      .toEqual([false, true]);
+    expect(aims()).not.toContain('standing__living');
+    expect(n('standingWith', P('merchant'), 'party')).toBeGreaterThanOrEqual(1);
+  }, 60_000);
+  it('does not offer the First Aims to a commoner who has done two of its parts', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse([...GoldenWalk.args(), '--standing', 'commoner']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    const achieved = () => Milestones.achieved(c.world).filter(m => m.id.startsWith('aims__')).map(m => m.id);
+    const aim = () => (r.said('look').aims ?? []).some(a => a.id === 'aims__orient');
+    // A commoner carries a candle, not the calling's torch: lit in its place in the dark of the fall.
+    for (const line of GoldenWalk.lines().slice(0, GoldenWalk.opened())) {
+      await AsMeant.ask(r, line.replace('party_1__torch', 'party_1__candle'));
+    }
+    let s = r.said('look');
+    for (const step of ['^Read the notice on the well-post', "^To Holgar's salt-house", '^Holgar: the rats in the corn-store',
+      '^Buy a torch for', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']) {
+      const way = await TalkWay.find(r, s, x => new RegExp(step, 'i').test(x.label));
+      s = way.said;
+      const said = await AsMeant.ask(r, JSON.stringify({ act: way.o?.id ?? RunnerFight.through }));
+      expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);
+      s = said as Said;
+    }
+    expect(achieved()).toEqual(['aims__help_gained', 'aims__dungeon_found']);
+    expect(aim()).toBe(false);
+  }, 60_000);
+});

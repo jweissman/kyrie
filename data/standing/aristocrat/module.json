@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "about": "The aristocrat's standing: a known name, and the house's debt called on the fifth day.",
+  "source": "aristocrat.kyr",
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "home",
+    "storekeeper",
+    "housekeeper",
+    "shrinekeeper"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "home": {
+      "type": "place"
+    },
+    "storekeeper": {
+      "type": "group"
+    },
+    "housekeeper": {
+      "type": "group"
+    },
+    "shrinekeeper": {
+      "type": "group"
+    }
+  }
+}

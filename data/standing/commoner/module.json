@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "about": "The commoner's standing: nobody's, a living to make, the heroic undertakings shut until the store-keeper vouches for them.",
+  "source": "commoner.kyr",
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "home",
+    "shop",
+    "storekeeper"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "home": {
+      "type": "place"
+    },
+    "shop": {
+      "type": "place"
+    },
+    "storekeeper": {
+      "type": "group"
+    }
+  }
+}
