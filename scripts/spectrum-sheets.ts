@@ -8,6 +8,7 @@
 // and of the fight (from its first round to its end): frames/<size>/trade-NN.png and fight-NN.png.
 // --fight: the first fight alone, from the first scene straight to the barrow (no town), for the fight's frames.
 // --site: a site built already (another tree's, for the sheets before), else this tree's.
+// --board: and after the store, the tally-board's house, its keeper asked for work and about the Company.
 // --sizes: the sizes to walk, comma-separated (1280x800,1024x768,820x1180,390x844 for the foe card's four: OR-3301).
 //   bun scripts/spectrum-sheets.ts [--out dir] [--fight] [--site dir] [--sizes WxH,...]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
@@ -36,7 +37,8 @@ class SpectrumSheets {
       : SpectrumSheets.sizes;
     try {
       for (const size of sizes) {
-        await SpectrumSheets.walk(browser, { site, size, out, shots, town: !args.includes('--fight') });
+        await SpectrumSheets.walk(browser, { site, size, out, shots, town: !args.includes('--fight'),
+          board: args.includes('--board') });
       }
       await SheetCompose.write(browser, out, { sizes, shots, misses: [],
         meta: `The Spectrum, ${new Date().toISOString().slice(0, 16)}: its first hour, the title to the barrow's first fight` });
@@ -44,7 +46,7 @@ class SpectrumSheets {
     console.log(`${shots.length} pictures in ${out}`);
   }
   static async walk(browser: Browser,
-    at: { site: string; size: string; out: string; shots: SheetShot[]; town: boolean }) {
+    at: { site: string; size: string; out: string; shots: SheetShot[]; town: boolean; board?: boolean }) {
     const [width, height] = at.size.split('x').map(Number) as [number, number], phone = width < 600;
     await mkdir(join(at.out, at.size), { recursive: true });
     await mkdir(join(at.out, 'frames', at.size), { recursive: true });
@@ -65,6 +67,7 @@ class SpectrumSheets {
     await hour.begin();
     await hour.opening();
     if (at.town) { await hour.town(); }
+    if (at.board) { await hour.board(); }
     await hour.fight();
     if (frames.fight) { frames.fight.going = false; await frames.fight.done; }
     const left = hour.pages.filter(p => p.fallback || p.blank || !p.diamond || p.overflow.length);

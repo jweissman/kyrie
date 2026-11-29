@@ -43,6 +43,7 @@ describe('the tally-board', () => {
     for (let k = 1; k <= 3; k++) {
       const job = jobs[k - 1]!;
       if (k > 1) { await t.play(work); }
+      expect(T.aims(t).length).toBe(1);
       // By the way's row, as the page's player goes: "To the green", "Down to the stair under the fallen stones".
       const go = async (...rooms: string[]) => {
         for (const r of rooms) { await t.play(`^(To|Down to|Up to|Back to|Out to|In to|Back up to|On to) ${T.names[r]}$`); }
@@ -60,6 +61,8 @@ describe('the tally-board', () => {
       await go(...(back as Record<string, string[]>)[t.where()!.replace('t__', '')] ?? [], 'oak_green', 'oak_taproom');
       await t.play('^(Tell|Give) Finnan');
       expect(T.n(t, 'quantity', 'party', 'gold')).toBe(coin + job.pay);
+      // What to do next, between one job paid and the next taken: an aim toward the keeper.
+      expect(T.aims(t)).toContain('Ask Finnan, herb-wife at Oakhythe, what work is chalked on the board.');
     }
     expect(T.n(t, 'deedsFor', 'party', 't__oak_co')).toBe(3);
     // Three deeds recorded and the first level reached: a delver, chalked at the board, and the work a level down.
@@ -103,4 +106,25 @@ describe('the tally-board', () => {
     expect(lines).toContain('Topic oak_bounty_ask with oak_innkeeper "Ask {oak_innkeeper} what work there is" when not (oak_posted(?j) and not oak_taken(?j))');
     expect(TownTally.bounty(4)).toBe('2 coin a band in the first level, 5 coin a band in the second, 10 coin a band in the third, 20 coin a band in anything below that');
   });
+  it('gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it', async () => {
+    const first = (kind: string) => Array.from({ length: 80 }, (_, i) => `s${i}`)
+      .find(k => TownTally.jobs(T.town(k))[0]!.kind === kind)!;
+    const as = (station: string) => [`Initially Assert stationOf(party, station_${station}).`];
+    // A heroic first job (a band) is not a hired hand's; the lamp is, and is beneath a house.
+    const hand = await T.start(first('slay'), 30, as('commoner'));
+    await hand.play(work);
+    expect(T.told(hand)).toMatch(/That is a delver's work, not a hireling's/);
+    expect(T.holds(hand, 't__oak_taken', 't__oak_job1')).toBe(false);
+    const lamp = await T.start(first('lamp'), 30, as('commoner'));
+    await lamp.play(work);
+    expect(T.holds(lamp, 't__oak_taken', 't__oak_job1')).toBe(true);
+    const lord = await T.start(first('lamp'), 30, as('aristocrat'));
+    await lord.play(work);
+    expect(T.told(lord)).toMatch(/Not work for one of your house/);
+    // The Company takes a commoner, who rises no further on any number of deeds.
+    const lines = T.kyr(T.quiet, 30, as('commoner'));
+    expect(lines).toMatch(
+      /Rule oak_co_delver heard at oak_taproom when rankIn\(party, oak_co\) == 1 and not lowly\(party\)/);
+  });
 });
+

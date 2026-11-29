@@ -23,8 +23,8 @@ Every first town that has a deep under it or beside it gets a **tally-board**. I
 Trader 2's house, where "whoever comes out of the woods comes here first". Trader 2 keeps it, because she already hears
 everything said of the woods. Elsewhere it hangs where the innkeeper stands. The board is the keeper's, not a thing to
 look at: asking them what work there is always answers. There is always a posted job, or the standing bounty. The
-reference opening's "Work?" now says so: "On the tally-board. All of it is under the woods." It had said
-"Nobody in Oakhythe pays for work".
+reference opening's "Work?" now says so: "Hiring on pays coppers. The tally-board pays better, and all of it is under
+the woods." The first sentence is the standing builder's. It had said "Nobody in Oakhythe pays for work".
 
 - **Jobs are drawn**, never placed: a repertoire of kinds (data/generation/town/notice.kyrt's tally groups, written by
   src/world/town-tally.ts), drawn in order by the town's key and filled with the deep's own levels, rooms and bands.
@@ -41,8 +41,13 @@ reference opening's "Work?" now says so: "On the tally-board. All of it is under
   for the warden. Measured against the store's dearer shelf (30 to 100) and Trader 2's chest (100 to 2,500).
 - **Never empty:** once the drawn jobs are done, the **standing bounty** stays. The Company pays for each band of the
   deep put down, by its depth.
-- **A standing may gate it:** each job has a tier (`jobTier`), and taking one asks `mayTakeJob(actor, job)`. Today that
-  is the Company's rank alone. The standing builder adds its own reach to that one query, and writes nothing else.
+- **A station gates it** (data/rules/station.kyr, the standing builder's): taking a job asks the town's may query, its
+  rank (`jobTier`) and its station.
+  - The heroic jobs (a band, a mark chalked deep, the warden) and the standing bounty are not a commoner's
+    (`not lowly`).
+  - The ledge's lamp is a servant's errand, beneath a house (`not genteel`).
+  - The lost tally-hand's stick is anyone's.
+  - The Company takes a commoner, who rises no further than tally-hand.
 - **Facts only:** the keeper says what the job is, where it is and what it pays (one or two sentences: the page
   economy's ruling).
 

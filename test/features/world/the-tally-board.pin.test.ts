@@ -81,7 +81,7 @@ describe('World › The tally-board', () => {
     await act('^(Talk to|Ask) '); await act('^Buy a torch'); await maybe('^Buy a torch');
     await to('green'); await to('taproom');
     // The board, by the door, as the keeper says the first time: the deep named from the town.
-    expect(told()).toMatch(/On the tally-board\. All of it is under the woods/);
+    expect(told()).toMatch(/The tally-board pays better, and all of it is under the woods/);
     // Someone at the fire who would come along, as the loop takes them on.
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
     // The first job: whatever the board has chalked first, its kind as drawn for s0.
