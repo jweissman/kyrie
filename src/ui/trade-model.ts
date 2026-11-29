@@ -57,7 +57,7 @@ export class TradeModel {
   private static short(world: World, id: string, coin: number,
     names: Names): { name: string; pays: number }[] {
     if (!world.relates('ownedItem') || !world.relates('memberOf')) { return []; }
-    const ours = new Set(world.related('memberOf').filter(r => r.args[1] === 'party').map(r => r.args[0]!));
+    const ours = new Set(world.relatedTo('memberOf', 'party').map(r => r.args[0]!));
     const trades = new Set(world.relates('dealsIn') ? world.related('dealsIn', id).map(r => r.args[1]!) : []);
     const valuables = world.relates('buysValuables') && world.related('buysValuables', id).length > 0;
     return world.related('ownedItem').filter(r => ours.has(r.args[1]!)).map(r => r.args[0]!).flatMap(item => {
@@ -72,8 +72,10 @@ export class TradeModel {
   private static kind(world: World, item: string): string {
     return world.one('itemKind', item) ?? item;
   }
+  // One value, read by its key: by every value of the measure, each counter had read every quantity the world held,
+  // and the town's services, kept by what they read, were read again for every coin spent anywhere (perf2).
   private static value(world: World, name: string, ...args: string[]): number {
-    return world.measured(name).find(m => m.call.args.every((a, i) => a === args[i]))?.value ?? 0;
+    return world.measures(name) ? world.number({ kind: 'call', name, args }) : 0;
   }
   private static name(id: string, names: Names): string {
     const name = names.get(id) ?? id.replace(/^.*__/, '').replace(/_/g, ' ');
