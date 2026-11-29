@@ -40,7 +40,7 @@
     Change listen "Put your hand on the last singer and listen" from singing to heard.
   }
   Person {w}_warden "the choir's warden" at {w}_choir {
-    Role "stone the Singers sang to keep the choir, which still keeps it". Species earth_elemental. Level 5. Temperament territorial. Lair {w}_choir.
+    Role "stone the Singers sang to keep the choir, which still keeps it". Species elemental/earth_element. Level 5. Temperament territorial. Lair {w}_choir.
     Warns "One of the figures in the wall steps out of it. It has no face, only the smooth place where the Singers had not finished it, and it turns that toward you.".
   }
   Item {w}_titan "{greatname}" is {great} at {w}_heart.

@@ -36,7 +36,7 @@ export class BestiaryReport {
     return met;
   }
   private static read(line: string, met: Map<string, Met>) {
-    const kind = /Species (\w+)\./.exec(line)?.[1];
+    const kind = /Species ([\w/]+)\./.exec(line)?.[1];
     if (!kind) { return; }
     const id = /Person (\w+)/.exec(line)?.[1] ?? '', m: Met = met.get(kind) ?? { ways: {}, variations: new Map() };
     const way: Way = /_beside$/.test(id) ? 'beside' : /_dwellers$/.test(id) ? 'deep' : /^wa\d+$/.test(id) ? 'open'
@@ -66,7 +66,8 @@ export class BestiaryReport {
   private static written(kind: string): boolean {
     this.texts ??= ['data/adventures', 'data/goings-on', 'data/situations', 'data/generation'].flatMap(d => this.files(d))
       .map(f => readFileSync(f, 'utf8')).join('\n');
-    return new RegExp(`\\b(Species ${kind}\\b|"species": "${kind}")`).test(this.texts);
+    // A kind written as its base and an overlay (hound/skeletal: OR-158) is written as its base.
+    return new RegExp(`\\b(Species ${kind}\\b|"species": "${kind}[/"])`).test(this.texts);
   }
   private static files(dir: string): string[] {
     return readdirSync(dir).flatMap(f => { const p = join(dir, f);

@@ -157,7 +157,7 @@ Kyr {
   PersonKnown = "Known as" string RoleWhen "."
   RoleWhen = "when" Predicate
   PersonRace = ("Race" | "Ancestry") ident "."
-  PersonSpecies = ("Species" | "Device") ident "."
+  PersonSpecies = ("Species" | "Device") kindPath "."
   PersonVariant = ("Aspect" | "Undead" | "Variant") ident "."
   PersonSeen = "Seen" "when" Predicate "."
   PersonCreature = "Creature" NonemptyListOf<CreatureParam, ","> "."
@@ -357,6 +357,8 @@ Kyr {
   kwFalse = "false" ~identPart
   identPart = letter | digit | "_" | "-"
   ident = letter identPart*
+  // A kind as the catalog composes it, its base and each variation laid over it (hound/skeletal): OR-158.
+  kindPath = ident ("/" ident)*
   integer = digit+
   comment = "//" (~"\n" any)*
   space += comment

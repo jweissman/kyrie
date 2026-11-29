@@ -87,7 +87,7 @@
     ] },
     { "depth": 1, "groups": [
       { "species": "ghoul", "count": 3, "label": "the ghouls", "role": "things that came down for the dead and stayed, and wait in the dark of the halls for what comes after them", "temperament": "territorial" },
-      { "species": "bone_hound", "count": 3, "label": "the bone hounds", "role": "hounds of knitted bone, that keep the halls", "temperament": "territorial" },
+      { "species": "hound/skeletal", "count": 3, "label": "the bone hounds", "role": "hounds of knitted bone, that keep the halls", "temperament": "territorial" },
       { "species": "spirit", "count": 2, "label": "the restless dead", "role": "two of the laid dead, who do not lie still", "temperament": "savage" },
       { "species": "wisp", "count": 3, "label": "the corpse-lights", "role": "lights that go before the dead and lead the living astray", "temperament": "territorial" }
     ] },
@@ -112,7 +112,7 @@
         } }
     ] },
     { "depth": 1, "groups": [
-      { "species": "bone_hound", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "variations": ["great"] },
+      { "species": "hound/skeletal", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "variations": ["great"] },
       { "species": "banshee", "count": 2, "label": "the mourners", "role": "mourners who never stopped mourning, whose keening goes before them down the long halls", "temperament": "territorial" }
     ] },
     { "depth": 2, "groups": [

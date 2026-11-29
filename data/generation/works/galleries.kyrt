@@ -75,7 +75,7 @@
   }
   Observe {w}_last_words_read at {w}_door_room of {w}_last_words as reading when state({w}_last_words, read) "{fate}" teaches {fatefact}.
   Person {w}_cold "the cold below" at {w}_beyond {
-    Role "something that was walled up behind the iron door, and is not dead". Species ice_elemental. Level 5. Temperament savage. Lair {w}_beyond.
+    Role "something that was walled up behind the iron door, and is not dead". Species elemental/ice_element. Level 5. Temperament savage. Lair {w}_beyond.
   }
   Rule {w}_loosed when state({w}_bars, lifted) and at({w}_cold, {w}_beyond) says "The iron door swings open of its own weight, and the cold comes out of the dark behind it, and has a shape." { Retract at({w}_cold, {w}_beyond). Assert at({w}_cold, {w}_door_room). }
   Initially Assert unlit({w}_beyond).
@@ -102,7 +102,7 @@
   Observe {w}_dust at {w}_adit when true "Nothing in the dust but the tracks of small animals.".
 --- present spiders 2
   Person {w}_spiders "the cave spiders" at {w}_head {
-    Role "spiders as big as a cat, nesting in the frame over the shaft". Species cave_spider. Numbers 3. Level 1. Temperament ambush.
+    Role "spiders as big as a cat, nesting in the frame over the shaft". Species spider/great/cave. Numbers 3. Level 1. Temperament ambush.
     Comes "Something drops out of the iron frame overhead, and then another.".
   }
   Observe {w}_threads at {w} as sign noticed by woodcraft when able({w}_spiders) "Grey threads are strung across the adit mouth, thick as twine, and the flies caught in them are not small flies.".

@@ -540,7 +540,7 @@
           "temperament": "wary"
         },
         {
-          "species": "cave_spider",
+          "species": "spider/great/cave",
           "count": 2,
           "label": "the cave spiders",
           "role": "spiders as big as a cat, nesting in the props",
@@ -581,21 +581,21 @@
           "temperament": "savage"
         },
         {
-          "species": "bone_hound",
+          "species": "hound/skeletal",
           "count": 3,
           "label": "the bone hounds",
           "role": "the Delvers' dogs, still on their watch",
           "temperament": "territorial"
         },
         {
-          "species": "cave_hound",
+          "species": "hound/cave",
           "count": 2,
           "label": "the cave hounds",
           "role": "pale hounds with no eyes to speak of",
           "temperament": "territorial"
         },
         {
-          "species": "mud_elemental",
+          "species": "elemental/mud_element",
           "count": 2,
           "label": "the mud",
           "role": "mud that moves where the pump-shaft overflows",
@@ -621,7 +621,7 @@
       "depth": 2,
       "groups": [
         {
-          "species": "crystal_elemental",
+          "species": "elemental/crystal_element",
           "count": 1,
           "label": "the shining one",
           "role": "a thing of star-iron and light that walks the drowned galleries",
@@ -647,7 +647,7 @@
       "depth": 3,
       "groups": [
         {
-          "species": "jewel_elemental",
+          "species": "elemental/jewel_element",
           "count": 2,
           "label": "the vein-born",
           "role": "things the ore has made of itself",
@@ -875,7 +875,7 @@
           "temperament": "territorial"
         },
         {
-          "species": "cave_hound",
+          "species": "hound/cave",
           "count": 2,
           "label": "the pale pack",
           "role": "the biggest of the cave hounds, and their leader",
@@ -894,7 +894,7 @@
           "temperament": "territorial"
         },
         {
-          "species": "steam_elemental",
+          "species": "elemental/steam_element",
           "count": 1,
           "label": "the furnace breath",
           "role": "heat that would not go out of the furnace, and walks",
@@ -906,7 +906,7 @@
       "depth": 3,
       "groups": [
         {
-          "species": "earth_elemental",
+          "species": "elemental/earth_element",
           "count": 1,
           "label": "the vein's warden",
           "role": "rock that has learned to stand up",

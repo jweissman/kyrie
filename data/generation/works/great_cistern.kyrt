@@ -49,7 +49,7 @@
     Change read "Read the still water, by the marks round the rim" from unread to read needing lore.
   }
   Person {w}_keeper "the keeper of the mere" at {w}_street {
-    Role "the water the Wardens set to keep their valley, which did not go out with the rest". Species water_elemental. Level 5. Temperament territorial. Lair {w}_street.
+    Role "the water the Wardens set to keep their valley, which did not go out with the rest". Species elemental/water_element. Level 5. Temperament territorial. Lair {w}_street.
     Warns "The water in the gutters of the street runs together, and stands up, and is taller than you, and has a face that is only the street seen through it.".
   }
   Observe {w}_vault_scene at {w}_vault when true "Under the basin, a low room the water never reached, dry as a shut chest. Stone shelves run round it, bare but for the white rings where jars once stood, and one thing nobody came back for.".

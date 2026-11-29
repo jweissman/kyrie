@@ -28,7 +28,7 @@
           "nature": "wild"
         },
         {
-          "_key": "cave_spider",
+          "_key": "spider/great/cave",
           "count": 2,
           "label": "the spiders",
           "role": "a cave spider",
@@ -69,7 +69,7 @@
           "nature": "wild"
         },
         {
-          "_key": "great_pike",
+          "_key": "pike/great/elder",
           "count": 1,
           "label": "the great pike",
           "role": "a great pike",
@@ -92,7 +92,7 @@
           "nature": "wild"
         },
         {
-          "_key": "great_pike",
+          "_key": "pike/great/elder",
           "__weight": 2,
           "count": 1,
           "label": "the great pike",
@@ -149,7 +149,7 @@
           "nature": "wild"
         },
         {
-          "_key": "cave_hound",
+          "_key": "hound/cave",
           "count": 2,
           "label": "the hounds",
           "role": "a cave hound",
@@ -158,7 +158,7 @@
       ],
       "snow": [
         {
-          "_key": "frost_wolf",
+          "_key": "wolf/frost/great",
           "__weight": 3,
           "count": 1,
           "label": "the white wolf",
@@ -190,7 +190,7 @@
           "nature": "wild"
         },
         {
-          "_key": "cave_spider",
+          "_key": "spider/great/cave",
           "__weight": 2,
           "count": 2,
           "label": "the spiders",
@@ -198,7 +198,7 @@
           "nature": "wild"
         },
         {
-          "_key": "cave_hound",
+          "_key": "hound/cave",
           "__weight": 2,
           "count": 2,
           "label": "the hounds",
@@ -223,7 +223,7 @@
           "nature": "unquiet"
         },
         {
-          "_key": "bone_hound",
+          "_key": "hound/skeletal",
           "count": 2,
           "label": "the bone hounds",
           "role": "a bone hound",
@@ -239,7 +239,7 @@
           "nature": "unquiet"
         },
         {
-          "_key": "cave_spider",
+          "_key": "spider/great/cave",
           "count": 2,
           "label": "the spiders",
           "role": "a cave spider",
@@ -253,7 +253,7 @@
           "nature": "wild"
         },
         {
-          "_key": "bone_hound",
+          "_key": "hound/skeletal",
           "count": 2,
           "label": "the bone hounds",
           "role": "a bone hound",
@@ -270,7 +270,7 @@
           "nature": "wild"
         },
         {
-          "_key": "great_snake",
+          "_key": "snake/great",
           "count": 1,
           "label": "the great snake",
           "role": "a great snake",

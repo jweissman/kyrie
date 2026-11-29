@@ -352,11 +352,11 @@ Module lab "The undercroft at Lowmouth" {
   Observe low_u_pit_scene at low_u_pit as fixture when true "A bowl of grey stone cut out of the hill long ago, ivy over its faces. At the bottom a square adit goes back into the rock behind a barred gate. A board on the gate says KEEP OUT in three hands.".
   Observe low_u_husks at low_u_adit when able(low_u_spiders) "Things hang in the web across the cutting ahead, wrapped grey and sucked dry. A fox, a dog, something the size of a calf. Whatever strung it takes prey that big.".
   Person low_u_spiders "the spider in the old workings" at low_u_gallery {
-    Role "a cave spider the size of a dog, that has strung the old workings with web". Species cave_spider. Numbers 1. Level 1. Temperament territorial. Lair low_u_gallery.
+    Role "a cave spider the size of a dog, that has strung the old workings with web". Species spider/great/cave. Numbers 1. Level 1. Temperament territorial. Lair low_u_gallery.
   }
   Initially Set encounterXp(low_u_spiders) to 60.
   Person low_u_mother "the spiders' mother" at low_u_brood {
-    Role "a spider the size of a pony, swollen and slow, crouched over the eggs at the back of the web". Species cave_spider. Variant brood_mother. Numbers 1. Level 2. Temperament defensive. Lair low_u_brood.
+    Role "a spider the size of a pony, swollen and slow, crouched over the eggs at the back of the web". Species spider/great/cave. Variant brood_mother. Numbers 1. Level 2. Temperament defensive. Lair low_u_brood.
   }
   Initially Set encounterXp(low_u_mother) to 120.
   Milestone low_u_brood_ended "cleared the spiders' brood out of the quarry" worth 150 when not able(low_u_mother).

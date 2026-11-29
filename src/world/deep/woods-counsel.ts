@@ -45,7 +45,7 @@ export class WoodsCounsel {
       if (m && of.has(m[2]!)) { room.set(m[1]!, of.get(m[2]!)!); }
     }
     for (const line of written) {
-      const person = /^\s*Person (\S+) "[^"]*" at (\S+) \{.*?\bSpecies (\w+)\./.exec(line);
+      const person = /^\s*Person (\S+) "[^"]*" at (\S+) \{.*?\bSpecies ([\w/]+)\./.exec(line);
       const d = person && room.get(person[2]!);
       if (d) { this.wanted(defenses(person[3]!)).forEach(x => d.wants.add(x)); }
       const hazard = /^\s*Hazard (\S+)_trap "the (arcane glyph|magical rune)"/.exec(line);

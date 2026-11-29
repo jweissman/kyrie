@@ -54,7 +54,7 @@
   Observe {w}_empty at {w}_porch when true "Nothing has been brought in here, and nothing taken out.".
 --- present elemental 1
   Person {w}_stone "the stone that moves" at {w}_hall {
-    Role "stone the Singers sang and could not stop: it moves, and does not know why". Species earth_elemental. Level 3. Temperament territorial. Lair {w}_hall.
+    Role "stone the Singers sang and could not stop: it moves, and does not know why". Species elemental/earth_element. Level 3. Temperament territorial. Lair {w}_hall.
     Warns "The floor of the round hall heaves, and stands up, and is a shape like a man made of the hall.".
   }
 --- present bats 2

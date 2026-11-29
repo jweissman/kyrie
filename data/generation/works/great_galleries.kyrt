@@ -36,7 +36,7 @@
   Observe {w}_moulds_scene at {w}_moulds when true "A hall of moulds in fired clay, racked to the roof: moulds for tools, for blades, for wheels, for things that have no name. The biggest is the shape of a man.".
   Observe {w}_vein_scene at {w}_vein when true "The gallery follows a vein of pale metal as thick as a man, glinting in your light like frost on a window: star-iron, the Delvers called it. Their picks have followed it a long way down.".
   Person {w}_smith "the forge's keeper" at {w}_forge {
-    Role "a man of iron the Delvers made at the great forge, which keeps it still". Species iron_golem. Level 5. Temperament territorial. Lair {w}_forge.
+    Role "a man of iron the Delvers made at the great forge, which keeps it still". Species golem/iron. Level 5. Temperament territorial. Lair {w}_forge.
     Warns "The figure you took for a statue by the anvil straightens, iron grinding on iron, and lifts a hammer from the forge-fire, red to the haft.".
   }
   Thing {w}_anvil "the great anvil" at {w}_forge {
