@@ -18,6 +18,14 @@ export class Stamps {
   // By first argument, and by second.
   private by: [Map<string, Map<string, number>>, Map<string, Map<string, number>>] = [new Map(), new Map()];
   private owned: [Set<string>, Set<string>] = [new Set(), new Set()];
+  // The names written since an earlier stamps of the line (by its serial), while they are few: what two stamps of the
+  // line hold differently is read off those (written), not off every name each holds (a watch's rules had compared
+  // all of a country's 164 names after every rule that fired, to find the two it wrote: ReadDependents.asleep).
+  // How many names written since it the earlier stamps is kept to (a spec's own, to make it say so often).
+  static few = 64;
+  private static serials = 0;
+  private readonly serial = ++Stamps.serials;
+  private since: { from: number; names: Set<string> } = { from: this.serial, names: new Set() };
   // A name's stamp for one first argument, as a key (see stamp); or for one second argument.
   static key(name: string, arg: string, at: 0 | 1 = 0): string {
     return `${name}${at ? Stamps.second : Stamps.mark}${arg}`;
@@ -25,6 +33,8 @@ export class Stamps {
   fork(): Stamps {
     const next = new Stamps();
     next.names = new Map(this.names); next.by = [new Map(this.by[0]), new Map(this.by[1])];
+    next.since = this.since.names.size < Stamps.few ? { from: this.since.from, names: new Set(this.since.names) }
+      : { from: this.serial, names: new Set() };
     return next;
   }
   // A name's stamp, or a name's for one first or second argument (a key).
@@ -41,7 +51,7 @@ export class Stamps {
   // A write to a name, of a fact or measure with these arguments: its first and its second are stamped.
   write(name: string, args: readonly string[]) {
     const stamp = ++Stamps.writes;
-    this.names.set(name, stamp);
+    this.names.set(name, stamp); this.since.names.add(name);
     if (args[0] !== undefined) { this.argument(name, args[0], stamp, 0); }
     if (args[1] !== undefined) { this.argument(name, args[1], stamp, 1); }
   }
@@ -60,8 +70,17 @@ export class Stamps {
     for (let i = 0; i < names.length; i++) { if (this.stamp(names[i]!) !== stamped[i + 1]) { return false; } }
     return true;
   }
-  // The names written in one and not the other, or written since.
+  // The names written in one and not the other, or written since (both: those the other holds and this does not
+  // too), in no order to count on: of two stamps one of which is the other's earlier one, or both of one earlier one,
+  // read off the names written since it; else off every name.
   written(from: Stamps, both = false): string[] {
+    const a = this.since, b = from.since;
+    const names = a.from === from.serial ? a.names : b.from === this.serial ? b.names
+      : a.from === b.from ? new Set([...a.names, ...b.names]) : undefined;
+    if (names) {
+      return [...names].filter(n => this.names.has(n) ? from.names.get(n) !== this.names.get(n)
+        : both && from.names.has(n));
+    }
     const out = [...this.names].filter(([n, s]) => from.names.get(n) !== s).map(([n]) => n);
     return both ? [...new Set([...out, ...[...from.names.keys()].filter(n => !this.names.has(n))])] : out;
   }

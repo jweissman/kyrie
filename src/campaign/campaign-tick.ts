@@ -211,13 +211,24 @@ export class CampaignTick {
   private static pass(host: TickHost, rules: readonly WorldRule[], again: boolean,
     { happenings, began }: { happenings: Happening[]; began: World }) {
     let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
-    for (const rule of rules) {
-      if (again ? !rule.upkeep && !rule.late : rule.late) { continue; }
+    for (const rule of this.passed(rules, again)) {
       if (!this.afresh && wakes.sleeps(asleep, rule)) { this.oracle?.(rule, world, 'asleep'); continue; }
       this.fire(host, rule, happenings, { began });
       if (host.world === world) { continue; }
       world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
     }
+  }
+  // The rules a pass asks, in their order: the upkeep and the late again, else all but the late; picked out once a
+  // list of rules (a watch had gone through the country's 1,190 rules twice to find the few dozen of its second pass).
+  // Picked again where the list has grown since (a module's rules are added to as it is assembled).
+  private static readonly passes = new WeakMap<readonly WorldRule[], { n: number; of: [WorldRule[], WorldRule[]] }>();
+  private static passed(rules: readonly WorldRule[], again: boolean): readonly WorldRule[] {
+    let picked = this.passes.get(rules);
+    if (picked?.n !== rules.length) {
+      picked = { n: rules.length, of: [rules.filter(r => !r.late), rules.filter(r => r.upkeep || r.late)] };
+      this.passes.set(rules, picked);
+    }
+    return picked.of[again ? 1 : 0];
   }
   // The endings alone, read once more after the company has fallen: the cold that killed it struck after the watch's
   // rules had run, and no pass came after, so a module's own ending on dead(party), the dead walking in out of the
