@@ -23,7 +23,7 @@ export class ZxTrade {
     const rows = t.rows.map(c => ZxTrade.row(ZxPlay.row(app, c, { marks: t.marks, depths }), c));
     const heard: ZxLine[] = t.lines.slice(-ZxTrade.heard).map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
       kind: l.kind }));
-    return { kind: 'trade', id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
+    return { kind: 'trade', paged: true, id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
       diamond: ZxPlay.head(app, frame).diamond, head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
       status: `${purse.coin} ${(purse.currency ?? 'coin').toUpperCase()}`, title: ZxPages.plain(who.name),
       ...who.portrait ? { picture: { src: who.portrait.large, focus: who.portrait.focus } } : ZxPlay.picture(frame),

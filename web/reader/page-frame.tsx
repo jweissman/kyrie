@@ -63,8 +63,11 @@ export class PageFrame {
   // Said under the menu when a page held for the engine's answer to a long press was let go with none (CommitHold):
   // in the told voice, quiet, in its flow, and gone again.
   static Unanswered() {
-    const late = useSyncExternalStore(CommitHold.listen, PageFrame.late, PageFrame.early);
-    return late ? <p className="held-said" role="status">{CommitHold.said}</p> : null;
+    return PageFrame.useUnanswered() ? <p className="held-said" role="status">{CommitHold.said}</p> : null;
+  }
+  // Whether that is said now (the Spectrum says it in its reserved line).
+  static useUnanswered(): boolean {
+    return useSyncExternalStore(CommitHold.listen, PageFrame.late, PageFrame.early);
   }
   private static late(): boolean { return CommitHold.late; }
   private static early(): boolean { return false; }

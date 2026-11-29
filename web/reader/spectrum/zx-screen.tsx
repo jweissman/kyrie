@@ -1,5 +1,6 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { PageFrame } from '../page-frame';
+import { CommitHold } from '../commit-hold';
 import { ZxPainting } from './zx-painting';
 import { ZxRows, type ZxRow } from './zx-rows';
 import { ZxGrids, type ZxGrid } from './zx-grid';
@@ -23,7 +24,8 @@ export interface ZxLine { text: string; kind?: string }
 // Its own six, and a registered template's id (ZxTemplates).
 export type ZxKind = 'scene' | 'talk' | 'trade' | 'fight' | 'page' | 'book' | (string & {});
 // A fighter, or a quality, as a line of its own: a name, a bar of blocks (0 to 1), a value.
-export interface ZxGauge { id: string; name: string; value: string; bar?: number; kind?: string }
+// short: the name said short, where a line is too narrow for it whole (a quality's, the engine's: STR).
+export interface ZxGauge { id: string; name: string; value: string; bar?: number; kind?: string; short?: string }
 export interface ZxParts {
   kind: ZxKind;
   // What the screen is: its light, its armed row and its page are let go when this changes.
@@ -39,6 +41,9 @@ export interface ZxParts {
   field?: ZxFieldParts;
   // The row lit as the screen comes, if any; something under way; what stands under the rows (a name being written).
   lit?: number; busy?: string; under?: ReactNode;
+  // Its rows a page the engine has paged already (the place's question, a talk's, a trade's, a step of the making's),
+  // drawn as they are and never paged again by the frame (OR-2542, OR-2844: two More… rows on one screen).
+  paged?: boolean;
   back?: () => void;
 }
 export class ZxScreen {
@@ -46,22 +51,25 @@ export class ZxScreen {
     return <ZxScreen.Keyed key={parts.id} parts={parts} />;
   }
   private static Keyed({ parts }: { parts: ZxParts }) {
-    // A trade is paged by the engine (TradeQuestion, OR-2551): its page drawn whole.
-    const grid = ZxGrids.use(), per = parts.kind === 'trade' ? Math.max(1, parts.rows.length) : ZxGrids.per(grid);
+    const grid = ZxGrids.use(), per = ZxScreen.per(parts, grid);
     const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say] = useState<string>();
+    const [taken, takes] = useState<{ id: string; n: number }>();
+    const take = (id: string) => takes(t => ({ id, n: (t?.n ?? 0) + 1 }));
     const [page, turn] = useState(() => Math.max(0, Math.floor((parts.lit ?? 0) / per)));
     const paged = ZxScreen.paged(parts.rows, { per, page });
     const shown = { ...paged, rows: paged.rows.map(r => r.id === 'zx-more'
       ? { ...r, go: () => { turn(paged.page + 1); light(0); say(undefined); } } : r) };
     const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
     latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
-    useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn }), []);
+    useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
     useEffect(() => ZxPainting.warm(), []);
-    const considered = lit >= 0 ? shown.rows[lit]?.say : undefined;
+    // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
+    // (CommitHold), that, in the same line.
+    const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, late = PageFrame.useUnanswered();
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind);
-    const text = <ZxScreen.Words parts={parts} />;
-    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light,
-      said: said ?? considered ?? '' }} />;
+    const text = <ZxScreen.Words parts={parts} grid={grid} />;
+    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, ...taken ? { taken } : {},
+      said: late ? CommitHold.said : said ?? considered ?? '' }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
     const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
     const vars = { '--zx-font': `${8 * grid.k}px`, '--zx-cell': `${grid.cell}px`,
@@ -82,27 +90,28 @@ export class ZxScreen {
     </div>;
   }
   // The words: the title, the lines, the gauges and what the template lays out, and what is under way.
-  private static Words({ parts }: { parts: ZxParts }) {
+  private static Words({ parts, grid }: { parts: ZxParts; grid: ZxGrid }) {
     const gauges = parts.gauges ?? [];
     return <div className="zx-text" {...parts.field ? {} : PageFrame.slot('narrative')}>
       {parts.title && <h1 className="zx-title">{parts.title}</h1>}
       {parts.lines.map((l, i) => <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>{l.text}</p>)}
-      {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} />}
+      {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} phone={grid.phone} />}
       {parts.body}
       {parts.busy && <p className="zx-busy" role="status">{parts.busy}</p>}
     </div>;
   }
   // The rows of the page shown, what stands under them, the line that says the lit row, and the keys.
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
-    at: { lit: number; armed?: string; said: string; light: (n: number) => void } }) {
+    at: { lit: number; armed?: string; said: string; light: (n: number) => void; taken?: { id: string; n: number } } }) {
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do">
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
-          armed={at.armed === row.id} onLight={() => at.light(i)} /></li>)}
+          armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} onLight={() => at.light(i)} /></li>)}
       </ol>
       {parts.under}
       <p className="zx-said" aria-live="polite">{at.said}</p>
-      <p className="zx-foot">{grid.phone ? '' : ZxScreen.foot(parts, shown.pages)}</p>
+      <p className="zx-foot">{grid.phone ? '' : ZxScreen.foot(parts, shown.pages)
+        .map(k => <span key={k} className="zx-foot-item">{k}</span>)}</p>
     </>;
   }
   // The box of words, on whole cells: its width and place by the grid, its height its words' in cells (measured as
@@ -125,12 +134,18 @@ export class ZxScreen {
       <div className="zx-inner" ref={inner} style={{ maxHeight: `${place.most * grid.cell}px` }}>{children}</div>
     </section>;
   }
+  // A gauge as the line has room for it (OR-2544: a phone's line had left the names four letters, HEAL, STRE): at a
+  // desk its name whole and a bar of eight; on a phone its short name where the engine gives one (a quality's STR,
+  // DEX) and a bar of four, so that the longest name, its bar and the longest word and score fit a phone's narrowest
+  // line (fifteen cells, at one or two device pixels to one).
+  static named(g: ZxGauge, phone: boolean): string { return phone && g.short ? g.short : g.name; }
+  static bar(phone: boolean): number { return phone ? 4 : 8; }
   // Names and bars in columns: a fighter's hurt, a quality's score.
-  private static Gauges({ gauges }: { gauges: ZxGauge[] }) {
+  private static Gauges({ gauges, phone }: { gauges: ZxGauge[]; phone: boolean }) {
     return <div className="zx-gauges" data-region="gauges">{gauges.map(g => <p key={g.id}
       className={`zx-gauge${g.kind ? ` zx-g-${g.kind}` : ''}`} data-gauge={g.id}>
-      <span className="zx-gauge-name">{g.name}</span>
-      {g.bar !== undefined && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar)}</span>}
+      <span className="zx-gauge-name">{ZxScreen.named(g, phone)}</span>
+      {g.bar !== undefined && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar, ZxScreen.bar(phone))}</span>}
       <span className="zx-gauge-value">{g.value}</span></p>)}</div>;
   }
   // The diamond: one character cell at the bottom right, its ink the first colour of what the folded lenses hold as
@@ -141,10 +156,18 @@ export class ZxScreen {
       aria-label={d?.words.length ? `What stands out here: ${d.words.join('; ')}` : 'Nothing stands out here'}
       {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.why(parts))}>{d?.tone ? '◆' : ''}</button>;
   }
-  static foot(parts: ZxParts, pages: number): string {
+  // The keys, each whole (a key and what it does never parted at a line's end): as many lines as the box's width
+  // needs, so that none is cut at its right (it had read "… D why M s" in the scene's box and the fight's actions).
+  static foot(parts: ZxParts, pages: number): string[] {
     const n = Math.min(parts.rows.length, ZxRows.most);
-    return [n > 1 ? 'Q A move  ENTER take' : n ? 'ENTER takes' : '', pages > 1 ? 'O P page' : '',
-      parts.back ? 'ESC back' : '', 'D why', 'M sound'].filter(Boolean).join('  ');
+    return [...n > 1 ? ['Q A move', 'ENTER take'] : n ? ['ENTER takes'] : [], ...pages > 1 ? ['O P page'] : [],
+      ...parts.back ? ['ESC back'] : [], 'D why', 'M sound'];
+  }
+  // How many rows a page of the screen shows: the grid's four, or every row where they are a page the engine has paged
+  // already (PlaceQuestion, TalkQuestion, TradeQuestion, a step of the making): the frame pages only what no engine
+  // question has (the character's and a fight's lists, OR-2414), never a page again (OR-2542, OR-2844).
+  static per(parts: ZxParts, grid: ZxGrid): number {
+    return parts.paged ? Math.max(1, parts.rows.length) : ZxGrids.per(grid);
   }
   // A long list a page at a time: per rows, then More… where there are more pages (O and P turn them too). The four
   // and the rest a page on (the owner's ruling: one menu, at most four promoted), never a fifth choice beside them.
