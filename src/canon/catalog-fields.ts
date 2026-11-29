@@ -24,7 +24,7 @@ const fields = {
     'hooks', 'fuel', 'charges', 'grants', 'unsupported', 'source', 'tool', 'aids', 'omits', 'rank', 'portrait', 'points',
     'tier', 'drops', 'charm',
     'mass', 'carries'],
-  weapon: ['damage', 'type', 'kind', 'weight', 'missile', 'intercept', 'natural', 'tags', 'triggers'],
+  weapon: ['damage', 'type', 'kind', 'weight', 'missile', 'intercept', 'natural', 'tags'],
   armor: ['ac', 'weight', 'type'],
   ancestry: ['name', 'description', 'nameGroup', 'classes', 'playable', 'attributes', 'traits', 'forbiddenTraits',
     'techniques', 'feature', 'source', 'appearance', 'society', 'build', 'ages', 'demography', 'regard', 'life',

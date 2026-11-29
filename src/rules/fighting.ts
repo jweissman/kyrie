@@ -13,8 +13,6 @@ export interface WeaponProfile {
   lesser?: boolean;
   // What its blow carries beside its damage type (silver, magic), for a defense it passes.
   tags?: string[];
-  // false: its blow sets off nothing by its damage type (WeaponStats.triggers: an unarmed strike's).
-  triggers?: false;
   // What a blow of it carries when it lands (its kind's riders: a ghoul's bite paralyses).
   onHit?: Effect[];
   // A fixed routine's individual ascending attack bonus and signed damage bonus, not added to its scores.
