@@ -129,10 +129,10 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's sound
     Test: draws a piece from a seed and a mood: the same each time, another for another mood
 
-  Scenario: takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet
+  Scenario: takes the moment's mood from the engine: the pages before play, a fight and its release, and the place
     Spec: test/features/interface/spectrum-sound.pin.test.ts
     In: Interface › The Spectrum's sound
-    Test: takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet
+    Test: takes the moment's mood from the engine: the pages before play, a fight and its release, and the place
 
   Scenario: is a setting of Options in the Spectrum's dress alone, off the first time
     Spec: test/features/interface/spectrum-sound.pin.test.ts
