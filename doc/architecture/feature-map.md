@@ -5,13 +5,13 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 460 pins (429 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 756 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 92 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 465 pins (434 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 753 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
 ### Scenes and their acts
 
-- **Acts offered in a scene** · represented · 1 met · 1 wanted · 3 defects
+- **Acts offered in a scene** · represented · 1 met · 1 wanted · 2 defects
   - requirement OR-1102 P2: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target>…
 - **Looking, searching and reading a place** · represented · 1 met · 8 wanted · 3 defects
   - ○ a second look or search at a place gives something its first look did not
@@ -991,13 +991,17 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · represented · 10 met · 31 wanted · 28 defects
+- **Rows, lenses and the frame** · represented · 12 met · 31 wanted · 28 defects
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
   - ✓ lets one take go as another is held, never two at once
   - ✓ drops the click of a hand still down as the screen changes, as the making goes on to its next step
   - ✓ draws the taken full, at once, and the held page faded and taking no press
+  - ✓ draws one indicator to a row and no number, its keys unseen shortcuts said in Help
+  - ✓ lays the place at rest on its whole painting, its words on solid ground
+  - ✓ says a considered row's second look in one reserved line of fixed height, never under the row
+  - ✓ says how deep in levels
   - ○ every offered act says what it will do or risk before it is taken, in the voice
   - ✓ is drawn by the stages rail nowhere: each step a dot, by weight, in neutral ink
   - ✓ is drawn only where the engine names the physical place: the place's head, and the way back to it
@@ -1042,7 +1046,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 57 met · 11 wanted · 4 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 61 met · 9 wanted · 4 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1076,6 +1080,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ lets a template of its own be registered, drawn in the one frame with a body of its own
   - ✓ is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
   - ✓ is applied by the frame to every page, the title too, and asked for by the address
+  - ✓ names the clients Mono and Spec, and is asked for one by ?client= beside ?render=
   - ✓ holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
   - ✓ makes its voices soft: middle levels, swelling in, no tune above E5, a round bass but in a fight
   - ✓ lilts: most moods in triple time, the tune breathing between phrases
@@ -1100,12 +1105,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ flashes nothing: no pixel or cell lighter for the weather than the painting under it
   - ✓ sounds the same hint: rain and wind on the noise, thunder in a storm, the music thinned by night
   - direction OR-2222 P3: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five…
+  - requirement OR-2750 P3: The Spectrum's head says how deep by words of its own ("4 levels down", ZxPlay.head), where the…
   - requirement OR-2414 P3: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=,…
   - requirement OR-2419 P3: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold JIT)…
   - requirement OR-2535 P3: The game is silent: the owner's arcadia tracks (28, untagged, likely their own) are unassigned to…
-  - direction OR-2555 P3: The painted page's rows draw their key numbers; the Spectrum's draw none and read better: one bar…
-  - direction OR-2556 P3: The painted page's resting scene shares its painting with the words' ground; the Spectrum's…
-  - direction OR-2557 P3: The painted page says a considered row's second look in several places; the Spectrum says it in…
   - direction OR-2558 P3: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws…
   - direction OR-2721 P3: The painted page's fight stacks both sides' cards, draws the latest blow large and keeps the whole…
   - requirement OR-2695 P3: The Spectrum's sound not yet heard by a human after its softening and its places: its tables' next…

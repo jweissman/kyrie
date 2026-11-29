@@ -134,6 +134,7 @@
    "interface/creation-phases": "creation",
    "interface/sky-drift": "creation",
    "interface/place-mark-places": "page-ui",
+   "interface/mono-lessons": "page-ui",
    "character/calling-instrument": "creation",
    "world/the-undercroft": "opening",
    "world/the-undercroft-opening": "opening",

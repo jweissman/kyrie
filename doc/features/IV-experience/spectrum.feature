@@ -170,6 +170,20 @@ Feature: The Spectrum: the player descaled, a rendering option
       screen's side
     When: M22-gamma, Game
 
+  Scenario: names the clients Mono and Spec, and is asked for one by ?client= beside ?render=
+    Spec: test/features/interface/spectrum-option.pin.test.ts
+    In: Interface › The Spectrum, a rendering of the main player
+    Test: names the clients Mono and Spec, and is asked for one by ?client= beside ?render=
+
+  @OR-2750 @P3 @requirement
+  Scenario: The Spectrum's head says how deep by words of its own
+    Wanted: The Spectrum's head says how deep by words of its own ("4 levels down", ZxPlay.head), where the painted
+      page says it by the engine's Depth.said: the same words today, two derivations | monoclean-1129, 29 Nov
+    Status: open (29 Nov)
+    How: ZxPlay.head to say Depth.said(place.depth); left to the Spectrum's builder (zxfight-1129 was rebuilding
+      web/reader/spectrum/ as this landed)
+    When: M22-beta, Game
+
   @OR-2414 @P3 @requirement
   Scenario: The Spectrum leaves an authored campaign's company page and the campaigns for testing…
     Wanted: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=, ?dev)
@@ -217,8 +231,12 @@ Feature: The Spectrum: the player descaled, a rendering option
     Wanted: The painted page's rows draw their key numbers; the Spectrum's draw none and read better: one bar in the
       Atlas's tone, the keys unseen (doc/design/spectrum-lessons-2026-11-29.md §1) | the Spectrum's lessons, 29
       November (the owner: "see if there are lessons to bring back out to the main client")
-    Status: open (29 Nov)
-    How: a proposal for the Game stream
+    Status: closed (29 Nov, monoclean-1129): ChoiceRow draws no number on any row of the painted page, the indicator
+      its one mark; the keys still take a row unseen (1 to 9, said in Help); walked on the page by
+      test/mono-hour-browser at 1280 and 390
+    Spec: test/features/interface/mono-lessons.pin.test.ts
+    In: Interface › The Spectrum's lessons on the painted page
+    Test: draws one indicator to a row and no number, its keys unseen shortcuts said in Help
     When: M22-beta, Game
 
   @OR-2556 @P3 @direction
@@ -226,8 +244,14 @@ Feature: The Spectrum: the player descaled, a rendering option
     Wanted: The painted page's resting scene shares its painting with the words' ground; the Spectrum's painting fills
       the screen behind one solid box of words on whole cells, and reads better (spectrum-lessons §2) | the Spectrum's
       lessons, 29 November
-    Status: open (29 Nov)
-    How: a proposal for the Game stream
+    Status: closed (29 Nov, monoclean-1129): the place at rest's painting fills the stage edge to edge at every size,
+      no band over its top and no shade over its foot or side; its head a box of the dark table's ground sized to its
+      lines, what is told and done a solid panel beside it on a desk and along the foot on a phone or an upright tablet,
+      the names of who is here and the rail's marks on the same ground, a conversation's words and the book's leaf too;
+      no scrim, blur or translucency under words (rest.css). Looked at on contact sheets at 1280, 820 by 1180 and 390
+    Spec: test/features/interface/mono-lessons.pin.test.ts
+    In: Interface › The Spectrum's lessons on the painted page
+    Test: lays the place at rest on its whole painting, its words on solid ground
     When: M22-beta, Game
 
   @OR-2557 @P3 @direction
@@ -235,9 +259,14 @@ Feature: The Spectrum: the player descaled, a rendering option
     Wanted: The painted page says a considered row's second look in several places; the Spectrum says it in one line
       of fixed height under the rows, which never moves the menu (spectrum-lessons §3; OR-2550) | the Spectrum's
       lessons, 29 November
-    Status: open (29 Nov)
-    How: a proposal for the Game stream; test/spectrum-browser's hover check to cover every page of the painted page
-      as it covers the Spectrum's
+    Status: closed (29 Nov, monoclean-1129): one reserved line under the rows of the place's menu and of a
+      conversation (SecondLook.Line), two lines of the aside's type and no more, held whether or not a row is
+      considered: the look a finger opened (a row's, or the diamond's why), else what the row the pointer or the keys'
+      focus is on says; never opened under the row, which had moved the rows under it. The hover census covers every
+      page of the painted page's first minutes, at 1280 and 390 (test/mono-hour-browser)
+    Spec: test/features/interface/mono-lessons.pin.test.ts
+    In: Interface › The Spectrum's lessons on the painted page
+    Test: says a considered row's second look in one reserved line of fixed height, never under the row
     When: M22-beta, Game
 
   @OR-2558 @P3 @direction
@@ -247,7 +276,9 @@ Feature: The Spectrum: the player descaled, a rendering option
       as a statbox (spectrum-lessons §4); and it scrolls a trade's long list (the one exception to the four), which
       with the trade paged by the engine (OR-2551) both clients would draw as the same pages, and the exception would
       go (§5) | the Spectrum's lessons, 29 November
-    Status: open (29 Nov)
+    Status: open (29 Nov) · progress (29 Nov, monoclean-1129): the purse keeps its place in the place's head; the
+      trade is not paged on the painted page, which would be a control of the page's own (AGENTS.md: the page invents
+      no controls), until the engine pages the trade's question (OR-2551), when both clients draw the same pages
     How: a proposal for the Game stream
     When: M22-beta, Game
 

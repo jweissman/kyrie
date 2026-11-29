@@ -58,6 +58,16 @@ Feature: Rows, lenses and the frame
     In: Interface › The place-mark is a place's
     Test: is drawn only where the engine names the physical place: the place's head, and the way back to it
 
+  Scenario: takes no colour from an act the four already draw
+    Spec: test/small/folded-rail.test.ts
+    In: the rail
+    Test: takes no colour from an act the four already draw
+
+  Scenario: says how deep in levels
+    Spec: test/features/interface/mono-lessons.pin.test.ts
+    In: Interface › The Spectrum's lessons on the painted page
+    Test: says how deep in levels
+
   @OR-125 @P1 @requirement
   Scenario: The action row, M22's central object, given the precision of a larger composition (the owner,…
     Wanted: The action row, M22's central object, given the precision of a larger composition (the owner, 19 November,
