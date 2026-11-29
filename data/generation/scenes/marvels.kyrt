@@ -1,0 +1,56 @@
+# marvels: a wonder as it stands in a country, and a mechanism on a way (src/world/region-marvels.ts places them)
+// A Kyr template (see src/world/kyr-template.ts). The wonder's and the mechanism's own words are their tables'
+// (wonders.json, snares.json, orsino-world.json), put in as Kyr strings ({!name}, {!seen}…); {id} is the wonder's or
+// the mechanism's id, {room} where a wonder is, {way} the way a mechanism is on, {site} what its hazard is named by.
+// A wonder whose power the game can bring about: the power, and its answer when it is met, once.
+--- power
+  Hazard {id}_power {!name} means {!effect}.
+// How it looks is told with the place, until it is met: a wonder is the first thing anyone would see there.
+--- wonder
+  Thing {id} {!name} at {room} is scenery {
+    Marvel.
+    State unwoken {!seen}.
+    State woken {!after}.
+    Change meet {!meet} from unwoken to woken.
+  }
+  Observe {id}_seen at {room} when state({id}, unwoken) {!seen}.
+// Met, a wonder within a work or a deep site shows how its makers ended, once, and the company keeps it.
+--- fragment
+  Observe {id}_fragment at {room} when state({id}, woken) and not knows(party, {fact}) {!said} teaches {fact}.
+// How a wonder is noticed from the place before it, until it is met: told there, and known from then as heard of.
+--- sign
+  Discovery {id}_heard {!sign}.
+  Initially Assert leadsTo({id}_heard, {room}).
+  Observe {id}_sign at {near} when state({id}, unwoken) {!sign} teaches {id}_heard.
+--- answers
+  Relation {id}_given().
+  Rule {id}_answers heard at {room} when state({id}, woken) and not {id}_given() says {!taken} {
+    Assert strikes({id}_power, party). Assert {id}_given(). }
+// A mechanism on a way, as a thing with its sign, what looking closely shows, the ways of dealing with it (one `way`
+// for each, written inside it), what it does when it goes off, and the way after. Called by what is seen of it until
+// it is known for what it is (UNT-109). Set off from a pole's length away, it is drawn, and says it went off on
+// nothing (PT-34).
+--- snare
+  Hazard {site}_trap "the {mechanism}" means {!effect}.
+  Discovery {id}_known {!seen}.
+  Thing {id} "the {mechanism}" on {way} {
+    Known as {!called} when not knows(party, {id}_known).
+    State primed dangerous {!sign}.
+    State sprung "The {mechanism} has gone off, and is spent.".
+    State made_safe "The {mechanism} is made safe. Whoever goes by now goes by unharmed.".
+    State drawn "The {mechanism} has been set off from a pole's length away, and is spent.".
+--- way
+    Change {change} {!label} from primed to {to} needing {needing} after learning {id}_known.
+--- sprung
+    Hurts with {site}_trap when primed then sprung.
+  }
+  Event {id}_goes beside {way} when state({id}, sprung) {!goes}.
+  Event {id}_drawn beside {way} when state({id}, drawn) "The {mechanism} goes off at the pole's end: {counted}, spent on nothing.".
+  Observe {id}_read beside {way} of {id} when tried({id}, looking) and state({id}, primed) {!seen} teaches {id}_known.
+// Whoever has a skill that both reads and deals with a mechanism knows it on sight ({!skills}: capable(party, …) or …).
+--- knew
+  Observe {id}_knew beside {way} of {id} when state({id}, primed) and not knows(party, {id}_known) and ({!skills}) {!seen} teaches {id}_known.
+// Looked at closely by a company that can take none of the ways of dealing with it: what would ({!needs}: not
+// meets(party, …) and …), any one of them.
+--- beyond
+  Observe {id}_beyond beside {way} of {id} when tried({id}, looking) and state({id}, primed) and {!needs} {!said}.
