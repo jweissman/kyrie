@@ -1278,6 +1278,33 @@
    "heard": "West, beside a black mere, Selve puts out every light once in seven years so that the moths can rise from its meadow. The Rì's succession is open as the Ash advances; Ilsabet Quard, the Warden of the Dark, says the Ash counts what is left in the dark.",
    "skyline": "thirty chimneys beside a black mere, and behind them a pale green meadow with a bare hump in its middle",
    "far": "a village beside a mere puts out every light for a night, and the blind lead the sighted through its meadow"
+  },
+  {
+   "id": "sennow",
+   "province": true,
+   "bundle": "sennow/placed.json",
+   "entry": "road",
+   "marker": "tegwen",
+   "side": "north",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "meadow"
+   ],
+   "name": "the Sennow country",
+   "topic": "Sennow, whose tarn shows next year's sky",
+   "terrain": "mountain",
+   "rumour": "'Up past the last farm under the pass,' says {keeper}, 'there's a tarn at Sennow that goes flat one night a year and shows the sky a year on. Tegwen Corvane reads it. The Rì is building a lamp over it. Word from Dun Rì is that the succession is open and the Ash is advancing.'",
+   "heard": "North, under a pass, the tarn at Sennow stills one night a year and shows next year's sky, and the Rì's lamp at the Gate will drown it. The Rì's succession is open as the Ash advances; Tegwen Corvane, the Reader of the Water, has a word for whoever is crowned.",
+   "skyline": "a long dark tarn in a bowl of rock under a pass, and in the pass a stone drum in scaffolding",
+   "far": "a tarn under a pass shows next year's sky one night a year, and a lamp is being built over it"
   }
  ]
 }

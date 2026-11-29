@@ -3755,6 +3755,15 @@ The worlds that ship with the game.
 
 > The coach has cracked its axle at a ford, and the smith says three days. A company of unpaid soldiers has been seen on the east road. Choose three companions, and decide what a stranded passenger owes a village.
 
+### The Looking-Water
+
+*Kyr* · `campaign:sennow`
+
+- Regions and sites: sennow
+- Kits placed: —
+
+> Once a year the tarn at Sennow stills and shows next year's sky. Tonight is the night. The Rì's lamp at the Gate, which will save the drovers' road, is riveted tomorrow at one.
+
 ### The Seventh Dark
 
 *Kyr* · `campaign:seventhdark`

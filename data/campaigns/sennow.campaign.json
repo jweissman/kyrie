@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Looking-Water",
+  "pitch": {
+    "heading": "The Looking-Water",
+    "text": "Once a year the tarn at Sennow stills and shows next year's sky. Tonight is the night. The R\u00ec's lamp at the Gate, which will save the drovers' road, is riveted tomorrow at one."
+  },
+  "modules": [
+    {
+      "id": "sennow",
+      "bundle": "../adventures/sennow/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

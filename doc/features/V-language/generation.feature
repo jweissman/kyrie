@@ -355,3 +355,16 @@ Feature: Generation and tables
     Status: open (29 Nov)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-4148 @P3 @direction
+  Scenario: The Looking-Water's Kyr and tool proposals
+    Wanted: The Looking-Water's Kyr and tool proposals, with OR-1112 (a vessel that travels) and OR-1641 (a follower):
+      a Vessel or Aboard (people who go with the company on a named passage: six rules move three people in and out
+      of the boat); a rule that teaches a list, or teaches and asserts knowing (split into two rules, one lesson
+      lost); words varied by who is aboard without a rule for each combination; a named repeating clock ("the
+      Turning") in place of watch numbers in queries; endings and fates anchored, so `verify` stops listing them as
+      heard everywhere; a Deem draw per visit, not only at install (AU-10); `verify` marking the endings its journeys
+      reach (OR-781's) | doc/adventures/sennow/friction.md (adventure/looking-water), integrated 29 November
+    Status: open (29 Nov)
+    How: direction
+    When: M22-beta, Instruments

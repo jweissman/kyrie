@@ -50,9 +50,9 @@ describe('kyrie suggest', () => {
     // A Wonder is declared by few, and none holds enough of them for a wonder-tranche (Windfall's orchard, the Going
     // Bank's breathing wall, the Tail-Race's lit loch, Wet Drusilla's jars under the Silver, Over Exall's whale and the
     // Cleave's Cerise, the Mother glowing in her silk under the hub, the Organ Stair's four pipes in the Cut, the
-    // airless heart of Woadsel's Candle Ice and Selve's wake-lilies, the first).
+    // airless heart of Woadsel's Candle Ice, Selve's wake-lilies and Sennow's next year's sky, the first).
     expect(shapes.filter(s => s.counts.wonder > 0).map(s => s.id)).toEqual(['cleave', 'goingbank', 'overexall',
-      'pitchpass', 'seventhdark', 'tailrace', 'wetdrusilla', 'windfall', 'woadsel']);
+      'pitchpass', 'sennow', 'seventhdark', 'tailrace', 'wetdrusilla', 'windfall', 'woadsel']);
     expect(SuggestAdventures.report().join('\n')).toContain('a wonder-tranche: 0 of');
   });
   it('counts the owner\'s paintings by terrain and subject, the list of those wanted kept as it reads', () => {

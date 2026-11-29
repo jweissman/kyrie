@@ -356,3 +356,39 @@ Feature: Adventures and their endings
     Status: open (29 Nov)
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with a Light concept (OR-4144) for its dark
     When: M22-beta, World
+
+  Scenario: Tegwen, told her window is dark in the water, comes down to the boat: she would not be at home
+    Spec: test/sennow.test.ts
+    In: The Looking-Water mended at integration
+    Test: Tegwen, told her window is dark in the water, comes down to the boat: she would not be at home
+
+  @OR-4146 @P3 @requirement
+  Scenario: The Looking-Water's thin parts (doc/adventures/sennow/friction.md)
+    Wanted: The Looking-Water's thin parts: the Dark Pass is one act with no check and no witness, and Eluned's answer
+      to it a fate line, not play; the boarding rules' lines come before the water's own, so the arrival on the water
+      reads jumbled, and Idris and Tegwen arrive in a paragraph the page cuts at three sentences; the astronomy route
+      asks `lore`, since `astronomy` is refused (OR-4147); a failed bearing is retried for time only; Mabon is a mood,
+      not a person; a player waiting on the quay may not know the boats go out at ten; the red wanderer's sign is the
+      one drawn variation and changes a line only; its author looked at no page and nobody has played it (AU-23) |
+      doc/adventures/sennow/friction.md (adventure/looking-water), integrated 29 November
+    Status: open (29 Nov): mended at integration: it is a province (north, the Sennow country, on heath and meadow,
+      its marker Tegwen), placed so that no way in moves; its pitch said the template's words and says its own; eleven
+      talks whose words were all they did teach what they tell; Tegwen, told her window is dark in the water, says she
+      would not be at home, and now comes down to the boat (her answer had changed nothing); Eluned's Teasel was
+      Woadsel's painter's surname, and her dead husband had the Empty Seat's claimant's name (Aled): she is Eluned
+      Prydderch, and he Gwilym; its prose cut to the axe's standard; a witness for the Empty Seat (Tegwen Corvane)
+    How: the maul at the lens asks a check and has a witness (Cadell's watchman), and Eluned's answer is a scene; the
+      water's own words told first on the water
+    When: M22-beta, World
+
+  @OR-4149 @P3 @direction
+  Scenario: A kit from the Looking-Water: the good that costs a wonder
+    Wanted: A kit from the Looking-Water: a public work that saves lives (a lamp, a dam, a road) and will spoil a
+      wonder that shows only on one occasion a year; the builder who means no harm and a deadline after which the
+      work is fixed; a grieving advocate for it, a keeper of the wonder, and an estranged expert whose reconciliation
+      makes the measurement that reconciles both (a bearing, a hood); three ends (the modified work, the work as
+      drawn, the work wrecked). Sennow stays its own staging; the kit draws the work, the wonder and the people by
+      the country | the integration of the Looking-Water, 29 November
+    Status: open (29 Nov)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with a Vessel (OR-4148) for its boat
+    When: M22-beta, World
