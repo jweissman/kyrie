@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Accessibility and readability
 
+  Scenario: A place's head holds at AA contrast
+    Spec: test/small/contrast-measure.test.ts
+    In: a place's head
+    Test: holds when none of its lines is below AA, and fails a run where one is
+
   Scenario: the text can be made larger and higher in contrast, and motion reduced, from the options
     Wanted: the text can be made larger and higher in contrast, and motion reduced, from the options
     Toward: test/features/interface/persistence.pin.test.ts (Interface › Accessibility and readability: it.todo)

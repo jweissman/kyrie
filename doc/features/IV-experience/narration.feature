@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Narration
 
+  Scenario: Narration that names nothing is found
+    Spec: test/small/empty-words.test.ts
+    In: empty words
+    Test: finds narration that names nothing, and passes over what is spoken
+
   Scenario: the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
     Wanted: the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
     Toward: test/features/prose/voice-and-lore.pin.test.ts (Prose › Second-person, present-tense narration: it.todo)

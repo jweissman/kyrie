@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Testing instruments
 
+  Scenario: The push lane takes no file over ten seconds
+    Spec: test/small/push-lane.test.ts
+    In: the push lane
+    Test: takes no file over ten seconds
+
   @OR-1151 @P1 @requirement
   Scenario: An oracle in dev builds (the owner
     Wanted: An oracle in dev builds (the owner: "an oracle ball somewhere in dev builds that shows the world seed, the

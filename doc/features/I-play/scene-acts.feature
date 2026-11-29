@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Acts offered in a scene
 
+  Scenario: The place at rest is one menu, the engine's four first
+    Spec: test/small/one-menu.test.ts
+    In: the place at rest
+    Test: is one menu: the engine's four, then the rest a page at a time, every row of the scene on a page
+
   @OR-1102 @P2 @requirement
   Scenario: Slice 4: light a room
     Wanted: Slice 4: light a room: the effect language's targets it and here (L1) and Try <verb> on <target> (L2); a

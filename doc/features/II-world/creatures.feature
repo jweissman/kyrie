@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Creatures with lore
 
+  Scenario: A foe's lore told by one who knows its kind
+    Spec: test/small/foe-lore.test.ts
+    In: what a skill tells of the foe
+    Test: is told at the start by one who knows the kind: the dead by their rites
+
   Scenario: a creature met has an entry with its habits, its weakness and its place in the world
     Wanted: a creature met has an entry with its habits, its weakness and its place in the world
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Creatures with lore: it.todo)

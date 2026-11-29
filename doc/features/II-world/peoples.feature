@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Peoples and ancestries
 
+  Scenario: A region peopled by a mix that fits its country
+    Spec: test/region-peoples.test.ts
+    In: a generated region is peopled
+    Test: by a mix of peoples that fits its country, with another people's settlement and how they came there
+
   @FH-19 @P2 @direction
   Scenario: Ancestry and background barely register
     Wanted: Ancestry and background barely register; no per-member ancestry or background fact; perception by

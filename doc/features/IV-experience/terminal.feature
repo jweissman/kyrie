@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Playing in the terminal
 
+  Scenario: The terminal tells an arrival, then what came of an act
+    Spec: test/small/terminal-walk.test.ts
+    In: the terminal, walked
+    Test: tells an arrival within the budget, and after an act what came of it, not the place again
+
   @TB-03 @P1 @requirement
   Scenario: A taxonomy of 10–12 action types for ordinary scenes, at most one promoted of each
     Wanted: A taxonomy of 10–12 action types for ordinary scenes, at most one promoted of each; combat and creation

@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: News and rumour
 
+  Scenario: A village teller conveys actual news
+    Spec: test/small/theemptyseat-news.test.ts
+    In: the same drama through different channels
+    Test: lets a village teller convey actual news without starting or resolving the next event
+
   @OR-2505 @P3 @requirement
   Scenario: The talk page's measure on a phone (forty characters a line, SpeechMeasure.perLine) is worked…
     Wanted: The talk page's measure on a phone (forty characters a line, SpeechMeasure.perLine) is worked out from the
