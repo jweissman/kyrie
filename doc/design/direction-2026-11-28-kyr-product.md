@@ -103,8 +103,8 @@ interpreter, the door and the manual follow.
 Kyr 0.1's first two items stand (OR-2221). The reference interpreter (src/lang/kyr-interpreter.ts, kyr-rest.ts and
 kyr-bound.ts) knows nothing of Kyrie. Given a module, a World and an act, it gives the next World and a trace of why:
 what each act changed, and each rule that fired after it, with its binding, its words, its changes and each test of
-its condition as it held. Its hello-world is a room, a key and a door (src/lang/examples/door.kyr). `bin/kyr check`
-reads it and says what is wrong at its line; `bin/kyr run` lists the legal acts, takes those given, and shows what
+its condition as it held. Its hello-world is a room, a key and a door (src/lang/examples/door.kyr). `bin/kyrie kyr check`
+reads it and says what is wrong at its line; `bin/kyrie kyr run` lists the legal acts, takes those given, and shows what
 changed and why. Its semantics are written down (doc/authoring/semantics.md), each example a file that
 test/small/kyr-reference runs. Kyrie's runtime is held to it act by act over both examples, the module's own facts and
 measures alike after every act.

@@ -1,8 +1,0 @@
-#!/usr/bin/env bun
-// Kyr's own command line, on the language's reference interpreter alone (src/lang/kyr-command.ts): `bin/kyr check
-// <file.kyr>`, `bin/kyr run <file.kyr> [<act> …]`. It reads the file; the language reads only the text it is given.
-import { readFileSync } from 'node:fs';
-const { KyrCommand } = await import('../src/lang/index.ts');
-const { lines, status } = KyrCommand.main(process.argv.slice(2), file => readFileSync(file, 'utf8'));
-for (const line of lines) { console.log(line); }
-process.exitCode = status;

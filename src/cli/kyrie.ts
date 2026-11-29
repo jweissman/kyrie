@@ -49,6 +49,8 @@ import { JourneyRead } from './journey-read';
 import { ReviewTool } from './review-tool';
 import { DeemWorkbench } from './deem-workbench';
 import { StatsTool } from './stats-tool';
+import { KyrCommand } from '../lang/index';
+import { readFileSync } from 'node:fs';
 
 export class KyrieCli {
   static readonly usage = [
@@ -85,6 +87,8 @@ export class KyrieCli {
     '           bin/kyrie voice show|moments|coverage|review|orsino | voice repeats <module dir> | handbook [--html <dir>]',
     '           bin/kyrie stats [<adventure folder or id>]  (the corpus\'s counts and derived figures, or one adventure\'s',
     '                beside the corpus\'s median; counted from the compiled modules, nothing played)',
+    '           bin/kyrie kyr check <file.kyr> | kyr run <file.kyr> [<act> ...]  (Kyr alone, on its reference interpreter:',
+    '                src/lang/examples/door.kyr; doc/authoring/semantics.md)',
     'Check:     bin/kyrie verify <adventure> [--steps n] [--played "who, when"]  (before handing in: compiled, lint, names,',
     '                repeats, tests, traces, reach, and what no play reached; doc/authoring/checklist.md)',
     '           bin/kyrie test [bun test arguments] | validate',
@@ -94,6 +98,7 @@ export class KyrieCli {
     const [mode = 'help', path = '', argument] = args, rest = args.slice(1);
     switch (mode) {
       case 'lint': return KyrLint.main(rest);
+      case 'kyr': return this.kyr(rest);
       case 'names': return AdventureNames.main(rest);
       case 'suggest': return SuggestTool.main(rest);
       case 'compile': return this.compile(path);
@@ -197,6 +202,12 @@ export class KyrieCli {
     return 0;
   }
   // A Kyr module as the engine reads it: the parsed module, as JSON, or the first error with its place.
+  // Kyr's own command line (KyrCommand), given each file's text.
+  private static kyr(args: string[]): number {
+    const { lines, status } = KyrCommand.main(args, file => readFileSync(file, 'utf8'));
+    for (const line of lines) { console.log(line); }
+    return status;
+  }
   private static async compile(path: string): Promise<number> {
     if (!path) { console.error('usage: bin/kyrie compile <module.kyr>'); return 1; }
     try { console.log(JSON.stringify(ModuleParser.parseWithin(CanonVocabulary.context(), await readFile(path, 'utf8')), null, 1)); return 0; }
