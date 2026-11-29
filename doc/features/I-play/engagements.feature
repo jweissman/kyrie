@@ -112,3 +112,8 @@ Feature: Engagements and warnings
     Status: open (24 Nov)
     How: 2 of 3 pins met; open: before a fight the company is told what is at risk, as it reckons it, in words
     When: M22-beta, feature map
+
+  Scenario: reckons the fight on the way down to it and says it is met going in, the way still a way
+    Spec: test/features/conflict/heard-below.pin.test.ts
+    In: Conflict › A band heard below, reckoned on the way down
+    Test: reckons the fight on the way down to it and says it is met going in, the way still a way
