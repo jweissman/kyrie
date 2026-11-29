@@ -406,6 +406,8 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .character .values > div { display: flex; align-items: baseline; gap: 8px; }
 .character .values dt { font: 500 12px/1 var(--do); letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
 .character .values dd { margin: 0; font: 400 24px/1 var(--told); font-variant-numeric: tabular-nums; }
+.character .values .quality-word { font-size: 20px; }
+.character .values .quality-score { font: 400 13px/1 var(--do); color: var(--grey); font-variant-numeric: tabular-nums; }
 .book-page .character h3 { color: var(--grey); }
 .character .can .chips { display: block; line-height: 1.9; }
 .character .can .chips > li { display: inline; }

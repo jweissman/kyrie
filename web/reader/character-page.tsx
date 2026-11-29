@@ -162,10 +162,12 @@ export class CharacterPage {
   static Qualities({ member: m }: { member: MemberRow }) {
     const sheet = m.sheet;
     if (!sheet) { return null; }
-    // As values, by their names (OR-307: no abbreviation, no box, no modifier beside every score). What a score adds
-    // is the reckoning's, asked for on demand (OR-386), never written beside each.
+    // As values, by their names (OR-307: no abbreviation, no box, no modifier beside every score), each said as its
+    // graded word first, the score small beside it (the owner's chancery ratings, 29 November). What a score adds is
+    // the reckoning's, asked for on demand (OR-386), never written beside each.
     return <dl className="values" aria-label="Qualities">{sheet.qualities.map(q => <div key={q.id}>
-      <dt>{q.name}</dt><dd>{q.score}</dd></div>)}</dl>;
+      <dt>{q.name}</dt><dd><span className="quality-word">{q.word}</span> <span className="quality-score">{q.score}</span>
+      </dd></div>)}</dl>;
   }
   // How they fight and how they save, as the rules will read them.
   static Fighting({ member: m }: { member: MemberRow }) {

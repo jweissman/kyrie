@@ -16,10 +16,13 @@ import { Openings } from './openings';
 import { MechanicsText } from './mechanics-text';
 import { SkyGifts } from '../rules/sky-gifts';
 import { PerkText } from './perk-text';
+import { QualityWords } from './quality-words';
 import { SettingPort } from '../setting-port';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;
+  // The score said as a graded word (QualityWords: mighty, nimble, brilliant).
+  word: string;
   // What a fight reads (Orsino's rounding) and what a check reads (rounded down): the same score, two rules.
   fight: number; check: number;
   rests: string;
@@ -126,6 +129,7 @@ export class CharacterSheets {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
     return {
       qualities: CreatureSchema.attributes.map(id => ({ id, name: this.names[id], score: scores[id], base: c.base[id],
+        word: QualityWords.of(id, scores[id]),
         fight: Fighting.statMod(scores[id]), check: Math.floor((c.base[id] - 10) / 2), rests: this.rests[id] })),
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
         ...this.specialty(c), ...this.born(c) };
