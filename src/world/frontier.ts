@@ -14,12 +14,15 @@ import { CityResidents } from './city-residents';
 import { Renewal } from './renewal';
 import { Sittings } from '../paintings/sittings';
 import type { DeemValue } from 'deem';
+import { KyrTemplates } from './kyr-template';
+import march from '../../data/generation/wild/march.kyrt' with { type: 'text' };
 
 // A generated world goes on past the edges of the region a company starts in. Each region's roads run out to a
 // march-stone on every side; the first time a company stands at one, the country beyond is drawn (from the world's
 // seed and where it lies, so it is always the same country) and installed, with the road across the march between.
 // A region reached first from another side has its own march-stone on this side already: only the road is new.
 export class Frontier {
+  static readonly march = KyrTemplates.parse(march);
   // made: what the world was drawn with (its terrain, if one was asked for), to draw what it held back the same way.
   constructor(private readonly seed: string, private readonly base: BundleSource,
     private readonly made: { region?: Record<string, DeemValue> } = {}) {}
@@ -219,11 +222,11 @@ export class Frontier {
   }
   // Whether a campaign is a generated world (its manifest is one the assembler wrote), which can go on past its edges.
   static generated(scenario: string): boolean { return /(^|\/)world-[^/]*\.campaign\.json$/.test(scenario); }
-  // The road across the march between two regions' march-stones; or on from a province's way in into it.
+  // The road across the march between two regions' march-stones; or on from a province's way in into it: the
+  // author's, in data/generation/wild/march.kyrt.
   private road(id: string, name = 'the road across the march', time = '2 hours'): Record<string, string> {
-    const source = [`Module ${id} ${JSON.stringify(name.replace(/^the /, 'The '))} {`, '  Place here "Where the road leaves" is room.',
-      '  Place there "Where the road comes in" is room.',
-      `  Passage march ${JSON.stringify(name)} is road between here and there taking ${time}.`, '  Goal false.', '}'];
+    const source = KyrTemplates.fill(KyrTemplates.met(Frontier.march, 'road', {}),
+      { id, title: name.replace(/^the /, 'The '), name, time });
     return { [`${id}/module.json`]: JSON.stringify({ version: 1, source: 'link.kyr', rules: ['world'],
       imports: ['here', 'there'], roles: { here: { type: 'place' }, there: { type: 'place' } } }),
     [`${id}/link.kyr`]: source.join('\n') };

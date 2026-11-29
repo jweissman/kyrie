@@ -1,0 +1,10 @@
+# march: the road across the march between two countries' march-stones, or on from a province's way in into it (src/world/frontier.ts)
+// A Kyr template (see src/world/kyr-template.ts), a whole module: `road` the module {id}, {title} the road's name as a
+// title, {name} as it is said, taking {!time} to walk.
+--- road
+Module {id} "{title}" {
+  Place here "Where the road leaves" is room.
+  Place there "Where the road comes in" is room.
+  Passage march "{name}" is road between here and there taking {!time}.
+  Goal false.
+}
