@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { OpeningPages } from '../../../src/creation/opening-pages';
 import { Stage } from '../stage/stage';
@@ -10,6 +10,11 @@ import { ZxOpening } from './zx-opening';
 import { ZxPlay } from './zx-play';
 import { ZxSides } from './zx-sides';
 import { ZxPainting } from './zx-painting';
+import { ZxTrade } from './zx-trade';
+import { ZxSound } from './zx-sound';
+import { ZxTemplates } from './zx-templates';
+import { ZxConsole } from './zx-console';
+// Templates of their own, each registering itself (ZxTemplates): imported here.
 
 // The Spectrum (the owner, 28 and 29 November: "even a rough version of the zx spectrum client up and playable?
 // Ideally just a rendering option in the main kyrie player"; doc/design/direction-2026-11-28-spectrum.md, OR-2222):
@@ -36,7 +41,24 @@ export class Spectrum {
   static View({ app }: { app: ReaderApp }) {
     // The studio's mark drawn by the page before the script is the painted title's to put away; here, at once.
     useEffect(() => { document.getElementById('pre-ident')?.remove(); }, []);
-    return <div className="zx-app" data-render="spectrum"><Spectrum.Page app={app} /><Toast.View app={app} /></div>;
+    ZxSound.use(app);
+    const [booted, boot] = useState(ZxConsole.booted), done = useCallback(() => { ZxConsole.booted = true; boot(true); }, []);
+    if (!booted && app.state.phase === 'title') { return <ZxConsole.Boot done={done} />; }
+    const template = Spectrum.template(app);
+    return <div className="zx-app" data-render="spectrum" data-border={ZxConsole.border(app, template)}>
+      <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}>
+        <Spectrum.Page app={app} /></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
+  }
+  // Which template draws the page now (its border and its status line say it).
+  static template(app: ReaderApp): string {
+    const s = app.state;
+    if (s.phase !== 'play' && s.phase !== 'loading') { return 'page'; }
+    if (!s.frame || Stage.prologue(app)) { return 'page'; }
+    const registered = ZxTemplates.for(app);
+    if (registered) { return registered.id; }
+    const mode = Stage.mode(app), talk = s.frame.question?.talk;
+    return mode === 'combat' ? 'fight' : mode === 'book' ? 'book' : mode === 'talk' && talk ? talk.trading ? 'trade' : 'talk'
+      : 'scene';
   }
   private static Page({ app }: { app: ReaderApp }) {
     const s = app.state;
@@ -52,14 +74,17 @@ export class Spectrum {
   private static Play({ app }: { app: ReaderApp }) {
     if (!app.state.frame) { return <ZxScreen.View parts={ZxPages.loading(app)} />; }
     if (Stage.prologue(app)) { return <ZxScreen.View parts={ZxOpening.parts(app)} />; }
+    const registered = ZxTemplates.for(app);
+    if (registered) { return <registered.View app={app} />; }
     switch (Stage.mode(app)) {
       case 'combat': return <ZxSides.Fight app={app} />;
       case 'book': return <ZxSides.Book app={app} />;
-      case 'talk': return <ZxScreen.View parts={app.state.frame.question?.talk ? ZxPlay.talk(app) : ZxPlay.scene(app)} />;
+      case 'talk': return <ZxScreen.View parts={!app.state.frame.question?.talk ? ZxPlay.scene(app)
+        : app.state.frame.question.talk.trading ? ZxTrade.parts(app) : ZxPlay.talk(app)} />;
       case 'examine': return <ZxScreen.View parts={ZxPlay.examined(app)} />;
       default: return <ZxScreen.View parts={ZxPlay.scene(app)} />;
     }
   }
   // What automation may read of it: each painting filtered, and how long it took (kyrieMono.spectrum).
-  static inspect() { return { timings: [...ZxPainting.timings] }; }
+  static inspect() { return { timings: [...ZxPainting.timings], sound: ZxSound.inspect() }; }
 }

@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ZxScreen, type ZxKind, type ZxParts } from '../../../web/reader/spectrum/zx-screen';
+import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
+import { ZxConsole } from '../../../web/reader/spectrum/zx-console';
+import { ZxTemplates } from '../../../web/reader/spectrum/zx-templates';
+import type { ReaderApp } from '../../../web/reader/reader-app';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's frame (the owner, 29
+// November, having played it: "diamond should still be at bottom right"; "can we get rid of the numbers and make the
+// indicator/atlas sigil just the simple left bar"; "make the image take up the entire background. No transparency or
+// any effects that couldn't be made on ZX spectrum"; OR-2222, OR-2552): in every template the diamond is the one
+// character cell at the screen's bottom right; a row draws no digit, only a one-cell bar in its tone's ink (a plain
+// row none) beside its words; the painting fills the screen and the words stand on a solid box of whole cells; and
+// the Spectrum's stylesheet draws nothing a Spectrum could not: no alpha, no gradient, no blur, no shadow, no
+// rounding, no opacity.
+class Frame {
+  static readonly css = readFileSync(join(import.meta.dir, '../../../web/reader/spectrum.css'), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  static parts(kind: ZxKind): ZxParts {
+    return { kind, id: kind, head: ['WHERE'], lines: [{ text: 'Words.' }], picture: { src: 'paintings/large/x.webp' },
+      rows: [{ id: 'plain', label: 'A plain row', go: () => undefined },
+        { id: 'gold', label: 'The aim', tone: 'gold', go: () => undefined }], lit: 0 };
+  }
+  static html(kind: ZxKind): string {
+    return renderToStaticMarkup(createElement(ZxScreen.View, { parts: Frame.parts(kind) }));
+  }
+  // A rule's body by its selector, as written.
+  static rule(selector: string): string {
+    const at = Frame.css.indexOf(`${selector} {`);
+    return at < 0 ? '' : Frame.css.slice(at, Frame.css.indexOf('}', at));
+  }
+}
+
+describe('Interface › The Spectrum\'s frame', () => {
+  const kinds: ZxKind[] = ['page', 'scene', 'talk', 'trade', 'fight', 'book'];
+  it('puts the diamond in the screen\'s bottom right cell, in every template', () => {
+    for (const kind of kinds) {
+      const html = Frame.html(kind);
+      expect(html).toContain(`data-template="${kind}"`);
+      expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
+      expect(html).toMatch(/<button type="button" class="rail-mark zx-diamond dim" data-action="diamond"/);
+    }
+    // One character cell, at the right and the bottom of the screen, paper under it.
+    expect(Frame.rule('.rail-mark.zx-diamond')).toMatch(/position: absolute; right: 0; bottom: 0; width: var\(--zx-cell\); height: var\(--zx-cell\)/);
+    // In the engine's colour where it gives one.
+    const toned = renderToStaticMarkup(createElement(ZxScreen.View, { parts: { ...Frame.parts('scene'),
+      diamond: { tone: 'gold', words: ['the aim'] } } }));
+    expect(toned).toContain('class="rail-mark zx-diamond tone-gold"');
+    expect(toned).toContain('aria-label="What stands out here: the aim"');
+  });
+  it('draws no digit on a row, only a one-cell bar in its tone\'s ink, a plain row none', () => {
+    const html = Frame.html('scene');
+    expect(html).not.toContain('zx-key');
+    expect(html).toContain('<i class="row-mark zx-bar" aria-hidden="true"></i><span class="zx-words">A plain row</span>');
+    expect(html).toContain('<i class="row-mark zx-bar tone-gold" aria-hidden="true"></i><span class="zx-words">The aim</span>');
+    expect(Frame.rule('.row-mark.zx-bar.tone-gold')).toContain('background: #FFFF00');
+    // The words in a column that wraps, never wider than its cells.
+    expect(Frame.rule('.zx-row')).toContain('grid-template-columns: 1ch minmax(0, 1fr) auto');
+  });
+  it('fills the screen with the painting, the words on a solid box of whole cells', () => {
+    const html = Frame.html('scene');
+    expect(html).toMatch(/<canvas class="zx-canvas" width="312" height="192"/);
+    expect(Frame.rule('.zx-canvas')).toMatch(/left: 0; top: 0; width: 100%; height: 100%/);
+    expect(Frame.rule('.zx-box')).toContain('background: var(--zx-paper)');
+    // A desk's 1280 by 800: thirty-nine cells by twenty-four (a cell's worth of the console's border about it), the box
+    // beside the painting at the right, a cell in, over the console's line; a phone's 390 by 844 at three device
+    // pixels: seventeen by thirty-eight, the box the whole width at the foot, over the console's line.
+    const desk = ZxGrids.of(1280, 800, 1), phone = ZxGrids.of(390, 844, 3);
+    expect([desk.cols, desk.rows, desk.cell]).toEqual([39, 24, 32]);
+    expect(ZxGrids.place(desk, true, 10)).toEqual({ left: 18, width: 20, top: 13, most: 21 });
+    expect([phone.cols, phone.rows, phone.phone]).toEqual([17, 38, true]);
+    expect(ZxGrids.place(phone, true, 10)).toEqual({ left: 0, width: 17, top: 27, most: 23 });
+  });
+  it('draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity', () => {
+    const banned: [string, RegExp][] = [
+      ['an alpha colour', /rgba\(|hsla\(|#[0-9a-f]{8}\b|#[0-9a-f]{4}\b/i],
+      ['a gradient', /gradient\(/],
+      ['a blur or filter', /(?:^|[;{\s])(?:backdrop-)?filter:\s*(?![\snone])/],
+      ['a shadow', /(?:box|text)-shadow:\s*(?![\snone])/],
+      ['rounding', /border-radius:\s*(?![\s0])/],
+      ['opacity under one', /opacity:\s*(?![\s1])/],
+      ['a blend', /mix-blend-mode/],
+      // Transparent only where the browser's own tap mark is put away (no colour drawn).
+      ['transparency', /(?<!tap-highlight-color:\s*)transparent/]];
+    expect(banned.filter(([, re]) => re.test(Frame.css)).map(([what]) => what)).toEqual([]);
+  });
+  // The KYR console (the owner, 29 November, late: "we start thematizing the virtual console a bit more"): its border
+  // one steady colour by the mood of the page, its status line the screen's bottom row, its ROM's line its own.
+  it('is the KYR console: a steady border by the page\'s mood, its own status line and ROM, never Sinclair\'s', () => {
+    const app = (phase: string, screen?: object) => ({ state: { phase, ...screen ? { frame: { screen } } : {} },
+      props: { query: new URLSearchParams() } }) as unknown as ReaderApp;
+    expect(['title', 'options', 'company', 'loading'].map(p => ZxConsole.border(app(p), 'page')))
+      .toEqual(['blue', 'blue', 'magenta', 'black']);
+    expect(ZxConsole.rom).toMatch(/^KYR-1 ROM/);
+    expect(`${ZxConsole.rom} ${ZxConsole.maker}`).not.toMatch(/sinclair|research ltd|amstrad/i);
+    const borders = Frame.css.match(/\.zx-app\[data-border="\w+"\] \{[^}]*\}/g) ?? [];
+    expect(borders).toHaveLength(8);
+    expect(borders.every(b => /^[^{]+\{ background: #[0-9A-F]{6}; \}$/.test(b))).toBe(true);
+    expect(Frame.css).not.toMatch(/@keyframes|animation:/);
+    const html = renderToStaticMarkup(createElement(ZxConsole.Line.Provider, { value: 'KYR-1  SCENE  9:40 A.M.' },
+      createElement(ZxScreen.View, { parts: Frame.parts('scene') })));
+    expect(html).toContain('<p class="zx-console" data-region="console">KYR-1  SCENE  9:40 A.M.</p>');
+    expect(Frame.rule('.zx-console')).toContain('bottom: 0');
+  });
+  // A template of its own, registered by its file (the tarot's table: the owner, 29 November, "Let's get cards in
+  // there"): drawn in play before the Spectrum's own, in the one frame, its kind its id, its body laid out in the box.
+  it('lets a template of its own be registered, drawn in the one frame with a body of its own', () => {
+    const playing = { state: { phase: 'play', table: true } } as unknown as ReaderApp;
+    ZxTemplates.register({ id: 'pin-cards', draws: a => !!(a.state as { table?: boolean }).table,
+      View: () => createElement(ZxScreen.View, { parts: { ...Frame.parts('pin-cards'),
+        body: createElement('div', { className: 'zx-spread' }, 'THE TOWER') } }) });
+    expect(ZxTemplates.for(playing)?.id).toBe('pin-cards');
+    expect(ZxTemplates.for({ state: { phase: 'play' } } as unknown as ReaderApp)).toBeUndefined();
+    const html = renderToStaticMarkup(createElement(ZxTemplates.for(playing)!.View, { app: playing }));
+    expect(html).toContain('data-template="pin-cards"');
+    expect(html).toContain('<div class="zx-spread">THE TOWER</div>');
+    expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
+  });
+});

@@ -1,87 +1,123 @@
 /* ---- The Spectrum (OR-2222; doc/design/direction-2026-11-28-spectrum.md): the whole application in the Spectrum's
-   dress where Options sets it (the engine's theme hint, applied by the frame: Spectrum.View). One frame for five
-   templates (ZxScreen): the border, black paper, a status line in inverse video, the picture filtered to 256×192 and
-   shown by whole device pixels, the words in plain boxes in an 8×8 face (Unscii, public domain: fonts/PD-Unscii.txt),
-   the rows numbered, each with one character cell in the colour of what it is. Words are never in a hue (the colour
-   grammar): the Atlas's colours stand only in a row's cell and the diamond's, the Spectrum's own BRIGHT colours. ---- */
+   dress where Options sets it (the engine's theme hint, applied by the frame: Spectrum.View). One frame for its
+   templates (ZxScreen): the screen a grid of character cells, centred in a black border under a cell wide; the
+   painting filtered to the grid and filling it, shown by whole device pixels; a status line in inverse video across its
+   top; one solid box of words standing on whole cells of the painting; the rows with a one-cell bar in the colour of
+   what each is, a plain row none, and no digits; the diamond in the cell at the bottom right. In an 8×8 face (Unscii,
+   public domain: fonts/PD-Unscii.txt). Nothing a Spectrum could not draw (the owner, 29 November: "No transparency or
+   any effects that couldn't be made on ZX spectrum"): no alpha, no blur, no gradient, no shadow, no rounding, no
+   opacity, held by test/features/interface/spectrum-frame.pin. Words are never in a hue (the colour grammar): the
+   Atlas's colours stand only in a row's bar and the diamond, as the Spectrum's own BRIGHT colours. Hovering or lighting
+   a row changes no size (OR-2550). ---- */
 @font-face { font-family: 'Unscii'; src: url(fonts/unscii-8-thin.woff) format('woff'); font-display: block; }
-:root[data-render="spectrum"], :root[data-render="spectrum"] body { background: #000; }
-/* How many CSS pixels a pixel of the face is: two on a desk; on a phone the most whole device pixels that leave about
-   thirty-two columns, as the Spectrum had. */
-.zx-app { --zx-k: 2; --zx-border: 16px; --zx-ink: #D7D7D7; --zx-bright: #FFFFFF; --zx-paper: #000;
-  position: fixed; inset: 0; background: var(--zx-ink); }
-@media (max-width: 900px) { .zx-app { --zx-k: 1.5; --zx-border: 8px; } }
-@media (max-width: 900px) and (min-resolution: 3dppx) { .zx-app { --zx-k: 1.3334; } }
-.zx { position: absolute; inset: var(--zx-border); background: var(--zx-paper); color: var(--zx-ink);
-  font-family: 'Unscii', monospace; font-size: calc(8px * var(--zx-k)); line-height: 1; font-weight: 400;
-  -webkit-font-smoothing: none; font-smooth: never; text-rendering: optimizeSpeed; font-kerning: none; overflow: hidden; }
-.zx-paper { height: 100%; display: grid; box-sizing: border-box; padding: 1em 2ch;
-  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
-  grid-template-areas: "head" "pic" "text" "rows" "said" "foot"; row-gap: 1em; }
-.zx.pictured .zx-paper { padding-top: 0; }
-/* On a desk the picture stands at the left, as large as whole pixels allow, and the words and rows beside it. */
-@media (min-width: 901px) {
-  .zx.pictured .zx-paper { grid-template-columns: auto minmax(0, 1fr); column-gap: 2ch;
-    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
-    grid-template-areas: "head head" "pic text" "pic rows" "pic said" "pic foot"; }
-  .zx.pictured .zx-picture { width: min(768px, 62vw); height: 100%; }
-  .zx:not(.pictured) .zx-paper { width: min(100%, 64ch); margin: 0 auto; }
-}
-.zx-head { grid-area: head; display: flex; justify-content: space-between; align-items: center; gap: 2ch;
-  margin: 0 -2ch; padding: 0 2ch; min-height: 1em; background: var(--zx-ink); color: var(--zx-paper); }
-.zx-where { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.zx-picture { grid-area: pic; display: grid; place-items: center; overflow: hidden; min-height: 0; }
-@media (max-width: 900px) { .zx-picture { width: calc(100% + 4ch); margin: 0 -2ch; aspect-ratio: 4 / 3; max-height: 42vh; } }
-.zx-canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-.zx-text { grid-area: text; overflow-y: auto; min-height: 0; scrollbar-width: none; }
-.zx-title { font: inherit; color: var(--zx-bright); margin: 0 0 1em; text-transform: uppercase; }
-.zx-line { margin: 0 0 1em; line-height: 1.25; }
-.zx-line.zx-k-goal, .zx-line.zx-k-speech, .zx-line.zx-k-revelation { color: var(--zx-bright); }
-.zx-line.zx-k-line, .zx-line.zx-k-how, .zx-line.zx-k-you, .zx-line.zx-k-presence { color: #9A9A9A; }
-.zx-line.zx-k-error::before { content: '! '; }
-.zx-line.zx-k-bar { letter-spacing: 0; }
-.zx-busy { margin: 0; color: var(--zx-bright); }
-.zx-rows { grid-area: rows; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5em; }
-.zx-row { display: flex; align-items: baseline; gap: 1ch; width: 100%; margin: 0; padding: 0.25em 0; border: 0;
-  background: none; color: inherit; font: inherit; line-height: 1.25; text-align: left; text-decoration: none;
-  cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
-.zx-key { flex: none; width: 1ch; text-align: center; background: var(--zx-ink); color: var(--zx-paper); }
-.zx-words { min-width: 0; overflow-wrap: anywhere; }
+:root[data-render="spectrum"], :root[data-render="spectrum"] body { background: #000000; }
+/* --zx-font (the face's size: eight of its pixels) and --zx-cell (a painting cell, two characters square) are the
+   grid's, set by the frame (ZxGrids). */
+.zx-app { --zx-ink: #D7D7D7; --zx-bright: #FFFFFF; --zx-paper: #000000; --zx-dim: #9A9A9A;
+  position: fixed; inset: 0; background: #000000; display: grid; place-items: center; overflow: hidden; }
+.zx { position: relative; overflow: hidden; background: var(--zx-paper); color: var(--zx-ink);
+  font-family: 'Unscii', monospace; font-size: var(--zx-font); line-height: 1; font-weight: 400;
+  -webkit-font-smoothing: none; font-smooth: never; text-rendering: optimizeSpeed; font-kerning: none; }
 .zx p, .zx h1, .zx button, .zx a, .zx span { font-family: inherit; letter-spacing: 0; }
-.zx-shut { color: #9A9A9A; }
-.zx-row.shut { cursor: default; color: #9A9A9A; }
-/* Lit (the keys or the hand on it): the row in inverse video, as a Spectrum's menus were; armed, a held row read once,
-   its key's cell open. */
+.zx-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block;
+  image-rendering: pixelated; image-rendering: crisp-edges; }
+/* The status line: the top row of cells, ink for paper. */
+.zx-head { position: absolute; left: 0; top: 0; right: 0; height: var(--zx-cell); display: flex; align-items: center;
+  justify-content: space-between; gap: 2ch; padding: 0 1ch; box-sizing: border-box; background: var(--zx-ink);
+  color: var(--zx-paper); }
+.zx-where, .zx-status { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.zx-where { min-width: 0; flex: 1 1 auto; }
+.zx-status { flex: none; max-width: 60%; }
+/* The box of words: solid paper on whole cells (its place and height the frame's, ZxGrids.place). */
+.zx-box { position: absolute; background: var(--zx-paper); overflow: hidden; }
+.zx-inner { display: flex; flex-direction: column; gap: 1em; box-sizing: border-box;
+  padding: calc(var(--zx-cell) / 2) 1ch; }
+.zx-text { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.zx-text::-webkit-scrollbar { display: none; }
+.zx-title { font: inherit; color: var(--zx-bright); margin: 0 0 1em; text-transform: uppercase; }
+.zx-line { margin: 0 0 1em; line-height: 1.25; overflow-wrap: anywhere; }
+.zx-line:last-child { margin-bottom: 0; }
+.zx-line.zx-k-goal, .zx-line.zx-k-speech, .zx-line.zx-k-revelation { color: var(--zx-bright); }
+.zx-line.zx-k-line, .zx-line.zx-k-how, .zx-line.zx-k-you, .zx-line.zx-k-presence, .zx-line.zx-k-buys,
+.zx-line.zx-k-short { color: var(--zx-dim); }
+.zx-line.zx-k-error::before { content: '! '; }
+.zx-busy { margin: 1em 0 0; color: var(--zx-bright); }
+/* Names and bars in columns (the fighters, the character's qualities). */
+.zx-gauges { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 1ch; row-gap: 0.5em;
+  margin: 1em 0; }
+.zx-gauges:first-child, .zx-title + .zx-gauges { margin-top: 0; }
+.zx-gauge { display: contents; }
+.zx-gauge-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+.zx-gauge-value { text-align: right; color: var(--zx-bright); }
+.zx-g-down .zx-gauge-name, .zx-g-down .zx-gauge-value { color: var(--zx-dim); }
+.zx-rows { flex: none; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25em; }
+/* A row: its bar's cell, its words (and under them its aside), its price; nothing in it runs sideways (the owner,
+   29 November: a long subtitle had flexed a row of trade off the page). */
+.zx-row { display: grid; grid-template-columns: 1ch minmax(0, 1fr) auto; column-gap: 1ch; align-items: start;
+  width: 100%; margin: 0; padding: 0.25em 0; border: 0; border-radius: 0; background: var(--zx-paper); color: inherit;
+  font: inherit; line-height: 1.25; text-align: left; text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; outline: none; box-sizing: border-box; position: relative; }
+.row-mark.zx-bar { display: block; width: 1ch; height: 1.25em; background: var(--zx-paper); }
+.zx-words { min-width: 0; overflow-wrap: anywhere; }
+.zx-aside { display: block; color: var(--zx-dim); overflow-wrap: anywhere; }
+.zx-price { white-space: nowrap; color: var(--zx-bright); text-align: right; }
+.zx-price.dear { color: var(--zx-dim); }
+.zx-row.shut { cursor: default; color: var(--zx-dim); }
+/* Lit (the keys or the hand on it): the row in inverse video, as a Spectrum's menus were; nothing moves. Armed: a held
+   row read once, its bar's cell outlined. */
 .zx-row.lit, .zx-row:focus-visible { background: var(--zx-ink); color: var(--zx-paper); }
-.zx-row.lit .zx-key { background: var(--zx-paper); color: var(--zx-ink); }
-.zx-row.armed .zx-key { outline: 1px solid var(--zx-bright); }
-/* Held: the hold filling the row from the left, in ink, over its time (the engine's Press). */
-.zx-row[data-press="hold"] { background-image: linear-gradient(var(--zx-bright), var(--zx-bright));
-  background-repeat: no-repeat; background-size: 0 2px; background-position: 0 100%; }
-.zx-row[data-press="hold"][data-holding] { background-size: 100% 2px; transition: background-size var(--hold, 650ms) linear; }
-/* A row's one cell: empty where it is nothing in particular, else the Spectrum's BRIGHT colour nearest the Atlas's. */
-.row-mark.zx-mark { flex: none; display: inline-block; width: 1ch; height: 1em; align-self: center; }
-.row-mark.zx-mark.tone-gold { background: #FFFF00; }
-.row-mark.zx-mark.tone-red { background: #FF0000; }
-.row-mark.zx-mark.tone-green { background: #00FF00; }
-.row-mark.zx-mark.tone-blue { background: #00FFFF; }
-.row-mark.zx-mark.tone-violet { background: #FF00FF; }
-/* The diamond: one character cell, its ink the first colour of what the folded lenses hold; dim, blue. */
-.zx-head .rail-mark.zx-diamond { all: unset; flex: none; width: 1ch; padding: 0 0.5ch; font: inherit; line-height: 1;
-  text-align: center; cursor: pointer; background: var(--zx-paper); color: #0000D7; }
-.zx-head .rail-mark.zx-diamond.tone-gold { color: #FFFF00; }
-.zx-head .rail-mark.zx-diamond.tone-red { color: #FF0000; }
-.zx-head .rail-mark.zx-diamond.tone-green { color: #00FF00; }
-.zx-head .rail-mark.zx-diamond.tone-blue { color: #00FFFF; }
-.zx-head .rail-mark.zx-diamond.tone-violet { color: #FF00FF; }
-/* What the lit row is, in a line of fixed height the frame reserves (two lines of words, never more): hovering or
-   lighting a row never changes the size of anything (the owner, 29 November: a row's words shown on hover had grown
-   this line, moved the row out from under the pointer, ended the hover, and flickered for ever). */
-.zx-said { grid-area: said; margin: 0; height: 2.5em; overflow: hidden; line-height: 1.25; color: #9A9A9A;
+.zx-row.lit .zx-aside, .zx-row.lit .zx-price { color: var(--zx-paper); }
+.zx-row.lit .row-mark.zx-bar:not([class*="tone-"]) { background: var(--zx-ink); }
+.zx-row.armed .row-mark.zx-bar { outline: 1px solid var(--zx-bright); }
+/* Held: a line of ink filling under the row from the left, over its time (the engine's Press). */
+.zx-row[data-press="hold"]::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+  background: var(--zx-bright); }
+.zx-row[data-press="hold"][data-holding]::after { width: 100%; transition: width var(--hold, 650ms) linear; }
+/* A row's bar: none where it is nothing in particular, else the Spectrum's BRIGHT colour nearest the Atlas's. */
+.row-mark.zx-bar.tone-gold { background: #FFFF00; }
+.row-mark.zx-bar.tone-red { background: #FF0000; }
+.row-mark.zx-bar.tone-green { background: #00FF00; }
+.row-mark.zx-bar.tone-blue { background: #00FFFF; }
+.row-mark.zx-bar.tone-violet { background: #FF00FF; }
+/* The line that says what the lit row is: a height reserved, two lines, never more (OR-2550). */
+.zx-said { flex: none; margin: 0; height: 2.5em; overflow: hidden; line-height: 1.25; color: var(--zx-dim);
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-.zx-foot { grid-area: foot; margin: 0; color: #9A9A9A; white-space: nowrap; overflow: hidden; }
+.zx-foot { flex: none; margin: 0; height: 1em; color: var(--zx-dim); white-space: nowrap; overflow: hidden;
+  padding-right: var(--zx-cell); }
+/* The diamond: the cell at the bottom right of the screen, paper under it, its ink the first colour of what the folded
+   lenses hold; dim, blue. */
+.rail-mark.zx-diamond { all: unset; position: absolute; right: 0; bottom: 0; width: var(--zx-cell); height: var(--zx-cell);
+  display: grid; place-items: center; font-family: 'Unscii', monospace; font-size: var(--zx-font);
+  line-height: 1; cursor: pointer; background: var(--zx-paper); color: #0000D7; }
+.rail-mark.zx-diamond.tone-gold { color: #FFFF00; }
+.rail-mark.zx-diamond.tone-red { color: #FF0000; }
+.rail-mark.zx-diamond.tone-green { color: #00FF00; }
+.rail-mark.zx-diamond.tone-blue { color: #00FFFF; }
+.rail-mark.zx-diamond.tone-violet { color: #FF00FF; }
+.rail-mark.zx-diamond:focus-visible { background: var(--zx-ink); }
 .zx-input { display: flex; gap: 1ch; color: var(--zx-bright); }
-.zx-input input { flex: 1; min-width: 0; font: inherit; color: var(--zx-bright); background: none; border: 0; outline: none;
-  caret-color: var(--zx-bright); padding: 0; }
-.zx-input input::placeholder { color: #9A9A9A; }
-.zx-app .toast { font-family: 'Unscii', monospace; }
+.zx-input input { flex: 1; min-width: 0; font: inherit; color: var(--zx-bright); background: var(--zx-paper); border: 0;
+  border-radius: 0; outline: none; caret-color: var(--zx-bright); padding: 0; }
+.zx-input input::placeholder { color: var(--zx-dim); }
+/* The notice, in the Spectrum's own: solid paper, ink, no shadow, no rounding. */
+.zx-app .toast { font-family: 'Unscii', monospace; background: var(--zx-ink); color: var(--zx-paper); box-shadow: none;
+  border-radius: 0; border: 0; opacity: 1; backdrop-filter: none; filter: none; }
+/* The KYR console (the owner, 29 November, late): its border one steady colour for the mood of the page, set once a
+   page, never flashing or striped (ZxConsole.border); its status line the screen's bottom row of cells (the machine,
+   the page, the hour), the diamond at its right end; its boot, once a visit, the screen dark and then lit, the maker's
+   name and the ROM's line. Ours, never Sinclair's. */
+.zx-app[data-border="black"] { background: #000000; }
+.zx-app[data-border="blue"] { background: #0000D7; }
+.zx-app[data-border="red"] { background: #D70000; }
+.zx-app[data-border="magenta"] { background: #D700D7; }
+.zx-app[data-border="green"] { background: #00D700; }
+.zx-app[data-border="cyan"] { background: #00D7D7; }
+.zx-app[data-border="yellow"] { background: #D7D700; }
+.zx-app[data-border="white"] { background: #D7D7D7; }
+.zx-console { position: absolute; left: 0; right: 0; bottom: 0; height: var(--zx-cell); margin: 0; display: flex;
+  align-items: center; padding: 0 var(--zx-cell) 0 1ch; box-sizing: border-box; background: var(--zx-paper);
+  color: var(--zx-dim); white-space: nowrap; overflow: hidden; }
+.zx-boot .zx { width: calc(100% - 32px); height: calc(100% - 32px); font-size: 16px; display: grid;
+  grid-template-rows: 1fr auto; place-items: center; padding-bottom: 16px; box-sizing: border-box; }
+.zx-boot .zx-maker { margin: 0; color: var(--zx-bright); letter-spacing: 0; font-size: 32px; }
+.zx-boot .zx-rom { margin: 0; color: var(--zx-ink); }

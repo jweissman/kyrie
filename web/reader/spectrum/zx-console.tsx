@@ -1,0 +1,59 @@
+import { createContext, useEffect, useState } from 'react';
+import type { ReaderApp } from '../reader-app';
+import { Stage } from '../stage/stage';
+
+// The KYR console (the owner, 29 November, late: "I think maybe the spectrum is the default look and we start
+// thematizing the virtual console a bit more"): the machine the Spectrum's dress is drawn on, ours and never
+// Sinclair's. It boots once a visit, its screen first dark and then lit, its maker's name on it and its ROM's line at
+// the foot; its border is one steady colour for the mood of the page (the title's blue, the making of a life's
+// magenta, the dark's black, a fight's red...), set once a page and never flashing or striped (AGENTS.md: nothing
+// flashes); and its bottom row is its status line: the machine, the page, the hour.
+export type ZxBorder = 'black' | 'blue' | 'red' | 'magenta' | 'green' | 'cyan' | 'yellow' | 'white';
+export class ZxConsole {
+  static readonly name = 'KYR-1';
+  static readonly maker = 'KYR STUDIOS';
+  static readonly rom = 'KYR-1 ROM 1.0  © 2026 KYR STUDIOS';
+  // The status line's words for the screen drawn under it (Spectrum.View provides them).
+  static readonly Line = createContext('');
+  // Booted this visit (never in a page drawn as markup alone, a spec's).
+  static booted = typeof window === 'undefined';
+  // The border for the page now: the title and Options blue, the making of a life magenta, the wait and the opening
+  // the dark's black; in play, a fight red, a talk cyan, a trade yellow, the character white, else the place: dark or
+  // below ground black, under a roof blue, in the open green.
+  static border(app: ReaderApp, template: string): ZxBorder {
+    const s = app.state;
+    if (s.phase !== 'play') { return s.phase === 'company' ? 'magenta' : s.phase === 'loading' ? 'black' : 'blue'; }
+    if (!s.frame || Stage.prologue(app)) { return 'black'; }
+    const by: Record<string, ZxBorder> = { fight: 'red', talk: 'cyan', trade: 'yellow', book: 'white' };
+    if (by[template]) { return by[template]; }
+    const place = s.frame.screen.place;
+    return s.frame.screen.dark || place.underground || place.depth ? 'black' : place.indoors ? 'blue' : 'green';
+  }
+  // The status line's words: the machine, the page, the hour where play has one.
+  static status(app: ReaderApp, template: string): string {
+    const s = app.state, clock = s.phase === 'play' ? s.frame?.screen.clock : undefined;
+    const page = s.phase === 'play' ? s.frame && Stage.prologue(app) ? 'OPENING' : template.toUpperCase()
+      : ZxConsole.pages[s.phase] ?? s.phase.toUpperCase();
+    return [ZxConsole.name, page, ...clock ? [clock.toUpperCase()] : []].join('  ');
+  }
+  static readonly pages: Record<string, string> = { title: 'READY', begin: 'NEW GAME', options: 'OPTIONS',
+    company: 'A NEW LIFE', loading: 'LOADING', closed: 'STOPPED' };
+  // The boot: the screen dark a moment, then lit, the maker's name and the ROM's line; any key or touch, or its time,
+  // goes on to the title. Two steady states, never a flash.
+  static Boot({ done }: { done: () => void }) {
+    const [lit, light] = useState(false);
+    useEffect(() => {
+      const on = setTimeout(() => light(true), 400), off = setTimeout(done, 2200);
+      addEventListener('keydown', done, { once: true }); addEventListener('pointerdown', done, { once: true });
+      return () => {
+        clearTimeout(on); clearTimeout(off); removeEventListener('keydown', done); removeEventListener('pointerdown', done);
+      };
+    }, [done]);
+    return <div className="zx-app zx-boot" data-border={lit ? 'blue' : 'black'} data-render="spectrum">
+      <div className="zx" id="page" data-template="boot" data-page="boot">
+        {lit && <p className="zx-maker">{ZxConsole.maker}</p>}
+        {lit && <p className="zx-rom">{ZxConsole.rom}</p>}
+      </div>
+    </div>;
+  }
+}

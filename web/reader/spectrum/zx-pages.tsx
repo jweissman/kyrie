@@ -9,6 +9,7 @@ import { BeginMenu } from '../begin-menu';
 import { ReaderOptions } from '../reader-options';
 import { Shell } from '../shell';
 import { Build } from '../build';
+import { ZxConsole } from './zx-console';
 import type { ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 
@@ -49,7 +50,8 @@ export class ZxPages {
     const rows = page.rows.map(row => ZxPages.option(app, row));
     const back = frame ? () => app.setState({ phase: 'play' }) : () => app.setState({ phase: 'title' });
     return { kind: 'page', id: 'options', title: page.ask, rows, lit: 0, back,
-      lines: [{ text: `${Identity.spoken(Identity.named(app.props.query).game)}, build ${Build.commit}`, kind: 'line' }],
+      lines: [{ text: `${Identity.spoken(Identity.named(app.props.query).game)}, build ${Build.commit}`, kind: 'line' },
+        { text: ZxConsole.rom, kind: 'line' }],
       under: <input type="file" id="load" accept="application/json" hidden onChange={e => ZxPages.load(app, e)} /> };
   }
   private static option(app: ReaderApp, row: PageRow): ZxRow {

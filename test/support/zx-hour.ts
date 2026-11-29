@@ -1,0 +1,147 @@
+/// <reference lib="dom" />
+import type { Page } from 'playwright-core';
+import { ZxWalk, type ZxWalkRow } from './zx-walk';
+
+// The Spectrum's first hour, walked as a player meets it (test/spectrum-hour-browser, scripts/spectrum-sheets): the
+// title and Options, a life made step by step in the reference country s0, the opening, the first scene, a talk, a trade (a ware bought, a thing
+// sold), the character's page, the way to the barrow's stair and down it to the first fight, fought through. Every
+// page come to is read as it stands (looked), for the census: which template drew it, whether the painted page stood
+// in for it, whether it was blank (no words, no rows, nothing under way), where the diamond stood, and whether
+// anything ran past the screen's side.
+export interface ZxPage {
+  at: string; template: string | null; where: string; fallback: boolean; blank: boolean; diamond: boolean;
+  overflow: string[];
+  rows: number;
+}
+export class ZxHour {
+  static readonly world = 's0';
+  readonly pages: ZxPage[] = [];
+  readonly walk: ZxWalk;
+  constructor(readonly page: Page, readonly touch: boolean, readonly each?: (at: string) => Promise<void>) {
+    this.walk = new ZxWalk(page, touch);
+  }
+  // A page read as it stands, once nothing is under way.
+  async look(at: string): Promise<ZxPage> {
+    await this.page.waitForSelector('.zx:not([aria-busy]), .shell', { timeout: 60000 }).catch(() => undefined);
+    await this.page.waitForTimeout(250);
+    const read = await this.page.evaluate(() => {
+      const zx = document.querySelector<HTMLElement>('.zx'), box = zx?.getBoundingClientRect();
+      const d = document.querySelector('.zx-diamond')?.getBoundingClientRect();
+      const words = (document.querySelector('.zx-text')?.textContent ?? '').trim();
+      const rows = document.querySelectorAll('.zx-row').length;
+      const wide = box ? [...document.querySelectorAll<HTMLElement>('.zx-row, .zx-line, .zx-gauge-name, .zx-title')]
+        .filter(e => {
+          const r = e.getBoundingClientRect();
+          return r.width > 0 && (r.right > box.right + 0.5 || r.left < box.left - 0.5);
+        })
+        .map(e => (e.textContent ?? '').slice(0, 40)) : [];
+      return { template: zx?.dataset.template ?? null, where: document.querySelector('.zx-where')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
+        blank: !zx || (!words && !rows && !zx.getAttribute('aria-busy')), rows,
+        diamond: !!(box && d && Math.abs(d.right - box.right) < 1 && Math.abs(d.bottom - box.bottom) < 1),
+        overflow: [...wide, ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : []] };
+    });
+    const out = { at, ...read };
+    if (process.env.KYRIE_ZX_SHOTS) {
+      await this.page.screenshot({ path: `${process.env.KYRIE_ZX_SHOTS}/${String(this.pages.length).padStart(2, '0')}.png` });
+    }
+    this.pages.push(out);
+    await this.each?.(at);
+    return out;
+  }
+  rows(): Promise<ZxWalkRow[]> { return this.walk.rows(); }
+  // A row by its words, taken; else false.
+  async take(re: RegExp, tries = 20): Promise<boolean> {
+    for (let i = 0; i < tries; i++) {
+      const row = (await this.rows()).find(r => re.test(r.text));
+      if (row) { await this.walk.take(row.n); await this.page.waitForTimeout(900); return true; }
+      await this.page.waitForTimeout(300);
+    }
+    return false;
+  }
+  // A row by its words, turning the pages of the list (More…) until it is found.
+  async find(re: RegExp): Promise<boolean> {
+    for (let i = 0; i < 8; i++) {
+      if (await this.take(re, 5)) { return true; }
+      if (!await this.take(/^More…|^Something else…|^Back to the first/)) { return false; }
+    }
+    return false;
+  }
+  // Options, the title, how a new game begins, and a life made step by step (each card the first, a held one read
+  // then taken), its last page, and setting out.
+  async begin() {
+    const p = this.page;
+    await p.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
+    await this.look('the title');
+    await this.take(/^Options/);
+    await this.look('Options');
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('.zx [data-row="begin"]');
+    await this.take(/^New Game/);
+    await this.look('how a new game begins');
+    // The life made in a known country (the reference town of s0), so that the walk meets the same town, the same
+    // store and the same first fight each time: the address names the world, as a tester's does.
+    await p.goto(`${p.url().split('?')[0]!}?render=spectrum&opening&world=${ZxHour.world}`);
+    for (let i = 0; i < 14; i++) {
+      await p.waitForSelector('.zx .zx-row', { timeout: 120000 });
+      if (await p.locator('.zx-row[data-row="set-out"]').count()) { await this.look('the life made'); break; }
+      await this.look(`making a life, step ${i + 1}`);
+      const held = await p.locator('.zx-row[data-n="1"][data-press="hold"]').count();
+      await this.walk.take(1);
+      if (held) { await p.waitForTimeout(300); await this.walk.take(1); }
+      await p.waitForTimeout(800);
+    }
+    await this.take(/^Set out/);
+  }
+  async opening() { await this.walk.opening(async i => { await this.look(`the opening, page ${i + 1}`); }); }
+  // The town: talk to whoever is at the first scene and leave; the store, its keeper talked to, a trade: the cheapest
+  // ware bought, a thing sold, Back, the leave; the character's page and back.
+  async town(): Promise<{ bought: boolean; sold: boolean }> {
+    await this.look('the first scene');
+    if (await this.take(/^Talk to/)) { await this.look('a talk'); await this.take(/^Take your leave|^Leave/); }
+    await this.look('the scene again');
+    // The store, from wherever the first scene is: straight to it where a way says so, else by the town's open place.
+    if (!await this.find(/store$/)) {
+      await this.find(/^To the (landing|market|green|square|quay)/);
+      await this.find(/store$/);
+    }
+    await this.look('the store');
+    await this.find(/^Talk to/);
+    await this.look('the keeper talked to');
+    await this.take(/^Trade$/);
+    await this.look('the trade');
+    const bought = await this.find(/^Torch$|^Candle$|^Chalk$/);
+    await this.look('a ware bought');
+    const sold = await this.find(/^Sell a (torch|candle|ten-foot pole)/);
+    await this.look('a thing sold');
+    await this.find(/^Back$/);
+    await this.take(/^Take your leave|^Leave/);
+    await this.find(/^Yourself/);
+    await this.look('yourself');
+    await this.take(/^Your character/);
+    await this.look('the character');
+    await this.take(/^Back to the scene/);
+    return { bought, sold };
+  }
+  // The stair, then down to the first fight, fought through by its first blow at its first foe.
+  async fight(): Promise<number> {
+    await this.walk.toTheStair(async i => { await this.look(`toward the stair, ${i + 1}`); });
+    let rounds = 0;
+    for (let i = 0; i < 40; i++) {
+      // A page with no row to take (a life ended, a page left to the painted page) is read as it stands, and the walk
+      // ends there: the census says what it was.
+      if (!await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 }).catch(() => undefined)) {
+        await this.look(`no row to take, after ${rounds} rounds`);
+        return rounds;
+      }
+      const t = await this.walk.template(), rows = await this.rows();
+      if (t === 'fight') { rounds++; await this.look(`the fight, ${rounds}`); }
+      else if (rounds) { await this.look('after the fight'); return rounds; }
+      const pick = t === 'fight' ? rows.find(r => /^Strike|^Attack/i.test(r.text)) ?? rows[0]!
+        : rows.find(r => /down|descend|go in|into the|deeper|below/i.test(r.text)) ?? rows.find(r => r.gold)
+          ?? rows.find(r => /leave/i.test(r.text)) ?? rows[0]!;
+      await this.walk.take(pick.n);
+      await this.page.waitForTimeout(900);
+    }
+    return rounds;
+  }
+}
