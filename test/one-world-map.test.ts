@@ -18,7 +18,7 @@ import { GoldenWalk } from './support/golden-walk';
 function app(session: PlaySession, extra: Partial<AppState> = {}): ReaderApp {
   const a = Object.create(ReaderApp.prototype) as ReaderApp & { props: unknown; state: AppState };
   a.props = { query: new URLSearchParams() };
-  a.state = { phase: 'play', options: { size: 'usual', rolls: 'shown' }, campaign: '', seed: '', party: [], editing: -1,
+  a.state = { phase: 'play', options: { size: 'usual', rolls: 'shown', render: 'painted' }, campaign: '', seed: '', party: [], editing: -1,
     view: 'here', cursor: 0, open: [], attention: { kind: 'place' }, talk: [], asked: [], member: '', stage: '',
     error: '', help: false, frame: Glanced.of(session).frame(), ...extra } as AppState;
   return a;

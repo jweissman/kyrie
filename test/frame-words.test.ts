@@ -34,7 +34,7 @@ function app(session: PlaySession, attention: Attention, extra: Partial<AppState
   const question = attention.kind === 'person'
     ? MenuTree.question(frame, { kind: 'talk', with: attention.id, page: 0, trading }) : undefined;
   a.props = { query: new URLSearchParams() };
-  a.state = { phase: 'play', options: { size: 'usual', rolls: 'shown' }, campaign: '', seed: '', party: [], editing: -1,
+  a.state = { phase: 'play', options: { size: 'usual', rolls: 'shown', render: 'painted' }, campaign: '', seed: '', party: [], editing: -1,
     view: 'here', cursor: 0, open: [], ...attention.kind === 'thing' ? { examined: attention.id } : {}, member: '',
     stage: '', error: '', help: false, frame: question ? { ...frame, question } : frame, ...rest } as AppState;
   return a;
