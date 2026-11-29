@@ -38,6 +38,12 @@ export class SessionFocus {
     this.now = Focusing.turned({ ...this.now, command: parsed, campaign, turned });
     return undefined;
   }
+  // The grave act chosen once, or nothing armed (see PlaySession.arm).
+  arm(command: string | undefined): void {
+    const focus = Focusing.unarmed(this.now.focus);
+    if (command === this.now.focus.armed) { return; }
+    this.now = { ...this.now, focus: command ? { ...focus, armed: command } : focus };
+  }
   // What the one who last spoke had yet to say, as the frame told after an act of the world owes it: taken once, by
   // the first frame told after the act (a frame told again for a command of the focus owes nothing new).
   owe(owed: Owed | undefined): void {
@@ -49,8 +55,11 @@ export class SessionFocus {
   // replay, which tells no frame), nothing is said.
   private on(): string | undefined {
     const { focus, conversation: c } = this.now, owed = focus.owed;
-    if (!owed) { return undefined; }
-    const [said, ...turns] = owed.turns, rest = SessionFocus.bare(focus);
+    if (!owed) {
+      if (focus.armed !== undefined) { this.now = { ...this.now, focus: Focusing.unarmed(focus) }; }
+      return undefined;
+    }
+    const [said, ...turns] = owed.turns, rest = SessionFocus.bare(Focusing.unarmed(focus));
     if (!said) { this.now = { ...this.now, focus: rest }; return undefined; }
     const theirs = c && focus.kind === 'talk' && focus.with === owed.with;
     const lines: TalkLine[] = [{ kind: 'you', text: owed.said }, { kind: 'speech', text: said }];

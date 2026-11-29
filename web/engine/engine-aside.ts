@@ -33,6 +33,14 @@ export class EngineAside {
       exchange: { lines: [{ kind: 'speech', text }], notes: [], tone: 'act' } } };
   }
   forget() { this.shown = undefined; }
+  // A grave move of a fight chosen once (focus:arm, OR-2802), armed within the battle's turn, where the session's
+  // command is under way and takes no other: true where it was one.
+  static arms(session: PlaySession, command: string): boolean {
+    const asked = Focusing.parse(command);
+    if (asked?.kind !== 'arm') { return false; }
+    session.arm(asked.command);
+    return true;
+  }
   // An aim followed, told in a line on the frame alone (EngineHost.perform); and, as any act done where the company
   // stands, the place it already said is held, not told again over it.
   static followed(frame: Frame, response?: string): Frame {

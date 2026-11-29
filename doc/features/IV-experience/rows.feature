@@ -151,6 +151,36 @@ Feature: Rows, lenses and the frame
       never ask: the session's focus to hold the row chosen once (a focus command taking no time), the question to say
       it (its id and Grave.said), every client reading it; a fight's grave rows asked again within the battle's turn |
       split from OR-1455 (arch-1129, 29 Nov)
+    Spec: test/small/armed-once.test.ts
+    In: a grave act chosen once
+    Test: is armed by the session and said by its question, then done when chosen again
+    Status: closed (29 Nov, arch2-1129): the session's focus holds the grave act chosen once by its command
+      (Focus.armed, set by focus:arm:<command>, taking no time, a step as every focus command is; let go by anything
+      else turned to or done: Focusing.turned, Focusing.after), and the question says it (Question.armed: its command
+      and Grave.said, found among the rows offered: ArmedRow); what a press sends is one rule for every client
+      (Grave.press: the arming, else the act), and whether a row is the one chosen once another (Grave.armed). The
+      painted page (ReaderApp.choose and arm, Act.View) and the Spectrum (ZxPlay, ZxTree) read it from the question,
+      the page's own AppState.confirming deleted; in a fight, within the battle's turn, the host arms it on the focus
+      alone (EngineAside.arms, PlaySession.arm), and the move chosen lets it go. Held by test/small/client-decisions
+      (kind armed: no web/ file remembers which grave act was chosen once, 16 to 0). Its remainder: the terminal's
+      picker still remembers its own (TerminalPicker.asking), OR-2840
+
+  Scenario: is let go by anything else turned to or done
+    Spec: test/small/armed-once.test.ts
+    In: a grave act chosen once
+    Test: is let go by anything else turned to or done
+
+  Scenario: is held within a fight's turn by the focus alone, no step of the transcript
+    Spec: test/small/armed-once.test.ts
+    In: a grave act chosen once
+    Test: is held within a fight's turn by the focus alone, no step of the transcript
+
+  @OR-2840 @P2 @requirement
+  Scenario: The terminal's picker remembers which grave act was chosen once
+    Wanted: The terminal asks a grave act again before it is done by its picker's own memory (TerminalPicker.asking, a
+      row's ask), not the session's (Focus.armed, Question.armed, OR-2802): the terminal to send focus:arm by
+      Grave.press and print the question's armed sentence, as the page's clients do | split from OR-2802
+      (arch2-1129, 29 Nov)
     Status: open (29 Nov)
     When: M22-beta, Instruments
 

@@ -35,8 +35,9 @@ export class ZxTree {
     const under = (c.children ?? []).filter(k => k.command || k.children?.length);
     const go = !under.length ? () => app.choose(c) : under.length === 1 && under[0]!.command && !under[0]!.children?.length
       ? () => app.choose(under[0]!) : () => walk.go([...walk.path, c.id]);
-    // A grave one is said first and done when chosen again, in the engine's words for it (Grave.said).
-    const asks = app.state.confirming === c.id ? Grave.said(c) : undefined;
+    // A grave one is said first and done when chosen again, in the engine's words for it, which is chosen once the
+    // session's (Question.armed, OR-2802).
+    const asks = Grave.armed(c, app.state.frame?.question);
     // Whom it is aimed at, as the engine's row names it (the one under it where it is done at once).
     const aims = c.targets?.[0] ?? (under.length === 1 ? under[0]!.targets?.[0] : undefined);
     // The act just done, offered again: held to be done again, as the engine asks (Frame.repeat, OR-2226).

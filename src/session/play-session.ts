@@ -137,6 +137,10 @@ export class PlaySession {
   questioned(told: Told): void { this.attending.asked(told); }
   // What the frame told after an act owes of what was said (SessionFocus.owe).
   owe(owed: Owed | undefined): void { this.attending.owe(owed); }
+  // A grave move of a fight chosen once, or let go (OR-2802), within the battle's turn: the focus's alone, no step of
+  // the transcript (the command under way holds the session, and the move done lets it go). At rest a grave act is
+  // armed by its focus command (focus:arm), a step as every focus command is.
+  arm(command: string | undefined): void { this.attending.arm(command); }
   get transcript(): Transcript {
     return { version: 1, ...(this.party ? { party: structuredClone(this.party) } : {}), scenario: this.scenario,
       seed: this.seed, ...(this.drawn ? { drawn: structuredClone(this.drawn) } : {}),

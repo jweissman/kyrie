@@ -33,4 +33,7 @@ describe('what a client decides for itself', () => {
   it('no web/ file does a row before play from its id rather than its act (OR-2410)', () => {
     expect(ClientDecisions.total(now, 'page-rows')).toBe(0);
   });
+  it('no web/ file remembers which grave act was chosen once (OR-2802)', () => {
+    expect(ClientDecisions.total(now, 'armed')).toBe(0);
+  });
 });

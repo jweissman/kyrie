@@ -39,7 +39,7 @@ export class Explorer {
     const inner = Object.keys((lens && app.state.frame?.leaf.glance?.lenses?.[lens]?.leaves) ?? {});
     const ways = [...part === 'look' ? GlanceStage.holders(app, 'things') : [], ...inner];
     app.setState({ exploring: part, hovered: held?.id, kept: part ? false : app.state.kept, keyed: false,
-      confirming: undefined, focused: undefined,
+      focused: undefined,
       open: held ? [...new Set([...held.opens, ...ways])] : ways.length ? ways : app.state.open });
   }
   // The keys while one is open: up and down through its own choices only, Enter on the one they are on (or the way

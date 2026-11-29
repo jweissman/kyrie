@@ -36,7 +36,8 @@ export class Act {
     variant?: 'row' | 'glyph'; said?: string }) {
     const i = draw.index.get(c.id) ?? -1, s = draw.app.state, selected = !!s.keyed && i === s.cursor;
     // Every act commits at a tap or its key (IG-07; OR-185: nothing held), what it spends said on its row beforehand.
-    const opens = !!c.children && !/#(talk|look)$/.test(c.id), asks = Act.asks(c);
+    // Chosen once and asking again, as the session holds it (Question.armed, OR-2802).
+    const opens = !!c.children && !/#(talk|look)$/.test(c.id), armed = Grave.armed(c, s.frame?.question);
     const classes = ['act', variant === 'row' ? 'choice-row' : 'act-glyph', className ?? '', selected ? 'sel' : '',
       c.risk ? 'risk' : '', c.grave ? 'grave' : '', c.disabled ? 'shut' : '',
       opens ? draw.open.has(c.id) ? 'opened' : 'opens' : ''].filter(Boolean).join(' ');
@@ -71,8 +72,7 @@ export class Act {
           {Signs.marks[m.kind]}</span>)}
         {c.disabled && !quiet && <span className="why">{Typography.curl(c.disabled)}</span>}
         {warned && <span className="about">{Typography.curl(c.about!)}</span>}
-        {asks && s.confirming === c.id && <span className="grave-said" role="alert">
-          {Typography.curl(Grave.said(c)!)}</span>}
+        {armed && <span className="grave-said" role="alert">{Typography.curl(armed)}</span>}
       </button>
     );
   }

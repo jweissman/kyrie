@@ -7,6 +7,7 @@ import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { MenuModel } from '../src/frame/menu-model';
 import { Act } from '../web/reader/stage/act';
+import { Grave } from '../src/presentation/grave';
 import { Wayfinder } from '../web/reader/stage/wayfinder';
 import type { AppState, ReaderApp } from '../web/reader/reader-app';
 import { Glanced } from './support/glanced';
@@ -47,8 +48,9 @@ describe('a way that asks who goes first', () => {
     page.state = { ...page.state, hovered: way.c.id };
     const buttons = [...page.preview().matchAll(/<button[^>]*wf-go[^>]*>([^<]*)/g)].map(m => m[1]);
     expect(buttons).toEqual(said);
-    // Chosen once, the risk is said under it, to be chosen again.
-    page.state = { ...page.state, confirming: goings[0]!.id };
+    // Chosen once (the session's, OR-2802: the question says it), the risk is said under it, to be chosen again.
+    const armed = { command: goings[0]!.command!, said: Grave.said(goings[0]!)! };
+    page.state = { ...page.state, frame: { ...page.state.frame!, question: { focus: { kind: 'place' }, armed } } };
     expect(Act.asks(goings[0]!)).toBeDefined();
     expect(page.preview()).toContain('Choose it again to do it.');
   }, 120000);

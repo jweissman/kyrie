@@ -9,8 +9,10 @@ import type { Owed } from '../presentation/speech-turns';
 // the sheets come in their own steps (OR-1452 to OR-1454); a fight, creation and the ending are derived, never set.
 // At the place, the page of its rows shown past its four (the place's question, OR-1490), the first where none is said.
 // owed: what the one who last spoke has yet to say, past their turn (SpeechOwed: asked for by focus:on), at either.
-export type Focus = { kind: 'place'; page?: number; owed?: Owed }
-  | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed };
+// armed: the grave act chosen once (OR-2802), by its command, which asks again before it is done (Grave.press): set
+// by focus:arm:<command>, let go by anything else done or turned to.
+export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string }
+  | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed; armed?: string };
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
 // what turn the last thing was done in it; its lines, the text the player saw (narration is durable); the commands put
 // in it; heard, the commands that could be said before the last thing said (what is new since stands out); turned, the
@@ -24,7 +26,7 @@ export interface Conversation {
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).
 export type FocusCommand = { kind: 'place' } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
-  | { kind: 'trade'; open: boolean } | { kind: 'on' };
+  | { kind: 'trade'; open: boolean } | { kind: 'on' } | { kind: 'arm'; command: string };
 
 export class Focusing {
   static readonly place: Focus = { kind: 'place' };
@@ -32,6 +34,15 @@ export class Focusing {
   // Ten-minute turns: past six hours, whatever was being said is over (as the page's conversation had held it).
   static readonly night = 36;
   static is(command: string): boolean { return command.startsWith(this.prefix); }
+  // A grave act chosen once (OR-2802): the command that arms it, taking no time.
+  static arm(command: string): string { return `${this.prefix}arm:${command}`; }
+  // The focus with nothing armed in it.
+  static unarmed<F extends Focus>(focus: F): F {
+    if (focus.armed === undefined) { return focus; }
+    const out = { ...focus };
+    delete out.armed;
+    return out;
+  }
   static parse(command: string): FocusCommand | undefined {
     const [kind, arg] = command.slice(this.prefix.length).split(/:(.*)/s);
     if (kind === 'place') { return { kind: 'place' }; }
@@ -39,6 +50,7 @@ export class Focusing {
     if (kind === 'talk' && arg) { return { kind: 'talk', with: arg }; }
     if (kind === 'page' && /^\d+$/.test(arg ?? '')) { return { kind: 'page', page: Number(arg) }; }
     if (kind === 'trade' && (arg === 'on' || arg === 'off')) { return { kind: 'trade', open: arg === 'on' }; }
+    if (kind === 'arm' && arg && !this.is(arg)) { return { kind: 'arm', command: arg }; }
     return undefined;
   }
   // Whether an act offered now is someone's: spoken by them, or done with them (bound to them).
@@ -85,15 +97,19 @@ export class Focusing {
     const asked = [...was.asked, at.asked ?? at.command];
     // Trading, the trade's page stays where it was (a thing bought on its third page, the third page again).
     const page = focus.trading ? focus.page : 0;
-    return { focus: { ...focus, page }, conversation: { ...was, at: event.elapsed, asked,
+    return { focus: { ...this.unarmed(focus), page }, conversation: { ...was, at: event.elapsed, asked,
       ...at.heard ? { heard: at.heard } : {}, untold: { opening: false, exchange: true } } };
   }
   // The focus after a command of its own: turned to someone (no time), back to the place, a page of the talk, the
   // wares open or shut. A talk with someone not here, or a page or the wares outside a talk, is refused.
   static turned(at: { focus: Focus; conversation?: Conversation; command: FocusCommand; campaign: Campaign;
     turned: string[] }): { focus: Focus; conversation?: Conversation } {
-    const { focus, command: c, campaign } = at;
+    const { command: c, campaign } = at, focus = this.unarmed(at.focus);
     if (c.kind === 'place') { return { focus: this.place }; }
+    // A grave act chosen once: armed where the company is attending, nothing else changed.
+    if (c.kind === 'arm') {
+      return { focus: { ...focus, armed: c.command }, ...at.conversation ? { conversation: at.conversation } : {} };
+    }
     if (c.kind === 'talk') {
       if (!this.there(campaign, c.with)) { throw new Error(`No one by ${c.with} is here to talk to`); }
       // Turned to again: on what is said to them, the first page.

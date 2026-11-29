@@ -19,17 +19,17 @@ import { ZxPages } from './zx-pages';
 // in a few sentences, the engine's four and Something else…: the place's question, PlaceQuestion), talk (the one
 // talked with in their likeness, the exchange's last lines, the talk's question) and a thing looked at (its acts).
 // Each row's words its intent where the engine carries its depths, its one colour cell the first tone of its marks;
-// taken by app.choose as the painted page takes it, so that the page's own handling (a grave act said first and done
-// when chosen again, in the engine's words: Grave.said) is the same in both.
+// taken by app.choose as the painted page takes it; a grave act said first and done when chosen again, which is
+// chosen once the session's (Question.armed, OR-2802) and its words the engine's (Grave.said).
 export class ZxPlay {
   // A row of the engine's question, as the Spectrum draws it.
   static row(app: ReaderApp, c: Choice, at: { marks?: Record<string, Leaf[]>; depths: Depths }): ZxRow {
     const words = ZxRows.words(c.id, ZxPages.plain(c.label), at.depths);
     const tone = ZxRows.tone(Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)));
-    const confirming = app.state.confirming === c.id ? Grave.said(c) : undefined;
+    const said = Grave.armed(c, app.state.frame?.question);
     return { id: c.id, label: words.label, go: () => app.choose(c), ...tone ? { tone } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {},
-      ...confirming ? { say: ZxPages.plain(confirming) }
+      ...said ? { say: ZxPages.plain(said) }
         : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }
   // Where, and the diamond: what the folded lenses hold, as the engine says it (Surfaces.diamond), one ink.
@@ -51,7 +51,8 @@ export class ZxPlay {
     const depths = (asked as { depths?: Depths } | undefined)?.depths;
     const rows = (asked?.rows ?? app.menu.choices).map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {},
       depths }));
-    const lit = s.confirming ? rows.findIndex(r => r.id === s.confirming) : 0;
+    const armed = frame.question?.armed, lit = armed ? Math.max(0, (asked?.rows ?? app.menu.choices)
+      .findIndex(c => c.command === armed.command)) : 0;
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}`,
       ...ZxPlay.head(app, frame), ...ZxPlay.picture(frame), rows, lit,
       lines: ZxPlay.told(app, frame), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };

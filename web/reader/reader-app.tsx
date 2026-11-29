@@ -11,6 +11,7 @@ import { Explorer, type Part } from './stage/explorer';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
 import { Focusing } from '../../src/session/focus';
+import { Grave } from '../../src/presentation/grave';
 import type { Attention } from '../../src/ui/attention';
 import { Surfaces } from '../../src/presentation/surfaces'; import { Earned } from 'kyr-lang';
 import type { Screen } from '../../src/ui/screen-types';
@@ -33,7 +34,8 @@ import { ReaderOptions, type Options } from './reader-options';
 import { Shell } from './shell';
 import { Spectrum } from './spectrum/spectrum';
 import { Stage } from './stage/stage';
-import { Act } from './stage/act';
+import { Attending } from '../../src/ui/attention';
+import { ArmedRow } from '../../src/frame/armed-row';
 import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 
@@ -114,8 +116,6 @@ export interface AppState {
   // (OR-1880): the engine's word holds again at another.
   rail?: string; folded?: string;
   fight?: FightMark;
-  // A choice that cannot be undone, chosen once: its cost is said, and it is done if chosen again.
-  confirming?: string;
   stage: string; error: string; help: boolean;
   // How far through the stage the engine has got, where it can say (see the progress message).
   step?: [number, number];
@@ -207,7 +207,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         : { seen: 0, hp: {}, first: true, began: Object.fromEntries(combat.allies.map(f => [f.id, f.hp])) } : undefined;
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];
       this.setState({ frame: message.frame, pending: undefined, cursor: 0, open: [], hovered: undefined, fight, news,
-        examined: undefined, confirming: undefined, charted: undefined,
+        examined: undefined, charted: undefined,
         outdoors: !!message.frame.screen.region?.land && !combat && Surfaces.has(message.frame.screen, 'the_map') });
       if (this.props.query.has('earned') && message.frame.screen.surfaces?.length !== Earned.surfaces.length) {
         void this.earn();
@@ -276,9 +276,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // The map at a place (a row led with across the country: Row.chart), charted there.
     if (book?.[1] === 'map' && book[2]) { this.chart(book[2]); return; }
     if (book) { this.show(book[1] as View, book[2]); return; }
-    // Nothing that cannot be undone is done by a slip: it is said first, and done when chosen again.
-    // So is a fight the company could lose, as it reckons it (see Marks).
-    if (Act.asks(choice) && this.state.confirming !== choice.id) { this.setState({ confirming: choice.id }); return; }
+    // Nothing that cannot be undone is done by a slip: it is said first, and done when chosen again. So is a fight the
+    // company could lose, as it reckons it (see Marks). Which is chosen once is the session's (Grave.press: armed by
+    // its focus, the question saying it, OR-2802), in a fight within the battle's turn.
+    const pressed = Grave.press(choice, frame.question);
+    if (pressed !== choice.command) { void this.arm(pressed!); return; }
     const said = MenuModel.said(this.menu, choice);
     Timings.chosen(said);
     Tone.play('commit');
@@ -292,6 +294,15 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     }
     void this.perform(choice, said, { again });
   };
+  // A grave act chosen once (OR-2802): the session arms it, taking no time, and the frame comes again with its question
+  // saying it; the page's own state (its view, what is open, the keys' place) is kept, the same rows drawn.
+  private arming = false;
+  private async arm(command: string) {
+    if (this.arming) { return; }
+    this.arming = true;
+    try { this.setState({ frame: await this.engine.request<Frame>({ kind: 'perform', command }) }); }
+    catch (error) { this.failed(error); } finally { this.arming = false; }
+  }
   // Attention turned to a thing, or back from it to the place.
   private attend(choice: Choice, attention: Attention) {
     this.setState({ examined: attention.kind === 'thing' ? attention.id : undefined, open: [], cursor: 0,
@@ -511,7 +522,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   // Test and automation hook: the same semantic state the page draws.
   inspect() {
-    const s = this.state, menu = this.menu, frame = s.frame;
+    const s = this.state, menu = this.menu, frame = s.frame, command = frame?.question?.armed?.command;
+    const armed = command ? Attending.all(menu.choices).find(c => c.command === command)
+      ?? ArmedRow.row(command, { ...frame.menu ? { menu: frame.menu } : {}, place: frame.question?.place?.rows ?? [] })
+      : undefined;
     const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', options: 'options', campaigns: 'campaigns',
       company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame?.combat ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
@@ -527,12 +541,12 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         ? { glance: { arrival: frame.leaf.glance.arrival, sight: frame.leaf.glance.sight?.id,
           acts: frame.leaf.glance.acts.map(a => ({ choice: a.choice, why: a.why, marks: a.marks.map(m => m.kind) })),
           ways: frame.leaf.glance.ways }, sheets: menu.sheets } : {},
-      ...s.confirming ? { confirming: s.confirming } : {},
+      ...armed ? { armed: armed.id } : {},
       // The aims as the journal draws them, which is followed and by what (GR-24: a page cold play wrote none down).
       aims: (frame?.screen.aims ?? []).map(a => ({ id: a.id, text: a.text, ...a.followed ? { followed: true } : {},
         ...a.follow ? { follow: a.follow } : {} })),
       combat: frame?.combat, log: (frame?.entries ?? []).slice(-5), party: frame?.screen.party.map(m => ({ name: m.name,
-        hp: m.hp })), pending: !!s.pending || s.phase === 'loading', error: s.error, timings: Timings.list,
+        hp: m.hp })), pending: !!s.pending || this.arming || s.phase === 'loading', error: s.error, timings: Timings.list,
       begun: s.frame?.timing,
       keeps: Timings.keeps };
   }
