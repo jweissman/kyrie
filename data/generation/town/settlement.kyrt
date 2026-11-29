@@ -5,6 +5,9 @@
 // goes in the company's notes on first seeing it; `inn` the house where travellers sleep ({!house}), its room and its
 // door onto the heart; `shrine` the shrine and its doorway; `tower` the shrine's tower {v}, to climb, and `down` its
 // climb undone once the company has gone from it.
+// And `trade`, where roads come into it: while anyone tolls one ({!tolled}, any of them tolled) the inn's meal is
+// dearer ({dear}) and is not made good; when they are open ({!open}), and the farms have not been robbed, it is
+// {price} again and the inn restocks a sack a day up to {stock}; and they grumble at {at} while it is tolled.
 --- town
   Place {t} {!name} is settlement within region at {x}, {y}.
   Initially Assert townSize({t}, size_{size}).
@@ -29,3 +32,8 @@
   }
 --- down
   Rule {v}_down when state({v}, above) and not at(party, {t}_shrine) { Assert state({v}, below). }
+--- trade
+  Rule {t}_dear when ({!tolled}) and goodsPrice({t}_innkeeper, rations) < {dear} { Set goodsPrice({t}_innkeeper, rations) to {dear}. }
+  Rule {t}_cheap when {!open} and goodsPrice({t}_innkeeper, rations) > {price} { Set goodsPrice({t}_innkeeper, rations) to {price}. }
+  Rule {t}_restock when untilLight(clock) == 1 and {!open} and losses({t}_green) < 3 and quantity({t}_innkeeper, rations) < {stock} { Increase quantity({t}_innkeeper, rations) by 1. }
+  Observe {t}_tolled at {at} when {!tolled} "Everyone here is grumbling about the toll on the road: food is dearer for it, and there is less of it.".

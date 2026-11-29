@@ -5,6 +5,9 @@
 --- willow
   // Someone whose work is by the water knows where the willow grows: {places} the waters nearest it.
   Entity {r}_willows: fact "Willows grow by the water on {places}: willow bark breaks a fever.".
+--- willowto
+  // Each of those waters, {to}, where the knowing leads.
+  Initially Assert leadsTo({r}_willows, {to}).
 --- willowask
   Topic {r}_where with {r} "Ask {name} where willow grows" when not knows(actor, {r}_willows) {
     Says "'Willow? By the water, same as everywhere,' says {name}. 'There's a good stand on {places}. Strip the bark, not the wood.'".

@@ -6,6 +6,8 @@ import type { BundleSource } from '../campaign/bundle-source';
 import type { Entry } from './world-assembler';
 import { StoryPeople } from './story-people';
 import { WorldShape } from './world-shape';
+import { KyrTemplates } from './kyr-template';
+import borders from '../../data/generation/scenes/borders.kyrt' with { type: 'text' };
 
 // A country of the strategic atlas (data/imbar/atlas.json): what it is, as facts the lower generators read, in the
 // worlds the atlas is for. Westernesse's, not the kernel's: a country, a reeve and a salt-tax are this setting's words.
@@ -116,18 +118,21 @@ export class StrategicAtlas {
     });
     return { ...region, name: c.name, settlements };
   }
-  // The country's facts as Kyr: an entity for it, each fact of it said, and the countries beside it by side.
+  // The country's facts as Kyr: an entity for it, each fact of it said, and the countries beside it by side (the
+  // author's words, in data/generation/scenes/borders.kyrt).
+  static readonly template = KyrTemplates.parse(borders);
   static lines(region: Region): string[] {
     const c = this.byId(region.country);
     if (!c) { return []; }
-    const q = JSON.stringify;
-    return [`  Entity country_${c.id}: fact ${q(`${c.name} is ${c.facts.polity ?? 'a country'}.`)}.`,
-      ...Object.entries(c.facts).filter(([k]) => k !== 'polity').map(([k, text]) =>
-        `  Entity country_${c.id}_${k}: fact ${q(`${c.name}: ${text}.`)}.`),
+    return [...this.said(c, 'country', { polity: c.facts.polity ?? 'a country' }),
+      ...Object.entries(c.facts).filter(([k]) => k !== 'polity').flatMap(([k, text]) => this.said(c, 'fact', { k, text })),
       ...Object.entries(c.neighbours ?? {}).flatMap(([side, id]) => {
         const n = this.byId(id);
-        return n ? [`  Entity country_${c.id}_${side}: fact ${q(`${side[0]!.toUpperCase()}${side.slice(1)} of `
-          + `${c.name} is ${n.name}, ${n.facts.polity}.`)}.`] : [];
+        return n ? this.said(c, 'beside', { side, facing: `${side[0]!.toUpperCase()}${side.slice(1)}`, other: n.name,
+          polity: `${n.facts.polity}` }) : [];
       })];
+  }
+  private static said(c: AtlasCountry, group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.declaredWhere(this.template, group, { c: c.id, name: c.name, ...values }, 'atlas');
   }
 }

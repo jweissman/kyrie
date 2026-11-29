@@ -34,3 +34,22 @@ Module arrival "Why the company came" {
     Says "'{brings}' {{id}} looks you over. 'If you are going anywhere, I would come along. {hire} coin, and my board.'".
     On discuss { Assert willing({id}, actor). Assert toldMatter({id}, actor). }
   }
+// Who comes into the country, and where, in the company's own module (src/world/region-writer.ts): a `tie` for each
+// contact, {n} in turn, at {room}, what they had sent word of ({!text}, which names them as Kyr does: {s1_traveller}); the `approach` to {t} the company begins on,
+// {name} and its way {way}, and what life of the town is going on there as they come ({now}); the `company` itself,
+// {name}, of {size}, at {at}, with {coin} in its purse. A country beyond the first has no company of its own, only its
+// name (`beyond`).
+--- tie
+  Observe tie{n} at {room} when true {!text}.
+--- approach way
+  Place {t}_approach "{name}" is room within {t} outdoors.
+  Passage {t}_approach_way "{way}" is road between {t}_approach and {t}_green taking 10 minutes.
+--- approach life if now
+  Observe {t}_approach_life at {t}_approach as ambience when not dark() "{now}".
+--- company
+  Company party "{name}" of {size} at {at}.
+  Initially Set quantity(party, gold) to {coin}. Initially Set quantity(party, rations) to 2.
+  Goal false.
+--- beyond
+  Entity party: group "Your company".
+  Goal false.

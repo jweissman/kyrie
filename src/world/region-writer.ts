@@ -34,6 +34,8 @@ import type { CalendarStart } from '../campaign/calendar';
 import { RegionGrowth } from './region-growth';
 import { RegionMarvels } from './region-marvels';
 import { SettlementWriter } from './settlement-writer';
+import { RegionRecruits } from './region-recruits';
+import { KyrTemplates } from './kyr-template';
 import { CommunityWriter } from './community/community-writer';
 import { RegionTraffic } from './region-traffic';
 import { RegionTracts } from './region-tracts';
@@ -262,18 +264,15 @@ export class RegionWriter {
   }
   // Who comes into the country, and where: a region beyond the first has no company of its own.
   private static company(region: Region, company: Company | null): string[] {
-    const q = JSON.stringify, lines: string[] = [];
-    if (!company) { return ['  Entity party: group "Your company".', '  Goal false.']; }
-    company.contacts.forEach((c, i) => lines.push(`  Observe tie${i + 1} at ${c.room} when true ${q(c.text)}.`));
+    const lines: string[] = [];
+    if (!company) { return this.told('beyond'); }
+    company.contacts.forEach((c, i) => lines.push(...this.told('tie', { n: `${i + 1}`, room: c.room,
+      text: JSON.stringify(c.text) })));
     // One protagonist begins where their origin says: a room of a settlement, or the way into it, where some life of
     // the town is going on as they come: what the place opens on once an opening has told the town coming into sight
     // (OWN-17; OWN-18's sign of current life).
     const a = company.start?.approach;
-    if (a) {
-      lines.push(`  Place ${a.settlement}_approach ${q(a.name)} is room within ${a.settlement} outdoors.`,
-        `  Passage ${a.settlement}_approach_way ${q(a.way)} is road between ${a.settlement}_approach and ${a.settlement}_green taking 10 minutes.`,
-        ...a.now ? [`  Observe ${a.settlement}_approach_life at ${a.settlement}_approach as ambience when not dark() ${q(a.now)}.`] : []);
-    }
+    if (a) { lines.push(...this.told('approach', { t: a.settlement, name: a.name, way: a.way, now: a.now ?? '' })); }
     // Under the town the company begins in, an adventure a step from its door (see RegionUndertown).
     if (company.start?.opening) { lines.push(...StockOpenings.lines(company.start.opening)); }
     const home = RegionPractitioners.home(region, company);
@@ -287,9 +286,14 @@ export class RegionWriter {
       // And something going on there that moves on by the days, with or without the company (see RegionAfoot).
       ...ReferenceSettlement.others(region).flatMap(t => RegionAfoot.lines(region, t)),
       ...RegionTies.lines(region), ...RegionThreads.lines(region));
-    lines.push(`  Company party ${q(company.size > 1 ? 'Your company' : 'You')} of ${company.size} at ${company.start ? StockOpenings.place(company.start) : `${region.settlements[0]!.id}_green`}.`,
-      `  Initially Set quantity(party, gold) to ${company.coin ?? 12}. Initially Set quantity(party, rations) to 2.`, '  Goal false.');
+    lines.push(...this.told('company', { name: company.size > 1 ? 'Your company' : 'You', size: `${company.size}`,
+      at: company.start ? StockOpenings.place(company.start) : `${region.settlements[0]!.id}_green`,
+      coin: `${company.coin ?? 12}` }));
     return lines;
+  }
+  // The company's own lines, in the author's words (data/generation/scenes/travellers.kyrt).
+  private static told(group: string, values: Record<string, string> = {}): string[] {
+    return KyrTemplates.declaredWhere(RegionRecruits.template, group, values, 'travellers');
   }
   private static settlement(s: Settlement, i: number, region: Region): string[] {
     return SettlementWriter.lines(s, i, region);
@@ -299,15 +303,11 @@ export class RegionWriter {
   private static economy(s: Settlement, region: Region): string[] {
     const ways = RegionGeography.roads(region).filter(r => r.from.id === s.id || r.to.id === s.id).map(r => r.way);
     if (!ways.length) { return []; }
-    const { price, stock } = SettlementWriter.stock(s), keeper = `${s.id}_innkeeper`;
-    const tolled = ways.map(w => `tolls(?collector, ${w})`).join(' or ');
-    const open = ways.map(w => `not tolls(?collector, ${w})`).join(' and ');
-    return [`  Rule ${s.id}_dear when (${tolled}) and goodsPrice(${keeper}, rations) < ${price + 1} {`
-      + ` Set goodsPrice(${keeper}, rations) to ${price + 1}. }`,
-    `  Rule ${s.id}_cheap when ${open} and goodsPrice(${keeper}, rations) > ${price} { Set goodsPrice(${keeper}, rations) to ${price}. }`,
-    `  Rule ${s.id}_restock when untilLight(clock) == 1 and ${open} and losses(${s.id}_green) < 3`
-      + ` and quantity(${keeper}, rations) < ${stock} { Increase quantity(${keeper}, rations) by 1. }`,
-    `  Observe ${s.id}_tolled at ${SettlementWriter.standing(region, s, 'innkeeper')} when ${tolled} ${JSON.stringify(`Everyone here is grumbling about the toll on the road: food is dearer for it, and there is less of it.`)}.`];
+    const { price, stock } = SettlementWriter.stock(s);
+    return KyrTemplates.declaredWhere(SettlementWriter.template, 'trade', { t: s.id,
+      tolled: ways.map(w => `tolls(?collector, ${w})`).join(' or '),
+      open: ways.map(w => `not tolls(?collector, ${w})`).join(' and '), dear: `${price + 1}`, price: `${price}`,
+      stock: `${stock}`, at: SettlementWriter.standing(region, s, 'innkeeper') }, 'settlement');
   }
   static terrain(t: string): string { return RegionGeography.terrain(t); }
   // What a name means, when it was given in the folk's own tongue: " The name is Westron for “cold hill”."
