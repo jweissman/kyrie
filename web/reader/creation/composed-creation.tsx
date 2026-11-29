@@ -258,7 +258,8 @@ export class ComposedCreation {
       <div className={`composed-rows${shown.length > 7 && !list ? ' many' : ''}`} role="menu"
         {...committed ? { 'aria-busy': true, 'data-committed': committed } : {}} {...picked ? { 'data-many': true } : {}}>
         {list ? <div className="composed-list" data-list>{learn ? rows.slice(0, -1) : rows}</div>
-          : offer.figures ? <div className="composed-figures" data-figures>{rows}</div> : rows}
+          : offer.figures ? <><div className="composed-figures" data-figures>{rows}</div>
+            <FigureCard.Said option={all.find(o => o.id === lit)} /></> : rows}
         {list && learn && rows.at(-1)}
         {rest}
         {after}

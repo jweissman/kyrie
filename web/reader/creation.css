@@ -28,12 +28,15 @@
 .composed .creation-entry .entry-after { margin: 10px 0 0; font: 400 14px/1.5 var(--do); color: var(--dim); }
 @media (orientation: portrait), (max-width: 899px) { .composed .creation-entry { display: none; } }
 /* A list is one of the four, its options close together, two to a line (creation's one dense menu, the engine's
-   hint: a people's names; the owner, 17 November). */
+   hint: a people's names; the owner, 17 November), every list alike: a caster's art, a trade, what sets you apart as
+   the spells and the lives before (the external review of 29 November, OR-2482: three steps had stood in one column of
+   full-width rows and two in two). On a phone, one column, every label whole on its line (two to a line had broken
+   "Comprehend Languages" and "The Waking Bear" over two lines at 390), and the asides left to the sentence over them. */
 .composed .composed-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-@media (max-width: 599px) { .composed .composed-list .row-aside { display: none; } }
-/* Eight or fewer stand in one column, as every other step's do (OR-1089: a caster's art, eight schools, had been a
-   cramped two-column list); two to a line only where there are more (names, a hand of spells, the lives before). */
-.composed .composed-list:not(:has(> :nth-child(9))) { grid-template-columns: minmax(0, 1fr); gap: var(--row-gap); }
+@media (max-width: 599px) {
+  .composed .composed-list { grid-template-columns: minmax(0, 1fr); }
+  .composed .composed-list .row-aside { display: none; }
+}
 
 /* ---- Creation composed (see ComposedCreation): a column of rows at the left of the frame, under the question, its
    sentence beneath; ancestry and calling as rows with their emblems; the sky behind the signs. ---- */
@@ -209,33 +212,42 @@
    taken (row.css's [data-taken]), the others quiet, and no press is taken until the answer comes. */
 .composed-rows[data-committed] { pointer-events: none; }
 .composed-rows[data-committed] .composed-row:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
-/* Where the making stands (the engine's stages, OR-2256; OR-1136's line before it): a rail over the question apart from
-   the menu, a short mark for each stage with its name in the label role, faint ahead, lit where done, the ivory where it
-   stands; a stage done is a press back to it. On a phone in the question's flow, only the stage it stands at named. */
+/* Where the making stands (the engine's stages, OR-2256; its phases, OR-2480; OR-1136's line before it): a rail over the
+   question apart from the menu, a short mark for each phase with its name in the label role, a tick in the mark for each
+   of its steps, faint ahead, lit where done, the ivory where it stands; a phase begun is a press back to it. The calling
+   taken stands beside its phase as its tiny figure (14 px; the owner, 29 November: "tiny icons, indicators in the rail
+   where the person is being built"). On a phone in the question's flow, only the phase it stands at named: the ticks
+   say how far remains. */
 .stages-rail { position: absolute; left: 10%; top: calc(max(72px, 9vh) - 30px); z-index: 1; }
-.stages-rail ol { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
+.stages-rail ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
 .stages-rail li > :is(button, .stage-mark) { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0;
   padding: 0; border: 0; background: none; font: var(--t-label); letter-spacing: var(--track-label); text-transform: uppercase;
   color: var(--faint); outline: none; }
-.stages-rail i { display: block; width: 28px; height: 2px; border-radius: 1px; background: currentColor; opacity: .45; }
-.stages-rail [data-stage="done"] > * { color: var(--dim); }
-.stages-rail [data-stage="done"] i, .stages-rail [data-stage="here"] i { opacity: 1; }
-.stages-rail [data-stage="here"] > * { color: var(--ivory); }
+.stages-rail .stage-ticks { display: flex; gap: 3px; }
+.stages-rail .stage-ticks i { display: block; width: 14px; height: 2px; border-radius: 1px; background: var(--faint); opacity: .55; }
+.stages-rail .stage-ticks i[data-step="done"] { background: var(--dim); opacity: 1; }
+.stages-rail .stage-ticks i[data-step="here"] { background: var(--ivory); opacity: 1; }
+.stages-rail .stage-name { display: flex; align-items: center; gap: 6px; min-height: 14px; }
+.stages-rail .stage-figure { display: block; width: 14px; height: 14px; flex: none; color: inherit; }
+.stages-rail li[data-stage="done"] > * { color: var(--dim); }
+.stages-rail li[data-stage="here"] > * { color: var(--ivory); }
 .stages-rail button { cursor: pointer; }
-.stages-rail button:is(:hover, :focus-visible) { color: var(--ivory); }
+.stages-rail li > button:is(:hover, :focus-visible) { color: var(--ivory); }
 @media (max-width: 760px) {
   .stages-rail { position: relative; inset: auto; padding: 0 var(--safe-r) 8px var(--safe-l); }
-  .stages-rail ol { gap: 8px; }
-  .stages-rail i { width: 20px; }
-  .stages-rail li:not([data-stage="here"]) span { display: none; }
+  .stages-rail ol { gap: 8px 12px; }
+  .stages-rail .stage-ticks i { width: 10px; }
+  .stages-rail li:not([data-stage="here"]) .stage-name > span { display: none; }
 }
 /* The life made, an instrument beside the making's last page (LifeCard, OR-2256), in the entry's room; on a phone over
    the two acts, in the question's flow. */
-.composed .creation-life .life-figure { display: inline-block; width: 18px; height: 18px; margin: 0 8px -3px 0; }
+.composed .creation-life .life-figure { display: inline-block; width: 14px; height: 14px; margin: 0 8px -2px 0; }
 @media (orientation: portrait), (max-width: 899px) {
   .composed .creation-life { display: block; position: static; width: auto; max-width: none; max-height: none;
-    padding: 10px var(--safe-r) 0 var(--safe-l); }
+    margin-top: 18px; padding: 0; }
 }
+/* Its acts where every step's rows stand: the life's sentence in the room a step's sentence has (OR-2484). */
+.composed .composed-go .life { order: -1; min-height: 6em; }
 
 /* ---- The ancestry's cards (CreationCards, OR-1801): the step's own cards beside the menu, in the room the entry had,
    one to each of the menu's rows. A card is a dark leaf with a fine double rule, its people's emblem in ink, its name
@@ -411,22 +423,43 @@
   .composed[data-page="sign"] .composed-step { pointer-events: none; }
   .composed[data-page="sign"] .composed-step :is(.ask, .stages-rail, .composed-col) { pointer-events: auto; }
 }
-/* The callings as figures (CreationPresent 'figures', FigureCard; the owner, 28 November, evening: "the four characters
-   in gray, selecting brings one forward … simple cards (no borders, just a subtitle with what they are)"): two to a
-   line, each no border and no mark, its small figure beside its name in the label's capitals; grey, and white where
-   the hand or the keys are on it, or it is taken. Held, a line fills under it (the press's own fill: --hold). */
-.composed .composed-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
-.figure-card { position: relative; display: flex; align-items: center; gap: 12px; min-height: var(--choice-h);
-  margin: 0; padding: 6px 10px 6px 4px; border: 0; border-radius: 0; background: none; color: var(--faint);
-  font: var(--t-label); font-size: 12px; letter-spacing: var(--track-label); text-transform: uppercase; text-align: left;
+/* The callings as an instrument (CreationPresent 'figures', FigureCard; the owner, 28 November, evening: "the four
+   characters in gray, selecting brings one forward … simple cards (no borders, just a subtitle with what they are)";
+   29 November, OR-2481): the figures stand in a row, each over its name in the label's capitals, no border and no mark,
+   grey and a step back (three quarters of their size, drawn down, never up); the one the hand or the keys are on, or
+   taken, comes forward: white, at its own 64 px, a step lower and nearer, drawn pixel for pixel (and every figure so on a
+   dense screen, where its 64 px are drawn larger). Its short line under
+   the row. Held, a line fills under its name (the press's own fill: --hold). */
+.composed .composed-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 4px 6px;
+  align-items: end; }
+.figure-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px;
+  margin: 0; padding: 4px 0 10px; border: 0; border-radius: 0; background: none; color: var(--faint);
+  font: var(--t-label); font-size: 11.5px; letter-spacing: var(--track-label); text-transform: uppercase; text-align: center;
   cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; transition: color 160ms var(--ease); }
-.figure-card .figure { width: 24px; height: 24px; flex: none; }
+.figure-card .figure-stand { display: block; width: 64px; height: 72px; }
+.figure-card .figure { display: block; width: 64px; height: 64px; transform: scale(.75); transform-origin: 50% 100%;
+  transition: transform 180ms var(--ease); }
+.figure-card:is([data-considered], [data-taken]) .figure { transform: translateY(8px); }
+.figure-card:is([data-considered], [data-taken]) .figure image { image-rendering: pixelated; }
+@media (min-resolution: 1.5dppx) { .figure-card .figure image { image-rendering: pixelated; } }
+.figure-card .figure-name { white-space: nowrap; }
 .figure-card:is([data-considered], :focus-visible, [data-taken]) { color: #fff; }
-.figure-card[data-press="hold"]::after { content: ''; position: absolute; left: 4px; right: 10px; bottom: 4px; height: 1px;
+.figure-card[data-press="hold"]::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 4px; height: 1px;
   background: rgba(236, 230, 217, .85); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
   transition: transform 160ms var(--ease); }
 .figure-card[data-press="hold"][data-holding]::after { transform: scaleX(1); transition: transform var(--hold, 650ms) linear; }
 .figure-card[data-press="hold"][data-held]::after { transform: scaleX(1); transition: none; }
+.composed .figure-said { min-height: 1.5em; margin: 6px 0 4px; font: italic 400 15px/1.5 var(--told); color: var(--dim);
+  text-align: center; }
+@media (prefers-reduced-motion: reduce) { .figure-card .figure { transition: none; } }
+/* On a phone, five abreast in the column (at 64 px a cell the fifth had gone to a line of its own at 390): the one come
+   forward still its whole 64 px, over the gap beside it. */
+@media (max-width: 599px) {
+  .composed .composed-figures { grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 4px 2px; }
+  .figure-card .figure-stand { width: 54px; display: flex; justify-content: center; }
+  .figure-card .figure { flex: none; }
+  .figure-card { font-size: 10.5px; letter-spacing: .1em; }
+}
 .composed-rows[data-committed] .figure-card:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
 /* Setting out held long (SetOut, OR-2228), and the life made: the row's fill whole and held, a light crossing it once,
    the name over the page come forward and the review behind it quiet. Opacity and transform alone; once, no colour. */
