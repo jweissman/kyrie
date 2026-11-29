@@ -416,10 +416,10 @@
 .creation-book .book-leaf.after { flex-direction: row-reverse; }
 .creation-book .book-leaf.after .leaf-glyph { transform: scaleX(-1); }
 /* The sign's page on a wide screen holds its twelve rows, the sign's entry and the row that takes it above the rail's
-   marks: the sentence two lines, the twelve closer (OR-1975: the row that takes had run under Set out now). */
+   marks: the sentence two lines (OR-1975: the row that takes had run under Set out now), its rows of the one height
+   (test/action-census-browser: they had been made 40 px, where every menu's are one). */
 @media (min-width: 761px) {
   .composed[data-page="sign"] .consider { height: 3em; -webkit-line-clamp: 2; }
-  .composed[data-page="sign"] .composed-list { --choice-h: 40px; }
 }
 /* On a phone the sky is an instrument set in the page (OR-1976): a window under the question on the top of the turning
    ring, the signs overhead large in it, turned by a finger drawn across it and turning to the sign the rows are on. */
