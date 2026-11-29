@@ -69,15 +69,17 @@ An effect sentence is read by `parseAbility(id, name, text, resolve)`. Its own f
 Initially changes make, its rules fired to rest; `offered()` lists the acts the world offers, and `take(act)` gives
 the next interpreter and what the act did. Its semantics are written down in
 [doc/authoring/semantics.md](../../doc/authoring/semantics.md), and its examples are `src/examples/door.kyr` (a room,
-a key and a door) and `src/examples/lamps.kyr`. From Kyrie's checkout: `bin/kyrie kyr check <file.kyr>` and
+a key and a door), `src/examples/lamps.kyr` and `src/examples/cell.kyr` (the door grown into a small story). From Kyrie's checkout: `bin/kyrie kyr check <file.kyr>` and
 `bin/kyrie kyr run <file.kyr> [<act> ...]`. Kyrie's runtime is held to it: each example played on the runtime by the
 same acts comes to the same facts (test/small/kyr-reference), and the fragment corpus is compared with it as an
 oracle (scripts/kyr-oracle.ts).
 
 ## More
 
+- Kyr learnt by growing the door into a small story, the manual's first chapter:
+  [doc/authoring/kyr-tutorial.md](../../doc/authoring/kyr-tutorial.md) (its example `src/examples/cell.kyr`).
 - How to write Kyr: [doc/authoring](../../doc/authoring).
 - The three levels (Effect, World and Mercy): [doc/design/direction-2026-11-28-two-kyrs.md](../../doc/design/direction-2026-11-28-two-kyrs.md).
 - The package's place among Kyrie's: [platform-separation.md](../../doc/architecture/mission-22-beta/platform-separation.md).
 
-The full manual (a reference generated from the grammars and a tutorial beside the semantics) comes later.
+The rest of the manual (a reference generated from the grammars, and the tutorial's later chapters) comes later.

@@ -1,13 +1,14 @@
 # What a Kyr module does: the reference semantics
 
-Kyr's reference interpreter (src/lang/kyr-interpreter.ts, `KyrInterpreter`; OR-2221) says what a module does on the
+Kyr's reference interpreter (packages/kyr-lang/src/kyr-interpreter.ts, `KyrInterpreter`; OR-2221) says what a module does on the
 language alone, without Kyrie. A host's runtime (Kyrie's, today) may do more: time, dice, fighters, what a character
 perceives. Where the reference speaks, the host agrees with it, and test/small/kyr-reference holds it so, act by act,
-over the examples below. Every example on this page is a file in src/lang/examples and is run by that spec.
+over the examples below. Every example on this page is a file in packages/kyr-lang/src/examples and is run by that spec. To
+learn the language by growing one example into a small story, begin with [the first chapter](kyr-tutorial.md).
 
 ```
-bin/kyrie kyr check src/lang/examples/door.kyr
-bin/kyrie kyr run src/lang/examples/door.kyr "Pick up the key" "unlock(party)"
+bin/kyrie kyr check packages/kyr-lang/src/examples/door.kyr
+bin/kyrie kyr run packages/kyr-lang/src/examples/door.kyr "Pick up the key" "unlock(party)"
 ```
 
 `check` reads and checks a module: `ok`, or what is wrong at its line and column. `run` begins it, takes each act

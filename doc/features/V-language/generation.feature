@@ -279,6 +279,14 @@ Feature: Generation and tables
       place)) and its hello-world, a room, a key and a door (src/lang/examples/door.kyr; bin/kyrie kyr check and run,
       KyrCommand), the semantics written down (doc/authoring/semantics.md) and every example run by
       test/small/kyr-reference, which holds Kyrie's runtime to the reference act by act over both examples; the rubric
-      re-scored (ecosystem 2.5 → 3). Left: the setting's words out of the grammar (OR-2156), the oracle over the
-      fragment corpus (OR-2561), the manual's generated reference and tutorial
+      re-scored (ecosystem 2.5 → 3). Advanced (29 Nov, lang-36-1129): the manual's first chapter
+      (doc/authoring/kyr-tutorial.md), the door grown into a small story (packages/kyr-lang/src/examples/cell.kyr),
+      every piece and command of it tested and Kyrie's runtime held to it both ways; the rubric re-scored beside Mercy
+      (no score moves). Left: the setting's words out of the grammar (OR-2156), the oracle over the fragment corpus
+      (OR-2561), the manual's generated reference and the tutorial's later chapters
     When: M22-beta, Instruments
+
+  Scenario: Kyr's manual begins with a chapter that grows the door into a small story, every piece of it tested
+    Spec: test/small/kyr-tutorial.test.ts
+    In: the first chapter of Kyr's manual
+    Test: shows only Kyr that is the cell's, as it is written there

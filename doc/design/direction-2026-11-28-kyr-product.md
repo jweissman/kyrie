@@ -118,3 +118,33 @@ shown.
 | Correctness and specification | pass | pass | The semantics of an act, a rule and a query are written down and tested, and the runtime is differential-tested against the reference. It is exemplary once the oracle covers the fragment corpus (OR-2561), not two examples. |
 | Code quality and architecture | pass | pass | The dynamics now have a reference of the language's own, in three small files, apart from any host. The runtime's own dynamics are still not Kyr's, and they move toward the reference as the oracle widens. |
 | Documentation | pass | pass | The semantics page, and the door to begin from. Still no generated reference or tutorial. |
+
+## Re-scored, 29 November: beside Mercy, the package real
+
+kyr-lang is a package with one entry and a reference interpreter of its own. Since then Mercy has proved itself on
+the corpus three times: the Atlas's whole vocabulary (its tones, aspects, signs and how far off each is perceived) is a
+Mercy ontology the setting gives the player (lang-30, lang-33); the calling voices are 134 uses of two macros
+(OR-2600); and an act's place is said once in the Action's head (`Action x "X" at P {`: 1,391 acts of the corpus and
+its templates, OR-2601). The cheapest step the product named that a slice could prove was the manual's first
+chapter. The tiny world (the door) already stood, so the chapter grows it: doc/authoring/kyr-tutorial.md, out of the
+cell (packages/kyr-lang/src/examples/cell.kyr: a hidden key, a measure, a query, an act's If, a rule that answers a
+wrong choice). Every piece of Kyr on the page is a piece of the file, and every command it gives runs as it says,
+including the trace it shows (test/small/kyr-tutorial). Kyrie's runtime is held to the reference interpreter over the
+cell both ways, out and caught (test/small/kyr-reference).
+
+| Criterion | Was | Now | Why |
+|---|---|---|---|
+| **Expressiveness** | 3.5 | 3.5 | The largest repeated shape is gone (the act's preamble, said by the form), and the calling voices are written once. Still by hand: the latches the engine names, the act pairs (OR-2460), and the 21 voices of other shapes (OR-2602). Not 4 until an author writes neither latches nor pairs. |
+| **Type safety** | 3 | 3 | A form's instances are checked against their fields at their lines, and the Atlas is read through them. Identity is still carried in id strings (AR-11), and World's own forms are not yet instances of an ontology. |
+| **Performance** | 2 | 2 | A template's whole strings are holes, so a keeper's topic is one shape filled (shapes read on s0 963 → 658): a start-up saving, not Kyr's evaluation, which is still interpreted with no compiled form. |
+| **Ecosystem** | 3 | 3 | A package, a command line, a hello-world and now a tested tutorial chapter. No editor support, no formatter of its own, no user outside Kyrie. |
+| **Maintainability** | 3 | 3 | The Atlas is the setting's in Mercy, with no TypeScript table keyed by aspect left. The grammar still holds the fantasy economy's words (`worth`, `using`), which the ontology's generic production is to take (Mercy direction: "The ontology"). |
+| Correctness and specification | pass | pass | The reference semantics are tested over three examples, the runtime differential-tested over all three. Exemplary once the oracle covers the fragment corpus (OR-2561). |
+| Error handling | exemplary / pass | exemplary / pass | Unchanged. |
+| Language features | pass | pass | Macros now exist (Mercy's, hygienic, traced) and an act's place is a clause of its form. Still no user functions, by design. |
+| Code quality and architecture | pass | pass | Unchanged: the dynamics have their reference, and the runtime's move toward it as the oracle widens. |
+| Documentation | pass | pass | A first chapter that teaches by growing one file, each piece of it tested. Not exemplary until the reference is generated from the grammars and the tutorial goes on past one chapter. |
+
+**Next, the cheapest after this:** the language reference generated from the grammars (an EBNF page from the Ohm
+sources, held fresh by a spec), then `kyr fmt` (ModuleWriter prints a module; a formatter is it read back and
+written).
