@@ -25645,7 +25645,30 @@
       "hints": {
        "backdrop": "curtain"
       },
-      "leads": true
+      "leads": true,
+      "page": {
+       "shown": [
+        "she",
+        "he",
+        "they"
+       ],
+       "at": 0,
+       "of": 1
+      },
+      "edges": [
+       {
+        "id": "another",
+        "label": "Another country",
+        "act": "another",
+        "glyph": "another"
+       },
+       {
+        "id": "set-out-now",
+        "label": "Set out now",
+        "act": "set-out",
+        "say": "Set out at once, the rest as it stands."
+       }
+      ]
      },
      {
       "id": "sign",
@@ -26009,7 +26032,34 @@
        "kind": "hold",
        "ms": 650,
        "take": "Be born under these stars"
-      }
+      },
+      "page": {
+       "shown": [
+        "sign_bear",
+        "sign_sower",
+        "sign_hart"
+       ],
+       "at": 0,
+       "of": 4,
+       "more": {
+        "label": "More…",
+        "aside": "1 of 4"
+       }
+      },
+      "edges": [
+       {
+        "id": "back",
+        "label": "Back",
+        "act": "back",
+        "glyph": "back"
+       },
+       {
+        "id": "set-out-now",
+        "label": "Set out now",
+        "act": "set-out",
+        "say": "Set out at once, the rest as it stands."
+       }
+      ]
      },
      {
       "id": "calling",
@@ -26431,7 +26481,34 @@
        "ms": 650,
        "take": "Take up this calling"
       },
-      "leads": true
+      "leads": true,
+      "page": {
+       "shown": [
+        "warrior",
+        "mage",
+        "thief"
+       ],
+       "at": 0,
+       "of": 2,
+       "more": {
+        "label": "More…",
+        "aside": "1 of 2"
+       }
+      },
+      "edges": [
+       {
+        "id": "back",
+        "label": "Back",
+        "act": "back",
+        "glyph": "back"
+       },
+       {
+        "id": "set-out-now",
+        "label": "Set out now",
+        "act": "set-out",
+        "say": "Set out at once, the rest as it stands."
+       }
+      ]
      },
      {
       "id": "name",
@@ -26463,7 +26540,36 @@
        "kind": "hold",
        "ms": 650,
        "take": "Be called this"
-      }
+      },
+      "page": {
+       "shown": [
+        "Wenna"
+       ],
+       "at": 0,
+       "of": 1
+      },
+      "edges": [
+       {
+        "id": "back",
+        "label": "Back",
+        "act": "back",
+        "glyph": "back"
+       },
+       {
+        "id": "set-out-now",
+        "label": "Set out now",
+        "act": "set-out",
+        "say": "Set out at once, the rest as it stands."
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "id": "back",
+      "label": "Back",
+      "act": "back",
+      "glyph": "back"
      }
     ],
     "member": {
@@ -26662,7 +26768,30 @@
       "hints": {
        "backdrop": "curtain"
       },
-      "leads": true
+      "leads": true,
+      "page": {
+       "shown": [
+        "she",
+        "he",
+        "they"
+       ],
+       "at": 0,
+       "of": 1
+      },
+      "edges": [
+       {
+        "id": "another",
+        "label": "Another country",
+        "act": "another",
+        "glyph": "another"
+       },
+       {
+        "id": "set-out-now",
+        "label": "Set out now",
+        "act": "set-out",
+        "say": "Set out at once, the rest as it stands."
+       }
+      ]
      },
      {
       "id": "sign",
@@ -27026,7 +27155,34 @@
        "kind": "hold",
        "ms": 650,
        "take": "Be born under these stars"
-      }
+      },
+      "page": {
+       "shown": [
+        "sign_sheaf",
+        "sign_fox",
+        "sign_hearth"
+       ],
+       "at": 2,
+       "of": 4,
+       "more": {
+        "label": "More…",
+        "aside": "3 of 4"
+       }
+      },
+      "edges": [
+       {
+        "id": "back",
+        "label": "Back",
+        "act": "back",
+        "glyph": "back"
+       },
+       {
+        "id": "set-out-now",
+        "label": "Set out now",
+        "act": "set-out",
+        "say": "Set out at once, the rest as it stands."
+       }
+      ]
      },
      {
       "id": "calling",
@@ -27448,7 +27604,34 @@
        "ms": 650,
        "take": "Take up this calling"
       },
-      "leads": true
+      "leads": true,
+      "page": {
+       "shown": [
+        "warrior",
+        "mage",
+        "thief"
+       ],
+       "at": 0,
+       "of": 2,
+       "more": {
+        "label": "More…",
+        "aside": "1 of 2"
+       }
+      },
+      "edges": [
+       {
+        "id": "back",
+        "label": "Back",
+        "act": "back",
+        "glyph": "back"
+       },
+       {
+        "id": "set-out-now",
+        "label": "Set out now",
+        "act": "set-out",
+        "say": "Set out at once, the rest as it stands."
+       }
+      ]
      },
      {
       "id": "name",
@@ -27480,7 +27663,36 @@
        "kind": "hold",
        "ms": 650,
        "take": "Be called this"
-      }
+      },
+      "page": {
+       "shown": [
+        "Wenna"
+       ],
+       "at": 0,
+       "of": 1
+      },
+      "edges": [
+       {
+        "id": "back",
+        "label": "Back",
+        "act": "back",
+        "glyph": "back"
+       },
+       {
+        "id": "set-out-now",
+        "label": "Set out now",
+        "act": "set-out",
+        "say": "Set out at once, the rest as it stands."
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "id": "back",
+      "label": "Back",
+      "act": "back",
+      "glyph": "back"
      }
     ],
     "member": {
