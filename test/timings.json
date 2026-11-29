@@ -1486,6 +1486,7 @@
     "test/overexall-placed.test.ts": 17000,
     "test/pitchpass.test.ts": 27000,
     "test/pitchpass-placed.test.ts": 20000,
-    "test/start-snapshot-world.test.ts": 25450
+    "test/start-snapshot-world.test.ts": 25450,
+    "test/engine-ahead.test.ts": 30000
   }
 }

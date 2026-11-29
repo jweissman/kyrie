@@ -4,6 +4,7 @@ import type { EngineStarts } from './engine-starts';
 import type { Request, Setting } from '../../src/creation/protocol';
 import { FreshSeeds } from '../../src/world/fresh-seeds';
 import { FirstChoice } from '../../src/creation/first-choice';
+import { EngineAhead } from './engine-ahead';
 
 // The country a new game will begin in, drawn before it is asked for (the owner, 19 November, OR-121: "the default
 // world and a starting character prepared or restored before the title appears; the title immediate"). The page names
@@ -21,8 +22,8 @@ export class EngineForesight {
   // reference game's), its country drawn ahead, or drawn. A seed rolled is drawn ahead at once, as the page would ask
   // on its answer: the page's own ahead came a message later, so that the engine said it was idle with nothing yet
   // drawn, and Set out now pressed then waited the whole drawing (ten seconds; OR-872).
-  asked(request: Extract<Request, { kind: 'world' | 'ahead' | 'seed' }>): Promise<Setting> | string | null {
-    if (request.kind === 'seed') { const seed = FreshSeeds.seed(FirstChoice.seed); this.ahead(seed); return seed; }
+  asked(request: Extract<Request, { kind: 'world' | 'ahead' | 'seed' }>): Promise<Setting | string> | null {
+    if (request.kind === 'seed') { return this.fresh(); }
     if (request.kind === 'ahead') { this.ahead(request.seed); return null; }
     return this.drawn(request.seed, request.terrain);
   }
@@ -38,6 +39,14 @@ export class EngineForesight {
     this.made.begun(setting, EngineForesight.at(seed, terrain));
     if (!drawing.foreseen) { this.starts.readying(this.made.starting(), 'read'); }
     return setting;
+  }
+  // A new life's seed: one made ahead where the site has them (EngineAhead: its world taken up, not drawn), else drawn.
+  private async fresh(): Promise<string> {
+    const pool = await EngineAhead.seeds(), at = new Uint32Array(1);
+    crypto.getRandomValues(at);
+    const seed = pool.length ? pool[at[0]! % pool.length]! : FreshSeeds.seed(FirstChoice.seed);
+    this.ahead(seed);
+    return seed;
   }
   // The country for the seed a new game will use, and the start Set out now would ask, made ready meanwhile.
   ahead(seed: string): void {
@@ -58,11 +67,15 @@ export class EngineForesight {
   }
   private draw(seed: string, terrain?: string): NonNullable<EngineForesight['drawing']> {
     const drawing: NonNullable<EngineForesight['drawing']> = { seed, ...terrain ? { terrain } : {},
-      setting: this.creation.generate(seed, terrain) };
+      setting: this.setting(seed, terrain) };
     // A drawing that fails is not kept: asked again, it is drawn again, and says why.
     drawing.setting.catch(this.failed.bind(this, drawing));
     this.drawing = drawing;
     return drawing;
+  }
+  // The country as creation reads it: as it was made ahead (EngineAhead), else drawn.
+  private async setting(seed: string, terrain?: string): Promise<Setting> {
+    return await EngineAhead.setting(seed, terrain) ?? this.creation.generate(seed, terrain);
   }
   private failed(drawing: EngineForesight['drawing']) { if (this.drawing === drawing) { this.drawing = undefined; } }
   private static at(seed: string, terrain?: string) {

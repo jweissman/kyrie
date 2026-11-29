@@ -4,6 +4,8 @@ import '../../src/canon/setting-install';
 import '../../src/paintings/presentation-install';
 import { EngineHost } from './engine-host';
 import { ParseKeep } from './parse-keep';
+import { EngineAhead } from './engine-ahead';
+import { SiteSnapshots } from './site-snapshots';
 import { ParseCache } from '../../src/lang/parse-cache';
 import type { Envelope, Message } from '../../src/creation/protocol';
 
@@ -26,5 +28,8 @@ class EngineWorker {
   static readonly keeping = ParseKeep.open().then(keep => { ParseCache.store = keep; });
 }
 EngineWorker.scope.onmessage = EngineWorker.receive;
+// The worlds the site was built with ahead, their index read at once (EngineAhead: none from a file).
+EngineAhead.store = SiteSnapshots.open();
+void EngineAhead.index();
 // The rules are the same for every game: they are read as soon as the engine starts, while the title is up.
 void EngineWorker.keeping.then(() => EngineWorker.host.warm());

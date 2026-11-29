@@ -5,6 +5,7 @@ import type { PluginBuilder } from 'bun';
 import { Handbooks } from '../handbook/handbooks';
 import { HandbookPublisher } from '../handbook/publish';
 import { BuildStamp } from '../session/build-stamp';
+import { StartSnapshotFiles } from './start-snapshot-files';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Ident } from '../../web/reader/ident';
@@ -42,7 +43,9 @@ export class SiteBuild {
       format: 'iife', minify, plugins: [{ name: 'single-ohm', setup: SiteBuild.singleOhm },
         ...files ? [{ name: 'fixtures', setup: SiteBuild.fixtures.bind(SiteBuild, files) }] : []],
       define: { 'process.env.NODE_ENV': '"production"', KYRIE_BUILD: JSON.stringify(BuildStamp.placeholder),
-        KYRIE_ENGINE_COMMIT: JSON.stringify(BuildStamp.committed) } });
+        KYRIE_ENGINE_COMMIT: JSON.stringify(BuildStamp.committed),
+        // The engine's and the data's content hash, which the worlds made ahead are kept by (EngineAhead, OR-2711).
+        KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)) } });
     if (!result.success) { throw new AggregateError(result.logs, 'Engine build failed'); }
     // The build is known by the engine it built: code and data hashed together, and written in where it is asked.
     // The commit is written in after (BuildStamp.commit): the stamp is the engine's, not the commit's.

@@ -6,6 +6,7 @@ import type { Message, Request } from '../../src/creation/protocol';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { Scenarios } from '../scenarios';
+import { EngineAhead } from './engine-ahead';
 
 // What setting out asks for: the campaign (or the generated region), and who comes, and why.
 export type Starting = Omit<Extract<Request, { kind: 'begin' }>, 'kind'>;
@@ -82,7 +83,10 @@ export class EngineStarts {
   // A turn of the worker's loop first, so that the answer to what asked for it is sent before the reading begins.
   private async warmed(r: Starting): Promise<void> {
     await new Promise(resolve => setTimeout(resolve, 0));
-    if (r.campaign !== Creation.generated) { return; }
+    // A start made ahead for them has nothing to read (EngineAhead).
+    if (r.campaign !== Creation.generated || EngineAhead.store && await EngineAhead.has(EngineStarts.key(r))) {
+      return;
+    }
     const drawn = this.creation.origin(r.campaign, r.seed, r.party, EngineStarts.at(r));
     this.drawnFor = { key: EngineStarts.key(r), world: drawn };
     const world = await drawn;
@@ -146,8 +150,20 @@ export class EngineStarts {
     this.post({ kind: 'progress', stage, ...step ? { step } : {} });
   }
   private saying?: string;
-  private async start(r: Starting, asked = false): Promise<PlaySession> {
+  // The start for these choices as the page makes it, drawn (never taken up from a world made ahead): what the site's
+  // build keeps of it (scripts/site-snapshots.ts).
+  made(r: Starting): Promise<PlaySession> { return this.start(r, true, false); }
+  private async start(r: Starting, asked = false, ahead = true): Promise<PlaySession> {
     const at = EngineStarts.at(r), key = EngineStarts.key(r);
+    // A world made ahead for these very choices, taken up: nothing drawn or placed (EngineAhead, OR-2711). Asked only
+    // where there is a store, so that a start without one begins drawing at once, as it always did (test/ready-start).
+    const kept = ahead && EngineAhead.store && r.campaign === Creation.generated ? await EngineAhead.start(key)
+      : undefined;
+    if (kept) {
+      this.phases = {};
+      if (!asked) { ScreenModel.build(kept.campaign); }
+      return kept;
+    }
     if (asked) { this.said('Drawing the world'); }
     const began = performance.now();
     const origin = await this.origin(r, at);
