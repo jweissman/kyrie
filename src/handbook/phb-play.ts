@@ -15,8 +15,9 @@ export class PlayChapters {
   static combat(): Section {
     const levels = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
     return { id: 'combat', title: 'Combat', intro: [
-      'A fight begins when someone sets on someone else: the company, or anything it meets. Each round every creature still '
-        + 'standing rolls initiative (d20, plus its Dexterity modifier and any initiative bonus), and acts in that order. '
+      'A fight begins when someone sets on someone else: the company, or anything it meets. Every creature rolls '
+        + 'initiative once, as it first stands in a round (d20, plus its Dexterity modifier and any initiative bonus), and '
+        + 'every round all still standing act in that order. '
         + 'Conditions without a clock tick down as each round begins.',
       'To hit, roll d20 at or above THAC0, less the defender\'s armour class, less your to-hit (Strength modifier, or '
         + 'Dexterity with a missile weapon, plus to-hit bonuses). A natural 1 always misses; a 20, less any critical range '

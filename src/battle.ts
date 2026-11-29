@@ -38,6 +38,7 @@ export class Battle {
   // never reads back what it keeps, and keeping every step had been a sixth of a forecast's time (OR-114).
   private readonly moment?: Moment; private readonly rehearsed: boolean;
   private rounds = 0; private held = 0;
+  private readonly initiative = new Map<string, number>(); private readonly d20 = () => this.expressions.number('1d20');
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
   private readonly terms: NonNullable<Scenario['terms']>;
   private readonly upright: Set<string>;
@@ -339,16 +340,18 @@ export class Battle {
     Effects.turnEnd(actor, this.context());
     this.finishIfEliminated();
   }
-  // Combat.round: initiative for every living creature, then every untimed condition ticks down and expires at zero.
+  // Combat.round: every living creature in its initiative's order, then every untimed condition ticks down and expires
+  // at zero. Initiative is rolled once, as a creature first stands in a round (SRD 5.1 and 3.5: everyone acts in the
+  // same order every round): rolled again each round, the order had changed under the player, and a foe last in one
+  // round and first in the next struck twice before they could answer (the combat study, 29 November).
   private round() {
     this.rout();
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
-    const rolls = living.map(f => {
-      const m = Effects.modifiers(f);
-      return { id: f.id, roll: Fighting.d20(() => this.expressions.number('1d20'), m)
-        + Fighting.statMod(Effects.scores(f).dexterity) + (m.initiative ?? 0) };
-    });
+    for (const f of living.filter(x => !this.initiative.has(x.id))) {
+      this.initiative.set(f.id, Fighting.initiative(Effects.modifiers(f), Effects.scores(f).dexterity, this.d20));
+    }
+    const rolls = living.map(f => ({ id: f.id, roll: this.initiative.get(f.id)! }));
     rolls.sort((a, b) => b.roll - a.roll);
     // In the moment, the side that saw the other first goes first, each in the order it rolled.
     if (this.opening) {
