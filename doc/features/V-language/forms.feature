@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Authoring forms and their lint
 
+  Scenario: An aim the page cannot lead by is advised by the lint
+    Spec: test/small/aim-target-lint.test.ts
+    In: an aim the page can lead by
+    Test: is advised where it is about a fact alone, and not where it names someone or somewhere
+
   @OR-1370 @P1 @requirement
   Scenario: A reference in the symbol table has only its containing declaration's position, not the…
     Wanted: A reference in the symbol table has only its containing declaration's position, not the identifier's own

@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: A terrain's peoples, beasts, gems and materials
 
+  Scenario: Every living kind placed where its record says it lives
+    Spec: test/natural-history.test.ts
+    In: natural history
+    Test: places every kind whose record says where it lives and how common it is, in a den or in the open
+
   @OR-453 @P2 @direction @deferred
   Scenario: The biome census (gamma G4)
     Wanted: The biome census (gamma G4): the owner's terrain correspondences (adapted people, gem, demonym, animal,

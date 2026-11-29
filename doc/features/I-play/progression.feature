@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Levels and growth
 
+  Scenario: A level rolls its hit die and moves the slot table on
+    Spec: test/advancement.test.ts
+    In: advancement
+    Test: a level rolls the hit die, adds Constitution, and moves a caster's slot table on, the same way every time
+
   Scenario: a level gained opens a way to talk, climb, decipher or slip past that was shut before
     Wanted: a level gained opens a way to talk, climb, decipher or slip past that was shut before
     Toward: test/features/character/creation-and-checks.pin.test.ts (Character › Skill and attribute progression:

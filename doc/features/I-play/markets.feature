@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Markets and prices
 
+  Scenario: A trader's wares priced by a haggle
+    Spec: test/small/haggle.test.ts
+    In: haggling over a price
+    Test: is offered once for the trader, and every ware is then priced by what the argument left it
+
   @BO-12 @P1 @requirement
   Scenario: A verb gained by a lesson in the first hour
     Wanted: A verb gained by a lesson in the first hour: the mentor named in the first exchange, a pin over first

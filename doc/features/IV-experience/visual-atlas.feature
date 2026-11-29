@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Paintings by terrain, subject, season, weather and light
 
+  Scenario: A painting kept to its season and light
+    Spec: test/small/paintings-season.test.ts
+    In: a painting's light, season and weather
+    Test: keep the temple in summer sun from the shrine under snow, and not a snowbound town or a lamplit shrine
+
   @OR-442 @P2 @requirement
   Scenario: Asset metadata and placement interfaces (the direction's §6 and §11, beta case 6)
     Wanted: Asset metadata and placement interfaces (the direction's §6 and §11, beta case 6): a painting's terrain,

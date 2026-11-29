@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Voices and dialogue
 
+  Scenario: The prose rules hold on what is said
+    Spec: test/small/speech-prose.test.ts
+    In: the prose rules on dialogue
+    Test: finds each fault in the words said, and passes what is plain and the narration around it
+
   Scenario: two people of different callings and peoples answer the same question in distinct registers
     Wanted: two people of different callings and peoples answer the same question in distinct registers
     Toward: test/features/prose/voice-and-lore.pin.test.ts (Prose › Character voice and dialogue: it.todo)

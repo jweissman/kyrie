@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Passage arranged between cities
 
+  Scenario: A hand aboard a short-handed vessel is paid at the far end
+    Spec: test/features/world/short-handed-staged.pin.test.ts
+    In: the Short-Handed Passage, staged
+    Test: a hand aboard at the hour meets the trouble, and is paid at the far end
+
   @OR-452 @P2 @direction @deferred
   Scenario: Relational pins (gamma G3)
     Wanted: Relational pins (gamma G3): a required relationship between places declared and assembled, executable

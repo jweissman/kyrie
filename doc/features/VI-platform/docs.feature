@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Documentation and the register
 
+  Scenario: Every link and cited path is found
+    Spec: test/small/doc-links.test.ts
+    In: the documentation
+    Test: finds what every link names, and every path the code cites
+
   @OR-2102 @P3 @requirement
   Scenario: The feature map is a markdown file
     Wanted: The feature map is a markdown file: the owner asks to see it as a web page, beside the lookbook (OR-543),

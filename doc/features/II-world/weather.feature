@@ -3,3 +3,8 @@
 # scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Weather, sky and season
+
+  Scenario: The weather told under the sky
+    Spec: test/small/sky.test.ts
+    In: the weather
+    Test: is told under the sky, and not under the ground

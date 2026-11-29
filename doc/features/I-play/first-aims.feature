@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: First Aims, nested and optional
 
+  Scenario: The first aims recognise what was done unprompted
+    Spec: test/features/choice/first-aims.pin.test.ts
+    In: Choice and consequence › The First Aims
+    Test: recognises what the company did unprompted, offers the undertaking after, and rewards each part once
+
   @HP-02 @P1 @requirement
   Scenario: Horizons commissioned before they are imagined
     Wanted: Horizons commissioned before they are imagined: the factor gives Icelake, the company's claim, the

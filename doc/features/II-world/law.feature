@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Law, lordship and tolls
 
+  Scenario: A toll paid holds for the day
+    Spec: test/small/toll-stops-once.test.ts
+    In: the deserters' sergeant at his bar
+    Test: waves a company through that has paid, the same day, with nothing said
+
   @AI-06 @P3 @requirement
   Scenario: R96 (rotating the altered-law provinces per world) and R97 (retiring `oldcoin` and `quarrel`,…
     Wanted: R96 (rotating the altered-law provinces per world) and R97 (retiring `oldcoin` and `quarrel`, which the

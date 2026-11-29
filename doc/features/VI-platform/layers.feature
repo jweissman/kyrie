@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Architecture and layers
 
+  Scenario: No import goes the wrong way
+    Spec: test/small/layers.test.ts
+    In: the layers
+    Test: gain no import that goes the wrong way
+
   @AX-04 @P1 @requirement
   Scenario: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing…
     Wanted: A new world, which is what a player gets, starts in about 10 s warm, 4.2 s of it re-parsing the 1.7 MB of

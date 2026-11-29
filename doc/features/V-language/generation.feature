@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Generation and tables
 
+  Scenario: A template's draws keyed by group
+    Spec: test/small/keyed-draws.test.ts
+    In: a template's draws, keyed by group
+    Test: draws each other group as it was when a group is put in first or two are moved
+
   @AB-12 @P2 @direction
   Scenario: A Deem template that invokes Kyr (a drawn fact selecting an authored section)
     Wanted: A Deem template that invokes Kyr (a drawn fact selecting an authored section)

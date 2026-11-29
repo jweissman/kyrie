@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: The planes
 
+  Scenario: Every outer plane under a law
+    Spec: test/small/planar-laws.test.ts
+    In: the planes' laws and Plane Shift
+    Test: puts every outer plane under a law, the Abyss, Nirvana and the Mount of the Exalted among them
+
   @GT-01 @P1 @requirement
   Scenario: Every plane differs in play
     Wanted: Every plane differs in play: an inner plane's law has an ambient effect by its element, per round in a
