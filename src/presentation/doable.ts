@@ -94,7 +94,16 @@ export class Doable {
     Choice | undefined {
     const row = this.valid(glance, screen, id, at);
     const shut = row?.shut ?? at.shut;
-    return row?.does || shut ? { id: row!.id, label: row!.called ?? row!.label, tone: 'thing',
+    // And what it asks before it is done, as the scene's own choice says it (Grave.asks: what cannot be undone, a fight
+    // that could be lost), so that no client takes a grave act at one press for having made the choice here (the
+    // founder's statue broken at a touch from the things lens: OR-2821).
+    // A look that holds one act is that act: what it asks is that act's.
+    const held = row ? this.read(glance, screen).at.tree.get(id) : undefined;
+    const scene = held && row?.does && held.command !== row.does
+      ? (held.children ?? []).find(k => k.command === row.does) ?? held : held;
+    const asks = scene ? { ...scene.grave ? { grave: scene.grave } : {}, ...scene.risk ? { risk: scene.risk } : {},
+      ...scene.about ? { about: scene.about } : {}, ...scene.marks?.length ? { marks: scene.marks } : {} } : {};
+    return row?.does || shut ? { id: row!.id, label: row!.called ?? row!.label, tone: 'thing', ...asks,
       ...row!.does ? { command: row!.does } : {}, ...shut ? { disabled: shut } : {} } : undefined;
   }
   private static valid(glance: Offered, screen: Screen, id: string, at: { command?: string; label: string }):

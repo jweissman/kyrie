@@ -322,6 +322,10 @@ export class GlanceStage {
     // Else the engine's one row for it (Doable), never a choice of the page's own; none where it is refused.
     const own = c ?? GlanceStage.made(app, a.choice, { label: a.label, command: a.command, shut: a.disabled });
     if (!own) { return null; }
+    // One that asks before it is done is drawn as every act is, saying what it asks once chosen (OR-2821).
+    if (!a.disabled && !own.disabled && Act.asks(own)) {
+      return <ChoiceRow.Act choice={own} draw={draw} label={Typography.curl(a.label)} {...mark} />;
+    }
     return <ChoiceRow.Button className={a.disabled ? 'shut' : ''} data={{ choice: a.choice }} act={a.choice} {...mark}
       onClick={() => { if (!a.disabled && !own.disabled) { app.choose(own); } }} label={Typography.curl(a.label)}
       {...a.disabled ? { aside: Typography.curl(a.disabled) } : {}} />;

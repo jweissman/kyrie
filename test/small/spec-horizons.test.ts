@@ -37,7 +37,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 242 → 244: a recruit's own arms (wield-1129) and the high ground's fragment (lizardfolk-1129), each on its horizon.
 // 244 → 245: armed once (arch2-1129), on the kernel.
 // 245 → 246: one question on the frame (arch3-1129, OR-2803), on probing.
-const kept = { horizon: 246, rules: 89 };
+// 246 → 247: a grave act made from the engine's rows (nightly-1129, OR-2821), on probing.
+const kept = { horizon: 247, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
