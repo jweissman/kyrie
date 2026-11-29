@@ -14,7 +14,9 @@ import { MonoBrowser } from './support/mono-browser';
 const look = (page: Page) => page.evaluate(() => ({
   dark: !!document.querySelector(':is(.world-page, .scene-page).dark'),
   painted: !!document.querySelector('.ambient:not(.unpainted)'),
-  rows: [...document.querySelectorAll('ol.led [data-act]')].filter(e => (e as HTMLElement).offsetParent !== null)
+  // The acts, not Something else…, which turns the menu's page and does nothing (PlaceQuestion's place:more, OR-1490).
+  rows: [...document.querySelectorAll('ol.led [data-act]:not([data-act="place:more"])')]
+    .filter(e => (e as HTMLElement).offsetParent !== null)
     .map(e => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()),
   told: document.querySelector('.told-col')?.textContent ?? '' }));
 describe.skipIf(!process.env.KYRIE_BROWSER)('the dark, and a light made', () => {

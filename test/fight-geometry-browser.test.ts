@@ -153,9 +153,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
     // the targets standing where the hand's first rows stood, the hand and its details region unmoved (OR-1563).
     seen('aiming', await still());
     // Nothing made see-through to say who is aimed at or whose turn it is, and a foe's card no taller than it needs
-    // (OR-115, the owner's play of 18 November).
-    const looks = await page.evaluate(() => [...document.querySelectorAll('.fight .fighter')].map(f =>
-      [+getComputedStyle(f).opacity, f.closest('.foes') ? f.getBoundingClientRect().height : 0]));
+    // (OR-115, the owner's play of 18 November): its words, the likeness's plate at its head apart (a foe's likeness a
+    // plate on its card since OR-1493, the card's whole width at its top on a wide screen).
+    const looks = await page.evaluate(() => [...document.querySelectorAll('.fight .fighter')].map(f => {
+      const plate = f.closest('.foes') && f.classList.contains('faced') ? f.querySelector(':scope > .face') : null;
+      const head = plate && getComputedStyle(plate).position !== 'absolute' ? plate.getBoundingClientRect().height : 0;
+      return [+getComputedStyle(f).opacity, f.closest('.foes') ? f.getBoundingClientRect().height - head : 0];
+    }));
     expect(looks.filter(([o]) => o! < 1)).toEqual([]);
     expect(looks.filter(([, h]) => h! > height * .2)).toEqual([]);
     if (process.env.KYRIE_SHOT) { await page.screenshot({ path: `${process.env.KYRIE_SHOT}/fight-${width}.png` }); }

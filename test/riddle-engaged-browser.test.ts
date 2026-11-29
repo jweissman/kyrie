@@ -16,9 +16,8 @@ import type { MonoDriver } from './support/mono-driver';
 // OR-461 to OR-464).
 const outOfTheAdit = async (d: MonoDriver) => {
   for (const words of [/light a (torch|candle)/i, /^To the old gallery/, /^To the old drift$/, /^Attack$/,
-    /^the fallen prop$/, /^Heave up alone/, /^Up to the old drift/, /^To the landing at Porthalen/]) {
-    const s = await d.inspect();
-    const row = [...s.choices, ...s.sections.flatMap(x => x.choices)].find(c => words.test(c.label));
+    /^the fallen prop$/, /^Heave the fallen prop up alone/, /^Up to the old drift/, /^To the landing at Porthalen/]) {
+    const row = (await d.offered()).find(c => words.test(c.label));
     expect([String(words), row?.id]).toEqual([String(words), expect.any(String)]);
     await d.act(row!.id);
     if (String(words) === String(/^Attack$/)) { await d.fight(); }
@@ -50,18 +49,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the old woman\'s riddle on the page
       const stop = await id(/Stop for the old woman/);
       expect(stop).toEqual(expect.any(String));
       await d.act(stop!);
-      // Her drawer put away: what the place's own menu draws, row by row, its words as a player reads them.
+      // Stopped for, her riddle's page is open, her answers first (OR-1463: a thing's acts are its own page's, the
+      // engaged frame open on it); put away, the place's menu leads with her riddle, one act from it, and has nothing
+      // besides the ways off the green (the engine's rows, as the runner offers them: the-old-womans-riddle.pin).
+      const labels = async () => (await d.offered()).map(c => c.label);
+      expect((await labels()).slice(0, 3).every(l => answers.test(l))).toBe(true);
       for (let i = 0; i < 3 && (await d.inspect()).mode !== 'explore'; i++) { await d.key('Escape'); }
       expect((await d.inspect()).mode).toBe('explore');
-      const rows = await page.locator('[data-menu] [data-action]').evaluateAll(es => es
-        .filter(e => (e as HTMLElement).offsetParent !== null)
-        .map(e => (e as HTMLElement).innerText.split('\n')[0]!.trim()).filter(Boolean));
-      const said = rows.filter(r => answers.test(r));
-      expect(said).toHaveLength(3);
-      expect(answers.test(rows.find(r => !/riddle/.test(r))!)).toBe(true);
+      const rows = (await d.inspect()).choices.map(c => c.label);
+      expect(rows[0]).toMatch(/riddle/);
       expect(rows.filter(r => /Owain|take it up/.test(r))).toEqual([]);
-      expect(rows.filter(r => !answers.test(r) && !/riddle/.test(r) && !/^(To |Into |Out |Up |Down |More)/.test(r)))
+      expect(rows.filter(r => !/riddle/.test(r) && !/^(To |Into |Out |Up |Down |More|Something else)/.test(r)))
         .toEqual([]);
+      await d.act('region__s1_pl_riddle#look');
       await d.act((await id(/Tell her it is a river/))!);
       const after = await page.locator('[data-menu] [data-action]').evaluateAll(es => es
         .map(e => (e as HTMLElement).innerText.split('\n')[0]!.trim()));

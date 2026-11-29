@@ -287,7 +287,12 @@ export class MonoDriver {
     // A row the menu draws that is not among the choices as listed (a find led with, drawn as its own act: OR-1850) is
     // touched where it is drawn.
     const drawn = `.intentions [data-action="choice"][data-choice="${id}"] >> visible=true >> nth=0`;
-    if (!on && await this.page.locator(drawn).count()) { await this.click(drawn); return 'page'; }
+    if (!on && await this.page.locator(drawn).count()) {
+      // Chosen again where it asks before it is done (a fight that could be lost: Grave), as pick does.
+      await this.click(drawn);
+      if ((await this.inspect()).confirming === id) { await this.click(drawn); }
+      return 'page';
+    }
     try { await this.pick(c => c.id === id, id); return 'page'; } catch (e) {
       const command = MonoDriver.command(state, id);
       if (!command) { throw e; }
@@ -346,12 +351,22 @@ export class MonoDriver {
     // A row of the engine's question the menu's own list does not hold (an act the four draw from inside the thing it
     // is about, once looked at): pressed where it is drawn, by its id.
     const asked = index < 0 ? [...state.asked ?? [], ...await this.within()].find(test) : undefined;
-    if (asked) { await this.pressAsked(asked.id); return; }
+    if (asked) {
+      await this.pressAsked(asked.id);
+      if ((await this.inspect()).confirming === asked.id) { await this.pressAsked(asked.id); }
+      return;
+    }
     if (index < 0) { throw new Error(`No choice ${what}: ${state.choices.map(c => `${c.id} "${c.label}"`).join(' | ')}`); }
     for (let again = 0; again < 2; again++) {
       if (this.pointer || !await this.keyed(state, index)) { await this.tap(index); }
       if ((await this.inspect()).armed !== state.choices[index]!.id) { return; }
     }
+  }
+  // Every row on offer, as the engine names it: the menu's, its sections', the place's question's and the acts drawn
+  // from inside what was looked at.
+  async offered(): Promise<ChoiceShape[]> {
+    const s = await this.inspect();
+    return [...s.choices, ...s.sections.flatMap(x => x.choices), ...s.asked ?? [], ...await this.within()];
   }
   // The acts drawn from inside what was looked at (the things lens's rows, a thing's acts after its look), each by its
   // engine id, `<subject>/<n>:<act>`, whose last part is the act's own words as the engine names it.

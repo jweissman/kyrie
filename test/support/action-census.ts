@@ -28,6 +28,10 @@ export class ActionCensus {
       + "menu's does (OR-1801)"],
     ['.creation-book [data-action="cards"]', "the page's way back to the cards, a gesture of the instrument, as Escape is "
       + '(OR-1801)'],
+    ['.stages-rail [data-control="stage"]', "a stage of the making done, a press back to it (5e6639580, the owner's "
+      + 'phases), as Back is: the engine goes back, the page chooses nothing'],
+    ['.take-row', "the row that takes what a step's entry is about, at the entry's foot: a press on a row reads, this "
+      + "hold takes (OR-1975, the engine's touch grammar), choosing as the menu's own row does"],
   ];
   // Every pressable thing in view on the page as it is now, outside the menu, the rail and what is allowed.
   static stray(page: Page, surface: string): Promise<Pressable[]> {
@@ -50,7 +54,8 @@ export class ActionCensus {
   }
   // Rows of the menu not of the one height (the owner, 16 November night: "the heights of the items can't vary from
   // page to page"); a card (ancestry, calling) and a likeness's tile are compositions of their own.
-  static readonly shaped = '.card, .person, .creature, .lens-tile, details.how > summary';
+  // The calling's and the cards' figures are cards of their own (the owner's figures: 5e6639580, 2ddea91b6).
+  static readonly shaped = '.card, .figure-card, .person, .creature, .lens-tile, details.how > summary';
   static uneven(page: Page, surface: string): Promise<Pressable[]> {
     return page.evaluate(({ surface, shaped }) => {
       const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--choice-h')) || 46;

@@ -37,11 +37,13 @@ class Turn {
       await page.waitForFunction('!window.kyrieMono.inspect().pending', null, { timeout: 60000 });
     }
   }
-  // The one gold row among the four: visible, in its words.
+  // The one gold row among the four: visible, in its words, and the act it does (its words on a phone are its intent,
+  // shorter than its title: "Set the pawl" for "Set the pawl in the ratchet and wind the sea-gate shut", OR-2223).
   static async gold(page: Page): Promise<string> {
     const row = page.locator('li[data-continues]').first();
     await row.waitFor({ state: 'visible', timeout: 30000 });
-    return (await row.innerText()).replace(/\s+/g, ' ');
+    const act = await row.locator('[data-act]').first().getAttribute('data-act').catch(() => '');
+    return `${(await row.innerText()).replace(/\s+/g, ' ')} [${act ?? ''}]`;
   }
   // The wall of rows the cold play met, counted as test/foreground-browser counts it: the visible acts drawn, the
   // likenesses of who is here and a closed fold apart, and Something else…, which turns the menu's page and does
@@ -77,7 +79,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the act that matters, gold among th
       expect(await Turn.gold(page)).toMatch(/pawl/i);
       expect((await Turn.drawn(page)).length).toBeLessThanOrEqual(4);
       await Turn.play(page, turns.wind!.slice(turns.pawl!.length));
-      expect(await Turn.gold(page)).toMatch(/wind the sea-gate shut/i);
+      expect(await Turn.gold(page)).toMatch(/wind the sea-gate shut|wind_gate/i);
       expect((await Turn.drawn(page)).length).toBeLessThanOrEqual(4);
       expect(errors).toEqual([]);
     }, 300000);

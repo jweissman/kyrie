@@ -19,20 +19,21 @@ import type { MonoDriver } from './support/mono-driver';
 // test/features/world/under-the-fall.pin's.
 // The prop is lifted from its own drawer, opened by its likeness (pressing the likeness alone had left it down, and
 // the drift's mouth beyond it pressed with the drawer open: the driver's fallback).
-// In the dark of the fall no way on is open: the compass's mark is shut, and M brings up no empty lens (OR-211).
+// In the dark of the fall no way on is open: the compass's mark, where the company has one, is shut (a life begins
+// with no compass but one it has: the owner, 28 November), and M brings up no empty lens (OR-211).
 const inTheDark = async (page: Page, d: MonoDriver) => {
-  expect(await page.locator('.scene-rail .opens-compass[disabled]').count()).toBe(1);
+  expect(await page.locator('.scene-rail .opens-compass:not([disabled])').count()).toBe(0);
   await page.keyboard.press('m');
   expect(await page.locator('.glance .lens').count()).toBe(0);
   expect((await d.inspect()).place?.id).toMatch(/adit_fall$/);
 };
 const outOfTheAdit = async (d: MonoDriver) => {
   for (const words of [/light a (torch|candle)/i, /^To the old gallery/, /^To the old drift$/, /^Attack$/,
-    /^the fallen prop$/, /^Heave up alone/, /^Up to the old drift/, /^To the landing at Porthalen/]) {
-    const s = await d.inspect();
-    const row = [...s.choices, ...s.sections.flatMap(x => x.choices)].find(c => words.test(c.label));
+    /^the fallen prop$/, /^Heave the fallen prop up alone/, /^Up to the old drift/, /^To the landing at Porthalen/]) {
+    const row = (await d.offered()).find(c => words.test(c.label));
     expect([String(words), row?.id]).toEqual([String(words), expect.any(String)]);
-    expect(await d.act(row!.id)).not.toBe('fallback');
+    const how = await d.act(row!.id);
+    expect(how).not.toBe('fallback');
     // The badger stands between the company and the prop until the bout with it is over (under-the-fall.pin, since
     // OR-461 to OR-464): fought by the page's own fight, as a player fights it.
     if (String(words) === String(/^Attack$/)) { await d.fight(); }

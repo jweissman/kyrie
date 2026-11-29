@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { MonoDriver } from './support/mono-driver';
 
 // OR-120, OR-121, OR-160 in the built page, on CI: the title's one way in is Play, which with no game kept asks how
 // the game begins in two rows (Create a character, A new life, at once), by their action ids, each its words
@@ -18,10 +19,13 @@ class Now {
   static readonly budget = 1000;
   // Where creation is: the page the engine asks (data-page).
   static at(page: Page) { return page.getAttribute('.creation', 'data-page'); }
-  // A tap on the first row that can be taken, and whether the page went on at it.
+  // The first row that can be taken pressed once as the engine asks it, and whether the page went on at it: a tap,
+  // or where the engine holds the choice (OR-1975: a touch reads, a hold takes), one hold.
   static async tap(page: Page): Promise<boolean> {
-    const was = await Now.at(page);
-    await page.tap('.composed-rows [data-option]:not([data-option="more"]):not(:disabled) >> nth=0');
+    const was = await Now.at(page), row = '.composed-rows [data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
+    if (await page.locator(row).getAttribute('data-press') === 'hold') { await MonoDriver.hold(page, row); } else {
+      await page.tap(row);
+    }
     return page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, was,
       { timeout: 4000 }).then(() => true, () => false);
   }
@@ -79,7 +83,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Set out now in the page', () => {
     await page.close();
   }, 240000);
 
-  it('goes on at the first tap of a finger on a phone, from Play to the life before', async () => {
+  it('goes on at the first press of a finger on a phone, from Play to the name', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 390, height: 844 }, { site, pointer: true, query: '' });
     await page.waitForSelector('[data-action="begin"]', { state: 'visible', timeout: 60000 });
     await page.tap('[data-action="begin"]');
@@ -87,11 +91,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Set out now in the page', () => {
     await page.tap('[data-action="build"]');
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     expect(await page.locator('[data-hold]').count()).toBe(0);
-    // Each page on at its first tap, to the life before (the sign's page passed on the way, OR-169).
+    // Each page on at its first press, to the name (the sign's page and the calling passed on the way, OR-169; no drawn
+    // country asks the life before since d39fec89d).
     const passed: [string | null, boolean][] = [];
-    for (let i = 0; i < 14 && !passed.some(([p]) => p === 'before'); i++) { passed.push([await Now.at(page), await Now.tap(page)]); }
+    for (let i = 0; i < 14 && !passed.some(([p]) => p === 'name'); i++) { passed.push([await Now.at(page), await Now.tap(page)]); }
     expect(passed.filter(([, on]) => !on)).toEqual([]);
-    expect(passed.map(([p]) => p)).toEqual(expect.arrayContaining(['sign', 'before']));
+    expect(passed.map(([p]) => p)).toEqual(expect.arrayContaining(['presenting', 'sign', 'calling', 'name']));
     expect(errors).toEqual([]);
     await page.close();
   }, 240000);

@@ -35,8 +35,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the menu while an act is taken', ()
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }); await d.settle(); await d.enter();
       await page.waitForTimeout(800);
-      // An act done where the company stands: the wagoner's wheel (it neither talks nor goes anywhere).
-      const row = page.locator('.glance [data-menu] .choice-row', { hasText: /wheel/i }).first();
+      // An act done where the company stands: the wagoner's cart looked at (it neither talks nor goes anywhere; its
+      // wheel is the cart's own act, drawn once the cart is looked at).
+      const row = page.locator('.glance [data-menu] .choice-row[data-act="origin__cart#look"]').first();
       expect(await row.count()).toBe(1);
       const before = await Rows.boxes(page), b = (await row.boundingBox())!;
       await page.mouse.move(b.x + 40, b.y + b.height / 2); await page.mouse.down();

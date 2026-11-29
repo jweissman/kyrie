@@ -16,7 +16,6 @@ import { MonoDriver } from './support/mono-driver';
 // moved is said beside it, as the probe's evidence. At a laptop's size and a phone's.
 interface Held { page: string; holds: number; moved: number; shifts: number; boxes: number[][] }
 class Holding {
-  static readonly ms = 720;
   static at(page: Page) { return page.getAttribute('.creation', 'data-page'); }
   // On to a step, the first of each step before it held by the keys (as test/naming-browser goes).
   static async to(page: Page, step: string) {
@@ -46,10 +45,12 @@ class Holding {
       const before = await Holding.box(page, row);
       boxes.push(before);
       await page.mouse.move(before[0]! + before[2]! / 2, before[1]! + before[3]! / 2);
+      // Held past the hold the engine asks of the row (its --hold), as a hand holds it.
+      const ms = await MonoDriver.holds(page.locator(row).first());
       await page.mouse.down();
-      await page.waitForTimeout(Holding.ms / 2);
+      await page.waitForTimeout(ms / 2);
       if (await Holding.at(page) === step) { boxes.push(await Holding.box(page, row)); }
-      await page.waitForTimeout(Holding.ms / 2);
+      await page.waitForTimeout(ms / 2);
       await page.mouse.up();
       await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, step,
         { timeout: 2500 }).catch(() => undefined);
@@ -70,18 +71,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a long press on creation\'s pages',
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  it.each([[1280, 800], [390, 844]] as const)('at %ix%i commits the sign and the life before at the first hold',
+  it.each([[1280, 800], [390, 844]] as const)('at %ix%i commits the sign and the calling at the first hold',
     async (width, height) => {
       const { page, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       const held: Held[] = [];
-      for (const step of ['sign', 'before']) {
+      // The sign and the calling (no drawn country asks the life before since d39fec89d: making.json's unasked).
+      for (const step of ['sign', 'calling']) {
         await Holding.to(page, step);
         held.push(await Holding.hold(page));
       }
       console.log(`HOLD ${width}x${height} ${JSON.stringify(held)}`);
       // Each page went on at its first hold (more than three, or none, is told as four).
-      expect(held.map(h => [h.page, h.holds])).toEqual([['sign', 1], ['before', 1]]);
+      expect(held.map(h => [h.page, h.holds])).toEqual([['sign', 1], ['calling', 1]]);
       expect(errors).toEqual([]);
       await page.close();
     }, 240000);

@@ -28,7 +28,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
         const [r, g, b] = (ground.match(/\d+/g) ?? []).map(Number);
         const ink = getComputedStyle(document.querySelector('.character .who')!).color.match(/\d+/g)!.map(Number);
         const values = [...document.querySelectorAll('.character .values > div')].map(v => ({
-          name: v.querySelector('dt')!.textContent!, score: v.querySelector('dd')!.textContent! }));
+          name: v.querySelector('dt')!.textContent!, word: v.querySelector('dd .quality-word')?.textContent ?? '',
+          score: v.querySelector('dd .quality-score')?.textContent ?? v.querySelector('dd')!.textContent! }));
         // A light paper still, though toned to an aged vellum (OR-1090: its mean channel 191, from 220).
         return { light: (r! + g! + b!) / 3 > 180, dark: ink.slice(0, 3).reduce((a, x) => a + x, 0) / 3 < 80, values,
           boxes: document.querySelectorAll('.character .stat-row, .character .mod').length,
@@ -37,7 +38,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
       });
       expect([sheet.light, sheet.dark, sheet.boxes, sheet.signs, sheet.skillSigns]).toEqual([true, true, 0, 0, false]);
       expect(sheet.values.length).toBe(6);
-      const plain = (v: { name: string; score: string }) => v.name.length > 3 && /^\d+$/.test(v.score);
+      // Each by its name, said as its graded word with the score small beside it (the chancery's ratings, 24a1f9d51).
+      const plain = (v: { name: string; word: string; score: string }) => v.name.length > 3 && /^[a-z]+$/i.test(v.word)
+        && /^\d+$/.test(v.score);
       expect(sheet.values.every(plain)).toBe(true);
       if (process.env.KYRIE_SHOTS) { await page.screenshot({ path: `${process.env.KYRIE_SHOTS}/folio-${size.width}.png` }); }
       expect(errors).toEqual([]);

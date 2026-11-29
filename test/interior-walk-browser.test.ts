@@ -88,11 +88,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     await d.pick(c => /^Ask about the rats in the corn-store/.test(c.label), 'the rats');
     await w.shot('01-talked'); steps.push('talked');
     await d.away();
-    // In, under the corn-store: the compass, not the map.
+    // In, under the corn-store, a light made (in the dark the company has no tools: Surfaces, the compass shut with
+    // no way on, OR-211): the compass, not the map.
     await w.to('region__s2_u_store'); await w.to('region__s2_u_cellar');
+    await d.pick(c => /light|Light/.test(c.label), 'a light');
     expect(await w.sizes(() => w.inside())).toEqual(Interior.sizes.map(() => Interior.within));
     await w.shot('02-in-the-cellar'); steps.push('in');
-    await d.pick(c => /light|Light/.test(c.label), 'a light');
     // The lenses switched: each drawn in the column, and nothing done by turning one on (nothing told, still here).
     const at = await w.place(), told = await w.told();
     const turned = await w.sizes(async () => {

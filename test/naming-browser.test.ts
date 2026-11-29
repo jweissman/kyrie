@@ -104,7 +104,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the name and how you present', () =
     await d.mode('c');
     // Called, where the world places them in a family, as it is (PA-03: Bartle of the Sedges).
     expect(await page.textContent('.character h2.who')).toMatch(new RegExp(`^${chosen}( |$)`));
-    expect(await page.getAttribute('.character .head-of .sat', 'src')).toMatch(/-man\.webp$/);
+    // A man's portrait, of his people and calling (its sheet named after it: 054da1117).
+    expect(await page.getAttribute('.character .head-of .sat', 'src')).toMatch(/-man(-[a-z]+(-[a-z]+)*)?\.webp$/);
     expect(errors).toEqual([]);
     await page.close();
   }, 240000);
