@@ -3246,7 +3246,7 @@ A room of one's own at an inn, kept by the week (the first-hour beat sheet's che
 
 *Kyr · measure(group)* · `rule:world_services.singsAgain`
 
-Work at an inn: an evening's fetching and carrying for whoever keeps it, for the night's bed and supper on the house; and for one who can hold a room (a bard, or anyone with a tongue for it), a song for the supper, and what the room throws: there had been no work at the inn, and no performance for a bard (the play-structure investigation's PT-14). Both are the host's, for the bed they let: a bed given for nothing beside it (the order's errand's bed in the back, at a shrine that lets a pallet) is no second bargain, and had made each one twice, under the same words (cold play 1 and 4, 25 November: test/small/two-beds). The watch from which one who has sung can sing again: the next evening.
+Work at an inn: an evening's fetching and carrying for whoever keeps it, for the night's bed and supper on the house; and for one who can hold a room (a bard, or anyone with a tongue for it), a song for the supper, and what the room throws: there had been no work at the inn, and no performance for a bard (the play-structure investigation's PT-14). Both are the host's, for the bed they let: a bed given for nothing beside it (the order's errand's bed in the back, at a shrine that lets a pallet) is no second bargain, and had made each one twice, under the same words (cold play 1 and 4, 25 November: test/small/two-beds). Neither is for a house (station.kyr's genteel: an aristocrat's or a prince's company), which it is beneath. The watch from which one who has sung can sing again: the next evening.
 
 #### work keep
 
@@ -3256,7 +3256,7 @@ Work at an inn: an evening's fetching and carrying for whoever keeps it, for the
 - Takes: 180 minutes
 - Costs: 1
 
-> Needs: able(actor); able(host); distinct(actor, host); at(actor, site); at(host, site); not (refusesService(host, actor)); not (onTheHouse(host, actor)); offers(host, service); serviceOf(service, lodging); fee(service) > 0
+> Needs: able(actor); able(host); distinct(actor, host); at(actor, site); at(host, site); not (refusesService(host, actor)); not (onTheHouse(host, actor)); offers(host, service); serviceOf(service, lodging); fee(service) > 0; not (genteel(actor))
 
 > Then: Assert onTheHouse(host, actor).
 
@@ -3268,7 +3268,7 @@ Work at an inn: an evening's fetching and carrying for whoever keeps it, for the
 - Takes: 60 minutes
 - Costs: 1
 
-> Needs: able(actor); able(host); distinct(actor, host); at(actor, site); at(host, site); not (refusesService(host, actor)); offers(host, service); serviceOf(service, lodging); fee(service) > 0; capable(actor, performance); watch(clock) >= singsAgain(actor)
+> Needs: able(actor); able(host); distinct(actor, host); at(actor, site); at(host, site); not (refusesService(host, actor)); offers(host, service); serviceOf(service, lodging); fee(service) > 0; capable(actor, performance); watch(clock) >= singsAgain(actor); not (genteel(actor))
 
 > Then: Set singsAgain(actor) to (watch(clock) + 72). Increase quantity(actor, gold) by 5.
 
@@ -3419,6 +3419,26 @@ Where a night in the open costs something (the cold on a pass, after dark), and 
 > Needs: able(actor); at(actor, site); not (indoors(site)); not (settled(site)); not (hungry(actor))
 
 > Then: Set lastSlept(actor) to watch(clock). Retract weary(actor).
+
+### Standing: the lot a life begins in
+
+Also kept, without comment: stationOf.
+
+| Kinds | Relations | Measures | Queries | Rules | Actions |
+|---|---|---|---|---|---|
+| 1 | 1 | 1 | 2 | 0 | 0 |
+
+#### station
+
+*Kyr · kind* · `rule:world_station.station`
+
+A company's standing (the owner, 29 November, evening: "commoner, hero, aristocrat, prince … increasing difficulty levels"; doc/design/direction-2026-11-29-standing.md): a fact of the world about it, gained or lost by what happens (19 November: "standing is gained or lost through actual world events"), never a mode of the engine. Its word here is station, since standing is a person's regard for the company (bonds.kyr's standingWith). What gates by it asks one condition: a heroic undertaking `not lowly(party)`, an act beneath a house `not genteel(party)`. A world that asserts no station (a hero's, today's start; an authored campaign, a spec's) is lowly and genteel nowhere, so every way stays open as it was.
+
+#### wages
+
+*Kyr · measure(group)* · `rule:world_station.wages`
+
+What the company has earned by its own work, in coin, all told (a commoner is vouched for on it).
 
 ### The Venturing Guild's surveys
 
