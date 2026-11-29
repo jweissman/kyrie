@@ -77,15 +77,11 @@ describe('Interface › The Spectrum\'s creature and juice', () => {
     (globalThis as { matchMedia?: unknown }).matchMedia = () => ({ matches: true });
     expect(ZxJuice.once('b')).toBe(false);
   });
-  it('moves no row and no words, flashes no hue, and stills every motion under reduced motion', () => {
-    const animated = [...Fight.css.matchAll(/([^{}]+)\{[^{}]*animation:\s*(?!none)[^;}]+/g)].map(m => m[1]!.trim());
-    expect(animated.length).toBeGreaterThan(0);
-    expect(animated.filter(s => /zx-row|zx-words|zx-line|zx-text|zx-box|zx-region/.test(s))).toEqual([]);
-    for (const s of animated) {
-      const still = new RegExp(`prefers-reduced-motion: reduce\\)\\s*\\{[^}]*${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{[^}]*animation: none`);
-      expect(Fight.css).toMatch(still);
-    }
-    // The number's inks are the neutral three, its rise in whole steps.
-    expect(Fight.css).toMatch(/@keyframes zx-hit \{[^@]*#FFFFFF[^@]*#D7D7D7[^@]*#9A9A9A/);
+  it('moves no row and no words: the sheet animates nothing, the painting shakes a quarter of a cell at most', () => {
+    expect(Fight.css).not.toMatch(/@keyframes|animation\s*:\s*(?!none)/);
+    expect(ZxJuice.shake.every(([x, y]) => Math.abs(x) <= 0.25 && Math.abs(y) <= 0.25)).toBe(true);
+    // The shake dies away: each step no larger than the one before.
+    const size = ZxJuice.shake.map(([x, y]) => Math.hypot(x, y));
+    expect(size.every((s, i) => !i || s <= size[i - 1]! + 1e-9)).toBe(true);
   });
 });

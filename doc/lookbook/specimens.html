@@ -167,7 +167,7 @@
 </section>
 <section data-specimen="scene/spec/-">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="green" data-weather="clear" data-light="day">
+<div class="zx-app" data-render="spectrum" data-border="green" data-weather="clear" data-light="day" data-colour="world">
 <div class="zx zx-scene pictured" id="page" data-page="scene" data-template="scene" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
 <canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/large/scene-town-green.webp" data-air="none" aria-hidden="true">
 </canvas>
@@ -400,7 +400,7 @@
 </section>
 <section data-specimen="followed/spec/-">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="green" data-weather="clear" data-light="day">
+<div class="zx-app" data-render="spectrum" data-border="green" data-weather="clear" data-light="day" data-colour="world">
 <div class="zx zx-scene pictured" id="page" data-page="scene" data-template="scene" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
 <canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/large/scene-town-green.webp" data-air="none" aria-hidden="true">
 </canvas>
@@ -647,9 +647,9 @@
 </section>
 <section data-specimen="talk/spec/met">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="cyan" data-weather="clear" data-light="day">
+<div class="zx-app" data-render="spectrum" data-border="cyan" data-weather="clear" data-light="day" data-colour="world">
 <div class="zx zx-talk pictured" id="page" data-page="talk" data-template="talk" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
-<canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/large/bystander.webp" data-air="none" aria-hidden="true">
+<canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/large/bystander.webp" data-air="none" data-sitter="0.5:0.25:0,0.042,0.462,0.917" aria-hidden="true">
 </canvas>
 <header class="zx-head" data-slot="header">
 <span class="zx-where">The green</span>
@@ -702,9 +702,9 @@
 </section>
 <section data-specimen="talk/spec/told">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="cyan" data-weather="clear" data-light="day">
+<div class="zx-app" data-render="spectrum" data-border="cyan" data-weather="clear" data-light="day" data-colour="world">
 <div class="zx zx-talk pictured" id="page" data-page="talk" data-template="talk" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
-<canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/large/bystander.webp" data-air="none" aria-hidden="true">
+<canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/large/bystander.webp" data-air="none" data-sitter="0.5:0.25:0,0.042,0.462,0.917" aria-hidden="true">
 </canvas>
 <header class="zx-head" data-slot="header">
 <span class="zx-where">The green</span>
@@ -1068,9 +1068,9 @@
 </section>
 <section data-specimen="book/spec/-">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="white" data-weather="clear" data-light="day">
+<div class="zx-app" data-render="spectrum" data-border="white" data-weather="clear" data-light="day" data-colour="world">
 <div class="zx zx-book pictured" id="page" data-page="book" data-template="book" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
-<canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/pcs/medium/warrior-human-man-humans-i.webp" aria-hidden="true">
+<canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/pcs/medium/warrior-human-man-humans-i.webp" data-sitter="0.5:0.36:0,0.042,0.462,0.917" aria-hidden="true">
 </canvas>
 <header class="zx-head" data-slot="header">
 <span class="zx-where">YOUR CHARACTER</span>
@@ -2478,12 +2478,12 @@
 </section>
 <section data-specimen="making/spec/people">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="magenta">
+<div class="zx-app" data-render="spectrum" data-border="magenta" data-colour="world">
 <div class="zx zx-page" id="page" data-page="page" data-template="page" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
 <header class="zx-head" data-slot="header">
 <span class="zx-where">Step 2 of 5</span>
 </header>
-<section class="zx-box" data-region="box" style="left:96px;top:320px;width:1024px;height:96px">
+<section class="zx-box" data-region="box" style="left:576px;top:640px;width:640px;height:96px">
 <div class="zx-inner" style="max-height:672px">
 <div class="zx-text" data-slot="narrative">
 <h1 class="zx-title">Under which stars were you born?</h1>
@@ -2495,6 +2495,7 @@
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
 <span class="zx-words">The Waking Bear</span>
+<span class="zx-hold">HOLD</span>
 </button>
 </li>
 <li>
@@ -2502,6 +2503,7 @@
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
 <span class="zx-words">The Sower</span>
+<span class="zx-hold">HOLD</span>
 </button>
 </li>
 <li>
@@ -2509,6 +2511,7 @@
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
 <span class="zx-words">The Hart</span>
+<span class="zx-hold">HOLD</span>
 </button>
 </li>
 <li>
@@ -2545,36 +2548,45 @@
 </section>
 <section data-specimen="making/spec/calling">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="magenta">
+<div class="zx-app" data-render="spectrum" data-border="magenta" data-colour="world">
 <div class="zx zx-page" id="page" data-page="page" data-template="page" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
 <header class="zx-head" data-slot="header">
 <span class="zx-where">Step 3 of 5</span>
 </header>
-<section class="zx-box" data-region="box" style="left:96px;top:320px;width:1024px;height:96px">
+<section class="zx-box" data-region="box" style="left:576px;top:640px;width:640px;height:96px">
 <div class="zx-inner" style="max-height:672px">
 <div class="zx-text" data-slot="narrative">
 <h1 class="zx-title">Choose your calling</h1>
 </div>
 <ol class="zx-rows" data-slot="menu" data-menu="true" aria-label="What you can do">
 <li>
-<button type="button" class="zx-row lit" data-control="zx-row" data-row="warrior" data-n="1" data-press="hold" style="--hold:650ms">
+<button type="button" class="zx-row lit figured" data-control="zx-row" data-row="warrior" data-n="1" data-press="hold" style="--hold:650ms">
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
+<canvas class="zx-figure" width="16" height="16" aria-hidden="true" data-sprite="paintings/figures/callings.png" data-inverse="true">
+</canvas>
 <span class="zx-words">Warrior</span>
+<span class="zx-hold">HOLD</span>
 </button>
 </li>
 <li>
-<button type="button" class="zx-row" data-control="zx-row" data-row="mage" data-n="2" data-press="hold" style="--hold:650ms">
+<button type="button" class="zx-row figured" data-control="zx-row" data-row="mage" data-n="2" data-press="hold" style="--hold:650ms">
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
+<canvas class="zx-figure" width="16" height="16" aria-hidden="true" data-sprite="paintings/figures/callings.png">
+</canvas>
 <span class="zx-words">Mage</span>
+<span class="zx-hold">HOLD</span>
 </button>
 </li>
 <li>
-<button type="button" class="zx-row" data-control="zx-row" data-row="thief" data-n="3" data-press="hold" style="--hold:650ms">
+<button type="button" class="zx-row figured" data-control="zx-row" data-row="thief" data-n="3" data-press="hold" style="--hold:650ms">
 <i class="row-mark zx-bar" aria-hidden="true">
 </i>
+<canvas class="zx-figure" width="16" height="16" aria-hidden="true" data-sprite="paintings/figures/callings.png">
+</canvas>
 <span class="zx-words">Thief</span>
+<span class="zx-hold">HOLD</span>
 </button>
 </li>
 <li>
@@ -2677,12 +2689,12 @@
 </section>
 <section data-specimen="title/spec/-">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="blue">
+<div class="zx-app" data-render="spectrum" data-border="blue" data-colour="world">
 <div class="zx zx-page" id="page" data-page="page" data-template="page" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
 <header class="zx-head" data-slot="header">
 <span class="zx-where">Kyr Studios</span>
 </header>
-<section class="zx-box" data-region="box" style="left:96px;top:320px;width:1024px;height:96px">
+<section class="zx-box" data-region="box" style="left:576px;top:640px;width:640px;height:96px">
 <div class="zx-inner" style="max-height:672px">
 <div class="zx-text" data-slot="narrative">
 <h1 class="zx-title">WESTERNESSE</h1>
@@ -2830,13 +2842,13 @@
 </section>
 <section data-specimen="options/spec/-">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="blue">
+<div class="zx-app" data-render="spectrum" data-border="blue" data-colour="world">
 <div class="zx zx-page" id="page" data-page="page" data-template="page" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
 <header class="zx-head" data-slot="header">
 <span class="zx-where">
 </span>
 </header>
-<section class="zx-box" data-region="box" style="left:96px;top:320px;width:1024px;height:96px">
+<section class="zx-box" data-region="box" style="left:576px;top:640px;width:640px;height:96px">
 <div class="zx-inner" style="max-height:672px">
 <div class="zx-text" data-slot="narrative">
 <h1 class="zx-title">Options</h1>
@@ -3067,7 +3079,7 @@
 </section>
 <section data-specimen="held/spec/-">
 <div>
-<div class="zx-app" data-render="spectrum" data-border="green" data-weather="clear" data-light="day">
+<div class="zx-app" data-render="spectrum" data-border="green" data-weather="clear" data-light="day" data-colour="world">
 <div class="zx zx-scene pictured" id="page" data-page="scene" data-template="scene" style="--zx-font:16px;--zx-cell:32px;width:1248px;height:768px">
 <canvas class="zx-canvas" width="312" height="192" data-region="painting" data-painting="paintings/large/scene-town-green.webp" data-air="none" aria-hidden="true">
 </canvas>
@@ -3901,7 +3913,7 @@
 <span class="zx-where">
 </span>
 </header>
-<section class="zx-box" data-region="box" style="left:96px;top:320px;width:1024px;height:96px">
+<section class="zx-box" data-region="box" style="left:576px;top:640px;width:640px;height:96px">
 <div class="zx-inner" style="max-height:672px">
 <div class="zx-text" data-slot="narrative">
 </div>
@@ -3929,7 +3941,7 @@
 <span class="zx-where">
 </span>
 </header>
-<section class="zx-box" data-region="box" style="left:96px;top:320px;width:1024px;height:96px">
+<section class="zx-box" data-region="box" style="left:576px;top:640px;width:640px;height:96px">
 <div class="zx-inner" style="max-height:672px">
 <div class="zx-text" data-slot="narrative">
 </div>
@@ -3956,7 +3968,7 @@
 <span class="zx-where">
 </span>
 </header>
-<section class="zx-box" data-region="box" style="left:96px;top:320px;width:1024px;height:96px">
+<section class="zx-box" data-region="box" style="left:576px;top:640px;width:640px;height:96px">
 <div class="zx-inner" style="max-height:672px">
 <div class="zx-text" data-slot="narrative">
 </div>
@@ -3983,7 +3995,7 @@
 <span class="zx-where">
 </span>
 </header>
-<section class="zx-box" data-region="box" style="left:96px;top:320px;width:1024px;height:96px">
+<section class="zx-box" data-region="box" style="left:576px;top:640px;width:640px;height:96px">
 <div class="zx-inner" style="max-height:672px">
 <div class="zx-text" data-slot="narrative">
 </div>

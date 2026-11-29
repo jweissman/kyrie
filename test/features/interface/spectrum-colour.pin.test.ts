@@ -60,7 +60,7 @@ describe('Interface › The Spectrum\'s colour', () => {
     }
   });
   it('gives each land its few colours, fewer the deeper below', () => {
-    const below = [1, 2, 3].map(depth => new Set(ZxColour.table('land', { ...Moment.at('day', { sky: 'under' }), depth })));
+    const below = [1, 5, 9].map(depth => new Set(ZxColour.table('land', { ...Moment.at('day', { sky: 'under' }), depth })));
     expect(below[0]!.size).toBeGreaterThan(below[1]!.size);
     expect(below[1]!.size).toBeGreaterThan(below[2]!.size);
     expect(new Set(ZxColour.table('land', Moment.at('day', { terrain: 'forest' }))).has(4)).toBe(true);

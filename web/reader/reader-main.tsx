@@ -57,7 +57,7 @@ class ReaderMain {
       spectrumSky: (held: Parameters<typeof Spectrum.hold>[0], lapse?: number) => { Spectrum.hold(held, lapse);
         app()?.forceUpdate(); },
       // A capture's colour for the Spectrum (ZxColour's modes, Options' Colour), for this visit alone.
-      spectrumColour: (colour: 'plain' | 'light' | 'land' | 'border') => {
+      spectrumColour: (colour: 'world' | 'plain' | 'light' | 'land' | 'border') => {
         const a = app(); if (a) { a.setState({ options: { ...a.state.options, colour } }); } },
       // A composition drawn over the same state, for captures (see Look).
       relook: (name: string) => { Look.set(name); app()?.forceUpdate(); } };

@@ -79,7 +79,8 @@ export class ZxScreen {
     const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, pressed, ...taken ? { taken } : {},
       said: late ? CommitHold.said : said ?? considered ?? '' }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
-    const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined, shaken = ZxJuice.use(parts.shake, ZxJuice.ms.shake);
+    const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
+    const shaking = ZxJuice.steps(parts.shake, ZxJuice.shake.length, ZxJuice.ms.shake), shaken = ZxJuice.shake[shaking];
     const vars = { '--zx-font': `${8 * grid.k}px`, '--zx-cell': `${grid.cell}px`,
       width: `${grid.cols * grid.cell}px`, height: `${grid.rows * grid.cell}px` } as CSSProperties;
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
@@ -88,7 +89,7 @@ export class ZxScreen {
         {...tint ? { tint } : {}}
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.clear(grid, !!parts.field), grid) } : {}}
-        shaken={shaken} />}
+        {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
       <header className="zx-head" {...PageFrame.slot('header')}>
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}

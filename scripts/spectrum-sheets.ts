@@ -7,7 +7,8 @@
 // size (SheetCompose); and two frame sequences at each size, two frames a second, of the trade (from Trade to Back)
 // and of the fight (from its first round to its end): frames/<size>/trade-NN.png and fight-NN.png.
 // --fight: the first fight alone, from the first scene straight to the barrow (no town), for the fight's frames.
-//   bun scripts/spectrum-sheets.ts [--out dir] [--fight]
+// --site: a site built already (another tree's, for the sheets before), else this tree's.
+//   bun scripts/spectrum-sheets.ts [--out dir] [--fight] [--site dir]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -25,8 +26,9 @@ class SpectrumSheets {
   static async main(args: string[]): Promise<void> {
     const at = args.indexOf('--out'), out = resolve(at >= 0 && args[at + 1] ? args[at + 1]! : 'spectrum-sheets');
     await rm(out, { recursive: true, force: true });
-    const site = await mkdtemp(join(tmpdir(), 'kyrie-spectrum-sheets-'));
-    await SiteBuild.site(site, {});
+    const given = args.indexOf('--site'), built = given >= 0 ? args[given + 1] : undefined;
+    const site = built ? resolve(built) : await mkdtemp(join(tmpdir(), 'kyrie-spectrum-sheets-'));
+    if (!built) { await SiteBuild.site(site, {}); }
     // The page is opened from files: Chromium is let read them as one origin, so the canvas may read the paintings.
     const browser = await MonoBrowser.launch(['--allow-file-access-from-files']), shots: SheetShot[] = [];
     try {
@@ -35,7 +37,7 @@ class SpectrumSheets {
       }
       await SheetCompose.write(browser, out, { sizes: SpectrumSheets.sizes, shots, misses: [],
         meta: `The Spectrum, ${new Date().toISOString().slice(0, 16)}: its first hour, the title to the barrow's first fight` });
-    } finally { await browser.close(); await rm(site, { recursive: true, force: true }); }
+    } finally { await browser.close(); if (!built) { await rm(site, { recursive: true, force: true }); } }
     console.log(`${shots.length} pictures in ${out}`);
   }
   static async walk(browser: Browser,

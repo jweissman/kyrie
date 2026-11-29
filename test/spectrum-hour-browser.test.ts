@@ -21,7 +21,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum\'s first hour', () => 
     browser = await MonoBrowser.launch(['--allow-file-access-from-files']);
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
-  for (const size of [{ width: 1280, height: 800, touch: false }, { width: 390, height: 844, touch: true }]) {
+  // The mid widths too, where the fight's foes region is narrowest (1024 by 768, and a tablet's 820 by 1180): a foe's
+  // name had been cut there every round.
+  for (const size of [{ width: 1280, height: 800, touch: false }, { width: 390, height: 844, touch: true },
+    { width: 1024, height: 768, touch: false }, { width: 820, height: 1180, touch: true }]) {
     it(`draws every page of it, none blank or left to the painted page, at ${size.width} by ${size.height}`, async () => {
       const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?render=spectrum&opening',
         pointer: size.touch });

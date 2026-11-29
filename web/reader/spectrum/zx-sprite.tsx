@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 // we can make that aesthetically pleasing at that scale"; OR-3052): the creature's own painting, the engine's
 // (CreaturePortraits: its kind's plate from the natural-history bestiary, a figure on its parchment, carried as the
 // foe's face), cut to a silhouette of four by three character cells, two colours and no more: the figure in the ink,
-// the parchment the paper, as a Spectrum game's sprite was. Chosen by looking at a sheet of the three ways (the
-// filtered painting small, a glyph of cell-art by kind, the silhouette): the silhouette alone read as the creature at
-// that size (doc/design/spectrum-colour-2026-11-29.md). The parchment is told from the figure by its colour: the
+// the parchment the paper, as a Spectrum game's sprite was. Chosen by looking at a sheet of silhouettes of six plates
+// at three sizes (doc/design/spectrum-colour-2026-11-29.md): at four cells by three each still reads as its creature
+// (rat, zombie, ghoul, bat, owlbear, wolf), where the filtered painting at that size is a smudge of clashing cells and
+// a glyph by kind would need a glyph authored for every kind. The parchment is told from the figure by its colour: the
 // middle of the plate's edge pixels, every pixel far enough from it the figure's. Lit (aimed at) it is drawn in
 // inverse, as its row; struck, inverse for a moment (the engine's struck, the client's drawing of it).
 // The same two colours draw a calling's figure on creation's rows (the owner, 29 November: "Our icons don't show on the

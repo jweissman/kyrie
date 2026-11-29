@@ -110,7 +110,8 @@
       "portrait": {
        "src": "paintings/bystander.webp",
        "large": "paintings/large/bystander.webp",
-       "focus": 25
+       "focus": 25,
+       "across": 50
       },
       "emblem": "human",
       "acts": [
@@ -458,7 +459,8 @@
       "plate": {
        "src": "paintings/arms/battleaxe.webp",
        "large": "paintings/large/arms/battleaxe.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -492,7 +494,8 @@
       "plate": {
        "src": "paintings/armour/ring.webp",
        "large": "paintings/large/armour/ring.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -526,7 +529,8 @@
       "plate": {
        "src": "paintings/gear/torch.webp",
        "large": "paintings/large/gear/torch.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -577,7 +581,8 @@
       "plate": {
        "src": "paintings/gear/pole.webp",
        "large": "paintings/large/gear/pole.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -610,7 +615,8 @@
       "plate": {
        "src": "paintings/gear/candle.webp",
        "large": "paintings/large/gear/candle.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -3048,7 +3054,8 @@
         "portrait": {
          "src": "paintings/bystander.webp",
          "large": "paintings/large/bystander.webp",
-         "focus": 25
+         "focus": 25,
+         "across": 50
         },
         "emblem": "human",
         "asked": true,
@@ -4263,7 +4270,8 @@
       "portrait": {
        "src": "paintings/bystander.webp",
        "large": "paintings/large/bystander.webp",
-       "focus": 25
+       "focus": 25,
+       "across": 50
       },
       "emblem": "human",
       "acts": [
@@ -4611,7 +4619,8 @@
       "plate": {
        "src": "paintings/arms/battleaxe.webp",
        "large": "paintings/large/arms/battleaxe.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -4645,7 +4654,8 @@
       "plate": {
        "src": "paintings/armour/ring.webp",
        "large": "paintings/large/armour/ring.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -4679,7 +4689,8 @@
       "plate": {
        "src": "paintings/gear/torch.webp",
        "large": "paintings/large/gear/torch.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -4730,7 +4741,8 @@
       "plate": {
        "src": "paintings/gear/pole.webp",
        "large": "paintings/large/gear/pole.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -4763,7 +4775,8 @@
       "plate": {
        "src": "paintings/gear/candle.webp",
        "large": "paintings/large/gear/candle.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -7288,7 +7301,8 @@
         "portrait": {
          "src": "paintings/bystander.webp",
          "large": "paintings/large/bystander.webp",
-         "focus": 25
+         "focus": 25,
+         "across": 50
         },
         "emblem": "human",
         "asked": true,
@@ -8486,7 +8500,8 @@
       "portrait": {
        "src": "paintings/bystander.webp",
        "large": "paintings/large/bystander.webp",
-       "focus": 25
+       "focus": 25,
+       "across": 50
       },
       "emblem": "human",
       "acts": [
@@ -8833,7 +8848,8 @@
       "plate": {
        "src": "paintings/arms/battleaxe.webp",
        "large": "paintings/large/arms/battleaxe.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -8867,7 +8883,8 @@
       "plate": {
        "src": "paintings/armour/ring.webp",
        "large": "paintings/large/armour/ring.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -8901,7 +8918,8 @@
       "plate": {
        "src": "paintings/gear/torch.webp",
        "large": "paintings/large/gear/torch.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -8952,7 +8970,8 @@
       "plate": {
        "src": "paintings/gear/pole.webp",
        "large": "paintings/large/gear/pole.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -8985,7 +9004,8 @@
       "plate": {
        "src": "paintings/gear/candle.webp",
        "large": "paintings/large/gear/candle.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -9950,7 +9970,8 @@
        "portrait": {
         "src": "paintings/bystander.webp",
         "large": "paintings/large/bystander.webp",
-        "focus": 25
+        "focus": 25,
+        "across": 50
        },
        "emblem": "human",
        "asked": true,
@@ -11583,7 +11604,8 @@
         "portrait": {
          "src": "paintings/bystander.webp",
          "large": "paintings/large/bystander.webp",
-         "focus": 25
+         "focus": 25,
+         "across": 50
         },
         "emblem": "human",
         "asked": true,
@@ -12815,7 +12837,8 @@
       "portrait": {
        "src": "paintings/bystander.webp",
        "large": "paintings/large/bystander.webp",
-       "focus": 25
+       "focus": 25,
+       "across": 50
       },
       "emblem": "human",
       "acts": [
@@ -13162,7 +13185,8 @@
       "plate": {
        "src": "paintings/arms/battleaxe.webp",
        "large": "paintings/large/arms/battleaxe.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -13196,7 +13220,8 @@
       "plate": {
        "src": "paintings/armour/ring.webp",
        "large": "paintings/large/armour/ring.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -13230,7 +13255,8 @@
       "plate": {
        "src": "paintings/gear/torch.webp",
        "large": "paintings/large/gear/torch.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -13281,7 +13307,8 @@
       "plate": {
        "src": "paintings/gear/pole.webp",
        "large": "paintings/large/gear/pole.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -13314,7 +13341,8 @@
       "plate": {
        "src": "paintings/gear/candle.webp",
        "large": "paintings/large/gear/candle.webp",
-       "focus": 30
+       "focus": 30,
+       "across": 50
       },
       "owner": "t__party_1",
       "ownerName": "Wenna",
@@ -14314,7 +14342,8 @@
        "portrait": {
         "src": "paintings/bystander.webp",
         "large": "paintings/large/bystander.webp",
-        "focus": 25
+        "focus": 25,
+        "across": 50
        },
        "emblem": "human",
        "asked": true,
@@ -15957,7 +15986,8 @@
         "portrait": {
          "src": "paintings/bystander.webp",
          "large": "paintings/large/bystander.webp",
-         "focus": 25
+         "focus": 25,
+         "across": 50
         },
         "emblem": "human",
         "asked": true,
