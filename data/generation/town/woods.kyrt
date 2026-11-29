@@ -216,3 +216,14 @@
   Item {t}_wood_windfall_ring "a ring of green bronze from the oak's roots" is grave_rings at elsewhere.
   Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
   Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "An oak has come down across the ride in the wind. Its roots stand up taller than you, and the torn earth under them is full of old stones.".
+// What the deep place under the woods has from being placed (see RegionSites): that it is named ({!named}), and
+// found ({!found}); a discovery, so that a life can begin knowing it (ReferenceOrigins: a dead man's map, a sister's
+// letter). And the one sight of awe ({!awe}), the first time the company comes out on the stair, with nothing to
+// fight there.
+--- stair
+  Discovery {w}_named {!named}.
+  Entity {w}_found: fact {!found}.
+  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 4 down.
+  Initially Assert unlit({w}).
+  Relation {w}_beheld(group).
+  Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) says {!awe} { Assert {w}_beheld(party). }
