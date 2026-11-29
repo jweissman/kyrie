@@ -80,6 +80,33 @@ The unit held back is a **hex's share of the region module**, as a placement's m
 5. **Eager-equal**: every part taken up at 0, 30, 100 and 200 hours equal to the world installed whole, as
    test/lazy-placements-s0 holds the placements; the golden walk byte-identical lazy and eager.
 
+## Step 3's instrument: the symbol table's declared reads (29 November, lang-47-1129)
+
+SymbolTable.reads says, for each element of a module (a declaration, or one of its initial facts), the declarations
+its references are bound to. scripts/performance/hex-reads.ts reads a started world's installed module into one table,
+places every element of the country (region__…) by the farthest hex it stands at or reads, and counts each element two
+hexes or more from the company's first by who reads it. On s0:
+
+| | elements |
+|---|---:|
+| of the country | 9 242 |
+| two hexes or more away | 3 797 (observations 1 533, entities 1 166, acts 748, rules 340, aims 10) |
+| read by nothing | 2 631 |
+| read only by what is as far | 1 132 |
+| read by something nearer | 34 |
+
+So 3 763 of the 3 797 far elements (99%) could be held back with their hex's part: nothing installed at the start
+reads them. The 34 that something nearer reads are what a part's installation must bring with the start, or forward
+declarations the far part fills (step 5's rule for what people say of far places). Their readers are acts (139),
+observations (88), rules (83), entities (36), pursuits (16) and aims (5), counted once for each reader.
+
+The reads are held to the compiler's. For every act, rule and observation the compiler checked, the kinds, functions
+and entities its check looked up (CheckedActions.noted) are the ones the table says it reads: 5 688 of 5 688 on s0
+(test/small/symbol-reads holds a fragment to it). Getting there, the reference walker learned to read an element's
+words' names in braces, whom a topic is with, the fact it teaches, and a capability it is noticed by (OR-1371).
+
+What it does not yet say is the benefit: the start2 builder measures what holding the far parts back saves.
+
 ## The order of work
 
 By what the census says each writer holds beyond reach, and how far its lines reach across hexes:

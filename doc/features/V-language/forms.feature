@@ -32,6 +32,16 @@ Feature: Authoring forms and their lint
       benighted(party)` today
     When: M22-beta, Instruments
 
+  Scenario: The symbol table says what each declaration reads
+    Spec: test/small/symbol-reads.test.ts
+    In: what each declaration reads
+    Test: is what its condition, its changes and its words name, bound to their declarations
+
+  Scenario: The symbol table's reads are what the compiler resolved
+    Spec: test/small/symbol-reads.test.ts
+    In: what each declaration reads
+    Test: is what the compiler resolved, element by element, for every element it checked
+
   @OR-1370 @P1 @requirement
   Scenario: A reference in the symbol table has only its containing declaration's position, not the…
     Wanted: A reference in the symbol table has only its containing declaration's position, not the identifier's own
@@ -50,7 +60,12 @@ Feature: Authoring forms and their lint
       signatures
     Status: open (27 Nov)
     How: real manifest relation/measure imports and re-exports now bind identity and the slice rejects mismatched
-      identities; remaining acceptance is complete grammar/lowering inventory, external provenance and corpus parity
+      identities; remaining acceptance is complete grammar/lowering inventory, external provenance and corpus parity.
+      29 Nov, lang-47-1129: the walker reads an element's words' names in braces ({s1_innkeeper}, {noise(vault)}),
+      whom a topic is with, the fact it teaches, and a capability it is noticed by as an entity (it had sought a
+      kind), each after every reference before so that their spans keep their places; SymbolTable.reads says what
+      each element reads; on s0 the table's reads are the compiler's lookups for 5,688 of 5,688 acts, rules and
+      observations (scripts/performance/hex-reads.ts, test/small/symbol-reads)
     When: M22, maturity
 
   @OR-700 @P1 @requirement

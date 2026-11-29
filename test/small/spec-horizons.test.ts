@@ -39,7 +39,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 245 → 246: one question on the frame (arch3-1129, OR-2803), on probing.
 // 246 → 247: a grave act made from the engine's rows (nightly-1129, OR-2821), on probing.
 // 247 → 248: the senses of what is told, a dark vault (lang-46-1129, OR-3130), on belongings.
-const kept = { horizon: 248, rules: 89 };
+// 248 → 249: what each declaration reads (lang-47-1129, OR-1371), on belongings.
+const kept = { horizon: 249, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

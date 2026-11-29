@@ -91,6 +91,28 @@ export class SymbolTable {
     if (!refs) { refs = Object.freeze(this.bind(unit)); this.read.set(unit, refs); }
     return refs;
   }
+  // What each element of a unit reads (OR-1370, OR-1371; doc/architecture/mission-22-beta/hexes-on-approach.md, the
+  // design's third step): the declarations its references are bound to, each once, in the order first named, by the
+  // element they are written in (its declaration's id, or `<unit>:fact <n>` for one of the module's initial facts).
+  // What a part of a module needs installed with it, and what nothing installed may read if it is to be held back.
+  reads(unit: string): ReadonlyMap<string, readonly SymbolDeclaration[]> {
+    const out = new Map<string, SymbolDeclaration[]>();
+    for (const r of this.references(unit)) {
+      if (r.binding.status !== 'bound') { continue; }
+      const key = this.element(unit, r.within), read = out.get(key) ?? [];
+      if (!read.includes(r.binding.to)) { read.push(r.binding.to); }
+      out.set(key, read);
+    }
+    return out;
+  }
+  // The id of the element a reference is written in: its declaration's, of the unit's own (or the shared rules').
+  private element(unit: string, within: string): string {
+    const at = within.indexOf(':');
+    if (within.startsWith('fact ') || at < 0) { return `${unit}:${within}`; }
+    const namespace = within.slice(0, at) as SymbolNamespace, name = within.slice(at + 1);
+    const own = this.lookup(name, 'own', [namespace], unit)[0] ?? this.lookup(name, 'shared', [namespace])[0];
+    return own?.id ?? `${unit}:${within}`;
+  }
   unresolved(unit: string): SymbolReference[] { return this.references(unit).filter(r => r.binding.status === 'unresolved'); }
   // What a unit declares as its own that the shared rules declare too, of the namespaces given: what it shadows.
   shadowing(unit: string, own: readonly SymbolNamespace[],

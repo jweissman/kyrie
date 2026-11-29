@@ -1,5 +1,6 @@
 import type { Call, Change, Module, Predicate, Value } from './module';
 import type { SymbolNamespace } from './declaration-sites';
+import { ObservationText } from './observation-text';
 
 // What a reference names: a relation, measure or query (a call), an entity (an argument), an act, or a kind (a type).
 export type SymbolSought = 'function' | 'entity' | 'act' | 'kind' | 'rule' | 'observation' | 'objective' | 'pursuit';
@@ -28,6 +29,8 @@ export class SymbolReferences {
       within: { namespace: 'entity', name: module.company.id }, lexical: false }); }
     module.initial.forEach((c, i) => r.change(c, { fact: i }, new Set()));
     r.stagings(module);
+    // Read last, so that each reference before keeps its place among them (a reference's span is kept by its index).
+    r.texts(module);
     return r.out;
   }
   // A staging's place and each name it binds to a role (keeper bound to sount): an entity it mentions, at the column
@@ -130,7 +133,8 @@ export class SymbolReferences {
         if (name) { this.add({ name, sought: 'entity', role: 'mention', within, lexical: false }); }
       }
       if (o.instead) { this.add({ name: o.instead, sought: 'observation', role: 'mention', within, lexical: false }); }
-      if (o.by) { this.add({ name: o.by, sought: 'kind', role: 'mention', within, lexical: false }); }
+      // Noticed by a capability, an entity of the world (`capable(party, woodcraft)`), not a kind.
+      if (o.by) { this.add({ name: o.by, sought: 'entity', role: 'mention', within, lexical: false }); }
     }
     for (const o of m.objectives ?? []) {
       const within = { namespace: 'objective' as const, name: o.id };
@@ -146,6 +150,38 @@ export class SymbolReferences {
       for (const act of p.using ?? []) {
         this.add({ name: act, sought: 'act', role: 'mention', within, lexical: false });
       }
+    }
+  }
+  // What an element's words name in braces ({s1_innkeeper}, a measure's {noise(vault)}), and whom a topic is with: an
+  // element reads them as its condition does, and the compiler resolves them so (OR-1371: the table's reads held to
+  // the compiler's, scripts/performance/hex-reads.ts).
+  private texts(m: Module) {
+    for (const a of m.actions) {
+      const within = { namespace: 'act' as const, name: a.id }, own = new Set((a.parameters ?? []).map(p => p.name));
+      if (a.speaker) { this.add({ name: a.speaker, sought: 'entity', role: 'mention', within, lexical: own.has(a.speaker) }); }
+      for (const text of [a.report, a.otherwise, a.seen, ...(a.told ?? []).map(t => t.text)]) {
+        this.text(text, within, own);
+      }
+    }
+    for (const r of m.rules ?? []) {
+      const within = { namespace: 'rule' as const, name: r.id };
+      for (const text of [r.say, r.again, ...r.then ?? []]) { this.text(text, within, new Set()); }
+      if (r.teaches) { this.add({ name: r.teaches, sought: 'entity', role: 'mention', within, lexical: false }); }
+    }
+    for (const o of m.observations ?? []) {
+      const own = new Set(o.place.startsWith('?') ? [o.place] : []);
+      if (o.teaches) { this.add({ name: o.teaches, sought: 'entity', role: 'mention',
+        within: { namespace: 'observation', name: o.id }, lexical: false }); }
+      for (const text of [o.text, ...(o.variants ?? []).map(v => v.text)]) {
+        this.text(text, { namespace: 'observation', name: o.id }, own);
+      }
+    }
+  }
+  private text(text: string | undefined, within: SymbolWithin, own: ReadonlySet<string>) {
+    if (!text) { return; }
+    for (const call of ObservationText.references(text)) { this.call(call, 'read', within, own); }
+    for (const name of ObservationText.names(text)) {
+      this.add({ name, sought: 'entity', role: 'mention', within, lexical: name.startsWith('?') || own.has(name) });
     }
   }
   private change(c: Change, within: SymbolWithin, own: ReadonlySet<string>) {

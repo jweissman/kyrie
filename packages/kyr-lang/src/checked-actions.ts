@@ -24,6 +24,9 @@ export class CheckedActions {
     if (noted.includes(CheckedActions.unknown)) { return; }
     this.kept.set(action, { ...at, noted: noted.map(n => this.note(n)) });
   }
+  // What an element's check looked up, as it was kept (none where it was not checked, or not kept): the compiler's own
+  // reading of what the element names, for what holds the symbol table's reads to it (test/small/symbol-reads).
+  static noted(action: object): readonly string[] | undefined { return this.kept.get(action)?.noted; }
   // Each note kept once among every check's: a world's thousands of acts look up the same few things (an s0 start's
   // 100,699 notes are 7,751), and each had been kept as it was made, a string of its parts joined (a rope, its parts
   // kept until it is read), 8 MB of the start's heap (OR-2282). Let go when they are many, as many worlds' are.
