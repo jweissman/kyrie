@@ -2,24 +2,26 @@ import { PresentationResources } from '../ports/presentation-resources';
 import { Band } from './band'; import { Costs } from '../costs';
 import { Emblems } from '../presentation/emblems'; import { EncyclopediaEntry } from './encyclopedia-entry';
 import { CharacterSheets } from '../presentation/character-sheet'; import { Itineraries } from './itinerary';
-import { EntityIndex, ItemNames, ModuleWriter, type Entity, Earned, type World, ObservationText } from 'kyr-lang';
-import { Passages } from './passages';
+import { EntityIndex } from '../lang/entity-index';
+import { ItemNames } from '../lang/item-names'; import { Passages } from './passages';
 import { KnownNames } from './known-names'; import { Engaged } from '../presentation/engaged';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { AbilityRows } from './ability-rows'; import { SpellSchools } from '../presentation/spell-schools';
 import { Portraits } from './portraits'; import { Treasure } from './treasure'; import { Owed } from './owed'; import { BackgroundCatalog } from '../rules/background-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions'; import { Advancement } from '../rules/advancement';
 import { Canon } from '../canon/canon'; import { Content } from '../content';
-import { Illumination } from './illumination'; import { Standing } from './standing'; import { Patience } from './patience';
-import type { ItemCatalog } from '../item-catalog';
+import { Illumination } from './illumination'; import { Wards } from './wards'; import { Standing } from './standing'; import { Patience } from './patience';
+import type { ItemCatalog } from '../item-catalog'; import { ModuleWriter } from '../lang/module-writer';
 import { FictionalTime } from '../campaign/fictional-time'; import { CanonInstall } from '../campaign/canon-install';
-import { Calendar } from '../campaign/calendar';
+import { Calendar } from '../campaign/calendar'; import type { Entity } from '../lang/module';
+import { Earned, type World } from '../lang/index';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; import { PlayerFrame } from '../presentation/player-frame';
 import type { Campaign } from '../campaign/campaign';
 import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';
 import { CompanyRecall } from '../presentation/company-recall'; import { DangerSense } from '../presentation/danger-sense';
 import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping, type Grouped } from './choice-grouping';
+import { ObservationText } from '../lang/observation-text';
 import { ChartModel } from './chart-model'; import { Carriers } from './carriers';
 import { CarriedFlame } from './carried-flame';
 import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
@@ -310,12 +312,12 @@ export class ScreenModel {
       const look = dark || p.state || (playable && !p.members?.some(m => m.classId && m.classId !== 'commoner'))
         ? undefined : this.look(catalog, p.members ?? []);
       const name = Band.last(p, dark ? p.name.split(', ')[0]! : this.called(w, p.id, p.name));
-      // A painting is of one person, of a people painted (see Sittings): not a band of goblins.
-      const likened = playable && (p.members?.length ?? 1) === 1;
-      // A creature is shown by its kind's painting, where its kind has one, and so is a band of a people met as
-      // monsters, by the portrait its people's record names (see CreaturePortraits).
+      // A painting is of one person, of a people who look like the folk in the paintings: not a band of goblins.
+      const likened = playable && (p.members?.length ?? 1) === 1 && Canon.ancestries[member!.raceId]?.playable === true;
+      // A creature is shown by its kind's painting, where its kind has one (see CreaturePortraits).
       const portrait = likened && at.campaign ? Portraits.of(at.campaign, p.id)
-        : member && !dark ? PresentationResources.creaturePortraits().of(catalog, member.raceId) : undefined;
+        : !playable && member && !dark
+          ? PresentationResources.creaturePortraits().of(catalog, member.raceId) : undefined;
       // A beast by the beast's emblem, keeping the peace or not (hounds denned in a room are beasts too).
       const beast = !playable && !!member && catalog.isSpecies(member.raceId)
         && catalog.creature(member.raceId).kind === 'animal';
@@ -361,17 +363,14 @@ export class ScreenModel {
       const ref = entities.find(e => e.creatureId === m.id)?.id,
         race = Content.race(campaign.catalog, m.raceId)?.name ?? m.raceId;
       const klass = Content.classes[m.classId as keyof typeof Content.classes]?.name ?? m.classId;
-      // Their likeness chosen at creation, else the painting they were met in (one of their own people's, for one not
-      // of the folk the old masters painted: see Sittings), the same on their page as where they were met.
-      const own = campaign.readout.creatures.find(c => c.id === m.id)?.likeness, met = own ? undefined
-        : Portraits.met(campaign, ref), likeness = own ?? met;
+      const likeness = campaign.readout.creatures.find(c => c.id === m.id)?.likeness ?? Portraits.met(campaign, ref);
       const portraits = PresentationResources.companyPortraits(), likenesses = PresentationResources.likeness();
       const pronoun = ref ? portraits.said(campaign.world, ref) : undefined, trade = Canon.backgrounds[m.backgroundId ?? ''];
       const background = trade && BackgroundCatalog.called(trade, pronoun);
       const face = portraits.member(m, { ...pronoun ? { pronoun } : {}, ...likeness ? { likeness } : {} }, taken);
       const emblems = [m.raceId, m.classId].filter((x): x is string => !!x && Emblems.has(x));
       return { id: m.id, ...(ref ? { ref } : {}), name: m.name, line: `${race} ${klass}`.toLowerCase(), emblems,
-        ...met || (own && likenesses.ids.has(own)) ? { portrait: likenesses.portrait(likeness!) } : {},
+        ...likeness && likenesses.ids.has(likeness) ? { portrait: likenesses.portrait(likeness) } : {},
         ...face ? { face } : {}, ...m.classId ? { calling: m.classId } : {},
         ...(background ? { background } : {}), level: m.level, hp: m.hp, maxHp: m.maxHp, mana: m.mana,
         maxMana: m.maxMana, ...(m.maxSlots ? { slots: m.slots, maxSlots: m.maxSlots } : {}),
@@ -382,10 +381,15 @@ export class ScreenModel {
         boons: m.conditions.filter(c => this.boon(c))
           .map(c => `${this.condition(c)}${m.lasting?.[c] ? ` · ${FictionalTime.duration(m.lasting[c])} left` : ''}`),
         abilities: AbilityRows.of(m),
-        attributes: m.attributes ?? {}, acts: ref ? Illumination.mark([...grouped.members.get(ref) ?? [],
-          ...this.orders(campaign, ref, grouped)]) : [],
+        attributes: m.attributes ?? {}, acts: ref ? Wards.mark(Illumination.mark([...grouped.members.get(ref) ?? [],
+          ...this.orders(campaign, ref, grouped)]), member => this.warded(view, campaign, member)) : [],
         overlays: this.overlays(campaign, m.id), ...this.sheet(campaign, m.id, ref, grouped.members.get(ref ?? '') ?? []) };
     });
+  }
+  // Whether a member of the company (by their member id) bears a lasting ward already (see Wards).
+  private static warded(view: PlayerSnapshot, campaign: Campaign, member: string): boolean {
+    const id = campaign.module.entities.find(e => e.id === member)?.creatureId, laid = Wards.laid();
+    return !!view.party.find(p => p.id === id)?.conditions.some(c => laid.has(c));
   }
   // The member as the rules have them, and what a development would change, each with its command if offered.
   // What can be told to someone who has joined, from their own sheet (stay here): the act is the engine's, offered for

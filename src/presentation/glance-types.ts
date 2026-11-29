@@ -35,8 +35,9 @@ export type Why =
   // Where every way about the place goes somewhere been, the one that leads on to the nearest place of the hex not yet
   // been to (the shrine with the woods' edge walked, a dead-end recess): somewhere true to go, marked (OR-1502).
   | 'leads'
-  // What the company needs: food, mending, a bed for the night, a camp.
-  | 'hungry' | 'hurt' | 'night' | 'exposed'
+  // What the company needs: food, mending, a bed for the night, a camp; a lasting ward raised before a way on into a
+  // danger it reckons or a level it has not seen (see Wards).
+  | 'hungry' | 'hurt' | 'night' | 'exposed' | 'ward'
   // The place: whoever is the life of it, one of its own acts, a sign not seen before, someone with something to ask,
   // something not looked at closely.
   | 'life' | 'own' | 'sign' | 'asked' | 'unlooked' | 'wonder'

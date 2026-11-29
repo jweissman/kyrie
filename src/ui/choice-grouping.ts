@@ -249,7 +249,7 @@ export class ChoiceGrouping {
     if (/^sell/.test(action.schema ?? action.id) && b.ware && context.worn?.has(b.ware)) {
       Object.assign(leaf, { grave: `${context.names.get(b.carrier ?? '') ?? 'they'} would go without it` });
     }
-    const reckoned = context.reckon && ChoiceFight.of(action, Provocation.read(action), context.reckon);
+    const reckoned = context.reckon && ChoiceFight.of(action, Provocation.read(action, context), context.reckon);
     if (reckoned) { Object.assign(leaf, { reckoned, ...ChoiceFight.risky(reckoned, name) ? { risk: true } : {} }); }
     const on = Object.entries(b).filter(([k]) => k !== 'actor' && k !== 'site').map(([, v]) => v);
     if (!this.rules[action.schema ?? action.id] && !action.grave && !('risk' in leaf)

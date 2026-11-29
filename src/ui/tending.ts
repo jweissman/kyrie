@@ -56,6 +56,23 @@ export class Tending {
       command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
   }
+  // A lasting ward (see Wards), by its name: a technique whose every effect lays on an ally, unsaved, a condition that
+  // lasts beyond a fight (as FieldUse.safe has it) and makes its bearer harder to hit.
+  static ward(id: string): string | undefined {
+    const ability = Content.abilities.find(a => a.id === id);
+    return ability?.effects.length && ability.effects.every(e => e.kind === 'apply' && e.target === 'ally' && !e.save
+      && this.turns(e.status)) ? ability.name : undefined;
+  }
+  // The conditions a lasting ward lays.
+  private static laid?: ReadonlySet<string>;
+  static wards(): ReadonlySet<string> {
+    return this.laid ??= new Set(Content.abilities.filter(a => this.ward(a.id))
+      .flatMap(a => a.effects.flatMap(e => e.kind === 'apply' ? [e.status] : [])));
+  }
+  private static turns(status: string): boolean {
+    const c = Content.statuses[status];
+    return c?.lifetime === 'persistent' && (!!c.modifiers?.ac || !!c.modifiers?.force);
+  }
   // "the healing herbs", "a draught of healing", as the pack names it.
   private static thing(name: string): string {
     return /^[A-Z]\w*'s /.test(name) ? name : name.replace(/^(The|A|An|Some) /, m => m.toLowerCase());

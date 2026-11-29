@@ -51,6 +51,8 @@ export interface Act {
   until?: string;
   // Whether it gives the company light (a spell of light: see Illumination).
   light?: boolean;
+  // Whether it raises a lasting ward on one of the company who bears none (see Wards).
+  ward?: boolean;
   // One of the place's own, an adventure's or a country's (the swing-boat, a penny a stair), not one done anywhere.
   own?: boolean;
   // One of those own that is done, not said to anyone (no speaker): kept beside a person, not folded into talking to

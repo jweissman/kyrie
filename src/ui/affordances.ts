@@ -99,9 +99,11 @@ export class Affordances {
       .map((c, order, all) => ({ ...this.unled(c, all), order }));
   }
   // Where the aim's fight would end the one who goes alone and someone to take along is led from here (Outmatched's
-  // help), the ways toward the fight lead no more, and stay plain rows (OR-412).
+  // help), the ways toward the fight lead no more, and stay plain rows (OR-412). So too where a ward is to be raised
+  // before the way on (Wards): it is raised first, and the way led after (OR-2662).
   private static unled(c: Candidate, all: Candidate[]): Candidate {
-    return !['way', 'travel', 'step'].includes(c.kind) || c.whys.includes('help') || !all.some(x => x.whys.includes('help'))
+    const first = (['help', 'ward'] as const).find(w => all.some(x => x.whys.includes(w)));
+    return !['way', 'travel', 'step'].includes(c.kind) || !first || c.whys.includes(first)
       ? c : { ...c, whys: c.whys.filter(w => !['named', 'toward', 'held', 'advance'].includes(w)) };
   }
   // Whoever warns the company off: what is done toward them comes first, before the way back. And what the company
@@ -519,7 +521,7 @@ export class Affordances {
       ? (c.children ?? []).find(k => r.schema.get(k.command ?? '') === 'wait_for_light') : undefined;
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
     const whys: Why[] = [...kind === 'light' ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
-      ...mended ? ['hurt' as const] : [], ...kind === 'eat' && n.hungry && n.rations > 0 ? ['hungry' as const] : [],
+      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...kind === 'eat' && n.hungry && n.rations > 0 ? ['hungry' as const] : [],
       ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been
       // led to lie down and get up again, over and over (the laboratory's lost turns).
@@ -533,7 +535,7 @@ export class Affordances {
       ...r.schema.get(c.command ?? '') === 'lie_still' ? ['helpless' as const] : []];
     // A light lit in the dark says nothing more: the page says there is no light above it (M19-57).
     return [this.candidate(c, { kind, whys, r, notes: { ...lit ? { dark: 'until first light' } : {},
-      helpless: 'you cannot move', hungry: 'you are hungry', exposed: n.weary ? 'you are weary' : 'night in the open', named: 'where your aim is',
+      helpless: 'you cannot move', ward: 'before going on', hungry: 'you are hungry', exposed: n.weary ? 'you are weary' : 'night in the open', named: 'where your aim is',
       hurt: kind === 'tend' ? c.note ?? '' : 'you are hurt' }, ...lit?.command ? { command: lit.command } : {} })];
   }
   // Whether something the company can do of itself answers a danger here: its success changes a threat's standing
@@ -556,7 +558,7 @@ export class Affordances {
   // What a choice is, by the kind of action its command is, or by the company's own choices' kinds.
   static kind(c: Choice, r: Reading): Kind {
     if (c.id.startsWith('light:')) { return 'light'; }
-    if (c.id.startsWith('mend:')) { return 'tend'; }
+    if (c.id.startsWith('mend:') || c.id.startsWith('ward:')) { return 'tend'; }
     if (/^(prepare|advance):/.test(c.id)) { return 'study'; }
     const kinds = (c.command ? [c] : Attending.all(c.children ?? []).filter(k => k.command))
       .map(k => r.schema.get(k.command!) ?? '');

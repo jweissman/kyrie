@@ -87,9 +87,14 @@ export class Marks {
   // asks) is never led, as a fight the page asks of is not (OR-412): gone round, or in by the company's own choice. A
   // lone mage of four hit points come over the hills had been led into the robbers' camp, "unvisited", and the
   // forecourt's dead killed her there (OR-2092).
+  // And so is a way into a band that falls on whoever comes in, heard from here, reckoned so on its going (OR-2662).
   static dreaded(acts: readonly Act[]): boolean {
     return acts.some(a => a.children?.length ? this.dreaded(a.children)
-      : !!a.command?.startsWith('draw_out(') && !!a.reckoned && this.asks(a.reckoned));
+      : this.meets(a) && !!a.reckoned && this.asks(a.reckoned));
+  }
+  // An act that meets what is heard in there: drawing it out, or going in to it (a going reckoned: ChoiceFight).
+  private static meets(a: Act): boolean {
+    return !!a.command?.startsWith('draw_out(') || (!!a.command?.startsWith('go(') && !!a.reckoned);
   }
   // A danger here: someone the company could fight who is not with it, nor down (as SceneModel.threat has it).
   static threat(this: void, row: TargetRow): boolean { return !!row.reckoning && !row.companion && !row.state; }
@@ -99,7 +104,7 @@ export class Marks {
   static readonly sound = 'What is in there may come at you as you go in.';
   // Something to be drawn out of the way in is something heard there (see ChoiceGrouping's draw_out).
   private static heard(exit: ExitRow): boolean {
-    return this.leaves(exit.acts).some(a => a.command?.startsWith('draw_out('));
+    return this.leaves(exit.acts).some(a => this.meets(a));
   }
   // Warned off, whatever would take the company past the minutes they will wait; and beside a danger, whatever the
   // company would do by itself and take its time over (waiting, camping, searching), which it will not be let do.

@@ -26,6 +26,8 @@ const begun = (h: Awaited<ReturnType<typeof made>>) => {
   expect(h.stair).not.toBeNull();
   expect(h.stair!).toBeLessThanOrEqual(12);
   expect(h.standing).toBe(true);
+  // The barrow is named as it is seen, never "the old dead" as a place one goes into (OR-2760).
+  expect([...h.offered].filter(l => /\bthe old dead\b/.test(l))).toEqual([]);
 };
 describe('Character › Each calling\'s first hour', () => {
   it('as a warrior: down under the stones, sweeping and cleaving', async () => {

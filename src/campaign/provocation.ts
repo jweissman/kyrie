@@ -1,4 +1,5 @@
-import type { Operator } from 'kyr-lang';
+import type { Operator } from '../lang/module';
+import type { World } from '../lang';
 
 // The one an action's success sets on whoever does it (a challenge to single combat sets the knight on the one who
 // calls it out; what is drawn out of the next room comes to be met where the company waits for it): the fight the
@@ -20,10 +21,35 @@ export class Provocation {
     const now = this.set(action, 'assails', actor), later = now ? undefined : this.set(action, 'warned', actor);
     return now ? { band: now, now: true } : later ? { band: later, now: false } : undefined;
   }
-  // Both, for one who reads what an act would bring on (ChoiceFight).
-  static read(action: Operator): { foe?: string; failing?: { band: string; now: boolean } } {
+  // The band a way's going leads into that falls on whoever comes in (a savage one), heard from where the company
+  // stands now (its sound told here: DeepSounds' heard, which holds while the band is able and in the room it is heard
+  // in), not routed, and tolerating nobody of the company: what the company walks into by its own choice, as surely as
+  // a challenge taken up. OR-2662: the halls' restless dead, heard at the back-stone ("a breath let out, and out, and
+  // never drawn in"), could not be drawn up the climb over the portal stone, so the way down to them was reckoned by
+  // nothing, and a lone seer was led down into them and died.
+  static arrival(action: Operator, world: World | undefined): string | undefined {
+    const b = action.bindings ?? {}, to = action.movement?.destination ?? b.destination, here = b.origin;
+    if (!world?.relates('drawable') || !to || !here || !['go', 'walk'].includes(action.schema ?? action.id)) {
+      return undefined;
+    }
+    return world.related('drawable').map(f => f.args[0]!).find(g => world.one('at', g) === to
+      && this.heard(world, g, here) && !this.holds(world, 'routed', g)
+      && this.holds(world, 'temperament', g, 'temper_savage') && !(b.actor && this.holds(world, 'tolerates', g, b.actor)));
+  }
+  // Whether the band's sound is told where the company stands (its heard observation there holds).
+  private static heard(world: World, band: string, here: string): boolean {
+    return (world.module.observations ?? []).some(o => o.place === here && o.id.startsWith(`${band}_heard_`)
+      && world.test(o.when));
+  }
+  private static holds(world: World, name: string, ...args: string[]): boolean {
+    return world.test({ kind: 'call', name, args });
+  }
+  // All three, for one who reads what an act would bring on (ChoiceFight): the arrival read in the world it is given.
+  static read(action: Operator, at: { world?: World } = {}): { foe?: string; failing?: { band: string; now: boolean };
+    arrival?: string } {
     const foe = this.of(action), failing = foe ? undefined : this.failing(action);
-    return { ...foe ? { foe } : {}, ...failing ? { failing } : {} };
+    const arrival = foe || failing ? undefined : this.arrival(action, at.world);
+    return { ...foe ? { foe } : {}, ...failing ? { failing } : {}, ...arrival ? { arrival } : {} };
   }
   // Who a failure asserts holds so toward the actor (assails, warned).
   private static set(action: Operator, name: string, actor?: string): string | undefined {

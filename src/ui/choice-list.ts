@@ -6,7 +6,7 @@ import type { Mark } from '../presentation/glance-types';
 import { ChoiceWords } from './choice-words';
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
-import { WayNames } from './way-names'; import { ChoiceIds } from './choice-ids';
+import { WayNames } from './way-names'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
 
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
@@ -67,8 +67,8 @@ export class ChoiceList {
   // the rest, and prepare spells.
   private static company(screen: Screen): Section[] {
     const lighting = this.lighting(screen), lit = new Set(lighting.map(c => c.command));
-    const choices = [...lighting, ...Tending.choices(screen), ...this.flatten([...screen.camp, ...screen.unplaced],
-      'company', 'company').filter(c => !lit.has(c.command)), ...this.preparing(screen)];
+    const choices = [...lighting, ...Wards.choices(screen), ...Tending.choices(screen), ...this.flatten([...screen.camp,
+      ...screen.unplaced], 'company', 'company').filter(c => !lit.has(c.command)), ...this.preparing(screen)];
     return choices.length ? [{ id: 'company', title: 'The company', tone: 'company', glyph: '○', choices }] : [];
   }
   // Warned off, whatever would take the company past the minutes they will wait says so (see Patience).
