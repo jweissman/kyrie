@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 307 pins (276 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 863 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 309 pins (278 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 863 live rows, 293 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -206,8 +206,10 @@ page's colours and opportunities.)
   - direction OB-19 P3: The middle scale inside a hex (the owner, 15 November): a gallery of existing hexes at local scale…
   - direction OB-20 P2: Wander (the owner, 15 November): a deterministic, authoritative exploration policy over known…
   - direction TR-03 P2: Travel cost (F): a six-to-eight-hex journey differs from one hex only in time
-- **Wayfinding and bearings** · 5 pins · 10 defects · 7 asks
+- **Wayfinding and bearings** · 7 pins · 10 defects · 7 asks
   - ○ a strategic map of countries above the hex map, and a hex view of the places within a hex
+  - ✓ as a mage: led on from the first level, never twice between two rooms with nothing changed
+  - ✓ as a monk: led on from the first level, never twice between two rooms with nothing changed
   - ✓ goes down from the stones, up from its head, and out only from the adit mouth
   - ✓ marks the way from the shrine that leads on to the woods not yet seen, the woods' edge walked
   - ✓ marks the way back out of a dead-end recess, toward the gallery not yet entered

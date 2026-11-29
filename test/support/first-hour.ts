@@ -4,6 +4,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Canon } from '../../src/canon/canon';
 import { HonestPlayer } from './honest-player';
+import { LedAgain } from '../../src/presentation/led-again';
 
 // A calling's first hour in the reference game (the owner, 28 November, "really dialing things back": a human of four
 // callings, no perk; the core of a playable experience). The life is made as the page makes it, by the engine's own
@@ -18,6 +19,11 @@ export interface Hour {
   offered: Set<string>; used: Map<string, number>; log: string[];
   // The one who plays as the walk ends: their hit points of their most, and whether the game still runs.
   hp: [number, number]; running: boolean;
+  // Where the company stood before each move; and each way the page led with again from where it had led with it
+  // before, for the same reason, nothing having happened since (LedAgain's mark: OR-2096), as the place and the way's
+  // words. A reason new since is something happened (the dead of the mound come up the passage: the way back from
+  // them).
+  places: string[]; round: string[];
 }
 export class FirstHour {
   static readonly seed = 's0';
@@ -40,9 +46,16 @@ export class FirstHour {
     const stones = c.module.entities.find(e => /_wood_stones$/.test(e.id))?.id ?? '';
     const stair = stones.replace(/_wood_stones$/, '_ud');
     let at: number | null = null;
+    const places: string[] = [], round: string[] = [], ways = new Set<string>();
     for (let i = 0; i < moves && c.running; i++) {
       for (const r of PlayerView.choices(c)) { offered.add(r.choice.name); }
-      const here = c.world.one('at', 'party') ?? '';
+      const here = c.world.one('at', 'party') ?? '', lead = h.glanced.glance.acts[0];
+      places.push(here);
+      if (lead?.command && LedAgain.way(lead.command)) {
+        const way = `${here}|${lead.command}|${lead.why}|${LedAgain.of(c).mark}`;
+        if (ways.has(way)) { round.push(`${here}: ${lead.label}`); }
+        ways.add(way);
+      }
       if (at === null && stair && (here === stair || here.startsWith(`${stair}_`))) { at = i; }
       const forced = failing && this.words.test(h.glanced.glance.acts[0]?.label ?? '');
       if (forced) { c.forced = 'fail'; }
@@ -59,7 +72,7 @@ export class FirstHour {
     const callings = state.steps.find(x => x.id === 'calling')?.cards.map(x => x.id) ?? [];
     return { asked: state.steps.map(x => x.id), callings, life: state.life, stair: at,
       standing: c.running && (you?.hp ?? 0) > 0, offered, used, log: h.log, hp: [you?.hp ?? 0, you?.maxHp ?? 0],
-      running: c.running };
+      running: c.running, places, round };
   }
   // The spells among what was used.
   static spells(used: Map<string, number>): string[] {
