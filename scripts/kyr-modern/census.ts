@@ -111,13 +111,23 @@ export class KyrCensus {
           const id = `${a.d.id} / ${b.d.id}`;
           if (seen.has(id)) { continue; }
           seen.add(id);
-          out.push({ kind: 'pair', file: c.file, line: this.line(c.text, a.d.at.from), id,
-            left: 'not one rule with If: written apart (a rule between may read what they change), or the condition '
-              + 'they share still holds after either fires, so one rule would not answer its split turning (OR-1842)' });
+          out.push({ kind: 'pair', file: c.file, line: this.line(c.text, a.d.at.from), id, left: this.split(c, a.d, b.d) });
         }
       }
     }
     return out;
+  }
+  // Why a pair is left as two (OR-1842): as one rule its branches would be read under so many conditions, the depth
+  // of the If it writes already and one more. Three deep is a ladder flattened, not plainer; at two or one it is merged
+  // by hand where the one rule fires wherever one of the two did and never again as its split turns, no rule between
+  // them reads what the merge moves past it, and no guard reads what a branch above it writes.
+  private static split(c: Corpus, a: Declared, b: Declared): string {
+    const guards = [a, b].flatMap(d => [...c.masked.slice(d.when.to, d.at.to).matchAll(/\bIf\b(.*?)(?:,|\{)/g)]);
+    const deep = 1 + Math.max(0, ...guards.map(g => g[1]!.split(/\band\b/).length));
+    return deep >= 3 ? `as one rule its branches would be read under ${deep} conditions: a ladder flattened, not `
+      + 'plainer (OR-1842)'
+      : 'to be merged by hand: one rule firing wherever one of the two did and never again as its split turns, no rule '
+      + 'between them reading what the merge moves past it, no guard reading what a branch above it writes (OR-1842)';
   }
   // What a rule says and where, as written: its anchor, its words and what it teaches.
   private static said(c: Corpus, d: Declared): string {

@@ -305,10 +305,9 @@ Module pentrice "Gosse's Company" {
     On success { Assert e3Misdelivered(rierdan). Assert e3Done(rierdan). }
     Result "The Margravine opens the first parcel and reads the laundry list, and the second and reads Kit's love-poem aloud, with feeling, and the third. 'My neighbour,' she says, 'has written me the most remarkable letter of my life. I do not understand a word of it, but I think I am being courted.' She sends a ham.".
   }
-  Rule rp_orlay_cracked when e3Delivered(rierdan) and not e3Forged(rierdan) and e3Cracked(rierdan) and not e3Done(rierdan) { Assert e3Escape(rierdan). Assert e3Done(rierdan). Assert e3CrackedSaved(rierdan). Assert e3Held(rierdan). Assert at(tiernan, or_hall). }
+  Rule rp_orlay_cracked when e3Delivered(rierdan) and not e3Forged(rierdan) and not e3Done(rierdan) { Assert e3Done(rierdan). If e3Cracked(rierdan) { Assert e3Escape(rierdan). Assert e3CrackedSaved(rierdan). Assert e3Held(rierdan). Assert at(tiernan, or_hall). } If not e3Cracked(rierdan), Assert e3Bellerophon(rierdan). }
   Rule rp_orlay_forged when e3Delivered(rierdan) and e3Forged(rierdan) and not e3ForgeBlown(rierdan) and not e3Done(rierdan) { Assert e3Escape(rierdan). Assert e3Done(rierdan). Assert e3Seized(rierdan). Assert e3Killed(rierdan). }
   Rule rp_orlay_blown when e3Delivered(rierdan) and e3ForgeBlown(rierdan) and not e3Done(rierdan) { Assert e3Bellerophon(rierdan). Assert e3Done(rierdan). }
-  Rule rp_orlay_genuine when e3Delivered(rierdan) and not e3Forged(rierdan) and not e3Cracked(rierdan) and not e3Done(rierdan) { Assert e3Bellerophon(rierdan). Assert e3Done(rierdan). }
   Relation e3CrackedSaved(place).
   Observe e3_held_told at or_hall when e3Held(rierdan) "The Prince is staying. The Margravine has not made it a threat: he will be her guest until the Margrave his uncle has sent to ask for him, and nobody expects the Margrave to ask. The company is free to go. The Prince walks you to the gate and stands in it for a little.".
   Observe e3_cracked_told at or_hall when e3CrackedSaved(rierdan) "The Margravine turns the sheet over and sees the seam in the seal. She turns it in the light. 'This has been opened,' she says, 'and closed by somebody who does not do it for a living.' She does not ask what it said. 'I should not like to have to act on a letter I cannot swear to. Go out by the kitchen. Run.'".

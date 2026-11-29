@@ -113,7 +113,7 @@ Umbrellas are sold after (`lc_buy_ost`, `lc_buy_pen`, and `lc_buy_founders`, nin
 ### 4. Barnaby Sweet's Wager
 
 A tallyman in the Magpie who owes the Coffee-house twelve coin staked his face against Old Gudge's champion eel at the
-Deepening race (day 3, 19:00). *Default:* he loses (`lc_race_gudge`): a bare man under the eaves of the shed.
+Deepening race (day 3, 19:00). *Default:* he loses (`lc_race_sweet`, the race not fixed): a bare man under the eaves of the shed.
 *Before:* the Bare's Objection under the Pond's Ninth Usage (`lc_object_stake`, lore), a word to Sweet masked
 (`lc_warn_sweet`), a jammed grating (`lc_jam_grating`, trapwork) or a swapped eel (`lc_swap_eels`, stealth); a failed
 rig and Gudge will not deal with you. *After:* a rematch at the next ninth hour, twelve coin matched (`lc_ask_rematch`;

@@ -80,7 +80,7 @@ Module pentrice "Gosse's Company" {
     Result "The man in the mask turns out to be an entirely reasonable fellow called Spandrel who wishes only to be given a part. He is given the Chancellor, and does it very well.".
     Otherwise "Spandrel shouts that he has been defrauded by a bear. The audience is delighted.".
   }
-  Rule s2_skip when sceneV(rierdan) == 3 and not s2Done(rierdan) and not posing(party) { Assert s2Done(rierdan). }
+  Rule s2_skip when sceneV(rierdan) == 3 and not s2Done(rierdan) { Assert s2Done(rierdan). If posing(party), Increase chaos(rierdan) by 1. }
   // Scene 3: the light. If the Duke was never put to rest, he takes the box.
   Observe s3 at lant_stage when sceneV(rierdan) == 3 and not ghostSatisfied(rierdan) and not tarnByGhost(rierdan) "The ghost-light is lit at the centre of the stage. The flame leans toward the royal box. A cold air goes down the aisle, and in the third chair, between Lord Rask and the Chamberlain, an old man in a nightcap has taken a seat and is looking at the stage with polite attention. Nobody has noticed but the King.".
   Action seat_the_duke(actor: group, site: place) "Ring the Duke's bell, say his name, and give him a better seat" {
@@ -92,7 +92,7 @@ Module pentrice "Gosse's Company" {
     Result "The note goes down the aisle and the old man turns his head. 'Aldie,' you say, to the third chair. A long look; a settling. The King raises two fingers in a salute. The Duke lifts his cap, and stays for the rest of the play, where the Chamberlain's draught cannot reach him.".
     Otherwise "The note is a note and the name is the wrong one. The old man lifts his cap, perplexed, and walks through the stage.".
   }
-  Rule s3_skip when sceneV(rierdan) == 4 and not s3Done(rierdan) and (ghostSatisfied(rierdan) or tarnByGhost(rierdan)) { Assert s3Done(rierdan). }
+  Rule s3_skip when sceneV(rierdan) == 4 and not s3Done(rierdan) { Assert s3Done(rierdan). If not ghostSatisfied(rierdan) and not tarnByGhost(rierdan), Increase chaos(rierdan) by 1. }
   // Scene 4: the note, if it is not burned.
   Observe s4 at lant_stage when sceneV(rierdan) == 4 and not noteGone(rierdan) "Master Mauger has stood up in the second tier with a paper held high in one hand. 'A note of hand,' he is saying, in the kindly voice of a man at a font, 'in the name of Mr Absalom Gosse, for eighty crowns, which I regret to say I find has not been honoured, and which I should perhaps mention in the presence of the Chamberlain.'".
   Action shout_pomfret_down(actor: group, site: place) "Play the Alderman at the top of your voice until he sits" {
@@ -104,7 +104,7 @@ Module pentrice "Gosse's Company" {
     Result "Gosse, with the whole of his lungs, begins The Alderman's Ghost from the middle. Swale joins in. The Chamberlain, who has been reading the playbill, thinks it is the next scene. Master Mauger sits down by degrees with the paper still in his hand, and the King says, loudly, 'He is not a good actor, that one.'".
     Otherwise "Mauger reads the note out in full. He has an excellent voice. It is the best reading of the evening.".
   }
-  Rule s4_skip when sceneV(rierdan) == 5 and not s4Done(rierdan) and noteGone(rierdan) { Assert s4Done(rierdan). }
+  Rule s4_skip when sceneV(rierdan) == 5 and not s4Done(rierdan) { Assert s4Done(rierdan). If not noteGone(rierdan), Increase chaos(rierdan) by 2. }
   // Scene 5: the twins, and Kit.
   Observe s5 at lant_stage when sceneV(rierdan) == 5 and (twinsMet(party) or kitTaken(party)) "Oriel, who was not to go on, is on. Cyprian, in the Watch's grey, who was not to be in the house, is in the wings with his mouth open. Kit, in the part of Oriel, is on the other side. The audience sees two Oriels and a lieutenant who is the first. The Chancellor, in the second tier, has put on his spectacles.".
   Action sort_the_twins(actor: group, site: place) "Send the twins on from opposite wings, in the right order, in front of the Chancellor" {
@@ -116,7 +116,7 @@ Module pentrice "Gosse's Company" {
     Result "Cyprian takes Kit by the shoulder, and Oriel takes Cyprian by the other. For a moment all three of them stand in a line at the footlights. 'My lord Chancellor,' says Oriel, in her own voice, 'this is my brother, and this is the person who plays me, and I am going to be an actress.' There is a pause. Lord Marchant says, from the second tier, distinctly, 'I have never in my life been so bewildered. Go on.'".
     Otherwise "Cyprian takes Kit for Oriel and Oriel for the prompter, and the Chancellor, on his feet, shouts a fond name. Three people answer it.".
   }
-  Rule s5_skip when sceneV(rierdan) == 6 and not s5Done(rierdan) and not twinsMet(party) and not kitTaken(party) { Assert s5Done(rierdan). }
+  Rule s5_skip when sceneV(rierdan) == 6 and not s5Done(rierdan) { Assert s5Done(rierdan). If twinsMet(party) or kitTaken(party), Increase chaos(rierdan) by 1. }
   // Scene 6: the grave. What the evening is for, if she is in the vault.
   Observe s6_grave at lant_stage when sceneV(rierdan) == 6 and ysoltSealed(rierdan) "The scene of The Unburied is in Clemency's draft for the fifth act. Gosse is to speak the Chorus alone. There is a place in the third row where a girl in grey was to sit. The seat is empty and nobody has put anything on it. Gosse sees it. He stops. The house waits for the company to decide whether to go on.".
   Observe s6_saved at lant_stage when sceneV(rierdan) == 6 and ysoltFree(rierdan) "The scene of The Unburied is in Clemency's draft for the fifth act. Gosse is to speak the Chorus alone. In the third row a girl in grey is sitting next to a captain of the Household with his sword in his lap. They are not looking at the stage. They are looking at each other. In the wings, Clemency is white to the lips and cannot be spoken to.".
@@ -147,13 +147,9 @@ Module pentrice "Gosse's Company" {
     On success { Assert commandDone(rierdan). Assert bowCompany(rierdan). Retract holdingCommand(rierdan). Retract holdingAct(rierdan). }
     Result "You go down in a line with your hands joined, Gosse at the centre, Hepzibah at the end with the prompt-book under her arm, which is not done. The bear bows. The King throws his handkerchief. The Wick has not sounded like this for nine years.".
   }
-  // A scene the company lets pass unmanaged costs the evening a point of chaos; the skips above cover the scenes that
-  // never arose (no masquers posed against, a Duke already laid, a note already burned, no twins).
+  // A scene the company lets pass unmanaged costs the evening a point of chaos, and one that never arose (no masquers
+  // posed against, a Duke already laid, a note already burned, no twins) costs nothing: each scene's rule above.
   Rule s1_ignored when sceneV(rierdan) == 2 and not s1Done(rierdan) { Assert s1Done(rierdan). Increase chaos(rierdan) by 1. }
-  Rule s2_ignored when sceneV(rierdan) == 3 and not s2Done(rierdan) and posing(party) { Assert s2Done(rierdan). Increase chaos(rierdan) by 1. }
-  Rule s3_ignored when sceneV(rierdan) == 4 and not s3Done(rierdan) and not ghostSatisfied(rierdan) and not tarnByGhost(rierdan) { Assert s3Done(rierdan). Increase chaos(rierdan) by 1. }
-  Rule s4_ignored when sceneV(rierdan) == 5 and not s4Done(rierdan) and not noteGone(rierdan) { Assert s4Done(rierdan). Increase chaos(rierdan) by 2. }
-  Rule s5_ignored when sceneV(rierdan) == 6 and not s5Done(rierdan) and (twinsMet(party) or kitTaken(party)) { Assert s5Done(rierdan). Increase chaos(rierdan) by 1. }
 
   // The hearts: three private matters, none of which is a hearing.
   Topic dorcas_rask with dorcas "Ask Dorcas what Lord Rask said in the box" when raskCharmed(party) and not dorcasStays(party) and not dorcasLeaves(party) once {

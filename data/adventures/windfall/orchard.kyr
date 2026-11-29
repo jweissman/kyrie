@@ -15,8 +15,7 @@ Module windfall "Windfall" {
 
   Rule walk_1 when day(clock) == 2 and hour(clock) >= 4 and walked() == 0 and not halted(party) and not burning(party) { Set walked() to 1. }
   Rule walk_2 when day(clock) == 3 and hour(clock) >= 4 and walked() == 1 and not halted(party) and not burning(party) { Set walked() to 2. }
-  Rule walk_3 when day(clock) == 4 and hour(clock) >= 4 and walked() == 2 and not halted(party) and not burning(party) and not trailed(party) { Set walked() to 3. }
-  Rule walk_4 when day(clock) == 4 and hour(clock) >= 4 and walked() == 2 and not halted(party) and not burning(party) and trailed(party) { Set walked() to 4. }
+  Rule walk_3 when day(clock) == 4 and hour(clock) >= 4 and walked() == 2 and not halted(party) and not burning(party) { If not trailed(party), Set walked() to 3. If trailed(party), Set walked() to 4. }
   Rule halt_flush when flushed(party) and not halted(party) and not burning(party) { Assert halted(party). }
   Rule halt_graft when grafted(party) and not halted(party) and not burning(party) { Assert halted(party). }
 

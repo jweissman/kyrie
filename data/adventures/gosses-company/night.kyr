@@ -34,10 +34,9 @@ Module pentrice "Gosse's Company" {
   // How full the yard is: the watermen, the weir, the bills, the bells.
   Rule house_counted when crossed(pentrice) and watch(clock) >= crossedAt(pentrice) + 3 and not halfCalled(pentrice) {
     Assert halfCalled(pentrice). Set crowd(pentrice) to 3. Set temper(pentrice) to 2. }
-  Rule house_thin when halfCalled(pentrice) and watermenStrike(pentrice) and not crowdLed(pentrice) and crowd(pentrice) == 3 and not houseSet(pentrice) {
-    Set crowd(pentrice) to 1. Decrease temper(pentrice) by 2. }
-  Rule house_weir when halfCalled(pentrice) and watermenStrike(pentrice) and crowdLed(pentrice) and crowd(pentrice) == 3 and not houseSet(pentrice) {
-    Set crowd(pentrice) to 2. Increase temper(pentrice) by 1. }
+  Rule house_thin when halfCalled(pentrice) and watermenStrike(pentrice) and crowd(pentrice) == 3 and not houseSet(pentrice) {
+    If not crowdLed(pentrice) { Set crowd(pentrice) to 1. Decrease temper(pentrice) by 2. }
+    If crowdLed(pentrice) { Set crowd(pentrice) to 2. Increase temper(pentrice) by 1. } }
   Rule house_bills when halfCalled(pentrice) and (playbills(inchbald) or quartoPrinted(pentrice)) and not houseSet(pentrice) { Increase crowd(pentrice) by 1. Increase temper(pentrice) by 1. }
   Rule house_bells when halfCalled(pentrice) and pealRung(bunces) and not houseSet(pentrice) { Increase temper(pentrice) by 1. }
   Rule house_set when halfCalled(pentrice) and not houseSet(pentrice) { Assert houseSet(pentrice). }
