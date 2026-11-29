@@ -1,0 +1,12 @@
+# uneasy: what Trader 2 keeps back, for one who reads feeling (the mystic's first hour, OR-2440).
+// A Kyr template (see src/world/kyr-template.ts), written for the reference game's first town (see
+// src/world/reference-settlement.ts). {s} is the settlement's id, {innkeeper} Trader 2's name. Once a telepath's
+// Empathy reads the unease (data/rules/minds.kyr: feels), the ring can be asked after and is let go at half its price.
+// Nobody else is told: the town stays thin to everyone else.
+--- ring
+  Entity {s}_uneasy: fact "Under the talk of prices, {innkeeper} is uneasy about a ring in the iron-bound chest. It came up off a dead hand, and the house would sooner be rid of it.".
+  Initially Assert feels({s}_innkeeper, {s}_uneasy).
+  Topic {s}_ring with {s}_innkeeper "Ask {{s}_innkeeper} about the ring in the chest" when knows(actor, {s}_uneasy) once {
+    Says "{{s}_innkeeper} looks at you a long moment, then lifts the lid of the chest. 'A man brought it up out of the old places. He had it off a hand still in its glove.' The ring goes down on the bench between you. 'It turns a blow, they say. I have not slept well over it. A hundred and fifty, which is half what I asked.'".
+    On discuss { Set price({s}_innkeeper_ring_of_protection_1) to 150. }
+  }

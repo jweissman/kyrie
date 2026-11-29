@@ -14,6 +14,8 @@ import { StrategicAtlas } from './strategic-atlas';
 import { Communities } from './community/community';
 import type { Region, Settlement } from './region-writer';
 import making from '../../data/origins/making.json';
+import { KyrTemplates } from './kyr-template';
+import uneasy from '../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 
 // The reference game's settlement (the owner, 25 November: doc/design/direction-2026-11-25-reference-game.md §2;
 // register OR-611): the first town of the first country, made almost absurdly small. It works three ways and has
@@ -131,16 +133,10 @@ export class ReferenceSettlement {
   // over a ring in the chest, come up off a dead hand. Once it is read, it can be asked after, and the ring is let go
   // at half its price (the mystic's first hour, OR-2440). Nobody else is told: the town stays thin to everyone else.
   private static uneasy(s: Settlement): string[] {
-    const q = JSON.stringify, t = s.id, who = `${t}_innkeeper`;
-    return [`  Entity ${t}_uneasy: fact ${q(`Under the talk of prices, ${s.innkeeper} is uneasy about a ring in the`
-      + ` iron-bound chest. It came up off a dead hand, and the house would sooner be rid of it.`)}.`,
-    `  Initially Assert feels(${who}, ${t}_uneasy).`,
-    `  Topic ${t}_ring with ${who} ${q(`Ask {${who}} about the ring in the chest`)} when knows(actor, ${t}_uneasy) once {\n`
-      + `    Says ${q(`{${who}} looks at you a long moment, then lifts the lid of the chest. 'A man brought it up out of`
-      + ` the old places. He had it off a hand still in its glove.' The ring goes down on the bench between you. 'It`
-      + ` turns a blow, they say. I have not slept well over it. A hundred and fifty, which is half what I asked.'`)}.\n`
-      + `    On discuss { Set price(${who}_ring_of_protection_1) to 150. }\n  }`];
+    return KyrTemplates.declared(ReferenceSettlement.ring.sections.flatMap(x => x.lines),
+      { s: s.id, innkeeper: s.innkeeper }, 'uneasy ring');
   }
+  private static readonly ring = KyrTemplates.parse(uneasy);
   // The settlement's place on its country's atlas, as SettlementWriter writes it.
   private static cell(region: Region, i: number): string { return RegionGeography.town(region, i).join(', '); }
   // Trader 2's house, by what the place lives by.

@@ -85,9 +85,7 @@ Module undercroft "Shut in under the shrine" {
   }
   Passage hatch "the steps up through the trapdoor" is passage between cellar and above opening when state(trapdoor, open) "The trapdoor will not lift: the roof is down across it above.".
   // From above, once the company has come round: the fallen beam levered off it.
-  Relation keeperMet(group).
-  Event keeper_sees at above when gotOut(party) and not keeperMet(party) "{keeper} straightens from the roof-beam the storm brought down across the trapdoor. 'You came round by the old way?' A long look. 'Nobody has been through there in my time.'" then {
-    Assert keeperMet(party). }
+  Event keeper_sees at above when gotOut(party) "{keeper} straightens from the roof-beam the storm brought down across the trapdoor. 'You came round by the old way?' A long look. 'Nobody has been through there in my time.'" then { }
   Thing beam "the fallen roof-beam" at above {
     State down "A roof-beam the storm brought down lies across the floor, over the trapdoor to the undercroft.".
     State shifted "The fallen roof-beam lies pushed aside, clear of the trapdoor.".
