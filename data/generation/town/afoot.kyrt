@@ -10,8 +10,8 @@
   Relation {s}_af_helped(group).
   Observe {s}_af_one at {s}_green as sign when watch(clock) < 288 "At the end of a lane a new barn stands as a bare frame of posts, its tie-beams waiting on trestles.".
   Observe {s}_af_two at {s}_green as sign when watch(clock) >= 288 and watch(clock) < 576 "Three men on the new barn's frame are pegging rafters, a pair of hands short for the last truss.".
-  Action {s}_af_lend(actor: group, site: place) "Lend a hand raising the new barn's last truss" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {s}_green) and watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and not dark().
+  Action {s}_af_lend "Lend a hand raising the new barn's last truss" at {s}_green {
+    Requires watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and not dark().
     Time 1 hours.
     Result "You take the rope with the others and walk the truss up hand over hand.".
     On success { Assert {s}_af_helped(actor). }
@@ -23,8 +23,8 @@
   Relation {s}_af_helped(group).
   Observe {s}_af_one at {s}_green as sign when watch(clock) < 288 "Two neighbours are shouting at each other across a garden wall about whose side a fallen pear tree is on.".
   Observe {s}_af_two at {s}_green as sign when watch(clock) >= 288 and watch(clock) < 576 "The two neighbours have stopped speaking, and each is laying stones on his own side of the garden wall.".
-  Action {s}_af_lend(actor: group, site: place) "Carry a word over the garden wall between the two neighbours" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {s}_green) and watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and not dark().
+  Action {s}_af_lend "Carry a word over the garden wall between the two neighbours" at {s}_green {
+    Requires watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and not dark().
     Time 30 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert {s}_af_helped(actor). }
@@ -38,8 +38,8 @@
   Relation {s}_af_helped(group).
   Observe {s}_af_one at {s}_green as sign when watch(clock) < 288 "In a yard by the lane a red cow lies down and will not get up, and her owner kneels beside her.".
   Observe {s}_af_two at {s}_green as sign when watch(clock) >= 288 and watch(clock) < 576 "The red cow is still down in her yard, swollen now, and the cow-leech has not come.".
-  Action {s}_af_lend(actor: group, site: place) "Look at the red cow that is down in her yard" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {s}_green) and watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and not dark().
+  Action {s}_af_lend "Look at the red cow that is down in her yard" at {s}_green {
+    Requires watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and not dark().
     Time 1 hours.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert {s}_af_helped(actor). }
@@ -53,8 +53,8 @@
   Relation {s}_af_helped(group).
   Observe {s}_af_one at {s}_green as sign when watch(clock) < 288 "A girl with flour on her arms is being teased about the carter's son, and does not seem to mind.".
   Observe {s}_af_two at {s}_green as sign when watch(clock) >= 288 and watch(clock) < 576 "Children are weaving a bower of green branches over a door for a wedding at the week's end.".
-  Action {s}_af_lend(actor: group, site: place) "Give a coin toward the wedding feast" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {s}_green) and watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and quantity(actor, gold) >= 1.
+  Action {s}_af_lend "Give a coin toward the wedding feast" at {s}_green {
+    Requires watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and quantity(actor, gold) >= 1.
     Time 10 minutes.
     On success { Decrease quantity(actor, gold) by 1. Assert {s}_af_helped(actor). }
     Result "The bride's mother takes the coin, looks at it, and writes your name on the list by the door.".
@@ -66,8 +66,8 @@
   Relation {s}_af_helped(group).
   Observe {s}_af_one at {s}_green as sign when watch(clock) < 288 "On trestles at the lane's end lies the keel of a new boat, and an old man is steaming the first plank.".
   Observe {s}_af_two at {s}_green as sign when watch(clock) >= 288 and watch(clock) < 576 "The new boat is planked to the gunwale now, but one seam will not close.".
-  Action {s}_af_lend(actor: group, site: place) "Help the old man close the seam on his new boat" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {s}_green) and watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and not dark().
+  Action {s}_af_lend "Help the old man close the seam on his new boat" at {s}_green {
+    Requires watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and not dark().
     Time 1 hours.
     Resolve check(actor, mending, dc_fair).
     On success { Assert {s}_af_helped(actor). }

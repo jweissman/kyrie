@@ -86,9 +86,9 @@
     Found by searching {t}_u_pit "You turn the spoil over, a stone at a time. Under the last of the broken face, a flint with a hole worn through it comes up into your hand. It is somebody's luck, dropped and never found.".
   }
   Relation {t}_u_pit_worked(group).
-  Action {t}_u_pit_work(actor: group, site: place) "Work along the faces of the pit, ledge by ledge" {
+  Action {t}_u_pit_work "Work along the faces of the pit, ledge by ledge" at {t}_u_pit {
     Description "An hour on the old faces, climbing where they let you. You look for what the quarrymen left, and what has come since. Once; what it does not find is not there.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_pit) and not benighted(actor) and not {t}_u_pit_worked(actor).
+    Requires not benighted(actor) and not {t}_u_pit_worked(actor).
     Time 6.
     On success { Assert {t}_u_pit_worked(actor). Assert knows(actor, {t}_u_pit_ledge). Increase quantity(actor, gold) by 2. }
     Result "Halfway up the west face, a ledge runs along under the ivy. It was the quarrymen's, with a niche cut in its back for their dinners. In it, a purse rotted to a rag, and two coins green with age.".
@@ -177,21 +177,21 @@
     On discuss { Assert knows(actor, {t}_u_apprentice_landing). }
   }
   // The crux: a night's watch in the cellar, for whoever has seen that it is no rat.
-  Action {t}_u_apprentice_watched(actor: group, site: place) "Wait in the dark of the cellar through the night, and watch the hole in the wall" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_cellar) and dark() and (knows(actor, {t}_u_apprentice_swept) or knows(actor, {t}_u_apprentice_bolt) or knows(actor, {t}_u_apprentice_landing)) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job).
+  Action {t}_u_apprentice_watched "Wait in the dark of the cellar through the night, and watch the hole in the wall" at {t}_u_cellar {
+    Requires dark() and (knows(actor, {t}_u_apprentice_swept) or knows(actor, {t}_u_apprentice_bolt) or knows(actor, {t}_u_apprentice_landing)) and not {t}_u_apprentice_caught({t}_u_apprentice_job) and not {t}_u_done({t}_u_apprentice_job).
     Time 12.
     On success { Assert {t}_u_apprentice_caught({t}_u_apprentice_job). Assert knows(actor, {t}_u_apprentice_seen). Retract at({t}_u_apprentice, {merchantat}). Assert at({t}_u_apprentice, {t}_u_cellar). Retract unlit({t}_u_cellar). }
     Result "Late, a light comes through the hole in the far wall. Two men with empty sacks come after it. Behind them, holding the lantern up, is the apprentice of {{t}_merchant}. You step out. The men are back through the hole and away down the drain before the lantern stops swinging. The lad stands where he is, with the light, and does not run.".
   }
   // Then a word, and what the house comes to by it: the lad marched up, or talked round and kept.
-  Action {t}_u_apprentice_marched(actor: group, site: place) "Take the apprentice up to {{t}_merchant} by the collar" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_cellar) and at({t}_u_apprentice, {t}_u_cellar) and not {t}_u_done({t}_u_apprentice_job).
+  Action {t}_u_apprentice_marched "Take the apprentice up to {{t}_merchant} by the collar" at {t}_u_cellar {
+    Requires at({t}_u_apprentice, {t}_u_cellar) and not {t}_u_done({t}_u_apprentice_job).
     Time 3.
     On success { Assert {t}_u_apprentice_exposed({t}_u_apprentice_job). Assert {t}_u_done({t}_u_apprentice_job). Retract at({t}_u_apprentice, {t}_u_cellar). Assert unlit({t}_u_cellar). }
     Result "{{t}_merchant} comes down in a nightshirt with a candle, and hears it all. The lad is out of the door before the candle is burned down an inch, with what he stood up in. 'Clever rats,' says {{t}_merchant}, to nobody.".
   }
-  Action {t}_u_apprentice_talked(actor: group, site: place) "Tell the apprentice it ends tonight, and that {{t}_merchant} need not hear who" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_cellar) and at({t}_u_apprentice, {t}_u_cellar) and not {t}_u_done({t}_u_apprentice_job).
+  Action {t}_u_apprentice_talked "Tell the apprentice it ends tonight, and that {{t}_merchant} need not hear who" at {t}_u_cellar {
+    Requires at({t}_u_apprentice, {t}_u_cellar) and not {t}_u_done({t}_u_apprentice_job).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert {t}_u_apprentice_kept({t}_u_apprentice_job). Assert {t}_u_done({t}_u_apprentice_job). Assert knows(actor, {t}_u_apprentice_buyer). Retract at({t}_u_apprentice, {t}_u_cellar). Assert at({t}_u_apprentice, {merchantat}). Assert unlit({t}_u_cellar). }
@@ -277,14 +277,14 @@
   // Come at, she is down the hole at the back: what will not do is said before it is tried.
   Observe {t}_u_runaway_wary at {t}_u_warren when at({t}_u_runaway, {t}_u_warren) and not {t}_u_runaway_trusts({t}_u_runaway_job) "The girl backs into the sacking with a stone in her fist. She will be down the hole at the back if you come a step nearer.".
   // The crux: she is coaxed, by bread held out or by words, and no blow does it.
-  Action {t}_u_runaway_fed(actor: group, site: place) "Hold out bread to the girl, and wait" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_warren) and at({t}_u_runaway, {t}_u_warren) and quantity(actor, rations) >= 1 and not {t}_u_runaway_trusts({t}_u_runaway_job).
+  Action {t}_u_runaway_fed "Hold out bread to the girl, and wait" at {t}_u_warren {
+    Requires at({t}_u_runaway, {t}_u_warren) and quantity(actor, rations) >= 1 and not {t}_u_runaway_trusts({t}_u_runaway_job).
     Time 3.
     On success { Decrease quantity(actor, rations) by 1. Assert {t}_u_runaway_trusts({t}_u_runaway_job). }
     Result "You sit down on the earth with the bread on your open hand, and wait. It is a long time. Then she comes, a step at a time, and takes it. She eats it where she stands. When it is gone she sits down, out of reach, and looks at you.".
   }
-  Action {t}_u_runaway_coaxed(actor: group, site: place) "Tell the girl you are not from the mill, and mean her no harm" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_warren) and at({t}_u_runaway, {t}_u_warren) and not {t}_u_runaway_trusts({t}_u_runaway_job).
+  Action {t}_u_runaway_coaxed "Tell the girl you are not from the mill, and mean her no harm" at {t}_u_warren {
+    Requires at({t}_u_runaway, {t}_u_warren) and not {t}_u_runaway_trusts({t}_u_runaway_job).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert {t}_u_runaway_trusts({t}_u_runaway_job). }
@@ -292,14 +292,14 @@
     Otherwise "She is down the hole at the back before you have finished, and up again when you have gone quiet. Not yet.".
   }
   // Then where she is sent, and what it makes of the merchant and the priest.
-  Action {t}_u_runaway_sent(actor: group, site: place) "Send the girl to {{t}_priest} at the shrine, with your word that she is to be kept" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_warren) and at({t}_u_runaway, {t}_u_warren) and {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job).
+  Action {t}_u_runaway_sent "Send the girl to {{t}_priest} at the shrine, with your word that she is to be kept" at {t}_u_warren {
+    Requires at({t}_u_runaway, {t}_u_warren) and {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job).
     Time 1.
     On success { Assert {t}_u_runaway_sheltered({t}_u_runaway_job). Assert {t}_u_done({t}_u_runaway_job). Retract at({t}_u_runaway, {t}_u_warren). Assert at({t}_u_runaway, {priestat}). }
     Result "She knows the shrine. She takes the doll and goes up the stair ahead of you. She does not run.".
   }
-  Action {t}_u_runaway_given_up(actor: group, site: place) "Take the girl up to {{t}_merchant}, for what she has eaten" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_warren) and at({t}_u_runaway, {t}_u_warren) and {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job).
+  Action {t}_u_runaway_given_up "Take the girl up to {{t}_merchant}, for what she has eaten" at {t}_u_warren {
+    Requires at({t}_u_runaway, {t}_u_warren) and {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job).
     Time 3.
     On success { Assert {t}_u_runaway_handed({t}_u_runaway_job). Assert {t}_u_done({t}_u_runaway_job). Retract at({t}_u_runaway, {t}_u_warren). }
     Result "She comes, because she said she would. {{t}_merchant} looks at her a long time, and sends to the mill at the ford. Her master comes for her before dark.".
@@ -394,8 +394,8 @@
   // (Mission 19's Priority Three), for one who would not be bitten. Cast by one who can cast Sleep now, through the one
   // invocation route (the casting-fiction invariant, CF-02/CF-03: the caster's slot, each rat's save; what resists
   // or wakes comes at the company), and no one else.
-  Action {t}_u_rats_slept(actor: group, caster: member, site: place) "Have {caster} cast Sleep over the rats in the run" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_warren) and able({t}_u_rats) and memberOf(caster, actor) and awake(caster) and canCast(caster, sleep).
+  Action {t}_u_rats_slept(actor: group, caster: member, site: place) "Have {caster} cast Sleep over the rats in the run" at {t}_u_warren {
+    Requires able({t}_u_rats) and memberOf(caster, actor) and awake(caster) and canCast(caster, sleep).
     Time 1 minutes.
     Resolve invoke(sleep, caster, {t}_u_rats).
     On success { Assert {t}_u_rats_lulled({t}_u_rats_job). Assert assails({t}_u_rats, actor). }
@@ -403,8 +403,8 @@
     Result "The words go out over the run like a breath of cold air. The remaining rats lie still." when not able({t}_u_rats).
   }
   // Asleep is not dead (CF-02): the sleepers are done for by a deliberate act, and a band only asleep is not cleared.
-  Action {t}_u_rats_done_for(actor: group, site: place) "Do for the sleeping rats where they lie" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_warren) and at({t}_u_rats, {t}_u_warren) and not able({t}_u_rats) and not dead({t}_u_rats).
+  Action {t}_u_rats_done_for "Do for the sleeping rats where they lie" at {t}_u_warren {
+    Requires at({t}_u_rats, {t}_u_warren) and not able({t}_u_rats) and not dead({t}_u_rats).
     Resolve combat({t}_u_rats).
     Result "It is quick after that, and not pleasant. None of them wakes for it.".
   }
@@ -422,8 +422,8 @@
   // A way through that needs no fight for the brood in the runs (a lone mage or thief had no way through the first
   // jobs): ratsbane from the chandler's, laid where the rats come up into the cellar, does its work by morning.
   Relation {t}_u_baited(group). Measure {t}_u_baited_at(group).
-  Action {t}_u_rats_baited(actor: group, site: place) "Lay ratsbane where the rats come up into the cellar" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_cellar) and holding(actor, ratsbane) and able({t}_u_rats) and not {t}_u_baited({t}_u_rats).
+  Action {t}_u_rats_baited "Lay ratsbane where the rats come up into the cellar" at {t}_u_cellar {
+    Requires holding(actor, ratsbane) and able({t}_u_rats) and not {t}_u_baited({t}_u_rats).
     Time 1.
     On success { Spend ratsbane from actor. Assert {t}_u_baited({t}_u_rats). Set {t}_u_baited_at({t}_u_rats) to watch(clock). }
     Result "You lay the ratsbane in twists along the foot of the wall where the droppings are thickest. Something scrabbles behind the brick, and goes quiet. By morning, it will have done its work.".
@@ -536,8 +536,8 @@
   // had said "Nothing comes").
   Observe {t}_u_lodger_goes at {t}_u_yard as sign when dark() and knows(party, {t}_u_dead_lodger) and able({t}_u_raiser) and not {t}_u_done({t}_u_raiser) "Late, a man in good boots crosses the churchyard with a lantern shuttered to a slit. He goes down the crypt stair without looking back. The innkeeper's lodger keeps his hours.".
   Observe {t}_u_lodger_known at {t}_u_ossuary when knows(party, {t}_u_dead_lodger) and at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) "There is grave-dirt to the ankles of his good boots: the man who lodges at the inn and pays in old coin.".
-  Action {t}_u_raiser_talked(actor: group, site: place) "Tell the man with the black candle the town knows what he has done, and that it ends now" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_ossuary) and at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) and knows(actor, {t}_u_dead_raised) and state({t}_u_candle, alight).
+  Action {t}_u_raiser_talked "Tell the man with the black candle the town knows what he has done, and that it ends now" at {t}_u_ossuary {
+    Requires at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) and knows(actor, {t}_u_dead_raised) and state({t}_u_candle, alight).
     Time 0.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
@@ -547,8 +547,8 @@
   // A priest's way, and a scholar's (Mission 19: a calling's knowledge makes a different ending): the rite of rest
   // said over the bone-heaps puts the candle out from where it stands; and one who knows the old scripts reads in the
   // chalk ring what the raiser's book left out, and can tell him so.
-  Action {t}_u_dead_rested(actor: group, site: place) "Say the rite of rest over the bone-heaps, against the black candle" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_ossuary) and state({t}_u_candle, alight) and capable(actor, rites).
+  Action {t}_u_dead_rested "Say the rite of rest over the bone-heaps, against the black candle" at {t}_u_ossuary {
+    Requires state({t}_u_candle, alight) and capable(actor, rites).
     Time 1.
     Resolve check(actor, rites, dc_fair).
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
@@ -558,8 +558,8 @@
   // A thief's way (journey 2 of Mission 19, 7 November: the same opening played as a cleric and as a thief, the
   // cleric had the rite and a scholar the chalk, and the thief nothing of a thief's own here): round behind the
   // bone-heaps, out of his candle's light, to pinch it out from behind him. Seen, the dead are no longer his to hold.
-  Action {t}_u_candle_crept(actor: group, site: place) "Creep round behind the bone-heaps and pinch out the black candle at his back" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_ossuary) and at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) and state({t}_u_candle, alight) and capable(actor, stealth).
+  Action {t}_u_candle_crept "Creep round behind the bone-heaps and pinch out the black candle at his back" at {t}_u_ossuary {
+    Requires at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) and state({t}_u_candle, alight) and capable(actor, stealth).
     Time 1.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
@@ -576,8 +576,8 @@
   Rule {t}_u_book_dropped when ({t}_u_done({t}_u_raiser) or not able({t}_u_raiser)) and at(party, {t}_u_ossuary) and not knows(party, {t}_u_book_left) says "His book lies on the bones." teaches {t}_u_book_left { }
   Entity {t}_u_dead_read: fact "The marks round the chalk ring are copied badly, from an old book of the dead: the warding line is left out. The dead are held only while the candle burns, and whoever holds them is not safe from them.".
   Observe {t}_u_crypt_marks at {t}_u_crypt as sign when capable(party, lore) and knows(party, {t}_u_dead_raised) and not knows(party, {t}_u_dead_read) "You know these marks from the old scripts. The warding line is missing from the marks round the chalk ring, the one that keeps the dead off whoever calls them." teaches {t}_u_dead_read.
-  Action {t}_u_raiser_read(actor: group, site: place) "Tell the man with the black candle what his book left out of the ring" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_ossuary) and at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) and knows(actor, {t}_u_dead_read) and state({t}_u_candle, alight).
+  Action {t}_u_raiser_read "Tell the man with the black candle what his book left out of the ring" at {t}_u_ossuary {
+    Requires at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) and knows(actor, {t}_u_dead_read) and state({t}_u_candle, alight).
     Time 0.
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
     Result "You tell him about the warding line. He looks down at the chalk, and you watch him find the place where it should be. His hand shakes when he pinches the candle out. He goes up the stair without looking at the dead, and out of {town} before morning. The book he leaves on the bones.".
@@ -684,14 +684,14 @@
   Topic {t}_u_sexton_who with {t}_u_sexton "Ask Job Dunstall about the bones on the path" when not knows(actor, {t}_u_pickers_why) once {
     Says "'Foxes,' says the sexton, and goes on digging.".
   }
-  Action {t}_u_goods_returned(actor: group, site: place) "Put the grave-goods back on the old dead's shelves" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_ossuary) and holding(actor, grave_goods) and able({t}_u_pickers) and not {t}_u_done({t}_u_pickers).
+  Action {t}_u_goods_returned "Put the grave-goods back on the old dead's shelves" at {t}_u_ossuary {
+    Requires holding(actor, grave_goods) and able({t}_u_pickers) and not {t}_u_done({t}_u_pickers).
     Time 2.
     On success { Spend grave_goods from actor. Retract at({t}_u_pickers, {t}_u_ossuary). Assert {t}_u_done({t}_u_pickers). }
     Result "You lay the pins and plates back in the cut cloth, shelf by shelf. You put each as near as you can to where it lay. Nothing comes at you while you do it. When the last is down, what was eating there goes back down the charnel stairs, and does not come up.".
   }
-  Action {t}_u_pickers_rested(actor: group, site: place) "Say the rite of rest over the opened shelves" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_ossuary) and able({t}_u_pickers) and not {t}_u_done({t}_u_pickers) and capable(actor, rites).
+  Action {t}_u_pickers_rested "Say the rite of rest over the opened shelves" at {t}_u_ossuary {
+    Requires able({t}_u_pickers) and not {t}_u_done({t}_u_pickers) and capable(actor, rites).
     Time 1.
     Resolve check(actor, rites, dc_fair).
     On success { Retract at({t}_u_pickers, {t}_u_ossuary). Assert {t}_u_done({t}_u_pickers). }
@@ -769,24 +769,24 @@
   // An oil firebomb thrown through the crack does for the mother and the eggs both, for a company that would not go in.
   // A flask thrown, or a spell said, takes moments, not a turn of the clock: taking a turn, it had been cut short by the
   // spiders' patience, and a cold player threw it into a fight that said nothing of it (Mission 20, log E32).
-  Action {t}_u_brood_burned(actor: group, site: place) "Throw an oil firebomb through the crack into the brood-chamber" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_gallery) and holding(actor, oil_firebomb) and able({t}_u_mother).
+  Action {t}_u_brood_burned "Throw an oil firebomb through the crack into the brood-chamber" at {t}_u_gallery {
+    Requires holding(actor, oil_firebomb) and able({t}_u_mother).
     Time 1 minutes.
     On success { Spend oil_firebomb from actor. Slay {t}_u_mother. Retract state({t}_u_eggs, hanging). Assert state({t}_u_eggs, burnt). }
     Result "The flask bursts somewhere behind the web, and the crack fills with light. Something heavy thrashes in there a long while, and then the only sound is the sacs popping in the heat.".
   }
   // A magician's way (Mission 19's Priority Three: a magician's spells should make actual alternatives): fire from the
   // hands, thrown through the crack as the flask is, for no flask.
-  Action {t}_u_brood_spelled(actor: group, site: place) "Burn the brood-chamber through the crack with a magician's fire" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_gallery) and able({t}_u_mother) and memberOf(?m, actor) and awake(?m) and (hasCalling(?m, calling_mage) or learned(?m, firebolt) or learned(?m, burning_hands) or learned(?m, scald)).
+  Action {t}_u_brood_spelled "Burn the brood-chamber through the crack with a magician's fire" at {t}_u_gallery {
+    Requires able({t}_u_mother) and memberOf(?m, actor) and awake(?m) and (hasCalling(?m, calling_mage) or learned(?m, firebolt) or learned(?m, burning_hands) or learned(?m, scald)).
     Time 1 minutes.
     On success { Slay {t}_u_mother. Retract state({t}_u_eggs, hanging). Assert state({t}_u_eggs, burnt). }
     Result "The words come out cold and the fire comes out hot. It goes through the crack in a sheet, and the web catches like paper. Something heavy thrashes behind it a long while, and then the only sound is the sacs popping in the heat.".
   }
   // A way through for a company that would not stand in the web: an oil firebomb thrown into it from the adit, and the
   // fire runs up it into the gallery. The egg-sacs at the back are still to be seen to.
-  Action {t}_u_spiders_burned(actor: group, site: place) "Throw an oil firebomb into the web across the cutting" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_adit) and holding(actor, oil_firebomb) and able({t}_u_spiders).
+  Action {t}_u_spiders_burned "Throw an oil firebomb into the web across the cutting" at {t}_u_adit {
+    Requires holding(actor, oil_firebomb) and able({t}_u_spiders).
     Time 1 minutes.
     On success { Spend oil_firebomb from actor. Slay {t}_u_spiders. }
     Result "The flask bursts against the web. The fire runs up it into the dark of the cutting, faster than you would have thought. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves in there.".
@@ -861,14 +861,14 @@
   }
   // A ranger's way: one who reads wild country reads the den's mouth, and knows she has a cub.
   Observe {t}_u_den_read at {t}_u_gallery as sign when capable(party, woodcraft) and not knows(party, {t}_u_bear_cub) "At the crack the bracken is dragged in, not out. There are two sizes of print in the dust, a great one and a small one that runs." teaches {t}_u_bear_cub.
-  Action {t}_u_bear_smoked(actor: group, site: place) "Pour lamp oil on wet bracken at the crack and set it smoking" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_gallery) and holding(actor, lamp_oil) and able({t}_u_bear) and not {t}_u_bear_gone().
+  Action {t}_u_bear_smoked "Pour lamp oil on wet bracken at the crack and set it smoking" at {t}_u_gallery {
+    Requires holding(actor, lamp_oil) and able({t}_u_bear) and not {t}_u_bear_gone().
     Time 1.
     On success { Spend lamp_oil from actor. Assert {t}_u_bear_gone(). Retract at({t}_u_bear, {t}_u_brood). }
     Result "The bracken catches and smokes thick and yellow. The draught takes the smoke in through the crack. A long while nothing happens. Then there is a cough like a man's. She comes out past you at a run with the cub at her heels, away up the adit into the light.".
   }
-  Action {t}_u_bear_let_by(actor: group, site: place) "Stand aside from the crack, slowly, and let the she-bear take her cub out" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_brood) and able({t}_u_bear) and not {t}_u_bear_gone() and knows(actor, {t}_u_bear_cub) and capable(actor, woodcraft).
+  Action {t}_u_bear_let_by "Stand aside from the crack, slowly, and let the she-bear take her cub out" at {t}_u_brood {
+    Requires able({t}_u_bear) and not {t}_u_bear_gone() and knows(actor, {t}_u_bear_cub) and capable(actor, woodcraft).
     Time 1.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert {t}_u_bear_gone(). Retract at({t}_u_bear, {t}_u_brood). }
@@ -960,8 +960,8 @@
     Says "'The old drain?' says {{t}_innkeeper}. 'There's a long thing down there, all legs. It lies up by the bakehouse flue, where the stone is warm. Keep to the cold side and it won't stir.'".
     On discuss { Assert knows(actor, {t}_u_drain_warm). }
   }
-  Action {t}_u_drain_cold(actor: group, site: place) "Keep to the cold side of the drain, away from the warm stone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_drain) and knows(actor, {t}_u_drain_warm) and able({t}_u_crawler) and not tolerates({t}_u_crawler, actor).
+  Action {t}_u_drain_cold "Keep to the cold side of the drain, away from the warm stone" at {t}_u_drain {
+    Requires knows(actor, {t}_u_drain_warm) and able({t}_u_crawler) and not tolerates({t}_u_crawler, actor).
     Time 1 minutes.
     On success { Assert tolerates({t}_u_crawler, actor). }
     Result "You keep to the cold wall, single file, the light low. By the warm stone something long shifts its legs, and lets you by.".
@@ -1042,22 +1042,22 @@
   }
   // Pressing the letters, or reading them, wants them seen: in the undercroft's pitch dark they had been offered to be
   // pressed (cold play 6). Levering the flag up is done by feel.
-  Action {t}_u_flag_pressed(actor: group, site: place) "Press the three deep-cut letters on the flag, as the ring below has them" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_undercroft) and knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
+  Action {t}_u_flag_pressed "Press the three deep-cut letters on the flag, as the ring below has them" at {t}_u_undercroft {
+    Requires knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
     Time 1.
     On success { Assert knows(actor, {t}_u_vault_found). }
     Result "One, then the next, then the last. Each gives a little under your thumb, with a click somewhere under the floor. The flag sinks a finger's width, and slides aside on its own weight. Under it, a stair goes down into the dark.".
   }
-  Action {t}_u_flag_read(actor: group, site: place) "Read the ring of letters on the flag" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_undercroft) and capable(actor, lore) and not knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
+  Action {t}_u_flag_read "Read the ring of letters on the flag" at {t}_u_undercroft {
+    Requires capable(actor, lore) and not knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
     Time 1.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {t}_u_letters). }
     Result "The letters are the makers' own, and run round the flag twice over. Their pattern is not a word at all but a count. Three of them, read as numbers, are cut deeper than the rest. Pressed in their order, they would be the key.".
     Otherwise "The letters are the makers' own, and you cannot make them out. The same ring may be cut somewhere else, where whoever cut it meant it to be read.".
   }
-  Action {t}_u_flag_levered(actor: group, site: place) "Lever the lettered flag up by main force" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_undercroft) and not knows(actor, {t}_u_vault_found).
+  Action {t}_u_flag_levered "Lever the lettered flag up by main force" at {t}_u_undercroft {
+    Requires not knows(actor, {t}_u_vault_found).
     Time 6.
     Resolve check(actor, brawn, dc_hard).
     On success { Assert knows(actor, {t}_u_vault_found). }
@@ -1088,9 +1088,9 @@
   // rite sits the keeper down, and it lets the giver by to the stair behind its chair (RegionUndertown: the stair is
   // shut past it to anyone it has not let by). Fought, it is as deadly as it was.
   Entity {t}_u_keeper_rite: fact "In the book of the dead is a rite for a keeper set at a door. Said with a gift laid at its feet, the keeper sits down and lets the giver by.".
-  Action {t}_u_keeper_seated(actor: group, site: place) "Lay ten coin at the keeper's feet and say the rite of the door" {
+  Action {t}_u_keeper_seated "Lay ten coin at the keeper's feet and say the rite of the door" at {t}_u_vault {
     Description "The rite from the book of the dead. The keeper sits down and lets you by to the stair. The coin stays where it is laid.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_u_vault) and able({t}_u_keeper)
+    Requires able({t}_u_keeper)
       and knows(actor, {t}_u_keeper_rite) and not tolerates({t}_u_keeper, actor) and quantity(actor, gold) >= 10 and not benighted(actor).
     Time 3.
     On success { Decrease quantity(actor, gold) by 10. Assert tolerates({t}_u_keeper, actor). Retract warned({t}_u_keeper, actor). Retract assails({t}_u_keeper, actor). }

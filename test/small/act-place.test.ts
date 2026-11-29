@@ -18,7 +18,7 @@ const four = 'able(actor) and company(actor) and at(actor, site) and at(actor, w
 class Corpus {
   static files(dir: string): string[] {
     return readdirSync(dir).flatMap(f => statSync(join(dir, f)).isDirectory() ? this.files(join(dir, f))
-      : f.endsWith('.kyr') ? [join(dir, f)] : []);
+      : /\.kyrt?$/.test(f) ? [join(dir, f)] : []);
   }
 }
 describe('an act at a place', () => {
@@ -45,12 +45,13 @@ describe('an act at a place', () => {
   });
   it('is how the corpus says it: no act writes the four out', () => {
     const long = new RegExp(['Requires', 'able\\(actor\\)', 'and', 'company\\(actor\\)', 'and',
-      'at\\(actor,\\s*site\\)', 'and', 'at\\(actor,\\s*\\w+\\)'].join('\\s+'));
+      'at\\(actor,\\s*site\\)', 'and', 'at\\(actor,\\s*[\\w{}]+\\)'].join('\\s+'));
     const root = join(import.meta.dir, '../../data');
     const files = Corpus.files(root), texts = files.map(f => readFileSync(f, 'utf8'));
     expect(files.filter((_, i) => long.test(texts[i]!)).map(f => f.slice(root.length + 1))).toEqual([]);
-    const placed = /^\s*Action \w+(\([^)]*\))? "(?:[^"\\]|\\.)*" at \w+ \{/gm;
+    // The templates' acts too (data/generation, data/origins: *.kyrt), their names and places filled where written.
+    const placed = /^\s*Action [\w{}]+(\([^)]*\))? "(?:[^"\\]|\\.)*" at [\w{}]+ \{/gm;
     expect(texts.reduce((n, t) => n + [...t.matchAll(placed)].length, 0))
-      .toBeGreaterThanOrEqual(1333);
+      .toBeGreaterThanOrEqual(1333 + 58);
   });
 });

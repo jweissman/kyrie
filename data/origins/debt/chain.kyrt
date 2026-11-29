@@ -63,8 +63,8 @@
     Says "{creditor} looks up. 'It was fished out below the ford and sold at {othertown}. Bring it back and we are square.'".
     On discuss { Assert knows(actor, lost_seen). Assert spoke(actor). }
   }
-  Action lost_claim(actor: group, site: place) "Tell the merchant at {othertown} that {lost} is yours" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, otherplace) and at(other, otherplace) and knows(actor, lost_seen) and not lostClaimed(actor).
+  Action lost_claim "Tell the merchant at {othertown} that {lost} is yours" at otherplace {
+    Requires at(other, otherplace) and knows(actor, lost_seen) and not lostClaimed(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert lostClaimed(actor). Assert knows(actor, lost_back). Give lost_goods to actor. }

@@ -15,7 +15,7 @@ describe('what is afoot in every generated town', () => {
       for (const s of region.settlements) {
         const kyr = RegionAfoot.lines(region, s).join('\n');
         for (const stage of ['af_one', 'af_two', 'af_three', 'af_three_helped']) { expect(kyr).toContain(`Observe ${s.id}_${stage} `); }
-        expect(kyr).toMatch(new RegExp(`Action ${s.id}_af_lend\\(`));
+        expect(kyr).toMatch(new RegExp(`Action ${s.id}_af_lend "[^"]*" at ${s.id}_`));
       }
     }
   });

@@ -37,7 +37,7 @@ export class CastingAudit {
   static actions(file: string, text: string): Found[] {
     const out: Found[] = [], head = /\bAction\s+([\w{}]+)\s*[("]/g;
     for (let m = head.exec(text); m; m = head.exec(text)) {
-      const label = /"((?:[^"\\]|\\.)*)"(?:\s+at\s+\w+)?\s*\{/.exec(text.slice(m.index, m.index + 600));
+      const label = /"((?:[^"\\]|\\.)*)"(?:\s+at\s+[\w{}]+)?\s*\{/.exec(text.slice(m.index, m.index + 600));
       if (!label) { continue; }
       const open = m.index + label.index + label[0].length - 1, body = this.block(text, open);
       const effects = this.consequential.filter(e => new RegExp(`\\b${e}\\b`).test(body));

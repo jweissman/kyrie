@@ -56,8 +56,8 @@
   // Anyone can take the horse's head while he heaves: slower, and the horse has its own mind. Not once the meeting is
   // answered otherwise: a sack lifted off his load, the horse's head had still been offered, and his thanks after it
   // (round 6, the register's WM-03).
-  Action carter_lead(actor: group, site: place) "Lead the horse while he heaves" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {approach}) and state(cart, ditched)
+  Action carter_lead "Lead the horse while he heaves" at {approach} {
+    Requires state(cart, ditched)
       and not answered(actor).
     Time 3.
     On success { Retract state(cart, ditched). Assert state(cart, righted). Assert answered(actor). }
@@ -65,8 +65,8 @@
   }
   // One who can go unseen can lift a sack while his back is to the road: something to sell, and a man in {home} who
   // counts his sacks.
-  Action carter_lift(actor: group, site: place) "Steal a sack of meal off the cart" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {approach}) and capable(actor, stealth) and state(cart, ditched) and not wayIn(cart_robbed).
+  Action carter_lift "Steal a sack of meal off the cart" at {approach} {
+    Requires capable(actor, stealth) and state(cart, ditched) and not wayIn(cart_robbed).
     Time 1.
     On success { Assert wayIn(cart_robbed). Assert answered(actor). Assert knows(actor, cart_robbed). Give rations to actor. }
     Result "You lift a sack off the back of the cart. The wagoner is pushing at the wheel and does not turn round.".

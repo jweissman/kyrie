@@ -255,6 +255,18 @@ the same, a line earlier. `bin/kyrie lint` says the same, word for word. The cor
 test/small/act-place holds the fragment (the clause lowered to the four, with and without a Requires of its own, the
 parameters kept as written, the refusals at the line) and the corpus (no act writes the four out).
 
+**The templates (lang-35-1129).** The generators' templates (data/generation, data/origins: `*.kyrt`) wrote the four
+out 65 times in 14 files; 58 in 12 files say their place now (`Action {t}_room_read "Read the letter…" at {t}_room {`),
+one keeping its parameters as written (the rats' Sleep, with its caster). The other seven are not the shape: a
+survey of the tract where it stands, three openings where the act asks who else is at the site, the ewe's search, and
+the nest burned from either of two places. Proved the same: each converted file, its clause written out again, is
+the file it was, byte for byte; five seeds' worlds begun with each of eleven origins (54 worlds; s0 with kin refused before and after alike)
+make the same module,
+the order of a list and where its names were written set aside (a country's files are parted by their Kyr's length,
+so a shorter text lists a declaration elsewhere), and the same game but for where its names were written; a world
+begun with its values as text and as values the same module and game. test/small/act-place reads the templates too.
+The casting audit read a place after an act's words only as a name (`at \w+`): it reads a template's name now.
+
 ## Rows
 
 OR-2461 holds this direction (Mercy as an ontology and macro language, the two proving cases its first slices). The
