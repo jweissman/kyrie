@@ -538,6 +538,8 @@ Feature: Architecture and layers
       census sharpened, its baseline raised once, 21 → 54 in 25 files: it had missed every name with a property in its
       hole (`Rule ${r.id}_day when`: the community's people, the deep's loosed doors, the country's ties and tolls, the
       sky's turnings), and it now passes over a complaint that names a declaration and a text searched for one
-      (`Error(…)`, `includes(…)`), which write none. Left: community-writer.ts 10, region-writer.ts 7,
-      region-borders.ts 5, deep-loosed.ts 4, then twos and ones
+      (`Error(…)`, `includes(…)`), which write none. 29 Nov, lang-32-1129: the sky's states and the road across a
+      march (data/generation/scenes/weather.kyrt's sky and state, wild/march.kyrt; each country's weather, 247 states,
+      and each road module the same), 54 → 51 in 24 files. Left: community-writer.ts 10, region-writer.ts 7,
+      region-borders.ts 5 (the borders' rumour and notice), deep-loosed.ts 4, then twos and ones
     When: M22-beta, Instruments
