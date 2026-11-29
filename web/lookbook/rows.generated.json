@@ -26114,7 +26114,7 @@
           ],
           [
            "Weapons",
-           "any"
+           "Any; sets out with a longsword or battleaxe"
           ],
           [
            "Skills",
@@ -26122,7 +26122,7 @@
           ],
           [
            "Carries",
-           "Torch, Ten-foot pole"
+           "Torch, ten-foot pole"
           ]
          ],
          "rules": [],
@@ -26178,7 +26178,143 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Dig In (3), Rapid Strike (7), Weapon master (9), Veteran (13) and Unbroken (17)."
+         "after": "And Defend, as every calling. Later, by level: Dig In (3) and a feat (Savage Attacker, or another) (5).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A warrior fights for a living. Any farmhand can swing an axe; a warrior has been paid to swing it at folk who swung back, and has lived."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Most are younger sons and daughters of farms with more children than land. They go to a lord's levy or a town's watch and learn the trade there. The ones who come home whole tend to keep at it, since little else pays as well for a strong back."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Folk are glad of a warrior at the gate and uneasy with one at the table. A sworn warrior is trusted to stand where the danger comes; a hired one is trusted as far as the next purse. In a village the old soldier is sent for before the reeve when a brawl wants settling."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Warriors gather where wages are paid: a garrison's yard, or the inn at the head of a caravan road. Between seasons they drink together and compare scars. An old sergeant's word on a stranger counts for more there than any letter."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A warrior is paid by the day on the road and by the season in a garrison, a few coin a week and board. A company that clears a barrow takes a share of what it carries out, and argues over the shares."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           2
+          ],
+          [
+           "Dex",
+           1
+          ],
+          [
+           "Con",
+           2
+          ],
+          [
+           "Int",
+           -1
+          ],
+          [
+           "Wis",
+           -1
+          ],
+          [
+           "Cha",
+           0
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d12"
+          ],
+          [
+           "Leans on",
+           "Strength and Constitution"
+          ],
+          [
+           "Saves",
+           "Fortitude best, Will worst"
+          ],
+          [
+           "Armour",
+           "Any; sets out in the best of ring mail, scale mail or chain mail"
+          ],
+          [
+           "Weapons",
+           "Any; sets out with a longsword or battleaxe"
+          ],
+          [
+           "Carries",
+           "Torch, ten-foot pole"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Skills",
+           "Brawn, Intimidation"
+          ],
+          [
+           "Can learn",
+           "Climbing, mending, woodcraft, digging, insight, persuasion"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "gains": [
+            "Begins knowing Guard, Taunt, Steel Yourself, Cleave, Prepare Charge, Charge, Set Spear, Second Wind, Sweeping Strike"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "gains": [
+            "Dig In"
+           ]
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "gains": [
+            "a feat (Savage Attacker, or another)"
+           ]
+          }
+         ],
+         "ways": [
+          {
+           "id": "toughness",
+           "name": "Toughness",
+           "line": "1 harder to hit, +2 against death, resists 10% of all."
+          },
+          {
+           "id": "brave",
+           "name": "Bravery",
+           "line": "+2 evasion, +3 against fear, +2 against charms."
+          },
+          {
+           "id": "strong_willed",
+           "name": "Strong Willed",
+           "line": "+1 to hit, +3 against magic, +2 against madness."
+          }
+         ]
         }
        },
        {
@@ -26203,7 +26339,7 @@
           ],
           [
            "Weapons",
-           "blade, staff, dart, sling (light)"
+           "Blade, staff, dart, sling (light); sets out with a staff or dagger"
           ],
           [
            "Skills",
@@ -26228,7 +26364,174 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. More first spells come with its art, chosen next."
+         "after": "And Defend, as every calling. More first spells come with its art, chosen next.",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A mage works magic by learning it. Spells are copied out and fixed in the memory each morning, then cast by the reasoning mind. The art is old and narrow, and each school of it keeps its own books."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "A mage is chosen young by a master who needs a copyist, or comes to the art late with a book bought out of a dead man's chest. The first years are ink and failure either way. Few have the patience, and fewer still have the eyes for it at forty."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Folk ask a mage for small things, a lost ring found or a fever named, and pay gladly. They fear the large ones. A mage is trusted with what is written and never with what is owed; in most towns a mage may not hold land."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Mages keep to the cities, near the libraries and near each other's quarrels. A school is often one house and its apprentices. They meet over a manuscript worth arguing about, and between meetings they write each other long letters."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A mage is paid by the task, and paid well when the task is dangerous. A village will save for a year to have its well warded against fever. Most of what a mage earns goes on books and on the candles to read them by."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           -2
+          ],
+          [
+           "Dex",
+           1
+          ],
+          [
+           "Con",
+           -1
+          ],
+          [
+           "Int",
+           3
+          ],
+          [
+           "Wis",
+           1
+          ],
+          [
+           "Cha",
+           0
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d4"
+          ],
+          [
+           "Leans on",
+           "Intelligence"
+          ],
+          [
+           "Saves",
+           "Will best, Fortitude worst"
+          ],
+          [
+           "Armour",
+           "None, cloth only; sets out in clothing"
+          ],
+          [
+           "Weapons",
+           "Blade, staff, dart, sling (light); sets out with a staff or dagger"
+          ],
+          [
+           "Carries",
+           "Spellbook"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Casts",
+           "by Intelligence, spells prepared from a book; a first-level slot more at 14"
+          ],
+          [
+           "Skills",
+           "Lore"
+          ],
+          [
+           "Can learn",
+           "Reading the dead, insight, persuasion, deception"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "casts": "1 of level 1",
+           "gains": [
+            "Begins knowing Light",
+            "its first spells, by its way"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "casts": "2 of level 1",
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "casts": "2 of level 1, 1 of level 2",
+           "gains": []
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "casts": "2 of level 1, 2 of level 2",
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "casts": "2 of level 1, 2 of level 2, 1 of level 3",
+           "gains": []
+          }
+         ],
+         "ways": [
+          {
+           "id": "abjurer",
+           "name": "Abjuration Specialist",
+           "line": "You are skilled in protective magics and wards."
+          },
+          {
+           "id": "conjurer",
+           "name": "Conjuration Specialist",
+           "line": "You are skilled in summoning creatures and teleportation magics."
+          },
+          {
+           "id": "diviner",
+           "name": "Divination Specialist",
+           "line": "You are skilled in divination and scrying magics."
+          },
+          {
+           "id": "enchanter",
+           "name": "Enchantment Specialist",
+           "line": "You are skilled in enchantment magics, influencing the minds and emotions of others."
+          },
+          {
+           "id": "evoker",
+           "name": "Evocation Specialist",
+           "line": "You are skilled in offensive and elemental magics."
+          },
+          {
+           "id": "illusionist",
+           "name": "Illusion Specialist",
+           "line": "You are skilled in illusion and mind-affecting magics."
+          },
+          {
+           "id": "necromancer",
+           "name": "Necromancy Specialist",
+           "line": "You are skilled in necromantic magics, manipulating life and death."
+          },
+          {
+           "id": "transmuter",
+           "name": "Transmutation Specialist",
+           "line": "You are skilled in transmutation magics, altering the properties of matter and energy."
+          }
+         ]
         }
        },
        {
@@ -26253,11 +26556,11 @@
           ],
           [
            "Armour",
-           "leather (light)"
+           "Leather (light); sets out in the best of leather armor or studded leather armor"
           ],
           [
            "Weapons",
-           "blade, bow, crossbow, dart, sling (light, medium)"
+           "Blade, bow, crossbow, dart, sling (light or medium); sets out with a dagger, dart or shortsword"
           ],
           [
            "Skills",
@@ -26301,7 +26604,127 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Hide (3), Slippery (7), Rapid Strike (11), Killing eye (13) and Veteran (17)."
+         "after": "And Defend, as every calling. Later, by level: Hide (3) and a feat (Silent Footsteps, or another) (5).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A thief lives by the quiet hand: the lock opened without its key, the room crossed without a sound. The name is older than the trade's honesty, and not every thief steals."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Thieves are made in cities, where a child with quick fingers is noticed early by the wrong people, or the right ones. They learn at an older thief's elbow. A locksmith's apprentice gone bad is the same thing with better tools."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Nobody admits to trusting a thief. Merchants hire them all the same, to test a strongroom or open a dead debtor's chest, and a reeve will pay one to read a forged seal. They are feared in the market and welcome in a barrow, where a trap found is a life kept."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Thieves meet in the back rooms of inns that ask no names, and in the guilds the cities pretend are not there. A guild keeps its streets and its rates. A thief who works outside them is soon found, and not by the watch."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A thief is paid by the job, half before and half after, or by a share of what is carried out. An honest picklock takes a fee; a dishonest one takes a tenth of what the fee was for."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           -1
+          ],
+          [
+           "Dex",
+           2
+          ],
+          [
+           "Con",
+           1
+          ],
+          [
+           "Int",
+           1
+          ],
+          [
+           "Wis",
+           -1
+          ],
+          [
+           "Cha",
+           1
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d6"
+          ],
+          [
+           "Leans on",
+           "Dexterity"
+          ],
+          [
+           "Saves",
+           "Reflex best, Fortitude worst"
+          ],
+          [
+           "Armour",
+           "Leather (light); sets out in the best of leather armor or studded leather armor"
+          ],
+          [
+           "Weapons",
+           "Blade, bow, crossbow, dart, sling (light or medium); sets out with a dagger, dart or shortsword"
+          ],
+          [
+           "Carries",
+           "Thieves' tools"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Skills",
+           "Lockwork, Trapwork, Stealth, Deception"
+          ],
+          [
+           "Can learn",
+           "Climbing, insight, persuasion, lore, tumbling"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "gains": [
+            "Begins knowing Dodge, Poison Weapon, Smoke Screen, Backstab, Dirty Trick"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "gains": [
+            "Hide"
+           ]
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "gains": [
+            "a feat (Silent Footsteps, or another)"
+           ]
+          }
+         ],
+         "ways": []
         }
        },
        {
@@ -26326,7 +26749,7 @@
           ],
           [
            "Weapons",
-           "blade, bow, crossbow, polearm (light, medium)"
+           "Blade, bow, crossbow, polearm (light or medium); sets out with a longsword, spear, javelin or shortbow"
           ],
           [
            "Skills",
@@ -26334,7 +26757,7 @@
           ],
           [
            "Carries",
-           "Bedroll, Firewood, Flask"
+           "Bedroll, firewood, flask"
           ]
          ],
          "rules": [],
@@ -26365,7 +26788,125 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Hide (3), Arrow Volley (7), Weapon master (10), Rapid Fire (13) and Veteran (17)."
+         "after": "And Defend, as every calling. Later, by level: Hide (3).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A ranger knows the wild country well enough to live in it and to bring others through it. The craft is reading the ground and the weather, with a bow for whatever the safe way does not avoid."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Rangers come from the edges of the settled land, the children of foresters and of poachers. They learn from an older ranger a season at a time, until they can be left alone in the hills for a month."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Townsfolk find rangers rough, and are glad of them when the wolves come down. A ranger is trusted to know the way and not to say where it goes. Lords hire them to keep the marches, and suspect them of keeping the deer as well."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Rangers do not gather much. They meet at the last inn before the wild country, or at the lodges the marches keep for them. A ranger knows a few others by name and leaves word for them where only a ranger would look."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A ranger is paid by the day to guide and by the carcass to hunt. A march-warden's ranger has a lord's wage and a cottage. The rest sell meat and furs in the autumn and guide whoever pays in the spring."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           1
+          ],
+          [
+           "Dex",
+           2
+          ],
+          [
+           "Con",
+           1
+          ],
+          [
+           "Int",
+           0
+          ],
+          [
+           "Wis",
+           2
+          ],
+          [
+           "Cha",
+           -1
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d10"
+          ],
+          [
+           "Leans on",
+           "Dexterity and Wisdom"
+          ],
+          [
+           "Saves",
+           "Reflex best, Will worst"
+          ],
+          [
+           "Armour",
+           "Any (light or medium); sets out in the best of leather armor, chain mail, studded leather armor or scale mail"
+          ],
+          [
+           "Weapons",
+           "Blade, bow, crossbow, polearm (light or medium); sets out with a longsword, spear, javelin or shortbow"
+          ],
+          [
+           "Carries",
+           "Bedroll, firewood, flask"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Skills",
+           "Woodcraft"
+          ],
+          [
+           "Can learn",
+           "Wayfinding, stealth, climbing, mending, trapwork"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "gains": [
+            "Begins knowing Call Animal Companion, Set Spear, Hunter's Mark, Ensnare"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "gains": [
+            "Hide"
+           ]
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "gains": []
+          }
+         ],
+         "ways": []
         }
        },
        {
@@ -26390,7 +26931,7 @@
           ],
           [
            "Weapons",
-           "unarmed"
+           "Unarmed; sets out with a fist"
           ],
           [
            "Skills",
@@ -26398,7 +26939,7 @@
           ],
           [
            "Carries",
-           "Robe, Alms bowl, Needle and thread"
+           "Robe, alms bowl, needle and thread"
           ]
          ],
          "rules": [],
@@ -26434,7 +26975,141 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Fleet (3), Rapid Strike (7), Diamond body (11), Veteran (13) and Unbroken (17)."
+         "after": "And Defend, as every calling. Later, by level: Fleet (3).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A monk is trained to fight with empty hands and to keep the body as a discipline. The orders hold that a mind made still can take a blow and give one back without anger."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Most monks were given to an order as children, by a family with a mouth too many. Others come to its gate grown, with nothing left for them elsewhere. The order keeps them for years before it lets them walk out again."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Folk give a monk bread and a place by the fire, and expect a prayer for it. A monk is trusted with a sick child and with a message, for a monk is not thought to lie. Lords are warier, since an order answers to its abbot and not to the castle."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Monks keep to the houses of their orders, high up or far out, and to the roads between them. A wandering monk sleeps in barns and wayside shrines, and knows which villages will feed a stranger."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A monk owns what they can carry and is paid in alms. What is given beyond a meal goes back to the order. Hired to guard a road, a monk takes their board and lets the master name the gift."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           1
+          ],
+          [
+           "Dex",
+           2
+          ],
+          [
+           "Con",
+           1
+          ],
+          [
+           "Int",
+           0
+          ],
+          [
+           "Wis",
+           2
+          ],
+          [
+           "Cha",
+           0
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d8"
+          ],
+          [
+           "Leans on",
+           "Dexterity and Wisdom"
+          ],
+          [
+           "Saves",
+           "Reflex best, Will worst"
+          ],
+          [
+           "Armour",
+           "None, cloth only; sets out in clothing"
+          ],
+          [
+           "Weapons",
+           "Unarmed; sets out with a fist"
+          ],
+          [
+           "Carries",
+           "Robe, alms bowl, needle and thread"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Skills",
+           "Climbing, Mending, Insight, Tumbling"
+          ],
+          [
+           "Can learn",
+           "Stealth, lore, persuasion, woodcraft"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "gains": [
+            "Begins knowing Roundhouse Kick, Flurry of Blows, Meditate, Dodge, Second Wind"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "gains": [
+            "Fleet"
+           ]
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "gains": []
+          }
+         ],
+         "ways": [
+          {
+           "id": "wise",
+           "name": "Wisdom",
+           "line": "+2 against madness, Wisdom +2. Wisdom: +2 against madness, Wisdom +2, +3 to searching."
+          },
+          {
+           "id": "compassion",
+           "name": "Compassionate Heart",
+           "line": "+1d4 healing, +2 against fear, Charisma +2."
+          },
+          {
+           "id": "discipline",
+           "name": "Disciplined Mind",
+           "line": "+1 to every roll, +2 against magic, +2 against madness."
+          }
+         ]
         }
        },
        {
@@ -26459,7 +27134,7 @@
           ],
           [
            "Weapons",
-           "club, staff, blade, spear, crossbow (light)"
+           "Club, staff, blade, spear, crossbow (light); sets out with a staff, dagger, club, spear or light crossbow"
           ],
           [
            "Skills",
@@ -26467,7 +27142,7 @@
           ],
           [
            "Carries",
-           "Candle, Chalk"
+           "Candle, chalk"
           ]
          ],
          "rules": [],
@@ -26488,7 +27163,133 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: A held mind (2), Fleet (5), Diamond body (9), Slippery (13) and Veteran (17)."
+         "after": "And Defend, as every calling. Later, by level: A held mind (2).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A mystic works the arts of the mind alone, and nothing of it is learned from a book. A mystic has been taught to turn the will outward, so that it strikes like a hand or reads what another feels under their words."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Mystics are found, not made: a child who knows what the room is thinking and frightens the family. If the child is lucky, a mystic finds them and takes them away to be taught, one to one, through years of stillness. If not, the village decides the child is mad."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Folk are not sure what a mystic is, and dislike not knowing. They will pay one to say whether a man is lying, and afterwards avoid the one who said it. A priest calls the art a gift misused; a mage calls it no art at all."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Mystics gather hardly anywhere. There are too few to make a house of, and they do not seek each other out. Two mystics in one town notice each other on the first day, and say nothing."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A mystic is paid for the truth of things: whether a buyer means to pay, or a witness saw what he swears to. It is uncertain work and poorly paid. Most live by a plainer trade and keep the other to themselves."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           -1
+          ],
+          [
+           "Dex",
+           1
+          ],
+          [
+           "Con",
+           0
+          ],
+          [
+           "Int",
+           3
+          ],
+          [
+           "Wis",
+           1
+          ],
+          [
+           "Cha",
+           0
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d6"
+          ],
+          [
+           "Leans on",
+           "Intelligence"
+          ],
+          [
+           "Saves",
+           "Will best, Fortitude worst"
+          ],
+          [
+           "Armour",
+           "None, cloth only; sets out in clothing"
+          ],
+          [
+           "Weapons",
+           "Club, staff, blade, spear, crossbow (light); sets out with a staff, dagger, club, spear or light crossbow"
+          ],
+          [
+           "Carries",
+           "Candle, chalk"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Powers",
+           "by Intelligence, a pool of points back with a long rest"
+          ],
+          [
+           "Skills",
+           "Lore"
+          ],
+          [
+           "Can learn",
+           "Insight, persuasion, wayfinding, astronomy"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "casts": "2 power points",
+           "gains": [
+            "Begins knowing Mind Thrust, Inertial Armour"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "casts": "6 power points",
+           "gains": [
+            "A held mind"
+           ]
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "casts": "11 power points",
+           "gains": []
+          }
+         ],
+         "ways": [
+          {
+           "id": "seer",
+           "name": "Seer",
+           "line": "Skilled in wayfinding."
+          },
+          {
+           "id": "telepath",
+           "name": "Telepath",
+           "line": "Skilled in insight and persuasion."
+          }
+         ]
         }
        }
       ],
@@ -26640,7 +27441,12 @@
      {
       "step": "calling",
       "head": "Calling",
-      "name": "Warrior"
+      "name": "Warrior",
+      "figure": {
+       "sheet": "callings",
+       "at": 2,
+       "of": 6
+      }
      },
      {
       "step": "name",
@@ -27237,7 +28043,7 @@
           ],
           [
            "Weapons",
-           "any"
+           "Any; sets out with a longsword or battleaxe"
           ],
           [
            "Skills",
@@ -27245,7 +28051,7 @@
           ],
           [
            "Carries",
-           "Torch, Ten-foot pole"
+           "Torch, ten-foot pole"
           ]
          ],
          "rules": [],
@@ -27301,7 +28107,143 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Dig In (3), Rapid Strike (7), Weapon master (9), Veteran (13) and Unbroken (17)."
+         "after": "And Defend, as every calling. Later, by level: Dig In (3) and a feat (Savage Attacker, or another) (5).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A warrior fights for a living. Any farmhand can swing an axe; a warrior has been paid to swing it at folk who swung back, and has lived."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Most are younger sons and daughters of farms with more children than land. They go to a lord's levy or a town's watch and learn the trade there. The ones who come home whole tend to keep at it, since little else pays as well for a strong back."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Folk are glad of a warrior at the gate and uneasy with one at the table. A sworn warrior is trusted to stand where the danger comes; a hired one is trusted as far as the next purse. In a village the old soldier is sent for before the reeve when a brawl wants settling."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Warriors gather where wages are paid: a garrison's yard, or the inn at the head of a caravan road. Between seasons they drink together and compare scars. An old sergeant's word on a stranger counts for more there than any letter."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A warrior is paid by the day on the road and by the season in a garrison, a few coin a week and board. A company that clears a barrow takes a share of what it carries out, and argues over the shares."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           2
+          ],
+          [
+           "Dex",
+           1
+          ],
+          [
+           "Con",
+           2
+          ],
+          [
+           "Int",
+           -1
+          ],
+          [
+           "Wis",
+           -1
+          ],
+          [
+           "Cha",
+           0
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d12"
+          ],
+          [
+           "Leans on",
+           "Strength and Constitution"
+          ],
+          [
+           "Saves",
+           "Fortitude best, Will worst"
+          ],
+          [
+           "Armour",
+           "Any; sets out in the best of ring mail, scale mail or chain mail"
+          ],
+          [
+           "Weapons",
+           "Any; sets out with a longsword or battleaxe"
+          ],
+          [
+           "Carries",
+           "Torch, ten-foot pole"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Skills",
+           "Brawn, Intimidation"
+          ],
+          [
+           "Can learn",
+           "Climbing, mending, woodcraft, digging, insight, persuasion"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "gains": [
+            "Begins knowing Guard, Taunt, Steel Yourself, Cleave, Prepare Charge, Charge, Set Spear, Second Wind, Sweeping Strike"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "gains": [
+            "Dig In"
+           ]
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "gains": [
+            "a feat (Savage Attacker, or another)"
+           ]
+          }
+         ],
+         "ways": [
+          {
+           "id": "toughness",
+           "name": "Toughness",
+           "line": "1 harder to hit, +2 against death, resists 10% of all."
+          },
+          {
+           "id": "brave",
+           "name": "Bravery",
+           "line": "+2 evasion, +3 against fear, +2 against charms."
+          },
+          {
+           "id": "strong_willed",
+           "name": "Strong Willed",
+           "line": "+1 to hit, +3 against magic, +2 against madness."
+          }
+         ]
         }
        },
        {
@@ -27326,7 +28268,7 @@
           ],
           [
            "Weapons",
-           "blade, staff, dart, sling (light)"
+           "Blade, staff, dart, sling (light); sets out with a staff or dagger"
           ],
           [
            "Skills",
@@ -27351,7 +28293,174 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. More first spells come with its art, chosen next."
+         "after": "And Defend, as every calling. More first spells come with its art, chosen next.",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A mage works magic by learning it. Spells are copied out and fixed in the memory each morning, then cast by the reasoning mind. The art is old and narrow, and each school of it keeps its own books."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "A mage is chosen young by a master who needs a copyist, or comes to the art late with a book bought out of a dead man's chest. The first years are ink and failure either way. Few have the patience, and fewer still have the eyes for it at forty."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Folk ask a mage for small things, a lost ring found or a fever named, and pay gladly. They fear the large ones. A mage is trusted with what is written and never with what is owed; in most towns a mage may not hold land."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Mages keep to the cities, near the libraries and near each other's quarrels. A school is often one house and its apprentices. They meet over a manuscript worth arguing about, and between meetings they write each other long letters."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A mage is paid by the task, and paid well when the task is dangerous. A village will save for a year to have its well warded against fever. Most of what a mage earns goes on books and on the candles to read them by."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           -2
+          ],
+          [
+           "Dex",
+           1
+          ],
+          [
+           "Con",
+           -1
+          ],
+          [
+           "Int",
+           3
+          ],
+          [
+           "Wis",
+           1
+          ],
+          [
+           "Cha",
+           0
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d4"
+          ],
+          [
+           "Leans on",
+           "Intelligence"
+          ],
+          [
+           "Saves",
+           "Will best, Fortitude worst"
+          ],
+          [
+           "Armour",
+           "None, cloth only; sets out in clothing"
+          ],
+          [
+           "Weapons",
+           "Blade, staff, dart, sling (light); sets out with a staff or dagger"
+          ],
+          [
+           "Carries",
+           "Spellbook"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Casts",
+           "by Intelligence, spells prepared from a book; a first-level slot more at 14"
+          ],
+          [
+           "Skills",
+           "Lore"
+          ],
+          [
+           "Can learn",
+           "Reading the dead, insight, persuasion, deception"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "casts": "1 of level 1",
+           "gains": [
+            "Begins knowing Light",
+            "its first spells, by its way"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "casts": "2 of level 1",
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "casts": "2 of level 1, 1 of level 2",
+           "gains": []
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "casts": "2 of level 1, 2 of level 2",
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "casts": "2 of level 1, 2 of level 2, 1 of level 3",
+           "gains": []
+          }
+         ],
+         "ways": [
+          {
+           "id": "abjurer",
+           "name": "Abjuration Specialist",
+           "line": "You are skilled in protective magics and wards."
+          },
+          {
+           "id": "conjurer",
+           "name": "Conjuration Specialist",
+           "line": "You are skilled in summoning creatures and teleportation magics."
+          },
+          {
+           "id": "diviner",
+           "name": "Divination Specialist",
+           "line": "You are skilled in divination and scrying magics."
+          },
+          {
+           "id": "enchanter",
+           "name": "Enchantment Specialist",
+           "line": "You are skilled in enchantment magics, influencing the minds and emotions of others."
+          },
+          {
+           "id": "evoker",
+           "name": "Evocation Specialist",
+           "line": "You are skilled in offensive and elemental magics."
+          },
+          {
+           "id": "illusionist",
+           "name": "Illusion Specialist",
+           "line": "You are skilled in illusion and mind-affecting magics."
+          },
+          {
+           "id": "necromancer",
+           "name": "Necromancy Specialist",
+           "line": "You are skilled in necromantic magics, manipulating life and death."
+          },
+          {
+           "id": "transmuter",
+           "name": "Transmutation Specialist",
+           "line": "You are skilled in transmutation magics, altering the properties of matter and energy."
+          }
+         ]
         }
        },
        {
@@ -27376,11 +28485,11 @@
           ],
           [
            "Armour",
-           "leather (light)"
+           "Leather (light); sets out in the best of leather armor or studded leather armor"
           ],
           [
            "Weapons",
-           "blade, bow, crossbow, dart, sling (light, medium)"
+           "Blade, bow, crossbow, dart, sling (light or medium); sets out with a dagger, dart or shortsword"
           ],
           [
            "Skills",
@@ -27424,7 +28533,127 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Hide (3), Slippery (7), Rapid Strike (11), Killing eye (13) and Veteran (17)."
+         "after": "And Defend, as every calling. Later, by level: Hide (3) and a feat (Silent Footsteps, or another) (5).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A thief lives by the quiet hand: the lock opened without its key, the room crossed without a sound. The name is older than the trade's honesty, and not every thief steals."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Thieves are made in cities, where a child with quick fingers is noticed early by the wrong people, or the right ones. They learn at an older thief's elbow. A locksmith's apprentice gone bad is the same thing with better tools."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Nobody admits to trusting a thief. Merchants hire them all the same, to test a strongroom or open a dead debtor's chest, and a reeve will pay one to read a forged seal. They are feared in the market and welcome in a barrow, where a trap found is a life kept."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Thieves meet in the back rooms of inns that ask no names, and in the guilds the cities pretend are not there. A guild keeps its streets and its rates. A thief who works outside them is soon found, and not by the watch."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A thief is paid by the job, half before and half after, or by a share of what is carried out. An honest picklock takes a fee; a dishonest one takes a tenth of what the fee was for."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           -1
+          ],
+          [
+           "Dex",
+           2
+          ],
+          [
+           "Con",
+           1
+          ],
+          [
+           "Int",
+           1
+          ],
+          [
+           "Wis",
+           -1
+          ],
+          [
+           "Cha",
+           1
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d6"
+          ],
+          [
+           "Leans on",
+           "Dexterity"
+          ],
+          [
+           "Saves",
+           "Reflex best, Fortitude worst"
+          ],
+          [
+           "Armour",
+           "Leather (light); sets out in the best of leather armor or studded leather armor"
+          ],
+          [
+           "Weapons",
+           "Blade, bow, crossbow, dart, sling (light or medium); sets out with a dagger, dart or shortsword"
+          ],
+          [
+           "Carries",
+           "Thieves' tools"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Skills",
+           "Lockwork, Trapwork, Stealth, Deception"
+          ],
+          [
+           "Can learn",
+           "Climbing, insight, persuasion, lore, tumbling"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "gains": [
+            "Begins knowing Dodge, Poison Weapon, Smoke Screen, Backstab, Dirty Trick"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "gains": [
+            "Hide"
+           ]
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "gains": [
+            "a feat (Silent Footsteps, or another)"
+           ]
+          }
+         ],
+         "ways": []
         }
        },
        {
@@ -27449,7 +28678,7 @@
           ],
           [
            "Weapons",
-           "blade, bow, crossbow, polearm (light, medium)"
+           "Blade, bow, crossbow, polearm (light or medium); sets out with a longsword, spear, javelin or shortbow"
           ],
           [
            "Skills",
@@ -27457,7 +28686,7 @@
           ],
           [
            "Carries",
-           "Bedroll, Firewood, Flask"
+           "Bedroll, firewood, flask"
           ]
          ],
          "rules": [],
@@ -27488,7 +28717,125 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Hide (3), Arrow Volley (7), Weapon master (10), Rapid Fire (13) and Veteran (17)."
+         "after": "And Defend, as every calling. Later, by level: Hide (3).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A ranger knows the wild country well enough to live in it and to bring others through it. The craft is reading the ground and the weather, with a bow for whatever the safe way does not avoid."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Rangers come from the edges of the settled land, the children of foresters and of poachers. They learn from an older ranger a season at a time, until they can be left alone in the hills for a month."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Townsfolk find rangers rough, and are glad of them when the wolves come down. A ranger is trusted to know the way and not to say where it goes. Lords hire them to keep the marches, and suspect them of keeping the deer as well."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Rangers do not gather much. They meet at the last inn before the wild country, or at the lodges the marches keep for them. A ranger knows a few others by name and leaves word for them where only a ranger would look."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A ranger is paid by the day to guide and by the carcass to hunt. A march-warden's ranger has a lord's wage and a cottage. The rest sell meat and furs in the autumn and guide whoever pays in the spring."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           1
+          ],
+          [
+           "Dex",
+           2
+          ],
+          [
+           "Con",
+           1
+          ],
+          [
+           "Int",
+           0
+          ],
+          [
+           "Wis",
+           2
+          ],
+          [
+           "Cha",
+           -1
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d10"
+          ],
+          [
+           "Leans on",
+           "Dexterity and Wisdom"
+          ],
+          [
+           "Saves",
+           "Reflex best, Will worst"
+          ],
+          [
+           "Armour",
+           "Any (light or medium); sets out in the best of leather armor, chain mail, studded leather armor or scale mail"
+          ],
+          [
+           "Weapons",
+           "Blade, bow, crossbow, polearm (light or medium); sets out with a longsword, spear, javelin or shortbow"
+          ],
+          [
+           "Carries",
+           "Bedroll, firewood, flask"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Skills",
+           "Woodcraft"
+          ],
+          [
+           "Can learn",
+           "Wayfinding, stealth, climbing, mending, trapwork"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "gains": [
+            "Begins knowing Call Animal Companion, Set Spear, Hunter's Mark, Ensnare"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "gains": [
+            "Hide"
+           ]
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "gains": []
+          }
+         ],
+         "ways": []
         }
        },
        {
@@ -27513,7 +28860,7 @@
           ],
           [
            "Weapons",
-           "unarmed"
+           "Unarmed; sets out with a fist"
           ],
           [
            "Skills",
@@ -27521,7 +28868,7 @@
           ],
           [
            "Carries",
-           "Robe, Alms bowl, Needle and thread"
+           "Robe, alms bowl, needle and thread"
           ]
          ],
          "rules": [],
@@ -27557,7 +28904,141 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Fleet (3), Rapid Strike (7), Diamond body (11), Veteran (13) and Unbroken (17)."
+         "after": "And Defend, as every calling. Later, by level: Fleet (3).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A monk is trained to fight with empty hands and to keep the body as a discipline. The orders hold that a mind made still can take a blow and give one back without anger."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Most monks were given to an order as children, by a family with a mouth too many. Others come to its gate grown, with nothing left for them elsewhere. The order keeps them for years before it lets them walk out again."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Folk give a monk bread and a place by the fire, and expect a prayer for it. A monk is trusted with a sick child and with a message, for a monk is not thought to lie. Lords are warier, since an order answers to its abbot and not to the castle."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Monks keep to the houses of their orders, high up or far out, and to the roads between them. A wandering monk sleeps in barns and wayside shrines, and knows which villages will feed a stranger."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A monk owns what they can carry and is paid in alms. What is given beyond a meal goes back to the order. Hired to guard a road, a monk takes their board and lets the master name the gift."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           1
+          ],
+          [
+           "Dex",
+           2
+          ],
+          [
+           "Con",
+           1
+          ],
+          [
+           "Int",
+           0
+          ],
+          [
+           "Wis",
+           2
+          ],
+          [
+           "Cha",
+           0
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d8"
+          ],
+          [
+           "Leans on",
+           "Dexterity and Wisdom"
+          ],
+          [
+           "Saves",
+           "Reflex best, Will worst"
+          ],
+          [
+           "Armour",
+           "None, cloth only; sets out in clothing"
+          ],
+          [
+           "Weapons",
+           "Unarmed; sets out with a fist"
+          ],
+          [
+           "Carries",
+           "Robe, alms bowl, needle and thread"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Skills",
+           "Climbing, Mending, Insight, Tumbling"
+          ],
+          [
+           "Can learn",
+           "Stealth, lore, persuasion, woodcraft"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "gains": [
+            "Begins knowing Roundhouse Kick, Flurry of Blows, Meditate, Dodge, Second Wind"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "gains": []
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "gains": [
+            "Fleet"
+           ]
+          },
+          {
+           "level": 4,
+           "experience": 6200,
+           "gains": []
+          },
+          {
+           "level": 5,
+           "experience": 10900,
+           "gains": []
+          }
+         ],
+         "ways": [
+          {
+           "id": "wise",
+           "name": "Wisdom",
+           "line": "+2 against madness, Wisdom +2. Wisdom: +2 against madness, Wisdom +2, +3 to searching."
+          },
+          {
+           "id": "compassion",
+           "name": "Compassionate Heart",
+           "line": "+1d4 healing, +2 against fear, Charisma +2."
+          },
+          {
+           "id": "discipline",
+           "name": "Disciplined Mind",
+           "line": "+1 to every roll, +2 against magic, +2 against madness."
+          }
+         ]
         }
        },
        {
@@ -27582,7 +29063,7 @@
           ],
           [
            "Weapons",
-           "club, staff, blade, spear, crossbow (light)"
+           "Club, staff, blade, spear, crossbow (light); sets out with a staff, dagger, club, spear or light crossbow"
           ],
           [
            "Skills",
@@ -27590,7 +29071,7 @@
           ],
           [
            "Carries",
-           "Candle, Chalk"
+           "Candle, chalk"
           ]
          ],
          "rules": [],
@@ -27611,7 +29092,133 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: A held mind (2), Fleet (5), Diamond body (9), Slippery (13) and Veteran (17)."
+         "after": "And Defend, as every calling. Later, by level: A held mind (2).",
+         "book": "Callings",
+         "text": [
+          {
+           "text": "A mystic works the arts of the mind alone, and nothing of it is learned from a book. A mystic has been taught to turn the will outward, so that it strikes like a hand or reads what another feels under their words."
+          },
+          {
+           "heading": "Who becomes one",
+           "text": "Mystics are found, not made: a child who knows what the room is thinking and frightens the family. If the child is lucky, a mystic finds them and takes them away to be taught, one to one, through years of stillness. If not, the village decides the child is mad."
+          },
+          {
+           "heading": "How they are seen",
+           "text": "Folk are not sure what a mystic is, and dislike not knowing. They will pay one to say whether a man is lying, and afterwards avoid the one who said it. A priest calls the art a gift misused; a mage calls it no art at all."
+          },
+          {
+           "heading": "Where they gather",
+           "text": "Mystics gather hardly anywhere. There are too few to make a house of, and they do not seek each other out. Two mystics in one town notice each other on the first day, and say nothing."
+          },
+          {
+           "heading": "What they are paid",
+           "text": "A mystic is paid for the truth of things: whether a buyer means to pay, or a witness saw what he swears to. It is uncertain work and poorly paid. Most live by a plainer trade and keep the other to themselves."
+          }
+         ],
+         "scores": [
+          [
+           "Str",
+           -1
+          ],
+          [
+           "Dex",
+           1
+          ],
+          [
+           "Con",
+           0
+          ],
+          [
+           "Int",
+           3
+          ],
+          [
+           "Wis",
+           1
+          ],
+          [
+           "Cha",
+           0
+          ]
+         ],
+         "statbox": [
+          [
+           "Hit die",
+           "d6"
+          ],
+          [
+           "Leans on",
+           "Intelligence"
+          ],
+          [
+           "Saves",
+           "Will best, Fortitude worst"
+          ],
+          [
+           "Armour",
+           "None, cloth only; sets out in clothing"
+          ],
+          [
+           "Weapons",
+           "Club, staff, blade, spear, crossbow (light); sets out with a staff, dagger, club, spear or light crossbow"
+          ],
+          [
+           "Carries",
+           "Candle, chalk"
+          ],
+          [
+           "Coin",
+           "None: a life's purse is the life's, not the calling's"
+          ],
+          [
+           "Powers",
+           "by Intelligence, a pool of points back with a long rest"
+          ],
+          [
+           "Skills",
+           "Lore"
+          ],
+          [
+           "Can learn",
+           "Insight, persuasion, wayfinding, astronomy"
+          ]
+         ],
+         "levels": [
+          {
+           "level": 1,
+           "experience": 0,
+           "casts": "2 power points",
+           "gains": [
+            "Begins knowing Mind Thrust, Inertial Armour"
+           ]
+          },
+          {
+           "level": 2,
+           "experience": 1000,
+           "casts": "6 power points",
+           "gains": [
+            "A held mind"
+           ]
+          },
+          {
+           "level": 3,
+           "experience": 3000,
+           "casts": "11 power points",
+           "gains": []
+          }
+         ],
+         "ways": [
+          {
+           "id": "seer",
+           "name": "Seer",
+           "line": "Skilled in wayfinding."
+          },
+          {
+           "id": "telepath",
+           "name": "Telepath",
+           "line": "Skilled in insight and persuasion."
+          }
+         ]
         }
        }
       ],
@@ -27763,7 +29370,12 @@
      {
       "step": "calling",
       "head": "Calling",
-      "name": "Warrior"
+      "name": "Warrior",
+      "figure": {
+       "sheet": "callings",
+       "at": 2,
+       "of": 6
+      }
      },
      {
       "step": "name",

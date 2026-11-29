@@ -2297,7 +2297,7 @@
 </div>
 <div>
 <dt>Weapons</dt>
-<dd>any</dd>
+<dd>Any; sets out with a longsword or battleaxe</dd>
 </div>
 <div>
 <dt>Skills</dt>
@@ -2305,7 +2305,7 @@
 </div>
 <div>
 <dt>Carries</dt>
-<dd>Torch, Ten-foot pole</dd>
+<dd>Torch, ten-foot pole</dd>
 </div>
 </dl>
 <section class="entry-group" aria-label="Begins knowing">
@@ -2340,7 +2340,7 @@
 </li>
 </ul>
 </section>
-<p class="entry-after">And Defend, as every calling. Later, by level: Dig In (3), Rapid Strike (7), Weapon master (9), Veteran (13) and Unbroken (17).</p>
+<p class="entry-after">And Defend, as every calling. Later, by level: Dig In (3) and a feat (Savage Attacker, or another) (5).</p>
 <div class="entry-take">
 <button type="button" data-control="row" class="choice-row take-row" data-action="take" data-take="warrior" data-nav="true" data-press="hold" style="--hold:650ms">
 <i class="prism-bar row-mark neutral" style="--prism:var(--row-neutral)" aria-hidden="true">
@@ -2360,7 +2360,7 @@
 <div class="composed-figures" data-figures="true">
 <button type="button" class="figure-card" data-control="figure" data-option="warrior" data-n="1" data-nav="true" data-considered="true" data-press="hold" style="--hold:650ms">
 <span class="figure-stand">
-<svg class="figure" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+<svg class="calling-figure figure-whole figure" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
 <defs>
 <mask id="figure-callings-2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-128" width="64" height="384">
@@ -2375,7 +2375,7 @@
 </button>
 <button type="button" class="figure-card" data-control="figure" data-option="mage" data-n="2" data-nav="true" data-press="hold" style="--hold:650ms">
 <span class="figure-stand">
-<svg class="figure" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
 <defs>
 <mask id="figure-callings-0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="0" width="64" height="384">
@@ -2390,7 +2390,7 @@
 </button>
 <button type="button" class="figure-card" data-control="figure" data-option="thief" data-n="3" data-nav="true" data-press="hold" style="--hold:650ms">
 <span class="figure-stand">
-<svg class="figure" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
 <defs>
 <mask id="figure-callings-1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-64" width="64" height="384">
@@ -2405,7 +2405,7 @@
 </button>
 <button type="button" class="figure-card" data-control="figure" data-option="ranger" data-n="4" data-nav="true" data-press="hold" style="--hold:650ms">
 <span class="figure-stand">
-<svg class="figure" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
 <defs>
 <mask id="figure-callings-5" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-320" width="64" height="384">
@@ -2420,7 +2420,7 @@
 </button>
 <button type="button" class="figure-card" data-control="figure" data-option="monk" data-n="5" data-nav="true" data-press="hold" style="--hold:650ms">
 <span class="figure-stand">
-<svg class="figure" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
 <defs>
 <mask id="figure-callings-3" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-192" width="64" height="384">
@@ -2435,7 +2435,7 @@
 </button>
 <button type="button" class="figure-card" data-control="figure" data-option="mystic" data-n="6" data-nav="true" data-press="hold" style="--hold:650ms">
 <span class="figure-stand">
-<svg class="figure" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+<svg class="calling-figure figure-icon figure" width="32" height="32" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
 <defs>
 <mask id="figure-callings-4" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-256" width="64" height="384">
@@ -2658,6 +2658,11 @@
 </button>
 </li>
 </ul>
+<button type="button" class="title-book" data-control="book-link" data-action="encyclopedia" data-nav="true" data-way="encyclopedia" aria-label="The encyclopedia: where to begin">
+<svg class="title-book-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+<path d="M8 4.2C6.4 3 4.2 2.6 1.5 2.8v9.4c2.7-.2 4.9.2 6.5 1.4 1.6-1.2 3.8-1.6 6.5-1.4V2.8C11.8 2.6 9.6 3 8 4.2zM8 4.2v9.4">
+</path>
+</svg>The encyclopedia</button>
 </nav>
 </div>
 </main>
@@ -2706,6 +2711,7 @@
 </button>
 </li>
 </ol>
+<button type="button" class="zx-quiet" data-control="zx-quiet" data-action="encyclopedia" aria-label="The encyclopedia: where to begin">The encyclopedia</button>
 <p class="zx-said" aria-live="polite">New Game: a new life</p>
 <p class="zx-foot">
 <span class="zx-foot-item">Q A move</span>
@@ -4172,8 +4178,8 @@
 <section data-specimen="figures/mono/-">
 <div>
 <div class="composed lookbook-element lookbook-figures">
-<p style="--figure:32px">
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Warrior">
+<p>
+<svg class="calling-figure figure-tiny" width="16" height="16" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Warrior">
 <defs>
 <mask id="figure-callings-2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-128" width="64" height="384">
@@ -4183,7 +4189,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-2)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mage">
+<svg class="calling-figure figure-tiny" width="16" height="16" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mage">
 <defs>
 <mask id="figure-callings-0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="0" width="64" height="384">
@@ -4193,7 +4199,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-0)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Thief">
+<svg class="calling-figure figure-tiny" width="16" height="16" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Thief">
 <defs>
 <mask id="figure-callings-1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-64" width="64" height="384">
@@ -4203,7 +4209,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-1)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Ranger">
+<svg class="calling-figure figure-tiny" width="16" height="16" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Ranger">
 <defs>
 <mask id="figure-callings-5" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-320" width="64" height="384">
@@ -4213,7 +4219,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-5)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Monk">
+<svg class="calling-figure figure-tiny" width="16" height="16" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Monk">
 <defs>
 <mask id="figure-callings-3" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-192" width="64" height="384">
@@ -4223,7 +4229,70 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-3)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mystic">
+<svg class="calling-figure figure-tiny" width="16" height="16" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mystic">
+<defs>
+<mask id="figure-callings-4" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<image href="paintings/figures/callings.png" x="0" y="-256" width="64" height="384">
+</image>
+</mask>
+</defs>
+<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-4)">
+</rect>
+</svg>
+<small>16 px</small>
+</p>
+<p>
+<svg class="calling-figure figure-icon" width="32" height="32" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Warrior">
+<defs>
+<mask id="figure-callings-2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<image href="paintings/figures/callings.png" x="0" y="-128" width="64" height="384">
+</image>
+</mask>
+</defs>
+<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-2)">
+</rect>
+</svg>
+<svg class="calling-figure figure-icon" width="32" height="32" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mage">
+<defs>
+<mask id="figure-callings-0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<image href="paintings/figures/callings.png" x="0" y="0" width="64" height="384">
+</image>
+</mask>
+</defs>
+<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-0)">
+</rect>
+</svg>
+<svg class="calling-figure figure-icon" width="32" height="32" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Thief">
+<defs>
+<mask id="figure-callings-1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<image href="paintings/figures/callings.png" x="0" y="-64" width="64" height="384">
+</image>
+</mask>
+</defs>
+<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-1)">
+</rect>
+</svg>
+<svg class="calling-figure figure-icon" width="32" height="32" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Ranger">
+<defs>
+<mask id="figure-callings-5" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<image href="paintings/figures/callings.png" x="0" y="-320" width="64" height="384">
+</image>
+</mask>
+</defs>
+<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-5)">
+</rect>
+</svg>
+<svg class="calling-figure figure-icon" width="32" height="32" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Monk">
+<defs>
+<mask id="figure-callings-3" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+<image href="paintings/figures/callings.png" x="0" y="-192" width="64" height="384">
+</image>
+</mask>
+</defs>
+<rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-3)">
+</rect>
+</svg>
+<svg class="calling-figure figure-icon" width="32" height="32" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mystic">
 <defs>
 <mask id="figure-callings-4" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-256" width="64" height="384">
@@ -4235,8 +4304,8 @@
 </svg>
 <small>32 px</small>
 </p>
-<p style="--figure:64px">
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Warrior">
+<p>
+<svg class="calling-figure figure-whole" width="64" height="64" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Warrior">
 <defs>
 <mask id="figure-callings-2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-128" width="64" height="384">
@@ -4246,7 +4315,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-2)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mage">
+<svg class="calling-figure figure-whole" width="64" height="64" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mage">
 <defs>
 <mask id="figure-callings-0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="0" width="64" height="384">
@@ -4256,7 +4325,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-0)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Thief">
+<svg class="calling-figure figure-whole" width="64" height="64" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Thief">
 <defs>
 <mask id="figure-callings-1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-64" width="64" height="384">
@@ -4266,7 +4335,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-1)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Ranger">
+<svg class="calling-figure figure-whole" width="64" height="64" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Ranger">
 <defs>
 <mask id="figure-callings-5" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-320" width="64" height="384">
@@ -4276,7 +4345,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-5)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Monk">
+<svg class="calling-figure figure-whole" width="64" height="64" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Monk">
 <defs>
 <mask id="figure-callings-3" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-192" width="64" height="384">
@@ -4286,7 +4355,7 @@
 <rect width="64" height="64" fill="currentColor" mask="url(#figure-callings-3)">
 </rect>
 </svg>
-<svg class="figure" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mystic">
+<svg class="calling-figure figure-whole" width="64" height="64" viewBox="0 0 64 64" focusable="false" role="img" aria-label="Mystic">
 <defs>
 <mask id="figure-callings-4" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
 <image href="paintings/figures/callings.png" x="0" y="-256" width="64" height="384">
