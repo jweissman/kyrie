@@ -26,6 +26,7 @@ import { SheetTurn } from './contact-sheet-turn';
 import { SheetUndercroft } from './contact-sheet-undercroft';
 import { SheetOpenings } from './contact-sheet-openings';
 import { SheetCallings } from './contact-sheet-callings';
+import { SheetStandings } from './contact-sheet-standings';
 
 export class ContactSheets {
   static option(args: string[], name: string, fallback: string): string {
@@ -40,7 +41,8 @@ export class ContactSheets {
   // (OR-2512, OR-2513, OR-2514).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
     ['turn', SheetTurn.walk], ['undercroft', SheetUndercroft.walk], ['hole', SheetOpenings.walkHole],
-    ['ravine', SheetOpenings.walkRavine], ['callings', SheetCallings.walk]];
+    ['ravine', SheetOpenings.walkRavine], ['callings', SheetCallings.walk],
+    ['standings', SheetStandings.walk]];
   // --core: the core pages alone, each at its full resolution, at a desk's, an upright tablet's and a phone's size, for
   // a design review (OR-1091: SheetCore); held to no ratchet, the whole run's to hold.
   static readonly core = '1280x800,820x1180,390x844';
