@@ -86,11 +86,22 @@ export class ZxHour {
       if (await p.locator('.zx-row[data-row="set-out"]').count()) { await this.look('the life made'); break; }
       await this.look(`making a life, step ${i + 1}`);
       const held = await p.locator('.zx-row[data-n="1"][data-press="hold"]').count();
-      await this.walk.take(1);
-      if (held) { await p.waitForTimeout(300); await this.walk.take(1); }
+      if (held && this.touch) { await this.hold(1); } else {
+        await this.walk.take(1);
+        if (held) { await p.waitForTimeout(300); await this.walk.take(1); }
+      }
       await p.waitForTimeout(800);
     }
     await this.take(/^Set out/);
+  }
+  // A held row taken by a finger as a player takes it: pressed and held past the engine's hold, then let go.
+  async hold(n: number) {
+    const box = await this.page.locator(`.zx-row[data-n="${n}"]`).first().boundingBox();
+    if (!box) { return; }
+    await this.page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await this.page.mouse.down();
+    await this.page.waitForTimeout(900);
+    await this.page.mouse.up();
   }
   async opening() { await this.walk.opening(async i => { await this.look(`the opening, page ${i + 1}`); }); }
   // The town: talk to whoever is at the first scene and leave; the store, its keeper talked to, a trade: the cheapest
