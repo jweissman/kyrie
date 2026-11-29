@@ -112,9 +112,9 @@
   Rule {t}_dogs_turn when at(party, {t}_green) and watch(clock) >= 1 and not dark() and not {t}_dogs_turned(party) and not {t}_animals_known(party) { Assert {t}_dogs_turned(party). }
   Rule {t}_dogs_gone when {t}_dogs_turned(party) and not at(party, {t}_green) and not {t}_dogs_past(party) { Assert {t}_dogs_past(party). }
   Observe {t}_dogs_event at {t}_green as sign when {t}_dogs_turned(party) and not {t}_dogs_past(party) "Every dog in {town} lifts its head at once. They all look toward the hill: the inn's dog on the step, a lurcher by the well, two by the boat-sheds. The geese stop. From the stones on the hill come four notes, three down and one up, so faint you could not swear to them. A gull cries. The dogs put their heads down, and nobody says a word." teaches {t}_dogs_seen.
-  Action {t}_look_hill(actor: group, site: place) "Look up at the hill" {
+  Action {t}_look_hill "Look up at the hill" at {t}_green {
     Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_green) and {t}_dogs_turned(actor) and not {t}_hill_looked(actor) and not dark().
+    Requires {t}_dogs_turned(actor) and not {t}_hill_looked(actor) and not dark().
     On success { Assert {t}_hill_looked(actor). }
     Result "Above the last roofs the hill rises in wet bracken to a ring of old stones. Nothing moves there. The path up starts behind the houses, and nobody is on it.".
   }

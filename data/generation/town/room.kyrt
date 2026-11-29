@@ -37,8 +37,8 @@
   // scrivener's says of it then.
   Observe {t}_letter_sent_up at {t}_scriv instead of {t}_letter_waiting when {t}_rented(party) and {t}_letter_sent(party) and not {t}_letter_read(party) and watch(clock) >= {t}_letter_at(party) + 144 "There is no letter for you under the stone: the scrivener has sent it up to your room.".
   Observe {t}_room_letter at {t}_room as sign when {t}_rented(party) and {t}_letter_sent(party) and not {t}_letter_read(party) and watch(clock) >= {t}_letter_at(party) + 144 "On the pillow lies a letter sent up from the scrivener's, in a hand you know.".
-  Action {t}_room_read(actor: group, site: place) "Read the letter from home left on your pillow" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_room) and {t}_rented(actor) and {t}_letter_sent(actor) and not {t}_letter_read(actor) and watch(clock) >= {t}_letter_at(actor) + 144.
+  Action {t}_room_read "Read the letter from home left on your pillow" at {t}_room {
+    Requires {t}_rented(actor) and {t}_letter_sent(actor) and not {t}_letter_read(actor) and watch(clock) >= {t}_letter_at(actor) + 144.
     Time 10 minutes.
     On success { Assert {t}_letter_read(actor). }
     Result "The letter is from {letterfrom}. You read it by the window. {letter}".

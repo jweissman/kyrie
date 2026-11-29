@@ -87,8 +87,8 @@
   Thing {id}_mark "{mark}" at {room} hidden until {id}_noticed {
     State uncut "{markseen}".
   }
-  Action {id}_read(actor: group, site: place) "{readlabel}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {room}) and knows(actor, {id}_noticed) and not knows(actor, {id}_found) and capable(actor, lore) and not {id}_tried().
+  Action {id}_read "{readlabel}" at {room} {
+    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and capable(actor, lore) and not {id}_tried().
     Time 2.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {id}_found). Assert {id}_tried(). }
@@ -96,8 +96,8 @@
     Result "{lore}".
     Otherwise "{loreno}".
   }
-  Action {id}_force(actor: group, site: place) "{forcelabel}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {room}) and knows(actor, {id}_noticed) and not knows(actor, {id}_found) and (capable(actor, brawn) or holding(actor, crowbar)).
+  Action {id}_force "{forcelabel}" at {room} {
+    Requires knows(actor, {id}_noticed) and not knows(actor, {id}_found) and (capable(actor, brawn) or holding(actor, crowbar)).
     Time 6.
     On success { Assert knows(actor, {id}_found). }
     Result "{force}".
@@ -131,8 +131,8 @@
     State shown "{friezeseen}".
   }
   Observe {id}_frieze_read at {friezeroom} when not knows(party, {id}_order) "{friezeseen}" teaches {id}_order.
-  Action {id}_read(actor: group, site: place) "{readlabel}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {room}) and state({id}, sealed) and capable(actor, lore) and not knows(actor, {id}_order) and not {id}_tried().
+  Action {id}_read "{readlabel}" at {room} {
+    Requires state({id}, sealed) and capable(actor, lore) and not knows(actor, {id}_order) and not {id}_tried().
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {id}_order). Assert {id}_tried(). }
@@ -140,8 +140,8 @@
     Result "{lore}".
     Otherwise "{loreno}".
   }
-  Action {id}_force(actor: group, site: place) "{forcelabel}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {room}) and state({id}, sealed) and (capable(actor, brawn) or holding(actor, crowbar)).
+  Action {id}_force "{forcelabel}" at {room} {
+    Requires state({id}, sealed) and (capable(actor, brawn) or holding(actor, crowbar)).
     Time 6.
     On success { Retract state({id}, sealed). Assert state({id}, open). Retract inside({id}_gift, {id}). }
     Result "{force}".
@@ -149,8 +149,8 @@
   // A hand for locks works the catch the marks turn, without the order (the owner, 28 November: a thief's locks come
   // up in the first hour): one try, a while, and it may not come; missed, every mark springs back, and is heard.
   Relation {id}_picked().
-  Action {id}_pick(actor: group, site: place) "{picklabel}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {room}) and state({id}, sealed) and capable(actor, lockwork) and not {id}_picked().
+  Action {id}_pick "{picklabel}" at {room} {
+    Requires state({id}, sealed) and capable(actor, lockwork) and not {id}_picked().
     Time 2.
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
@@ -165,8 +165,8 @@
   // then hold it down, if it is the mark that comes next ({k}: how many have gone before it), or spring them all back;
   // the last mark held opens the chest in the same breath ({opens}: rules make one pass).
   Relation {id}_pressed{n}().
-  Action {id}_m{n}(actor: group, site: place) "{press}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {room}) and state({id}, sealed) and not {id}_pressed{n}().
+  Action {id}_m{n} "{press}" at {room} {
+    Requires state({id}, sealed) and not {id}_pressed{n}().
     Time 1.
     On success { Assert {id}_pressed{n}(). }
   }

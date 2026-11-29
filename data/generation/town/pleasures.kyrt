@@ -170,8 +170,8 @@
     State answered "The old woman on her stool has put her riddle away for the day.".
   }
   Relation {s}_pl_riddle_got(group). Relation {s}_pl_riddle_walked(group).
-  Action {s}_pl_riddle_listen(actor: group, site: place) "Stop for the old woman's riddle" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {s}_green) and state({s}_pl_riddle, asked).
+  Action {s}_pl_riddle_listen "Stop for the old woman's riddle" at {s}_green {
+    Requires state({s}_pl_riddle, asked).
     Time 1.
     On success { Assert state({s}_pl_riddle, heard). Assert engaged_in(actor, {s}_pl_riddle). }
   }

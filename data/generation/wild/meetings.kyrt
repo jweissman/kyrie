@@ -49,8 +49,8 @@
   Initially Set encounterXp({m}_boar) to 20.
   Observe {m}_pack_seen at {tract} when not wildSpent({m}_pack) "Trampled into the bracken by the rooting lies a pack, its strap broken, as if dropped by someone running.".
   Entity {m}_pack: fact "A pack trampled into the bracken.".
-  Action {m}_pack_open(actor: group, site: place) "Go through the pack trampled into the bracken" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {tract}) and not able({m}_boar) and not wildSpent({m}_pack).
+  Action {m}_pack_open "Go through the pack trampled into the bracken" at {tract} {
+    Requires not able({m}_boar) and not wildSpent({m}_pack).
     Time 1.
     On success { Assert wildSpent({m}_pack). Increase quantity(actor, gold) by 7. Give herbs to actor. }
     Result "In the pack: a heel of bread gone green, a twist of dried herbs, and a purse with seven coin in it. Whoever it was did not come back for it.".
@@ -126,8 +126,8 @@
   Initially Set encounterXp({m}_wolf) to 20.
   Observe {m}_mark at {tract} when not able({m}_wolf) and not wildSpent({m}_mark) "The dead ewe has a shepherd's mark on her fleece, red ruddle on the shoulder: the shepherd on the fell will want to know.".
   Entity {m}_mark: fact "A wolf killed a marked ewe on the fell.".
-  Action {m}_fleece(actor: group, site: place) "Cut the ruddled fleece off the dead ewe, to show whose she was" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {tract}) and not able({m}_wolf) and not wildSpent({m}_mark).
+  Action {m}_fleece "Cut the ruddled fleece off the dead ewe, to show whose she was" at {tract} {
+    Requires not able({m}_wolf) and not wildSpent({m}_mark).
     Time 1.
     On success { Assert wildSpent({m}_mark). Increase quantity(actor, gold) by 4. }
     Result "You cut the marked fleece away. Rolled in it, where it had been tied to her neck against the wolf, are four coin: some shepherd's charm that did not work.".
@@ -152,8 +152,8 @@
     State torn "A kite lies across a coat weighted with stones. A child's name is stitched into one corner. Its crosspiece has come loose; the tail is made from old wedding ribbons.".
     State flying "The patched kite pulls steadily above the heather. Its wedding ribbons flutter without tangling.".
   }
-  Action {m}_hold(actor: group, site: place) "Hold the kite's crosspiece while the maker ties it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {tract}) and at({m}_maker, site) and able({m}_maker) and hour(clock) >= 6 and hour(clock) < 20 and state({m}_kite, torn).
+  Action {m}_hold "Hold the kite's crosspiece while the maker ties it" at {tract} {
+    Requires at({m}_maker, site) and able({m}_maker) and hour(clock) >= 6 and hour(clock) < 20 and state({m}_kite, torn).
     Time 2.
     On success { Assert state({m}_kite, flying). }
     Result "The knot holds. The maker lets the kite climb, paying out the string between both hands. 'She used to hold that end,' the maker says. 'Before she grew up.'".
@@ -195,8 +195,8 @@
   Initially Set encounterXp({m}_wisp) to 20.
   Observe {m}_drowned at {tract} when not able({m}_wisp) and not wildSpent({m}_drowned) "Where the light went to and fro, a pack floats snagged in the reeds: someone it led in, a long while ago.".
   Entity {m}_drowned: fact "A pack snagged in the reeds where the light was.".
-  Action {m}_drowned_open(actor: group, site: place) "Pull the snagged pack out of the reeds" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {tract}) and not able({m}_wisp) and not wildSpent({m}_drowned).
+  Action {m}_drowned_open "Pull the snagged pack out of the reeds" at {tract} {
+    Requires not able({m}_wisp) and not wildSpent({m}_drowned).
     Time 1.
     On success { Assert wildSpent({m}_drowned). Increase quantity(actor, gold) by 9. Give lamp_oil to actor. }
     Result "The pack is rotten, but the purse in it is not: nine coin, and a stoppered flask of oil, dry inside.".
@@ -253,8 +253,8 @@
   Entity {m}_pointed: fact "A fallen way-stone of the old road points {toward}, toward {seen}.".
   Initially Assert leadsTo({m}_pointed, {site}).
   Observe {m}_hand at {tract} as sign when state({m}_stone, cleared) and not knows(party, {m}_pointed) "The hand cut in the stone points {toward}, the way the old road went: toward {seen}." teaches {m}_pointed.
-  Action {m}_letters(actor: group, site: place) "Read the old letters on the way-stone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {tract}) and state({m}_stone, cleared) and not knows(actor, {site}_found).
+  Action {m}_letters "Read the old letters on the way-stone" at {tract} {
+    Requires state({m}_stone, cleared) and not knows(actor, {site}_found).
     Time 1.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
@@ -268,8 +268,8 @@
   Entity {m}_trail: fact "Heavy tracks cross the open country, going {toward}, toward {seen}.".
   Initially Assert leadsTo({m}_trail, {site}).
   Observe {m}_slots at {tract} as sign when not knows(party, {m}_trail) "Tracks cross the ground here, heavy and fresh and all going the one way, {toward}, and the same tracks older under them: something uses this way often." teaches {m}_trail.
-  Action {m}_follow(actor: group, site: place) "Follow the tracks a way, and see where they go" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {tract}) and knows(actor, {m}_trail) and not knows(actor, {site}_found).
+  Action {m}_follow "Follow the tracks a way, and see where they go" at {tract} {
+    Requires knows(actor, {m}_trail) and not knows(actor, {site}_found).
     Time 3.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert knows(actor, {site}_found). }

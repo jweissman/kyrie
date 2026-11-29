@@ -102,8 +102,8 @@
   // sight of them, and after it the path remembers.
   Relation {t}_fox_seen(group).
   Observe {t}_fox_earth at {t}_stones_top as sign when not {t}_fox_seen(party) "The bank below the path is a fox's earth, and the foxes come out at dusk and at first light.".
-  Action {t}_watch_fox(actor: group, site: place) "Sit still in the bracken below the path, and watch the fox's earth" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_stones_top) and not {t}_fox_seen(actor) and ((hour(clock) >= 5 and hour(clock) < 8) or (hour(clock) >= 17 and hour(clock) < 21)).
+  Action {t}_watch_fox "Sit still in the bracken below the path, and watch the fox's earth" at {t}_stones_top {
+    Requires not {t}_fox_seen(actor) and ((hour(clock) >= 5 and hour(clock) < 8) or (hour(clock) >= 17 and hour(clock) < 21)).
     Time 3.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert {t}_fox_seen(actor). }
@@ -364,16 +364,16 @@
   // The stake: a penny, or three against her Fool (for_fool), once beaten honestly; a hand just won, before she looks
   // at the last card (looking); and a black card she has taken (card_taken).
   Relation {t}_for_fool(group). Relation {t}_fool_won(group). Relation {t}_looking(group). Relation {t}_card_taken(group).
-  Action {t}_cards_sit(actor: group, site: place) "Sit down across from Morwen Ashlock and let her deal you in, a penny a hand" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and quantity(actor, gold) >= 1.
+  Action {t}_cards_sit "Sit down across from Morwen Ashlock and let her deal you in, a penny a hand" at {t}_taproom {
+    Requires at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and quantity(actor, gold) >= 1.
     Time 1.
     On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 1. Set {t}_eye(actor) to dice({t}_morwen). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. She looks at you a long while. 'I don't know that face.'" when leads(actor, masked_heart).
     Result "She sweeps the patience up and deals three cards each, face down. 'A penny,' she says, and takes yours. 'Best of three tricks. I cheat. If you catch me at it, the trick is yours.' She looks at you over her cards. 'If I catch you, you can drink somewhere else.'".
   }
-  Action {t}_cards_fool(actor: group, site: place) "Play Morwen Ashlock for her Fool, three pennies against the card" {
+  Action {t}_cards_fool "Play Morwen Ashlock for her Fool, three pennies against the card" at {t}_taproom {
     Description "She has one card she does not play patience with: the Fool, soft as a rag, a traveller stepping off a cliff. Three pennies against it, best of three tricks.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and {t}_cards_won(actor) and not {t}_fool_won(actor) and quantity(actor, gold) >= 3.
+    Requires at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and {t}_cards_won(actor) and not {t}_fool_won(actor) and quantity(actor, gold) >= 3.
     Time 1.
     On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 3. Set {t}_eye(actor) to dice({t}_morwen). Assert {t}_for_fool(actor). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "Morwen Ashlock lays a card face up by the candle: the Fool. A traveller with a bundle steps off a cliff. 'Three pennies,' she says. 'It has been round the boats twice. It always comes back.'".
@@ -453,8 +453,8 @@
   // visit offers the hand alone, one row among the house's few).
   Relation {t}_reading(group). Relation {t}_read(group). Measure {t}_past(group). Measure {t}_now(group). Measure {t}_come(group).
   Measure {t}_turn(group). Relation {t}_told_past(group). Relation {t}_told_now(group). Relation {t}_told_come(group). Measure {t}_omen(group). Measure {t}_ill(group).
-  Action {t}_cards_read(actor: group, site: place) "Ask Morwen Ashlock to read the old cards for you, a penny" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, {t}_taproom) and at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and not {t}_read(actor) and ({t}_cards_won(actor) or {t}_cards_lost(actor) or {t}_cards_laid(actor)) and quantity(actor, gold) >= 1.
+  Action {t}_cards_read "Ask Morwen Ashlock to read the old cards for you, a penny" at {t}_taproom {
+    Requires at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and not {t}_read(actor) and ({t}_cards_won(actor) or {t}_cards_lost(actor) or {t}_cards_laid(actor)) and quantity(actor, gold) >= 1.
     Time 1.
     On success { Decrease quantity(actor, gold) by 1. Assert {t}_reading(actor). Assert {t}_read(actor). Retract {t}_told_past(actor). Retract {t}_told_now(actor). Retract {t}_told_come(actor). Set {t}_past(actor) to (dice({t}_cards) - 1) * 7 / 100 + 1. Set {t}_now(actor) to (dice({t}_morwen) - 1) * 7 / 100 + 8. Set {t}_come(actor) to (dice({t}_hand) - 1) * 7 / 100 + 15. Set {t}_turn(actor) to dice({t}_hands). }
     Result "She puts the patience aside and takes another pack out of her apron, older, the cards gone brown. 'Not my cards,' she says. 'My mother's. They don't cheat.' She lays three in a row, face down, and turns them over one at a time.".

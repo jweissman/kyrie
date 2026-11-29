@@ -87,9 +87,9 @@ Module lab "The undercroft at Lowmouth" {
     Found by searching low_u_pit "You turn the spoil over, a stone at a time. Under the last of the broken face, a flint with a hole worn through it comes up into your hand. It is somebody's luck, dropped and never found.".
   }
   Relation low_u_pit_worked(group).
-  Action low_u_pit_work(actor: group, site: place) "Work along the faces of the pit, ledge by ledge" {
+  Action low_u_pit_work "Work along the faces of the pit, ledge by ledge" at low_u_pit {
     Description "An hour on the old faces, climbing where they let you. You look for what the quarrymen left, and what has come since. Once; what it does not find is not there.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_pit) and not benighted(actor) and not low_u_pit_worked(actor).
+    Requires not benighted(actor) and not low_u_pit_worked(actor).
     Time 6.
     On success { Assert low_u_pit_worked(actor). Assert knows(actor, low_u_pit_ledge). Increase quantity(actor, gold) by 2. }
     Result "Halfway up the west face, a ledge runs along under the ivy. It was the quarrymen's, with a niche cut in its back for their dinners. In it, a purse rotted to a rag, and two coins green with age.".
@@ -156,16 +156,16 @@ Module lab "The undercroft at Lowmouth" {
     On success { Spend oil_firebomb from actor. Slay low_u_buck. }
     Result "The flask bursts on the shelf and the straw goes up at once. Something big comes out of it screaming and goes into the water, and does not come up again.".
   }
-  Action low_u_rats_slept(actor: group, caster: member, site: place) "Have {caster} cast Sleep over the rats in the run" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_warren) and able(low_u_rats) and memberOf(caster, actor) and awake(caster) and canCast(caster, sleep).
+  Action low_u_rats_slept(actor: group, caster: member, site: place) "Have {caster} cast Sleep over the rats in the run" at low_u_warren {
+    Requires able(low_u_rats) and memberOf(caster, actor) and awake(caster) and canCast(caster, sleep).
     Time 1 minutes.
     Resolve invoke(sleep, caster, low_u_rats).
     On success { Assert low_u_rats_lulled(low_u_rats_job). Assert assails(low_u_rats, actor). }
     Result "The words go out over the run like a breath of cold air. Some rats still move." when able(low_u_rats).
     Result "The words go out over the run like a breath of cold air. The remaining rats lie still." when not able(low_u_rats).
   }
-  Action low_u_rats_done_for(actor: group, site: place) "Do for the sleeping rats where they lie" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_warren) and at(low_u_rats, low_u_warren) and not able(low_u_rats) and not dead(low_u_rats).
+  Action low_u_rats_done_for "Do for the sleeping rats where they lie" at low_u_warren {
+    Requires at(low_u_rats, low_u_warren) and not able(low_u_rats) and not dead(low_u_rats).
     Resolve combat(low_u_rats).
     Result "It is quick after that, and not pleasant. None of them wakes for it.".
   }
@@ -179,8 +179,8 @@ Module lab "The undercroft at Lowmouth" {
   }
   Item low_u_nest_ring "a cord of grave rings" is grave_rings at low_u_nest hidden until low_u_nest_hoard.
   Relation low_u_baited(group). Measure low_u_baited_at(group).
-  Action low_u_rats_baited(actor: group, site: place) "Lay ratsbane where the rats come up into the cellar" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_cellar) and holding(actor, ratsbane) and able(low_u_rats) and not low_u_baited(low_u_rats).
+  Action low_u_rats_baited "Lay ratsbane where the rats come up into the cellar" at low_u_cellar {
+    Requires holding(actor, ratsbane) and able(low_u_rats) and not low_u_baited(low_u_rats).
     Time 1.
     On success { Spend ratsbane from actor. Assert low_u_baited(low_u_rats). Set low_u_baited_at(low_u_rats) to watch(clock). }
     Result "You lay the ratsbane in twists along the foot of the wall where the droppings are thickest. Something scrabbles behind the brick, and goes quiet. By morning, it will have done its work.".
@@ -268,24 +268,24 @@ Module lab "The undercroft at Lowmouth" {
   }
   Observe low_u_lodger_goes at low_u_yard as sign when dark() and knows(party, low_u_dead_lodger) and able(low_u_raiser) and not low_u_done(low_u_raiser) "Late, a man in good boots crosses the churchyard with a lantern shuttered to a slit. He goes down the crypt stair without looking back. The innkeeper's lodger keeps his hours.".
   Observe low_u_lodger_known at low_u_ossuary when knows(party, low_u_dead_lodger) and at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) "There is grave-dirt to the ankles of his good boots: the man who lodges at the inn and pays in old coin.".
-  Action low_u_raiser_talked(actor: group, site: place) "Tell the man with the black candle the town knows what he has done, and that it ends now" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_ossuary) and at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and knows(actor, low_u_dead_raised) and state(low_u_candle, alight).
+  Action low_u_raiser_talked "Tell the man with the black candle the town knows what he has done, and that it ends now" at low_u_ossuary {
+    Requires at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and knows(actor, low_u_dead_raised) and state(low_u_candle, alight).
     Time 0.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert state(low_u_candle, snuffed). Retract state(low_u_candle, alight). Retract at(low_u_raiser, low_u_ossuary). Assert low_u_done(low_u_raiser). }
     Result "He looks at you a long time over the flame, and then at the dead. Then he wets his fingers and pinches the candle out. He goes past you up the stair without a word, and out of Lowmouth before morning. The book he leaves on the bones.".
     Otherwise "'They'll hang me whether I stop or not,' he says, and lifts the candle higher. The dead turn their heads.".
   }
-  Action low_u_dead_rested(actor: group, site: place) "Say the rite of rest over the bone-heaps, against the black candle" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_ossuary) and state(low_u_candle, alight) and capable(actor, rites).
+  Action low_u_dead_rested "Say the rite of rest over the bone-heaps, against the black candle" at low_u_ossuary {
+    Requires state(low_u_candle, alight) and capable(actor, rites).
     Time 1.
     Resolve check(actor, rites, dc_fair).
     On success { Assert state(low_u_candle, snuffed). Retract state(low_u_candle, alight). Retract at(low_u_raiser, low_u_ossuary). Assert low_u_done(low_u_raiser). }
     Result "You say the words for the dead that every shrine keeps, slowly, as they are meant to be said. The flame on the black candle leans as if a door had opened somewhere, and goes out. The man in the muddy coat looks at you as if you had struck him. He goes up the stair at a run, and out of Lowmouth before morning. The book he leaves on the bones.".
     Otherwise "The words come, but the black candle's flame does not move. The dead turn their heads toward the sound.".
   }
-  Action low_u_candle_crept(actor: group, site: place) "Creep round behind the bone-heaps and pinch out the black candle at his back" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_ossuary) and at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and state(low_u_candle, alight) and capable(actor, stealth).
+  Action low_u_candle_crept "Creep round behind the bone-heaps and pinch out the black candle at his back" at low_u_ossuary {
+    Requires at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and state(low_u_candle, alight) and capable(actor, stealth).
     Time 1.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert state(low_u_candle, snuffed). Retract state(low_u_candle, alight). Retract at(low_u_raiser, low_u_ossuary). Assert low_u_done(low_u_raiser). }
@@ -299,8 +299,8 @@ Module lab "The undercroft at Lowmouth" {
   Rule low_u_book_dropped when (low_u_done(low_u_raiser) or not able(low_u_raiser)) and at(party, low_u_ossuary) and not knows(party, low_u_book_left) says "His book lies on the bones." teaches low_u_book_left { }
   Entity low_u_dead_read: fact "The marks round the chalk ring are copied badly, from an old book of the dead: the warding line is left out. The dead are held only while the candle burns, and whoever holds them is not safe from them.".
   Observe low_u_crypt_marks at low_u_crypt as sign when capable(party, lore) and knows(party, low_u_dead_raised) and not knows(party, low_u_dead_read) "You know these marks from the old scripts. The warding line is missing from the marks round the chalk ring, the one that keeps the dead off whoever calls them." teaches low_u_dead_read.
-  Action low_u_raiser_read(actor: group, site: place) "Tell the man with the black candle what his book left out of the ring" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_ossuary) and at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and knows(actor, low_u_dead_read) and state(low_u_candle, alight).
+  Action low_u_raiser_read "Tell the man with the black candle what his book left out of the ring" at low_u_ossuary {
+    Requires at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and knows(actor, low_u_dead_read) and state(low_u_candle, alight).
     Time 0.
     On success { Assert state(low_u_candle, snuffed). Retract state(low_u_candle, alight). Retract at(low_u_raiser, low_u_ossuary). Assert low_u_done(low_u_raiser). }
     Result "You tell him about the warding line. He looks down at the chalk, and you watch him find the place where it should be. His hand shakes when he pinches the candle out. He goes up the stair without looking at the dead, and out of Lowmouth before morning. The book he leaves on the bones.".
@@ -383,20 +383,20 @@ Module lab "The undercroft at Lowmouth" {
     State burnt "Where the egg-sacs hung there is a black stain on the roof and a smell of burnt hair.".
     Change burn "Burn the egg-sacs" from hanging to burnt needing flame when not able(low_u_mother) "The spiders' mother crouches over them, and will not let you near.".
   }
-  Action low_u_brood_burned(actor: group, site: place) "Throw an oil firebomb through the crack into the brood-chamber" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_gallery) and holding(actor, oil_firebomb) and able(low_u_mother).
+  Action low_u_brood_burned "Throw an oil firebomb through the crack into the brood-chamber" at low_u_gallery {
+    Requires holding(actor, oil_firebomb) and able(low_u_mother).
     Time 1 minutes.
     On success { Spend oil_firebomb from actor. Slay low_u_mother. Retract state(low_u_eggs, hanging). Assert state(low_u_eggs, burnt). }
     Result "The flask bursts somewhere behind the web, and the crack fills with light. Something heavy thrashes in there a long while, and then the only sound is the sacs popping in the heat.".
   }
-  Action low_u_brood_spelled(actor: group, site: place) "Burn the brood-chamber through the crack with a magician's fire" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_gallery) and able(low_u_mother) and memberOf(?m, actor) and awake(?m) and (hasCalling(?m, calling_mage) or learned(?m, firebolt) or learned(?m, burning_hands) or learned(?m, scald)).
+  Action low_u_brood_spelled "Burn the brood-chamber through the crack with a magician's fire" at low_u_gallery {
+    Requires able(low_u_mother) and memberOf(?m, actor) and awake(?m) and (hasCalling(?m, calling_mage) or learned(?m, firebolt) or learned(?m, burning_hands) or learned(?m, scald)).
     Time 1 minutes.
     On success { Slay low_u_mother. Retract state(low_u_eggs, hanging). Assert state(low_u_eggs, burnt). }
     Result "The words come out cold and the fire comes out hot. It goes through the crack in a sheet, and the web catches like paper. Something heavy thrashes behind it a long while, and then the only sound is the sacs popping in the heat.".
   }
-  Action low_u_spiders_burned(actor: group, site: place) "Throw an oil firebomb into the web across the cutting" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_adit) and holding(actor, oil_firebomb) and able(low_u_spiders).
+  Action low_u_spiders_burned "Throw an oil firebomb into the web across the cutting" at low_u_adit {
+    Requires holding(actor, oil_firebomb) and able(low_u_spiders).
     Time 1 minutes.
     On success { Spend oil_firebomb from actor. Slay low_u_spiders. }
     Result "The flask bursts against the web. The fire runs up it into the dark of the cutting, faster than you would have thought. Something screams in a voice like wet wood in a grate. When it has burned out, nothing moves in there.".
@@ -479,8 +479,8 @@ Module lab "The undercroft at Lowmouth" {
     Says "'The old drain?' says {low_innkeeper}. 'There's a long thing down there, all legs. It lies up by the bakehouse flue, where the stone is warm. Keep to the cold side and it won't stir.'".
     On discuss { Assert knows(actor, low_u_drain_warm). }
   }
-  Action low_u_drain_cold(actor: group, site: place) "Keep to the cold side of the drain, away from the warm stone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_drain) and knows(actor, low_u_drain_warm) and able(low_u_crawler) and not tolerates(low_u_crawler, actor).
+  Action low_u_drain_cold "Keep to the cold side of the drain, away from the warm stone" at low_u_drain {
+    Requires knows(actor, low_u_drain_warm) and able(low_u_crawler) and not tolerates(low_u_crawler, actor).
     Time 1 minutes.
     On success { Assert tolerates(low_u_crawler, actor). }
     Result "You keep to the cold wall, single file, the light low. By the warm stone something long shifts its legs, and lets you by.".
@@ -538,22 +538,22 @@ Module lab "The undercroft at Lowmouth" {
     Found by searching low_u_brood "Under the webs, on the one dressed stone in the chamber's wall, a ring of letters is cut small. Three of them are worn deep.".
     Found by searching low_u_drain "On the keystone where the drain meets the old work, a ring of letters cut small, three of them worn deep.".
   }
-  Action low_u_flag_pressed(actor: group, site: place) "Press the three deep-cut letters on the flag, as the ring below has them" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_undercroft) and knows(actor, low_u_letters) and not knows(actor, low_u_vault_found) and not benighted(actor).
+  Action low_u_flag_pressed "Press the three deep-cut letters on the flag, as the ring below has them" at low_u_undercroft {
+    Requires knows(actor, low_u_letters) and not knows(actor, low_u_vault_found) and not benighted(actor).
     Time 1.
     On success { Assert knows(actor, low_u_vault_found). }
     Result "One, then the next, then the last. Each gives a little under your thumb, with a click somewhere under the floor. The flag sinks a finger's width, and slides aside on its own weight. Under it, a stair goes down into the dark.".
   }
-  Action low_u_flag_read(actor: group, site: place) "Read the ring of letters on the flag" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_undercroft) and capable(actor, lore) and not knows(actor, low_u_letters) and not knows(actor, low_u_vault_found) and not benighted(actor).
+  Action low_u_flag_read "Read the ring of letters on the flag" at low_u_undercroft {
+    Requires capable(actor, lore) and not knows(actor, low_u_letters) and not knows(actor, low_u_vault_found) and not benighted(actor).
     Time 1.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, low_u_letters). }
     Result "The letters are the makers' own, and run round the flag twice over. Their pattern is not a word at all but a count. Three of them, read as numbers, are cut deeper than the rest. Pressed in their order, they would be the key.".
     Otherwise "The letters are the makers' own, and you cannot make them out. The same ring may be cut somewhere else, where whoever cut it meant it to be read.".
   }
-  Action low_u_flag_levered(actor: group, site: place) "Lever the lettered flag up by main force" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_undercroft) and not knows(actor, low_u_vault_found).
+  Action low_u_flag_levered "Lever the lettered flag up by main force" at low_u_undercroft {
+    Requires not knows(actor, low_u_vault_found).
     Time 6.
     Resolve check(actor, brawn, dc_hard).
     On success { Assert knows(actor, low_u_vault_found). }
@@ -575,9 +575,9 @@ Module lab "The undercroft at Lowmouth" {
   Relation low_u_vault_talked().
   Rule low_u_vault_talk when been(party, low_u_vault) and at(party, low_taproom) and at(low_innkeeper, low_taproom) and not low_u_vault_talked() says "'They're saying you've been under the undercroft,' says {low_innkeeper}. 'Through a door in the floor. My grandfather said there was a door down there nobody opened, and nobody believed him either.'" { Assert low_u_vault_talked(). }
   Entity low_u_keeper_rite: fact "In the book of the dead is a rite for a keeper set at a door. Said with a gift laid at its feet, the keeper sits down and lets the giver by.".
-  Action low_u_keeper_seated(actor: group, site: place) "Lay ten coin at the keeper's feet and say the rite of the door" {
+  Action low_u_keeper_seated "Lay ten coin at the keeper's feet and say the rite of the door" at low_u_vault {
     Description "The rite from the book of the dead. The keeper sits down and lets you by to the stair. The coin stays where it is laid.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(actor, low_u_vault) and able(low_u_keeper)
+    Requires able(low_u_keeper)
       and knows(actor, low_u_keeper_rite) and not tolerates(low_u_keeper, actor) and quantity(actor, gold) >= 10 and not benighted(actor).
     Time 3.
     On success { Decrease quantity(actor, gold) by 10. Assert tolerates(low_u_keeper, actor). Retract warned(low_u_keeper, actor). Retract assails(low_u_keeper, actor). }
