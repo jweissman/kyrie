@@ -363,12 +363,14 @@ jobs:
         env: { KYRIE_LONG: "1" }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "Long descents" --none-skipped
-  # Three shards since 19 November: each of two had come to thirty minutes, the second cut off at its limit.
+  # Three shards since 19 November: each of two had come to thirty minutes, the second cut off at its limit. Four since
+  # 29 November: two of three had been cut off at their limit again (runs 46240904623, 46254168049), the lane grown to
+  # 86 files and its red specs each waiting out their thirty-second timeouts.
   browser:
-    name: "4 · browser specs ${{ matrix.shard }}/3"
+    name: "4 · browser specs ${{ matrix.shard }}/4"
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { shard: [1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { shard: [1, 2, 3, 4] } }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -387,10 +389,10 @@ jobs:
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bunx playwright-core install --with-deps chromium
-      - run: bun test --shard=${{ matrix.shard }}/3 $(bun scripts/test-lane.ts browser) --reporter=junit --reporter-outfile=junit.xml
+      - run: bun test --shard=${{ matrix.shard }}/4 $(bun scripts/test-lane.ts browser) --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1" }
       - if: always()
-        run: bun scripts/test-summary.ts junit.xml --title "Browser specs, shard ${{ matrix.shard }} of 3" --none-skipped
+        run: bun scripts/test-summary.ts junit.xml --title "Browser specs, shard ${{ matrix.shard }} of 4" --none-skipped
   # The reference first hour played through the page by its leads alone, a picture of every step kept as the run's
   # artifact (test/reference-hour.test.ts): evidence of where the page stops leading, read by a person, not a gate.
   tour:
