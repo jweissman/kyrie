@@ -22,11 +22,21 @@ export class EngineAside {
   // not told again under the place (OR-2412: the page had cleared it itself).
   async again(session: PlaySession, command: string, keep: () => void): Promise<Frame | undefined> {
     const opening = session.focus.kind === 'opening', said = (await session.perform(command)).response; keep();
-    const left = opening && session.focus.kind !== 'opening' && this.shown
-      ? { ...this.shown, leaf: { ...this.shown.leaf, exchange: undefined } } : this.shown;
+    const shown = EngineAside.over(this.shown);
+    const left = opening && session.focus.kind !== 'opening' && shown
+      ? { ...shown, leaf: { ...shown.leaf, exchange: undefined } } : shown;
     const was = left && said && session.focus.kind === 'place' ? EngineAside.spoken(left, said) : left;
     if (!was) { return undefined; }
     return this.shown = { ...was, question: QuestionAsked.settle(session, was), transcript: session.transcript };
+  }
+  // A fight that has ended is held on the frame that ended it alone, until the player goes on: told again with the
+  // frame for a command of the focus, the fight's page came back after it was left (the owner's play on the
+  // Spectrum, 29 November: "looped back into a fight that was over").
+  private static over(frame?: Frame): Frame | undefined {
+    if (!frame?.combat?.outcome) { return frame; }
+    const rest = { ...frame };
+    delete rest.combat;
+    return rest;
   }
   private static spoken(frame: Frame, text: string): Frame {
     const g = frame.leaf.glanced;
