@@ -2207,7 +2207,10 @@
        "feature": "page-ui",
        "pins": [
         "Interface › The Spectrum's painting filter",
-        "Interface › The Spectrum, a rendering of the main player"
+        "Interface › The Spectrum, a rendering of the main player",
+        "Interface › The Spectrum's frame",
+        "Interface › Trade in the Spectrum",
+        "Interface › The Spectrum's sound"
        ],
        "words": [
         "spectrum"
@@ -2216,7 +2219,13 @@
         "OR-2222",
         "OR-2417",
         "OR-2418",
-        "OR-2419"
+        "OR-2419",
+        "OR-2550",
+        "OR-2551",
+        "OR-2552",
+        "OR-2553",
+        "OR-2554",
+        "OR-2559"
        ]
       }
      ]

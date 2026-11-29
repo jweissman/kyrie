@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 290 capabilities; 318 pins (287 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 874 live rows, 300 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities; 338 pins (307 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 879 live rows, 301 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1017,16 +1017,40 @@ page's colours and opportunities.)
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - requirement OB-06 P2: The owner's rulings of 16 Nov, their unverified remainders (owner-rulings-nov16.md's status): #3…
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
-- **The Spectrum: the player descaled, a rendering option** · 6 pins · 3 defects · 3 asks
+- **The Spectrum: the player descaled, a rendering option** · 26 pins · 4 defects · 7 asks
   - ✓ gives each 8×8 cell its ink and paper, of one brightness, every pixel one of the two
   - ✓ mixes a cell's two colours by the 2×2 dither, the nearer of them flat
   - ✓ lets a cool region of a warm painting reach blue, where without the pre-pass it is black and white
   - ✓ filters a screen in a few milliseconds once warm
+  - ✓ fills a screen of any whole number of cells, as large as the page, and refuses one of part cells
+  - ✓ is warmed on a small screen of its own and gives the same screen after
+  - ✓ puts the diamond in the screen's bottom right cell, in every template
+  - ✓ draws no digit on a row, only a one-cell bar in its tone's ink, a plain row none
+  - ✓ fills the screen with the painting, the words on a solid box of whole cells
+  - ✓ draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity
+  - ✓ is the KYR console: a steady border by the page's mood, its own status line and ROM, never Sinclair's
+  - ✓ lets a template of its own be registered, drawn in the one frame with a body of its own
   - ✓ is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
   - ✓ is applied by the frame to every page, the title too, and asked for by the address
+  - ✓ gives a period its frequency, 1,773,400 / (16·P), and sounds it
+  - ✓ steps the envelope through its shapes as the data sheet draws them
+  - ✓ has sixteen levels on a measured curve, not a line, and its mixer enables at 0
+  - ✓ steps its noise by its own register at the chip's rate, the same each time it is run
+  - ✓ tracks a pattern into the chip's registers, frame by frame
+  - ✓ draws a piece from a seed and a mood: the same each time, another for another mood
+  - ✓ takes the moment's mood from the engine: the pages before play, a fight and its release, the inn, quiet
+  - ✓ is a setting of Options in the Spectrum's dress alone, off the first time
+  - ✓ is a template of its own, its rows the engine's trade question's in its order, a page at a time
+  - ✓ puts the purse in the status line, each ware's price at its right and a sale's takings
+  - ✓ says what the trader buys, cannot pay for, and has with no way to buy it, as lines, not rows
+  - ✓ wraps a row's longest aside inside its words' column, never beside it
   - direction OR-2222 P3: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five…
   - requirement OR-2414 P3: The Spectrum leaves an authored campaign's company page and the campaigns for testing (?campaign=,…
   - requirement OR-2419 P3: The Spectrum's painting filter takes 20 to 36 ms for the first painting of a visit (a cold JIT)…
+  - direction OR-2555 P3: The painted page's rows draw their key numbers; the Spectrum's draw none and read better: one bar…
+  - direction OR-2556 P3: The painted page's resting scene shares its painting with the words' ground; the Spectrum's…
+  - direction OR-2557 P3: The painted page says a considered row's second look in several places; the Spectrum says it in…
+  - direction OR-2558 P3: The painted page draws trade, a fight and the character in pages of their own; the Spectrum draws…
 
 ### Words
 
@@ -1336,8 +1360,8 @@ page's colours and opportunities.)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
-- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 19 (9 P0/P1) over 13 capabilities
-  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene), OR-2416 (The Spectrum: the player descaled, a rendering option)
+- **TB-09** P1: Workflows are the engine's: the sequence of questions, legal selections, what a choice settles, and the progression between activities have one… · blocks 20 (9 P0/P1) over 13 capabilities
+  - AR-05 (Architecture and layers), TB-10 (Playing in the terminal), OR-149 (Rows, lenses and the frame), R10-01 (Fights that cost), OR-2081 (Narration), CO-20 (Wayfinding and bearings), TR-21 (Wayfinding and bearings), OR-515 (Wayfinding and bearings), OR-141 (Rows, lenses and the frame), GR-25 (Aims and the gold thread), OB-21 (The title and Play), AR-20 (Architecture and layers), OR-162 (Wayfinding and bearings), OR-747 (Playing in the terminal), OR-2410 (Free-form input), OR-2411 (Character creation), OR-2412 (Openings), OR-2413 (Acts offered in a scene), OR-2416 (The Spectrum: the player descaled, a rendering option), OR-2551 (The Spectrum: the player descaled, a rendering option)
 - **OR-743** P1: Told from facts, said vs held: told text and paintings assert what the world's facts deny (lanterns lit in a sealed room, "hundreds" of two bats, a door… · blocks 10 (2 P0/P1) over 6 capabilities
   - NP-19 (Narration), NP-18 (Narration), PL-29 (Companions and hirelings), T24-09 (Fights that cost), OR-195 (Fights that cost), GR-23 (Aims and the gold thread), CO-19 (Narration), CP-15 (The Atlas: marks and their witnesses), GR-21 (Aims and the gold thread), CL-50 (Dungeons and sites)
 - **AP-03** P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts with): an act whose effects give the company something to… · blocks 7 (5 P0/P1) over 7 capabilities
@@ -1362,8 +1386,8 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1720 (Dungeons and sites)
 - **WM-06** P2: One metropolis many adventures add to: Dun Rìerdan only an identity; the King's Players builds its own; several adventures interleaved in one region;… · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
-- **OR-2223** P2: A row says one thing at one depth: its label is its intent, its full words and why it bears an Atlas colour are not separate engine readings, and the page… · blocks 1 (0 P0/P1) over 1 capabilities
-  - OR-2418 (The Spectrum: the player descaled, a rendering option)
+- **OR-2551** P2: Trade's question carries no prices and no pages: a trade's row carries no price, how many are left, or what it fetches (the painted page and the Spectrum… · blocks 1 (0 P0/P1) over 1 capabilities
+  - OR-2558 (The Spectrum: the player descaled, a rendering option)
 
 ### Capabilities neither built nor asked for (215)
 
