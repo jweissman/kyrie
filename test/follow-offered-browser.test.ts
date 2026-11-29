@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 
 // One action grammar (the owner, 15 November: a stray "Follow this" sent the player to the roadmap, and nothing at the
 // end of it said what to do): an aim held and not followed is offered as an act among the four, never as a button of
@@ -53,7 +54,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
       expect(await page.locator('li[data-continues]').count()).toBe(1);
       await page.waitForTimeout(400);
     }
-    // Taken to the map, the aim's road is the one the set-out is gold on (not cream beside a gold invitation).
+    // Taken to the map (earned: hidden under compactification until a map is found, OR-1245), the aim's road is the
+    // one the set-out is gold on (not cream beside a gold invitation).
+    await Rail.earn(page);
     await page.keyboard.press('m');
     await page.waitForSelector('.route-card', { timeout: 30000 });
     expect(await page.locator('.rc-go.aimed').count()).toBe(1);
@@ -76,8 +79,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
     const away = page.locator('[data-action="put-away-map"], [data-action="back-to-place"]').first();
     await away.click(); await page.waitForTimeout(2500);
     await page.waitForSelector('ol.led li', { timeout: 60000 });
-    expect(await page.locator('ol.led li').count()).toBeGreaterThan(0);
-    expect(await page.locator('ol.led li').count()).toBeLessThanOrEqual(5);
+    // Its rows (the four and Something else…), not the line a look says under them (li.look-line, empty until said).
+    const rows = page.locator('ol.led li:has([data-choice])');
+    expect(await rows.count()).toBeGreaterThan(0);
+    expect(await rows.count()).toBeLessThanOrEqual(5);
     expect(errors).toEqual([]);
   }, 300000);
   // A character who perceives no gold can still go: the map's set-out is there, not gold, and travelling by it comes
@@ -87,6 +92,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
       query: '?world=a1&opening' });
     await Journey.open(page);
     expect(await page.locator('[data-choice^="follow:"]').count()).toBe(1);
+    await Rail.earn(page);
     await page.keyboard.press('m');
     await page.waitForSelector('.board-you', { timeout: 30000 });
     const you = (await page.locator('.board-you').boundingBox())!;

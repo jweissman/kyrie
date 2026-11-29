@@ -517,6 +517,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const ids = new Set<string>(), frame = this.state.frame;
     const add = (cs: Choice[] = []) => { for (const c of cs) { ids.add(c.id); if (c.command) { ids.add(c.command); } add(c.children); } };
     add(this.menu.choices); for (const sec of this.menu.sections) { add(sec.choices); }
+    // And the engine's question's rows (the place's pages, Something else… among them: PlaceQuestion; a talk's).
+    add(frame?.question?.place?.rows); add(frame?.question?.talk?.rows);
     for (const a of frame?.leaf.glance?.acts ?? []) {
       ids.add(a.choice); if (a.command) { ids.add(a.command); }
       for (const x of a.inside ?? []) { ids.add(x.command); }

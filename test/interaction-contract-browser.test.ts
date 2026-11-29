@@ -30,7 +30,9 @@ class Census {
     'options',
     // The folded lenses' diamond (OR-1084): it takes the lenses up or folds them, as a lens's mark opens one; nothing
     // done in the game.
-    'lenses']);
+    'lenses',
+    // The character's own page, the book where the journal is not earned (Rail.keep, OR-1685), opened as the book is.
+    'keep']);
   // Independently implemented controls still standing, named so that no new one joins them; it may only shrink.
   static readonly known: string[] = [];
   static async controls(page: Page): Promise<{ controls: Control[]; observed: string[] }> {

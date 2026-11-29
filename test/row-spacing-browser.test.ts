@@ -87,7 +87,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the rows of a menu', () => {
     uneven.push(...await Rows.uneven(page, 'the places lens'));
     await d.key('Escape');
     await d.talk();
-    await page.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');
+    await d.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');
     uneven.push(...await Rows.uneven(page, 'a conversation'));
     // The job is asked after once told what the matter is (OR-423, OR-370).
     await d.pick(c => /what the matter is/.test(c.label), 'what the matter is');

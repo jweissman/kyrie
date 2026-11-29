@@ -35,6 +35,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the company chosen by their faces',
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       await d.mode('c');
       await page.waitForSelector('.character .members.roster > .act');
+      // The leaf come up (folio.css, leaf-up: 220 ms), the roster measured where it stands: measured while the leaf
+      // was still rising, it stood two pixels low, past the safe zone at 390.
+      await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished)));
       const faces = page.locator('.character .members.roster > .act');
       expect(await faces.count()).toBeGreaterThan(1);
       const first = await roster(page);

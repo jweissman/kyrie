@@ -27,6 +27,8 @@ class Composed {
     });
   }
 }
+// (The page with no painting, the plate in the likeness's column, is met by no one in the first scene now that everyone
+// met is painted; its composition is held where a people with no sheet is met: OR-2703.)
 describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
@@ -36,31 +38,18 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   for (const [width, height] of [[1280, 800], [820, 1180], [390, 844]] as const) {
-    it(`with no painting and with one at ${width}`, async () => {
+    it(`with a painting at ${width}`, async () => {
       const { page, driver, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]'); await driver.settle();
-      // The wagoner on the causeway, whom no painting fits.
+      // The carter on the causeway, painted now (everyone met is, by calling and people: 054da1117): the painting
+      // holds no words, the name heads the exchange in its own column.
       await page.locator('ol.led [data-choice$="#talk"]').first().click(); await driver.settle();
-      const plain = await Composed.read(page);
-      expect([plain.inDialogue, plain.name, plain.overPainting]).toEqual([true, plain.heading, 0]);
-      expect(plain.speaker!.y).toBeLessThan(plain.first!.y);
-      if (width >= 1024) {
-        // The plate in the middle of the likeness's column, not a hole beside the talk.
-        const mid = plain.plate!.x + plain.plate!.w / 2, col = plain.sitter!.x + plain.sitter!.w / 2;
-        expect(Math.abs(mid - col)).toBeLessThan(4);
-        expect(plain.seal).toBeUndefined();
-      } else {
-        expect([plain.sitter, !!plain.seal]).toEqual([undefined, true]);
-      }
-      // Your brother at the camp, who has a painting: the painting holds no words.
-      await page.keyboard.press('Escape'); await driver.settle();
-      await page.locator('ol.led [data-choice]').filter({ hasText: 'camp at Millholm' }).first().click(); await driver.settle();
-      await page.locator('ol.led [data-choice]').filter({ hasText: /Jankin/ }).first().click(); await driver.settle();
       const painted = await Composed.read(page);
       expect(await page.locator('.talk .sitter img').count()).toBe(1);
       expect([painted.inDialogue, painted.name, painted.overPainting, painted.seal]).toEqual([true, painted.heading, 0,
         undefined]);
+      expect(painted.speaker!.y).toBeLessThan(painted.first!.y);
       expect(errors).toEqual([]);
       await page.close();
     }, 180000);
