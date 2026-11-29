@@ -99,7 +99,9 @@
    "character/the-mystic-first-hour": "creation",
    "interface/identity-stabs": "opening",
    "interface/commit-grammar": "creation",
-   "interface/creation-stages": "creation"
+   "interface/creation-stages": "creation",
+   "interface/creation-phases": "creation",
+   "character/calling-instrument": "creation"
   },
   "describes": {
    "Character › Stat checks woven into narrative moments": "talk",
@@ -2071,7 +2073,17 @@
   "OR-2446": "creation",
   "OR-2447": "creation",
   "OR-2448": "creation",
-  "OR-2449": "creation"
+  "OR-2449": "creation",
+  "OR-2480": "creation",
+  "OR-2481": "creation",
+  "OR-2482": "creation",
+  "OR-2483": "page-ui",
+  "OR-2484": "creation",
+  "OR-2485": "page-ui",
+  "OR-2486": "opening",
+  "OR-2487": "creation",
+  "OR-2488": "page-ui",
+  "OR-2489": "creation"
  },
  "aspects": [
   {

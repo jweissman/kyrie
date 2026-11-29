@@ -4284,6 +4284,48 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: a portrait asked for every playable calling (test/company-portraits names its kinds); none painted yet"
+  },
+  "OR-2480": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's ask that creation's steps be shown as phases; a surface asked for, closed on its pins"
+  },
+  "OR-2481": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's ask for the calling as an instrument and its figure as the rail's tiny indicator; closed on its pins"
+  },
+  "OR-2482": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the external review's ask for one list layout across creation; a consistency wanted, no contract broken"
+  },
+  "OR-2483": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the external review's ask for a softer step to the parchment; a look wanted, its inks still at AA"
+  },
+  "OR-2486": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the external review's suggestion, declined by the standing ruling (no hero wordmark); kept for reference"
+  },
+  "OR-2487": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the external review's suggestion, declined (the stars are a sanctioned instrument); kept for reference"
+  },
+  "OR-2488": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the external review's suggestion, declined (no target under 44 px); kept for reference"
   }
  },
  "blockedBy": {
