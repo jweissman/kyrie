@@ -36,9 +36,10 @@ describe('project health calculation', () => {
     expect(result.feature.aspects.map(a => a.value)).toEqual([50, 50, 50, 50, 50, 50]);
     expect(result.p1.defects.map(d => d.cost)).toEqual([0, 2, 1, 0]);
     expect(result.debt.cost).toBe(0.2); // one finding: 0.7 × log10(2)
-    // The sum of the trees' thirds: Experience its aspect; Game its aspects less the P1s and the ratchet; World.
-    expect(result.trees.map(t => t.value)).toEqual([0.45 * 50, 0.9 * 50 - 3 - 0.2, 0.9 * 50]);
-    expect(result.headline).toBeCloseTo((0.45 * 50 + 0.9 * 50 - 3.2 + 0.9 * 50) / 3);
+    // The sum of the trees' thirds: Experience nothing (no verdict and no cold round: its aspect's coverage is no part
+    // of it); Game its aspects less the P1s and the ratchet; World.
+    expect(result.trees.map(t => t.value)).toEqual([0, 0.9 * 50 - 3 - 0.2, 0.9 * 50]);
+    expect(result.headline).toBeCloseTo((0 + 0.9 * 50 - 3.2 + 0.9 * 50) / 3);
     expect(result.p0).toEqual(['OR-900']);
   });
   it('applies the exact seven- and fourteen-day boundaries and caps P1 cost', () => {
@@ -62,6 +63,7 @@ describe('project health calculation', () => {
     high.aspects.forEach(a => { a.capabilities = [{ id: 'met', title: 'Met', due: true, met: true }]; });
     high.p1 = [];
     high.ratchets = [];
+    high.verdict = { date: '2026-11-27', fun: 10, fifth: true, said: 'a joy' };
     high.acceptance = ['atlas', 'quality', 'quantity'].map(id => ({ id, name: id, source: 'tonight',
       measures: [{ id: 'm', label: 'M', holds: true, said: '' }] }));
     expect(HealthScoreModel.compute(high).headline).toBe(100);
@@ -88,8 +90,9 @@ describe('project health calculation', () => {
     expect(HealthScoreModel.compute(data).debt.cost).toBe(0.2);
   });
   it('takes a point for each second past one that a new world takes to start, as the gate measured it', () => {
-    const base = HealthScoreModel.compute(input()).headline;
-    const slow = input();
+    const verdict = { date: '2026-11-27', fun: 10, fifth: true, said: 'a joy' };
+    const base = HealthScoreModel.compute({ ...input(), verdict }).headline;
+    const slow = { ...input(), verdict };
     slow.start = { ms: 4900, source: 'scripts/quality/baseline.json, ci.start' };
     const result = HealthScoreModel.compute(slow);
     expect(result.start.cost).toBeCloseTo(3.9);
@@ -97,7 +100,7 @@ describe('project health calculation', () => {
     expect(HealthScoreModel.said(result.start)).toBe('start 4.9 s: −3.9');
     slow.start = { ms: 800, source: 'tonight' };
     expect(HealthScoreModel.compute(slow).start.cost).toBe(0);
-    const none = HealthScoreModel.compute({ ...input(), start: null });
+    const none = HealthScoreModel.compute({ ...input(), verdict, start: null });
     expect([none.start.ms, none.start.cost, none.headline]).toEqual([null, 0, base]);
     expect(HealthScoreModel.said(none.start)).toBe('start: no reading, no penalty');
     const low = input();
@@ -187,7 +190,7 @@ describe('project health, an aspect asked nothing', () => {
     none.aspects.forEach(a => { a.capabilities = []; });
     const unasked = HealthScoreModel.compute(none);
     expect([unasked.feature.value, unasked.verified]).toEqual([null, false]);
-    expect(unasked.headline).toBeCloseTo(0.45 * 75 / 3); // 90 judged above 60 is 75; Game pays past nothing
+    expect(unasked.headline).toBeCloseTo(0.4 * 75 / 3); // 90 judged above 60 is 75; Game pays past nothing
     none.rounds = [];
     const old = { date: none.date, sha: 'a'.repeat(40), sources: {}, historyReferences: { grace: '', yesterday: '' },
       components: HealthScoreModel.compute(none) };
@@ -197,5 +200,18 @@ describe('project health, an aspect asked nothing', () => {
     const text = HealthReport.render({ ...old, sources }, []).join('\n');
     expect(text).toContain('Feature health: no reading, nothing asked of any aspect');
     expect(text).toContain('1 Aspect 1: nothing asked');
+  });
+});
+describe('project health, the owner\'s verdict', () => {
+  // The owner, 29 November: "the experience is currently miserable … And yet we're given 15 points for it?": Experience
+  // reads the owner's last verdict of play, half of it, and no better than ten points a point of fun.
+  it('weighs the owner\'s verdict in Experience, and caps Experience by it', () => {
+    const perfect = input();
+    perfect.rounds = [round('2026-11-27', 'a', 100), round('2026-11-26', 'b', 100), round('2026-11-25', 'c', 100)];
+    perfect.p1 = []; perfect.ratchets = [];
+    const glad = HealthScoreModel.compute({ ...perfect, verdict: { date: '2026-11-27', fun: 10, fifth: true, said: '' } });
+    const sad = HealthScoreModel.compute({ ...perfect, verdict: { date: '2026-11-27', fun: 2, fifth: false, said: '' } });
+    expect(glad.trees[0]!.value).toBeCloseTo(0.5 * 100 + 0.4 * 100);
+    expect(sad.trees[0]!.value).toBeCloseTo(20); // 0.5 × 20 + 0.4 × 100 = 50, capped at 10 × 2
   });
 });

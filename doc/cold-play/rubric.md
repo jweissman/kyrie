@@ -1,6 +1,6 @@
 # Cold-play rubric: first-hour experience
 
-**Accepted · id `first-hour` · version `1`** (the owner's delegation, 27 November; regimen.md). It is calibrated by its
+**Accepted · id `first-hour` · versions `1` and `2`** (the owner's delegation, 27 November; regimen.md). It is calibrated by its
 first three rounds; a change is a new version, applied only to later rounds.
 Earlier cold plays reported an overall score, but did not use a recorded criterion rubric.
 
@@ -19,7 +19,21 @@ transcript or contact sheet for each judgment. Score what was actually encounter
 | discovery | Did attention uncover interesting things worth pursuing? |
 | continuation | Would the player willingly make another expedition? |
 
-Add the five scores and multiply by five for the 0–100 total. Do not equate an agent's judgment with human
+**Version 2** (29 November) adds three criteria. The owner's verdict that day was "miserable … not fun to play yet
+really at all", while version 1's rounds had read the first hour at 80 and 85. Version 1 measured whether play was
+legible, never whether it was any good. Rounds from 29 November score these as well, and version 1 rounds stand as
+they were.
+
+| Criterion | Question |
+|---|---|
+| economy | Did each screen give little at once: terse, one thing at a time, nothing told twice, the rows in view? |
+| anchors | Was there always a reliable next thing (someone who gives work, an institution, a clear place to go back to)? |
+| pleasure | Was it fun? Would the player keep playing for the pleasure of it, not only because they understood it? |
+
+Score these three without generosity. A first hour that is clear but woolly, wordy or joyless scores low on them,
+whatever its other five.
+
+Add the scores and take their share of the most they could be, times 100, for the 0–100 total. Do not equate an agent's judgment with human
 acceptance. The careful reader, impatient presser, wanderer and aim-follower are examples of agent kinds.
 
 ## Round record

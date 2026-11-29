@@ -10,6 +10,7 @@ import { PlanningInstruments } from '../planning-instruments';
 import { RegisterKinds } from '../register-kinds';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { Acceptance } from './acceptance';
+import type { Verdict } from './trees';
 import { ColdPlay } from './cold-play';
 import type { TreeId } from './trees';
 import { HealthScoreModel, type AspectInput, type HealthInput, type HealthScore, type Ratchet,
@@ -32,6 +33,14 @@ export class HealthRead {
   static readonly root = RegisterTickets.root;
   static readonly targets = 'scripts/health/zero-targets.json';
   static readonly history = 'doc/architecture/health-history.jsonl';
+  static readonly verdicts = 'doc/architecture/owner-verdicts.jsonl';
+  // The owner's last verdict of play, the file's last line (none, none read).
+  static verdict(): Verdict | null {
+    const path = join(this.root, this.verdicts);
+    if (!existsSync(path)) { return null; }
+    const last = readFileSync(path, 'utf8').trim().split('\n').filter(Boolean).at(-1);
+    return last ? JSON.parse(last) as Verdict : null;
+  }
   static readonly quality = 'scripts/quality/baseline.json';
   // A new world's start as the experience gate measured it, never timed here: the readings this run's gate wrote
   // (QUALITY_READINGS, set by the nightly's quality job), else the CI baseline kept from a night's reading.
@@ -141,7 +150,7 @@ export class HealthRead {
       p1: rows.filter(r => r.pri === 'P1').map(r => ({ id: r.id, status: r.status,
         existedYesterday: yesterday.ids.has(r.id), ...this.aspectOf(r, tree) })), ratchets: this.ratchets(targets),
       start: this.start(),
-      acceptance: Acceptance.read(this.root) };
+      acceptance: Acceptance.read(this.root), verdict: this.verdict() };
     const sources = Object.fromEntries(this.paths(targets)
       .map(path => [path, this.blob(readFileSync(join(this.root, path)))]));
     return { date, sha: this.git(['rev-parse', 'HEAD']), sources: { ...sources, ...grace.sources, ...yesterday.sources },

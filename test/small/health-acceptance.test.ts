@@ -50,12 +50,13 @@ describe('the health meter\'s acceptance component', () => {
     // The quality gate and the parity censuses are Game's; the world gate, not read, World's.
     expect(result.trees.map(t => [t.id, t.acceptance.value])).toEqual([['experience', null], ['game', 75],
       ['world', null]]);
-    expect(result.headline).toBeCloseTo((0.45 * 100 + (0.9 * 100 + 0.1 * 75) + 0.9 * 100) / 3);
+    // Experience: no verdict, no round.
+    expect(result.headline).toBeCloseTo((0 + (0.9 * 100 + 0.1 * 75) + 0.9 * 100) / 3);
     const move = result.moves.find(m => m.text === 'Bring within its band "B"');
     expect([move?.tree, move?.points]).toEqual(['game', 10 / 2 / 2 / 3]);
     for (const t of HealthTrees.all) {
       const w = HealthTrees.weights(t);
-      expect(w.cold + w.feature + w.acceptance).toBeCloseTo(1);
+      expect(w.owner + w.cold + w.feature + w.acceptance).toBeCloseTo(1);
     }
   });
   it('reads tonight\'s readings where the nightly names them, and says an instrument not read', () => {
@@ -102,7 +103,7 @@ describe('the health meter\'s three trees', () => {
     expect(r.debt.ratchets.filter(x => x.id.startsWith('slice')).map(x => [x.tree, x.count]))
       .toEqual([['experience', 1], ['game', 1], ['world', 1]]);
     expect([e!.cold, e!.start, g!.start, g!.engine?.cost, w!.debt]).toEqual([50, 2, 0, 0.7, 0.9]);
-    expect(e!.value).toBeCloseTo(0.45 * 50 + 0.45 * 100 - 2 - 0.2 - 2); // a P1 27 days, its slice, the start
+    expect(e!.value).toBeCloseTo(0.4 * 50 - 2 - 0.2 - 2); // cold play less a P1 27 days, its slice, the start
     expect(r.headline).toBeCloseTo((e!.value + g!.value + w!.value) / 3);
     expect(e!.moves.every(m => m.tree === 'experience') && g!.largest.every(m => m.tree === 'game')).toBe(true);
     expect(e!.moves.map(m => m.text)).toContain('Close or split talk');

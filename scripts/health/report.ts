@@ -40,8 +40,9 @@ export class HealthReport {
   static weighed(): string[] {
     const e = HealthTrees.weights(HealthTrees.all.find(t => t.cold)!), g = HealthTrees.weights(HealthTrees.all[1]!);
     return ['the headline: the sum of the three trees\' thirds, each tree less what it pays',
-      `Experience ${e.cold} × cold play + ${e.feature} × its aspect + ${e.acceptance} × acceptance; Game and World `
-        + `${g.feature} × their aspects + ${g.acceptance} × acceptance`,
+      `Experience ${e.owner} × the owner's verdict of play (ten a point of fun) + ${e.cold} × cold play + `
+        + `${e.acceptance} × acceptance, no better than the verdict; its aspect's coverage is no part of it; `
+        + `Game and World ${g.feature} × their aspects + ${g.acceptance} × acceptance`,
       `cold play counts above ${HealthTrees.floor}: each round's (total − ${HealthTrees.floor}) / `
         + `${100 - HealthTrees.floor}, so 75 reads 37.5`];
   }

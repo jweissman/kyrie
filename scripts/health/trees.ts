@@ -16,6 +16,9 @@ export type TreeId = 'experience' | 'game' | 'world';
 export interface TreeDef { id: TreeId; name: string; aspects: number[]; engine?: number[]; cold?: boolean;
   instruments: string[] }
 
+// The owner's verdict of play, dated (doc/architecture/owner-verdicts.jsonl, the last line read): fun out of ten,
+// whether a fifth expedition would be made willingly (the reference game's question), and the owner's words.
+export interface Verdict { date: string; fun: number; fifth: boolean; said: string }
 export class HealthTrees {
   // The six aspects in their order (I Play … VI Platform), by position.
   static readonly all: readonly TreeDef[] = [
@@ -23,11 +26,18 @@ export class HealthTrees {
     { id: 'game', name: 'Game', aspects: [0, 4, 5], engine: [4, 5], instruments: ['quality', 'parity'] },
     { id: 'world', name: 'World', aspects: [1, 2], instruments: ['quantity'] },
   ];
-  // Each tree's parts, a share of 100 each: cold play and its aspect alike in Experience; the acceptance instruments a
-  // tenth of every tree (the owner: "10% for any similar measurements we have already").
-  static weights(tree: TreeDef): { cold: number; feature: number; acceptance: number } {
-    return tree.cold ? { cold: 0.45, feature: 0.45, acceptance: 0.1 } : { cold: 0, feature: 0.9, acceptance: 0.1 };
+  // Each tree's parts, a share of 100 each; the acceptance instruments a tenth of every tree (the owner: "10% for any
+  // similar measurements we have already"). Experience reads only experience (the owner, 29 November: "the
+  // experience is currently miserable, it's not fun to play yet really at all. And yet we're given 15 points for
+  // it?"): the owner's own verdict of play half, cold play two fifths; its aspect's coverage, which says we can test
+  // the experience and not that it is good, is no part of it (it stays in the Features section).
+  static weights(tree: TreeDef): { owner: number; cold: number; feature: number; acceptance: number } {
+    return tree.cold ? { owner: 0.5, cold: 0.4, feature: 0, acceptance: 0.1 }
+      : { owner: 0, cold: 0, feature: 0.9, acceptance: 0.1 };
   }
+  // And the owner's verdict caps it: Experience reads no better than the owner's last word on play, at ten points a
+  // point of fun.
+  static cap(verdict: Verdict | null | undefined): number { return verdict ? 10 * verdict.fun : 100; }
   static of(aspect: number | undefined): TreeId {
     return this.all.find(t => aspect !== undefined && t.aspects.includes(aspect))?.id ?? 'game';
   }

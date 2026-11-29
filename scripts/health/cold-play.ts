@@ -16,6 +16,11 @@ export class ColdPlay {
   static readonly directory = 'doc/cold-play/rounds';
   static readonly day = 86_400_000;
   static readonly criteria = ['beginning', 'agency', 'trust', 'discovery', 'continuation'];
+  // Each version's criteria (doc/cold-play/rubric.md). Version 2 (the owner, 29 November: the first hour read 80 and 85
+  // while the owner found it "miserable … not fun to play yet") adds what version 1 never asked: a screen's economy,
+  // the anchors a player can count on, and plain pleasure.
+  static readonly versions: Readonly<Record<string, readonly string[]>> = {
+    1: ColdPlay.criteria, 2: [...ColdPlay.criteria, 'economy', 'anchors', 'pleasure'] };
 
   static date(value: string): number {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) { return NaN; }
@@ -33,9 +38,10 @@ export class ColdPlay {
         || s.max <= 0 || s.score < 0 || s.score > s.max)) {
       throw new Error(`Invalid cold-play round: ${file}`);
     }
-    if (round.rubric.id !== 'first-hour' || round.rubric.version !== '1'
-      || Object.keys(round.criteria).length !== this.criteria.length
-      || this.criteria.some(key => !round.criteria[key] || round.criteria[key]!.max !== 4
+    const criteria = this.versions[round.rubric.version];
+    if (round.rubric.id !== 'first-hour' || !criteria
+      || Object.keys(round.criteria).length !== criteria.length
+      || criteria.some(key => !round.criteria[key] || round.criteria[key]!.max !== 4
         || !Number.isInteger(round.criteria[key]!.score))) {
       throw new Error(`Unknown rubric or invalid criteria in cold-play round: ${file}`);
     }

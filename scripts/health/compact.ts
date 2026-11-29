@@ -50,11 +50,15 @@ export class HealthCompact {
     for (const t of s.trees ?? []) {
       const w = HealthTrees.weights(HealthTrees.all.find(d => d.id === t.id)!);
       const asked = t.aspects.filter(a => a.value !== null).length;
+      if (t.owner !== null && t.owner !== undefined) {
+        out.push({ points: w.owner * t.owner / third, what: 'the owner\'s verdict of play', tree: t.name,
+          note: `fun ${t.owner / 10} of 10` });
+      }
       if (t.cold) {
         out.push({ points: w.cold * t.cold / third, what: 'cold play', tree: t.name, note: s.cold.rounds.map(r =>
           `${r.kind} ${r.total}`).join(' · ') });
       }
-      for (const a of t.aspects.filter(x => x.value)) {
+      for (const a of t.aspects.filter(x => x.value && w.feature > 0)) {
         out.push({ points: w.feature * a.value! / asked / third, what: `${a.id} ${a.name}`, tree: t.name,
           note: `${a.met} of ${a.eligible} capabilities represented` });
       }
@@ -71,6 +75,10 @@ export class HealthCompact {
     const third = HealthTrees.all.length, out: Driver[] = [];
     for (const t of s.trees ?? []) {
       const aged = s.p1.defects.filter(d => d.tree === t.id && d.cost > 0);
+      if (t.capped) {
+        out.push({ points: -t.capped / third, what: 'capped by the owner\'s verdict', tree: t.name,
+          note: `no better than ${t.owner ?? 0} while play is ${(t.owner ?? 0) / 10} of 10 for fun` });
+      }
       if (t.p1) {
         out.push({ points: -t.p1 / third, what: 'P1s over a week old', tree: t.name, note: `${aged.length} rows: `
           + `${aged.slice(0, 4).map(d => d.id).join(', ')}${aged.length > 4 ? ', …' : ''}` });

@@ -13,6 +13,7 @@ const input = (): HealthInput => ({
   p1: [{ id: 'aged', status: 'open (4 Nov)', existedYesterday: true, aspect: 0 }],
   ratchets: [{ id: 'edges', name: 'Edges', count: 9, why: 'none permitted' }],
   start: { ms: 2500, source: 'a reading' },
+  verdict: { date: '2026-11-27', fun: 6, fifth: false, said: 'getting there' },
 });
 describe("the health meter's default", () => {
   it('drives the headline by its own terms: what each part brings less what each cost takes', () => {

@@ -1,6 +1,6 @@
 import { Acceptance, type AcceptanceScore, type Instrument, type InstrumentScore } from './acceptance';
 import { ColdPlay, type ColdRound } from './cold-play';
-import { HealthTrees, type TreeDef, type TreeId } from './trees';
+import { HealthTrees, type TreeDef, type TreeId, type Verdict } from './trees';
 
 export interface Capability {
   id: string;
@@ -31,6 +31,8 @@ export interface HealthInput {
   ratchets: Ratchet[];
   // The acceptance instruments as read tonight (scripts/health/acceptance.ts); none, and each tree's tenth is nothing.
   acceptance?: Instrument[];
+  // The owner's last verdict of play (HealthTrees' Verdict); none, and Experience's half for it is nothing.
+  verdict?: Verdict | null;
 }
 export interface Age { id: string; date: string | null; days: number | null; cost: number; newToday: boolean;
   tree: TreeId }
@@ -48,6 +50,8 @@ export interface TreeScore {
   // Game's line for the engine: aspects V and VI, and the engine's ratchets.
   engine: { feature: number | null; cost: number } | null;
   acceptance: AcceptanceScore; p1: number; debt: number; start: number;
+  // The owner's verdict as read (ten points a point of fun; null, none) and what its cap took from the tree's gains.
+  owner: number | null; capped: number;
   moves: Move[]; largest: Move[];
 }
 export interface HealthScore {
@@ -65,7 +69,8 @@ export interface HealthScore {
   moves: Move[];
   largest: Move[];
 }
-interface Parts { cold: number; rounds: ColdRound[]; aspects: AspectScore[]; defects: Age[]; ratchets: Ratchet[];
+interface Parts { verdict?: Verdict | null; cold: number; rounds: ColdRound[]; aspects: AspectScore[]; defects: Age[];
+  ratchets: Ratchet[];
   start: HealthScore['start']; instruments: Instrument[] }
 
 export class HealthScoreModel {
@@ -138,7 +143,7 @@ export class HealthScoreModel {
     const aspects = input.aspects.map(a => this.aspect(a)), feature = this.mean(aspects.map(a => a.value));
     const defects = input.p1.map(d => this.defect(d, input.date)), ratchets = this.ratchets(input, defects);
     const parts: Parts = { cold, rounds, aspects, defects, ratchets, start: this.start(input.start),
-      instruments: input.acceptance ?? [] };
+      instruments: input.acceptance ?? [], verdict: input.verdict };
     const trees = HealthTrees.all.map(t => this.tree(t, parts));
     const result: HealthScore = { verified: rounds.length === 3 && feature !== null,
       headline: this.clamp(trees.reduce((n, t) => n + t.value, 0) / trees.length),
@@ -173,12 +178,15 @@ export class HealthScoreModel {
     const p1 = parts.defects.filter(d => d.tree === t.id).reduce((n, d) => n + d.cost, 0);
     const debt = Math.round(10 * mine.reduce((n, r) => n + this.owed(r), 0)) / 10;
     const start = t.cold ? parts.start.cost : 0, w = HealthTrees.weights(t);
-    const raw = w.cold * (t.cold ? parts.cold : 0) + w.feature * (feature ?? 0) + w.acceptance * (acceptance.value ?? 0)
-      - p1 - debt - start;
+    const owner = t.cold && parts.verdict ? 10 * parts.verdict.fun : null;
+    const gains = w.owner * (owner ?? 0) + w.cold * (t.cold ? parts.cold : 0) + w.feature * (feature ?? 0)
+      + w.acceptance * (acceptance.value ?? 0);
+    const capped = t.cold ? Math.max(0, gains - HealthTrees.cap(parts.verdict)) : 0;
+    const raw = gains - capped - p1 - debt - start;
     const engine = t.engine ? { feature: this.mean(t.engine.map(i => parts.aspects[i]!.value)),
       cost: Math.round(10 * mine.filter(r => r.engine).reduce((n, r) => n + this.owed(r), 0)) / 10 } : null;
     return { id: t.id, name: t.name, value: this.clamp(raw), raw, cold: t.cold ? parts.cold : null, feature, aspects,
-      engine, acceptance, p1, debt, start, moves: [], largest: [] };
+      engine, acceptance, p1, debt, start, owner, capped, moves: [], largest: [] };
   }
   // A zero-target ratchet owes by its own count, absolutely: 0.7 × log10(1 + count), so that halving any analyzer's
   // count is worth the same (about 0.2) wherever it stands, and a count at zero owes nothing (the owner, 28 November:
