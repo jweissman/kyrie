@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 322 pins (291 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 864 live rows, 291 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 322 pins (291 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 865 live rows, 292 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -64,12 +64,12 @@ page's colours and opportunities.)
 
 ### Conversation
 
-- **Conversation held to its focus** · 17 pins · 3 defects · 6 asks
+- **Conversation held to its focus** · 17 pins · 4 defects · 6 asks
   - ✓ says three things of a long answer in the talk, and the rest as Rudd is asked to go on
   - ✓ offers the asking at the place too, after the four, in the terminal as on the page
   - ✓ tells what he does apart from what he says, a paragraph each
   - ✓ has Orym say the old woods in turns of three things, the five he said at once among them
-  - ✓ has Aster tell of the burners in turns after what she does, each within the bounds
+  - ✓ has Aster tell where the woundwort grows in turns, each within the bounds
   - ✓ breaks a turn of four things into two, and of six lines into two, and restores neither
   - ✓ draws her topics alone, every one within reach over its pages, and her leave-taking on each
   - ✓ shows a short list whole, with nothing folded

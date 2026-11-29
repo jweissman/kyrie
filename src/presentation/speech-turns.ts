@@ -29,20 +29,29 @@ export class SpeechTurns {
   static cut(text: string, room = SpeechTurns.things): Cut {
     const { line, src } = this.read(text), spans = this.spans(line);
     if (!spans.some(s => s.quoted)) { return this.plain(src, room); }
-    let said = 0;
+    let said = 0, after = 0;
     for (const s of spans.filter(x => x.quoted)) {
       const parts = Sentences.split(src.slice(s.from + 1, s.to).trim());
       const open = src.charAt(s.from);
       for (let k = 0; k < parts.length; k++) {
         const things = SpeechMeasure.said(parts[k]!);
         if (said && SpeechMeasure.over(said + things, this.upto(src, s, parts, k + 1), room)) {
-          return k === 0 ? this.parted(src, src.slice(0, s.from), src.slice(s.from))
+          const at = this.before(src, after, s.from);
+          return k === 0 ? this.parted(src, src.slice(0, at), src.slice(at))
             : this.parted(src, this.upto(src, s, parts, k), `${open}${parts.slice(k).join(' ')}${src.slice(s.to)}`);
         }
         said += things;
       }
+      after = s.to + 1;
     }
     return { said: text };
+  }
+  // Where a turn ends before the words at `from`: there, or, where the narration since the last words is a sentence of
+  // its own that introduces them ("Then, quieter:", "He looks at you, and says:"), before that narration, which goes
+  // with the words it introduces (a turn had ended on "Then, quieter:", Owain's question owed after it).
+  private static before(src: string, after: number, from: number): number {
+    const between = src.slice(after, from);
+    return after && /^\s*[A-Z]/.test(between) && /[:,—–]\s*$/.test(between) ? after : from;
   }
   // A line up to the first k sentences of one of its speeches, as a turn ending there would be drawn.
   private static upto(src: string, s: Span, parts: string[], k: number): string {

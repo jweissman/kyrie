@@ -157,7 +157,7 @@
     On discuss { Assert {t}_rite_put(actor). Assert knows(actor, {t}_rite_asks). }
   }
   Topic {t}_rite_sun with {t}_priest "Say a sun, rising" answering {t}_rite when true {
-    Says "'A sun?' says {{t}_priest}. 'Then you haven't been up there. Go and look, and come back when you have.'".
+    Says "'A sun?' says {{t}_priest}. 'Then you haven't been up there. Go up and look, then come back.'".
     On discuss { Assert {t}_rite_doubted(actor). Assert knows(actor, {t}_rite_look). }
   }
   Topic {t}_rite_door with {t}_priest "Say a door, drawn shut" answering {t}_rite when true {

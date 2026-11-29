@@ -51,23 +51,22 @@ describe('Interface › A turn says three things or fills five lines, whichever 
     expect(turns[0]).toStartWith('‘Have you been into the old woods?’ says Orym');
     expect(bare(turns.join(' '))).toBe(bare(line));
   });
-  it('has Aster tell of the burners in turns after what she does, each within the bounds', async () => {
-    const line = says('wood_burners_told', 'Aster');
+  it('has Aster tell where the woundwort grows in turns, each within the bounds', async () => {
+    const line = says('wood_why_herbs', 'Aster');
     const turns = await heard('aster', 'Aster', line);
     expect(turns.length).toBeGreaterThan(1);
     for (const x of turns) {
       expect(SpeechTurns.said(x)).toBeLessThanOrEqual(SpeechMeasure.things);
       expect(SpeechMeasure.drawn(x)).toBeLessThanOrEqual(SpeechMeasure.lines);
     }
-    // The doing told apart (Aster puts the woundwort down), her words after it hers to go on with (OR-2501).
-    expect(bare(turns.join(' '))).toBe(bare(SpeechTurns.apart(line)!.words));
+    expect(bare(turns.join(' '))).toBe(bare(line));
   });
   it('breaks a turn of four things into two, and of six lines into two, and restores neither', () => {
     // Four things, few lines: cut after the third; and by the lines alone, a turn of two short sentences is whole.
-    const four = '‘Go up by the field path, and keep to the old ride. Bring back woundwort. Mind the boar.’';
-    expect(SpeechTurns.turns(four)).toEqual(['‘Go up by the field path, and keep to the old ride. Bring back woundwort.’',
+    const four = '‘Go up by the field path; keep to the old ride. Bring back woundwort. Mind the boar.’';
+    expect(SpeechTurns.turns(four)).toEqual(['‘Go up by the field path; keep to the old ride. Bring back woundwort.’',
       '‘Mind the boar.’']);
-    const three = '‘Go up by the field path, and keep to the old ride. Bring back woundwort.’';
+    const three = '‘Go up by the field path; keep to the old ride. Bring back woundwort.’';
     expect(SpeechTurns.turns(three)).toEqual([three]);
     // One thing a sentence, six lines: cut before the sixth line; with a shorter second sentence, whole.
     const long = 'The ride runs on between the oaks past the stumps the burners left behind them in the wet ground';

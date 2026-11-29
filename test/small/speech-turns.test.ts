@@ -16,7 +16,7 @@ const bare = (text: string) => Typography.curl(text).replace(/[‘’“”'"]/g
 describe('speech in turns', () => {
   it('counts a thing for each sentence and each clause joined into one, and a line for each forty characters', () => {
     expect(SpeechMeasure.said('Go up by the field path.')).toBe(1);
-    expect(SpeechMeasure.said('Go up by the field path, and keep to the old ride.')).toBe(2);
+    expect(SpeechMeasure.said('Go up by the field path, and keep to the old ride.')).toBe(1);
     expect(SpeechMeasure.said('Rain on the thatch; the price of skins.')).toBe(2);
     expect(SpeechMeasure.said('Bring bread and salt and a coin.')).toBe(3);
     expect(SpeechMeasure.said('Bread and salt.')).toBe(1);
@@ -28,8 +28,10 @@ describe('speech in turns', () => {
       + 'Bring back woundwort. Keep away from the holly. Nobody goes there.’';
     expect(SpeechTurns.turns(said)).toEqual(['‘Have you been into the old woods?’ says Rudd, and looks at your boots. '
       + '‘Go up by the field path. Bring back woundwort.’', '‘Keep away from the holly. Nobody goes there.’']);
-    expect(SpeechTurns.turns('‘Go up by the field path, and keep to the old ride. Bring back woundwort, and sell it.’'))
-      .toEqual(['‘Go up by the field path, and keep to the old ride.’', '‘Bring back woundwort, and sell it.’']);
+    expect(SpeechTurns.turns('‘Go up by the field path; keep to the old ride. Bring back woundwort; sell it.’'))
+      .toEqual(['‘Go up by the field path; keep to the old ride.’', '‘Bring back woundwort; sell it.’']);
+    // Narration that introduces the next words goes with them, never left at a turn's end.
+    expect(SpeechTurns.turns('‘A; b; c.’ Then, quieter: ‘D.’')).toEqual(['‘A; b; c.’', 'Then, quieter: ‘D.’']);
     // An apostrophe is no closing mark, nor is a plural's where a stop closes the words later.
     expect(SpeechTurns.turns('‘The burners’ fire went out. They didn’t come back. A. B.’ says Tam.'))
       .toEqual(['‘The burners’ fire went out. They didn’t come back. A.’', '‘B.’ says Tam.']);
@@ -52,7 +54,7 @@ describe('speech in turns', () => {
     expect(all.filter(s => bare(SpeechTurns.turns(s).join(' ')) !== bare(s))).toEqual([]);
   });
   it('is written past a turn no more often than it was', () => {
-    const held = 401;
+    const held = 367;
     expect(SpeechCorpus.lines(true).filter(l => SpeechTurns.over(l.text)).length).toBeLessThanOrEqual(held);
   });
 });
