@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 290 capabilities; 383 pins (352 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 907 live rows, 304 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities; 397 pins (366 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 913 live rows, 310 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -113,7 +113,7 @@ page's colours and opportunities.)
 
 ### Conflict
 
-- **Engagements and warnings** · 8 pins · 8 defects · 6 asks
+- **Engagements and warnings** · 8 pins · 10 defects · 6 asks
   - ○ before a fight the company is told what is at risk, as it reckons it, in words
   - ✓ in a1's corn-store runs, the rats warning: only the answers to them, and the map put away
   - ✓ at the drove's gate well, the conger warning: the same
@@ -560,7 +560,7 @@ page's colours and opportunities.)
 
 ### Creatures and peoples
 
-- **Creatures with lore** · 1 pins · 2 defects · 6 asks
+- **Creatures with lore** · 1 pins · 3 defects · 6 asks
   - ○ a creature met has an entry with its habits, its weakness and its place in the world
   - direction AB-08 P2: Band against band; bands that lose members
   - direction OR-526 P3: SRD proving case 66, the spiders' mother as the SRD Large monstrous spider, deferred at alpha's…
@@ -864,7 +864,7 @@ page's colours and opportunities.)
 
 ### Beginning
 
-- **The title and Play** · 30 pins · 2 defects · 16 asks
+- **The title and Play** · 30 pins · 4 defects · 16 asks
   - ✓ hangs the curtain with no light at all: the embers on a flat dark
   - ✓ lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out
   - ✓ gives the dark depth: the near larger, brighter and quicker, most far; a few sparks thrown up fast
@@ -960,8 +960,22 @@ page's colours and opportunities.)
   - requirement OR-118 P2: One unusual gift per sign, a global effect and not a stat bump (the owner's play, 18 November)
   - requirement OR-136 P2: Set out now's first wording: under 100 ms from the click to the first scene; 80-150 ms measured…
   - requirement OR-123 P1: No Back in creation: optional choices feel like an irreversible funnel (the owner, 19 November;…
-- **Openings** · 11 pins · 2 defects · 3 asks
+- **Openings** · 25 pins · 2 defects · 2 asks
   - ✓ has a drover's lad for the drover, and a bailiff's man for the debtor, each willing to come
+  - ✓ holds its beats, by act, in the strict grounds
+  - ✓ is begun only when asked: the country keeps its own start
+  - ✓ begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light let in
+  - ✓ by the light holds five things, one for each promise, each grounded, the way out gold once taken up
+  - ✓ goes out by the creep, and closes the chain: a fight that pays and marks, the head back, the old roads
+  - ✓ leads a mage past the straggler by the drummer, who knows him, where the fight could fell her
+  - ✓ talked round, the straggler gives up the tassel and where the head went, without the coins
+  - ✓ draws its army, its crock and where the roads run by the country, the same for the same staging
+  - ✓ holds its beats, by act, in the strict grounds
+  - ✓ is begun only when asked: the country keeps its own start
+  - ✓ begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light made by touch
+  - ✓ by the light holds five things, one for each promise, each grounded, the way out gold once taken up
+  - ✓ climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count
+  - ✓ draws its water, its purse and what the count runs to by the country, the same for the same staging
   - ✓ holds its beats, by act, in the strict grounds
   - ✓ is begun only when asked: the country keeps its own start
   - ✓ begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light made by touch
@@ -973,7 +987,6 @@ page's colours and opportunities.)
   - ✓ is a bout by a light, a fight to the end in the dark
   - ✓ tells the pans and the weir on coming down to them, and teaches what their lives begin knowing
   - requirement OPR-06 P2: Names of the opening from mixed tongues
-  - requirement OR-2310 P1: Openings: several confined beginnings, each a staging (the undercroft beneath the shrine, the…
   - direction ST-09 P2: Clear opening beats, and the starting scenarios made variable: an origin's opening elaborated beat…
 
 ### The page
@@ -1009,7 +1022,7 @@ page's colours and opportunities.)
   - ✓ is typed by what it teaches, and drawn so among the replies
   - requirement AP-03 P1: Facets inferred from what Kyr does (the owner, 24 November: never indicators authors decorate acts…
   - requirement OR-2323 P2: The five colours are not all drawn in the first lit frame on the page: its four rows hold the rat…
-- **Rows, lenses and the frame** · 11 pins · 30 defects · 47 asks
+- **Rows, lenses and the frame** · 11 pins · 30 defects · 48 asks
   - ✓ holds the page from the take until the engine's next screen, the keys' choosing kept from it
   - ✓ lets go when the control taken is gone, and not for another control gone
   - ✓ is never left held: with no answer it lets go at its time, and says so for a while
@@ -1038,6 +1051,7 @@ page's colours and opportunities.)
   - direction OR-2021 P3: A mechanism's own press, as a short cut past a menu chain (the owner's idea, 28 November: a triple…
   - direction OR-2229 P3: Interaction design beyond the long press (M22's point): a rare triple press for singularities (a…
   - requirement OR-2291 P3: OR-2225's and OR-2226's remainder. The keys' digit takes the act just done by a press, refused…
+  - requirement OR-2428 P3: The page still says one thing of the dark in its own words: to a company the engine says has no…
   - requirement OR-207 P2: Every mark on a row an attested indicator or a glyph whose meaning is stated…
   - requirement OR-2530 P2: The encyclopedia has no way in outside play: the owner would bring it back subtly, "no more than a…
   - requirement OR-2534 P2: Items have no icon language: the pack, the shops and the encyclopedia name a thing in words alone;…
@@ -1288,7 +1302,7 @@ page's colours and opportunities.)
   - requirement R10-05 P2: Acceptance defect B6 (11 November): one combined replay through the headless projection and the…
   - requirement OR-525 P1: Restoration, carried as a beta commitment at alpha's close (trust-contracts.md: "to do") and never…
   - requirement MT-27 P2: Saves carry the compiled module rather than chiefly state (Finding F: a 2.8 MB checkpoint, 1.6 MB…
-- **Start-up and loading** · 1 pins · 7 defects · 16 asks
+- **Start-up and loading** · 1 pins · 8 defects · 16 asks
   - ✓ keeps the game once, however many legs it goes
   - direction SP-02 P1: Eager instantiation of distant content (130,826 facts, 30 modules, 23.8 MB checkpoint, ~500 MB…
   - requirement SP-03 P2: Reuse compiled module and operator definitions across sessions; cache one player frame per response
