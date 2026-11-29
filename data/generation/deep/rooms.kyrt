@@ -172,3 +172,27 @@
   }
   Rule {id}_held{n} heard at {room} when {id}_pressed{n}() and {id}_n({id}) == {k} says "{saidheld}" { Retract {id}_pressed{n}(). Increase {id}_n({id}) by 1.{opens} }
   Rule {id}_back{n} heard at {room} when {id}_pressed{n}() and {id}_n({id}) != {k} says "{wrong}" { Retract {id}_pressed{n}(). Set {id}_n({id}) to 0. }
+--- dwellers
+  // Whoever lives in a room ({room}): {!who} their kind or their people and calling; {!aspect} and {!varied} as Kyr,
+  // or nothing.
+  Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!aspect}{!varied} Lair {room}. }
+--- beside
+  // A party's second kind stands beside the first ({by}), and is fought with it (data/rules/inhabitants.kyr, beside).
+  Person {id} {!label} at {room} { Role {!role}. Species {species}. Numbers {count}. Level {level}.{!varied} Lair {room}. }
+  Initially Assert beside({id}, {by}).
+--- device
+  // A device among the dwellers, of the kind the place keeps, set where it stands.
+  Person {room}_device {!label} at {room} { Role {!role}. Device {device}. Level {level}. Temperament obedient. Lair {room}. }
+--- find
+  // What lies about in a room: {n} its place among the room's finds.
+  Item {room}_find{n} {!name} is {kind} at {room}.
+--- stone
+  // A stone in a room, of a kind no catalog has.
+  Kind {kind} {!name} like {type} worth {worth} described {!text}.
+  Item {room}_gem{n} {!name} is {kind} at {room}.
+--- gift
+  // What a right word on the casket ({id}) pays.
+  Item {id}_gift {!name} is {kind} in {id}.
+--- left
+  // What the earlier party left in their pack.
+  Item {room}_left{n} {!name} is {kind} in {room}_pack.

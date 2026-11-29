@@ -5,8 +5,6 @@
   "src/world/career.ts": 30,
   "src/world/community/community-writer.ts": 3,
   "src/world/debt-shapes.ts": 3,
-  "src/world/deep/deep-rooms.ts": 1,
-  "src/world/deep/deep-sites.ts": 25,
   "src/world/features.ts": 4,
   "src/world/first-aims.ts": 11,
   "src/world/frontier.ts": 2,
@@ -41,5 +39,5 @@
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 51
+ "templates": 52
 }

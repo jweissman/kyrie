@@ -1,4 +1,6 @@
+import text from '../../../data/generation/deep/sites.kyrt' with { type: 'text' };
 import type { Defense } from './woods-counsel';
+import { KyrTemplates } from '../kyr-template';
 import { Canon } from '../../canon/canon';
 import { ItemNames } from '../../lang/item-names';
 import { DeepLayouts, type DeepLayout, type DeepLink, type DeepRoom } from './deep-layout';
@@ -33,6 +35,11 @@ export class DeepSites {
     try { return (Canon.creature(species) as { defenses?: Defense[] }).defenses ?? []; } catch { return []; }
   }
   static readonly q = JSON.stringify;
+  static readonly template = KyrTemplates.parse(text);
+  // A group of the site's template (data/generation/deep/sites.kyrt), filled (OR-2155: the author's Kyr, as values).
+  private static kyr(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'deep sites');
+  }
   // rivals: whether another company races this one to it (a country's own deep work); not the catacombs under the
   // town the company begins in, which a country's one rival expedition does not go down (see RegionUndertown).
   static lines(region: Region, site: Site,
@@ -45,11 +52,11 @@ export class DeepSites {
     const handled = this.handled(layout, content), order = DeepOrder.lines(layout, content, { purpose, key });
     // What the kingdom after the makers did with it, and what its fall left there.
     const after = [...purpose.after?.[values.kingdomkind!] ?? [], ...purpose.fallen?.[values.fallen!] ?? []];
-    return [`  Measure deepWater(place). Measure deepPumped(place).`, ...this.kinds(purpose, DeepHistory.kinds(after)),
-      `  Place ${site.id}_site ${this.q(values.name!)} is site within ${values.land} at ${values.x}, ${values.y}.`,
-      `  Observe ${site.id}_outside at ${site.id} when true ${this.q((at.wooded ? purpose.wooded ?? purpose.outside
-        : at.buried ? purpose.under ?? purpose.outside : purpose.outside).replaceAll('{oldup}', values.oldup!))}`
-        + ` teaches ${site.id}_named.`, ...this.marks(site.id, purpose, values),
+    const outside = (at.wooded ? purpose.wooded ?? purpose.outside : at.buried ? purpose.under ?? purpose.outside
+      : purpose.outside).replaceAll('{oldup}', values.oldup!);
+    return [...this.kyr('water', {}), ...this.kinds(purpose, DeepHistory.kinds(after)),
+      ...this.kyr('site', { site: site.id, name: this.q(values.name!), land: values.land!, x: values.x!, y: values.y!,
+        outside: this.q(outside) }), ...this.marks(site.id, purpose, values),
       ...this.places(layout, at.buried ? { purpose, town: at.buried, wooded: !!at.wooded } : undefined),
       ...this.ways(layout, handled), ...DeepKnown.lines(layout),
       ...DeepMechanisms.lines(layout, { fate: values.fate!, oldup: values.oldup!,
@@ -85,10 +92,8 @@ export class DeepSites {
   private static marks(id: string, purpose: DeepPurpose, values: Record<string, string>): string[] {
     const m = purpose.marks, q = this.q;
     if (!m || !values.makersfact) { return []; }
-    return [`  Thing ${id}_makers ${q(m.name)} at ${id} {`, `    State unread ${q(m.unread)}.`, `    State read ${q(m.read)}.`,
-      `    Change read ${q(m.label)} from unread to read needing lore.`, '  }',
-      `  Observe ${id}_makers_learned at ${id} of ${id}_makers as reading when state(${id}_makers, read)`
-        + ` ${q(`${values.craft} ${values.belief}`)} teaches ${values.makersfact}.`];
+    return this.kyr('marks', { site: id, name: q(m.name), unread: q(m.unread), read: q(m.read), label: q(m.label),
+      learned: q(`${values.craft} ${values.belief}`), fact: values.makersfact! });
   }
   // The levels and their rooms, each with how it looks; every room below the mouth is dark, and underground (the
   // galleries told themselves "outdoors", from the wild country the workings are in). A drowned level's rooms look as
@@ -97,12 +102,11 @@ export class DeepSites {
   private static places(layout: DeepLayout,
     buried?: { purpose: DeepPurpose; town: string; wooded?: boolean }): string[] {
     const q = this.q, site = layout.site;
-    return layout.levels.flatMap(level => [`  Place ${level.id} ${q(level.name)} is level within ${site}_site.`,
-      ...level.rooms.flatMap(r => [`  Place ${r.id} ${q(r.name)} is room within ${level.id} at ${r.x}, ${r.y}`
-        + `${r.open && !buried ? ' outdoors' : ' underground'}.`,
-        `  Observe ${r.id}_scene at ${r.id} when ${level.flooded ? `deepWater(${level.id}) == 0` : 'true'}`
-          + ` ${q(this.scene(r, buried))}.`,
-        ...r.lit ? [] : [`  Initially Assert unlit(${r.id}).`]])]);
+    return layout.levels.flatMap(level => [...this.kyr('level', { level: level.id, name: q(level.name), site }),
+      ...level.rooms.flatMap(r => [...this.kyr('room', { room: r.id, name: q(r.name), level: level.id, x: String(r.x),
+        y: String(r.y), air: r.open && !buried ? 'outdoors' : 'underground',
+        seen: level.flooded ? `deepWater(${level.id}) == 0` : 'true', scene: q(this.scene(r, buried)) }),
+      ...r.lit ? [] : this.kyr('unlit', { room: r.id })])]);
   }
   // A room as it looks: as it was made, or buried under a town, as its purpose says it then (a barrow's forecourt had
   // faced "the sunrise" from under Brightbridge; a mine's mouth under Porthalen had opened "in the hillside").
@@ -115,8 +119,10 @@ export class DeepSites {
   // The ways the mechanisms do not write themselves: the mouth, the galleries, the ladders, the ore pass.
   private static ways(layout: DeepLayout, handled: Set<string>): string[] {
     const q = this.q, mouth = layout.levels[0]!.rooms[0]!;
-    return [`  Passage ${layout.site}_in "the way in" is tunnel between ${layout.site} and ${mouth.id} taking 2 minutes.`,
-      ...layout.links.filter(l => !handled.has(l.id)).map(l => `  Passage ${l.id} ${q(l.name)} is ${l.kind} between ${l.a} and ${l.b}${l.oneWay ? ' one way' : ''} taking ${l.minutes} minutes${l.needs ? ` needing ${l.needs.join(' or ')}` : ''}.`)];
+    return [...this.kyr('in', { site: layout.site, mouth: mouth.id }),
+      ...layout.links.filter(l => !handled.has(l.id)).flatMap(l => this.kyr('way', { id: l.id, name: q(l.name),
+        kind: l.kind, a: l.a, b: l.b, oneway: l.oneWay ? ' one way' : '', minutes: String(l.minutes),
+        needs: l.needs ? ` needing ${l.needs.join(' or ')}` : '' }))];
   }
   private static handled(layout: DeepLayout, content: DeepContent[]): Set<string> {
     const parleyed = new Set(DeepParley.ways(layout, content).map(l => l.id));
@@ -132,12 +138,13 @@ export class DeepSites {
   private static rest(purpose: DeepPurpose, layout: DeepLayout, content: DeepContent[]): string[] {
     const rooms = layout.levels.flatMap(l => l.rooms);
     const restful = rooms.filter(r => purpose.rest?.includes(r.role) || content.some(c => c.room === r && c.special));
-    const lines = ['  Relation deepLevelOf(place, place).', ...rooms.map(r => `  Initially Assert deepLevelOf(${r.id}, ${layout.levels[r.level]!.id}).`),
-      ...restful.map(r => `  Initially Assert restful(${r.id}).`)];
+    const lines = [...this.kyr('levels', {}),
+      ...rooms.flatMap(r => this.kyr('levelof', { room: r.id, level: layout.levels[r.level]!.id })),
+      ...restful.flatMap(r => this.kyr('restful', { room: r.id }))];
     for (const c of content.filter(x => x.dwellers && !x.dwellers.elite && ['savage', 'territorial'].includes(x.dwellers.group.temperament))) {
       const id = c.dwellers!.id, level = layout.levels[c.room.level]!.id;
-      lines.push(`  Rule ${id}_wanders when able(${id}) and at(${id}, ?o) and at(party, ?p) and deepLevelOf(?p, ${level}) and deepLevelOf(?o, ${level}) and distinct(?o, ?p) and dice(${id}) <= 5 says ${this.q(`Something is coming along ${purpose.walks?.[0] ?? 'the passage'} toward you: ${c.dwellers!.group.label}.`)} {`,
-        `    Retract at(${id}, ?o). Assert at(${id}, ?p). }`);
+      lines.push(...this.kyr('wanders', { id, level, says: this.q(`Something is coming along`
+        + ` ${purpose.walks?.[0] ?? 'the passage'} toward you: ${c.dwellers!.group.label}.`) }));
     }
     return lines;
   }
@@ -146,10 +153,9 @@ export class DeepSites {
   private static land(purpose: DeepPurpose, layout: DeepLayout, wooded: boolean): string[] {
     const land = wooded ? purpose.land?.wooded : purpose.land, site = layout.site, keeper = `${site}_keeper`, q = this.q;
     if (!land) { return []; }
-    return [`  Observe ${site}_blight at ${site} as sign when able(${keeper}) ${q(land.blight)}.`,
-      ...Object.entries(land.signs).map(([skill, text]) => `  Observe ${site}_${skill}_sign at ${site} as sign`
-        + ` noticed by ${skill} when able(${keeper}) ${q(text)}.`),
-      `  Observe ${site}_healed at ${site} as sign when not able(${keeper}) ${q(land.healed)}.`];
+    return [...this.kyr('blight', { site, keeper, text: q(land.blight) }),
+      ...Object.entries(land.signs).flatMap(([skill, text]) => this.kyr('sign', { site, skill, keeper, text: q(text) })),
+      ...this.kyr('healed', { site, keeper, text: q(land.healed) })];
   }
   // Who can be heard from the next room before they are met (see DeepSounds).
   private static heard(layout: DeepLayout, content: DeepContent[]): string[] {
@@ -163,7 +169,7 @@ export class DeepSites {
     const ore = purpose.ore;
     if (!ore) { return []; }
     return layout.levels.flatMap(l => l.rooms).flatMap(r => Array.from({ length: ore.roles[r.role] ?? 0 },
-      (_, n) => `  Item ${r.id}_ore${n} ${this.q(ore.name)} is ${ore.kind} at ${r.id}.`));
+      (_, n) => this.kyr('ore', { room: r.id, n: String(n), name: this.q(ore.name), kind: ore.kind })).flat());
   }
   // At the bottom of the makers' works: whatever they broke into, and what they died for, which it keeps (its heart's
   // level, where the old dark lies below it: DeepBelow).
@@ -179,13 +185,9 @@ export class DeepSites {
     const refuge = bottom.find(r => r.role === k.refuge);
     const shrinks = refuge && k.fears ? ` Refuge ${refuge.id}. Fears ${k.fears}.` : '';
     const varied = (k.variations ?? []).map(v => ` Variant ${v}.`).join('');
-    return [`  Person ${id} ${q(k.label)} at ${heart.id} { Role ${q(k.role)}. Species ${k.species}.${varied}`
-      + ` Level ${k.level}. Temperament ${k.temperament}. Lair ${heart.id}.${shrinks}${words} }`,
-      `  Item ${layout.site}_heart ${q(purpose.objective.item)} is ${purpose.objective.kind} at ${heart.id}.`,
-      `  Rule ${id}_robbed when company(?c) and together(${id}, ?c) and able(${id}) and not routed(${id})`
-        + ` and not tolerates(${id}, ?c) and not assails(${id}, ?c) and ownedItem(${layout.site}_heart, ?m)`
-        + ` and memberOf(?m, ?c) and onslaught(${id}, ?o) says ${k.robbed ? q(k.robbed) : '"{?o}"'} {`
-        + ` Assert assails(${id}, ?c). Retract warned(${id}, ?c). }`];
+    return this.kyr('keeper', { id, site: layout.site, label: q(k.label), heart: heart.id, role: q(k.role),
+      species: k.species!, varied, level: String(k.level), temperament: k.temperament, shrinks, words,
+      item: q(purpose.objective.item), kind: purpose.objective.kind, robbed: k.robbed ? q(k.robbed) : '"{?o}"' });
   }
   // Where the makers left what the keeper cannot bear, and what reading their words tells of it. Once it is known, by
   // whatever way (the innkeeper's saying before setting out, the words cut below, the priest won over), it is an aim
@@ -197,10 +199,8 @@ export class DeepSites {
     const q = this.q, id = `${layout.site}_bane`, o = purpose.objective;
     const name = b.like?.name ?? DeepRooms.called(b.item);
     const until = o.goal && o.raised ? ` and not ${layout.site}_raised()` : '';
-    return [`  Entity ${id}: fact ${q(b.fact)}.`, `  Item ${id}_item ${q(name)} is ${b.item} at ${room.id}.`,
-      `  Observe ${id}_seen at ${room.id} when at(${id}_item, ${room.id}) ${q(b.seen)}.`,
-      ...b.aim ? [`  Objective ${id}_aim when knows(party, ${id}) and not holding(party, ${b.item})${until}`
-        + ` toward ${room.id} ${q(b.aim)}.`] : []];
+    return [...this.kyr('bane', { id, fact: q(b.fact), name: q(name), item: b.item, room: room.id, seen: q(b.seen) }),
+      ...b.aim ? this.kyr('baneaim', { id, item: b.item, until, room: room.id, aim: q(b.aim) }) : []];
   }
   // Bringing up what they died for: to be done once its story is known, and told when it is done, which is when it
   // is first in daylight (come out by night, at first light, wherever the company then is).
@@ -209,10 +209,7 @@ export class DeepSites {
     if (!o.goal || !o.raised) { return []; }
     // The aim names the site as the place it is, so the ways to it are known for the aim's (see Stakes).
     const [goal, raised] = [o.goal.replaceAll('{name}', `{${site}_site}`), o.raised.replaceAll('{name}', values.name!)];
-    return [`  Entity ${site}_story: fact ${q(o.text)}.`, `  Relation ${site}_raised().`,
-      `  Objective ${site}_bring when knows(party, ${site}_story) and not ${site}_raised() ${q(goal)}.`,
-      `  Rule ${site}_brought when at(party, ?p) and not unlit(?p) and not dark() and ownedItem(${site}_heart, ?m)`
-        + ` and memberOf(?m, party) and not ${site}_raised() says ${q(raised)} { Assert ${site}_raised(). }`];
+    return this.kyr('raised', { site, text: q(o.text), goal: q(goal), raised: q(raised) });
   }
   // Who tells of it: the innkeeper and the merchant of the settlement nearest it, each in their own words, and the
   // merchant pays well for its ore.
@@ -225,10 +222,10 @@ export class DeepSites {
     // The saying is asked after, by one who has heard of the place: the bane's aim is uncovered by asking further, not
     // handed to anyone who asks about the place (OR-370; the quantity gate's first-town aims handed out, iscoed's
     // barrow and the undertown's both given with the innkeeper's first answer).
-    const saying = baned && purpose.bane ? [
-      `  Topic ${w}_saying with ${values.keeper} ${q(`Ask {${values.keeper}} what the old folk say of ${values.name}`)} when knows(actor, ${w}_named) and not knows(actor, ${w}_bane) once {`,
-      `    Says ${q(`{${values.keeper}} lowers {their ${values.keeper}} voice. 'My grandmother used to say it. ${purpose.bane.fact}'`)}.`,
-      `    On discuss { Assert knows(actor, ${w}_bane). }`, '  }'] : [];
+    const saying = baned && purpose.bane ? this.kyr('saying', { w, keeper: values.keeper!,
+      ask: q(`Ask {${values.keeper}} what the old folk say of ${values.name}`),
+      says: q(`{${values.keeper}} lowers {their ${values.keeper}} voice. 'My grandmother used to say it.`
+        + ` ${purpose.bane.fact}'`) }) : [];
     // Under the reference game's woods, told of only to a company that knows the way down (values.heard): what is
     // under the stones is the shrine-keeper's to tell first (the woods' riddle), and told before it, the gold had led
     // to a place whose way nobody had found.
@@ -236,18 +233,19 @@ export class DeepSites {
     // Asked by the name the company has heard it by, where it has heard of it (OR-2030): "Ask Finnan about the
     // king-barrow" had named what only the answer tells, to a company told only of the old dead under the beeches.
     const about = values.heard ? values.name! : purpose.hook.topic;
-    return [`  Topic ${w}_rumour with ${values.keeper} ${q(`Ask {${values.keeper}} about ${about}`)} when toldMatter(${values.keeper}, actor)${heard} once {`,
-      `    Says ${q(`${first} {${values.keeper}} wipes the counter. '${this.lies(values.where!)} Go in daylight, and take more light than you think.'`)}.`,
-      `    On discuss { Assert knows(actor, ${w}_named). Assert knows(actor, ${w}_found). }`, '  }', ...saying,
-      ...second && trade ? [`  Topic ${w}_rumour2 with ${values.merchant} ${q(`Ask {${values.merchant}} ${trade.topic.replace(purpose.hook.topic, about)}`)} when toldMatter(${values.merchant}, actor)${values.heard ? ` and ${values.heard}` : ''} once {`,
-        `    Says ${q(`${second} {${values.merchant}} ${trade.says}`)}.`,
-        // What he names, the map names too (he says Lapisrecs; the mound had stayed "a great long mound with a door of
-        // stone", and a cold player went to another: Mission 20's third round, D 104), though not the way there.
-        `    On discuss { Assert knows(actor, ${values.w}_named).${purpose.objective.goal ? ` Assert knows(actor, ${values.w}_story).`
-          : ''} }`, '  }'] : [],
+    return [...this.kyr('rumour', { w, keeper: values.keeper!, ask: q(`Ask {${values.keeper}} about ${about}`), heard,
+      says: q(`${first} {${values.keeper}} wipes the counter. '${this.lies(values.where!)} Go in daylight, and take`
+        + ` more light than you think.'`) }), ...saying,
+      // What he names, the map names too (he says Lapisrecs; the mound had stayed "a great long mound with a door of
+      // stone", and a cold player went to another: Mission 20's third round, D 104), though not the way there.
+      ...second && trade ? this.kyr('trade', { w, merchant: values.merchant!,
+        ask: q(`Ask {${values.merchant}} ${trade.topic.replace(purpose.hook.topic, about)}`),
+        heard: values.heard ? ` and ${values.heard}` : '', says: q(`${second} {${values.merchant}} ${trade.says}`),
+        story: purpose.objective.goal ? ` Assert knows(actor, ${w}_story).` : '' }) : [],
       // Half its worth, as a dealer pays for any valuable: at its whole worth one trip down the mine had paid 600
       // coin against a 50-coin debt (SI-07, the sites commission's walks).
-      ...ore ? [`  Initially Set pays(${values.merchant}, ${ore.kind}) to ${Math.max(1, Math.round(ore.worth / 2))}.`] : [],
+      ...ore ? this.kyr('pays', { merchant: values.merchant!, kind: ore.kind,
+        price: String(Math.max(1, Math.round(ore.worth / 2))) }) : [],
       ...this.brought(purpose, values),
       ...this.home(purpose, values)];
   }
@@ -258,10 +256,8 @@ export class DeepSites {
     const q = this.q, w = values.w!, m = values.merchant!, said = purpose.hook.trade?.brought, ore = purpose.ore;
     if (!said || !ore) { return []; }
     const [ask, says] = [said.ask, said.says].map(t => t.replaceAll('{merchant}', `{${m}}`).replaceAll('{name}', values.name!));
-    return [`  Topic ${w}_brought with ${m} ${q(ask!)} when keeps(${m}, ?o) and itemKind(?o, ${ore.kind}) once {`,
-      `    Says ${q(says!)}.`,
-      `    On discuss { Assert knows(actor, ${w}_named).${purpose.objective.goal ? ` Assert knows(actor, ${w}_story).` : ''} }`,
-      '  }'];
+    return this.kyr('brought', { w, merchant: m, ask: q(ask!), kind: ore.kind, says: q(says!),
+      story: purpose.objective.goal ? ` Assert knows(actor, ${w}_story).` : '' });
   }
   // The town answering what the company did below (sprint 3: a settlement that responds): what it sold (the ore, or
   // what the makers left), shown where the buyer keeps it while he does; and the keeper of the inn hearing, once, that
@@ -271,11 +267,10 @@ export class DeepSites {
     const below = layout.levels[1]?.rooms[0]?.id, at = values.keeperat;
     const kinds = ore ? [ore.kind] : Object.values(purpose.valuables ?? {}).flat().map(v => v.id);
     const sold = kinds.map(x => `itemKind(?o, ${x})`).join(' or ');
-    return [...hook.trade?.shown && kinds.length ? [`  Observe ${w}_ore_shown near ${m} as sign when keeps(${m}, ?o) and `
-      + `(${sold}) ${q(this.named(hook.trade.shown, values))}.`] : [],
-    ...hook.below && below && at ? [`  Relation ${w}_below_told().`, `  Rule ${w}_below_talk when been(party, ${below})`
-      + ` and at(party, ${at}) and at(${k}, ${at}) and not ${w}_below_told() says ${q(this.named(hook.below, values))}`
-      + ` { Assert ${w}_below_told(). Assert onTheHouse(${k}, party). }`] : []];
+    return [...hook.trade?.shown && kinds.length ? this.kyr('shown', { w, merchant: m, sold,
+      shown: q(this.named(hook.trade.shown, values)) }) : [],
+    ...hook.below && below && at ? this.kyr('below', { w, below, at, keeper: k, said: q(this.named(hook.below, values)) })
+      : []];
   }
   private static named(text: string, values: Record<string, string>): string {
     return text.replaceAll('{merchant}', `{${values.merchant!}}`).replaceAll('{keeper}', `{${values.keeper!}}`)
@@ -291,26 +286,26 @@ export class DeepSites {
   private static home(purpose: DeepPurpose, values: Record<string, string>): string[] {
     const q = this.q, w = values.w!, k = values.keeper!, home = purpose.hook.home, kind = purpose.objective.kind;
     if (!home || !purpose.objective.goal) { return []; }
-    const tell = q(`Tell {${k}} what you brought up out of ${values.name}`), told = `not ${w}_home_told()`;
     const gone = `{${k}} hears it all out, and asks where it is now, and is told. 'Well. Tonight you eat and sleep on`
       + ` the house all the same. I will be telling this in the taproom for a year.'`;
-    return [`  Relation ${w}_home_told().`,
-      `  Topic ${w}_home with ${k} ${tell} when ${w}_raised() and holding(actor, ${kind}) and ${told} once {`,
-      `    Says ${q(home.replaceAll('{keeper}', `{${k}}`).replaceAll('{name}', values.name!))}.`,
-      `    On discuss { Assert onTheHouse(${k}, actor). Assert ${w}_home_told(). }`, '  }',
-      `  Topic ${w}_home_sold with ${k} ${tell} when ${w}_raised() and not holding(actor, ${kind}) and ${told} once {`,
-      `    Says ${q(gone)}.`, `    On discuss { Assert onTheHouse(${k}, actor). Assert ${w}_home_told(). }`, '  }'];
+    return this.kyr('home', { w, keeper: k, kind, tell: q(`Tell {${k}} what you brought up out of ${values.name}`),
+      home: q(home.replaceAll('{keeper}', `{${k}}`).replaceAll('{name}', values.name!)), gone: q(gone) });
   }
   // What a deep site holds that no catalog does: its ore, and what the makers died for.
   private static kinds(purpose: DeepPurpose, left: Valuable[]): string[] {
     const q = this.q;
     const ore = purpose.ore, o = purpose.objective, b = purpose.bane;
-    return [...ore ? [`  Kind ${ore.kind} ${q(ore.name)} is treasure worth ${ore.worth} weighing ${ore.weight} described ${q(ore.text)}.`] : [],
-      ...b?.like ? [`  Kind ${b.item} ${q(b.like.name)} like ${b.like.base} described ${q(b.like.text)}`
-        + `${b.like.grants ? ` granting ${b.like.grants}` : ''}${b.like.worn ? ` worn as ${b.like.worn}` : ''}.`] : [],
-      `  Kind ${o.kind} ${q(o.item)} is treasure worth ${o.worth ?? DeepRivals.worth} weighing ${o.weight ?? 30} described ${q(o.text)}.`,
-      ...[...Object.values(purpose.valuables ?? {}).flat(), ...left].map(v =>
-        `  Kind ${v.id} ${q(v.name)} is treasure worth ${v.worth} weighing ${v.weight} described ${q(v.text)}.`)];
+    return [...ore ? this.treasure(ore.kind, ore) : [],
+      ...b?.like ? this.kyr('like', { kind: b.item, name: q(b.like.name), base: b.like.base, text: q(b.like.text),
+        grants: b.like.grants ? ` granting ${b.like.grants}` : '', worn: b.like.worn ? ` worn as ${b.like.worn}` : '' })
+        : [],
+      ...this.treasure(o.kind, { name: o.item, worth: o.worth ?? DeepRivals.worth, weight: o.weight ?? 30,
+        text: o.text }),
+      ...[...Object.values(purpose.valuables ?? {}).flat(), ...left].flatMap(v => this.treasure(v.id, v))];
+  }
+  private static treasure(kind: string, t: { name: string; worth: number; weight: number; text: string }): string[] {
+    return this.kyr('treasure', { kind, name: this.q(t.name), worth: String(t.worth), weight: String(t.weight),
+      text: this.q(t.text) });
   }
   // What a wonder met in it tells of its makers (RegionMarvels.fragmentOf), where they are the country's.
   private static fragment(region: Region, purpose: DeepPurpose): { fragment?: Fragment } {
