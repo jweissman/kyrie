@@ -284,6 +284,9 @@ export interface WeaponStats {
   damage: string; type: string; kind?: string; weight?: string; missile?: true; intercept?: true; natural?: true;
   // What its blow carries beside its damage type, for a defense that it passes (silver, magic: see Defenses).
   tags?: string[];
+  // false: its blow sets off none of the conditions its damage type triggers (an unarmed strike: the SRD's stuns no
+  // one by its kind, where Orsino's bludgeoning had stunned a warrior at a bare-handed commoner's first blow: OR-2660).
+  triggers?: false;
 }
 export interface ArmorStats { ac: number; weight: string; type: string }
 export interface ItemKind {
@@ -380,7 +383,7 @@ export interface Combat {
   // The turns a technique rests, the moves that rest not at all, and the recoveries that are a night's (an inn's bed,
   // a camp), for an ability that recharges only by night or by day (Ability.recharges).
   recharge: { technique: number; free: string[]; nights: string[] };
-  fist: { id: string; name: string; damage: string; type: string; natural: boolean };
+  fist: { id: string; name: string; damage: string; type: string; natural: boolean; triggers?: false };
   ids: { slain: string; raising: string; roughRest: string; shelteredRest: string; drained: string };
   // Orsino's spells a day for a creature with no calling (Combat.maxSpellSlotsForLevel: 2 + level), which its own
   // powers draw on; and the shapes of the areas the catalog's abilities name none for.

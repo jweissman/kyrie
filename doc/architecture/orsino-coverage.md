@@ -929,13 +929,13 @@ Definitions shadowed at Orsino load time (abilities.json, then abilities/*.json;
 | `weapon:disintegrating_breath` | `item:disintegrating_breath` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:doom_breath` | `item:doom_breath` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:fire_breath` | `item:fire_breath` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
-| `weapon:fist` | `item:fist` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
+| `weapon:fist` | `item:fist` | executable | adapted | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:flutter` | `item:flutter` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:headbutt` | `item:headbutt` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:holy_breath` | `item:holy_breath` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:horns` | `item:horns` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:ice_breath` | `item:ice_breath` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
-| `weapon:kick` | `item:kick` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
+| `weapon:kick` | `item:kick` | executable | adapted | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:lightning_breath` | `item:lightning_breath` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:maddening_breath` | `item:maddening_breath` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |
 | `weapon:mandibles` | `item:mandibles` | executable | faithful | An authored record migrated from Orsino (data/catalog/items/). |

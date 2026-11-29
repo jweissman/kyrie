@@ -261,7 +261,8 @@ export class AbilityUse {
     const before = target.hp;
     // What the blow carries for a defense to be passed by: its weapon's tags, and a body's or a made thing's.
     const tags = [...attacker.weapon.tags ?? [], attacker.weapon.natural ? 'natural' : 'manufactured'];
-    Effects.damage(target, { amount: damage.amount, type: attacker.weapon.type, critical: damage.critical, tags },
+    Effects.damage(target, { amount: damage.amount, type: attacker.weapon.type, critical: damage.critical, tags,
+      ...attacker.weapon.triggers === false ? { triggers: false as const } : {} },
       { ...context, actor, applies: AbilityUse.lays(attacker.weapon.onHit ?? []) });
     AbilityUse.hooks(actor, 'onAttackHit', target, context);
     AbilityUse.ride(actor, target, attacker.weapon.onHit, context);
