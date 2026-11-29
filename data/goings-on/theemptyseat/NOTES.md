@@ -367,6 +367,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | Summermark — Maelin Vale | Puts the omitted open hand beside the steel on the royal banner. Freed treasure-seekers can help at the wall; Arda's book and the returned bell contribute only if actually recovered. |
 | Cleave — Hesper Lunn | Opens the old royal birth register and insists the mother be named first. The entry concerns the dead Rì's own birth, not fresh proof of Aled: burning Seren's letters remains a real sacrifice. Her bridge and birth work inform a protected infirmary. |
 | Woadsel vale — Ludo Greaves | Lights the infirmary by what the blind can do in the dark, and asks that the claimants stand where the people can see them rather than send their light down from a balcony. If the painter's glasses were turned out to the west, he says so, and nobody is comforted. |
+| Selve country — Ilsabet Quard | Runs the blackout drill for the night sorties: which lights the walls can spare, and which betray the gate. A meadow that was cut or a dark that was broken stays so; Master Notler's oil reached the old Rì's lamps only if the gleaning happened. |
 
 ### The second bell: the offer that almost works
 

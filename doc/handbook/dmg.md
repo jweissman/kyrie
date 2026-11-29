@@ -3755,6 +3755,15 @@ The worlds that ship with the game.
 
 > The coach has cracked its axle at a ford, and the smith says three days. A company of unpaid soldiers has been seen on the east road. Choose three companions, and decide what a stranded passenger owes a village.
 
+### The Seventh Dark
+
+*Kyr* · `campaign:seventhdark`
+
+- Regions and sites: seventhdark
+- Kits placed: —
+
+> Once in seven years Selve puts out every light so that the moths can rise from its meadow, and the blind lead the sighted through the dark. Tonight is the night, and four lights still burn.
+
 ### Fair Weather
 
 *Kyr* · `campaign:skeel`

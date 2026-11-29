@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Seventh Dark",
+  "pitch": {
+    "heading": "The Seventh Dark",
+    "text": "Once in seven years Selve puts out every light so that the moths can rise from its meadow, and the blind lead the sighted through the dark. Tonight is the night, and four lights still burn."
+  },
+  "modules": [
+    {
+      "id": "seventhdark",
+      "bundle": "../adventures/seventhdark/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

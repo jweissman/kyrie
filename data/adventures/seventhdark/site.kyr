@@ -1,0 +1,61 @@
+Module seventhdark "The Seventh Dark" {
+  Description "Selve keeps a dark for the moths, once in seven years. The company has bought a place at it.".
+
+  Place country "the Selve country" is region within imbar.
+  Place selve "Selve" is settlement within country at 0, 0.
+  Place meadow "the Selve water-meadow" is wilderness within country at 1, 0.
+  Place inn "the Snuffed Candle" is building within selve.
+  Place warden_house "the Warden's house" is building within selve.
+  Place ibbotson_house "the Ibbotsons' house" is building within selve.
+
+  Place road "the Mere road" is room within selve at 0, 0 outdoors.
+  Place row "Selve Row" is room within selve at 1, 0 outdoors.
+  Place taproom "the Snuffed Candle's taproom" is room within inn at 1, 0.
+  Place yard "the inn yard" is room within selve at 2, 0 outdoors.
+  Place kitchen "the Warden's kitchen" is room within warden_house at 0, 0.
+  Place ib_kitchen "the Ibbotsons' kitchen" is room within ibbotson_house at 0, 0.
+  Place nan_door "Nan Brisley's doorstep" is room within selve at 0, 1 outdoors.
+  Place shore "the Selve Water shore" is room within selve at 1, 1 outdoors.
+
+  Place stile "the meadow stile" is room within meadow at 0, 0 outdoors.
+  Place reedbed "the Reed Margin" is room within meadow at 1, 0 outdoors.
+  Place stones "the Sitting Stones" is room within meadow at 1, 1 outdoors.
+  Place rise "the Rise" is room within meadow at 2, 1 outdoors.
+
+  Passage into_row "Selve Row" is road between road and row taking 5 minutes.
+  Passage inn_door "the Snuffed Candle's door" is door between row and taproom.
+  Passage yard_gate "the inn yard gate" is gate between row and yard.
+  Passage warden_door "the Warden's door" is door between row and kitchen.
+  Passage ib_door "the Ibbotsons' door" is door between row and ib_kitchen.
+  Passage nan_path "the path to Nan Brisley's" is path between row and nan_door taking 5 minutes.
+  Passage shore_path "the shore path" is path between row and shore taking 5 minutes.
+  Passage stile_gate "the meadow stile" is gate between row and stile.
+  Passage margin_path "the path to the Reed Margin" is path between stile and reedbed taking 10 minutes.
+  Passage stones_path "the path to the Sitting Stones" is path between reedbed and stones taking 10 minutes.
+  Passage rise_path "the Rise path" is path between stones and rise taking 10 minutes.
+
+  Observe road_scene at road when true "The road comes off the downs to a black mere and thirty chimneys.".
+  Observe row_scene at row when not dimmed() "One muddy street, every door open. Lamps are lit early in every window.".
+  Observe row_dim at row when dimmed() and not dark_broken() "Selve is dark. Doors stand open on black rooms, and the Row is silent.".
+  Observe taproom_scene at taproom when true "A long table, a hatch to the cellar, and a rule chalked over the hearth: LIGHT A MATCH, LOSE YOUR DEPOSIT.".
+  Observe yard_scene at yard when true "A cart-yard with a pump and a covered wagon whose tarpaulin glows from inside.".
+  Observe kitchen_scene at kitchen when true "A scrubbed table, a banked stove, a ring of keys on every hook. No lamp.".
+  Observe ib_scene at ib_kitchen when true "A narrow kitchen with a window onto the Row. A shelf of clay dogs faces the door.".
+  Observe nan_scene at nan_door when true "A cottage no taller than a haystack. Flat baskets and a stone press stand on the step.".
+  Observe shore_scene at shore when true "Black water flat as slate, and a jetty on thin legs.".
+  Observe stile_scene at stile when true "The Row ends at a stile. Beyond lies the water-meadow, mown short, with tall green buds in its middle.".
+  Observe reed_scene at reedbed when true "Reeds, an upturned boat, a cold wind off the mere.".
+  Observe stones_scene at stones when true "Seven flat stones in a ring, worn into seats. The buds stand close around them.".
+  Observe rise_scene at rise when true "A low bare hump. The buds stand thickest on its flank.".
+
+  // The meadow keeps the night for itself: no flame shows there until the lilies are open.
+  Rule meadow_dark when dimmed() and not glows() {
+    Assert lightless(stile). Assert lightless(reedbed). Assert lightless(stones). Assert lightless(rise).
+  }
+  Rule meadow_glows when glows() {
+    Retract lightless(stile). Retract lightless(reedbed). Retract lightless(stones). Retract lightless(rise).
+  }
+  Rule meadow_day when not dimmed() {
+    Retract lightless(stile). Retract lightless(reedbed). Retract lightless(stones). Retract lightless(rise).
+  }
+}

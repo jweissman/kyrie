@@ -315,3 +315,44 @@ Feature: Adventures and their endings
     How: data/situations/<id>, as the Short-Handed Passage (OR-2151): the spine (the failing occasion, the deadline,
       the five ends) the kit's, the gift and its people drawn; Woadsel restaged on it once the kit holds
     When: M22-beta, World
+
+  Scenario: drowns the lamps and tells Ilsabet, without the gleaning: the drowned lamps
+    Spec: test/seventhdark.test.ts
+    In: The Seventh Dark mended at integration
+    Test: drowns the lamps and tells Ilsabet, without the gleaning: the drowned lamps
+
+  Scenario: has Ilsabet, told what burns, put out the herald's candle herself, as she says she will
+    Spec: test/seventhdark.test.ts
+    In: The Seventh Dark mended at integration
+    Test: has Ilsabet, told what burns, put out the herald's candle herself, as she says she will
+
+  @OR-4143 @P3 @requirement
+  Scenario: The Seventh Dark's thin parts (doc/adventures/seventhdark/friction.md)
+    Wanted: The Seventh Dark's thin parts: the felt's leak is a dice gamble no seed's journey holds; of the night's
+      four tempers only wind and dew change play (mist hides the cutters' boots, and is otherwise words); a company's
+      own light is read only in Selve's open places, never indoors; the scattering and the stubble are at once, and a
+      company that breaks the dark cannot try to mend it; no Ash staging, no `after` talk in countries.json, no painting
+      asked for; its author looked at no page and nobody has played it (AU-23) | doc/adventures/seventhdark/friction.md
+      (adventure/seventh-dark), integrated 29 November
+    Status: open (29 Nov): mended at integration: it is a province (west, the Selve country, on meadow and fen, its
+      marker Ilsabet), placed so that no way in moves; its pitch said the template's words ("What is asked, and why it
+      matters") and says its own; eight talks whose words were all they did teach what they tell; Ilsabet, told what
+      burns, says she will see to Notler's candle herself and now does (her report had written only what its own
+      condition asked); the drowned lamps and the gleaning each have a journey; its prose cut to the axe's standard;
+      a witness for the Empty Seat (Ilsabet Quard)
+    How: a journey for each temper (a seed that draws wind and leaks, one that draws dew and opens early); a light
+      carried indoors read as one in the open; a broken dark that a company can answer (the moths led back by a lamp
+      drowned in the mere)
+    When: M22-beta, World
+
+  @OR-4145 @P3 @direction
+  Scenario: A kit from the Seventh Dark: the kept abstention
+    Wanted: A kit from the Seventh Dark: a night a whole place keeps an abstention (a dark, a silence, a fast) for
+      something that happens only then; several people who still hold the forbidden thing, each for a reason of their
+      own that a talk can find; an outsider with a writ who needs what the night makes; the people whose impairment is
+      the night's skill (the blind leadsmen); endings read from what became of each holder. Selve stays its own
+      staging; the kit draws the abstention, the holders and the claimant by the country | the integration of the
+      Seventh Dark, 29 November
+    Status: open (29 Nov)
+    How: data/situations/<id>, as the Short-Handed Passage (OR-2151), with a Light concept (OR-4144) for its dark
+    When: M22-beta, World

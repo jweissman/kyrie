@@ -1251,6 +1251,33 @@
    "heard": "West, under the Candle Ice, the dyers' town of Woadsel has lost the blue hour that colours its cloth, and its barges come on the fourth morning. The Rì's succession is open as the Ash advances; Ludo Greaves, who has never seen blue, has a word for whoever takes the crown.",
    "skyline": "a town in steaming terraces hung with lemon cloth, and west of it a long glacier shaped like a lens",
    "far": "a town of dyers hangs its cloth to face a glacier, and waits for a colour that does not come"
+  },
+  {
+   "id": "seventhdark",
+   "province": true,
+   "bundle": "seventhdark/placed.json",
+   "entry": "road",
+   "marker": "ilsabet",
+   "side": "west",
+   "beside": [
+    "hills",
+    "forest",
+    "marsh",
+    "mountain",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "fen"
+   ],
+   "name": "the Selve country",
+   "topic": "Selve, where every light is put out for the moths",
+   "terrain": "marsh",
+   "rumour": "'West, beside a black mere,' says {keeper}, 'Selve puts out every light once in seven years, so the moths can rise from its meadow, and the blind lead strangers through it. Word from Dun Rì is that the succession is open and the Ash is advancing; Ilsabet Quard, who keeps the dark, says the Ash counts what is left in it.'",
+   "heard": "West, beside a black mere, Selve puts out every light once in seven years so that the moths can rise from its meadow. The Rì's succession is open as the Ash advances; Ilsabet Quard, the Warden of the Dark, says the Ash counts what is left in the dark.",
+   "skyline": "thirty chimneys beside a black mere, and behind them a pale green meadow with a bare hump in its middle",
+   "far": "a village beside a mere puts out every light for a night, and the blind lead the sighted through its meadow"
   }
  ]
 }

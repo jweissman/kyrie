@@ -1484,6 +1484,8 @@
     "test/pitchpass-placed.test.ts": 20000,
     "test/woadsel.test.ts": 12000,
     "test/woadsel-placed.test.ts": 20000,
+    "test/seventhdark.test.ts": 20000,
+    "test/seventhdark-placed.test.ts": 20000,
     "test/start-snapshot-world.test.ts": 25450,
     "test/engine-ahead.test.ts": 30000
   }

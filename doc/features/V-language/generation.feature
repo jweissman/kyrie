@@ -340,3 +340,18 @@ Feature: Generation and tables
     Status: open (29 Nov)
     How: direction
     When: M22-beta, Instruments
+
+  @OR-4144 @P3 @direction
+  Scenario: The Seventh Dark's Kyr, Deem and journey proposals
+    Wanted: The Seventh Dark's Kyr, Deem and journey proposals: a Light concept (lit and out states, one query of
+      whether a light burns where the moths can see it) for the adventures that guard a dark; a Change's reason shown
+      beside its act, not in the scene (checked on main, 29 Nov: a Change's `when … "reason"` is told among the
+      thing's lines whenever its condition fails, so the author cut every reason); a night's temper drawn once from a
+      shared Deem table for every adventure with a clock (AU-10); a journey step refused after play has stopped naming
+      the ending that stopped it (checked on main: "No way on by …" says nothing of it, met again integrating Woadsel).
+      Checked on main: `at` is a room's and `within` a settlement's (the author's `at(party, selve)`), and reserved
+      words as state names are refused with a good message | doc/adventures/seventhdark/friction.md
+      (adventure/seventh-dark), integrated 29 November
+    Status: open (29 Nov)
+    How: direction
+    When: M22-beta, Instruments
