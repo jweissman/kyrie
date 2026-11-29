@@ -242,9 +242,10 @@
     Says "'One of two,' says {{keeper}}. '{handname} to go down with you, or {priestname}'s blessing against the dead.'".
     On discuss { Assert {t}_stood(actor). }
   }
-  // Asked once the keeper has said what the Company stands, so that the two are what the answer opens.
-  Topic {t}_take_hand with {keeper} "Ask {{keeper}} to send {{hand}} down with you" when {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
-    Says "'{handname} goes with you, on the Company,' says {{keeper}}.".
+  // Asked of her at the fire once the keeper has said what the Company stands (in the keeper's talk it had come after
+  // the bounty's claim and the board's next job, on a later page): the choice made where each of the two is.
+  Topic {t}_take_hand with {hand} "Ask {{hand}} to go down with you, on the Company" when {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
+    Says "'I would have gone anyway,' says {{hand}}.".
     On discuss { Assert {t}_kit(actor). Assert {t}_kit_hand(actor). Set hire({hand}) to 0. Assert willing({hand}, actor). }
   }
   Topic {t}_bless with {priest} "Ask {{priest}} to bless you against the dead" when {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {

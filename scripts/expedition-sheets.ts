@@ -27,7 +27,7 @@ export class ExpeditionSheets {
           await page.waitForTimeout(1500);
           const shot = join(dir, `${name}-${size.width}x${size.height}.png`);
           await page.screenshot({ path: shot });
-          console.log(`${shot}\n  ${shown.after.replace(/\s+/g, ' ').slice(0, 400)}`);
+          console.log(`${shot}\n  before: ${shown.before.replace(/\s+/g, ' ').slice(0, 400)}\n  after: ${shown.after.replace(/\s+/g, ' ').slice(0, 400)}`);
           if (errors.length) { console.error(errors.join('\n')); }
           await page.close();
         }

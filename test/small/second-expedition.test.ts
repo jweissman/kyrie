@@ -34,7 +34,7 @@ describe('the second expedition', () => {
       await t.play('^Ask Finnan what the Company will stand you');
       expect(T.told(t)).toMatch(/Juliana Pendle to go down with you, or Samwise's blessing against the dead/);
       if (kit === 'hand') {
-        await t.play('^Ask Finnan to send Juliana Pendle down with you');
+        await t.play('^Ask Juliana Pendle to go down with you, on the Company');
         expect([T.holds(t, 'willing', 't__oak_cohand', 'party'), T.n(t, 'hire', 't__oak_cohand')]).toEqual([true, 0]);
         await go(t, 'oak_green', 'oak_shrine');
         await t.play('^Ask Samwise to bless you against the dead');
@@ -45,7 +45,7 @@ describe('the second expedition', () => {
         await t.play('^Ask Samwise to bless you against the dead');
         expect(T.holds(t, 't__oak_blessed', 'party')).toBe(true);
         await go(t, 'oak_green', 'oak_taproom');
-        expect(T.labels(t)).not.toContain('Ask Finnan to send Juliana Pendle down with you');
+        expect(T.labels(t)).not.toContain('Ask Juliana Pendle to go down with you, on the Company');
         await t.play('^Ask Juliana Pendle to come down with you');
         expect(T.told(t)).toMatch(/Twenty coin, then/);
         // She would come, at her own price: more than a first return pays.

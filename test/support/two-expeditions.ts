@@ -159,9 +159,13 @@ export class TwoExpeditions {
     await this.act('what the Company will stand you');
     this.told.stands = this.steps.at(-1)!.told.join(' ');
     if (choice === 'hand') {
-      await this.act(`to send ${this.name('cohand')} down`); await this.act(`^Ask ${this.name('cohand')} to join the company`);
+      this.scene = 'taken-hand';
+      await this.act(`to go down with you, on the Company|^Talk to ${this.name('cohand')}`);
+      await this.act(`^Ask ${this.name('cohand')} to join the company`);
     } else {
-      await this.to('green'); await this.to('shrine'); await this.act(`^Ask ${this.name('priest')} to bless`);
+      await this.to('green'); await this.to('shrine');
+      this.scene = 'taken-blessing';
+      await this.act(`^Ask ${this.name('priest')} to bless`);
       this.told.blessed = this.steps.at(-1)!.told.join(' ');
     }
   }
