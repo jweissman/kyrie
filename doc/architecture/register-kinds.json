@@ -4800,6 +4800,12 @@
    "was": "defect",
    "pri": "P2",
    "why": "29 Nov: a measure wanted (the browser's Play to first act on a world made ahead), no contract broken"
+  },
+  "OR-2715": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the generated start's remaining parse, a performance obligation for the language lane, no contract broken"
   }
  },
  "blockedBy": {
