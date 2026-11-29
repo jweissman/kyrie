@@ -22,12 +22,12 @@ const yard = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You
   Observe cat_fond at yard when regard(cat) >= 1 "The cat watches you.".`;
 describe('acts that change nothing that matters', () => {
   it('tells words only, a fact nobody asks after, and one only its own condition asks, from an act that matters', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: [] });
     expect(Consequence.census(t.campaign.module).map(x => `${x.why} ${x.id}`)).toEqual(['words t__pat',
       'unread t__stroke', 'self t__sing', 'unread t__praise']);
   });
   it('is told by kyrie lint as advice', async () => {
-    const l = new CampaignLint('tiny', (await Tiny.start(yard)).session);
+    const l = new CampaignLint('tiny', (await Tiny.start(yard, { horizon: [] })).session);
     AuthorLint.inert(l);
     expect(l.findings.map(f => `${f.level} ${f.check}`)).toEqual(Array(4).fill('advice inert'));
     expect(l.findings[1]!.message).toMatch(/Action t__stroke writes only what nothing asks after \(t__stroked\)/);

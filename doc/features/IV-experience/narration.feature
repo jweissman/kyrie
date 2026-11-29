@@ -191,3 +191,13 @@ Feature: Narration
     How: batches by place or file, each proved to change no world state (the golden walk's and the first hour's
       digests; every assembled world's files, their prose masked)
     When: M22-beta, World
+
+  Scenario: tells the first level by sight with a light, and by touch without one
+    Spec: test/features/world/the-barrow-in-the-dark.pin.test.ts
+    In: World › The barrow in the dark
+    Test: tells the first level by sight with a light, and by touch without one
+
+  Scenario: beholds the hall below the ledge only by a light
+    Spec: test/features/world/the-barrow-in-the-dark.pin.test.ts
+    In: World › The barrow in the dark
+    Test: beholds the hall below the ledge only by a light

@@ -638,3 +638,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     How: the engine should type a place's kind and its people for every client (a field on the place, not its words);
       Moods.place then reads the field
     When: M22-gamma, Game
+
+  Scenario: moves no row and no words: the sheet animates nothing, the painting shakes a quarter of a cell at most
+    Spec: test/features/interface/spectrum-juice.pin.test.ts
+    In: Interface › The Spectrum's creature and juice
+    Test: moves no row and no words: the sheet animates nothing, the painting shakes a quarter of a cell at most
