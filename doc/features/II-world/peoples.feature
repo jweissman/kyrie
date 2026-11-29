@@ -63,3 +63,21 @@ Feature: Peoples and ancestries
       23–24 Nov (doc/design/playtest-2026-11-24.md)
     Status: open (24 Nov)
     When: M22-beta, World
+
+  @OR-2635 @P2 @requirement
+  Scenario: Language communities: Draconic spoken where it lives, and mattering
+    Wanted: Language communities: Draconic spoken where it lives, and mattering (the owner, 29 November, night: "it
+      would be neat to see draconic spoken and ideally for that to matter"; lizardfolk-1129's slice 9, not built):
+      where a tongue is spoken is world state, a settlement's or a ward's (a Draconic ward in a human town, a walled
+      enclave), its signs, places and people named in Vyrmál and the town's history telling how it came (a migration,
+      a treaty, a confinement); without the tongue talk there is curt, prices worse and rumours shut, and with it (a
+      lizardfolk in the company, a lesson, an interpreter hired) a conversation opens with what the ward knows and the
+      town does not, its grievance and its errand, the Atlas inferring that from what the talk then does; in the
+      reference game, an enclave by the marsh within the hex, one person there with something only Draconic gets you,
+      tied to the barrow | lizardfolk-1129's brief, 29 November
+    Status: open (29 Nov)
+    How: acceptance: a ward's tongue a fact of the world (speaks(place, tongue)), read with the company's tongues
+      (Parley.tongues, OR-2632) by the talk's acts; a teacher, a book and an interpreter each giving tongue_draconic or
+      its use; the pins: the same talk with and without the tongue differing in what it opens, the ward named in
+      Vyrmál, an interpreter and a lesson each opening it
+    When: M23, world

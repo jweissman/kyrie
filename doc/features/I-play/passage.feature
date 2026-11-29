@@ -18,3 +18,19 @@ Feature: Passage arranged between cities
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22-gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, World
+
+  @OR-2634 @P2 @requirement
+  Scenario: Obstacle ways, so that a leap, a swim and a crossing mean something
+    Wanted: Obstacle ways, so that a leap, a swim and a crossing mean something (lizardfolk-1129's slice 4, not built):
+      a way may ask for a leap (brawn), a swim (brawn, or the swimmer's own speed) or a crossing (tumbling), written in
+      Kyr as the way's requirement with a check, a consequence on failure and a way round; the lizardfolk's +2 on all
+      three (the SRD's +4 on Jump, Swim and Balance halved; Trait.checks, keyed by the obstacle as well as the skill),
+      their Hold Breath taking a flooded passage others cannot (the breath capability, Grand Tour's, made the rules'),
+      and water ways a swimmer crosses where others go round | lizardfolk-1129's brief, 29 November
+    Status: open (29 Nov)
+    How: acceptance: an obstacle relation on a passage in the rules (passages.kyr: asks(way, obstacle), its skill and
+      difficulty, its hazard on failure), an act that crosses it by a check (Resolve check) and go refusing it, a
+      check of a swim reading the swimmer's +2 and a swim speed's sure crossing (automaticChecks); a few placed in the
+      reference game's deep and on its marsh ways once the world gate allows (the owner: no more world content until a
+      fifth expedition is willingly made), each walk mended to prove what it proved
+    When: M23, rules

@@ -5010,6 +5010,18 @@
    "was": "defect",
    "pri": "P2",
    "why": "OR-2632's remainder: tongues read by inscriptions and the mindlink, wanted surface, no contract broken"
+  },
+  "OR-2634": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "The brief's slice 4, not built: wanted surface, no contract broken"
+  },
+  "OR-2635": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "The brief's slice 9, not built: wanted surface, no contract broken"
   }
  },
  "blockedBy": {
