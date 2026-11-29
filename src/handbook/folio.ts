@@ -13,9 +13,15 @@ export class Folio {
   // Aged vellum (OR-1090, OR-1118, the owner and the second review, 26 November: the paper had been "a flashlight in
   // the dark", one flat cream under pure black ink): its luminance lowered again, .69 to .57, and its inks a dark brown
   // measured on it: the body ink 9.2:1, the dim 6.0, the faint 5.4, the link 6.5, the sepia 5.9 (and each above 4.5 on
-  // the deeper ground).
-  static readonly ink = { table: '#0A0B0E', paper: '#D3C5A6', deep: '#C6B795', ink: '#2A2119', dim: '#4A3F31',
-    faint: '#51453A', link: '#6B2418', sepia: '#593C22', rule: 'rgba(42, 33, 25, .26)', hair: 'rgba(42, 33, 25, .13)' };
+  // the deeper ground). And lowered once more (the external review of 29 November, OR-2483: the step from the dark
+  // stage to the parchment was still a jump), .57 to .51, its edges falling off softly into the table (Folio.falloff),
+  // its inks darkened again so that the body ink reads no lower than it did: 9.4:1, the dim 6.0, the faint 5.6, the
+  // link 6.6, the sepia 6.0 (each above 4.5 on the deeper ground too).
+  static readonly ink = { table: '#0A0B0E', paper: '#CABB9B', deep: '#BEAE8C', ink: '#1E1610', dim: '#43392C',
+    faint: '#483D33', link: '#5F1F14', sepia: '#4F351E', rule: 'rgba(42, 33, 25, .26)', hair: 'rgba(42, 33, 25, .13)' };
+  // The leaf's edge falling off into the dark table (OR-2483): a soft shade inside its edge, so that the paper's light
+  // is met gradually rather than at a hard line; with the shadow it casts on the table.
+  static readonly falloff = 'inset 0 0 56px rgba(52, 36, 16, .3), inset 0 0 12px rgba(30, 20, 8, .22)';
   // The grain: fractal noise drawn by the browser (no image file), laid over the paper by multiplying, faint.
   static readonly grain = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'220\' '
     + 'height=\'220\'%3E%3Cfilter id=\'g\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.85\' '
@@ -26,7 +32,7 @@ export class Folio {
   static readonly paper = `${Folio.grain}, `
     + 'linear-gradient(90deg, rgba(58, 40, 18, .26), rgba(58, 40, 18, .08) 18px, rgba(58, 40, 18, 0) 42px), '
     + 'radial-gradient(110% 85% at 52% 42%, rgba(255, 246, 222, .14), rgba(255, 246, 222, 0) 58%), '
-    + 'radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .26) 100%), '
+    + 'radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%), '
     + `repeating-linear-gradient(0deg, rgba(92, 66, 32, .025) 0 1px, rgba(0, 0, 0, 0) 1px 3px), ${Folio.ink.paper}`;
   // The table's inks, the game's own on its dark ground (web/reader/foundations.css: --ivory, --dim, --accent, --edge,
   // held equal by test/small/encyclopedia-register): what a book built beside the game writes on the table about its
@@ -80,7 +86,7 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
   max(8px, calc(var(--safe-l) - var(--folio-x))); scrollbar-width: thin; animation: leaf-up 220ms var(--ease) both; }
 .folio { flex: 1 0 auto; box-sizing: border-box; width: 100%; margin: 0; padding: clamp(22px, 3vw, 40px) var(--folio-x) 56px;
   color: ${Folio.ink.ink}; background: ${Folio.paper}; border: 1px solid rgba(42, 33, 25, .4);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 24px 70px rgba(0, 0, 0, .55); color-scheme: light; }
+  box-shadow: ${Folio.falloff}, 0 0 0 1px rgba(0, 0, 0, .5), 0 24px 70px rgba(0, 0, 0, .55); color-scheme: light; }
 @keyframes leaf-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .leaf { animation: none; } .head .sheet-key::after { transition: none; } }
 `;
@@ -91,7 +97,7 @@ html, body { background: ${Folio.ink.table}; }
 body { padding: clamp(10px, 3vw, 40px) clamp(10px, 3vw, 40px) clamp(16px, 4vw, 56px); }
 .folio { max-width: 1240px; margin: 0 auto; min-height: calc(100vh - 2 * clamp(10px, 3vw, 40px));
   color: ${Folio.ink.ink};
-  background: ${Folio.paper}; border: 1px solid rgba(43, 36, 27, .35); box-shadow: 0 0 0 1px rgba(0, 0, 0, .5),
-  0 30px 90px rgba(0, 0, 0, .6); color-scheme: light; }
+  background: ${Folio.paper}; border: 1px solid rgba(43, 36, 27, .35); box-shadow: ${Folio.falloff},
+  0 0 0 1px rgba(0, 0, 0, .5), 0 30px 90px rgba(0, 0, 0, .6); color-scheme: light; }
 `;
 }
