@@ -25,20 +25,22 @@ describe('Interface › Creation\'s stages and the life made', () => {
     const e = made();
     e.choose('presenting', 'he'); e.choose('sign', 'sign_fox');
     const stages = e.state().stages;
-    expect(stages.map(s => s.id)).toEqual([...e.state().steps.map(s => s.id), 'go']);
-    expect(stages.map(s => [s.id, s.state, !!s.reach]).slice(0, 3)).toEqual([['presenting', 'done', true],
-      ['sign', 'done', true], ['calling', 'here', false]]);
+    // Its phases (OR-2480): who one is, the calling, the name, and setting out last; each step asked in one of them.
+    expect(stages.map(s => s.id)).toEqual(['who', 'calling', 'name', 'go']);
+    expect(stages.flatMap(s => s.steps!.map(t => t.id))).toEqual([...e.state().steps.map(s => s.id), 'go']);
+    expect(stages.map(s => [s.id, s.state, !!s.reach, s.to])).toEqual([['who', 'done', true, 'presenting'],
+      ['calling', 'here', false, undefined], ['name', 'ahead', false, undefined], ['go', 'ahead', false, undefined]]);
     // Back to a done stage from the way, and on from there as before (not straight back to setting out).
     e.choose('to', 'presenting');
     expect([e.state().at, e.state().on]).toEqual(['presenting', 'sign']);
     const html = renderToStaticMarkup(createElement(StagesRail.View, { stages, label: 'stages', go: () => undefined }));
-    expect((html.match(/data-control="stage"/g) ?? []).length).toBe(2);
+    expect((html.match(/data-control="stage"/g) ?? []).length).toBe(1);
+    expect(html).toContain('data-stage-id="presenting"');
     expect(html).toContain('aria-current="step"');
     // A page gone on at a press before the engine has answered draws the rail at the step it shows.
     const ahead = renderToStaticMarkup(createElement(StagesRail.View, { stages, at: 'name', label: 'stages',
       go: () => undefined }));
-    const here = '<li data-stage="here" aria-current="step"><span class="stage-mark"><i aria-hidden="true"></i><span>Name';
-    expect(ahead).toContain(here);
+    expect(ahead).toContain('<li data-stage="here" data-phase="name" aria-current="step"><span class="stage-mark">');
   });
   it('draws the life made as an instrument, the calling by its figure, and offers two acts at its end', () => {
     const e = made();
