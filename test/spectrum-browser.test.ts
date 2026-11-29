@@ -7,7 +7,7 @@
 // nothing of the painted page's; each painting is filtered (the canvas drawn, its time kept); nothing throws. The walk
 // follows what a player would: the aim taken up, its gold, else the way that reads as the barrow's, else on. The page
 // is opened from files, as every browser spec opens it, so Chromium is let read them as one origin (the canvas's
-// pixels: OR-2417). Opt in with KYRIE_BROWSER=1.
+// pixels), but once, as a player opening it from disk does, with no flag (OR-2417). Opt in with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -65,6 +65,48 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     expect((await walk.filtered()).length).toBeGreaterThan(2);
     expect(errors).toEqual([]);
     await page.close();
+  }, 300000);
+  // Opened from its files with no flag (OR-2417: a player opening out/site from disk), Chromium counts every
+  // painting another origin and the canvas may not read its pixels: the painting is drawn in the Spectrum's colours
+  // all the same (ZxUnread), every pixel of the screen's canvas a BRIGHT colour (each channel nothing or full), never
+  // as painted (the row had said the fallback stood at 256×192; it stood at the screen's size, as painted, and stands
+  // there now filtered).
+  it('draws the first scene\'s painting in the Spectrum\'s colours when opened from its files with no flag', async () => {
+    const plain = await MonoBrowser.launch([]);
+    try {
+      const { page, errors } = await MonoBrowser.page(plain, { width: 1280, height: 800 },
+        { site, query: '?render=spectrum&opening' });
+      const walk = new ZxWalk(page, false);
+      await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
+      await walk.take(1);
+      await page.waitForSelector('.zx [data-row="set-out-now"]');
+      await walk.take(2);
+      await walk.opening();
+      await page.waitForSelector('.zx-canvas[data-drawn]', { timeout: 60000 });
+      // The canvas alone: the boxes standing on it put out of sight.
+      await page.addStyleTag({ content: '.zx > :not(.zx-canvas) { visibility: hidden !important; }' });
+      const shot = (await page.locator('.zx-canvas').screenshot()).toString('base64');
+      // Read back where nothing is another origin: the picture as a data address on a blank page.
+      const reader = await plain.newPage();
+      const colours = await reader.evaluate(async png => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${png}`;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const ctx = c.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        const d = ctx.getImageData(0, 0, c.width, c.height).data, seen = new Set<string>();
+        for (let i = 0; i < d.length; i += 4) { seen.add(`${d[i]},${d[i + 1]},${d[i + 2]}`); }
+        return [...seen];
+      }, shot);
+      const bright = colours.filter(c => c.split(',').every(v => v === '0' || v === '255'));
+      expect(colours.filter(c => !bright.includes(c))).toEqual([]);
+      expect(bright.length).toBeGreaterThan(2);
+      expect(errors).toEqual([]);
+      await reader.close();
+      await page.close();
+    } finally { await plain.close(); }
   }, 300000);
   // Hovering never moves a row (the owner, 29 November, P0: a row's words shown on hover had grown the page under it,
   // moved the row from under the pointer, ended the hover, put it back, and flickered for ever, so it could not be
