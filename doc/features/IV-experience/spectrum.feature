@@ -299,10 +299,35 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's creature and juice
     Test: plays a moment once, and none of it under reduced motion
 
-  Scenario: moves no row and no words, flashes no hue, and stills every motion under reduced motion
+  Scenario: moves no row and no words: the sheet animates nothing, the painting shakes a quarter of a cell at most
     Spec: test/features/interface/spectrum-juice.pin.test.ts
     In: Interface › The Spectrum's creature and juice
-    Test: moves no row and no words, flashes no hue, and stills every motion under reduced motion
+    Test: moves no row and no words: the sheet animates nothing, the painting shakes a quarter of a cell at most
+
+  Scenario: is half again as tall as it was, its sprite's canvas the shape of its box
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foe card
+    Test: is half again as tall as it was, its sprite's canvas the shape of its box
+
+  Scenario: at 1280 by 800 the foes' region holds two whole cards
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foe card
+    Test: at 1280 by 800 the foes' region holds two whole cards
+
+  Scenario: at 1024 by 768 the foes' region holds two whole cards
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foe card
+    Test: at 1024 by 768 the foes' region holds two whole cards
+
+  Scenario: at 820 by 1180 the foes' region holds two whole cards
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foe card
+    Test: at 820 by 1180 the foes' region holds two whole cards
+
+  Scenario: at 390 by 844 the foes' region holds two whole cards
+    Spec: test/features/interface/spectrum-foe-card.pin.test.ts
+    In: Interface › The Spectrum's foe card
+    Test: at 390 by 844 the foes' region holds two whole cards
 
   @OR-2222 @P3 @direction
   Scenario: The Spectrum

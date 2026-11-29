@@ -53,6 +53,7 @@
    "interface/spectrum-frame": "page-ui",
    "interface/spectrum-colour": "page-ui",
    "interface/spectrum-juice": "page-ui",
+   "interface/spectrum-foe-card": "page-ui",
    "interface/spectrum-portrait": "page-ui",
    "interface/spectrum-said": "page-ui",
    "interface/spectrum-trade": "trade",

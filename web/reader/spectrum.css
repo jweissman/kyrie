@@ -69,12 +69,14 @@
 /* A foe's name whole at every width: wrapped to a second line where the region is narrow (at 1024 and 820 its sprite
    leaves "THE SECOND SPIRIT" a dozen cells), never cut. */
 .zx-foe .zx-gauge-name { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
-/* A foe by its sprite (OR-3052): its kind's silhouette four cells by three at its left, its words beside it; the
-   number a blow cost rising over the sprite a pixel row at a time and stepping down to the dim ink, once (OR-3057). */
-.zx-foe.sprited { grid-template-columns: 4ch 1ch minmax(0, 1fr) auto; min-height: 3em; }
-.zx-foe.sprited .zx-foe-state { grid-column: 3 / 5; }
-.zx-foe-sprite { grid-row: span 2; position: relative; width: 4ch; height: 3em; overflow: hidden; }
-.zx-sprite { display: block; width: 4ch; height: 3em; image-rendering: pixelated; image-rendering: crisp-edges; }
+/* A foe by its sprite (OR-3052): its kind's silhouette four cells wide by four and a half high at its left, its words
+   beside it; the number a blow cost rising over the sprite a pixel row at a time and stepping down to the dim ink,
+   once (OR-3057). Half again as tall as the four by three it was (the owner, 29 November: "sometimes they're cropped
+   — their card should be maybe 50% taller"; OR-3301): a standing creature's head and feet had been cut off. */
+.zx-foe.sprited { grid-template-columns: 4ch 1ch minmax(0, 1fr) auto; grid-template-rows: auto 1fr; min-height: 4.5em; }
+.zx-foe.sprited .zx-foe-state { grid-column: 3 / 5; align-self: start; }
+.zx-foe-sprite { grid-row: span 2; position: relative; width: 4ch; height: 4.5em; overflow: hidden; }
+.zx-sprite { display: block; width: 4ch; height: 4.5em; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
   background: var(--zx-paper); }
 .zx-hit[data-step="3"], .zx-hit[data-step="4"] { color: var(--zx-ink); }
