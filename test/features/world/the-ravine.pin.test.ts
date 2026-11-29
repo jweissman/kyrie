@@ -9,9 +9,9 @@ import { Undertakings } from '../../../src/presentation/undertakings';
 // in the strict Atlas grounds. Its beats, each by act: the dark (one sentence heard, nothing drawn the company cannot
 // perceive, a light made by touch); by the light five things, one for each promise, the way out gold once its aim is
 // taken up; the one who fell with you, hurt, beside you; the service ladder behind the wheel, up into the House's
-// engine gallery; and the chain closed in the first loop: the pack-rat nesting there fought pays and gives the
-// wheel's mark, the mark makes the undertaking, and the governor set back in the wheel teaches mathematics and shows
-// what the House is counting toward.
+// engine gallery; and the chain closed in the first loop: the gallery's tender fought pays and gives the wheel's mark,
+// the mark makes the undertaking, and the governor set back in the wheel teaches mathematics and shows what the House
+// is counting toward.
 describe('the ravine, staged', () => {
   const ruin = (given = '') => `Module t "A ruin the ground gave way in" {
   Place floor "the foot of the cut" is room at 0, 0 underground.

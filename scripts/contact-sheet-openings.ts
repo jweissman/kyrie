@@ -12,7 +12,7 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // light and the five things, the aim, the drummer, the hole searched, the burned farm by the creep, the straggler
 // fought, the standard's head on the army's road, back, the standard raised. The ravine on Iscoed, where the arcology
 // stands, the drove's errand: the dark, the light, the aim, the salvager, the cut searched, the engine gallery by the
-// service ladder, the pack-rat fought, the governor on the Landing, back, the wheel counting. Each page pictured, and
+// service ladder, the tender fought, the governor on the Landing, back, the wheel counting. Each page pictured, and
 // the page's milliseconds from Begin to it logged.
 //   bun scripts/contact-sheets.ts --walks hole,ravine --sizes 1280x800,390x844
 interface Opening { id: string; begun: Record<string, unknown>; steps: readonly [string, string][] }
@@ -37,9 +37,9 @@ export class SheetOpenings {
     ['aim', 'The ravine\'s aim taken up: keep together, find a way up'],
     ['salvager', 'The salvager asked along, in her talk'],
     ['search', 'The cut searched: the service ladder behind the wheel'],
-    ['gallery', 'Up the ladder into the engine gallery: the pack-rat on its nest'],
-    ['fought', 'The pack-rat fought: coins, and the wheel\'s mark'],
-    ['governor', 'Up the long stair to the Landing, and the governor in the rat\'s hoard'],
+    ['gallery', 'Up the ladder into the engine gallery: the tender on its rounds'],
+    ['fought', 'The tender fought: coins, and the wheel\'s mark'],
+    ['governor', 'Up the long stair to the Landing, and the governor in the sweepings'],
     ['back', 'Back down the stair and the ladder to the wheel, the governor carried'],
     ['wheel', 'The governor set: the wheel counting, mathematics, the Last Number']] };
   private readonly began = performance.now();
@@ -73,8 +73,8 @@ export class SheetOpenings {
       case 'farm': return d.choose('Up to the burned farm');
       case 'gallery': return d.choose('To the engine gallery');
       case 'fought': return this.fight(/(straggler|tender)\/0:Attack/);
-      case 'head': await d.choose('To the army\'s road'); return this.within('ol.led [data-act] >> visible=true', 'Take');
-      case 'governor': await d.choose('Up to the Landing'); return this.within('ol.led [data-act] >> visible=true', 'Take');
+      case 'head': await d.choose('To the army\'s road'); return this.within('ol.led [data-act] >> visible=true', 'Collect');
+      case 'governor': await d.choose('Up to the Landing'); return this.within('ol.led [data-act] >> visible=true', 'Collect');
       case 'back': return this.back();
       case 'standard': return this.within('[data-act="holearmymorning__standard#look"] >> visible=true', 'Set');
       case 'wheel': return this.within('[data-act="ravinegroundgave__wheel#look"] >> visible=true', 'Set');
