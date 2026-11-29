@@ -11,7 +11,8 @@ export class CreationOffers {
     const callings = this.kept(catalog.callings, offers.callings), open = new Set(callings.map(x => x.id));
     const ancestries = this.kept(catalog.ancestries, offers.ancestries)
       .map(a => ({ ...a, callings: a.callings.filter(c => open.has(c)) }));
-    return { ...catalog, ancestries, callings, perks: this.kept(catalog.perks ?? [], offers.perks) };
+    return { ...catalog, ancestries, callings, perks: this.kept(catalog.perks ?? [], offers.perks),
+      cards: (catalog.cards ?? []).filter(x => offers.cards?.includes(x.id)) };
   }
   // Those of a list offered by id: all, where none are named.
   private static kept<T extends { id: string }>(all: T[], ids?: string[]): T[] {
@@ -25,6 +26,7 @@ export class CreationOffers {
     if (people) { m.raceId = catalog.ancestries[0]!.id as Member['raceId']; }
     const open = catalog.ancestries.find(a => a.id === m.raceId)?.callings ?? catalog.callings.map(c => c.id);
     if (m.perk && !(catalog.perks ?? []).some(p => p.id === m.perk)) { delete m.perk; }
+    if (m.charm && !(catalog.cards ?? []).some(p => p.id === m.charm)) { delete m.charm; }
     return { people, ...open[0] && !open.includes(m.classId ?? '') ? { calling: open[0] } : {} };
   }
 }

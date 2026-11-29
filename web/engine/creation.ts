@@ -70,6 +70,7 @@ export class Creation {
         entry: ReferenceCatalog.entry(`sign:${s.id}`) })),
       perks: CreationPerks.offered.map(([id, family]) => ({ id, name: Traits.of(id)?.name ?? id,
         line: Traits.of(id)?.description ?? '', family, buys: Creation.buys(Traits.of(id)) })),
+      cards: this.cards(),
       campaigns: [...Scenarios.list.map(s => ({ id: s.manifest, title: s.title, note: s.note, detail: s.detail,
         seed: s.seed, ...s.recommended ? { recommended: true } : {} })),
       { id: this.generated, title: 'A generated region', seed: 'thorn',
@@ -88,6 +89,16 @@ export class Creation {
       ...c?.spellcasting ? { casts: c.spellcasting.attribute } : {},
       ...c?.abilities.includes('set_spear') ? { braces: true } : {},
       entry: ReferenceCatalog.entry(`class:${id}`), weapons: this.arms(id), ...this.figure(id) };
+  }
+  // The black cards, each said plainly as the catalog tells it (Charm.told), its face a cell of the cards' sheet.
+  private static cards(): NonNullable<Catalog['cards']> {
+    const { sheet, cells, w, h } = making['card figures'];
+    return cells.map((id, at) => {
+      const item = Canon.items[id]!, told = item.charm!.told!;
+      return { id, name: item.name, line: item.description, gift: told.gift,
+        ...told.battle ? { battle: told.battle } : {}, price: [...told.price], perk: told.perk,
+        figure: { sheet, at, of: cells.length, w, h } };
+    });
   }
   // A calling's small figure, where the setting draws one (data/origins/making.json's figures).
   private static figure(id: string): Pick<Catalog['callings'][number], 'figure'> {

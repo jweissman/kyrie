@@ -440,6 +440,8 @@
 .figure-card:is([data-considered], [data-taken]) .figure image { image-rendering: pixelated; }
 @media (min-resolution: 1.5dppx) { .figure-card .figure image { image-rendering: pixelated; } }
 .figure-card .figure-name { white-space: nowrap; }
+/* A card's face (the black cards, 128 by 200: the arcana) drawn at its own shape, tall enough to be seen. */
+.figure-card .figure.tall { width: 48px; height: 75px; transform: none; }
 .figure-card:is([data-considered], :focus-visible, [data-taken]) { color: #fff; }
 .figure-card[data-press="hold"]::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 4px; height: 1px;
   background: rgba(236, 230, 217, .85); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;

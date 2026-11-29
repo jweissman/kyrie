@@ -46,7 +46,7 @@ export interface CreationEntry {
 // rows over the sky they are signs of (the observatory), or as figures: borderless cards, each its small figure beside
 // its name, lit when considered and grey otherwise (the callings, where each has one: the owner, 28 November, evening).
 export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky' | 'figures';
-export type CreationStepId = 'you' | 'sign' | 'calling' | 'specialty' | 'before' | 'trade' | 'perk'
+export type CreationStepId = 'you' | 'sign' | 'calling' | 'specialty' | 'before' | 'trade' | 'perk' | 'card'
   | 'presenting' | 'name' | SpellStepId;
 // What may be chosen besides a step's card, behind Details (the page's own rules once: workflow-parity's first rows):
 // a trade by name within the kind of life; the weapon in hand; two qualities' rolls changed over ("a:b"); the rolls
@@ -294,6 +294,7 @@ export class CreationFlow {
         ...this.mine('perk', m.perk), cards: c.perks.map(x => ({ id: x.id, name: x.name, line: x.line,
           say: CreationPerks.said(x),
           emblem: CreationPerks.emblems[x.id] ?? x.id })) }] : [],
+      ...this.card(),
       // The names of your people as one list, a hand of them at a time (creation's one dense menu: the owner, 17
       // November), another hand dealt on asking, and a field to write your own in.
       { id: 'name', ask: 'Choose your name', present: 'list', all: true, ...this.mine('name', m.name),
@@ -302,6 +303,28 @@ export class CreationFlow {
           .map(name => ({ id: name, name, say: '' })), names: CreationDefaults.names(m, this.setting) },
     ];
   }
+  // A black card the life begins with, or none (the arcana: doc/design/arcana-2026-11-29.md; the owner, 29 November:
+  // "Maybe you have to choose one to start and they offer two negatives along with an unusual perk"), where the
+  // setting offers them: each drawn as its face, its gift, its price and its perk said plainly beside it, taken by a
+  // hold. Not choosing is a choice the step offers (None of them), and what a life set out at once is given: a black
+  // card is a debt as well as a gift, and is never pressed on anyone.
+  private card(): CreationStep[] {
+    const cards = this.catalog.cards ?? [], m = this.member;
+    if (!cards.length) { return []; }
+    return [{ id: 'card', ask: 'Before all this, a card came into your hands. Which?', present: 'figures', all: true,
+      ...this.mine('card', m.charm ?? CreationFlow.without), cards: [...cards.map(x => ({ id: x.id,
+        name: Words.upper(x.name), line: x.line, say: CreationFlow.plainly(x),
+        ...x.figure ? { figure: x.figure } : {}, entry: { facts: [['Carried', x.gift],
+          ...x.battle ? [['In a fight', x.battle] as [string, string]] : [], ['Its price', x.price.join(' ')],
+          ['Its gift', x.perk]] as [string, string][], rules: [] } })),
+      { id: CreationFlow.without, name: 'None of them', say: 'You set out with no card, and owe nothing for one.' }] }];
+  }
+  static readonly without = 'none';
+  // A card said plainly: what it gives, then its price and its gift.
+  private static plainly(x: NonNullable<Catalog['cards']>[number]): string {
+    return `${x.gift} Its price: ${CreationFlow.low(x.price.join(' '))} Its gift: ${CreationFlow.low(x.perk)}`;
+  }
+  private static low(t: string): string { return t.charAt(0).toLowerCase() + t.slice(1); }
   // A caster's school or god's domain, asked as the life knows it (the owner, 18 November, OR-90: "I do feel like
   // we've lost something not putting casters through school/domain selection"): a mage's art, a cleric's god's keeping;
   // a warrior's or a monk's way stays the calling's first until chosen in play. A way the people may not take is shown
@@ -412,6 +435,7 @@ export class CreationFlow {
     }
     if (step === 'sign') { m.sign = value; return; }
     if (step === 'perk') { m.perk = value; return; }
+    if (step === 'card') { if (value === CreationFlow.without) { delete m.charm; } else { m.charm = value; } return; }
     if (step === 'specialty') { m.traits = value ? [value] : []; delete m.spells; }
     else if (step === 'before') { m.backgroundId = this.trade(value) ?? m.backgroundId; this.past = true; this.dealt = 0; }
     else { this.change(step === 'you' ? 'raceId' : step === 'calling' ? 'classId' : 'pronouns', value); }

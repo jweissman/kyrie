@@ -48,11 +48,16 @@ export interface Setting {
 // none is (no perk).
 // unasked: the steps a setting does not ask, their answers drawn as a life set out at once draws them (the life before
 // and its trade: the owner, 28 November, evening, OR-2227).
-export interface Offers { ancestries?: string[]; callings?: string[]; perks?: string[]; unasked?: CreationStepId[] }
+// cards: the black cards a life may begin with (the arcana: doc/design/arcana-2026-11-29.md), offered only where the
+// setting names them; unsaid, none.
+export interface Offers {
+  ancestries?: string[]; callings?: string[]; perks?: string[]; unasked?: CreationStepId[]; cards?: string[];
+}
 // A small figure drawn beside a name (the callings': the owner, 28 November, evening), as a cell of a sheet of square
 // figures one above another, light on dark: the sheet by its name, the cell by its place from the top, and how many
 // the sheet holds. Every client may draw it or leave it; the page draws it in the ink of the name beside it.
-export interface Figure { sheet: string; at: number; of: number }
+// w, h: a cell's size where it is not 64 square (a card's, 128 by 200).
+export interface Figure { sheet: string; at: number; of: number; w?: number; h?: number }
 // A spell a protagonist sets out knowing, as creation shows it: its name, what it does in a short line and in whole
 // (see SpellLines), what the conditions it lays do and the save that resists it, its level (0 a cantrip), its emblem
 // (what it is for: see SpellKinds), and whether the calling teaches it.
@@ -112,6 +117,10 @@ export interface Catalog {
   // reference says it.
   // buys: what it buys in play, in the rule's own terms (Creation.buys).
   perks: { id: string; name: string; line: string; family: string; buys?: string }[];
+  // The black cards a life may begin with (the arcana), each by its name, what it is in a line, its gift, its battle
+  // technique, its price and its perk in plain words (Charm.told), and its face, a cell of the cards' sheet.
+  cards?: { id: string; name: string; line: string; gift: string; battle?: string; price: string[]; perk: string;
+    figure?: Figure }[];
   signs: { id: string; name: string; month: string; line: string; stars: number[][]; lines: number[][];
     figure?: string; gifts: { id: string; name: string; text: string; does: string }[]; entry?: CatalogEntry }[];
   campaigns: CampaignChoice[];

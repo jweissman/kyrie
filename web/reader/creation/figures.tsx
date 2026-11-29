@@ -18,13 +18,15 @@ export class Figures {
   // defs: what the fill names, where it is a paint of its own (the stab's prism); apart: its mask's own name.
   static View({ figure, className = 'figure', fill = 'currentColor', label, defs, apart }: { figure: Figure;
     className?: string; fill?: string; label?: string; defs?: ReactNode; apart?: string }) {
-    const id = Figures.id(figure, apart);
-    return <svg className={className} viewBox="0 0 64 64" focusable="false" {...label ? { role: 'img', 'aria-label': label }
+    const id = Figures.id(figure, apart), w = figure.w ?? 64, h = figure.h ?? 64;
+    // A cell not square (a card's face, 128 by 200) is drawn at its own shape.
+    const shaped = w === h ? className : `${className} tall`;
+    return <svg className={shaped} viewBox={`0 0 ${w} ${h}`} focusable="false" {...label ? { role: 'img', 'aria-label': label }
       : { 'aria-hidden': true }}>
-      <defs><mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-        <image href={Figures.src(figure.sheet)} x="0" y={-64 * figure.at} width="64" height={64 * figure.of} /></mask>
+      <defs><mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width={w} height={h}>
+        <image href={Figures.src(figure.sheet)} x="0" y={-h * figure.at} width={w} height={h * figure.of} /></mask>
         {defs}</defs>
-      <rect width="64" height="64" fill={fill} mask={`url(#${id})`} />
+      <rect width={w} height={h} fill={fill} mask={`url(#${id})`} />
     </svg>;
   }
 }

@@ -1,5 +1,5 @@
 {
-  "why": "The reference game's core, as the owner set it on 28 November: \"really dialing things back\". A life begun in a reference country is human. It may follow any of six callings. It takes no perk. Creation asks only among these (CreationOffers), and a step left with one card is not asked. Every other drawn country offers the same callings with any people and any perk. The owner asked for four on 28 November, evening: \"just figure out four classes for now, not seven\". On 29 November they gave six figures. The mystic and the ranger are the new two, both offered. The mystic is the 3.5 SRD's psion under the game's rules, its first three levels (OR-2440; the figures OR-2441). The cleric and the bard stay in the catalog for the world's people. They are not offered to a new life (ReferenceSettlement.offers). A setting that narrows nothing (an authored campaign, a spec's own) offers the whole catalog. No drawn country asks what the life did before, nor its trade (OR-2227). The owner would have it learned in play or not at all.",
+  "why": "The reference game's core, as the owner set it on 28 November: \"really dialing things back\". A life begun in a reference country is human. It may follow any of six callings. It takes no perk. Creation asks only among these (CreationOffers), and a step left with one card is not asked. Every other drawn country offers the same callings with any people and any perk. The owner asked for four on 28 November, evening: \"just figure out four classes for now, not seven\". On 29 November they gave six figures. The mystic and the ranger are the new two, both offered. The mystic is the 3.5 SRD's psion under the game's rules, its first three levels (OR-2440; the figures OR-2441). The cleric and the bard stay in the catalog for the world's people. They are not offered to a new life (ReferenceSettlement.offers). A setting that narrows nothing (an authored campaign, a spec's own) offers the whole catalog. No drawn country asks what the life did before, nor its trade (OR-2227). The owner would have it learned in play or not at all. A life begun in a drawn country may take one of the black cards, or none (cards: doc/design/arcana-2026-11-29.md).",
   "ancestries": [
     "human"
   ],
@@ -27,5 +27,21 @@
       "mystic",
       "ranger"
     ]
+  },
+  "cards": [
+    "masked_heart",
+    "horned_bride",
+    "bonfire"
+  ],
+  "card figures": {
+    "why": "The black cards' faces (the owner, 29 November, late: \"3 'cards' that I'm imagining are the 'forbidden' cards. Maybe you have to choose one to start\"). The sheet is assets/cards.png: three white figures on black, each 128 by 200, one above another. From the top: the Masked Heart, the Horned Bride, the Bonfire. The game reads web/reader/paintings/figures/cards.png, the same bytes.",
+    "sheet": "cards",
+    "cells": [
+      "masked_heart",
+      "horned_bride",
+      "bonfire"
+    ],
+    "w": 128,
+    "h": 200
   }
 }

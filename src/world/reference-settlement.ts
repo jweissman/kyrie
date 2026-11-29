@@ -58,10 +58,13 @@ export class ReferenceSettlement {
   // world's, its people's and its foes', and are not offered to a new life.
   // No drawn country asks what the life did before, nor its trade (the owner, 28 November, evening, OR-2227: "must be
   // answered diegetically or not at all"): drawn, as a life set out at once draws them.
-  static offers(region: Region): { ancestries?: string[]; callings: string[]; perks?: string[]; unasked: string[] } {
-    const unasked = [...making.unasked];
-    if (!this.of(region)) { return { callings: [...making.callings], unasked }; }
-    return { ancestries: [...making.ancestries], callings: [...making.callings], perks: [...making.perks], unasked };
+  // Either may begin with one of the black cards, or none (the arcana: making.json's cards).
+  static offers(region: Region): { ancestries?: string[]; callings: string[]; perks?: string[]; unasked: string[];
+    cards: string[] } {
+    const unasked = [...making.unasked], cards = [...making.cards];
+    if (!this.of(region)) { return { callings: [...making.callings], unasked, cards }; }
+    return { ancestries: [...making.ancestries], callings: [...making.callings], perks: [...making.perks], unasked,
+      cards };
   }
   // The country's settlements but the reference game's.
   static others(region: Region): Settlement[] { return region.settlements.filter(s => !this.is(region, s)); }

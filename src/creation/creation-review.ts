@@ -21,7 +21,7 @@ export class CreationReview {
   // Each consequential step, and the words of the row that takes what is read there.
   static readonly takes: Partial<Record<CreationStepId, string>> = { you: 'Be born of this people',
     sign: 'Be born under these stars', calling: 'Take up this calling', specialty: 'Follow this way',
-    before: 'Have lived this life', trade: 'Have followed this trade', perk: 'Take this to heart',
+    before: 'Have lived this life', trade: 'Have followed this trade', perk: 'Take this to heart', card: 'Keep this card',
     learn: 'Learn these', name: 'Be called this' };
   static press(id: CreationStepId): Press | undefined {
     const take = CreationReview.takes[id];
@@ -40,7 +40,7 @@ export class CreationReview {
   // What each step is called in the review.
   static readonly heads: Record<CreationStepId, string> = { you: 'Ancestry', presenting: 'Presents', sign: 'Born under',
     calling: 'Calling', specialty: 'Way', learn: 'First spells', before: 'Before this', trade: 'Trade',
-    perk: 'Sets you apart', name: 'Name' };
+    perk: 'Sets you apart', card: 'Carries', name: 'Name' };
   static review(steps: CreationStep[], name?: string): Reviewed[] {
     return steps.flatMap(step => {
       const value = step.chosen ?? step.drawn;
