@@ -9,14 +9,15 @@ import { Affordances, type Reading } from '../ui/affordances';
 import { Knowing } from './knowing';
 import { Attending } from '../ui/attention';
 import { Itineraries } from '../ui/itinerary'; import { Headings } from '../ui/headings';
-import { KnownWays } from '../ui/known-ways'; import { Shunned } from '../ui/shunned'; import { LandModel } from '../ui/land-model';
+import { KnownWays } from '../ui/known-ways'; import { LandModel } from '../ui/land-model';
 import { Promotion, type Situation } from '../ui/promotion';
 import { SceneModel, type Scene } from '../ui/scene';
 import type { Act, Screen } from '../ui/screen-types';
 import { Engaged } from './engaged'; import { Stakes } from '../ui/stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimContinuity } from './aim-continuity';
-import { AimAside } from './aim-aside'; import { LedAgain } from './led-again';
+import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { Guarded } from './guarded';
+import { AimPlaces } from './aim-places';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
@@ -188,9 +189,10 @@ export class Glance {
     // With an aim followed and the dark ahead, nothing to see by: whoever sells a light is the aim's way.
     const light = CompanyLight.of(campaign, screen, to => KnownWays.first(campaign, here, to, { able: true }));
     const seller = screen.aims?.some(a => a.followed) ? light.sellers : null;
-    const named = AimRoute.routed(campaign, screen, this.inside(campaign, screen, this.whereabouts(campaign, screen,
-      new Set([...this.named(campaign), ...seller ?? [], ...this.saidHere(campaign, screen)]),
-      this.addressed(campaign, screen))));
+    const named = AimRoute.routed(campaign, screen, this.inside(campaign, screen,
+      AimPlaces.whereabouts(campaign, screen,
+        new Set([...this.named(campaign), ...seller ?? [], ...this.saidHere(campaign, screen)]),
+        this.addressed(campaign, screen))));
     const held = this.inside(campaign, screen,
       new Set([...screen.aimed ?? []].filter(id => !named.has(id) && id !== campaign.playerActor)));
     const spent = AimLeads.spent(campaign, screen, named), by = [...screen.around ?? [], ...screen.destinations ?? []];
@@ -261,26 +263,6 @@ export class Glance {
     const def = Undertakings.followed(campaign);
     // Not the company itself, which an aim's condition names as whoever must get somewhere.
     return new Set([...def ? this.names(campaign, def) : []].filter(id => id !== campaign.playerActor));
-  }
-  // Whom the aim followed names leads to where they stand, where the company knows the place: the merchant with the
-  // corn-store's key, in his shop off the green, had been one face among many, and nothing on the green led to him
-  // (the owner's play, 6 November: M19-86).
-  // Not where the aim names a place of its own: "ask at the inn" of a debt is the inn, and the creditor named in it had
-  // led back to the shop just left with nothing to pay (the owner, 7 November). Where the aim gives their address
-  // ("Lothar at Brockfield"), they are sought there until they are seen.
-  private static whereabouts(campaign: Campaign, screen: Screen, ids: Set<string>, addresses: Set<string>):
-    Set<string> {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    if ([...ids].some(id => byId.get(id)?.space?.kind === 'room')) { return ids; }
-    const known = new Set([...screen.map.map(p => p.id), ...screen.exits.map(e => e.destination.id)]);
-    // Where the company last saw them, or, never seen, the most particular address the aim's words give: never where
-    // they went unseen (OR-880), nor the room within the address the world has them in, never told (OR-881).
-    const at = [...ids].map(id => CompanyRecall.whereabouts(campaign, screen, id))
-      .filter((s): s is string => !!s && known.has(s) && !ids.has(s));
-    const unseen = [...ids].some(id => !byId.get(id)?.space && !CompanyRecall.whereabouts(campaign, screen, id));
-    const told = unseen ? [...addresses].filter(a => !['region', 'plane'].includes(byId.get(a)?.space?.kind ?? '')
-      && ![...addresses].some(b => b !== a && Spatial.ancestry(byId, b).some(e => e.id === a))) : [];
-    return at.length || told.length ? new Set([...ids, ...at, ...told]) : ids;
   }
   // An aim at the place a site stands at (the heath the lone tower stands on) is, to a company inside the site, an aim
   // at the site itself: what it asks is in there, not out by the way in. In the crypt under the tower, following
@@ -363,7 +345,7 @@ export class Glance {
     const places = [...straight ? [] : named.map(id => [id, 'toward'] as const),
       ...held.map(id => [id, 'held'] as const)]
       .filter(([id]) => byId.get(id)?.space && !around.has(id) && !been.has(id) && !aims.idle.has(id)
-        && !direct.has(id))
+        && !direct.has(id) && !KnownWays.dreaded(campaign, id))
       // A room to stand in before the area round it: an aim at Gaudumport's far end names the site too, and the way
       // in, once the speaking door was open, had not been led with (OWN-57's play).
       // The aim followed's before another's: two at most are walked toward, and a held aim's room had crowded out the
@@ -408,6 +390,9 @@ export class Glance {
   // site here (the barrow's door beside the company, and the page had led with the map "toward your aim").
   private static ways(campaign: Campaign, screen: Screen,
     aims: { named: Set<string>; held: Set<string>; idle: Set<string> }): Pick<Reading, 'toward' | 'inward' | 'within' | 'on'> {
+    // What waits at each door here, as the company now reckons it (KnownWays.turned): read first, for the ways
+    // toward it.
+    KnownWays.turnedAt(campaign, screen);
     const inward = this.inward(campaign, screen), sought = this.sought(campaign, screen);
     const within = AimLeads.within(campaign, screen, aims.named);
     // Where what the aim waits on is hidden elsewhere and the way there is known, that way is the aim's, and no other.
@@ -417,10 +402,17 @@ export class Glance {
       for (const [id] of toward) { if (screen.exits.find(e => e.id === id)?.bearing) { toward.delete(id); } }
     }
     // Where every way goes somewhere been, the one that leads on to the unseen (OR-1502), never toward a room the
-    // company was turned back from at its door (Shunned, OR-2833).
-    Shunned.seen(campaign, screen);
-    const on = LeadsOn.of(campaign, screen, { ways: KnownWays.unseen, named: aims.named, inward });
-    return { toward, inward, within, ...on };
+    // company was turned back from at its door (KnownWays.turned, OR-2833).
+    // Nor by a place where a keeper met stands that the company reckons beyond it (Glance.unseen, OR-3022).
+    const on = LeadsOn.of(campaign, screen, { ways: Glance.unseen, named: aims.named, inward });
+    return { toward, inward: AimPlaces.leaving(campaign, screen, { inward, on: on.on }), within, ...on };
+  }
+  // The places on the way to the nearest place not yet been to (KnownWays.unseen), never by a place where a keeper
+  // met stands that the company reckons beyond it (Guarded: from the stair the mage had been led on toward the halls'
+  // rooms by the foot of the stair, the corpse-lights met there, and from every room on the way led back out).
+  // By its class, never this, so that it is handed on as it is.
+  static unseen(campaign: Campaign, from: string): string[] {
+    return KnownWays.unseen(campaign, from, id => !!Guarded.beyond(campaign, id));
   }
   // The first way toward the nearest place where something the aim waits on lies hidden (see AimAdvances.sought), from
   // anywhere but there, by the ways the world joins: a site's way back out included, which is otherwise never led.
@@ -453,17 +445,22 @@ export class Glance {
         && (this.siteOf(byId, e.destination.id) ?? (town ? undefined : outsides.get(e.destination.id)));
       return there && (!here || there === here) && e.destination.id !== screen.place.id;
     }).map(e => e.id));
-    return inward.size || !here ? inward : this.onward(campaign, screen, { byId, site: here });
+    return inward.size || !here ? inward : this.onward(campaign, screen, { byId, site: here, outsides });
   }
   // From a room of a site with no way on from it not yet taken (a side recess), the way toward the nearest room of
   // the site known of and not yet entered, by the known ways: the rest of the site, not the way out of it.
-  private static onward(campaign: Campaign, screen: Screen, at: { byId: Map<string, Entity>; site: string }):
-    Set<string> {
+  private static onward(campaign: Campaign, screen: Screen,
+    at: { byId: Map<string, Entity>; site: string; outsides: Map<string, string> }): Set<string> {
     const visited = new Set(screen.map.filter(p => p.visited).map(p => p.id)), graph = Itineraries.able(campaign);
     const rooms = [...new Set([...graph.values()].flat().map(w => w.to))]
-      .filter(id => !visited.has(id) && this.siteOf(at.byId, id) === at.site);
+      .filter(id => !visited.has(id) && this.siteOf(at.byId, id) === at.site
+        && !KnownWays.dreaded(campaign, id));
     for (const id of rooms) {
-      const first = this.leading(campaign, { here: screen.place.id, id, byId: at.byId, area: at.site, able: true });
+      // Never by a room where a keeper met stands, beyond the company, nor one turned back from (OR-3022).
+      const way = KnownWays.way(campaign, screen.place.id, to => Itineraries.within(at.byId, to, id),
+        { area: at.site, able: true });
+      if (way?.legs.some(l => KnownWays.dreaded(campaign, l.to) || !!Guarded.beyond(campaign, l.to))) { continue; }
+      const first = way?.legs[0]?.to;
       const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
       if (exit) { return new Set([`~${exit.id}`]); }
     }
@@ -472,9 +469,14 @@ export class Glance {
   // Nothing in it left to go into: the way back out of it, toward the nearest place outside it (the hobs' hold walked
   // to its last room, and the page had led with nothing at all: Mission 20's honest play).
   private static outward(campaign: Campaign, screen: Screen,
-    at: { byId: Map<string, Entity>; site: string }): Set<string> {
-    const here = screen.place.id;
-    const first = KnownWays.first(campaign, here, id => this.siteOf(at.byId, id) !== at.site, { able: true });
+    at: { byId: Map<string, Entity>; site: string; outsides: Map<string, string> }): Set<string> {
+    // Toward a place in no site, nor at a site's door, where there is one: never out into another site, or the way
+    // into one (OR-3023: from the fallen stones, the old woods walked, "back out" had led down to the barrow's stair,
+    // and from the stair back up, round).
+    const here = screen.place.id, outsides = at.outsides;
+    const first = KnownWays.first(campaign, here, id => !this.siteOf(at.byId, id) && !outsides.has(id),
+      { able: true }) ?? KnownWays.first(campaign, here, id => this.siteOf(at.byId, id) !== at.site,
+      { able: true });
     const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
     return new Set(exit ? [`^${exit.id}`] : []);
   }

@@ -28,6 +28,26 @@ Feature: Wayfinding and bearings
     In: World › The first level led on
     Test: as a monk: led on from the first level, never twice between two rooms with nothing changed
 
+  Scenario: as a warrior: led on from the first level, never twice between two rooms with nothing changed
+    Spec: test/features/world/the-first-level-led-on.pin.test.ts
+    In: World › The first level led on
+    Test: as a warrior: led on from the first level, never twice between two rooms with nothing changed
+
+  Scenario: as a thief: led on from the first level, never twice between two rooms with nothing changed
+    Spec: test/features/world/the-first-level-led-on.pin.test.ts
+    In: World › The first level led on
+    Test: as a thief: led on from the first level, never twice between two rooms with nothing changed
+
+  Scenario: as a ranger: led on from the first level, never twice between two rooms with nothing changed
+    Spec: test/features/world/the-first-level-led-on.pin.test.ts
+    In: World › The first level led on
+    Test: as a ranger: led on from the first level, never twice between two rooms with nothing changed
+
+  Scenario: as a mystic: led on from the first level, never twice between two rooms with nothing changed
+    Spec: test/features/world/the-first-level-led-on.pin.test.ts
+    In: World › The first level led on
+    Test: as a mystic: led on from the first level, never twice between two rooms with nothing changed
+
   Scenario: is said alike by the terminal and the page, by the way's own command
     Spec: test/small/bearing-signs.test.ts
     In: a way's bearing under the corn-store

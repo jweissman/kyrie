@@ -26,11 +26,15 @@ const led = (h: Hour) => {
 };
 // Every calling a life on the reference seed may take (OR-2833: the monk, standing longer once his Martial Arts were
 // the SRD's, had been led toward the halls' gallery again after being led back from it, and round the barrow after it
-// was seen whole, toward a recess whose way the company had been turned from).
+// was seen whole, toward a recess whose way the company had been turned from; the warrior out of the gallery, the
+// embalmers' room dreaded at its door, and back toward it from the hall of the bones: OR-3020). A hundred and twenty
+// moves: a room turned back from is shunned only while the company is as it was, so that one grown (Thea joined, a
+// level gained) is led back to look, and the first level is seen whole later than it was (the mage's robbers' camp,
+// once Thea had come along, at the seventy-fourth move; the mystic's light-box at the ninety-second).
 describe('World › The first level led on', () => {
   for (const calling of ['mage', 'monk', 'warrior', 'thief', 'ranger', 'mystic']) {
     it(`as a ${calling}: led on from the first level, never twice between two rooms with nothing changed`, async () => {
-      led(await FirstHour.walk(calling, 80));
-    }, 120000);
+      led(await FirstHour.walk(calling, 120));
+    }, 180000);
   }
 });

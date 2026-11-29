@@ -207,8 +207,16 @@ export class AimContinuity {
       && !(w.relates('travelsWith') && w.related('travelsWith').some(f => f.args[1] === me));
   }
   private static shut(campaign: Campaign, screen: Screen, lead: AimLead): string | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    // The room the aim goes to, its dwellers reckoned beyond the company at its door, the company as it was then
+    // (KnownWays.turned), from wherever its way is led (OR-3020: the embalmers' room, from the king's door and from the
+    // antechamber below it, the way back up to it gold).
+    const room = !['barred', 'means'].includes(lead.source) ? screen.aims?.find(a => a.followed)?.places
+      ?.find(p => p !== screen.place.id && byId.get(p)?.space?.kind === 'room' && KnownWays.dreaded(campaign, p))
+      : undefined;
+    if (room) { return Guarded.within(byId.get(room)?.name ?? room); }
     if (['barred', 'means', 'placed', 'route'].includes(lead.source) || !lead.next[0]) { return undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId, next = lead.next[0];
+    const next = lead.next[0];
     // Where the company knows the one it names to be, never where they went unseen (OR-880).
     const to = CompanyRecall.whereabouts(campaign, screen, next);
     const def = Undertakings.followed(campaign), unread = to && def ? Unread.at(campaign, to, def) : undefined;

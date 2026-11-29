@@ -71,5 +71,10 @@ export class Guarded {
     return `${Guarded.upper(way)}: ${keeper} is beyond it, and beyond the company as it is; ${Guarded.tail}`;
   }
   private static readonly tail = 'more hands, or more seasoning, first.';
+  // Of a room not yet gone into, whose dwellers were reckoned beyond the company at its door (KnownWays.dreaded): "The
+  // embalmers' room: what is in there is beyond the company as it is; more hands, or more seasoning, first."
+  static within(room: string): string {
+    return `${Guarded.upper(room)}: what is in there is beyond the company as it is; ${Guarded.tail}`;
+  }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
 }

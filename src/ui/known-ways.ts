@@ -7,7 +7,8 @@ import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
 import type { WayInfo } from './passage-model';
-import { Shunned } from './shunned';
+import { Marks } from './marks';
+import type { Screen } from './screen-types';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
 export interface Leg { passage: string; way: string; from: string; to: string; minutes: number }
@@ -76,12 +77,54 @@ export class KnownWays {
   // take, the first first and that place last; none where the way leaves the hex, which is the map's (Passages.leaves;
   // the owner, 25 November). A tract of open country is no such place: what a way leads on to (see LeadsOn, OR-1502).
   // By its class, never this, so that it is handed on as it is (Glance hands it to LeadsOn).
-  static unseen(campaign: Campaign, from: string): string[] {
+  // Never to one the company was turned back from at its door (turned), nor by one (OR-3022: from the stair the
+  // mage had been led on toward the halls' rooms by the foot of the stair, the corpse-lights met there and beyond her,
+  // and from every room on the way led back out); nor by a place the caller avoids (a keeper met there: Guarded).
+  static unseen(campaign: Campaign, from: string, avoid?: (id: string) => boolean): string[] {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), m = campaign.module;
-    // Never one the company was turned back from at its door (Shunned).
-    const on = KnownWays.way(campaign, from, id => !been.has(id) && !LandModel.tract.test(id)
-      && !Passages.leaves(m, from, [id]) && !Shunned.has(campaign, id), { able: true })?.legs.map(l => l.to) ?? [];
+    const tree = KnownWays.tree(campaign, from, { able: true }), barred = new Map<string, boolean>();
+    const at = tree.order.find(id => id !== from && !been.has(id) && !LandModel.tract.test(id)
+      && !Passages.leaves(m, from, [id]) && !tree.best.get(id)!.legs.some(l => KnownWays.bars(barred, l.to,
+        () => KnownWays.turned(campaign, l.to) || !!avoid?.(l.to))));
+    const on = at === undefined ? [] : tree.best.get(at)!.legs.map(l => l.to);
     return Passages.leaves(m, from, on) ? [] : on;
+  }
+  // The places the company was turned back from, as it last stood at their door: a room whose dwellers, drawn out,
+  // the page reckons could end the company (Marks.dreaded), never led into (Affordances), or a way with a hazard on it
+  // still (a rune across the north recess's door, looked at and left). The way on to the unseen is never toward one of
+  // these, nor by one, while it is so: the barrow's recess, its robbers' captain dreaded at the cross-chamber's door,
+  // had been led toward from the stair, the forecourt and the long passage, and the company led back out of the
+  // barrow each time, over and over (OR-2833: the monk wandered its rooms without leading on). Nor is the aim's way
+  // toward one, or the way toward the rest of a site through one (Glance; OR-3020: the warrior's jar of day in the
+  // embalmers' room, its dwellers dreaded at the long gallery's door; the gallery led out to the hall of the bones, and
+  // the hall of the bones back toward the gallery). Read at each place the company stands in, as the page reads it,
+  // and only while the company is as it was then (its members and their levels): another look at the door says
+  // again, and a company grown (a level gained, someone joined) is led back to look. By place: the company as it
+  // stood at the door, and whether what turned it back was its dwellers (dreaded).
+  private static readonly doors = new WeakMap<object, { now: string; by: Map<string, [string, boolean]> }>();
+  // What the screen says of each way here: dreaded or not, by the company as it stands.
+  static turnedAt(campaign: Campaign, screen: Pick<Screen, 'exits' | 'party'>): void {
+    const now = screen.party.map(m => `${m.id}:${m.level}`).join(',');
+    const m = campaign.module, k = this.doors.get(m) ?? this.doors.set(m, { now, by: new Map() }).get(m)!;
+    k.now = now;
+    for (const e of screen.exits) {
+      const id = e.destination.id, dreaded = Marks.dreaded(e.acts);
+      if (!e.visited && (dreaded || !!e.hazard)) { k.by.set(id, [now, dreaded]); } else { k.by.delete(id); }
+    }
+  }
+  // Whether the company was turned back from a place, as it stands now.
+  static turned(campaign: Campaign, place: string): boolean {
+    const k = this.doors.get(campaign.module);
+    return !!k && k.by.get(place)?.[0] === k.now;
+  }
+  // Turned back by its dwellers alone: not a hazard on the way, which a risk or a means may still be the step past.
+  static dreaded(campaign: Campaign, place: string): boolean {
+    const k = this.doors.get(campaign.module), at = k?.by.get(place);
+    return !!at && at[0] === k!.now && at[1];
+  }
+  // Whether a place bars the way on through it, each place asked once a search.
+  private static bars(barred: Map<string, boolean>, id: string, ask: () => boolean): boolean {
+    return barred.get(id) ?? barred.set(id, ask()).get(id)!;
   }
   // The places on the way from one place to another, the first first (both ends), or none.
   static places(campaign: Campaign, from: string, to: string, over: Over = {}): string[] {

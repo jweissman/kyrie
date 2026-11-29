@@ -399,7 +399,7 @@ export class Affordances {
       ...(r.named.has(dest) || r.occupied?.has(dest)) && !r.needs.dark?.has(dest) && !turned
         && !(r.named.has(r.here) && exit.visited && !r.occupied?.has(dest)) && !r.idle?.has(dest) ? ['named' as const] : [],
       ...toward ? [toward] : [], ...r.held.has(dest) && !r.idle?.has(dest) ? ['held' as const] : [],
-      ...r.on?.has(exit.id) && c.id === exit.id ? ['leads' as const] : [], ...this.inward(c, exit.id, r), ...r.needs.night && dest === r.needs.bed ? ['night' as const] : [],
+      ...r.on?.has(exit.id) && this.going(c, exit) ? ['leads' as const] : [], ...this.inward(c, exit, r), ...r.needs.night && dest === r.needs.bed ? ['night' as const] : [],
       ...exit.local && !exit.visited && !r.needs.night ? ['unvisited' as const] : [], ...first ? ['unlooked' as const] : [],
       // An author's own way through what bars it, open to this company (a thief's pick of the corn-store padlock had
       // been only under Every way: Mission 19).
@@ -452,10 +452,14 @@ export class Affordances {
   private static fresh(exit: ExitRow, whys: Why[]): Why[] { return exit.visited || whys.includes('unvisited') ? [] : ['unvisited']; }
   // Into a site, or further in: the way itself, never a risk taken to get through (a trap's switch); back from a dead
   // end toward the rest of it, after what the room has to do (see Glance.inward).
-  private static inward(c: Choice, exit: string, r: Reading): Why[] {
-    if (c.id !== exit || c.risk) { return []; }
-    return r.inward.has(exit) ? ['deeper'] : r.inward.has(`~${exit}`) ? ['onward'] : r.inward.has(`^${exit}`) ? ['out'] : [];
+  private static inward(c: Choice, way: ExitRow, r: Reading): Why[] {
+    if (!this.going(c, way) || c.risk) { return []; }
+    return r.inward.has(way.id) ? ['deeper'] : r.inward.has(`~${way.id}`) ? ['onward'] : r.inward.has(`^${way.id}`) ? ['out'] : [];
   }
+  // The way itself: its row, or, where the way holds more than its going (a rune on the door to look at), the going
+  // (OR-3021: from the long passage the way on to the cross-chamber, its rune beside it, had been led for nothing,
+  // neither further in nor on toward the recess beyond, and the page led back out of the barrow).
+  private static going(c: Choice, exit: ExitRow): boolean { return c.id === exit.id || exit.acts.some(a => !!a.moves && !a.children?.length && c.id === `${exit.id}/${a.key}`); }
   // Where a light is to be had, with an aim followed, the dark ahead and nothing to see by (see CompanyLight).
   private static shop(r: Reading, place: string): boolean { return !!r.aim && !!r.needs.shops?.has(place); }
   // The first try on a way barred: its first act, or, where that act's tries are laid out as rows of their own (PB-29),
