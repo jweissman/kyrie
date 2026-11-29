@@ -12,12 +12,13 @@ import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Sentences } from '../src/presentation/sentences';
 import { ClauseCensus } from './clause-census';
+import { SpeechProse } from '../src/presentation/speech-prose';
 
 export interface Said { file: string; sentence: string }
 export class EmptyWords {
-  static readonly indeterminate =
-    /\b(whatever|something|somewhere|someone|somebody|some sort of|some kind of)\b|\b(nobody|no one) in particular\b/i;
-  static readonly simile = /\bas (if|though)\b/i;
+  // One list with the prose rules on dialogue, which read it over what is spoken (SpeechProse's cluster words).
+  static readonly indeterminate = SpeechProse.indeterminate;
+  static readonly simile = SpeechProse.simile;
   static files(): string[] {
     return [...new Glob('data/**/*.{kyr,kyrt}').scanSync('.'), ...new Glob('data/{voice,generation,origins}/**/*.json').scanSync('.')]
       .filter(f => ClauseCensus.firstHour.test(f)).sort();

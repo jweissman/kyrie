@@ -23,6 +23,7 @@ import { SiteKindLint } from './site-kind-lint';
 import { CompoundKindLint } from './compound-kind-lint';
 import { FateChainLint } from './fate-chain-lint';
 import { WorldAssembler } from '../world/world-assembler';
+import { SpeechLint } from './speech-lint';
 
 // An error fails the lint; a warning fails it in recommended content; advice is for the author to look at, and fails
 // nothing (a rule that may be meant: see CampaignLint.anchors).
@@ -150,7 +151,9 @@ export class KyrLint {
       .map(message => ({ level: 'error', check: 'names', where: 'data/adventures', message })),
     sites: SiteKindLint.findings(SiteKindLint.read(this.root)),
     // Compound kinds named where generation draws a creature (OR-158), against the baseline that only shrinks.
-    creatures: CompoundKindLint.run(this.root) };
+    creatures: CompoundKindLint.run(this.root),
+    // The prose rules on dialogue (OR-2502), each fault advised at its line; the ratchet is test/small/speech-prose.
+    speech: SpeechLint.findings() };
     for (const path of paths.length ? paths : this.campaigns()) {
       try { results[path] = await this.campaign(path); }
       catch (e) {
@@ -188,7 +191,7 @@ export class KyrLint {
       // A drawn world is told in full, as recommended content is, but held to its errors only.
       const recommended = this.recommended.includes(where), drawn = seeds.length > 0;
       const tag = recommended ? 'recommended' : drawn ? 'drawn'
-        : ['vocabulary', 'sites', 'creatures'].includes(where) ? 'repository' : 'legacy';
+        : ['vocabulary', 'sites', 'creatures', 'speech'].includes(where) ? 'repository' : 'legacy';
       console.log(`${where} [${tag}]: ${errors} errors, ${warnings} warnings${advice ? `, ${advice} to look at` : ''}`);
       for (const f of findings.filter(x => x.level === 'error' || (!only && (verbose || recommended || drawn)))) {
         console.log(`  ${f.level} ${f.check}: ${f.where === where ? '' : `${f.where}: `}${f.message}`);
