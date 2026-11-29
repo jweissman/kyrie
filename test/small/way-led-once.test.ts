@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { LedAgain } from '../../src/presentation/led-again';
+
+// The gold never goes round (AT-14), held for every lead, of any setting (OR-2096): a way the page led with and the
+// company took, nothing happened since, is not led again from where it was taken, so that the page never leads twice
+// between two rooms with nothing changed; and a change counts once toward the story's mark, so that what is only done
+// again (an ear laid to the same stone, its listening let go on leaving) moves nothing. On the reference seed the page
+// had led a mage between the barrow's forecourt and its back-stone and back, then out to the stair and in again, then
+// between the stair and the fallen stones four times over, an ear to the humming stone on each visit.
+// Two sites side by side, each walked through: the way out of each is into the other.
+const sites = `
+  Place hill "the hill" is wilderness at 0, 0.
+  Place barrow "the barrow" is site within hill at 1, 0.
+  Place mouth "the forecourt" is room within barrow at 0, 0 indoors.
+  Place back "the back-stone" is room within barrow at 1, 0 indoors.
+  Place halls "the halls below" is site within hill at 2, 0.
+  Place foot "the foot of the stair" is room within halls at 0, 0 indoors.
+  Place bones "the hall of bones" is room within halls at 1, 0 indoors.
+  Passage way_in "the way in" is doorway between hill and mouth.
+  Passage through "the passage" is doorway between mouth and back.
+  Passage stair "the stair down" is stair between back and foot.
+  Passage arch "the arch" is doorway between foot and bones.
+  Company party "You" of 1 at back.
+  Initially Assert been(party, hill). Initially Assert been(party, mouth). Initially Assert been(party, back).
+  Initially Assert been(party, foot).
+  Goal false.`;
+// A marvel that hums whenever an ear is laid to it, and the room beside it.
+const stone = `
+  Place stones "the fallen stones" is room at 0, 0 outdoors.
+  Place ride "the old ride" is room at 1, 0 outdoors.
+  Passage slope "the slope" is path between stones and ride.
+  Thing doorstone "the humming stone" at stones { Marvel. Tries listening. State still "A stone lies on its back.". }
+  Company party "You" of 1 at stones.
+  Goal false.`;
+describe('a way led once', () => {
+  it('is not led again from where it was taken, nothing happened since', async () => {
+    const t = await Tiny.start(sites, { horizon: ['inhabitants'] });
+    const led = new Set<string>(), walked: string[] = [];
+    for (let i = 0; i < 12; i++) {
+      const lead = t.glance.acts[0];
+      if (!lead?.command) { break; }
+      const way = `${t.where()}|${lead.command}|${lead.why}|${LedAgain.of(t.campaign).mark}`;
+      expect([walked.join(' / '), led.has(way)]).toEqual([walked.join(' / '), false]);
+      led.add(way);
+      walked.push(lead.label);
+      await t.perform(lead.command);
+    }
+    // The hall of bones not yet been to, the page had led into it, and then on (each way out into the other site).
+    expect(walked).toContain('To the hall of bones');
+  });
+  it('counts a change once: an ear laid to the same stone again moves no mark', async () => {
+    const t = await Tiny.start(stone, { horizon: ['inhabitants', 'probing'] });
+    const listen = 'listen(t__doorstone)';
+    await t.perform(listen);
+    await t.perform('go(t__slope,t__ride)');
+    await t.perform('go(t__slope,t__stones)');
+    const mark = LedAgain.of(t.campaign).mark;
+    expect(t.journey.holds('tried', 't__doorstone', 'listening')).toBe(false);
+    await t.perform(listen);
+    expect(t.journey.holds('tried', 't__doorstone', 'listening')).toBe(true);
+    expect(LedAgain.of(t.campaign).mark).toBe(mark);
+  });
+});
