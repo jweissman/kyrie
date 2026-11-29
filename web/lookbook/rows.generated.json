@@ -26252,7 +26252,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Dig In (3) and a feat (Savage Attacker, or another) (5).",
+         "after": "And Defend, as every calling. Later, by level: Dig In (3), a feat (Savage Attacker, or another) (5), Rapid Strike (7), Weapon master (9) and a feat (Fearsome Shout, or another) (10).",
          "book": "Callings",
          "text": [
           {
@@ -26370,6 +26370,37 @@
            "gains": [
             "a feat (Savage Attacker, or another)"
            ]
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "gains": [
+            "Rapid Strike"
+           ]
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "gains": [
+            "Weapon master"
+           ]
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "gains": [
+            "a feat (Fearsome Shout, or another)"
+           ]
           }
          ],
          "ways": [
@@ -26388,6 +26419,87 @@
            "name": "Strong Willed",
            "line": "+1 to hit, +3 against magic, +2 against madness."
           }
+         ],
+         "kicker": "Calling",
+         "plays": "Takes and deals the most harm and wears any armour. Brawn: lifts what has fallen and wrenches what is stuck.",
+         "acts": [
+          {
+           "id": "guard",
+           "name": "Guard",
+           "line": "Stand in front of a companion",
+           "level": 1
+          },
+          {
+           "id": "taunt",
+           "name": "Taunt",
+           "line": "Taunt an enemy",
+           "level": 1
+          },
+          {
+           "id": "vigor_up",
+           "name": "Steel Yourself",
+           "line": "Boost your vitality",
+           "level": 1
+          },
+          {
+           "id": "cleave",
+           "name": "Cleave",
+           "line": "Sweeping attack strikes an adjacent enemy if lethal damage is dealt",
+           "level": 1
+          },
+          {
+           "id": "prepare_charge",
+           "name": "Prepare Charge",
+           "line": "Prepare to charge on your next turn",
+           "level": 1
+          },
+          {
+           "id": "charge",
+           "name": "Charge",
+           "line": "Charge at an enemy",
+           "level": 1
+          },
+          {
+           "id": "set_spear",
+           "name": "Set Spear",
+           "line": "Brace your spear to intercept a charging enemy",
+           "level": 1
+          },
+          {
+           "id": "second_wind",
+           "name": "Second Wind",
+           "line": "Regain hit points",
+           "level": 1
+          },
+          {
+           "id": "sweep",
+           "name": "Sweeping Strike",
+           "line": "Attempt to knock an enemy prone with a wide swing of your weapon",
+           "level": 1
+          },
+          {
+           "id": "dig_in",
+           "name": "Dig In",
+           "line": "Brace yourself",
+           "level": 3
+          },
+          {
+           "id": "rapid_strike",
+           "name": "Rapid Strike",
+           "line": "Quickly inflict damage",
+           "level": 7
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/warrior-human-man-classes-i.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-ii.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-iii.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-iv.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-v.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/warrior-orc-woman-classes-vii.webp",
+          "paintings/pcs/medium/warrior-human-man-classes-viii.webp",
+          "paintings/pcs/medium/warrior-human-man-classes-ix.webp"
          ]
         }
        },
@@ -26562,6 +26674,36 @@
            "experience": 10900,
            "casts": "2 of level 1, 2 of level 2, 1 of level 3",
            "gains": []
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "casts": "2 of level 1, 2 of level 2, 2 of level 3",
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "casts": "3 of level 1, 2 of level 2, 2 of level 3, 1 of level 4",
+           "gains": []
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "casts": "3 of level 1, 3 of level 2, 2 of level 3, 2 of level 4",
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "casts": "3 of level 1, 3 of level 2, 3 of level 3, 2 of level 4, 1 of level 5",
+           "gains": []
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "casts": "3 of level 1, 3 of level 2, 3 of level 3, 3 of level 4, 2 of level 5",
+           "gains": []
           }
          ],
          "ways": [
@@ -26605,6 +26747,27 @@
            "name": "Transmutation Specialist",
            "line": "You are skilled in transmutation magics, altering the properties of matter and energy."
           }
+         ],
+         "kicker": "Calling",
+         "plays": "Few hit points and no armour, but prepared spells that can turn a fight. Lore: reads old scripts and the workings of magic.",
+         "acts": [
+          {
+           "id": "conjure_light",
+           "name": "Light",
+           "line": "A small steady light that hangs over a companion's shoulder for two hours",
+           "level": 1
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/mage-elf-woman-classes-i.webp",
+          "paintings/pcs/medium/mage-elf-woman-classes-ii.webp",
+          "paintings/pcs/medium/mage-dwarf-man-classes-iii.webp",
+          "paintings/pcs/medium/mage-unclear-woman-classes-iv.webp",
+          "paintings/pcs/medium/mage-human-woman-classes-v.webp",
+          "paintings/pcs/medium/mage-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/mage-elf-man-classes-vii.webp",
+          "paintings/pcs/medium/mage-elf-woman-classes-viii.webp",
+          "paintings/pcs/medium/mage-elf-woman-classes-ix.webp"
          ]
         }
        },
@@ -26678,7 +26841,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Hide (3) and a feat (Silent Footsteps, or another) (5).",
+         "after": "And Defend, as every calling. Later, by level: Hide (3), a feat (Silent Footsteps, or another) (5) and Slippery (7).",
          "book": "Callings",
          "text": [
           {
@@ -26796,9 +26959,87 @@
            "gains": [
             "a feat (Silent Footsteps, or another)"
            ]
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "gains": [
+            "Slippery"
+           ]
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "gains": []
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "gains": []
           }
          ],
-         "ways": []
+         "ways": [],
+         "kicker": "Calling",
+         "plays": "Light armour and a quick blade. Picks locks, finds and pins traps, and slips past watchers unseen.",
+         "acts": [
+          {
+           "id": "dodge",
+           "name": "Dodge",
+           "line": "Focus on dodging attacks",
+           "level": 1
+          },
+          {
+           "id": "poison_weapon",
+           "name": "Poison Weapon",
+           "line": "Coat your weapon in poison for your next attacks",
+           "level": 1
+          },
+          {
+           "id": "smoke_screen",
+           "name": "Smoke Screen",
+           "line": "Create a smoke screen that grants all allies within it evasion and AC",
+           "level": 1
+          },
+          {
+           "id": "backstab",
+           "name": "Backstab",
+           "line": "Attack an enemy from behind",
+           "level": 1
+          },
+          {
+           "id": "dirty_trick",
+           "name": "Dirty Trick",
+           "line": "Perform a dirty trick to blind or entangle an enemy",
+           "level": 1
+          },
+          {
+           "id": "hide",
+           "name": "Hide",
+           "line": "Attempt to hide from enemies",
+           "level": 3
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/thief-halfling-man-classes-i.webp",
+          "paintings/pcs/medium/thief-catfolk-woman-classes-ii.webp",
+          "paintings/pcs/medium/thief-elf-woman-classes-iii.webp",
+          "paintings/pcs/medium/thief-human-neither-classes-iv.webp",
+          "paintings/pcs/medium/thief-human-woman-classes-v.webp",
+          "paintings/pcs/medium/thief-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/thief-elf-neither-classes-vii.webp",
+          "paintings/pcs/medium/thief-human-man-classes-viii.webp",
+          "paintings/pcs/medium/thief-human-man-classes-ix.webp"
+         ]
         }
        },
        {
@@ -26862,7 +27103,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Hide (3).",
+         "after": "And Defend, as every calling. Later, by level: Hide (3), Arrow Volley (7) and Weapon master (10).",
          "book": "Callings",
          "text": [
           {
@@ -26978,9 +27219,89 @@
            "level": 5,
            "experience": 10900,
            "gains": []
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "gains": [
+            "Arrow Volley"
+           ]
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "gains": []
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "gains": [
+            "Weapon master"
+           ]
           }
          ],
-         "ways": []
+         "ways": [],
+         "kicker": "Calling",
+         "plays": "Bow and spear, and woodcraft: reads beasts and wild country, and knows the safe way past them.",
+         "acts": [
+          {
+           "id": "summon_animal",
+           "name": "Call Animal Companion",
+           "line": "A friendly animal comes to your aid in battle",
+           "level": 1
+          },
+          {
+           "id": "set_spear",
+           "name": "Set Spear",
+           "line": "Brace your spear to intercept a charging enemy",
+           "level": 1
+          },
+          {
+           "id": "hunters_mark",
+           "name": "Hunter's Mark",
+           "line": "Mark an enemy",
+           "level": 1
+          },
+          {
+           "id": "ensnare",
+           "name": "Ensnare",
+           "line": "Entangle an enemy with vines",
+           "level": 1
+          },
+          {
+           "id": "hide",
+           "name": "Hide",
+           "line": "Attempt to hide from enemies",
+           "level": 3
+          },
+          {
+           "id": "arrow_volley",
+           "name": "Arrow Volley",
+           "line": "Shoot a volley of arrows",
+           "level": 7
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/ranger-orc-man-classes-i.webp",
+          "paintings/pcs/medium/ranger-lizardfolk-neither-classes-ii.webp",
+          "paintings/pcs/medium/ranger-lizardfolk-neither-classes-iii.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-iv.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-v.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/ranger-dwarf-man-classes-vii.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-viii.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-ix.webp"
+         ]
         }
        },
        {
@@ -27049,7 +27370,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Fleet (3).",
+         "after": "And Defend, as every calling. Later, by level: Fleet (3) and Rapid Strike (7).",
          "book": "Callings",
          "text": [
           {
@@ -27165,6 +27486,33 @@
            "level": 5,
            "experience": 10900,
            "gains": []
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "gains": [
+            "Rapid Strike"
+           ]
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "gains": []
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "gains": []
           }
          ],
          "ways": [
@@ -27183,6 +27531,57 @@
            "name": "Disciplined Mind",
            "line": "+1 to every roll, +2 against magic, +2 against madness."
           }
+         ],
+         "kicker": "Calling",
+         "plays": "Unarmoured and quick. Climbs where others need a rope, and mends wounds.",
+         "acts": [
+          {
+           "id": "roundhouse",
+           "name": "Roundhouse Kick",
+           "line": "Make a powerful kick that strikes all enemies",
+           "level": 1
+          },
+          {
+           "id": "flurry_of_blows",
+           "name": "Flurry of Blows",
+           "line": "Deliver a rapid series of powerful strikes to an enemy",
+           "level": 1
+          },
+          {
+           "id": "meditate",
+           "name": "Meditate",
+           "line": "Enter a meditative state",
+           "level": 1
+          },
+          {
+           "id": "dodge",
+           "name": "Dodge",
+           "line": "Focus on dodging attacks",
+           "level": 1
+          },
+          {
+           "id": "second_wind",
+           "name": "Second Wind",
+           "line": "Regain hit points",
+           "level": 1
+          },
+          {
+           "id": "rapid_strike",
+           "name": "Rapid Strike",
+           "line": "Quickly inflict damage",
+           "level": 7
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/monk-lizardfolk-neither-classes-i.webp",
+          "paintings/pcs/medium/monk-elf-woman-classes-ii.webp",
+          "paintings/pcs/medium/monk-orc-man-classes-iii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-iv.webp",
+          "paintings/pcs/medium/monk-human-woman-classes-v.webp",
+          "paintings/pcs/medium/monk-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/monk-lizardfolk-neither-classes-vii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-viii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-ix.webp"
          ]
         }
        },
@@ -27363,6 +27762,33 @@
            "name": "Telepath",
            "line": "Skilled in insight and persuasion."
           }
+         ],
+         "kicker": "Calling",
+         "plays": "A thrust of the will, and a few points of it a day; no armour, but a ward of its own. Reads what others feel, or sees a blow before it falls.",
+         "acts": [
+          {
+           "id": "mind_thrust",
+           "name": "Mind Thrust",
+           "line": "A thrust of the will into one foe's mind",
+           "level": 1
+          },
+          {
+           "id": "inertial_armor",
+           "name": "Inertial Armour",
+           "line": "A field of the will about you or a companion",
+           "level": 1
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/monk-lizardfolk-neither-classes-i.webp",
+          "paintings/pcs/medium/monk-elf-woman-classes-ii.webp",
+          "paintings/pcs/medium/monk-orc-man-classes-iii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-iv.webp",
+          "paintings/pcs/medium/monk-human-woman-classes-v.webp",
+          "paintings/pcs/medium/monk-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/monk-lizardfolk-neither-classes-vii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-viii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-ix.webp"
          ]
         }
        }
@@ -28181,7 +28607,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Dig In (3) and a feat (Savage Attacker, or another) (5).",
+         "after": "And Defend, as every calling. Later, by level: Dig In (3), a feat (Savage Attacker, or another) (5), Rapid Strike (7), Weapon master (9) and a feat (Fearsome Shout, or another) (10).",
          "book": "Callings",
          "text": [
           {
@@ -28299,6 +28725,37 @@
            "gains": [
             "a feat (Savage Attacker, or another)"
            ]
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "gains": [
+            "Rapid Strike"
+           ]
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "gains": [
+            "Weapon master"
+           ]
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "gains": [
+            "a feat (Fearsome Shout, or another)"
+           ]
           }
          ],
          "ways": [
@@ -28317,6 +28774,87 @@
            "name": "Strong Willed",
            "line": "+1 to hit, +3 against magic, +2 against madness."
           }
+         ],
+         "kicker": "Calling",
+         "plays": "Takes and deals the most harm and wears any armour. Brawn: lifts what has fallen and wrenches what is stuck.",
+         "acts": [
+          {
+           "id": "guard",
+           "name": "Guard",
+           "line": "Stand in front of a companion",
+           "level": 1
+          },
+          {
+           "id": "taunt",
+           "name": "Taunt",
+           "line": "Taunt an enemy",
+           "level": 1
+          },
+          {
+           "id": "vigor_up",
+           "name": "Steel Yourself",
+           "line": "Boost your vitality",
+           "level": 1
+          },
+          {
+           "id": "cleave",
+           "name": "Cleave",
+           "line": "Sweeping attack strikes an adjacent enemy if lethal damage is dealt",
+           "level": 1
+          },
+          {
+           "id": "prepare_charge",
+           "name": "Prepare Charge",
+           "line": "Prepare to charge on your next turn",
+           "level": 1
+          },
+          {
+           "id": "charge",
+           "name": "Charge",
+           "line": "Charge at an enemy",
+           "level": 1
+          },
+          {
+           "id": "set_spear",
+           "name": "Set Spear",
+           "line": "Brace your spear to intercept a charging enemy",
+           "level": 1
+          },
+          {
+           "id": "second_wind",
+           "name": "Second Wind",
+           "line": "Regain hit points",
+           "level": 1
+          },
+          {
+           "id": "sweep",
+           "name": "Sweeping Strike",
+           "line": "Attempt to knock an enemy prone with a wide swing of your weapon",
+           "level": 1
+          },
+          {
+           "id": "dig_in",
+           "name": "Dig In",
+           "line": "Brace yourself",
+           "level": 3
+          },
+          {
+           "id": "rapid_strike",
+           "name": "Rapid Strike",
+           "line": "Quickly inflict damage",
+           "level": 7
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/warrior-human-man-classes-i.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-ii.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-iii.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-iv.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-v.webp",
+          "paintings/pcs/medium/warrior-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/warrior-orc-woman-classes-vii.webp",
+          "paintings/pcs/medium/warrior-human-man-classes-viii.webp",
+          "paintings/pcs/medium/warrior-human-man-classes-ix.webp"
          ]
         }
        },
@@ -28491,6 +29029,36 @@
            "experience": 10900,
            "casts": "2 of level 1, 2 of level 2, 1 of level 3",
            "gains": []
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "casts": "2 of level 1, 2 of level 2, 2 of level 3",
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "casts": "3 of level 1, 2 of level 2, 2 of level 3, 1 of level 4",
+           "gains": []
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "casts": "3 of level 1, 3 of level 2, 2 of level 3, 2 of level 4",
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "casts": "3 of level 1, 3 of level 2, 3 of level 3, 2 of level 4, 1 of level 5",
+           "gains": []
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "casts": "3 of level 1, 3 of level 2, 3 of level 3, 3 of level 4, 2 of level 5",
+           "gains": []
           }
          ],
          "ways": [
@@ -28534,6 +29102,27 @@
            "name": "Transmutation Specialist",
            "line": "You are skilled in transmutation magics, altering the properties of matter and energy."
           }
+         ],
+         "kicker": "Calling",
+         "plays": "Few hit points and no armour, but prepared spells that can turn a fight. Lore: reads old scripts and the workings of magic.",
+         "acts": [
+          {
+           "id": "conjure_light",
+           "name": "Light",
+           "line": "A small steady light that hangs over a companion's shoulder for two hours",
+           "level": 1
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/mage-elf-woman-classes-i.webp",
+          "paintings/pcs/medium/mage-elf-woman-classes-ii.webp",
+          "paintings/pcs/medium/mage-dwarf-man-classes-iii.webp",
+          "paintings/pcs/medium/mage-unclear-woman-classes-iv.webp",
+          "paintings/pcs/medium/mage-human-woman-classes-v.webp",
+          "paintings/pcs/medium/mage-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/mage-elf-man-classes-vii.webp",
+          "paintings/pcs/medium/mage-elf-woman-classes-viii.webp",
+          "paintings/pcs/medium/mage-elf-woman-classes-ix.webp"
          ]
         }
        },
@@ -28607,7 +29196,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Hide (3) and a feat (Silent Footsteps, or another) (5).",
+         "after": "And Defend, as every calling. Later, by level: Hide (3), a feat (Silent Footsteps, or another) (5) and Slippery (7).",
          "book": "Callings",
          "text": [
           {
@@ -28725,9 +29314,87 @@
            "gains": [
             "a feat (Silent Footsteps, or another)"
            ]
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "gains": [
+            "Slippery"
+           ]
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "gains": []
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "gains": []
           }
          ],
-         "ways": []
+         "ways": [],
+         "kicker": "Calling",
+         "plays": "Light armour and a quick blade. Picks locks, finds and pins traps, and slips past watchers unseen.",
+         "acts": [
+          {
+           "id": "dodge",
+           "name": "Dodge",
+           "line": "Focus on dodging attacks",
+           "level": 1
+          },
+          {
+           "id": "poison_weapon",
+           "name": "Poison Weapon",
+           "line": "Coat your weapon in poison for your next attacks",
+           "level": 1
+          },
+          {
+           "id": "smoke_screen",
+           "name": "Smoke Screen",
+           "line": "Create a smoke screen that grants all allies within it evasion and AC",
+           "level": 1
+          },
+          {
+           "id": "backstab",
+           "name": "Backstab",
+           "line": "Attack an enemy from behind",
+           "level": 1
+          },
+          {
+           "id": "dirty_trick",
+           "name": "Dirty Trick",
+           "line": "Perform a dirty trick to blind or entangle an enemy",
+           "level": 1
+          },
+          {
+           "id": "hide",
+           "name": "Hide",
+           "line": "Attempt to hide from enemies",
+           "level": 3
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/thief-halfling-man-classes-i.webp",
+          "paintings/pcs/medium/thief-catfolk-woman-classes-ii.webp",
+          "paintings/pcs/medium/thief-elf-woman-classes-iii.webp",
+          "paintings/pcs/medium/thief-human-neither-classes-iv.webp",
+          "paintings/pcs/medium/thief-human-woman-classes-v.webp",
+          "paintings/pcs/medium/thief-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/thief-elf-neither-classes-vii.webp",
+          "paintings/pcs/medium/thief-human-man-classes-viii.webp",
+          "paintings/pcs/medium/thief-human-man-classes-ix.webp"
+         ]
         }
        },
        {
@@ -28791,7 +29458,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Hide (3).",
+         "after": "And Defend, as every calling. Later, by level: Hide (3), Arrow Volley (7) and Weapon master (10).",
          "book": "Callings",
          "text": [
           {
@@ -28907,9 +29574,89 @@
            "level": 5,
            "experience": 10900,
            "gains": []
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "gains": [
+            "Arrow Volley"
+           ]
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "gains": []
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "gains": [
+            "Weapon master"
+           ]
           }
          ],
-         "ways": []
+         "ways": [],
+         "kicker": "Calling",
+         "plays": "Bow and spear, and woodcraft: reads beasts and wild country, and knows the safe way past them.",
+         "acts": [
+          {
+           "id": "summon_animal",
+           "name": "Call Animal Companion",
+           "line": "A friendly animal comes to your aid in battle",
+           "level": 1
+          },
+          {
+           "id": "set_spear",
+           "name": "Set Spear",
+           "line": "Brace your spear to intercept a charging enemy",
+           "level": 1
+          },
+          {
+           "id": "hunters_mark",
+           "name": "Hunter's Mark",
+           "line": "Mark an enemy",
+           "level": 1
+          },
+          {
+           "id": "ensnare",
+           "name": "Ensnare",
+           "line": "Entangle an enemy with vines",
+           "level": 1
+          },
+          {
+           "id": "hide",
+           "name": "Hide",
+           "line": "Attempt to hide from enemies",
+           "level": 3
+          },
+          {
+           "id": "arrow_volley",
+           "name": "Arrow Volley",
+           "line": "Shoot a volley of arrows",
+           "level": 7
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/ranger-orc-man-classes-i.webp",
+          "paintings/pcs/medium/ranger-lizardfolk-neither-classes-ii.webp",
+          "paintings/pcs/medium/ranger-lizardfolk-neither-classes-iii.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-iv.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-v.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/ranger-dwarf-man-classes-vii.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-viii.webp",
+          "paintings/pcs/medium/ranger-human-woman-classes-ix.webp"
+         ]
         }
        },
        {
@@ -28978,7 +29725,7 @@
            ]
           }
          ],
-         "after": "And Defend, as every calling. Later, by level: Fleet (3).",
+         "after": "And Defend, as every calling. Later, by level: Fleet (3) and Rapid Strike (7).",
          "book": "Callings",
          "text": [
           {
@@ -29094,6 +29841,33 @@
            "level": 5,
            "experience": 10900,
            "gains": []
+          },
+          {
+           "level": 6,
+           "experience": 17400,
+           "gains": []
+          },
+          {
+           "level": 7,
+           "experience": 26000,
+           "gains": [
+            "Rapid Strike"
+           ]
+          },
+          {
+           "level": 8,
+           "experience": 37000,
+           "gains": []
+          },
+          {
+           "level": 9,
+           "experience": 50700,
+           "gains": []
+          },
+          {
+           "level": 10,
+           "experience": 67400,
+           "gains": []
           }
          ],
          "ways": [
@@ -29112,6 +29886,57 @@
            "name": "Disciplined Mind",
            "line": "+1 to every roll, +2 against magic, +2 against madness."
           }
+         ],
+         "kicker": "Calling",
+         "plays": "Unarmoured and quick. Climbs where others need a rope, and mends wounds.",
+         "acts": [
+          {
+           "id": "roundhouse",
+           "name": "Roundhouse Kick",
+           "line": "Make a powerful kick that strikes all enemies",
+           "level": 1
+          },
+          {
+           "id": "flurry_of_blows",
+           "name": "Flurry of Blows",
+           "line": "Deliver a rapid series of powerful strikes to an enemy",
+           "level": 1
+          },
+          {
+           "id": "meditate",
+           "name": "Meditate",
+           "line": "Enter a meditative state",
+           "level": 1
+          },
+          {
+           "id": "dodge",
+           "name": "Dodge",
+           "line": "Focus on dodging attacks",
+           "level": 1
+          },
+          {
+           "id": "second_wind",
+           "name": "Second Wind",
+           "line": "Regain hit points",
+           "level": 1
+          },
+          {
+           "id": "rapid_strike",
+           "name": "Rapid Strike",
+           "line": "Quickly inflict damage",
+           "level": 7
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/monk-lizardfolk-neither-classes-i.webp",
+          "paintings/pcs/medium/monk-elf-woman-classes-ii.webp",
+          "paintings/pcs/medium/monk-orc-man-classes-iii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-iv.webp",
+          "paintings/pcs/medium/monk-human-woman-classes-v.webp",
+          "paintings/pcs/medium/monk-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/monk-lizardfolk-neither-classes-vii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-viii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-ix.webp"
          ]
         }
        },
@@ -29292,6 +30117,33 @@
            "name": "Telepath",
            "line": "Skilled in insight and persuasion."
           }
+         ],
+         "kicker": "Calling",
+         "plays": "A thrust of the will, and a few points of it a day; no armour, but a ward of its own. Reads what others feel, or sees a blow before it falls.",
+         "acts": [
+          {
+           "id": "mind_thrust",
+           "name": "Mind Thrust",
+           "line": "A thrust of the will into one foe's mind",
+           "level": 1
+          },
+          {
+           "id": "inertial_armor",
+           "name": "Inertial Armour",
+           "line": "A field of the will about you or a companion",
+           "level": 1
+          }
+         ],
+         "plate": [
+          "paintings/pcs/medium/monk-lizardfolk-neither-classes-i.webp",
+          "paintings/pcs/medium/monk-elf-woman-classes-ii.webp",
+          "paintings/pcs/medium/monk-orc-man-classes-iii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-iv.webp",
+          "paintings/pcs/medium/monk-human-woman-classes-v.webp",
+          "paintings/pcs/medium/monk-human-woman-classes-vi.webp",
+          "paintings/pcs/medium/monk-lizardfolk-neither-classes-vii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-viii.webp",
+          "paintings/pcs/medium/monk-human-man-classes-ix.webp"
          ]
         }
        }

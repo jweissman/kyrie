@@ -39,8 +39,8 @@ describe('Character › Each calling\'s page, a page deep', () => {
       expect([card.id, entry.statbox!.map(([k]) => k).filter(k => lines.includes(k))]).toEqual([card.id, lines]);
       expect(entry.statbox!.find(([k]) => k === 'Hit die')![1]).toBe(`d${c.hitDie}`);
       expect(entry.scores!.map(([k]) => k)).toEqual(['Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha']);
-      // To the fifth level, or as far as it is built (the mystic's three, OR-2440).
-      const top = card.id === 'mystic' ? 3 : 5;
+      // To the tenth level (the owner, 29 November), or as far as it is built (the mystic's three, OR-2440).
+      const top = card.id === 'mystic' ? 3 : 10;
       const levels = Array.from({ length: top }, (_, i) => i + 1);
       expect([card.id, entry.levels!.map(l => l.level)]).toEqual([card.id, levels]);
       expect(entry.levels![0]!.gains[0]).toMatch(/^Begins knowing /);
@@ -61,7 +61,7 @@ describe('Character › Each calling\'s page, a page deep', () => {
       const html = renderToStaticMarkup(createElement(CreationCards.Book, { card, section: 'Callings', choose: null,
         back: () => undefined, before: card, after: card, page: () => undefined, out: 'All the callings' }));
       expect(html).toContain('data-region="statbox"');
-      expect((html.match(/<tr data-level="\d"/g) ?? []).length).toBe(card.entry!.levels!.length);
+      expect((html.match(/<tr data-level="\d+"/g) ?? []).length).toBe(card.entry!.levels!.length);
       for (const h of heads) { expect(html).toContain(`<b class="run-in">${h}. </b>`); }
       expect(html.includes('data-region="ways"')).toBe((card.entry!.ways ?? []).length > 0);
       expect(html).toContain('All the callings');

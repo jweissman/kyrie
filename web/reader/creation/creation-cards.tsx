@@ -134,7 +134,9 @@ export class CreationCards {
           <header className="book-running"><span>The Encyclopedia of Imbar</span><span>{section}</span></header>
           <h2 className="book-title">{card.figure && <Figures.View figure={card.figure} size="icon"
             className="book-figure" apart="book" />}{Typography.curl(card.name)}</h2>
+          <CreationCards.Plate entry={entry} />
           {entry?.statbox ? <CreationCards.Statbox entry={entry} /> : entry && <CreationCards.Gives entry={entry} />}
+          <CreationCards.Acts entry={entry} />
           <CreationCards.Words entry={entry} text={card.text} />
           <CreationCards.Ways entry={entry} />
         </div>
@@ -162,6 +164,53 @@ export class CreationCards {
         <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
     </section>;
   }
+  // The six qualities and what it adds to each, as one line (the owner, 29 November: "30% of the screen goes to show
+  // six stats"): each by its short name and what it adds, those it adds nothing to said so.
+  static Six({ scores }: { scores: [string, number][] }) {
+    return <p className="book-six" data-region="six">{scores.map(([k, v]) => <span key={k} className="six-one">
+      <span className="six-name">{k}</span> {v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '—'}</span>)}</p>;
+  }
+  // A calling's page on its step (the owner, 29 November: "Class selection should be simple — no eyebrow text changing,
+  // the subtitle is fine though … much more detail from the encyclopedia about the class"), the encyclopedia's own
+  // (CallingPage, through the engine's entry: one source): the one word over it, the same for every calling; its name;
+  // its plate of nine figures; how it plays; what it is in the world under its heads; its own acts by name, in italic;
+  // its levels at a glance; and the row that takes it.
+  static Calling({ card, take }: { card: CreationCard; take?: ReactNode }) {
+    const e = card.entry!;
+    return <aside className="creation-entry calling-leaf" data-region="entry" data-entry={card.id} aria-live="polite">
+      <p className="calling-kicker" data-region="kicker">{e.kicker}</p>
+      <h2 className="calling-name">{Typography.curl(card.name)}</h2>
+      <CreationCards.Plate entry={e} />
+      {e.plays && <p className="calling-plays">{Typography.curl(e.plays)}</p>}
+      <CreationCards.Acts entry={e} />
+      <CreationCards.Glance entry={e} />
+      {(e.text ?? []).filter(p => p.heading).map(p => <p key={p.heading} className="calling-part">
+        <b className="run-in">{Typography.curl(p.heading!)}. </b>{Typography.curl(p.text)}</p>)}
+      {take && <div className="entry-take">{take}</div>}
+    </aside>;
+  }
+  // A calling's plate: its nine figures from the owner's sheets, side by side, a frieze.
+  static Plate({ entry }: { entry?: CreationCard['entry'] }) {
+    return (entry?.plate?.length ?? 0) > 0 && <div className="calling-plate" data-region="plate" aria-hidden="true">
+      {entry!.plate!.map(src => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)}</div>;
+  }
+  // A calling's own acts, each by its name in italic (the manual's dress: an act's name is always italic), what it does
+  // and the level it comes at.
+  static Acts({ entry }: { entry?: CreationCard['entry'] }) {
+    return (entry?.acts?.length ?? 0) > 0 && <section className="calling-acts" data-region="acts" aria-label="Its arts">
+      <h3>Its arts</h3>
+      <ul>{entry!.acts!.map(a => <li key={a.id} data-act={a.id}><i className="act-name">{Typography.curl(a.name)}</i>
+        {a.level > 1 && <span className="act-level"> at {a.level}</span>}{a.line && <span>: {Typography.curl(a.line)}</span>}
+      </li>)}</ul></section>;
+  }
+  // Its levels at a glance: each that brings something of its own, by its number and what it brings.
+  static Glance({ entry }: { entry?: CreationCard['entry'] }) {
+    const levels = (entry?.levels ?? []).filter(l => l.level > 1 && l.gains.length);
+    return levels.length > 0 && <section className="calling-glance" data-region="glance" aria-label="As it goes on">
+      <h3>As it goes on</h3>
+      <ol>{levels.map(l => <li key={l.level} data-level={l.level}><b>{l.level}</b> {Typography.curl(l.gains.join('; '))}</li>)}</ol>
+    </section>;
+  }
   // A calling's ways, the small traits chosen at the making, each by its name and what it does (OR-2513).
   static Ways({ entry }: { entry?: CreationCard['entry'] }) {
     return (entry?.ways?.length ?? 0) > 0 && <section className="book-ways" aria-label="Its ways" data-region="ways">
@@ -177,10 +226,7 @@ export class CreationCards {
     const levels = entry.levels ?? [], casts = levels.some(l => l.casts);
     return <section className="book-gives book-statbox" aria-label="Statbox" data-region="statbox">
       <h3>In play</h3>
-      {entry.scores && <table className="book-scores"><tbody>
-        <tr>{entry.scores.map(([k]) => <th key={k} scope="col">{k}</th>)}</tr>
-        <tr>{entry.scores.map(([k, v]) => <td key={k}>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '—'}</td>)}</tr>
-      </tbody></table>}
+      {entry.scores && <CreationCards.Six scores={entry.scores} />}
       <dl className="book-facts book-lines">{entry.statbox!.map(([k, v]) =>
         <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>
       <table className="book-levels" data-region="levels"><thead><tr><th scope="col">Level</th>
@@ -195,10 +241,7 @@ export class CreationCards {
   static Gives({ entry }: { entry: NonNullable<CreationCard['entry']> }) {
     return <section className="book-gives" aria-label="In play" data-region="gives">
       <h3>In play</h3>
-      {entry.scores ? <table className="book-scores"><tbody>
-        <tr>{entry.scores.map(([k]) => <th key={k} scope="col">{k}</th>)}</tr>
-        <tr>{entry.scores.map(([k, v]) => <td key={k}>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '—'}</td>)}</tr>
-      </tbody></table> : entry.play && <p className="book-play">{Typography.curl(entry.play)}</p>}
+      {entry.scores ? <CreationCards.Six scores={entry.scores} /> : entry.play && <p className="book-play">{Typography.curl(entry.play)}</p>}
       {entry.groups?.map(g => <section key={g.heading} className="book-group" aria-label={g.heading}>
         <h4>{g.heading}</h4>
         <ul>{g.rows.map(x => <li key={x.id} data-gift={x.id}><b>{Typography.curl(x.name)}.</b> {Typography.curl(x.line)}

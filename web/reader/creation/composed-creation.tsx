@@ -287,6 +287,8 @@ export class ComposedCreation {
   // reference's (a perk) is then its name and that row.
   static Entry({ card, take }: { card?: CreationStep['cards'][number]; take?: ReactNode }) {
     if (!card || (!card.entry && !take)) { return null; }
+    // A calling's, its page from the encyclopedia (CreationCards.Calling).
+    if (card.entry?.statbox) { return <CreationCards.Calling card={card} take={take} />; }
     const entry = card.entry;
     return <aside className="creation-entry" data-region="entry" data-entry={card.id} aria-live="polite">
       <h2>{Typography.curl(card.name)}</h2>

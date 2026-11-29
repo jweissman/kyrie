@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 521 pins (490 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 811 live rows, 289 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 525 pins (494 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 811 live rows, 289 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -302,6 +302,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-2521 P2: A path to companionship with the dealer in what the woods give (Orym on s1938, Finnan on s0), as…
   - requirement OR-2522 P2: A shrine-keeper whose people the setting lets be no cleric (a halfling, as Samwise on s0) joins…
 - **Each calling with something of its own** · represented · 21 met · 1 wanted · 0 defects
+  - ✓ keeps the one word over the page the same for every calling
+  - ✓ draws each calling's own acts from the encyclopedia's page, by name in italic, in both clients
+  - ✓ sets its nine figures over the page, and its levels to the tenth at a glance
+  - ✓ sets the six as one line, never a block of their own
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
   - ✓ as a thief: down under the stones, still standing, never led into words that could cost her life

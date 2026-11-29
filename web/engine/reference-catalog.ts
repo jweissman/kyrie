@@ -25,7 +25,8 @@ export class ReferenceCatalog {
   private static page(book: string, e: Entry): [string, Partial<CreationEntry>] {
     return [e.id, { book, text: [...(e.text ?? []).map(text => ({ text })),
       ...(e.parts ?? []).map(([heading, text]) => ({ heading, text }))],
-    ...e.levels ? { statbox: e.facts ?? [], levels: e.levels, ways: e.ways ?? [] } : {} }];
+    ...e.levels ? { statbox: e.facts ?? [], levels: e.levels, ways: e.ways ?? [], acts: e.acts ?? [],
+      plate: e.plate ?? [] } : {} }];
   }
   static entry(id: string): CreationEntry | undefined { return this.all().get(id); }
   static kind(id: string): CreationEntry { return CompanyChapters.kind(id, CatalogContext.canon); }

@@ -72,6 +72,9 @@ export interface CatalogEntry {
   facts: [string, string][]; rules: string[]; text?: { heading?: string; text: string }[]; book?: string;
   statbox?: [string, string][]; levels?: { level: number; experience: number; casts?: string; gains: string[] }[];
   ways?: { id: string; name: string; line: string }[];
+  // A calling's own acts by name, drawn in italic (CallingPage.acts), and its plate of nine figures
+  // (CallingPage.plate).
+  acts?: { id: string; name: string; line: string; level: number }[]; plate?: string[];
 }
 
 // The choices a company is made from, read from the same catalogs the game runs on.

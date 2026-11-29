@@ -7,6 +7,8 @@ import type { CanonItemReader } from './catalog';
 import type { Entry } from './model';
 import { StatBlock } from './stat-block';
 import { FigureMark } from '../presentation/figure-mark';
+import { CompanyPortraits } from '../paintings/company-portraits';
+import { Abilities } from '../ports/abilities';
 
 // A level of a calling as its page sets it out: the level, the experience it is reached at, what it casts with (its
 // slots by spell level, or its power points) and what it brings in kind.
@@ -14,6 +16,9 @@ export interface CallingLevel { level: number; experience: number; casts?: strin
 // A way of the calling (its specialization: a warrior's bent, a mage's school, a mystic's discipline), a small
 // choosable trait at the making, by name and what it does.
 export interface CallingWay { id: string; name: string; line: string }
+// One of a calling's own abilities as its page names it, an act (a technique, a spell), drawn in italic wherever it is
+// named (the manual's dress): its name, what it does in a few words, and the level it comes at.
+export interface CallingAct { id: string; name: string; line: string; level: number }
 
 // A calling's page in the encyclopedia, a page deep (the owner, 29 November: "the encyclopedia entry for the class …
 // should be deeper; it should resemble an SRD statbox and definition, which would easily be a page of content. It
@@ -25,7 +30,9 @@ export interface CallingWay { id: string; name: string; line: string }
 // written for it (data/catalog/classes.json); and its ways. What every calling has alike (Defend; a hit die and a
 // quality point at every level; a save as a d20 and its quality) is not said again on each.
 export class CallingPage {
-  static readonly top = 5;
+  // Its levels to the tenth (the owner, 29 November: "most classes only get feats up to level 5"; the game plays them
+  // to the twentieth, Progression).
+  static readonly top = 10;
   static readonly six = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'] as const;
   // The save each quality is read by, as the rules group them (FixedStatBlock.families).
   static readonly saves: Readonly<Record<string, string>> = { strength: 'Fortitude', constitution: 'Fortitude',
@@ -112,6 +119,34 @@ export class CallingPage {
     const known = c.abilities.filter(a => a !== 'defend').map(a => HandbookText.ability(a));
     const way = (c.specializations ?? []).some(t => Canon.traits[t]?.spellAccess) ? ['its first spells, by its way'] : [];
     return [...known.length ? [`Begins knowing ${known.join(', ')}`] : [], ...way];
+  }
+  // Its own abilities, each an act by its name and what it does in a few words, the level it comes at: those it begins
+  // knowing (not Defend, every calling's), then those its levels bring, to the tenth.
+  static acts(c: CharacterClass): CallingAct[] {
+    const at = [...c.abilities.filter(a => a !== 'defend').map(a => [a, 1] as const),
+      ...(c.features ?? []).filter(f => f.level <= CallingPage.top)
+        .flatMap(f => (f.abilities ?? []).map(a => [a, f.level] as const))];
+    return at.flatMap(([id, level]) => {
+      const a = Abilities.of(id);
+      if (!a || a.unsupported) { return []; }
+      const line = CallingPage.gist(a.description ?? '');
+      return [{ id, name: a.name, line, level }];
+    });
+  }
+  // What an act does in a few words, without its numbers (the owner, 29 November: no hard numbers unless one drills
+  // in; the encyclopedia's own entry of the act has them): its first clause, the dice and bonuses taken out ("Regain
+  // 1d10 + level hit points" is "Regain hit points").
+  static gist(said: string): string {
+    const first = /^[^:;.,]+/.exec(said)?.[0] ?? '';
+    return first.replace(/\s*[+-]?\d[\w+]*(?:\s*\+\s*(?:level|\d\w*))*/g, '').replace(/ for (?:rounds|turns)\b/, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  // Its nine figures, from the owner's sheets of the callings (assets/pcs/classes i to ix: one cell of each, a calling
+  // no sheet paints as the one nearest it, CompanyPortraits.near), as their medium copies under the site's paintings.
+  static plate(id: string): string[] {
+    const kind = CompanyPortraits.near[id] ?? id;
+    return CompanyPortraits.all.filter(p => p.class === kind && /^classes [ivx]+\.png$/.test(p.source))
+      .map(p => p.medium);
   }
   // Its ways, each a small trait chosen at the making (or drawn): its name and what it does.
   static ways(c: CharacterClass): CallingWay[] {

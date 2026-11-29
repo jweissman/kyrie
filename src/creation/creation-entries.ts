@@ -80,9 +80,12 @@ export class CreationEntries {
           later.length ? `Later, by level: ${Words.listed(later)}.` : ''].filter(Boolean).join(' '),
         ...found.book ? { book: found.book } : {}, ...found.text?.length ? { text: found.text } : {},
         ...found.statbox ? { scores: CreationEntries.scores(c.qualities), statbox: found.statbox,
-          levels: found.levels ?? [], ways: found.ways ?? [] } : {} };
+          levels: found.levels ?? [], ways: found.ways ?? [], kicker: CreationEntries.kicker,
+          ...found.rules[0] ? { plays: found.rules[0] } : {}, acts: found.acts ?? [], plate: found.plate ?? [] } : {} };
     });
   }
+  // The one word over a calling's page on its step, the same for every calling as they are browsed.
+  static readonly kicker = 'Calling';
   // Where a calling's first spells come from a way chosen next (a god's domain, a mage's art), so it is said: the
   // cleric's card listed no prayer under "Prayers of the god they are sworn to" (OR-256, the first cold play's P25).
   private static given(k: NonNullable<(typeof Canon.classes)[string]>): string {

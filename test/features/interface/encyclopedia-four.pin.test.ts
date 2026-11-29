@@ -89,7 +89,7 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
         [c.id, c.name, true, true]);
       const html = renderToStaticMarkup(createElement(BookPage.View, { app: app(`calling:${c.id}`) }));
       expect(html).toContain('data-region="statbox"');
-      expect((html.match(/<tr data-level="\d"/g) ?? []).length).toBe(page.leaf!.entry.levels!.length);
+      expect((html.match(/<tr data-level="\d+"/g) ?? []).length).toBe(page.leaf!.entry.levels!.length);
       const zx = ZxPages.book(app(`calling:${c.id}`, 'spectrum'));
       expect(zx.lines.some(l => l.text.startsWith('Hit die: d'))).toBe(true);
       expect(zx.lines.filter(l => l.text.startsWith('Level ')).length).toBe(page.leaf!.entry.levels!.length);

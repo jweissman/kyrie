@@ -26,7 +26,7 @@ export class ZxCreation {
     const page = step.page, ids = new Set(page?.shown ?? step.cards.map(c => c.id)), n = page?.at ?? 0;
     const shown = step.cards.filter(c => ids.has(c.id));
     const rows: ZxRow[] = shown.map(c => ({ id: c.id, label: ZxPages.plain(c.name),
-      ...c.aside ? { say: ZxPages.plain(`${c.name}: ${c.aside}. ${c.say ?? c.line ?? ''}`) }
+      ...c.aside ? { say: ZxPages.plain(`${c.name}: ${c.aside}. ${c.say ?? c.line ?? ''}${ZxCreation.arts(c)}`) }
         : c.say ?? c.line ? { say: ZxPages.plain(c.say ?? c.line ?? '') } : {},
       ...c.shut ? { shut: c.shut } : {}, ...step.press ? { press: step.press } : {}, 
       ...c.figure && FigureMark.square(c.figure) ? { figure: c.figure } : {},
@@ -46,6 +46,12 @@ export class ZxCreation {
         ...ZxCreation.face(app) } : {},
       // A step of cards with faces (the black cards: the arcana) draws them over the rows (ZxCards.Faces).
       ...step.id === 'card' ? { body: <ZxCards.Faces step={step} /> } : {} };
+  }
+  // A calling's own acts by name, as its page on the painted step says them (CreationCards.Acts: one source, the
+  // encyclopedia's CallingPage), said after its line.
+  static arts(c: CreationStep['cards'][number]): string {
+    const acts = c.entry?.acts ?? [];
+    return acts.length ? ` Its arts: ${acts.map(a => a.name).join(', ')}.` : '';
   }
   // A card taken: at a step of many, each one taken or let go and the last going on; a name drawn borne as drawn.
   static choose(app: ReaderApp, step: CreationStep, id: string) {

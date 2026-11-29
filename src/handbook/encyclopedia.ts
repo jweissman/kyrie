@@ -164,6 +164,7 @@ export class Encyclopedia {
       ...e.refs ? { refs: e.refs } : {},
       ...e.painting ? { painting: e.painting } : {},
       ...e.levels ? { levels: e.levels } : {}, ...e.ways?.length ? { ways: e.ways } : {},
+      ...e.acts?.length ? { acts: e.acts } : {}, ...e.plate?.length ? { plate: e.plate } : {},
       ...e.figure ? { figure: e.figure } : {} };
   }
   private static tongues(tongues: Tongue[]): Section {

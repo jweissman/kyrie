@@ -42,6 +42,10 @@ export interface CreationEntry {
   facts: [string, string][]; rules: string[]; play?: string; text?: { heading?: string; text: string }[]; book?: string;
   gives?: [string, string][]; scores?: [string, number][];
   statbox?: [string, string][]; levels?: NonNullable<CatalogEntry['levels']>; ways?: NonNullable<CatalogEntry['ways']>;
+  // A calling's page on its step (the owner, 29 November: "Class selection should be simple — no eyebrow text changing
+  // … much more detail from the encyclopedia about the class"): the one word over it, the same for every calling; how
+  // it plays; its own acts by name; its plate of nine figures. Read from its encyclopedia entry, never written again.
+  kicker?: string; plays?: string; acts?: NonNullable<CatalogEntry['acts']>; plate?: string[];
   groups?: { heading: string; rows: { id: string; name: string; line: string; emblem?: string }[] }[]; after?: string;
 }
 // How a step is best drawn, a hint every client may take or leave (the owner, 17 November: the engine says the

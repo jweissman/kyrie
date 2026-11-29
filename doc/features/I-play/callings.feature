@@ -120,3 +120,8 @@ Feature: Each calling with something of its own
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Role & Perspective
       Shifts on the Same World: "Asymmetric capabilities and limits"
     Note: crosses IV vantage
+
+  Scenario: A calling chosen from its page: one word over it, its figures, its arts by name in italic
+    Spec: test/features/character/calling-step-page.pin.test.ts
+    In: Character › A calling chosen from its page
+    Test: draws each calling's own acts from the encyclopedia's page, by name in italic, in both clients
