@@ -121,15 +121,12 @@ html, body { overflow: hidden; }
    the night's blue-white (OR-530), near and far, blown in the wind (OR-1803). Every colour of it within grey's range. */
 .motes canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* Creation's curtain (the owner, 27 November: "black curtain and embers"; OR-1800), the frame's backdrop for every
-   page of the making: the dark the height of the screen, one still light from below and the dark drawn in at its
-   edges, the embers going up before it. No folds caught in bands of light (the owner, 28 November, evening, OR-2224:
-   "we really don't need the periodic background highlightings … a single spotlight might be okay"): the depth is the
-   embers'. Still: nothing of it moves but the sparks, no painting and nothing panned or zoomed. Neutral throughout. */
-.curtain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-  background:
-    radial-gradient(ellipse 120% 60% at 50% 115%, rgba(236, 230, 217, .05), transparent 70%),
-    radial-gradient(ellipse 85% 75% at 50% 45%, transparent 40%, rgba(0, 0, 0, .55) 100%),
-    linear-gradient(180deg, #040405 0%, #08080a 55%, #0b0b0d 100%); }
+   page of the making: the dark the height of the screen, one flat dark, the embers going up before it. No folds caught
+   in bands of light (OR-2224), no light from below, no vignette (the owner's play, 29 November: "Still seeing weird
+   highlighting/backlights on title and creation pages -- just the embers on darkness I think is fine, we don't need
+   highlights as well"; OR-2516): the depth is the embers'. Still: nothing of it moves but the sparks, no painting and
+   nothing panned or zoomed. Neutral throughout. */
+.curtain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: #060607; }
 .curtain .motes { z-index: 1; }
 .beat-reveal .motes { animation: fade-in 3s 1s var(--ease) both; }
 .beat-dark .motes { opacity: 0; }
