@@ -77,12 +77,12 @@ export class DeclarationParses {
         starts: split.chunks.map(c => c.at), text }, (i, run) => this.at(text, split.chunks[i]!.at, run)));
     } catch { return undefined; }
   }
-  // A Situation keeps where it was written as its declaration's start (SemanticRecords.span): split, that is where
-  // its part begins in the whole text, not in the text the part was read in (a world's region, which holds every
-  // first town's trouble, is read split; parsed whole for it, the start would lose what AX-04 won).
+  // A Situation and a macro's use keep where each was written as its declaration's start (SemanticRecords.span):
+  // split, that is where its part begins in the whole text, not in the text the part was read in (a world's region,
+  // which holds every first town's trouble, is read split; parsed whole for it, the start would lose what AX-04 won).
   private static placedAt(field: Field, text: string, start: number): Field {
     const f = field as { field?: string; value?: { span?: { line: number; column: number } } };
-    if (f.field !== 'situation' || !f.value?.span) { return field; }
+    if ((f.field !== 'situation' && f.field !== 'use') || !f.value?.span) { return field; }
     const before = text.slice(0, start).split('\n');
     f.value.span = { line: before.length, column: before.at(-1)!.length + 1 };
     return field;

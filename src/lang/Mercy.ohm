@@ -43,4 +43,19 @@ Mercy <: Kyr {
   InstanceHead = ident ident string?
   InstanceField = ident InstanceValue
   InstanceValue = string | integer | ident
+  // Macros (OR-2461's second proving case; doc/design/direction-2026-11-29-mercy.md): a shape of World Kyr written once
+  // with typed holes, used by name from World (`Use`), expanded into World declarations before the module is made.
+  // A hole is typed by a word of the language (string, integer, Predicate) or names a thing (place, calling, Relation:
+  // a name, checked by what it is used as once expanded); `?` makes one optional, and a part of the body in brackets
+  // that names it is written only where it is given. `$` is the use's id, `$x` a name made from it (<id>_x).
+  //   Macro voice(place: place, calling: calling, words: string, also: Predicate?) {
+  //     Rule $ at place when memberOf(?m, party) and … and at(party, place)[ and also] once says words { }
+  //   }
+  // The body is World's, read by World once filled (MercyMacros): Mercy reads only where it begins and ends.
+  MacroText = MacroDefinition*
+  MacroDefinition = "Macro" ident MacroHoles macroBody
+  MacroHoles = "(" ListOf<MacroHole, ","> ")"
+  MacroHole = ident ":" ident FieldOptional?
+  macroBody = "{" macroPart* "}"
+  macroPart = macroBody | string | comment | ~("{" | "}" | "\"") any
 }

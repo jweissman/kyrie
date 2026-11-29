@@ -1,6 +1,6 @@
 Kyr {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Situation | Stage | During | Milestone | Company | ItemDecl | HazardDecl
+  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -108,6 +108,19 @@ Kyr {
   StagePart = StageBinding | StageGiven
   StageBinding = ident MemberBinding "."
   StageGiven = "Given" ident string "."
+  // A shape of World Kyr written once in Mercy (a Macro: data/rules/*.mercy), used here by name with what fills its
+  // holes and the id its declarations are named by: expanded into World declarations as the module is made, each
+  // traced to this use (see MacroUses). World names no macro: which it is, and what its holes take, is the macro's.
+  //   Use voice(candlewick, calling_ranger, "{?m} goes along the foot of the houses…") as qv_voice_court.
+  Use = "Use" UseCall UseAs
+  UseCall = ident UseArguments
+  UseArguments = "(" ListOf<UseArgument, ","> ")"
+  UseAs = "as" ident "."
+  UseArgument = UseNamed? UseValue
+  UseNamed = ident ":"
+  UseValue = string -- words
+           | Predicate -- predicate
+           | Value -- value
   During = "During" Predicate DuringBody
   DuringBody = "{" Declaration* "}"
   Situation = "Situation" SituationHead SituationBody

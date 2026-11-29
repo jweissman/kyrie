@@ -34,7 +34,7 @@ export class ModuleMade {
     sites.together(ModuleMade.kinds(fields, starts), () => CatalogParser.declare(context, module, fields, locate));
     // And what a generator declared for it as values, each where its line was (DeclaredValues).
     DeclaredValues.interleave(starts, { context, module, into },
-      i => sites.during({ field: fields[i]!.field, at: starts[i]! }, DeclarationSites.named(fields[i]!.value),
+      i => sites.during({ field: fields[i]!.field, at: starts[i]! }, DeclarationSites.primary(fields[i]!),
         fields[i]!.typeSpans,
         () => locate(i, () => ModuleDeclarations.declare(context, module, fields[i]!, into))),
       (d, place) => sites.during({ field: d.kind, at: d.at, generator: d.generator }, d.name, undefined, place));

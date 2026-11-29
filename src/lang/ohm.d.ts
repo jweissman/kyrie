@@ -10,3 +10,7 @@ declare module '*.kyrt' {
   const source: string;
   export default source;
 }
+declare module '*.mercy' {
+  const source: string;
+  export default source;
+}

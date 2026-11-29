@@ -47,9 +47,25 @@ export type KindReads = readonly (readonly [kind: string, content: string])[];
 export interface ReadAmong<T> { value: T; reads: KindReads }
 interface Reading { reads: Map<string, string>; own: Set<string> }
 export interface BoundVerbs { resolve: VerbResolver; key: string }
+// A macro used in World Kyr (Use; see MacroUses), as written: the macro, each argument as written and what it was
+// read as (words, a condition, or a name or figure), and the id its declarations are named by.
+export interface MacroArgument { name?: string; kind: 'words' | 'predicate' | 'value'; text: string }
+export interface MacroUse { id: string; macro: string; args: MacroArgument[] }
+// What a use expands into: World's declarations, as the parser reads them, what filled each hole, and where the macro
+// is defined.
+export interface MacroExpansion {
+  fields: { field: string; value: unknown }[]; bindings: Record<string, string>;
+  // The holes filled by a name (the place, the calling), the expansion's participants.
+  named: string[];
+  definition: { file: string; line: number };
+}
+// The macros the setting gives the reading (MercyMacros), by a key that changes with any of them (what a parse is
+// kept by), each use expanded and checked against its macro's holes.
+export interface MacroLibrary { readonly key: string; expand(use: MacroUse): MacroExpansion }
 interface VocabularyVerbs {
   edition?: BoundVerbs;
   bind?: (sources: SymbolSource[], context: VocabularyContext) => BoundVerbs;
+  macros?: MacroLibrary;
 }
 
 // Vocabulary and read tracking belong to one compilation, never to the process. A campaign keeps this context for
@@ -59,11 +75,13 @@ export class VocabularyContext {
   readonly verbs?: VerbResolver;
   readonly verbKey: string;
   private readonly bindVerbs?: VocabularyVerbs['bind'];
+  readonly macros?: MacroLibrary;
   constructor(private readonly vocabulary: Vocabulary, private readonly open: Reading[] = [],
     verbs: VocabularyVerbs = {}) {
     this.verbs = verbs.edition?.resolve;
     this.verbKey = verbs.edition?.key ?? '';
     this.bindVerbs = verbs.bind;
+    if (verbs.macros) { this.macros = verbs.macros; }
     if (!!this.verbs !== !!this.verbKey) { throw new Error('A verb vocabulary needs its own nonempty edition'); }
   }
   get id(): string { return this.vocabulary.id; }
@@ -71,16 +89,27 @@ export class VocabularyContext {
     const verbs: VocabularyVerbs = {};
     if (this.verbs) { verbs.edition = { resolve: this.verbs, key: this.verbKey }; }
     if (this.bindVerbs) { verbs.bind = this.bindVerbs; }
+    if (this.macros) { verbs.macros = this.macros; }
     return new VocabularyContext(this.vocabulary.fork(), this.open, verbs);
   }
   withVerbs(verbs: VerbResolver, edition: string): VocabularyContext {
-    return new VocabularyContext(this.vocabulary.fork(), this.open, { edition: { resolve: verbs, key: edition } });
+    return new VocabularyContext(this.vocabulary.fork(), this.open, { edition: { resolve: verbs, key: edition },
+      ...this.macros ? { macros: this.macros } : {} });
   }
+  // This reading with a library of macros its modules may use (MercyMacros), its kinds and verbs as they were.
+  withMacros(macros: MacroLibrary): VocabularyContext {
+    const verbs: VocabularyVerbs = { macros };
+    if (this.verbs) { verbs.edition = { resolve: this.verbs, key: this.verbKey }; }
+    if (this.bindVerbs) { verbs.bind = this.bindVerbs; }
+    return new VocabularyContext(this.vocabulary.fork(), this.open, verbs);
+  }
+  // What a parse is kept by for the macros it may expand: none, or the library's key.
+  get macroKey(): string { return this.macros?.key ?? ''; }
   withRuleSources(sources: SymbolSource[]): VocabularyContext {
     if (!this.bindVerbs) { return this; }
     const { resolve, key } = this.bindVerbs(sources, this);
     return new VocabularyContext(this.vocabulary.fork(), this.open,
-      { edition: { resolve, key }, bind: this.bindVerbs });
+      { edition: { resolve, key }, bind: this.bindVerbs, ...this.macros ? { macros: this.macros } : {} });
   }
   fingerprint(): string { return this.vocabulary.fingerprint(); }
   local(name: string): boolean {
