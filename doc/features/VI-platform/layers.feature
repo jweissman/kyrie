@@ -533,6 +533,7 @@ Feature: Architecture and layers
       community's places 3 (data/generation/scenes/features.kyrt, fellows.kyrt, borders.kyrt, town/community.kyrt;
       the same proofs), 37 → 24 in 18 files. 29 Nov, lang-28-1129: a wild country 2 and how the sky turns (the
       census counts none of the sky's rules, named by a value's property) (data/generation/wild/zones.kyrt,
-      scenes/weather.kyrt; the same proofs), 24 → 22 in 17 files. Left: twos (frontier.ts, memorial.ts,
-      region-borders.ts, region-weather.ts's sky, settlement-writer.ts), then ones
+      scenes/weather.kyrt; the same proofs), 24 → 22 in 17 files. 29 Nov, lang-29-1129: a generated town's own
+      places (data/generation/town/settlement.kyrt; the same proofs), 22 → 21 in 17 files. Left: twos (frontier.ts,
+      memorial.ts, region-borders.ts, region-weather.ts's sky), then ones
     When: M22-beta, Instruments
