@@ -501,15 +501,29 @@
     border: 0; background: none; backdrop-filter: none; box-shadow: none; }
   .shell.scene-full .world-page.scale-scene .world-body > .surface::after {
     content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-    /* The scrim under the words at the right, and one under the place's name and its hour at the top left (OR-506:
-       the hour had stood at 2.8:1 on a bright sky, the telling at 2.3:1 where the shade thinned out). */
-    background: radial-gradient(ellipse 46% 30% at 16% 12%, rgba(8, 9, 12, .78), rgba(8, 9, 12, 0) 100%),
-      linear-gradient(270deg, rgba(8, 9, 12, .9) 0%, rgba(8, 9, 12, .82) 36%, rgba(8, 9, 12, .5) 50%, rgba(8, 9, 12, 0) 64%); }
+    /* The scrim under the words at the right (OR-506: the telling had stood at 2.3:1 where the shade thinned out); the
+       place's name and its hour stand on their band (OR-2485, below), not on a scrim of their own. */
+    background: linear-gradient(270deg, rgba(8, 9, 12, .9) 0%, rgba(8, 9, 12, .82) 36%, rgba(8, 9, 12, .5) 50%,
+      rgba(8, 9, 12, 0) 64%); }
   .world-page.scale-scene .focus .told-col p,
   .world-page.scale-scene .focus .glance p { text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
 }
 .world-page.scale-scene .glance .led { gap: 4px; }
 .world-page.scale-scene .glance .openers { border-top: 0; }
+/* The place's head on a band the frame reserves (the external review of 29 November, OR-2485: its name, its hour and
+   the purse had stood over a painting's bright sky, at 1.5:1 at 820 by 1180 and 3.7:1 at 1280, the scrims under them
+   never enough): from a tablet's width up, solid, the dark table's own, as the folio's head is a quiet line on the
+   table, laid over the painting's top as far as the head reaches. The painting keeps its place and its crop under the
+   telling (moved down under the band, its sky had come behind the telling at 820, 2:1). On a wide screen the telling
+   keeps its place beside the head, on the band and then on the painting's shaded side. On a phone the head keeps the
+   painting behind it, where the painting is little more than the head's ground and a band would put it away: its lines
+   read on OR-506's scrim, the purse in the head's ivory. */
+@media (min-width: 700px) {
+  .shell.scene-full .world-page.scale-scene > .world-bar { background: #0A0B0E; }
+}
+@media (max-width: 699px) {
+  .shell.scene-full .world-page.scale-scene > .world-bar .stage-purse { color: var(--ivory); }
+}
 /* The lens strip (see Lenses): Go's ways or Look's things across the foot of the painting, where the likenesses stand
    when the talk lens is on; each a small tile, its one pip of what it is, inside the safe zone. */
 .world-page .surface .lens-strip { position: absolute; left: var(--safe-x, 28px); bottom: var(--safe-y, 24px); z-index: 3; margin: 0; padding: 0;

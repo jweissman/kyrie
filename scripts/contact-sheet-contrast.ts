@@ -5,9 +5,13 @@ import type { Page } from 'playwright-core';
 // asked whether light text over the paintings holds WCAG AA, and the owner rules a scrim only where it is measured to
 // fail). ratio: the line's contrast, its 10th percentile over the pixels behind it (see SheetContrast.ratio); large:
 // 24 px and over, or bold at 18.66 px and over, held to 3:1, the rest to 4.5:1.
-export interface ContrastLine { text: string; where: string; ratio: number; large: boolean; pass: boolean }
-export interface PageContrast { lines: number; failing: number; worst: ContrastLine[] }
-interface Drawn { text: string; where: string; rect: [number, number, number, number]; rgba: number[]; large: boolean }
+// head: a line of a place's head (its name, where and when, its purse: .world-bar), which every page holds at AA
+// (OR-2485: SheetRatchet.heads).
+export interface ContrastLine { text: string; where: string; ratio: number; large: boolean; pass: boolean; head?: true }
+// heads: the lines of a place's head below AA.
+export interface PageContrast { lines: number; failing: number; worst: ContrastLine[]; heads?: ContrastLine[] }
+interface Drawn { text: string; where: string; rect: [number, number, number, number]; rgba: number[]; large: boolean;
+  head: boolean }
 
 // Each visible line of text on the page measured against the page drawn with every text made transparent: the
 // background under the line's own box, pixel by pixel, the text's colour (its alpha and its ancestors' opacity
@@ -32,13 +36,14 @@ export class SheetContrast {
     await page.evaluate(() => document.getElementById('kyrie-contrast-hidden')?.remove());
     const backs = await page.evaluate(SheetContrast.backgrounds, { png: shot, rects: lines.map(l => l.rect) });
     const measured = lines.map((l, i) => SheetContrast.line(l, backs[i] ?? []));
-    const failing = measured.filter(l => !l.pass);
+    const failing = measured.filter(l => !l.pass), heads = failing.filter(l => l.head);
     return { lines: measured.length, failing: failing.length,
-      worst: [...measured].sort((a, b) => a.ratio - b.ratio).slice(0, 5) };
+      worst: [...measured].sort((a, b) => a.ratio - b.ratio).slice(0, 5), ...heads.length ? { heads } : {} };
   }
   private static line(l: Drawn, pixels: number[][]): ContrastLine {
     const ratio = SheetContrast.ratio(l.rgba, pixels), need = l.large ? 3 : 4.5;
-    return { text: l.text, where: l.where, ratio: Math.round(ratio * 100) / 100, large: l.large, pass: ratio >= need };
+    return { text: l.text, where: l.where, ratio: Math.round(ratio * 100) / 100, large: l.large, pass: ratio >= need,
+      ...l.head ? { head: true as const } : {} };
   }
   // The 10th percentile of the line's contrast over the pixels behind it, the text laid over each by its alpha.
   static ratio(rgba: number[], pixels: number[][]): number {
@@ -96,7 +101,7 @@ export class SheetContrast {
         const top = st.pointerEvents === 'none' ? null : document.elementFromPoint(x + w / 2, y + h / 2);
         if (top && !el.contains(top) && !top.contains(el)) { continue; }
         out.push({ text: text.slice(0, 60), where, rect: [x, y, w, h], rgba: [m[0]!, m[1]!, m[2]!, alpha],
-          large: size >= 24 || (bold && size >= 18.66) });
+          large: size >= 24 || (bold && size >= 18.66), head: !!el.closest('.world-bar') });
       }
     }
     return out;
