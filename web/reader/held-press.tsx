@@ -54,7 +54,7 @@ export class HeldPress {
         if (!e.repeat) { m.down(0, 0, true); }
       },
       onKeyUp: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.up(); } },
-      onBlur: () => m.cancel(), onClick: () => m.clicked(),
+      onBlur: () => { m.cancel(); m.disarm(); }, onClick: () => m.clicked(),
       onContextMenu: (e: Event | { preventDefault: () => void }) => e.preventDefault() };
   }
 }

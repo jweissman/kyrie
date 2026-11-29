@@ -60,6 +60,17 @@ describe('a held press', () => {
     m.down(0, 0, true); clock.pass(700); m.up();
     expect(said.filter(x => x === 'read' || x === 'take')).toEqual(['read', 'take']);
   });
+  it('is taken by the keys pressed again once they have read it, as the Spectrum\'s ENTER is; the hand or the focus gone lets that go', () => {
+    const { said, clock, m } = make();
+    m.down(0, 0, true); clock.pass(90); m.up();
+    m.down(0, 0, true); m.up(); clock.pass(5000);
+    expect(said.filter(x => x === 'read' || x === 'take' || x === 'commit')).toEqual(['read', 'commit', 'take']);
+    const again = make();
+    again.m.down(0, 0, true); again.clock.pass(90); again.m.up(); again.m.disarm();
+    again.m.down(0, 0, true); again.clock.pass(90); again.m.up();
+    again.m.down(5, 5); again.clock.pass(90); again.m.up(); again.m.clicked();
+    expect(again.said.filter(x => x === 'read' || x === 'take')).toEqual(['read', 'read', 'read']);
+  });
   it('reads at a click with no press before it, and hears a press\'s own click once', () => {
     const { said, clock, m } = make();
     m.clicked();
