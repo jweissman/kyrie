@@ -38,6 +38,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum\'s first hour', () => 
       expect(new Set(census.map(p => p.template))).toEqual(new Set(['page', 'scene', 'talk', 'trade', 'book', 'fight']));
       expect(traded).toEqual({ bought: true, sold: true });
       expect(rounds).toBeGreaterThan(0);
+      // The fight's three regions fixed by the grid: no box moved as a row was lit or the log grew (ZxField).
+      expect(hour.moved).toEqual([]);
       expect(census.length).toBeGreaterThan(25);
       expect(errors).toEqual([]);
       await page.close();

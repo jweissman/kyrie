@@ -34,7 +34,7 @@ export class ZxWalk {
   }
   static readonly ways = [/stair under|down to the stair/i, /fallen stones/i, /old ride/i, /old woods/i];
   // From the first scene to the stair: the aim taken up (the brothers' errand), then its gold, else the way that reads
-  // nearest the barrow, else leave a talk; else the next page of the question.
+  // nearest the barrow, else leave a talk; else the next page of the question, its own before the Spectrum's.
   // each: called as each page is come to (a contact sheet's picture of it).
   async toTheStair(each?: (i: number, template: string) => Promise<void>): Promise<string[]> {
     const seen: string[] = [];
@@ -50,6 +50,8 @@ export class ZxWalk {
       const pick = aim ?? rows.find(r => r.gold)
         ?? ZxWalk.ways.map(w => rows.find(r => w.test(r.text))).find(Boolean)
         ?? rows.find(r => template === 'talk' && /leave/i.test(r.text)) ?? rows.find(r => /Something else/.test(r.text))
+        // The question's own pages before the Spectrum's (a fold of the company's own left open, as after its book).
+        ?? rows.find(r => /^Back to the first|^More of /.test(r.text))
         ?? rows.at(-1)!;
       await this.take(pick.n);
       await this.page.waitForTimeout(900);
@@ -58,9 +60,10 @@ export class ZxWalk {
   }
   // Each row hovered in turn, and every row's box read before and after: what moved, by the hovered row's words (the
   // owner, 29 November: a row's words shown on hover grew the page under it, moved the row from under the pointer and
-  // flickered for ever). selector: the rows (the Spectrum's by default; the painted page's buttons for its check).
-  async steady(selector = '.zx-row'): Promise<string[]> {
-    const boxes = () => this.page.locator(selector).evaluateAll(els => els.map(e => {
+  // flickered for ever). selector: the rows (the Spectrum's by default; the painted page's buttons for its check);
+  // measured: what is read before and after (the rows themselves by default; the fight's regions for its check).
+  async steady(selector = '.zx-row', measured = selector): Promise<string[]> {
+    const boxes = () => this.page.locator(measured).evaluateAll(els => els.map(e => {
       const r = e.getBoundingClientRect();
       return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}`;
     }));

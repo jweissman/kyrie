@@ -94,6 +94,21 @@ export class ZxHour {
     }
     await this.take(/^Set out/);
   }
+  // The fight's three regions (ZxField) held still: their boxes the first fight page's on every page after it (the log
+  // grown), and the same before and after each row is lit (the foe it aims at lit); what moved, in moved.
+  readonly moved: string[] = [];
+  private regions?: string;
+  static readonly field = '[data-region="foes"], [data-region="actions"], [data-region="log"]';
+  async held(at: string) {
+    const boxes = await this.page.locator(ZxHour.field).evaluateAll(els => els.map(e => {
+      const r = e.getBoundingClientRect();
+      return `${e.getAttribute('data-region')} ${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}`;
+    }).join('|'));
+    if (boxes.split('|').length !== 3) { this.moved.push(`${at}: ${boxes || 'no regions'}`); }
+    this.regions ??= boxes;
+    if (boxes !== this.regions) { this.moved.push(`${at}: ${this.regions} -> ${boxes}`); }
+    this.moved.push(...(await this.walk.steady('.zx-row', ZxHour.field)).map(r => `${at}, ${r} lit`));
+  }
   // A held row taken by a finger as a player takes it: pressed and held past the engine's hold, then let go.
   async hold(n: number) {
     const box = await this.page.locator(`.zx-row[data-n="${n}"]`).first().boundingBox();
@@ -130,7 +145,8 @@ export class ZxHour {
     await this.look('yourself');
     await this.take(/^Your character/);
     await this.look('the character');
-    await this.take(/^Back to the scene/);
+    // Back is on the book's last page where its acts fill the first (More…).
+    await this.find(/^Back to the scene/);
     return { bought, sold };
   }
   // The stair, then down to the first fight, fought through by its first blow at its first foe.
@@ -145,12 +161,14 @@ export class ZxHour {
         return rounds;
       }
       const t = await this.walk.template(), rows = await this.rows();
-      if (t === 'fight') { rounds++; await this.look(`the fight, ${rounds}`); }
+      if (t === 'fight') { rounds++; await this.look(`the fight, ${rounds}`); await this.held(`the fight, ${rounds}`); }
       else if (rounds) { await this.look('after the fight'); return rounds; }
       const pick = t === 'fight' ? rows.find(r => /^Strike|^Attack/i.test(r.text)) ?? rows[0]!
         : rows.find(r => /down|descend|go in|into the|deeper|below/i.test(r.text)) ?? rows.find(r => r.gold)
           ?? rows.find(r => /leave/i.test(r.text)) ?? rows[0]!;
       await this.walk.take(pick.n);
+      // The act just done, offered again, is held to be done again (Frame.repeat): Enter again, or a hold.
+      if (await this.page.locator(`.zx-row[data-n="${pick.n}"].armed`).count()) { await this.walk.take(pick.n); }
       await this.page.waitForTimeout(900);
     }
     return rounds;

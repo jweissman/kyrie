@@ -6,7 +6,8 @@
 // phone's by touch (three device pixels to one, as a phone has them). One PNG a page a size, a captioned sheet of each
 // size (SheetCompose); and two frame sequences at each size, two frames a second, of the trade (from Trade to Back)
 // and of the fight (from its first round to its end): frames/<size>/trade-NN.png and fight-NN.png.
-//   bun scripts/spectrum-sheets.ts [--out dir]
+// --fight: the first fight alone, from the first scene straight to the barrow (no town), for the fight's frames.
+//   bun scripts/spectrum-sheets.ts [--out dir] [--fight]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -29,13 +30,16 @@ class SpectrumSheets {
     // The page is opened from files: Chromium is let read them as one origin, so the canvas may read the paintings.
     const browser = await MonoBrowser.launch(['--allow-file-access-from-files']), shots: SheetShot[] = [];
     try {
-      for (const size of SpectrumSheets.sizes) { await SpectrumSheets.walk(browser, { site, size, out, shots }); }
+      for (const size of SpectrumSheets.sizes) {
+        await SpectrumSheets.walk(browser, { site, size, out, shots, town: !args.includes('--fight') });
+      }
       await SheetCompose.write(browser, out, { sizes: SpectrumSheets.sizes, shots, misses: [],
         meta: `The Spectrum, ${new Date().toISOString().slice(0, 16)}: its first hour, the title to the barrow's first fight` });
     } finally { await browser.close(); await rm(site, { recursive: true, force: true }); }
     console.log(`${shots.length} pictures in ${out}`);
   }
-  static async walk(browser: Browser, at: { site: string; size: string; out: string; shots: SheetShot[] }) {
+  static async walk(browser: Browser,
+    at: { site: string; size: string; out: string; shots: SheetShot[]; town: boolean }) {
     const [width, height] = at.size.split('x').map(Number) as [number, number], phone = width < 600;
     await mkdir(join(at.out, at.size), { recursive: true });
     await mkdir(join(at.out, 'frames', at.size), { recursive: true });
@@ -55,7 +59,7 @@ class SpectrumSheets {
     });
     await hour.begin();
     await hour.opening();
-    await hour.town();
+    if (at.town) { await hour.town(); }
     await hour.fight();
     if (frames.fight) { frames.fight.going = false; await frames.fight.done; }
     const left = hour.pages.filter(p => p.fallback || p.blank || !p.diamond || p.overflow.length);
