@@ -245,3 +245,13 @@ Feature: Fights that cost
       screening its rear and size's ±1 on attack, the world gate's combat fairness within its band and the reference
       walks mended to prove what they proved
     When: M23, rules
+
+  @OR-2631 @P3 @direction
+  Scenario: The high ground taken by the other side, and for melee alone
+    Wanted: The high ground taken by the other side, and for melee alone: the tactics never take it (the player
+      alone does), its +1 falls on every blow where the SRD's is a melee attack's, and a bank, a ledge or a dais that
+      is no way's end gives none | OR-2630's closing, 29 November (lizardfolk-1129)
+    Status: open (29 Nov)
+    How: acceptance: a foe that can take the height takes it where it would win by it, the world gate's fairness within
+      its band; the bonus to melee alone; a place's own feature (a dais) read as a height
+    When: M23, rules

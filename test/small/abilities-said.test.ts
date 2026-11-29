@@ -10,8 +10,9 @@ describe('every catalog ability as an effect sentence', () => {
     // with what a save that succeeds does and what resisting does said (OR-1320, OR-1321); 313 with on whom alone it
     // falls (OR-1322); 329 with a removal of any of the states named (OR-1323); of 414 with the two SRD cantrips; of
     // 418 with the mystic's four powers (OR-2440); 421 with the black cards' three techniques (OR-2580); 422 with the
-    // lizardfolk's Blade and bite (OR-2628), whose blow with the body's own weapon has no sentence yet.
-    expect(census.total).toBe(422);
+    // lizardfolk's Blade and bite (OR-2628), whose blow with the body's own weapon has no sentence yet; 423 with Take
+    // the high ground (OR-2630).
+    expect(census.total).toBe(423);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

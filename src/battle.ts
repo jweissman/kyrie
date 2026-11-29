@@ -87,7 +87,7 @@ export class Battle {
   private static holding(id: string) { return { id, remaining: 1, clock: 'until-removed' as const, source: Battle.held }; }
   static encounter(store: CreatureStore, participants: Pick<EncounterParticipant, 'creatureId' | 'team'>[],
     options: { seed: string; abilities?: ArenaAbility[]; maxTurns?: number; environment?: string; laws?: string[];
-      weary?: string[]; ready?: string[]; dark?: string[]; moment?: Moment; terms?: Scenario['terms'];
+      weary?: string[]; ready?: string[]; dark?: string[]; moment?: Moment; terms?: Scenario['terms']; ground?: string;
       rehearsed?: boolean }): Battle {
     const lease = store.acquire(participants.map(p => p.creatureId));
     try {
@@ -101,7 +101,8 @@ export class Battle {
           .filter(([id, who]) => who?.includes(p.creatureId) && Conditions.exact(id)).map(([id]) => Battle.holding(id));
         // Each once: one carrying it already (a fighter set upon after a fight of its own) does not carry it twice.
         const fresh = [...laws, ...held].filter(l => !f.statuses.some(s => s.id === l.id));
-        return { ...f, statuses: [...f.statuses, ...fresh],
+        // Where the place has a height, everyone in the fight may take it (the SRD's higher ground: OR-2630).
+        return { ...f, statuses: [...f.statuses, ...fresh], ...options.ground ? { abilities: [...f.abilities, 'take_high_ground'] } : {},
           ...options.environment ? { environment: options.environment } : {} };
       });
       return new Battle({ id: 'encounter', combatants, abilities: options.abilities ?? Content.abilities,

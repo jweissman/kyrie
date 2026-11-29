@@ -9893,6 +9893,16 @@ Weapon attack against one enemy; it is prone for 3 turns (a Dexterity save again
 
 > Attempt to knock an enemy prone with a wide swing of your weapon.
 
+### Take the high ground
+
+*Kyr · technique* · `ability:take_high_ground`
+
+- Not while: on the high ground
+
+End on the high ground on everyone; you gain on the high ground for 100 turns. On the high ground: +1 to hit.
+
+> Get up the stair, the bank or the ledge before the other side does: a point surer of every blow from above, for as long as you hold it.
+
 ### Taunt
 
 *Faithful · technique* · `ability:taunt`
@@ -11632,6 +11642,14 @@ Spells 1 harder to resist.
 Takes 200% more fire.
 
 > Covered in a flammable oil.
+
+### On the high ground
+
+*Kyr · lasts the fight at most* · `condition:high_ground`
+
++1 to hit.
+
+> Above the fight on a stair, a bank or a ledge, striking down.
 
 ### Overwatching
 

@@ -614,6 +614,20 @@
         "notes": "Orsino's barkskin, two harder to hit (the SRD's enhancement of natural armour +2, added to worn armour; on a body with a hide of its own, the better of the two counts, never both: Fighting.armorClass), and a point more for each it was laid with (perAmount: the SRD's Barkskin grows a point each three casting levels past the third, to +5 at the twelfth; srd-proving-cases.md case 59). A consumable that lays it lays the two alone."
       }
     },
+    "high_ground": {
+      "name": "On the high ground",
+      "description": "Above the fight on a stair, a bank or a ledge, striking down.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": 1 },
+      "begins": "{target} takes the high ground.",
+      "ends": "{target} is off the high ground.",
+      "source": {
+        "kyr": true,
+        "srd35": "combat:higher-ground",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD's +1 on attack rolls from higher ground, kept at this scale. Held by one at a time (Take the high ground takes it from whoever held it), for the fight."
+      }
+    },
     "blessed": {
       "name": "Blessed",
       "description": "Favored by divine forces, gaining enhanced combat abilities.",

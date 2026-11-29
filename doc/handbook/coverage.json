@@ -801,7 +801,7 @@
     "faithful": 716,
     "adapted": 432,
     "represented": 4,
-    "kyr": 667,
+    "kyr": 669,
     "unsupported": 66,
     "unreachable": 4,
     "data-only": 11
@@ -944,7 +944,7 @@
       "faithful": 52,
       "adapted": 4,
       "represented": 0,
-      "kyr": 13,
+      "kyr": 14,
       "unsupported": 3,
       "unreachable": 0,
       "data-only": 0
@@ -983,7 +983,7 @@
       "faithful": 121,
       "adapted": 31,
       "represented": 0,
-      "kyr": 60,
+      "kyr": 61,
       "unsupported": 18,
       "unreachable": 0,
       "data-only": 0
@@ -12168,6 +12168,13 @@
    "section": "techniques"
   },
   {
+   "id": "ability:take_high_ground",
+   "title": "Take the high ground",
+   "status": "kyr",
+   "book": "phb",
+   "section": "techniques"
+  },
+  {
    "id": "ability:taunt",
    "title": "Taunt",
    "status": "faithful",
@@ -13361,6 +13368,13 @@
    "id": "condition:oiled",
    "title": "Oiled",
    "status": "faithful",
+   "book": "phb",
+   "section": "conditions"
+  },
+  {
+   "id": "condition:high_ground",
+   "title": "On the high ground",
+   "status": "kyr",
    "book": "phb",
    "section": "conditions"
   },

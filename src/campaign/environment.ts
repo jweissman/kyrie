@@ -10,12 +10,25 @@ export class Environment {
   // What a fight where an actor stands is fought under: the ground (Orsino's environment), the place's laws,
   // whether the members fighting are weary, or ready for what they fight, and what it is for (see Terms).
   static encounter(world: World, actor: string | undefined, members: string[] = [], against?: string):
-    { environment?: string; laws: string[]; weary?: string[]; ready?: string[]; dark?: string[]; terms?: Terms } {
+    { environment?: string; laws: string[]; weary?: string[]; ready?: string[]; dark?: string[]; terms?: Terms;
+      ground?: string } {
     const environment = Environment.of(world, actor), terms = Environment.terms(world, against);
     return { ...environment ? { environment } : {}, laws: Environment.laws(world, actor),
       ...Environment.weary(world, actor, members), ...Environment.ready(world, { actor, against }, members),
-      ...Environment.dark(world, actor, members),
+      ...Environment.dark(world, actor, members), ...Environment.ground(world, actor),
       ...terms ? { terms } : {} };
+  }
+  // The height of where an actor stands, a fight's one bit of ground to take (the owner, 29 November, night: the
+  // fight stays abstract, one height, never a grid): the head or the foot of a stair, a ladder, a shaft, a climb or
+  // an incline, read from the ways that meet there (passageKind), never a tag an author writes.
+  static readonly heights = ['stair', 'steps', 'ladder', 'shaft', 'climb', 'incline'];
+  static ground(world: World, actor: string | undefined): { ground?: string } {
+    const here = actor ? world.one('at', actor) : undefined;
+    if (!here || !world.relates('passageKind')) { return {}; }
+    const kinds = world.relatedTo('connects', here).flatMap(c => world.related('passageKind', c.args[0]!))
+      .map(r => r.args[1]!.replace(/^way_/, ''));
+    const ground = this.heights.find(h => kinds.includes(h));
+    return ground ? { ground } : {};
   }
   // A band its author says yields, or breaks (core.kyr), fights so. Any other may lose heart once half of it is down,
   // if it is a band that can (Morale.shaken: thinking creatures), unless its module waits on its fall (FallAwaited)

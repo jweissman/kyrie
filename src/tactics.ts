@@ -167,8 +167,9 @@ export class Tactics {
     // A device does what it was made to do whenever it can (a bomb's fuse, a ward's silence), as Orsino's do; it has
     // no judgement to weigh a blow against it.
     const powers = Canon.isDevice(actor.raceId) ? all.filter(c => !['melee', 'ranged', 'wait'].includes(c.ability)) : [];
-    // Words are the player's to try, never the tactics' (see Parley): a turn left to them is fought.
-    const fought = all.filter(c => c.ability !== 'demand');
+    // Words are the player's to try, never the tactics' (see Parley): a turn left to them is fought. And the high
+    // ground is the player's to take (OR-2630): a fight the tactics fight is fought as it was.
+    const fought = all.filter(c => c.ability !== 'demand' && c.ability !== 'take_high_ground');
     const legal = powers.length ? powers : fought.length ? fought : all;
     // Running is the last of what it might do, never a blow's equal (a pike with no bite of its own beside its jaws had
     // fled the company it was holding level with, its flee written before them).

@@ -4998,6 +4998,12 @@
    "was": "defect",
    "pri": "P3",
    "why": "OR-543's remainder: the terrains in the lookbook, a design instrument"
+  },
+  "OR-2631": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "OR-2630's remainder: the other side taking the height, wanted surface, no contract broken"
   }
  },
  "blockedBy": {
