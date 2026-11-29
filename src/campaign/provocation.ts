@@ -1,5 +1,4 @@
-import type { Operator } from '../lang/module';
-import type { World } from '../lang';
+import type { Operator, World } from 'kyr-lang';
 
 // The one an action's success sets on whoever does it (a challenge to single combat sets the knight on the one who
 // calls it out; what is drawn out of the next room comes to be met where the company waits for it): the fight the
