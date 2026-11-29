@@ -8,7 +8,8 @@
 // and of the fight (from its first round to its end): frames/<size>/trade-NN.png and fight-NN.png.
 // --fight: the first fight alone, from the first scene straight to the barrow (no town), for the fight's frames.
 // --site: a site built already (another tree's, for the sheets before), else this tree's.
-//   bun scripts/spectrum-sheets.ts [--out dir] [--fight] [--site dir]
+// --sizes: the sizes to walk, comma-separated (1280x800,1024x768,820x1180,390x844 for the foe card's four: OR-3301).
+//   bun scripts/spectrum-sheets.ts [--out dir] [--fight] [--site dir] [--sizes WxH,...]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -31,11 +32,13 @@ class SpectrumSheets {
     if (!built) { await SiteBuild.site(site, {}); }
     // The page is opened from files: Chromium is let read them as one origin, so the canvas may read the paintings.
     const browser = await MonoBrowser.launch(['--allow-file-access-from-files']), shots: SheetShot[] = [];
+    const listed = args.indexOf('--sizes'), sizes = listed >= 0 && args[listed + 1] ? args[listed + 1]!.split(',')
+      : SpectrumSheets.sizes;
     try {
-      for (const size of SpectrumSheets.sizes) {
+      for (const size of sizes) {
         await SpectrumSheets.walk(browser, { site, size, out, shots, town: !args.includes('--fight') });
       }
-      await SheetCompose.write(browser, out, { sizes: SpectrumSheets.sizes, shots, misses: [],
+      await SheetCompose.write(browser, out, { sizes, shots, misses: [],
         meta: `The Spectrum, ${new Date().toISOString().slice(0, 16)}: its first hour, the title to the barrow's first fight` });
     } finally { await browser.close(); if (!built) { await rm(site, { recursive: true, force: true }); } }
     console.log(`${shots.length} pictures in ${out}`);

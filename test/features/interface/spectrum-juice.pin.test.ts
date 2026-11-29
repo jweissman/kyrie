@@ -58,7 +58,7 @@ describe('Interface › The Spectrum\'s creature and juice', () => {
     expect(ZxSides.shake(Fight.frame(combat as unknown as Frame['combat'])).shake).toMatch(/^shake:3:0$/);
     const html = renderToStaticMarkup(createElement(ZxField.View, { grid: ZxGrids.of(1280, 800, 1), field,
       children: null }));
-    expect(html).toMatch(/<canvas class="zx-sprite" width="32" height="24"/);
+    expect(html).toMatch(/<canvas class="zx-sprite" width="32" height="36"/);
     expect(html).toContain('data-sprite="paintings/animals/rat.webp"');
   });
   it('cuts a creature from its parchment: the figure the ink, the ground the paper', () => {

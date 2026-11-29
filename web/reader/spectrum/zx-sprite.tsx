@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 // A foe drawn at the Spectrum's scale (the owner, 29 November: "Combat needs to show the creature somehow, but not sure
 // we can make that aesthetically pleasing at that scale"; OR-3052): the creature's own painting, the engine's
 // (CreaturePortraits: its kind's plate from the natural-history bestiary, a figure on its parchment, carried as the
-// foe's face), cut to a silhouette of four by three character cells, two colours and no more: the figure in the ink,
-// the parchment the paper, as a Spectrum game's sprite was. Chosen by looking at a sheet of silhouettes of six plates
-// at three sizes (doc/design/spectrum-colour-2026-11-29.md): at four cells by three each still reads as its creature
+// foe's face), cut to a silhouette of four character cells by four and a half (OR-3301: four by three had cropped
+// them), two colours and no more: the figure in the ink, the parchment the paper, as a Spectrum game's sprite was.
+// Chosen by looking at a sheet of silhouettes of six plates at three sizes (doc/design/spectrum-colour-2026-11-29.md):
+// at four cells by three each still read as its creature
 // (rat, zombie, ghoul, bat, owlbear, wolf), where the filtered painting at that size is a smudge of clashing cells and
 // a glyph by kind would need a glyph authored for every kind. The parchment is told from the figure by its colour: the
 // middle of the plate's edge pixels, every pixel far enough from it the figure's. Lit (aimed at) it is drawn in
@@ -18,8 +19,10 @@ import { useEffect, useRef, useState } from 'react';
 // is told from its ground (the parchment's colour, or the sheet's light).
 export interface ZxCut { x: number; y: number; w: number; h: number }
 export class ZxSprite {
+  // A foe's sprite, four character cells by four and a half (OR-3301: half again the three it was, so that a standing
+  // creature is not cut off at the head and the feet).
   static readonly width = 32;
-  static readonly height = 24;
+  static readonly height = 36;
   // How far from the parchment a pixel is the figure's (RGB distance, 0 to 441).
   static readonly apart = 60;
   private static readonly masks = new Map<string, Promise<Uint8Array | undefined>>();
