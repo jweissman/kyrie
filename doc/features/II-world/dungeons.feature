@@ -281,20 +281,6 @@ Feature: Dungeons and sites
       once a world model supports it
     When: M23, World
 
-  @OR-1842 @P3 @direction
-  Scenario: The corpus's ladders written with `If`, where it reads better
-    Wanted: The corpus's ladders written with `If`, where it reads better: a census of 28 November finds 41 pairs of
-      rules answering a latch an act sets, split on one condition and its `not` (the Bound Howe's three flutes, the
-      drove's Bran paid, Carth's night cough), and some 40 pairs of acts that differ only by one condition (most
-      differ in their words or their roll too, which `If` does not vary). Two are written (the last sea-gate, the
-      raven's song: OR-1333); each further one is proved to reach what its ladder did | OR-1333's first slice (28 Nov,
-      if-1128)
-    Status: open (28 Nov)
-    How: direction; counted by the kyr-modern census since 28 Nov (OR-2260: 42 pairs of Rules the same but for one
-      test and its not, with the same words, anchor and lesson, held by test/small/kyr-modern), each waiting on
-      OR-1841 for `If` in a Rule's changes
-    When: M22-beta, World
-
   @OR-2263 @P3 @requirement
   Scenario: Nine Rules anchored at a place, that do not wait for the company there and do nothing to the…
     Wanted: Nine Rules anchored at a place, that do not wait for the company there and do nothing to the company but

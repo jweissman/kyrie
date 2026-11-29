@@ -87,18 +87,6 @@ Feature: Generation and tables
     How: a design investigation
     When: M22, authoring
 
-  @OR-2134 @P2 @requirement
-  Scenario: A Kyr template written beside a generated deep place cannot name its rooms or be written only…
-    Wanted: A Kyr template written beside a generated deep place cannot name its rooms or be written only for its
-      purpose: the ledge's template (below.kyrt) is chosen without values, so no section can be "if barrow", and the
-      barrow's rooms (its light-box, its passage) have ids only the barrow's generator knows. What the brother's
-      situation (OR-2132) needed; it had to add a value in TS (RegionUndertown.below) and name {w}_barrow_vent by hand
-      | the intervention-matrix study, 28 November
-    Status: open (28 Nov)
-    How: acceptance: a template beside a deep place is chosen by the place's purpose and names its rooms by role,
-      proved by a fragment
-    When: M22-beta, Instruments
-
   @OR-2153 @P2 @direction
   Scenario: Three Kyrs in medallion layers
     Wanted: Three Kyrs in medallion layers: Effect Kyr (abilities and item effects), World Kyr (scenes, conversations,
@@ -110,20 +98,6 @@ Feature: Generation and tables
       28 November (doc/design/direction-2026-11-28-two-kyrs.md)
     Status: open (28 Nov)
     How: a direction, taken up by OR-2154 to OR-2157 and the silver form's note
-    When: M22-beta, Instruments
-
-  @OR-2221 @P2 @direction
-  Scenario: Kyr as a product in its own right
-    Wanted: Kyr as a product in its own right: a workspace package of the statics (kyr-lang) and a small intrinsic
-      reference interpreter (a module, a World and an act to the next World and a trace of why), standing without
-      Kyrie, with a tiny static world as its hello-world (`kyr check`, `kyr run`), the setting's words out of the
-      grammar, a manual (a reference generated from the grammar, a tutorial, the semantics written down, every example
-      tested), and the owner's rubric re-scored at each milestone (28 November: expressiveness 3, type safety 2.5,
-      performance 2, ecosystem 2, maintainability 2.5) | the owner, 28 November, evening
-      (doc/design/direction-2026-11-28-kyr-product.md)
-    Status: open (28 Nov)
-    How: a direction; its first slice the kyr-lang package and the grammars base first (OR-2156), then the reference
-      interpreter differential-tested against Kyrie's runtime, the door and the manual
     When: M22-beta, Instruments
 
   @AU-11 @P3 @direction
@@ -286,4 +260,25 @@ Feature: Generation and tables
       (no screen to look at), AU-33 (placed at integration) | doc/adventures/tailrace/friction.md
     Status: open (25 Nov)
     How: direction
+    When: M22-beta, Instruments
+
+  @OR-2221 @P2 @direction
+  Scenario: Kyr as a product in its own right
+    Wanted: Kyr as a product in its own right: a workspace package of the statics (kyr-lang) and a small intrinsic
+      reference interpreter (a module, a World and an act to the next World and a trace of why), standing without
+      Kyrie, with a tiny static world as its hello-world (`kyr check`, `kyr run`), the setting's words out of the
+      grammar, a manual (a reference generated from the grammar, a tutorial, the semantics written down, every example
+      tested), and the owner's rubric re-scored at each milestone (28 November: expressiveness 3, type safety 2.5,
+      performance 2, ecosystem 2, maintainability 2.5) | the owner, 28 November, evening
+      (doc/design/direction-2026-11-28-kyr-product.md)
+    Status: open (28 Nov)
+    How: a direction; its first slice the kyr-lang package and the grammars base first (OR-2156), then the reference
+      interpreter differential-tested against Kyrie's runtime, the door and the manual. Advanced (29 Nov,
+      lang-10-1129): the reference interpreter (src/lang/kyr-interpreter.ts, kyr-rest.ts, kyr-bound.ts: a module, a
+      World and an act to the next World and a trace of why, rules fired to rest, its only intrinsic at(entity,
+      place)) and its hello-world, a room, a key and a door (src/lang/examples/door.kyr; bin/kyrie kyr check and run,
+      KyrCommand), the semantics written down (doc/authoring/semantics.md) and every example run by
+      test/small/kyr-reference, which holds Kyrie's runtime to the reference act by act over both examples; the rubric
+      re-scored (ecosystem 2.5 → 3). Left: the setting's words out of the grammar (OR-2156), the oracle over the
+      fragment corpus (OR-2561), the manual's generated reference and tutorial
     When: M22-beta, Instruments

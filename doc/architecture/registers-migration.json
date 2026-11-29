@@ -3,7 +3,8 @@
  "runs": [
   {"date":"2026-11-29","base":"44885566e5afd69583769c6219c0b218c4010e0a","defects":304,"wanted":428,"bankrupt":175},
   {"date":"2026-11-29","base":"5b190b351d42ed0ac51a1db12c793777db2d0a05","defects":9,"wanted":1,"bankrupt":0},
-  {"date":"2026-11-29","base":"7b02114961c2f54fb7b1ec5a1443f4a49d4d9534","defects":1,"wanted":5,"bankrupt":0}
+  {"date":"2026-11-29","base":"7b02114961c2f54fb7b1ec5a1443f4a49d4d9534","defects":1,"wanted":5,"bankrupt":0},
+  {"date":"2026-11-29","base":"c7d0ac7323bd10a4bec141529bad87784f36ea34","defects":0,"wanted":2,"bankrupt":4}
  ],
  "moved": {
   "FH-01": "doc/features/IV-experience/title.feature",
@@ -928,6 +929,12 @@
   "OR-2585": "doc/features/II-world/country.feature",
   "OR-2586": "doc/features/IV-experience/creation.feature",
   "OR-2588": "bugs",
-  "OR-2589": "doc/features/II-world/country.feature"
+  "OR-2589": "doc/features/II-world/country.feature",
+  "OR-2560": "doc/features/VI-platform/layers.feature",
+  "OR-2603": "bankrupt",
+  "OR-2461": "doc/features/V-language/forms.feature",
+  "OR-2601": "bankrupt",
+  "OR-2602": "bankrupt",
+  "OR-2460": "bankrupt"
  }
 }

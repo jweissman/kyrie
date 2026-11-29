@@ -329,31 +329,6 @@ Feature: Architecture and layers
       nothing)
     When: M22-beta, Instruments
 
-  @OR-2155 @P2 @requirement
-  Scenario: The engine writes scenario Kyr as text
-    Wanted: The engine writes scenario Kyr as text: 60 files of src emit Kyr declarations (55 in src/world, 14 in
-      src/world/deep) and 37 .kyrt templates, and a new world on s0 writes and parses about 970 KB of it at its start
-      (0.57 s). A generator should emit the silver form directly | the owner, 28 November ("two Kyrs";
-      doc/design/direction-2026-11-28-two-kyrs.md)
-    Status: open (29 Nov, lang-6-1129)
-    How: the census landed: scripts/kyr-writers.ts counts the engine's files that write World Kyr as text (src/lang
-      and src/cli's authoring tools aside) by the declarations each writes, 52 files and 292 declarations (35 files in
-      src/world, 14 in src/world/deep), and 39 templates, held by test/small/kyr-writers as a ratchet that may only
-      fall; its --start reads beside it what a new world on s0 parses as it begins, the parse store set aside (160
-      texts, 2 709 KB, 3.1 s, the shared rules with them). Acceptance left: the deep's 14 moved first to values
-      through ModuleSource (AX-04, OR-1900)
-    When: M22-beta, Instruments
-
-  @OR-2157 @P2 @requirement
-  Scenario: The engine's commands are strings no Kyr grammar reads (`field_spell(a,b,c)`,…
-    Wanted: The engine's commands are strings no Kyr grammar reads (`field_spell(a,b,c)`, `use_item(x,y)`), and the
-      four's rows are made from them by hand-written TypeScript: Mercy's first spike is the command census | the
-      owner, 28 November (doc/design/direction-2026-11-28-two-kyrs.md); the owner's Mercy idea of 28 November
-    Status: open (28 Nov)
-    How: acceptance: every command any client sends parses as a Mercy expression and prints back unchanged (a census
-      over the golden walk and the cold-play runners), and the four's rows read the same
-    When: M22-beta, Instruments
-
   @OR-2241 @P2 @requirement
   Scenario: The generic layers resolve ids by reaching for the canon
     Wanted: The generic layers resolve ids by reaching for the canon: 35 reads of `Canon.resolve` (an id's canonical
@@ -498,4 +473,35 @@ Feature: Architecture and layers
       MB, 2.8 million objects; probes clearing each cache and part in turn)
     Status: open (28 Nov)
     How: a reading for the symbol-table work, not a commission
+    When: M22-beta, Instruments
+
+  @OR-2560 @P2 @requirement
+  Scenario: The engine still writes scenario Kyr as text outside the deep
+    Wanted: The engine still writes scenario Kyr as text outside the deep: 38 files of src write 205 declarations for
+      the parser to read back (35 in src/world: career.ts 30, reference-origins.ts 15, origins.ts 14,
+      region-undertown.ts 13, scenario-word.ts 12, first-aims.ts 11, region-marvels.ts 10, region-recruits.ts 9; 2 in
+      src/campaign; 1 in src/world/community). Each is written by its author as a template (data/generation/…/*.kyrt)
+      filled as values (KyrTemplates.group), or declared as values (ModuleSource), every country's Kyr the same text,
+      until the census reads none | OR-2155's remainder (29 Nov, lang-9-1129)
+    Status: open
+    How: held by test/small/kyr-writers, a ratchet that may only fall. 29 Nov, lang-16-1129: the career's 30 moved
+      (data/career/career.kyrt, KyrTemplates.written; its modules of seven worlds byte for byte the same), 205 → 175
+      in 37 files. 29 Nov, lang-17-1129: the reference country's lives, 15 (data/origins/reference.kyrt;
+      ReferenceOrigins.bind in ten countries the same but for six edits of its prose, which the first hour's ratchets
+      newly saw and which were edited to pass with their counts held, and the wanderer's latch written `once`), 175 →
+      160 in 36 files. 29 Nov, lang-18-1129: the debt's chains (salvage, carry, recover) and the wanderer's way in, 17
+      (data/origins/debt/chain.kyrt, data/origins/wanderer/incident.kyrt; what Origins binds for both in fourteen
+      worlds, every chain fixed, the same but for nine edits of the prose the first hour's ratchets newly saw, their
+      counts held), 160 → 144 in 35 files; origins.ts keeps one line (the inn the prologue and the aim share). 29 Nov,
+      lang-19-1129: the undertown's notice and its vault's way down, 13 (data/generation/town/notice.kyrt, vault.kyrt,
+      filled as values; 126 towns' undertown the same but for one sentence of the vault's sight split in two to pass
+      clause-load at its count; text and values the same module and game on a1, kite, thorn), 144 → 131 in 34 files.
+      29 Nov, lang-20-1129: the First Aims, 11 (data/career/first-aims.kyrt; FirstAims.write in 252 cases byte for
+      byte the same), 131 → 120 in 33 files. 29 Nov, lang-21-1129: Orsino's wonders and mechanisms, 10
+      (data/generation/scenes/marvels.kyrt, filled as values; every wonder and trap and 32 countries' text byte for
+      byte the same; text and values the same module and game on a1, kite, s0), 120 → 110 in 32 files. 29 Nov,
+      lang-22-1129: why the company came and the traveller at each inn, 9 (data/generation/scenes/travellers.kyrt; 966
+      cases byte for byte the same), 110 → 101 in 31 files. 29 Nov, lang-23-1129: a work taken again, 8
+      (data/generation/works/renewal.kyrt; 36 countries' text byte for byte the same), 101 → 93 in 30 files. Left, the
+      largest: scenario-word.ts 12, region-sites.ts 8, region-tracts.ts 7, region-traffic.ts 7
     When: M22-beta, Instruments

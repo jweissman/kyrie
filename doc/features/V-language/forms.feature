@@ -82,18 +82,6 @@ Feature: Authoring forms and their lint
     How: language (L4)
     When: M22-beta, Instruments
 
-  @OR-1841 @P2 @requirement
-  Scenario: `If` beyond an act's consequences
-    Wanted: `If` beyond an act's consequences: a guard in a Topic's `On discuss`, a Rule's effects (OR-781's `When … {
-      … }` in a rule's effects), an Event's `then` and a Promise's effects; and several changes under one condition
-      (`If <condition> { … }`) where each is now written with it. Each reader is ready (Change.when is bound by the
-      tick's binder and honoured by World.apply); what is wanted is the grammar and, for a rule, what its guard is
-      read against. With it, a guard on a change to a shared measure in a module installed late is moved by its own
-      watch (ClockShift passes such a change whole) | OR-1333's first slice (28 Nov, if-1128): what it left out
-    Status: open (28 Nov)
-    How: requirement
-    When: M22-beta, Instruments
-
   @OR-2156 @P2 @requirement
   Scenario: The levels interoperate through strings, and the smaller depends on the larger
     Wanted: The levels interoperate through strings, and the smaller depends on the larger: a World item's ability is
@@ -311,3 +299,23 @@ Feature: Authoring forms and their lint
       move to settings/ and scenarios/ is mechanical | the owner, 24 and 25 Nov; the third review
     Status: open (25 Nov)
     When: M22-beta, data
+
+  @OR-2461 @P2 @direction
+  Scenario: Mercy as an ontology and a macro language beside its commands…
+    Wanted: Mercy as an ontology and a macro language beside its commands (doc/design/direction-2026-11-29-mercy.md):
+      a setting declares its forms of declaration with typed fields (a kind and what it is worth, an Atlas aspect and
+      its tone, a resource and its bounds) and its modules write instances of them in one generic production, so the
+      grammar and the language's Vocabulary port carry no setting word (LocalKind's worth, weighing, using; Species'
+      tame) and the engine reads the installed ontology by form, not Canon; and a macro writes a repeated shape of
+      World Kyr once, its holes typed, its names made from each use's id, every declaration it expands traced to its
+      use. Its proving cases: the Atlas's aspects declared as data, and a repeated shape of the corpus as one macro
+      (the census chose the calling voices over Gosse's scene ladder: 155 uses against 5) | the owner, 29 November
+      ("an ontology language (define new measures and kinds) but also macros"), lang-8-1129
+    Status: open (29 Nov, lang-8-1129)
+    How: a direction; the first proving case prototyped, wired into nothing: the Atlas's tones, words and precedence
+      declared in test/fixtures/mercy/atlas.mercy (Mercy.ohm's OntologyText, MercyOntologies) make exactly Emphasis's
+      tables, each instance checked against its form at its line (test/small/mercy-ontology). The second built
+      (lang-14-1129, OR-2600): the calling voices written once as Mercy macros (data/rules/voices.mercy) and used from
+      World (`Use … as <id>.`), 134 of the corpus's 155, every module the same. Next: World's generic instance
+      production and the first setting word moved out of the grammar
+    When: M22-beta, Instruments
