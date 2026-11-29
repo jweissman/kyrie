@@ -1,4 +1,4 @@
-import type { Module, Operator, Signature } from './module';
+import type { Module, Operator, Signature, WorldState } from './module';
 import { ModuleParser } from './module-parser';
 import { ModuleCompiler } from './module-compiler';
 import { World } from './world';
@@ -47,9 +47,9 @@ export class KyrInterpreter {
         : { error };
     }
   }
-  // A checked module begun.
-  static start(module: Module): KyrInterpreter {
-    const begun = new World(module).apply(module.initial);
+  // A checked module begun: in the world its Initially changes make, or in a world given (a host's, as it begins).
+  static start(module: Module, state?: WorldState): KyrInterpreter {
+    const begun = state ? new World(module, state) : new World(module).apply(module.initial);
     return new KyrInterpreter(module, KyrRest.settle(begun, module.rules ?? []).world);
   }
   get reached(): boolean { return this.world.test(this.module.goal); }
