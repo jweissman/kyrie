@@ -11,7 +11,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // The core's callings (OR-2093, OR-2094): a thief's catch at the deep's casket and order chest and a monk's tumble over
 // a wire are schemas more, asked over the walk and giving nothing there: 14 groundings each way, 3,403 -> 3,417 and
 // 2,885 -> 2,899, the rules unchanged.
-const kept = { rules: 5575, held: 600, groundings: 3417, nothing: 2899 };
+// 29 November, a rule held to the clock woken when its reading comes to it (OR-2071, RuleTimers): rules solved
+// 5,575 -> 4,675, the same 600 holding; the groundings unchanged.
+const kept = { rules: 4675, held: 600, groundings: 3417, nothing: 2899 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
