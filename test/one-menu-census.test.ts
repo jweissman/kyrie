@@ -31,7 +31,7 @@ describe('every resting page of the census walks', () => {
         const leaf = r.leaf;
         if (!leaf?.glance || !s.campaign.running || s.focus.kind !== 'place') { continue; }
         const screen = Itineraries.charted(s.campaign, ScreenModel.build(s.campaign)), at = { screen, leaf };
-        const framed = MenuTree.framed(at as unknown as Omit<Frame, 'menu'>);
+        const framed = MenuTree.framed(at as unknown as Frame);
         const frame = { ...framed, question: MenuTree.question(framed, s.focus, s.conversation) } as Frame;
         const c = MenuCensus.count(MenuCensus.html(frame));
         pages.push(c);

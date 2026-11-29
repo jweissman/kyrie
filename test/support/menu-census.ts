@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Choice } from '../../src/ui/choice-list';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
@@ -23,7 +23,7 @@ export class MenuCensus {
     const state = { frame, view: 'here', open: [], cursor: 0, member: '', keyed: false, ...patch } as unknown as AppState;
     const page = { state, props: { query: new URLSearchParams() }, choose: (_: Choice) => undefined,
       setState(p: Partial<AppState>) { page.state = { ...page.state, ...p }; },
-      get menu() { return MenuModel.build(page.state.frame, 'here', page.state.open); } };
+      get menu() { return QuestionMenu.drawn(page.state.frame, 'here', page.state.open); } };
     return page as unknown as ReaderApp;
   }
   static html(frame: Frame): string {

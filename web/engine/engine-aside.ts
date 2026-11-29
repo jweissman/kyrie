@@ -1,7 +1,6 @@
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import { Focusing } from '../../src/session/focus';
-import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { SceneBudget } from '../../src/presentation/scene-budget';
 
@@ -12,10 +11,9 @@ import { SceneBudget } from '../../src/presentation/scene-budget';
 export class EngineAside {
   private shown?: Frame;
   static focus(command: string): boolean { return Focusing.is(command); }
-  // The frame with its menu (MenuTree) and the question asked of it, kept as the last told.
-  asked(session: PlaySession, frame: Omit<Frame, 'menu'>): Frame {
-    const framed = MenuTree.framed(frame);
-    return this.shown = { ...framed, question: QuestionAsked.settle(session, framed) };
+  // The frame with the question asked of it (its resting scene's menu among it: MenuTree), kept as the last told.
+  asked(session: PlaySession, frame: Frame): Frame {
+    return this.shown = { ...frame, question: QuestionAsked.settle(session, frame) };
   }
   // The focus command done (and the game kept), and the frame last told told again; undefined where none has been.
   // Asked to go on at the place, what is said next is the frame's telling (SpeechOwed); in a talk, it is among the

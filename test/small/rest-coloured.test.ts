@@ -4,7 +4,7 @@ import { Attest } from '../../src/presentation/attest';
 import { Doable } from '../../src/presentation/doable';
 import { Fold } from '../../src/presentation/fold';
 import { TerminalDoable } from '../../src/cli/terminal-doable';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 import { Glanced } from '../support/glanced';
@@ -29,7 +29,7 @@ const lane = `
 // The page's menu, as the page draws a row by it.
 class Page {
   constructor(readonly state: AppState) {}
-  get menu() { return MenuModel.build(this.state.frame, 'here', []); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', []); }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
   static of(t: Tiny): Page {
     return new Page({ frame: Glanced.of(t.session).frame(), view: 'here', open: [], cursor: 0 } as unknown as AppState);

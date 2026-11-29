@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import type { Frame } from '../../src/creation/protocol';
 import type { Lens } from '../../src/presentation/glance-types';
 import type { ReaderApp } from '../../web/reader/reader-app';
@@ -30,7 +30,7 @@ const adit = `
 const states: [Lens, Record<string, unknown>][] = [['things', { exploring: 'look' }], ['people', { talking: true }],
   ['places', { exploring: 'go' }], ['time', { exploring: 'wait' }]];
 const drawn = (t: Tiny, state: Record<string, unknown>, lens: Lens) => {
-  const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame), menu = MenuModel.build(frame, 'here', []);
+  const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame), menu = QuestionMenu.drawn(frame, 'here', []);
   const app = { state: { frame, open: [], keyed: false, cursor: 0, ...state }, menu,
     props: { query: new URLSearchParams() }, choose: () => undefined, setState: () => undefined,
     hover: () => undefined } as unknown as ReaderApp;

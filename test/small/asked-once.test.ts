@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { TalkQuestion } from '../../src/frame/talk-question';
 import { Grave } from '../../src/presentation/grave';
@@ -23,10 +23,10 @@ const yard = `
 describe('what a client remembers', () => {
   it('draws a person attended to as the engine\'s question of a talk with them, nothing of its own', async () => {
     const t = await Tiny.start(yard, { horizon: [] });
-    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Omit<Frame, 'menu'>) as Frame;
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
     const who = t.screen.people[0]!.id;
     for (const trading of [false, true]) {
-      const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id: who }, trading });
+      const menu = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: who, page: 0, trading: trading }), 'here', []);
       const asked = MenuTree.question(frame, { kind: 'talk', with: who, page: 0, trading });
       expect(menu.choices).toEqual(TalkQuestion.menu({ screen: frame.screen, question: asked })!.choices);
       expect(menu.talk?.subject.id).toBe(who);

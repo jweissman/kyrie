@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Choice } from '../src/ui/choice-list';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Act } from '../web/reader/stage/act';
 import { GlanceStage } from '../web/reader/stage/glance';
 import { Wayfinder, type Way } from '../web/reader/stage/wayfinder';
@@ -19,7 +19,7 @@ class Page {
   static at(g: Glanced): Page {
     return new Page({ frame: g.frame(), view: 'here', open: [], cursor: 0, member: '' } as unknown as AppState);
   }
-  get menu() { return MenuModel.build(this.state.frame, 'here', this.state.open); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', this.state.open); }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
   setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; }
   choose(c: Choice) { this.touched.push(c); }

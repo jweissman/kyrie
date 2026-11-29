@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import type { Frame } from '../src/creation/protocol';
 import type { Choice } from '../src/ui/choice-list';
 import { MenuTree } from '../src/frame/menu-tree';
@@ -32,9 +32,9 @@ describe('an act that exposes one of the company to a hazard', () => {
       transcript: { steps: [] } } as unknown as Frame);
     // The scene's rows, and each thing's own page (one flat level outside a fight, OR-1295: a thing's acts are its
     // page's): the prop's heave is on the prop's page.
-    const scene = flat(MenuModel.build(frame, 'here', []).choices);
+    const scene = flat(QuestionMenu.drawn(frame, 'here', []).choices);
     const things = scene.map(c => /^(.+)#look$/.exec(c.id)?.[1]).filter((id): id is string => !!id);
-    const pages = things.flatMap(id => flat(MenuModel.build(frame, 'here', [], { attention: { kind: 'thing', id } }).choices));
+    const pages = things.flatMap(id => flat(QuestionMenu.drawn(frame, 'here', [], { examined: id }).choices));
     const drawn = [...scene, ...pages].filter(c => c.command);
     const heave = drawn.find(c => /heave/.test(c.command!))!, look = drawn.find(c => /look_about/.test(c.command!))!;
     expect(heave.risk).toBe(true);

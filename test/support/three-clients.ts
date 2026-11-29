@@ -1,6 +1,7 @@
 import { EngineHost } from '../../web/engine/engine-host';
 import { Creation } from '../../web/engine/creation';
-import { MenuModel, type Menu } from '../../src/frame/menu-model';
+import type { Menu } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { TalkQuestion, type Question } from '../../src/frame/talk-question';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { MenuTree } from '../../src/frame/menu-tree';
@@ -48,7 +49,7 @@ export class ThreeClients {
   // What the page has asked in the conversation under way (the engine's question's).
   asked(): readonly string[] { return this.page.frame.question?.talk?.asked ?? []; }
   // The page's menu as it draws it now: in a talk, the engine's question; else the frame's menu.
-  menu(): Menu { return TalkQuestion.menu(this.page.frame) ?? MenuModel.build(this.page.frame, 'here', []); }
+  menu(): Menu { return TalkQuestion.menu(this.page.frame) ?? QuestionMenu.drawn(this.page.frame, 'here', []); }
   // The page's choice that does a command (or is a turning by its id), among what it draws now.
   choice(command: string): Choice | undefined {
     const m = this.menu(), all = [...m.choices, ...m.talk ? [...m.talk.replies, m.talk.leave] : []];
@@ -75,7 +76,7 @@ export class ThreeClients {
     glance: ReturnType<typeof Narrator.leaf>['glance'] } {
     const c = this.terminal.campaign, screen = ScreenModel.build(c);
     const leaf = new TerminalScene().leaf(c, screen, this.told);
-    const framed = MenuTree.framed({ screen, leaf } as unknown as Omit<Frame, 'menu'>);
+    const framed = MenuTree.framed({ screen, leaf } as unknown as Frame);
     return { question: QuestionAsked.settle(this.terminal, framed), screen, glance: leaf.glance };
   }
   // What each shows now.

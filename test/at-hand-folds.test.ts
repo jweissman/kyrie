@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { Glanced } from './support/glanced';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { AtHand } from '../web/reader/stage/at-hand';
 import { Act } from '../web/reader/stage/act';
 import { Explorer } from '../web/reader/stage/explorer';
@@ -12,7 +12,7 @@ import type { AppState, ReaderApp } from '../web/reader/reader-app';
 // The page as Look… sees it: its state, changed as setState would, and its menu made from what is open.
 class Page {
   constructor(public state: AppState) {}
-  get menu() { return MenuModel.build(this.state.frame, 'here', this.state.open); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', this.state.open); }
   setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
   // What the pane opened under Look… shows: its heading, and its acts.
@@ -41,7 +41,7 @@ describe('a thing at hand', () => {
     const acts = AtHand.of(page.app).find(h => h.id === pack.id)!.choices;
     expect(acts.filter(k => k.children?.length)).toEqual([]);
     expect(/<h3>(.*?)<\/h3>/.exec(page.pane())?.[1]).toBe('A rotted pack');
-    const own = MenuModel.build(page.state.frame, 'here', [], { attention: { kind: 'thing', id: pack.id } }).choices;
+    const own = QuestionMenu.drawn(page.state.frame, 'here', [], { examined: pack.id }).choices;
     expect(own.filter(k => k.children?.length)).toEqual([]);
     expect(['Put in a battleaxe', 'Prod it with the pole'].map(l => own.some(k => k.label.startsWith(l))))
       .toEqual([true, true]);

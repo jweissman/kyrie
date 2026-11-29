@@ -4,7 +4,8 @@ import type { Frame } from '../../src/creation/protocol';
 import { Emphasis } from '../../src/presentation/emphasis';
 import { Indicator } from '../../src/presentation/indicator';
 import { SceneModel } from '../../src/ui/scene';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import { MenuTree } from '../../src/frame/menu-tree';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 
 // A person's likeness against the drawer the page draws for them (OR-201, OR-178; AGENTS.md: marks derive from the
@@ -30,7 +31,7 @@ export class DrawerTruth {
   }
   // The tones the drawer draws on its rows and its More…, nothing asked: none where no talk is drawn for them.
   static drawn(frame: Frame, id: string): Set<string> | undefined {
-    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id } });
+    const menu = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: id, page: 0, trading: false }), 'here', []);
     if (!menu.talk) { return undefined; }
     const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;

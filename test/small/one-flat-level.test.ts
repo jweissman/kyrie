@@ -25,13 +25,13 @@ const yard = `
   Company party "You" of 1 at yard.`;
 const frame = (t: Tiny): Frame => MenuTree.framed({ title: '', screen: Itineraries.charted(t.campaign, t.screen),
   entries: [], leaf: t.leaf, opening: [], chronicle: [], transcript: { steps: [] } as unknown as Frame['transcript'] });
-const nested = (t: Tiny) => frame(t).menu.choices.filter(c => c.children?.length).map(c => c.id);
+const nested = (t: Tiny) => frame(t).question!.resting!.choices.filter(c => c.children?.length).map(c => c.id);
 describe('the resting scene\'s rows', () => {
   it('are one flat level wherever the walk goes', async () => {
     const t = await Tiny.start(yard);
-    expect(frame(t).menu.choices.some(c => /ring/.test(c.id))).toBe(true);
+    expect(frame(t).question!.resting!.choices.some(c => /ring/.test(c.id))).toBe(true);
     expect(nested(t)).toEqual([]);
-    const heave = frame(t).menu.choices.find(c => /Heave the slab/.test(c.label));
+    const heave = frame(t).question!.resting!.choices.find(c => /Heave the slab/.test(c.label));
     if (heave?.command) { await t.perform(heave.command); expect(nested(t)).toEqual([]); }
     const go = t.screen.exits.find(e => e.destination.id === 't__hall')?.acts[0]?.command;
     if (go) { await t.perform(go); expect(nested(t)).toEqual([]); }

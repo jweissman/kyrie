@@ -4,6 +4,8 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
+import { MenuTree } from '../src/frame/menu-tree';
 import { Attending } from '../src/ui/attention';
 import { Wares } from '../src/frame/wares';
 import { Glanced } from './support/glanced';
@@ -21,9 +23,8 @@ describe('the choices on the page', () => {
     const g = Glanced.of(s);
     await g.to('region__s2_green');
     const frame = g.frame(), offered = new Set(PlayerView.choices(s.campaign).map(r => r.choice.id));
-    const menus = [MenuModel.build(frame, 'here', []), MenuModel.build(frame, 'here', [],
-      { attention: { kind: 'person', id: 'region__s2_merchant' } }),
-      MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id: 'region__s2_merchant' }, trading: true })];
+    const menus = [QuestionMenu.drawn(frame, 'here', []), QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: 'region__s2_merchant', page: 0, trading: false }), 'here', []),
+      QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: 'region__s2_merchant', page: 0, trading: true }), 'here', [])];
     for (const menu of menus) {
       // The page's own (opening the world map) is not an act of the engine's.
       const leaves = Attending.all(menu.choices).filter(c => !c.children?.length && (c.command || c.disabled)

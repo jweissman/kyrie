@@ -3,7 +3,7 @@ import { Atlas, type Kind, type Where } from '../support/atlas';
 import { Glanced } from '../support/glanced';
 import { MenuOracle } from '../support/menu-oracle';
 import { MenuTree } from '../../src/frame/menu-tree';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 
 // The resting scene's menu is the frame's (OR-1071): over the atlas's grid of kinds and places, with and without an
 // aim followed, the frame's tree drawn with each fold open, and with all of them, is the menu the page had built, and
@@ -23,7 +23,7 @@ describe('the frame holds the resting menu', () => {
   it('is what the page draws, and it survives the worker', async () => {
     const t = await Atlas.start('payoff', 'green', { aim: true }), frame = Glanced.of(t.session).frame();
     const sent = structuredClone(frame);
-    expect(MenuModel.build(sent, 'here', [])).toEqual(MenuTree.opened(frame.menu, []));
-    expect(JSON.parse(JSON.stringify(frame.menu))).toEqual(frame.menu);
+    expect(QuestionMenu.drawn(sent, 'here', [])).toEqual(MenuTree.opened(frame.question!.resting!, []));
+    expect(JSON.parse(JSON.stringify(frame.question))).toEqual(frame.question!);
   });
 });

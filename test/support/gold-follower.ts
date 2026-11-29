@@ -50,8 +50,8 @@ export class GoldFollower {
     const q = f.question, talk = q?.talk, rows = talk ? talk.rows : q?.place?.rows ?? [];
     const marks = talk ? talk.marks : q?.place?.marks ?? {};
     // An opener's rows as the menu holds them: in its sections and the scene's subjects (a thing to look at).
-    const all = [...f.menu.choices, ...f.menu.sections.flatMap(x => x.choices),
-      ...f.menu.scene.subjects.flatMap(x => x.choices)];
+    const all = [...f.question!.resting!.choices, ...f.question!.resting!.sections.flatMap(x => x.choices),
+      ...f.question!.resting!.scene.subjects.flatMap(x => x.choices)];
     const full = new Map(this.flat(all).filter(c => c.children?.length || c.command).map(c => [c.id, c]));
     return this.flat(rows).map(r => ({ row: full.get(r.id) ?? r, tone: Fold.mark(marks[r.id] ?? [], true)?.tone }));
   }

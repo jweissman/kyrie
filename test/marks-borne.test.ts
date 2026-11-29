@@ -5,7 +5,7 @@ import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { Emphasis } from '../src/presentation/emphasis';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Act } from '../web/reader/stage/act';
 import { AtHand } from '../web/reader/stage/at-hand';
 import { SceneRail } from '../web/reader/stage/scene-rail';
@@ -22,7 +22,7 @@ import { Glanced } from './support/glanced';
 // rows drawn plain; the mark had read every page, and the lens drew none of them with their companion).
 class Page {
   constructor(public state: AppState) {}
-  get menu() { return MenuModel.build(this.state.frame, 'here', this.state.open); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', this.state.open); }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
   setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; }
   choose() { /* nothing is gone by from here */ }

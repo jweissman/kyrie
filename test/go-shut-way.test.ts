@@ -3,7 +3,7 @@ import { DrawnWorld } from '../src/world/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Wayfinder } from '../web/reader/stage/wayfinder';
 import type { AppState, ReaderApp } from '../web/reader/reader-app';
 import { Glanced } from './support/glanced';
@@ -19,7 +19,7 @@ describe('Go… and a way shut', () => {
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', was) },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__s1_u_crypt') }]));
     const state = { frame: Glanced.of(s).frame(), view: 'here', open: [], cursor: 0, member: '' } as unknown as AppState;
-    const app = { state, get menu() { return MenuModel.build(state.frame, 'here', state.open); } } as unknown as ReaderApp;
+    const app = { state, get menu() { return QuestionMenu.drawn(state.frame, 'here', state.open); } } as unknown as ReaderApp;
     const shut = Wayfinder.ways(app).find(w => w.c.disabled && w.name === 'the churchyard')!;
     expect(Wayfinder.opens(app, shut).map(o => o.label).join(' | ')).toMatch(/set your shoulder to the stone door/);
   }, 120000);

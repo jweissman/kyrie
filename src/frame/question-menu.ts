@@ -7,10 +7,10 @@ import { TalkQuestion } from './talk-question';
 import { SheetTree, type Books, type SheetNode } from './sheet-tree';
 import type { Menu, View } from './menu-model';
 
-// The menu a client draws of the frame's question (OR-2803: MenuModel.build retired from the page), for the view it
-// shows and the folds it has open, reading the question alone, never the frame's menu: in a talk, the talk's rows
-// (TalkQuestion); a thing looked at, its page of the scene (Attending.thing); a fight's hand (Question.fight); the pack
-// and each of the company's own page (Question.books); else the resting scene (Question.resting) with its folds open.
+// The menu a client draws of the frame's question (OR-2803: the page's own builder, MenuModel.build, retired), for the
+// view it shows and the folds it has open, reading the question alone: in a talk, the talk's rows (TalkQuestion); a
+// thing looked at, its page of the scene (Attending.thing); a fight's hand (Question.fight); the pack and each of the
+// company's own page (Question.books); else the resting scene (Question.resting) with its folds open.
 // Which view, which thing and which of the company are still the client's (the map's, the sheets' and examination's
 // focus are OR-1452 to OR-1454).
 // examined: the thing looked at; member: the one of the company whose page is shown, the first where none is.

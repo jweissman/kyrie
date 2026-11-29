@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Drawn } from './support/drawn';
 import { EngineHost } from '../web/engine/engine-host';
 import { MenuModel } from '../src/frame/menu-model';
 import { TalkLines, type TalkLine } from '../src/frame/talk-lines';
@@ -20,8 +21,7 @@ class Talk {
     return t;
   }
   menu() {
-    return MenuModel.build(this.frame, 'here', [], { attention: this.attention, member: undefined, asked: [], heard: [],
-      trading: false } as never);
+    return Drawn.of(this.frame, this.attention);
   }
   static all(cs: Choice[]): Choice[] { return cs.flatMap(c => [c, ...Talk.all(c.children ?? [])]); }
   replies(): string[] { const m = this.menu(); return (m.talk?.replies ?? []).map(c => MenuModel.said(m, c)); }

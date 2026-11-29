@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Message } from '../src/creation/protocol';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 
 // The glance as the host carries it to the page (OWN-18, OWN-19): on every frame's leaf; a journey set out on and not
 // yet come to the end of is gone on with first of what the aim asks ("Go on to …"), by the very choice the page draws
@@ -30,7 +30,7 @@ describe('the glance on the frame', () => {
     expect(glance.acts.filter(a => a.tier === 0).every(a => glance.acts.indexOf(a) < at)).toBe(true);
     expect(glance.acts.length).toBeLessThanOrEqual(3);
     // Drawn among the choices, or in a town as going out to the country (see MenuModel.place).
-    const menu = MenuModel.build(held, 'here', []);
+    const menu = QuestionMenu.drawn(held, 'here', []);
     expect([...menu.choices.map(c => c.id), ...menu.overland ?? []]).toContain(on.choice);
     expect(glance.ways).not.toContain(on.choice);
     inner.bound = undefined;

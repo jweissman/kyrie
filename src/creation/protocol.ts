@@ -5,7 +5,6 @@ import type { Atmosphere } from '../presentation/atmosphere';
 import type { CombatScreen, Screen } from '../ui/screen-types';
 import type { Exchange, Leaf } from '../presentation/narrator';
 import type { Memorial } from '../memorial';
-import type { MenuNode } from '../frame/menu-tree';
 import type { Question } from '../frame/talk-question';
 import type { CreationStepId } from './creation-flow';
 export type { Exchange, Leaf };
@@ -139,10 +138,9 @@ export interface Frame {
   title: string; screen: Screen; entries: Entry[];
   // What the page tells now: the present situation and the immediate exchange, chosen by the narrator.
   leaf: Leaf;
-  // The resting scene's menu and the marks drawn of it, worked out by the engine (MenuTree): read, never built again.
-  menu: MenuNode;
   // The question asked from the session's focus (OR-1451): the focus, and while it is a talk, the talk's menu, worked
-  // out by the engine for every client (MenuTree.question).
+  // out by the engine for every client (MenuTree.question); the resting scene's menu, its marks, its ways and the
+  // books with it, whatever the focus (OR-2803: the frame's one question, no menu of its own).
   question?: Question;
   combat?: CombatScreen;
   // How a fight began, as it was seen: the moment that started it.

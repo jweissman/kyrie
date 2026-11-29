@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter, type Change, type Entity, Spatial } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/ui/itinerary';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Glanced } from './support/glanced';
 import { Travel } from '../src/session/travel';
 
@@ -39,7 +39,7 @@ describe('a way to another hex is the map’s alone', () => {
           { kind: 'retract', call: ModuleWriter.call('at', 'party', held.world.one('at', 'party')) },
           { kind: 'assert', call: ModuleWriter.call('at', 'party', p) }]));
         g.screen = Itineraries.charted(c, ScreenModel.build(c));
-        const m = MenuModel.build(g.frame(), 'here', []), here = cell(p);
+        const m = QuestionMenu.drawn(g.frame(), 'here', []), here = cell(p);
         const offered = [...m.choices, ...m.scene?.near ?? [], ...m.scene?.far ?? [], ...m.around ?? []]
           .filter(ch => !m.overland?.has(ch.id));
         for (const ch of offered) {

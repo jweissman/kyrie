@@ -1,18 +1,15 @@
 import type { Choice, Section } from '../ui/choice-list';
-import { SheetTree } from './sheet-tree';
 import { ChoiceTree } from '../ui/choice-tree';
 import { SceneModel, type Scene } from '../ui/scene';
-import type { Attention, Examined, Talk } from '../ui/attention';
+import type { Examined, Talk } from '../ui/attention';
 import type { Frame } from '../creation/protocol';
 import type { Glance, Promoted } from '../presentation/glance-types';
 import { Words } from '../presentation/words';
 import { Doable } from '../presentation/doable';
 import { Hours } from './hours';
 import { Leaving } from '../presentation/leaving';
-import { MenuTree } from './menu-tree';
-import { TalkQuestion } from './talk-question';
+import { MenuTree, type Told } from './menu-tree';
 import { Surfaces } from '../presentation/surfaces';
-import { QuestionMenu } from './question-menu';
 
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
 // held on the screen for its own sake.
@@ -41,28 +38,6 @@ export interface Menu {
 export interface Sheets { look: string[]; ways: string[]; more: string[] }
 
 export class MenuModel {
-  // A person attended to is the engine's question of a talk with them (TalkQuestion, OR-1455): the page keeps nothing
-  // of what was asked, heard or traded; a census asks another page of it, or its trade, as the session would.
-  // The frame's menu read whole, for the specs and censuses that hold it to the question a client draws (the page draws
-  // the question: QuestionMenu.drawn, OR-2803).
-  static build(frame: Frame | undefined, view: View, open: string[],
-    at: { attention?: Attention; member?: string; page?: number; trading?: boolean } = {}): Menu {
-    const { attention, member } = at;
-    if (!frame) { return { sections: [], choices: [] }; }
-    const opened = new Set(open);
-    // The resting scene is the frame's own (MenuTree): drawn with the folds open that the player opened.
-    if (!frame.combat && !['pack', 'company'].includes(view)) {
-      const attended = attention?.kind === 'person' ? TalkQuestion.menu({ screen: frame.screen,
-        question: MenuTree.question(frame, { kind: 'talk', with: attention.id, page: at.page ?? 0,
-          trading: !!at.trading }) }) : attention?.kind === 'thing'
-        ? QuestionMenu.examining(SceneModel.build(frame.screen), opened, attention.id) : undefined;
-      return attended ?? MenuTree.opened(frame.menu, opened);
-    }
-    // A fight's hand, the pack or one of the company's page: the frame's own node, its folds as they are open
-    // (SheetTree, OR-2062).
-    return SheetTree.opened(frame.combat ? frame.question?.fight
-      : QuestionMenu.book(frame.menu?.books, frame.screen, view, member), opened);
-  }
   // The place, and after its ways out, the places the company knows the way to and could set out for. A level's
   // development is spent in the character, where what each way of spending it changes is said: here it is only said
   // that there is one (the free play of M16 found seven "take up" acts crowding the place).
@@ -70,8 +45,8 @@ export class MenuModel {
   // nearest few are journeys to set out on, the rest on the map (the owner's interim report: folded trees of roads and
   // destinations were the graph laid bare, a town square's thirty peers the reason they had been folded: PT-09).
   // Worked out for the frame alone (MenuTree.of), every opener open; and, with the folds a player opened, the oracle
-  // the frame's menu is held equal to (test/menu-tree).
-  static resting(found: Scene, opened: Set<string>, frame: Omit<Frame, 'menu'>): Menu {
+  // the question's resting menu is held equal to (test/menu-tree).
+  static resting(found: Scene, opened: Set<string>, frame: Told): Menu {
     const screen = frame.screen, inside = MenuModel.inside(screen);
     // Each talk's row done by its command (MenuTree.turning: the owner's one "Talk to" row, OR-1451).
     const kept = { ...found, subjects: found.subjects.map(x => ({ ...x, choices: x.choices.map(MenuTree.turning) })),
@@ -252,7 +227,7 @@ export class MenuModel {
   // giving it up.
   static readonly unbind = 'unbind';
   // An aim held and none followed, offered to be followed as any act is (the glance leads with it: Glance.held).
-  static following(frame: Omit<Frame, 'menu'>): Choice[] {
+  static following(frame: Told): Choice[] {
     const pull = frame.leaf.glance?.acts.find(a => a.choice.startsWith('follow:'));
     return pull ? [{ id: pull.choice, label: pull.label, tone: 'company', command: pull.choice }] : [];
   }

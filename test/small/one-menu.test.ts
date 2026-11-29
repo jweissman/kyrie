@@ -30,7 +30,7 @@ const yard = `
 describe('the place at rest', () => {
   it('is one menu: the engine\'s four, then the rest a page at a time, every row of the scene on a page', async () => {
     const t = await Tiny.start(yard);
-    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Omit<Frame, 'menu'>);
+    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0), asked = first.question!.place!;
     expect(asked.promoted).toBe(4);
@@ -52,7 +52,8 @@ describe('the place at rest', () => {
     expect(seen.has(PlaceQuestion.yourself.id)).toBe(true);
     // Every row of the scene, at one flat level, is one of the four or on a page after them.
     const four = new Set(asked.rows.slice(0, 4).flatMap(r => [r.id, r.command]));
-    const missing = framed.menu.choices.filter(c => !seen.has(c.id) && !four.has(c.id) && !four.has(c.command));
+    const missing = framed.question!.resting!.choices
+      .filter(c => !seen.has(c.id) && !four.has(c.id) && !four.has(c.command));
     expect(missing.map(c => c.label)).toEqual([]);
   });
 });

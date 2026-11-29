@@ -5,7 +5,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter, type Change } from 'kyr-lang';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { Act } from '../web/reader/stage/act';
 import { Grave } from '../src/presentation/grave';
 import { Wayfinder } from '../web/reader/stage/wayfinder';
@@ -15,7 +15,7 @@ import { Glanced } from './support/glanced';
 // The page as Go… sees it, with a way chosen.
 class Page {
   constructor(public state: AppState) {}
-  get menu() { return MenuModel.build(this.state.frame, 'here', this.state.open); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', this.state.open); }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
   preview(): string {
     const html = renderToStaticMarkup(createElement(Wayfinder.View, { app: this.app, draw: Act.draw(this.app) }));
@@ -50,7 +50,8 @@ describe('a way that asks who goes first', () => {
     expect(buttons).toEqual(said);
     // Chosen once (the session's, OR-2802: the question says it), the risk is said under it, to be chosen again.
     const armed = { command: goings[0]!.command!, said: Grave.said(goings[0]!)! };
-    page.state = { ...page.state, frame: { ...page.state.frame!, question: { focus: { kind: 'place' }, armed } } };
+    const question = { ...page.state.frame!.question!, armed };
+    page.state = { ...page.state, frame: { ...page.state.frame!, question } };
     expect(Act.asks(goings[0]!)).toBeDefined();
     expect(page.preview()).toContain('Choose it again to do it.');
   }, 120000);

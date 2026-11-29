@@ -6,7 +6,7 @@ import { Runner } from '../../../src/cli/runner';
 import type { PlaySession } from '../../../src/session/play-session';
 import { Doable } from '../../../src/presentation/doable';
 import { Engaged } from '../../../src/presentation/engaged';
-import { MenuModel } from '../../../src/frame/menu-model';
+import { QuestionMenu } from '../../../src/frame/question-menu';
 import { MapMenu } from '../../../web/reader/map-menu';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 import { Glanced } from '../../support/glanced';
@@ -21,7 +21,7 @@ class Engagement {
   // What every client is offered, and what the page draws: the engine's rows' commands and the menu's.
   static offered(s: PlaySession): { rows: string[]; menu: string[]; labels: string[]; map: string[] } {
     const g = Glanced.of(s), rows = Doable.flat(Doable.of(g.glance, g.screen)).flatMap(r => r.does ? [r.does] : []);
-    const m = MenuModel.build(g.frame(), 'here', []);
+    const m = QuestionMenu.drawn(g.frame(), 'here', []);
     const app = { state: { frame: g.frame() }, menu: m } as unknown as ReaderApp;
     const html = renderToStaticMarkup(createElement(MapMenu.View, { app, screen: g.screen, put: () => undefined }));
     return { rows, menu: m.choices.flatMap(c => c.command ? [c.command] : []), labels: m.choices.map(c => c.label),

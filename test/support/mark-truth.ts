@@ -4,7 +4,8 @@ import type { Frame } from '../../src/creation/protocol';
 import { Indicator } from '../../src/presentation/indicator';
 import { SceneModel } from '../../src/ui/scene';
 import type { PlaySession } from '../../src/session/play-session';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import { MenuTree } from '../../src/frame/menu-tree';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { DrawerTruth } from './drawer-truth';
 import { Glanced } from './glanced';
@@ -55,7 +56,7 @@ export class MarkTruth {
     return out;
   }
   static pages(frame: Frame, id: string): { rows: Set<string>; more: Set<string> }[] {
-    const menu = MenuModel.build(frame, 'here', [], { attention: { kind: 'person', id } });
+    const menu = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: id, page: 0, trading: false }), 'here', []);
     if (!menu.talk) { return []; }
     const app = { state: { frame, asked: [], talk: [], open: [], keyed: false }, menu,
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;

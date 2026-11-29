@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { FightRefresh } from '../../web/reader/fight-refresh';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
@@ -24,13 +24,13 @@ describe('a fight\'s frame sent again', () => {
     const first = posts.at(-1)!, again = { ...first, combat: { ...first.combat!, standing: { text: 'It could go either way.',
       danger: 'even' } } } as unknown as Frame;
     expect(FightRefresh.is(first, again)).toBe(true);
-    const at = { view: 'here' as const, open: [] }, rows = MenuModel.build(first, 'here', []).choices;
+    const at = { view: 'here' as const, open: [] }, rows = QuestionMenu.drawn(first, 'here', []).choices;
     expect(rows.length).toBeGreaterThan(1);
     expect(FightRefresh.cursor(first, again, { ...at, cursor: rows.length - 1 })).toBe(rows.length - 1);
     // The row the cursor was on gone: the first row.
     const last = rows.at(-1)!.id, gone = { ...again, combat: { ...again.combat!, abilities: again.combat!.abilities
       .filter(a => a.id !== last && !last.startsWith(a.id)) } } as unknown as Frame;
-    if (MenuModel.build(gone, 'here', []).choices.every(c => c.id !== last)) {
+    if (QuestionMenu.drawn(gone, 'here', []).choices.every(c => c.id !== last)) {
       expect(FightRefresh.cursor(first, gone, { ...at, cursor: rows.length - 1 })).toBe(0);
     }
     const told = { ...first, combat: { ...first.combat!, exchanges: [...first.combat!.exchanges,

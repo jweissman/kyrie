@@ -1,10 +1,12 @@
 import type { Runner } from '../src/cli/runner';
+import { Drawn as DrawnMenu } from '../test/support/drawn';
 import { Serve } from '../src/cli/serve';
 import { Doable, type Row } from '../src/presentation/doable';
 import type { Lens, Promoted, LensAct } from '../src/presentation/glance-types';
 import type { Choice } from '../src/ui/choice-list';
 import { ScreenModel } from '../src/ui/screen-model';
-import { MenuModel } from '../src/frame/menu-model';
+import type { Menu } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { GlanceStage } from '../web/reader/stage/glance';
 import { LensRows } from '../web/reader/stage/lens-rows';
 import { PlaceStage } from '../web/reader/stage/place-stage';
@@ -67,7 +69,7 @@ export class ClientParity {
   }
   // What the page draws: the four, every lens's rows, the menu's every choice (what the keys and automation reach).
   static drawn(frame: Frame): { drawn: Drawn[]; app: ReaderApp; four: Promoted[] } {
-    const menu = MenuModel.build(frame, 'here', []);
+    const menu = QuestionMenu.drawn(frame, 'here', []);
     const app = { state: { frame, open: [], focused: [] }, menu, props: { query: new URLSearchParams() } } as unknown as
       ReaderApp;
     const glance = frame.leaf.glance!, four = GlanceStage.offered(app) ?? GlanceStage.foreground(app, glance.acts);
@@ -88,7 +90,7 @@ export class ClientParity {
       drawn.push({ act: c.command!, words: c.label, id: c.id, where: 'menu' });
     }
     // And the pack, where what is carried is done with (the page's Pack, its own view).
-    for (const c of this.leaves(MenuModel.build(frame, 'pack', []).choices)) {
+    for (const c of this.leaves(QuestionMenu.drawn(frame, 'pack', []).choices)) {
       drawn.push({ act: c.command!, words: c.label, id: c.id, where: 'pack' });
     }
     drawn.push(...this.attended(frame, menu));
@@ -105,15 +107,15 @@ export class ClientParity {
   // Whoever is here as the page draws them, by their likeness (taken, it talks to them: PlaceStage.into), and what
   // their talk drawer holds once the company turns to them, trading too, page by page (the engine's): the measure
   // had not read these (MT-18: talk_to, take_leave and buy_item counted the engine's only).
-  private static attended(frame: Frame, menu: ReturnType<typeof MenuModel.build>): Drawn[] {
+  private static attended(frame: Frame, menu: Menu): Drawn[] {
     const people = (menu.scene?.subjects ?? []).filter(x => ['person', 'companion'].includes(x.kind));
     return people.flatMap(x => {
       const into = PlaceStage.into(x), attention = { kind: 'person' as const, id: x.id };
       // Every page of the talk's question, and of its trade (the engine's: TalkQuestion, TradeQuestion).
       const drawer = [false, true].flatMap(trading => {
         const of = MenuTree.question(frame, { kind: 'talk', with: x.id, page: 0, trading }).talk?.page.of ?? 1;
-        return Array.from({ length: of }, (_, page) => this.leaves(MenuModel.build(frame, 'here', [],
-          { attention, trading, page }).choices)).flat();
+        return Array.from({ length: of }, (_, page) => this.leaves(DrawnMenu.of(frame, attention,
+          { trading, page }).choices)).flat();
       });
       return [...into?.command ? [{ act: into.command, words: into.label, id: into.id, where: 'likeness' as const }]
         : [], ...drawer.map(c => ({ act: c.command!, words: c.label, id: c.id, where: 'talk' as const }))];

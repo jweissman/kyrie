@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import type { Frame } from '../../src/creation/protocol';
 import type { ReaderApp } from '../../web/reader/reader-app';
@@ -36,7 +36,7 @@ const together = (does: string[]) => {
   return at.length === 0 || (at.length === 2 && at[1] === at[0]! + 1);
 };
 const drawn = (t: Tiny) => {
-  const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame), menu = MenuModel.build(frame, 'here', []);
+  const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame), menu = QuestionMenu.drawn(frame, 'here', []);
   const app = { state: { frame, open: [], keyed: false, cursor: 0 }, menu, props: { query: new URLSearchParams() },
     choose: () => undefined } as unknown as ReaderApp;
   return GlanceStage.offered(app)!.map(a => a.choice);

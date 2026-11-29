@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { TerminalDoable } from '../../src/cli/terminal-doable';
 import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import type { Frame } from '../../src/creation/protocol';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import { Act } from '../../web/reader/stage/act';
@@ -37,7 +38,7 @@ describe('the page\'s four', () => {
   it('are the engine\'s offer, the terminal\'s four, drawn as the numbered rows', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing'] });
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
-    const menu = MenuModel.build(frame, 'here', []);
+    const menu = QuestionMenu.drawn(frame, 'here', []);
     const app = { state: { frame, open: [], keyed: false, cursor: 0 }, menu, props: { query: new URLSearchParams() },
       choose: () => undefined } as unknown as ReaderApp;
     const four = GlanceStage.offered(app)!;

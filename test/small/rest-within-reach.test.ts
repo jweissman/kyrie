@@ -24,7 +24,7 @@ const yard = `
   Company party "You" of 1 at yard.`;
 // Every command on a page reached from the first by pressing the rows that turn pages, as a player would.
 const reached = (t: Tiny): Set<string> => {
-  const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Omit<Frame, 'menu'>);
+  const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
   const seen = new Set<number>(), commands = new Set<string>(), next = [0];
   while (next.length) {
     const n = next.pop()!;
@@ -38,10 +38,10 @@ const reached = (t: Tiny): Set<string> => {
   return commands;
 };
 const missing = (t: Tiny): string[] => {
-  const has = reached(t), framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Omit<Frame, 'menu'>);
+  const has = reached(t), framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
   // Each way within the hex as the scene's menu does it (its exit's row), never one into another hex (the map's).
   const ways = t.screen.exits.filter(e => !e.crosses)
-    .map(e => framed.menu.choices.find(c => c.id === e.id)?.command ?? e.id);
+    .map(e => framed.question!.resting!.choices.find(c => c.id === e.id)?.command ?? e.id);
   const waits = t.screen.camp.map(a => a.command ?? a.label);
   return [...ways, ...waits].filter(c => !has.has(c));
 };

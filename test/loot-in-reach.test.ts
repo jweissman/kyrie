@@ -6,7 +6,7 @@ import type { CreatureStore } from '../src/creature-store';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { Glanced } from './support/glanced';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { AtHand } from '../web/reader/stage/at-hand';
 import type { ReaderApp } from '../web/reader/reader-app';
 
@@ -49,7 +49,7 @@ class Reach {
   }
   // What is at hand under Look…, by name, with the commands each offers.
   static hand(s: PlaySession): Map<string, string[]> {
-    const frame = Glanced.of(s).frame(), app = { state: { frame, open: [] }, menu: MenuModel.build(frame, 'here', []) };
+    const frame = Glanced.of(s).frame(), app = { state: { frame, open: [] }, menu: QuestionMenu.drawn(frame, 'here', []) };
     return new Map(AtHand.of(app as unknown as ReaderApp).map(h => [h.name, h.choices.flatMap(c => c.command ?? [])]));
   }
 }

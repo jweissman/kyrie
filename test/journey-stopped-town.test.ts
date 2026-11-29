@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MenuModel } from '../src/frame/menu-model';
+import { QuestionMenu } from '../src/frame/question-menu';
 import { WorldStage } from '../web/reader/stage/world-stage';
 import type { Frame } from '../src/creation/protocol';
 import type { AppState, ReaderApp } from '../web/reader/reader-app';
@@ -12,7 +12,7 @@ import { MenuTree } from '../src/frame/menu-tree';
 // The page as the map's card sees it.
 class Page {
   constructor(public state: AppState) {}
-  get menu() { return MenuModel.build(this.state.frame, 'here', this.state.open); }
+  get menu() { return QuestionMenu.drawn(this.state.frame, 'here', this.state.open); }
   get app(): ReaderApp { return this as unknown as ReaderApp; }
 }
 

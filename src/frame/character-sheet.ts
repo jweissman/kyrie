@@ -2,7 +2,7 @@ import { ChoiceList, type Choice, type Section } from '../ui/choice-list';
 import type { Screen } from '../ui/screen-types';
 
 // One of the company's own page, as the frame holds it (SheetTree.books, OR-2062): moved out of the page's menu
-// (MenuModel.build had worked it out for the page from the screen, the page's view and the member it showed).
+// (the page's own menu builder had worked it out from the screen, the page's view and the member it showed).
 export class CharacterSheet {
   // The character: who in the company is shown (when there is more than one), the development they have to spend,
   // each way of spending it said with what it is, and whatever else can be done with them.
