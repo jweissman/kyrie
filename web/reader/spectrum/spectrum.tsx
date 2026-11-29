@@ -15,6 +15,7 @@ import { ZxSound } from './zx-sound';
 import { ZxTemplates } from './zx-templates';
 import { ZxConsole } from './zx-console';
 // Templates of their own, each registering itself (ZxTemplates): imported here.
+import './zx-cards';
 
 // The Spectrum (the owner, 28 and 29 November: "even a rough version of the zx spectrum client up and playable?
 // Ideally just a rendering option in the main kyrie player"; doc/design/direction-2026-11-28-spectrum.md, OR-2222):

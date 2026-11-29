@@ -4,6 +4,7 @@ import type { CreationStep } from '../../../src/creation/creation-flow';
 import { ZxScreen, type ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
+import { ZxCards } from './zx-cards';
 
 // Making a life in the Spectrum's page template (OR-2222): the engine's step (CreationFlow, as EngineCreation holds
 // it), its question, its cards as rows four at a time (three and More… where there are more, as the painted page folds
@@ -41,7 +42,9 @@ export class ZxCreation {
       lines: step.how ? [{ text: ZxPages.plain(step.how), kind: 'how' }] : [],
       lit: Math.max(0, shown.findIndex(c => c.id === step.chosen)), busy: app.state.waiting ? ' ' : undefined,
       back: app.state.creation?.back ? () => app.opening.move('back') : app.opening.title,
-      ...step.write !== undefined ? { under: <ZxCreation.Name app={app} placeholder={step.write} /> } : {} };
+      ...step.write !== undefined ? { under: <ZxCreation.Name app={app} placeholder={step.write} /> } : {},
+      // A step of cards with faces (the black cards: the arcana) draws them over the rows (ZxCards.Faces).
+      ...step.id === 'card' ? { body: <ZxCards.Faces step={step} /> } : {} };
   }
   // A card taken: at a step of many, each one taken or let go and the last going on; a name drawn borne as drawn.
   static choose(app: ReaderApp, step: CreationStep, id: string) {

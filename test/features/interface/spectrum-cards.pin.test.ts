@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ZxCards } from '../../../web/reader/spectrum/zx-cards';
+import { ZxTemplates } from '../../../web/reader/spectrum/zx-templates';
+import { CreationFlow } from '../../../src/creation/creation-flow';
+import { Creation } from '../../../web/engine/creation';
+import type { ReaderApp } from '../../../web/reader/reader-app';
+import type { Setting } from '../../../src/creation/protocol';
+import making from '../../../data/origins/making.json';
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The cards in the Spectrum (the owner, 29
+// November: "integrate these cards in the spectrum game particularly"; register OR-2587;
+// doc/design/arcana-2026-11-29.md). The card table is a Spectrum template of its own (web/reader/spectrum/
+// zx-cards.tsx), registered with the frame and drawn while the engine says the company is at a card table
+// (Screen.engaged.table): her leader face up, two hands face down and the company's leader, a strip of the Spectrum's
+// own pixels; the tricks as pips; the rows the engine's. Creation's card step lays the three black cards out the same.
+const app = (table?: object) => ({ state: { phase: 'play', frame: { screen: { engaged: { id: 'x', ...table
+  ? { table } : {} } } } } }) as unknown as ReaderApp;
+describe('Interface › The cards in the Spectrum', () => {
+  it('is a template of its own, drawn while the engine says the company sits at a card table', () => {
+    expect(ZxTemplates.ids()).toContain('cards');
+    expect(ZxTemplates.for(app({ mine: 0, hers: 0, carried: [] }))?.id).toBe('cards');
+    expect(ZxTemplates.for(app())).toBeUndefined();
+  });
+  it('lays out her leader painted, the hands face down and the company\'s black card, with the tricks as pips', () => {
+    const table = { mine: 1, hers: 0, theirs: 'magician', yours: 'masked_heart', carried: ['masked_heart'] };
+    expect(ZxCards.table(table).map(c => c.face.kind)).toEqual(['painted', 'back', 'back', 'black']);
+    expect(ZxCards.table(table).at(-1)).toEqual({ face: { kind: 'black', at: 0 }, bright: true });
+    expect(ZxCards.tricks(table)).toBe('YOU ■□   HER □□');
+    expect(ZxCards.leaders(table)).toBe('Her leader: the Magician. Yours: the Masked Heart.');
+    expect(ZxCards.leaders({ mine: 0, hers: 0, carried: [] })).toBe('You lead with no card.');
+    const html = renderToStaticMarkup(createElement(ZxCards.Spread, { cards: ZxCards.table(table), label: 'the table' }));
+    expect(html).toContain('data-region="cards"');
+    expect(html).toContain('data-cards="4"');
+    expect(html).toMatch(/image-rendering:\s*pixelated/);
+  });
+  it('lays out creation\'s three black cards, the one considered bright', () => {
+    const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' },
+      names: { human: { she: ['Wenna'] } }, party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }],
+      offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, cards: making.cards } };
+    const step = new CreationFlow(setting, Creation.catalog()).steps().find(s => s.id === 'card')!;
+    const html = renderToStaticMarkup(createElement(ZxCards.Faces, { step, lit: 'bonfire' }));
+    expect(html).toContain('data-cards="3"');
+    expect(html).toContain('aria-label="the black cards"');
+  });
+});

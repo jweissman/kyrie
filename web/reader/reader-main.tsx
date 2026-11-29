@@ -36,6 +36,8 @@ class ReaderMain {
       // Every surface earned (the lenses, the map, the encyclopedia, the journal): a spec's earned stage (OR-1245).
       earn: () => app()?.earn(),
       begin: (r: Parameters<ReaderApp['opening']['setOutWith']>[0]) => app()?.opening.setOutWith(r),
+      // Straight to a step of making a life, as the review before setting out goes back to one (contact sheets).
+      step: (id: Parameters<ReaderApp['opening']['to']>[0]) => app()?.opening.to(id),
       act: (command: string, said: string) => app()?.act(command, said), auto: () => app()?.auto(),
       back: () => app()?.back(),
       // A save file opened as the title page opens one (the journey reader's scene view: scripts/journey-scene.ts).
