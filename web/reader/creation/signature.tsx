@@ -25,7 +25,9 @@ export class Signature {
     return (
       <ol className="signature" aria-label="Your life so far">
         {marks.map(x => <li key={x.id} data-id={x.id}><Glyphs.View id={x.id} label={x.name} /></li>)}
-        {face && <li className="face" key={face.id}><img src={face.medium} alt="" decoding="async" /></li>}
+        {/* One place for the likeness, kept as the name is written (it is drawn by the name: 054da1117), so that a
+            letter typed changes its picture and replaces no element of the page (test/names-steady-browser). */}
+        {face && <li className="face" key="face"><img src={face.medium} alt="" decoding="async" /></li>}
       </ol>
     );
   }
