@@ -70,13 +70,16 @@ describe('a reference-only ability', () => {
   });
 });
 
-// The ratchet (§14): no playable ability does nothing, and what the catalogs record they cannot run may not grow
+// The ratchet (§14): no playable ability does nothing (a power whose doing is the world's, Empathy, does it through the
+// Kyr act that invokes it: Ability.world), and what the catalogs record they cannot run may not grow
 // without this number, and the briefing, being changed with it. Counted after Orsino's generated records and Kyr's
 // hand-written ones are merged, as the canon reads them: the keys of every `unsupported` record.
 const UNSUPPORTED_LEDGER = 96;
 describe('the ratchet', () => {
   it('has no playable ability that does nothing', () => {
-    expect(Content.abilities.filter(a => !a.effects.length && a.id !== 'wait').map(a => a.id)).toEqual([]);
+    expect(Content.abilities.filter(a => !a.effects.length && a.id !== 'wait' && !a.world).map(a => a.id)).toEqual([]);
+    // And each of those is invoked by an act of the shared rules (data/rules/minds.kyr's read_feeling for Empathy).
+    expect(Content.abilities.filter(a => a.world).map(a => a.id)).toEqual(['empathy']);
   });
   it('has no more unsupported mechanics than it had', () => {
     const families = [Canon.abilities, Canon.conditions, Canon.traits, Canon.items] as Record<string,

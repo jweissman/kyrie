@@ -35,7 +35,7 @@ export class CardLines {
     discipline: 'of a disciplined mind' };
   static readonly trades: Record<string, string> = { warrior: 'soldier', mage: 'apprentice', thief: 'cutpurse',
     cleric: 'acolyte', bard: 'minstrel', ranger: 'hunter', monk: 'mendicant',
-    mystic: 'hedge-seer' };
+    mystic: 'hermit' };
   static line(id: string): string { return this.lines[id] ?? ''; }
   // A way's rules in plain words, from what MechanicsText says of its modifiers ("1 harder to hit" is "Foes need 1
   // more to hit you"), each a sentence.

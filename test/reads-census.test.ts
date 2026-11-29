@@ -12,8 +12,9 @@ import { ReadsCensus } from '../scripts/performance/reads-census';
 // a wire are schemas more, asked over the walk and giving nothing there: 14 groundings each way, 3,403 -> 3,417 and
 // 2,885 -> 2,899, the rules unchanged.
 // Going in unseen (OR-2095): stealing through a savage band's room is a schema more, asked over the walk and giving
-// nothing to the warrior, who has no stealth: 29 groundings each way, 3,417 -> 3,446 and 2,899 -> 2,928.
-const kept = { rules: 5575, held: 600, groundings: 3446, nothing: 2928 };
+// nothing to the warrior, who has no stealth: 29 groundings each way, 3,417 -> 3,446 and 2,899 -> 2,928. The mystic
+// (OR-2440): Empathy's reading of a feeling, a schema more, asked and giving nothing there: 3,448 and 2,930.
+const kept = { rules: 5575, held: 600, groundings: 3448, nothing: 2930 };
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
