@@ -159,8 +159,8 @@ describe('Interface › The Spectrum\'s sound', () => {
   });
   it('is a setting of Options in the Spectrum\'s dress alone, off the first time', () => {
     const painted: Settings = { size: 'usual', rolls: 'shown', render: 'painted' };
-    expect(OpeningPages.options(painted, false).rows.some(r => r.setting?.key === 'sound')).toBe(false);
-    const row = OpeningPages.options({ ...painted, render: 'spectrum' }, false).rows.find(r => r.setting?.key === 'sound')!;
+    expect(OpeningPages.options(painted, false).rows.some(r => OpeningPages.setting(r)?.key === 'sound')).toBe(false);
+    const row = OpeningPages.options({ ...painted, render: 'spectrum' }, false).rows.find(r => OpeningPages.setting(r)?.key === 'sound')!;
     expect(row).toMatchObject({ id: 'option:sound:on', label: 'Sound', aside: 'Off' });
   });
 });

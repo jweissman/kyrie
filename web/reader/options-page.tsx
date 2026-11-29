@@ -1,13 +1,12 @@
 import type { ReaderApp } from './reader-app';
-import { ReaderOptions, type Options } from './reader-options';
 import { TitlePage } from './title-page';
 import { Identity } from '../../src/presentation/identity';
 import { ChoiceRow } from './stage/choice-row';
 import { PageFrame } from './page-frame';
 import { Build } from './build';
-import type { Paused } from '../../src/creation/first-choice';
 import { OpeningPages, type PageRow } from '../../src/creation/opening-pages';
 import { Surfaces } from '../../src/presentation/surfaces';
+import { PageActs } from './page-acts';
 
 // Options, from the title: the size of the page's letters, whether the dice behind what happens are told ("Wenna
 // makes the persuasion check (d20 16 …)") or only what came of them, and a game saved elsewhere opened from its file;
@@ -47,32 +46,16 @@ export class OptionsPage {
           <span className="build" data-id="build">{` · build ${Build.commit}`}</span></p>
       </>} />;
   }
-  // A row as the engine gives it: a setting's (option:<key>:<value>, what it is now beside it), the save file's, the
-  // encyclopedia's, which opens apart (a link, said so to a reader), or a way back.
+  // A row as the engine gives it, sending its act (PageActs): a setting's (what it is now beside it), the save file's,
+  // the encyclopedia's, which opens apart (a link, said so to a reader), or a way back.
   private static row(app: ReaderApp, row: PageRow) {
-    const set = row.setting;
-    if (row.href) {
-      return <ChoiceRow.Link data={{ action: row.id }} href={row.href} label={<span aria-hidden="true">{row.label}</span>}
+    const act = row.act, set = OpeningPages.setting(row);
+    if (act.kind === 'read') {
+      return <ChoiceRow.Link data={{ action: row.id }} href={act.href} label={<span aria-hidden="true">{row.label}</span>}
         plain="knowing" own={{ target: '_blank', rel: 'noopener', 'data-nav': true, ...row.said ? { 'aria-label': row.said } : {} }} />;
     }
-    const go = set ? OptionsPage.set.bind(null, app, row) : row.id === 'load-file' ? OptionsPage.open
-      : row.id === 'back' && !app.state.frame ? OptionsPage.back.bind(null, app)
-        : OptionsPage.paused.bind(null, app, row.id as Paused);
     return <ChoiceRow.Button data={{ action: set ? 'option' : row.id, ...set ? { key: set.key, id: set.value } : {} }}
       label={row.label} plain="neutral" {...row.glyph ? { glyph: row.glyph } : {}} {...row.aside ? { aside: row.aside } : {}}
-      own={{ 'data-nav': true, ...row.said ? { 'aria-label': row.said } : {} }} onClick={go} />;
-  }
-  private static set(app: ReaderApp, row: PageRow) {
-    const options = OpeningPages.set(app.state.options, row) as Options | undefined;
-    if (!options) { return; }
-    ReaderOptions.write(options);
-    app.setState({ options });
-  }
-  // The file is chosen through the page's own hidden field, as a label had opened it.
-  private static open() { document.getElementById('load')?.click(); }
-  private static back(app: ReaderApp) { app.setState({ phase: 'title' }); }
-  // From a game paused: back into it as it stood, or to the title (the game kept, and Continue there).
-  static paused(app: ReaderApp, way: Paused) {
-    if (way === 'title') { app.opening.title(); } else { app.setState({ phase: 'play' }); }
+      own={{ 'data-nav': true, ...row.said ? { 'aria-label': row.said } : {} }} onClick={PageActs.take(app, row)} />;
   }
 }

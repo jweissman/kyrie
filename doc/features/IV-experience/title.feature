@@ -54,6 +54,21 @@ Feature: The title and Play
     In: Interface › Pages the engine draws
     Test: is asked in the terminal by the same rows, Options said to be the page's
 
+  Scenario: carries its act, the engine's, on every page before play
+    Spec: test/small/page-acts.test.ts
+    In: a row before play
+    Test: carries its act, the engine's, on every page before play
+
+  Scenario: sets what its act names, never what its id says
+    Spec: test/small/page-acts.test.ts
+    In: a row before play
+    Test: sets what its act names, never what its id says
+
+  Scenario: is done by its act in both of the page's clients alike
+    Spec: test/small/page-acts.test.ts
+    In: a row before play
+    Test: is done by its act in both of the page's clients alike
+
   Scenario: asks every page of the beginning with a row, or says that it waits
     Spec: test/features/interface/the-beginning-says-how.pin.test.ts
     In: Interface › The beginning says how to go on
