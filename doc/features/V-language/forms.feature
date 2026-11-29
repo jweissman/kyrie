@@ -130,9 +130,16 @@ Feature: Authoring forms and their lint
       no repertoire or knowledge, and an NPC's "I will" that makes no promise or intention, acts at once in the future
       tense, or is not marked as talk | an external review shared by the owner, 29 November
       (doc/architecture/mission-22-beta/review-2026-11-29-fiction.md)
-    Status: open (29 Nov)
     How: acceptance: two lints in bin/kyrie lint, their counts over the corpus held as ratchets that only fall
     When: M22-beta, World
+    Status: closed (29 Nov, lang-4-1129, landed with the language batch): src/cli/claim-lint.ts, two lints told by
+      bin/kyrie lint as advice at the act: a lesson (Learn, Study, Teach) that, done, changes no repertoire or
+      knowledge, and an "I will" asked for that makes no promise or intention the world keeps; over the authored
+      adventures 7 lessons and 4 "I will"s, held as a ratchet that may only fall (test/claim-census,
+      test/claim-census.baseline.json, CI's suite)
+    Spec: test/small/claim-lint.test.ts
+    In: what an act claims, against what it writes
+    Test: finds a lesson that teaches nothing, and an "I will" asked for that the world does not keep
 
   @OR-2352 @P2 @requirement
   Scenario: No consequence census
