@@ -26,8 +26,8 @@ export class LookbookSite {
       for (const d of Specimens.dresses) {
         for (const v of Specimens.pages(s)) {
           const draw = s.draw[d], at = [s.id, d, v ?? '-'].join('/');
-          const html = draw ? LookbookSite.drawn(() => draw(rows, { ...v ? { variant: v } : {}, told: LookbookSite.quiet }))
-            : `<p>${s.apart?.[d] ?? ''}</p>`;
+          const variant = { ...v ? { variant: v } : {}, told: LookbookSite.quiet };
+          const html = draw ? LookbookSite.drawn(() => draw(rows, variant)) : `<p>${s.apart?.[d] ?? ''}</p>`;
           out.push(`<section data-specimen="${at}">`, html.replace(/></g, '>\n<'), '</section>');
         }
       }
