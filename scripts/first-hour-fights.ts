@@ -9,6 +9,9 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { AsMeant } from '../test/support/as-meant';
 import { HonestPlayer } from '../test/support/honest-player';
 import { FirstHourBands } from './first-hour-bands';
+import { NoviceFights, type Setup } from './novice-fights';
+import { Environment } from '../src/campaign/environment';
+import type { Creature } from '../src/creature';
 
 // The first hour's fights as the supported route's own company plays them (CB-01: "a pinned measure of the first
 // hour's fights as played by the route's own company (one and a hire)"; BRIEF §3.3: consequential, legible, genuinely
@@ -22,10 +25,13 @@ import { FirstHourBands } from './first-hour-bands';
 export interface Fought {
   walk: string; turn: number; command: string; foes: string[]; rounds: number; lost: number; hit: boolean;
   leader?: string; leaderLived: boolean; ended: 'won' | 'fled' | 'fell' | 'undecided'; said: Danger | 'unsaid';
+  // The same fight over seeded trials, from where the company stood as it began (one walk is one sample of the dice):
+  // in how many the company was hit, the fight went past its first round, and the foes' leader lived past it.
+  again?: { trials: number; hit: number; past: number; leaderLived: number };
 }
 interface Walk { name: string; as: string; lines?: string; steps?: number }
 // Where a fight was fought from: the walk, its turn, the company as it stood, and what was said of whom before it.
-interface From { walk: string; turn: number; company: Set<string>; said: Map<string, Danger> }
+interface From { walk: string; turn: number; company: Set<string>; said: Map<string, Danger>; stood?: Creature[] }
 export class FirstHourFights {
   static readonly walks: Walk[] = [
     { name: 'warrior', as: 'human/warrior/Wenna', lines: 'doc/architecture/mission-22/golden/warrior-walk.txt' },
@@ -51,7 +57,29 @@ export class FirstHourFights {
     return { walk: from.walk, turn: from.turn, command: e.action, foes: foes.map(id => FirstHourFights.named(s, id)),
       rounds: r, lost, hit, ...leader ? { leader: FirstHourFights.named(s, leader) } : {},
       leaderLived: at < 0 || round[at]! > 1,
-      ended: fell ? 'fell' : beaten ? 'won' : fled ? 'fled' : 'undecided', said: known ?? 'unsaid' };
+      ended: fell ? 'fell' : beaten ? 'won' : fled ? 'fled' : 'undecided', said: known ?? 'unsaid',
+      ...from.stood && leader ? { again: this.again(s, from.stood, { foes, leader, command: e.action }) } : {} };
+  }
+  static readonly trials = 20;
+  // The fight again over seeded trials, the company as it stood and the foes whole, set up as the game sets one up.
+  private static again(s: PlaySession, stood: Creature[], at: { foes: string[]; leader: string; command: string })
+    : NonNullable<Fought['again']> {
+    const c = s.campaign, creatures = c.readout.creatures, band = /\(([^,]+),([^,)]+)/.exec(at.command)?.[2] ?? '';
+    const foes = at.foes.map(id => creatures.find(k => k.id === id)!).map(k => FirstHourBands.whole(k));
+    const setup: Setup = { seed: `walk:${at.command}`, catalog: c.catalog, company: stood, foes, lead: stood[0]!.id,
+      prisoners: false, place: Environment.encounter(c.world, c.playerActor!, stood.map(k => k.id), band) };
+    const out = { trials: this.trials, hit: 0, past: 0, leaderLived: 0 }, ours = new Set(stood.map(k => k.id));
+    for (let t = 0; t < this.trials; t++) {
+      const battle = NoviceFights.battle(setup, `${setup.seed}:${t}`), told: CombatEvent[] = [];
+      while (!battle.state.outcome) { told.push(...battle.step(NoviceFights.next(battle, setup, 'stand'))); }
+      const round: number[] = [];
+      let r = 0;
+      for (const x of told) { if (x.type === 'initiative') { r++; } round.push(r); }
+      const died = FirstHourFights.died(told, at.leader);
+      out.hit += Number(told.some(x => x.type === 'damage' && ours.has(x.target) && x.amount > 0));
+      out.past += Number(r > 1); out.leaderLived += Number(died < 0 || round[died]! > 1);
+    }
+    return out;
   }
   private static hp(s: PlaySession, id: string): number {
     return s.campaign.readout.creatures.find(k => k.id === id)?.base.maxHp ?? 0;
@@ -74,9 +102,11 @@ export class FirstHourFights {
     for (const [turn, line] of lines.entries()) {
       for (const [id, d] of this.said(s)) { said.set(id, d); }
       const from = s.campaign.history.length, company = new Set(s.campaign.readout.partyIds);
+      const stood = s.campaign.readout.partyIds.map(id => s.campaign.readout.creatures.find(k => k.id === id))
+        .filter((k): k is Creature => !!k).map(k => structuredClone(k));
       if (w.lines) { await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
       for (const e of s.campaign.history.slice(from)) {
-        if (e.combat.some(x => x.type === 'initiative')) { out.push(this.read(s, e, { walk: w.name, turn, company, said })); }
+        if (e.combat.some(x => x.type === 'initiative')) { out.push(this.read(s, e, { walk: w.name, turn, company, said, stood })); }
       }
       if (ScreenModel.build(s.campaign).party.every(m => m.hp <= 0)) { break; }
     }
