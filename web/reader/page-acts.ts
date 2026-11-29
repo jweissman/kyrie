@@ -25,6 +25,8 @@ export class PageActs {
       case 'file': document.getElementById('load')?.click(); return;
       // Drawn as a link, which opens it apart; sent, it is opened so too.
       case 'read': window.open(act.href, '_blank', 'noopener'); return;
+      // A page of the encyclopedia in the frame (BookPages, OR-2514): where in it, the engine's to say.
+      case 'book': app.setState({ phase: 'book', book: act.at }); return;
       case 'wait': return;
     }
   }

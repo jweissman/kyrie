@@ -10,7 +10,8 @@ import { Build } from '../build';
 import { EndingPage } from '../../../src/presentation/ending-page';
 import { PageActs } from '../page-acts';
 import { ZxConsole } from './zx-console';
-import type { ZxParts } from './zx-screen';
+import type { ZxLine, ZxParts } from './zx-screen';
+import { BookPages, type BookLeaf } from '../../../src/creation/book-pages';
 import type { ZxRow } from './zx-rows';
 
 // The Spectrum's page template (OR-2222) for the pages before play, each the engine's (OpeningPages, OR-382): the
@@ -29,7 +30,35 @@ export class ZxPages {
       go: PageActs.take(app, row) }));
     return { kind: 'page', id: 'title', title: named.game, lines: [{ text: page.line ?? '', kind: 'line' },
       ...page.told ? [{ text: page.told, kind: 'told' }] : []], rows, lit: 0,
-      head: [Identity.spoken(named.studio)] };
+      head: [Identity.spoken(named.studio)], ...page.book ? { under: ZxPages.quiet(app, page.book) } : {} };
+  }
+  // The title's quiet book link (OpeningPages.book, OR-2514): the engine's row, under the rows and never one of them,
+  // dim in the Spectrum's ink, sending its act.
+  static quiet(app: ReaderApp, row: PageRow) {
+    return <button type="button" className="zx-quiet" data-control="zx-quiet" data-action={row.id} {...row.said ? { 'aria-label': row.said } : {}}
+      onClick={PageActs.take(app, row)}>{ZxPages.plain(row.label)}</button>;
+  }
+  // A page of the encyclopedia (BookPages, OR-2514): the four as rows, each what it is for when lit; the callings;
+  // a calling's page a page deep as lines (its line in play, its six, its statbox, its levels, its account, its ways).
+  static book(app: ReaderApp): ZxParts {
+    const at = app.state.book ?? BookPages.four, page = BookPages.page(at, app.state.catalog, app.state.options);
+    const rows: ZxRow[] = page.rows.map(row => ({ id: row.id, label: ZxPages.plain(row.label),
+      ...row.aside ? { aside: ZxPages.plain(row.aside) } : {}, ...row.say ? { say: ZxPages.plain(row.say) } : {},
+      ...row.act.kind === 'read' ? { href: row.act.href } : {}, go: PageActs.take(app, row) }));
+    const back = page.rows.find(r => r.id === page.back);
+    return { kind: 'page', id: `book:${at}`, head: [ZxPages.plain(BookPages.heading)], title: ZxPages.plain(page.ask),
+      lines: [...page.line ? [{ text: ZxPages.plain(page.line), kind: 'line' }] : [],
+        ...page.waits ? [{ text: ZxPages.plain(page.waits), kind: 'how' }] : [],
+        ...page.leaf ? ZxPages.leaf(page.leaf) : []], rows, lit: 0, ...back ? { back: PageActs.take(app, back) } : {} };
+  }
+  private static leaf(leaf: BookLeaf): ZxLine[] {
+    const e = leaf.entry, said = (t: string, kind?: string): ZxLine => ({ text: ZxPages.plain(t), ...kind ? { kind } : {} });
+    return [...leaf.play ? [said(leaf.play, 'line')] : [],
+      ...e.scores ? [said(e.scores.map(([k, v]) => `${k.toUpperCase()} ${v > 0 ? `+${v}` : v < 0 ? `-${-v}` : '0'}`).join('  '))] : [],
+      ...(e.statbox ?? []).map(([k, v]) => said(`${k}: ${v}`)),
+      ...(e.levels ?? []).map(l => said(`Level ${l.level}: ${[l.casts, ...l.gains].filter(Boolean).join('; ') || '-'}`, 'how')),
+      ...(e.text ?? []).map(p => said(p.heading ? `${p.heading}. ${p.text}` : p.text, 'told')),
+      ...e.ways?.length ? [said('Its ways', 'line'), ...e.ways.map(w => said(`${w.name}. ${w.line}`))] : []];
   }
   // How a new game begins, or the game put away: BeginMenu's rows, with their presses (a hold where a kept game would
   // be let go).

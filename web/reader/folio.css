@@ -72,6 +72,33 @@
   color: var(--dim); }
 [data-theme="folio"].options-page .colophon .build { font: 400 12px/1.4 var(--do); font-style: normal; }
 
+/* The encyclopedia's own pages in the frame (BookPage, OR-2514), on the folio as Options is: the book's running head
+   over its name, its line under it; its four cards held up two to a line (one on a phone, its words then its title
+   and count), ruled in ink on the paper, never a hue; the callings each a row by its figure; a calling's page its leaf,
+   a page deep (creation's book's parts: its statbox, its levels, its account and its ways), its rows under it. */
+[data-theme="folio"].book-page .folio-sheet { max-width: 60em; }
+[data-theme="folio"].book-page .book-running { margin: 0 0 6px; font: 500 11px/1.4 var(--do); letter-spacing: .2em;
+  text-transform: uppercase; color: var(--dim); }
+[data-theme="folio"].book-page .book-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+[data-theme="folio"].book-page .book-line { margin: 0 0 22px; font: italic 400 16px/1.5 var(--told); color: var(--dim); }
+[data-theme="folio"].book-page .book-sheet { margin: 0 0 26px; max-width: 46em; }
+.book-page .book-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 0 22px; }
+.book-page .book-card { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;
+  min-height: 150px; padding: 20px 22px 16px; border: 1px solid var(--edge); border-radius: 2px;
+  background: var(--choice-ground); color: var(--ink); cursor: pointer; }
+.book-page .book-card:is(:hover, :focus-visible) { background: var(--choice-ground-hot); border-color: var(--edge-strong); }
+.book-page .book-card h2 { margin: 0; font: 300 28px/1.15 var(--do); color: var(--ink); }
+.book-page .book-card p { flex: 1 1 auto; margin: 0; font: 400 15.5px/1.45 var(--told); color: var(--dim); }
+.book-page .book-card-figures { display: flex; flex-wrap: wrap; gap: 8px; color: var(--ink); }
+.book-page .book-card-n { font: 500 11px/1.3 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+[data-theme="folio"].book-page .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--row-gap);
+  max-width: var(--menu-rows, 32em); }
+@media (max-width: 640px) {
+  .book-page .book-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .book-page .book-card { min-height: 0; padding: 12px 16px 10px; }
+  .book-page .book-card p { display: none; }
+}
+
 /* Into the Book from the dark world, a quiet ease (OR-1119, the second review: the cut from a dark scene to the lit
    leaf was "a flashlight in the eyes"): the table is there at once, and the leaf comes up on it over 220 ms, from
    nothing and a few pixels low; no flash, no page turning, and none at all for one who asks for less motion. */

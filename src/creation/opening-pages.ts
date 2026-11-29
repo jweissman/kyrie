@@ -2,6 +2,8 @@ import { FirstChoice, type Beginning, type Kept, type Where } from './first-choi
 import { Identity } from '../presentation/identity';
 import { Presses, type Press } from '../presentation/press';
 import { Prologue } from '../presentation/prologue';
+import type { Figure } from './protocol';
+import type { BookLeaf } from './book-pages';
 
 // The pages before play as the engine's (the owner's ruling on OR-382, 24 November: "every screen in the app is just
 // the engine telling the presentation layer what to do within a fixed, simple layout with different hints"): the
@@ -21,29 +23,34 @@ export type Instrument = 'stars';
 // draws every page, the title among them, in the Spectrum's dress, and no page's own theme stands over it.
 // sky: where the stars' instrument stands its signs, each round the ring in degrees from overhead, and the one overhead
 // as the page comes (CreationReview.sky, OR-1976): the page turns the ring from there and reads the sign overhead.
+// present: the page's grouped rows held up as cards (the encyclopedia's four, OR-2514), each its words, what it is for
+// and its figures; every other row as a row.
 export type Theme = 'folio' | 'spectrum';
 export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: Theme;
+  present?: 'cards';
   sky?: { signs: { id: string; at: number }[]; zenith?: string } }
 // What a row before play does (OR-2410), the engine's to say and every client's to send as it is, never a row's id
 // mapped to a call (the title's, New Game's, the game put away's, Options' and the end of a life's had been mapped so
 // in each client: TitlePage.row, BeginMenu.rows, OptionsPage.row, ZxPages, BookStage.ended, TerminalPlay): the game
 // kept here taken up; New Game, which asks how a new life begins; a new life begun, built or at once; this country
 // again after a death in it; Options; the game put away (Quit); back to the title; back into the game paused; a
-// setting set, to what; a save file opened; an address opened apart (the encyclopedia); and a row that waits.
+// setting set, to what; a save file opened; an address opened apart (the encyclopedia); a page of the encyclopedia
+// in the frame (BookPages: the four, the callings, a calling's own; OR-2514); and a row that waits.
 export type PageAct = { kind: 'continue' } | { kind: 'new' } | { kind: 'begin'; how: Beginning } | { kind: 'again' }
   | { kind: 'options' } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
   | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
-  | { kind: 'wait' };
+  | { kind: 'book'; at: string } | { kind: 'wait' };
 // A row: its id, its words, what it does (act), and as needed what it does said to a reader (said), what the row the
 // keys are on means (say), what it is now (aside), the group it stands under, its emblem, and whether its mark holds
-// every tone (the way into a new life, as the title has always drawn it).
+// every tone (the way into a new life, as the title has always drawn it); a calling's figure before its words, and
+// the figures a card holds up (the callings' card: FigureMark, OR-2512).
 export interface PageRow {
   id: string; label: string; act: PageAct; said?: string; say?: string; aside?: string; group?: string;
-  glyph?: string; every?: true;
+  glyph?: string; every?: true; figure?: Figure; figures?: Figure[];
   // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
   press?: Press;
 }
-export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting';
+export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
   // A line said under the rows, plainly, never a row (a kept game this build could not open).
@@ -53,6 +60,11 @@ export interface EnginePage {
   // What a page that cannot yet go on says of it, plainly: that it waits, its row standing under it until it can be
   // taken (OR-2104).
   waits?: string;
+  // The title's quiet way into the encyclopedia (OR-2514): a row of the engine's with its own act, drawn apart from
+  // the page's rows and never one of them (its four stay four).
+  book?: PageRow;
+  // A page of the encyclopedia, a page deep (a calling's: BookLeaf); and the row its way back is (Escape's).
+  leaf?: BookLeaf; back?: string;
 }
 // How the page is read (the settings Options sets): the size of its letters, whether the dice are told, and how the
 // whole is rendered: painted, as the page is, or in the Spectrum's dress (OR-2222; unset, painted).
@@ -87,7 +99,10 @@ export class OpeningPages {
   // Options and Quit, in that order (OR-1683: New Game at the top; test/features/interface/title-four.pin holds it).
   // What else it had offered has gone inside: the world a new life begins in is New Game's to ask, the encyclopedia
   // is Options' row, and the campaigns for testing are the address's alone (?campaign=). The game's name its heading
-  // and its line under it, the embers behind it.
+  // and its line under it, the embers behind it; and the encyclopedia, by a quiet book link under the rows, a row of
+  // its own act and never a fifth of them (OR-2514): in play it stays unearned until a library is stood in.
+  static readonly book: PageRow = { id: 'encyclopedia', label: 'The encyclopedia',
+    said: 'The encyclopedia: where to begin', act: { kind: 'book', at: 'four' } };
   static title(kept?: Kept): EnginePage {
     const step = FirstChoice.title(kept);
     return { id: 'title', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', heading: 'name' },
@@ -97,7 +112,7 @@ export class OpeningPages {
         ...c.id === 'begin' ? { every: true as const } : {} })),
       { id: 'options', label: 'Options', act: { kind: 'options' } },
       { id: 'quit', label: 'Quit', said: 'Quit: put the game away, kept as it is', act: { kind: 'quit' } }],
-      ...step.told ? { told: step.told } : {} };
+      book: OpeningPages.book, ...step.told ? { told: step.told } : {} };
   }
   // New Game (FirstChoice.step): its question over its rows, over the embers; where a country is kept, which world.
   static begin(where: Where = {}): EnginePage {

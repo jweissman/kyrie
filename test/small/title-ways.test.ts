@@ -14,12 +14,14 @@ describe("the title's ways in", () => {
   const html = renderToStaticMarkup(createElement(TitlePage.View, { app }));
   it('offers New Game alone as a way in with nothing kept, then Options and Quit', () => {
     const menu = /<nav class="title-menu"[^>]*>(.*?)<\/nav>/s.exec(html)?.[1] ?? '';
-    expect([...menu.matchAll(/data-action="([^"]+)"/g)].map(m => m[1])).toEqual(['begin', 'options', 'quit']);
+    // And the encyclopedia's quiet book link under them, the engine's row, never a row of the four (OR-2514).
+    expect([...menu.matchAll(/data-action="([^"]+)"/g)].map(m => m[1])).toEqual(['begin', 'options', 'quit',
+      'encyclopedia']);
     expect(menu).toContain('>New Game<');
     // No row carries an icon (the studio's emblem beside the name is the heading's, not a row's).
     expect([...menu.matchAll(/<li>.*?<\/li>/gs)].some(m => m[0].includes('<svg'))).toBe(false);
   });
-  // Once earned, in a game paused, by a library stood in (compactification, OR-1243); never on the title.
+  // Once earned, in a game paused, by a library stood in (compactification, OR-1243); never a row of the title.
   it('keeps the encyclopedia in Options, marked in the knowledge blue at its left, with no icon', () => {
     const options = renderToStaticMarkup(createElement(OptionsPage.View, { app: { state: { options: { size: 'usual',
       rolls: 'shown' }, frame: { screen: { surfaces: ['the_encyclopedia'] } } },
@@ -27,6 +29,8 @@ describe("the title's ways in", () => {
     const row = /<a [^>]*data-action="encyclopedia"[^>]*>(.*?)<\/a>/.exec(options)?.[1] ?? '';
     expect(row).toMatch(/^<i class="prism-bar row-mark" style="--prism:var\(--tone-blue\)"/);
     expect(row).not.toContain('<svg');
-    expect(html).not.toContain('encyclopedia');
+    // On the title, only its quiet book link: no row of it, and no link opening it apart (OR-2514).
+    expect(html).not.toContain('href="encyclopedia/');
+    expect(html.match(/class="choice-row[^"]*"[^>]*data-action="encyclopedia"/)).toBeNull();
   });
 });

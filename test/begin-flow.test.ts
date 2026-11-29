@@ -18,8 +18,9 @@ import { ReaderStore, type SavedGame } from '../web/reader/reader-store';
 // kept the title draws New Game alone; pressed, its rows are drawn at once, the engine asked nothing (the
 // country drawn already, while the title showed); a life at once asks for that country and sets out rolled, and the
 // page is in play in the country drawn ahead. A kept game this build cannot open is refused and said, never migrated.
-// The title's rows after its ways in: Options and Quit, the engine's too (OpeningPages.title, OR-382, OR-1072).
-const apart = ['options', 'quit'];
+// The title's rows after its ways in: Options and Quit, the engine's too (OpeningPages.title, OR-382, OR-1072); and
+// under them the encyclopedia's quiet book link, the engine's row with its own act, never one of them (OR-2514).
+const apart = ['options', 'quit', 'encyclopedia'];
 class Page {
   state = { phase: 'title', options: {}, campaign: '', seed: '', party: [], editing: -1, view: 'here', cursor: 0,
     open: [], member: '', stage: '', error: '' } as unknown as AppState;

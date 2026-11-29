@@ -29,6 +29,8 @@ describe('Interface › Pages the engine draws', () => {
     const page = OpeningPages.title(kept);
     expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue', 'options', 'quit']);
     expect(page.hints).toEqual({ backdrop: 'embers', heading: 'name' });
+    // And the encyclopedia, a quiet book link (OR-2514): a row of the engine's with its own act, apart from its rows.
+    expect(page.book).toEqual(OpeningPages.book);
     // Its line under the name, the engine's words (OR-529), drawn under the heading with the studio's emblem beside it.
     expect(page.line).toBe(Identity.line);
     const drawn = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
@@ -43,7 +45,7 @@ describe('Interface › Pages the engine draws', () => {
   });
   it('is drawn by the page as the engine gives it, no row of the page\'s own', () => {
     const title = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
-    expect(menu(title)).toEqual(OpeningPages.title(kept).rows.map(r => r.id));
+    expect(menu(title)).toEqual([...OpeningPages.title(kept).rows.map(r => r.id), OpeningPages.book.id]);
     const begin = renderToStaticMarkup(createElement(TitlePage.View, { app: app('begin') }));
     expect(menu(begin)).toEqual(OpeningPages.begin({ kept: kept.seed }).rows.map(r => r.id));
     const closed = renderToStaticMarkup(createElement(TitlePage.View, { app: app('closed') }));

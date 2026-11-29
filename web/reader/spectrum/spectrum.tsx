@@ -71,6 +71,7 @@ export class Spectrum {
       case 'title': return <ZxScreen.View parts={ZxPages.title(app)} />;
       case 'begin': case 'closed': return <ZxScreen.View parts={ZxPages.begin(app)} />;
       case 'options': return <ZxScreen.View parts={ZxPages.options(app)} />;
+      case 'book': return <ZxScreen.View parts={ZxPages.book(app)} />;
       case 'company': return <ZxCreation.View app={app} />;
       case 'loading': return <ZxScreen.View parts={ZxPages.loading(app)} />;
       default: return <Spectrum.Play app={app} />;

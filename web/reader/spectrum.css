@@ -140,6 +140,10 @@
 .rail-mark.zx-diamond.tone-blue { color: #00FFFF; }
 .rail-mark.zx-diamond.tone-violet { color: #FF00FF; }
 .rail-mark.zx-diamond:focus-visible { background: var(--zx-ink); }
+/* The title's quiet book link (OpeningPages.book, OR-2514): words in the dim ink under the rows, bright under the hand;
+   no box, no key, never a row. */
+.zx-quiet { all: unset; box-sizing: border-box; display: block; margin: 0.5em 0 0 2ch; color: var(--zx-dim); cursor: pointer; }
+.zx-quiet:is(:hover, :focus-visible) { color: var(--zx-bright); }
 .zx-input { display: flex; gap: 1ch; color: var(--zx-bright); }
 .zx-input input { flex: 1; min-width: 0; font: inherit; color: var(--zx-bright); background: var(--zx-paper); border: 0;
   border-radius: 0; outline: none; caret-color: var(--zx-bright); padding: 0; }
