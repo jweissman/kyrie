@@ -73,9 +73,10 @@ describe('A Parliament of Books: the bond and the yard', () => {
 
   // The Awls are three against one: Binders' lads with mallets, not soldiers (M17-45: as warriors they had beaten a
   // lone warrior of the third level eleven nights in twelve, weary or rested; as the tradesmen they are, he stands on
-  // ten in twelve). Here the company has slept and eaten, on a seed's night it wins.
+  // ten in twelve). Here the company has slept and eaten, on a seed's night it wins. (Initiative rolled once a fight,
+  // the combat study of 29 November: 'awls8' is lost now, and three of nine seeds stop the Awls, 'awls1' the first.)
   it('is in Doble\'s yard when the Awls come, and beats them off; Kit Sews the Pleas', async () => {
-    const j = await Calamy.start('awls8', warrior);
+    const j = await Calamy.start('awls1', warrior);
     await Calamy.play(j, 'go:hall_floor', 'Talk to Warden', 'eats his dinner', 'Take your leave', 'go:press_room', 'Talk to Kit',
       'what would bring him back', 'Take your leave', 'go:hall_floor', 'Talk to Warden', 'journeyman.s wage', 'Take your leave',
       'go:press_room', 'Talk to Kit', 'Warden says yes', '?Take your leave', 'go:doble_office', 'Talk to Ambrose', 'what he is printing',
