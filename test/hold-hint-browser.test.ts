@@ -34,23 +34,27 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a held row, by the mouse and the ke
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: true, query: '?world=kite' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.mouse.move(8, 792);
-    expect(await at(page)).toBe('you');
-    await tap(page, 0);
-    await page.waitForSelector('.creation-book', { timeout: 4000 });
-    expect(await at(page)).toBe('you');
-    const row = '.composed-rows [data-option]:not([data-option="more"]) >> nth=1';
-    await page.locator(row).focus();
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(400);
-    expect(await at(page)).toBe('you');
-    await page.locator(row).focus();
-    await page.keyboard.down('Enter'); await page.waitForTimeout(900); await page.keyboard.up('Enter');
-    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'you',
-      null, { timeout: 4000 });
+    // How one presents, asked first (the steps in the order of their weight: d39fec89d), is not held: a short click
+    // goes on.
     expect(await at(page)).toBe('presenting');
     await tap(page, 0);
     await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'presenting',
       null, { timeout: 4000 });
+    // The next step is held: a short click reads a row and stays, its page opened.
+    const held = await at(page);
+    await page.waitForTimeout(400);
+    await tap(page, 0);
+    await page.waitForSelector('.creation-book', { timeout: 4000 });
+    expect(await at(page)).toBe(held);
+    const row = '.composed-rows [data-option]:not([data-option="more"]) >> nth=1';
+    await page.locator(row).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(400);
+    expect(await at(page)).toBe(held);
+    await page.locator(row).focus();
+    await page.keyboard.down('Enter'); await page.waitForTimeout(900); await page.keyboard.up('Enter');
+    await page.waitForFunction(h => document.querySelector('.creation')?.getAttribute('data-page') !== h,
+      held, { timeout: 4000 });
     expect(await hinted(page)).toEqual([]);
     expect(errors).toEqual([]);
     await page.close();

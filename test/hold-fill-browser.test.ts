@@ -50,32 +50,35 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a finger on a row', () => {
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(`file://${join(site, 'mono.html')}?world=a1&render=painted`);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    // A row of the first step (the ancestry, held): down a moment, it fills; lifted, its page is open and it stays.
+    // How one presents, the first step asked (the steps in the order of their weight, Presses.weight: d39fec89d), is
+    // not held: a tap takes it.
     const sel = '[data-menu] .choice-row[data-option]';
     await page.waitForSelector(sel); await page.waitForTimeout(600);
-    expect(await page.getAttribute(sel, 'data-press')).toBe('hold');
-    let cdp = await Fill.down(page, sel);
-    await page.waitForTimeout(250);
-    const mid = await page.evaluate(Fill.look, sel);
-    expect([mid.ring, mid.holding, mid.page]).toEqual([0, true, 'you']);
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await page.waitForTimeout(700);
-    const read = await page.evaluate(Fill.look, sel);
-    expect([read.holding, read.page, read.book]).toEqual([false, 'you', true]);
-    // Held past its time, the row it opened is taken: the page goes on.
-    cdp = await Fill.down(page, sel);
-    await page.waitForTimeout(900);
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'you', null,
-      { timeout: 4000 });
-    // How one presents is not held: a tap takes it.
     expect(await page.getAttribute('.creation', 'data-page')).toBe('presenting');
     expect(await page.getAttribute(sel, 'data-press')).toBe(null);
-    cdp = await Fill.down(page, sel);
+    let cdp = await Fill.down(page, sel);
     await page.waitForTimeout(120);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'presenting',
       null, { timeout: 4000 });
+    // A row of the next step (held): down a moment, it fills; lifted, its page is open and it stays.
+    const held = await page.getAttribute('.creation', 'data-page');
+    await page.waitForSelector(sel); await page.waitForTimeout(600);
+    expect(await page.getAttribute(sel, 'data-press')).toBe('hold');
+    cdp = await Fill.down(page, sel);
+    await page.waitForTimeout(250);
+    const mid = await page.evaluate(Fill.look, sel);
+    expect([mid.ring, mid.holding, mid.page]).toEqual([0, true, held]);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(700);
+    const read = await page.evaluate(Fill.look, sel);
+    expect([read.holding, read.page, read.book]).toEqual([false, held, true]);
+    // Held past its time, the row it opened is taken: the page goes on.
+    cdp = await Fill.down(page, sel);
+    await page.waitForTimeout(900);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForFunction(h => document.querySelector('.creation')?.getAttribute('data-page') !== h, held,
+      { timeout: 4000 });
     expect(errors).toEqual([]);
     await context.close();
   }, 300000);

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { MonoDriver } from './support/mono-driver';
 
 // What is on a way, and what can be done about it, are under the way: the thing's name, and each thing to do as a row
 // of its own. Found by an independent review of the deployed game: looking at the speaking door, the lift's cage and a
@@ -87,7 +88,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a thing on a way', () => {
     const lie = page.locator('.act', { hasText: 'Lie as you are' });
     expect(await lie.count()).toBe(1);
     expect(await page.locator('[data-id="need"]').textContent()).toContain('Hild: asleep');
-    for (let i = 0; i < 12 && await lie.count(); i++) { await lie.first().click(); await driver.settle(); }
+    // Lain again, it is held to be done again (Frame.repeat, OR-2226), as a player holds it.
+    const lying = '.act:has-text("Lie as you are")';
+    for (let i = 0; i < 12 && await lie.count(); i++) { await MonoDriver.press(page, lying); await driver.settle(); }
     expect(await page.locator('.act', { hasText: 'Lie as you are' }).count()).toBe(0);
     const back = page.locator('.act.opens-go, ol.led [data-act^="exit:"]', { hasText: /to the hall/i });
     expect(await back.count()).toBe(1);

@@ -51,9 +51,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a tap commits', () => {
     await Tapping.once(page, act, touch); await d.settle();
     expect(await Tapping.told(d)).toBeGreaterThan(told);
     expect(await page.locator('[data-hold], .ix-reticle').count()).toBe(0);
-    // And by its key, once, where the keys are.
+    // And by its key, once, where the keys are: another of them, the one just done being held to be done again
+    // (Frame.repeat, OR-2226: a press of it alone reads nothing).
     if (!touch) {
-      const now = await Tapping.told(d), again = await Tapping.sustained(page, d);
+      const now = await Tapping.told(d), again = `${await Tapping.sustained(page, d)}:not([data-press="hold"])`;
+      expect(await page.locator(again).count()).toBeGreaterThan(0);
       await page.locator(again).first().focus();
       await page.keyboard.press('Enter'); await d.settle();
       expect(await Tapping.told(d)).toBeGreaterThan(now);

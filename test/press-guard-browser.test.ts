@@ -93,15 +93,19 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     expect(await Sent.count(page) - before).toBe(1);
     // The place came back under a hand that has not moved: a row under it (its hover forced, wherever the hand rests)
     // is not lit; nor once the hand moves, a hover being shown nowhere (the owner, 18 November, OR-97).
+    // The row, not the likeness the four draw for the same talk (a portrait, which has no ground of its own: the
+    // first of the selector had been it since likenesses joined the four, and was read lit beside the rows' tint).
     expect(await page.evaluate(() => document.documentElement.dataset.still)).toBe('');
+    const row = `.choice-row${talk}`;
+    expect(await page.locator(row).count()).toBeGreaterThan(0);
     const cdp = await context.newCDPSession(page), { root } = await cdp.send('DOM.getDocument');
-    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: `${talk}` });
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: row });
     await cdp.send('CSS.enable'); await cdp.send('DOM.enable');
     await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] });
-    expect(await Sent.ground(page, talk)).toBe(false);
+    expect(await Sent.ground(page, row)).toBe(false);
     await page.mouse.move(40, 40, { steps: 2 }); await page.mouse.move(60, 52, { steps: 2 });
     await page.waitForTimeout(200);
-    expect(await Sent.ground(page, talk)).toBe(false);
+    expect(await Sent.ground(page, row)).toBe(false);
     expect(errors).toEqual([]);
     await context.close();
   }, 300000);
