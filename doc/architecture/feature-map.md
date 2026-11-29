@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 514 pins (483 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 805 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 320 capabilities, 149 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 514 pins (483 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 810 live rows, 288 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1488,7 +1488,12 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 - **The machine's limits declared and held: budgets, capacities and modes** · represented · 1 met · 0 wanted · 0 defects
 - **Switching between a run, an inspection and a rendering, keeping one's place** · represented · 1 met · 1 wanted · 0 defects
   - requirement OR-3185 P3: Frictionless switching between a live run, a saved snapshot and an inspection state: each opened…
-- **Fast feedback while shaping content: a change seen in motion at once** · represented · 1 met · 0 wanted · 0 defects
+- **Fast feedback while shaping content: a change seen in motion at once** · represented · 6 met · 5 wanted · 0 defects
+  - requirement OR-3822 P2: The mono page's own author's mode, on the dev server alone: a row or a told line opened to its…
+  - direction OR-3823 P3: Beyond words, an author adds a simple interaction (an act at a place, with its guard, its result…
+  - requirement OR-3824 P2: The engine says which declaration told each line (an Observe, a Topic's answer, a Rule's say, a…
+  - direction OR-3825 P3: Studio grows into an editor of Kyr itself: a module opened beside the scene it tells, its…
+  - requirement OR-3826 P3: A draft of a template the engine imports as text (data/generation/town/*.kyrt) is seen in a town…
 
 ### Rules that compose
 

@@ -50,6 +50,7 @@ import { JourneyRead } from './journey-read';
 import { ReviewTool } from './review-tool';
 import { DeemWorkbench } from './deem-workbench';
 import { StatsTool } from './stats-tool';
+import { StudioTool } from './studio/studio-tool';
 import { readFileSync } from 'node:fs';
 
 export class KyrieCli {
@@ -89,6 +90,8 @@ export class KyrieCli {
     '                beside the corpus\'s median; counted from the compiled modules, nothing played)',
     '           bin/kyrie kyr check <file.kyr> | kyr run <file.kyr> [<act> ...]  (Kyr alone, on its reference interpreter:',
     '                packages/kyr-lang/src/examples/door.kyr; doc/authoring/semantics.md)',
+    '           bin/kyrie studio mcp [--session <name>]  (the author\'s mode, for an agent: where a line was written,',
+    '                drafts seen at once, saved through the guard into a worktree of its own; doc/authoring/studio.md)',
     'Check:     bin/kyrie verify <adventure> [--steps n] [--played "who, when"]  (before handing in: compiled, lint, names,',
     '                repeats, tests, traces, reach, and what no play reached; doc/authoring/checklist.md)',
     '           bin/kyrie test [bun test arguments] | validate',
@@ -98,6 +101,7 @@ export class KyrieCli {
     const [mode = 'help', path = '', argument] = args, rest = args.slice(1);
     switch (mode) {
       case 'lint': return KyrLint.main(rest);
+      case 'studio': return StudioTool.main(rest);
       case 'kyr': return this.kyr(rest);
       case 'names': return AdventureNames.main(rest);
       case 'suggest': return SuggestTool.main(rest);
