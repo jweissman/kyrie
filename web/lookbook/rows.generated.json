@@ -198,12 +198,12 @@
        "warrior"
       ],
       "face": {
-       "id": "warrior-human-woman",
-       "src": "paintings/pcs/warrior-human-woman.webp",
-       "medium": "paintings/pcs/medium/warrior-human-woman.webp",
+       "id": "warrior-human-man-humans-i",
+       "src": "paintings/pcs/warrior-human-man-humans-i.webp",
+       "medium": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
        "at": [
         0.5,
-        0.35
+        0.36
        ]
       },
       "calling": "warrior",
@@ -1374,6 +1374,14 @@
     }
    },
    "opening": [],
+   "atmosphere": {
+    "weather": "clear",
+    "wind": false,
+    "light": "day",
+    "sky": "open",
+    "words": [],
+    "where": "t__green"
+   },
    "chronicle": [],
    "transcript": {
     "version": 1,
@@ -2229,6 +2237,785 @@
       "company/0:Wait and watch, until something changes",
       "company/0:Make camp for the night"
      ]
+    },
+    "books": {
+     "pack": {
+      "sections": [
+       {
+        "id": "pack:t__party_1",
+        "title": "Wenna carries",
+        "tone": "item",
+        "glyph": "○",
+        "choices": [
+         {
+          "id": "t__party_1__battleaxe",
+          "label": "A battleaxe",
+          "tone": "item",
+          "about": "A heavy axe designed for powerful slashing attacks. In use.",
+          "note": "in use · weapon",
+          "children": [
+           {
+            "id": "t__party_1__battleaxe/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__battleaxe)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__battleaxe",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__ring",
+          "label": "Ring mail",
+          "tone": "item",
+          "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+          "note": "in use · body",
+          "children": [
+           {
+            "id": "t__party_1__ring/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__ring)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__ring",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__torch",
+          "label": "A torch",
+          "tone": "item",
+          "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+          "children": [
+           {
+            "id": "t__party_1__torch/0:Light",
+            "label": "Light",
+            "tone": "item",
+            "command": "light_item(t__party_1__torch)",
+            "minutes": 1,
+            "does": "light_item",
+            "targets": [
+             "t__party_1__torch",
+             "torch",
+             "t__member_party_1"
+            ]
+           },
+           {
+            "id": "t__party_1__torch/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__torch)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__torch",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__pole",
+          "label": "A ten-foot pole",
+          "tone": "item",
+          "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+          "children": [
+           {
+            "id": "t__party_1__pole/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__pole)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__pole",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__candle",
+          "label": "A candle",
+          "tone": "item",
+          "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+          "children": [
+           {
+            "id": "t__party_1__candle/0:Light",
+            "label": "Light",
+            "tone": "item",
+            "command": "light_item(t__party_1__candle)",
+            "minutes": 1,
+            "does": "light_item",
+            "targets": [
+             "t__party_1__candle",
+             "candle",
+             "t__member_party_1"
+            ]
+           },
+           {
+            "id": "t__party_1__candle/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__candle)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__candle",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "choices": [
+       {
+        "id": "t__party_1__battleaxe",
+        "label": "A battleaxe",
+        "tone": "item",
+        "about": "A heavy axe designed for powerful slashing attacks. In use.",
+        "note": "in use · weapon",
+        "children": [
+         {
+          "id": "t__party_1__battleaxe/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__battleaxe)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__battleaxe",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__battleaxe/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__battleaxe)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__battleaxe",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__ring",
+        "label": "Ring mail",
+        "tone": "item",
+        "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+        "note": "in use · body",
+        "children": [
+         {
+          "id": "t__party_1__ring/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__ring)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__ring",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__ring/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__ring)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__ring",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__torch",
+        "label": "A torch",
+        "tone": "item",
+        "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+        "children": [
+         {
+          "id": "t__party_1__torch/0:Light",
+          "label": "Light",
+          "tone": "item",
+          "command": "light_item(t__party_1__torch)",
+          "minutes": 1,
+          "does": "light_item",
+          "targets": [
+           "t__party_1__torch",
+           "torch",
+           "t__member_party_1"
+          ]
+         },
+         {
+          "id": "t__party_1__torch/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__torch)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__torch",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__torch/0:Light",
+        "label": "Light",
+        "tone": "item",
+        "command": "light_item(t__party_1__torch)",
+        "minutes": 1,
+        "does": "light_item",
+        "targets": [
+         "t__party_1__torch",
+         "torch",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__torch/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__torch)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__torch",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__pole",
+        "label": "A ten-foot pole",
+        "tone": "item",
+        "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+        "children": [
+         {
+          "id": "t__party_1__pole/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__pole)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__pole",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__pole/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__pole)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__pole",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__candle",
+        "label": "A candle",
+        "tone": "item",
+        "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+        "children": [
+         {
+          "id": "t__party_1__candle/0:Light",
+          "label": "Light",
+          "tone": "item",
+          "command": "light_item(t__party_1__candle)",
+          "minutes": 1,
+          "does": "light_item",
+          "targets": [
+           "t__party_1__candle",
+           "candle",
+           "t__member_party_1"
+          ]
+         },
+         {
+          "id": "t__party_1__candle/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__candle)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__candle",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__candle/0:Light",
+        "label": "Light",
+        "tone": "item",
+        "command": "light_item(t__party_1__candle)",
+        "minutes": 1,
+        "does": "light_item",
+        "targets": [
+         "t__party_1__candle",
+         "candle",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__candle/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__candle)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__candle",
+         "t__member_party_1"
+        ]
+       }
+      ],
+      "within": [
+       [],
+       [
+        "t__party_1__battleaxe"
+       ],
+       [],
+       [
+        "t__party_1__ring"
+       ],
+       [],
+       [
+        "t__party_1__torch"
+       ],
+       [
+        "t__party_1__torch"
+       ],
+       [],
+       [
+        "t__party_1__pole"
+       ],
+       [],
+       [
+        "t__party_1__candle"
+       ],
+       [
+        "t__party_1__candle"
+       ]
+      ]
+     },
+     "company": {
+      "t__party_1": {
+       "sections": [
+        {
+         "id": "acts",
+         "title": "What can be done",
+         "tone": "member",
+         "glyph": "·",
+         "choices": []
+        },
+        {
+         "id": "pack:t__party_1",
+         "title": "Wenna carries",
+         "tone": "item",
+         "glyph": "○",
+         "choices": [
+          {
+           "id": "t__party_1__battleaxe",
+           "label": "A battleaxe",
+           "tone": "item",
+           "about": "A heavy axe designed for powerful slashing attacks. In use.",
+           "note": "in use · weapon",
+           "children": [
+            {
+             "id": "t__party_1__battleaxe/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__battleaxe)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__battleaxe",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__ring",
+           "label": "Ring mail",
+           "tone": "item",
+           "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+           "note": "in use · body",
+           "children": [
+            {
+             "id": "t__party_1__ring/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__ring)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__ring",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__torch",
+           "label": "A torch",
+           "tone": "item",
+           "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+           "children": [
+            {
+             "id": "t__party_1__torch/0:Light",
+             "label": "Light",
+             "tone": "item",
+             "command": "light_item(t__party_1__torch)",
+             "minutes": 1,
+             "does": "light_item",
+             "targets": [
+              "t__party_1__torch",
+              "torch",
+              "t__member_party_1"
+             ]
+            },
+            {
+             "id": "t__party_1__torch/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__torch)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__torch",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__pole",
+           "label": "A ten-foot pole",
+           "tone": "item",
+           "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+           "children": [
+            {
+             "id": "t__party_1__pole/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__pole)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__pole",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__candle",
+           "label": "A candle",
+           "tone": "item",
+           "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+           "children": [
+            {
+             "id": "t__party_1__candle/0:Light",
+             "label": "Light",
+             "tone": "item",
+             "command": "light_item(t__party_1__candle)",
+             "minutes": 1,
+             "does": "light_item",
+             "targets": [
+              "t__party_1__candle",
+              "candle",
+              "t__member_party_1"
+             ]
+            },
+            {
+             "id": "t__party_1__candle/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__candle)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__candle",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "choices": [
+        {
+         "id": "t__party_1__battleaxe",
+         "label": "A battleaxe",
+         "tone": "item",
+         "about": "A heavy axe designed for powerful slashing attacks. In use.",
+         "note": "in use · weapon",
+         "children": [
+          {
+           "id": "t__party_1__battleaxe/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__battleaxe)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__battleaxe",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__battleaxe/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__battleaxe)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__battleaxe",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__ring",
+         "label": "Ring mail",
+         "tone": "item",
+         "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+         "note": "in use · body",
+         "children": [
+          {
+           "id": "t__party_1__ring/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__ring)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__ring",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__ring/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__ring)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__ring",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__torch",
+         "label": "A torch",
+         "tone": "item",
+         "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+         "children": [
+          {
+           "id": "t__party_1__torch/0:Light",
+           "label": "Light",
+           "tone": "item",
+           "command": "light_item(t__party_1__torch)",
+           "minutes": 1,
+           "does": "light_item",
+           "targets": [
+            "t__party_1__torch",
+            "torch",
+            "t__member_party_1"
+           ]
+          },
+          {
+           "id": "t__party_1__torch/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__torch)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__torch",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__torch/0:Light",
+         "label": "Light",
+         "tone": "item",
+         "command": "light_item(t__party_1__torch)",
+         "minutes": 1,
+         "does": "light_item",
+         "targets": [
+          "t__party_1__torch",
+          "torch",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__torch/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__torch)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__torch",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__pole",
+         "label": "A ten-foot pole",
+         "tone": "item",
+         "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+         "children": [
+          {
+           "id": "t__party_1__pole/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__pole)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__pole",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__pole/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__pole)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__pole",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__candle",
+         "label": "A candle",
+         "tone": "item",
+         "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+         "children": [
+          {
+           "id": "t__party_1__candle/0:Light",
+           "label": "Light",
+           "tone": "item",
+           "command": "light_item(t__party_1__candle)",
+           "minutes": 1,
+           "does": "light_item",
+           "targets": [
+            "t__party_1__candle",
+            "candle",
+            "t__member_party_1"
+           ]
+          },
+          {
+           "id": "t__party_1__candle/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__candle)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__candle",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__candle/0:Light",
+         "label": "Light",
+         "tone": "item",
+         "command": "light_item(t__party_1__candle)",
+         "minutes": 1,
+         "does": "light_item",
+         "targets": [
+          "t__party_1__candle",
+          "candle",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__candle/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__candle)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__candle",
+          "t__member_party_1"
+         ]
+        }
+       ],
+       "within": [
+        [],
+        [
+         "t__party_1__battleaxe"
+        ],
+        [],
+        [
+         "t__party_1__ring"
+        ],
+        [],
+        [
+         "t__party_1__torch"
+        ],
+        [
+         "t__party_1__torch"
+        ],
+        [],
+        [
+         "t__party_1__pole"
+        ],
+        [],
+        [
+         "t__party_1__candle"
+        ],
+        [
+         "t__party_1__candle"
+        ]
+       ]
+      }
+     }
     },
     "marks": {
      "place": [
@@ -3558,12 +4345,12 @@
        "warrior"
       ],
       "face": {
-       "id": "warrior-human-woman",
-       "src": "paintings/pcs/warrior-human-woman.webp",
-       "medium": "paintings/pcs/medium/warrior-human-woman.webp",
+       "id": "warrior-human-man-humans-i",
+       "src": "paintings/pcs/warrior-human-man-humans-i.webp",
+       "medium": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
        "at": [
         0.5,
-        0.35
+        0.36
        ]
       },
       "calling": "warrior",
@@ -4813,6 +5600,14 @@
     }
    },
    "opening": [],
+   "atmosphere": {
+    "weather": "clear",
+    "wind": false,
+    "light": "day",
+    "sky": "open",
+    "words": [],
+    "where": "t__green"
+   },
    "chronicle": [],
    "transcript": {
     "version": 1,
@@ -5636,6 +6431,785 @@
       "company/0:Wait and watch, until something changes",
       "company/0:Make camp for the night"
      ]
+    },
+    "books": {
+     "pack": {
+      "sections": [
+       {
+        "id": "pack:t__party_1",
+        "title": "Wenna carries",
+        "tone": "item",
+        "glyph": "○",
+        "choices": [
+         {
+          "id": "t__party_1__battleaxe",
+          "label": "A battleaxe",
+          "tone": "item",
+          "about": "A heavy axe designed for powerful slashing attacks. In use.",
+          "note": "in use · weapon",
+          "children": [
+           {
+            "id": "t__party_1__battleaxe/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__battleaxe)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__battleaxe",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__ring",
+          "label": "Ring mail",
+          "tone": "item",
+          "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+          "note": "in use · body",
+          "children": [
+           {
+            "id": "t__party_1__ring/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__ring)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__ring",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__torch",
+          "label": "A torch",
+          "tone": "item",
+          "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+          "children": [
+           {
+            "id": "t__party_1__torch/0:Light",
+            "label": "Light",
+            "tone": "item",
+            "command": "light_item(t__party_1__torch)",
+            "minutes": 1,
+            "does": "light_item",
+            "targets": [
+             "t__party_1__torch",
+             "torch",
+             "t__member_party_1"
+            ]
+           },
+           {
+            "id": "t__party_1__torch/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__torch)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__torch",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__pole",
+          "label": "A ten-foot pole",
+          "tone": "item",
+          "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+          "children": [
+           {
+            "id": "t__party_1__pole/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__pole)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__pole",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__candle",
+          "label": "A candle",
+          "tone": "item",
+          "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+          "children": [
+           {
+            "id": "t__party_1__candle/0:Light",
+            "label": "Light",
+            "tone": "item",
+            "command": "light_item(t__party_1__candle)",
+            "minutes": 1,
+            "does": "light_item",
+            "targets": [
+             "t__party_1__candle",
+             "candle",
+             "t__member_party_1"
+            ]
+           },
+           {
+            "id": "t__party_1__candle/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__candle)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__candle",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "choices": [
+       {
+        "id": "t__party_1__battleaxe",
+        "label": "A battleaxe",
+        "tone": "item",
+        "about": "A heavy axe designed for powerful slashing attacks. In use.",
+        "note": "in use · weapon",
+        "children": [
+         {
+          "id": "t__party_1__battleaxe/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__battleaxe)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__battleaxe",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__battleaxe/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__battleaxe)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__battleaxe",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__ring",
+        "label": "Ring mail",
+        "tone": "item",
+        "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+        "note": "in use · body",
+        "children": [
+         {
+          "id": "t__party_1__ring/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__ring)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__ring",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__ring/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__ring)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__ring",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__torch",
+        "label": "A torch",
+        "tone": "item",
+        "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+        "children": [
+         {
+          "id": "t__party_1__torch/0:Light",
+          "label": "Light",
+          "tone": "item",
+          "command": "light_item(t__party_1__torch)",
+          "minutes": 1,
+          "does": "light_item",
+          "targets": [
+           "t__party_1__torch",
+           "torch",
+           "t__member_party_1"
+          ]
+         },
+         {
+          "id": "t__party_1__torch/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__torch)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__torch",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__torch/0:Light",
+        "label": "Light",
+        "tone": "item",
+        "command": "light_item(t__party_1__torch)",
+        "minutes": 1,
+        "does": "light_item",
+        "targets": [
+         "t__party_1__torch",
+         "torch",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__torch/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__torch)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__torch",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__pole",
+        "label": "A ten-foot pole",
+        "tone": "item",
+        "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+        "children": [
+         {
+          "id": "t__party_1__pole/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__pole)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__pole",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__pole/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__pole)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__pole",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__candle",
+        "label": "A candle",
+        "tone": "item",
+        "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+        "children": [
+         {
+          "id": "t__party_1__candle/0:Light",
+          "label": "Light",
+          "tone": "item",
+          "command": "light_item(t__party_1__candle)",
+          "minutes": 1,
+          "does": "light_item",
+          "targets": [
+           "t__party_1__candle",
+           "candle",
+           "t__member_party_1"
+          ]
+         },
+         {
+          "id": "t__party_1__candle/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__candle)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__candle",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__candle/0:Light",
+        "label": "Light",
+        "tone": "item",
+        "command": "light_item(t__party_1__candle)",
+        "minutes": 1,
+        "does": "light_item",
+        "targets": [
+         "t__party_1__candle",
+         "candle",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__candle/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__candle)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__candle",
+         "t__member_party_1"
+        ]
+       }
+      ],
+      "within": [
+       [],
+       [
+        "t__party_1__battleaxe"
+       ],
+       [],
+       [
+        "t__party_1__ring"
+       ],
+       [],
+       [
+        "t__party_1__torch"
+       ],
+       [
+        "t__party_1__torch"
+       ],
+       [],
+       [
+        "t__party_1__pole"
+       ],
+       [],
+       [
+        "t__party_1__candle"
+       ],
+       [
+        "t__party_1__candle"
+       ]
+      ]
+     },
+     "company": {
+      "t__party_1": {
+       "sections": [
+        {
+         "id": "acts",
+         "title": "What can be done",
+         "tone": "member",
+         "glyph": "·",
+         "choices": []
+        },
+        {
+         "id": "pack:t__party_1",
+         "title": "Wenna carries",
+         "tone": "item",
+         "glyph": "○",
+         "choices": [
+          {
+           "id": "t__party_1__battleaxe",
+           "label": "A battleaxe",
+           "tone": "item",
+           "about": "A heavy axe designed for powerful slashing attacks. In use.",
+           "note": "in use · weapon",
+           "children": [
+            {
+             "id": "t__party_1__battleaxe/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__battleaxe)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__battleaxe",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__ring",
+           "label": "Ring mail",
+           "tone": "item",
+           "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+           "note": "in use · body",
+           "children": [
+            {
+             "id": "t__party_1__ring/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__ring)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__ring",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__torch",
+           "label": "A torch",
+           "tone": "item",
+           "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+           "children": [
+            {
+             "id": "t__party_1__torch/0:Light",
+             "label": "Light",
+             "tone": "item",
+             "command": "light_item(t__party_1__torch)",
+             "minutes": 1,
+             "does": "light_item",
+             "targets": [
+              "t__party_1__torch",
+              "torch",
+              "t__member_party_1"
+             ]
+            },
+            {
+             "id": "t__party_1__torch/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__torch)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__torch",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__pole",
+           "label": "A ten-foot pole",
+           "tone": "item",
+           "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+           "children": [
+            {
+             "id": "t__party_1__pole/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__pole)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__pole",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__candle",
+           "label": "A candle",
+           "tone": "item",
+           "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+           "children": [
+            {
+             "id": "t__party_1__candle/0:Light",
+             "label": "Light",
+             "tone": "item",
+             "command": "light_item(t__party_1__candle)",
+             "minutes": 1,
+             "does": "light_item",
+             "targets": [
+              "t__party_1__candle",
+              "candle",
+              "t__member_party_1"
+             ]
+            },
+            {
+             "id": "t__party_1__candle/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__candle)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__candle",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "choices": [
+        {
+         "id": "t__party_1__battleaxe",
+         "label": "A battleaxe",
+         "tone": "item",
+         "about": "A heavy axe designed for powerful slashing attacks. In use.",
+         "note": "in use · weapon",
+         "children": [
+          {
+           "id": "t__party_1__battleaxe/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__battleaxe)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__battleaxe",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__battleaxe/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__battleaxe)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__battleaxe",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__ring",
+         "label": "Ring mail",
+         "tone": "item",
+         "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+         "note": "in use · body",
+         "children": [
+          {
+           "id": "t__party_1__ring/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__ring)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__ring",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__ring/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__ring)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__ring",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__torch",
+         "label": "A torch",
+         "tone": "item",
+         "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+         "children": [
+          {
+           "id": "t__party_1__torch/0:Light",
+           "label": "Light",
+           "tone": "item",
+           "command": "light_item(t__party_1__torch)",
+           "minutes": 1,
+           "does": "light_item",
+           "targets": [
+            "t__party_1__torch",
+            "torch",
+            "t__member_party_1"
+           ]
+          },
+          {
+           "id": "t__party_1__torch/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__torch)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__torch",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__torch/0:Light",
+         "label": "Light",
+         "tone": "item",
+         "command": "light_item(t__party_1__torch)",
+         "minutes": 1,
+         "does": "light_item",
+         "targets": [
+          "t__party_1__torch",
+          "torch",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__torch/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__torch)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__torch",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__pole",
+         "label": "A ten-foot pole",
+         "tone": "item",
+         "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+         "children": [
+          {
+           "id": "t__party_1__pole/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__pole)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__pole",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__pole/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__pole)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__pole",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__candle",
+         "label": "A candle",
+         "tone": "item",
+         "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+         "children": [
+          {
+           "id": "t__party_1__candle/0:Light",
+           "label": "Light",
+           "tone": "item",
+           "command": "light_item(t__party_1__candle)",
+           "minutes": 1,
+           "does": "light_item",
+           "targets": [
+            "t__party_1__candle",
+            "candle",
+            "t__member_party_1"
+           ]
+          },
+          {
+           "id": "t__party_1__candle/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__candle)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__candle",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__candle/0:Light",
+         "label": "Light",
+         "tone": "item",
+         "command": "light_item(t__party_1__candle)",
+         "minutes": 1,
+         "does": "light_item",
+         "targets": [
+          "t__party_1__candle",
+          "candle",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__candle/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__candle)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__candle",
+          "t__member_party_1"
+         ]
+        }
+       ],
+       "within": [
+        [],
+        [
+         "t__party_1__battleaxe"
+        ],
+        [],
+        [
+         "t__party_1__ring"
+        ],
+        [],
+        [
+         "t__party_1__torch"
+        ],
+        [
+         "t__party_1__torch"
+        ],
+        [],
+        [
+         "t__party_1__pole"
+        ],
+        [],
+        [
+         "t__party_1__candle"
+        ],
+        [
+         "t__party_1__candle"
+        ]
+       ]
+      }
+     }
     },
     "marks": {
      "place": [
@@ -6987,12 +8561,12 @@
        "warrior"
       ],
       "face": {
-       "id": "warrior-human-woman",
-       "src": "paintings/pcs/warrior-human-woman.webp",
-       "medium": "paintings/pcs/medium/warrior-human-woman.webp",
+       "id": "warrior-human-man-humans-i",
+       "src": "paintings/pcs/warrior-human-man-humans-i.webp",
+       "medium": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
        "at": [
         0.5,
-        0.35
+        0.36
        ]
       },
       "calling": "warrior",
@@ -8310,6 +9884,14 @@
     }
    },
    "opening": [],
+   "atmosphere": {
+    "weather": "clear",
+    "wind": false,
+    "light": "day",
+    "sky": "open",
+    "words": [],
+    "where": "t__green"
+   },
    "chronicle": [
     {
      "at": "Day 1, 8:00 a.m.",
@@ -9175,6 +10757,785 @@
       "company/0:Wait and watch, until something changes",
       "company/0:Make camp for the night"
      ]
+    },
+    "books": {
+     "pack": {
+      "sections": [
+       {
+        "id": "pack:t__party_1",
+        "title": "Wenna carries",
+        "tone": "item",
+        "glyph": "○",
+        "choices": [
+         {
+          "id": "t__party_1__battleaxe",
+          "label": "A battleaxe",
+          "tone": "item",
+          "about": "A heavy axe designed for powerful slashing attacks. In use.",
+          "note": "in use · weapon",
+          "children": [
+           {
+            "id": "t__party_1__battleaxe/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__battleaxe)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__battleaxe",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__ring",
+          "label": "Ring mail",
+          "tone": "item",
+          "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+          "note": "in use · body",
+          "children": [
+           {
+            "id": "t__party_1__ring/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__ring)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__ring",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__torch",
+          "label": "A torch",
+          "tone": "item",
+          "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+          "children": [
+           {
+            "id": "t__party_1__torch/0:Light",
+            "label": "Light",
+            "tone": "item",
+            "command": "light_item(t__party_1__torch)",
+            "minutes": 1,
+            "does": "light_item",
+            "targets": [
+             "t__party_1__torch",
+             "torch",
+             "t__member_party_1"
+            ]
+           },
+           {
+            "id": "t__party_1__torch/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__torch)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__torch",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__pole",
+          "label": "A ten-foot pole",
+          "tone": "item",
+          "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+          "children": [
+           {
+            "id": "t__party_1__pole/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__pole)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__pole",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__candle",
+          "label": "A candle",
+          "tone": "item",
+          "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+          "children": [
+           {
+            "id": "t__party_1__candle/0:Light",
+            "label": "Light",
+            "tone": "item",
+            "command": "light_item(t__party_1__candle)",
+            "minutes": 1,
+            "does": "light_item",
+            "targets": [
+             "t__party_1__candle",
+             "candle",
+             "t__member_party_1"
+            ]
+           },
+           {
+            "id": "t__party_1__candle/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__candle)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__candle",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "choices": [
+       {
+        "id": "t__party_1__battleaxe",
+        "label": "A battleaxe",
+        "tone": "item",
+        "about": "A heavy axe designed for powerful slashing attacks. In use.",
+        "note": "in use · weapon",
+        "children": [
+         {
+          "id": "t__party_1__battleaxe/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__battleaxe)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__battleaxe",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__battleaxe/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__battleaxe)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__battleaxe",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__ring",
+        "label": "Ring mail",
+        "tone": "item",
+        "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+        "note": "in use · body",
+        "children": [
+         {
+          "id": "t__party_1__ring/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__ring)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__ring",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__ring/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__ring)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__ring",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__torch",
+        "label": "A torch",
+        "tone": "item",
+        "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+        "children": [
+         {
+          "id": "t__party_1__torch/0:Light",
+          "label": "Light",
+          "tone": "item",
+          "command": "light_item(t__party_1__torch)",
+          "minutes": 1,
+          "does": "light_item",
+          "targets": [
+           "t__party_1__torch",
+           "torch",
+           "t__member_party_1"
+          ]
+         },
+         {
+          "id": "t__party_1__torch/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__torch)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__torch",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__torch/0:Light",
+        "label": "Light",
+        "tone": "item",
+        "command": "light_item(t__party_1__torch)",
+        "minutes": 1,
+        "does": "light_item",
+        "targets": [
+         "t__party_1__torch",
+         "torch",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__torch/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__torch)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__torch",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__pole",
+        "label": "A ten-foot pole",
+        "tone": "item",
+        "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+        "children": [
+         {
+          "id": "t__party_1__pole/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__pole)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__pole",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__pole/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__pole)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__pole",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__candle",
+        "label": "A candle",
+        "tone": "item",
+        "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+        "children": [
+         {
+          "id": "t__party_1__candle/0:Light",
+          "label": "Light",
+          "tone": "item",
+          "command": "light_item(t__party_1__candle)",
+          "minutes": 1,
+          "does": "light_item",
+          "targets": [
+           "t__party_1__candle",
+           "candle",
+           "t__member_party_1"
+          ]
+         },
+         {
+          "id": "t__party_1__candle/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__candle)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__candle",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__candle/0:Light",
+        "label": "Light",
+        "tone": "item",
+        "command": "light_item(t__party_1__candle)",
+        "minutes": 1,
+        "does": "light_item",
+        "targets": [
+         "t__party_1__candle",
+         "candle",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__candle/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__candle)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__candle",
+         "t__member_party_1"
+        ]
+       }
+      ],
+      "within": [
+       [],
+       [
+        "t__party_1__battleaxe"
+       ],
+       [],
+       [
+        "t__party_1__ring"
+       ],
+       [],
+       [
+        "t__party_1__torch"
+       ],
+       [
+        "t__party_1__torch"
+       ],
+       [],
+       [
+        "t__party_1__pole"
+       ],
+       [],
+       [
+        "t__party_1__candle"
+       ],
+       [
+        "t__party_1__candle"
+       ]
+      ]
+     },
+     "company": {
+      "t__party_1": {
+       "sections": [
+        {
+         "id": "acts",
+         "title": "What can be done",
+         "tone": "member",
+         "glyph": "·",
+         "choices": []
+        },
+        {
+         "id": "pack:t__party_1",
+         "title": "Wenna carries",
+         "tone": "item",
+         "glyph": "○",
+         "choices": [
+          {
+           "id": "t__party_1__battleaxe",
+           "label": "A battleaxe",
+           "tone": "item",
+           "about": "A heavy axe designed for powerful slashing attacks. In use.",
+           "note": "in use · weapon",
+           "children": [
+            {
+             "id": "t__party_1__battleaxe/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__battleaxe)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__battleaxe",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__ring",
+           "label": "Ring mail",
+           "tone": "item",
+           "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+           "note": "in use · body",
+           "children": [
+            {
+             "id": "t__party_1__ring/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__ring)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__ring",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__torch",
+           "label": "A torch",
+           "tone": "item",
+           "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+           "children": [
+            {
+             "id": "t__party_1__torch/0:Light",
+             "label": "Light",
+             "tone": "item",
+             "command": "light_item(t__party_1__torch)",
+             "minutes": 1,
+             "does": "light_item",
+             "targets": [
+              "t__party_1__torch",
+              "torch",
+              "t__member_party_1"
+             ]
+            },
+            {
+             "id": "t__party_1__torch/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__torch)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__torch",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__pole",
+           "label": "A ten-foot pole",
+           "tone": "item",
+           "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+           "children": [
+            {
+             "id": "t__party_1__pole/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__pole)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__pole",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__candle",
+           "label": "A candle",
+           "tone": "item",
+           "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+           "children": [
+            {
+             "id": "t__party_1__candle/0:Light",
+             "label": "Light",
+             "tone": "item",
+             "command": "light_item(t__party_1__candle)",
+             "minutes": 1,
+             "does": "light_item",
+             "targets": [
+              "t__party_1__candle",
+              "candle",
+              "t__member_party_1"
+             ]
+            },
+            {
+             "id": "t__party_1__candle/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__candle)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__candle",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "choices": [
+        {
+         "id": "t__party_1__battleaxe",
+         "label": "A battleaxe",
+         "tone": "item",
+         "about": "A heavy axe designed for powerful slashing attacks. In use.",
+         "note": "in use · weapon",
+         "children": [
+          {
+           "id": "t__party_1__battleaxe/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__battleaxe)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__battleaxe",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__battleaxe/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__battleaxe)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__battleaxe",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__ring",
+         "label": "Ring mail",
+         "tone": "item",
+         "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+         "note": "in use · body",
+         "children": [
+          {
+           "id": "t__party_1__ring/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__ring)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__ring",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__ring/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__ring)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__ring",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__torch",
+         "label": "A torch",
+         "tone": "item",
+         "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+         "children": [
+          {
+           "id": "t__party_1__torch/0:Light",
+           "label": "Light",
+           "tone": "item",
+           "command": "light_item(t__party_1__torch)",
+           "minutes": 1,
+           "does": "light_item",
+           "targets": [
+            "t__party_1__torch",
+            "torch",
+            "t__member_party_1"
+           ]
+          },
+          {
+           "id": "t__party_1__torch/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__torch)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__torch",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__torch/0:Light",
+         "label": "Light",
+         "tone": "item",
+         "command": "light_item(t__party_1__torch)",
+         "minutes": 1,
+         "does": "light_item",
+         "targets": [
+          "t__party_1__torch",
+          "torch",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__torch/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__torch)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__torch",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__pole",
+         "label": "A ten-foot pole",
+         "tone": "item",
+         "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+         "children": [
+          {
+           "id": "t__party_1__pole/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__pole)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__pole",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__pole/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__pole)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__pole",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__candle",
+         "label": "A candle",
+         "tone": "item",
+         "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+         "children": [
+          {
+           "id": "t__party_1__candle/0:Light",
+           "label": "Light",
+           "tone": "item",
+           "command": "light_item(t__party_1__candle)",
+           "minutes": 1,
+           "does": "light_item",
+           "targets": [
+            "t__party_1__candle",
+            "candle",
+            "t__member_party_1"
+           ]
+          },
+          {
+           "id": "t__party_1__candle/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__candle)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__candle",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__candle/0:Light",
+         "label": "Light",
+         "tone": "item",
+         "command": "light_item(t__party_1__candle)",
+         "minutes": 1,
+         "does": "light_item",
+         "targets": [
+          "t__party_1__candle",
+          "candle",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__candle/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__candle)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__candle",
+          "t__member_party_1"
+         ]
+        }
+       ],
+       "within": [
+        [],
+        [
+         "t__party_1__battleaxe"
+        ],
+        [],
+        [
+         "t__party_1__ring"
+        ],
+        [],
+        [
+         "t__party_1__torch"
+        ],
+        [
+         "t__party_1__torch"
+        ],
+        [],
+        [
+         "t__party_1__pole"
+        ],
+        [],
+        [
+         "t__party_1__candle"
+        ],
+        [
+         "t__party_1__candle"
+        ]
+       ]
+      }
+     }
     },
     "marks": {
      "place": [
@@ -10523,12 +12884,12 @@
        "warrior"
       ],
       "face": {
-       "id": "warrior-human-woman",
-       "src": "paintings/pcs/warrior-human-woman.webp",
-       "medium": "paintings/pcs/medium/warrior-human-woman.webp",
+       "id": "warrior-human-man-humans-i",
+       "src": "paintings/pcs/warrior-human-man-humans-i.webp",
+       "medium": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
        "at": [
         0.5,
-        0.35
+        0.36
        ]
       },
       "calling": "warrior",
@@ -11862,6 +14223,14 @@
     }
    },
    "opening": [],
+   "atmosphere": {
+    "weather": "clear",
+    "wind": false,
+    "light": "day",
+    "sky": "open",
+    "words": [],
+    "where": "t__green"
+   },
    "chronicle": [
     {
      "at": "Day 1, 8:00 a.m.",
@@ -12735,6 +15104,785 @@
       "company/0:Wait and watch, until something changes",
       "company/0:Make camp for the night"
      ]
+    },
+    "books": {
+     "pack": {
+      "sections": [
+       {
+        "id": "pack:t__party_1",
+        "title": "Wenna carries",
+        "tone": "item",
+        "glyph": "○",
+        "choices": [
+         {
+          "id": "t__party_1__battleaxe",
+          "label": "A battleaxe",
+          "tone": "item",
+          "about": "A heavy axe designed for powerful slashing attacks. In use.",
+          "note": "in use · weapon",
+          "children": [
+           {
+            "id": "t__party_1__battleaxe/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__battleaxe)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__battleaxe",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__ring",
+          "label": "Ring mail",
+          "tone": "item",
+          "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+          "note": "in use · body",
+          "children": [
+           {
+            "id": "t__party_1__ring/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__ring)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__ring",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__torch",
+          "label": "A torch",
+          "tone": "item",
+          "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+          "children": [
+           {
+            "id": "t__party_1__torch/0:Light",
+            "label": "Light",
+            "tone": "item",
+            "command": "light_item(t__party_1__torch)",
+            "minutes": 1,
+            "does": "light_item",
+            "targets": [
+             "t__party_1__torch",
+             "torch",
+             "t__member_party_1"
+            ]
+           },
+           {
+            "id": "t__party_1__torch/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__torch)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__torch",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__pole",
+          "label": "A ten-foot pole",
+          "tone": "item",
+          "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+          "children": [
+           {
+            "id": "t__party_1__pole/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__pole)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__pole",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         },
+         {
+          "id": "t__party_1__candle",
+          "label": "A candle",
+          "tone": "item",
+          "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+          "children": [
+           {
+            "id": "t__party_1__candle/0:Light",
+            "label": "Light",
+            "tone": "item",
+            "command": "light_item(t__party_1__candle)",
+            "minutes": 1,
+            "does": "light_item",
+            "targets": [
+             "t__party_1__candle",
+             "candle",
+             "t__member_party_1"
+            ]
+           },
+           {
+            "id": "t__party_1__candle/0:Set down here",
+            "label": "Set down here",
+            "tone": "item",
+            "command": "put_item(t__party_1__candle)",
+            "minutes": 1,
+            "does": "put_item",
+            "targets": [
+             "t__party_1__candle",
+             "t__member_party_1"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "choices": [
+       {
+        "id": "t__party_1__battleaxe",
+        "label": "A battleaxe",
+        "tone": "item",
+        "about": "A heavy axe designed for powerful slashing attacks. In use.",
+        "note": "in use · weapon",
+        "children": [
+         {
+          "id": "t__party_1__battleaxe/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__battleaxe)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__battleaxe",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__battleaxe/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__battleaxe)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__battleaxe",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__ring",
+        "label": "Ring mail",
+        "tone": "item",
+        "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+        "note": "in use · body",
+        "children": [
+         {
+          "id": "t__party_1__ring/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__ring)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__ring",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__ring/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__ring)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__ring",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__torch",
+        "label": "A torch",
+        "tone": "item",
+        "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+        "children": [
+         {
+          "id": "t__party_1__torch/0:Light",
+          "label": "Light",
+          "tone": "item",
+          "command": "light_item(t__party_1__torch)",
+          "minutes": 1,
+          "does": "light_item",
+          "targets": [
+           "t__party_1__torch",
+           "torch",
+           "t__member_party_1"
+          ]
+         },
+         {
+          "id": "t__party_1__torch/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__torch)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__torch",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__torch/0:Light",
+        "label": "Light",
+        "tone": "item",
+        "command": "light_item(t__party_1__torch)",
+        "minutes": 1,
+        "does": "light_item",
+        "targets": [
+         "t__party_1__torch",
+         "torch",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__torch/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__torch)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__torch",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__pole",
+        "label": "A ten-foot pole",
+        "tone": "item",
+        "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+        "children": [
+         {
+          "id": "t__party_1__pole/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__pole)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__pole",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__pole/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__pole)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__pole",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__candle",
+        "label": "A candle",
+        "tone": "item",
+        "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+        "children": [
+         {
+          "id": "t__party_1__candle/0:Light",
+          "label": "Light",
+          "tone": "item",
+          "command": "light_item(t__party_1__candle)",
+          "minutes": 1,
+          "does": "light_item",
+          "targets": [
+           "t__party_1__candle",
+           "candle",
+           "t__member_party_1"
+          ]
+         },
+         {
+          "id": "t__party_1__candle/0:Set down here",
+          "label": "Set down here",
+          "tone": "item",
+          "command": "put_item(t__party_1__candle)",
+          "minutes": 1,
+          "does": "put_item",
+          "targets": [
+           "t__party_1__candle",
+           "t__member_party_1"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "t__party_1__candle/0:Light",
+        "label": "Light",
+        "tone": "item",
+        "command": "light_item(t__party_1__candle)",
+        "minutes": 1,
+        "does": "light_item",
+        "targets": [
+         "t__party_1__candle",
+         "candle",
+         "t__member_party_1"
+        ]
+       },
+       {
+        "id": "t__party_1__candle/0:Set down here",
+        "label": "Set down here",
+        "tone": "item",
+        "command": "put_item(t__party_1__candle)",
+        "minutes": 1,
+        "does": "put_item",
+        "targets": [
+         "t__party_1__candle",
+         "t__member_party_1"
+        ]
+       }
+      ],
+      "within": [
+       [],
+       [
+        "t__party_1__battleaxe"
+       ],
+       [],
+       [
+        "t__party_1__ring"
+       ],
+       [],
+       [
+        "t__party_1__torch"
+       ],
+       [
+        "t__party_1__torch"
+       ],
+       [],
+       [
+        "t__party_1__pole"
+       ],
+       [],
+       [
+        "t__party_1__candle"
+       ],
+       [
+        "t__party_1__candle"
+       ]
+      ]
+     },
+     "company": {
+      "t__party_1": {
+       "sections": [
+        {
+         "id": "acts",
+         "title": "What can be done",
+         "tone": "member",
+         "glyph": "·",
+         "choices": []
+        },
+        {
+         "id": "pack:t__party_1",
+         "title": "Wenna carries",
+         "tone": "item",
+         "glyph": "○",
+         "choices": [
+          {
+           "id": "t__party_1__battleaxe",
+           "label": "A battleaxe",
+           "tone": "item",
+           "about": "A heavy axe designed for powerful slashing attacks. In use.",
+           "note": "in use · weapon",
+           "children": [
+            {
+             "id": "t__party_1__battleaxe/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__battleaxe)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__battleaxe",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__ring",
+           "label": "Ring mail",
+           "tone": "item",
+           "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+           "note": "in use · body",
+           "children": [
+            {
+             "id": "t__party_1__ring/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__ring)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__ring",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__torch",
+           "label": "A torch",
+           "tone": "item",
+           "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+           "children": [
+            {
+             "id": "t__party_1__torch/0:Light",
+             "label": "Light",
+             "tone": "item",
+             "command": "light_item(t__party_1__torch)",
+             "minutes": 1,
+             "does": "light_item",
+             "targets": [
+              "t__party_1__torch",
+              "torch",
+              "t__member_party_1"
+             ]
+            },
+            {
+             "id": "t__party_1__torch/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__torch)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__torch",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__pole",
+           "label": "A ten-foot pole",
+           "tone": "item",
+           "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+           "children": [
+            {
+             "id": "t__party_1__pole/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__pole)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__pole",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "t__party_1__candle",
+           "label": "A candle",
+           "tone": "item",
+           "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+           "children": [
+            {
+             "id": "t__party_1__candle/0:Light",
+             "label": "Light",
+             "tone": "item",
+             "command": "light_item(t__party_1__candle)",
+             "minutes": 1,
+             "does": "light_item",
+             "targets": [
+              "t__party_1__candle",
+              "candle",
+              "t__member_party_1"
+             ]
+            },
+            {
+             "id": "t__party_1__candle/0:Set down here",
+             "label": "Set down here",
+             "tone": "item",
+             "command": "put_item(t__party_1__candle)",
+             "minutes": 1,
+             "does": "put_item",
+             "targets": [
+              "t__party_1__candle",
+              "t__member_party_1"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "choices": [
+        {
+         "id": "t__party_1__battleaxe",
+         "label": "A battleaxe",
+         "tone": "item",
+         "about": "A heavy axe designed for powerful slashing attacks. In use.",
+         "note": "in use · weapon",
+         "children": [
+          {
+           "id": "t__party_1__battleaxe/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__battleaxe)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__battleaxe",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__battleaxe/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__battleaxe)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__battleaxe",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__ring",
+         "label": "Ring mail",
+         "tone": "item",
+         "about": "Ring armor consists of interlocking metal rings, providing moderate protection. In use.",
+         "note": "in use · body",
+         "children": [
+          {
+           "id": "t__party_1__ring/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__ring)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__ring",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__ring/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__ring)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__ring",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__torch",
+         "label": "A torch",
+         "tone": "item",
+         "about": "A pitch-soaked torch. Lit, it burns for about an hour and lights the dark; it also sets dry things burning.",
+         "children": [
+          {
+           "id": "t__party_1__torch/0:Light",
+           "label": "Light",
+           "tone": "item",
+           "command": "light_item(t__party_1__torch)",
+           "minutes": 1,
+           "does": "light_item",
+           "targets": [
+            "t__party_1__torch",
+            "torch",
+            "t__member_party_1"
+           ]
+          },
+          {
+           "id": "t__party_1__torch/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__torch)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__torch",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__torch/0:Light",
+         "label": "Light",
+         "tone": "item",
+         "command": "light_item(t__party_1__torch)",
+         "minutes": 1,
+         "does": "light_item",
+         "targets": [
+          "t__party_1__torch",
+          "torch",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__torch/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__torch)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__torch",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__pole",
+         "label": "A ten-foot pole",
+         "tone": "item",
+         "about": "A long ash pole, iron-shod at one end. For testing floors, prodding what should not be touched, and reaching what should not be reached for.",
+         "children": [
+          {
+           "id": "t__party_1__pole/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__pole)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__pole",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__pole/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__pole)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__pole",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__candle",
+         "label": "A candle",
+         "tone": "item",
+         "about": "A tallow candle. Lit, it burns about two hours: a small light, easily put out.",
+         "children": [
+          {
+           "id": "t__party_1__candle/0:Light",
+           "label": "Light",
+           "tone": "item",
+           "command": "light_item(t__party_1__candle)",
+           "minutes": 1,
+           "does": "light_item",
+           "targets": [
+            "t__party_1__candle",
+            "candle",
+            "t__member_party_1"
+           ]
+          },
+          {
+           "id": "t__party_1__candle/0:Set down here",
+           "label": "Set down here",
+           "tone": "item",
+           "command": "put_item(t__party_1__candle)",
+           "minutes": 1,
+           "does": "put_item",
+           "targets": [
+            "t__party_1__candle",
+            "t__member_party_1"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "t__party_1__candle/0:Light",
+         "label": "Light",
+         "tone": "item",
+         "command": "light_item(t__party_1__candle)",
+         "minutes": 1,
+         "does": "light_item",
+         "targets": [
+          "t__party_1__candle",
+          "candle",
+          "t__member_party_1"
+         ]
+        },
+        {
+         "id": "t__party_1__candle/0:Set down here",
+         "label": "Set down here",
+         "tone": "item",
+         "command": "put_item(t__party_1__candle)",
+         "minutes": 1,
+         "does": "put_item",
+         "targets": [
+          "t__party_1__candle",
+          "t__member_party_1"
+         ]
+        }
+       ],
+       "within": [
+        [],
+        [
+         "t__party_1__battleaxe"
+        ],
+        [],
+        [
+         "t__party_1__ring"
+        ],
+        [],
+        [
+         "t__party_1__torch"
+        ],
+        [
+         "t__party_1__torch"
+        ],
+        [],
+        [
+         "t__party_1__pole"
+        ],
+        [],
+        [
+         "t__party_1__candle"
+        ],
+        [
+         "t__party_1__candle"
+        ]
+       ]
+      }
+     }
     },
     "marks": {
      "place": [
@@ -23380,6 +26528,15 @@
     },
     "portrait": {
      "name": "Wenna",
+     "face": {
+      "id": "warrior-human-woman",
+      "src": "paintings/pcs/warrior-human-woman.webp",
+      "medium": "paintings/pcs/medium/warrior-human-woman.webp",
+      "at": [
+       0.5,
+       0.35
+      ]
+     },
      "facts": [
       {
        "head": "Calling",
@@ -24388,6 +27545,15 @@
     },
     "portrait": {
      "name": "Wenna",
+     "face": {
+      "id": "warrior-human-woman",
+      "src": "paintings/pcs/warrior-human-woman.webp",
+      "medium": "paintings/pcs/medium/warrior-human-woman.webp",
+      "at": [
+       0.5,
+       0.35
+      ]
+     },
      "facts": [
       {
        "head": "Calling",
