@@ -12,8 +12,12 @@ const kept = JSON.parse(readFileSync(KyrWriters.baseline, 'utf8')) as Writers;
 describe('the engine\'s writers of Kyr as text', () => {
   const now = KyrWriters.census();
   it('finds a declaration written in a string, and nothing else', () => {
-    const found = (s: string) => [...s.matchAll(KyrWriters.declaration)].length;
+    const found = (s: string) => KyrWriters.found(s);
     expect(found('lines.push(`  Observe ${id}_scene at ${place} when true "…".`)')).toBe(1);
+    // A name with a property in its hole is a name (29 November: the census had missed `Rule ${r.id}_day when`).
+    expect(found('`  Rule ${r.id}_day when ${a.b} {`, `  Entity country_${c.id}_${k}: fact "…".`')).toBe(2);
+    // A complaint that names one, and a text searched for one, write none.
+    expect(found('throw new Error(`Kind ${spec.id} is like ${x}`); lines.includes(`Place ${home.id}_u `)')).toBe(0);
     expect(found('`Relation ${name}(group).`; "Topic q with keeper \\"…\\""')).toBe(2);
     expect(found('"Rule out the rest", "the Place is open", `Item`')).toBe(0);
   });

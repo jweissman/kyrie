@@ -534,6 +534,10 @@ Feature: Architecture and layers
       the same proofs), 37 → 24 in 18 files. 29 Nov, lang-28-1129: a wild country 2 and how the sky turns (the
       census counts none of the sky's rules, named by a value's property) (data/generation/wild/zones.kyrt,
       scenes/weather.kyrt; the same proofs), 24 → 22 in 17 files. 29 Nov, lang-29-1129: a generated town's own
-      places (data/generation/town/settlement.kyrt; the same proofs), 22 → 21 in 17 files. Left: twos (frontier.ts,
-      memorial.ts, region-borders.ts, region-weather.ts's sky), then ones
+      places (data/generation/town/settlement.kyrt; the same proofs), 22 → 21 in 17 files. 29 Nov, lang-32-1129: the
+      census sharpened, its baseline raised once, 21 → 54 in 25 files: it had missed every name with a property in its
+      hole (`Rule ${r.id}_day when`: the community's people, the deep's loosed doors, the country's ties and tolls, the
+      sky's turnings), and it now passes over a complaint that names a declaration and a text searched for one
+      (`Error(…)`, `includes(…)`), which write none. Left: community-writer.ts 10, region-writer.ts 7,
+      region-borders.ts 5, deep-loosed.ts 4, then twos and ones
     When: M22-beta, Instruments

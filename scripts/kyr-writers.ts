@@ -20,14 +20,24 @@ export class KyrWriters {
   static readonly words = ['Relation', 'Measure', 'Rule', 'Topic', 'Place', 'Passage', 'Observe', 'Initially', 'Entity',
     'Person', 'Thing', 'Action', 'Event', 'Discovery', 'Objective', 'Kind', 'Query', 'Exit', 'Item', 'Hazard', 'Promise',
     'Occasion', 'Situation', 'Company', 'Pursuit', 'Route', 'Ending', 'Chapter', 'Milestone', 'During', 'Verb'];
-  // A declaration begun in a string: its word, its name (or a hole for one), then what follows a name in Kyr.
-  static readonly declaration = new RegExp(String.raw`[\x60'"]\s*(?:${KyrWriters.words.join('|')})\s+[A-Za-z_$][\w\${}]*`
+  // A declaration begun in a string: its word, its name (words and holes, a hole whatever it holds: `${r.id}`,
+  // `${id}_seen`), then what follows a name in Kyr.
+  static readonly declaration = new RegExp(String.raw`[\x60'"]\s*(?:${KyrWriters.words.join('|')})\s+`
+    + String.raw`(?:\w|\$\{[^}\x60]*\})+`
     + String.raw`(?:\s*[(:"\x60]|\s+(?:with|at|near|when|is|of|for|between|from|to|beside|within|heard)\b)`, 'g');
+  // Not written but said, or looked for: a complaint that names a declaration (`Kind ${spec.id} is like …, which is no
+  // kind`), and a text searched for one (`lines.includes(\`Place ${home.id}_u_${r} \`)`, a reader of Kyr text).
+  static readonly unwritten = /(?:Error|includes|startsWith|indexOf)\(\s*$/;
+  // How many declarations a text writes as text.
+  static found(text: string): number {
+    return [...text.matchAll(this.declaration)]
+      .filter(m => !this.unwritten.test(text.slice(Math.max(0, m.index - 40), m.index))).length;
+  }
   static census(root = '.'): Writers {
     const files: Record<string, number> = {};
     for (const f of [...new Glob('src/**/*.ts').scanSync(root)].sort()) {
       if (f.startsWith('src/cli/')) { continue; }
-      const n = [...readFileSync(`${root}/${f}`, 'utf8').matchAll(this.declaration)].length;
+      const n = this.found(readFileSync(`${root}/${f}`, 'utf8'));
       if (n) { files[f] = n; }
     }
     return { files, templates: [...new Glob('data/**/*.kyrt').scanSync(root)].length };
