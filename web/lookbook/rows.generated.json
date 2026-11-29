@@ -199,12 +199,12 @@
        "warrior"
       ],
       "face": {
-       "id": "warrior-human-man-humans-i",
-       "src": "paintings/pcs/warrior-human-man-humans-i.webp",
-       "medium": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
+       "id": "warrior-human-man-classes-viii",
+       "src": "paintings/pcs/warrior-human-man-classes-viii.webp",
+       "medium": "paintings/pcs/medium/warrior-human-man-classes-viii.webp",
        "at": [
         0.5,
-        0.36
+        0.32
        ]
       },
       "calling": "warrior",
@@ -4371,12 +4371,12 @@
        "warrior"
       ],
       "face": {
-       "id": "warrior-human-man-humans-i",
-       "src": "paintings/pcs/warrior-human-man-humans-i.webp",
-       "medium": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
+       "id": "warrior-human-man-classes-viii",
+       "src": "paintings/pcs/warrior-human-man-classes-viii.webp",
+       "medium": "paintings/pcs/medium/warrior-human-man-classes-viii.webp",
        "at": [
         0.5,
-        0.36
+        0.32
        ]
       },
       "calling": "warrior",
@@ -8632,12 +8632,12 @@
        "warrior"
       ],
       "face": {
-       "id": "warrior-human-man-humans-i",
-       "src": "paintings/pcs/warrior-human-man-humans-i.webp",
-       "medium": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
+       "id": "warrior-human-man-classes-viii",
+       "src": "paintings/pcs/warrior-human-man-classes-viii.webp",
+       "medium": "paintings/pcs/medium/warrior-human-man-classes-viii.webp",
        "at": [
         0.5,
-        0.36
+        0.32
        ]
       },
       "calling": "warrior",
@@ -12969,12 +12969,12 @@
        "warrior"
       ],
       "face": {
-       "id": "warrior-human-man-humans-i",
-       "src": "paintings/pcs/warrior-human-man-humans-i.webp",
-       "medium": "paintings/pcs/medium/warrior-human-man-humans-i.webp",
+       "id": "warrior-human-man-classes-viii",
+       "src": "paintings/pcs/warrior-human-man-classes-viii.webp",
+       "medium": "paintings/pcs/medium/warrior-human-man-classes-viii.webp",
        "at": [
         0.5,
-        0.36
+        0.32
        ]
       },
       "calling": "warrior",
@@ -27539,12 +27539,12 @@
     "portrait": {
      "name": "Wenna",
      "face": {
-      "id": "warrior-human-woman",
-      "src": "paintings/pcs/warrior-human-woman.webp",
-      "medium": "paintings/pcs/medium/warrior-human-woman.webp",
+      "id": "warrior-human-woman-classes-ii",
+      "src": "paintings/pcs/warrior-human-woman-classes-ii.webp",
+      "medium": "paintings/pcs/medium/warrior-human-woman-classes-ii.webp",
       "at": [
        0.5,
-       0.35
+       0.32
       ]
      },
      "facts": [
@@ -29468,12 +29468,12 @@
     "portrait": {
      "name": "Wenna",
      "face": {
-      "id": "warrior-human-woman",
-      "src": "paintings/pcs/warrior-human-woman.webp",
-      "medium": "paintings/pcs/medium/warrior-human-woman.webp",
+      "id": "warrior-human-woman-classes-ii",
+      "src": "paintings/pcs/warrior-human-woman-classes-ii.webp",
+      "medium": "paintings/pcs/medium/warrior-human-woman-classes-ii.webp",
       "at": [
        0.5,
-       0.35
+       0.32
       ]
      },
      "facts": [

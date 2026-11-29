@@ -1,0 +1,15 @@
+{
+  "about": "The library's nine emblems, the encyclopedia's top groups (the owner, 29 November: \"icons for the major groupings in the library: Planes, Wonders, Gods, Magic, Perks/Achievements, Callings, Lives/Professions, Animals, Plants. Let's try to order things into one of those if we can just to keep the top-level manageable\"). Engravings on parchment, cut from the owner's sheet assets/emblems.png (three by three) by python3 scripts/library-emblems.py. The top row a castle on a cliff over a waterfall (Planes), three discs stacked with a galaxy between them (Wonders), as the owner read them (29 November), a radiant figure looking up (Gods); the middle a book burning with a star over it (Magic), a shield with a lion rampant in a wreath (Perks and achievements), a sword, a key and a lute crossed (Callings); the bottom a sheaf of wheat with a hammer and a gear (Lives and professions), a dragon on a crag (Animals), a lily (Plants). Each group's chapters are the encyclopedia's (EncyclopediaGroups), not this file's.",
+  "source": "emblems.png",
+  "groups": [
+    { "id": "planes", "title": "Planes", "cell": [0, 0], "file": "paintings/library/planes.webp" },
+    { "id": "wonders", "title": "Wonders", "cell": [0, 1], "file": "paintings/library/wonders.webp" },
+    { "id": "gods", "title": "Gods", "cell": [0, 2], "file": "paintings/library/gods.webp" },
+    { "id": "magic", "title": "Magic", "cell": [1, 0], "file": "paintings/library/magic.webp" },
+    { "id": "perks", "title": "Perks and achievements", "cell": [1, 1], "file": "paintings/library/perks.webp" },
+    { "id": "callings", "title": "Callings", "cell": [1, 2], "file": "paintings/library/callings.webp" },
+    { "id": "lives", "title": "Lives and professions", "cell": [2, 0], "file": "paintings/library/lives.webp" },
+    { "id": "animals", "title": "Animals", "cell": [2, 1], "file": "paintings/library/animals.webp" },
+    { "id": "plants", "title": "Plants", "cell": [2, 2], "file": "paintings/library/plants.webp" }
+  ]
+}
