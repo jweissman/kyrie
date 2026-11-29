@@ -189,6 +189,8 @@ export class SymbolTable {
       this.add({ source, unit, scope, namespace: 'objective', name: o.id });
     }
     for (const p of m.pursuits ?? []) { this.add({ source, unit, scope, namespace: 'pursuit', name: p.id }); }
+    // A situation staged, of the situation it stages (OR-2164).
+    for (const s of m.stagings ?? []) { this.add({ source, unit, scope, namespace: 'staging', name: s.id, type: s.of }); }
   }
   private add(input: DeclarationInput) {
     const { source, unit, scope, namespace, name, ...extra } = input;

@@ -1,6 +1,6 @@
 import type { BundleRequest, BundleManifest } from './module-bundle';
 import type { BundleSource } from './bundle-source';
-import type { Entity, Module, SourceFile, StagingSpec } from '../lang';
+import { StagingRoles, type Module, type SituationRoles, type SourceFile, type StagingSpec } from '../lang/index';
 
 // A staging read with the manifest of the situation it stages, and where that manifest is.
 export interface Staged { spec: StagingSpec; path: string; manifest: BundleManifest }
@@ -36,43 +36,22 @@ export class StagedSituations {
     const places = Object.entries(manifest.roles ?? {}).filter(([, r]) => r.type === 'place').map(([n]) => n);
     return places.length === 1 ? places[0] : undefined;
   }
-  // Every role bound, to one of the module's own of the role's type, and every value given one its tables draw.
+  // Each checked as the language checks a staging (StagingRoles), its situation's roles its horizon.
   static check(staged: Staged[], module: Module, files: SourceFile[]) {
-    const entities = new Map(module.entities.map(e => [e.id, e]));
     for (const { spec, manifest } of staged) {
-      const bound = this.bindings(spec, manifest), say = this.fail.bind(this, files, spec);
-      const roles = manifest.roles ?? {}, imports = manifest.imports ?? [];
-      for (const role of Object.keys(bound)) {
-        if (!imports.includes(role)) { throw say(`Stage ${spec.id} binds ${role}, which ${spec.of} has no role for`); }
-      }
-      for (const role of imports) {
-        const to = bound[role];
-        if (!to) { throw say(`Stage ${spec.id} leaves ${spec.of}'s role ${role} unbound: say ${role} bound to …`); }
-        this.typed(entities.get(to), { id: spec.id, role, to, type: roles[role]?.type }, say);
-      }
-      const drawn = Object.keys(manifest.generation?.context ?? {});
-      for (const key of Object.keys(spec.given)) {
-        if (!drawn.includes(key)) {
-          throw say(`Stage ${spec.id} gives ${key}, which ${spec.of}'s tables do not draw (${drawn.join(', ') || 'none'})`);
-        }
-      }
+      const wrong = StagingRoles.wrong(module, spec, this.roles(manifest));
+      if (wrong) { throw new Error(this.at(files, spec, wrong)); }
     }
   }
-  private static fail(files: SourceFile[], spec: StagingSpec, message: string): Error {
-    return new Error(this.at(files, spec, message));
-  }
-  private static typed(entity: Entity | undefined, r: { id: string; role: string; to: string; type?: string },
-    say: (m: string) => Error) {
-    if (!entity) { throw say(`Stage ${r.id} binds ${r.role} to ${r.to}, which this module does not declare`); }
-    if (r.type && entity.type !== r.type) {
-      throw say(`Stage ${r.id} binds ${r.role} to ${r.to}, a ${entity.type}, where ${r.role} is a ${r.type}`);
-    }
-  }
-  // What a staging binds: its own bindings, its place, and the company.
-  private static bindings(spec: StagingSpec, manifest: BundleManifest): Record<string, string> {
+  // What a situation asks of a staging, read from its manifest.
+  static roles(manifest: BundleManifest): SituationRoles {
     const at = this.atRole(manifest);
-    return { ...(manifest.imports ?? []).includes('party') ? { party: 'party' } : {},
-      ...at ? { [at]: spec.at } : {}, ...spec.bindings };
+    return { imports: manifest.imports ?? [], drawn: Object.keys(manifest.generation?.context ?? {}),
+      types: Object.fromEntries(Object.entries(manifest.roles ?? {}).map(([role, r]) => [role, r.type])),
+      ...at ? { at } : {} };
+  }
+  private static bindings(spec: StagingSpec, manifest: BundleManifest): Record<string, string> {
+    return StagingRoles.bindings(spec, this.roles(manifest));
   }
   // What the module exports for its stagings: each entity bound, under the staging's and the role's name.
   // Beside its own (exports: its manifest's, by local name).

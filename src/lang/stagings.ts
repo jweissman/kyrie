@@ -1,15 +1,18 @@
 import type * as ohm from 'ohm-js';
-import type { Module } from './module';
+import type { Call, Module } from './module';
 import { SemanticRecords as S, type Span } from './semantic-record';
+import { ReferenceSpans } from './reference-spans';
 
 type Node = ohm.Node;
 // A situation of the library staged by a module, as written: the situation (data/situations/<of>), the place it is
 // staged at, each of its other roles bound to one of the module's own (keeper bound to sount), and any value its
 // tables would otherwise draw given instead (Given terrain "marsh"). Every value not given is drawn, keyed by the
 // staging's identity (the installation and the staging's id), never by the order anything is installed in.
+// written: each name it binds as written, the place (at(green)) and each role (keeper(sount)), where the symbol table
+// finds it (ReferenceSpans: the reference at its own column).
 export interface StagingSpec {
   id: string; title: string; of: string; at: string; bindings: Record<string, string>; given: Record<string, string>;
-  span?: Span;
+  span?: Span; written?: Call[];
 }
 
 // A situation of the library staged at a place, its roles bound and its tables drawn (OR-2152; the owner, 28
@@ -31,30 +34,43 @@ export class Stagings {
     StageAt: Stagings.at, StageBody: Stagings.body, StageBinding: Stagings.binding, StageGiven: Stagings.given };
   // Stage = "Stage" StageHead StageBody
   static parse(word: Node, head: Node, body: Node) {
-    return { field: 'stage', value: { ...Stagings.ast(head) as object, ...Stagings.ast(body) as object,
-      span: S.span(word) } };
+    const { place, ...named } = Stagings.ast(head) as { place: Call }, { calls, ...parts } = Stagings.ast(body) as
+      { calls: Call[] };
+    return { field: 'stage', value: { ...named, ...parts, span: S.span(word), written: [place, ...calls] } };
   }
   // StageHead = ident string StageOf
   static head(id: Node, title: Node, of: Node) {
     return { id: id.sourceString, title: Stagings.ast(title) as string, ...Stagings.ast(of) as object };
   }
   // StageOf = "of" ident StageAt
-  static of(_of: Node, situation: Node, at: Node) { return { of: situation.sourceString, at: Stagings.ast(at) }; }
+  static of(_of: Node, situation: Node, at: Node) {
+    const place = Stagings.ast(at) as Call;
+    return { of: situation.sourceString, at: place.args[0]!, place };
+  }
   // StageAt = "at" ident
-  static at(_at: Node, place: Node): string { return place.sourceString; }
+  static at(word: Node, place: Node): Call { return Stagings.written('at', word, place); }
   // StageBody = "{" StagePart* "}"
   static body(_open: Node, parts: Node, _close: Node) {
-    const bindings: Record<string, string> = {}, given: Record<string, string> = {};
-    for (const part of parts.children.map(p => Stagings.ast(p) as { role?: string; to?: string; key?: string;
-      value?: string })) {
-      const [into, key, value] = part.role ? [bindings, part.role, part.to!] : [given, part.key!, part.value!];
+    const bindings: Record<string, string> = {}, given: Record<string, string> = {}, calls: Call[] = [];
+    for (const part of parts.children.map(p => Stagings.ast(p) as { call?: Call; key?: string; value?: string })) {
+      const [into, key, value] = part.call ? [bindings, part.call.name, part.call.args[0]!]
+        : [given, part.key!, part.value!];
       if (key in into) { throw new Error(`A staging says ${key} twice`); }
       into[key] = value;
+      if (part.call) { calls.push(part.call); }
     }
-    return { bindings, given };
+    return { bindings, given, calls };
   }
   // StageBinding = ident MemberBinding "."
-  static binding(role: Node, bound: Node, _dot: Node) { return { role: role.sourceString, to: Stagings.ast(bound) }; }
+  static binding(role: Node, bound: Node, _dot: Node) {
+    return { call: Stagings.written(role.sourceString, role, bound.children[2]!) };
+  }
+  // A name a staging binds, as a call of its role (keeper(sount)), noted where its role and its name were written.
+  private static written(role: string, word: Node, name: Node): Call {
+    const call: Call = { kind: 'call', name: role, args: [name.sourceString] };
+    ReferenceSpans.call(call, word, [name]);
+    return call;
+  }
   // StageGiven = "Given" ident string "."
   static given(_given: Node, key: Node, value: Node, _dot: Node) {
     return { key: key.sourceString, value: Stagings.ast(value) as string };

@@ -27,7 +27,20 @@ export class SymbolReferences {
     if (module.company) { r.add({ name: module.company.place, sought: 'entity', role: 'mention',
       within: { namespace: 'entity', name: module.company.id }, lexical: false }); }
     module.initial.forEach((c, i) => r.change(c, { fact: i }, new Set()));
+    r.stagings(module);
     return r.out;
+  }
+  // A staging's place and each name it binds to a role (keeper bound to sount): an entity it mentions, at the column
+  // it was written (OR-2164), or at the staging's line where the parse noted none.
+  private stagings(m: Module) {
+    for (const s of m.stagings ?? []) {
+      const within = { namespace: 'staging' as const, name: s.id };
+      const written = s.written ?? [{ kind: 'call' as const, name: 'at', args: [s.at] },
+        ...Object.entries(s.bindings).map(([role, to]) => ({ kind: 'call' as const, name: role, args: [to] }))];
+      for (const call of written) {
+        this.add({ name: call.args[0]!, sought: 'entity', role: 'mention', within, lexical: false, call, argIndex: 0 });
+      }
+    }
   }
   private entities(m: Module) {
     for (const e of m.entities) {
