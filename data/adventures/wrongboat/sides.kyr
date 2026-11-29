@@ -138,6 +138,8 @@ Module wrongboat "The Wrong Boat" {
     On discuss { Assert hobyAgainstHob(actor). Assert knows(actor, verse_choice). }
   }
   Relation hobyAgainstHob(group). Relation verseSung(group).
+  Relation bessSignedVerse(group). Relation verseAnonymous(group).
+  Kind public_verse "Hoby's broadside of Tom's private verse" is document described "A broadside: a donkey, a crocodile, four lines, and a printer's asking-letter pasted to the back. It is still wet at one corner.".
   Action sing_private_verse "Give Hoby Tom's private verse for the fair to sing" at puppet_booth {
     Speaker hoby.
     Requires at(hoby, site) and able(hoby) and hobyAgainstHob(actor) and knows(actor, verse_choice) and knows(actor, private_verse_read) and not verseSung(actor).
@@ -145,6 +147,22 @@ Module wrongboat "The Wrong Boat" {
     Time 3.
     On success { Assert verseSung(actor). }
     Result "The crocodile borrows the king's coat and mounts the donkey backwards. Children learn four lines before Hoby finishes them. Outside, a grey-coated man hears his sergeant's name, looks at the children, and goes to find his mate. 'Who's us?' asks a child. Hoby tells them Bess's name. They learn that too.".
+  }
+  Action bess_sign_verse "Let Bess sign the private verse with her own name" at puppet_booth {
+    Speaker bess.
+    Requires at(bess, site) and bessAlly(actor) and following(bess, party) and verseSung(actor)
+      and not bessSignedVerse(actor) and not verseAnonymous(actor).
+    Time 0.
+    On success { Assert bessSignedVerse(actor). Give public_verse to actor. }
+    Result "Bess takes the chalk from Hoby and writes BESS LOWTHER, WIDOW, STAITHE under the donkey. A child asks if that is the donkey's wife. 'He was not worth a full-sized one,' says Bess. The fair laughs; a printer in the back of the booth has stopped laughing and is already copying.".
+  }
+  Action bess_leave_anonymous "Ask Bess to leave the public verse without a name" at puppet_booth {
+    Speaker bess.
+    Requires at(bess, site) and bessAlly(actor) and following(bess, party) and verseSung(actor)
+      and not bessSignedVerse(actor) and not verseAnonymous(actor).
+    Time 0.
+    On success { Assert verseAnonymous(actor). Give public_verse to actor. }
+    Result "'No names,' says Bess. 'A verse can be everybody's. A printer can't question everybody at once.' Hoby rubs out the chalk line and writes ANON., in capitals large enough to look suspicious. Bess looks at it. 'That'll do,' she says. The printer copies it anyway.".
   }
   Topic hoby_me with hoby "Yourself, for putting up with this" answering hoby_villain when true {
     Says "He puts down the crocodile. 'I'll put you on,' he says. 'I'll give you the baby.' He is pleased with himself, and you have, for the length of a fair-day, the best hiding place in Pelham.".

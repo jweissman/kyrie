@@ -61,8 +61,11 @@ describe('the first town\'s frame', () => {
       // His talk is led for who opened the old shelves in the ossuary, asked whole (OR-802: too long for its row).
       await walk.play(['^To the crypt', 'churchyard', '^Talk to Job Dunstall$']);
       expect(walk.holds('knows', 'party', 'region__s1_u_sexton_sold')).toBe(true);
+      await walk.play(['^To the market-place', '^To the shrine', /who keeps copies of the bone-house book/.source]);
+      expect(walk.holds('knows', 'party', 'region__s1_u_burial_chapter')).toBe(true);
       const before = walk.session.campaign.fighters[0]!.experience;
-      await walk.play(['crypt', 'ossuary', '^Put the grave-goods back']);
+      await walk.play(['^Take your leave', '^To the market-place', 'churchyard', 'crypt', 'ossuary',
+        '^Put the grave-goods back']);
       expect(walk.holds('region__s1_u_done', 'region__s1_u_pickers_job')).toBe(true);
       // Its experience the world's, and the Log's: no longer said in the flow (the owner, 29 November).
       expect(walk.session.campaign.fighters[0]!.experience - before).toBe(150);

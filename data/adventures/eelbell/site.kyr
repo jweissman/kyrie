@@ -14,6 +14,7 @@ Module eelbell "The Eel Bell" {
   Place taproom "the taproom of the Two Weirs" is room within inn at 1, 1.
   Place cottage "Maudlin Greave's cottage" is room within quillet at 1, 1.
   Place weirs "the eel-weirs" is room within weirs_land at 0, 0 outdoors.
+  Place old_mouth "the older mouth" is room within weirs_land at 1, 0 outdoors.
   Place clearing "the charcoal clamp" is room within ridge_land at 0, 0 outdoors.
   Place gate_foot "the foot of the sea-gate tower" is room within gate_site at 0, 0 outdoors.
   Place loft "the bell loft" is room within gate_site at 1, 0.
@@ -26,6 +27,7 @@ Module eelbell "The Eel Bell" {
   Passage ridge_path "the track up to the ridge" is track between staithe and clearing taking 30 minutes.
   Passage bank_walk "along the sea-bank to the gate" is path between staithe and gate_foot taking 20 minutes.
   Passage tower_ladder "the tower ladder" is ladder between gate_foot and loft.
+  Passage old_mouth_skiff "take Bream's skiff back through the reeds" is path between old_mouth and weirs taking 10 minutes.
 
   Observe road_scene at road when true "The road is the top of the sea-bank, grass-grown, with the washes on one hand, flat and shining to the edge of the sky, and the sea on the other, which is higher.".
   Observe road_sign at road as sign when not been(party, staithe) "A little way along, a church tower stands with no bell in its louvres, and beyond it the roofs of Quillet, each with a smoke-hole and an eel-net hung to dry.".
@@ -36,12 +38,18 @@ Module eelbell "The Eel Bell" {
   Observe cottage_scene at cottage when true "One room, scrubbed. A man's boots stand by the hearth, greased, as if he were due.".
   Observe weirs_scene at weirs when true "Hurdles of withy run out across the channel in a long V, and in the narrow of it the eel-traps lie stacked like lobster-pots. The water is black and perfectly still.".
   Observe weirs_run at weirs as ambience when true "A boy is mending a trap with his teeth and a knife, looking at the sky.".
+  Observe old_mouth_scene at old_mouth when true "A sheet of seawater stands upright between two chalked posts, as if the tide had learned to be a wall. Eels pass through it silver-side first. On the dry side is a low stone mouth, cut with a bell-shaped arch, and a withy stake older than any map in Quillet.".
   Observe clearing_scene at clearing when true "A mound of turf as big as a cottage smokes quietly on the ridge. It is a clamp: charcoal, under turf, burning without flame, and a man sits by it with a stool and a blanket.".
   Observe gate_scene at gate_foot when true "The Water-Wardens' sea-gate stands in the bank, two great leaves of black oak that have not met in forty years, with the tide-line green up the posts. A squat tower rises beside it, and a lean-to at its foot with a stove.".
-  Observe loft_scene at loft when true "A timber frame as wide as a barn door, with nothing hanging in it. Under the louvres a wide, flat shelf of sacking holds the shapes of a bell, in pieces, laid out in order.".
+  Observe loft_scene at loft when state(grandam, pieces) "A timber frame as wide as a barn door, with nothing hanging in it. Under the louvres a wide, flat shelf of sacking holds the shapes of a bell, in pieces, laid out in order.".
 
   Thing frame "the empty bell-frame" at loft {
     State empty "Two oak cheeks and a headstock worn with ropes. The frame is empty.".
     State hung "The new bell hangs in the frame, its rope coiled on the floor below.".
+  }
+  Thing grandam "the Grandam in pieces" at loft {
+    State pieces "The cracked bell lies on sacking in sections, their neighbours chalked against each one so the pieces cannot tell a different story. Gaps in the chalk show what Dyce has already given for the new casting.".
+    State cradled "The Grandam's surviving lip has been lashed into an old test cradle of oak and rope. It is an instrument no longer, and not quite scrap.".
+    State sold "Eve Rasp's padded crate waits on the staithe. Chalk marks on its boards record the pieces Dyce kept from the casting pot, and the shape between them says which story was bought.".
   }
 }

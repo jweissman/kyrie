@@ -65,6 +65,18 @@ Module eelbell "The Eel Bell" {
     On success { Spend eb_gannet from actor. Increase temper(furnace) by 1. Increase bulk(furnace) by 3. }
     Result "You lay the piece of the old bell on the pile. It does not look like metal about to be melted; it looks like someone going to bed.".
   }
+  Action keep_grandam(actor: group, site: place) "Bind the Grandam's lip into Dyce's test cradle" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(grandam, site) and state(grandam, pieces) and dyceTold(actor) and eveOffered(actor).
+    Time 6.
+    On success { Assert state(grandam, cradled). Assert at(grandam, gate_foot). Assert at(actor, gate_foot). Assert grandamKept(actor). }
+    Result "Dyce binds the heavy lip into the old oak cradle with three turns of rope to every oak cheek. You carry one end down the tower ladder and he carries the other. At the gate-foot he knots the cradle under the windlass. 'It is not a bell,' he says. 'It still knows how to make a bell heard.' Eve Rasp watches from the ladder until neither of you needs her hand.".
+  }
+  Action sell_grandam(actor: group, site: place) "Sell Eve Rasp the Grandam's remaining pieces" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(grandam, site) and at(rasp, site) and state(grandam, pieces) and eveOffered(actor).
+    Time 6.
+    On success { Assert state(grandam, sold). Assert at(grandam, staithe). Assert at(rasp, staithe). Decrease quantity(rasp, gold) by 12. Increase quantity(actor, gold) by 12. Assert grandamSold(actor). }
+    Result "Eve counts twelve coin into your palm, one for each hour nobody in Quillet agrees about. Her porters lift the pieces into the padded crate by the chalked marks. 'A failure kept in the open,' she says, and shuts the lid on the lip. Dyce does not help. He does not leave the tower.".
+  }
   Action charge_clear(actor: group, site: place) "Add a plate that rings clear to the crucible" {
     Requires able(actor) and company(actor) and at(actor, site) and at(furnace, site) and holding(actor, eb_clear) and not state(furnace, emptied) and not state(bell, cast).
     Time 1.

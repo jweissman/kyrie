@@ -6,6 +6,9 @@ Module eelbell "The Eel Bell" {
   }
   Relation ringer(group). Relation dyceTold(group). Relation posyTrusts(group). Relation toldSount(group).
   Relation helpedWickens(group). Relation maudlinBetrayed(group). Relation rushbyBitter(group).
+  Relation eveOffered(group). Relation grandamSold(group). Relation grandamKept(group). Relation grandamRung(group).
+  Relation oldMouthMarked(group). Relation oldMouthBream(group). Relation oldMouthEve(group). Relation oldMouthClosed(group).
+  Query oldMouthChosen() means oldMouthBream(party) or oldMouthEve(party) or oldMouthClosed(party).
 
   Discovery run_known "The Silver Run falls on the third night's spring tide: every boat in Quillet will be out on the washes in the dark, because the eels run once.".
   Discovery gate_known "Ansgar Dyce is the last Water-Warden of the Quillet gate. The gate has not closed in forty years.".
@@ -15,6 +18,10 @@ Module eelbell "The Eel Bell" {
   Discovery seven_names "Seven boats were lost on the Candlemas flood, and their crews' names are cut in the gate-post: Edric Greave, Gil Rushby, and five more.".
   Discovery cat_found "Biscuit, Posy Rushby's cat, is alive and sleeps in the Warden's bell loft on the Grandam's pieces.".
   Discovery cat_missing "Posy Rushby's cat Biscuit went missing the morning after the Candlemas flood.".
+  Discovery rasp_failures "Eve Rasp buys failures, because a failure keeps the pressure of what it cost.".
+  Discovery cradle_offered "Dyce offers the old test cradle under the loft shelf for the Grandam's pieces, if they are kept from Eve Rasp.".
+  Discovery bream_father "Bream Rushby's father followed the Grandam's hum and did not come home. She has mended his green-rail boat.".
+  Discovery bream_chart "Bream Rushby wants the first chart of the older mouth in her family's hand, before the Exchange can toll it.".
   Discovery biscuit_named "Posy Rushby wants the new bell to be called Biscuit.".
 
   // ── Perpetua Sount, founder ──────────────────────────────────────────────────────────────────────────────────────
@@ -83,7 +90,7 @@ Module eelbell "The Eel Bell" {
   Topic dyce_pieces with dyce "Ask Dyce for the Grandam's pieces" when not dyceTold(party) {
     Says "'No,' says Dyce, not unkindly, and goes back to the hinge. 'No, I do not think so. It is not metal.'".
   }
-  Topic dyce_pieces_given with dyce "Ask Dyce for the Grandam's pieces" when dyceTold(party) once {
+  Topic dyce_pieces_given with dyce "Ask Dyce for the Grandam's pieces" when dyceTold(party) and state(grandam, pieces) once {
     Says "He is silent again, but it is a different silence. 'A bell remembers its metal,' he says, 'the founders say. If you must have something of it, take three. Leave the lip.' You go up the ladder with him, and he lifts three pieces off the sacking one at a time, as he might lift a child off a bed, and puts them in your arms.".
     On discuss { Give 3 eb_gannet to actor. }
   }
@@ -102,6 +109,26 @@ Module eelbell "The Eel Bell" {
   Topic dyce_cracked with dyce "Tell Dyce the new bell has cracked" when cracked(bell) once {
     Says "Dyce looks at you, and for the first time he seems to be present. 'Cracked,' he says. 'Aye. At the first stroke? Then it has said what it had to say. Bring it.' He is already on his feet. 'Give me the windlass and I will have it up by morning. I know what a cracked bell is for.'".
     On discuss { Assert dyceHelps(actor). Assert ringer(dyce). Increase rope(bell) by 2. }
+  }
+
+  // ── Eve Rasp, dealer in failed works ─────────────────────────────────────────────────────────────────────────────
+  Person rasp "Eve Rasp" at loft {
+    Role "dealer in failed works". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+    Greets "A woman in a travel coat is kneeling beside the Grandam's pieces with her cheek to the bronze, as if listening for a pulse. 'Founders' Exchange,' she says, not moving away. 'Eve Rasp. A cracked work belongs where it can be asked a second question.'".
+    Greets again "'Still here,' says Eve Rasp. 'So is your question, I notice.'".
+  }
+  Initially Set quantity(rasp, gold) to 30.
+  Topic rasp_offer with rasp "Ask Eve Rasp what the Grandam is worth" when state(grandam, pieces) once {
+    Says "'Twelve coin, on my own account,' says Rasp. 'Thirty if I say a cathedral broke it. I prefer twelve. At twelve it is a bell that did its work and failed. At thirty it is a cathedral's story. The pieces leave today unless the Warden has a better use for them than memory.'".
+    On discuss { Assert eveOffered(actor). }
+  }
+  Topic rasp_failure with rasp "Ask Eve Rasp why she buys failures" when true once {
+    Says "Rasp turns the Grandam's broken lip over. 'Success gets lied about. A failure keeps the pressure on it; this one has eleven hours in it, and seven names.' She glances at Dyce. 'Melt it. Or ring it once more, badly.'".
+    On discuss { Assert knows(actor, rasp_failures). }
+  }
+  Topic dyce_grandam with dyce "Ask Dyce to keep the Grandam out of Eve Rasp's crate" when eveOffered(party) and state(grandam, pieces) once {
+    Says "Dyce keeps his hand on the gate. 'She is not wrong that it is not metal. She is wrong about who gets to say.' He points to the old test cradle under the loft shelf. 'Carry it there, and the cradle is yours.'".
+    On discuss { Assert knows(actor, cradle_offered). }
   }
 
   // ── Tobias Rushby of the weirs ───────────────────────────────────────────────────────────────────────────────────
@@ -130,6 +157,21 @@ Module eelbell "The Eel Bell" {
   Topic rushby_dyce with rushby "Tell Rushby what Dyce did that night" when knows(party, dyce_rang) and knows(party, grandam_hum) once {
     Says "Rushby hears you out with his back to you. He says nothing for a long time, and the weir-boy, mending a trap, stops mending. Then Rushby unhooks a third copper kettle from the post, and puts it into your hands without looking at it. 'Eleven hours,' he says. 'He might have said.' He wipes his face with his apron. 'I will take a turn on the rope. I will not stand next to him. I will stand on the other side of the bell.'".
     On discuss { Give eb_kettle to actor. Assert rushbyKnows(actor). Assert ringer(rushby). Increase rope(bell) by 2. }
+  }
+
+  // ── Bream Rushby, Gil's other child ───────────────────────────────────────────────────────────────────────────────
+  Person bream "Bream Rushby" at staithe {
+    Role "boatwright and eel-keeper". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+    Greets "A young woman is fitting a rib to a ten-foot boat with a green rail. She does not look at the tower. 'That was my father's boat,' she says. 'If the new bell sends boats after the Grandam, I want to hear its promise beforehand.'".
+    Greets again "Bream Rushby sets the mallet down and turns her whole head. 'Still listening?'".
+  }
+  Topic bream_bell with bream "Ask Bream what she wants of the new bell" when true once {
+    Says "'Boats home, and eels without a man's grave under the price. The Grandam's hum did both.' She points her mallet at the green rail. 'My father followed it. I have spent two winters mending the boat he did not bring home.'".
+    On discuss { Assert knows(actor, bream_father). }
+  }
+  Topic bream_mouth with bream "Ask Bream what lies beyond the east weirs" when oldMouthMarked(party) once {
+    Says "'A route,' says Bream. 'The Exchange will own it by noon, and a boat will drown in it by spring. I want the first chart in the family's hand before Eve Rasp seals it and the Exchange tolls it.'".
+    On discuss { Assert knows(actor, bream_chart). }
   }
 
   // ── Posy ─────────────────────────────────────────────────────────────────────────────────────────────────────────

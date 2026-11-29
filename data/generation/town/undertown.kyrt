@@ -69,6 +69,7 @@
   // finds the quarrymen's ledge. Found, each stays found; by night the vixen is out. Nothing here comes again.
   Entity {t}_u_pit_foxes: fact "Foxes use the old quarry pit at {town}. Their runs go in under the ivy at the foot of its east face. They come and go at dusk.".
   Entity {t}_u_pit_mark: fact "A wheel with no wing is cut low on the north face of the old quarry pit at {town}. It is older than the quarrying: the Road's mark, without its wing.".
+  Entity {t}_u_pit_road: fact "The innkeeper says the wingless wheel belongs to the Wardens of the Repaired Road. The story names a common book, but no house or holder in reach.".
   Entity {t}_u_pit_ledge: fact "Halfway up the west face of the old quarry pit at {town}, the quarrymen left a ledge. A niche is cut in its back.".
   Observe {t}_u_pit_runs at {t}_u_pit as sign noticed by woodcraft when not knows(party, {t}_u_pit_foxes) "Runs worn to bare earth go in under the ivy at the foot of the east face. The smell of fox is on them." teaches {t}_u_pit_foxes.
   Observe {t}_u_pit_wheel at {t}_u_pit as sign noticed by lore when not knows(party, {t}_u_pit_mark) "Low on the north face, where the ivy has pulled away, is a mark no quarryman cut. It is a wheel with no wing, its strokes worn soft." teaches {t}_u_pit_mark.
@@ -80,6 +81,10 @@
     State hanging "".
     State pulled "The ivy hangs torn back from the north face, and the wheel with no wing is bare. Under it is cut the word ROAD, smaller and later.".
     Change pull "Pull the ivy back off the wheel on the north face" from hanging to pulled after learning {t}_u_pit_mark.
+  }
+  Topic {t}_u_pit_road_asked with {t}_innkeeper "Ask {{t}_innkeeper} whose mark was cut on the quarry's north face" when knows(actor, {t}_u_pit_mark) and not knows(actor, {t}_u_pit_road) once {
+    Says "{{t}_innkeeper} looks at the shape in your palm. 'A carter called it the Wardens' wheel, for a book of unfinished roads. I never met a warden.'".
+    On discuss { Assert knows(actor, {t}_u_pit_road). }
   }
   Initially Assert answers({t}_u_pit, rummaging).
   Discovery {t}_u_pit_spoil "A carter's luck-stone lay under the spoil at the foot of the west face. It is a flint the size of a fist, worn through with a hole for the string." {
@@ -159,6 +164,9 @@
   Entity {t}_u_apprentice_landing: fact "Twice this week there were sacks on the landing at {town} at dawn. They went into a boat with a ring painted on its bow.".
   Entity {t}_u_apprentice_seen: fact "{{t}_merchant}'s apprentice lets men up into the corn-store cellar by night, and they carry the grain away down the drain.".
   Entity {t}_u_apprentice_buyer: fact "The corn-store's grain went down the drain to a boat with a ring painted on its bow, a shilling a sack.".
+  Entity {t}_u_apprentice_factor: fact "The innkeeper has heard that Eastwater factors use the brass tally. EASTWATER is the tally's mark. No landing, scale or factor is in reach of this story.".
+  Kind factor_tally "a factor's brass tally" is gear worth 0 weighing 0 described "A flat brass tally with a ring cut through its face and EASTWATER under the mark. The back is notched for a number of sacks.".
+  Item {t}_u_factor_tally "a factor's brass tally" is factor_tally at {t}_u_cellar hidden until {t}_u_apprentice_seen.
   Relation {t}_u_apprentice_caught(entity). Relation {t}_u_apprentice_exposed(entity).
   Relation {t}_u_apprentice_kept(entity). Relation {t}_u_apprentice_fled(entity).
   Measure {t}_u_store_given_at(group). Measure {t}_u_thanked_at(group).
@@ -233,6 +241,10 @@
   Topic {t}_u_apprentice_hushed with {t}_innkeeper "Ask {{t}_innkeeper} what is said of the corn-store" when {t}_u_apprentice_kept({t}_u_apprentice_job) once {
     Says "{{t}_innkeeper} looks at you. 'The rats just stopped, they say. And the boat with the ring on its bow has not been in since.'".
   }
+  Topic {t}_u_apprentice_factor_asked with {t}_innkeeper "Show {{t}_innkeeper} the factor's brass tally from the corn-store" when holding(actor, factor_tally) and not knows(actor, {t}_u_apprentice_factor) once {
+    Says "{{t}_innkeeper} turns the tally once. 'Eastwater factors, they say. I have never seen their office.'".
+    On discuss { Assert knows(actor, {t}_u_apprentice_factor). }
+  }
   Topic {t}_u_apprentice_gone_told with {t}_innkeeper "Ask {{t}_innkeeper} about the apprentice who ran" when {t}_u_apprentice_fled({t}_u_apprentice_job) once {
     Says "'Went off in the boat with the ring on its bow,' says {{t}_innkeeper}. 'The seed-corn under a sail.' '{{t}_merchant} will be buying seed at the spring price.'".
   }
@@ -262,6 +274,8 @@
   Entity {t}_u_runaway_job: fact "Stop the losses from the corn-store's grain at {town}, before {{t}_merchant} lays poison.".
   Entity {t}_u_runaway_prints: fact "A child goes barefoot in the corn-store cellar at {town}. Small prints in its spilled grain go to a hole in the wall.".
   Entity {t}_u_runaway_who: fact "A girl ran from the mill at the ford before the frosts. Her master said she drowned in the race, and nobody looked.".
+  Entity {t}_u_runaway_mill: fact "The girl says the mill kept children against debts. Her white chit bears the name and mark of a counting-house. She does not know where any counting-house stands.".
+  Kind mill_chit "a white clay debt-chit" is gear worth 0 weighing 0 described "A child's mill-name in a counting-house hand, half erased, over the open-wheel mark of the Miller's Fellowship.".
   Relation {t}_u_runaway_trusts(entity). Relation {t}_u_runaway_sheltered(entity).
   Relation {t}_u_runaway_handed(entity). Relation {t}_u_runaway_lost(entity).
   Measure {t}_u_store_given_at(group). Measure {t}_u_thanked_at(group).
@@ -332,6 +346,10 @@
   Topic {t}_u_runaway_below with {t}_u_runaway "Ask the girl what she saw down below" when {t}_u_runaway_sheltered({t}_u_runaway_job) and not knows(actor, {t}_u_letters) once {
     Says "'There's letters,' she says, 'on the big stone where the drain goes into the old place. Round in a ring. Three are rubbed deep, like somebody's thumb did it.' She shows you with her own thumb, on the table.".
     On discuss { Assert knows(actor, {t}_u_letters). }
+  }
+  Topic {t}_u_runaway_mill_asked with {t}_u_runaway "Ask the girl what the mill called her" when {t}_u_runaway_sheltered({t}_u_runaway_job) and not knows(actor, {t}_u_runaway_mill) once {
+    Says "She puts a white clay chit on the table, a child's name half erased on it. 'Little debt. The master said a counting-firm had bought us.'".
+    On discuss { Give mill_chit to actor. Assert knows(actor, {t}_u_runaway_mill). }
   }
   Topic {t}_u_runaway_kept with {t}_priest "Ask {{t}_priest} about the girl from the corn-store" when {t}_u_runaway_sheltered({t}_u_runaway_job) once {
     Says "'She sleeps, and she eats,' says {{t}_priest}. 'She has asked twice whether you will come back.'".
@@ -572,9 +590,14 @@
   // A book, read: taken, it had had no Read row (cold play 6, CL-56).
   Kind raiser_book "a book of the dead" is document teaching {t}_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. Someone has drawn the chalk ring on the last page and got it wrong.".
   Entity {t}_u_book_left: fact "The raiser's book of the dead lies on the bones in the ossuary.".
+  Entity {t}_u_burial_chapter: fact "The priest remembers stories of a Ninth Lamp chapter. The stories say it carried burial books and forgotten names. No chapter-house or member is known here.".
   Item {t}_u_raiser_book "a book of the dead" is raiser_book at {t}_u_ossuary hidden until {t}_u_book_left.
   Rule {t}_u_book_dropped when ({t}_u_done({t}_u_raiser) or not able({t}_u_raiser)) and at(party, {t}_u_ossuary) and not knows(party, {t}_u_book_left) says "His book lies on the bones." teaches {t}_u_book_left { }
   Entity {t}_u_dead_read: fact "The marks round the chalk ring are copied badly, from an old book of the dead: the warding line is left out. The dead are held only while the candle burns, and whoever holds them is not safe from them.".
+  Topic {t}_u_burial_book_asked with {t}_priest "Ask {{t}_priest} who keeps copies of the book of the dead" when holding(actor, raiser_book) and not knows(actor, {t}_u_burial_chapter) once {
+    Says "{{t}_priest} points to a lamp stamped beneath the names. 'A story says the Ninth Lamp copied these books. I have never seen its chapter.'".
+    On discuss { Assert knows(actor, {t}_u_burial_chapter). }
+  }
   Observe {t}_u_crypt_marks at {t}_u_crypt as sign when capable(party, lore) and knows(party, {t}_u_dead_raised) and not knows(party, {t}_u_dead_read) "You know these marks from the old scripts. The warding line is missing from the marks round the chalk ring, the one that keeps the dead off whoever calls them." teaches {t}_u_dead_read.
   Action {t}_u_raiser_read "Tell the man with the black candle what his book left out of the ring" at {t}_u_ossuary {
     Requires at({t}_u_raiser, {t}_u_ossuary) and able({t}_u_raiser) and knows(actor, {t}_u_dead_read) and state({t}_u_candle, alight).
@@ -670,7 +693,12 @@
   }
   Kind grave_goods "a sack of grave-goods" is treasure worth 8 weighing 4 described "Bronze pins, lead plates and a few silver rings, wrapped in the cloth they were cut from.".
   Kind sexton_book "the sexton's book" is document described "The book of the bone-house, kept by every sexton in turn. It says who lies on which shelf, with the old rites for the place. The oldest pages are in another hand.".
+  Entity {t}_u_burial_chapter: fact "The priest remembers stories of a Ninth Lamp chapter. The stories say it carried burial books and forgotten names. No chapter-house or member is known here.".
   Entity {t}_u_pickers_job: fact "Find what is coming up out of the catacombs under the churchyard at {town}, and lay it.".
+  Topic {t}_u_bone_book_asked with {t}_priest "Ask {{t}_priest} who keeps copies of the bone-house book" when holding(actor, sexton_book) and not knows(actor, {t}_u_burial_chapter) once {
+    Says "{{t}_priest} looks at the lamp stamped in the oldest pages. 'A story says the Ninth Lamp copied the earliest book. I have never met the chapter.'".
+    On discuss { Assert knows(actor, {t}_u_burial_chapter). }
+  }
   Topic {t}_u_pickers_job_ask with {t}_priest "Ask {{t}_priest} about the bones in the churchyard" when (knows(actor, {t}_u_notice) or been(actor, {t}_u_yard)) and not {t}_u_given({t}_u_pickers_job) and not {t}_u_done({t}_u_pickers_job) once {
     Says "{{t}_priest} looks at the floor. 'Every morning there are gnawed bones on the path, come up from the catacombs. Job Dunstall says foxes. It is not foxes.' The crypt key is unhooked from a belt: fifteen coin, and the shrine's thanks.".
     On discuss { Assert knows(actor, {t}_u_pickers_job). Assert {t}_u_given({t}_u_pickers_job). Give crypt_key to actor. Assert keyholder(actor, {t}_u_crypt_lock). }
@@ -1104,25 +1132,28 @@
   Person {t}_u_hand "{handshe}" at {t}_green {
     Role "a sellsword between masters, sitting on the well-kerb with a notched blade across her knees". Ancestry human. Calling warrior. Level 1. Peaceable. Manner grim. Pronouns she.
   }
+  Entity {t}_u_hand_horizon: fact "The sellsword says the Black Pike garrison once offered contracts. Her torn copy is evidence of the claim. She cannot name a paymaster or show a route there.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the sellsword what work she is after" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "She looks you over. 'Going down under this town? Then I'll come. Two coin, and a share.'".
-    On discuss { Assert willing({t}_u_hand, actor). Set hire({t}_u_hand) to 2. }
+    Says "She looks you over. 'Going down under this town? Two coin and a share, and I'll come. I have a torn Black Pike contract, and no captain to honour it.'".
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
   }
 --- hand acolyte 1
   Person {t}_u_hand "{handhe}" at {t}_green {
     Role "an acolyte run from a shrine two valleys over, still in his grey habit, counting the coppers in his palm". Ancestry human. Calling cleric. Level 1. Peaceable. Manner stoic. Pronouns he.
   }
+  Entity {t}_u_hand_horizon: fact "The acolyte says an old master meant to send him to the Ninth Lamp chapter. He has never found a member. He does not know where the chapter keeps.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the acolyte where he is going" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "He counts the coppers in his palm. 'I know the rites for the dead. Feed me and I'll come.'".
-    On discuss { Assert willing({t}_u_hand, actor). Set hire({t}_u_hand) to 0. }
+    Says "He counts the coppers in his palm. 'I know the rites for the dead. Feed me and I'll come. My master spoke of the Ninth Lamp, but nobody knows where its chapter sits.'".
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 0. }
   }
 --- hand tinker 1
   Person {t}_u_hand "{handshe}" at {t}_green {
     Role "a tinker's daughter left behind when the cart went on, picking a lock on a strongbox for the fun of it". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she.
   }
+  Entity {t}_u_hand_horizon: fact "The tinker's daughter says her father carries a lockwrights' ledger. The ledger is not here. She does not know whether he will return.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the tinker's daughter why she was left behind" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "The lock clicks open under her pick. 'He'll be back at harvest. Till then I go where the locks are. One coin.'".
-    On discuss { Assert willing({t}_u_hand, actor). Set hire({t}_u_hand) to 1. }
+    Says "The lock clicks open. 'He'll be back at harvest, with the lockwrights' ledger on his cart. One coin.'".
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 1. }
   }
 // Who is on the green is drawn by how the company's life began, where the life has its own people (the difference
 // census's first proposal: the first town's cast had been the same few for every life): a drover's town has a drover's
@@ -1132,39 +1163,44 @@
   Person {t}_u_hand "{handhe}" at {t}_green {
     Role "a drover's lad from over the fells, his dog at his heel and no drove to follow". Ancestry human. Calling ranger. Level 1. Peaceable. Manner cheerful. Pronouns he.
   }
+  Entity {t}_u_hand_horizon: fact "The drover's lad says the Drove Court kept the herd's marks. He has no copy. He does not know who now keeps the court's books.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the drover's lad where his drove went" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "'Sold at the march, and me with nothing to drive,' says the lad. The dog looks up at him. 'I can walk all day. One coin, and the dog comes too.'".
-    On discuss { Assert willing({t}_u_hand, actor). Set hire({t}_u_hand) to 1. }
+    Says "'Sold at the march, and me with nothing to drive,' says the lad. 'The Drove Court kept the marks, they say. One coin, and the dog comes too.'".
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 1. }
   }
 --- hand bailiff 3 if fromdebt
   Person {t}_u_hand "{handhe}" at {t}_green {
     Role "a bailiff's man in a good coat gone thin, owed a month's wages by the same merchant you owe". Ancestry human. Calling warrior. Level 1. Peaceable. Manner acerbic. Pronouns he.
   }
+  Entity {t}_u_hand_horizon: fact "The bailiff's man blames an Office of the King's Measures. He has heard of changed weights. He does not know any office, auditor or clerk to name.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the bailiff's man what he is waiting for" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "'My wages,' he says. 'Same as you're waiting to pay, I expect.' He stands up. 'Two coin, and I'll help you find it.'".
-    On discuss { Assert willing({t}_u_hand, actor). Set hire({t}_u_hand) to 2. }
+    Says "'My wages,' he says. 'Same as you're waiting to pay. The Measures office changed the bushel, they say. Two coin.'".
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
   }
 --- hand eelboy 3 if fromweir
   Person {t}_u_hand "{handhe}" at {t}_green {
     Role "an eel-boy with a trap on his back, who has never seen the sea-gate shut". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns he.
   }
+  Entity {t}_u_hand_horizon: fact "The eel-boy has heard that Water Wardens keep tide books. He has never met a warden. He cannot name a gatehouse or its keeper.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the eel-boy what he wants" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "'To see it shut,' says the boy. 'Just once. I'll carry. I'll not eat much.'".
-    On discuss { Assert willing({t}_u_hand, actor). Set hire({t}_u_hand) to 0. }
+    Says "'To see the gate shut, once,' says the boy. 'My uncle spoke of the Wardens' tide books. I'll carry, and eat little.'".
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 0. }
   }
 --- hand raker 3 if frompans
   Person {t}_u_hand "{handshe}" at {t}_green {
     Role "a salt-raker laid off when the fires went out, salt still in the creases of her hands". Ancestry human. Calling warrior. Level 1. Peaceable. Manner grim. Pronouns she.
   }
+  Entity {t}_u_hand_horizon: fact "The salt-raker says she can read Eastwater factors' marks. She knows no named office or factor. The marks are all she has seen.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the raker what she will do now" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "'Whatever pays,' she says. 'Not raking. Two coin, and I'll go where you go.'".
-    On discuss { Assert willing({t}_u_hand, actor). Set hire({t}_u_hand) to 2. }
+    Says "'Whatever pays but raking. Two coin.' She shows her palm. 'I know the Eastwater factors' marks.'".
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 2. }
   }
 --- hand carter 3 if fromkin
   Person {t}_u_hand "{handhe}" at {t}_green {
     Role "the boy who used to hold your father's horse, grown now, and still looking down the road". Ancestry human. Calling ranger. Level 1. Peaceable. Manner stoic. Pronouns he.
   }
+  Entity {t}_u_hand_horizon: fact "The carter's boy says the missing wagon carried a Miller's Fellowship seal. He has heard of counting-houses. He cannot name or find one.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the carter's boy whether he saw the cart go" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "'I held the horse while he loaded,' says the boy. 'He said he'd be back by dark.' He looks down the road. 'I'll come and look. For nothing.'".
-    On discuss { Assert willing({t}_u_hand, actor). Set hire({t}_u_hand) to 0. }
+    Says "'I held the horse while he loaded sacks under the Fellowship's seal,' says the boy. 'He said he'd be back by dark. I'll search, for nothing.'".
+    On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 0. }
   }

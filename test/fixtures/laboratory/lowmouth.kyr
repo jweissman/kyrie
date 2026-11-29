@@ -70,6 +70,7 @@ Module lab "The undercroft at Lowmouth" {
   Passage low_u_pit_path "the path down into the old quarry" is path between low_green and low_u_pit taking 5 minutes.
   Entity low_u_pit_foxes: fact "Foxes use the old quarry pit at Lowmouth. Their runs go in under the ivy at the foot of its east face. They come and go at dusk.".
   Entity low_u_pit_mark: fact "A wheel with no wing is cut low on the north face of the old quarry pit at Lowmouth. It is older than the quarrying: the Road's mark, without its wing.".
+  Entity low_u_pit_road: fact "The innkeeper says the wingless wheel belongs to the Wardens of the Repaired Road. The story names a common book, but no house or holder in reach.".
   Entity low_u_pit_ledge: fact "Halfway up the west face of the old quarry pit at Lowmouth, the quarrymen left a ledge. A niche is cut in its back.".
   Observe low_u_pit_runs at low_u_pit as sign noticed by woodcraft when not knows(party, low_u_pit_foxes) "Runs worn to bare earth go in under the ivy at the foot of the east face. The smell of fox is on them." teaches low_u_pit_foxes.
   Observe low_u_pit_wheel at low_u_pit as sign noticed by lore when not knows(party, low_u_pit_mark) "Low on the north face, where the ivy has pulled away, is a mark no quarryman cut. It is a wheel with no wing, its strokes worn soft." teaches low_u_pit_mark.
@@ -81,6 +82,10 @@ Module lab "The undercroft at Lowmouth" {
     State hanging "".
     State pulled "The ivy hangs torn back from the north face, and the wheel with no wing is bare. Under it is cut the word ROAD, smaller and later.".
     Change pull "Pull the ivy back off the wheel on the north face" from hanging to pulled after learning low_u_pit_mark.
+  }
+  Topic low_u_pit_road_asked with low_innkeeper "Ask {low_innkeeper} whose mark was cut on the quarry's north face" when knows(actor, low_u_pit_mark) and not knows(actor, low_u_pit_road) once {
+    Says "{low_innkeeper} looks at the shape in your palm. 'A carter called it the Wardens' wheel, for a book of unfinished roads. I never met a warden.'".
+    On discuss { Assert knows(actor, low_u_pit_road). }
   }
   Initially Assert answers(low_u_pit, rummaging).
   Discovery low_u_pit_spoil "A carter's luck-stone lay under the spoil at the foot of the west face. It is a flint the size of a fist, worn through with a hole for the string." {
@@ -295,9 +300,14 @@ Module lab "The undercroft at Lowmouth" {
   }
   Kind raiser_book "a book of the dead" is document teaching low_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. Someone has drawn the chalk ring on the last page and got it wrong.".
   Entity low_u_book_left: fact "The raiser's book of the dead lies on the bones in the ossuary.".
+  Entity low_u_burial_chapter: fact "The priest remembers stories of a Ninth Lamp chapter. The stories say it carried burial books and forgotten names. No chapter-house or member is known here.".
   Item low_u_raiser_book "a book of the dead" is raiser_book at low_u_ossuary hidden until low_u_book_left.
   Rule low_u_book_dropped when (low_u_done(low_u_raiser) or not able(low_u_raiser)) and at(party, low_u_ossuary) and not knows(party, low_u_book_left) says "His book lies on the bones." teaches low_u_book_left { }
   Entity low_u_dead_read: fact "The marks round the chalk ring are copied badly, from an old book of the dead: the warding line is left out. The dead are held only while the candle burns, and whoever holds them is not safe from them.".
+  Topic low_u_burial_book_asked with low_priest "Ask {low_priest} who keeps copies of the book of the dead" when holding(actor, raiser_book) and not knows(actor, low_u_burial_chapter) once {
+    Says "{low_priest} points to a lamp stamped beneath the names. 'A story says the Ninth Lamp copied these books. I have never seen its chapter.'".
+    On discuss { Assert knows(actor, low_u_burial_chapter). }
+  }
   Observe low_u_crypt_marks at low_u_crypt as sign when capable(party, lore) and knows(party, low_u_dead_raised) and not knows(party, low_u_dead_read) "You know these marks from the old scripts. The warding line is missing from the marks round the chalk ring, the one that keeps the dead off whoever calls them." teaches low_u_dead_read.
   Action low_u_raiser_read "Tell the man with the black candle what his book left out of the ring" at low_u_ossuary {
     Requires at(low_u_raiser, low_u_ossuary) and able(low_u_raiser) and knows(actor, low_u_dead_read) and state(low_u_candle, alight).
@@ -587,9 +597,10 @@ Module lab "The undercroft at Lowmouth" {
   Person low_u_hand "Amice Thorne" at low_green {
     Role "a sellsword between masters, sitting on the well-kerb with a notched blade across her knees". Ancestry human. Calling warrior. Level 1. Peaceable. Manner grim. Pronouns she.
   }
+  Entity low_u_hand_horizon: fact "The sellsword says the Black Pike garrison once offered contracts. Her torn copy is evidence of the claim. She cannot name a paymaster or show a route there.".
   Topic low_u_hand_ask with low_u_hand "Ask the sellsword what work she is after" when not willing(low_u_hand, actor) and not travelsWith(low_u_hand, actor) once {
-    Says "She looks you over. 'Going down under this town? Then I'll come. Two coin, and a share.'".
-    On discuss { Assert willing(low_u_hand, actor). Set hire(low_u_hand) to 2. }
+    Says "She looks you over. 'Going down under this town? Two coin and a share, and I'll come. I have a torn Black Pike contract, and no captain to honour it.'".
+    On discuss { Assert willing(low_u_hand, actor). Assert knows(actor, low_u_hand_horizon). Set hire(low_u_hand) to 2. }
   }
   Entity low_u_notice: fact "A notice on the post by the well, in three hands. 'RATS in the old corn-store, a nest of them. Ten coin, and a lantern. Ask {low_merchant} at {low_shop} for the key.' 'Whoever will go down into the catacombs under the churchyard, where something has come up: fifteen coin, and the shrine's thanks. Ask {low_priest} at {low_chapel}.' 'SPIDERS in the old quarry. Twelve coin from the house. Ask {low_innkeeper} at {low_taproom} for the gate key.'".
   Thing low_u_notice_post "the notice on the well-post" at low_green { }

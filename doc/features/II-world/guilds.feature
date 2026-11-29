@@ -57,6 +57,14 @@ Feature: Guilds and crafts
   Scenario: A second institution: the shrine's or the watch's
     Wanted: A second institution on the same measures (rankIn, deedsFor, jobTier), the temple or the watch as the town
       is, once the Company is proved in play; a standing (OR from standing-1129) gates each by one conjunct of its
-      may query | the anchors builder, 29 Nov
+      may query | the anchors builder, 29 Nov. The same row as the Grandam trial's ask (copilot/eelbell-two-bells-trial,
+      8d646c732): each canonical anchor needs a second working institution beyond its first defining office (an actual
+      place, holder or clerk, a procedure, ordinary material evidence, and a route from another part of the country),
+      so that starting-story rumours (the Eastwater factors, the Miller's Fellowship, the Wardens of the Repaired Road,
+      the Ninth Lamp, now framed as hearsay) may name an institution the world has seated
     Status: open (29 Nov)
+    How: acceptance: a seated anchor exposes the second institution in its geography, and one headless journey uses a
+      token, credential or hearsay (the factor's tally, the mill's debt-chit) to reach an executable service there
+    Sources: the anchors builder, 29 Nov (doc/design/direction-2026-11-29-anchors.md); the owner's review of the 29
+      November starting-story links; OR-451
     When: M22-beta, World

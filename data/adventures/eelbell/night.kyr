@@ -39,8 +39,46 @@ Module eelbell "The Eel Bell" {
     says "Dyce and Rushby come up the ladder at the same time and find that the loft is not large. Rushby takes the rope on the east side of the bell. Dyce takes the west. Neither of them looks across. The bell, between them, begins to speak in one voice." {
     Assert nightTold(frame).
   }
-  Rule eels_run when within(party, washes) and midTide() and state(bell, hung) and strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and rope(bell) >= 6 and not nightTold(weirs)
+  Action ring_grandam(actor: group, site: place) "Strike the Grandam's cradled lip beneath the new bell" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(grandam, site) and grandamKept(actor) and state(grandam, cradled) and state(bell, hung) and tideOn() and not dawnOn() and not grandamRung(actor).
+    Time 6.
+    On success { Assert grandamRung(actor). }
+    Result "Dyce shows you where to set the hammer: not on the crack, but under it, where a bell's lip remembers the whole circumference. The blow is broad and ugly and very low. Above, the new bell answers clear. For six breaths the two voices do not agree. Then something in the water takes the lower one.".
+  }
+  Action follow_old_note "Follow the Grandam's note to the old weir-mouth" at weirs {
+    Requires grandamRung(actor) and midTide() and not dawnOn() and not oldMouthMarked(actor).
+    Time 6.
+    On success {
+      Assert oldMouthMarked(actor). Assert at(actor, old_mouth).
+      Retract at(bream, staithe). Assert at(bream, old_mouth).
+      Retract at(rasp, loft). Assert at(rasp, old_mouth).
+    }
+    Result "At the east edge of the weirs the eels turn. Not into the traps, but through a black cut in the reeds that every map of Quillet has drawn as bank. Rushby's oldest post stands at the mouth, driven down before the Grandam was cast. You tie a lantern rag where a lantern boat will see it in daylight. Bream arrives with a green-rail skiff, and Eve Rasp comes out of the dark carrying wax, chalk and a waxed map-case.".
+  }
+  Action grant_old_mouth "Give Bream Rushby the first chart of the older mouth" at old_mouth {
+    Requires at(bream, site) and oldMouthMarked(actor) and not oldMouthChosen() and not dawnOn().
+    Time 1.
+    On success { Assert oldMouthBream(actor). }
+    Result "Bream takes the chalk from your hand and makes the line herself, east to the dry arch and then down. 'Not the Exchange's line,' she says. 'Ours. Boats in trouble may use it. No toll. No boat without an eel-keeper aboard until we know what comes back.' She signs it B. RUSHBY, as if her father's boat has finally reached a shore.".
+  }
+  Action sell_old_mouth "Sell Eve Rasp the first chart of the older mouth" at old_mouth {
+    Requires at(rasp, site) and oldMouthMarked(actor) and not oldMouthChosen() and not dawnOn().
+    Time 1.
+    On success { Decrease quantity(rasp, gold) by 10. Increase quantity(actor, gold) by 10. Assert oldMouthEve(actor). }
+    Result "Eve presses ten coin into the crack between the tide and the bank, then catches it and puts it in your hand. 'A failure is a public good only once the town asks who profits from the repair.' She copies the route onto thin tin, scratches B. RUSHBY through her own draft, and leaves Bream the original rag with the wrong coast on it.".
+  }
+  Action close_old_mouth "Lash the withy stakes across the older mouth before dawn" at old_mouth {
+    Requires oldMouthMarked(actor) and not oldMouthChosen() and not dawnOn().
+    Time 6.
+    On success { Assert oldMouthClosed(actor). }
+    Result "You drive the spare withy stakes through the wet sheet, and the eels turn aside as if from an ordinary wall. Eve swears. Bream does not. 'That is an answer too,' she says, and knots the last lashing herself. The new bell can bring men home. Whatever the old mouth offered, Quillet has decided to leave it on the other side.".
+  }
+  Rule eels_run when within(party, washes) and midTide() and state(bell, hung) and strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and rope(bell) >= 6 and not grandamRung(party) and not nightTold(weirs)
     says "At two in the morning the eels come. They come down the weir-channel out of the dark in a line, silver, in a river of silver, over the sills and into the V of the withies and into the traps, as if called, which they have been. Along the bank the whole of Quillet stands in the mud with lanterns and makes no sound at all." {
+    Assert nightTold(weirs).
+  }
+  Rule old_voice_answers when within(party, washes) and grandamRung(party) and midTide() and not nightTold(weirs)
+    says "The lower voice goes out under the new one and the silver eels divide. Half hold for the traps. Half turn east, nose to tail, toward a cut in the bank nobody had sounded since the old bell cracked. Out over the washes, thirty lanterns keep to the clear strike above them. Quillet can hear the difference between a bell for men and a bell for eels." {
     Assert nightTold(weirs).
   }
   Rule rope_fails when within(party, washes) and midTide() and state(bell, hung) and rope(bell) < 6 and not nightTold(weirs)
@@ -58,8 +96,10 @@ Module eelbell "The Eel Bell" {
   Milestone m_cast "poured a bell" worth 250 when state(bell, cast).
   Milestone m_true "tuned a bell both true and sweet" worth 300 when state(bell, bare) and strike(bell) == 2 and hum(bell) == 2 and not cracked(bell).
   Milestone m_hung "hung the bell in the Warden's tower" worth 200 when state(bell, hung).
-  Milestone m_run "brought the boats home" worth 400 when reached(silver) or reached(home_poor) or reached(cracked_rung) or reached(cresset_night).
+  Milestone m_run "brought the boats home" worth 400 when reached(silver) or reached(older_mouth_bream) or reached(older_mouth_eve) or reached(older_mouth_closed) or reached(older_mouth) or reached(two_voices) or reached(home_poor) or reached(cracked_rung) or reached(cresset_night).
   Milestone m_names "cut the seven names on the bell" worth 100 when cutNames(bell).
+  Milestone m_old_voice "made the broken bell answer the new one" worth 250 when oldMouthMarked(party).
+  Milestone m_old_chart "decided who should keep the older mouth" worth 300 when oldMouthChosen().
 
   // ── The grey hour: what each person did, told before the book closes ───────────────────────────────────────────
   Query greyOn() means begun(quillet) and watch(clock) >= begunAt(quillet) + 408.
@@ -86,11 +126,20 @@ Module eelbell "The Eel Bell" {
 
   Rule fate_sweet when within(party, washes) and greyOn() and state(bell, hung) and silvered(furnace) and not fateTold(furnace)
     says "Whoever takes the rope says the same thing, in different words: that there is a sweetness in the strike which the old bell did not have, a small high edge like the last of the light on a wet slate. Three silver spoons are somewhere in that." { Assert fateTold(furnace). }
+  Rule fate_grandam_sold when within(party, washes) and greyOn() and grandamSold(party) and not fateTold(grandam)
+    says "Before dawn Eve Rasp's cart goes up the sea-bank road with the Grandam's chalked pieces under tarpaulin. Dyce watches it pass without lifting a hand. At the bend the crate catches in a rut, the broken lip touches the board under it, and for a moment everyone on the road hears a low wrong note in a thing that has no room to speak." {
+    Retract at(grandam, staithe). Retract at(rasp, staithe). Assert at(grandam, road). Assert at(rasp, road). Assert fateTold(grandam).
+  }
   Rule fate_rushby_bitter when within(party, washes) and greyOn() and state(bell, hung) and rushbyBitter(party) and not fateTold(rushby)
     says "Rushby comes down to the foot of the tower in the grey hour and stands with his head on one side, listening, as a man listens to a stranger at his door. 'That is not the Grandam,' he says. He is right, and he says it gently, which is worse." { Assert fateTold(rushby). }
 
   // ── Endings ─────────────────────────────────────────────────────────────────────────────────────────────────────
-  Ending silver "The Silver Run" when dawnOn() and state(bell, hung) and strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and rope(bell) >= 6 "Thirty boats come home to the bell, one by one, all night, and at two in the morning the eels come in over the weir-sills like poured silver, because the hum called them. By dawn every trap on the Quillet weirs is so full that it will not lift. Quillet eats smoked eel off slates on the staithe until noon, and nobody says very much. In the spring Sount comes back to hear it, and stands on the tower stair with her hand on the stone, and says: 'Tell me again.'".
+  Ending older_mouth_bream "The Keeper of the Older Mouth" over older_mouth, home_poor when dawnOn() and oldMouthBream(party) "At dawn Bream Rushby carries the chalk chart to the staithe on her father's green-rail boat. By spring she has a keeper's hut over the dry arch, a lamp that stays lit below high water, and a standing promise: any Quillet boat may use the older mouth if it carries an eel-keeper and writes down what returns. Eve Rasp leaves without buying the route. In three towns the Founders' Exchange is already offering for a chart Bream will not make. The older mouth becomes a reason to go east, and Bream becomes someone people ask for before they go.".
+  Ending older_mouth_eve "The Foundry's New Chart" over older_mouth, home_poor when dawnOn() and oldMouthEve(party) "At dawn Eve Rasp rolls the older mouth onto a strip of tin and takes the sea-bank road with the Grandam's note in her mouth, whistling to make the height of the sound. Quillet keeps the ordinary weirs, but the next winter three Exchange boats arrive with toll-seals and bells too loud for the local water. Bream refuses to take them through. She is still repairing the green-rail boat when Eve's first map reaches Dun Rì, which is how the story of the route and the story of who would not sell it begin travelling separately.".
+  Ending older_mouth_closed "A Mouth Left on the Other Side" over older_mouth, home_poor when dawnOn() and oldMouthClosed(party) "At dawn the withy stakes still stand across the older mouth, dry as ribs in an old carcass. The silver eels take the ordinary weirs, all the boats come home, and Bream finishes the lashing in daylight where everyone can see. Eve Rasp leaves before the Exchange cart wakes. In spring the upright tide returns in rain and bends the stakes inward, one at a time, toward something that has begun ringing without bronze. Closing the mouth has given Quillet a year. It has not answered what was on the other side.".
+  Ending older_mouth "The Older Mouth" over silver, two_voices, home_poor when dawnOn() and state(bell, hung) and strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and rope(bell) >= 6 and grandamRung(party) and oldMouthMarked(party) "Thirty boats come home to the clear strike of the new bell. The eels answer both bells and divide: half for the known traps, half for the older mouth in the east bank. At dawn Rushby follows the lantern rag and finds a dry stone sill under the reeds, older than the weirs and cut with the same hand as the gate. Quillet has its catch, though half of it must be carried from a route every chart denied. Sount asks to be led to the stone, and leaves with the second bell's note in the soles of her feet. By spring, three boats have gone through the old mouth and not all three have brought back the same story.".
+  Ending two_voices "Two Voices at the Run" over silver, home_poor when dawnOn() and state(bell, hung) and strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and rope(bell) >= 6 and grandamRung(party) and not oldMouthMarked(party) "Thirty boats come home to the new bell's strike. Under it, the broken Grandam speaks once, and half the silver eels turn east instead of into the traps. Quillet has a shorter winter and a new sound to argue about. Dyce stands by the cradled lip at dawn with one palm on its rope. 'It was not done with us,' he says. By the next spring someone has cut a rough map of the east bank, but nobody has found the mouth the eels used. Every year they try one part of it and leave another wrong.".
+  Ending silver "The Silver Run" over home_poor when dawnOn() and state(bell, hung) and strike(bell) == 2 and hum(bell) == 2 and not brittle(bell) and rope(bell) >= 6 "Thirty boats come home to the bell, one by one, all night, and at two in the morning the eels come in over the weir-sills like poured silver, because the hum called them. By dawn every trap on the Quillet weirs is so full that it will not lift. Quillet eats smoked eel off slates on the staithe until noon, and nobody says very much. In the spring Sount comes back to hear it, and stands on the tower stair with her hand on the stone, and says: 'Tell me again.'".
   Ending cracked_rung "A Cracked Voice" over thin_voice when dawnOn() and state(bell, hung) and cracked(bell) and rope(bell) >= 6 "It is an ugly noise. It is loud, and wide, and hurts, and it goes out over the washes like a knife, and every boat in Quillet comes home to it. Nobody says it is a good bell. 'A cracked bell still tells,' says someone on a rope, as the sun comes up, and someone else says, 'Aye.' They leave it hung. Sount, in the spring, puts her palm to the tower stone and does not need to be told. 'I would have liked,' she says, 'to have heard it.' The eels do not come that year. The boats do.".
   Ending rung_out "The Bell Stops at Three" when dawnOn() and state(bell, hung) and rope(bell) < 6 "The bell goes out into the dark at dusk and is a fine sound, and at three in the morning it stops. A voice goes on in the dark for a moment, calling from boat to boat, and then there is only the wind. Eleven boats do not come home. It is some weeks before anyone in Quillet speaks to anyone about it. The bell is a good bell. It is rung on every tide after, by a crowd.".
   Ending thin_voice "A Voice That Did Not Carry" when dawnOn() and state(bell, hung) and strike(bell) != 2 "It rings all night, and nobody can say it does not ring. But it does not go out. It goes up the tower and falls on the roofs, and on the washes the lanterns hear it as a thing nearly heard, and do not know which way is home. Eight boats come in by luck and the sea-gate lamp. Nine do not. The next morning Sount says, with her hand on the stone, that she is sorry, that she should have said, and that she did not know how. Nobody blames her. It is somehow worse.".

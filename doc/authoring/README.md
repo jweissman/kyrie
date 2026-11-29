@@ -21,7 +21,8 @@ open finding ([../architecture/findings/index.md](../history/findings/index.md) 
 **Before handing an adventure in,** take [the author's checklist](checklist.md): `bin/kyrie new` prints it, and
 `bin/kyrie verify <id>` runs it whole and says which kinds of evidence there are and which there are not.
 
-**Before writing a flag by hand,** see [forms the engine already has](forms.md).
+**Before writing a flag by hand,** see [forms the engine already has](forms.md). For the stale story forms found in
+the current corpus and the rules for avoiding them, read [corpus friction](friction.md).
 
 **For ideas,** `bin/kyrie suggest names` draws new names in a people's manner or an adventure's, none of them taken by
 any adventure, `bin/kyrie suggest paintings` lists the paintings of places that no place uses yet, and `bin/kyrie suggest

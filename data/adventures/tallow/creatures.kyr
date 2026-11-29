@@ -4,7 +4,8 @@ Module tallow "Tallow Deep" {
   // bats roost and the spiders eat them; the rats eat the Tallymen's leavings and the spiders eat the rats; the
   // slump eats what the bats drop; the ghouls eat the Company's dead and raid the rats; the stalkers eat the ghouls
   // and any Tallyman who goes below alone; the custodians eat nothing, and keep the measure.
-  Relation scattered(group). Relation baited(group). Measure scatteredAt(group). Measure baitedAt(group).
+  Relation scattered(group). Relation baited(group). Relation collarRung(group).
+  Measure scatteredAt(group). Measure baitedAt(group).
   Measure muffledUntil(group). Relation muffled(group).
 
   // The upland.
@@ -81,6 +82,14 @@ Module tallow "Tallow Deep" {
       Set scatteredAt(spiders) to watch(clock). }
     Result "The web goes up in a long soundless sheet, and the gallery is lit orange from end to end. Shapes with too many legs go up the vault in a rush, into the dark above the climb, and the bats that were wrapped in the silk fall out of it, dead and singed.".
   }
+  Action ring_cat_collar "Ring Nib's stopped cat-bell once in the web" at spider_gallery {
+    Grave "The collar will be lost in the chimney, and Nib cannot be given it back.".
+    Requires holding(actor, bell) and at(spiders, spider_gallery) and able(spiders) and not collarRung(actor).
+    Time 0.
+    On success { Spend bell from actor. Assert collarRung(actor). Retract at(spiders, spider_gallery). Assert at(spiders, bat_chimney). Set scatteredAt(spiders) to watch(clock). Assert scattered(spiders). }
+    Result "Web comes off the bell in one grey string. Its first note is small. The second is answered above you. By the third, the spiders have gone over the ceiling toward the bat chimney, following the wrong cat into a room with the right smell.".
+  }
+  Observe spiders_after_collar at bat_chimney when at(spiders, bat_chimney) and collarRung(party) "The bats crowd the roof. Below them the cave spiders stand under a tar of new web, every leg still, listening for a bell that has done its work and gone.".
   Rule spiders_return when at(spiders, spider_vault) and watch(clock) >= scatteredAt(spiders) + 144 and not at(party, spider_gallery) {
     Retract at(spiders, spider_vault). Assert at(spiders, spider_gallery).
   }
