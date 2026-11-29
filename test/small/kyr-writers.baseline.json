@@ -2,11 +2,9 @@
  "files": {
   "src/campaign/campaign-tick.ts": 1,
   "src/campaign/put-questions.ts": 1,
-  "src/world/deep/deep-loosed.ts": 4,
   "src/world/memorial.ts": 1,
   "src/world/origins.ts": 1,
   "src/world/reference-settlement.ts": 1,
-  "src/world/region-borders.ts": 5,
   "src/world/region-gates.ts": 1,
   "src/world/region-quarters.ts": 1,
   "src/world/region-threads.ts": 1,
