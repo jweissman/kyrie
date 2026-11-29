@@ -6,12 +6,12 @@ import { Moods, type Mood } from '../../../src/presentation/moods';
 
 // The Spectrum's sound (OR-2553; the owner, 29 November: "a tiny tracker and synthbox could really bring this
 // together"): the AY chip and its tracker in an audio worklet (ay.js, ay-worklet.ts), sounding only in the Spectrum's
-// dress, where Options' Sound is on (on unless turned off: the owner, 29 November, put on headphones for it; M mutes
-// it and turns it back on, kept), and only once the player has pressed or touched
-// something (the browser's rule, and the courteous one). What plays is drawn, never recorded: a piece from a seed and
-// the moment's mood, the engine's (Moods): the title's, the making of a life's, the opening's dark, and in play a
-// fight, its release, the inn, a rest; nothing where the place is quiet. The chip and the composer are fetched only
-// then (ay.js), after the first frame, so the start does not grow.
+// dress, where Options' Sound is on (on unless turned off: the owner, 29 November, put on headphones for it; M mutes it
+// and turns it back on, kept; its level low, after the owner found it harsh), and only once the player has pressed or
+// touched something (the browser's rule, and the courteous one). What plays is drawn, never recorded: a piece from a
+// seed and the moment's mood, the engine's (Moods): the title's, the making of a life's, the opening's dark, and in
+// play a fight, its release, the inn, a rest; nothing where the place is quiet. The chip and the composer are fetched
+// only then (ay.js), after the first frame, so the start does not grow.
 export class ZxSound {
   private static context?: AudioContext;
   private static node?: AudioWorkletNode;
@@ -62,7 +62,7 @@ export class ZxSound {
         const node = new AudioWorkletNode(context, 'ay-3-8912', { outputChannelCount: [1] });
         node.connect(context.destination);
         ZxSound.context = context; ZxSound.node = node;
-        node.port.postMessage({ play: ZxSound.wanted, gain: 0.3 });
+        node.port.postMessage({ play: ZxSound.wanted, gain: 0.15 });
         await context.resume();
       } catch { ZxSound.context = undefined; ZxSound.node = undefined; }
     })();
