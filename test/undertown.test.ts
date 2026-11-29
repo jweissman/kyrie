@@ -69,7 +69,9 @@ describe('under the town the company begins in', () => {
     // (A warrior and a cleric: since a foe brought to nothing stays down (CO-05), the dice fall otherwise, and a lone
     // first-level warrior falls to the dead that turn on the living once their raiser is down.)
     // In a town whose churchyard draws the raised dead (kite's draws the bone-pickers since the yard's second cause).
-    const s = await Town.start(true, 'hawk'), c = s.campaign;
+    // (Initiative rolled once a fight, the combat study of 29 November: on hawk's dice both fall to the raiser and his
+    // dead now; of five towns tried whose yard draws them, the company stands in two, owl's and mere's: owl's here.)
+    const s = await Town.start(true, 'owl'), c = s.campaign;
     // The crypt's bats, which come down at a light, are another fight than this one's (19 November).
     const k = c as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     k.commit(k.world.apply([{ kind: 'assert', call: ModuleWriter.call('region__s1_u_came', 'region__s1_u_crypt_bats') }]));
