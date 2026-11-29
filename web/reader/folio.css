@@ -4,10 +4,11 @@
    an engine page, BookStage for the Book), never chosen page by page: the dark table under the whole screen, opaque
    (no painting at its sides, no glass slab over a painting, no blur); the page's head a quiet line on the table; and
    one parchment leaf under it (.folio-leaf scrolls, .folio-sheet is the paper), the same size on every page however
-   much is written on it, its words inside the safe zone. The paper and its inks are the Encyclopedia's (Folio.ink:
+   much is written on it, its words inside the safe zone. The paper and its inks are the Encyclopedia's, a dusk
+   parchment since the owner's of 29 November ("too bright to sit on dark glass") (Folio.ink:
    src/handbook/folio.ts, test/small/folio-inks), its tokens the page's own within it, so what a page draws on it needs
    nothing of its own. The map is no page of it. Read last, over the stylesheets it settles. ---- */
-[data-theme="folio"] { --folio-table: #0A0B0E; --folio-x: clamp(18px, 3.4vw, 48px); }
+[data-theme="folio"] { --folio-table: #0A0B0E; --folio-paper: #AE9C7C; --folio-x: clamp(18px, 3.4vw, 48px); }
 .shell:has([data-theme="folio"]) .ambient { display: none; }
 .shell:has([data-theme="folio"]) { background: #0A0B0E; }
 :root .shell .frame > [data-theme="folio"], :root .shell.scene-full .book-frame[data-theme="folio"] {
@@ -31,11 +32,11 @@
 /* The ancestry's page in creation's book is a leaf of the same paper (CreationCards.Book, OR-1801). */
 :root :is([data-theme="folio"], .creation-book) .folio-sheet.folio-sheet { flex: 1 0 auto; box-sizing: border-box; width: 100%;
   max-width: none; margin: 0; padding: clamp(22px, 3vw, 40px) var(--folio-x) 56px;
-  --ivory: #1E1610; --ink: #1E1610; --grey: #43392C; --dim: #43392C; --faint: #483D33; --accent: #1E1610;
-  --text-meta: #43392C; --row-neutral: rgba(42, 33, 25, .34);
-  --hair: rgba(42, 33, 25, .15); --edge: rgba(42, 33, 25, .26); --edge-strong: rgba(42, 33, 25, .42);
-  --accent-line: rgba(42, 33, 25, .32); --surface: #CABB9B; --raised: #BEAE8C; --lift: #B3A383;
-  --paper: rgba(255, 246, 222, .18); --wash: #BEAE8C; --deep: #BEAE8C;
+  --ivory: #120C08; --ink: #120C08; --grey: #2E241A; --dim: #2E241A; --faint: #33291F; --accent: #120C08;
+  --text-meta: #2E241A; --row-neutral: rgba(30, 22, 14, .36);
+  --hair: rgba(30, 22, 14, .16); --edge: rgba(30, 22, 14, .3); --edge-strong: rgba(30, 22, 14, .46);
+  --accent-line: rgba(30, 22, 14, .34); --surface: #AE9C7C; --raised: #A39173; --lift: #98876A;
+  --paper: rgba(255, 246, 222, .14); --wash: #A39173; --deep: #A39173;
   --choice-ground: rgba(42, 33, 25, .05); --choice-edge: rgba(42, 33, 25, .15);
   --choice-ground-hot: rgba(42, 33, 25, .1); --choice-edge-hot: rgba(42, 33, 25, .34);
   color: var(--ink); border: 1px solid rgba(42, 33, 25, .4);
@@ -49,7 +50,7 @@
     linear-gradient(90deg, rgba(58, 40, 18, .26), rgba(58, 40, 18, .08) 18px, rgba(58, 40, 18, 0) 42px),
     radial-gradient(110% 85% at 52% 42%, rgba(255, 246, 222, .14), rgba(255, 246, 222, 0) 58%),
     radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%),
-    repeating-linear-gradient(0deg, rgba(92, 66, 32, .025) 0 1px, rgba(0, 0, 0, 0) 1px 3px), #CABB9B; }
+    repeating-linear-gradient(0deg, rgba(92, 66, 32, .025) 0 1px, rgba(0, 0, 0, 0) 1px 3px), #AE9C7C; }
 :is([data-theme="folio"], .creation-book) .folio-sheet :is(h1, h2, h3, p, li, span, b, dt, dd) { text-shadow: none; }
 /* Set as a book is: ragged right. */
 [data-theme="folio"] .folio-sheet p { text-align: left; }

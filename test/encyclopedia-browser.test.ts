@@ -74,12 +74,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     expect(entry.size).toBeGreaterThanOrEqual(16);
     expect(entry.measure).toBeLessThanOrEqual(90);
     expect(entry.wide).toBe(false);
-    // The plate: multiplied into the paper, in sepia, framed.
+    // The plate settled onto the paper (the owner, 29 November: "bound off with as few borders as we can"): keyed by
+    // its sheet's ground and multiplied into the paper, its edge feathered, no frame.
     const plate = await page.locator('.entry .painting').first().evaluate(e => {
       const s = getComputedStyle(e);
-      return { blend: s.mixBlendMode, sepia: /sepia/.test(s.filter), framed: s.borderTopStyle !== 'none' };
+      return { blend: s.mixBlendMode, keyed: /url\(.*plate-(warm|cream)/.test(s.filter),
+        framed: s.borderTopStyle !== 'none', feathered: /radial-gradient/.test(s.maskImage || s.webkitMaskImage) };
     });
-    expect(plate).toEqual({ blend: 'multiply', sepia: true, framed: true });
+    expect(plate).toEqual({ blend: 'multiply', keyed: true, framed: false, feathered: true });
     await page.locator('.entry .painting').first().scrollIntoViewIfNeeded();
     await Book.shot(page, `${width}x${height}-chapter`);
     // Dark mode asked for: the book stays light by design, and as legible.

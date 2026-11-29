@@ -10,7 +10,7 @@ export class HandbookStyle {
 :root { --sheet: rgba(43, 36, 27, .035); --sheet-2: rgba(43, 36, 27, .07); --well: rgba(43, 36, 27, .05);
   --rule: rgba(43, 36, 27, .16); --rule-2: rgba(43, 36, 27, .3);
   --ink: ${Folio.ink.ink}; --ink-2: #2F271E; --dim: ${Folio.ink.dim}; --faint: ${Folio.ink.faint}; --amber: ${Folio.ink.link};
-  --teal: #154338; --rose: #76221A; --gold: ${Folio.ink.sepia}; --violet: #3E3373; --green: #284A1F; --blue: #203C68;
+  --teal: #0C2E26; --rose: #4F140E; --gold: ${Folio.ink.sepia}; --violet: #292150; --green: #172E11; --blue: #142949;
   --prose: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, "Source Serif 4", Georgia, serif;
   --mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light; }

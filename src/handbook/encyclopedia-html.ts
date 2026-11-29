@@ -34,8 +34,8 @@ export class EncyclopediaHtml {
     // game's head holds the way back (.within).
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
       + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
-      + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${EncyclopediaHtml.css}</style>`
-      + '<script>if (self !== top) { document.documentElement.classList.add(\'within\'); }</script></head><body>'
+      + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${EncyclopediaHtml.css}${Folio.plates}</style>`
+      + '<script>if (self !== top) { document.documentElement.classList.add(\'within\'); }</script></head><body>' + Folio.keys
       + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
         Signs.whither.Out}</span>${Identity.spoken()}</a><nav class="sheets" aria-label="Chapters">${nav}</nav></header>`
       + `<div class="leaf"><div class="folio">${body}</div></div>`
@@ -140,8 +140,8 @@ export class EncyclopediaHtml {
   // Book's pages are, in the game's two faces and its type scale (a page's name in the light sans, a kicker's small
   // capitals, the told words in the book face), its words in the paper's inks alone, never a hue (a link is ink,
   // underlined with a hair), set ragged right from the safe zone's edge as every page of the Book is, not centred.
-  // Its illustrations are plates printed onto the page: in sepia, multiplied into the paper within a ruled frame,
-  // never a photograph laid on it. Light by design, in either mode: a book is read on its paper, and every ink is
+  // Its illustrations are plates printed onto the page in the book's one ink, unframed (Folio.plates), never a
+  // photograph laid on it. Light by design, in either mode: a book is read on its paper, and every ink is
   // measured against it.
   static readonly css = `
 :root { color-scheme: light; --paper: ${Folio.ink.paper}; --paper-deep: ${Folio.ink.deep}; --ink: ${Folio.ink.ink};
@@ -150,7 +150,7 @@ export class EncyclopediaHtml {
 * { box-sizing: border-box; }
 body { color: var(--ink); font: 400 18px/1.6 var(--told); }
 a { color: var(--ink); text-decoration: none; }
-.see a, #found a { text-decoration: underline 1px var(--rule); text-underline-offset: 3px; }
+.see a, #found a { text-decoration: underline 1px var(--hair); text-underline-offset: 3px; }
 .folio a:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
 .over, .label, .kind { font: 500 11.5px/1.3 var(--do); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
 /* A page's name on the paper as the Book's are (Notes, The story so far: folio.css). */
@@ -196,12 +196,7 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.
 .entries { columns: 2 330px; column-gap: 44px; column-rule: 1px solid var(--hair); }
 .entry { break-inside: avoid; padding: 14px 0 16px; border-bottom: 1px solid var(--hair); scroll-margin-top: 16px; }
 .entry:target, tr:target td { background: rgba(42, 33, 25, .07); }
-/* A plate: the picture in sepia, multiplied into the paper inside an inked frame with a margin of paper. */
-.entry .painting { float: right; width: 150px; height: 150px; object-fit: cover; margin: 4px 0 10px 16px; padding: 5px;
-  background: var(--paper-deep); border: 1px solid var(--rule); outline: 1px solid var(--hair); outline-offset: 3px;
-  filter: sepia(.55) saturate(.7) contrast(1.02) brightness(1.02); mix-blend-mode: multiply; }
 .entry::after { content: ''; display: block; clear: both; }
-@media (max-width: 560px) { .entry .painting { width: 100px; height: 100px; } }
 .entry h3 { display: flex; align-items: center; gap: 10px; }
 .emblem.inline { width: 1.05em; height: 1.05em; margin-right: .25em; vertical-align: -.15em; stroke-width: 1.6; }
 .emblem { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--sepia); stroke-width: 1.4; stroke-linecap: round;

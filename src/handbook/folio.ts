@@ -17,8 +17,12 @@ export class Folio {
   // stage to the parchment was still a jump), .57 to .51, its edges falling off softly into the table (Folio.falloff),
   // its inks darkened again so that the body ink reads no lower than it did: 9.4:1, the dim 6.0, the faint 5.6, the
   // link 6.6, the sepia 6.0 (each above 4.5 on the deeper ground too).
-  static readonly ink = { table: '#0A0B0E', paper: '#CABB9B', deep: '#BEAE8C', ink: '#1E1610', dim: '#43392C',
-    faint: '#483D33', link: '#5F1F14', sepia: '#4F351E', rule: 'rgba(42, 33, 25, .26)', hair: 'rgba(42, 33, 25, .13)' };
+  // And darkened to a dusk parchment (the owner, 29 November: "too bright to sit on dark glass … it also needs to clash
+  // less … a darkened parchment hue"), .51 to .34, laid over the whole page rather than a leaf lit on the table; the
+  // body ink at WCAG AAA (7.25:1, where no ink could keep 9.25 on paper this dark), the dim 5.7, the faint 5.3, the
+  // link 5.6, the sepia 5.35 (each above 4.5 on the deeper ground too).
+  static readonly ink = { table: '#0A0B0E', paper: '#AE9C7C', deep: '#A39173', ink: '#120C08', dim: '#2E241A',
+    faint: '#33291F', link: '#4A140C', sepia: '#3A2614', rule: 'rgba(30, 22, 14, .3)', hair: 'rgba(30, 22, 14, .16)' };
   // The leaf's edge falling off into the dark table (OR-2483): a soft shade inside its edge, so that the paper's light
   // is met gradually rather than at a hard line; with the shadow it casts on the table.
   static readonly falloff = 'inset 0 0 56px rgba(52, 36, 16, .3), inset 0 0 12px rgba(30, 20, 8, .22)';
@@ -28,9 +32,9 @@ export class Folio {
     + 'numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3CfeColorMatrix values=\'0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 '
     + '0 0 0 .14 0\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23g)\'/%3E%3C/svg%3E")';
   // The paper itself, in gradients and that grain: a soft light toward its middle, its edges and corners darkened with
-  // age, a shadow where the leaf goes into its binding (the left), the laid lines very faint; nothing glossy.
+  // age, the laid lines very faint; nothing glossy. (No binding's shadow at the left since it covers the whole page: a
+  // leaf's binding, drawn on a screen's edge, read as a smudge.)
   static readonly paper = `${Folio.grain}, `
-    + 'linear-gradient(90deg, rgba(58, 40, 18, .26), rgba(58, 40, 18, .08) 18px, rgba(58, 40, 18, 0) 42px), '
     + 'radial-gradient(110% 85% at 52% 42%, rgba(255, 246, 222, .14), rgba(255, 246, 222, 0) 58%), '
     + 'radial-gradient(150% 125% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(78, 54, 24, .32) 100%), '
     + `repeating-linear-gradient(0deg, rgba(92, 66, 32, .025) 0 1px, rgba(0, 0, 0, 0) 1px 3px), ${Folio.ink.paper}`;
@@ -60,9 +64,10 @@ export class Folio {
 :root { --safe-t: max(10vh, calc(env(safe-area-inset-top) + 8px)); --safe-r: max(10vw, calc(env(safe-area-inset-right) + 8px));
   --safe-l: max(10vw, calc(env(safe-area-inset-left) + 8px)); --folio-x: clamp(18px, 3.4vw, 48px);
   --ease: cubic-bezier(.2, .7, .2, 1); }
-html, body { margin: 0; height: 100%; background: ${Folio.ink.table}; }
+html, body { margin: 0; height: 100%; background: ${Folio.ink.paper}; }
+/* The paper under the whole page (the owner, 29 November: "it needs to take up the whole page"), its head on it. */
 body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); height: 100dvh;
-  overflow: hidden; }
+  overflow: hidden; color: ${Folio.ink.ink}; background: ${Folio.paper}; color-scheme: light; }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0;
   padding: var(--safe-t) var(--safe-r) 12px var(--safe-l); font: 400 13px/1.35 var(--do); }
 .within .head { padding-top: 0; flex-wrap: nowrap; }
@@ -71,33 +76,60 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
 .within .head .sheets { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 .head .back-to { min-height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px 0 0;
-  margin-right: 6px; border-right: 1px solid ${Folio.table.edge}; color: ${Folio.table.ivory}; text-decoration: none; }
+  margin-right: 6px; border-right: 1px solid ${Folio.ink.rule}; color: ${Folio.ink.ink}; text-decoration: none; }
 .head .back-sign { font-size: 15px; opacity: .7; }
 .within .head .back-to { display: none; }
 .head .sheets { display: flex; flex: 1 1 0; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
 .head .sheet-key { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
-  color: ${Folio.table.dim}; text-decoration: none; white-space: nowrap; transition: color 120ms; }
+  color: ${Folio.ink.dim}; text-decoration: none; white-space: nowrap; transition: color 120ms; }
 .head .sheet-key::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1px;
-  background: ${Folio.table.accent}; transform: scaleX(0); transition: transform 220ms var(--ease); }
-.head .sheet-key:hover, .head .sheet-key:focus-visible { color: ${Folio.table.ivory}; outline: none; text-decoration: none; }
-.head .sheet-key[aria-current] { color: ${Folio.table.accent}; } .head .sheet-key[aria-current]::after { transform: scaleX(1); }
+  background: ${Folio.ink.ink}; transform: scaleX(0); transition: transform 220ms var(--ease); }
+.head .sheet-key:hover, .head .sheet-key:focus-visible { color: ${Folio.ink.ink}; outline: none; text-decoration: none; }
+.head .sheet-key[aria-current] { color: ${Folio.ink.ink}; } .head .sheet-key[aria-current]::after { transform: scaleX(1); }
 .leaf { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column;
-  padding: 0 max(8px, calc(var(--safe-r) - var(--folio-x))) clamp(12px, 3vh, 32px)
-  max(8px, calc(var(--safe-l) - var(--folio-x))); scrollbar-width: thin; animation: leaf-up 220ms var(--ease) both; }
-.folio { flex: 1 0 auto; box-sizing: border-box; width: 100%; margin: 0; padding: clamp(22px, 3vw, 40px) var(--folio-x) 56px;
-  color: ${Folio.ink.ink}; background: ${Folio.paper}; border: 1px solid rgba(42, 33, 25, .4);
-  box-shadow: ${Folio.falloff}, 0 0 0 1px rgba(0, 0, 0, .5), 0 24px 70px rgba(0, 0, 0, .55); color-scheme: light; }
-@keyframes leaf-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .leaf { animation: none; } .head .sheet-key::after { transition: none; } }
+  border-top: 1px solid ${Folio.ink.hair}; scrollbar-width: thin; scrollbar-color: ${Folio.ink.rule} transparent; }
+.folio { flex: 1 0 auto; box-sizing: border-box; width: 100%; margin: 0;
+  padding: clamp(22px, 3vw, 40px) var(--safe-r) 56px var(--safe-l); }
+/* No entrance animated on the leaf: an animated leaf is a layer of its own, and the plates multiply into the paper
+   under it (Folio.plates). */
+@media (prefers-reduced-motion: reduce) { .head .sheet-key::after { transition: none; } }
 `;
-  // A book built beside the game: the dark table under it, and its pages one folio on it (.folio), a margin of the
-  // dark about it, narrow on a phone.
+  // The plates settled onto the paper (the owner, 29 November: the yellower illustrations "look stranded … favor making
+  // the images feel settled and 'bound off' with as few borders as we can"). Each sheet was painted on a ground of its
+  // own: the beasts' and monsters' apricot (253, 207, 140 at the median of their edges), the plants' cream (249, 229,
+  // 193), each even across its family (scripts/animal-portraits.py cuts them whole, ground and all). Keyed by that
+  // ground (each channel raised by the ground's inverse, so the ground goes to white), then multiplied, the ground
+  // becomes the page's paper and the subject keeps its colours; its edge feathered into the paper, no frame.
+  static readonly keys = '<svg class="keys" width="0" height="0" aria-hidden="true" focusable="false">'
+    + Folio.key('plate-warm', [253, 207, 140]) + Folio.key('plate-cream', [249, 229, 193]) + '</svg>';
+  private static key(id: string, ground: [number, number, number]): string {
+    const [r, g, b] = ground.map(c => (255 / c).toFixed(3));
+    // Then one ink for every plate (the owner: "a uniform monochrome treatment of illustrations"): its lightness
+    // drawn from the page's sepia (dark) to white (the paper, once multiplied), a duotone printed in the book's ink.
+    const [ir, ig, ib] = [1, 3, 5].map(i => (parseInt(Folio.ink.sepia.slice(i, i + 2), 16) / 255).toFixed(3));
+    return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${r} 0 0 0 0 `
+      + `0 ${g} 0 0 0 0 0 ${b} 0 0 0 0 0 1 0"/><feColorMatrix type="saturate" values="0"/>`
+      // Its middle tones deepened, so that a plate holds its weight on the darker paper.
+      + '<feComponentTransfer><feFuncR type="gamma" exponent="1.45"/><feFuncG type="gamma" exponent="1.45"/>'
+      + `<feFuncB type="gamma" exponent="1.45"/></feComponentTransfer><feComponentTransfer>`
+      + `<feFuncR type="table" tableValues="${ir} 1"/><feFuncG type="table" tableValues="${ig} 1"/>`
+      + `<feFuncB type="table" tableValues="${ib} 1"/></feComponentTransfer></filter>`;
+  }
+  static readonly plates = `
+.keys { position: absolute; width: 0; height: 0; overflow: hidden; }
+.entry .painting { float: right; width: 168px; height: 168px; margin: -2px -10px 6px 14px; padding: 0; border: 0;
+  background: none; mix-blend-mode: multiply; filter: url(#plate-warm);
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+.entry .painting[src*="/plants/"] { filter: url(#plate-cream); }
+@media (max-width: 560px) { .entry .painting { width: 112px; height: 112px; margin: 0 -6px 4px 10px; } }
+`;
+  // A book built beside the game, the handbooks: on the paper across the whole page, as the encyclopedia is (the owner,
+  // 29 November: "it needs to take up the whole page"), its words within a measure in the middle of it.
   static readonly css = `
-html, body { background: ${Folio.ink.table}; }
-body { padding: clamp(10px, 3vw, 40px) clamp(10px, 3vw, 40px) clamp(16px, 4vw, 56px); }
-.folio { max-width: 1240px; margin: 0 auto; min-height: calc(100vh - 2 * clamp(10px, 3vw, 40px));
-  color: ${Folio.ink.ink};
-  background: ${Folio.paper}; border: 1px solid rgba(43, 36, 27, .35); box-shadow: ${Folio.falloff},
-  0 0 0 1px rgba(0, 0, 0, .5), 0 30px 90px rgba(0, 0, 0, .6); color-scheme: light; }
+html, body { background: ${Folio.ink.paper}; }
+body { min-height: 100vh; margin: 0; padding: clamp(10px, 3vw, 40px) clamp(10px, 3vw, 40px) clamp(16px, 4vw, 56px);
+  box-sizing: border-box; background: ${Folio.paper}; background-attachment: fixed; color-scheme: light; }
+.folio { max-width: 1240px; margin: 0 auto; color: ${Folio.ink.ink}; }
 `;
 }

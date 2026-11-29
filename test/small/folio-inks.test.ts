@@ -4,7 +4,8 @@ import { Folio } from '../../src/handbook/folio';
 // The backstage's one paper, toned down (the owner, 26 November: the Encyclopedia's parchment "way too sharp"), its
 // inks still read on it: every ink at least WCAG AA's 4.5:1 on the paper and on its deeper ground, the body ink well
 // above it, and the paper no brighter than it was made (relative luminance .69, from .80; .51 since the review of 29
-// November, OR-2483, the body ink kept at no less than the 9.25:1 it read on the brighter paper).
+// November, OR-2483; .34 since the owner's of the same day, "too bright to sit on dark glass", the body ink at WCAG
+// AAA's 7:1, which no ink could keep at 9.25 on paper this dark).
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
     .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)) as [number, number, number];
@@ -17,12 +18,12 @@ const ratio = (a: string, b: string) => {
 describe('the folio\'s paper and inks', () => {
   it('is toned down, and every ink reads on it', () => {
     const { paper, deep, ink, dim, faint, link, sepia } = Folio.ink;
-    expect(luminance(paper)).toBeLessThan(0.52);
+    expect(luminance(paper)).toBeLessThan(0.35);
     for (const ground of [paper, deep]) {
       for (const [name, colour] of Object.entries({ ink, dim, faint, link, sepia })) {
         expect([name, ground, ratio(colour, ground) >= 4.5]).toEqual([name, ground, true]);
       }
     }
-    expect(ratio(ink, paper)).toBeGreaterThan(9.25);
+    expect(ratio(ink, paper)).toBeGreaterThan(7);
   });
 });

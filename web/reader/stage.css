@@ -529,9 +529,14 @@
    and its leaf where the Book's is (Folio.book). No frame, scrim, box or shadow of its own. */
 .enc-overlay { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr);
   background: var(--folio-table); --book-in: 0px; }
+/* And on its paper from edge to edge (the owner, 29 November: "too bright to sit on dark glass. It needs to take up
+   the whole page"): the head on the same dusk parchment as the page under it (Folio.ink), in its inks, no dark band. */
+.enc-overlay[data-theme="folio"] { background: var(--folio-paper); --ivory: #120C08; --dim: #2E241A; --accent: #120C08;
+  --edge: rgba(30, 22, 14, .3); }
+.enc-overlay[data-theme="folio"] .book-head { background: var(--folio-paper); border-bottom: 1px solid rgba(30, 22, 14, .16); }
 .enc-overlay .enc-narrow { display: none; }
 @media (max-width: 599px) { .enc-overlay .enc-whole { display: none; } .enc-overlay .enc-narrow { display: inline; } }
-.enc-page { display: block; width: 100%; height: 100%; border: 0; background: var(--folio-table); }
+.enc-page { display: block; width: 100%; height: 100%; border: 0; background: var(--folio-paper); }
 .story .story-search { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; }
 .story .story-search input { flex: 1 1 auto; max-width: 22em; font: 400 15px/1.3 var(--do); color: var(--ivory); background: var(--choice-ground);
   border: 1px solid var(--choice-edge); border-radius: 8px; padding: 9px 12px; }
