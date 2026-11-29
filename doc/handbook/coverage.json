@@ -1010,7 +1010,7 @@
     "faithful": 230,
     "adapted": 37,
     "represented": 28,
-    "kyr": 381,
+    "kyr": 382,
     "unsupported": 0,
     "unreachable": 0,
     "data-only": 197
@@ -1023,7 +1023,7 @@
       "faithful": 0,
       "adapted": 0,
       "represented": 0,
-      "kyr": 333,
+      "kyr": 334,
       "unsupported": 0,
       "unreachable": 0,
       "data-only": 0
@@ -15831,6 +15831,13 @@
   {
    "id": "rule:inhabitants.temper_falls_on",
    "title": "temper_falls_on",
+   "status": "kyr",
+   "book": "dmg",
+   "section": "world-rules/rules-inhabitants"
+  },
+  {
+   "id": "rule:inhabitants.steal_by",
+   "title": "steal by",
    "status": "kyr",
    "book": "dmg",
    "section": "world-rules/rules-inhabitants"
