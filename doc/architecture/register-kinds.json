@@ -4362,6 +4362,12 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the owner's music and sound for moments; a capability wanted"
+  },
+  "OR-2536": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's Cartesia concept algebra as prior art for occupations, economies and inheritance; a direction"
   }
  },
  "blockedBy": {
