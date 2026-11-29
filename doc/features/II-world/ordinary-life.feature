@@ -3,3 +3,15 @@
 # scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Ordinary life with worth of its own, apart from danger and loot
+
+  @OR-3168 @P3 @direction
+  Scenario: Ordinary life under a shadow
+    Wanted: Ordinary life under a shadow: people keeping trade, talk and daily routines going while trouble brews
+      nearby, a different feel from a pure combat zone
+    Status: open (29 Nov)
+    How: a town's routines (II goings-on, town-lives) bent by a threat near it: fewer at market, a curfew, talk of it,
+      prices
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Quiet Ground vs.
+      Active Pressure: "Ordinary life under a shadow"
+    Note: crosses II goings-on
+    When: M22-beta, feature map

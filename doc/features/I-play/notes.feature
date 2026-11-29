@@ -44,3 +44,15 @@ Feature: Notes, journal and recap
       Nov
     Sources: M19-160..M19-166
     When: later
+
+  @OR-3190 @P3 @direction
+  Scenario: Accounts told out of the world's record: histories, disputes and chains of events
+    Wanted: Human-readable stories out of raw simulation state: complex histories, relationships, disputes and chains
+      of events surfaced as clear accounts rather than raw internal tables
+    Status: open (29 Nov)
+    How: a recap and a chronicle written from the record (what happened, to whom, why), under the knowledge boundary
+      for the player and whole for an author (VI why)
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Explaining (Seeing the
+      Why Behind the World): "Human-readable stories out of raw simulation state"
+    Note: crosses II lore and VI moment-replayed
+    When: M22-beta, feature map

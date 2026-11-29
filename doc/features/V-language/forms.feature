@@ -393,3 +393,10 @@ Feature: Authoring forms and their lint
       tongue for its hours; the mindlink reading the tongues it links; a kobold band in the barrow's deep, parleyed with
       by a lizardfolk companion (pinned there, beside the fight-level pin)
     When: M23, language
+
+  Scenario: Graduated depth: the manual's first chapter grows the hello-world's door into a cell with a choice, each command running as it says
+    Spec: test/small/kyr-tutorial.test.ts
+    Test: gives commands that run as it says: the door and the cell out, each to its goal
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Authoring (Writing
+      Rules, Situations, and Worlds That Compose): "Graduated depth: simple to start, rich to layer"
+    Note: crosses V generation

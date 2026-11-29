@@ -2158,6 +2158,11 @@
         "OR-2421",
         "OR-2661"
        ]
+      },
+      {
+       "id": "threads-in-motion",
+       "title": "A life begun inside threads already in motion: a debt, a feud, a claim, a thing with a past",
+       "feature": "opening"
       }
      ]
     },
@@ -2367,6 +2372,66 @@
        "default": true
       }
      ]
+    },
+    {
+     "name": "Reading what is met",
+     "capabilities": [
+      {
+       "id": "first-reads",
+       "title": "A person and a room read before acting: tone, threat and intent, a first glance that can mislead",
+       "feature": "atlas"
+      },
+      {
+       "id": "dated-knowledge",
+       "title": "What is known kept as of when it was learnt: a lead gone cold, a map gone stale",
+       "feature": "discovery"
+      },
+      {
+       "id": "foreboding",
+       "title": "Foreboding: signs of the unnatural, and places that feel wrong before anything is met",
+       "feature": "atlas"
+      }
+     ]
+    },
+    {
+     "name": "Pace and pressure",
+     "capabilities": [
+      {
+       "id": "breathing-pace",
+       "title": "Pacing that breathes: quiet, preparation and watching that set up tension and payoff",
+       "feature": "scene"
+      },
+      {
+       "id": "legible-strain",
+       "title": "When to press on and when to pull back, plain on the page",
+       "feature": "fight"
+      },
+      {
+       "id": "legible-stakes",
+       "title": "What is shifting surfaced when causes collide, without flattening them",
+       "feature": "atlas"
+      }
+     ]
+    },
+    {
+     "name": "Across scales and vantages",
+     "capabilities": [
+      {
+       "id": "scale-handoff",
+       "title": "Handing off between scene, journey, fight and aftermath, and back, without a cliff",
+       "feature": "travel"
+      },
+      {
+       "id": "group-momentum",
+       "title": "A quiet move made inside a group's momentum and visibility",
+       "feature": "company"
+      },
+      {
+       "id": "vantage",
+       "title": "Another vantage on the same world: what a role sees, cares for and can do, its facts unchanged",
+       "feature": "company"
+      }
+     ]
     }
    ]
   },
@@ -2498,6 +2563,16 @@
         "a journey"
        ],
        "default": true
+      },
+      {
+       "id": "starts-agree",
+       "title": "Starts that agree: fresh, made ahead or resumed, on the same facts and rules",
+       "feature": "startup"
+      },
+      {
+       "id": "state-refused",
+       "title": "State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set",
+       "feature": "persistence"
       }
      ]
     },
@@ -2549,6 +2624,116 @@
        "title": "Documentation and the register",
        "feature": "docs",
        "default": true
+      },
+      {
+       "id": "stable-identity",
+       "title": "Identity kept through change of form, name, status and allegiance",
+       "feature": "architecture"
+      },
+      {
+       "id": "subtractable",
+       "title": "Subsystems that may be absent or swapped without broken assumptions",
+       "feature": "architecture"
+      },
+      {
+       "id": "honest-limits",
+       "title": "The machine's limits declared and held: budgets, capacities and modes",
+       "feature": "architecture"
+      },
+      {
+       "id": "mode-switching",
+       "title": "Switching between a run, an inspection and a rendering, keeping one's place",
+       "feature": "page-ui"
+      },
+      {
+       "id": "author-feedback",
+       "title": "Fast feedback while shaping content: a change seen in motion at once",
+       "feature": "authoring"
+      }
+     ]
+    },
+    {
+     "name": "Rules that compose",
+     "capabilities": [
+      {
+       "id": "shared-mechanisms",
+       "title": "Shared rules and mechanisms over one-off scripts",
+       "feature": "architecture"
+      },
+      {
+       "id": "rules-meet",
+       "title": "Two rules met coherently: side effects and secondary collisions",
+       "feature": "architecture"
+      },
+      {
+       "id": "strange-within",
+       "title": "The strange within the invariants: unusual rules that keep the world consistent",
+       "feature": "architecture"
+      },
+      {
+       "id": "rule-bounds",
+       "title": "Where a rule stops: blocked, asleep or not fitting, and said",
+       "feature": "architecture"
+      }
+     ]
+    },
+    {
+     "name": "World scale",
+     "capabilities": [
+      {
+       "id": "realised-on-approach",
+       "title": "Detail realised on approach, never contradicting what was settled from afar",
+       "feature": "world"
+      },
+      {
+       "id": "bounded-cost",
+       "title": "Cost kept to what is needed as a world grows, ages and fills",
+       "feature": "startup"
+      },
+      {
+       "id": "things-conserved",
+       "title": "Things that neither vanish nor multiply between scenes, hands, storage and modes",
+       "feature": "architecture"
+      }
+     ]
+    },
+    {
+     "name": "Explaining",
+     "capabilities": [
+      {
+       "id": "why",
+       "title": "Why a thing happened or did not: the rule that fired, blocked or slept",
+       "feature": "testing"
+      },
+      {
+       "id": "knowing-trails",
+       "title": "Explanations true to what is known: truth, belief and telling kept apart",
+       "feature": "atlas"
+      }
+     ]
+    },
+    {
+     "name": "Verifying emergent play",
+     "capabilities": [
+      {
+       "id": "ruts-seen",
+       "title": "Ruts, repetition and pace seen in a run, not only pass and fail",
+       "feature": "testing"
+      },
+      {
+       "id": "order-invariance",
+       "title": "The same world whatever the order and schedule",
+       "feature": "testing"
+      },
+      {
+       "id": "moment-replayed",
+       "title": "A moment replayed and inspected: a seed, a turn, a failure",
+       "feature": "testing"
+      },
+      {
+       "id": "felt-weight",
+       "title": "Weight measured as it is felt: pacing, responsiveness and readability across devices",
+       "feature": "startup"
       }
      ]
     }

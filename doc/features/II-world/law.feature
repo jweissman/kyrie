@@ -30,3 +30,15 @@ Feature: Law, lordship and tolls
     How: a requirement; acceptance: each authored multi-level site read for its bands per level, the shallow ones
       given a band or a room with their walks still green
     When: M22-beta, World
+
+  @OR-3172 @P3 @direction
+  Scenario: Rules colliding with custom: the written law and what people do
+    Wanted: Rules colliding with custom: what is written or declared clashes with what people actually do on the
+      ground, a grey zone where bending a rule has a cost
+    Status: open (29 Nov)
+    How: a law and a custom held apart (II law, III custom-and-office), each with who enforces it and what crossing it
+      costs
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Institution, Guild,
+      and Household Friction: "Rules colliding with custom"
+    Note: crosses III justice-degrees
+    When: M22-beta, feature map

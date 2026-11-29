@@ -5064,6 +5064,198 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the encyclopedia's other chapters as engine pages in the frame, as the callings are"
+  },
+  "OR-3160": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"A place's reputation outliving its rulers\" mapped onto group-identity: a direction wanted, no contract broken"
+  },
+  "OR-3161": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Scale mismatch between personal intent and group momentum\" mapped onto group-momentum: a direction wanted, no contract broken"
+  },
+  "OR-3162": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Borrowed stakes from another life or era\" mapped onto threads-in-motion: a direction wanted, no contract broken"
+  },
+  "OR-3163": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Supernatural rules that have teeth in ordinary scenes\" mapped onto domain-laws: a direction wanted, no contract broken"
+  },
+  "OR-3164": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Regional character shaping what is normal\" mapped onto country: a direction wanted, no contract broken"
+  },
+  "OR-3165": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Misreading the room\" mapped onto first-reads: a requirement wanted, no contract broken"
+  },
+  "OR-3166": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Information aging and going stale\" mapped onto dated-knowledge: a requirement wanted, no contract broken"
+  },
+  "OR-3167": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Downtime that actually means something\" mapped onto lodging: a direction wanted, no contract broken"
+  },
+  "OR-3168": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Ordinary life under a shadow\" mapped onto ordinary-life: a direction wanted, no contract broken"
+  },
+  "OR-3169": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Knowing when to press on vs. pull back\" mapped onto legible-strain: a requirement wanted, no contract broken"
+  },
+  "OR-3170": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Word traveling faster or slower than you\" mapped onto news: a requirement wanted, no contract broken"
+  },
+  "OR-3171": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Demands and expectations from above or below\" mapped onto stations: a direction wanted, no contract broken"
+  },
+  "OR-3172": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Rules colliding with custom\" mapped onto law: a direction wanted, no contract broken"
+  },
+  "OR-3173": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Inherited burdens of a station or title\" mapped onto status-change: a direction wanted, no contract broken"
+  },
+  "OR-3174": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Wear, degradation, and makeshift fixes\" mapped onto wear-and-weather: a direction wanted, no contract broken"
+  },
+  "OR-3175": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Contagion, taint, or lingering residue\" mapped onto afflictions: a direction wanted, no contract broken"
+  },
+  "OR-3176": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Improvisation under scarcity\" mapped onto tools-matter: a direction wanted, no contract broken"
+  },
+  "OR-3177": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Bargains and costs that aren't purely material\" mapped onto capability-sources: a direction wanted, no contract broken"
+  },
+  "OR-3178": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Experience (doc/design/direction-2026-11-29-negative-space.md), \"Places that feel \"off\" before you know why\" mapped onto foreboding: a direction wanted, no contract broken"
+  },
+  "OR-3179": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Cost scaling with world history, not just current screen\" mapped onto bounded-cost: a requirement wanted, no contract broken"
+  },
+  "OR-3180": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Deferred and catch-up simulation without cheating the world\" mapped onto distance-fidelity: a requirement wanted, no contract broken"
+  },
+  "OR-3181": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Scale-appropriate representation\" mapped onto realised-on-approach: a requirement wanted, no contract broken"
+  },
+  "OR-3182": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Physical presence vs. abstract accounting\" mapped onto things-conserved: a requirement wanted, no contract broken"
+  },
+  "OR-3183": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Mutual visibility across roles\" mapped onto vantage: a direction wanted, no contract broken"
+  },
+  "OR-3184": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Smooth handoff between modes or scales\" mapped onto scale-handoff: a direction wanted, no contract broken"
+  },
+  "OR-3185": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Frictionless switching between views, states, and modes\" mapped onto mode-switching: a requirement wanted, no contract broken"
+  },
+  "OR-3186": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Legible stakes amidst emergent mess\" mapped onto legible-stakes: a direction wanted, no contract broken"
+  },
+  "OR-3187": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Moments of quiet, tension, and payoff\" mapped onto breathing-pace: a direction wanted, no contract broken"
+  },
+  "OR-3188": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"World rules that carry their own consequences\" mapped onto installed-domains: a direction wanted, no contract broken"
+  },
+  "OR-3189": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Side-by-side truth vs. belief vs. telling\" mapped onto knowing-trails: a requirement wanted, no contract broken"
+  },
+  "OR-3190": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Human-readable stories out of raw simulation state\" mapped onto notes: a direction wanted, no contract broken"
+  },
+  "OR-3191": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Inspectable moments and \"what if\" clarity\" mapped onto why: a requirement wanted, no contract broken"
   }
  },
  "blockedBy": {

@@ -58,3 +58,19 @@ Feature: Choices that change what follows
     Sources: M19-77, M19-107, M19-123, BRF-42, BRF-54, BRF-79, BRF-107, capability-audit #10,
       mem:m19-owner-experience-pass
     When: later
+
+  Scenario: Delayed fallout from a past act: a settled quarrel is answered some days on, from the family at court
+    Spec: test/neighbours.test.ts
+    In: the first town’s neighbours
+    Test: answers a settled quarrel, some days on, from the family at court
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Offstage Causality &
+      Delayed Consequences: "Delayed fallout from a past act"
+    Note: the long delay (ten scenes or three journeys) stays wanted in this file: a spared enemy reappears later
+
+  Scenario: Consequences that stick: a hut raised on a plot is found standing on coming back
+    Spec: test/small/landholder.test.ts
+    In: a landholder
+    Test: buys a plot, has a hut raised on it, goes away, and comes back to find it standing
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Playing (Emergence You
+      Can Actually Read): "Consequences that stick and echo"
+    Note: crosses III holdings

@@ -1,0 +1,30 @@
+# VI. Platform › Saves and start-up.
+# A capability of the feature map (doc/architecture/feature-map.json): its words, then its proof. A met
+# scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
+# (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
+Feature: State that does not fit refused or mended cleanly: an old save, a stale act, a mismatched module set
+  A save, snapshot, command or module set of another shape is diagnosed and refused or brought up to date, never let
+    corrupt what follows.
+
+  Scenario: A kept game that cannot be opened is refused on the title, said, and a new game offered
+    Spec: test/begin-flow.test.ts
+    Test: refuses a kept game it cannot open, says so on the title, and offers a new game
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
+      World Continuity: "Graceful handling of mismatched, partial, or legacy state"
+    Note: crosses VI saves
+
+  Scenario: Legacy state mended where it can be: a save that held a lit torch as needing care is brought up to date, any other difference refused
+    Spec: test/small/care.test.ts
+    In: who needs care
+    Test: brings up to date a save that held a lit torch as needing care, and refuses any other difference
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Saves, Start-Up, and
+      World Continuity: "Graceful handling of mismatched, partial, or legacy state"
+    Note: crosses VI saves
+
+  Scenario: Clean recovery: an absent or stale action is refused by the engine, in the page host and in the session alike
+    Spec: test/action-identity.test.ts
+    In: an absent or stale action
+    Test: is refused by the engine, in the page host and in the session alike
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
+      in Your Hands): "Clean recovery when something goes sideways"
+    Note: crosses VI saves

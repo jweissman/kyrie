@@ -226,3 +226,11 @@ Feature: Start-up and loading
       in that order of what the grammar reads | start-1129, 29 Nov (the brief's third step)
     Status: open (29 Nov)
     When: M22-beta, Instruments
+
+  Scenario: Predictable cadence: a new world, warm, starts within its budget
+    Spec: test/new-world-warm.test.ts
+    In: a new world, warm
+    Test: starts within its budget, its new Kyr parsed among the stages
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
+      in Your Hands): "Predictable pacing and tactile responsiveness"
+    Note: crosses VI felt-weight

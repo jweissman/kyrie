@@ -112,3 +112,11 @@ Feature: Each calling with something of its own
     How: say each school by what it opens and a line of what it is for, in the setting's voice
     Sources: OR-2513's remainder, 29 November
     When: M22-beta, World
+
+  Scenario: Asymmetric capabilities: the drain is a way only for a company with a ranger to read the ground
+    Spec: test/the-long-man-company.test.ts
+    In: The Long Man, the ranger's drain
+    Test: is not a way for a company that has no ranger: the ground is read by a ranger or not at all
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Role & Perspective
+      Shifts on the Same World: "Asymmetric capabilities and limits"
+    Note: crosses IV vantage

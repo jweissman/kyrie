@@ -249,3 +249,11 @@ Feature: Incremental computation
       spare little | perf2-1129, 29 Nov
     Status: open (29 Nov)
     When: M22-beta, Instruments
+
+  Scenario: Bounded re-evaluation: a schema whose reads a move did not change is left as it was
+    Spec: test/small/grounding-by-place.test.ts
+    In: a move re-grounds only the schemas whose reads it changed
+    Test: leaves a schema whose reads a move did not change as it was: not grounded again, the same operators
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Incremental
+      Computation, Causality, and World Time: "Bounded re-evaluation under local change"
+    Note: crosses VI bounded-cost
