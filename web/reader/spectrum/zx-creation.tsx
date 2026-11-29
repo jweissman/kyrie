@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { CreationStep } from '../../../src/creation/creation-flow';
 import { ZxScreen, type ZxParts } from './zx-screen';
@@ -7,36 +6,33 @@ import { ZxPages } from './zx-pages';
 import { ZxCards } from './zx-cards';
 
 // Making a life in the Spectrum's page template (OR-2222): the engine's step (CreationFlow, as EngineCreation holds
-// it), its question, its cards as rows four at a time (three and More… where there are more, as the painted page folds
-// them), each taken as the step says (a hold where it is consequential: read at the first press, taken at the second or
-// a hold), what the lit card is said under them. A step that draws a name has its line to write one in under the rows.
-// Back is Escape; setting out at once is a row of its own, last. Creation's instruments (the sky's wheel of signs, the
+// it), its question, its cards as rows the engine's page at a time (CreationPages, OR-2411: three and More… where
+// there are more, the engine turning the page), each taken as the step says (a hold where it is consequential: read at
+// the first press, taken at the second or a hold), what the lit card is said under them. A step that draws a name has
+// its line to write one in under the rows. Back is Escape; setting out at once, the engine's way out, a row of its own,
+// last. Creation's instruments (the sky's wheel of signs, the
 // people's cards and their book, the entry beside the question) are not drawn: the Spectrum reads the same cards as
 // rows (OR-2412, a separation finding: what the instruments add is the page's, not the step's).
 export class ZxCreation {
-  static readonly per = 4;
   static View({ app }: { app: ReaderApp }) {
-    const s = app.state, at = s.creation?.at ?? 'go', [more, turn] = useState({ at: '', page: 0 });
-    const page = more.at === at ? more.page : 0;
-    const step = app.opening.steps().find(x => x.id === at);
-    const parts = step ? ZxCreation.step(app, step, { page, turn: () => turn({ at, page: page + 1 }) })
-      : ZxCreation.go(app);
-    return <ZxScreen.View parts={parts} />;
+    const at = app.state.creation?.at ?? 'go', step = app.opening.steps().find(x => x.id === at);
+    return <ZxScreen.View parts={step ? ZxCreation.step(app, step) : ZxCreation.go(app)} />;
   }
-  static step(app: ReaderApp, step: CreationStep, paging: { page: number; turn: () => void }): ZxParts {
-    // Every step folds four at a time, the sky's twelve too (all is the painted instrument's, which shows them at once).
-    const cards = step.cards, folds = cards.length > ZxCreation.per, per = folds ? ZxCreation.per - 1 : cards.length;
-    const pages = Math.max(1, Math.ceil(cards.length / Math.max(1, per)));
-    const at = cards.findIndex(c => c.id === step.chosen), from = at >= per && folds ? Math.floor(at / per) : 0;
-    const n = (paging.page + from) % pages, shown = folds ? cards.slice(n * per, n * per + per) : cards;
+  static step(app: ReaderApp, step: CreationStep): ZxParts {
+    // Every step a page at a time as the engine pages it, the sky's twelve too (all is the painted instrument's, which
+    // shows them at once).
+    const page = step.page, ids = new Set(page?.shown ?? step.cards.map(c => c.id)), n = page?.at ?? 0;
+    const shown = step.cards.filter(c => ids.has(c.id));
     const rows: ZxRow[] = shown.map(c => ({ id: c.id, label: ZxPages.plain(c.name),
       ...c.aside ? { say: ZxPages.plain(`${c.name}: ${c.aside}. ${c.say ?? c.line ?? ''}`) }
         : c.say ?? c.line ? { say: ZxPages.plain(c.say ?? c.line ?? '') } : {},
       ...c.shut ? { shut: c.shut } : {}, ...step.press ? { press: step.press } : {},
       chosen: step.chosen === c.id || !!step.picked?.includes(c.id), go: () => ZxCreation.choose(app, step, c.id) }));
-    if (folds) { rows.push({ id: 'more', label: `More… (${n + 1} of ${pages})`, go: paging.turn }); }
+    if (page?.more) { rows.push({ id: 'more', label: `${page.more.label} (${page.more.aside})`, go: () => app.opening.turn() }); }
     if (step.roll !== undefined) { rows.push({ id: 'roll', label: step.again ?? 'Other names…', go: () => app.opening.roll() }); }
-    rows.push({ id: 'set-out-now', label: 'Set out now', say: 'Set out at once, the rest as it stands.', go: app.opening.begin });
+    for (const e of (step.edges ?? []).filter(x => x.act === 'set-out')) {
+      rows.push({ id: e.id, label: e.label, ...e.say ? { say: e.say } : {}, go: () => app.opening.edge(e.act) });
+    }
     const place = step.place ? [`Step ${step.place.at} of ${step.place.of}`] : [];
     return { kind: 'page', id: `create:${step.id}:${n}`, head: place, title: ZxPages.plain(step.ask), rows,
       lines: step.how ? [{ text: ZxPages.plain(step.how), kind: 'how' }] : [],

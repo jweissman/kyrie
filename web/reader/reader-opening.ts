@@ -10,6 +10,7 @@ import { ReaderStore, type SavedGame } from './reader-store';
 import { WorldStage } from './stage/world-stage';
 import { Scenery } from '../../src/ui/scenery';
 import { Shell } from './shell';
+import type { CreationEdgeAct } from '../../src/creation/creation-pages';
 
 // Where a resume that fails goes: back to a phase, or on to what the caller does (Play: a new game, see played).
 type Otherwise = 'company' | 'title' | ((error: unknown) => void);
@@ -174,9 +175,15 @@ export class ReaderOpening {
   // Straight back to a step, from the review before setting out (OR-1975).
   to(step: CreationStepId) { void this.chosen('to', step); }
   roll() { void this.chosen('roll', ''); }
+  // The step's next page of cards (More…), the engine's to hold (CreationPages, OR-2411).
+  turn() { void this.chosen('page', ''); }
+  // A way out of the making, by its act (CreationEdge, OR-2411): back a step, another country, or setting out now.
+  edge(act: CreationEdgeAct) {
+    if (act === 'back') { this.move('back'); } else if (act === 'another') { this.another(); } else { this.begin(); }
+  }
   // Each field the page changes, as the engine's making names the choice.
   // What leaves the life as it was made: a name (shown as written), and moving about the steps.
-  static readonly unmade: CreationChoice[] = ['name', 'drawn', 'back', 'onward', 'roll', 'to'];
+  static readonly unmade: CreationChoice[] = ['name', 'drawn', 'back', 'onward', 'roll', 'to', 'page'];
   static readonly choices: Record<string, CreationChoice> = { raceId: 'you', classId: 'calling', pronouns: 'presenting',
     name: 'name', specialization: 'specialty', backgroundId: 'trade', weapon: 'weapon' };
   // While the player reads the page, the start is made ready for the choices as they stand, a moment after the last

@@ -36,4 +36,7 @@ describe('what a client decides for itself', () => {
   it('no web/ file remembers which grave act was chosen once (OR-2802)', () => {
     expect(ClientDecisions.total(now, 'armed')).toBe(0);
   });
+  it('no web/ file pages creation\'s cards or makes its ways out (OR-2411)', () => {
+    expect(ClientDecisions.total(now, 'creation')).toBe(0);
+  });
 });

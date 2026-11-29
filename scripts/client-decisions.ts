@@ -36,6 +36,9 @@ export class ClientDecisions {
     // OR-2802: which grave act has been chosen once, remembered by a client, not the session's (Question.armed).
     armed: { why: 'which grave act was chosen once, a client\'s memory, not the session\'s (Question.armed, OR-2802)',
       at: /\bconfirming\b/g },
+    // OR-2411: creation's cards paged, and its ways out (Back, Another country, Set out now) drawn, by a client.
+    creation: { why: 'creation\'s cards paged or its ways out made by a client (CreationPages, OR-2411)',
+      at: /['"](Set out now|Another country)['"]|\(more \+ from\)|\(paging\.page \+ from\)/g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};

@@ -26,8 +26,8 @@ describe('Character › The calling as an instrument', () => {
     const step = made().state().steps.find(s => s.id === 'calling')!;
     expect(step.present).toBe('figures');
     const offer = ComposedOptions.of(step);
-    const html = renderToStaticMarkup(createElement(ComposedCreation.Options, { offer, more: 0, unfold: () => undefined,
-      lit: 'ranger', consider: () => undefined, choose: () => undefined, read: () => undefined, press: step.press }));
+    const html = renderToStaticMarkup(createElement(ComposedCreation.Options, { offer, page: step.page,
+      turn: () => undefined, lit: 'ranger', consider: () => undefined, choose: () => undefined, read: () => undefined, press: step.press }));
     // One row of every calling offered, each its figure over its name; only the one considered forward.
     expect((html.match(/data-control="figure"/g) ?? []).length).toBe(step.cards.length);
     expect(html).toContain('class="composed-figures" data-figures');

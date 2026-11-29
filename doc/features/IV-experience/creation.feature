@@ -310,3 +310,26 @@ Feature: Character creation
     Status: open (29 Nov)
     How: a direction for the book after its first proof
     When: M22-beta, Game
+
+  Scenario: is paged by the engine: four or fewer at once, else three and More…, the chosen card's page first
+    Spec: test/small/creation-pages.test.ts
+    In: a step of making a life
+    Test: is paged by the engine: four or fewer at once, else three and More…, the chosen card's page first
+
+  Scenario: turns its page as the engine holds it, and lets it go when the step changes
+    Spec: test/small/creation-pages.test.ts
+    In: a step of making a life
+    Test: turns its page as the engine holds it, and lets it go when the step changes
+
+  Scenario: says its ways out, each with its act
+    Spec: test/small/creation-pages.test.ts
+    In: a step of making a life
+    Test: says its ways out, each with its act
+
+  @OR-2841 @P3 @requirement
+  Scenario: The terminal pages creation's cards its own way
+    Wanted: The terminal shows a step's cards four at a time with the rest under more (TerminalCreation.asked), apart
+      from the engine's page of them (CreationStep.page, CreationPages, OR-2411): the terminal to list the engine's page
+      and turn it by the engine's page choice, as the page's clients do | split from OR-2411 (arch2-1129, 29 Nov)
+    Status: open (29 Nov)
+    When: M22-beta, Instruments
