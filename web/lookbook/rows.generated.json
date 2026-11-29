@@ -318,6 +318,7 @@
         {
          "id": "strength",
          "name": "Strength",
+         "short": "STR",
          "score": 18,
          "base": 18,
          "word": "indomitable",
@@ -328,6 +329,7 @@
         {
          "id": "dexterity",
          "name": "Dexterity",
+         "short": "DEX",
          "score": 11,
          "base": 11,
          "word": "nimble",
@@ -338,6 +340,7 @@
         {
          "id": "intelligence",
          "name": "Intelligence",
+         "short": "INT",
          "score": 7,
          "base": 7,
          "word": "dense",
@@ -348,6 +351,7 @@
         {
          "id": "wisdom",
          "name": "Wisdom",
+         "short": "WIS",
          "score": 10,
          "base": 10,
          "word": "substantial",
@@ -358,6 +362,7 @@
         {
          "id": "constitution",
          "name": "Constitution",
+         "short": "CON",
          "score": 11,
          "base": 11,
          "word": "vigorous",
@@ -368,6 +373,7 @@
         {
          "id": "charisma",
          "name": "Charisma",
+         "short": "CHA",
          "score": 6,
          "base": 6,
          "word": "bland",
@@ -4465,6 +4471,7 @@
         {
          "id": "strength",
          "name": "Strength",
+         "short": "STR",
          "score": 18,
          "base": 18,
          "word": "indomitable",
@@ -4475,6 +4482,7 @@
         {
          "id": "dexterity",
          "name": "Dexterity",
+         "short": "DEX",
          "score": 11,
          "base": 11,
          "word": "nimble",
@@ -4485,6 +4493,7 @@
         {
          "id": "intelligence",
          "name": "Intelligence",
+         "short": "INT",
          "score": 7,
          "base": 7,
          "word": "dense",
@@ -4495,6 +4504,7 @@
         {
          "id": "wisdom",
          "name": "Wisdom",
+         "short": "WIS",
          "score": 10,
          "base": 10,
          "word": "substantial",
@@ -4505,6 +4515,7 @@
         {
          "id": "constitution",
          "name": "Constitution",
+         "short": "CON",
          "score": 11,
          "base": 11,
          "word": "vigorous",
@@ -4515,6 +4526,7 @@
         {
          "id": "charisma",
          "name": "Charisma",
+         "short": "CHA",
          "score": 6,
          "base": 6,
          "word": "bland",
@@ -8681,6 +8693,7 @@
         {
          "id": "strength",
          "name": "Strength",
+         "short": "STR",
          "score": 18,
          "base": 18,
          "word": "indomitable",
@@ -8691,6 +8704,7 @@
         {
          "id": "dexterity",
          "name": "Dexterity",
+         "short": "DEX",
          "score": 11,
          "base": 11,
          "word": "nimble",
@@ -8701,6 +8715,7 @@
         {
          "id": "intelligence",
          "name": "Intelligence",
+         "short": "INT",
          "score": 7,
          "base": 7,
          "word": "dense",
@@ -8711,6 +8726,7 @@
         {
          "id": "wisdom",
          "name": "Wisdom",
+         "short": "WIS",
          "score": 10,
          "base": 10,
          "word": "substantial",
@@ -8721,6 +8737,7 @@
         {
          "id": "constitution",
          "name": "Constitution",
+         "short": "CON",
          "score": 11,
          "base": 11,
          "word": "vigorous",
@@ -8731,6 +8748,7 @@
         {
          "id": "charisma",
          "name": "Charisma",
+         "short": "CHA",
          "score": 6,
          "base": 6,
          "word": "bland",
@@ -13004,6 +13022,7 @@
         {
          "id": "strength",
          "name": "Strength",
+         "short": "STR",
          "score": 18,
          "base": 18,
          "word": "indomitable",
@@ -13014,6 +13033,7 @@
         {
          "id": "dexterity",
          "name": "Dexterity",
+         "short": "DEX",
          "score": 11,
          "base": 11,
          "word": "nimble",
@@ -13024,6 +13044,7 @@
         {
          "id": "intelligence",
          "name": "Intelligence",
+         "short": "INT",
          "score": 7,
          "base": 7,
          "word": "dense",
@@ -13034,6 +13055,7 @@
         {
          "id": "wisdom",
          "name": "Wisdom",
+         "short": "WIS",
          "score": 10,
          "base": 10,
          "word": "substantial",
@@ -13044,6 +13066,7 @@
         {
          "id": "constitution",
          "name": "Constitution",
+         "short": "CON",
          "score": 11,
          "base": 11,
          "word": "vigorous",
@@ -13054,6 +13077,7 @@
         {
          "id": "charisma",
          "name": "Charisma",
+         "short": "CHA",
          "score": 6,
          "base": 6,
          "word": "bland",
