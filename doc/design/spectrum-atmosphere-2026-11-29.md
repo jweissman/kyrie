@@ -67,14 +67,14 @@ is rendered alone and in a storm. A storm coming in is rendered over 45 s. The p
 
 | bound | limit | the loudest measured (8 seeds, at the most gain) |
 |---|---|---|
-| peak | 0.5 | 0.30 (a fight in a storm) |
+| peak | 0.5 | 0.28 (a fight in a storm) |
 | loudest second's RMS | 0.125 (-18 dBFS) | 0.075 (-22.5 dBFS) |
 | tone | no higher than 5 kHz (the period floored) | guard never needed by the tables |
 | noise rate | no more than 14 kHz (the period floored) | guard never needed |
 | energy above 12 kHz | 1% | 0.04% (quiet rain) |
-| a sample's jump | 0.2 | 0.066 |
+| a sample's jump | 0.2 | 0.061 |
 | swells of 6 dB a second | 13 | 9 |
-| rise of the 300 ms level in 300 ms | 0.05 | 0.048 (a fight) |
+| rise of the 300 ms level in 300 ms | 0.05 | 0.042 (a fight) |
 | music's energy above 4 kHz | 1% | 0.7% |
 | a weather's hiss above 4 kHz, with music | 5% | about 2.7% (a storm) |
 | steepest attack (10 ms level) | 0.12 | about 0.06 |
