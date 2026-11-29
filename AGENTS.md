@@ -178,6 +178,11 @@ this help the player forget the interface and become interested in what happens 
   colour or coloured mini-toast on narration, notes or any other text: text is just text, and the narration is plain.
   The Atlas colours strictly mean an opportunity in the current scene. What a mark had said elsewhere becomes a note in
   the journal, which is quiet: a pip or none, never a counter.
+- **The place-mark is for physical places alone** (the owner, 29 November): the horizontal "current place" indicator
+  marks a place one can stand in, and shows by its Atlas indicator what opportunities it holds. It is never drawn
+  for a step in a form, a phase, a page or any other concept; those have quiet marks of their own, with no Atlas colour.
+- **No lights behind the title or creation** (the owner, 29 November): the embers on darkness, and nothing else. No
+  highlight, backlight, glow or band.
 - **Colour grammar:**
   - one small left indicator per opportunity (a colour, or a restrained OKLab gradient);
   - the title modestly tinted;
