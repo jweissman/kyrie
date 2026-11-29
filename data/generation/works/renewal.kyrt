@@ -19,9 +19,9 @@
   Rule {w}_taken when emptied({w}) and nightsEmpty({w}) == 0 and at({comers}, elsewhere) { Assert at({comers}, {lair}). }
   Observe {w}_taken_sign at {town}_green when at({comers}, {lair}) and able({comers}) "The flocks have been brought in close to the houses, and the gate on the road toward {site} is shut before dark.".
   Topic {w}_news with {keeper} "Ask {{keeper}} what is out at {site} now" when at({comers}, {lair}) and able({comers}) once {
-    Says "'{told}, that's what,' says {{keeper}}. 'Moved into {site} while it stood empty, and nobody goes out that way now. Somebody cleared it out once. Somebody had better do it again.'".
+    Says "'{told}, that's what,' says {{keeper}}. 'Moved into {site} while it stood empty, and nobody goes out that way now. It wants clearing again.'".
   }
   Topic {w}_thanks with {keeper} "Tell {{keeper}} the {they} at {site} {are} dealt with" when at({comers}, {lair}) and not able({comers}) and not cleared({w}) once {
-    Says "{{keeper}} looks at you a long moment, then goes to the back and comes out with a purse. 'From the shepherds. They said to keep it for whoever did it. {thanks} coin.'".
+    Says "{{keeper}} looks at you a long moment, then goes to the back and comes out with a purse. 'From the shepherds. They said it was for whoever did it.'".
     On discuss { Assert cleared({w}). Increase quantity(actor, gold) by {thanks}. }
   }

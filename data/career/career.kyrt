@@ -56,7 +56,7 @@ Module career_warden "The royal game-warden" {
   Entity knighted: fact "Knighted". Entity paid: fact "Paid".
   Person warden "Master Cadell" at office { Role "the royal game-warden, keeper of the register of quarry". Ancestry human. Peaceable. Pronouns he. }
   Topic commission_asked with warden "Ask Master Cadell about the Rì's commission" when knows(actor, commission) and not knows(actor, slain) {
-    Says "'The register has it,' says Cadell, and turns it to face you. 'Bring me word the beast is dead by your hand, and the Rì keeps the price: knighthood, and {price} crowns.'".
+    Says "'The register has it,' says Cadell, and turns it to face you. 'Bring me word you have killed the beast. The Rì's price is knighthood and {price} crowns.'".
   }
   Topic commission_claimed with warden "Tell Master Cadell the dragon is dead" when knows(actor, slain) and not knows(actor, paid) once {
     Says "Cadell finds the entry, and reads what the world has of it, and writes under it a long time. At the Llys the next morning you kneel, and stand up a knight of the Rì's, with {price} crowns.".

@@ -60,7 +60,7 @@
   Kind lost_kind "{lost}" is gear worth 0 weighing 3 described "River-stained and short of a little, but yours.".
   Item lost_goods "{lost}" is lost_kind at otherplace hidden until lost_back.
   Topic lost_where with creditor "Ask {creditor} whether anything was ever found of {lost}" when owed(loan) > 0 and not called(actor) and not knows(actor, lost_seen) once {
-    Says "{creditor} looks up. 'Found? It was sold. Somebody fished it out below the ford and took it to {othertown}. Bring it back and I will call it square.'".
+    Says "{creditor} looks up. 'It was fished out below the ford and sold at {othertown}. Bring it back and we are square.'".
     On discuss { Assert knows(actor, lost_seen). Assert spoke(actor). }
   }
   Action lost_claim(actor: group, site: place) "Tell the merchant at {othertown} that {lost} is yours" {
@@ -69,7 +69,7 @@
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert lostClaimed(actor). Assert knows(actor, lost_back). Give lost_goods to actor. }
     On failure { Assert lostClaimed(actor). }
-    Result "{other} looks at the stain on it and at you, and pushes it across the counter. 'I paid a man for that. I would sooner not have it in the shop.'".
+    Result "{other} looks at the stain on it and at you, and pushes it across the counter. 'I paid a fisher for that. I would sooner not have it in the shop.'".
     Otherwise "'Everybody's is,' says {other}. 'Five coin, and it is yours again.'".
   }
   Topic lost_buy with other "Pay {other} five coin for {lost}" when lostClaimed(actor) and not knows(actor, lost_back) and quantity(actor, gold) >= 5 once {

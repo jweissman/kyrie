@@ -31,6 +31,6 @@ Module arrival "Why the company came" {
   Person {id} {!name} at {at} { Role {!role}. Ancestry {ancestry}. Calling {calling}. Peaceable.{!pronouns} }
   Initially Set hire({id}) to {hire}.
   Topic {id}_brings with {id} "Ask {{id}} whether {they} would come along" when true once {
-    Says "'{brings}' {{id}} looks you over. 'If you are going anywhere, I would come along. {hire} coin, and my keep.'".
+    Says "'{brings}' {{id}} looks you over. 'If you are going anywhere, I would come along. {hire} coin, and my board.'".
     On discuss { Assert willing({id}, actor). Assert toldMatter({id}, actor). }
   }
