@@ -523,6 +523,11 @@ Feature: Architecture and layers
       scenario 12 (data/generation/scenes/traffic.kyrt, tracts.kyrt, sites.kyrt, word.kyrt; their words still made
       in code and put in as Kyr strings, so no prose is newly in a ratchet's view; 36 countries' text and every file
       seven assembled worlds write byte for byte the same; text and values the same module and game on a1, kite, s0),
-      93 → 59 in 26 files. Left, the largest: mathematical-traces.ts 5, region-books.ts 5, features.ts 4,
-      region-borders.ts 4, region-fellows.ts 4, region-roads.ts 4, region-sights.ts 4, region-woods.ts 4
+      93 → 59 in 26 files. 29 Nov, lang-26-1129: the innkeepers' antique books 5, the Mathematical remainders 5,
+      the stair under the old woods 4, what is seen from a height 4 and a country's roads 4
+      (data/generation/scenes/antique-books.kyrt, mathematical-traces.kyrt, sights.kyrt; town/woods.kyrt's stair and
+      wild/roads.kyrt's places, named, ways and form; their words still made in code; 36 countries' text and every
+      file seven assembled worlds write byte for byte the same; each declaration made as a value the field its own Kyr
+      parses to; text and values the same module and game on a1, kite, s0), 59 → 37 in 21 files. Left, the largest:
+      features.ts 4, region-borders.ts 4, region-fellows.ts 4, community-writer.ts 3
     When: M22-beta, Instruments
