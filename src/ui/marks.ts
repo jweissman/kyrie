@@ -87,10 +87,11 @@ export class Marks {
   // asks) is never led, as a fight the page asks of is not (OR-412): gone round, or in by the company's own choice. A
   // lone mage of four hit points come over the hills had been led into the robbers' camp, "unvisited", and the
   // forecourt's dead killed her there (OR-2092).
-  // And so is a way into a band that falls on whoever comes in, heard from here, reckoned so on its going (OR-2662).
+  // A way into a band heard from here that falls on whoever comes in is marked so (heard) and reckoned on its going,
+  // but still led: withheld, the aim led back to it from outside, round and round (OR-2761); a ward is led before it.
   static dreaded(acts: readonly Act[]): boolean {
     return acts.some(a => a.children?.length ? this.dreaded(a.children)
-      : this.meets(a) && !!a.reckoned && this.asks(a.reckoned));
+      : !!a.command?.startsWith('draw_out(') && !!a.reckoned && this.asks(a.reckoned));
   }
   // An act that meets what is heard in there: drawing it out, or going in to it (a going reckoned: ChoiceFight).
   private static meets(a: Act): boolean {

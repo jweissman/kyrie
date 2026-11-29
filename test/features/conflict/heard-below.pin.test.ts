@@ -28,7 +28,7 @@ const down = (cs: Choice[]): Choice[] => cs.flatMap(c => [...c.command?.startsWi
   ...down(c.children ?? [])]);
 
 describe('Conflict › A band heard below, reckoned on the way down', () => {
-  it('reckons the fight on the way down to it, says it is met going in, and does not lead it', async () => {
+  it('reckons the fight on the way down to it and says it is met going in, the way still a way', async () => {
     const t = await Tiny.start(world, { party, horizon: ['inhabitants', 'canon'] });
     const screen = ScreenModel.build(t.campaign), exit = screen.exits.find(e => e.destination.id === 't__foot')!;
     // Nothing can be drawn up the gap: the dead do not know of it.
@@ -36,11 +36,12 @@ describe('Conflict › A band heard below, reckoned on the way down', () => {
     const go = exit.acts.flatMap(a => [a, ...a.children ?? []]).find(a => a.command?.startsWith('go(t__gap,'));
     expect(go?.reckoned && Marks.asks(go.reckoned)).toBe(true);
     expect(go!.reckoned!.text).toMatch(/^By the sound of it/);
-    expect(Marks.dreaded(exit.acts)).toBe(true);
+    // Still a way, not a risk withheld from the lead: withheld, the aim had led back to it from outside, round and
+    // round (OR-2761); a ward is led before it instead (Character › A ward before).
+    expect(Marks.dreaded(exit.acts)).toBe(false);
+    expect(go!.risk).toBeUndefined();
     const [ways] = Marks.on(screen, [ChoiceList.ways(screen.exits)]);
     const marks = down(ways!.choices).flatMap(c => c.marks ?? []).map(m => m.kind);
     expect(marks).toEqual(expect.arrayContaining(['fight', 'heard']));
-    t.look();
-    expect(t.glance.acts.some(a => a.command?.startsWith('go(t__gap,'))).toBe(false);
   });
 });
