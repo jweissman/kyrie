@@ -400,3 +400,42 @@ Feature: Authoring forms and their lint
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Authoring (Writing
       Rules, Situations, and Worlds That Compose): "Graduated depth: simple to start, rich to layer"
     Note: crosses V generation
+
+  @AU-09 @P2 @requirement
+  Scenario: Structure, namespaces and diagnostics: state names share the module namespace; a module's kinds…
+    Wanted: Structure, namespaces and diagnostics: state names share the module namespace; a module's kinds and
+      techniques share the catalog's; no Exports; clause order; negative grid coordinates; doors shutting at both
+      ends; crowd size and level containment; conflicting placements unlinted; misleading loader and explorer
+      messages; lint gaps; ending coverage; runtime errors name the rule, not the line
+    Status: open (19 Nov, re-checked): a grab-bag of structure and diagnostics gaps; Kyr.ohm still has no Exports;
+      each wants its own row and check, not split in this pass; seen again in A Voice for Hexworth's friction,
+      adventure/hexworth, 20 November, difficulty 5: `burn` and `fuel` are reserved by the shared rules and the canon;
+      lint said so, and a prefix convention for an adventure's own names would have saved the rename
+    Sources: AUT-07, WPC-14, WPC-X04, UNT-243, QTC-A04, UNT-206, UNT-207, M19-196, LOR-16, BOF-11, BOF-16, M19-259,
+      M19-260, TTN-02, UNT-211, UNT-228
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a grab-bag of structure and diagnostics wishes
+      for Kyr (Exports, namespaces, lint gaps), each wanting its own row; a defect found among them is filed on its
+      own
+    When: M21, lead
+
+  @AU-15 @P2 @requirement
+  Scenario: About 200 legacy objectives without `toward` still rely on inference from their words
+    Wanted: About 200 legacy objectives without `toward` still rely on inference from their words
+    Status: open (19 Nov, re-checked): of 293 Objective lines in data, 162 say toward on the line (grep by line, 19
+      Nov), so about 130 still rely on inference, down from about 200
+    Sources: M19 closure §1, M19-225, opening-brief backlog
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a migration of legacy objectives to `toward`,
+      about 130 left; inference still reads them, nothing a player meets broken
+    When: M21, lead
+
+  @AU-16 @P3 @direction
+  Scenario: Calling and ancestry data: a dwarf thief refused only after load; halflings not playable; the…
+    Wanted: Calling and ancestry data: a dwarf thief refused only after load; halflings not playable; the Wrong Boat's
+      coin tuned to its shipped party
+    Status: open (19 Nov, the owner's ruling, 19 Nov): first establish whether halflings' unplayability is a
+      deliberate setting restriction or an inherited implementation choice (Orsino's); a people in the catalog is not
+      thereby playable; if playable is right, a bounded SRD slice after the opportunity work
+    Sources: M19-266, M19-267
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: the owner's ruling (19 Nov) asks first whether
+      halflings' unplayability is deliberate: a direction to settle, not a defect
+    When: later, lead

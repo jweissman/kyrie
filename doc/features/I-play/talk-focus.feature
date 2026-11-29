@@ -127,3 +127,28 @@ Feature: Conversation held to its focus
       goes | doc/adventures/the-going-bank/friction.md
     Status: open (25 Nov)
     When: M22-beta, Game
+
+  @R11-02 @P1 @requirement
+  Scenario: Conversation cannot be steered: villagers have one stock topic; "ask me which, go on" with…
+    Wanted: Conversation cannot be steered: villagers have one stock topic; "ask me which, go on" with nothing to ask;
+      no asking about one's own aim (the map, a missing man) of anyone but its giver (U, R)
+    Status: open: content and design · From FH-15: talk is topics, not an exchange: the first hour's three or four
+      people to hold an exchange with progression, one substantial NPC verified (M19-227). From FH-17: nobody but
+      family can be asked about the main story; greetings copied word for word between people. From R10-15: most
+      townsfolk have one line; the lost sister asked of one person only, at item 13 of his topics, and his clue not in
+      the Notes. From AB-10: topics that change on repeat (98 % of the first town's are `once`). From AU-05, Kyr's
+      talk forms: Says again (120 `_again` topics in Quittance); a Topic through a party member; questions with
+      parameters; several-exchange topics; speaking through a window; Known as without its teaching; Seen when hides a
+      person but not their greeting. Typed in M21: talk weighed by the engine (`small/talk-weight`), what a talk
+      teaches (`small/talk-learned`) · **17 Nov (round 7):** "ask me which, go on" with nothing to ask was a carter's
+      stock line (data/generation/scenes/occupations.json): it no longer invites a question it cannot answer ("Most of
+      them twice."); bundles rebuilt. The rest (asking anyone but its giver about one's aim, exchanges with
+      progression) is content and design, larger than a round: the smallest next step is one topic, `Ask about <the
+      followed aim>`, offered of townsfolk who know of its place (knows(x, place's fact)), answered from what they
+      know · **19 Nov (mt-6):** two of AU-05's and AB-10's talk forms: a return greeting that reads the world (`Greets
+      again "…" when …`, R57) and a question answered otherwise when asked again (`Says "…" again "…"`, R60),
+      test/small/talk-again; exchanges with progression and asking anyone about one's aim remain
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: its remainder is content and design, as its
+      status says (exchanges with progression; asking anyone of one's own aim): a capability wanted, no claimed
+      contract observed broken
+    When: M21, playability

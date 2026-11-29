@@ -121,3 +121,14 @@ Feature: Narration
       three people drawn with three features each, one word in narration and one in talk read from a quantity and
       changing with it
     When: M22-beta, World
+
+  @OR-3192 @P2 @requirement
+  Scenario: A town's life lines naming the people actually placed in it
+    Wanted: A town's life lines name the people actually placed there (its keepers, sellers and townsfolk by name or
+      calling) rather than a founding's fixed atmosphere (split from CO-19, 29 November: CO-17's remainder after the
+      trades' lexicon)
+    Status: open (29 Nov)
+    How: the founding's life lines drawn from the town's own people, as its trades already are
+      (test/small/foundings-own-trades), held by test/named-held
+    Sources: CO-19's remainder, 29 November (map-1129)
+    When: M22-beta, Game

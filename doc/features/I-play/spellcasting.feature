@@ -162,3 +162,14 @@ Feature: Spellcasting
     Status: open (28 Nov)
     How: a direction, after the command census (OR-2157)
     When: M22-gamma, Instruments
+
+  @CF-05 @P2 @requirement
+  Scenario: Review the 52 calling-gated actions and the 8 bare Slay/Restore: each answers who acts, the…
+    Wanted: Review the 52 calling-gated actions and the 8 bare Slay/Restore: each answers who acts, the means, whether
+      it is usable now, its target, cost, resolution, what persists and what is authored, or is declared a plain
+      recognition, a rite or an environmental mechanism; then a lint
+    Status: open (19 Nov, re-checked): the casting audit's 8 bare Slay/Restore actions (sallowfield, tallow) and the
+      52 calling-gated actions unreviewed; the ratchet holds (test/small/casting-audit)
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a review of the 52 calling-gated actions and a
+      lint to follow; the casting audit's ratchet holds; no contract broken
+    When: M21, authoring

@@ -5256,6 +5256,90 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: the owner's negative space for Platform (doc/design/direction-2026-11-29-negative-space.md), \"Inspectable moments and \"what if\" clarity\" mapped onto why: a requirement wanted, no contract broken"
+  },
+  "R11-02": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov, map-1129: its remainder is content and design, as its status says (exchanges with progression; asking anyone of one's own aim): a capability wanted, no claimed contract observed broken"
+  },
+  "CB-06": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov, map-1129: a balance question, unmeasured, as its status says: a fight's tuning to decide, not a claimed contract broken"
+  },
+  "CB-27": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov, map-1129: a balance question (how much a site's fight should rest on a drawn caster's spells), as its status says"
+  },
+  "CF-05": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov, map-1129: a review of the 52 calling-gated actions and a lint to follow; the casting audit's ratchet holds; no contract broken"
+  },
+  "CB-16": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov, map-1129: a lock's roll and tension wanted in the templates: a design request, no contract broken"
+  },
+  "OR-1093": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P1",
+   "why": "29 Nov, map-1129: research then a slice (a census of people met without a portrait, the chooser widened): a wanted measure and widening, no contract broken"
+  },
+  "AU-08": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov, map-1129: a grab-bag of things-and-kinds authoring gaps, unverified item by item and wanting splitting; a defect found among them is filed on its own"
+  },
+  "AU-09": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov, map-1129: a grab-bag of structure and diagnostics wishes for Kyr (Exports, namespaces, lint gaps), each wanting its own row; a defect found among them is filed on its own"
+  },
+  "AU-15": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov, map-1129: a migration of legacy objectives to `toward`, about 130 left; inference still reads them, nothing a player meets broken"
+  },
+  "AU-02": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov, map-1129: a review to read and fold into AU-04, AU-09 and AU-10, not an observed violation"
+  },
+  "AU-16": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov, map-1129: the owner's ruling (19 Nov) asks first whether halflings' unplayability is deliberate: a direction to settle, not a defect"
+  },
+  "WD-15": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov, map-1129: an instrument's capability wanted (aim-followers that realise the invitations), not a product contract broken"
+  },
+  "OR-3192": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: CO-19's remainder, 29 November (map-1129): a measure or enrichment wanted, split so that its row closes; no contract broken"
+  },
+  "OR-3193": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: OR-96's remainder, 29 November (map-1129): a measure or enrichment wanted, split so that its row closes; no contract broken"
   }
  },
  "blockedBy": {
@@ -5328,7 +5412,6 @@
   "GR-21": "OR-743",
   "CL-50": "OR-743",
   "OR-747": "TB-09",
-  "GR-24": "OR-745",
   "OR-881": "OR-741",
   "OR-920": "OR-741",
   "OR-1720": "SP-02",
