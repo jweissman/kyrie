@@ -1,0 +1,51 @@
+# traffic: who is on the roads, one traveller to a road, and what they do and say (src/world/region-traffic.ts)
+// A Kyr template (see src/world/kyr-template.ts); the words of traffic.json, each said in its traveller's voice, go in
+// as Kyr strings ({!seen}, {!says}, {!ask}...). `region` is what a country with travellers declares once. For each
+// traveller {t} (its road {way}, its name {!name}): `person` who it is and where it is going first; `out` its day on
+// the road from nine to three, while it is {!free}; `end` once for each end of the road, {i} the end's number, {to}
+// the green it goes to and {back} the one it turns back to, {rest} where it spends the night there; `resting` its
+// evening and its morning; `tracks` once for each end, what the road shows the day it has gone by; `talk` once for each
+// end, where it is going, the news of the end behind it and of the end ahead; `deeds` what is said of the company
+// once it is renowned ({!unraised}: and the deep's heart not yet up); `heart` what is said once it is ({raised});
+// `country` a place off the road it knows of ({named}); and `trouble` what comes on it some mornings, and the help.
+--- region
+  Relation journeysTo(group, place). Relation inTrouble(group). Relation helpedBy(group, group).
+  Relation renowned(group).
+  Rule renown when grateful(?someone, party) and not renowned(party) { Assert renowned(party). }
+--- person
+  Person {t} {!name} at {rest} { Role {!role}. Ancestry {ancestry}. Background {background}.{!likeness} Peaceable. Pronouns {pronoun}. Manner {manner}.{!sells} }
+  Initially Assert journeysTo({t}, {to}_green).
+--- out
+  Rule {t}_out when hour(clock) >= 9 and hour(clock) < 15 and not at({t}, {way}) and {!free} { Assert at({t}, {way}). }
+--- end
+  Rule {t}_in{i} when (hour(clock) >= 15 or hour(clock) < 9) and at({t}, {way}) and journeysTo({t}, {to}_green) and {!free} { Assert at({t}, {rest}). Retract journeysTo({t}, {to}_green). Assert journeysTo({t}, {back}_green). }
+  Observe {t}_road{i} near {t} of {t} when at({t}, {way}) and journeysTo({t}, {to}_green) and not inTrouble({t}) {!seen}.
+--- resting
+  Observe {t}_rest near {t} of {t} when not at({t}, {way}) and (hour(clock) >= 15 or hour(clock) < 6) {!rest}.
+  Observe {t}_morning near {t} of {t} when not at({t}, {way}) and hour(clock) >= 6 and hour(clock) < 15 {!morning}.
+--- tracks
+  Observe {t}_tracks{i} at {way} as sign when not at({t}, {way}) and journeysTo({t}, {back}_green) and hour(clock) >= 15 {!seen}.
+--- talk
+  Topic {t}_going{i} with {t} {!going} when journeysTo({t}, {to}_green) { Says {!goes}. }
+  Topic {t}_news{i} with {t} {!news} when journeysTo({t}, {to}_green) and at({t}, {way}) { Says {!told}. }
+  Topic {t}_rested{i} with {t} {!rested} when journeysTo({t}, {to}_green) and not at({t}, {way}) { Says {!heard}. }
+--- deeds
+  Topic {t}_deeds with {t} {!ask} when renowned(party){!unraised} once { Says {!says}. }
+--- heart
+  Topic {t}_heart with {t} {!ask} when {raised}() once { Says {!says}. }
+--- country
+  Topic {t}_country with {t} {!ask} when not knows(actor, {named}) {
+    Says {!says}.
+    On discuss { Assert knows(actor, {named}). }
+  }
+--- trouble
+  Rule {t}_trouble when at({t}, {way}) and hour(clock) >= 10 and hour(clock) < 13 and fortune({t}, {way}) <= 15 and not inTrouble({t}) and not helpedBy({t}, party) and not staged({way}, ?story) { Assert inTrouble({t}). }
+  Observe {t}_troubled near {t} of {t} when at({t}, {way}) and inTrouble({t}) {!seen}.
+  Action {t}_help(actor: group, site: place) {!act} {
+    Description {!about}.
+    Requires able(actor) and at(actor, site) and at({t}, site) and inTrouble({t}).
+    Time 2.
+    On success { Retract inTrouble({t}). Assert helpedBy({t}, actor). Assert grateful({t}, actor). Increase quantity(actor, gold) by {reward}. }
+    Result {!done}.
+  }
+  Rule {t}_sorted when inTrouble({t}) and hour(clock) >= 17 { Retract inTrouble({t}). }
