@@ -78,7 +78,7 @@ export class ContactSheets {
     const failing = shots.reduce((n, s) => n + (s.contrast?.failing ?? 0), 0);
     const held = SheetRatchet.hold(sizes.join(','), failing, { whole: walks.length === ContactSheets.walks.length
       && motion === 'full' && !misses.length, update: args.includes('--update') });
-    return shots.length && held ? 0 : 1;
+    return shots.length && held && SheetRatchet.heads(shots) ? 0 : 1;
   }
   static commit(): string {
     const git = Bun.spawnSync(['git', 'rev-parse', '--short', 'HEAD']);

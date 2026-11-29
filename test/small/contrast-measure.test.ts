@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { SheetContrast } from '../../scripts/contact-sheet-contrast';
+import { SheetContrast, type ContrastLine } from '../../scripts/contact-sheet-contrast';
+import { SheetRatchet } from '../../scripts/contact-sheet-ratchet';
+import type { SheetShot } from '../../scripts/contact-sheet-camera';
 
 // The contact sheets' contrast of a line of text against what is behind it (UI-19): WCAG 2's ratio, a line read by the
 // worst tenth of the pixels behind it (not their median), and the text's own alpha laid over each.
@@ -19,5 +21,15 @@ describe('a line\'s contrast', () => {
   it('lays a translucent text over each pixel', () => {
     expect(SheetContrast.ratio([255, 255, 255, 0.5], [[0, 0, 0]]))
       .toBeLessThan(SheetContrast.ratio([255, 255, 255, 1], [[0, 0, 0]]));
+  });
+});
+// A place's head held at AA on every page pictured (OR-2485: SheetRatchet.heads), whatever the run's count.
+describe('a place\'s head', () => {
+  const shot = (heads?: ContrastLine[]): SheetShot => ({ size: '820x1180', n: 1, name: 'opening', file: 'opening.png',
+    caption: '', walk: 'make', contrast: { lines: 3, failing: heads?.length ?? 0, worst: [], ...heads ? { heads } : {} } });
+  it('holds when none of its lines is below AA, and fails a run where one is', () => {
+    expect(SheetRatchet.heads([shot(), shot()])).toBe(true);
+    const purse: ContrastLine = { text: '8 coin', where: 'p.stage-purse', ratio: 1.51, large: false, pass: false, head: true };
+    expect(SheetRatchet.heads([shot(), shot([purse])])).toBe(false);
   });
 });

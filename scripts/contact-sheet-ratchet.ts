@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { SheetShot } from './contact-sheet-camera';
 
 // The contact sheets' contrast as a ratchet (OR-506, the coordinator's call of 24 November): the lines below WCAG AA
 // over every page of a whole run may only fall. Kept by the run's sizes (each set of sizes pictures other lines), and
@@ -26,5 +27,13 @@ export class SheetRatchet {
     console.log(`contrast: ${failing} lines below AA at ${sizes}${was === undefined ? ', kept' : `, ${was} kept`}`
       + `${was !== undefined && failing < was && !at.update ? ' (--update keeps the lower)' : ''}`);
     return true;
+  }
+  // A place's head (its name, where and when, its purse) held at AA on every page pictured, whole run or not (the
+  // external review of 29 November, OR-2485: they had stood at 1.5:1 over a bright sky at 820 by 1180, until the frame
+  // reserved them a band): none may fall below it, a count of none being the ratchet's floor.
+  static heads(shots: SheetShot[]): boolean {
+    const below = shots.flatMap(s => (s.contrast?.heads ?? []).map(l => `${s.file}: ${l.where} "${l.text}" ${l.ratio}:1`));
+    for (const line of below) { console.log(`contrast: a place's head below AA (OR-2485) ${line}`); }
+    return !below.length;
   }
 }
