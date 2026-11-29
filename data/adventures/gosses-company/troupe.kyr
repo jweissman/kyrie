@@ -396,11 +396,9 @@ Module pentrice "Gosse's Company" {
   // if he is with the company, or Kit, or, failing everyone, Tam Hautboy in a frock.
   Rule recast_widow when dorcasGone(dorcas) and plays(dorcas, ?r) { Retract plays(dorcas, ?r). }
   Query kitFree() means not plays(kit, part_bell) and not plays(kit, part_widow) and not plays(kit, part_tapwell).
-  Rule widow_to_kit when not plays(?x, part_widow) and kitFree() { Assert plays(kit, part_widow). }
-  Rule widow_to_gosse when not plays(?x, part_widow) and not kitFree() { Assert plays(gosse, part_widow). }
+  Rule widow_to_kit when not plays(?x, part_widow) { If kitFree(), Assert plays(kit, part_widow). If not kitFree(), Assert plays(gosse, part_widow). }
   Rule bell_to_ned when not plays(?x, part_bell) and atMoon(ned) { Assert plays(ned, part_bell). }
-  Rule bell_to_kit when not plays(?x, part_bell) and not atMoon(ned) and kitFree() { Assert plays(kit, part_bell). }
-  Rule bell_to_tam when not plays(?x, part_bell) and not atMoon(ned) and not kitFree() { Assert plays(tam, part_bell). }
+  Rule bell_to_kit when not plays(?x, part_bell) and not atMoon(ned) { If kitFree(), Assert plays(kit, part_bell). If not kitFree(), Assert plays(tam, part_bell). }
   Rule widow_from_gosse when plays(gosse, part_widow) and plays(dorcas, part_widow) { Retract plays(gosse, part_widow). }
   Rule widow_back_to_kit when plays(gosse, part_widow) and not plays(dorcas, part_widow) and kitFree() { Retract plays(gosse, part_widow). Assert plays(kit, part_widow). }
   Query atMoon(n: group) means nedRuns(n) or nedLent(n).

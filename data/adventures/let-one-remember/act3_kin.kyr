@@ -38,11 +38,10 @@ Module corrow "The Road the Star Came Down" {
   Initially Assert kinRoute(furrow_end). Initially Set routeStage(furrow_end) to 6.
   Initially Assert kinRoute(rim). Initially Set routeStage(rim) to 7.
   Initially Assert kinRoute(seam). Initially Set routeStage(seam) to 8.
-  Rule kin_advance when starFell(corrow) and not kinLost(corrow) and kinStage(corrow) < 8 and watch(clock) >= kinNext(corrow) and not unsaidCrossed(margin) {
-    Increase kinStage(corrow) by 1. Set kinNext(corrow) to kinNext(corrow) + 288.
-  }
-  Rule kin_advance_led when starFell(corrow) and not kinLost(corrow) and kinStage(corrow) < 8 and watch(clock) >= kinNext(corrow) and unsaidCrossed(margin) {
-    Increase kinStage(corrow) by 1. Set kinNext(corrow) to kinNext(corrow) + 144.
+  Rule kin_advance when starFell(corrow) and not kinLost(corrow) and kinStage(corrow) < 8 and watch(clock) >= kinNext(corrow) {
+    Increase kinStage(corrow) by 1.
+    If not unsaidCrossed(margin), Set kinNext(corrow) to kinNext(corrow) + 288.
+    If unsaidCrossed(margin), Set kinNext(corrow) to kinNext(corrow) + 144.
   }
   Rule kin_move when starFell(corrow) and not kinLost(corrow) and kinRoute(?p) and routeStage(?p) == kinStage(corrow) and not at(kin, ?p) and able(kin) { Assert at(kin, ?p). }
   Observe unsaid_leads near kin when unsaidCrossed(margin) and starFell(corrow) and not kinLost(corrow) "At the head of the column walks something smaller than the rest, wearing a hundred lost coats, and the Unfolded keep pace with it as if it were telling them the way.".

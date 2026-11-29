@@ -20,14 +20,10 @@ Module stilling "The stilling: what the Late Sun's direct light does to whatever
   // Someone who is not of the company and wears felt, by what is said of them.
   Relation feltClad(group).
 
-  Rule soaks when memberOf(?m, ?c) and company(?c) and at(?c, ?p) and lit(?p) and not felted(?m) and not unslowed(?m)
-    and not heldDeep(?m) { Increase dose(?m) by 4. }
-  Rule soaks_felted when memberOf(?m, ?c) and company(?c) and at(?c, ?p) and lit(?p) and felted(?m)
-    and not unslowed(?m) and not heldDeep(?m) { Increase dose(?m) by 1. }
-  Rule others_soak when at(?g, ?p) and lit(?p) and slowable(?g) and not feltClad(?g) and not heldDeep(?g) {
-    Increase dose(?g) by 4. }
-  Rule others_soak_felted when at(?g, ?p) and lit(?p) and slowable(?g) and feltClad(?g) and not heldDeep(?g) {
-    Increase dose(?g) by 1. }
+  Rule soaks when memberOf(?m, ?c) and company(?c) and at(?c, ?p) and lit(?p) and not unslowed(?m) and not heldDeep(?m) {
+    If not felted(?m), Increase dose(?m) by 4. If felted(?m), Increase dose(?m) by 1. }
+  Rule others_soak when at(?g, ?p) and lit(?p) and slowable(?g) and not heldDeep(?g) {
+    If not feltClad(?g), Increase dose(?g) by 4. If feltClad(?g), Increase dose(?g) by 1. }
   // Out of the light: two points an hour, and twelve an hour while someone is held deeper than a tenth.
   Query unlitFor(x: entity) means (memberOf(x, ?c) and at(?c, ?p) and not lit(?p)) or (at(x, ?q) and not lit(?q)).
   // A decrease that would go below nothing stops play, and there is no min(), so the last of it is set to nothing.

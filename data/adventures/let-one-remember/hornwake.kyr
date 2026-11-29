@@ -136,8 +136,13 @@ Module corrow "Let One Remember" {
     Decrease tailLinks(hightown) by 1. Assert linkCut(hightown). Assert cutWatched(hightown).
   }
   Relation linkCut(place). Relation cutWatched(place).
-  Rule next_link_paid when linkCut(hightown) and paying(esk) and not hastening(esk) { Retract linkCut(hightown). Set linkDue(hightown) to watch(clock) + 1440. }
-  Rule next_link_unpaid when linkCut(hightown) and not paying(esk) { Retract linkCut(hightown). Set linkDue(hightown) to watch(clock) + 4320. }
+  // The next link due by what Esk pays: the full term unpaid, less with his bonus, least while the runners hasten.
+  Rule next_link_paid when linkCut(hightown) {
+    Retract linkCut(hightown).
+    If paying(esk) and not hastening(esk), Set linkDue(hightown) to watch(clock) + 1440.
+    If paying(esk) and hastening(esk), Set linkDue(hightown) to watch(clock) + 288.
+    If not paying(esk), Set linkDue(hightown) to watch(clock) + 4320.
+  }
   // A runner's apprentice told, the Esk bonus withdrawn: the next link takes the full thirty days.
   Rule bonus_withdrawn when filing(ruth) and not paying(esk) and linkDue(hightown) < watch(clock) + 2880 and withdrawnFrom(esk) {
     Set linkDue(hightown) to linkDue(hightown) + 1440. Retract withdrawnFrom(esk).
@@ -182,7 +187,6 @@ Module corrow "Let One Remember" {
     Says "'Fifty crowns,' says Esk, 'and I shall be your friend in the Hartmark for the rest of your life, which in my country is a long time to be anyone's friend.' He has already counted it out. 'Only ask Ruth Teake to work the tail steadily, instead of a link a month. A link a week. The winds will do the rest and we will all be warm by spring.' It is a pleasant, reasonable speech, and the silver is on the table, and he has not once said where the mountain will go.".
     On discuss { Assert hastening(esk). Increase quantity(actor, gold) by 50. }
   }
-  Rule next_link_hastened when linkCut(hightown) and paying(esk) and hastening(esk) { Retract linkCut(hightown). Set linkDue(hightown) to watch(clock) + 288. }
   Observe tail_hastened at tail when hastening(esk) and filing(ruth) and not lost(hightown) and not crashed(hightown) "The runners have stopped singing at their work. They file with their heads down, and every time a link falls Ruth Teake walks the length of the tail with her hand on the iron, as if feeling for a pulse.".
   Observe horn_empty_wagons at wagons when lost(hightown) "Half the horseshoe has gone: the wagons with their shafts down, canvas pegged over the empty tables. A woman is selling her chickens by the crate. 'There is nothing to hold the town to the horn,' she says. 'There is no horn.' She does not say it unkindly.".
 

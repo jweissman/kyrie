@@ -75,11 +75,10 @@ Module dorothea "The Dorothea" {
   // fever takes the company; eight and Sula comes and carries it out.
   Initially Set swelter(party) to 0. Initially Set stingAt(party) to 0. Initially Set barkEnds(party) to 0.
   Rule sting_clock when not inGreen(party) { Set stingAt(party) to watch(clock) + 6. }
-  Rule swelter_rises when inGreen(party) and not barked(party) and not netted(party) and watch(clock) >= stingAt(party) {
-    Increase swelter(party) by 1. Set stingAt(party) to watch(clock) + 6.
-  }
-  Rule swelter_rises_netted when inGreen(party) and not barked(party) and netted(party) and watch(clock) >= stingAt(party) {
-    Increase swelter(party) by 1. Set stingAt(party) to watch(clock) + 12.
+  Rule swelter_rises when inGreen(party) and not barked(party) and watch(clock) >= stingAt(party) {
+    Increase swelter(party) by 1.
+    If not netted(party), Set stingAt(party) to watch(clock) + 6.
+    If netted(party), Set stingAt(party) to watch(clock) + 12.
   }
   Rule bark_fades when barked(party) and watch(clock) >= barkEnds(party)
     says "The bitter has gone out of your mouth, and the cane has noticed." {

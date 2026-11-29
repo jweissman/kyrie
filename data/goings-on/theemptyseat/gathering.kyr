@@ -100,14 +100,11 @@ Module theemptyseat "The Empty Seat" {
   Rule guest_food when visitor(?g) and welcomed(?g) and guestAid(?g, food) and not aidAccepted(?g) {
     Assert aidAccepted(?g). Increase stores(ward) by 1.
   }
-  Rule witness_to_council when visitor(?g) and guestConfided(?g) and occasionOver(supper) and at(?g, guild_hall) {
-    Retract at(?g, guild_hall). Assert at(?g, oath_hall).
+  Rule witness_to_council when visitor(?g) and occasionOver(supper) and at(?g, guild_hall) {
+    Retract at(?g, guild_hall). If guestConfided(?g), Assert at(?g, oath_hall). If not guestConfided(?g), Assert at(?g, travellers_room).
   }
   Rule royals_to_council when royalGuest(?g) and occasionOver(supper) and at(?g, guild_hall) {
     Retract at(?g, guild_hall). Assert at(?g, oath_hall).
-  }
-  Rule unwelcomed_departure when visitor(?g) and occasionOver(supper) and at(?g, guild_hall) and not guestConfided(?g) {
-    Retract at(?g, guild_hall). Assert at(?g, travellers_room).
   }
   Rule council_clock when occasionOver(supper) and not councilScheduled(party) {
     Assert councilScheduled(party). Set councilAt(party) to watch(clock) + 3.
