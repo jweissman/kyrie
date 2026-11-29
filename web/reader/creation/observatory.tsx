@@ -80,11 +80,10 @@ export class Observatory {
     const near = shown.near, lens = near >= 0 ? Observatory.lens(signs[near]!, place(signs[near]!, near) + shown.turn) : 'none';
     return (
       <div className={`observatory${whole ? ' whole' : ''}${inset ? ' inset' : ''}${near >= 0 ? ' zoomed' : ''}${hand.dragging ? ' turning' : ''}${dipping ? ' dipping' : ''}`}
-        aria-hidden="true" data-zoom={near >= 0 ? signs[near]!.id : ''} data-turn={Math.round(shown.turn)} style={SkyDrift.style()}
+        aria-hidden="true" data-zoom={near >= 0 ? signs[near]!.id : ''} data-turn={Math.round(shown.turn)}
         onClick={near >= 0 && onOut ? Observatory.open.bind(null, onOut) : undefined} {...hand.handlers}>
         <SkyCanvas.View pan={shown.turned * Observatory.pan} follow={shown.turn * Observatory.pan} still={still} />
         <svg viewBox={view.box} preserveAspectRatio={view.align} focusable="false">
-          <Observatory.Defs />
           <g className="obs-lens" style={{ transform: lens }}>
           <g className="obs-turned" style={{ '--turn': `${shown.turned}deg` } as CSSProperties}>
           <g className="obs-ring" style={{ transformOrigin: `${cx}px ${cy}px` }}>
@@ -129,17 +128,6 @@ export class Observatory {
     const k = size / (field * unit);
     return `translate(${tx}px, ${ty}px) scale(${k}) translate(${-sx}px, ${-sy}px)`;
   }
-  // A halo for each colour a star may be: a soft light of its own tint about it, fading to nothing.
-  static Defs() {
-    return (
-      <defs>
-        {SkyTexture.stars.map((c, t) => <radialGradient key={t} id={`obs-halo-${t}`}>
-          <stop offset="0" stopColor={`rgb(${c.join(',')})`} stopOpacity=".55" />
-          <stop offset=".25" stopColor={`rgb(${c.join(',')})`} stopOpacity=".16" />
-          <stop offset="1" stopColor={`rgb(${c.join(',')})`} stopOpacity="0" /></radialGradient>)}
-      </defs>
-    );
-  }
   // One constellation at its place on the ring, upright at the top of it, as a star atlas draws one (OR-17): the figure
   // it is named for engraved faintly about its stars, the lines that join them, then its stars by magnitude and colour.
   // upright: stood upright where it stands on the ring (the whole wheel), not turned with it. Pressed, it is read;
@@ -168,15 +156,12 @@ export class Observatory {
     );
   }
   // A star as an atlas marks one: a disc by its magnitude in its own colour (blue-white to orange, SkyTexture.stars),
-  // the brighter in a halo of that colour, the brightest of a sign with fine tapering rays.
+  // crisp; no halo and no rays (OR-2516, OR-2517: no glow on the sky).
   static Star({ at, magnitude = 1, tint = 3 }: { at: readonly [number, number]; magnitude?: number; tint?: number }) {
     const m = Math.min(4, Math.max(1, magnitude)), r = Observatory.radius(m), t = Math.min(6, Math.max(0, tint));
-    const ray = (x: number, y: number) => `M${-x} ${-y}L${y * .09} ${-x * .09}L${x} ${y}L${-y * .09} ${x * .09}Z`;
     return (
       <g className={`obs-star b${m}`} transform={`translate(${at[0]} ${at[1]})`}
         style={{ color: `rgb(${SkyTexture.stars[t]!.join(',')})` }}>
-        {m > 1 && <circle className="obs-halo" r={r * (m + 2)} fill={`url(#obs-halo-${t})`} />}
-        {m > 3 && <path className="obs-rays" d={`${ray(r * 6, 0)}${ray(0, r * 4.2)}`} />}
         <circle className="obs-core" r={r} />
       </g>
     );

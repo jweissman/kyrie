@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SkyDrift } from '../../../web/reader/creation/sky-drift';
+import { NightSky } from '../../../web/reader/instrument/night-sky';
 import { Observatory } from '../../../web/reader/creation/observatory';
 import { Creation } from '../../../web/engine/creation';
 import { ColourCensus } from '../../support/colour-census';
@@ -26,9 +27,10 @@ const bezier = (curve: string, x: number) => {
 };
 
 describe('Interface › The sky floats', () => {
-  it('drifts for a second and a half and a little more, eased in and out, never overshooting', () => {
-    expect(SkyDrift.ms).toBeGreaterThanOrEqual(1200);
-    expect(SkyDrift.ms).toBeLessThanOrEqual(2000);
+  it('drifts for two seconds and more, eased in and out, never overshooting', () => {
+    // 2 to 3 seconds (the owner's play, 29 November, later: "still too fast"; OR-2517).
+    expect(SkyDrift.ms).toBeGreaterThanOrEqual(2000);
+    expect(SkyDrift.ms).toBeLessThanOrEqual(3000);
     const [, b, , d] = /cubic-bezier\(([^)]+)\)/.exec(SkyDrift.curve)![1]!.split(',').map(Number);
     expect([b, d].every(y => y! >= 0 && y! <= 1)).toBe(true);
     const k = Array.from({ length: 101 }, (_, i) => i / 100), p = k.map(x => SkyDrift.at(x));
@@ -44,17 +46,22 @@ describe('Interface › The sky floats', () => {
   });
   it('takes the one drift for every move of the sky: the lens, the ring\'s layers, the signs falling back', () => {
     const moving = ['.obs-lens', '.obs-mid, .obs-ring, .obs-band', '.obs-far', '.observatory.zoomed .obs-sign:not(.lit)'];
-    const drift = /transition: (transform|opacity) var\(--sky-drift, 1600ms\) var\(--sky-ease, ease-in-out\)/;
+    // The stylesheet's time and curve are SkyDrift's own.
+    const drift = new RegExp(`transition: (transform|opacity) ${SkyDrift.ms}ms ${SkyDrift.curve.replace(/[().]/g, '\\$&')}`);
     for (const selector of moving) {
       expect([selector, rule(selector)]).toEqual([selector, expect.stringMatching(drift)]);
     }
     // No transform between viewports quicker than the drift (the lens had been 480 ms, eased out).
-    expect(css).not.toMatch(/\.obs-lens[^{]*\{[^}]*transition: transform \d+ms/);
-    // The sky sets the drift for its stylesheet, from the one constant.
+    const quick = sheet.filter(r => /obs-(lens|mid|ring|band|far)/.test(r.selector))
+      .flatMap(r => [...r.body.matchAll(/transition: transform (\d+)ms/g)].map(m => Number(m[1])))
+      .filter(ms => ms !== SkyDrift.ms);
+    expect(quick).toEqual([]);
+    // The sky is the sky (OR-2517): its stars crisp discs by magnitude and colour, no halo, no rays, no glow.
     const signs = Creation.catalog().signs;
     const html = renderToStaticMarkup(createElement(Observatory.View, { signs, focus: signs[0]!.id, whole: true,
       onFocus: () => undefined, onChoose: () => undefined }));
-    expect(html).toContain(`--sky-drift:${SkyDrift.ms}ms;--sky-ease:${SkyDrift.curve}`);
+    expect(html).toContain('class="obs-core"');
+    expect(html).not.toMatch(/radialGradient|obs-halo|obs-rays|filter=/);
   });
   it('drifts the canvas\'s far field and a turn settling by the same time and ease, from wherever they stand', () => {
     const state = { from: 0, to: 0, since: 0, now: 0 };
@@ -71,11 +78,25 @@ describe('Interface › The sky floats', () => {
     expect(turn).toContain('SkyDrift.at(k)');
     expect(readFileSync('web/reader/creation/sky-canvas.tsx', 'utf8')).toContain('SkyDrift.toward(');
   });
+  it('draws one night sky for every instrument that shows it: one catalogue, one projection, no glow', () => {
+    const layers = NightSky.layers();
+    expect(layers.map(l => l.depth)).toEqual([.08, .22, .5, .85]);
+    // Many and faint far off, few and bright near; thicker along the galaxy's band; the same sky every time.
+    expect(layers[0]!.stars.length).toBeGreaterThan(layers[3]!.stars.length * 100);
+    expect(NightSky.layers()[0]!.stars[0]).toEqual(layers[0]!.stars[0]!);
+    const f = NightSky.frame(1600, 1000, 1), s = layers[3]!.stars[0]!;
+    expect(NightSky.at({ ...s, x: 700 }, 0, f)).toEqual([500, s.y, s.size]);
+    const canvas = readFileSync('web/reader/creation/sky-canvas.tsx', 'utf8');
+    expect(canvas).toContain('NightSky.layers()');
+    expect(canvas).toContain('NightSky.at(');
+    // The stars are drawn as discs and pixels: no sprite of a glow, no cross.
+    expect(canvas).not.toMatch(/sprite\(s\.|createLinearGradient/);
+  });
   it('cross-fades one who asks for less motion, the view going out and coming back changed, nothing sliding', () => {
     const still = css.slice(css.lastIndexOf('@media (prefers-reduced-motion: reduce) {\n  .obs-ring'));
     expect(still).toMatch(/\.obs-lens, \.observatory\.zoomed \.obs-sign \{ transition: none; \}/);
     expect(still).toMatch(
-      /\.observatory > :is\(\.obs-canvas, svg\) \{ transition: opacity var\(--sky-fade, 220ms\) linear; \}/);
+      /\.observatory > :is\(\.obs-canvas, svg\) \{ transition: opacity 220ms linear; \}/);
     expect(still).toMatch(/\.observatory\.dipping > :is\(\.obs-canvas, svg\) \{ opacity: 0; \}/);
     expect(SkyDrift.fade).toBeLessThanOrEqual(300);
   });
