@@ -31,7 +31,7 @@ class Mark {
     const page = await context.newPage();
     await page.route('**/*.css', async route => { await new Promise(r => setTimeout(r, 900)); await route.continue(); });
     await page.addInitScript(`(${Mark.watch.toString()})()`);
-    await page.goto(`${url}?ident`);
+    await page.goto(`${url}${url.includes('?') ? '&' : '?'}ident`);
     return { context, page };
   }
   static cut(page: Page) { return page.evaluate(() => (window as unknown as { __cut?: number }).__cut); }
@@ -50,14 +50,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the studio\'s mark', () => {
   });
 
   it('plays to its end before the title, though it was painted late', async () => {
-    const { context, page } = await Mark.open(browser, `http://localhost:${server.port}/mono.html`);
+    const { context, page } = await Mark.open(browser, `http://localhost:${server.port}/mono.html?render=painted`);
     await page.waitForSelector('[data-action="begin"]', { timeout: 60000 });
     expect(await Mark.cut(page)).toBeGreaterThanOrEqual(2750);
     await context.close();
   }, 120000);
 
   it('is not skipped by a stray click, and held at Skip gives way to a title ready to use', async () => {
-    const { context, page } = await Mark.open(browser, `http://localhost:${server.port}/mono.html`);
+    const { context, page } = await Mark.open(browser, `http://localhost:${server.port}/mono.html?render=painted`);
     await page.waitForSelector('.skip-mark', { timeout: 30000 });
     // A click where New game will stand: the mark plays on.
     await page.mouse.click(640, 446); await page.waitForTimeout(150);

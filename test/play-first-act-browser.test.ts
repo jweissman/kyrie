@@ -32,7 +32,7 @@ class Timed {
     const touch = size.width < 600;
     const context = await browser.newContext({ viewport: size, ...touch ? { hasTouch: true, isMobile: true } : {} });
     const page = await context.newPage(), began = Date.now();
-    await page.goto(`file://${join(site, 'mono.html')}`);
+    await page.goto(`file://${join(site, 'mono.html')}?render=painted`);
     await page.waitForSelector('[data-action="begin"]', { state: 'visible', timeout: 60000 });
     const titled = Date.now() - began, shown = Date.now();
     if (warm) {

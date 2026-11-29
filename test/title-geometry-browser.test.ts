@@ -77,13 +77,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title page geometry', () => {
       Title.check(bare, 3);
       // A game kept (begun by the address, as the other specs do), then the title again with nothing in the address.
       const base = page.url().split('?')[0]!;
-      await page.goto(`${base}?world=a1`);
+      await page.goto(`${base}?world=a1&render=painted`);
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       await page.locator('[data-choice="exit:region__s2_green"], [data-pick="exit:region__s2_green"]').first().click();
       await page.waitForTimeout(5000);
-      await page.goto(base);
+      await page.goto(`${base}?render=painted`);
       await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
       await Title.ready(page);
       const kept = await Title.boxes(page);

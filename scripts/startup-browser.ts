@@ -66,7 +66,7 @@ export class StartupBrowser {
   private static async pass(page: Page, pass: string, seed: string, dwell: number): Promise<BrowserRun> {
     const load = loadavg()[0]!;
     await page.addInitScript(this.listening);
-    await page.goto(`file://${join(this.site, 'mono.html')}?world=${seed}`);
+    await page.goto(`file://${join(this.site, 'mono.html')}?world=${seed}&render=painted`);
     await page.evaluate(() => { try { localStorage.clear(); } catch { /* file:// may refuse storage */ } });
     await page.reload();
     await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });

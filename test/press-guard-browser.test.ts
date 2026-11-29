@@ -63,7 +63,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     await context.addInitScript(`(${Sent.script.toString()})()`);
     const page = await context.newPage(), errors: string[] = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(`file://${join(site, 'mono.html')}?world=kite`);
+    await page.goto(`file://${join(site, 'mono.html')}?world=kite&render=painted`);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });

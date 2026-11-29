@@ -28,8 +28,11 @@ describe('Interface › The Spectrum, a rendering of the main player', () => {
     const back = OpeningPages.set(now, OpeningPages.options(now, false).rows.find(r => r.setting?.key === 'render')!)!;
     expect(OpeningPages.theme(back)).toBeUndefined();
     expect(OpeningPages.options(back, false).hints.theme).toBe('folio');
-    // A setting not yet kept is painted.
-    expect(OpeningPages.theme({ size: 'usual', rolls: 'shown' })).toBeUndefined();
+    // A setting not yet kept is the Spectrum (the owner, 29 November, late: "I think maybe the spectrum is the default
+    // look"; OR-2559): Painted the choice.
+    expect(OpeningPages.theme({ size: 'usual', rolls: 'shown' })).toBe('spectrum');
+    expect(OpeningPages.options({ size: 'usual', rolls: 'shown' }, false).rows.find(r => r.setting?.key === 'render'))
+      .toMatchObject({ id: 'option:render:painted', aside: 'Spectrum: the paintings in its colours, the words in its type' });
   });
   it('is applied by the frame to every page, the title too, and asked for by the address', () => {
     const spectrum = { ...painted, render: 'spectrum' as const };
@@ -41,6 +44,7 @@ describe('Interface › The Spectrum, a rendering of the main player', () => {
     expect([...title.matchAll(/data-row="([\w-]+)"/g)].map(m => m[1]))
       .toEqual(OpeningPages.title().rows.map(r => r.id));
     expect(ReaderOptions.read(new URLSearchParams('render=spectrum')).render).toBe('spectrum');
-    expect(ReaderOptions.read(new URLSearchParams()).render).toBe('painted');
+    expect(ReaderOptions.read(new URLSearchParams()).render).toBe('spectrum');
+    expect(ReaderOptions.read(new URLSearchParams('render=painted')).render).toBe('painted');
   });
 });

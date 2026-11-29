@@ -105,7 +105,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way into the first scene', () =
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await page.waitForTimeout(3000);
-    await page.goto(`${page.url().split('?')[0]!}?opening`);
+    await page.goto(`${page.url().split('?')[0]!}?opening&render=painted`);
     await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
     await Passage.record(page);
     await page.click('[data-action="continue"]');

@@ -36,7 +36,7 @@ class Discovery {
     if (throttle > 1) { await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle }); }
     await page.addInitScript(observers);
     const t0 = Date.now();
-    await page.goto(`file://${join(site, 'mono.html')}`);
+    await page.goto(`file://${join(site, 'mono.html')}?render=painted`);
     const paint = await page.evaluate(() => Object.fromEntries(performance.getEntriesByType('paint')
       .map(p => [p.name, Math.round(p.startTime)])));
     await page.waitForSelector('[data-action="begin"]', { state: 'visible', timeout: 60000 });
@@ -129,7 +129,7 @@ class Discovery {
     for (const mode of ['pointer', 'keys', 'touch'] as const) {
       const viewport = { width: 1280, height: 800 };
       const page = await browser.newPage({ viewport, hasTouch: mode === 'touch' });
-      await page.goto(`file://${join(site, 'mono.html')}`);
+      await page.goto(`file://${join(site, 'mono.html')}?render=painted`);
       await page.waitForSelector('[data-action="begin"]', { state: 'visible' }); await page.waitForTimeout(3500);
       const where = async () => (await page.getAttribute('[data-mode]', 'data-mode')) ?? '';
       await Discovery.press(page, mode, '[data-action="begin"]', 80); await page.waitForTimeout(500);
@@ -164,7 +164,7 @@ class Discovery {
   // Each family on its own page, in each of its states.
   static async families(browser: Browser, site: string) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-    await page.goto(`file://${join(site, 'mono.html')}`);
+    await page.goto(`file://${join(site, 'mono.html')}?render=painted`);
     await page.waitForSelector('[data-action="begin"]', { state: 'visible' }); await page.waitForTimeout(3500);
     const out: Record<string, Record<string, Look>> = {};
     out['title way-in (held)'] = await Discovery.states(page, '[data-action="begin"]', true);

@@ -172,7 +172,7 @@ echo "The game did not answer in three minutes."
     const page = await browser.newPage({ viewport: { width: width!, height: height! },
       ...width! < 600 ? { hasTouch: true } : {} });
     await page.addInitScript(inPage);
-    await page.goto(`${server.url}mono.html?world=${world}`);
+    await page.goto(`${server.url}mono.html?world=${world}&render=painted`);
     const blind = new BlindPage(page, dir);
     let done = 0;
     console.log(`Ready: ${dir}/play.sh look`);

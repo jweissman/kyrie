@@ -153,8 +153,8 @@ export class ActionCensus {
         ...await ActionCensus.unreachable(page, s), ...await ActionCensus.framed(page, s),
         ...await ActionCensus.crowded(page, s));
     };
-    await page.goto(`file://${site}/mono.html`); await page.waitForSelector('[data-action="begin"]'); await at('title');
-    await page.goto(`file://${site}/mono.html?world=kite&opening`); await page.waitForSelector('[data-mode="create"]');
+    await page.goto(`file://${site}/mono.html?render=painted`); await page.waitForSelector('[data-action="begin"]'); await at('title');
+    await page.goto(`file://${site}/mono.html?world=kite&opening&render=painted`); await page.waitForSelector('[data-mode="create"]');
     for (let i = 0; i < 9; i++) {
       const step = await page.getAttribute('.creation', 'data-page');
       await at(`creation:${step}`);

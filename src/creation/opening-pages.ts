@@ -112,9 +112,11 @@ export class OpeningPages {
       { id: 'hidden', label: 'Not told', note: 'only what came of it' }] },
     // The Spectrum (the owner, 29 November: "even a rough version of the zx spectrum client up and playable? Ideally
     // just a rendering option in the main kyrie player"; doc/design/direction-2026-11-28-spectrum.md).
+    // The Spectrum the default (the owner, 29 November, late: "I think maybe the spectrum is the default look"),
+    // painted the choice: once the first hour's census found no page of it blank or broken at 1280 and 390.
     { key: 'render', label: 'Rendering', glyph: 'sight', values: [
-      { id: 'painted', label: 'Painted', note: '' },
-      { id: 'spectrum', label: 'Spectrum', note: 'the paintings in its colours, the words in its type' }] },
+      { id: 'spectrum', label: 'Spectrum', note: 'the paintings in its colours, the words in its type' },
+      { id: 'painted', label: 'Painted', note: '' }] },
     // Its sound, in its dress alone (the owner, 29 November: "a tiny tracker and synthbox"), off the first time.
     { key: 'sound', label: 'Sound', values: [{ id: 'off', label: 'Off', note: '' },
       { id: 'on', label: 'On', note: 'the AY chip\'s music, in the Spectrum\'s dress' }],
@@ -122,14 +124,14 @@ export class OpeningPages {
   // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame
   // applies to every page (OR-2222); else none, and each page's own hints stand.
   static theme(now: Partial<Settings>): Theme | undefined {
-    return now.render === 'spectrum' ? 'spectrum' : undefined;
+    return now.render === 'painted' ? undefined : 'spectrum';
   }
   // Options: each setting a row, what it is now beside it, taken to go on to its next value (option:<key>:<value>);
   // a save file opened; the encyclopedia, which opens apart (the title's row until OR-1072); and from a game paused its
   // two ways (FirstChoice.paused), else Back to the title. A page of the backstage's folio (OR-1073). The encyclopedia
   // only once the game in play has earned it, by a library stood in (compactification, OR-1243): never before a game.
   static options(now: Settings, paused: boolean, read = false): EnginePage {
-    const set = OpeningPages.settings.filter(s => !s.only || s.only === now.render).map(s => {
+    const set = OpeningPages.settings.filter(s => !s.only || s.only === (now.render ?? 'spectrum')).map(s => {
       const at = s.values.findIndex(v => v.id === (now[s.key] ?? s.values[0]!.id)), value = s.values[Math.max(0, at)]!;
       const next = s.values[(Math.max(0, at) + 1) % s.values.length]!;
       return { id: `option:${s.key}:${next.id}`, label: s.label, ...s.glyph ? { glyph: s.glyph } : {}, group: 'Reading',

@@ -48,7 +48,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a finger on a row', () => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await context.newPage(), errors: string[] = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(`file://${join(site, 'mono.html')}?world=a1`);
+    await page.goto(`file://${join(site, 'mono.html')}?world=a1&render=painted`);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     // A row of the first step (the ancestry, held): down a moment, it fills; lifted, its page is open and it stays.
     const sel = '[data-menu] .choice-row[data-option]';

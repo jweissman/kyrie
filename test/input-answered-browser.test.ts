@@ -156,7 +156,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     await browser?.close(); await server?.stop(true); await rm(site, { recursive: true, force: true });
   });
   // Where the page is opened: served (as it is played), or from its file (the harness's way, measured apart).
-  const opened = (file: boolean) => `${file ? `file://${site}/` : server.url}mono.html?world=a1`;
+  const opened = (file: boolean) => `${file ? `file://${site}/` : server.url}mono.html?world=a1&render=painted`;
 
   // Each size played once, its measures kept for both the ordinary case and the journey's timing.
   const played = new Map<string, Awaited<ReturnType<typeof play>>>();
