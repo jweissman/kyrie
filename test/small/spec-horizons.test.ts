@@ -33,7 +33,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 204 → 208: the core's four callings' first hours, each on its horizon (the thief's, the monk's and the warrior's on
 // probing, the mage's on care and the canon).
 // 211 → 212: If in a rule's changes, an event's, a promise's and a topic's (OR-1841), on the kernel.
-const kept = { horizon: 212, rules: 89 };
+// 212 → 213: a guard's reads counted as read by the write-only advice (OR-1842), on the kernel.
+const kept = { horizon: 213, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
