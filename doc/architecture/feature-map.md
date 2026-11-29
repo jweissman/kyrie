@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins, the feature files (doc/features: each capability's scenarios, met
 and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the page's colours and opportunities.)
 
-6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 468 pins (437 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 764 live rows, 302 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities, 95 with a representative (a met scenario whose proof holds: doc/architecture/registers.md); 483 pins (452 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 761 live rows, 299 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -1059,7 +1059,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - requirement OR-10 P3: No commit sound by default: `Tone` sounds only under `?ix`/`?touch`
   - direction OR-315 P3: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings'…
   - direction UI-16 P3: A living interface: real time passing, motion and reaction
-- **The Spectrum: the player descaled, a rendering option** · represented · 64 met · 8 wanted · 6 defects
+- **The Spectrum: the player descaled, a rendering option** · represented · 79 met · 8 wanted · 3 defects
   - ✓ holds every place's mood, alone and under every weather and light, to the bounds
   - ✓ keeps the same piece for the same seed and place, another for another place, diegetic where it belongs
   - ✓ holds every mood but the places', alone and under every weather and light, to the bounds
@@ -1074,6 +1074,10 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ is a template of its own, drawn while the engine says the company sits at a card table
   - ✓ lays out her leader painted, the hands face down and the company's black card, with the tricks as pips
   - ✓ lays out creation's three black cards, the one considered bright
+  - ✓ draws the row taken in BRIGHT inverse, its line full at once
+  - ✓ draws every other row held in the dim ink, its bar the normal colour, outweighing the painted page's fade
+  - ✓ takes a held row by Enter again as a hold takes it, committed first
+  - ✓ takes nothing while the screen is held for the engine's answer
   - ✓ draws three regions, the foes at the top left, the actions at the top right, the log along the foot
   - ✓ fixes each region by the grid, never by its words: more foes, a longer log and a lit row move no box
   - ✓ draws the foes, the actions and the log each from the engine's rows
@@ -1091,9 +1095,18 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws nothing a Spectrum could not: no alpha, gradient, blur, shadow, rounding or opacity
   - ✓ is the KYR console: a steady border by the page's mood, its own status line and ROM, never Sinclair's
   - ✓ lets a template of its own be registered, drawn in the one frame with a body of its own
+  - ✓ says each key and what it does as one, narrower than the fight's actions, and wraps between them
+  - ✓ draws each as its own span on the screen
+  - ✓ draws the sign's twelve three at a time, one More…, and Set out now, at a desk and on a phone
+  - ✓ keeps one More… where the step deals again too, and none where its cards are four or fewer
+  - ✓ pages no row an engine question has paged, and four at a time what none has
+  - ✓ draws one More… on the screen itself
   - ✓ is a row of Options, the engine's setting, whose taking makes the Spectrum the application's theme
   - ✓ is applied by the frame to every page, the title too, and asked for by the address
   - ✓ names the clients Mono and Spec, and is asked for one by ?client= beside ?render=
+  - ✓ holds the scene's row of the act just done, says so under it, and takes it as a repeat meant
+  - ✓ holds nothing where nothing was just done
+  - ✓ is the fight's and the book's too, by the one derivation
   - ✓ holds every mood, of two seeds, to the bounds of harshness, attack, peak and loudness
   - ✓ makes its voices soft: middle levels, swelling in, no tune above E5, a round bass but in a fight
   - ✓ lilts: most moods in triple time, the tune breathing between phrases
@@ -1106,6 +1119,8 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
   - ✓ draws a piece from a seed and a mood: the same each time, another for another mood
   - ✓ takes the moment's mood from the engine: the pages before play, a fight and its release, and the place
   - ✓ is a setting of Options in the Spectrum's dress alone, off the first time
+  - ✓ says each quality by the engine's short name and a bar of four on a phone, fitting its narrowest line
+  - ✓ says each name whole at a desk, fitting its line beside the bar and the longest word
   - ✓ is a template of its own, its rows the engine's trade question's page in its order, the engine's pages
   - ✓ puts the purse in the status line, each ware's price at its right and a sale's takings, from the row's price
   - ✓ says what the trader buys in a line, and draws what cannot be had today as the question's shut rows
@@ -1370,7 +1385,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ## Negative space
 
-### Common blockers (15)
+### Common blockers (14)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
@@ -1402,8 +1417,6 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1720 (Dungeons and sites)
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
-- **OR-2411** P2: Creation's paging and its edge are the page's: a step's cards are shown four at a time, three and More… where there are more (ComposedCreation.Options), and… · blocks 1 (0 P0/P1) over 1 capabilities
-  - OR-2542 (The Spectrum: the player descaled, a rendering option)
 
 ### Capabilities without a representative (195)
 
