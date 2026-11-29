@@ -4254,6 +4254,18 @@
    "was": "defect",
    "pri": "P3",
    "why": "OR-2223's remainder: the census's intents still wide, held so they only fall"
+  },
+  "OR-2530": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov: the owner asks for a way into the encyclopedia from the title; a surface asked for"
+  },
+  "OR-2531": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: the owner's arcana, cards learnt and carried and a game everywhere; a direction kept whole"
   }
  },
  "blockedBy": {

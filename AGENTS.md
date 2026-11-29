@@ -238,7 +238,8 @@ this help the player forget the interface and become interested in what happens 
   - **Surfaces earned:**
     - the lenses at act II (level 4 to 6);
     - the world map hidden;
-    - the encyclopedia once a library is visited;
+    - the encyclopedia once a library is visited in play; from the title, one quiet book link to an entry page of four
+      cards, wonders, ancestries, callings and perks (the owner, 29 November);
     - one backstage page, the company;
     - the journal and log only with a scribe in the company.
   - **Generation:**
