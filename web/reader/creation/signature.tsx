@@ -1,5 +1,4 @@
 import type { ReaderApp } from '../reader-app';
-import { CompanyPortraits } from '../../../src/paintings/company-portraits';
 import { Glyphs } from './glyphs';
 
 // The life chosen so far, as a small row of its emblems in the corner (the owner, 5 November): the people, the kind
@@ -20,9 +19,8 @@ export class Signature {
       has('before') && life && { id: `life_${life.id}`, name: life.name },
       has('calling') && calling && { id: calling.id, name: calling.name }, has('calling') && way && { id: way.id, name: way.name }]
       .filter((x): x is { id: string; name: string } => !!x && Glyphs.has(x.id));
-    const presentation = ({ she: 'woman', he: 'man' } as const)[m.pronouns as 'she' | 'he'];
-    const face = likeness && people && calling && presentation
-      && CompanyPortraits.of({ raceId: people.id, classId: calling.id, presentation, key: m.name ?? '' });
+    // The engine's portrait of the life (CreationPortrait.face), the one it sets out with.
+    const face = likeness && has('presenting') && s.creation?.portrait.face;
     if (!marks.length) { return null; }
     return (
       <ol className="signature" aria-label="Your life so far">

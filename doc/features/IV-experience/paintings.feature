@@ -110,7 +110,89 @@ Feature: Paintings and portraits
     Wanted: A lizardfolk has no face: the player characters' corpus (data/paintings/pcs.json) paints humans, elves,
       dwarves, catfolk and birdfolk, so a playable lizardfolk is made and plays without a likeness, and the
       conversation page draws none for one met | OR-2624's closing, 29 November (lizardfolk-1129)
-    Status: open (29 Nov)
+    Status: closed (29 Nov, portraits-1129): the owner's lizardfolk sheet (assets/pcs/lizardfolk i.png) cut into the
+      corpus, a playable lizardfolk and one met painted by it (test/features/character/a-portrait-of-ones-own-people)
     How: a commission (the corpus lacks the people, not a named person): a lizardfolk sheet of the callings, as the
       birdfolk's
     When: M23, art
+
+  Scenario: is the same for the same name, whatever the order of the paintings, and spread among them
+    Spec: test/features/character/a-portrait-drawn-by-who-you-are.pin.test.ts
+    In: a portrait drawn by who you are
+    Test: is the same for the same name, whatever the order of the paintings, and spread among them
+
+  Scenario: keeps everyone's portrait when one is painted later, but whoever it is drawn for
+    Spec: test/features/character/a-portrait-drawn-by-who-you-are.pin.test.ts
+    In: a portrait drawn by who you are
+    Test: keeps everyone's portrait when one is painted later, but whoever it is drawn for
+
+  Scenario: sets out in the face creation showed
+    Spec: test/features/character/a-portrait-drawn-by-who-you-are.pin.test.ts
+    In: a portrait drawn by who you are
+    Test: sets out in the face creation showed
+
+  Scenario: paints whoever is met as one of their own people, of their calling and as they present
+    Spec: test/features/character/a-portrait-of-ones-own-people.pin.test.ts
+    In: a portrait of one's own people
+    Test: paints whoever is met as one of their own people, of their calling and as they present
+
+  @OR-2700 @P3 @requirement
+  Scenario: Elf men have one portrait of the cleric, the ranger and the commoner, where every other…
+    Wanted: Elf men have one portrait of the cleric, the ranger and the commoner, where every other calling of humans,
+      elves and dwarves has two or more of each presentation: the owner's second elves sheet (assets/pcs/elves ii.png)
+      paints humans ii's cleric, ranger and commoner in those cells (no pointed ears) and elves i's six elf men again,
+      rendered anew; and "dwarves ii.png" is "dwarves i.png" saved again, pixel for pixel. Those 18 cells are recorded
+      and not given (data/paintings/pcs.json, usable false), so dwarf men have two of each calling (dwarves i and the
+      old matrix), not the three the sheets promised | portraits-1129, looking at every cell (29 November)
+    Status: open (29 Nov)
+    How: acceptance: a sheet of elf men in the nine callings, and the second dwarf men's sheet the owner meant, cut
+      and looked at; test/small/portraits-offered's count of fewer than two then empty
+    When: M22-beta, World (the owner's paintings)
+
+  @OR-2701 @P3 @requirement
+  Scenario: The peoples painted one to a sheet are painted as one sitter, mostly a woman
+    Wanted: The peoples painted one to a sheet are painted as one sitter, mostly a woman: the fishfolk, merfolk,
+      catfolk, foxfolk, centaurs and halflings as women in every cell; the orcs as a man (the monk bare-chested); the
+      ogres, trolls, gnolls, kobolds, lizardfolk, snakefolk and birdfolk as neither but where dress says a woman (the
+      bodice, the apron, the gown). A man of those peoples is painted in the woman's portrait, or the one that shows
+      neither (the stated fallback, test/small/portraits-offered: a lizardfolk thief or commoner man), and a woman of
+      the orcs in the man's | portraits-1129 (the owner, 29 November: "only humans/dwarves/elves get lots of
+      alternatives and clear male/female renderings of each class")
+    Status: open (29 Nov)
+    How: acceptance: for the peoples met most (the lizardfolk first, made playable by lizardfolk-1129; then the
+      kobolds and the gnolls), a sheet of the other presentation, cut and looked at, the fallback rows of
+      portraits-offered gone for them
+    When: M22-beta, World (the owner's paintings)
+
+  @OR-2702 @P3 @direction
+  Scenario: Four peoples painted have no people in the canon, so their portraits are cut and recorded but…
+    Wanted: Four peoples painted have no people in the canon, so their portraits are cut and recorded but never shown:
+      the orcs (the canon has half_orc, a half-human the orc sheet does not show), the snakefolk (the bestiary's
+      yuanti is a species, met as a creature), the foxfolk and the centaurs (data/catalog/ancestries.json has none) |
+      portraits-1129 (29 November)
+    Status: open (29 Nov)
+    How: a direction for the peoples wheel (doc/design/direction-2026-11-28-peoples.md): each, when made a people, has
+      its portraits already, by id in data/paintings/pcs.json; until then nothing is shown wrong
+    When: M22-gamma, World
+
+  @OR-2703 @P3 @requirement
+  Scenario: The peoples the canon has and no sheet paints are met by their emblem, never a portrait
+    Wanted: The peoples the canon has and no sheet paints are met by their emblem, never a portrait: gnomes, goblins,
+      half-elves, half-orcs, sylphs, undines, the fae, minotaurs and the glimmerkin (CompanyPortraits.peoples;
+      Sittings paints a person of them nowhere) | portraits-1129 (29 November)
+    Status: open (29 Nov)
+    How: acceptance: a sheet for each people met in the first hour of the reference game (the goblins first), cut and
+      looked at
+    When: M22-beta, World (the owner's paintings)
+
+  @OR-2704 @P3 @requirement
+  Scenario: The figures painted whole (the kobolds, the centaurs, and in part the snakefolk and the ogres)…
+    Wanted: The figures painted whole (the kobolds, the centaurs, and in part the snakefolk and the ogres) have small
+      heads near the top of their cells: the square about the face is 150 to 200 pixels of the sheet, made 320 for the
+      company's page and the conversation, and is soft beside the busts; and the crests, horns and crowns of the
+      lizardfolk, the trolls and the ogres are cut by the cell's own top | portraits-1129, the cuts' contact sheets
+      (29 November)
+    Status: open (29 Nov)
+    How: acceptance: the sheets of those peoples painted as busts, or larger, recut; each face's square at least 240
+      pixels of its sheet
+    When: M22-beta, World (the owner's paintings)

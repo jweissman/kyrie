@@ -7,6 +7,7 @@ import valuablePaintings from '../../data/paintings/valuables.json';
 import armsPaintings from '../../data/paintings/arms.json';
 import armourPaintings from '../../data/paintings/armour.json';
 import consumablePaintings from '../../data/paintings/consumables.json';
+import pcPaintings from '../../data/paintings/pcs.json';
 import geology from '../../data/catalog/geology.json';
 import weather from '../../data/generation/tables/weather.json';
 import { Canon } from './canon';
@@ -32,7 +33,7 @@ export class CanonValidation {
   static readonly paintings = new Set([...PaintingConcepts.creatures,
     ...[...animalPaintings.portraits, ...monsterPaintings.portraits, ...plantPaintings.portraits,
       ...gemPaintings.portraits, ...gearPaintings.portraits, ...valuablePaintings.portraits, ...armsPaintings.portraits,
-      ...armourPaintings.portraits, ...consumablePaintings.portraits]
+      ...armourPaintings.portraits, ...consumablePaintings.portraits, ...pcPaintings.portraits]
       .map(p => p.file.replace(/^paintings\/|\.webp$/g, ''))]);
   // What a plant's grounds may name: a formation (granite), or a soil one makes (loam, sand).
   static readonly grounds = new Set([...Object.keys(geology.formations), ...Object.values(geology.formations)
@@ -108,9 +109,8 @@ export class CanonValidation {
       for (const t of a.traits.filter(t => !Canon.traits[t])) { this.fail(where, `is born with unknown trait ${t}`); }
       for (const t of (a.forbiddenTraits ?? []).filter(t => !Canon.traits[t])) { this.fail(where, `forbids unknown trait ${t}`); }
       if (a.homeland && !CatalogFields.homelands.includes(a.homeland)) { this.fail(where, `is from no principal terrain: ${a.homeland}`); }
-      for (const k of Object.keys(a.attributes).filter(k => !Canon.rules.attributes.includes(k))) {
-        this.fail(where, `modifies unknown attribute ${k}`);
-      }
+      if (a.portrait && !CanonValidation.paintings.has(a.portrait)) { this.fail(where, `is shown by no portrait ${a.portrait}`); }
+      for (const k of Object.keys(a.attributes).filter(k => !Canon.rules.attributes.includes(k))) { this.fail(where, `modifies unknown attribute ${k}`); }
     }
   }
   // Every body the chassis makes (a creature's, a device's): its record whole, its painting a painting of the

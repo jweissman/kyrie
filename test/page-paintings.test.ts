@@ -7,6 +7,7 @@ import { Portraits } from '../src/ui/portraits';
 import { Frontier } from '../src/world/frontier';
 import { Canon } from '../src/canon/canon';
 import { Likeness } from '../src/paintings/likeness';
+import { CompanyPortraits } from '../src/paintings/company-portraits';
 import { GeneratedWorld } from './support/generated';
 
 // Whom each painting a world's people are met in is of: every one person of a people the paintings are of, but the
@@ -69,10 +70,12 @@ describe('the people on a page', () => {
     const cov11 = await Census.generated('cov11'), held = Census.take(cov11);
     expect(Census.twice(held)).toEqual([]);
     expect([...held.values()].flat().length).toBeGreaterThan(45);
-    // The child's mother and the drover's wife are still painted, as women of their years.
+    // The child's mother and the drover's wife are still painted, as women of their years: by the old masters, or
+    // (one not of the folk they painted) in a portrait of her own people (CompanyPortraits, none of them a girl).
     for (const id of ['fever__mother', 'drover__wife']) {
       const painting = /([\w-]+)\.webp$/.exec(Portraits.of(cov11.campaign, id)?.src ?? '')?.[1] ?? '';
-      expect([id, Likeness.sitter(painting)?.sex, Likeness.sitter(painting)?.age === 'young']).toEqual([id, 'woman', false]);
+      const own = CompanyPortraits.all.find(p => p.id === painting)?.presentation;
+      expect([id, Likeness.sitter(painting)?.sex ?? own, Likeness.sitter(painting)?.age === 'young']).toEqual([id, 'woman', false]);
     }
     for (const book of ['a-winter-in-carth', 'low-water', 'the-third-night']) {
       const s = await PlaySession.start(`data/campaigns/${book}.campaign.json`, 'census', NodeBundleSource.shared);

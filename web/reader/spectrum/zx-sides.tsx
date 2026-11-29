@@ -64,7 +64,9 @@ export class ZxSides {
         { id: 'zx-scene', label: 'Back to the scene', go: () => app.setState({ view: 'here', cursor: 0 }) }]];
     return <ZxScreen.View parts={{ kind: 'book', id: `book:${s.view}:${s.member}:${path.join('/')}:${frame.screen.elapsed}`,
       head: ['YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
-      ...m?.portrait ? { picture: { src: m.portrait.large, focus: m.portrait.focus } } : ZxPlay.picture(frame),
+      ...m?.portrait ? { picture: { src: m.portrait.large, focus: m.portrait.focus } }
+        : m?.face ? { picture: { src: m.face.medium, focus: Math.round((m.face.at?.[1] ?? 0.3) * 100) } }
+          : ZxPlay.picture(frame),
       diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(m?.name ?? ''), lines: m ? ZxSides.who(m) : [],
       gauges: m ? ZxSides.stats(m) : [], rows, lit: 0,
       back: path.length ? () => go(path.slice(0, -1)) : app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;

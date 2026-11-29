@@ -4950,6 +4950,36 @@
    "was": "defect",
    "pri": "P3",
    "why": "29 Nov: a typing want found by construction (the place's kind and people read by words); nothing a player meets is broken"
+  },
+  "OR-2700": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: paintings wanted of the owner (a sheet of elf men, the dwarf men sheet meant); nothing shown is wrong"
+  },
+  "OR-2701": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: paintings wanted of the owner (the other presentation of the peoples painted once); a stated fallback stands meanwhile"
+  },
+  "OR-2702": {
+   "kind": "direction",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: peoples the canon has not yet made; their portraits wait, unshown"
+  },
+  "OR-2703": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: paintings wanted for peoples met by their emblem; nothing shown is wrong"
+  },
+  "OR-2704": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P3",
+   "why": "29 Nov: larger or bust paintings wanted for figures painted whole; the cuts are true to the sheets"
   }
  },
  "blockedBy": {

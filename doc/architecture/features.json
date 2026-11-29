@@ -93,6 +93,8 @@
    "world/the-sky-in-the-painting": "art",
    "world/painted-for-the-sky": "art",
    "character/a-portrait-for-anyone-met": "art",
+   "character/a-portrait-drawn-by-who-you-are": "art",
+   "character/a-portrait-of-ones-own-people": "art",
    "world/the-town-frame": "world",
    "world/threads-tied": "world",
    "world/town-afoot": "time",
@@ -2268,7 +2270,7 @@
   "OR-2511": "creation",
   "OR-2515": "page-ui",
   "OR-2516": "creation",
-  "OR-2517": "creation"
+  "OR-2517": "creation", "OR-2700": "art", "OR-2701": "art", "OR-2702": "art", "OR-2703": "art", "OR-2704": "art"
  },
  "aspects": [
   {

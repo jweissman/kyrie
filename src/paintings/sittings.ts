@@ -1,5 +1,5 @@
-import { Canon } from '../canon/canon';
 import { Likeness, type Asked } from './likeness';
+import { CompanyPortraits } from './company-portraits';
 import type { Campaign } from '../campaign/campaign';
 
 type Creature = Campaign['readout']['creatures'][number];
@@ -57,7 +57,8 @@ export class Sittings {
       for (const id of people) { of.set(id, n); }
     });
     const all = campaign.module.entities.map(e => e.id).filter(x => of.has(x));
-    const placed = new Set(all.filter(id => Likeness.placed(this.asked(campaign, id, creatures))));
+    const placed = new Set(all.filter(id => this.portrayed(campaign, id, creatures)
+      || Likeness.placed(this.asked(campaign, id, creatures))));
     const ids = this.order(all, id => placed.has(id)), sole = this.sole(campaign, all, creatures);
     for (const id of ids) {
       const n = of.get(id)!, held = new Set([...given].filter(([, c]) => c !== String(n)).map(([p]) => p));
@@ -116,8 +117,31 @@ export class Sittings {
     if (!members || members.length > 1 || id === campaign.playerActor) { return undefined; }
     const body = members[0] ?? `${id}_person`;
     const member = creatures ? creatures.get(body) : campaign.readout.creatures.find(c => c.id === body);
-    const people = member ? Canon.ancestries[member.raceId] : undefined;
-    return member && people?.playable === true && !people.unpainted ? member : undefined;
+    const painted = member && (this.masters.has(member.raceId) || CompanyPortraits.peoples.has(member.raceId));
+    return painted ? member : undefined;
+  }
+  // The peoples the old masters painted (data/paintings/likeness.json): humans. Every other people's one person is
+  // painted in a portrait of their own people, their calling and how they present (CompanyPortraits: an elf
+  // innkeeper had been a Dutch burgher, a lizardfolk guide his people's emblem), unless the world names their likeness.
+  static readonly masters = new Set(['human']);
+  // Whether someone is painted in a portrait of their own people (see masters).
+  private static portrayed(campaign: Campaign, id: string, creatures?: Map<string, Creature>): boolean {
+    const member = this.member(campaign, id, creatures);
+    return !!member && !this.masters.has(member.raceId) && !this.own(campaign, id);
+  }
+  // The portrait of their own people for one who is not of the folk the old masters painted: of their calling, their
+  // station, how the world says they present (else drawn from who they are), one none of their country hangs in
+  // (pcs/<id>: see CompanyPortraits.prefix). Where every one of them is taken, none: they are met by their people's
+  // emblem, as one whose painting is all taken is (two elves of one green had been one face).
+  private static portrait(campaign: Campaign, id: string, at: { key: string; taken: Set<string>;
+    creatures?: Map<string, Creature> }): string | undefined {
+    const member = this.member(campaign, id, at.creatures)!, sex = this.asked(campaign, id, at.creatures).sex;
+    const prefix = CompanyPortraits.prefix, taken = new Set([...at.taken].filter(p => p.startsWith(prefix))
+      .map(p => p.slice(prefix.length)));
+    const face = CompanyPortraits.of({ raceId: member.raceId, ...member.classId ? { classId: member.classId } : {},
+      ...member.backgroundId ? { backgroundId: member.backgroundId } : {}, ...sex ? { presentation: sex } : {},
+      key: at.key }, taken, true);
+    return face && `${prefix}${face.id}`;
   }
   private static own(campaign: Campaign, id: string): string | undefined {
     const w = campaign.world, own = w.relates('likeness') ? w.one('likeness', id) : undefined;
@@ -147,6 +171,10 @@ export class Sittings {
     // A generated country's people are keyed by its world too: by id alone, the first town's innkeeper of every world
     // (region__s1_innkeeper) had been one face, the art-dealer's (CO-03).
     const key = id.startsWith('region__') ? `${campaign.readout.seed}:${id}` : id;
+    if (this.portrayed(campaign, id, at.creatures)) {
+      return this.portrait(campaign, id, { key, taken: new Set([...at.taken, ...at.held ?? []]),
+        ...at.creatures ? { creatures: at.creatures } : {} });
+    }
     return Likeness.of({ ...asked, key, taken: at.taken, ...at.held ? { held: at.held } : {},
       ...sole !== undefined ? { sole } : {} });
   }

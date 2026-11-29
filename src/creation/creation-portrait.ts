@@ -1,4 +1,6 @@
 import { CreationRules } from './creation-rules';
+import { CreationDefaults } from './creation-defaults';
+import { PresentationResources, type Face } from '../ports/presentation-resources';
 import { CreationReview } from './creation-review';
 import { BackgroundCatalog } from '../rules/background-catalog';
 import { Stages, type Phase, type Stage } from '../presentation/stages';
@@ -13,7 +15,8 @@ import type { Figure } from './protocol';
 // what it carries. And the making's stages, a rail apart from the menu (Stages): where the making stands, the steps
 // done (each gone back to from the rail), and setting out last. And the review's two real acts: set out, or change
 // something, the steps to change among.
-export interface Portrait { name: string; facts: { head: string; value: string; figure?: Figure }[] }
+// face: the portrait the life will set out with, once its people and calling are chosen (see CreationPortrait.face).
+export interface Portrait { name: string; facts: { head: string; value: string; figure?: Figure }[]; face?: Face }
 export class CreationPortrait {
   static of(flow: CreationFlow): Portrait {
     const c = flow.catalog, m = flow.member, calling = c.callings.find(x => x.id === m.classId);
@@ -23,11 +26,22 @@ export class CreationPortrait {
     const carries = [weapon, ...was?.gear ?? []].filter((x): x is string => !!x);
     const people = c.ancestries.find(a => a.id === m.raceId)?.name.toLowerCase();
     const who = [people, calling?.name.toLowerCase()].filter(Boolean).join(' ');
-    return { name: m.name ?? '', facts: [
+    const face = CreationPortrait.face(flow);
+    return { name: m.name ?? '', ...face ? { face } : {}, facts: [
       ...who ? [{ head: 'Calling', value: Words.upper(who), ...calling?.figure ? { figure: calling.figure } : {} }] : [],
       ...sign ? [{ head: 'Born under', value: sign.name.replace(/^the /, 'The ') }] : [],
       ...was ? [{ head: 'Before this', value: Words.upper(BackgroundCatalog.called(was, m.pronouns).toLowerCase()) }] : [],
       { head: 'Carries', value: carries.length ? Words.upper(Words.listed(carries)) : 'Nothing but the clothes they stand in' }] };
+  }
+  // The portrait of the life made, as the company's page will show it once it has set out (the installed setting's
+  // CompanyPortraits, drawn by its people, calling, background, how it presents and the name it sets out with), the
+  // same in every dress: none until its people and calling are chosen.
+  static face(flow: CreationFlow): Face | undefined {
+    const m = flow.member;
+    if (!m.raceId || !m.classId) { return undefined; }
+    const name = CreationDefaults.named(m, flow.setting);
+    return PresentationResources.companyPortraits().member({ id: name, name, raceId: m.raceId, classId: m.classId,
+      ...m.backgroundId ? { backgroundId: m.backgroundId } : {} }, m.pronouns ? { pronoun: `pron_${m.pronouns}` } : {});
   }
   // The making's stages: its phases, each a few of the steps asked (CreationPortrait.phases), and setting out; each
   // done, here, or ahead, and its steps so; a phase begun gone back to at its first step. Only the steps the engine

@@ -16,12 +16,12 @@ import { ScreenModel } from '../src/ui/screen-model';
 // every save, never one that does not fit them; none where nothing fits, and the card shows a letter instead.
 describe('the portraits of the company', () => {
   const kinds = ['warrior', 'mage', 'cleric', 'thief', 'bard', 'ranger', 'monk', 'aristocrat', 'commoner'];
-  it('paints every calling and general type of each people, men and women, each with copies the page can show', () => {
+  it('paints every calling and general type of each people the player can be, men and women, each with its copies', () => {
     for (const kind of kinds) {
       for (const ancestry of ['human', 'elf', 'dwarf', 'catfolk', 'birdfolk']) {
         for (const as of ['man', 'woman']) {
           const fit = CompanyPortraits.usable.filter(p => p.class === kind && p.ancestry === ancestry);
-          expect([kind, ancestry, as, fit.filter(p => p.presentation === as).length]).toEqual([kind, ancestry, as, 1]);
+          expect([kind, ancestry, as, fit.some(p => p.presentation === as)]).toEqual([kind, ancestry, as, true]);
         }
       }
     }
@@ -30,7 +30,11 @@ describe('the portraits of the company', () => {
     }
   });
   it('gives each the portrait of their calling, people and presentation; the classless their station', () => {
-    const shown = (who: Parameters<typeof CompanyPortraits.of>[0]) => CompanyPortraits.of(who)?.id;
+    // What the portrait given shows: its calling, people and presentation (of several, for humans, elves, dwarves).
+    const shown = (who: Parameters<typeof CompanyPortraits.of>[0]) => {
+      const p = CompanyPortraits.chosen(who);
+      return p && `${p.class}-${p.ancestry}-${p.presentation}`;
+    };
     expect(shown({ classId: 'cleric', raceId: 'dwarf', presentation: 'woman', key: 'Dori' })).toBe('cleric-dwarf-woman');
     expect(shown({ classId: 'ranger', raceId: 'elf', presentation: 'man', key: 'Elen' })).toBe('ranger-elf-man');
     // Kyr's old name for a warrior is a warrior's.
@@ -56,9 +60,9 @@ describe('the portraits of the company', () => {
       const who = { classId: 'thief', raceId: 'human', key: `Member ${i}|region__party_${i}` };
       const face = CompanyPortraits.of(who)!;
       expect(CompanyPortraits.of({ ...who })).toEqual(face);
-      drawn.add(face.id);
+      drawn.add(CompanyPortraits.all.find(p => p.id === face.id)!.presentation);
     }
-    expect([...drawn].sort()).toEqual(['thief-human-man', 'thief-human-woman']);
+    expect([...drawn].sort()).toEqual(['man', 'woman']);
   });
   it('reads how a member presents from their pronouns, a likeness chosen for them, or a name only one sex is given', () => {
     expect(CompanyPortraits.presentation({ pronoun: 'pron_she', name: 'Alfric' })).toBe('woman');
@@ -69,11 +73,12 @@ describe('the portraits of the company', () => {
     // Nothing said, nothing assumed: they, or a name of no one sex, leaves it to the draw.
     expect([CompanyPortraits.presentation({ pronoun: 'pron_they' }), CompanyPortraits.presentation({ name: 'Wenna' })])
       .toEqual([undefined, undefined]);
-    expect(CompanyPortraits.member({ id: 'p1', name: 'Agnes', raceId: 'dwarf', classId: 'monk' }, {})?.id)
-      .toBe('monk-dwarf-woman');
+    const agnes = CompanyPortraits.member({ id: 'p1', name: 'Agnes', raceId: 'dwarf', classId: 'monk' }, {})!;
+    expect(CompanyPortraits.all.find(p => p.id === agnes.id)).toMatchObject({ class: 'monk', ancestry: 'dwarf',
+      presentation: 'woman' });
   });
   it('gives none where nothing painted fits: another people, a calling with no column, an ancestry unsaid', () => {
-    expect(CompanyPortraits.of({ classId: 'warrior', raceId: 'halfling', presentation: 'man', key: 'Alton' })).toBeUndefined();
+    expect(CompanyPortraits.of({ classId: 'warrior', raceId: 'gnome', presentation: 'man', key: 'Alton' })).toBeUndefined();
     expect(CompanyPortraits.of({ classId: 'necromancer', raceId: 'human', key: 'Vane' })).toBeUndefined();
     expect(CompanyPortraits.of({ classId: 'aristocrat', raceId: 'human', key: 'Vane' })).toBeUndefined();
     expect(CompanyPortraits.of({ classId: 'warrior', key: 'Vane' })).toBeUndefined();
@@ -92,7 +97,7 @@ describe('the portraits of the company', () => {
     const party = [{ name: 'Wenna', raceId: 'dwarf', classId: 'cleric' }];
     const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared, { origin: 'wanderer', party });
     const s = await PlaySession.start(w.path, 'kite', w.source), me = ScreenModel.build(s.campaign).party[0]!;
-    expect(me.face?.id).toMatch(/^cleric-dwarf-(man|woman)$/);
+    expect(me.face?.id).toMatch(/^cleric-dwarf-(man|woman)(-|$)/);
     const back = PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())) as ReturnType<typeof s.checkpoint>);
     expect(ScreenModel.build(back.campaign).party[0]!.face).toEqual(me.face);
   }, 60000);

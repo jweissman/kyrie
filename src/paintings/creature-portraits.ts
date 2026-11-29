@@ -27,7 +27,10 @@ export class CreaturePortraits {
       if (species?.portrait) { return species.portrait; }
       id = this.named(species?.variantOf);
     }
-    return undefined;
+    // A people is shown as a kind (a band of kobolds, a lizardfolk in a fight) by the portrait its record names, one
+    // of its own people's (data/catalog/ancestries.json: the monster races, painted in the owner's sheets of 29
+    // November).
+    return Canon.ancestries[raceId]?.portrait;
   }
   private static canonicalSpecies(id: string): Species | undefined { return Canon.species[id]; }
   // The undead whose painting stands for a kind made so.
@@ -35,8 +38,12 @@ export class CreaturePortraits {
   private static named(id?: string): string | undefined { return id && Canon.resolve('species', id).split('/')[0]; }
   // As a fight's card shows a face (see CompanyPortraits): the small copy, and the large for a page.
   static face(catalog: ItemCatalog, raceId: string): { id: string; src: string; medium: string } | undefined {
-    const painting = catalog.isBody(raceId) ? this.painting(catalog, raceId) : undefined;
-    return painting ? { id: painting, src: Likeness.src(painting), medium: Likeness.src(painting) } : undefined;
+    // A body's painting, or a people's (see paint): nothing else has one.
+    const painting = this.painting(catalog, raceId);
+    if (!painting) { return undefined; }
+    // A people's portrait (pcs/<id>) has a larger copy of its own; every other painting is drawn from its one copy.
+    const medium = Likeness.pcs.has(painting) ? Likeness.large(painting) : Likeness.src(painting);
+    return { id: painting, src: Likeness.src(painting), medium };
   }
   static of(catalog: ItemCatalog, raceId: string): ReturnType<typeof Likeness.portrait> | undefined {
     const painting = this.painting(catalog, raceId);

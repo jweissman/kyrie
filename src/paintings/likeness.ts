@@ -1,6 +1,7 @@
 import type { World } from '../lang/world';
 import likeness from '../../data/paintings/likeness.json';
 import unfit from '../../data/paintings/unfit.json';
+import pcs from '../../data/paintings/pcs.json';
 import { PaintingConcepts } from './painting-concepts';
 
 // Who a portrait shows, as recorded by looking at it (data/paintings/seen.json, through bun scripts/paintings.ts).
@@ -225,13 +226,20 @@ export class Likeness {
     for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 16777619); }
     return h >>> 0;
   }
-  static src(id: string): string { return `paintings/${id}.webp`; }
+  // The portraits of player characters a sitting may give someone not of the folk the old masters painted (see
+  // Sittings), by the name it gives them (pcs/<id>): their copies and where the face sits.
+  static readonly pcs = new Map((pcs as { portraits: { id: string; file: string; medium: string; at: number[] }[] })
+    .portraits.map(p => [`pcs/${p.id}`, p]));
+  static src(id: string): string { return this.pcs.get(id)?.file ?? `paintings/${id}.webp`; }
   // A painting as the page shows someone by it: small and large copies, where the face sits, and its credit.
   static portrait(id: string): { src: string; large: string; focus: number; credit?: string } {
     const credit = this.credits[id];
     return { src: this.src(id), large: this.large(id), focus: this.focus(id), ...credit ? { credit } : {} };
   }
-  static large(id: string): string { return `paintings/large/${id}.webp`; }
+  static large(id: string): string { return this.pcs.get(id)?.medium ?? `paintings/large/${id}.webp`; }
   // Where to hold a painting when it is cropped: at the face, as a percentage of its height.
-  static focus(id: string): number { return this.sitters.get(id)?.face ?? this.faces[id] ?? 30; }
+  static focus(id: string): number {
+    const pc = this.pcs.get(id);
+    return pc ? Math.round(pc.at[1]! * 100) : this.sitters.get(id)?.face ?? this.faces[id] ?? 30;
+  }
 }

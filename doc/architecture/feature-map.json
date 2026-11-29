@@ -2314,11 +2314,18 @@
        "pins": [
         "the painting a scene shows",
         "a place painted for the sky it is under",
-        "a portrait for anyone met"
+        "a portrait for anyone met",
+        "a portrait drawn by who you are",
+        "a portrait of one's own people"
        ],
        "default": true,
        "rows": [
-        "OR-363"
+        "OR-363",
+        "OR-2700",
+        "OR-2701",
+        "OR-2702",
+        "OR-2703",
+        "OR-2704"
        ]
       },
       {

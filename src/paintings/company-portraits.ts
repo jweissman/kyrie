@@ -7,64 +7,104 @@ import type { Face } from '../ports/presentation-resources';
 export type { Face } from '../ports/presentation-resources';
 
 export type Presentation = 'man' | 'woman';
+// How a portrait presents its sitter, as looked at: a man, a woman, or neither (a lizard in armour says nothing of it).
+export type Shown = Presentation | 'neither';
 // One portrait of a player character, as recorded by looking at it (data/paintings/pcs.json): what it shows, not
 // what its sheet was labelled.
-export interface PcPortrait { id: string; class: string; ancestry: string; presentation: Presentation; usable: boolean;
-  file: string; medium: string; source: string; crop: number[]; at: number[] }
+export interface PcPortrait { id: string; class: string; ancestry: string; presentation: Shown; usable: boolean;
+  file: string; medium: string; source: string; crop: number[]; at: number[]; notes?: string }
 // Whom a portrait is wanted for: their calling, people and background, how they present where anything says, and a
 // key that is theirs alone.
 export interface Sitting { classId?: string; raceId?: string; backgroundId?: string; presentation?: Presentation;
   key: string }
 // The portrait as the page shows it is the installed presentation port's Face. The selector stays setting-owned.
 
-// The portrait of a member of the company: one of the paintings of player characters (data/paintings/pcs.json), of
-// their calling, their people and their presentation; one of no calling painted as the aristocrat or the commoner
-// their background makes them. The same member has the same portrait in every save, since it is drawn from who they
-// are and nothing else. Where nothing painted fits (a halfling, a calling the paintings have no column for, a
-// portrait refused on looking) there is none, and the page shows the first letter of their name instead.
+// The portrait of a member of the company, or of someone met who is not of the folk the old masters painted (see
+// Sittings): one of the paintings of player characters (data/paintings/pcs.json), of their calling, their people and
+// their presentation; one of no calling painted as the aristocrat or the commoner their background makes them. Where
+// a people has several of one calling and presentation (humans, elves and dwarves: the owner's sheets of 29 November),
+// the one that is theirs is drawn by who they are, so that the same person has the same portrait in every save and
+// every session. Where nothing painted fits (a gnome, an ancestry unsaid) there is none, and the page shows the first
+// letter of their name or their people's emblem instead.
 export class CompanyPortraits {
   static readonly all = (portraits as { portraits: PcPortrait[] }).portraits;
   static readonly usable = this.all.filter(p => p.usable);
+  // The peoples painted.
+  static readonly peoples = new Set(this.usable.map(p => p.ancestry));
   // Backgrounds of birth or the court, painted as the aristocrat when there is no calling to paint.
   static readonly courtly = new Set(['aristocrat', 'noble', 'royalty', 'courtier']);
   // The general types, painted for those of no calling and never for a calling's own.
   static readonly general = new Set(['aristocrat', 'commoner']);
+  // A calling no sheet paints, painted as the one nearest it: a mystic, taught over years of stillness in a hermitage,
+  // as the monk.
+  static readonly near: Record<string, string> = { mystic: 'monk' };
   // A given name the country's folk give only to men or only to women (data/generation/scenes/folk.json).
   static readonly names = this.given();
+  // The portraits by their id.
+  private static readonly byId = new Map(this.all.map(p => [p.id, p]));
+  // A portrait given someone the world paints in one (a likeness of this kind: see Sittings) is named so.
+  static readonly prefix = 'pcs/';
   // A member of the company as the game holds them, with what the world says of them: their pronouns (on the entity
-  // that stands for them) and the likeness chosen for them at creation, where either is said.
+  // that stands for them) and the likeness chosen for them at creation or met in, where either is said. Drawn by their
+  // name, as creation draws the life it makes (CreationPortrait), so that the face chosen is the face that sets out.
   // taken: the faces given the company so far, not given again where the paintings have another (a hired sword had worn
   // the player's own face: Mission 20's second round); the face given is added to it.
   static member(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
     said: { pronoun?: string; likeness?: string }, taken = new Set<string>()): Face | undefined {
+    // One met in one of these portraits keeps it once they have joined (Gesk, a lizardfolk met at Gatesend).
+    const met = this.named(said.likeness);
+    if (met) { taken.add(met.id); return this.face(met); }
     const presentation = this.presentation({ ...said, name: m.name });
     const face = this.of({ ...m.classId ? { classId: m.classId } : {}, raceId: m.raceId,
       ...m.backgroundId ? { backgroundId: m.backgroundId } : {}, ...presentation ? { presentation } : {},
-      key: `${m.name}|${m.id}` }, taken);
+      key: m.name || m.id }, taken);
     // Only that face for them, and given already: their own likeness instead, where they have one (the soldier hired).
     if (face && taken.has(face.id) && said.likeness) { return undefined; }
     if (face) { taken.add(face.id); }
     return face;
   }
-  static of(who: Sitting, taken: ReadonlySet<string> = new Set()): Face | undefined {
+  // The portrait for whom it is wanted: of their calling (or station) and people; of how they present, else (where
+  // their people has none of their calling so) of neither, else of the other (a people painted only as women lends its
+  // women's portraits to its men); among those, one not taken if any is, else (fresh: none) one taken already.
+  static of(who: Sitting, taken: ReadonlySet<string> = new Set(), fresh = false): Face | undefined {
+    const chosen = this.chosen(who, taken, fresh);
+    return chosen && this.face(chosen);
+  }
+  static chosen(who: Sitting, taken: ReadonlySet<string> = new Set(), fresh = false): PcPortrait | undefined {
     const kind = this.kind(who), ancestry = who.raceId;
     if (!kind || !ancestry) { return undefined; }
-    // Unsaid, how they present is drawn from who they are: the same each time, and the other if it is not painted.
-    const drawn: Presentation[] = this.hash(who.key) % 2 ? ['woman', 'man'] : ['man', 'woman'];
-    for (const as of who.presentation ? [who.presentation] : drawn) {
-      const all = this.usable.filter(p => p.class === kind && p.ancestry === ancestry && p.presentation === as);
-      const fresh = all.filter(p => !taken.has(p.id)), fit = fresh.length ? fresh : all;
-      const chosen = fit[this.hash(`${who.key}:${as}`) % Math.max(1, fit.length)];
-      if (chosen) {
-        return { id: chosen.id, src: chosen.file, medium: chosen.medium, at: [chosen.at[0]!, chosen.at[1]!] };
-      }
-    }
-    return undefined;
+    const theirs = this.usable.filter(p => p.class === kind && p.ancestry === ancestry);
+    const fit = this.order(who).map(as => theirs.filter(p => p.presentation === as)).find(f => f.length) ?? [];
+    const left = fit.filter(p => !taken.has(p.id));
+    return this.draw(left.length || fresh ? left : fit, who.key);
   }
-  // What they are painted as: their calling, where the paintings have it; with none, or a commoner's, the aristocrat
-  // if they were born or bred to the court and the commoner if not.
+  // How they are looked for, in turn: as they present (unsaid, drawn from who they are), as neither, as the other.
+  static order(who: Pick<Sitting, 'presentation' | 'key'>): Shown[] {
+    const as = who.presentation ?? (this.hash(who.key) % 2 ? 'woman' : 'man');
+    return [as, 'neither', as === 'man' ? 'woman' : 'man'];
+  }
+  // The one of several that is theirs: the one whose id, with their key, hashes highest. A portrait painted later
+  // takes someone's place only where it hashes higher still; every other keeps the one they had.
+  static draw<T extends { id: string }>(fit: readonly T[], key: string): T | undefined {
+    let best: T | undefined, score = -1;
+    for (const p of fit) {
+      const h = this.hash(`${key}:${p.id}`);
+      if (h > score) { score = h; best = p; }
+    }
+    return best;
+  }
+  static face(p: PcPortrait): Face {
+    return { id: p.id, src: p.file, medium: p.medium, at: [p.at[0]!, p.at[1]!] };
+  }
+  // A portrait by the name a sitting gives it (pcs/<id>), where it is one of these.
+  static named(id?: string): PcPortrait | undefined {
+    return id?.startsWith(this.prefix) ? this.byId.get(id.slice(this.prefix.length)) : undefined;
+  }
+  // What they are painted as: their calling (or the nearest painted), where the paintings have it; with none, or a
+  // commoner's, the aristocrat if they were born or bred to the court and the commoner if not.
   static kind(who: Pick<Sitting, 'classId' | 'backgroundId'>): string | undefined {
-    const calling = who.classId ? Canon.resolve('classes', who.classId) : 'commoner';
+    const resolved = who.classId ? Canon.resolve('classes', who.classId) : 'commoner';
+    const calling = this.near[resolved] ?? resolved;
     if (calling !== 'commoner') {
       return !this.general.has(calling) && this.usable.some(p => p.class === calling) ? calling : undefined;
     }

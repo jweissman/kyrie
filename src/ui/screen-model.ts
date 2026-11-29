@@ -312,14 +312,12 @@ export class ScreenModel {
       const look = dark || p.state || (playable && !p.members?.some(m => m.classId && m.classId !== 'commoner'))
         ? undefined : this.look(catalog, p.members ?? []);
       const name = Band.last(p, dark ? p.name.split(', ')[0]! : this.called(w, p.id, p.name));
-      // A painting is of one person, of a people who look like the folk in the paintings: not a band of goblins.
-      // Of a people the paintings are of: a playable one the corpus has painted (the lizardfolk not yet: OR-2626).
-      const painted = Canon.ancestries[member?.raceId ?? ''];
-      const likened = playable && (p.members?.length ?? 1) === 1 && painted?.playable === true && !painted.unpainted;
-      // A creature is shown by its kind's painting, where its kind has one (see CreaturePortraits).
+      // A painting is of one person, of a people painted (see Sittings): not a band of goblins.
+      const likened = playable && (p.members?.length ?? 1) === 1;
+      // A creature is shown by its kind's painting, where its kind has one, and so is a band of a people met as
+      // monsters, by the portrait its people's record names (see CreaturePortraits).
       const portrait = likened && at.campaign ? Portraits.of(at.campaign, p.id)
-        : !playable && member && !dark
-          ? PresentationResources.creaturePortraits().of(catalog, member.raceId) : undefined;
+        : member && !dark ? PresentationResources.creaturePortraits().of(catalog, member.raceId) : undefined;
       // A beast by the beast's emblem, keeping the peace or not (hounds denned in a room are beasts too).
       const beast = !playable && !!member && catalog.isSpecies(member.raceId)
         && catalog.creature(member.raceId).kind === 'animal';
@@ -365,14 +363,17 @@ export class ScreenModel {
       const ref = entities.find(e => e.creatureId === m.id)?.id,
         race = Content.race(campaign.catalog, m.raceId)?.name ?? m.raceId;
       const klass = Content.classes[m.classId as keyof typeof Content.classes]?.name ?? m.classId;
-      const likeness = campaign.readout.creatures.find(c => c.id === m.id)?.likeness ?? Portraits.met(campaign, ref);
+      // Their likeness chosen at creation, else the painting they were met in (one of their own people's, for one not
+      // of the folk the old masters painted: see Sittings), the same on their page as where they were met.
+      const own = campaign.readout.creatures.find(c => c.id === m.id)?.likeness, met = own ? undefined
+        : Portraits.met(campaign, ref), likeness = own ?? met;
       const portraits = PresentationResources.companyPortraits(), likenesses = PresentationResources.likeness();
       const pronoun = ref ? portraits.said(campaign.world, ref) : undefined, trade = Canon.backgrounds[m.backgroundId ?? ''];
       const background = trade && BackgroundCatalog.called(trade, pronoun);
       const face = portraits.member(m, { ...pronoun ? { pronoun } : {}, ...likeness ? { likeness } : {} }, taken);
       const emblems = [m.raceId, m.classId].filter((x): x is string => !!x && Emblems.has(x));
       return { id: m.id, ...(ref ? { ref } : {}), name: m.name, line: `${race} ${klass}`.toLowerCase(), emblems,
-        ...likeness && likenesses.ids.has(likeness) ? { portrait: likenesses.portrait(likeness) } : {},
+        ...met || (own && likenesses.ids.has(own)) ? { portrait: likenesses.portrait(likeness!) } : {},
         ...face ? { face } : {}, ...m.classId ? { calling: m.classId } : {},
         ...(background ? { background } : {}), level: m.level, hp: m.hp, maxHp: m.maxHp, mana: m.mana,
         maxMana: m.maxMana, ...(m.maxSlots ? { slots: m.slots, maxSlots: m.maxSlots } : {}),

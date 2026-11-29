@@ -165,6 +165,7 @@
       "build": "Tall and strongly built, long-armed.",
       "ages": "Grown in their late teens.",
       "nameGroup": "hero",
+      "portrait": "pcs/warrior-gnoll-neither-gnoll-i",
       "classes": [
         "warrior",
         "ranger",
@@ -386,11 +387,11 @@
       "build": "Of human height and heavier, with a thick tail.",
       "ages": "Grown at fourteen; old at sixty.",
       "playable": true,
-      "unpainted": true,
       "nameGroup": "hero",
       "hide": 2,
       "natural": { "bite": "1d4", "claws": "1d4" },
       "techniques": ["bite_and_blade"],
+      "portrait": "pcs/warrior-lizardfolk-neither-lizardfolk-i",
       "classes": [
         "warrior",
         "ranger",
@@ -665,6 +666,7 @@
       "nameGroup": "hero",
       "hide": 2,
       "size": "large",
+      "portrait": "pcs/warrior-ogre-neither-ogres-i",
       "classes": [
         "warrior",
         "mage",
@@ -701,6 +703,7 @@
       "build": "Of human length from crown to tail-fin, and light in the water.",
       "ages": "Grown at eighteen; old at a hundred and twenty.",
       "nameGroup": "hero",
+      "portrait": "pcs/warrior-merfolk-woman-merfolk-i",
       "classes": [
         "bard",
         "ranger",
@@ -739,6 +742,7 @@
       "build": "Of human height, lean and finned.",
       "ages": "Grown at twelve; old at fifty.",
       "nameGroup": "hero",
+      "portrait": "pcs/warrior-fishfolk-woman-fishfolk-i",
       "classes": [
         "warrior",
         "ranger",
@@ -777,6 +781,7 @@
       "ages": "Grown at six; old at a hundred and twenty.",
       "nameGroup": "hero",
       "size": "small",
+      "portrait": "pcs/warrior-kobold-neither-kobolds-i",
       "classes": [
         "warrior",
         "thief",
@@ -815,6 +820,7 @@
       "nameGroup": "hero",
       "hide": 2,
       "size": "large",
+      "portrait": "pcs/warrior-troll-neither-trolls-i",
       "classes": [
         "warrior",
         "commoner"

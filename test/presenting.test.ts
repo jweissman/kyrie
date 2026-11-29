@@ -28,7 +28,7 @@ describe('how the protagonist presents', () => {
       expect([c.world.one('pronouns', company), VoiceContext.pronoun(c, company, 'person')])
         .toEqual([`pron_${pronouns}`, pronouns]);
       const me = ScreenModel.build(c).party[0]!;
-      expect(me.face?.id).toBe(`cleric-dwarf-${as}`);
+      expect(me.face?.id).toMatch(new RegExp(`^cleric-dwarf-${as}(-|$)`));
       const back = PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())) as ReturnType<typeof s.checkpoint>);
       expect([back.campaign.world.one('pronouns', company), ScreenModel.build(back.campaign).party[0]!.face?.id])
         .toEqual([`pron_${pronouns}`, me.face?.id]);
@@ -37,7 +37,7 @@ describe('how the protagonist presents', () => {
   it('is spoken of as they for one who is neither, and painted as their name says', async () => {
     const s = await start('they', 'Agnes'), c = s.campaign;
     expect(VoiceContext.pronoun(c, c.playerActor!, 'person')).toBe('they');
-    expect(ScreenModel.build(c).party[0]!.face?.id).toBe('cleric-dwarf-woman');
+    expect(ScreenModel.build(c).party[0]!.face?.id).toMatch(/^cleric-dwarf-woman(-|$)/);
   }, 90000);
   it('leaves anyone who joins as their own group is said: a recruit in theirs, the one who came alone in the company\'s',
     () => {

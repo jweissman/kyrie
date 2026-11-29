@@ -42,7 +42,8 @@ export class ZxCreation {
       lines: step.how ? [{ text: ZxPages.plain(step.how), kind: 'how' }] : [],
       lit: Math.max(0, shown.findIndex(c => c.id === step.chosen)), busy: app.state.waiting ? ' ' : undefined,
       back: app.state.creation?.back ? () => app.opening.move('back') : app.opening.title,
-      ...step.write !== undefined ? { under: <ZxCreation.Name app={app} placeholder={step.write} /> } : {},
+      ...step.write !== undefined ? { under: <ZxCreation.Name app={app} placeholder={step.write} />,
+        ...ZxCreation.face(app) } : {},
       // A step of cards with faces (the black cards: the arcana) draws them over the rows (ZxCards.Faces).
       ...step.id === 'card' ? { body: <ZxCards.Faces step={step} /> } : {} };
   }
@@ -59,6 +60,12 @@ export class ZxCreation {
         onKeyDown={e => { if (e.key === 'Enter' && e.currentTarget.value.trim()) { e.preventDefault(); app.opening.move('onward'); } }}
         onChange={e => app.opening.edit(0, 'name', e.currentTarget.value)} /></label>;
   }
+  // The life's portrait behind its name and its setting out, as the painted page has it in the corner (Signature):
+  // the engine's (CreationPortrait.face), through the Spectrum's filter, held at the face.
+  static face(app: ReaderApp): Pick<ZxParts, 'picture'> {
+    const face = app.state.creation?.portrait.face;
+    return face ? { picture: { src: face.medium, focus: Math.round((face.at?.[1] ?? 0.3) * 100) } } : {};
+  }
   // Setting out: the life in a few sentences, the row that sets out, and each step's choice a row back to it.
   static go(app: ReaderApp): ZxParts {
     const name = app.state.party[0]?.name ?? '', country = app.state.setting?.title ?? 'the country';
@@ -66,7 +73,7 @@ export class ZxCreation {
     const rows: ZxRow[] = [{ id: 'set-out', label: `Set out into ${ZxPages.plain(country)}`, go: app.opening.begin },
       ...review.map(r => ({ id: `review-${r.step}`, label: `${r.head}: ${ZxPages.plain(r.name)}`,
         go: () => app.opening.to(r.step) }))];
-    return { kind: 'page', id: 'create:go', title: ZxPages.plain(name), rows, lit: 0,
+    return { kind: 'page', id: 'create:go', title: ZxPages.plain(name), rows, lit: 0, ...ZxCreation.face(app),
       lines: [{ text: ZxPages.plain((app.state.creation?.life ?? []).join(' ')) }],
       ...app.state.creation?.back ? { back: () => app.opening.move('back') } : {} };
   }
