@@ -106,7 +106,8 @@ describe('World › The tally-board', () => {
         await maybe('^Look closely at the glowing rune'); await maybe('pole'); await lit();
         await to('ud_barrow_chamber'); await lit(); await to('ud_barrow_back_stone'); await lit();
         if (/put down/i.test(said) || !foundBy(k)) { await maybe('^Attack the'); await lit(); }
-        if (/tally-stick/.test(said)) { await act('^Search here'); await act('tally-stick'); }
+        // (The search, as the aim's step, is called by the aim's words: "Search the back-stone".)
+        if (/tally-stick/.test(said)) { await act('^Search (here|the )'); await act('tally-stick'); }
       }
       expect([k, foundBy(k)]).toEqual([k, true]);
       expect(next()).toBe(true);
