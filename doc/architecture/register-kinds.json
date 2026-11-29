@@ -4183,6 +4183,12 @@
    "pri": "P2",
    "why": "the separation's rule that only authors and the compiler write Kyr text, taken up as a ratchet"
   },
+  "OR-2560": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "OR-2155's remainder: the separation's rule that only authors and the compiler write Kyr text, taken up as a ratchet"
+  },
   "OR-2151": {
    "kind": "requirement",
    "was": "defect",
