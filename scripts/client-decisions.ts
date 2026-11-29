@@ -25,6 +25,8 @@ export class ClientDecisions {
     // OR-1455: what a grave act says when chosen once, put in a client's own words, not the engine's (Grave.said).
     confirm: { why: 'what a grave act says when chosen once, in a client\'s own words (Grave.said, OR-1455)',
       at: /Choose it again|\bGrave\.asked\(/g },
+    // OR-2750: how deep, said in a client's own words beside the engine's (Depth.said).
+    depth: { why: 'how deep said in a client\'s own words (Depth.said, OR-2750)', at: /'levels?'\s*:\s*'levels?'|levels? down`/g },
   };
   static count(root = '.'): Counts {
     const out: Counts = {};

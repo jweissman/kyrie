@@ -7,6 +7,7 @@ import { Surfaces } from '../../../src/presentation/surfaces';
 import { ToldLines } from '../../../src/presentation/told-lines';
 import { Words } from '../../../src/presentation/words';
 import { Scenery } from '../../../src/ui/scenery';
+import { Depth } from '../../../src/ui/depth';
 import { Guidance } from '../guidance';
 import { Shell } from '../shell';
 import { Grave } from '../../../src/presentation/grave';
@@ -38,7 +39,7 @@ export class ZxPlay {
     // owner, 29 November, "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge
     // checks you can do"); else empty.
     const lit = !!rail?.drawn && held.tones.length > 0;
-    return { head: [ZxPages.plain(Words.upper(place.name)), ...place.depth ? [`${place.depth} ${place.depth === 1 ? 'level' : 'levels'} down`] : []],
+    return { head: [ZxPages.plain(Words.upper(place.name)), ...place.depth ? [Depth.said(place.depth)] : []],
       diamond: lit ? { words: held.words, tone: held.tones[0]! } : { words: [] } };
   }
   static picture(frame: Frame): Pick<ZxParts, 'picture'> {

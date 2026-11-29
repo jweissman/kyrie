@@ -27,4 +27,7 @@ describe('what a client decides for itself', () => {
   it('no web/ file pages a trade, matches its wares or reads a price from words (OR-2551)', () => {
     expect(ClientDecisions.total(now, 'trade')).toBe(0);
   });
+  it('no web/ file composes a fight\'s hand or a sheet (OR-2062), says a grave act (OR-1455) or how deep (OR-2750)', () => {
+    expect(['sheets', 'confirm', 'depth'].map(k => ClientDecisions.total(now, k))).toEqual([0, 0, 0]);
+  });
 });

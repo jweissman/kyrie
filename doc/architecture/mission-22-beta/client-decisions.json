@@ -3,6 +3,7 @@
  "kinds": {
   "trade": {},
   "sheets": {},
-  "confirm": {}
+  "confirm": {},
+  "depth": {}
  }
 }

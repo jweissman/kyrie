@@ -176,13 +176,12 @@ Feature: The Spectrum: the player descaled, a rendering option
     Test: names the clients Mono and Spec, and is asked for one by ?client= beside ?render=
 
   @OR-2750 @P3 @requirement
-  Scenario: The Spectrum's head says how deep by words of its own
-    Wanted: The Spectrum's head says how deep by words of its own ("4 levels down", ZxPlay.head), where the painted
-      page says it by the engine's Depth.said: the same words today, two derivations | monoclean-1129, 29 Nov
-    Status: open (29 Nov)
-    How: ZxPlay.head to say Depth.said(place.depth); left to the Spectrum's builder (zxfight-1129 was rebuilding
-      web/reader/spectrum/ as this landed)
-    When: M22-beta, Game
+  Scenario: The Spectrum's head says how deep in the engine's words
+    Spec: test/small/zx-depth-said.test.ts
+    In: the Spectrum's head
+    Test: says how deep in the engine's words
+    Status: closed (29 Nov, arch-1129): ZxPlay.head says Depth.said(place.depth), its own derivation deleted; held by
+      test/small/client-decisions (kind depth: no web/ file says how deep in its own words, 1 to 0)
 
   @OR-2414 @P3 @requirement
   Scenario: The Spectrum leaves an authored campaign's company page and the campaigns for testing…
