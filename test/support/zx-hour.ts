@@ -43,6 +43,11 @@ export class ZxHour {
         const r = e.getBoundingClientRect(), region = e.closest('[data-region]')?.getBoundingClientRect();
         return e.scrollWidth > e.clientWidth + 1 || (r.height > 0 && !!region && r.bottom > region.bottom + 0.5);
       }).map(e => `cut: ${(e.textContent ?? '').slice(0, 40)}`);
+      // Every row inside the window (the owner, 29 November: nothing hidden by overflowing the area).
+      const outside = [...document.querySelectorAll<HTMLElement>('.zx-row')].filter(e => {
+        const r = e.getBoundingClientRect();
+        return r.height > 0 && (r.bottom > innerHeight + 1 || r.top < -1);
+      }).map(e => `outside the window: ${(e.textContent ?? '').slice(0, 40)}`);
       // One More… a screen at most (OR-2542).
       const mores = [...document.querySelectorAll('.zx-row')].filter(r => /^More…/.test((r.textContent ?? '').trim())).length;
       const canvas = document.querySelector<HTMLElement>('.zx-canvas[data-face]'), at = canvas?.dataset.face?.split(',').map(Number);
@@ -59,7 +64,7 @@ export class ZxHour {
       return { ...face ? { face } : {}, template: zx?.dataset.template ?? null, where: document.querySelector('.zx-where')?.textContent ?? '', fallback: !zx || !!document.querySelector('.shell'),
         blank: !zx || (!words && !rows && !zx.getAttribute('aria-busy')), rows,
         diamond: !!(box && d && Math.abs(d.right - box.right) < 1 && Math.abs(d.bottom - box.bottom) < 1),
-        overflow: [...wide, ...cut, ...mores > 1 ? [`${mores} More… rows`] : [],
+        overflow: [...wide, ...cut, ...outside, ...mores > 1 ? [`${mores} More… rows`] : [],
           ...document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : []] };
     });
     const out = { at, ...read };
