@@ -51,7 +51,18 @@ export class ChartModel {
     // Read in the order of the key, whoever asks first: read in the asker's order, the chart drew the ways and the
     // stubs beyond them in the order of whoever had asked first in that world (OR-862).
     const sorted = [...visited].sort(), key = `${this.actor}|${roam}|${home ?? ''}|${dark ?? ''}|${sorted.join(',')}`;
-    return ChartModel.read.of(this.world, key, () => this.read(new Set(sorted), { roam, home, dark }));
+    const presented = this.entities === ObservationText.presented(this.world);
+    return ChartModel.read.of(this.world, key, () => presented ? this.kept(sorted, { roam, home, dark })
+      : this.read(new Set(sorted), { roam, home, dark }));
+  }
+  // And kept from one world to the next of its line while nothing they read has been written (KeptParts), where they
+  // are named as the world presents its things: an act that moves no one had read every known way of the country
+  // again, for the chart's plan and the journeys' graph alike (perf2, 29 November). Named by the names lent the part,
+  // so that what it asks of them is its own.
+  private kept(sorted: string[], at: { roam: boolean; home?: string; dark?: boolean }): WayInfo[] {
+    const { world, actor } = this;
+    return KeptParts.of(world, `known ways:${actor}|${at.roam}|${at.home ?? ''}|${at.dark ?? ''}`, sorted.join('\u0000'),
+      () => new ChartModel(world, actor, ObservationText.presented(world)).read(new Set(sorted), at));
   }
   private home(): string | undefined { return this.regionOf(this.world.one('at', this.actor)); }
   private static readonly read = new WorldMemo<WayInfo[]>();
