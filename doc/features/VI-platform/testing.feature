@@ -252,3 +252,14 @@ Feature: Testing instruments
       unknown, not unopened), the measure's reading made sound and its bands left as they are | OR-760's work, 25 Nov
     Status: open (25 Nov)
     When: M22-beta, World
+
+  @WD-15 @P2 @requirement
+  Scenario: The lab's aim-followers (autoplay `gold`, `follow`) realize none of Iscoed's invitations: they…
+    Wanted: The lab's aim-followers (autoplay `gold`, `follow`) realize none of Iscoed's invitations: they take
+      talk_to and never the topic behind it, go down the undertown and oscillate between two of its rooms, or follow
+      another aim; Realized in the funnel rests on directed play
+    Status: open (17 Nov): mission-22/world/slice.md; the invitations' decisive acts made deeds, the first look made
+      to carry each count
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: an instrument's capability wanted
+      (aim-followers that realise the invitations), not a product contract broken
+    When: M22, testing

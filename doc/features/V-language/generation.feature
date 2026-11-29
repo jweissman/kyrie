@@ -290,3 +290,30 @@ Feature: Generation and tables
     Spec: test/small/kyr-tutorial.test.ts
     In: the first chapter of Kyr's manual
     Test: shows only Kyr that is the cell's, as it is written there
+
+  @AU-08 @P2 @requirement
+  Scenario: Things and kinds: a lend lint; flame and chart kinds; `_gathered` naming; scenery initial state;…
+    Wanted: Things and kinds: a lend lint; flame and chart kinds; `_gathered` naming; scenery initial state; abilities
+      in the catalog not all loaded; a module kind cannot be worn; items cannot be tried; nothing kept out of sight;
+      denominations and wages; readable by skill; a carried item others can take; things made in play; counted offers;
+      people fixed at load; per-entity measure tables; container search; charm semantics
+    Status: open (19 Nov, re-triaged from deferred): a grab-bag of things-and-kinds gaps; an item kind's use effect is
+      authorable since (OB-07, test/small/kind-used); the rest (a lend lint, items tried, container search, things
+      made in play, readable by skill) unverified item by item. Wants splitting; not split in this pass. Was: Deferred
+      / open, unverified since 6–10 Nov
+    Sources: M19-93, M19-204, M19-247, M19-255, UNT-114, UNT-127, UNT-210, UNT-224, UNT-225, UNT-229, UNT-231,
+      UNT-232, UNT-233, UNT-234, BOF-33, BOF-34
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a grab-bag of things-and-kinds authoring gaps,
+      unverified item by item and wanting splitting; a defect found among them is filed on its own
+    When: M21
+
+  @AU-02 @P3 @requirement
+  Scenario: The Kyr/Deem shells review, as M21 input
+    Wanted: The Kyr/Deem shells review, as M21 input
+    Status: open (19 Nov, re-checked): the Kyr/Deem shells review was never taken up in M21; its findings are not in
+      any later row. What would close it: a read of the review against AU-04, AU-09 and AU-10, folding what remains
+      into them
+    Sources: amendment 7(5)
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a review to read and fold into AU-04, AU-09 and
+      AU-10, not an observed violation
+    When: M21, lead

@@ -255,3 +255,38 @@ Feature: Fights that cost
     How: acceptance: a foe that can take the height takes it where it would win by it, the world gate's fairness within
       its band; the bonus to melee alone; a place's own feature (a dais) read as a height
     When: M23, rules
+
+  @CB-06 @P2 @requirement
+  Scenario: The Gaffer alone on his ledge dies in a round or without a choice
+    Wanted: The Gaffer alone on his ledge dies in a round or without a choice
+    Status: open (19 Nov, audit): a balance question, unmeasured since 11 Nov: the Gaffer alone on his ledge fought as
+      novice-viability fights the bands (rounds lasted, choices had), then made to last or kept as one
+    Sources: E52 (remainder), R4-F top1
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a balance question, unmeasured, as its status
+      says: a fight's tuning to decide, not a claimed contract broken
+    When: M22 (a balance question, after the challenge table's re-measure decided for M22), rules
+
+  @CB-27 @P2 @requirement
+  Scenario: The Bound Howe's camp is beyond a drawn company of four at the fourth level since the spell draw…
+    Wanted: The Bound Howe's camp is beyond a drawn company of four at the fourth level since the spell draw by rank
+      (SR-01, case 11): the crew downs all four, where the same four had won with fewer than three downed. Its drawn
+      cleric no longer knows Entangle and Confuse. At the fifth level the foreman falls and no one is downed.
+      test/bound-howe now fights it at the fifth; test/bound-howe-week-people has the crew suffer the company while it
+      pays the boy. A balance question: how much a fight in a site should rest on which spells a drawn caster happens
+      to know
+    Status: open (19 Nov, audit): a balance question: how much a site's fight should rest on which spells a drawn
+      caster knows (the Bound Howe's camp beyond four drawn at the fourth level since the spell draw by rank;
+      test/bound-howe fights it at the fifth)
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a balance question (how much a site's fight
+      should rest on a drawn caster's spells), as its status says
+    When: M22, rules
+
+  @CB-16 @P3 @requirement
+  Scenario: Locks open with no visible roll or tension
+    Wanted: Locks open with no visible roll or tension
+    Status: open (19 Nov, audit): still so in the templates: a lock is opened by a Change "needing lockwork" or a
+      crowbar (e.g. data/generation/works/tollhouse.kyrt:50–51) with no roll offered or told
+    Sources: R6-J top2
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: a lock's roll and tension wanted in the
+      templates: a design request, no contract broken
+    When: M21, rules

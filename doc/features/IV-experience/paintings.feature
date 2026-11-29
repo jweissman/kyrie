@@ -214,3 +214,17 @@ Feature: Paintings and portraits
     How: acceptance: the sheets of those peoples painted as busts, or larger, recut; each face's square at least 240
       pixels of its sheet
     When: M22-beta, World (the owner's paintings)
+
+  @OR-1093 @P1 @requirement
+  Scenario: The portrait corpus under-used: 1,293 paintings, 434 of them single-sitter portraits, yet people…
+    Wanted: The portrait corpus under-used: 1,293 paintings, 434 of them single-sitter portraits, yet people are met
+      in words; measure how many people a fresh life meets without a painting, and why (no painting of their sex and
+      station left, a calling the chooser cannot map, a sitter unfit), and make the most of what is there before
+      commissioning
+    Status: open (26 Nov): research then a slice; acceptance: the census of people met without a portrait over the
+      reference game's seeds, its causes counted, and the chooser widened (synonyms, families, stations, held
+      paintings reused at a distance) until nearly everyone met has one
+    Sources: the owner, 26 November (on the conversation page and the portrait corpus)
+    Note: moved from the buglist (29 Nov, map-1129): 29 Nov, map-1129: research then a slice (a census of people met
+      without a portrait, the chooser widened): a wanted measure and widening, no contract broken
+    When: M22-beta, World

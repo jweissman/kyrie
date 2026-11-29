@@ -380,3 +380,13 @@ Feature: Character creation
       step its question; or the making's read a page of BookPages, opened and closed by the engine
     Sources: callport-1129, porting OR-2513 onto main (29 Nov)
     When: M22-beta, Game
+
+  @OR-3193 @P2 @requirement
+  Scenario: The sky's drift measured for its frames in a browser
+    Wanted: The sky's drift between constellations measured in a browser for its frames (dropped frames, the drift's
+      time), so that a slow float is also a smooth one (split from OR-96, 29 November: its jaggedness, never measured)
+    Status: open (29 Nov)
+    How: a frame-timing probe on test/sky-drift-browser's drift, its dropped frames counted on the nightly's browser
+      lane
+    Sources: OR-96's remainder, 29 November (map-1129)
+    When: M22-beta, Game
