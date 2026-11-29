@@ -4,7 +4,19 @@ A timeboxed answer to the owner's commission of 23 November: a defect register, 
 and maturity roadmap, kept apart by purpose without losing the register's history, its stable IDs or its local
 workflow. The owner's own sketch (doc/architecture/mission-22/planning-instruments-reform-2026-11-23.md, with
 scripts/planning-instruments-demo.ts, left uncommitted in the owner's checkout as it fails lint) was the starting point. This note evaluates it and recommends a smaller
-version, which is built: `bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|health]`.
+version, which is built: `bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|exit|health]`.
+
+## The exit conditions
+
+`bun scripts/planning-instruments.ts exit` reads BRIEF.md §11's seven exit conditions from the instruments that
+already measure them (scripts/health/exit.ts): the slice's gate; focus parity, the client-decisions census, the Atlas
+census and the kept traces; the experience gate's budgets against BRIEF.md §4's targets; the reference loop, the cold
+rounds and the owner's reports still open; Mercy's forms, its macro uses and the engine's Kyr writers left; the
+non-Westernesse scenarios and the wrong-way layer edges; the cold rounds and human acceptance. Each condition is said at
+§11's four levels (implemented, structurally proved, cold-agent verified, human accepted); an unmet target is said
+unmet, and human acceptance stays outstanding until a human's is recorded in human-acceptance.json. `--write` writes
+doc/architecture/mission-22-beta/exit.md; the nightly's health job writes it from tonight's readings into its summary.
+Held by test/small/mission-exit.
 
 ## Project health
 

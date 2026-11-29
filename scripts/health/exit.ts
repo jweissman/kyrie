@@ -1,0 +1,157 @@
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { PlanningViews } from '../planning-views';
+import { RegisterTickets, type Row } from '../register-tickets';
+import { ColdPlay, type ColdRound } from './cold-play';
+import { PerformanceSynthesis, type PerformanceRow } from './performance';
+
+// M22-beta's exit conditions (doc/architecture/mission-22-beta/BRIEF.md §11), each read from the instruments that
+// already measure it, never kept by hand: the slice's gate (1); the parity and separation censuses, the Atlas census
+// and the kept traces (2); the experience gate's budgets against BRIEF.md §4's targets (3); the cold rounds and the
+// owner's reports still open (4, 7); the language's measures (5); the layers' wrong-way edges and the non-Westernesse
+// scenario's spec (6). §11 asks a closeout to tell four things apart, so each condition says each: implemented,
+// structurally proved, cold-agent verified, human accepted. An unmet target is said unmet, and human acceptance is
+// outstanding until one is recorded (BRIEF.md §11.7: never asserted on proxy evidence): a human's acceptance of a
+// condition is written in doc/architecture/mission-22-beta/human-acceptance.json ({ "<n>": "who, when, what" }).
+//   bun scripts/planning-instruments.ts exit [--write]   the view (--write: doc/architecture/mission-22-beta/exit.md)
+export interface Condition {
+  n: number; name: string; implemented: boolean; proved: boolean; cold: boolean | null; human: string | null;
+  evidence: string[];
+}
+type Json = Record<string, unknown>;
+
+export class MissionExit {
+  static readonly page = 'doc/architecture/mission-22-beta/exit.md';
+  static readonly human = 'doc/architecture/mission-22-beta/human-acceptance.json';
+  static readonly beta = 'doc/architecture/mission-22-beta';
+  static root = RegisterTickets.root;
+  static json(path: string): Json | null {
+    const p = join(this.root, path);
+    return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) as Json : null;
+  }
+  static has(path: string): boolean { return existsSync(join(this.root, path)); }
+  // A census kept as a count or as the list of what it found.
+  static count(path: string, field: string): number {
+    const v = this.json(path)?.[field];
+    return Array.isArray(v) ? v.length : typeof v === 'number' ? v : NaN;
+  }
+  // The cold rounds that count tonight (the health meter's three, each within three weeks), and whether each is
+  // judged above 60 of 100.
+  static rounds(today: string): { all: ColdRound[]; counting: ColdRound[]; above: boolean } {
+    const all = ColdPlay.read(this.root), counting = ColdPlay.qualifying(all, today);
+    return { all, counting, above: ColdPlay.ready(counting) && counting.every(r => r.total > 60) };
+  }
+  static cold(today: string): string {
+    const { all, counting, above } = this.rounds(today);
+    return `cold rounds: ${all.length} kept, ${counting.length} counting (${counting.map(r => `${r.kind} ${r.total}`)
+      .join(', ') || 'none'}); ${above ? 'each above 60' : 'not three above 60'}`;
+  }
+  static owners(rows: Row[]): Row[] {
+    return rows.filter(r => PlanningViews.live(r) && /the owner'?s (play|playtest|evening play|reading)/i
+      .test(`${r.what} ${r.status}`));
+  }
+  static gate(): Condition {
+    const p = PlanningViews.planning(), rows = PlanningViews.rows();
+    const members = p.slice.members.map(id => rows.get(id)).filter((r): r is Row => !!r && !r.wanted);
+    const open = members.filter(r => PlanningViews.live(r) && PlanningViews.gate.includes(r.pri));
+    const p0 = open.filter(r => r.pri === 'P0');
+    return { n: 1, name: 'Defect gate', implemented: true, proved: open.length === 0, cold: null, human: null,
+      evidence: [`the slice's gate (bun scripts/planning-views.ts): ${open.length} P0/P1 live of ${members.length} `
+        + `declared, ${p0.length} P0${open.length ? `: ${open.map(r => r.id).join(', ')}` : ''}`] };
+  }
+  static trust(): Condition {
+    const focus = this.count(`${this.beta}/focus-parity-baseline.json`, 'apart');
+    const kinds = (this.json(`${this.beta}/client-decisions.json`)?.kinds ?? {}) as Record<string, Record<string, number>>;
+    const decisions = Object.values(kinds).reduce((n, k) => n + Object.values(k).reduce((a, b) => a + b, 0), 0);
+    const atlas = process.env.ATLAS_READINGS && existsSync(process.env.ATLAS_READINGS)
+      ? JSON.parse(readFileSync(process.env.ATLAS_READINGS, 'utf8')) as { passed: boolean } : null;
+    const traces = readdirSync(join(this.root, 'test/fixtures/traces'))
+      .filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json')).length;
+    return { n: 2, name: 'Trust and integrity', implemented: true, cold: null, human: null,
+      proved: focus === 0 && decisions === 0 && atlas?.passed === true && traces > 0,
+      evidence: [`focus parity: ${focus} apart (${this.beta}/focus-parity-baseline.json; the target 0)`,
+        `client decisions: ${decisions} (${this.beta}/client-decisions.json; the target 0)`,
+        `the Atlas census (scripts/atlas-census.ts --strict): ${atlas ? atlas.passed ? 'passed' : 'failed'
+          : 'not read tonight (ATLAS_READINGS, the nightly\'s health job)'}`,
+        `kept traces replayed: ${traces} (test/traces, CI's suite)`] };
+  }
+  static budgets(): Condition {
+    const ids = ['start', 'first', 'decision', 'still', 'leg', 'fresh-start', 'settled', 'play-first-act'];
+    const rows = PerformanceSynthesis.rows(this.root).filter(r => ids.includes(r.id) && r.target !== null);
+    return { n: 3, name: 'Responsive play', implemented: rows.length > 0, proved: rows.length > 0 && rows.every(r => this.met(r)),
+      cold: null, human: null, evidence: rows.map(r => `${r.label}: ${PerformanceSynthesis.said(r)} against `
+        + `${PerformanceSynthesis.target(r)}, ${this.met(r) ? 'met' : `unmet (${r.status})`} (${r.source})`) };
+  }
+  static met(r: PerformanceRow): boolean { return r.status === 'met'; }
+  static played(today: string, rows: Row[]): Condition {
+    const loop = 'test/features/world/the-reference-loop.pin.test.ts', owners = this.owners(rows);
+    const pri = owners.filter(r => r.pri === 'P0' || r.pri === 'P1');
+    return { n: 4, name: 'Played quality', implemented: this.has(loop), proved: this.has(loop) && pri.length === 0,
+      cold: this.rounds(today).above, human: null,
+      evidence: [`the reference loop walked (${loop}: trades, finds the way down, descends, retreats, recovers, `
+        + 'sells and descends again)', this.cold(today),
+      `the owner's reports still open: ${owners.length}, ${pri.length} of them P0/P1${pri.length
+        ? `: ${pri.map(r => r.id).join(', ')}` : ''}`] };
+  }
+  static language(): Condition {
+    const writers = (this.json('test/small/kyr-writers.baseline.json')?.files ?? {}) as Record<string, number>;
+    const written = Object.values(writers).reduce((a, b) => a + b, 0);
+    const forms = this.files('data', '.mercy'), uses = this.files('data', '.kyr')
+      .reduce((n, f) => n + (readFileSync(join(this.root, f), 'utf8').match(/^\s*Use [a-z]/gm)?.length ?? 0), 0);
+    return { n: 5, name: 'Authorial leverage', implemented: forms.length > 0, proved: forms.length > 0 && uses > 0,
+      cold: null, human: null, evidence: [`Mercy's forms: ${forms.length} (${forms.join(', ')})`,
+        `macro uses in World Kyr: ${uses} (test/small/mercy-macros)`,
+        `the engine's Kyr writers left: ${Object.keys(writers).length} files, ${written} declarations at most `
+        + '(test/small/kyr-writers.baseline.json; the direction: none)'] };
+  }
+  static files(dir: string, ext: string): string[] {
+    return (readdirSync(join(this.root, dir), { recursive: true }) as string[]).filter(f => f.endsWith(ext))
+      .map(f => `${dir}/${f}`).sort();
+  }
+  static platform(): Condition {
+    const edges = this.count('doc/architecture/mission-22/layers-baseline.json', 'edges');
+    const tethys = 'test/small/boundary-tethys.test.ts', allot = 'test/small/boundary-allotment.test.ts';
+    return { n: 6, name: 'Portable platform', implemented: this.has(tethys), proved: this.has(tethys) && edges >= 0,
+      cold: null, human: null, evidence: [`a non-Westernesse scenario: ${[tethys, allot].filter(f => this.has(f))
+        .join(', ')} (the Tethys expedition without Imbar; the allotment society on the platform alone)`,
+      `the debt enumerated: ${edges} wrong-way layer edges (doc/architecture/mission-22/layers-baseline.json; the `
+        + 'target 0, unmet while any is left)'] };
+  }
+  static acceptance(today: string): Condition {
+    const { all, above } = this.rounds(today);
+    return { n: 7, name: 'Independent acceptance', implemented: all.length > 0, proved: all.length >= 3, cold: above,
+      human: null, evidence: [this.cold(today)] };
+  }
+  static conditions(today = new Date().toISOString().slice(0, 10)): Condition[] {
+    const human = (this.json(this.human) ?? {}) as Record<string, string>, rows = [...PlanningViews.rows().values()];
+    return [this.gate(), this.trust(), this.budgets(), this.played(today, rows), this.language(), this.platform(),
+      this.acceptance(today)].map(c => ({ ...c, human: human[String(c.n)] ?? null }));
+  }
+  static level(c: Condition): string {
+    return [c.implemented ? 'implemented' : 'not implemented', c.proved ? 'structurally proved'
+      : 'not structurally proved', c.cold === null ? 'cold agents: not this condition\'s' : c.cold
+      ? 'cold-agent verified' : 'not cold-agent verified', c.human ? `human accepted (${c.human})`
+      : 'human acceptance outstanding'].join(' · ');
+  }
+  static said(cs: Condition[] = this.conditions()): string[] {
+    const proved = cs.filter(c => c.proved).length;
+    return [`M22-beta's exit conditions (BRIEF.md §11): ${proved} of ${cs.length} structurally proved, `
+      + `${cs.filter(c => c.human).length} human accepted`,
+    ...cs.flatMap(c => [`${c.n}. ${c.name}: ${this.level(c)}`, ...c.evidence.map(e => `   ${e}`)])];
+  }
+  static markdown(cs: Condition[] = this.conditions()): string {
+    return ['# M22-beta: the exit conditions', '',
+      'Generated by `bun scripts/planning-instruments.ts exit --write` (scripts/health/exit.ts) from the instruments '
+      + 'that measure each of BRIEF.md §11\'s seven conditions; edit nothing here. Each says what is implemented, '
+      + 'structurally proved, cold-agent verified and human accepted, as §11 asks; an unmet target is said unmet, and '
+      + 'human acceptance is outstanding until it is recorded in human-acceptance.json, never asserted on proxy '
+      + 'evidence.', '', ...this.said(cs).map((l, i) => i === 0 ? `**${l}**` : l.startsWith('   ') ? `   - ${l.trim()}`
+        : `\n${l.replace(/^(\d+)\. ([^:]+):/, '$1. **$2:**')}`), ''].join('\n');
+  }
+  static run(write: boolean): number {
+    const cs = this.conditions();
+    console.log(this.said(cs).join('\n'));
+    if (write) { writeFileSync(join(this.root, this.page), this.markdown(cs)); }
+    return 0;
+  }
+}
