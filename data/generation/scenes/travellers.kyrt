@@ -1,0 +1,36 @@
+# travellers: why the company came, and the traveller at each inn who would go along (src/world/region-recruits.ts)
+// A Kyr template (see src/world/kyr-template.ts); the words of travellers.json go in as Kyr strings ({!said},
+// {!hire}, {!hiring}, the traveller's {!name} and {!role}).
+// Why the company has come, said as it arrives, as a module of its own so it stands apart from the town: one
+// `contact` for each old acquaintance sent word to (an entity of its own), `told` what each sent word of.
+--- arrival
+Module arrival "Why the company came" {
+  Entity party: group "Your company".
+  Place start "Where they begin" is room.
+--- contact
+  Entity {name}: group "Someone".
+--- told
+  Observe arrival at start when watch(clock) < 1 {!said}.
+// One who comes alone knows before they set out who at the inn of the town they begin in is looking for work, by
+// name (PT-11, OWN-17); its keeper says so there, in the telling of the room, until that one has been asked; once they
+// have joined, it is over, and the Notes let it go (FH-25).
+--- alone
+  Entity hire: fact {!hire}.
+  Initially Assert established(hire). Initially Assert knows(party, hire).
+--- hiring
+  Place inn "The inn" is room.
+  Observe hiring at inn as feature when not willing(traveller, party) and not travelsWith(traveller, party) {!hiring}.
+  Rule hire_taken when travelsWith(traveller, party) and not stale(hire) { Assert stale(hire). }
+--- end
+  Goal false.
+}
+// The traveller at an inn: their calling's class, or one near it their people can take (PT-13); a real price beside
+// what a newcomer has and owes ({hire}). Asked, they have said what brings them (toldMatter): the road behind them is
+// theirs to be asked of then, not before (OR-2031). {!pronouns} is " Pronouns he." or " Pronouns she.", or nothing.
+--- traveller
+  Person {id} {!name} at {at} { Role {!role}. Ancestry {ancestry}. Calling {calling}. Peaceable.{!pronouns} }
+  Initially Set hire({id}) to {hire}.
+  Topic {id}_brings with {id} "Ask {{id}} whether {they} would come along" when true once {
+    Says "'{brings}' {{id}} looks you over. 'If you are going anywhere, I would come along. {hire} coin, and my keep.'".
+    On discuss { Assert willing({id}, actor). Assert toldMatter({id}, actor). }
+  }

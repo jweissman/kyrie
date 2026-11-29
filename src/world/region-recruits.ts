@@ -4,14 +4,18 @@ import { Draw } from './land/draw';
 import { Foundings } from './founding';
 import type { Contact, Region, Settlement } from './region-writer';
 import travellers from '../../data/generation/scenes/travellers.json';
+import text from '../../data/generation/scenes/travellers.kyrt' with { type: 'text' };
+import { KyrTemplates } from './kyr-template';
 import { RegionKey } from './region-key';
 
 // Who in a generated region would go along with a company: the traveller at each inn, whose calling is a class (a
 // drover can fight, a pilgrim pray, a tinker open locks). Asked whether they would come along, they say what brings
 // them there, and that they would travel with a company for a few coins and their keep; then they can be asked to
 // join (the hire had been asked for as small talk, "what brings them", and was passed by: the play-structure
-// investigation's PT-12). The first settlement's is the cheapest, so a company of one is never long alone.
+// investigation's PT-12). The first settlement's is the cheapest, so a company of one is never long alone. Their Kyr
+// is the author's, in data/generation/scenes/travellers.kyrt (OR-2560); this draws them and fills it.
 export class RegionRecruits {
+  static readonly template = KyrTemplates.parse(text);
   // The callings, their classes and what each says brings them, and the rest of what is said of the inn's traveller:
   // the author's (data/generation/scenes/travellers.json).
   static readonly table = travellers as { callings: Record<string, { class: string; brings: string }>;
@@ -50,11 +54,10 @@ export class RegionRecruits {
     const alone = company.size === 1 ? this.alone(region, town, imports) : [];
     if (!said.length && !alone.length) { return undefined; }
     const names = Object.keys(imports), places = ['start', 'inn'];
-    const source = ['Module arrival "Why the company came" {', '  Entity party: group "Your company".',
-      '  Place start "Where they begin" is room.', ...names.filter(n => n !== 'party' && !places.includes(n))
-        .map(n => `  Entity ${n}: group "Someone".`),
-      ...said.length ? [`  Observe arrival at start when watch(clock) < 1 ${JSON.stringify(said.join(' '))}.`] : [],
-      ...alone, '  Goal false.', '}'].join('\n');
+    const source = [...this.lines('arrival'), ...names.filter(n => n !== 'party' && !places.includes(n))
+      .flatMap(name => this.lines('contact', { name })),
+    ...said.length ? this.lines('told', { said: JSON.stringify(said.join(' ')) }) : [],
+    ...alone, ...this.lines('end')].join('\n');
     return { source, imports, manifest: { version: 1, source: 'arrival.kyr', rules: ['world'], globals: ['party'],
       imports: names, roles: Object.fromEntries(names.map(n => [n, { type: places.includes(n) ? 'place' : 'group' }])) } };
   }
@@ -65,19 +68,21 @@ export class RegionRecruits {
   // between the way in and why they came (OWN-17); said as the keeper's own doing, it was on no card a desktop shows
   // (the opening's critique).
   private static alone(region: Region, town: Settlement, imports: Record<string, string>): string[] {
-    const q = JSON.stringify, a = /^[aeiou]/i.test(town.calling ?? '') ? 'an' : 'a';
+    const a = /^[aeiou]/i.test(town.calling ?? '') ? 'an' : 'a';
     const one = town.traveller && town.calling ? `${town.traveller}, ${a} ${town.calling},` : 'a traveller';
-    const known = [`  Entity hire: fact ${q(Foundings.fill(this.table.hire, { town: town.name, one, country: region.name }))}.`,
-    '  Initially Assert established(hire). Initially Assert knows(party, hire).'];
+    const known = this.lines('alone',
+      { hire: JSON.stringify(Foundings.fill(this.table.hire, { town: town.name, one, country: region.name })) });
     if (!town.traveller) { return known; }
     // Where the keeper stands: the taproom, or the heart of a place that keeps no inn (see SettlementWriter.standing).
     const inn = Foundings.of(region, region.settlements.indexOf(town)).keeping !== 'none' ? 'taproom' : 'green';
     Object.assign(imports, { keeper: `region.${town.id}_innkeeper`, traveller: `region.${town.id}_traveller`,
       inn: `region.${town.id}_${inn}` });
     // Once they have joined, it is over, and the Notes let it go (FH-25).
-    return [...known, '  Place inn "The inn" is room.', '  Observe hiring at inn as feature when not willing(traveller, party)'
-      + ` and not travelsWith(traveller, party) ${q(this.table.hiring)}.`,
-    '  Rule hire_taken when travelsWith(traveller, party) and not stale(hire) { Assert stale(hire). }'];
+    return [...known, ...this.lines('hiring', { hiring: JSON.stringify(this.table.hiring) })];
+  }
+  // A group of the template, filled: lines of a module written whole (the arrival's).
+  private static lines(group: string, values: Record<string, string> = {}): string[] {
+    return KyrTemplates.fill(this.template.sections.filter(s => s.group === group).flatMap(s => s.lines), values);
   }
   // A calling one of a people can take for going down into the dark: the first of these their people allow.
   static fighting(ancestry: string): string {
@@ -97,13 +102,7 @@ export class RegionRecruits {
     // fight of the first hour for a debtor fifty in debt (Mission 20's cold rounds: "no fight cost a hit point").
     const hire = 6 + (i % 3), brings = this.brings[s.calling] ?? this.table.passing;
     const pronoun = s.pronouns?.traveller, they = { he: 'he', she: 'she' }[pronoun ?? ''] ?? 'they';
-    return [`  Person ${id} ${q(s.traveller)} at ${at} { Role ${q(s.calling)}. Ancestry ${ancestry}. Calling ${calling}. Peaceable.`
-      + `${pronoun ? ` Pronouns ${pronoun}.` : ''} }`,
-      `  Initially Set hire(${id}) to ${hire}.`,
-      `  Topic ${id}_brings with ${id} ${q(`Ask {${id}} whether ${they} would come along`)} when true once {`,
-      `    Says ${q(`'${brings}' {${id}} looks you over. 'If you are going anywhere, I would come along. ${hire} coin, and my keep.'`)}.`,
-      // Asked, they have said what brings them (toldMatter): the road behind them is theirs to be asked of then, not
-      // before (OR-2031: "Ask Thea about the road toll" had been offered to a company told nothing of any toll).
-      `    On discuss { Assert willing(${id}, actor). Assert toldMatter(${id}, actor). }`, '  }'];
+    return KyrTemplates.group(this.template, 'traveller', { id, name: q(s.traveller), at, role: q(s.calling), ancestry,
+      calling, pronouns: pronoun ? ` Pronouns ${pronoun}.` : '', hire: String(hire), they, brings }, 'recruits');
   }
 }
