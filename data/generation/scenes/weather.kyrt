@@ -1,7 +1,15 @@
 # weather: how a generated country's sky turns, and its rivers with it (src/world/region-weather.ts)
-// A Kyr template (see src/world/kyr-template.ts). `turn` each rule {id} by which, at first light, the sky turns to
+// A Kyr template (see src/world/kyr-template.ts). `sky` the country's sky, a thing of scenery over the whole region,
+// in each of the states it can be ({!states}, each a `state`: the sky {said}, its kind of weather {k});
+// `turn` each rule {id} by which, at first light, the sky turns to
 // {k} on a throw of the clock's dice ({!when}, and in the seasons where it is so, {!also}); `river` at a ford's way
 // {w}, the river up the morning after the wet weathers ({!wet}) and down again the morning after that.
+--- sky
+  Thing sky "the sky" at region is scenery {
+{!states}
+  }
+--- state
+    State weather_{k} "{said}".
 --- turn
   Rule {id} when {!when}{!also} and not state(sky, weather_{k}) { Assert state(sky, weather_{k}). }
 --- river
