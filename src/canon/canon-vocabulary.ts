@@ -4,15 +4,20 @@ import { LocalKinds, type LocalCatalog } from './local-catalog';
 import { Canon } from './canon';
 import { ItemCatalog } from '../item-catalog';
 import { FantasyVerbs } from './fantasy-verbs';
+import { MercyMacros } from '../lang/index';
+import voices from '../../data/rules/voices.mercy' with { type: 'text' };
 
 // The setting's catalogs as the language reads a module against them (see Vocabulary): its kinds of thing, and a
 // module's own kinds made from them. Given to the language as this is imported, by whatever loads the setting (the
 // content), so that the language itself imports none of it.
 export class CanonVocabulary implements Vocabulary {
   readonly id = 'canon';
+  // The fantasy rules' macros (data/rules/voices.mercy), read at the first use a module makes of one.
+  static readonly macros = MercyMacros.library(voices, 'data/rules/voices.mercy');
   static context(): VocabularyContext {
     return new VocabularyContext(new CanonVocabulary(), [], {
       edition: { resolve: FantasyVerbs.resolve, key: FantasyVerbs.key }, bind: FantasyVerbs.forRules,
+      macros: CanonVocabulary.macros,
     });
   }
   constructor(private readonly local = new LocalKinds()) {}

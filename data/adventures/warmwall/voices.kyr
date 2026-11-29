@@ -7,16 +7,12 @@ Module warmwall "The Warm Wall" {
     says "{?m} crouches by the man on the step and lifts an eyelid with a thumb. 'He is past shivering,' {?m} says, low. 'That is not resting. I have seen men sit like that on a field and not get up in the morning. Get him indoors, and I do not much mind whose door.'" {
     Assert heardStep(party).
   }
-  Rule voice_green at green when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, green) once
-    says "{?m} stands at the edge of the stone with a hand half raised, and lowers it. 'The Rì buries its headsmen outside the hallowed ground, and forbids their names in it,' {?m} says. 'Somebody has put this where nobody would look, and kept it clear of snow, and has not once been asked to. That is a grave tended by someone who knew exactly what the rule was.'" {
-  }
-  Rule voice_gill at gill when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, gill) once
-    says "{?m} lays two fingers on the brown main, and then two on the green. 'Both of them are ticking fast,' {?m} says. 'Pipes tick like that when more is going through them than they were laid for. Whatever is at the top of this is being asked for more than it has.'" {
-  }
-  Rule voice_latch at hot_wheel when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, hot_wheel) once
-    says "{?m} runs a thumbnail along the hatch's latch. 'Goose-grease on this side,' {?m} says, 'and lard on the other. Both within the week, and neither of them has ever used it.' {?m} lets the latch fall. 'Somebody is keeping a door in working order that nobody is allowed to go through.'" {
-  }
-  Rule voice_steam at steam when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, steam) once
-    says "{?m} hums a low note and lets it go, and listens to where it goes. 'It does not stop at that wall,' {?m} says slowly. 'There is a place in the vault where a voice passes through as if there were nothing there. Somebody built this room to be sung in from both ends at once.'" {
-  }
+  Use voice(green, calling_cleric,
+    "{?m} stands at the edge of the stone with a hand half raised, and lowers it. 'The Rì buries its headsmen outside the hallowed ground, and forbids their names in it,' {?m} says. 'Somebody has put this where nobody would look, and kept it clear of snow, and has not once been asked to. That is a grave tended by someone who knew exactly what the rule was.'") as voice_green.
+  Use voice(gill, calling_ranger,
+    "{?m} lays two fingers on the brown main, and then two on the green. 'Both of them are ticking fast,' {?m} says. 'Pipes tick like that when more is going through them than they were laid for. Whatever is at the top of this is being asked for more than it has.'") as voice_gill.
+  Use voice(hot_wheel, calling_thief,
+    "{?m} runs a thumbnail along the hatch's latch. 'Goose-grease on this side,' {?m} says, 'and lard on the other. Both within the week, and neither of them has ever used it.' {?m} lets the latch fall. 'Somebody is keeping a door in working order that nobody is allowed to go through.'") as voice_latch.
+  Use voice(steam, calling_bard,
+    "{?m} hums a low note and lets it go, and listens to where it goes. 'It does not stop at that wall,' {?m} says slowly. 'There is a place in the vault where a voice passes through as if there were nothing there. Somebody built this room to be sung in from both ends at once.'") as voice_steam.
 }

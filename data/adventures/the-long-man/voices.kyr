@@ -8,29 +8,18 @@ Module longman "The Long Man" {
   Relation heardOx(group). Relation heardWheel(group).
   Relation quarrelled(group).
 
-  Rule voice_font at nave when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, nave) and not heardFont(party)
-    says "{?m} lays a hand flat on the font and keeps it there. 'Nobody tallies sins on a floor,' {?m} says, low. 'A tally has no use for a floor. This one has a high-water mark that somebody kept level with the roof-beam.'" {
-    Assert heardFont(party).
-  }
-  Rule voice_crest at crest when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, crest) and not heardCrest(party)
-    says "{?m} goes down on one knee by a stump and runs a finger across the cut. 'Same height, same angle, every one, all the way along,' {?m} says. 'That is not a man's hook, and it is not a deer. It is a thing with a very long reach and no hurry at all.'" {
-    Assert heardCrest(party).
-  }
-  Rule voice_cart at yard when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, yard) and state(cart, covered) once
-    says "{?m} walks round the cart once, looking at the axle and the gouged bed. 'That is not wool,' {?m} says. 'Something that weighs more than a man has been dragged in and out of there, and somebody has been at pains to hang a tarpaulin over the marks. Ask the foreman about his arm before you ask anyone about the hill.'" {
-  }
-  Rule voice_door at cellar when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, cellar) and not heardDoor(party)
-    says "{?m} runs a thumb round the hinge of the new door in the old wall. 'Greased this week,' {?m} says. 'Somebody goes in and out of here, and not to roll barrels.'" {
-    Assert heardDoor(party).
-  }
-  Rule voice_ox at taproom when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, taproom) and not heardOx(party)
-    says "{?m} sits a while with an ear turned to the room. 'Everyone has a different story of the Mower and the same one of the steward,' {?m} says at last. 'When a village agrees about a man and not about a ghost, I know which one it has seen.'" {
-    Assert heardOx(party).
-  }
-  Rule voice_wheel at sluice when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, sluice) and not heardWheel(party)
-    says "{?m} stands with a palm held an inch from the nearest tooth of green bronze. 'No working in it,' {?m} says, puzzled. 'Nothing I could name. It does not do a thing. It counts, and the counting does the thing.'" {
-    Assert heardWheel(party).
-  }
+  Use voice_kept(nave, calling_cleric, heardFont,
+    "{?m} lays a hand flat on the font and keeps it there. 'Nobody tallies sins on a floor,' {?m} says, low. 'A tally has no use for a floor. This one has a high-water mark that somebody kept level with the roof-beam.'") as voice_font.
+  Use voice_kept(crest, calling_ranger, heardCrest,
+    "{?m} goes down on one knee by a stump and runs a finger across the cut. 'Same height, same angle, every one, all the way along,' {?m} says. 'That is not a man's hook, and it is not a deer. It is a thing with a very long reach and no hurry at all.'") as voice_crest.
+  Use voice(yard, calling_warrior, also: state(cart, covered),
+    "{?m} walks round the cart once, looking at the axle and the gouged bed. 'That is not wool,' {?m} says. 'Something that weighs more than a man has been dragged in and out of there, and somebody has been at pains to hang a tarpaulin over the marks. Ask the foreman about his arm before you ask anyone about the hill.'") as voice_cart.
+  Use voice_kept(cellar, calling_thief, heardDoor,
+    "{?m} runs a thumb round the hinge of the new door in the old wall. 'Greased this week,' {?m} says. 'Somebody goes in and out of here, and not to roll barrels.'") as voice_door.
+  Use voice_kept(taproom, calling_bard, heardOx,
+    "{?m} sits a while with an ear turned to the room. 'Everyone has a different story of the Mower and the same one of the steward,' {?m} says at last. 'When a village agrees about a man and not about a ghost, I know which one it has seen.'") as voice_ox.
+  Use voice_kept(sluice, calling_mage, heardWheel,
+    "{?m} stands with a palm held an inch from the nearest tooth of green bronze. 'No working in it,' {?m} says, puzzled. 'Nothing I could name. It does not do a thing. It counts, and the counting does the thing.'") as voice_wheel.
 
   // A disagreement the company has with itself: only a company with both a warrior and a cleric has it, and each is right.
   // The money is forty crowns; the Hall owes the warrior's trade nothing; the cleric has seen the font.

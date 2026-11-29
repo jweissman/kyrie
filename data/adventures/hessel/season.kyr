@@ -24,36 +24,26 @@ Module hessel "The Banns at Hessel" {
   Discovery fourth_change "The fourth change of the peal of Saint Ebba's, that the ringers of Orm have called wrong for two hundred years, is the missing twelfth bar of an old minuet.".
 
   // ── Voices by calling: what each of the company makes of the Season ──────────────────────────────────────────────
-  Rule hv_bard_pump at pump_room when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, pump_room) once
-    says "{?m} listens to the room for a minute with the pleased attention of a person at a rehearsal. 'Do you hear it?' {?m} says. 'Four conversations, and every one of them has the same rhythm. They all say a sentence, and then a name, and then 'dear.''" {
-  }
-  Rule hv_thief_pump at pump_room when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, pump_room) once
-    says "{?m} lifts the lid of the lost-property box with one finger, and lets it fall. 'Forty left-hand gloves,' {?m} says. 'Somebody takes the right of every pair on the way out. It is not luck. It is a tidy small income.'" {
-  }
-  Rule hv_warrior_stall at stall_street when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, stall_street) once
-    says "{?m} watches two chairmen swing a lady off the kerb between them, and nods slowly, the way one soldier nods to another. 'Left pole and right pole, in step, and the one at the back calls it,' {?m} says. 'That is a drill. I have seen worse in a regiment.'" {
-  }
-  Rule hv_bard_stall at stall_street when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, stall_street) once
-    says "{?m} stands with a thumb under the chin. 'They are calling the Parade,' {?m} says. 'Not out loud. In the knees. Seventeen steps up, a rest at the Abbey Yard, and a hitch at the seventh step where the paving is wrong. I could set that to a tune in an afternoon.'" {
-  }
-  Rule hv_cleric_nave at ebba_nave when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, ebba_nave) once
-    says "{?m} stops at the foot of the west window and looks at the two tablets side by side, the white one and the slate. 'One of those is a memorial to a person who is still alive,' {?m} says." {
-  }
-  Rule hv_thief_nave at ebba_nave when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, ebba_nave) once
-    says "{?m} runs a thumbnail down the edge of the poor-box, and is a little sorry to find that it would not be worth the trouble." {
-  }
-  Rule hv_mage_hall at hospital when memberOf(?m, party) and hasCalling(?m, calling_mage) and awake(?m) and at(party, hospital) once
-    says "{?m} stands at the end of the ward and counts, lips moving. 'Twenty beds,' {?m} says. 'Eleven vinegar jugs. One window in four is shut, and it is always the same four.'" {
-  }
-  Rule hv_monk_hall at hospital when memberOf(?m, party) and hasCalling(?m, calling_monk) and awake(?m) and at(party, hospital) once
-    says "{?m} stands very still among the beds and does not speak. After a time someone coughs, and then someone sleeps. 'They can feel it,' {?m} says, low." {
-  }
-  Rule hv_ranger_beacon at beacon when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, beacon) once
-    says "{?m} crouches by a trodden patch of turf and picks up a pinch of it. 'Everyone walks the Beacon in pairs,' {?m} says. 'I can see which ones were not on speaking terms. The path is wider where they kept apart.'" {
-  }
-  Rule hv_bard_bath at cross_bath when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, cross_bath) once
-    says "{?m} turns once, at the north pillar, without deciding to, and laughs at {?m}self. 'I caught it,' {?m} says." {
-  }
+  Use voice(pump_room, calling_bard,
+    "{?m} listens to the room for a minute with the pleased attention of a person at a rehearsal. 'Do you hear it?' {?m} says. 'Four conversations, and every one of them has the same rhythm. They all say a sentence, and then a name, and then 'dear.''") as hv_bard_pump.
+  Use voice(pump_room, calling_thief,
+    "{?m} lifts the lid of the lost-property box with one finger, and lets it fall. 'Forty left-hand gloves,' {?m} says. 'Somebody takes the right of every pair on the way out. It is not luck. It is a tidy small income.'") as hv_thief_pump.
+  Use voice(stall_street, calling_warrior,
+    "{?m} watches two chairmen swing a lady off the kerb between them, and nods slowly, the way one soldier nods to another. 'Left pole and right pole, in step, and the one at the back calls it,' {?m} says. 'That is a drill. I have seen worse in a regiment.'") as hv_warrior_stall.
+  Use voice(stall_street, calling_bard,
+    "{?m} stands with a thumb under the chin. 'They are calling the Parade,' {?m} says. 'Not out loud. In the knees. Seventeen steps up, a rest at the Abbey Yard, and a hitch at the seventh step where the paving is wrong. I could set that to a tune in an afternoon.'") as hv_bard_stall.
+  Use voice(ebba_nave, calling_cleric,
+    "{?m} stops at the foot of the west window and looks at the two tablets side by side, the white one and the slate. 'One of those is a memorial to a person who is still alive,' {?m} says.") as hv_cleric_nave.
+  Use voice(ebba_nave, calling_thief,
+    "{?m} runs a thumbnail down the edge of the poor-box, and is a little sorry to find that it would not be worth the trouble.") as hv_thief_nave.
+  Use voice(hospital, calling_mage,
+    "{?m} stands at the end of the ward and counts, lips moving. 'Twenty beds,' {?m} says. 'Eleven vinegar jugs. One window in four is shut, and it is always the same four.'") as hv_mage_hall.
+  Use voice(hospital, calling_monk,
+    "{?m} stands very still among the beds and does not speak. After a time someone coughs, and then someone sleeps. 'They can feel it,' {?m} says, low.") as hv_monk_hall.
+  Use voice(beacon, calling_ranger,
+    "{?m} crouches by a trodden patch of turf and picks up a pinch of it. 'Everyone walks the Beacon in pairs,' {?m} says. 'I can see which ones were not on speaking terms. The path is wider where they kept apart.'") as hv_ranger_beacon.
+  Use voice(cross_bath, calling_bard,
+    "{?m} turns once, at the north pillar, without deciding to, and laughs at {?m}self. 'I caught it,' {?m} says.") as hv_bard_bath.
 
   // ── The King's Hesitation: the bard's way through the Rule, and a choice that costs ──────────────────────────────
   // Mr Twiss's Rule (no dancing after eleven, "though the King himself should ask") is why the Closing Ball stops. A bard

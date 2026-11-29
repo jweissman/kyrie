@@ -67,31 +67,22 @@ Module hhg "The House That Grows" {
 
   // ---- Voices of the company, by calling ----
   Relation heardHall(group).
-  Rule voice_monk_shelf at cup_shelf when memberOf(?m, party) and hasCalling(?m, calling_monk) and awake(?m) and at(party, cup_shelf) once
-    says "{?m} stands with feet apart and lets the room come to {?m} instead of going to it. 'Count them again,' {?m} says, after a while. 'I'll wait. I would like to be wrong.'" {
-  }
-  Rule voice_thief_lamps at lamp_store when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, lamp_store) once
-    says "{?m} lifts a lamp and weighs it, and sets it exactly back in its own dust-ring. 'These aren't stock,' {?m} says. 'Stock gets dusted. These get left. Somebody counts them every year and puts them back as they were.'" {
-  }
-  Rule voice_ranger_hall at long_hall when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, long_hall) and not heardHall(party)
-    says "{?m} crouches by a smear of glass dust at the hall's downhill end. 'Bare feet,' {?m} says. 'Small, and sixty years old, and been this way every night this week, down and not back.' {?m} follows the print with a finger. 'Somebody walks in her sleep and she isn't hurrying.'" {
-    Assert heardHall(party).
-  }
-  Rule voice_bard_hall at long_hall when memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, long_hall) once
-    says "{?m} hums, half a bar, and stops. 'That knocking is in six-eight,' {?m} says. 'Eleven beats and a rest, and the tune wants the rest. I could finish that phrase.' {?m} opens a mouth to supply the twelfth beat, and shuts it again." {
-  }
-  Rule voice_cleric_slope at slope when memberOf(?m, party) and hasCalling(?m, calling_cleric) and awake(?m) and at(party, slope) once
-    says "{?m} lays a palm on the glass of the wall, as a priest lays it on a sickbed, and keeps it there through two rounds of the knocking. 'Warm,' {?m} says. 'Not from the lamp. It is warm the way a door is warm when someone has just let go of the handle.'" {
-  }
-  Rule voice_warrior_slope at slope when memberOf(?m, party) and hasCalling(?m, calling_warrior) and awake(?m) and at(party, slope) once
-    says "{?m} stamps once on the glass floor, and listens to what it says. 'This is a ramp for carts,' {?m} says. 'Wide, level, and sloped for a brake. Nobody builds that to bring a child in. They build it to take a thing out.'" {
-  }
-  Rule voice_thief_gate at slope when memberOf(?m, party) and hasCalling(?m, calling_thief) and awake(?m) and at(party, slope) once
-    says "{?m} goes down on a knee to the gate's lock and looks at it sideways. 'Two locks,' {?m} says. 'The old one is glass and means to be asked. The brass one is newer, and anything newer than the lock beside it was put on by somebody frightened.'" {
-  }
-  Rule voice_monk_gate at slope when memberOf(?m, party) and hasCalling(?m, calling_monk) and awake(?m) and at(party, slope) once
-    says "{?m} stands before the gate with the arms hung loose and does not blink. Behind the glass the knocking slows. 'She is not looking away either,' {?m} says, very quietly. 'My eyes are watering. Don't talk to me for a minute.'" {
-  }
+  Use voice(cup_shelf, calling_monk,
+    "{?m} stands with feet apart and lets the room come to {?m} instead of going to it. 'Count them again,' {?m} says, after a while. 'I'll wait. I would like to be wrong.'") as voice_monk_shelf.
+  Use voice(lamp_store, calling_thief,
+    "{?m} lifts a lamp and weighs it, and sets it exactly back in its own dust-ring. 'These aren't stock,' {?m} says. 'Stock gets dusted. These get left. Somebody counts them every year and puts them back as they were.'") as voice_thief_lamps.
+  Use voice_kept(long_hall, calling_ranger, heardHall,
+    "{?m} crouches by a smear of glass dust at the hall's downhill end. 'Bare feet,' {?m} says. 'Small, and sixty years old, and been this way every night this week, down and not back.' {?m} follows the print with a finger. 'Somebody walks in her sleep and she isn't hurrying.'") as voice_ranger_hall.
+  Use voice(long_hall, calling_bard,
+    "{?m} hums, half a bar, and stops. 'That knocking is in six-eight,' {?m} says. 'Eleven beats and a rest, and the tune wants the rest. I could finish that phrase.' {?m} opens a mouth to supply the twelfth beat, and shuts it again.") as voice_bard_hall.
+  Use voice(slope, calling_cleric,
+    "{?m} lays a palm on the glass of the wall, as a priest lays it on a sickbed, and keeps it there through two rounds of the knocking. 'Warm,' {?m} says. 'Not from the lamp. It is warm the way a door is warm when someone has just let go of the handle.'") as voice_cleric_slope.
+  Use voice(slope, calling_warrior,
+    "{?m} stamps once on the glass floor, and listens to what it says. 'This is a ramp for carts,' {?m} says. 'Wide, level, and sloped for a brake. Nobody builds that to bring a child in. They build it to take a thing out.'") as voice_warrior_slope.
+  Use voice(slope, calling_thief,
+    "{?m} goes down on a knee to the gate's lock and looks at it sideways. 'Two locks,' {?m} says. 'The old one is glass and means to be asked. The brass one is newer, and anything newer than the lock beside it was put on by somebody frightened.'") as voice_thief_gate.
+  Use voice(slope, calling_monk,
+    "{?m} stands before the gate with the arms hung loose and does not blink. Behind the glass the knocking slows. 'She is not looking away either,' {?m} says, very quietly. 'My eyes are watering. Don't talk to me for a minute.'") as voice_monk_gate.
 
   // ---- The gate: three ways, and each leaves a different girl ----
   Thing gate_leaf "the gate at the foot of the Slope" on front_gate {

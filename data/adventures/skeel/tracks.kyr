@@ -22,20 +22,12 @@ Module skeel "Fair Weather" {
   // ── The ranger's ear ────────────────────────────────────────────────────────────────────────────────────────────
   // Said once for the company, by whoever it has of the calling. A company without a ranger walks the same ground deaf.
   Relation heardSand(group). Relation heardGannets(group). Relation heardHolmShore(group). Relation heardHaulout(group).
-  Rule ranger_sand at flats when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, flats) and not heardSand(party)
-    says "{?m} walks twenty paces along the wrack line and stops, and looks back at the prints. 'Everything on this sand is a day old at most,' {?m} says. 'The tide sees to that. Whatever was done out here was done since the last ebb, or it was not done on the sand.'" {
-    Assert heardSand(party).
-  }
-  Rule ranger_gannets at clifftop when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, clifftop) and not heardGannets(party)
-    says "{?m} watches the gannets fold and drop for a long minute without a word. 'They fish the line where the two tides meet,' {?m} says. 'That is the only chart the birds need. Anyone who could read it could tell you where the bar is deepest. I wonder who in Skeel does.'" {
-    Assert heardGannets(party).
-  }
-  Rule ranger_holm at holm_shore when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, holm_shore) and not heardHolmShore(party)
-    says "{?m} crouches by the Holm's landing and turns a handful of the shingle over. 'Dry,' {?m} says. 'Dry at the top and wet at the bottom, as it should be. And no weed above the line, where it would be if anyone had been carrying wet things up from a boat.' A beat. 'Nobody has carried anything up from a boat here for a long time. Whoever tends the lamp does not come this way.'" {
-    Assert heardHolmShore(party).
-  }
-  Rule ranger_haulout at haulout when memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and at(party, haulout) and not heardHaulout(party)
-    says "{?m} lies flat on the rock a good way off and watches the seals without moving a hand. 'Cows to the middle, bulls to the edge, pups where it is dry,' {?m} says. 'Somebody has counted these for years and never driven them. If I were selling oil I would never have thought to leave the pups.'" {
-    Assert heardHaulout(party).
-  }
+  Use voice_kept(flats, calling_ranger, heardSand,
+    "{?m} walks twenty paces along the wrack line and stops, and looks back at the prints. 'Everything on this sand is a day old at most,' {?m} says. 'The tide sees to that. Whatever was done out here was done since the last ebb, or it was not done on the sand.'") as ranger_sand.
+  Use voice_kept(clifftop, calling_ranger, heardGannets,
+    "{?m} watches the gannets fold and drop for a long minute without a word. 'They fish the line where the two tides meet,' {?m} says. 'That is the only chart the birds need. Anyone who could read it could tell you where the bar is deepest. I wonder who in Skeel does.'") as ranger_gannets.
+  Use voice_kept(holm_shore, calling_ranger, heardHolmShore,
+    "{?m} crouches by the Holm's landing and turns a handful of the shingle over. 'Dry,' {?m} says. 'Dry at the top and wet at the bottom, as it should be. And no weed above the line, where it would be if anyone had been carrying wet things up from a boat.' A beat. 'Nobody has carried anything up from a boat here for a long time. Whoever tends the lamp does not come this way.'") as ranger_holm.
+  Use voice_kept(haulout, calling_ranger, heardHaulout,
+    "{?m} lies flat on the rock a good way off and watches the seals without moving a hand. 'Cows to the middle, bulls to the edge, pups where it is dry,' {?m} says. 'Somebody has counted these for years and never driven them. If I were selling oil I would never have thought to leave the pups.'") as ranger_haulout.
 }

@@ -1,0 +1,15 @@
+// The fantasy rules' macros (Mercy: doc/design/direction-2026-11-29-mercy.md, OR-2461), each a shape the adventures
+// wrote again and again, written here once and used by name (`Use voice(…) as <id>.`; MercyMacros).
+//
+// A calling's voice: where the company stands, a member of that calling, awake, says what their calling sees there
+// (`{?m}` in the words is that member). `voice` is said once; `voice_kept` once for all the voices that share the
+// relation it asserts (`heard`), so that of several at one place, the first said is the only one. Either may also
+// wait on a condition (`also: …`) and teach a fact (`lesson: …`).
+Macro voice(place: place, calling: callingkind, words: string, also: Predicate?, lesson: fact?) {
+  Rule $ at place when memberOf(?m, party) and hasCalling(?m, calling) and awake(?m) and at(party, place)[ and also]
+    once says words[ teaches lesson] { }
+}
+Macro voice_kept(place: place, calling: callingkind, heard: Relation, words: string, also: Predicate?, lesson: fact?) {
+  Rule $ at place when memberOf(?m, party) and hasCalling(?m, calling) and awake(?m) and at(party, place)[ and also]
+    and not heard(party) says words[ teaches lesson] { Assert heard(party). }
+}
