@@ -65,7 +65,7 @@ describe('a hand at the window table', () => {
     expect(out.engaged()).toBeUndefined();
     s = await RunnerFind.act(out.r, s, /^Into the Stone Horn/);
     expect((await RunnerFind.act(out.r, s, /^Talk to Morwen Ashlock/)).scene.lines.join(' '))
-      .toContain('You left a hand on my table');
+      .toContain('You left your cards on my table');
   }, 240000);
 
   it('may be cheated at, hand after hand, and a cheat caught is never dealt in again', async () => {
@@ -76,7 +76,7 @@ describe('a hand at the window table', () => {
       s = await RunnerFind.act(r, s, /^Sit down across from Morwen Ashlock/);
       for (let tricks = 0; tricks < 2 && engaged(); tricks++) { s = await RunnerFind.act(r, s, /^Cheat back/); }
       if (/At my table, I cheat/.test(s.scene.lines.join(' '))) { break; }
-      expect(s.scene.lines.join(' ')).toContain('Nobody on the boats ever had the face for it');
+      expect(s.scene.lines.join(' ')).toContain('Not one face on the boats was ever fit for it');
     }
     expect(s.scene.lines.join(' ')).toContain('At my table, I cheat');
     expect(engaged()).toBeUndefined();
