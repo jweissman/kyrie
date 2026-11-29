@@ -1,0 +1,27 @@
+# renewal: a work taken again by the beasts of its country, some nights after it stood empty (src/world/region-renewal.ts)
+// A Kyr template (see src/world/kyr-template.ts). A work left empty (whatever lived in it dead, or nothing there but
+// the company) stays empty only a while: the settlement nearest notices, the innkeeper talks of it, and whoever clears
+// it again is thanked for it, once. `region` is what every country declares once: whether a work stands empty, how
+// many nights until something takes it, and where what has not yet come is meanwhile. In `work`, {w} is the work,
+// {lair} its den, {comers} those who move in ({!name}, a Kyr string; {told} the same begun with a capital), {site} its
+// name, {town} the settlement nearest and {keeper} its innkeeper; {!empty} when it stands empty (whoever it held,
+// not the peaceable, dead; or the company been in its den); {thanks} the shepherds' purse.
+--- region
+  Relation emptied(place). Measure nightsEmpty(place). Relation cleared(place).
+  Place elsewhere "somewhere else" is room.
+--- work
+  Person {comers} {!name} at elsewhere {
+    Role "{role}, moved into {site} while it stood empty". Species {species}. Numbers {count}. Level {level}. Temperament territorial. Lair {lair}.
+  }
+  Initially Set nightsEmpty({w}) to {nights}.
+  Rule {w}_emptied when {!empty} and not emptied({w}) { Assert emptied({w}). }
+  Rule {w}_quiet when emptied({w}) and untilLight(clock) == 1 and nightsEmpty({w}) > 0 { Decrease nightsEmpty({w}) by 1. }
+  Rule {w}_taken when emptied({w}) and nightsEmpty({w}) == 0 and at({comers}, elsewhere) { Assert at({comers}, {lair}). }
+  Observe {w}_taken_sign at {town}_green when at({comers}, {lair}) and able({comers}) "The flocks have been brought in close to the houses, and the gate on the road toward {site} is shut before dark.".
+  Topic {w}_news with {keeper} "Ask {{keeper}} what is out at {site} now" when at({comers}, {lair}) and able({comers}) once {
+    Says "'{told}, that's what,' says {{keeper}}. 'Moved into {site} while it stood empty, and nobody goes out that way now. Somebody cleared it out once. Somebody had better do it again.'".
+  }
+  Topic {w}_thanks with {keeper} "Tell {{keeper}} the {they} at {site} {are} dealt with" when at({comers}, {lair}) and not able({comers}) and not cleared({w}) once {
+    Says "{{keeper}} looks at you a long moment, then goes to the back and comes out with a purse. 'From the shepherds. They said to keep it for whoever did it. {thanks} coin.'".
+    On discuss { Assert cleared({w}). Increase quantity(actor, gold) by {thanks}. }
+  }
