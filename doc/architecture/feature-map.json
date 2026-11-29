@@ -2301,7 +2301,8 @@
        "pins": [
         "Prose › Second-person, present-tense narration",
         "Prose › Sensory and atmospheric description",
-        "Prose › Consistent world logic"
+        "Prose › Consistent world logic",
+        "World › The barrow in the dark"
        ],
        "default": true
       },

@@ -55,7 +55,7 @@ export class DeepSites {
     return [...this.kyr('water', {}), ...this.kinds(purpose, DeepHistory.kinds(after)),
       ...this.kyr('site', { site: site.id, name: this.q(values.name!), land: values.land!, x: values.x!, y: values.y!,
         outside: this.q(outside) }), ...this.marks(site.id, purpose, values),
-      ...this.places(layout, at.buried ? { purpose, town: at.buried, wooded: !!at.wooded } : undefined),
+      ...this.places(layout, purpose, at.buried ? { purpose, town: at.buried, wooded: !!at.wooded } : undefined),
       ...this.ways(layout, handled), ...DeepKnown.lines(layout),
       ...DeepMechanisms.lines(layout, { fate: values.fate!, oldup: values.oldup!,
         ...purpose.bane ? { bane: purpose.bane.cut, taught: `${site.id}_bane` } : {} }, purpose.mechanisms),
@@ -114,14 +114,19 @@ export class DeepSites {
   // galleries told themselves "outdoors", from the wild country the workings are in). A drowned level's rooms look as
   // they do once the water is down, and only then: the foot of a flooded stair had said "a floor of grey silt, ridged
   // where the water went out of it" under the black water, and a company took it for drained (the cold review's P0).
-  private static places(layout: DeepLayout,
+  // An unlit room whose role says how it is told in the dark is told so there, by touch, sound or smell.
+  private static places(layout: DeepLayout, purpose: DeepPurpose,
     buried?: { purpose: DeepPurpose; town: string; wooded?: boolean }): string[] {
     const q = this.q, site = layout.site;
     return layout.levels.flatMap(level => [...this.kyr('level', { level: level.id, name: q(level.name), site }),
       ...level.rooms.flatMap(r => [...this.kyr('room', { room: r.id, name: q(r.name), level: level.id, x: String(r.x),
         y: String(r.y), air: r.open && !buried ? 'outdoors' : 'underground',
         seen: level.flooded ? `deepWater(${level.id}) == 0` : 'true', scene: q(this.scene(r, buried)) }),
-      ...r.lit ? [] : this.kyr('unlit', { room: r.id })])]);
+      ...r.lit ? [] : [...this.kyr('unlit', { room: r.id }), ...this.dark(purpose, r)]])]);
+  }
+  private static dark(purpose: DeepPurpose, r: DeepRoom): string[] {
+    const dark = purpose.roles[r.role]?.dark;
+    return dark ? this.kyr('dark', { room: r.id, dark: this.q(dark) }) : [];
   }
   // A room as it looks: as it was made, or buried under a town, as its purpose says it then (a barrow's forecourt had
   // faced "the sunrise" from under Brightbridge; a mine's mouth under Porthalen had opened "in the hillside").

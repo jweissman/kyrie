@@ -132,3 +132,62 @@ Feature: Narration
       (test/small/foundings-own-trades), held by test/named-held
     Sources: CO-19's remainder, 29 November (map-1129)
     When: M22-beta, Game
+
+  Scenario: A talk's answer is no longer than it was, over what every first hour meets
+    Spec: test/small/answer-length.test.ts
+    In: the length of a talk's answer
+    Test: is no longer, over what every first hour meets, than it was
+
+  Scenario: Nothing seen is told in the dark, and a line written for the dark is heard or felt
+    Spec: test/small/sight-in-the-dark.test.ts
+    In: sight in the dark
+    Test: writes every line told only in the dark as heard or felt, never seen
+
+  Scenario: The barrow's first level is told by touch in the dark and by sight with a light
+    Spec: test/features/world/the-barrow-in-the-dark.pin.test.ts
+    In: World › The barrow in the dark
+    Test: tells the first level by sight with a light, and by touch without one
+
+  @OR-3130 @P2 @requirement
+  Scenario: A narrative element declares the sense it reaches by, in Kyr where its words are
+    Wanted: A narrative element declares the sense it reaches by (sight, sound, smell, touch, taste, beyond), in Kyr
+      where its words are: `by <sense>` on an observation, a rule's words and a state, and `or by <sense>` variants,
+      the first the company perceives told; `as sound` and `as felt` rewritten by a codemod as ambience by sound and by
+      touch (doc/design/direction-2026-11-29-senses.md §2-3) | the owner, 29 November ("sensory tagging of narrative
+      elements")
+    Status: open (29 Nov)
+    How: the language lane's (Kyr.ohm, module.ts's Observation gains sense and variants); the barrow's tables then carry
+      their variants room by room in place of today's `dark` words
+    When: M22-beta, Instruments
+
+  @OR-3131 @P2 @requirement
+  Scenario: The engine reads which senses the company has where it stands
+    Wanted: The engine reads which senses the company has where it stands (sight lost to the dark and to blindness,
+      sound to magical silence and deafness, beyond only with a capability), one reading beside PlayerView from the
+      rules' own predicates, and tells only an element of a sense it has (doc/design/direction-2026-11-29-senses.md §4)
+    Status: open (29 Nov)
+    How: a Senses reading; a fragment pin each for silence (a sound not told inside the Silence spell's area) and
+      deafness, beside test/small/sight-in-the-dark
+    When: M22-beta, Game
+
+  @OR-3132 @P3 @direction
+  Scenario: Not every place opens on what is seen
+    Wanted: Not every place opens on what is seen: where a place's lead line has variants in several senses the company
+      has, the one it leads with is chosen by the place's identity and the visit, weighted toward sight but not always
+      it (doc/design/direction-2026-11-29-senses.md §5)
+    Status: open (29 Nov)
+    How: after OR-3130 and OR-3131; a pin that a walk of ten places does not open on sight at every one
+    When: M22-beta, Game
+
+  @OR-3133 @P1 @requirement
+  Scenario: The axe carried on through the corpus, by how often a line is read
+    Wanted: The axe carried on through the corpus, by how often a line is read (the owner, 29 November: "we are way too
+      wordy … take an axe to most existing prose and ruthlessly streamline it. Just the facts"): one fact a sentence,
+      a talk's answer one or two sentences with the rest a further ask; the first hour's words read
+      (scripts/quality: words), a talk's answer (answer, test/small/answer-length) and the first-hour ratchets lowered
+      as each batch lands
+    Status: open (29 Nov): the reference first hour, its origins, the voice tables and the town templates' longest
+      answers cut (axe-1129); the wild, the works, the adventures and the goings-on are next
+    How: batches by place or file, each proved to change no world state (the golden walk's and the first hour's
+      digests; every assembled world's files, their prose masked)
+    When: M22-beta, World

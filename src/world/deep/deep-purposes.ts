@@ -15,6 +15,9 @@ export interface DeepRole {
   buried?: string[];
   // How it looks where the work lies under the old woods (RegionWoods): as made, unless it says otherwise.
   wooded?: string[];
+  // How it is told in the pitch dark, where nothing is seen: by touch, sound or smell (the narration's senses,
+  // doc/design/direction-2026-11-29-senses.md), as felt.
+  dark?: string;
   // What a scene promises (a bead or two among the bones), found by searching a room drawn with that scene: its cue
   // in the scene, what searching finds, and the site's valuable it is.
   finds?: DeepFind[];
