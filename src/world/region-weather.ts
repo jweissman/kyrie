@@ -8,6 +8,8 @@ import { CampaignTick } from '../campaign/campaign-tick';
 import type { Region } from './region-writer';
 import { RegionKey } from './region-key';
 import { ModuleSource, ModuleWriter, type Observation, type Predicate } from './kyr-values';
+import { KyrTemplates } from './kyr-template';
+import text from '../../data/generation/scenes/weather.kyrt' with { type: 'text' };
 
 interface Tables {
   regionClimate: { groups: Record<string, string[]> }; climateWeather: { groups: Record<string, string[]> };
@@ -22,6 +24,11 @@ interface Tables {
 // only be risked; the weather is seen on the greens and the roads, and the season, as the calendar turns, on the
 // greens.
 export class RegionWeather {
+  // How the sky turns and the rivers with it: the author's, in data/generation/scenes/weather.kyrt.
+  static readonly template = KyrTemplates.parse(text);
+  private static group(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(this.template, group, values, 'weather');
+  }
   // When a country's year begins, from which its weather and seasons turn (Calendar.begins: the setting's day).
   static year(draw: { number(expression: string): number }): CalendarStart { return Calendar.begins(draw); }
   static get tables(): Tables { return GenerationSetting.tables as unknown as Tables; }
@@ -66,7 +73,7 @@ export class RegionWeather {
         .filter(x => x.k !== kind);
       return [{ id: `sky_${i}`, also: changed.map(x => ` and season(clock) != ${x.n}`).join(''), k: kind },
         ...changed.map(x => ({ id: `sky_${i}_${x.n}`, also: ` and season(clock) == ${x.n}`, k: x.k }))]
-        .map(r => `  Rule ${r.id} when ${when}${r.also} and not state(sky, weather_${r.k}) { Assert state(sky, weather_${r.k}). }`);
+        .flatMap(r => this.group('turn', { id: r.id, when, also: r.also, k: r.k }));
     });
   }
   // The rivers are up the morning after rain or a storm, and down again the morning after that: at every ford.
@@ -76,10 +83,7 @@ export class RegionWeather {
     if (!rains.length) { return []; }
     const wet = `(${rains.join(' or ')})`;
     return RegionGeography.roads(region).filter(r => r.form?.form === 'river' && r.route.crossings[0]?.kind === 'ford')
-      .flatMap(r => [`  Rule ${r.way}_rises when untilLight(clock) == 1 and ${wet} and not state(${r.way}_water, spate) {`
-        + ` Assert state(${r.way}_water, spate). }`,
-      `  Rule ${r.way}_falls when untilLight(clock) == 1 and not ${wet} and state(${r.way}_water, spate) {`
-        + ` Assert state(${r.way}_water, low). }`]);
+      .flatMap(r => this.group('river', { w: r.way, wet }));
   }
   // The weather as it is where the company stands: seen on a green, a road or in wild country, heard and felt under a
   // roof; and on each green, the season as the calendar turns. Where a kind of weather has nothing to show (a fair day
