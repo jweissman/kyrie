@@ -38,7 +38,8 @@ import { SpecHorizons } from '../../scripts/spec-horizons';
 // 244 → 245: armed once (arch2-1129), on the kernel.
 // 245 → 246: one question on the frame (arch3-1129, OR-2803), on probing.
 // 246 → 247: a new game's opening asked by the engine (arch3-1129, OR-2412), on the kernel.
-const kept = { horizon: 247, rules: 89 };
+// 247 → 248: the template words (lang-34), on its horizon.
+const kept = { horizon: 248, rules: 89 };
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
