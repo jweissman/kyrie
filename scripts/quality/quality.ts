@@ -20,6 +20,9 @@
 //   plateau:   the heap after its last turn, one life's plateau (retention-2026-11-28.md), held as the times are
 //              (OR-2287: a world's memory had been held by no gate, and 49 MB of an s0 start's 166 were caches beside
 //              the disk's and notes kept many times over)
+//   words:     the words a first hour reads, and answer, the sentences a talk's answer tells on the mean: a
+//              warrior's first hour on the reference seed, followed by the page's leads (scripts/quality/words-read.ts;
+//              the owner, 29 November: "we are way too wordy"), each a count that may only fall
 //   breaches:  the continuity census's opportunity and undertaking breaches over its three walks
 //   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
 // Each is compared with scripts/quality/baseline.json, kept apart for CI and for a local machine (times differ): a
@@ -40,8 +43,10 @@ import { LastReading } from '../last-reading';
 import { QualityBands } from './bands';
 import { type Reading, type Walked, WalkTimings } from './walk-timings';
 import { type Cased, CaseTimings } from './case-timings';
+import { WordsRead } from './words-read';
 
-type Measure = 'slice' | Walked | Cased | 'breaches' | 'ci';
+type Measure = 'slice' | Walked | Cased | Worded | 'breaches' | 'ci';
+type Worded = 'words' | 'answer';
 type Baseline = Record<'ci' | 'local', Partial<Record<Measure, number>>>;
 
 export class Quality {
@@ -50,6 +55,7 @@ export class Quality {
   static readonly slack = QualityBands.slack;
   static readonly walked: Walked[] = [...QualityBands.walked];
   static readonly cased: Cased[] = ['case', 'case80'];
+  static readonly worded: Worded[] = ['words', 'answer'];
   // What a run prints its readings after, for --from to find in its log.
   static readonly said = 'quality readings: ';
   static readonly labels: Record<Measure, string> = QualityBands.labels;
@@ -94,6 +100,10 @@ export class Quality {
     if (this.cased.some(m => this.want(only, m))) {
       const cased = await CaseTimings.played();
       for (const m of this.cased.filter(c => this.want(only, c))) { read[m] = cased[m]; }
+    }
+    if (this.worded.some(m => this.want(only, m))) {
+      const worded = await WordsRead.played();
+      for (const m of this.worded.filter(w => this.want(only, w))) { read[m] = worded[m]; }
     }
     if (this.want(only, 'breaches')) { read.breaches = await this.breaches(); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
