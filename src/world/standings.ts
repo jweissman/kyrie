@@ -20,7 +20,7 @@ export interface Standing {
 // name the town knows, the work a body can hire on for and the clocks that come due. Each is the author's Kyr, a module
 // of its own (data/standing/<id>/), bound to the town the life begins in as a kit is bound to its place: its store, its
 // house, its three, and for the prince the workings' second level. Nothing of it is written as text here.
-// A life that names no standing is a hero, today's start: its station is said, and nothing else changes.
+// A life that names no standing, or the hero's, is today's start: nothing is installed for it, nothing changes.
 export class Standings {
   static readonly id = 'standing';
   static readonly all = data.standings as Standing[];
@@ -41,30 +41,32 @@ export class Standings {
     return told ? { start: told.start, coin: this.of(member?.standing).coin ?? told.coin } : {};
   }
   // The day's work of the town (data/standing/labour) and the standing's own module, bound to the town the life
-  // begins in. A prince where the town has no workings two levels down has no deed to do: a hero's start stands in.
+  // begins in. A prince where the town has no deep under it has no deed to do: a hero's start stands in.
   static modules(region: Region, home: Settlement | undefined, at: { base: BundleSource;
     member?: CreatureGenerationContext }): BundleRequest[] {
-    if (!home) { return []; }
+    // A hero's is today's start: nothing installed, and no station said (a world that says none is a hero's).
+    if (!home || this.of(at.member?.standing).id === this.default) { return []; }
     // The deed's place: the workings' second level under the town, else the deep's way down (the reference game's
     // stair under the fallen stones, in the old woods).
     const under = FirstAims.rooms(region, home).explored[0];
     const deep = under ? `${home.id}_u_${under}` : RegionUndertown.entry(region, home) && `${home.id}_ud`;
     const asked = this.of(at.member?.standing).id;
-    const id = asked === 'prince' && !deep ? this.default : asked;
+    if (asked === 'prince' && !deep) { return []; }
     const t = home.id, own: Record<string, string> = { party: 'region.party', home: `region.${t}`,
       shop: this.where(region, home, 'merchant'), taproom: this.where(region, home, 'innkeeper'),
       storekeeper: `region.${t}_merchant`, housekeeper: `region.${t}_innkeeper`, shrinekeeper: `region.${t}_priest`,
       ...deep ? { deep: `region.${deep}` } : {} };
     return [{ id: 'labour', bundle: at.base.resolve('data/standing/labour/module.json'),
       imports: this.bound(own, ['party', 'shop', 'taproom', 'storekeeper', 'housekeeper']) },
-    { id: this.id, bundle: at.base.resolve(`data/standing/${id}/module.json`), imports: this.bound(own, this.imports[id]!) }];
+    { id: this.id, bundle: at.base.resolve(`data/standing/${asked}/module.json`),
+      imports: this.bound(own, this.imports[asked]!) }];
   }
   private static bound(own: Record<string, string>, names: string[]): Record<string, string> {
     return Object.fromEntries(names.map(n => [n, own[n]!]));
   }
   // What each standing's module is bound to, as its manifest imports them.
   private static readonly imports: Record<string, string[]> = { commoner: ['party', 'home', 'shop', 'storekeeper'],
-    hero: ['party'], aristocrat: ['party', 'home', 'storekeeper', 'housekeeper', 'shrinekeeper'],
+    aristocrat: ['party', 'home', 'storekeeper', 'housekeeper', 'shrinekeeper'],
     prince: ['party', 'home', 'deep', 'storekeeper', 'housekeeper', 'shrinekeeper'] };
   // Where one of the town's three stands, as the region has them: in their own room, or on the heart.
   private static where(region: Region, home: Settlement, role: 'merchant' | 'innkeeper'): string {

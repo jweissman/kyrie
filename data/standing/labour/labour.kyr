@@ -2,8 +2,9 @@ Module labour "Work by the day" {
   // What a body can hire on for in the town the life begins in (doc/design/direction-2026-11-29-standing.md), by the
   // day at the store and by the afternoon at the house. It pays a little, takes its hours and spends the worker's
   // strength: fatigue, six points to a day's waking, and a body spent is weary until it has slept (needs.kyr's weary,
-  // which a bed or a camp lifts). A weary body is not taken on. Beneath a house (station.kyr's genteel). Every coin
-  // earned so is wages, all told (a commoner is vouched for on them).
+  // which a bed or a camp lifts). A weary body is not taken on. Only a commoner is taken on (station.kyr's lowly): a
+  // hero has other work, and a house is above it until it falls. Every coin earned so is wages, all told (a commoner
+  // is vouched for on them).
   Entity party: group "You".
   Place shop "the store" is room. Place taproom "the house" is room.
   Entity storekeeper: group "the store-keeper". Entity housekeeper: group "the house's keeper".
@@ -13,7 +14,7 @@ Module labour "Work by the day" {
   Action hire_store(actor: group, site: place) "Hire on at the store for the day, 3 coin" {
     Description "A day's carrying and stacking, paid at the end of it.".
     Requires able(actor) and at(actor, site) and at(actor, shop) and able(storekeeper) and at(storekeeper, shop)
-      and not dark() and not weary(actor) and not genteel(actor) and quantity(storekeeper, gold) >= 3.
+      and not dark() and not weary(actor) and lowly(actor) and quantity(storekeeper, gold) >= 3.
     Time 48.
     On success { Increase quantity(actor, gold) by 3. Decrease quantity(storekeeper, gold) by 3. Increase wages(actor) by 3.
       Increase fatigue(actor) by 4. Set toiledFrom(actor) to lastSlept(actor). }
@@ -22,7 +23,7 @@ Module labour "Work by the day" {
   Action split_wood(actor: group, site: place) "Split wood for the house's fire, 2 coin" {
     Description "An afternoon at the chopping block behind the house.".
     Requires able(actor) and at(actor, site) and at(actor, taproom) and able(housekeeper) and at(housekeeper, taproom)
-      and not weary(actor) and not genteel(actor) and quantity(housekeeper, gold) >= 2.
+      and not weary(actor) and lowly(actor) and quantity(housekeeper, gold) >= 2.
     Time 24.
     On success { Increase quantity(actor, gold) by 2. Decrease quantity(housekeeper, gold) by 2. Increase wages(actor) by 2.
       Increase fatigue(actor) by 2. Set toiledFrom(actor) to lastSlept(actor). }

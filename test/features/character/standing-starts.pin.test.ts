@@ -28,7 +28,7 @@ describe('Character › Each standing\'s start', () => {
       .map(s => Start.of(s)));
     expect(commoner).toEqual({ purse: 3, station: 'station_commoner', weapon: 'dagger', armour: 0, known: 0,
       aims: ['standing__living'] });
-    expect(hero).toEqual({ purse: 12, station: 'station_hero', weapon: hero!.weapon, armour: 5, known: 0,
+    expect(hero).toEqual({ purse: 12, station: undefined, weapon: hero!.weapon, armour: 5, known: 0,
       aims: [] });
     expect(hero!.weapon).not.toBe('dagger');
     const kit = { weapon: hero!.weapon, armour: hero!.armour };

@@ -44,7 +44,7 @@ Resources rise; room to manoeuvre falls; clocks multiply.
 
 | | Commoner | Hero | Aristocrat | Prince |
 |---|---|---|---|---|
-| Purse | 3 coin | the origin's (10 to 12) | 300 coin | 600 coin |
+| Purse | 3 coin | the origin's (10 to 12; nothing installed, no station said) | 300 coin | 600 coin |
 | Kit | a knife and the clothes they stand in: the calling's arms and armour left behind | the calling's kit | the calling's kit | the calling's kit |
 | Retainers | none | none | none (a steward, designed) | none yet (a sworn man-at-arms, designed) |
 | Name known | to nobody | to nobody | to the town's three (`standingWith` 1) | to the town's three (`standingWith` 2) |
