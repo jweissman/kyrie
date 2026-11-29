@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 289 capabilities; 322 pins (291 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 861 live rows, 290 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 289 capabilities; 322 pins (291 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 864 live rows, 291 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -107,7 +107,8 @@ page's colours and opportunities.)
   - ✓ offers the mill only once it is heard of, and says who told it
   - ✓ writes the reference game's questions with their grounds in their conditions
   - ✓ says where what was known from the first came from
-- **News and rumour** · 0 pins · 1 defects · 1 asks
+- **News and rumour** · 0 pins · 1 defects · 2 asks
+  - requirement OR-2505 P3: The talk page's measure on a phone (forty characters a line, SpeechMeasure.perLine) is worked out…
   - direction OR-365 P3: News and rumour: people tell what they have heard of places and people far off, and the company…
 
 ### Conflict
@@ -1030,7 +1031,7 @@ page's colours and opportunities.)
 
 ### Words
 
-- **Narration** · 3 pins · 17 defects · 19 asks
+- **Narration** · 3 pins · 18 defects · 19 asks
   - ○ the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
   - ○ a place's first telling gives more than sight (sound, smell, touch or weather), within budget
   - ○ the words never contradict the state (a door told shut is shut, the weather told is so)
@@ -1053,8 +1054,9 @@ page's colours and opportunities.)
   - direction SN-05 P2: Perception by subskill (sight, hearing, scent), each member perceiving their own (an elf's ear, a…
   - requirement PP-03 P2: A watchlist of suspicious constructions for an editor, each with its evidence, failing nothing: an…
   - requirement PP-05 P2: The reference corpus: the 30 passages a first hour meets most, read aloud by the owner and…
-- **Voices and dialogue** · 1 pins · 1 defects · 1 asks
+- **Voices and dialogue** · 1 pins · 1 defects · 2 asks
   - ○ two people of different callings and peoples answer the same question in distinct registers
+  - requirement OR-2504 P3: The corpus's dialogue beyond the first hour's speakers still carries what the prose rules find:…
   - requirement OR-362 P2: Voices and dialogue: the capability as its pins hold it (two people of different callings and…
 
 ### Pictures
@@ -1592,7 +1594,7 @@ Each a request to file under its title, its acceptance the pins that prove or wa
 ### Capabilities asked for that no pin proves (22)
 
 - **Acts offered in a scene** (Scenes and their acts): OR-1102
-- **News and rumour** (Conversation): OR-365
+- **News and rumour** (Conversation): OR-2505, OR-365
 - **Passage arranged between cities** (Travel): OR-452
 - **First Aims, nested and optional** (Undertakings): HP-02, OR-457
 - **Markets and prices** (Trade): CP-07, PV-01, OR-678, OR-610, OR-1128, OR-1210, OR-1394, OR-1204, OR-1206, OR-1440, OR-1721, BO-12, WD-04, WD-07
