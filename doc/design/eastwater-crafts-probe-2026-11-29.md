@@ -194,6 +194,10 @@ A named network does not make a playable institution. The first proving case nee
 6. one outcome that changes a route, price, service, custody, promise or public report;
 7. one later situation that reads that change.
 
+The next creative play is [three emanations in the City of Seven Towers](body-politics-three-emanations-2026-11-29.md):
+a funerary cult, a troupe caught in royal parts, and a spy network whose chapters drift abroad. It tests how each body
+presses on the others without turning the crafts into character classes or alignment labels.
+
 Until those exist, the name is rumour. The corn-store tally is evidence a factor may recognize. It is not a passage to a
 counting-house the world has not seated.
 
