@@ -567,3 +567,30 @@
    scenes: fifteen names cut short, "Aldous F…", "Thessal…", had made the picture's foot a list). */
 .world-page .surface .portraits.crowd li:not(.toned, .stake, .companion, .danger) .portrait .pn { visibility: hidden; }
 .world-page .surface .portraits.crowd li:is(:hover, :focus-within) .portrait .pn { visibility: visible; }
+
+/* ---- The painting whole, the words on solid ground (the Spectrum's lesson for the painted page, OR-2556: "the
+   painting fills the screen; the words sit on solid ground"). The place's painting fills the stage edge to edge at
+   every size, no band laid over its top and no shade over its foot or its right; it is covered only where a box of
+   words stands, and every box is solid, the dark table's own ground, with no transparency, fade, scrim or blur under
+   it: the place's head (its name, its hour, the purse) a box sized to its lines; what is told and done the panel,
+   beside the subject on a wide screen and along the foot on a phone or an upright tablet; who is here named on a chip
+   of the same ground; the rail's marks on it too. Words never need a shadow to be read. ---- */
+.shell.scene-full .world-page.scale-scene > .world-bar { background: none; border: 0; pointer-events: none; }
+.shell.scene-full .world-page.scale-scene > .world-bar .title-block { pointer-events: auto; box-sizing: border-box;
+  width: fit-content; max-width: 100%; margin: -12px -16px; padding: 12px 16px; background: var(--ground); }
+:root .shell.scene-full .world-page.scale-scene > .world-bar :is(h1.place, .when, .chapter, .stage-purse) {
+  text-shadow: none; }
+.shell.scene-full .world-page.scale-scene .world-body > .surface::after,
+.shell.scene-full .world-page.scale-scene .scene-surface:not(.unlit) .scene-view .scenery::after { content: none; }
+.shell.scene-full .world-page.scale-scene .world-body > .focus.focus { background: var(--ground); border: 0;
+  backdrop-filter: none; box-shadow: none; }
+.shell.scene-full .world-page.scale-scene .focus :is(.told-col, .glance) p { text-shadow: none; }
+.shell.scene-full .world-page.scale-scene .surface .portraits .portrait .pn { padding: 1px 5px; background: var(--ground);
+  text-shadow: none; }
+.shell.scene-full .scene-rail { background: var(--ground); backdrop-filter: none; }
+/* A conversation's words and the book's leaf, held up over the place, on the same solid ground. */
+.shell.scene-full .talk .dialogue, .shell.scene-full .book-frame { background: var(--ground); backdrop-filter: none; }
+@media (min-width: 900px) and (orientation: landscape) {
+  .shell.scene-full .world-page.scale-scene .world-body > .focus.focus { padding: 12px 0; top: calc(var(--safe-t) - 12px);
+    max-height: calc(100dvh - var(--safe-t) - var(--safe-y) - 52px); }
+}
