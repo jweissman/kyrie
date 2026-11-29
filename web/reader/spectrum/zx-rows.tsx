@@ -49,9 +49,12 @@ export class ZxRows {
   // A row drawn: its bar's cell, its words and aside, its price; lit where the keys or the hand are on it (ink and
   // paper swapped, nothing moved), filling while held.
   // taken: how many times the keys have taken it while armed (Enter again), committed as a hold is (HeldPress).
-  static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight }: { row: ZxRow; n: number; lit: boolean;
-    armed: boolean; taken?: number; pressed?: boolean; onLight: () => void }) {
-    const handlers = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go }, taken);
+  // onRead: what a press of a held row does where the screen arms it (ZxKeys.take: read and armed, then taken by a
+  // second press), else lit and read.
+  static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight, onRead }: { row: ZxRow; n: number; lit: boolean;
+    armed: boolean; taken?: number; pressed?: boolean; onLight: () => void; onRead?: () => void }) {
+    const read = onRead ?? (() => { onLight(); row.read?.(); });
+    const handlers = HeldPress.use(row.press, { read, take: row.go }, taken);
     const f = row.figure, inside = <>
       <i className={`row-mark zx-bar${row.tone ? ` tone-${row.tone}` : ''}`} aria-hidden="true" />
       {f && <ZxSprite.View src={FigureMark.src(f.sheet)} by="light" size={[16, 16]} className="zx-figure"

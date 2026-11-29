@@ -46,18 +46,22 @@ export class ZxKeys {
     if (key === 'd' || key === 'D') { set.say(ZxKeys.why(now.parts)); return true; }
     return /^[1-9]$/.test(key);
   }
-  private static take(row: ZxRow | undefined, n: number, now: ZxNow, set: ZxSet): boolean {
+  // A row pressed by the keys or by a tap, alike (OR-3059, the row grammar mono's has: a held row's first press reads
+  // it and arms it, saying so in mono's words, the second takes it).
+  static take(row: ZxRow | undefined, n: number, now: ZxNow, set: ZxSet): boolean {
     // Nothing is taken while the screen waits on the engine, or is held for a long press's answer (CommitHold).
     if (!row || row.shut || now.parts.busy || CommitHold.held) { return true; }
     if (ZxRows.held(row) && now.armed !== row.id) {
       set.light(n); set.arm(row.id); row.read?.();
-      set.say(`${row.say ?? row.label} (ENTER again, or hold, to take it)`);
+      set.say(`${row.say ?? row.label}. ${ZxKeys.armed}`);
       return true;
     }
     set.arm(undefined); set.light(n);
     if (ZxRows.held(row)) { set.take(row.id); } else { row.go(); }
     return true;
   }
+  // What an armed row says, in mono's words (TakeRow): a hold or a second press takes it.
+  static readonly armed = 'Hold it, or press again.';
   // What the diamond holds, as the engine says it, in a line.
   static why(parts: ZxParts): string {
     const words = parts.diamond?.words ?? [];

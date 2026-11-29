@@ -12,6 +12,7 @@ import { Figures } from '../reader/creation/figures';
 import { ZxPlay } from '../reader/spectrum/zx-play';
 import { ZxRows } from '../reader/spectrum/zx-rows';
 import { ZxScreen } from '../reader/spectrum/zx-screen';
+import { ZxGrids } from '../reader/spectrum/zx-grid';
 import type { ReaderApp } from '../reader/reader-app';
 import { LookbookApp, type LookbookRowSet } from './lookbook-app';
 import { RowStates, type Specimen } from './specimen';
@@ -42,8 +43,11 @@ export class Elements {
     return <Elements.Mono><GlanceStage.Resting app={app} draw={Act.draw(app)} acts={frame.leaf.glance?.acts ?? []} />
     </Elements.Mono>;
   }
+  // The Spectrum's rows as its screen draws them: the engine's page as it is (the place's question, paged by the
+  // engine), never paged again (it had drawn More… where the engine said Something else…: OR-3059's census).
   static zxRows(frame: Frame): ReactNode {
-    const app = LookbookApp.of({ frame }, 'spec'), rows = ZxScreen.paged(ZxPlay.scene(app).rows, { per: 4, page: 0 }).rows;
+    const app = LookbookApp.of({ frame }, 'spec'), parts = ZxPlay.scene(app);
+    const rows = ZxScreen.paged(parts.rows, { per: ZxScreen.per(parts, ZxGrids.of(1280, 800, 1)), page: 0 }).rows;
     return <Elements.Spec><ol className="zx-rows">{rows.map((row, i) => <li key={row.id}>
       <ZxRows.Row row={row} n={i + 1} lit={false} armed={false} onLight={Elements.still} /></li>)}</ol></Elements.Spec>;
   }
@@ -90,8 +94,7 @@ export class Elements {
     { id: 'figures', kind: 'element', title: 'A calling\'s figure', height: 200,
       about: 'A calling\'s small figure as the engine names it, in the ink it is given, at icon scale: 32 and 64 pixels, '
         + 'never larger than its cell.',
-      draw: { mono: r => Elements.figures(r) },
-      apart: { spec: 'The Spectrum draws no figure: the calling is its name.' } }];
+      draw: { mono: r => Elements.figures(r), spec: r => Elements.zxFigures(r) } }];
   static diamond(r: LookbookRowSet, variant: string): ReactNode {
     const app = Elements.app(Elements.railed(r.frames.scene, Elements.diamonds[variant] ?? []));
     return <Elements.Mono><div className="scene-rail lookbook-rail"><Folded.Mark app={app} open={false} /></div>
@@ -117,6 +120,13 @@ export class Elements {
     const cards = Elements.calling(r);
     return <div className="composed lookbook-element"><CreationCards.View cards={cards} lit={cards[0]?.id ?? ''}
       consider={Elements.still} open={Elements.still} choose={Elements.still} /></div>;
+  }
+  // The Spectrum's: each calling a row with its figure two cells square, in its two colours (ZxSprite, OR-3055).
+  static zxFigures(r: LookbookRowSet): ReactNode {
+    const shown = Elements.calling(r).filter(c => c.figure);
+    return <Elements.Spec><ol className="zx-rows">{shown.map((c, i) => <li key={c.id}><ZxRows.Row n={i + 1} lit={i === 0}
+      armed={false} onLight={Elements.still} row={{ id: c.id, label: c.name, figure: c.figure!, go: Elements.still }} />
+    </li>)}</ol></Elements.Spec>;
   }
   // The callings' figures at the design system's three sizes (FigureMark, OR-2512), each a whole fraction of the cell.
   static figures(r: LookbookRowSet): ReactNode {

@@ -34,8 +34,8 @@ export class ZxField {
     const at = ZxGrids.field(grid);
     return <>
       <ZxField.Region name="foes" rect={at.foes} grid={grid}>
-        <ul className="zx-foes" aria-label="Whom you face">{field.foes.map(f => <ZxField.Foe key={f.id} foe={f}
-          aimed={aimed === f.id} />)}</ul>
+        <ul className="zx-foes" aria-label="Whom you face">{field.foes.map(f => <ZxField.Foe key={f.id}
+          foe={at.foes.width >= ZxField.sprited ? f : ZxField.unsprited(f)} aimed={aimed === f.id} />)}</ul>
         {(field.coming ?? []).map((l, i) => <p key={i} className="zx-line zx-k-coming">{l.text}</p>)}
       </ZxField.Region>
       <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
@@ -72,6 +72,10 @@ export class ZxField {
         {foe.marks.length > 0 && <span className="zx-foe-marks">{foe.marks.join(', ')}</span>}</span>
     </li>;
   }
+  // The narrowest foes region (in cells) that draws a foe's sprite beside its name: narrower (1024 by 768, ten cells),
+  // the name has the row to itself, its sprite left out.
+  static readonly sprited = 13;
+  static unsprited(foe: ZxFoe): ZxFoe { const out = { ...foe }; delete out.sprite; return out; }
   // The steps the number a blow cost rises by, a quarter of a line each, its ink stepping down after the third.
   static readonly rise = 6;
   // A bar of eight cells (or as many as given), whole blocks and the rest dotted.

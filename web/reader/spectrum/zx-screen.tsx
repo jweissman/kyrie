@@ -68,7 +68,8 @@ export class ZxScreen {
       ? { ...r, go: () => { turn(paged.page + 1); light(0); say(undefined); } } : ZxScreen.pressed(r, press)) };
     const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
     latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
-    useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
+    const set = { light, arm, say, turn, take };
+    useEffect(() => ZxKeys.listen(latest, set), []);
     useEffect(() => ZxPainting.warm(), []);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
@@ -76,7 +77,9 @@ export class ZxScreen {
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
     const tint = colour && ZxColour.tints(colour.mode, parts.kind) ? ZxColour.table(colour.mode, colour.at) : undefined;
     const text = <ZxScreen.Words parts={parts} grid={grid} />;
-    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, pressed, ...taken ? { taken } : {},
+    const read = (i: number) => { ZxKeys.take(latest.current.rows[i], i, latest.current, set); };
+    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, pressed, read,
+      ...taken ? { taken } : {},
       said: late ? CommitHold.said : said ?? considered ?? '' }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
     const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
@@ -86,7 +89,7 @@ export class ZxScreen {
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
       data-page={parts.kind} data-template={parts.kind} aria-busy={parts.busy ? true : undefined} style={vars}>
       {parts.picture && <ZxPainting.View src={parts.picture.src} grid={grid} kind={parts.kind} {...air ? { air } : {}}
-        {...tint ? { tint } : {}}
+        {...tint ? { tint } : {}} {...colour?.motion ? { motion: colour.motion } : {}}
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.clear(grid, !!parts.field), grid) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
@@ -107,7 +110,7 @@ export class ZxScreen {
     return <div className="zx-text" {...parts.field ? {} : PageFrame.slot('narrative')}>
       {parts.title && <h1 className="zx-title">{parts.title}</h1>}
       {parts.lines.map((l, i) => <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>{l.text}</p>)}
-      {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} phone={grid.phone} />}
+      {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} phone={ZxScreen.narrow(grid)} />}
       {parts.body}
       {parts.busy && <p className="zx-busy" role="status">{parts.busy}</p>}
     </div>;
@@ -115,12 +118,12 @@ export class ZxScreen {
   // The rows of the page shown, what stands under them, the line that says the lit row, and the keys.
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
     at: { lit: number; armed?: string; said: string; light: (n: number) => void; taken?: { id: string; n: number };
-      pressed?: string } }) {
+      pressed?: string; read: (i: number) => void } }) {
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do">
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
           armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
-          onLight={() => at.light(i)} /></li>)}
+          onLight={() => at.light(i)} onRead={() => at.read(i)} /></li>)}
       </ol>
       {parts.under}
       <p className="zx-said" aria-live="polite">{at.said}</p>
@@ -152,6 +155,9 @@ export class ZxScreen {
   // desk its name whole and a bar of eight; on a phone its short name where the engine gives one (a quality's STR,
   // DEX) and a bar of four, so that the longest name, its bar and the longest word and score fit a phone's narrowest
   // line (fifteen cells, at one or two device pixels to one).
+  // Whether the box's line is a narrow one: a phone's, or a mid-width desk's column under twenty cells (1024 by 768:
+  // sixteen), where a quality's whole name had been cut (the first hour's census at 1024 and 820).
+  static narrow(grid: ZxGrid): boolean { return grid.phone || ZxGrids.column(grid) < 20; }
   static named(g: ZxGauge, phone: boolean): string { return phone && g.short ? g.short : g.name; }
   static bar(phone: boolean): number { return phone ? 4 : 8; }
   // Names and bars in columns: a fighter's hurt, a quality's score.
