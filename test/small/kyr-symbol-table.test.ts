@@ -100,6 +100,24 @@ describe('the installation symbol table', () => {
     }
   });
 
+  // A staging's place and each name it binds are the module's entities, referred to where each is written, and the
+  // staging is a declaration of its own, of the situation it stages (OR-2164: a rename of sount had missed
+  // `keeper bound to sount`).
+  it('lists a staging and each name it binds, each at its own column', () => {
+    const text = 'Module one "One" {\n  Kind group. Kind place.\n  Place green "the green" is room.\n'
+      + '  Entity sount: group "Perpetua Sount".\n  Stage night "the night" of hush at green {\n'
+      + '    keeper bound to sount.\n    Given terrain "marsh".\n  }\n}';
+    for (const parsedModule of [ModuleParser.whole(text), ModuleParser.chunked(text)!, ModuleParser.parse(text)]) {
+      const symbols = table([], [module('one', [{ file: 'one.kyr', module: parsedModule }])]);
+      expect(symbols.declarations('one').find(d => d.namespace === 'staging')).toMatchObject({ name: 'night',
+        type: 'hush', origin: 'authored', span: { line: 5, column: 3 } });
+      const refs = symbols.references('one').filter(r => r.within === 'staging:night');
+      expect(refs.map(r => [r.name, r.span?.line, r.span?.column, text.slice(r.span?.at, r.span?.end),
+        r.binding.status === 'bound' ? r.binding.to.namespace : r.binding.status])).toEqual([
+        ['green', 5, 38, 'green', 'entity'], ['sount', 6, 21, 'sount', 'entity']]);
+    }
+  });
+
   it('rejects invalid relation uses at the identifier that caused the error', () => {
     const cases = [
       ['Kind group.\n  Relation known(group, missing).', 'Line 3, col 25: Unknown kind missing'],
