@@ -115,7 +115,11 @@ describe('a deep site, from the inn', () => {
       /^Take the gallery to the crossing$/]);
     // The torch did not burn in the night, out under the sky: it shows what is here now.
     expect(Delve.names(s)).not.toContain('Light a torch');
-    expect(Delve.page(s)).toContain('The dead you left here have been dragged into a corner');
+    // As the crossing's goblins went: killed, their dead dragged into a corner and picked over; put to flight (their
+    // morale tried, and, with initiative rolled once a fight, broken on this seed: the combat study, 29 November), not
+    // come back. Either way the room smells of whoever lives there now (DeepTime.said).
+    expect(Delve.page(s)).toMatch(/(The dead you left here have been dragged into a corner|Those you put to flight from here have not come back)/);
+    expect(Delve.page(s)).toContain('whoever lives here came after you went.');
     const newcomers = s.campaign.module.entities.find(e => e.id.endsWith('_adit_newcomers'))!.id;
     expect(s.campaign.world.one('at', newcomers)).toBe(s.campaign.world.one('at', 'party'));
   }, 120000);
