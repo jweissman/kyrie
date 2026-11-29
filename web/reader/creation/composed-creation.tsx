@@ -94,6 +94,7 @@ export class ComposedCreation {
     const first = (known(step?.chosen) ? step?.chosen : known(over) ? over : offer.options[0]?.id) ?? '';
     const [lit, consider] = useState(first), [flare, flared] = useState<string>(), leaving = useRef(false);
     const [shown, show] = useState(step?.id), [opened, open] = useState<string>(), narrow = ComposedCreation.useNarrow();
+    const [changing, change] = useState(false);
     useEffect(() => { ComposedCreation.focus(); }, [step?.id]);
     const choose = (id: string) => {
       if (!step) { return; }
@@ -119,8 +120,11 @@ export class ComposedCreation {
       if (sky && !narrow) { draw(id); }
       if (narrow) { ComposedCreation.reveal(); }
     };
-    if (shown !== step?.id) { show(step?.id); consider(first); flared(undefined); open(undefined); leaving.current = false; out(); }
-    if (!step) { return <ComposedGo.View app={app} frame={frame} />; }
+    if (shown !== step?.id) {
+      show(step?.id); consider(first); flared(undefined); open(undefined); change(false); leaving.current = false; out();
+    }
+    // Setting out drawn in this same frame, the page the node it was (FM-01).
+    if (!step) { return <PageFrame.View {...ComposedGo.parts({ app, frame, changing, change, narrow })} />; }
     const held = Presses.held(step.press) ? step.press : undefined, card = step.cards.find(c => c.id === lit);
     // At a step of many, only the row that goes on with them is held: a spell is taken or let go at a press.
     const takes = card && !card.shut && (!step.many || card.id === step.cards.at(-1)?.id);
