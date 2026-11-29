@@ -92,3 +92,13 @@ Feature: Playing in the terminal
     How: acceptance: the terminal reads the engine's Press, a number reading a held choice (its entry printed) and a
       second word or the number again taking it, held by a terminal creation spec
     When: M22-beta, Game
+
+  Scenario: on every page of the place, the aim followed and not, each row the same command and the same mark
+    Spec: test/features/interface/terminal-draws-the-question.pin.test.ts
+    In: the page and the terminal draw one question
+    Test: on every page of the place, the aim followed and not, each row the same command and the same mark
+
+  Scenario: in a talk, each thing to say the same command and the same mark
+    Spec: test/features/interface/terminal-draws-the-question.pin.test.ts
+    In: the page and the terminal draw one question
+    Test: in a talk, each thing to say the same command and the same mark

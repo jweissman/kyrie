@@ -95,3 +95,18 @@ Feature: Jobs, debts and payoffs
       29 Nov (doc/design/direction-2026-11-29-anchors.md)
     Status: open (29 Nov)
     When: M22-beta, World
+
+  Scenario: lets the shrine-keeper speak for one she is warm to, for nothing
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: lets the shrine-keeper speak for one she is warm to, for nothing
+
+  Scenario: makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: makes rank a world fact: a fee or a vouching, a bed of one's own, and a rise on three deeds
+
+  Scenario: gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it
