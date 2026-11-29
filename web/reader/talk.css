@@ -219,7 +219,10 @@
 /* Upright, the likeness above and the conversation under it are one page, scrolled as one. */
 @media (max-width: 1023px), (orientation: portrait) {
   .talk { overflow-y: auto; grid-template-rows: auto auto; }
-  .talk .sitter { height: clamp(180px, 34vh, 420px); }
+  /* The likeness a little over a quarter of the screen, so that a speaker's opening words and the four rows under
+     them stand inside the safe zone before anything is scrolled (test/safe-zone-browser: Bask, painted now, had put
+     Something else… 37 px past it at 390). */
+  .talk .sitter { height: clamp(160px, 28vh, 420px); }
   .talk:has(.sitter.unpainted) .sitter { height: auto; }
   .talk .dialogue { max-height: none; overflow: visible; }
 }
