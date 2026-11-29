@@ -4236,6 +4236,12 @@
    "was": "defect",
    "pri": "P3",
    "why": "OR-2223's remainder: the census's intents still wide, held so they only fall"
+  },
+  "OR-2432": {
+   "kind": "requirement",
+   "was": "defect",
+   "pri": "P2",
+   "why": "29 Nov, filed and classified at once, OR-2095's remainder: striking first from hiding, a wanted act not yet built; OR-2095's contract is met by stealing through"
   }
  },
  "blockedBy": {
