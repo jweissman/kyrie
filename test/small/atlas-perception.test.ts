@@ -48,9 +48,10 @@ describe('the atlas, perceived', () => {
   });
 
   // What cannot yet be said. Each names the generic capability it wants; none is special-cased.
-  // Perception.reach is a table in code with one row (companionship); no calling, skill or Kyr declaration extends the
-  // reach of any other facet. Wanted: an authorable perception reach per facet and capability.
-  test.failing('a ranger perceives danger a step off (wanted: authorable perception reach per facet)', async () => {
+  // A perception's reach is the setting's Atlas's, authored per aspect and capability (its Reach instances,
+  // data/rules/atlas.mercy), but only a companion is sensed along a way (Perception.sensed): nothing there finds a
+  // danger, and the Atlas gives a ranger no reach for one. Wanted: each aspect sensed along a way, a ranger's reach.
+  test.failing('a ranger perceives danger a step off (wanted: each aspect sensed along a way)', async () => {
     const t = await Atlas.start('danger', 'lane', { calling: 'ranger' });
     expect(Atlas.page(t, 'danger', 'lane')).toBe('vague');
   });

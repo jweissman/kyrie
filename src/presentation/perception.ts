@@ -1,6 +1,8 @@
 import type { Campaign } from '../campaign/campaign';
+import { PresentationResources } from '../ports/presentation-resources';
 import type { Screen } from '../ui/screen-types';
 import type { Aspect, Sensed } from './glance-types';
+import { AtlasRead } from './atlas-read';
 import { Companions } from './companions';
 import { PassageModel } from '../ui/passage-model';
 import { CompanySenses } from './company-senses';
@@ -10,16 +12,17 @@ import { CompanySenses } from './company-senses';
 // a possible companion one place away, for anyone; a Gregarious company (a perk or a bard's gift, not yet in the
 // game) three. What is perceived farther off is less said: which way, and what kind of thing, never who or what to do.
 // It guides going to look; it never offers the act from here. Nothing hidden is perceived: only the ways the company
-// can see from here are gone along, and only those within the reach.
+// can see from here are gone along, and only those within the reach. Each reach is the setting's Atlas's (its Reach
+// instances, data/rules/atlas.mercy), never a table here.
 export class Perception {
-  static readonly reach: Partial<Record<Aspect, { base: number; by: Record<string, number> }>> = {
-    companionship: { base: 1, by: { gregarious: 3 } } };
-  // How far the company perceives a kind of thing: the most its capabilities give, at least the base.
+  // How far the company perceives a kind of thing: the farthest of the Atlas's reaches for it that the company has,
+  // each for anyone or by a capability; none, nothing.
   static range(campaign: Campaign, aspect: Aspect): number {
-    const r = this.reach[aspect], actor = campaign.playerActor;
-    if (!r || !actor) { return 0; }
-    return Math.max(r.base, ...Object.entries(r.by).filter(([cap]) => CompanySenses.capable(campaign, actor, cap))
-      .map(([, n]) => n));
+    const actor = campaign.playerActor;
+    if (!actor) { return 0; }
+    return Math.max(0, ...AtlasRead.of(PresentationResources.atlas()).reach
+      .filter(r => r.aspect === aspect && (r.by === undefined || CompanySenses.capable(campaign, actor, r.by)))
+      .map(r => r.places));
   }
   // By each way the company can see from here: what kind of thing lies along it within reach, and how many places
   // off the nearest is.

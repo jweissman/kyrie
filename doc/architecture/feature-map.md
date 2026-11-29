@@ -1192,7 +1192,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ### Kyr and Deem
 
-- **Authoring forms and their lint** · represented · 5 met · 28 wanted · 18 defects
+- **Authoring forms and their lint** · represented · 6 met · 28 wanted · 18 defects
   - requirement OR-1370 P1: A reference in the symbol table has only its containing declaration's position, not the…
   - requirement OR-1371 P1: The symbol table's reference walker does not yet inventory every name-bearing field or bind every…
   - requirement OR-700 P1: Kyr's compiler as binding authority: every declaration and reference has one identity, kind,…
@@ -1370,7 +1370,7 @@ and wanted) and the buglist. Do not edit. (The Atlas is the design's own: the pa
 
 ## Negative space
 
-### Common blockers (15)
+### Common blockers (14)
 
 Rows that, done, would retire many at once (register-kinds.json's blockedBy), by how many they block.
 
@@ -1402,8 +1402,6 @@ Rows that, done, would retire many at once (register-kinds.json's blockedBy), by
   - OR-1720 (Dungeons and sites)
 - **WM-06** :  · blocks 1 (0 P0/P1) over 1 capabilities
   - OR-1784 (Countries and regions)
-- **OR-2411** P2: Creation's paging and its edge are the page's: a step's cards are shown four at a time, three and More… where there are more (ComposedCreation.Options), and… · blocks 1 (0 P0/P1) over 1 capabilities
-  - OR-2542 (The Spectrum: the player descaled, a rendering option)
 
 ### Capabilities without a representative (195)
 

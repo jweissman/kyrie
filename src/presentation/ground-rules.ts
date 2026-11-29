@@ -151,7 +151,7 @@ export class GroundRules {
       ? { source: 'perception', signal: 'uncertain', said: `${name} might go with you` } : undefined;
   }
   // Someone perceived off along a way who might join (Glance.sensed): who the company knows of, as above; else the
-  // company's one declared reach (Perception.reach: a possible companion a place off, for anyone), which tells that
+  // company's one declared reach (the Atlas's Reach: a possible companion a place off, for anyone), which tells that
   // someone may be found that way and no more, drawn faint.
   static sensed(at: GroundsAt, who: string | undefined, far: number): Made {
     return (who && this.companion(at, who)) || { source: 'perception', signal: 'uncertain',

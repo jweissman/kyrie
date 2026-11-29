@@ -168,9 +168,17 @@ the base's.
      aspects in two orders, gilded or not, with each aspect sensed near and far: the same before and after, byte for
      byte, but for the order of the tables' keys, which nothing reads. The leaves the golden walk's first 120 lines
      draw: the same. The page's colours are its tokens (`var(--tone-…)`), unchanged.
-   - **What is left.** The signs (Signs.aspects) and a perception's reach are still TypeScript tables keyed by aspect;
-     either could be a field of the form. The design above has instances in World's generic production, which comes
-     with the first form a module writes.
+   - **The signs and the reach (29 November, lang-33-1129).** The last two TypeScript tables keyed by aspect are the
+     Atlas's too. Each Aspect has its sign and its plain sign (`sign "✦" plain "*"`), and names an emblem where the
+     setting's emblems draw it (a companion: `emblem "companion"`, the ⚭ the page draws beside such an act). A form of
+     its own says how far off an aspect is perceived: `Form Reach(aspect: Aspect, places: integer, by: string?)`, for
+     anyone or by a capability (`Reach gregarious aspect companionship places 3 by "gregarious".`), the farthest the
+     company has being its reach. Signs and Perception keep no table. Proved the same: every sign, icon and reach
+     (with each set of capabilities) before and after, but for the key order; the golden walk's first 120 leaves
+     byte for byte; the lookbook's record unchanged (`bin/kyrie lookbook --check`).
+   - **What is left.** Only a companion is sensed off along a way (Perception.sensed), so a Reach for another aspect
+     says nothing yet (test/small/atlas-perception's wanted ranger). The design above has instances in World's
+     generic production, which comes with the first form a module writes.
 
 2. **A macro that removes a repeated shape: the calling voices (built, OR-2600).** The corpus was counted first, for
    the shapes the 41 adventures write again. The scene ladder of Gosse's act five is five rules in one file, and the
