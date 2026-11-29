@@ -5,7 +5,7 @@ sections, capabilities), doc/architecture/features.json (each row's feature, the
 families), test/features, the experience pins and the register. Do not edit. (The Atlas is the design's own: the
 page's colours and opportunities.)
 
-6 aspects, 290 capabilities; 403 pins (372 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 912 live rows, 310 of them defects. ✓ met · ✗ missing · ○ unwritten.
+6 aspects, 290 capabilities; 403 pins (372 met, 0 missing, 31 unwritten; 54 experience pins in 6 families); 913 live rows, 311 of them defects. ✓ met · ✗ missing · ○ unwritten.
 
 ## I. Play: what a player does
 
@@ -312,7 +312,7 @@ page's colours and opportunities.)
   - requirement OR-1126 P2: Pack animals and a carrying limit felt: a mule or pony bought or hired (rung 1) carries more home,…
   - requirement OR-1200 P1: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel…
   - direction PG-01 P3: Character standing as a progression framework (the owner, 19 November,…
-- **Each calling with something of its own** · 18 pins · 0 defects · 0 asks
+- **Each calling with something of its own** · 18 pins · 1 defects · 0 asks
   - ✓ as a warrior: down under the stones, sweeping and cleaving
   - ✓ as a mage: down under the stones, with Light to see by
   - ✓ as a thief: down under the stones, still standing, never led into words that could cost her life
