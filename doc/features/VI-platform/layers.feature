@@ -560,8 +560,11 @@ Feature: Architecture and layers
       the atlas 3 (data/generation/town/community.kyrt, errands.kyrt, settlement.kyrt, scenes/travellers.kyrt,
       borders.kyrt; their words still made in code; every file seven assembled worlds write, and five worlds' for
       six origins, byte for byte the same; each declaration made as a value the field its own Kyr parses to; text
-      and values the same module and game on s0, a1, iscoed), 51 → 31 in 21 files. Left: region-borders.ts 5 (the
-      borders' rumour and notice), deep-loosed.ts 4, then twos and ones
+      and values the same module and game on s0, a1, iscoed), 51 → 31 in 21 files. 29 Nov, lang-42-1129: a town's
+      faith 2 and what its innkeeper tells of the country round 2 (town/settlement.kyrt's holy, seen, told and asked;
+      the same proofs), 31 → 27 in 19 files. Left: region-borders.ts 5 (the borders' rumour and notice), deep-loosed.ts
+      4, region-weather.ts 2 (already declared as values: the census counts the Kyr written beside them for
+      inspection), then the ones
     When: M22-beta, Instruments
 
   @OR-4006 @P3 @direction

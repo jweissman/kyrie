@@ -3,6 +3,8 @@ import { RegionSites } from './region-sites';
 import { Terrain } from './land/terrain';
 import { ReferenceSettlement } from './reference-settlement';
 import type { Region } from './region-writer';
+import { KyrTemplates } from './kyr-template';
+import settlement from '../../data/generation/town/settlement.kyrt' with { type: 'text' };
 
 // What is out in the country round a town, as whoever keeps travellers there would tell it: the old places nearest
 // it, each by its name, how it looks and where it stands, and how to find it. A fresh company could find no dungeon to
@@ -13,26 +15,27 @@ import type { Region } from './region-writer';
 // it is known to all: a place a kit's band has made its own is told as theirs (region.told: FH-24).
 export class RegionRumours {
   static readonly most = 3;
+  // What the innkeeper tells of the country round, in the author's words (data/generation/town/settlement.kyrt).
+  static readonly template = KyrTemplates.parse(settlement);
+  private static said(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.declaredWhere(this.template, group, values, 'rumours');
+  }
   static lines(region: Region): string[] {
-    const q = JSON.stringify, seats = RegionRumours.told(region);
+    const seats = RegionRumours.told(region);
     return region.settlements.flatMap(town => {
       // The reference game's town tells of nothing out in the country but its own old woods (the owner, 26 November:
       // "the First Town and the Big Dungeon and not much else around at all"): the count of the country's nearest old
       // places had sent a fresh company hours down the roads to them, past the woods and the way down under them.
       const near = ReferenceSettlement.is(region, town) ? [] : RegionRumours.nearest(region, town, seats);
       // That it has been told, for an aim to go on from (the debt: asked at the inn, out to what was told of).
-      const told = [`  Entity ${town.id}_country_told: fact ${q(`What is out in the country round ${town.name}`)}.`];
+      const told = this.said('told', { t: town.id, name: town.name });
       if (!near.length) { return told; }
       const keeper = `${town.id}_innkeeper`;
       const held = region.told ?? {};
       const named = near.map(s => `${s.site.name}: ${RegionSites.look(s.site, region)} in ${RegionSites.where(s, region)}`
         + (held[s.site.id] ? `, ${held[s.site.id]}` : ''));
-      return [...told, `  Topic ${town.id}_country_asked with ${keeper} ${q(`Ask {${keeper}} what is out in the country round`)}`
-        + ' when true once {',
-      `    Says ${q(`{${keeper}} counts them off on a hand. '${named.join('. ')}. Nobody goes to them that has any sense,'`
-        + ` and {${keeper}} tells you how each is come to.`)}.`,
-      `    On discuss { ${near.map(s => `Assert knows(actor, ${s.site.id}_named). Assert knows(actor, ${s.site.id}_found).`)
-        .join(' ')} Assert knows(actor, ${town.id}_country_told). }`, '  }'];
+      return [...told, ...this.said('asked', { t: town.id, keeper, named: named.join('. '),
+        known: near.map(s => `Assert knows(actor, ${s.site.id}_named). Assert knows(actor, ${s.site.id}_found).`).join(' ') })];
     });
   }
   // What an innkeeper tells a newcomer of: not the makers' great works, nor their deep ones, whose halls go down to
