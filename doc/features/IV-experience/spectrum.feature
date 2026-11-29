@@ -139,6 +139,81 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's sound
     Test: is a setting of Options in the Spectrum's dress alone, off the first time
 
+  Scenario: draws the sign's twelve three at a time, one More…, and Set out now, at a desk and on a phone
+    Spec: test/features/interface/spectrum-making.pin.test.ts
+    In: Interface › One More… on a step of the Spectrum's making
+    Test: draws the sign's twelve three at a time, one More…, and Set out now, at a desk and on a phone
+
+  Scenario: keeps one More… where the step deals again too, and none where its cards are four or fewer
+    Spec: test/features/interface/spectrum-making.pin.test.ts
+    In: Interface › One More… on a step of the Spectrum's making
+    Test: keeps one More… where the step deals again too, and none where its cards are four or fewer
+
+  Scenario: pages no row an engine question has paged, and four at a time what none has
+    Spec: test/features/interface/spectrum-making.pin.test.ts
+    In: Interface › One More… on a step of the Spectrum's making
+    Test: pages no row an engine question has paged, and four at a time what none has
+
+  Scenario: draws one More… on the screen itself
+    Spec: test/features/interface/spectrum-making.pin.test.ts
+    In: Interface › One More… on a step of the Spectrum's making
+    Test: draws one More… on the screen itself
+
+  Scenario: draws the row taken in BRIGHT inverse, its line full at once
+    Spec: test/features/interface/spectrum-committed.pin.test.ts
+    In: Interface › A committed row and a held screen in the Spectrum
+    Test: draws the row taken in BRIGHT inverse, its line full at once
+
+  Scenario: draws every other row held in the dim ink, its bar the normal colour, outweighing the painted page's fade
+    Spec: test/features/interface/spectrum-committed.pin.test.ts
+    In: Interface › A committed row and a held screen in the Spectrum
+    Test: draws every other row held in the dim ink, its bar the normal colour, outweighing the painted page's fade
+
+  Scenario: takes a held row by Enter again as a hold takes it, committed first
+    Spec: test/features/interface/spectrum-committed.pin.test.ts
+    In: Interface › A committed row and a held screen in the Spectrum
+    Test: takes a held row by Enter again as a hold takes it, committed first
+
+  Scenario: takes nothing while the screen is held for the engine's answer
+    Spec: test/features/interface/spectrum-committed.pin.test.ts
+    In: Interface › A committed row and a held screen in the Spectrum
+    Test: takes nothing while the screen is held for the engine's answer
+
+  Scenario: says each quality by the engine's short name and a bar of four on a phone, fitting its narrowest line
+    Spec: test/features/interface/spectrum-statbox.pin.test.ts
+    In: Interface › The Spectrum's statbox says every name whole
+    Test: says each quality by the engine's short name and a bar of four on a phone, fitting its narrowest line
+
+  Scenario: says each name whole at a desk, fitting its line beside the bar and the longest word
+    Spec: test/features/interface/spectrum-statbox.pin.test.ts
+    In: Interface › The Spectrum's statbox says every name whole
+    Test: says each name whole at a desk, fitting its line beside the bar and the longest word
+
+  Scenario: says each key and what it does as one, narrower than the fight's actions, and wraps between them
+    Spec: test/features/interface/spectrum-keys-line.pin.test.ts
+    In: Interface › The Spectrum's keys said whole
+    Test: says each key and what it does as one, narrower than the fight's actions, and wraps between them
+
+  Scenario: draws each as its own span on the screen
+    Spec: test/features/interface/spectrum-keys-line.pin.test.ts
+    In: Interface › The Spectrum's keys said whole
+    Test: draws each as its own span on the screen
+
+  Scenario: holds the scene's row of the act just done, says so under it, and takes it as a repeat meant
+    Spec: test/features/interface/spectrum-repeat.pin.test.ts
+    In: Interface › The Spectrum's scene holds the act just done to be done again
+    Test: holds the scene's row of the act just done, says so under it, and takes it as a repeat meant
+
+  Scenario: holds nothing where nothing was just done
+    Spec: test/features/interface/spectrum-repeat.pin.test.ts
+    In: Interface › The Spectrum's scene holds the act just done to be done again
+    Test: holds nothing where nothing was just done
+
+  Scenario: is the fight's and the book's too, by the one derivation
+    Spec: test/features/interface/spectrum-repeat.pin.test.ts
+    In: Interface › The Spectrum's scene holds the act just done to be done again
+    Test: is the fight's and the book's too, by the one derivation
+
   @OR-2222 @P3 @direction
   Scenario: The Spectrum
     Wanted: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five
