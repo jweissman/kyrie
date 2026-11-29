@@ -3,6 +3,7 @@ import { ZxFilter, type ZxScreen } from './zx-filter';
 import type { ZxGrid } from './zx-grid';
 import { ZxSky, type ZxAirAsked } from './zx-sky';
 import { ZxWeather } from './zx-weather';
+import { ZxUnread } from './zx-unread';
 
 // A painting in the Spectrum's colours and resolution (ZxFilter), filling the screen behind its boxes of words (the
 // owner, 29 November: "make the image take up the entire background"): cover-cropped to the grid's whole cells, about
@@ -109,7 +110,7 @@ export class ZxPainting {
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, sx, sy, w, h, 0, 0, width, height);
     // A page opened from a file reads no painting's pixels (the browser counts every file another origin, OR-2417):
-    // the painting stands unfiltered at the screen's size, its pixels shown as large.
+    // the painting drawn in the Spectrum's colours by what a canvas does unread (ZxUnread), at the screen's size.
     let data: ImageData;
     try { data = ctx.getImageData(0, 0, width, height); } catch { return ZxPainting.unread(ctx, width, height); }
     const filtering = performance.now();
@@ -119,11 +120,11 @@ export class ZxPainting {
     ZxPainting.timings.push({ src, ms: performance.now() - started, filter });
     return { data, screen };
   }
-  // A tainted canvas: its pixels cannot be read back, so the painting is kept as drawn, on a canvas of its own.
+  // A tainted canvas: its pixels cannot be read back, so the painting is drawn in the Spectrum's colours on a canvas of
+  // its own (ZxUnread), and the working canvas, tainted for good, let go.
   private static unread(ctx: CanvasRenderingContext2D, width: number, height: number): HTMLCanvasElement {
-    const out = document.createElement('canvas');
-    out.width = width; out.height = height;
-    out.getContext('2d')?.drawImage(ctx.canvas, 0, 0);
+    const drawn = ZxUnread.draw(ctx.canvas, width, height), out = drawn ?? document.createElement('canvas');
+    if (!drawn) { out.width = width; out.height = height; out.getContext('2d')?.drawImage(ctx.canvas, 0, 0); }
     ctx.canvas.width = 0;
     ZxPainting.work = undefined;
     return out;
