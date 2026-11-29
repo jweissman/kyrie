@@ -12,7 +12,6 @@
   "src/world/memorial.ts": 2,
   "src/world/origins.ts": 14,
   "src/world/outfitters.ts": 1,
-  "src/world/reference-origins.ts": 15,
   "src/world/reference-settlement.ts": 1,
   "src/world/region-books.ts": 5,
   "src/world/region-borders.ts": 4,
@@ -38,5 +37,5 @@
   "src/world/town-matters.ts": 1,
   "src/world/tract-values.ts": 1
  },
- "templates": 53
+ "templates": 54
 }
